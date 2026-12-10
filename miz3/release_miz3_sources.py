@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Package a pinned HOL tree with checked in-place Miz3 bodies and a change map."""
 import argparse
+import gzip
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
@@ -41,6 +42,10 @@ def proof_text(source, row):
         raise ValueError(f"Missing quoted proof for {row['selector']}")
     stop=expression.index(b'|'+match[1]+b'}',match.end())
     body=expression[match.end():stop]
+    if 'standalone_prefix' in row:
+        if b'Miz3_inline.prove_block' not in expression or not body.startswith(b'proof\n'):
+            raise ValueError(f"Different source proof format for {row['selector']}")
+        body=row['standalone_prefix'].encode()+body
     if sha256(body).hexdigest()!=row['proof_sha256']:
         raise ValueError(f"Different quoted proof for {row['selector']}")
     return body
@@ -81,8 +86,14 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         spec=json.loads((path/'verification.json').read_text())
         if not (path/'verified.ok').exists():
             log=path/'verify.log'
-            if not log.is_file():continue
-            tail=log.read_bytes()[-12000:].decode(errors='replace')
+            if log.is_file():
+                tail=log.read_bytes()[-12000:]
+            elif log.with_suffix('.log.gz').is_file():
+                with gzip.open(log.with_suffix('.log.gz'),'rb') as transcript:
+                    transcript.seek(-12000,2)
+                    tail=transcript.read()
+            else:continue
+            tail=tail.decode(errors='replace')
             if 'Error in included file' not in tail:continue
             errors=re.findall(r'^Embedded Miz3 proof failed at (.+)$',tail,re.M)
             for f,digest in spec['files'].items():
@@ -150,7 +161,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                     raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
                 for ledger in ('profiles.tsv','source-coverage.tsv','explicit-timing-retries.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
                     add('miz3-reference/'+ledger,native.read(ledger))
-                for ledger in ('upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
+                for ledger in ('source-proofs.tsv','upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
                     if ledger in native.NameToInfo:
                         add('miz3-reference/'+ledger,native.read(ledger))
                 if 'source-editions.tsv' in native.NameToInfo:

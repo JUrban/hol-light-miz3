@@ -301,9 +301,9 @@ module Miz3_hol_input = struct
       match path with
       | Path.Pident key -> Env.add_module_declaration ~check:false key Types.Mp_present decl env
       | _ -> failwith "unexpected Miz3 value module" in
-    (* The stock proof reader compiles assignments to these result slots.
-       Share just the slots with the earlier source environment, so theorem
-       and tactic names in a compact proof resolve at their actual binding. *)
+    (* Share the checker result slots and forward-rule evaluator with an
+       earlier source environment. Mathematical names in a written proof
+       continue to resolve at the original HOL binding. *)
     let add_slot env name =
       let path,desc=Env.lookup_value ~use:false ~loc:Location.none
         (Longident.Lident name) current in
@@ -311,7 +311,7 @@ module Miz3_hol_input = struct
       | _ -> failwith "unexpected Miz3 evaluator result" in
     let env=List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"] in
     let env=List.fold_left add_slot env ["exec_thm_out";"exec_tactic_out";
-      "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out"] in
+      "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule"] in
     let previous= !check_reader in
     check_reader := (fun read ->
       let before= !Toploop.toplevel_env in
@@ -370,13 +370,38 @@ module Miz3_hol_input = struct
   let on_structured_fallback = ref (fun (_:string) -> ())
   (* Retain the source theorem's name when the claim itself determines
      the specialization. Parse the source expression without executing it. *)
+  let source_ast source =
+    match !Toploop.parse_toplevel_phrase (Lexing.from_string (source ^ ";;")) with
+    | Ptop_def [{pstr_desc=Pstr_eval(expr,_);_}]
+    | Ptop_def [{pstr_desc=Pstr_value(_,[{pvb_pat={ppat_desc=Ppat_var {txt="it";_};_};
+                                           pvb_expr=expr;_}]);_}] -> expr
+    | _ -> failwith "expected a single OCaml expression"
+
   let source_application source =
-    try match !Toploop.parse_toplevel_phrase (Lexing.from_string (source ^ ";;")) with
-      | Ptop_def [{pstr_desc=Pstr_eval(expr,_);_}]
-      | Ptop_def [{pstr_desc=Pstr_value(_,[{pvb_pat={ppat_desc=Ppat_var {txt="it";_};_};
-                                             pvb_expr=expr;_}]);_}] -> arguments expr []
-      | _ -> "",[]
+    try arguments (source_ast source) []
     with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> "",[]
+
+  (* Restore HOL's quotation syntax only at actual term-parser applications.
+     Reparse the whole OCaml expression to check scope, strings and delimiters. *)
+  let quoted_tactic source =
+    if not(String.contains source '"') then source else
+    try
+      let original=source_ast source and edits=ref [] in
+      let base=Ast_iterator.default_iterator in
+      let visit self e=match arguments e [] with
+        | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string(term,_,_));_}]
+            when not(String.contains term '`') ->
+            let loc=e.pexp_loc in
+            edits:=(loc.loc_start.pos_cnum,loc.loc_end.pos_cnum,"`" ^ term ^ "`")::!edits
+        | _ -> base.expr self e in
+      let scan={base with expr=visit} in scan.expr scan original;
+      if !edits=[] then source else
+      let replace acc (first,last,quote)=
+        String.sub acc 0 first ^ quote ^ String.sub acc last (String.length acc-last) in
+      let candidate=List.fold_left replace source (List.sort (fun a b -> compare b a) !edits) in
+      let surface e=Format.asprintf "%a" Pprintast.expression e in
+      if surface original=surface(source_ast candidate) then candidate else source
+    with Syntaxerr.Error _ | Stream.Error _ | Failure _ | Invalid_argument _ -> source
 
   let rec instance_name expr = match arguments expr [] with
     | ("SPECL"|"SPEC"|"ISPECL"|"ISPEC"|"INST"|"INST_TYPE"),[_;th]
@@ -386,6 +411,19 @@ module Miz3_hol_input = struct
 
   let named_instance source = match source_application source with
     | "ASSUME_TAC",[th] -> instance_name th
+    | _ -> None
+
+  (* Recover the inference which was applied to a local assumption before
+     it was moved into the goal. The renderer checks the exact HOL result. *)
+  let assumption_rule source = match source_application source with
+    | ("POP_ASSUM"|"FIRST_ASSUM"|"FIRST_X_ASSUM"),[use] ->
+        (match arguments use [] with
+         | "o",[move;rule] when arguments move []=("MP_TAC",[]) ->
+             (match arguments rule [] with
+              | ("SPEC"|"ISPEC"|"SPECL"|"ISPECL"|"AP_TERM"|"AP_THM"|"MATCH_MP"|
+                 "REWRITE_RULE"|"ONCE_REWRITE_RULE"|"SIMP_RULE"),[_] -> Some(text rule)
+              | _ -> None)
+         | _ -> None)
     | _ -> None
 
   let rewrite_names source =
@@ -437,10 +475,21 @@ module Miz3_hol_input = struct
            Check the shorter form first, then retain explicit projections
            when the original tactic needs them. *)
         let attempt forward_facts =
-          let shared=ref false in
-          let render=Miz3_readable.render ~forward_facts ~named_instance ~rewrite_names ~combined_rewrite in
-          match checked (render (Some shared)) with
-          | Result.Error _ when !shared -> checked (render None)
+          let with_quotes format_tactic =
+            let shared=ref false in
+            let render=Miz3_readable.render ~forward_facts ~named_instance ~assumption_rule
+              ~rewrite_names ~combined_rewrite ~format_tactic in
+            match checked (render (Some shared)) with
+            | Result.Error _ when !shared -> checked (render None)
+            | result -> result in
+          let changed=ref false and cache=Hashtbl.create 16 in
+          let quote s=match Hashtbl.find_opt cache s with
+            | Some result -> result
+            | None -> let result=quoted_tactic s in
+                if s<>result then changed:=true;
+                Hashtbl.add cache s result; result in
+          match with_quotes quote with
+          | Result.Error _ when !changed -> with_quotes Fun.id
           | result -> result in
         let lifted=ref false in
         let result=match attempt (Some lifted) with
@@ -691,13 +740,25 @@ module Miz3_hol_input = struct
     | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
         rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
     | ("OBJECTIFY" | "OBJECTIFY_RTC" | "OBJECTIFY_RTCP" as generator),
-      [_;{pexp_desc=Pexp_constant(Pconst_string(name,_,_));_};_]
+      [defs;{pexp_desc=Pexp_constant(Pconst_string(name,_,_));_};law]
       when Filename.basename(Filename.dirname file)="Arithmetic" &&
            b.layout=Tuple && List.length b.names=2 && List.hd b.names=name ->
         (* The first return is the new HOL definition itself. The paired
            correctness theorem is a distinct proof obligation. *)
         if b.index=0 && List.exists (fun d -> dest_thm d=dest_thm stock) !the_definitions
         then Declaration(generator ^ "/new_definition",text rhs)
+        else if b.index=1 && generator="OBJECTIFY" then
+          (* Replay the three conversions on the existing definition.
+             The generator's paired correctness result is never a premise. *)
+          let args=text(printed defs) and theorem=text(printed law) in
+          let first="REWRITE_CONV ([Miz3_import_facts.definition " ^ Printf.sprintf "%S" name ^
+            "; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ (" ^ args ^ "))" in
+          let last="GEN_REWRITE_CONV I [GSYM (" ^ theorem ^ ")]" in
+          let code="(CONV_TAC (LAND_CONV (" ^ first ^ " THENC " ^
+            "REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC " ^ last ^ ")) THEN REFL_TAC)" in
+          let steps=[Tac("REPEAT (GEN_TAC ORELSE DISCH_TAC)",REPEAT (GEN_TAC ORELSE DISCH_TAC));
+                     Tac(code,exec_tactic code)] in
+          tactic_sketch (tree (concl stock) steps)
         else if b.index=1 then failwith
           (generator ^ " computes this theorem after declaring " ^ name ^
            "; replay requires its existing definition")

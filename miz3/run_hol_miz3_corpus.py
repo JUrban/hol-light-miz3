@@ -5,11 +5,13 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from threading import Lock
 from collections import Counter
 import hashlib
+import fcntl
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
@@ -116,6 +118,78 @@ def archive_profile(directory, archive):
     with ZipFile(archive.with_suffix('.partial')) as z:
         if z.testzip() is not None: raise ValueError(f'Corrupt archive for {directory}')
     archive.with_suffix('.partial').replace(archive)
+
+
+def checkpoint_reader(directory, out):
+    """Seal the dependency-closed part already checked by a running independent reader."""
+    proofs=directory/'proofs'
+    # Original source loading, production and text writing must have finished.
+    # An ordinary reader commits each result with rename after the kernel comparison.
+    if not (directory/'original.ok').is_file() or not (directory/'independent-loaded.ok').is_file():
+        raise ValueError(f'Original production and independent theory loading must finish first: {directory}')
+    meta=json.loads((directory/'profile.json').read_text())
+    manifest=(proofs/'checked.tsv').read_bytes()
+    inventory=dict(row.split('\t') for row in (directory/'inventory.tsv').read_text().splitlines())
+    rows=[row.split('\t') for row in manifest.decode().splitlines()]
+    available={}
+    for row in rows:
+        ident,state,_,_=row
+        key=hashlib.md5(ident.encode()).hexdigest()
+        if state!='checked' or ident in available:raise ValueError(f'Invalid producer manifest: {ident}')
+        part=directory/'disk.tsv.parts'/key
+        if not part.is_file() or part.read_text()!=ident+'\tchecked\n':continue
+        raw=(proofs/(key+'.sequent')).read_bytes()
+        if ident not in inventory:continue
+        if hashlib.md5(raw).hexdigest()!=inventory[ident]:raise ValueError(f'Sequent changed: {ident}')
+        available[ident]=key
+    # Producer order is topological. A checked consumer can have a dependency
+    # outside this particular snapshot, including a source-position native proof.
+    kept={}
+    for row in rows:
+        ident,_,_,deps=row
+        if ident in available and all(dep in kept for dep in filter(None,deps.split('|'))):
+            kept[ident]=row
+    if not kept:return 0
+    receipt=(directory/'toolchain-runtime.tsv').read_bytes()
+    key=hashlib.sha256(json.dumps(meta,sort_keys=True).encode()+receipt+manifest).hexdigest()[:20]
+    folder=out/'archives';folder.mkdir(parents=True,exist_ok=True)
+    target=folder/(key+'.zip')
+    with (out/(key+'.lock')).open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if target.is_file():
+            with ZipFile(target) as old:
+                earlier=set(dict(row.split('\t') for row in read_rows(old,'disk.tsv')))
+                if not earlier<=kept.keys():raise ValueError('Reader checkpoint would lose verified receipts')
+                for ident in earlier:
+                    base=available[ident]
+                    for suffix in ['.miz','.sequent']:
+                        if old.read('proofs/'+base+suffix)!=(proofs/(base+suffix)).read_bytes():
+                            raise ValueError(f'Previously checked file changed: {ident}{suffix}')
+            if earlier==kept.keys():return len(kept)
+        with tempfile.TemporaryDirectory(dir=folder) as temp:
+            path=Path(temp)/target.name
+            with ZipFile(path,'w',ZIP_DEFLATED,compresslevel=5) as z:
+                selected=dict(meta,scope='selected bindings',selected_bindings=len(kept),
+                              reader_checkpoint=True,producer_manifest_sha256=hashlib.sha256(manifest).hexdigest())
+                selected.pop('complete_source_inventory',None)
+                z.writestr('profile.json',json.dumps(selected)+'\n')
+                z.writestr('status.txt','checked\n')
+                z.writestr('toolchain-runtime.tsv',receipt)
+                for name in ['reader-toolchain-runtime.tsv','load-trace.tsv']:
+                    if (directory/name).is_file():z.write(directory/name,name)
+                z.writestr('loaded.tsv',''.join(f+'\n' for f in sorted({i.split(':')[1] for i in kept})))
+                z.writestr('inventory.tsv',''.join(i+'\t'+inventory[i]+'\n' for i in kept))
+                z.writestr('disk.tsv',''.join(i+'\tchecked\n' for i in kept))
+                checked=''.join('\t'.join(row)+'\n' for row in kept.values())
+                for name in ['checked.tsv','results.tsv']:z.writestr('proofs/'+name,checked)
+                for ident,row in kept.items():
+                    base=available[ident]
+                    suffixes=['.miz','.sequent']+(['.rule'] if 'UNDISCH' in row[2].split(',') else [])
+                    for suffix in suffixes:z.write(proofs/(base+suffix),'proofs/'+base+suffix)
+            with ZipFile(path) as z:
+                if z.testzip() is not None:raise ValueError('Invalid native reader checkpoint')
+            path.replace(target)
+    return len(kept)
 
 
 def read_rows(z,name):
@@ -525,6 +599,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--checkpoint-reader',type=Path,metavar='WORK_DIR',
+                   help='seal existing per-proof independent receipts from an active profile in --out/archives')
     p.add_argument('--seed',type=Path,action='append',default=[])
     p.add_argument('--profile',action='append',default=[])
     p.add_argument('--core-file',action='append',default=[],metavar='FILE',
@@ -542,4 +618,8 @@ if __name__=='__main__':
     p.add_argument('--seconds',type=int,default=180)
     args=p.parse_args()
     if min(args.jobs,args.profiles_at_once,args.load_seconds,args.seconds)<1:p.error('time and worker limits must be positive')
-    run(args)
+    if args.checkpoint_reader is not None:
+        count=checkpoint_reader(args.checkpoint_reader,args.out)
+        print(f'{count} independently checked proofs in the reader checkpoint')
+    else:
+        run(args)

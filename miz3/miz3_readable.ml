@@ -157,8 +157,10 @@ module Miz3_readable = struct
     | _ -> original
 
   let render ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
-      ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None)) share_premise tree =
-    let cite tactic labs = match share_premise with
+      ?(assumption_rule=(fun _ -> None)) ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None))
+      ?(format_tactic=Fun.id) share_premise tree =
+    let cite tactic labs =
+      let tactic=format_tactic tactic in match share_premise with
       | None -> cite tactic labs
       | Some used when not !used -> cite tactic labs
       | Some _ ->
@@ -448,7 +450,34 @@ module Miz3_readable = struct
                         let rest,apply=sub "conclude" use in
                         facts@rest,By("MATCH_MP_TAC, " ^ apply ^ ", " ^ obtained))
                | _ -> unsupported () in
-             match (try Some(forward ()) with Failure _ | Not_found -> None) with
+             (* A source tactic may remove the assumption it specializes.
+                Cite the actual premise once, then use its derived fact. *)
+             let from_assumption () =
+               let rule=match assumption_rule s with Some rule -> rule | None -> unsupported () in
+               let fact,target=dest_imp(snd cg) and remaining=assumptions cg in
+               if not(aconv target w) then unsupported ();
+               let apply=exec_thmtactic ("miz3_forward_rule (" ^ rule ^ ")") in
+               let premise=tryfind (fun (t,lab) ->
+                 if same asm (t::remaining) && closes_by (apply (ASSUME t)) ([],fact)
+                 then lab else unsupported ()) context in
+               let lab=label "fact" in
+               let write p=claim p ^ " [" ^ lab ^ "] by " ^ cite rule [premise] ^ ";" in
+               let rec solver = function
+                 | Prooftree(_,("REWRITE_TAC []",_),[next]) -> solver next
+                 | Prooftree(_,(s,_),[]) when s="MESON_TAC []" || s="ASM_MESON_TAC []" -> true
+                 | _ -> false in
+               let reduced=concl(BETA_RULE(ASSUME fact)) in
+               if solver child && closes_by (MESON_TAC [ASSUME reduced]) ([],w) then
+                 [write reduced],By(cite "MESON_TAC" [lab])
+               else match child with
+                 | Prooftree(_,_,[rest]) when aconv (snd(goal rest)) w &&
+                        same (fact::remaining) (assumptions(goal rest)) ->
+                     let tail,last=body ((fact,lab)::context) rest in write fact::tail,last
+                 | _ ->
+                     let lines,consequence=sub "sufficient" child in
+                     write fact::lines,By(cite "MATCH_MP_TAC" [consequence;lab]) in
+             match (try Some(from_assumption ()) with Failure _ | Noparse | Not_found | Timeout ->
+                    try Some(forward ()) with Failure _ | Not_found -> None) with
              | Some result -> result
              | None ->
              let choices=try Some(consider context g cg) with Failure _ -> None in

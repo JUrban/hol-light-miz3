@@ -306,6 +306,11 @@ let (MP_ALL : tactic -> thm list -> tactic) =
 let use_thms tac =
   fun ths -> tac ORELSE MP_ALL tac ths;;
 
+(* A forward HOL inference consumes the cited fact. A specialization of a
+   predicate or function may beta-reduce in the written claim. *)
+let miz3_forward_rule rule th =
+  let result=rule th in ACCEPT_TAC result ORELSE (fun g -> ACCEPT_TAC (BETA_RULE result) g);;
+
 let by_item_cache = ref undefined;;
 
 let rec by_item_of_toks toks =
@@ -331,9 +336,9 @@ let rec by_item_of_toks toks =
           String.starts_with ~prefix:rule text && String.length text>n &&
           List.mem text.[n] [' ';'\n';'\t';'(';'['])
           ["REWRITE_RULE";"ONCE_REWRITE_RULE";"PURE_REWRITE_RULE";
-           "PURE_ONCE_REWRITE_RULE";"SIMP_RULE";"PURE_SIMP_RULE"] ->
-        (* The cited fact is rewritten forward and must prove this exact claim. *)
-        Tactic(s,(exec_thmtactic ("(ACCEPT_TAC o (" ^ s ^ "))")) o hd)
+           "PURE_ONCE_REWRITE_RULE";"SIMP_RULE";"PURE_SIMP_RULE";
+           "SPEC";"ISPEC";"SPECL";"ISPECL";"AP_TERM";"AP_THM";"MATCH_MP"] ->
+        Tactic(s,(exec_thmtactic ("miz3_forward_rule (" ^ s ^ ")")) o hd)
     | [_,Ident s,_] -> Label s
     | _ -> failwith "by_item_of_toks" in
   by_item_cache := (s |-> i) !by_item_cache;
@@ -1961,6 +1966,7 @@ let miz3_native_thm_of_string = thm o parse_proof;;
 (* A proof can cite a version of a theorem which was shadowed later in
    the source. Keep these citations separate from OCaml toplevel names. *)
 module Miz3_import_facts : sig
+  val definition : string -> thm
   val get : string -> thm
   val register : string -> thm -> unit
   val check_file : string -> string -> thm
@@ -1970,6 +1976,14 @@ end = struct
   let isolate f =
     let old = !facts in facts := Hashtbl.create 32;
     Fun.protect ~finally:(fun () -> facts := old) f
+  let definition name =
+    let matches th =
+      try let head=fst(strip_comb(lhs(snd(strip_forall(concl th))))) in
+          hyp th=[] && fst(dest_const head)=name
+      with Failure _ -> false in
+    match List.filter matches !the_definitions with
+    | [th] -> th
+    | _ -> failwith ("Missing or ambiguous HOL definition for " ^ name)
   let get id = match Hashtbl.find_opt !facts id with
     | Some th -> th | None -> failwith ("Missing Miz3 proof dependency " ^ id)
   let register id th = match Hashtbl.find_opt !facts id with

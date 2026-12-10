@@ -19,8 +19,7 @@ module Miz3_inline = struct
     let closed=check id text in
     save id (Miz3_hol_recheck.restore_hypotheses count closed)
   let undisch_theorem = open_theorem 1
-  let prove (goal,(id,text)) =
-    let th = check id text in
+  let restore goal id th =
     let claim = concl th in
     let mismatch () = failwith ("different source statement at " ^ id) in
     if hyp th <> [] then mismatch ();
@@ -32,6 +31,22 @@ module Miz3_inline = struct
     let result = if tys=[] then restored else INST_TYPE tys restored in
     if concl result <> goal then mismatch ();
     ignore(save id restored); result
+  let prove (goal,(id,text)) = restore goal id (check id text)
+  (* The ordinary HOL quotation supplies the thesis and all its free
+     parameters. Parse only the written proof block in that environment. *)
+  let prove_block (goal,(id,text)) = with_parser (fun () ->
+    by_item_cache:=undefined; just_cache:=undefined;
+    try
+      let just,rest=just_of_toks (frees goal) (fix_semi(lex2 text)) in
+      (match just,rest with Proof(Some _,_,_),[] -> ()
+       | _ -> failwith "expected a complete Miz3 proof block");
+      let status,src,_=parse_step [] (lex2 "T;") in
+      (* The source fields supply positions for diagnostics. Have carries
+         the original HOL term, which the proof must establish exactly. *)
+      let _,errors,th=miz3_check_proof false [status,src,Have(goal,[],just)] in
+      if errors<>(0,0,0) then failwith "invalid Miz3 proof block";
+      restore goal id th
+    with ex -> Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex)
   (* Keep the surrounding HOL88 or TAC_PROOF call and its original arguments. *)
   let tactic (id,text) ((_,goal) as state) =
     ACCEPT_TAC (prove (goal,(id,text))) state

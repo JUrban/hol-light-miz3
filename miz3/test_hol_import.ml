@@ -1,3 +1,4 @@
+let miz3_test_source_env = !Toploop.toplevel_env;;
 needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
@@ -128,6 +129,32 @@ let test_miz3_hol_import () =
        if not(contains text "qed by REWRITE_TAC [ADD_0; ADD];") then failwith ("repeated rewrites: "^text);
        exact "one rewrite justification" (run_script(combined_goal,steps)) (thm_of_string text)
    | _ -> failwith "missing combined rewrite justification");
+  let reader= !Toploop.toplevel_env in
+  Fun.protect ~finally:(fun () -> Toploop.toplevel_env:=reader) (fun () ->
+    Toploop.toplevel_env:=miz3_test_source_env;
+    Miz3_hol_input.with_values reader (fun () ->
+      let tactic=exec_thmtactic "miz3_forward_rule (SPEC `n:num`)" in
+      let th=ASSUME `!x:num. P x` in
+      if not(Miz3_readable.closes_by (tactic th) ([],`(P:num->bool) n`))
+      then failwith "forward inference in the original OCaml environment"));
+  let quote=Miz3_hol_input.quoted_tactic in
+  if quote "AP_TERM (parse_term \"dest_num\")"<>"AP_TERM `dest_num`" ||
+     quote "SPECL [parse_term \"x:num\"; parse_term \"y:num\"]"<>"SPECL [`x:num`; `y:num`]" ||
+     quote "failwith \"parse_term t\"" <> "failwith \"parse_term t\""
+  then failwith "lossless HOL term quotations in justifications";
+  let specialization="POP_ASSUM (MP_TAC o SPEC (parse_term \"a:A\"))" in
+  let specialized_goal=`!(P:A->bool) a. (!x. P x) ==> P a /\ P a` in
+  let source_steps=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);
+                    Tac(specialization,exec_tactic specialization);Tac("MESON_TAC []",MESON_TAC [])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],specialized_goal) source_steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "by SPEC `a:A`, hyp;" && contains text "qed by MESON_TAC, fact;")
+       then failwith ("expected a forward specialization of the cited assumption: " ^ text);
+       exact "forward specialization" (run_script(specialized_goal,source_steps)) (thm_of_string text)
+   | _ -> failwith "missing forward specialization");
+  if Miz3_hol_input.assumption_rule "FIRST_ASSUM (fun th -> MP_TAC (CONJ th th))" <> None
+  then failwith "unrecognized assumption inference";
   let resolution_goal=`!(p:bool) q. p ==> (p ==> q) ==> q /\ p` in
   let derive="ASSUME_TAC\n  (MP (ASSUME (parse_term \"p ==> q\")) (ASSUME (parse_term \"p:bool\")))" in
   let resolution_steps=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);

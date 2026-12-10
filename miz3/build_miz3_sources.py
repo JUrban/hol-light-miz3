@@ -132,7 +132,18 @@ def prove_head(source, start, stop):
     return head
 
 
-def generate(root,out,spans,proofs,*,previous_tree=None):
+def statement_prefix(proof):
+    text,sequent,_,_,_,variants,native,presentation=proof
+    if native or variants or not (presentation or '').startswith('readable-'):
+        return b''
+    # A fresh execution can rename automatically invented type variables.
+    # Preserve the standalone header used to recover their original identities.
+    if re.search(rb'v[0-9]+:\?[0-9]+',sequent):return b''
+    start=text.find(b'\nproof\n')
+    return text[:start+1] if start>=0 else b''
+
+
+def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
@@ -148,17 +159,26 @@ def generate(root,out,spans,proofs,*,previous_tree=None):
         pathdata=(root/path).read_bytes()
         original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
         if pathdata!=original: raise ValueError(f'Original source differs from the pin: {path}')
-        edits=[]
+        edits=[];prefixes={}
         for (start,stop,shape),variables in groups[path].items():
             entries={}
             for ln,col,name,ta,tz in variables:
                 ids=items.get((ln,col,name),[])
+                if not ids:continue  # Validate the complete source pattern below.
                 if len(ids)!=1 or not proofs.get(ids[0]): break
                 ident=ids[0]; entries[name.rsplit('.',1)[-1]]=(ident,ta,tz)
             else:
                 if '?' in shape or not entries: continue
                 names=re.findall(r"[A-Za-z_][A-Za-z_0-9']*",shape)
                 bound=[n for n in names if n!='_']
+                # OBJECTIFY creates a new constant and returns its correctness
+                # theorem. Preserve the defining call once and discard that
+                # returned theorem before reading its separately checked proof.
+                generator_pair=(path.startswith('Arithmetic/') and shape.startswith('(') and
+                    len(names)==2 and len(bound)==2 and set(entries)=={names[1]} and
+                    re.match(rb'\s*OBJECTIFY\b',original[start:stop]) is not None and
+                    json.dumps(names[0]).encode() in original[start:stop])
+                if generator_pair:bound=[names[1]]
                 if len(bound)!=len(entries) or set(bound)!=set(entries): continue
                 # A wildcard is still a position in the source list. Preserve
                 # the original unused projection for this pure theorem rule.
@@ -166,15 +186,22 @@ def generate(root,out,spans,proofs,*,previous_tree=None):
                 if ignored and (not shape.startswith('[') or
                                 not re.match(rb'\s*CONJUNCTS\b',original[start:stop])): continue
                 first=entries[bound[0]]
-                direct=len(entries)==1 and first[1]>=0 and not ignored
+                direct=len(entries)==1 and first[1]>=0 and not ignored and not generator_pair
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
                 if not direct and any(proofs[row[0]][5] for row in entries.values()): continue
                 a,b=(first[1],first[2]) if direct else (start,stop)
+                if direct:
+                    head,constructor=proof_constructor(original,start,a)
+                    if constructor==b'prove' and (path in stated_files or '*' in stated_files):
+                        header=statement_prefix(proofs[first[0]])
+                        if header:prefixes[first[0]]=header
                 def body(name):
                     ident=entries[name][0]
                     arg=json.dumps(ident).encode()
-                    if direct:return b'('+arg+b', '+literal(proofs[ident][0])+b')'
+                    if direct:
+                        text=proofs[ident][0][len(prefixes.get(ident,b'')):]
+                        return b'('+arg+b', '+literal(text)+b')'
                     rule=proofs[ident][4]
                     if rule.startswith('UNDISCH '):
                         fn=b'open_theorem '+str(int(rule.split()[1])).encode()
@@ -188,11 +215,15 @@ def generate(root,out,spans,proofs,*,previous_tree=None):
                     if name=='_':
                         return b'(List.nth ('+original[start:stop]+b') '+str(slot).encode()+b')'
                     return body(name)
-                new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
+                if generator_pair:
+                    new=(b'(let miz3_definition,_ = '+original[start:stop]+b' in '+
+                         b'(miz3_definition,'+body(bound[0])+b'))')
+                else:
+                    new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
                 if direct:
-                    head,constructor=proof_constructor(original,start,a)
                     if constructor==b'prove':
-                        new=b'Miz3_inline.prove'+original[head+5:a]+new
+                        fn=b'Miz3_inline.prove_block' if first[0] in prefixes else b'Miz3_inline.prove'
+                        new=fn+original[head+5:a]+new
                         a=head
                     else:
                         new=b'(Miz3_inline.tactic '+new+b')'
@@ -209,6 +240,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None):
             dest.extend(original[cursor:a]); new_a=len(dest); dest.extend(new)
             for i in ids:
                 maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
+                if i in prefixes:maps[-1]['standalone_prefix']=prefixes[i].decode()
                 if len(proofs[i])>7 and proofs[i][7]:
                     maps[-1]['presentation']=proofs[i][7]
                 if proofs[i][5]:
@@ -253,6 +285,8 @@ def generate(root,out,spans,proofs,*,previous_tree=None):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--stated-goals',action='append',default=[],metavar='FILE',
+                   help="use the original HOL quotation as the thesis of generated proof blocks in FILE ('*' for all)")
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--spans',type=Path,help='existing HOL parser offsets for this revision');p.add_argument('corpora',nargs='+',type=Path)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
@@ -268,4 +302,4 @@ if __name__=='__main__':
             code=('use_file_raise_failure := true;;\nneeds "miz3/miz3_source_spans.ml";;\n'
                   +'let () = Miz3_source_spans.write '+ml_string(a.root.resolve())+' '+listing+' '+ml_string(spans)+'; print_endline "MIZ3_SPANS_COMPLETE";;')
             session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
-        generate(a.root.resolve(),a.out.resolve(),spans,proofs)
+        generate(a.root.resolve(),a.out.resolve(),spans,proofs,stated_files=set(a.stated_goals))

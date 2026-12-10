@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from zipfile import ZipFile
 
-from run_hol_miz3_corpus import archive_profile, has_proofs_to_check, recover_partial_producer
+from run_hol_miz3_corpus import archive_profile, checkpoint_reader, has_proofs_to_check, recover_partial_producer
 
 
 class InterruptedProducerTests(unittest.TestCase):
@@ -56,6 +56,45 @@ class InterruptedProducerTests(unittest.TestCase):
             (proofs/'checked.tsv').write_text('example\tchecked\t\t\n')
             with self.assertRaises(ValueError):
                 has_proofs_to_check(directory)
+
+    def test_reader_checkpoint_waits_for_each_premise(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            run=root/'observed'
+            proofs=run/'proofs'
+            parts=run/'disk.tsv.parts'
+            proofs.mkdir(parents=True)
+            parts.mkdir()
+            ids=['@binding:test.ml:1:0:'+n+':0' for n in ('A','B','C')]
+            keys=[hashlib.md5(i.encode()).hexdigest() for i in ids]
+            rows=[ids[0]+'\tchecked\t\t',ids[1]+'\tchecked\t\t'+ids[0],ids[2]+'\tchecked\t\t']
+            (proofs/'checked.tsv').write_text('\n'.join(rows)+'\n')
+            (run/'profile.json').write_text(json.dumps({'profile':'test','roots':['test.ml']}))
+            (run/'toolchain-runtime.tsv').write_text('source\tsha\n')
+            inventory=[]
+            for i,key in zip(ids,keys):
+                text=('sequent '+i).encode()
+                (proofs/(key+'.sequent')).write_bytes(text)
+                (proofs/(key+'.miz')).write_text('proof '+i)
+                inventory.append(i+'\t'+hashlib.md5(text).hexdigest())
+            (run/'inventory.tsv').write_text('\n'.join(inventory)+'\n')
+            (run/'original.ok').touch()
+            with self.assertRaises(ValueError):checkpoint_reader(run,root/'out')
+            (run/'independent-loaded.ok').touch()
+            (parts/keys[1]).write_text(ids[1]+'\tchecked\n')
+            (parts/keys[2]).write_text(ids[2]+'\tchecked\n')
+            (parts/(keys[0]+'.tmp')).write_text(ids[0]+'\tchecked\n')
+            self.assertEqual(checkpoint_reader(run,root/'out'),1)
+            path=next((root/'out/archives').glob('*.zip'))
+            with ZipFile(path) as z:
+                self.assertEqual(z.read('disk.tsv').decode(),ids[2]+'\tchecked\n')
+                self.assertEqual(json.loads(z.read('profile.json'))['scope'],'selected bindings')
+            (parts/keys[0]).write_text(ids[0]+'\tchecked\n')
+            self.assertEqual(checkpoint_reader(run,root/'out'),3)
+            with ZipFile(path) as z:
+                self.assertEqual(z.read('proofs/checked.tsv').decode(),'\n'.join(rows)+'\n')
+            (proofs/(keys[2]+'.sequent')).write_text('different')
+            with self.assertRaises(ValueError):checkpoint_reader(run,root/'out')
 
     def test_unloaded_source_is_never_promoted(self):
         with tempfile.TemporaryDirectory() as tmp:

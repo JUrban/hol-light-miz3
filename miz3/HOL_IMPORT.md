@@ -373,3 +373,31 @@ For a resumed profile, `toolchain-runtime.tsv` records the frozen producer sourc
 After HOL finishes loading the original sources, the runner records `original-loaded.ok` and the inventory of observed bindings. Each completed proof now commits its original kernel sequent before its result row. If production stops before the profile index is written, read the finished rows against that inventory, check each dependency before its consumers, and send the resulting manifest through the ordinary independent reader. The runner records omissions in `interruption.json` and keeps the profile partial. A written proof first enters published coverage when its independent row says `checked`. For an older archive containing proof text alone, repeat the original observation with the same driver, load order and local-proof instrumentation. Compare the newly observed sequent to the earlier inventory before replaying the recovered text. Keep a row for every mismatch.
 
 Some developments modify tactic settings while they load. Jordan changes `labels_flag` and `EVERY_STEP_TAC` after earlier refinements have already run. The observer captures their values when it sees the original theorem binding. Restore those values during source replay and restore the caller's settings on return or exception. In a fresh ordinary HOL core, load `miz3/test_source_settings.ml` and run `test_miz3_source_settings ();;` to exercise both transitions with the upstream refinement wrapper. Track the outcome of each affected proof separately.
+
+### Paired definitions and correctness theorems
+
+In the Arithmetic development, `OBJECTIFY rules "constant" law` declares a HOL constant and returns its defining equation together with a correctness theorem. Keep the defining call at the original position. When replacing the second tuple component, discard the returned correctness theorem and independently prove the statement from the defining equation, the supplied rewrite rules, and the earlier characterization `law`. The reader resolves the defining equation by its unique constant head in HOL's definition registry. A second call to the generator in the same context attempts to redeclare the constant.
+
+For a new generator, record the original sequents of both components. Check each written proof in an independent HOL process and load the edited file through its original driver. For example, `Arithmetic/make.ml` sets `prioritize_num()` before loading the prerequisite libraries. The dedicated tests for `ARITH_DIVIDES`, `ARITH_PRIME`, `ARITH_PRIMEPOW`, and `ARITH_RTC` check both the independent proof and its tuple position.
+
+### Checking a large development in stages
+
+Once a profile's original HOL run is complete and its independent reader has loaded the theory, the reader records each exact sequent comparison as it finishes. To package the completed portion while that reader continues, use the same work directory that contains its `original.ok` and `independent-loaded.ok` markers.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --checkpoint-reader RUN/work-PROFILE_KEY --out reader-checkpoint
+```
+
+The archive in `reader-checkpoint/archives` contains the on-disk proof and original sequent for each included selector. It requires the ordinary reader's successful receipt and all earlier proof dependencies. Repeating the command grows the checkpoint. The profile ledger describes it as selected bindings until the entire original job finishes and seals its own archive.
+
+When a HOL tactic specializes an assumption or applies a function to both sides of an equality, the exporter can state the resulting fact at the point where it is used. It checks the source inference against each possible premise and retains a citation only when it gives the actual derived HOL proposition. A rule such as `SPEC` can display its predicate as an ordinary HOL quotation. The exporter parses the OCaml expression again before selecting the shorter notation and checks the written Miz3 proof in both source and reader grammars.
+
+### Finding the published proof text
+
+In the paired checked-corpus ZIP, look up a theorem in `source-proofs.tsv`. The `proof` column gives its standalone Miz3 member, and the two SHA-256 columns identify its text and original sequent. These are the exact bytes selected for the rewritten HOL file. The broader `proof-index.tsv` lists the selected text first, followed by any other independently checked versions of the same binding. When packaging a corpus locally, pass `--source-tree` to `package_hol_miz3_corpus.py` with the tree produced by `build_miz3_sources.py`.
+
+### Keeping the HOL statement once
+
+For a direct `prove` call with a generated Miz3 proof block, the original HOL quotation can supply the thesis. To generate this form for a file, pass `--stated-goals 100/combinations.ml` to `build_miz3_sources.py`. The option is repeatable and accepts `'*'` for the whole input. `Miz3_inline.prove_block` parses the block with the free variables of the original HOL term and checks its proof against that term. The ordinary reader still checks the standalone text with its own theorem header. The correspondence table stores the omitted prefix so the publisher can recover the exact standalone bytes and verify their digest.
+
+Load the rewritten file through its original entry before publishing this edition. A complete source receipt identifies the exact file bytes tested. Proofs with automatically invented type variables, native upstream proof texts and non-block justifications retain their standalone form.

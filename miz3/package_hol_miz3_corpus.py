@@ -40,7 +40,7 @@ def included(name, interrupted=False):
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
     return name in {'disk.tsv','toolchain-runtime.tsv','reader-toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml',
-                    'run.json','original.log','independent.log','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv',
+                    'driver-prefix.ml','run.json','original.log','original.log.gz','independent.log','independent.log.gz','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv',
                     'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml'}
 
 def upstream_reference(name):
@@ -65,7 +65,22 @@ def upstream_reference(name):
     return None
 
 
-def pack(root, output, inputs, spans=None, replays=()):
+def source_presentations(tree):
+    reference=tree/'miz3-reference'
+    selected={}
+    with ZipFile(reference/'original-sequents.zip') as originals:
+        for line in (reference/'correspondence.jsonl').read_text().splitlines():
+            row=json.loads(line)
+            ident=row['selector']
+            key=hashlib.md5(ident.encode()).hexdigest()
+            seq=hashlib.sha256(originals.read(key+'.sequent')).hexdigest()
+            selected[ident]=(row['proof_sha256'],seq,row.get('kernel_rule',''),row.get('presentation','other checked export'))
+    return selected
+
+
+def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
+    selected=source_presentations(source_tree) if source_tree is not None else {}
+    selected_members={}
     profiles, tracked = upstream_plan(root)
     entry_names=defaultdict(list)
     for name,roots in profiles.items():
@@ -215,13 +230,27 @@ def pack(root, output, inputs, spans=None, replays=()):
                             seqhash = hashlib.sha256(sequent).hexdigest()
                             if stem+'.miz' not in names:
                                 raise ValueError(f'Missing checked proof {run+stem}')
-                            successes[ident].append((run+stem+'.miz',seqhash))
+                            member=run+stem+'.miz'
+                            successes[ident].append((member,seqhash))
+                            if ident in selected and ident not in selected_members:
+                                proof_hash,original_hash,rule,_=selected[ident]
+                                actual_rule=read(stem+'.rule').decode().strip() if stem+'.rule' in names else ''
+                                if (seqhash==original_hash and rule==actual_rule and
+                                        hashlib.sha256(read(stem+'.miz')).hexdigest()==proof_hash):
+                                    selected_members[ident]=member
                             if 'upstream-miz3' in info.split(','):
                                 upstream_proofs.append((ident,run+stem+'.miz',seqhash))
                         else:
                             failed[ident].append((source,independent,run,info))
         def table(name, header, rows):
             z.writestr(name,'\t'.join(header)+'\n'+''.join('\t'.join(map(str,row))+'\n' for row in rows))
+        if source_tree is not None:
+            missing=selected.keys()-selected_members.keys()
+            if missing:raise ValueError('Missing source-matched checked proof: '+min(missing))
+            table('source-proofs.tsv',['selector','proof','sequent_sha256','proof_sha256','presentation'],
+                  [(i,selected_members[i],selected[i][1],selected[i][0],selected[i][3]) for i in sorted(selected)])
+            for ident,member in selected_members.items():
+                successes[ident].sort(key=lambda row:row[0]!=member)
         table('proof-index.tsv',['selector','proof','sequent_sha256'],
               [(i,p,h) for i in sorted(successes) for p,h in successes[i]])
         for file,first,last,name,digest,expr,signature,log in generators:
@@ -350,7 +379,7 @@ def pack(root, output, inputs, spans=None, replays=()):
 
 This snapshot has {len(successes):,} distinct proof bindings from HOL Light commit `{pin}`. Each counted proof passed the producer's Miz3 check and was read again from disk in an independent HOL process. The checker compared all hypotheses and the conclusion to the original, up to renaming bound term variables.
 
-Use `proof-index.tsv` to find the native proof and its original sequent. Repeated entries for a selector identify independent runs. In `attempts.tsv` each source result appears alongside its disk result. The {len(unresolved)} selectors in `outstanding-bindings.tsv` have a recorded failure and no successful proof or declaration in this snapshot. Context-specific failures remain visible in the attempts table even when another run succeeded.
+In a paired source release, `source-proofs.tsv` points directly to the chosen proof text for each source position. The proof and original-sequent digests match the source tree. `proof-index.tsv` also lists earlier independently checked renderings, with the source version first when available. In `attempts.tsv` each source result appears alongside its disk result. The {len(unresolved)} selectors in `outstanding-bindings.tsv` have a recorded failure and no successful proof or declaration in this snapshot. Context-specific failures remain visible in the attempts table even when another run succeeded.
 
 `profiles.tsv` inventories the upstream test targets and supplemental source candidates. A checked profile can reuse earlier independent proof receipts for exactly matching source selectors and sequent digests. A source load can also complete with zero new theorem bindings. An upstream build recipe may require a separate tool or non-OCaml driver. Pending profiles have no completed attempt in this snapshot.
 
@@ -367,8 +396,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--source-tree',type=Path,help='match the preferred standalone proofs to this rewritten HOL source tree')
     p.add_argument('--spans',type=Path,help='HOL source-span inventory for the anonymous-expression coverage table')
     p.add_argument('--replay',type=Path,action='append',default=[],help='additional completed independent replay TSV')
     p.add_argument('inputs',type=Path,nargs='+')
     args=p.parse_args()
-    pack(args.root.resolve(),args.out.resolve(),args.inputs,args.spans,args.replay)
+    pack(args.root.resolve(),args.out.resolve(),args.inputs,args.spans,args.replay,source_tree=args.source_tree)
