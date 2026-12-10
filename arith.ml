@@ -2450,16 +2450,14 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [ADD_SYM; CONJ_SYM]),2;
 
 let LT_ADD2 = Miz3_inline.prove
  (`!m n p q. m < p /\ n < q ==> m + n < p + q`,
-  ("@binding:arith.ml:561:4:LT_ADD2:0", {miz|!(m:num) (n:num) (p:num) (q:num). (m < p /\ n < q ==> m + n < p + q)
+  ("@binding:arith.ml:561:4:LT_ADD2:0", {miz|forall m n p q. m < p /\ n < q ==> m + n < p + q
 proof
   let m n p q be num;
   assume m < p /\ n < q [hyp];
-  m < p [part] by MESON_TAC, hyp;
-  n < q [part2] by MESON_TAC, hyp;
   m < p /\ n <= q [sufficient]
   proof
-    n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, part2;
-  qed by ASM_REWRITE_TAC [], part, part2, sufficient2;
+    n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, hyp;
+  qed by ASM_REWRITE_TAC [], hyp, sufficient2;
 qed by MATCH_MP_TAC LTE_ADD2, sufficient;
 |miz}));;
 
@@ -8998,8 +8996,6 @@ proof
   let R be num->A->A->bool;
   let a be A;
   assume P 0 a /\ (forall n x. P n x ==> (exists y. P (SUC n) y /\ R n x y)) [hyp];
-  P 0 a [part] by MESON_TAC, hyp;
-  forall n x. P n x ==> (exists y. P (SUC n) y /\ R n x y) [part2] by MESON_TAC, hyp;
   (exists f.
        f 0 = a /\
        (forall n. f (SUC n) = (@y. P (SUC n) y /\ R n (f n) y)))
@@ -9016,8 +9012,6 @@ proof
     proof
       let f be num->A;
       assume f 0 = a /\ (forall n. f (SUC n) = (@y. P (SUC n) y /\ R n (f n) y)) [hyp2];
-      f 0 = a [part3] by MESON_TAC, hyp2;
-      forall n. f (SUC n) = (@y. P (SUC n) y /\ R n (f n) y) [part4] by MESON_TAC, hyp2;
       (forall n. P n (f n)) /\
       (forall n. R n (f n) (@y. P (SUC n) y /\ R n (f n) y)) [sufficient3]
       proof
@@ -9029,24 +9023,24 @@ proof
               R n (f n) (@y. P (SUC n) y /\ R n (f n) y) [sufficient5]
           proof
             P (SUC 0) (@y. P (SUC 0) y /\ R 0 (f 0) y) /\
-            R 0 (f 0) (@y. P (SUC 0) y /\ R 0 (f 0) y) [base] by ASM_MESON_TAC [], part, part2, part3, part4;
+            R 0 (f 0) (@y. P (SUC 0) y /\ R 0 (f 0) y) [base] by ASM_MESON_TAC [], hyp, hyp2;
             now [step]
               let n be num;
               assume P (SUC n) (@y. P (SUC n) y /\ R n (f n) y) /\
               R n (f n) (@y. P (SUC n) y /\ R n (f n) y) [hyp3];
               thus P (SUC (SUC n)) (@y. P (SUC (SUC n)) y /\ R (SUC n) (f (SUC n)) y) /\
               R (SUC n) (f (SUC n))
-              (@y. P (SUC (SUC n)) y /\ R (SUC n) (f (SUC n)) y) by ASM_MESON_TAC [], part, part2, part3, part4, hyp3;
+              (@y. P (SUC (SUC n)) y /\ R (SUC n) (f (SUC n)) y) by ASM_MESON_TAC [], hyp, hyp2, hyp3;
             end;
           qed by INDUCT_TAC, base, step;
-        qed by ASM_REWRITE_TAC [AND_FORALL_THM], part, part2, part3, part4, sufficient5;
+        qed by ASM_REWRITE_TAC [AND_FORALL_THM], hyp, hyp2, sufficient5;
       qed by GEN_REWRITE_TAC LAND_CONV
-        [MESON [num_CASES] (parse_term "(!n. P n) <=> P 0 /\\ !n. P(SUC n)")], part, part2, part3, part4, sufficient4;
-    qed by ASM_REWRITE_TAC [], part, part2, part3, part4, sufficient3;
+        [MESON [num_CASES] (parse_term "(!n. P n) <=> P 0 /\\ !n. P(SUC n)")], hyp, hyp2, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
   qed by MATCH_MP_TAC MONO_EXISTS, sufficient2;
 qed by (o) MP_TAC (prove_recursive_functions_exist num_RECURSION)
   (parse_term
-     "f 0 = (a:A) /\\ (!n. f(SUC n) = @y. P (SUC n) y /\\ R n (f n) y)"), part, part2, sufficient;
+     "f 0 = (a:A) /\\ (!n. f(SUC n) = @y. P (SUC n) y /\\ R n (f n) y)"), hyp, sufficient;
 |miz}));;
 
 let DEPENDENT_CHOICE = Miz3_inline.prove

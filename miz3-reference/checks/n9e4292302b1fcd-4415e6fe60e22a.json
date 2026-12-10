@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Examples/machin.ml": "c9a0952300fa9d86be8678f3edd9db31ae08fdecdd63a60960c78bfe8b679f1d"
+  },
+  "loads": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/calc_real.ml",
+    "Examples/machin.ml",
+    "Examples/polylog.ml",
+    "Library/poly.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

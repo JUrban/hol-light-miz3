@@ -457,16 +457,46 @@ let GROBNER_REFUTE =
 
 let COMPLEX_ARITH =
   let pth0 = SIMPLE_COMPLEX_ARITH `(x = y) <=> (x - y = Cx(&0))`
-  and pth1 = prove
+  and pth1 = Miz3_inline.prove
    (`!x. ~(x = Cx(&0)) <=> ?z. z * x + Cx(&1) = Cx(&0)`,
-    CONV_TAC(time FULL_COMPLEX_QUELIM_CONV))
-  and pth2a = prove
+    ("@binding:Complex/complex_grobner.ml:460:13:__miz3_local_19166:0", {miz|!(x:complex).
+    ~((x:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) =
+    (?(z:complex).
+         (complex_add:complex->complex->complex)
+         ((complex_mul:complex->complex->complex) (z:complex)
+         (x:complex))
+         ((Cx:real->complex) ((real_of_num:num->real)1)) =
+         (Cx:real->complex) ((real_of_num:num->real)0)) [1] by CONV_TAC (time FULL_COMPLEX_QUELIM_CONV);
+|miz}))
+  and pth2a = Miz3_inline.prove
    (`!x y u v. ~(x = y) \/ ~(u = v) <=>
                 ?w z. w * (x - y) + z * (u - v) + Cx(&1) = Cx(&0)`,
-    CONV_TAC(time FULL_COMPLEX_QUELIM_CONV))
-  and pth2b = prove
+    ("@binding:Complex/complex_grobner.ml:463:14:__miz3_local_19288:0", {miz|!(x:complex) (y:complex) (u:complex) (v:complex).
+    (~((x:complex) = (y:complex)) \/ ~((u:complex) = (v:complex))) =
+    (?(w:complex) (z:complex).
+         (complex_add:complex->complex->complex)
+         ((complex_mul:complex->complex->complex) (w:complex)
+         ((complex_sub:complex->complex->complex) (x:complex)
+         (y:complex)))
+         ((complex_add:complex->complex->complex)
+          ((complex_mul:complex->complex->complex) (z:complex)
+          ((complex_sub:complex->complex->complex) (u:complex)
+          (v:complex)))
+         ((Cx:real->complex) ((real_of_num:num->real)1))) =
+         (Cx:real->complex) ((real_of_num:num->real)0)) [1] by CONV_TAC (time FULL_COMPLEX_QUELIM_CONV);
+|miz}))
+  and pth2b = Miz3_inline.prove
    (`!x y. ~(x = y) <=> ?z. z * (x - y) + Cx(&1) = Cx(&0)`,
-    CONV_TAC(time FULL_COMPLEX_QUELIM_CONV))
+    ("@binding:Complex/complex_grobner.ml:467:14:__miz3_local_19461:0", {miz|!(x:complex) (y:complex).
+    ~((x:complex) = (y:complex)) =
+    (?(z:complex).
+         (complex_add:complex->complex->complex)
+         ((complex_mul:complex->complex->complex) (z:complex)
+         ((complex_sub:complex->complex->complex) (x:complex)
+         (y:complex)))
+         ((Cx:real->complex) ((real_of_num:num->real)1)) =
+         (Cx:real->complex) ((real_of_num:num->real)0)) [1] by CONV_TAC (time FULL_COMPLEX_QUELIM_CONV);
+|miz}))
   and pth3 = TAUT `(p ==> F) ==> (~q <=> p) ==> q` in
   let GEN_PRENEX_CONV =
     GEN_REWRITE_CONV REDEPTH_CONV

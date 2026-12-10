@@ -4045,20 +4045,18 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let REAL_LE_LINV = Miz3_inline.prove
  (`!x y. &0 < y /\ inv y <= x ==> inv x <= y`,
-  ("@binding:real.ml:1045:4:REAL_LE_LINV:0", {miz|!(x:real) (y:real). (&0 < y /\ inv y <= x ==> inv x <= y)
+  ("@binding:real.ml:1045:4:REAL_LE_LINV:0", {miz|forall x y. &0 < y /\ inv y <= x ==> inv x <= y
 proof
   let x y be real;
   assume &0 < y /\ inv y <= x [hyp];
-  &0 < y [part] by MESON_TAC, hyp;
-  inv y <= x [part2] by MESON_TAC, hyp;
   (&0 < y ==> &0 < inv y) ==> inv x <= y [sufficient]
   proof
     &0 < inv y ==> inv x <= y [sufficient2]
     proof
       assume &0 < inv y [hyp2];
-    qed by (MP_TAC (SPECL [parse_term "(inv y:real)"; parse_term "x:real"] REAL_LE_INV2) THEN ASM_REWRITE_TAC [REAL_INV_INV]), part, part2, hyp2;
-  qed by ASM_REWRITE_TAC [], part, part2, sufficient2;
-qed by MP_TAC (SPEC (parse_term "y:real") REAL_LT_INV), part, part2, sufficient;
+    qed by (MP_TAC (SPECL [parse_term "(inv y:real)"; parse_term "x:real"] REAL_LE_INV2) THEN ASM_REWRITE_TAC [REAL_INV_INV]), hyp, hyp2;
+  qed by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC (SPEC (parse_term "y:real") REAL_LT_INV), hyp, sufficient;
 |miz}));;
 
 let REAL_LE_RINV = Miz3_inline.prove
@@ -7224,15 +7222,13 @@ let REAL_ARCH_POW2 = Miz3_inline.prove
 
 let REAL_ARCH_POW_INV = Miz3_inline.prove
  (`!x y. &0 < y /\ x < &1 ==> ?n. x pow n < y`,
-  ("@binding:real.ml:1506:4:REAL_ARCH_POW_INV:0", {miz|!(x:real) (y:real). (&0 < y /\ x < &1 ==> (exists n. x pow n < y))
+  ("@binding:real.ml:1506:4:REAL_ARCH_POW_INV:0", {miz|forall x y. &0 < y /\ x < &1 ==> (exists n. x pow n < y)
 proof
   let x y be real;
   assume &0 < y /\ x < &1 [hyp];
-  &0 < y [part] by MESON_TAC, hyp;
-  x < &1 [part2] by MESON_TAC, hyp;
   cases;
   suppose &0 < x [case_hyp];
-    inv (&1) < inv x [first] by ASM_SIMP_TAC [REAL_LT_INV2], part, part2, case_hyp;
+    inv (&1) < inv x [first] by ASM_SIMP_TAC [REAL_LT_INV2], hyp, case_hyp;
     inv (&1) < inv x ==> (exists n. x pow n < y) [second]
     proof
       &1 < inv x ==> (exists n. x pow n < y) [sufficient]
@@ -7243,14 +7239,14 @@ proof
           proof
             let n be num;
             assume inv y < inv x pow n [hyp2];
-          qed by (GEN_REWRITE_TAC BINOP_CONV [GSYM REAL_INV_INV] THEN ASM_SIMP_TAC [GSYM REAL_POW_INV; REAL_LT_INV; REAL_LT_INV2]), part, part2, case_hyp, hyp2;
+          qed by (GEN_REWRITE_TAC BINOP_CONV [GSYM REAL_INV_INV] THEN ASM_SIMP_TAC [GSYM REAL_POW_INV; REAL_LT_INV; REAL_LT_INV2]), hyp, case_hyp, hyp2;
         qed by MATCH_MP_TAC MONO_EXISTS, sufficient3;
       qed by DISCH_THEN
-        ((o) ((o) MP_TAC (SPEC (parse_term "inv(y)"))) (MATCH_MP REAL_ARCH_POW)), part, part2, case_hyp, sufficient2;
+        ((o) ((o) MP_TAC (SPEC (parse_term "inv(y)"))) (MATCH_MP REAL_ARCH_POW)), hyp, case_hyp, sufficient2;
     qed by REWRITE_TAC [REAL_INV_1], sufficient;
-  qed by SUBGOAL_THEN (parse_term "inv(&1) < inv(x)") MP_TAC, part, part2, case_hyp, first, second;
+  qed by SUBGOAL_THEN (parse_term "inv(&1) < inv(x)") MP_TAC, hyp, case_hyp, first, second;
   suppose ~(&0 < x) [case_hyp2];
-  qed by ASM_MESON_TAC [REAL_POW_1; REAL_LET_TRANS; REAL_NOT_LT], part, part2, case_hyp2;
+  qed by ASM_MESON_TAC [REAL_POW_1; REAL_LET_TRANS; REAL_NOT_LT], hyp, case_hyp2;
 end;
 |miz}));;
 

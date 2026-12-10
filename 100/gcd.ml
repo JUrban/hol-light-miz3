@@ -218,39 +218,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
 
 let EGCD_GCD = Miz3_inline.prove
  (`!m n. egcd(m,n) = gcd(m,n)`,
-  ("@binding:100/gcd.ml:33:4:EGCD_GCD:0", {miz|!(m:num) (n:num).
-    (egcd:num#num->num) ((m:num),(n:num)) =
-    (num_gcd:num#num->num) ((m:num),(n:num)) [1]
-proof
-  !(m:num) (n:num).
-      ((num_divides:num->num->bool)
-       ((egcd:num#num->num) ((m:num),(n:num)))
-       (m:num) /\
-       (num_divides:num->num->bool)
-       ((egcd:num#num->num) ((m:num),(n:num)))
-       (n:num)) /\
-      (!(e:num).
-           (num_divides:num->num->bool) (e:num) (m:num) /\
-           (num_divides:num->num->bool) (e:num) (n:num)
-           ==> (num_divides:num->num->bool) (e:num)
-               ((egcd:num#num->num) ((m:num),(n:num)))) [2]
-    by MESON_TAC [EGCD_INVARIANT; DIVIDES_REFL];
-qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM GCD_UNIQUE]),2;
+  ("@binding:100/gcd.ml:33:4:EGCD_GCD:0", {miz|!(m:num) (n:num). (egcd (m,n) = gcd (m,n)) by (ONCE_REWRITE_TAC [GSYM GCD_UNIQUE] THEN MESON_TAC [EGCD_INVARIANT; DIVIDES_REFL]);
 |miz}));;
 
 let EGCD = Miz3_inline.prove
  (`!a b. (egcd (a,b) divides a /\ egcd (a,b) divides b) /\
          (!e. e divides a /\ e divides b ==> e divides egcd (a,b))`,
-  ("@binding:100/gcd.ml:38:4:EGCD:0", {miz|!(a:num) (b:num).
-    ((num_divides:num->num->bool)
-     ((egcd:num#num->num) ((a:num),(b:num)))
-     (a:num) /\
-     (num_divides:num->num->bool)
-     ((egcd:num#num->num) ((a:num),(b:num)))
-     (b:num)) /\
-    (!(e:num).
-         (num_divides:num->num->bool) (e:num) (a:num) /\
-         (num_divides:num->num->bool) (e:num) (b:num)
-         ==> (num_divides:num->num->bool) (e:num)
-             ((egcd:num#num->num) ((a:num),(b:num)))) [1] by REWRITE_TAC [EGCD_GCD; GCD];
+  ("@binding:100/gcd.ml:38:4:EGCD:0", {miz|!(a:num) (b:num). ((egcd (a,b) divides a /\ egcd (a,b) divides b) /\
+(forall e. e divides a /\ e divides b ==> e divides egcd (a,b))) by REWRITE_TAC [EGCD_GCD; GCD];
 |miz}));;

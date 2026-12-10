@@ -1277,39 +1277,36 @@ let FORALL_SUBSET_UNION = Miz3_inline.prove
         (!s. s SUBSET t UNION u ==> P s) <=>
         (!t' u'. t' SUBSET t /\ u' SUBSET u ==> P(t' UNION u'))`,
   ("@binding:sets.ml:508:4:FORALL_SUBSET_UNION:0", {miz|parameter P be (A->bool)->bool;
-!(t:A->bool) (u:A->bool). ((forall s. s SUBSET t UNION u ==> P s) <=>
-(forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u')))
+forall t u.
+    (forall s. s SUBSET t UNION u ==> P s) <=>
+    (forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u'))
 proof
   let t u be A->bool;
-  (forall s. s SUBSET t UNION u ==> P s)
-  ==> (forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u')) [forward]
-  proof
+  now [forward]
     assume forall s. s SUBSET t UNION u ==> P s [hyp];
     let t' u' be A->bool;
     assume t' SUBSET t /\ u' SUBSET u [hyp2];
-    t' SUBSET t [part] by MESON_TAC, hyp2;
-    u' SUBSET u [part2] by MESON_TAC, hyp2;
-    t' UNION u' SUBSET t UNION u [sufficient] by ASM SET_TAC [], part, part2;
-  qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, part, part2, sufficient;
-  (forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u'))
-  ==> (forall s. s SUBSET t UNION u ==> P s) [backward]
-  proof
-    assume forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u') [hyp3];
-    let s be A->bool;
-    assume s SUBSET t UNION u [hyp4];
-    (s INTER t SUBSET t /\ s INTER u SUBSET u
-     ==> P (s INTER t UNION s INTER u))
-    ==> P s [sufficient2]
+    thus P (t' UNION u')
     proof
-      s INTER t SUBSET t /\ s INTER u SUBSET u [first] by ASM SET_TAC [], hyp3, hyp4;
-      P (s INTER t UNION s INTER u) ==> P s [second]
+      t' UNION u' SUBSET t UNION u [sufficient] by ASM SET_TAC [], hyp2;
+    qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, sufficient;
+  end;
+  now [backward]
+    assume forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u') [hyp3];
+    thus forall s. s SUBSET t UNION u ==> P s
+    proof
+      let s be A->bool;
+      assume s SUBSET t UNION u [hyp4];
+      s INTER t SUBSET t /\ s INTER u SUBSET u
+      ==> P (s INTER t UNION s INTER u) [instance] by MATCH_ACCEPT_TAC, hyp3;
+      s INTER t SUBSET t /\ s INTER u SUBSET u [condition] by ASM SET_TAC [], hyp3, hyp4;
+      P (s INTER t UNION s INTER u) [obtained] by MATCH_MP_TAC, instance, condition;
+      P (s INTER t UNION s INTER u) ==> P s [conclude]
       proof
-        P (s INTER t UNION s INTER u) <=> P s [sufficient3] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp3, hyp4;
-      qed by MATCH_MP_TAC EQ_IMP, sufficient3;
-    qed by ANTS_TAC, hyp3, hyp4, first, second;
-  qed by FIRST_ASSUM
-    ((o) MP_TAC
-       (SPECL [parse_term "s INTER t:A->bool"; parse_term "s INTER u:A->bool"])), hyp3, hyp4, sufficient2;
+        P (s INTER t UNION s INTER u) <=> P s [sufficient2] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp3, hyp4;
+      qed by MATCH_MP_TAC EQ_IMP, sufficient2;
+    qed by MATCH_MP_TAC, conclude, obtained;
+  end;
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
@@ -5494,12 +5491,10 @@ proof
     FINITE t /\ FINITE (s DIFF t) ==> FINITE s [sufficient2]
     proof
       assume FINITE t /\ FINITE (s DIFF t) [hyp];
-      FINITE t [part] by MESON_TAC, hyp;
-      FINITE (s DIFF t) [part2] by MESON_TAC, hyp;
       exists t. FINITE t /\ s SUBSET t [sufficient3]
       proof
         take t UNION s DIFF t;
-      qed by (ASM_REWRITE_TAC [FINITE_UNION] THEN SET_TAC []), part, part2;
+      qed by (ASM_REWRITE_TAC [FINITE_UNION] THEN SET_TAC []), hyp;
     qed by MATCH_MP_TAC FINITE_SUBSET, sufficient3;
   qed by REWRITE_TAC [INFINITE], sufficient2;
 qed by MATCH_MP_TAC (TAUT (parse_term "(b /\\ ~c ==> ~a) ==> a /\\ b ==> c")), sufficient;
@@ -27765,22 +27760,16 @@ proof
   IMAGE f s SUBSET t /\
   (forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y) /\
   {x | x IN s /\ P (f x)} HAS_SIZE n [hyp];
-  FINITE s [part] by MESON_TAC, hyp;
-  FINITE t [part2] by MESON_TAC, hyp;
-  CARD s = CARD t [part3] by MESON_TAC, hyp;
-  IMAGE f s SUBSET t [part4] by MESON_TAC, hyp;
-  forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y [part5] by MESON_TAC, hyp;
-  {x | x IN s /\ P (f x)} HAS_SIZE n [part6] by MESON_TAC, hyp;
   {x | x IN t /\ P x} = IMAGE f {x | x IN s /\ P (f x)} [first]
   proof
     (FINITE s /\ FINITE t /\ CARD s = CARD t /\ IMAGE f s SUBSET t
      ==> ((forall y. y IN t ==> (exists x. x IN s /\ f x = y)) <=>
           (forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)))
-    ==> {x | x IN t /\ P x} = IMAGE f {x | x IN s /\ P (f x)} [sufficient] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), part, part2, part3, part4, part5, part6;
+    ==> {x | x IN t /\ P x} = IMAGE f {x | x IN s /\ P (f x)} [sufficient] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp;
   qed by MP_TAC
     (ISPECL
        [parse_term "s:A->bool"; parse_term "t:B->bool"; parse_term "f:A->B"]
-       SURJECTIVE_IFF_INJECTIVE_GEN), part, part2, part3, part4, part5, part6, sufficient;
+       SURJECTIVE_IFF_INJECTIVE_GEN), hyp, sufficient;
   IMAGE f {x | x IN s /\ P (f x)} HAS_SIZE n [second]
   proof
     ((((/\) :bool->bool->bool)
@@ -27819,11 +27808,11 @@ proof
            ((((SETSPEC :A->bool->A->bool) (v :A))
              ((((/\) :bool->bool->bool)
                ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
-              ((P :B->bool) ((f :A->B) (x :A))))) (x :A))))))) (n :num))) [sufficient2] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), part, part2, part3, part4, part5, part6;
+              ((P :B->bool) ((f :A->B) (x :A))))) (x :A))))))) (n :num))) [sufficient2] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp;
   qed by MATCH_MP_TAC HAS_SIZE_IMAGE_INJ, sufficient2;
 qed by SUBGOAL_THEN
   (parse_term "{x | x IN t /\\ P x} = IMAGE (f:A->B) {x | x IN s /\\ P(f x)}")
-  SUBST1_TAC, part, part2, part3, part4, part5, part6, first, second;
+  SUBST1_TAC, hyp, first, second;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

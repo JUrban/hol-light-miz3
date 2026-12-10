@@ -846,13 +846,13 @@ let LESS_LEMMA1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:789:4:LESS_LEMMA1
     ==> (m:num) = (n:num) \/ (m:num) < (n:num) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (CONJUNCT2 LT)))));
 |miz});;
 
-let LESS_SUC_REFL = Miz3_inline.prove(`!n. n < SUC n`,("@binding:100/ramsey.ml:791:4:LESS_SUC_REFL:0", {miz|!(n:num). (n:num) < (SUC:num->num) (n:num) [1] by REWRITE_TAC [LT];
+let LESS_SUC_REFL = Miz3_inline.prove(`!n. n < SUC n`,("@binding:100/ramsey.ml:791:4:LESS_SUC_REFL:0", {miz|!(n:num). (n < SUC n) by REWRITE_TAC [LT];
 |miz}));;
 
 let FACT_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:793:4:FACT_LESS:0" {miz|!(n:num). 0 < (FACT:num->num) (n:num) [1] by ACCEPT_TAC (FACT_LT);
 |miz});;
 
-let LESS_EQ_SUC_REFL = Miz3_inline.prove(`!n. n <= SUC n`,("@binding:100/ramsey.ml:795:4:LESS_EQ_SUC_REFL:0", {miz|!(n:num). (n:num) <= (SUC:num->num) (n:num) [1] by REWRITE_TAC [LE; LE_REFL];
+let LESS_EQ_SUC_REFL = Miz3_inline.prove(`!n. n <= SUC n`,("@binding:100/ramsey.ml:795:4:LESS_EQ_SUC_REFL:0", {miz|!(n:num). (n <= SUC n) by REWRITE_TAC [LE; LE_REFL];
 |miz}));;
 
 let LESS_EQ_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:797:4:LESS_EQ_ADD:0" {miz|!(m:num) (n:num). (m:num) <= (m:num) + (n:num) [1] by ACCEPT_TAC (LE_ADD);
@@ -876,8 +876,7 @@ let LESS_MONO_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:807:4:LESS_MONO
     (m:num) < (n:num) ==> (m:num) + (p:num) < (n:num) + (p:num) [1] by ACCEPT_TAC (GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_ADD_RCANCEL))));
 |miz});;
 
-let LESS_SUC = Miz3_inline.prove(`!m n. m < n ==> m < (SUC n)`,("@binding:100/ramsey.ml:809:4:LESS_SUC:0", {miz|!(m:num) (n:num).
-    (m:num) < (n:num) ==> (m:num) < (SUC:num->num) (n:num) [1] by MESON_TAC [LT];
+let LESS_SUC = Miz3_inline.prove(`!m n. m < n ==> m < (SUC n)`,("@binding:100/ramsey.ml:809:4:LESS_SUC:0", {miz|!(m:num) (n:num). (m < n ==> m < SUC n) by MESON_TAC [LT];
 |miz}));;
 
 let LESS_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:811:4:LESS_CASES:0" {miz|!(m:num) (n:num). (m:num) < (n:num) \/ (n:num) <= (m:num) [1] by ACCEPT_TAC (LTE_CASES);
@@ -896,7 +895,7 @@ let LESS_ADD_1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:817:4:LESS_ADD_1:0
 |miz});;
 
 let SUC_SUB1 = Miz3_inline.prove(`!m. SUC m - 1 = m`,
-                     ("@binding:100/ramsey.ml:820:4:SUC_SUB1:0", {miz|!(m:num). (SUC:num->num) (m:num) - 1 = (m:num) [1] by REWRITE_TAC [num_CONV (parse_term "1"); SUB_SUC; SUB_0];
+                     ("@binding:100/ramsey.ml:820:4:SUC_SUB1:0", {miz|!(m:num). (SUC m - 1 = m) by REWRITE_TAC [num_CONV (parse_term "1"); SUB_SUC; SUB_0];
 |miz}));;
 
 let LESS_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:823:4:LESS_MONO_EQ:0" {miz|!(m:num) (n:num).
@@ -905,7 +904,7 @@ let LESS_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:823:4:LESS_MONO_
 |miz});;
 
 let LESS_ADD_SUC = Miz3_inline.prove (`!m n. m < m + SUC n`,
-                          ("@binding:100/ramsey.ml:825:4:LESS_ADD_SUC:0", {miz|!(m:num) (n:num). (m:num) < (m:num) + (SUC:num->num) (n:num) [1] by REWRITE_TAC [ADD_CLAUSES; LT_SUC_LE; LE_ADD];
+                          ("@binding:100/ramsey.ml:825:4:LESS_ADD_SUC:0", {miz|!(m:num) (n:num). (m < m + SUC n) by REWRITE_TAC [ADD_CLAUSES; LT_SUC_LE; LE_ADD];
 |miz}));;
 
 let LESS_REFL = (Miz3_inline.theorem "@binding:100/ramsey.ml:828:4:LESS_REFL:0" {miz|!(n:num). ~((n:num) < (n:num)) [1] by ACCEPT_TAC (LT_REFL);
@@ -947,21 +946,14 @@ let SUB_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:846:4:SUB_MONO_EQ
 |miz});;
 
 let NOT_SUC_LESS_EQ = Miz3_inline.prove (`!n m. ~(SUC n <= m) <=> m <= n`,
-                             ("@binding:100/ramsey.ml:848:4:NOT_SUC_LESS_EQ:0", {miz|!(n:num) (m:num).
-    ~((SUC:num->num) (n:num) <= (m:num)) = ((m:num) <= (n:num)) [1]
-proof
-  !(n:num) (m:num).
-      ((m:num) = (n:num) \/ (m:num) < (n:num)) = ((m:num) <= (n:num)) [2]
-    by MESON_TAC [LE_LT];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_LE; LT]),2;
+                             ("@binding:100/ramsey.ml:848:4:NOT_SUC_LESS_EQ:0", {miz|!(n:num) (m:num). (~(SUC n <= m) <=> m <= n) by (REWRITE_TAC [NOT_LE; LT] THEN MESON_TAC [LE_LT]);
 |miz}));;
 
 let SUC_NOT = (Miz3_inline.theorem "@binding:100/ramsey.ml:852:4:SUC_NOT:0" {miz|!(n:num). ~(0 = (SUC:num->num) (n:num)) [1] by ACCEPT_TAC (GSYM NOT_SUC);
 |miz});;
 
 let LESS_LESS_CASES = Miz3_inline.prove(`!m n:num. (m = n) \/ m < n \/ n < m`,
-                            ("@binding:100/ramsey.ml:854:4:LESS_LESS_CASES:0", {miz|!(m:num) (n:num).
-    (m:num) = (n:num) \/ (m:num) < (n:num) \/ (n:num) < (m:num) [1] by MESON_TAC [LT_CASES];
+                            ("@binding:100/ramsey.ml:854:4:LESS_LESS_CASES:0", {miz|!(m:num) (n:num). (m = n \/ m < n \/ n < m) by MESON_TAC [LT_CASES];
 |miz}));;
 
 let NOT_LESS_EQUAL = (Miz3_inline.theorem "@binding:100/ramsey.ml:857:4:NOT_LESS_EQUAL:0" {miz|!(m:num) (n:num). ~((m:num) <= (n:num)) = ((n:num) < (m:num)) [1] by ACCEPT_TAC (NOT_LE);
@@ -1032,38 +1024,31 @@ let SUB = (Miz3_inline.theorem "@binding:100/ramsey.ml:889:4:SUB:0" {miz|(!(m:nu
 
 let LESS_MULT_MONO = Miz3_inline.prove
  (`!m i n. ((SUC n) * m) < ((SUC n) * i) <=> m < i`,
-  ("@binding:100/ramsey.ml:893:4:LESS_MULT_MONO:0", {miz|!(m:num) (i:num) (n:num).
-    ((SUC:num->num) (n:num) * (m:num) <
-     (SUC:num->num) (n:num) * (i:num)) =
-    ((m:num) < (i:num)) [1] by REWRITE_TAC [LT_MULT_LCANCEL; NOT_SUC];
+  ("@binding:100/ramsey.ml:893:4:LESS_MULT_MONO:0", {miz|!(m:num) (i:num) (n:num). (SUC n * m < SUC n * i <=> m < i) by REWRITE_TAC [LT_MULT_LCANCEL; NOT_SUC];
 |miz}));;
 
 let LESS_MONO_MULT = Miz3_inline.prove
  (`!m n p. m <= n ==> (m * p) <= (n * p)`,
-  ("@binding:100/ramsey.ml:897:4:LESS_MONO_MULT:0", {miz|!(m:num) (n:num) (p:num).
-    (m:num) <= (n:num) ==> (m:num) * (p:num) <= (n:num) * (p:num) [1] by SIMP_TAC [LE_MULT_RCANCEL];
+  ("@binding:100/ramsey.ml:897:4:LESS_MONO_MULT:0", {miz|!(m:num) (n:num) (p:num). (m <= n ==> m * p <= n * p) by SIMP_TAC [LE_MULT_RCANCEL];
 |miz}));;
 
 let LESS_MULT2 = Miz3_inline.prove
  (`!m n. 0 < m /\ 0 < n ==> 0 < (m * n)`,
-  ("@binding:100/ramsey.ml:901:4:LESS_MULT2:0", {miz|!(m:num) (n:num). 0 < (m:num) /\ 0 < (n:num) ==> 0 < (m:num) * (n:num) [1] by REWRITE_TAC [LT_MULT];
+  ("@binding:100/ramsey.ml:901:4:LESS_MULT2:0", {miz|!(m:num) (n:num). (0 < m /\ 0 < n ==> 0 < m * n) by REWRITE_TAC [LT_MULT];
 |miz}));;
 
 let SUBSET_FINITE = Miz3_inline.prove
  (`!s. FINITE s ==> (!t. t SUBSET s ==> FINITE t)`,
-  ("@binding:100/ramsey.ml:905:4:SUBSET_FINITE:0", {miz|!(s:?143774->bool).
-    (FINITE:(?143774->bool)->bool) (s:?143774->bool)
-    ==> (!(t:?143774->bool).
-             (t:?143774->bool) SUBSET (s:?143774->bool)
-             ==> (FINITE:(?143774->bool)->bool) (t:?143774->bool)) [1] by MESON_TAC [FINITE_SUBSET];
+  ("@binding:100/ramsey.ml:905:4:SUBSET_FINITE:0", {miz|!(s:?143774->bool). ((FINITE:(?143774->bool)->bool) (s:?143774->bool)
+==> (forall (t:?143774->bool).
+         (t:?143774->bool) SUBSET (s:?143774->bool)
+         ==> (FINITE:(?143774->bool)->bool) (t:?143774->bool))) by MESON_TAC [FINITE_SUBSET];
 |miz}));;
 
 let LESS_EQ_SUC = Miz3_inline.prove
  (`!n. m <= SUC n <=> (m = SUC n) \/ m <= n`,
   ("@binding:100/ramsey.ml:909:4:LESS_EQ_SUC:0", {miz|parameter m be num;
-!(n:num).
-    ((m:num) <= (SUC:num->num) (n:num)) =
-    ((m:num) = (SUC:num->num) (n:num) \/ (m:num) <= (n:num)) [1] by REWRITE_TAC [LE];
+!(n:num). (m <= SUC n <=> m = SUC n \/ m <= n) by REWRITE_TAC [LE];
 |miz}));;
 
 let ANTE_RES_THEN ttac th = FIRST_ASSUM(fun t -> ttac (MATCH_MP t th));;
@@ -1076,293 +1061,213 @@ let IMP_RES_THEN ttac th = FIRST_ASSUM(fun t -> ttac (MATCH_MP th t));;
 
 let INFINITE_MEMBER = Miz3_inline.prove(
   `!s. INFINITE(s:A->bool) ==> ?x. x IN s`,
-  ("@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0", {miz|!(s:A->bool).
-    (INFINITE:(A->bool)->bool) (s:A->bool)
-    ==> (?(x:A). (x:A) IN (s:A->bool)) [1]
+  ("@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0", {miz|!(s:A->bool). (INFINITE s ==> (exists x. x IN s))
 proof
   let s be A->bool;
-  (INFINITE:(A->bool)->bool) (s:A->bool)
-  ==> (?(x:A). (x:A) IN (s:A->bool)) [2]
+  assume INFINITE s [hyp];
+  ~(s = {}) [first]
   proof
-    assume (INFINITE:(A->bool)->bool) (s:A->bool) [3];
-    ~(INFINITE:(A->bool)->bool) {} [4]
-      by REWRITE_TAC [INFINITE; FINITE_EMPTY];
-    (s:A->bool) = {} ==> ~(INFINITE:(A->bool)->bool) (s:A->bool) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN SUBST1_TAC),4;
-    ~ ~((s:A->bool) = {}) ==> ~(INFINITE:(A->bool)->bool) (s:A->bool) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC []),5;
-    (INFINITE:(A->bool)->bool) (s:A->bool) ==> ~((s:A->bool) = {}) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC CONTRAPOS_CONV),6;
-    ~((s:A->bool) = {}) [8]
-      by MIZ3_HOL_BRANCHES [""] 1 (UNDISCH_TAC (parse_term "INFINITE (s:A->bool)")),3,7;
-    (?(x:A). ~ ~((x:A) IN (s:A->bool)))
-    ==> (?(x:A). (x:A) IN (s:A->bool)) [9]
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),3;
-    ~(!(x:A). ~((x:A) IN (s:A->bool)))
-    ==> (?(x:A). (x:A) IN (s:A->bool)) [10]
-      by MIZ3_HOL_BRANCHES [""] 1 (PURE_ONCE_REWRITE_TAC [NOT_FORALL_THM]),3,9;
-    ~((s:A->bool) = {}) ==> (?(x:A). (x:A) IN (s:A->bool)) [11]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [EXTENSION; NOT_IN_EMPTY]),3,10;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "~(s:A->bool = {})") MP_TAC),3,8,11;
-qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
+    INFINITE s ==> ~(s = {}) [sufficient]
+    proof
+      ~ ~(s = {}) ==> ~INFINITE s [sufficient2]
+      proof
+        s = {} ==> ~INFINITE s [sufficient3]
+        proof
+          (((~) :bool->bool) ((INFINITE :(A->bool)->bool) (EMPTY :A->bool))) [sufficient4] by REWRITE_TAC [INFINITE; FINITE_EMPTY];
+        qed by DISCH_THEN SUBST1_TAC, sufficient4;
+      qed by REWRITE_TAC [], sufficient3;
+    qed by CONV_TAC CONTRAPOS_CONV, sufficient2;
+  qed by UNDISCH_TAC (parse_term "INFINITE (s:A->bool)"), hyp, sufficient;
+  ~(s = {}) ==> (exists x. x IN s) [second]
+  proof
+    ~(forall x. ~(x IN s)) ==> (exists x. x IN s) [sufficient5] by (PURE_ONCE_REWRITE_TAC [NOT_FORALL_THM] THEN REWRITE_TAC []), hyp;
+  qed by REWRITE_TAC [EXTENSION; NOT_IN_EMPTY], sufficient5;
+qed by SUBGOAL_THEN (parse_term "~(s:A->bool = {})") MP_TAC, hyp, first, second;
 |miz}));;
 
 let INFINITE_CHOOSE = Miz3_inline.prove(
   `!s:A->bool. INFINITE(s) ==> ((@) s) IN s`,
-  ("@binding:100/ramsey.ml:932:4:INFINITE_CHOOSE:0", {miz|!(s:A->bool).
-    (INFINITE:(A->bool)->bool) (s:A->bool)
-    ==> ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) [1]
+  ("@binding:100/ramsey.ml:932:4:INFINITE_CHOOSE:0", {miz|!(s:A->bool). (INFINITE s ==> (@) s IN s)
 proof
   let s be A->bool;
-  (s:A->bool) (((@):(A->bool)->A) (s:A->bool))
-  ==> (s:A->bool) (((@):(A->bool)->A) (s:A->bool)) [2] by REWRITE_TAC [];
-  (s:A->bool) (@(x:A). (s:A->bool) (x:A))
-  ==> (s:A->bool) (((@):(A->bool)->A) (s:A->bool)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV ETA_CONV)),2;
-  (@(x:A). (x:A) IN (s:A->bool)) IN (s:A->bool)
-  ==> ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN]),3;
-  (?(x:A). (x:A) IN (s:A->bool))
-  ==> ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC SELECT_RULE)),4;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP INFINITE_MEMBER))),5;
+  (exists x. x IN s) ==> (@) s IN s [sufficient]
+  proof
+    (@x. x IN s) IN s ==> (@) s IN s [sufficient2]
+    proof
+      s (@x. s x) ==> s ((@) s) [sufficient3] by (CONV_TAC (ONCE_DEPTH_CONV ETA_CONV) THEN REWRITE_TAC []);
+    qed by REWRITE_TAC [IN], sufficient3;
+  qed by DISCH_THEN ((o) MP_TAC SELECT_RULE), sufficient2;
+qed by DISCH_THEN ((o) MP_TAC (MATCH_MP INFINITE_MEMBER)), sufficient;
 |miz}));;
 
 let INFINITE_DELETE = Miz3_inline.prove(
   `!(t:A->bool) x. INFINITE (t DELETE x) = INFINITE(t)`,
-  ("@binding:100/ramsey.ml:938:4:INFINITE_DELETE:0", {miz|!(t:A->bool) (x:A).
-    (INFINITE:(A->bool)->bool) ((t:A->bool) DELETE (x:A)) =
-    (INFINITE:(A->bool)->bool) (t:A->bool) [1] by REWRITE_TAC [INFINITE; FINITE_DELETE];
+  ("@binding:100/ramsey.ml:938:4:INFINITE_DELETE:0", {miz|!(t:A->bool) (x:A). (INFINITE (t DELETE x) <=> INFINITE t) by REWRITE_TAC [INFINITE; FINITE_DELETE];
 |miz}));;
 
 let INFINITE_INSERT = Miz3_inline.prove(
   `!(x:A) t. INFINITE(x INSERT t) = INFINITE(t)`,
-  ("@binding:100/ramsey.ml:942:4:INFINITE_INSERT:0", {miz|!(x:A) (t:A->bool).
-    (INFINITE:(A->bool)->bool) ((x:A) INSERT (t:A->bool)) =
-    (INFINITE:(A->bool)->bool) (t:A->bool) [1] by REWRITE_TAC [INFINITE; FINITE_INSERT];
+  ("@binding:100/ramsey.ml:942:4:INFINITE_INSERT:0", {miz|!(x:A) (t:A->bool). (INFINITE (x INSERT t) <=> INFINITE t) by REWRITE_TAC [INFINITE; FINITE_INSERT];
 |miz}));;
 
 let SIZE_INSERT = Miz3_inline.prove(
   `!(x:A) t. ~(x IN t) /\ t HAS_SIZE n ==> (x INSERT t) HAS_SIZE (SUC n)`,
   ("@binding:100/ramsey.ml:946:4:SIZE_INSERT:0", {miz|parameter n be num;
-!(x:A) (t:A->bool).
-    ~((x:A) IN (t:A->bool)) /\ (t:A->bool) HAS_SIZE (n:num)
-    ==> (x:A) INSERT (t:A->bool) HAS_SIZE (SUC:num->num) (n:num) [1] by SIMP_TAC [HAS_SIZE; CARD_CLAUSES; FINITE_RULES];
+!(x:A) (t:A->bool). (~(x IN t) /\ t HAS_SIZE n ==> x INSERT t HAS_SIZE SUC n) by SIMP_TAC [HAS_SIZE; CARD_CLAUSES; FINITE_RULES];
 |miz}));;
 
 let SIZE_DELETE = Miz3_inline.prove(
   `!(x:A) t. x IN t /\ t HAS_SIZE (SUC n) ==> (t DELETE x) HAS_SIZE n`,
   ("@binding:100/ramsey.ml:950:4:SIZE_DELETE:0", {miz|parameter n be num;
-!(x:A) (t:A->bool).
-    (x:A) IN (t:A->bool) /\ (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)
-    ==> (t:A->bool) DELETE (x:A) HAS_SIZE (n:num) [1] by SIMP_TAC [HAS_SIZE_SUC];
+!(x:A) (t:A->bool). (x IN t /\ t HAS_SIZE SUC n ==> t DELETE x HAS_SIZE n) by SIMP_TAC [HAS_SIZE_SUC];
 |miz}));;
 
 let SIZE_EXISTS = Miz3_inline.prove(
   `!s N. s HAS_SIZE (SUC N) ==> ?x:A. x IN s`,
-  ("@binding:100/ramsey.ml:954:4:SIZE_EXISTS:0", {miz|!(s:A->bool) (N:num).
-    (s:A->bool) HAS_SIZE (SUC:num->num) (N:num)
-    ==> (?(x:A). (x:A) IN (s:A->bool)) [1] by SIMP_TAC [HAS_SIZE_SUC; GSYM MEMBER_NOT_EMPTY];
+  ("@binding:100/ramsey.ml:954:4:SIZE_EXISTS:0", {miz|!(s:A->bool) (N:num). (s HAS_SIZE SUC N ==> (exists x. x IN s)) by SIMP_TAC [HAS_SIZE_SUC; GSYM MEMBER_NOT_EMPTY];
 |miz}));;
 
 let SUBSET_DELETE = Miz3_inline.prove(
   `!s t (x:A). s SUBSET t ==> (s DELETE x) SUBSET t`,
-  ("@binding:100/ramsey.ml:958:4:SUBSET_DELETE:0", {miz|!(s:A->bool) (t:A->bool) (x:A).
-    (s:A->bool) SUBSET (t:A->bool)
-    ==> (s:A->bool) DELETE (x:A) SUBSET (t:A->bool) [1]
+  ("@binding:100/ramsey.ml:958:4:SUBSET_DELETE:0", {miz|!(s:A->bool) (t:A->bool) (x:A). (s SUBSET t ==> s DELETE x SUBSET t)
 proof
   let s t be A->bool;
   let x be A;
-  assume (s:A->bool) SUBSET (t:A->bool) [2];
-  (s:A->bool) DELETE (x:A) SUBSET (s:A->bool) /\
-  (s:A->bool) SUBSET (t:A->bool) [3]
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [DELETE_SUBSET]),2;
-  ?(t':A->bool).
-      (s:A->bool) DELETE (x:A) SUBSET (t':A->bool) /\
-      (t':A->bool) SUBSET (t:A->bool) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "s:A->bool")),2,3;
-qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUBSET_TRANS),2,4;
+  assume s SUBSET t [hyp];
+  exists t'. s DELETE x SUBSET t' /\ t' SUBSET t [sufficient]
+  proof
+    take s;
+  qed by ASM_REWRITE_TAC [DELETE_SUBSET], hyp;
+qed by MATCH_MP_TAC SUBSET_TRANS, sufficient;
 |miz}));;
 
 let INFINITE_FINITE_CHOICE = Miz3_inline.prove(
   `!n (s:A->bool). INFINITE(s) ==> ?t. t SUBSET s /\ t HAS_SIZE n`,
-  ("@binding:100/ramsey.ml:963:4:INFINITE_FINITE_CHOICE:0", {miz|!(n:num) (s:A->bool).
-    (INFINITE:(A->bool)->bool) (s:A->bool)
-    ==> (?(t:A->bool).
-             (t:A->bool) SUBSET (s:A->bool) /\
-             (t:A->bool) HAS_SIZE (n:num)) [1]
+  ("@binding:100/ramsey.ml:963:4:INFINITE_FINITE_CHOICE:0", {miz|!(n:num) (s:A->bool). (INFINITE s ==> (exists t. t SUBSET s /\ t HAS_SIZE n))
 proof
-  !(s:A->bool).
-      (INFINITE:(A->bool)->bool) (s:A->bool)
-      ==> (?(t:A->bool).
-               (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE 0) [2]
+  (((!) :((A->bool)->bool)->bool)
+   (\(s :A->bool).
+    ((((==>) :bool->bool->bool)
+      ((INFINITE :(A->bool)->bool) (s :A->bool)))
+     (((?) :((A->bool)->bool)->bool)
+      (\(t :A->bool).
+       ((((/\) :bool->bool->bool)
+         ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+          (s :A->bool)))
+        ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+         ((NUMERAL :num->num) (_0 :num))))))))) [base]
   proof
     let s be A->bool;
-    (INFINITE:(A->bool)->bool) (s:A->bool)
-    ==> (?(t:A->bool).
-             (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE 0) [3]
-    proof
-      assume (INFINITE:(A->bool)->bool) (s:A->bool) [4];
-      ((((/\) :bool->bool->bool)
-        ((((SUBSET) :(A->bool)->(A->bool)->bool) (EMPTY :A->bool))
-         (s :A->bool)))
-       ((((HAS_SIZE) :(A->bool)->num->bool) (EMPTY :A->bool))
-        ((NUMERAL :num->num) (_0 :num)))) [5]
-        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [HAS_SIZE; EMPTY_SUBSET; HAS_SIZE_0]),4;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "{}:A->bool")),4,5;
-  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
-  !(n:num).
-      (!(s:A->bool).
-           (INFINITE:(A->bool)->bool) (s:A->bool)
-           ==> (?(t:A->bool).
-                    (t:A->bool) SUBSET (s:A->bool) /\
-                    (t:A->bool) HAS_SIZE (n:num)))
-      ==> (!(s:A->bool).
-               (INFINITE:(A->bool)->bool) (s:A->bool)
-               ==> (?(t:A->bool).
-                        (t:A->bool) SUBSET (s:A->bool) /\
-                        (t:A->bool) HAS_SIZE (SUC:num->num) (n:num))) [6]
-  proof
+    assume INFINITE s [hyp];
+    take ({} :A->bool);
+  qed by REWRITE_TAC [HAS_SIZE; EMPTY_SUBSET; HAS_SIZE_0];
+  now [step]
     let n be num;
-    assume !(s:A->bool).
-               (INFINITE:(A->bool)->bool) (s:A->bool)
-               ==> (?(t:A->bool).
-                        (t:A->bool) SUBSET (s:A->bool) /\
-                        (t:A->bool) HAS_SIZE (n:num)) [7];
-    !(s:A->bool).
-        (INFINITE:(A->bool)->bool) (s:A->bool)
-        ==> (?(t:A->bool).
-                 (t:A->bool) SUBSET (s:A->bool) /\
-                 (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [8]
+    assume (((!) :((A->bool)->bool)->bool)
+     (\(s :A->bool).
+      ((((==>) :bool->bool->bool)
+        ((INFINITE :(A->bool)->bool) (s :A->bool)))
+       (((?) :((A->bool)->bool)->bool)
+        (\(t :A->bool).
+         ((((/\) :bool->bool->bool)
+           ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+            (s :A->bool)))
+          ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool)) (n :num)))))))) [hyp2];
+    thus (((!) :((A->bool)->bool)->bool)
+     (\(s :A->bool).
+      ((((==>) :bool->bool->bool)
+        ((INFINITE :(A->bool)->bool) (s :A->bool)))
+       (((?) :((A->bool)->bool)->bool)
+        (\(t :A->bool).
+         ((((/\) :bool->bool->bool)
+           ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+            (s :A->bool)))
+          ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+           ((SUC :num->num) (n :num)))))))))
     proof
       let s be A->bool;
-      (INFINITE:(A->bool)->bool) (s:A->bool)
-      ==> (?(t:A->bool).
-               (t:A->bool) SUBSET (s:A->bool) /\
-               (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [9]
+      assume INFINITE s [hyp3];
+      ((((==>) :bool->bool->bool)
+        (((!) :((A->bool)->bool)->bool)
+         (\(s :A->bool).
+          ((((==>) :bool->bool->bool)
+            ((INFINITE :(A->bool)->bool) (s :A->bool)))
+           (((?) :((A->bool)->bool)->bool)
+            (\(t :A->bool).
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                (s :A->bool)))
+              ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool)) (n :num)))))))))
+       (((?) :((A->bool)->bool)->bool)
+        (\(t :A->bool).
+         ((((/\) :bool->bool->bool)
+           ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+            (s :A->bool)))
+          ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+           ((SUC :num->num) (n :num))))))) [sufficient]
       proof
-        assume (INFINITE:(A->bool)->bool) (s:A->bool) [10];
-        !(t:A->bool).
-            (t:A->bool) HAS_SIZE (n:num)
-            ==> (t:A->bool) SUBSET
-                (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool)
-            ==> (?(t:A->bool).
-                     (t:A->bool) SUBSET (s:A->bool) /\
-                     (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [11]
+        (INFINITE (s DELETE (@) s)
+         ==> (exists t. t SUBSET s DELETE (@) s /\ t HAS_SIZE n))
+        ==> (exists t. t SUBSET s /\ t HAS_SIZE SUC n) [sufficient2]
         proof
-          let t be A->bool;
-          assume (t:A->bool) HAS_SIZE (n:num) [12];
-          assume (t:A->bool) SUBSET
-                 (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool) [13];
-          ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) [14]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INFINITE_CHOOSE),10,13,12,10;
-          (t:A->bool) HAS_SIZE (n:num)
-          ==> (!(x:A).
-                   (x:A) IN (t:A->bool)
-                   ==> (x:A) IN
-                       (s:A->bool) DELETE
-                       ((@):(A->bool)->A) (s:A->bool))
-          ==> (!(x:A). (x:A) IN (t:A->bool) ==> (x:A) IN (s:A->bool)) [15]
+          (exists t. t SUBSET s DELETE (@) s /\ t HAS_SIZE n)
+          ==> (exists t. t SUBSET s /\ t HAS_SIZE SUC n) [sufficient3]
           proof
-            assume (t:A->bool) HAS_SIZE (n:num) [16];
-            assume !(x:A).
-                       (x:A) IN (t:A->bool)
-                       ==> (x:A) IN
-                           (s:A->bool) DELETE
-                           ((@):(A->bool)->A) (s:A->bool) [17];
-            !(x:A). (x:A) IN (t:A->bool) ==> (x:A) IN (s:A->bool) [18]
-            proof
-              let x be A;
-              (x:A) IN (s:A->bool) /\
-              ~((x:A) = ((@):(A->bool)->A) (s:A->bool))
-              ==> (x:A) IN (s:A->bool) [19]
-                by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC ((o) EQT_INTRO TAUT)),10,17,16;
-              (x:A) IN
-              (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool)
-              ==> (x:A) IN (s:A->bool) [20]
-                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [IN_DELETE]),10,17,16,19;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (ANTE_RES_THEN MP_TAC)),10,17,16,20;
-          qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (GEN_TAC),10,17,16,18;
-          !(x:A). (x:A) IN (t:A->bool) ==> (x:A) IN (s:A->bool) [21]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [SUBSET])),10,13,12,15;
-          (t:A->bool) SUBSET (s:A->bool) [22]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET]),10,13,12,21;
-          ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) /\
-          (t:A->bool) SUBSET (s:A->bool) [23]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),10,13,12,14,22;
-          ((@):(A->bool)->A) (s:A->bool) INSERT (t:A->bool) SUBSET
-          (s:A->bool) [24]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [INSERT_SUBSET]),10,13,12,23;
-          ((@):(A->bool)->A) (s:A->bool) IN (t:A->bool) ==> (F:bool) [25]
-          proof
-            assume ((@):(A->bool)->A) (s:A->bool) IN (t:A->bool) [26];
-            ((@):(A->bool)->A) (s:A->bool) IN (s:A->bool) /\
-            ~(((@):(A->bool)->A) (s:A->bool) =
-              ((@):(A->bool)->A) (s:A->bool))
-            ==> (F:bool) [27]
-              by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC []),10,12,26;
-            ~(!(x:A).
-                  (x:A) IN (t:A->bool)
-                  ==> (x:A) IN (s:A->bool) /\
-                      ~((x:A) = ((@):(A->bool)->A) (s:A->bool))) [28]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (IMP_RES_THEN MP_TAC)),10,12,26,27;
-            (t:A->bool) SUBSET
-            (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool)
-            ==> (F:bool) [29]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_DELETE]),10,12,26,28;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "t SUBSET (s DELETE ((@) s:A))")),10,13,12,26,29;
-          ~(((@):(A->bool)->A) (s:A->bool) IN (t:A->bool)) [30]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),10,13,12,25;
-          ~(((@):(A->bool)->A) (s:A->bool) IN (t:A->bool)) /\
-          (t:A->bool) HAS_SIZE (n:num) [31]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),10,13,12,30;
-          ((@):(A->bool)->A) (s:A->bool) INSERT (t:A->bool) HAS_SIZE
-          (SUC:num->num) (n:num) [32]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SIZE_INSERT),10,13,12,31;
-          ((@):(A->bool)->A) (s:A->bool) INSERT (t:A->bool) SUBSET
-          (s:A->bool) /\
-          ((@):(A->bool)->A) (s:A->bool) INSERT (t:A->bool) HAS_SIZE
-          (SUC:num->num) (n:num) [33]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),10,13,12,24,32;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "((@) s :A) INSERT t")),10,13,12,33;
-        (?(t:A->bool).
-             (t:A->bool) SUBSET
-             (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool) /\
-             (t:A->bool) HAS_SIZE (n:num))
-        ==> (?(t:A->bool).
-                 (t:A->bool) SUBSET (s:A->bool) /\
-                 (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [34]
-          by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "t:A->bool") STRIP_ASSUME_TAC)),10,11;
-        ((INFINITE:(A->bool)->bool)
-         ((s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool))
-         ==> (?(t:A->bool).
-                  (t:A->bool) SUBSET
-                  (s:A->bool) DELETE ((@):(A->bool)->A) (s:A->bool) /\
-                  (t:A->bool) HAS_SIZE (n:num)))
-        ==> (?(t:A->bool).
-                 (t:A->bool) SUBSET (s:A->bool) /\
-                 (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [35]
-          by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INFINITE_DELETE]),10,34;
-        (!(s:A->bool).
-             (INFINITE:(A->bool)->bool) (s:A->bool)
-             ==> (?(t:A->bool).
-                      (t:A->bool) SUBSET (s:A->bool) /\
-                      (t:A->bool) HAS_SIZE (n:num)))
-        ==> (?(t:A->bool).
-                 (t:A->bool) SUBSET (s:A->bool) /\
-                 (t:A->bool) HAS_SIZE (SUC:num->num) (n:num)) [36]
-          by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "s DELETE ((@) s :A)")))),10,35;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_forall)) concl)),7,10,36;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_TAC),7,9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),7,8;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,6;
+            now [sufficient4]
+              let t be A->bool;
+              assume t SUBSET s DELETE (@) s [hyp4];
+              assume t HAS_SIZE n [hyp5];
+              thus exists t. t SUBSET s /\ t HAS_SIZE SUC n
+              proof
+                take (@) s INSERT t;
+                thus (@) s INSERT t SUBSET s
+                proof
+                  (@) s IN s /\ t SUBSET s [sufficient10]
+                  proof
+                    thus (@) s IN s by MATCH_MP_TAC INFINITE_CHOOSE, hyp3;
+                    thus t SUBSET s
+                    proof
+                      forall x. x IN t ==> x IN s [sufficient11]
+                      proof
+                        now [sufficient12]
+                          assume forall x. x IN t ==> x IN s DELETE (@) s [hyp7];
+                          thus forall x. x IN t ==> x IN s
+                          proof
+                            let x be A;
+                            x IN s DELETE (@) s ==> x IN s [sufficient13] by (REWRITE_TAC [IN_DELETE] THEN CONV_TAC ((o) EQT_INTRO TAUT)), hyp3, hyp7, hyp5;
+                          qed by DISCH_THEN (ANTE_RES_THEN MP_TAC), hyp3, hyp7, hyp5, sufficient13;
+                        end;
+                      qed by RULE_ASSUM_TAC (REWRITE_RULE [SUBSET]), hyp3, hyp4, hyp5, sufficient12;
+                    qed by REWRITE_TAC [SUBSET], sufficient11;
+                  end;
+                qed by REWRITE_TAC [INSERT_SUBSET], sufficient10;
+                thus (@) s INSERT t HAS_SIZE SUC n
+                proof
+                  ~((@) s IN t) /\ t HAS_SIZE n [sufficient5]
+                  proof
+                    ~((@) s IN t) [sufficient6]
+                    proof
+                      now [sufficient7]
+                        assume (@) s IN t [hyp6];
+                        thus false
+                        proof
+                          t SUBSET s DELETE (@) s ==> false [sufficient8]
+                          proof
+                            ~(forall x. x IN t ==> x IN s /\ ~(x = (@) s)) [sufficient9] by (DISCH_THEN (IMP_RES_THEN MP_TAC) THEN REWRITE_TAC []), hyp3, hyp5, hyp6;
+                          qed by REWRITE_TAC [SUBSET; IN_DELETE], sufficient9;
+                        qed by UNDISCH_TAC (parse_term "t SUBSET (s DELETE ((@) s:A))"), hyp3, hyp4, hyp5, hyp6, sufficient8;
+                      end;
+                    qed by DISCH_TAC, hyp3, hyp4, hyp5, sufficient7;
+                  qed by ASM_REWRITE_TAC [], hyp3, hyp4, hyp5, sufficient6;
+                qed by MATCH_MP_TAC SIZE_INSERT, sufficient5;
+              end;
+            end;
+          qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "t:A->bool") STRIP_ASSUME_TAC), hyp3, sufficient4;
+        qed by ASM_REWRITE_TAC [INFINITE_DELETE], hyp3, sufficient3;
+      qed by DISCH_THEN ((o) MP_TAC (SPEC (parse_term "s DELETE ((@) s :A)"))), hyp3, sufficient2;
+    qed by FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_forall)) concl), hyp2, hyp3, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let IMAGE_WOP_LEMMA = Miz3_inline.prove(
@@ -2315,74 +2220,33 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),7,8;
 let COLOURING_THM = Miz3_inline.prove(
   `!M col. (!n. col n <= M) ==>
            ?c s. INFINITE(s) /\ !n:num. n IN s ==> (col(n) = c)`,
-  ("@binding:100/ramsey.ml:1058:4:COLOURING_THM:0", {miz|!(M:num) (col:num->num).
-    (!(n:num). (col:num->num) (n:num) <= (M:num))
-    ==> (?(c:num) (s:num->bool).
-             (INFINITE:(num->bool)->bool) (s:num->bool) /\
-             (!(n:num).
-                  (n:num) IN (s:num->bool)
-                  ==> (col:num->num) (n:num) = (c:num))) [1]
+  ("@binding:100/ramsey.ml:1058:4:COLOURING_THM:0", {miz|!(M:num) (col:num->num). ((forall n. col n <= M)
+==> (exists c s. INFINITE s /\ (forall n. n IN s ==> col n = c)))
 proof
   let M be num;
   let col be num->num;
-  assume !(n:num). (col:num->num) (n:num) <= (M:num) [2];
-  !(t:num->bool) (c:num).
-      (t:num->bool) SUBSET (:num) /\
-      (INFINITE:(num->bool)->bool) (t:num->bool) /\
-      (!(n:num).
-           (n:num) IN (t:num->bool)
-           ==> (col:num->num) (n:num) = (c:num))
-      ==> (?(c:num) (s:num->bool).
-               (INFINITE:(num->bool)->bool) (s:num->bool) /\
-               (!(n:num).
-                    (n:num) IN (s:num->bool)
-                    ==> (col:num->num) (n:num) = (c:num))) [3]
+  assume forall n. col n <= M [hyp];
+  (INFINITE (:num) /\ (forall n. n IN (:num) ==> col n <= M)
+   ==> (exists c t.
+            t SUBSET (:num) /\
+            INFINITE t /\
+            (forall n. n IN t ==> col n = c)))
+  ==> (exists c s. INFINITE s /\ (forall n. n IN s ==> col n = c)) [sufficient]
   proof
-    let t be num->bool;
-    let c be num;
-    assume (t:num->bool) SUBSET (:num) /\
-           (INFINITE:(num->bool)->bool) (t:num->bool) /\
-           (!(n:num).
-                (n:num) IN (t:num->bool)
-                ==> (col:num->num) (n:num) = (c:num)) [4];
-    (INFINITE:(num->bool)->bool) (t:num->bool) /\
-    (!(n:num).
-         (n:num) IN (t:num->bool) ==> (col:num->num) (n:num) = (c:num)) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),2,4;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "c:num"; parse_term "t:num->bool"]),2,4,5;
-  (?(c:num) (t:num->bool).
-       (t:num->bool) SUBSET (:num) /\
-       (INFINITE:(num->bool)->bool) (t:num->bool) /\
-       (!(n:num).
-            (n:num) IN (t:num->bool)
-            ==> (col:num->num) (n:num) = (c:num)))
-  ==> (?(c:num) (s:num->bool).
-           (INFINITE:(num->bool)->bool) (s:num->bool) /\
-           (!(n:num).
-                (n:num) IN (s:num->bool)
-                ==> (col:num->num) (n:num) = (c:num))) [6] by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
-  (X_CHOOSE_THEN (parse_term "c:num")
-     (X_CHOOSE_TAC (parse_term "t:num->bool")))),2,3;
-  ((INFINITE:(num->bool)->bool) (:num) /\
-   (!(n:num). (n:num) IN (:num) ==> (col:num->num) (n:num) <= (M:num))
-   ==> (?(c:num) (t:num->bool).
-            (t:num->bool) SUBSET (:num) /\
-            (INFINITE:(num->bool)->bool) (t:num->bool) /\
-            (!(n:num).
-                 (n:num) IN (t:num->bool)
-                 ==> (col:num->num) (n:num) = (c:num))))
-  ==> (?(c:num) (s:num->bool).
-           (INFINITE:(num->bool)->bool) (s:num->bool) /\
-           (!(n:num).
-                (n:num) IN (s:num->bool)
-                ==> (col:num->num) (n:num) = (c:num))) [7]
-    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [num_INFINITE]),2,6;
-qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+    (exists c t.
+         t SUBSET (:num) /\ INFINITE t /\ (forall n. n IN t ==> col n = c))
+    ==> (exists c s. INFINITE s /\ (forall n. n IN s ==> col n = c)) [sufficient2]
+    proof
+      assume exists c t.
+          t SUBSET (:num) /\ INFINITE t /\ (forall n. n IN t ==> col n = c) [given];
+      consider c t such that t SUBSET (:num) /\ INFINITE t /\ (forall n. n IN t ==> col n = c) [given_fact] by MESON_TAC, given;
+    qed by (MAP_EVERY EXISTS_TAC [parse_term "c:num"; parse_term "t:num->bool"] THEN ASM_REWRITE_TAC []), hyp, given_fact;
+  qed by ASM_REWRITE_TAC [num_INFINITE], hyp, sufficient2;
+qed by MP_TAC
   (ISPECL
      [parse_term "M:num";
      parse_term "col:num->num";
-     parse_term "UNIV:num->bool"] COLOURING_LEMMA)),2,7;
+     parse_term "UNIV:num->bool"] COLOURING_LEMMA), hyp, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------ *)
@@ -4942,123 +4806,145 @@ let RAMSEY = Miz3_inline.prove(
         (!t. t SUBSET s /\ t HAS_SIZE N ==> C(t) <= M)
         ==> ?t c. INFINITE(t) /\ t SUBSET s /\
                   (!u. u SUBSET t /\ u HAS_SIZE N ==> (C(u) = c))`,
-  ("@binding:100/ramsey.ml:1266:4:RAMSEY:0", {miz|!(M:num) (N:num) (C:(A->bool)->num) (s:A->bool).
-    (INFINITE:(A->bool)->bool) (s:A->bool) /\
-    (!(t:A->bool).
-         (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE (N:num)
-         ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-    ==> (?(t:A->bool) (c:num).
-             (INFINITE:(A->bool)->bool) (t:A->bool) /\
-             (t:A->bool) SUBSET (s:A->bool) /\
-             (!(u:A->bool).
-                  (u:A->bool) SUBSET (t:A->bool) /\
-                  (u:A->bool) HAS_SIZE (N:num)
-                  ==> (C:(A->bool)->num) (u:A->bool) = (c:num))) [1]
+  ("@binding:100/ramsey.ml:1266:4:RAMSEY:0", {miz|!(M:num) (N:num) (C:(A->bool)->num) (s:A->bool). (INFINITE s /\ (forall t. t SUBSET s /\ t HAS_SIZE N ==> C t <= M)
+==> (exists t c.
+         INFINITE t /\
+         t SUBSET s /\
+         (forall u. u SUBSET t /\ u HAS_SIZE N ==> C u = c)))
 proof
   let M be num;
-  !(s:A->bool) (C:(A->bool)->num).
-      (!(t:A->bool).
-           (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE 0
-           ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-      ==> (INFINITE:(A->bool)->bool) (s:A->bool)
-      ==> (?(t:A->bool) (c:num).
-               (INFINITE:(A->bool)->bool) (t:A->bool) /\
-               (t:A->bool) SUBSET (s:A->bool) /\
-               (!(u:A->bool).
-                    (u:A->bool) SUBSET (t:A->bool) /\
-                    (u:A->bool) HAS_SIZE 0
-                    ==> (C:(A->bool)->num) (u:A->bool) = (c:num))) [2]
+  (((!) :(((A->bool)->num)->bool)->bool)
+   (\(C :(A->bool)->num).
+    (((!) :((A->bool)->bool)->bool)
+     (\(s :A->bool).
+      ((((==>) :bool->bool->bool)
+        ((((/\) :bool->bool->bool)
+          ((INFINITE :(A->bool)->bool) (s :A->bool)))
+         (((!) :((A->bool)->bool)->bool)
+          (\(t :A->bool).
+           ((((==>) :bool->bool->bool)
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                (s :A->bool)))
+              ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+               ((NUMERAL :num->num) (_0 :num)))))
+            ((((<=) :num->num->bool) ((C :(A->bool)->num) (t :A->bool)))
+             (M :num)))))))
+       (((?) :((A->bool)->bool)->bool)
+        (\(t :A->bool).
+         (((?) :(num->bool)->bool)
+          (\(c :num).
+           ((((/\) :bool->bool->bool)
+             ((INFINITE :(A->bool)->bool) (t :A->bool)))
+            ((((/\) :bool->bool->bool)
+              ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+               (s :A->bool)))
+             (((!) :((A->bool)->bool)->bool)
+              (\(u :A->bool).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(A->bool)->(A->bool)->bool) (u :A->bool))
+                    (t :A->bool)))
+                  ((((HAS_SIZE) :(A->bool)->num->bool) (u :A->bool))
+                   ((NUMERAL :num->num) (_0 :num)))))
+                ((((=) :num->num->bool)
+                  ((C :(A->bool)->num) (u :A->bool))) (c :num)))))))))))))))) [base]
   proof
-    let s be A->bool;
     let C be (A->bool)->num;
-    assume !(t:A->bool).
-               (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE 0
-               ==> (C:(A->bool)->num) (t:A->bool) <= (M:num) [3];
-    assume (INFINITE:(A->bool)->bool) (s:A->bool) [4];
-    (s:A->bool) SUBSET (s:A->bool) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),4,3;
-    !(u:A->bool).
-        (u:A->bool) = {}
-        ==> (u:A->bool) SUBSET (s:A->bool)
-        ==> (C:(A->bool)->num) (u:A->bool) = (C:(A->bool)->num) {} [6]
+    let s be A->bool;
+    assume INFINITE s /\ (forall t. t SUBSET s /\ t HAS_SIZE 0 ==> C t <= M) [hyp];
+    INFINITE s [part] by MESON_TAC, hyp;
+    forall t. t SUBSET s /\ t HAS_SIZE 0 ==> C t <= M [part2] by MESON_TAC, hyp;
+    INFINITE s /\
+    s SUBSET s /\
+    (forall u. u SUBSET s /\ u HAS_SIZE 0 ==> C u = C {}) [sufficient]
     proof
-      let u be A->bool;
-      assume (u:A->bool) = {} [7];
-      assume (u:A->bool) SUBSET (s:A->bool) [8];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET_REFL]),4,3,8,7;
-    (s:A->bool) SUBSET (s:A->bool) /\
-    (!(u:A->bool).
-         (u:A->bool) SUBSET (s:A->bool) /\ (u:A->bool) = {}
-         ==> (C:(A->bool)->num) (u:A->bool) = (C:(A->bool)->num) {}) [9]
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (REPEAT STRIP_TAC),4,3,5,6;
-    (INFINITE:(A->bool)->bool) (s:A->bool) /\
-    (s:A->bool) SUBSET (s:A->bool) /\
-    (!(u:A->bool).
-         (u:A->bool) SUBSET (s:A->bool) /\ (u:A->bool) HAS_SIZE 0
-         ==> (C:(A->bool)->num) (u:A->bool) = (C:(A->bool)->num) {}) [10]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE_0]),4,3,9;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MAP_EVERY EXISTS_TAC
-  [parse_term "s:A->bool"; parse_term "(C:(A->bool)->num) {}"]),4,3,10;
-  !(C:(A->bool)->num) (s:A->bool).
-      (INFINITE:(A->bool)->bool) (s:A->bool) /\
-      (!(t:A->bool).
-           (t:A->bool) SUBSET (s:A->bool) /\ (t:A->bool) HAS_SIZE 0
-           ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-      ==> (?(t:A->bool) (c:num).
-               (INFINITE:(A->bool)->bool) (t:A->bool) /\
-               (t:A->bool) SUBSET (s:A->bool) /\
-               (!(u:A->bool).
-                    (u:A->bool) SUBSET (t:A->bool) /\
-                    (u:A->bool) HAS_SIZE 0
-                    ==> (C:(A->bool)->num) (u:A->bool) = (c:num))) [11]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-  !(N:num).
-      (!(C:(A->bool)->num) (s:A->bool).
-           (INFINITE:(A->bool)->bool) (s:A->bool) /\
-           (!(t:A->bool).
-                (t:A->bool) SUBSET (s:A->bool) /\
-                (t:A->bool) HAS_SIZE (N:num)
-                ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-           ==> (?(t:A->bool) (c:num).
-                    (INFINITE:(A->bool)->bool) (t:A->bool) /\
-                    (t:A->bool) SUBSET (s:A->bool) /\
-                    (!(u:A->bool).
-                         (u:A->bool) SUBSET (t:A->bool) /\
-                         (u:A->bool) HAS_SIZE (N:num)
-                         ==> (C:(A->bool)->num) (u:A->bool) = (c:num))))
-      ==> (!(C:(A->bool)->num) (s:A->bool).
-               (INFINITE:(A->bool)->bool) (s:A->bool) /\
-               (!(t:A->bool).
-                    (t:A->bool) SUBSET (s:A->bool) /\
-                    (t:A->bool) HAS_SIZE (SUC:num->num) (N:num)
-                    ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-               ==> (?(t:A->bool) (c:num).
-                        (INFINITE:(A->bool)->bool) (t:A->bool) /\
-                        (t:A->bool) SUBSET (s:A->bool) /\
-                        (!(u:A->bool).
-                             (u:A->bool) SUBSET (t:A->bool) /\
-                             (u:A->bool) HAS_SIZE
-                             (SUC:num->num) (N:num)
-                             ==> (C:(A->bool)->num) (u:A->bool) =
-                                 (c:num)))) [12]
-  proof
+      s SUBSET s /\ (forall u. u SUBSET s /\ u = {} ==> C u = C {}) [sufficient2]
+      proof
+        s SUBSET s [first] by ASM_REWRITE_TAC [SUBSET_REFL];
+        now [second]
+          let u be A->bool;
+          assume u = {} [hyp3];
+          thus C u = C {} by ASM_REWRITE_TAC [SUBSET_REFL], hyp3;
+        end;
+      qed by REPEAT STRIP_TAC, part, part2, first, second;
+    qed by ASM_REWRITE_TAC [HAS_SIZE_0], part, part2, sufficient2;
+  qed by MAP_EVERY EXISTS_TAC
+    [parse_term "s:A->bool"; parse_term "(C:(A->bool)->num) {}"], part, part2, sufficient;
+  now [step]
     let N be num;
-    assume !(C:(A->bool)->num) (s:A->bool).
-               (INFINITE:(A->bool)->bool) (s:A->bool) /\
-               (!(t:A->bool).
-                    (t:A->bool) SUBSET (s:A->bool) /\
-                    (t:A->bool) HAS_SIZE (N:num)
-                    ==> (C:(A->bool)->num) (t:A->bool) <= (M:num))
-               ==> (?(t:A->bool) (c:num).
-                        (INFINITE:(A->bool)->bool) (t:A->bool) /\
-                        (t:A->bool) SUBSET (s:A->bool) /\
-                        (!(u:A->bool).
-                             (u:A->bool) SUBSET (t:A->bool) /\
-                             (u:A->bool) HAS_SIZE (N:num)
-                             ==> (C:(A->bool)->num) (u:A->bool) =
-                                 (c:num))) [13];
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY MATCH_MP_TAC [RAMSEY_LEMMA3; RAMSEY_LEMMA2; RAMSEY_LEMMA1]),13,13;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),11,12;
+    assume (((!) :(((A->bool)->num)->bool)->bool)
+     (\(C :(A->bool)->num).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        ((((==>) :bool->bool->bool)
+          ((((/\) :bool->bool->bool)
+            ((INFINITE :(A->bool)->bool) (s :A->bool)))
+           (((!) :((A->bool)->bool)->bool)
+            (\(t :A->bool).
+             ((((==>) :bool->bool->bool)
+               ((((/\) :bool->bool->bool)
+                 ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                  (s :A->bool)))
+                ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+                 (N :num))))
+              ((((<=) :num->num->bool) ((C :(A->bool)->num) (t :A->bool)))
+               (M :num)))))))
+         (((?) :((A->bool)->bool)->bool)
+          (\(t :A->bool).
+           (((?) :(num->bool)->bool)
+            (\(c :num).
+             ((((/\) :bool->bool->bool)
+               ((INFINITE :(A->bool)->bool) (t :A->bool)))
+              ((((/\) :bool->bool->bool)
+                ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                 (s :A->bool)))
+               (((!) :((A->bool)->bool)->bool)
+                (\(u :A->bool).
+                 ((((==>) :bool->bool->bool)
+                   ((((/\) :bool->bool->bool)
+                     ((((SUBSET) :(A->bool)->(A->bool)->bool) (u :A->bool))
+                      (t :A->bool)))
+                    ((((HAS_SIZE) :(A->bool)->num->bool) (u :A->bool))
+                     (N :num))))
+                  ((((=) :num->num->bool)
+                    ((C :(A->bool)->num) (u :A->bool))) (c :num)))))))))))))))) [hyp4];
+    thus (((!) :(((A->bool)->num)->bool)->bool)
+     (\(C :(A->bool)->num).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        ((((==>) :bool->bool->bool)
+          ((((/\) :bool->bool->bool)
+            ((INFINITE :(A->bool)->bool) (s :A->bool)))
+           (((!) :((A->bool)->bool)->bool)
+            (\(t :A->bool).
+             ((((==>) :bool->bool->bool)
+               ((((/\) :bool->bool->bool)
+                 ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                  (s :A->bool)))
+                ((((HAS_SIZE) :(A->bool)->num->bool) (t :A->bool))
+                 ((SUC :num->num) (N :num)))))
+              ((((<=) :num->num->bool) ((C :(A->bool)->num) (t :A->bool)))
+               (M :num)))))))
+         (((?) :((A->bool)->bool)->bool)
+          (\(t :A->bool).
+           (((?) :(num->bool)->bool)
+            (\(c :num).
+             ((((/\) :bool->bool->bool)
+               ((INFINITE :(A->bool)->bool) (t :A->bool)))
+              ((((/\) :bool->bool->bool)
+                ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                 (s :A->bool)))
+               (((!) :((A->bool)->bool)->bool)
+                (\(u :A->bool).
+                 ((((==>) :bool->bool->bool)
+                   ((((/\) :bool->bool->bool)
+                     ((((SUBSET) :(A->bool)->(A->bool)->bool) (u :A->bool))
+                      (t :A->bool)))
+                    ((((HAS_SIZE) :(A->bool)->num->bool) (u :A->bool))
+                     ((SUC :num->num) (N :num)))))
+                  ((((=) :num->num->bool)
+                    ((C :(A->bool)->num) (u :A->bool))) (c :num)))))))))))))))) by (MAP_EVERY MATCH_MP_TAC [RAMSEY_LEMMA3; RAMSEY_LEMMA2; RAMSEY_LEMMA1] THEN POP_ASSUM MATCH_ACCEPT_TAC), hyp4;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;

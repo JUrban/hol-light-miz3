@@ -7660,40 +7660,17 @@ let ITERATE_OP_GEN = Miz3_inline.prove
                 FINITE(support op f s) /\ FINITE(support op g s)
                 ==> iterate op s (\x. op (f x) (g x)) =
                     op (iterate op s f) (iterate op s g)`,
-  ("@binding:iterate.ml:802:4:ITERATE_OP_GEN:0", {miz|!(op:B->B->B). (((((==>) :bool->bool->bool)
-  ((monoidal :(B->B->B)->bool) (op :B->B->B)))
- (((!) :((A->B)->bool)->bool)
-  (\(f :A->B).
-   (((!) :((A->B)->bool)->bool)
-    (\(g :A->B).
-     (((!) :((A->bool)->bool)->bool)
-      (\(s :A->bool).
-       ((((==>) :bool->bool->bool)
-         ((((/\) :bool->bool->bool)
-           ((FINITE :(A->bool)->bool)
-            ((((support :(B->B->B)->(A->B)->(A->bool)->A->bool)
-               (op :B->B->B)) (f :A->B)) (s :A->bool))))
-          ((FINITE :(A->bool)->bool)
-           ((((support :(B->B->B)->(A->B)->(A->bool)->A->bool)
-              (op :B->B->B)) (g :A->B)) (s :A->bool)))))
-        ((((=) :B->B->bool)
-          ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
-            (s :A->bool))
-           (\(x :A).
-            (((op :B->B->B) ((f :A->B) (x :A))) ((g :A->B) (x :A))))))
-         (((op :B->B->B)
-           ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
-             (s :A->bool)) (f :A->B)))
-          ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
-            (s :A->bool)) (g :A->B)))))))))))))
+  ("@binding:iterate.ml:802:4:ITERATE_OP_GEN:0", {miz|!(op:B->B->B). (monoidal op
+==> (forall f g s.
+         FINITE (support op f s) /\ FINITE (support op g s)
+         ==> iterate op s (\(x :A). op (f (x :A)) (g (x :A))) =
+             op (iterate op s f) (iterate op s g)))
 proof
   let op be B->B->B;
   assume monoidal op [hyp];
   let f g be A->B;
   let s be A->bool;
   assume FINITE (support op f s) /\ FINITE (support op g s) [hyp2];
-  FINITE (support op f s) [part] by MESON_TAC, hyp2;
-  FINITE (support op g s) [part2] by MESON_TAC, hyp2;
   iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) =
   op (iterate op (support op f s) f) (iterate op (support op g s) g) [sufficient]
   proof
@@ -7715,9 +7692,9 @@ proof
           (forall x.
                x IN support op f s UNION support op g s /\
                ~(x IN support op (\x. op (f x) (g x)) s)
-               ==> (\x. op (f x) (g x)) x = neutral op) [sufficient7] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
-        qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient7;
-      qed by CONV_TAC SYM_CONV, hyp, part, part2, sufficient6;
+               ==> (\x. op (f x) (g x)) x = neutral op) [sufficient7] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, hyp2;
+        qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, hyp2, sufficient7;
+      qed by CONV_TAC SYM_CONV, hyp, hyp2, sufficient6;
       thus iterate op (support op f s UNION support op g s) (\x. op (f x) (g x)) =
       op (iterate op (support op f s) f) (iterate op (support op g s) g)
       proof
@@ -7731,21 +7708,21 @@ proof
             support op f s SUBSET support op f s UNION support op g s /\
             (forall x.
                  x IN support op f s UNION support op g s /\ ~(x IN support op f s)
-                 ==> f x = neutral op) [sufficient4] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
-          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient4;
+                 ==> f x = neutral op) [sufficient4] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, hyp2;
+          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, hyp2, sufficient4;
           iterate op (support op f s UNION support op g s) g =
           iterate op (support op g s) g [second]
           proof
             support op g s SUBSET support op f s UNION support op g s /\
             (forall x.
                  x IN support op f s UNION support op g s /\ ~(x IN support op g s)
-                 ==> g x = neutral op) [sufficient5] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
-          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient5;
-        qed by BINOP_TAC, hyp, part, part2, first, second;
-      qed by ASM_SIMP_TAC [ITERATE_OP; FINITE_UNION], hyp, part, part2, sufficient3;
+                 ==> g x = neutral op) [sufficient5] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, hyp2;
+          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, hyp2, sufficient5;
+        qed by BINOP_TAC, hyp, hyp2, first, second;
+      qed by ASM_SIMP_TAC [ITERATE_OP; FINITE_UNION], hyp, hyp2, sufficient3;
     end;
   qed by MATCH_MP_TAC EQ_TRANS, sufficient2;
-qed by ONCE_REWRITE_TAC [GSYM ITERATE_SUPPORT], hyp, part, part2, sufficient;
+qed by ONCE_REWRITE_TAC [GSYM ITERATE_SUPPORT], hyp, hyp2, sufficient;
 |miz}));;
 
 let ITERATE_CLAUSES_NUMSEG = Miz3_inline.prove

@@ -379,19 +379,17 @@ proof
   let R P be A->A->bool;
   assume (forall x y. R x y ==> P x y) /\
   (forall x y z. P x y /\ R y z ==> P x z) [hyp];
-  forall x y. R x y ==> P x y [part] by MESON_TAC, hyp;
-  forall x y z. P x y /\ R y z ==> P x z [part2] by MESON_TAC, hyp;
   forall y z. TC R y z ==> (forall x. P x y ==> P x z) [first]
   proof
     (forall x y. R x y ==> (forall x'. P x' x ==> P x' y)) /\
     (forall x y z.
          (forall x'. P x' x ==> P x' y) /\ (forall x. P x y ==> P x z)
-         ==> (forall x'. P x' x ==> P x' z)) [sufficient] by ASM_MESON_TAC [], part, part2;
+         ==> (forall x'. P x' x ==> P x' z)) [sufficient] by ASM_MESON_TAC [], hyp;
   qed by MATCH_MP_TAC TC_INDUCT, sufficient;
   (forall y z. TC R y z ==> (forall x. P x y ==> P x z))
-  ==> (forall x y. TC R x y ==> P x y) [second] by ASM_MESON_TAC [TC_CASES_R], part, part2;
+  ==> (forall x y. TC R x y ==> P x y) [second] by ASM_MESON_TAC [TC_CASES_R], hyp;
 qed by SUBGOAL_THEN (parse_term "!y:A z. TC(R) y z ==> !x:A. P x y ==> P x z")
-  MP_TAC, part, part2, first, second;
+  MP_TAC, hyp, first, second;
 |miz}));;
 
 let TC_INDUCT_R = Miz3_inline.prove
@@ -406,19 +404,17 @@ proof
   let R P be A->A->bool;
   assume (forall x y. R x y ==> P x y) /\
   (forall x z. (exists y. R x y /\ P y z) ==> P x z) [hyp];
-  forall x y. R x y ==> P x y [part] by MESON_TAC, hyp;
-  forall x z. (exists y. R x y /\ P y z) ==> P x z [part2] by MESON_TAC, hyp;
   forall x y. TC R x y ==> (forall z. P y z ==> P x z) [first]
   proof
     (forall x y. R x y ==> (forall z. P y z ==> P x z)) /\
     (forall x y z.
          (forall z. P y z ==> P x z) /\ (forall z'. P z z' ==> P y z')
-         ==> (forall z'. P z z' ==> P x z')) [sufficient] by ASM_MESON_TAC [], part, part2;
+         ==> (forall z'. P z z' ==> P x z')) [sufficient] by ASM_MESON_TAC [], hyp;
   qed by MATCH_MP_TAC TC_INDUCT, sufficient;
   (forall x y. TC R x y ==> (forall z. P y z ==> P x z))
-  ==> (forall x y. TC R x y ==> P x y) [second] by ASM_MESON_TAC [TC_CASES_L], part, part2;
+  ==> (forall x y. TC R x y ==> P x y) [second] by ASM_MESON_TAC [TC_CASES_L], hyp;
 qed by SUBGOAL_THEN (parse_term "!x:A y. TC(R) x y ==> !z:A. P y z ==> P x z")
-  MP_TAC, part, part2, first, second;
+  MP_TAC, hyp, first, second;
 |miz}));;
 
 let WF_TC = Miz3_inline.prove
@@ -663,13 +659,10 @@ proof
   assume (forall x y. R x y ==> P x y) /\
   (forall x. P x x) /\
   (forall x y z. P x y /\ P y z ==> P x z) [hyp];
-  forall x y. R x y ==> P x y [part] by MESON_TAC, hyp;
-  forall x. P x x [part2] by MESON_TAC, hyp;
-  forall x y z. P x y /\ P y z ==> P x z [part3] by MESON_TAC, hyp;
   forall x y. TC (RC R) x y ==> P x y [sufficient]
   proof
     (forall x y. RC R x y ==> P x y) /\
-    (forall x y z. P x y /\ P y z ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), part, part2, part3;
+    (forall x y z. P x y /\ P y z ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), hyp;
   qed by MATCH_MP_TAC TC_INDUCT, sufficient2;
 qed by REWRITE_TAC [RTC; RC_TC], sufficient;
 |miz}));;
@@ -684,12 +677,10 @@ let RTC_INDUCT_L = Miz3_inline.prove
 proof
   let R P be A->A->bool;
   assume (forall x. P x x) /\ (forall x y z. P x y /\ R y z ==> P x z) [hyp];
-  forall x. P x x [part] by MESON_TAC, hyp;
-  forall x y z. P x y /\ R y z ==> P x z [part2] by MESON_TAC, hyp;
   forall x y. TC (RC R) x y ==> P x y [sufficient]
   proof
     (forall x y. RC R x y ==> P x y) /\
-    (forall x y z. P x y /\ RC R y z ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), part, part2;
+    (forall x y z. P x y /\ RC R y z ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), hyp;
   qed by MATCH_MP_TAC TC_INDUCT_L, sufficient2;
 qed by REWRITE_TAC [RTC; RC_TC], sufficient;
 |miz}));;
@@ -704,12 +695,10 @@ let RTC_INDUCT_R = Miz3_inline.prove
 proof
   let R P be A->A->bool;
   assume (forall x. P x x) /\ (forall x y z. R x y /\ P y z ==> P x z) [hyp];
-  forall x. P x x [part] by MESON_TAC, hyp;
-  forall x y z. R x y /\ P y z ==> P x z [part2] by MESON_TAC, hyp;
   forall x y. TC (RC R) x y ==> P x y [sufficient]
   proof
     (forall x y. RC R x y ==> P x y) /\
-    (forall x z. (exists y. RC R x y /\ P y z) ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), part, part2;
+    (forall x z. (exists y. RC R x y /\ P y z) ==> P x z) [sufficient2] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), hyp;
   qed by MATCH_MP_TAC TC_INDUCT_R, sufficient2;
 qed by REWRITE_TAC [RTC; RC_TC], sufficient;
 |miz}));;
@@ -966,13 +955,10 @@ proof
   assume (forall x y. R x y ==> P x y) /\
   (forall x y. P x y ==> P y x) /\
   (forall x y z. P x y /\ P y z ==> P x z) [hyp];
-  forall x y. R x y ==> P x y [part] by MESON_TAC, hyp;
-  forall x y. P x y ==> P y x [part2] by MESON_TAC, hyp;
-  forall x y z. P x y /\ P y z ==> P x z [part3] by MESON_TAC, hyp;
   forall x y. TC (SC R) x y ==> P x y [sufficient]
   proof
     (forall x y. SC R x y ==> P x y) /\
-    (forall x y z. P x y /\ P y z ==> P x z) [sufficient2] by ASM_MESON_TAC [SC_EXPLICIT], part, part2, part3;
+    (forall x y z. P x y /\ P y z ==> P x z) [sufficient2] by ASM_MESON_TAC [SC_EXPLICIT], hyp;
   qed by MATCH_MP_TAC TC_INDUCT, sufficient2;
 qed by REWRITE_TAC [STC], sufficient;
 |miz}));;
@@ -1190,17 +1176,13 @@ proof
   (forall x. P x x) /\
   (forall x y. P x y ==> P y x) /\
   (forall x y z. P x y /\ P y z ==> P x z) [hyp];
-  forall x y. R x y ==> P x y [part] by MESON_TAC, hyp;
-  forall x. P x x [part2] by MESON_TAC, hyp;
-  forall x y. P x y ==> P y x [part3] by MESON_TAC, hyp;
-  forall x y z. P x y /\ P y z ==> P x z [part4] by MESON_TAC, hyp;
   forall x y. TC (SC (RC R)) x y ==> P x y [sufficient]
   proof
     forall x y. STC (RC R) x y ==> P x y [sufficient2]
     proof
       (forall x y. RC R x y ==> P x y) /\
       (forall x y. P x y ==> P y x) /\
-      (forall x y z. P x y /\ P y z ==> P x z) [sufficient3] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), part, part2, part3, part4;
+      (forall x y z. P x y /\ P y z ==> P x z) [sufficient3] by (REWRITE_TAC [RC_EXPLICIT] THEN ASM_MESON_TAC []), hyp;
     qed by MATCH_MP_TAC STC_INDUCT, sufficient3;
   qed by REWRITE_TAC [GSYM STC], sufficient2;
 qed by REWRITE_TAC [RSTC; RC_TC; RC_SC], sufficient;

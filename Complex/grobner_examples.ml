@@ -2,348 +2,2284 @@
 (* Examples of using the Grobner basis procedure.                            *)
 (* ========================================================================= *)
 
-time COMPLEX_ARITH
-  `!a b c.
-        (a * x pow 2 + b * x + c = Cx(&0)) /\
-        (a * y pow 2 + b * y + c = Cx(&0)) /\
-        ~(x = y)
-        ==> (a * (x + y) + b = Cx(&0))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:5:0:__miz3_expression_5_0:0" {miz|parameter x y be complex;
+!(a:complex) (b:complex) (c:complex).
+    (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (a:complex)
+    ((complex_pow:complex->num->complex) (x:complex) 2))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (b:complex) (x:complex))
+    (c:complex)) =
+    (Cx:real->complex) ((real_of_num:num->real)0) /\
+    (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (a:complex)
+    ((complex_pow:complex->num->complex) (y:complex) 2))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (b:complex) (y:complex))
+    (c:complex)) =
+    (Cx:real->complex) ((real_of_num:num->real)0) /\
+    ~((x:complex) = (y:complex))
+    ==> (complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex) (a:complex)
+        ((complex_add:complex->complex->complex) (x:complex)
+        (y:complex)))
+        (b:complex) =
+        (Cx:real->complex) ((real_of_num:num->real)0) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "!(a:complex) (b:complex) (c:complex).\n    (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (a:complex)\n    ((complex_pow:complex->num->complex) (x:complex) 2))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (b:complex) (x:complex))\n    (c:complex)) =\n    (Cx:real->complex) ((real_of_num:num->real)0) /\\\n    (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (a:complex)\n    ((complex_pow:complex->num->complex) (y:complex) 2))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (b:complex) (y:complex))\n    (c:complex)) =\n    (Cx:real->complex) ((real_of_num:num->real)0) /\\\n    ~((x:complex) = (y:complex))\n    ==> (complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex) (a:complex)\n        ((complex_add:complex->complex->complex) (x:complex) (y:complex)))\n        (b:complex) =\n        (Cx:real->complex) ((real_of_num:num->real)0)"));
+|miz});;
 
-time COMPLEX_ARITH
-  `!a b c.
-        (a * x pow 2 + b * x + c = Cx(&0)) /\
-        (Cx(&2) * a * y pow 2 + Cx(&2) * b * y + Cx(&2) * c = Cx(&0)) /\
-        ~(x = y)
-        ==> (a * (x + y) + b = Cx(&0))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:12:0:__miz3_expression_12_0:0" {miz|parameter x y be complex;
+!(a:complex) (b:complex) (c:complex).
+    (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (a:complex)
+    ((complex_pow:complex->num->complex) (x:complex) 2))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (b:complex) (x:complex))
+    (c:complex)) =
+    (Cx:real->complex) ((real_of_num:num->real)0) /\
+    (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    ((complex_mul:complex->complex->complex) (a:complex)
+    ((complex_pow:complex->num->complex) (y:complex) 2)))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     ((complex_mul:complex->complex->complex) (b:complex) (y:complex)))
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (c:complex))) =
+    (Cx:real->complex) ((real_of_num:num->real)0) /\
+    ~((x:complex) = (y:complex))
+    ==> (complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex) (a:complex)
+        ((complex_add:complex->complex->complex) (x:complex)
+        (y:complex)))
+        (b:complex) =
+        (Cx:real->complex) ((real_of_num:num->real)0) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "!(a:complex) (b:complex) (c:complex).\n    (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (a:complex)\n    ((complex_pow:complex->num->complex) (x:complex) 2))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (b:complex) (x:complex))\n    (c:complex)) =\n    (Cx:real->complex) ((real_of_num:num->real)0) /\\\n    (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    ((complex_mul:complex->complex->complex) (a:complex)\n    ((complex_pow:complex->num->complex) (y:complex) 2)))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     ((complex_mul:complex->complex->complex) (b:complex) (y:complex)))\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (c:complex))) =\n    (Cx:real->complex) ((real_of_num:num->real)0) /\\\n    ~((x:complex) = (y:complex))\n    ==> (complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex) (a:complex)\n        ((complex_add:complex->complex->complex) (x:complex) (y:complex)))\n        (b:complex) =\n        (Cx:real->complex) ((real_of_num:num->real)0)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Another example.                                                          *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `~((y_1 = Cx(&2) * y_3) /\
-    (y_2 = Cx(&2) * y_4) /\
-    (y_1 * y_3 = y_2 * y_4) /\
-    ((y_1 pow 2 - y_2 pow 2) * z = Cx(&1)))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:23:0:__miz3_expression_23_0:0" {miz|parameter y_3 y_4 y_1 y_2 z be complex;
+~((y_1:complex) =
+  (complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+  (y_3:complex) /\
+  (y_2:complex) =
+  (complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+  (y_4:complex) /\
+  (complex_mul:complex->complex->complex) (y_1:complex) (y_3:complex) =
+  (complex_mul:complex->complex->complex) (y_2:complex) (y_4:complex) /\
+  (complex_mul:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_pow:complex->num->complex) (y_1:complex) 2)
+  ((complex_pow:complex->num->complex) (y_2:complex) 2))
+  (z:complex) =
+  (Cx:real->complex) ((real_of_num:num->real)1)) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "~((y_1:complex) =\n  (complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n  (y_3:complex) /\\\n  (y_2:complex) =\n  (complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n  (y_4:complex) /\\\n  (complex_mul:complex->complex->complex) (y_1:complex) (y_3:complex) =\n  (complex_mul:complex->complex->complex) (y_2:complex) (y_4:complex) /\\\n  (complex_mul:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_pow:complex->num->complex) (y_1:complex) 2)\n  ((complex_pow:complex->num->complex) (y_2:complex) 2))\n  (z:complex) =\n  (Cx:real->complex) ((real_of_num:num->real)1))"));
+|miz});;
 
-time COMPLEX_ARITH
-  `!y_1 y_2 y_3 y_4.
-       (y_1 = Cx(&2) * y_3) /\
-       (y_2 = Cx(&2) * y_4) /\
-       (y_1 * y_3 = y_2 * y_4)
-       ==> (y_1 pow 2 = y_2 pow 2)`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:29:0:__miz3_expression_29_0:0" {miz|!(y_1:complex) (y_2:complex) (y_3:complex) (y_4:complex).
+    (y_1:complex) =
+    (complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+    (y_3:complex) /\
+    (y_2:complex) =
+    (complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+    (y_4:complex) /\
+    (complex_mul:complex->complex->complex) (y_1:complex) (y_3:complex) =
+    (complex_mul:complex->complex->complex) (y_2:complex) (y_4:complex)
+    ==> (complex_pow:complex->num->complex) (y_1:complex) 2 =
+        (complex_pow:complex->num->complex) (y_2:complex) 2 [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "!(y_1:complex) (y_2:complex) (y_3:complex) (y_4:complex).\n    (y_1:complex) =\n    (complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n    (y_3:complex) /\\\n    (y_2:complex) =\n    (complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n    (y_4:complex) /\\\n    (complex_mul:complex->complex->complex) (y_1:complex) (y_3:complex) =\n    (complex_mul:complex->complex->complex) (y_2:complex) (y_4:complex)\n    ==> (complex_pow:complex->num->complex) (y_1:complex) 2 =\n        (complex_pow:complex->num->complex) (y_2:complex) 2"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Angle at centre vs. angle at circumference.                               *)
 (* Formulation from "Real quantifier elimination in practice" paper.         *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
-  `~((c pow 2 = a pow 2 + b pow 2) /\
-     (c pow 2 = x0 pow 2 + (y0 - b) pow 2) /\
-     (y0 * t1 = a + x0) /\
-     (y0 * t2 = a - x0) /\
-     ((Cx(&1) - t1 * t2) * t = t1 + t2) /\
-     (u * (b * t - a) = Cx(&1)) /\
-     (v1 * a + v2 * x0 + v3 * y0 = Cx(&1)))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:41:0:__miz3_expression_41_0:0" {miz|parameter c t1 t2 u b t v1 a v2 x0 v3 y0 be complex;
+~((complex_pow:complex->num->complex) (c:complex) 2 =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex) (a:complex) 2)
+  ((complex_pow:complex->num->complex) (b:complex) 2) /\
+  (complex_pow:complex->num->complex) (c:complex) 2 =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex) (x0:complex) 2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))
+  2) /\
+  (complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =
+  (complex_add:complex->complex->complex) (a:complex) (x0:complex) /\
+  (complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =
+  (complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\
+  (complex_mul:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))
+  (t:complex) =
+  (complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\
+  (complex_mul:complex->complex->complex) (u:complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (b:complex) (t:complex))
+  (a:complex)) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (v1:complex) (a:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (v2:complex) (x0:complex))
+  ((complex_mul:complex->complex->complex) (v3:complex) (y0:complex))) =
+  (Cx:real->complex) ((real_of_num:num->real)1)) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "~((complex_pow:complex->num->complex) (c:complex) 2 =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex) (a:complex) 2)\n  ((complex_pow:complex->num->complex) (b:complex) 2) /\\\n  (complex_pow:complex->num->complex) (c:complex) 2 =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex) (x0:complex) 2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))\n  2) /\\\n  (complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =\n  (complex_add:complex->complex->complex) (a:complex) (x0:complex) /\\\n  (complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =\n  (complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\\\n  (complex_mul:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)1))\n  ((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))\n  (t:complex) =\n  (complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\\\n  (complex_mul:complex->complex->complex) (u:complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (b:complex) (t:complex))\n  (a:complex)) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (v1:complex) (a:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (v2:complex) (x0:complex))\n  ((complex_mul:complex->complex->complex) (v3:complex) (y0:complex))) =\n  (Cx:real->complex) ((real_of_num:num->real)1))"));
+|miz});;
 
-time COMPLEX_ARITH
-  `(c pow 2 = a pow 2 + b pow 2) /\
-   (c pow 2 = x0 pow 2 + (y0 - b) pow 2) /\
-   (y0 * t1 = a + x0) /\
-   (y0 * t2 = a - x0) /\
-   ((Cx(&1) - t1 * t2) * t = t1 + t2) /\
-   (~(a = Cx(&0)) \/ ~(x0 = Cx(&0)) \/ ~(y0 = Cx(&0)))
-   ==> (b * t = a)`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:50:0:__miz3_expression_50_0:0" {miz|parameter c t1 t2 x0 y0 b t a be complex;
+(complex_pow:complex->num->complex) (c:complex) 2 =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex) (a:complex) 2)
+((complex_pow:complex->num->complex) (b:complex) 2) /\
+(complex_pow:complex->num->complex) (c:complex) 2 =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex) (x0:complex) 2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))
+2) /\
+(complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =
+(complex_add:complex->complex->complex) (a:complex) (x0:complex) /\
+(complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =
+(complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\
+(complex_mul:complex->complex->complex)
+((complex_sub:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)1))
+((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))
+(t:complex) =
+(complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\
+(~((a:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) \/
+ ~((x0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) \/
+ ~((y0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)))
+==> (complex_mul:complex->complex->complex) (b:complex) (t:complex) =
+    (a:complex) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_pow:complex->num->complex) (c:complex) 2 =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex) (a:complex) 2)\n((complex_pow:complex->num->complex) (b:complex) 2) /\\\n(complex_pow:complex->num->complex) (c:complex) 2 =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex) (x0:complex) 2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))\n2) /\\\n(complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =\n(complex_add:complex->complex->complex) (a:complex) (x0:complex) /\\\n(complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =\n(complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\\\n(complex_mul:complex->complex->complex)\n((complex_sub:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)1))\n((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))\n(t:complex) =\n(complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\\\n(~((a:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) \\/\n ~((x0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) \\/\n ~((y0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)))\n==> (complex_mul:complex->complex->complex) (b:complex) (t:complex) =\n    (a:complex)"));
+|miz});;
 
-time COMPLEX_ARITH
-  `(c pow 2 = a pow 2 + b pow 2) /\
-   (c pow 2 = x0 pow 2 + (y0 - b) pow 2) /\
-   (y0 * t1 = a + x0) /\
-   (y0 * t2 = a - x0) /\
-   ((Cx(&1) - t1 * t2) * t = t1 + t2) /\
-   (~(a = Cx(&0)) /\ ~(x0 = Cx(&0)) /\ ~(y0 = Cx(&0)))
-   ==> (b * t = a)`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:59:0:__miz3_expression_59_0:0" {miz|parameter c t1 t2 x0 y0 b t a be complex;
+(complex_pow:complex->num->complex) (c:complex) 2 =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex) (a:complex) 2)
+((complex_pow:complex->num->complex) (b:complex) 2) /\
+(complex_pow:complex->num->complex) (c:complex) 2 =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex) (x0:complex) 2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))
+2) /\
+(complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =
+(complex_add:complex->complex->complex) (a:complex) (x0:complex) /\
+(complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =
+(complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\
+(complex_mul:complex->complex->complex)
+((complex_sub:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)1))
+((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))
+(t:complex) =
+(complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\
+~((a:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((x0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((y0:complex) = (Cx:real->complex) ((real_of_num:num->real)0))
+==> (complex_mul:complex->complex->complex) (b:complex) (t:complex) =
+    (a:complex) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_pow:complex->num->complex) (c:complex) 2 =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex) (a:complex) 2)\n((complex_pow:complex->num->complex) (b:complex) 2) /\\\n(complex_pow:complex->num->complex) (c:complex) 2 =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex) (x0:complex) 2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y0:complex) (b:complex))\n2) /\\\n(complex_mul:complex->complex->complex) (y0:complex) (t1:complex) =\n(complex_add:complex->complex->complex) (a:complex) (x0:complex) /\\\n(complex_mul:complex->complex->complex) (y0:complex) (t2:complex) =\n(complex_sub:complex->complex->complex) (a:complex) (x0:complex) /\\\n(complex_mul:complex->complex->complex)\n((complex_sub:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)1))\n((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))\n(t:complex) =\n(complex_add:complex->complex->complex) (t1:complex) (t2:complex) /\\\n~((a:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((x0:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((y0:complex) = (Cx:real->complex) ((real_of_num:num->real)0))\n==> (complex_mul:complex->complex->complex) (b:complex) (t:complex) =\n    (a:complex)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Another example (note we rule out points 1, 2 or 3 coinciding).           *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `((x1 - x0) pow 2 + (y1 - y0) pow 2 =
-   (x2 - x0) pow 2 + (y2 - y0) pow 2) /\
-  ((x2 - x0) pow 2 + (y2 - y0) pow 2 =
-   (x3 - x0) pow 2 + (y3 - y0) pow 2) /\
-  ((x1 - x0') pow 2 + (y1 - y0') pow 2 =
-   (x2 - x0') pow 2 + (y2 - y0') pow 2) /\
-  ((x2 - x0') pow 2 + (y2 - y0') pow 2 =
-   (x3 - x0') pow 2 + (y3 - y0') pow 2) /\
-  (a12 * (x1 - x2) + b12 * (y1 - y2) = Cx(&1)) /\
-  (a13 * (x1 - x3) + b13 * (y1 - y3) = Cx(&1)) /\
-  (a23 * (x2 - x3) + b23 * (y2 - y3) = Cx(&1)) /\
-  ~((x1 - x0) pow 2 + (y1 - y0) pow 2 = Cx(&0))
-  ==> (x0' = x0) /\ (y0' = y0)`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:72:0:__miz3_expression_72_0:0" {miz|parameter a12 b12 a13 b13 a23 x2 x3 b23 y2 y3 x1 y1 x0' x0 y0' y0 be complex;
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))
+2) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))
+2) /\
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))
+2) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x3:complex) (x0:complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y3:complex) (y0:complex))
+2) /\
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x1:complex) (x0':complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y1:complex) (y0':complex))
+2) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))
+2) /\
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))
+2) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x3:complex) (x0':complex))
+2)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (y3:complex) (y0':complex))
+2) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (a12:complex)
+((complex_sub:complex->complex->complex) (x1:complex) (x2:complex)))
+((complex_mul:complex->complex->complex) (b12:complex)
+((complex_sub:complex->complex->complex) (y1:complex) (y2:complex))) =
+(Cx:real->complex) ((real_of_num:num->real)1) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (a13:complex)
+((complex_sub:complex->complex->complex) (x1:complex) (x3:complex)))
+((complex_mul:complex->complex->complex) (b13:complex)
+((complex_sub:complex->complex->complex) (y1:complex) (y3:complex))) =
+(Cx:real->complex) ((real_of_num:num->real)1) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (a23:complex)
+((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))
+((complex_mul:complex->complex->complex) (b23:complex)
+((complex_sub:complex->complex->complex) (y2:complex) (y3:complex))) =
+(Cx:real->complex) ((real_of_num:num->real)1) /\
+~((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))
+  2) =
+  (Cx:real->complex) ((real_of_num:num->real)0))
+==> (x0':complex) = (x0:complex) /\ (y0':complex) = (y0:complex) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))\n2) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))\n2) /\\\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))\n2) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x3:complex) (x0:complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y3:complex) (y0:complex))\n2) /\\\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x1:complex) (x0':complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y1:complex) (y0':complex))\n2) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))\n2) /\\\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))\n2) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x3:complex) (x0':complex))\n2)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (y3:complex) (y0':complex))\n2) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (a12:complex)\n((complex_sub:complex->complex->complex) (x1:complex) (x2:complex)))\n((complex_mul:complex->complex->complex) (b12:complex)\n((complex_sub:complex->complex->complex) (y1:complex) (y2:complex))) =\n(Cx:real->complex) ((real_of_num:num->real)1) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (a13:complex)\n((complex_sub:complex->complex->complex) (x1:complex) (x3:complex)))\n((complex_mul:complex->complex->complex) (b13:complex)\n((complex_sub:complex->complex->complex) (y1:complex) (y3:complex))) =\n(Cx:real->complex) ((real_of_num:num->real)1) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (a23:complex)\n((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))\n((complex_mul:complex->complex->complex) (b23:complex)\n((complex_sub:complex->complex->complex) (y2:complex) (y3:complex))) =\n(Cx:real->complex) ((real_of_num:num->real)1) /\\\n~((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))\n  2) =\n  (Cx:real->complex) ((real_of_num:num->real)0))\n==> (x0':complex) = (x0:complex) /\\ (y0':complex) = (y0:complex)"));
+|miz});;
 
-time COMPLEX_ARITH
- `~(((x1 - x0) pow 2 + (y1 - y0) pow 2 =
-   (x2 - x0) pow 2 + (y2 - y0) pow 2) /\
-  ((x2 - x0) pow 2 + (y2 - y0) pow 2 =
-   (x3 - x0) pow 2 + (y3 - y0) pow 2) /\
-  ((x1 - x0') pow 2 + (y1 - y0') pow 2 =
-   (x2 - x0') pow 2 + (y2 - y0') pow 2) /\
-  ((x2 - x0') pow 2 + (y2 - y0') pow 2 =
-   (x3 - x0') pow 2 + (y3 - y0') pow 2) /\
-  (a12 * (x1 - x2) + b12 * (y1 - y2) = Cx(&1)) /\
-  (a13 * (x1 - x3) + b13 * (y1 - y3) = Cx(&1)) /\
-  (a23 * (x2 - x3) + b23 * (y2 - y3) = Cx(&1)) /\
-  (z * (x0' - x0) = Cx(&1)) /\
-  (z' * (y0' - y0) = Cx(&1)) /\
-  (z'' * ((x1 - x0) pow 2 + (y1 - y0) pow 2) = Cx(&1)) /\
-  (z''' * ((x1 - x09) pow 2 + (y1 - y09) pow 2) = Cx(&1)))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:87:0:__miz3_expression_87_0:0" {miz|parameter a12 b12 a13 b13 a23 x2 x3 b23 y2 y3 z x0' z' y0' z'' x0 y0 z''' x1 x09 y1 y09 be complex;
+~((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))
+  2) =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))
+  2) /\
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))
+  2) =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x3:complex) (x0:complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y3:complex) (y0:complex))
+  2) /\
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x0':complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y1:complex) (y0':complex))
+  2) =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))
+  2) /\
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))
+  2) =
+  (complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x3:complex) (x0':complex))
+  2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y3:complex) (y0':complex))
+  2) /\
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (a12:complex)
+  ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex)))
+  ((complex_mul:complex->complex->complex) (b12:complex)
+  ((complex_sub:complex->complex->complex) (y1:complex) (y2:complex))) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (a13:complex)
+  ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex)))
+  ((complex_mul:complex->complex->complex) (b13:complex)
+  ((complex_sub:complex->complex->complex) (y1:complex) (y3:complex))) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (a23:complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))
+  ((complex_mul:complex->complex->complex) (b23:complex)
+  ((complex_sub:complex->complex->complex) (y2:complex) (y3:complex))) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_mul:complex->complex->complex) (z:complex)
+  ((complex_sub:complex->complex->complex) (x0':complex) (x0:complex)) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_mul:complex->complex->complex) (z':complex)
+  ((complex_sub:complex->complex->complex) (y0':complex) (y0:complex)) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_mul:complex->complex->complex) (z'':complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_pow:complex->num->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))
+   2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))
+  2)) =
+  (Cx:real->complex) ((real_of_num:num->real)1) /\
+  (complex_mul:complex->complex->complex) (z''':complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_pow:complex->num->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    (x09:complex))
+   2)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (y1:complex) (y09:complex))
+  2)) =
+  (Cx:real->complex) ((real_of_num:num->real)1)) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "~((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))\n  2) =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))\n  2) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x0:complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y2:complex) (y0:complex))\n  2) =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x3:complex) (x0:complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y3:complex) (y0:complex))\n  2) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x0':complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y1:complex) (y0':complex))\n  2) =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))\n  2) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x0':complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y2:complex) (y0':complex))\n  2) =\n  (complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x3:complex) (x0':complex))\n  2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y3:complex) (y0':complex))\n  2) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (a12:complex)\n  ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex)))\n  ((complex_mul:complex->complex->complex) (b12:complex)\n  ((complex_sub:complex->complex->complex) (y1:complex) (y2:complex))) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (a13:complex)\n  ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex)))\n  ((complex_mul:complex->complex->complex) (b13:complex)\n  ((complex_sub:complex->complex->complex) (y1:complex) (y3:complex))) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (a23:complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))\n  ((complex_mul:complex->complex->complex) (b23:complex)\n  ((complex_sub:complex->complex->complex) (y2:complex) (y3:complex))) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_mul:complex->complex->complex) (z:complex)\n  ((complex_sub:complex->complex->complex) (x0':complex) (x0:complex)) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_mul:complex->complex->complex) (z':complex)\n  ((complex_sub:complex->complex->complex) (y0':complex) (y0:complex)) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_mul:complex->complex->complex) (z'':complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_pow:complex->num->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x0:complex))\n   2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y1:complex) (y0:complex))\n  2)) =\n  (Cx:real->complex) ((real_of_num:num->real)1) /\\\n  (complex_mul:complex->complex->complex) (z''':complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_pow:complex->num->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x09:complex))\n   2)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (y1:complex) (y09:complex))\n  2)) =\n  (Cx:real->complex) ((real_of_num:num->real)1))"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* These are pure algebraic simplification.                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let LAGRANGE_4 = time COMPLEX_ARITH
- `(((x1 pow 2) + (x2 pow 2) + (x3 pow 2) + (x4 pow 2)) *
-   ((y1 pow 2) + (y2 pow 2) + (y3 pow 2) + (y4 pow 2))) =
-  ((((((x1*y1) - (x2*y2)) - (x3*y3)) - (x4*y4)) pow 2)  +
-   (((((x1*y2) + (x2*y1)) + (x3*y4)) - (x4*y3)) pow 2)  +
-   (((((x1*y3) - (x2*y4)) + (x3*y1)) + (x4*y2)) pow 2)  +
-   (((((x1*y4) + (x2*y3)) - (x3*y2)) + (x4*y1)) pow 2))`;;
+let LAGRANGE_4 = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:108:4:LAGRANGE_4:0" {miz|parameter x1 y4 x2 y3 x3 y2 x4 y1 be complex;
+(complex_mul:complex->complex->complex)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x3:complex) 2)
+((complex_pow:complex->num->complex) (x4:complex) 2))))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (y1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (y2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (y3:complex) 2)
+((complex_pow:complex->num->complex) (y4:complex) 2)))) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (x1:complex) (y1:complex))
+   ((complex_mul:complex->complex->complex) (x2:complex) (y2:complex)))
+  ((complex_mul:complex->complex->complex) (x3:complex) (y3:complex)))
+ ((complex_mul:complex->complex->complex) (x4:complex) (y4:complex)))
+2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (x1:complex)
+     (y2:complex))
+    ((complex_mul:complex->complex->complex) (x2:complex) (y1:complex)))
+   ((complex_mul:complex->complex->complex) (x3:complex) (y4:complex)))
+  ((complex_mul:complex->complex->complex) (x4:complex) (y3:complex)))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (x1:complex)
+     (y3:complex))
+    ((complex_mul:complex->complex->complex) (x2:complex) (y4:complex)))
+   ((complex_mul:complex->complex->complex) (x3:complex) (y1:complex)))
+  ((complex_mul:complex->complex->complex) (x4:complex) (y2:complex)))
+ 2)
+((complex_pow:complex->num->complex)
+ ((complex_add:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (x1:complex) (y4:complex))
+   ((complex_mul:complex->complex->complex) (x2:complex) (y3:complex)))
+  ((complex_mul:complex->complex->complex) (x3:complex) (y2:complex)))
+ ((complex_mul:complex->complex->complex) (x4:complex) (y1:complex)))
+2))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_mul:complex->complex->complex)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x3:complex) 2)\n((complex_pow:complex->num->complex) (x4:complex) 2))))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (y1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (y2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (y3:complex) 2)\n((complex_pow:complex->num->complex) (y4:complex) 2)))) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (x1:complex) (y1:complex))\n   ((complex_mul:complex->complex->complex) (x2:complex) (y2:complex)))\n  ((complex_mul:complex->complex->complex) (x3:complex) (y3:complex)))\n ((complex_mul:complex->complex->complex) (x4:complex) (y4:complex)))\n2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (x1:complex) (y2:complex))\n    ((complex_mul:complex->complex->complex) (x2:complex) (y1:complex)))\n   ((complex_mul:complex->complex->complex) (x3:complex) (y4:complex)))\n  ((complex_mul:complex->complex->complex) (x4:complex) (y3:complex)))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (x1:complex) (y3:complex))\n    ((complex_mul:complex->complex->complex) (x2:complex) (y4:complex)))\n   ((complex_mul:complex->complex->complex) (x3:complex) (y1:complex)))\n  ((complex_mul:complex->complex->complex) (x4:complex) (y2:complex)))\n 2)\n((complex_pow:complex->num->complex)\n ((complex_add:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (x1:complex) (y4:complex))\n   ((complex_mul:complex->complex->complex) (x2:complex) (y3:complex)))\n  ((complex_mul:complex->complex->complex) (x3:complex) (y2:complex)))\n ((complex_mul:complex->complex->complex) (x4:complex) (y1:complex)))\n2)))"));
+|miz});;
 
-let LAGRANGE_8 = time COMPLEX_ARITH
- `((p1 pow 2 + q1 pow 2 + r1 pow 2 + s1 pow 2 + t1 pow 2 + u1 pow 2 + v1 pow 2 + w1 pow 2) *
-   (p2 pow 2 + q2 pow 2 + r2 pow 2 + s2 pow 2 + t2 pow 2 + u2 pow 2 + v2 pow 2 + w2 pow 2)) =
-   ((p1 * p2 - q1 * q2 - r1 * r2 - s1 * s2 - t1 * t2 - u1 * u2 - v1 * v2 - w1* w2) pow 2 +
-    (p1 * q2 + q1 * p2 + r1 * s2 - s1 * r2 + t1 * u2 - u1 * t2 - v1 * w2 + w1* v2) pow 2 +
-    (p1 * r2 - q1 * s2 + r1 * p2 + s1 * q2 + t1 * v2 + u1 * w2 - v1 * t2 - w1* u2) pow 2 +
-    (p1 * s2 + q1 * r2 - r1 * q2 + s1 * p2 + t1 * w2 - u1 * v2 + v1 * u2 - w1* t2) pow 2 +
-    (p1 * t2 - q1 * u2 - r1 * v2 - s1 * w2 + t1 * p2 + u1 * q2 + v1 * r2 + w1* s2) pow 2 +
-    (p1 * u2 + q1 * t2 - r1 * w2 + s1 * v2 - t1 * q2 + u1 * p2 - v1 * s2 + w1* r2) pow 2 +
-    (p1 * v2 + q1 * w2 + r1 * t2 - s1 * u2 - t1 * r2 + u1 * s2 + v1 * p2 - w1* q2) pow 2 +
-    (p1 * w2 - q1 * v2 + r1 * u2 + s1 * t2 - t1 * s2 - u1 * r2 + v1 * q2 + w1* p2) pow 2)`;;
+let LAGRANGE_8 = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:116:4:LAGRANGE_8:0" {miz|parameter p1 w2 q1 v2 r1 u2 s1 t2 t1 s2 u1 r2 v1 q2 w1 p2 be complex;
+(complex_mul:complex->complex->complex)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (p1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (q1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (r1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (s1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (t1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (u1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (v1:complex) 2)
+((complex_pow:complex->num->complex) (w1:complex) 2))))))))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (p2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (q2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (r2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (s2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (t2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (u2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (v2:complex) 2)
+((complex_pow:complex->num->complex) (w2:complex) 2)))))))) =
+(complex_add:complex->complex->complex)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_sub:complex->complex->complex)
+      ((complex_sub:complex->complex->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_mul:complex->complex->complex) (p1:complex)
+        (p2:complex))
+       ((complex_mul:complex->complex->complex) (q1:complex)
+       (q2:complex)))
+      ((complex_mul:complex->complex->complex) (r1:complex)
+      (r2:complex)))
+     ((complex_mul:complex->complex->complex) (s1:complex)
+     (s2:complex)))
+    ((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))
+   ((complex_mul:complex->complex->complex) (u1:complex) (u2:complex)))
+  ((complex_mul:complex->complex->complex) (v1:complex) (v2:complex)))
+ ((complex_mul:complex->complex->complex) (w1:complex) (w2:complex)))
+2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (p1:complex) (q2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (q1:complex) (p2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (r1:complex) (s2:complex))
+   ((complex_mul:complex->complex->complex) (s1:complex) (r2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (t1:complex)
+     (u2:complex))
+    ((complex_mul:complex->complex->complex) (u1:complex) (t2:complex)))
+   ((complex_mul:complex->complex->complex) (v1:complex) (w2:complex)))
+  ((complex_mul:complex->complex->complex) (w1:complex) (v2:complex))))))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (p1:complex) (r2:complex))
+   ((complex_mul:complex->complex->complex) (q1:complex) (s2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (r1:complex) (p2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (s1:complex) (q2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (t1:complex) (v2:complex))
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (u1:complex) (w2:complex))
+   ((complex_mul:complex->complex->complex) (v1:complex) (t2:complex)))
+  ((complex_mul:complex->complex->complex) (w1:complex) (u2:complex)))))))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (p1:complex) (s2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (q1:complex) (r2:complex))
+   ((complex_mul:complex->complex->complex) (r1:complex) (q2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (s1:complex) (p2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (t1:complex) (w2:complex))
+   ((complex_mul:complex->complex->complex) (u1:complex) (v2:complex)))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (v1:complex) (u2:complex))
+  ((complex_mul:complex->complex->complex) (w1:complex) (t2:complex)))))))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex) (p1:complex)
+      (t2:complex))
+     ((complex_mul:complex->complex->complex) (q1:complex)
+     (u2:complex)))
+    ((complex_mul:complex->complex->complex) (r1:complex) (v2:complex)))
+   ((complex_mul:complex->complex->complex) (s1:complex) (w2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (t1:complex) (p2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (u1:complex) (q2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (v1:complex) (r2:complex))
+  ((complex_mul:complex->complex->complex) (w1:complex) (s2:complex))))))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (p1:complex) (u2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (q1:complex) (t2:complex))
+   ((complex_mul:complex->complex->complex) (r1:complex) (w2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (s1:complex) (v2:complex))
+   ((complex_mul:complex->complex->complex) (t1:complex) (q2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (u1:complex) (p2:complex))
+   ((complex_mul:complex->complex->complex) (v1:complex) (s2:complex)))
+  ((complex_mul:complex->complex->complex) (w1:complex) (r2:complex))))))
+ 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (p1:complex) (v2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (q1:complex) (w2:complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex) (r1:complex)
+     (t2:complex))
+    ((complex_mul:complex->complex->complex) (s1:complex) (u2:complex)))
+   ((complex_mul:complex->complex->complex) (t1:complex) (r2:complex)))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (u1:complex) (s2:complex))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (v1:complex) (p2:complex))
+  ((complex_mul:complex->complex->complex) (w1:complex) (q2:complex)))))))
+ 2)
+((complex_pow:complex->num->complex)
+ ((complex_add:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex) (p1:complex) (w2:complex))
+  ((complex_mul:complex->complex->complex) (q1:complex) (v2:complex)))
+ ((complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (r1:complex) (u2:complex))
+ ((complex_add:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (s1:complex) (t2:complex))
+   ((complex_mul:complex->complex->complex) (t1:complex) (s2:complex)))
+  ((complex_mul:complex->complex->complex) (u1:complex) (r2:complex)))
+ ((complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (v1:complex) (q2:complex))
+ ((complex_mul:complex->complex->complex) (w1:complex) (p2:complex))))))
+2))))))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_mul:complex->complex->complex)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (p1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (q1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (r1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (s1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (t1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (u1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (v1:complex) 2)\n((complex_pow:complex->num->complex) (w1:complex) 2))))))))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (p2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (q2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (r2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (s2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (t2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (u2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (v2:complex) 2)\n((complex_pow:complex->num->complex) (w2:complex) 2)))))))) =\n(complex_add:complex->complex->complex)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_sub:complex->complex->complex)\n      ((complex_sub:complex->complex->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_mul:complex->complex->complex) (p1:complex) (p2:complex))\n       ((complex_mul:complex->complex->complex) (q1:complex) (q2:complex)))\n      ((complex_mul:complex->complex->complex) (r1:complex) (r2:complex)))\n     ((complex_mul:complex->complex->complex) (s1:complex) (s2:complex)))\n    ((complex_mul:complex->complex->complex) (t1:complex) (t2:complex)))\n   ((complex_mul:complex->complex->complex) (u1:complex) (u2:complex)))\n  ((complex_mul:complex->complex->complex) (v1:complex) (v2:complex)))\n ((complex_mul:complex->complex->complex) (w1:complex) (w2:complex)))\n2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (p1:complex) (q2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (q1:complex) (p2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (r1:complex) (s2:complex))\n   ((complex_mul:complex->complex->complex) (s1:complex) (r2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (t1:complex) (u2:complex))\n    ((complex_mul:complex->complex->complex) (u1:complex) (t2:complex)))\n   ((complex_mul:complex->complex->complex) (v1:complex) (w2:complex)))\n  ((complex_mul:complex->complex->complex) (w1:complex) (v2:complex))))))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (p1:complex) (r2:complex))\n   ((complex_mul:complex->complex->complex) (q1:complex) (s2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (r1:complex) (p2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (s1:complex) (q2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (t1:complex) (v2:complex))\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (u1:complex) (w2:complex))\n   ((complex_mul:complex->complex->complex) (v1:complex) (t2:complex)))\n  ((complex_mul:complex->complex->complex) (w1:complex) (u2:complex)))))))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (p1:complex) (s2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (q1:complex) (r2:complex))\n   ((complex_mul:complex->complex->complex) (r1:complex) (q2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (s1:complex) (p2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (t1:complex) (w2:complex))\n   ((complex_mul:complex->complex->complex) (u1:complex) (v2:complex)))\n  ((complex_sub:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (v1:complex) (u2:complex))\n  ((complex_mul:complex->complex->complex) (w1:complex) (t2:complex)))))))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_sub:complex->complex->complex)\n      ((complex_mul:complex->complex->complex) (p1:complex) (t2:complex))\n     ((complex_mul:complex->complex->complex) (q1:complex) (u2:complex)))\n    ((complex_mul:complex->complex->complex) (r1:complex) (v2:complex)))\n   ((complex_mul:complex->complex->complex) (s1:complex) (w2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (t1:complex) (p2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (u1:complex) (q2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (v1:complex) (r2:complex))\n  ((complex_mul:complex->complex->complex) (w1:complex) (s2:complex))))))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (p1:complex) (u2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (q1:complex) (t2:complex))\n   ((complex_mul:complex->complex->complex) (r1:complex) (w2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (s1:complex) (v2:complex))\n   ((complex_mul:complex->complex->complex) (t1:complex) (q2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (u1:complex) (p2:complex))\n   ((complex_mul:complex->complex->complex) (v1:complex) (s2:complex)))\n  ((complex_mul:complex->complex->complex) (w1:complex) (r2:complex))))))\n 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (p1:complex) (v2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (q1:complex) (w2:complex))\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex) (r1:complex) (t2:complex))\n    ((complex_mul:complex->complex->complex) (s1:complex) (u2:complex)))\n   ((complex_mul:complex->complex->complex) (t1:complex) (r2:complex)))\n  ((complex_add:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (u1:complex) (s2:complex))\n  ((complex_sub:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (v1:complex) (p2:complex))\n  ((complex_mul:complex->complex->complex) (w1:complex) (q2:complex)))))))\n 2)\n((complex_pow:complex->num->complex)\n ((complex_add:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_mul:complex->complex->complex) (p1:complex) (w2:complex))\n  ((complex_mul:complex->complex->complex) (q1:complex) (v2:complex)))\n ((complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (r1:complex) (u2:complex))\n ((complex_add:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (s1:complex) (t2:complex))\n   ((complex_mul:complex->complex->complex) (t1:complex) (s2:complex)))\n  ((complex_mul:complex->complex->complex) (u1:complex) (r2:complex)))\n ((complex_add:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (v1:complex) (q2:complex))\n ((complex_mul:complex->complex->complex) (w1:complex) (p2:complex))))))\n2)))))))"));
+|miz});;
 
-let LIOUVILLE = time COMPLEX_ARITH
- `((x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 2) =
-  (Cx(&1 / &6) * ((x1 + x2) pow 4 + (x1 + x3) pow 4 + (x1 + x4) pow 4 +
-                (x2 + x3) pow 4 + (x2 + x4) pow 4 + (x3 + x4) pow 4) +
-   Cx(&1 / &6) * ((x1 - x2) pow 4 + (x1 - x3) pow 4 + (x1 - x4) pow 4 +
-                (x2 - x3) pow 4 + (x2 - x4) pow 4 + (x3 - x4) pow 4))`;;
+let LIOUVILLE = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:128:4:LIOUVILLE:0" {miz|parameter x1 x2 x3 x4 be complex;
+(complex_pow:complex->num->complex)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x3:complex) 2)
+((complex_pow:complex->num->complex) (x4:complex) 2))))
+2 =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex)
+ ((real_div:real->real->real) ((real_of_num:num->real)1)
+ ((real_of_num:num->real)6)))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))
+ 4)
+((complex_pow:complex->num->complex)
+ ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))
+4)))))))
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex)
+ ((real_div:real->real->real) ((real_of_num:num->real)1)
+ ((real_of_num:num->real)6)))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+ 4)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))
+ 4)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))
+4))))))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_pow:complex->num->complex)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x3:complex) 2)\n((complex_pow:complex->num->complex) (x4:complex) 2))))\n2 =\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex)\n ((real_div:real->real->real) ((real_of_num:num->real)1)\n ((real_of_num:num->real)6)))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))\n 4)\n((complex_pow:complex->num->complex)\n ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))\n4)))))))\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex)\n ((real_div:real->real->real) ((real_of_num:num->real)1)\n ((real_of_num:num->real)6)))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n 4)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))\n 4)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))\n4)))))))"));
+|miz});;
 
-let FLECK = time COMPLEX_ARITH
- `((x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 3) =
-  (Cx(&1 / &60) * ((x1 + x2 + x3) pow 6 + (x1 + x2 - x3) pow 6 +
-                 (x1 - x2 + x3) pow 6 + (x1 - x2 - x3) pow 6 +
-                 (x1 + x2 + x4) pow 6 + (x1 + x2 - x4) pow 6 +
-                 (x1 - x2 + x4) pow 6 + (x1 - x2 - x4) pow 6 +
-                 (x1 + x3 + x4) pow 6 + (x1 + x3 - x4) pow 6 +
-                 (x1 - x3 + x4) pow 6 + (x1 - x3 - x4) pow 6 +
-                 (x2 + x3 + x4) pow 6 + (x2 + x3 - x4) pow 6 +
-                 (x2 - x3 + x4) pow 6 + (x2 - x3 - x4) pow 6) +
-   Cx(&1 / &30) * ((x1 + x2) pow 6 + (x1 - x2) pow 6 +
-                 (x1 + x3) pow 6 + (x1 - x3) pow 6 +
-                 (x1 + x4) pow 6 + (x1 - x4) pow 6 +
-                 (x2 + x3) pow 6 + (x2 - x3) pow 6 +
-                 (x2 + x4) pow 6 + (x2 - x4) pow 6 +
-                 (x3 + x4) pow 6 + (x3 - x4) pow 6) +
-   Cx(&3 / &5) *  (x1 pow 6 + x2 pow 6 + x3 pow 6 + x4 pow 6))`;;
+let FLECK = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:135:4:FLECK:0" {miz|parameter x1 x2 x3 x4 be complex;
+(complex_pow:complex->num->complex)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x1:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x2:complex) 2)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x3:complex) 2)
+((complex_pow:complex->num->complex) (x4:complex) 2))))
+3 =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex)
+ ((real_div:real->real->real) ((real_of_num:num->real)1)
+ ((real_of_num:num->real)60)))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex) (x2:complex) (x3:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  (x3:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  (x3:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex) (x2:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  (x4:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  (x4:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+  (x4:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+  (x4:complex))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x2:complex)
+  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x2:complex)
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))
+ 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  (x4:complex))
+ 6)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+ (x4:complex))
+6)))))))))))))))))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((Cx:real->complex)
+  ((real_div:real->real->real) ((real_of_num:num->real)1)
+  ((real_of_num:num->real)30)))
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))
+  6)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))
+  6)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))
+ 6)))))))))))))
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex)
+ ((real_div:real->real->real) ((real_of_num:num->real)3)
+ ((real_of_num:num->real)5)))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x1:complex) 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x2:complex) 6)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex) (x3:complex) 6)
+((complex_pow:complex->num->complex) (x4:complex) 6)))))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_pow:complex->num->complex)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x1:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x2:complex) 2)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x3:complex) 2)\n((complex_pow:complex->num->complex) (x4:complex) 2))))\n3 =\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex)\n ((real_div:real->real->real) ((real_of_num:num->real)1)\n ((real_of_num:num->real)60)))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex) (x2:complex) (x3:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  (x3:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  (x3:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex) (x2:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  (x4:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  (x4:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n  (x4:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n  (x4:complex))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x2:complex)\n  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x2:complex)\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  (x4:complex))\n 6)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n (x4:complex))\n6)))))))))))))))))\n((complex_add:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((Cx:real->complex)\n  ((real_div:real->real->real) ((real_of_num:num->real)1)\n  ((real_of_num:num->real)30)))\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))\n  6)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))\n  6)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))\n 6)))))))))))))\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex)\n ((real_div:real->real->real) ((real_of_num:num->real)3)\n ((real_of_num:num->real)5)))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x1:complex) 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x2:complex) 6)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex) (x3:complex) 6)\n((complex_pow:complex->num->complex) (x4:complex) 6))))))"));
+|miz});;
 
-let HURWITZ = time COMPLEX_ARITH
- `!x1 x2 x3 x4.
-    (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 4 =
-    Cx(&1 / &840) * ((x1 + x2 + x3 + x4) pow 8 +
-                     (x1 + x2 + x3 - x4) pow 8 +
-                     (x1 + x2 - x3 + x4) pow 8 +
-                     (x1 + x2 - x3 - x4) pow 8 +
-                     (x1 - x2 + x3 + x4) pow 8 +
-                     (x1 - x2 + x3 - x4) pow 8 +
-                     (x1 - x2 - x3 + x4) pow 8 +
-                     (x1 - x2 - x3 - x4) pow 8) +
-    Cx(&1 / &5040) * ((Cx(&2) * x1 + x2 + x3) pow 8 +
-                      (Cx(&2) * x1 + x2 - x3) pow 8 +
-                      (Cx(&2) * x1 - x2 + x3) pow 8 +
-                      (Cx(&2) * x1 - x2 - x3) pow 8 +
-                      (Cx(&2) * x1 + x2 + x4) pow 8 +
-                      (Cx(&2) * x1 + x2 - x4) pow 8 +
-                      (Cx(&2) * x1 - x2 + x4) pow 8 +
-                      (Cx(&2) * x1 - x2 - x4) pow 8 +
-                      (Cx(&2) * x1 + x3 + x4) pow 8 +
-                      (Cx(&2) * x1 + x3 - x4) pow 8 +
-                      (Cx(&2) * x1 - x3 + x4) pow 8 +
-                      (Cx(&2) * x1 - x3 - x4) pow 8 +
-                      (Cx(&2) * x2 + x3 + x4) pow 8 +
-                      (Cx(&2) * x2 + x3 - x4) pow 8 +
-                      (Cx(&2) * x2 - x3 + x4) pow 8 +
-                      (Cx(&2) * x2 - x3 - x4) pow 8 +
-                      (x1 + Cx(&2) * x2 + x3) pow 8 +
-                      (x1 + Cx(&2) * x2 - x3) pow 8 +
-                      (x1 - Cx(&2) * x2 + x3) pow 8 +
-                      (x1 - Cx(&2) * x2 - x3) pow 8 +
-                      (x1 + Cx(&2) * x2 + x4) pow 8 +
-                      (x1 + Cx(&2) * x2 - x4) pow 8 +
-                      (x1 - Cx(&2) * x2 + x4) pow 8 +
-                      (x1 - Cx(&2) * x2 - x4) pow 8 +
-                      (x1 + Cx(&2) * x3 + x4) pow 8 +
-                      (x1 + Cx(&2) * x3 - x4) pow 8 +
-                      (x1 - Cx(&2) * x3 + x4) pow 8 +
-                      (x1 - Cx(&2) * x3 - x4) pow 8 +
-                      (x2 + Cx(&2) * x3 + x4) pow 8 +
-                      (x2 + Cx(&2) * x3 - x4) pow 8 +
-                      (x2 - Cx(&2) * x3 + x4) pow 8 +
-                      (x2 - Cx(&2) * x3 - x4) pow 8 +
-                      (x1 + x2 + Cx(&2) * x3) pow 8 +
-                      (x1 + x2 - Cx(&2) * x3) pow 8 +
-                      (x1 - x2 + Cx(&2) * x3) pow 8 +
-                      (x1 - x2 - Cx(&2) * x3) pow 8 +
-                      (x1 + x2 + Cx(&2) * x4) pow 8 +
-                      (x1 + x2 - Cx(&2) * x4) pow 8 +
-                      (x1 - x2 + Cx(&2) * x4) pow 8 +
-                      (x1 - x2 - Cx(&2) * x4) pow 8 +
-                      (x1 + x3 + Cx(&2) * x4) pow 8 +
-                      (x1 + x3 - Cx(&2) * x4) pow 8 +
-                      (x1 - x3 + Cx(&2) * x4) pow 8 +
-                      (x1 - x3 - Cx(&2) * x4) pow 8 +
-                      (x2 + x3 + Cx(&2) * x4) pow 8 +
-                      (x2 + x3 - Cx(&2) * x4) pow 8 +
-                      (x2 - x3 + Cx(&2) * x4) pow 8 +
-                      (x2 - x3 - Cx(&2) * x4) pow 8) +
-     Cx(&1 / &84) * ((x1 + x2) pow 8 + (x1 - x2) pow 8 +
-                     (x1 + x3) pow 8 + (x1 - x3) pow 8 +
-                     (x1 + x4) pow 8 + (x1 - x4) pow 8 +
-                     (x2 + x3) pow 8 + (x2 - x3) pow 8 +
-                     (x2 + x4) pow 8 + (x2 - x4) pow 8 +
-                     (x3 + x4) pow 8 + (x3 - x4) pow 8) +
-     Cx(&1 / &840) * ((Cx(&2) * x1) pow 8 + (Cx(&2) * x2) pow 8 +
-                      (Cx(&2) * x3) pow 8 + (Cx(&2) * x4) pow 8)`;;
+let HURWITZ = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:153:4:HURWITZ:0" {miz|!(x1:complex) (x2:complex) (x3:complex) (x4:complex).
+    (complex_pow:complex->num->complex)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex) (x1:complex) 2)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex) (x2:complex) 2)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex) (x3:complex) 2)
+    ((complex_pow:complex->num->complex) (x4:complex) 2))))
+    4 =
+    (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex)
+     ((real_div:real->real->real) ((real_of_num:num->real)1)
+     ((real_of_num:num->real)840)))
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex) (x1:complex)
+      ((complex_add:complex->complex->complex) (x2:complex)
+      ((complex_add:complex->complex->complex) (x3:complex)
+      (x4:complex))))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex) (x1:complex)
+      ((complex_add:complex->complex->complex) (x2:complex)
+      ((complex_sub:complex->complex->complex) (x3:complex)
+      (x4:complex))))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex) (x1:complex)
+      ((complex_add:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x3:complex))
+      (x4:complex)))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex) (x1:complex)
+      ((complex_sub:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x3:complex))
+      (x4:complex)))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x2:complex))
+      ((complex_add:complex->complex->complex) (x3:complex)
+      (x4:complex)))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x2:complex))
+      ((complex_sub:complex->complex->complex) (x3:complex)
+      (x4:complex)))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_add:complex->complex->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x2:complex))
+       (x3:complex))
+      (x4:complex))
+     8)
+    ((complex_pow:complex->num->complex)
+     ((complex_sub:complex->complex->complex)
+      ((complex_sub:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x2:complex))
+      (x3:complex))
+     (x4:complex))
+    8)))))))))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex)
+      ((real_div:real->real->real) ((real_of_num:num->real)1)
+      ((real_of_num:num->real)5040)))
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_add:complex->complex->complex) (x2:complex)
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x2:complex))
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x2:complex))
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_add:complex->complex->complex) (x2:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x2:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x2:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_add:complex->complex->complex) (x3:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x1:complex))
+       ((complex_sub:complex->complex->complex) (x3:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x3:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x1:complex))
+        (x3:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       ((complex_add:complex->complex->complex) (x3:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       ((complex_sub:complex->complex->complex) (x3:complex)
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x2:complex))
+        (x3:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex)
+         ((complex_mul:complex->complex->complex)
+          ((Cx:real->complex) ((real_of_num:num->real)2))
+         (x2:complex))
+        (x3:complex))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex)))
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex)))
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x2:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x2:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x2:complex)
+        ((complex_mul:complex->complex->complex)
+         ((Cx:real->complex) ((real_of_num:num->real)2))
+        (x3:complex)))
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x3:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x3:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x2:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x2:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x3:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x2:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x2:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_add:complex->complex->complex) (x3:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       ((complex_sub:complex->complex->complex) (x3:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x3:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x1:complex)
+        (x3:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex)))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_add:complex->complex->complex) (x3:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       ((complex_sub:complex->complex->complex) (x3:complex)
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex))))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex)
+        ((complex_sub:complex->complex->complex) (x2:complex)
+        (x3:complex))
+       ((complex_mul:complex->complex->complex)
+        ((Cx:real->complex) ((real_of_num:num->real)2))
+       (x4:complex)))
+      8)
+     ((complex_pow:complex->num->complex)
+      ((complex_sub:complex->complex->complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x3:complex))
+      ((complex_mul:complex->complex->complex)
+       ((Cx:real->complex) ((real_of_num:num->real)2))
+      (x4:complex)))
+     8)))))))))))))))))))))))))))))))))))))))))))))))))
+    ((complex_add:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex)
+      ((real_div:real->real->real) ((real_of_num:num->real)1)
+      ((real_of_num:num->real)84)))
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       (x2:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x2:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x1:complex)
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex) (x1:complex)
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x3:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x2:complex)
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_sub:complex->complex->complex) (x2:complex)
+       (x4:complex))
+      8)
+     ((complex_add:complex->complex->complex)
+      ((complex_pow:complex->num->complex)
+       ((complex_add:complex->complex->complex) (x3:complex)
+       (x4:complex))
+      8)
+     ((complex_pow:complex->num->complex)
+      ((complex_sub:complex->complex->complex) (x3:complex)
+      (x4:complex))
+     8)))))))))))))
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex)
+     ((real_div:real->real->real) ((real_of_num:num->real)1)
+     ((real_of_num:num->real)840)))
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_mul:complex->complex->complex)
+       ((Cx:real->complex) ((real_of_num:num->real)2))
+      (x1:complex))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_mul:complex->complex->complex)
+       ((Cx:real->complex) ((real_of_num:num->real)2))
+      (x2:complex))
+     8)
+    ((complex_add:complex->complex->complex)
+     ((complex_pow:complex->num->complex)
+      ((complex_mul:complex->complex->complex)
+       ((Cx:real->complex) ((real_of_num:num->real)2))
+      (x3:complex))
+     8)
+    ((complex_pow:complex->num->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x4:complex))
+    8))))))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "!(x1:complex) (x2:complex) (x3:complex) (x4:complex).\n    (complex_pow:complex->num->complex)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex) (x1:complex) 2)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex) (x2:complex) 2)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex) (x3:complex) 2)\n    ((complex_pow:complex->num->complex) (x4:complex) 2))))\n    4 =\n    (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex)\n     ((real_div:real->real->real) ((real_of_num:num->real)1)\n     ((real_of_num:num->real)840)))\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex) (x1:complex)\n      ((complex_add:complex->complex->complex) (x2:complex)\n      ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex) (x1:complex)\n      ((complex_add:complex->complex->complex) (x2:complex)\n      ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex) (x1:complex)\n      ((complex_add:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n      (x4:complex)))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex) (x1:complex)\n      ((complex_sub:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n      (x4:complex)))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n      ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n      ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_add:complex->complex->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n       (x3:complex))\n      (x4:complex))\n     8)\n    ((complex_pow:complex->num->complex)\n     ((complex_sub:complex->complex->complex)\n      ((complex_sub:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n      (x3:complex))\n     (x4:complex))\n    8)))))))))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex)\n      ((real_div:real->real->real) ((real_of_num:num->real)1)\n      ((real_of_num:num->real)5040)))\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_add:complex->complex->complex) (x2:complex) (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x2:complex))\n       (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x2:complex))\n       (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_add:complex->complex->complex) (x2:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x2:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x2:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x1:complex))\n       ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x3:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x1:complex))\n        (x3:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x2:complex))\n        (x3:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex)\n         ((complex_mul:complex->complex->complex)\n          ((Cx:real->complex) ((real_of_num:num->real)2))\n         (x2:complex))\n        (x3:complex))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex)))\n       (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex)))\n       (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x2:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x2:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x2:complex)\n        ((complex_mul:complex->complex->complex)\n         ((Cx:real->complex) ((real_of_num:num->real)2))\n        (x3:complex)))\n       (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x3:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex) (x2:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x3:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x3:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex) (x2:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_add:complex->complex->complex) (x3:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex)\n       ((complex_sub:complex->complex->complex) (x3:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex)))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_add:complex->complex->complex) (x3:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex)\n       ((complex_sub:complex->complex->complex) (x3:complex)\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex))))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex)\n        ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n       ((complex_mul:complex->complex->complex)\n        ((Cx:real->complex) ((real_of_num:num->real)2))\n       (x4:complex)))\n      8)\n     ((complex_pow:complex->num->complex)\n      ((complex_sub:complex->complex->complex)\n       ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n      ((complex_mul:complex->complex->complex)\n       ((Cx:real->complex) ((real_of_num:num->real)2))\n      (x4:complex)))\n     8)))))))))))))))))))))))))))))))))))))))))))))))))\n    ((complex_add:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex)\n      ((real_div:real->real->real) ((real_of_num:num->real)1)\n      ((real_of_num:num->real)84)))\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))\n      8)\n     ((complex_add:complex->complex->complex)\n      ((complex_pow:complex->num->complex)\n       ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))\n      8)\n     ((complex_pow:complex->num->complex)\n      ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))\n     8)))))))))))))\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex)\n     ((real_div:real->real->real) ((real_of_num:num->real)1)\n     ((real_of_num:num->real)840)))\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_mul:complex->complex->complex)\n       ((Cx:real->complex) ((real_of_num:num->real)2))\n      (x1:complex))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_mul:complex->complex->complex)\n       ((Cx:real->complex) ((real_of_num:num->real)2))\n      (x2:complex))\n     8)\n    ((complex_add:complex->complex->complex)\n     ((complex_pow:complex->num->complex)\n      ((complex_mul:complex->complex->complex)\n       ((Cx:real->complex) ((real_of_num:num->real)2))\n      (x3:complex))\n     8)\n    ((complex_pow:complex->num->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x4:complex))\n    8)))))))"));
+|miz});;
 
-let SCHUR = time COMPLEX_ARITH
- `Cx(&22680) * (x1 pow 2 + x2 pow 2 + x3 pow 2 + x4 pow 2) pow 5 =
-  Cx(&9) * ((Cx(&2) * x1) pow 10 +
-            (Cx(&2) * x2) pow 10 +
-            (Cx(&2) * x3) pow 10 +
-            (Cx(&2) * x4) pow 10) +
-  Cx(&180) * ((x1 + x2) pow 10 + (x1 - x2) pow 10 +
-              (x1 + x3) pow 10 + (x1 - x3) pow 10 +
-              (x1 + x4) pow 10 + (x1 - x4) pow 10 +
-              (x2 + x3) pow 10 + (x2 - x3) pow 10 +
-              (x2 + x4) pow 10 + (x2 - x4) pow 10 +
-              (x3 + x4) pow 10 + (x3 - x4) pow 10) +
-  ((Cx(&2) * x1 + x2 + x3) pow 10 +
-   (Cx(&2) * x1 + x2 - x3) pow 10 +
-   (Cx(&2) * x1 - x2 + x3) pow 10 +
-   (Cx(&2) * x1 - x2 - x3) pow 10 +
-   (Cx(&2) * x1 + x2 + x4) pow 10 +
-   (Cx(&2) * x1 + x2 - x4) pow 10 +
-   (Cx(&2) * x1 - x2 + x4) pow 10 +
-   (Cx(&2) * x1 - x2 - x4) pow 10 +
-   (Cx(&2) * x1 + x3 + x4) pow 10 +
-   (Cx(&2) * x1 + x3 - x4) pow 10 +
-   (Cx(&2) * x1 - x3 + x4) pow 10 +
-   (Cx(&2) * x1 - x3 - x4) pow 10 +
-   (Cx(&2) * x2 + x3 + x4) pow 10 +
-   (Cx(&2) * x2 + x3 - x4) pow 10 +
-   (Cx(&2) * x2 - x3 + x4) pow 10 +
-   (Cx(&2) * x2 - x3 - x4) pow 10 +
-   (x1 + Cx(&2) * x2 + x3) pow 10 +
-   (x1 + Cx(&2) * x2 - x3) pow 10 +
-   (x1 - Cx(&2) * x2 + x3) pow 10 +
-   (x1 - Cx(&2) * x2 - x3) pow 10 +
-   (x1 + Cx(&2) * x2 + x4) pow 10 +
-   (x1 + Cx(&2) * x2 - x4) pow 10 +
-   (x1 - Cx(&2) * x2 + x4) pow 10 +
-   (x1 - Cx(&2) * x2 - x4) pow 10 +
-   (x1 + Cx(&2) * x3 + x4) pow 10 +
-   (x1 + Cx(&2) * x3 - x4) pow 10 +
-   (x1 - Cx(&2) * x3 + x4) pow 10 +
-   (x1 - Cx(&2) * x3 - x4) pow 10 +
-   (x2 + Cx(&2) * x3 + x4) pow 10 +
-   (x2 + Cx(&2) * x3 - x4) pow 10 +
-   (x2 - Cx(&2) * x3 + x4) pow 10 +
-   (x2 - Cx(&2) * x3 - x4) pow 10 +
-   (x1 + x2 + Cx(&2) * x3) pow 10 +
-   (x1 + x2 - Cx(&2) * x3) pow 10 +
-   (x1 - x2 + Cx(&2) * x3) pow 10 +
-   (x1 - x2 - Cx(&2) * x3) pow 10 +
-   (x1 + x2 + Cx(&2) * x4) pow 10 +
-   (x1 + x2 - Cx(&2) * x4) pow 10 +
-   (x1 - x2 + Cx(&2) * x4) pow 10 +
-   (x1 - x2 - Cx(&2) * x4) pow 10 +
-   (x1 + x3 + Cx(&2) * x4) pow 10 +
-   (x1 + x3 - Cx(&2) * x4) pow 10 +
-   (x1 - x3 + Cx(&2) * x4) pow 10 +
-   (x1 - x3 - Cx(&2) * x4) pow 10 +
-   (x2 + x3 + Cx(&2) * x4) pow 10 +
-   (x2 + x3 - Cx(&2) * x4) pow 10 +
-   (x2 - x3 + Cx(&2) * x4) pow 10 +
-   (x2 - x3 - Cx(&2) * x4) pow 10) +
-  Cx(&9) * ((x1 + x2 + x3 + x4) pow 10 +
-            (x1 + x2 + x3 - x4) pow 10 +
-            (x1 + x2 - x3 + x4) pow 10 +
-            (x1 + x2 - x3 - x4) pow 10 +
-            (x1 - x2 + x3 + x4) pow 10 +
-            (x1 - x2 + x3 - x4) pow 10 +
-            (x1 - x2 - x3 + x4) pow 10 +
-            (x1 - x2 - x3 - x4) pow 10)`;;
+let SCHUR = (Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:221:4:SCHUR:0" {miz|parameter x1 x2 x3 x4 be complex;
+(complex_mul:complex->complex->complex)
+((Cx:real->complex) ((real_of_num:num->real)22680))
+((complex_pow:complex->num->complex)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex) (x1:complex) 2)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex) (x2:complex) 2)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex) (x3:complex) 2)
+ ((complex_pow:complex->num->complex) (x4:complex) 2))))
+5) =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)9))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)2))
+  (x1:complex))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)2))
+  (x2:complex))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)2))
+  (x3:complex))
+ 10)
+((complex_pow:complex->num->complex)
+ ((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+ (x4:complex))
+10)))))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)180))
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))
+  10)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))
+ 10)))))))))))))
+((complex_add:complex->complex->complex)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x2:complex))
+   (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x2:complex))
+   (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x2:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x2:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x1:complex))
+   ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x3:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x1:complex))
+    (x3:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x2:complex))
+    (x3:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((Cx:real->complex) ((real_of_num:num->real)2))
+     (x2:complex))
+    (x3:complex))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex)))
+   (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex)))
+   (x3:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x2:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x2:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x2:complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    (x3:complex)))
+   (x4:complex))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x3:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex) (x2:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x3:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x3:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex) (x2:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_add:complex->complex->complex) (x3:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x1:complex)
+   ((complex_sub:complex->complex->complex) (x3:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex)))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_add:complex->complex->complex) (x3:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex) (x2:complex)
+   ((complex_sub:complex->complex->complex) (x3:complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex))))
+  10)
+ ((complex_add:complex->complex->complex)
+  ((complex_pow:complex->num->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   (x4:complex)))
+  10)
+ ((complex_pow:complex->num->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)2))
+  (x4:complex)))
+ 10))))))))))))))))))))))))))))))))))))))))))))))))
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)9))
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex) (x2:complex)
+  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex) (x2:complex)
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  (x4:complex)))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex) (x1:complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+  (x4:complex)))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))
+ 10)
+((complex_add:complex->complex->complex)
+ ((complex_pow:complex->num->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+   (x3:complex))
+  (x4:complex))
+ 10)
+((complex_pow:complex->num->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))
+  (x3:complex))
+ (x4:complex))
+10))))))))))) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_mul:complex->complex->complex)\n((Cx:real->complex) ((real_of_num:num->real)22680))\n((complex_pow:complex->num->complex)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex) (x1:complex) 2)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex) (x2:complex) 2)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex) (x3:complex) 2)\n ((complex_pow:complex->num->complex) (x4:complex) 2))))\n5) =\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)9))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_mul:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)2))\n  (x1:complex))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_mul:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)2))\n  (x2:complex))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_mul:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)2))\n  (x3:complex))\n 10)\n((complex_pow:complex->num->complex)\n ((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n (x4:complex))\n10)))))\n((complex_add:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)180))\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x2:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex) (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))\n  10)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))\n 10)))))))))))))\n((complex_add:complex->complex->complex)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_add:complex->complex->complex) (x2:complex) (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x2:complex))\n   (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x2:complex))\n   (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_add:complex->complex->complex) (x2:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_sub:complex->complex->complex) (x2:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x2:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x2:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x1:complex))\n   ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x3:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x1:complex))\n    (x3:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x2:complex))\n    (x3:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((Cx:real->complex) ((real_of_num:num->real)2))\n     (x2:complex))\n    (x3:complex))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex)))\n   (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex)))\n   (x3:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x2:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x2:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x2:complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    (x3:complex)))\n   (x4:complex))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x3:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex) (x2:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x3:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x3:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex) (x2:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_add:complex->complex->complex) (x3:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x1:complex)\n   ((complex_sub:complex->complex->complex) (x3:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x3:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex)))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_add:complex->complex->complex) (x3:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex) (x2:complex)\n   ((complex_sub:complex->complex->complex) (x3:complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex))))\n  10)\n ((complex_add:complex->complex->complex)\n  ((complex_pow:complex->num->complex)\n   ((complex_add:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   (x4:complex)))\n  10)\n ((complex_pow:complex->num->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  ((complex_mul:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)2))\n  (x4:complex)))\n 10))))))))))))))))))))))))))))))))))))))))))))))))\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)9))\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex) (x2:complex)\n  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex))))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex) (x2:complex)\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex))))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  (x4:complex)))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex) (x1:complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n  (x4:complex)))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  ((complex_add:complex->complex->complex) (x3:complex) (x4:complex)))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  ((complex_sub:complex->complex->complex) (x3:complex) (x4:complex)))\n 10)\n((complex_add:complex->complex->complex)\n ((complex_pow:complex->num->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_sub:complex->complex->complex)\n    ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n   (x3:complex))\n  (x4:complex))\n 10)\n((complex_pow:complex->num->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_sub:complex->complex->complex) (x1:complex) (x2:complex))\n  (x3:complex))\n (x4:complex))\n10)))))))))))"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Intersection of diagonals of a parallelogram is their midpoint.           *)
 (* Kapur "...Dixon resultants, Groebner Bases, and Characteristic Sets", 3.1 *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `(x1 = u3) /\
-  (x1 * (u2 - u1) = x2 * u3) /\
-  (x4 * (x2 - u1) = x1 * (x3 - u1)) /\
-  (x3 * u3 = x4 * u2) /\
-  ~(u1 = Cx(&0)) /\
-  ~(u3 = Cx(&0))
-  ==> (x3 pow 2 + x4 pow 2 = (u2 - x3) pow 2 + (u3 - x4) pow 2)`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:295:0:__miz3_expression_295_0:0" {miz|parameter x2 x1 u1 u2 x3 u3 x4 be complex;
+(x1:complex) = (u3:complex) /\
+(complex_mul:complex->complex->complex) (x1:complex)
+((complex_sub:complex->complex->complex) (u2:complex) (u1:complex)) =
+(complex_mul:complex->complex->complex) (x2:complex) (u3:complex) /\
+(complex_mul:complex->complex->complex) (x4:complex)
+((complex_sub:complex->complex->complex) (x2:complex) (u1:complex)) =
+(complex_mul:complex->complex->complex) (x1:complex)
+((complex_sub:complex->complex->complex) (x3:complex) (u1:complex)) /\
+(complex_mul:complex->complex->complex) (x3:complex) (u3:complex) =
+(complex_mul:complex->complex->complex) (x4:complex) (u2:complex) /\
+~((u1:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))
+==> (complex_add:complex->complex->complex)
+    ((complex_pow:complex->num->complex) (x3:complex) 2)
+    ((complex_pow:complex->num->complex) (x4:complex) 2) =
+    (complex_add:complex->complex->complex)
+    ((complex_pow:complex->num->complex)
+     ((complex_sub:complex->complex->complex) (u2:complex)
+     (x3:complex))
+    2)
+    ((complex_pow:complex->num->complex)
+     ((complex_sub:complex->complex->complex) (u3:complex)
+     (x4:complex))
+    2) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(x1:complex) = (u3:complex) /\\\n(complex_mul:complex->complex->complex) (x1:complex)\n((complex_sub:complex->complex->complex) (u2:complex) (u1:complex)) =\n(complex_mul:complex->complex->complex) (x2:complex) (u3:complex) /\\\n(complex_mul:complex->complex->complex) (x4:complex)\n((complex_sub:complex->complex->complex) (x2:complex) (u1:complex)) =\n(complex_mul:complex->complex->complex) (x1:complex)\n((complex_sub:complex->complex->complex) (x3:complex) (u1:complex)) /\\\n(complex_mul:complex->complex->complex) (x3:complex) (u3:complex) =\n(complex_mul:complex->complex->complex) (x4:complex) (u2:complex) /\\\n~((u1:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))\n==> (complex_add:complex->complex->complex)\n    ((complex_pow:complex->num->complex) (x3:complex) 2)\n    ((complex_pow:complex->num->complex) (x4:complex) 2) =\n    (complex_add:complex->complex->complex)\n    ((complex_pow:complex->num->complex)\n     ((complex_sub:complex->complex->complex) (u2:complex) (x3:complex))\n    2)\n    ((complex_pow:complex->num->complex)\n     ((complex_sub:complex->complex->complex) (u3:complex) (x4:complex))\n    2)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Chou's formulation of same property.                                      *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `(u1 * x1 - u1 * u3 = Cx(&0)) /\
-  (u3 * x2 - (u2 - u1) * x1 = Cx(&0)) /\
-  (x1 * x4 - (x2 - u1) * x3 - u1 * x1 = Cx(&0)) /\
-  (u3 * x4 - u2 * x3 = Cx(&0)) /\
-  ~(u1 = Cx(&0)) /\
-  ~(u3 = Cx(&0))
-  ==> (Cx(&2) * u2 * x4 + Cx(&2) * u3 * x3 - u3 pow 2 - u2 pow 2 = Cx(&0))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:308:0:__miz3_expression_308_0:0" {miz|parameter x2 x1 u1 x4 x3 u3 u2 be complex;
+(complex_sub:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u1:complex) (x1:complex))
+((complex_mul:complex->complex->complex) (u1:complex) (u3:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_sub:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u3:complex) (x2:complex))
+((complex_mul:complex->complex->complex)
+ ((complex_sub:complex->complex->complex) (u2:complex) (u1:complex))
+(x1:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_sub:complex->complex->complex)
+((complex_sub:complex->complex->complex)
+ ((complex_mul:complex->complex->complex) (x1:complex) (x4:complex))
+((complex_mul:complex->complex->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (u1:complex))
+(x3:complex)))
+((complex_mul:complex->complex->complex) (u1:complex) (x1:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_sub:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u3:complex) (x4:complex))
+((complex_mul:complex->complex->complex) (u2:complex) (x3:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+~((u1:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))
+==> (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)2))
+    ((complex_mul:complex->complex->complex) (u2:complex) (x4:complex)))
+    ((complex_sub:complex->complex->complex)
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((Cx:real->complex) ((real_of_num:num->real)2))
+      ((complex_mul:complex->complex->complex) (u3:complex)
+      (x3:complex)))
+     ((complex_pow:complex->num->complex) (u3:complex) 2))
+    ((complex_pow:complex->num->complex) (u2:complex) 2)) =
+    (Cx:real->complex) ((real_of_num:num->real)0) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_sub:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u1:complex) (x1:complex))\n((complex_mul:complex->complex->complex) (u1:complex) (u3:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_sub:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u3:complex) (x2:complex))\n((complex_mul:complex->complex->complex)\n ((complex_sub:complex->complex->complex) (u2:complex) (u1:complex))\n(x1:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_sub:complex->complex->complex)\n((complex_sub:complex->complex->complex)\n ((complex_mul:complex->complex->complex) (x1:complex) (x4:complex))\n((complex_mul:complex->complex->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (u1:complex))\n(x3:complex)))\n((complex_mul:complex->complex->complex) (u1:complex) (x1:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_sub:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u3:complex) (x4:complex))\n((complex_mul:complex->complex->complex) (u2:complex) (x3:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n~((u1:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))\n==> (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex)\n     ((Cx:real->complex) ((real_of_num:num->real)2))\n    ((complex_mul:complex->complex->complex) (u2:complex) (x4:complex)))\n    ((complex_sub:complex->complex->complex)\n     ((complex_sub:complex->complex->complex)\n      ((complex_mul:complex->complex->complex)\n       ((Cx:real->complex) ((real_of_num:num->real)2))\n      ((complex_mul:complex->complex->complex) (u3:complex) (x3:complex)))\n     ((complex_pow:complex->num->complex) (u3:complex) 2))\n    ((complex_pow:complex->num->complex) (u2:complex) 2)) =\n    (Cx:real->complex) ((real_of_num:num->real)0)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Perpendicular lines property; from Kapur's earlier paper.                 *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `(y1 * y3 + x1 * x3 = Cx(&0)) /\
-  (y3 * (y2 - y3) + (x2 - x3) * x3 = Cx(&0)) /\
-  ~(x3 = Cx(&0)) /\
-  ~(y3 = Cx(&0))
-  ==> (y1 * (x2 - x3) = x1 * (y2 - y3))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:321:0:__miz3_expression_321_0:0" {miz|parameter y1 x2 x3 x1 y2 y3 be complex;
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (y1:complex) (y3:complex))
+((complex_mul:complex->complex->complex) (x1:complex) (x3:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (y3:complex)
+((complex_sub:complex->complex->complex) (y2:complex) (y3:complex)))
+((complex_mul:complex->complex->complex)
+ ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))
+(x3:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+~((x3:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((y3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))
+==> (complex_mul:complex->complex->complex) (y1:complex)
+    ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)) =
+    (complex_mul:complex->complex->complex) (x1:complex)
+    ((complex_sub:complex->complex->complex) (y2:complex) (y3:complex)) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (y1:complex) (y3:complex))\n((complex_mul:complex->complex->complex) (x1:complex) (x3:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (y3:complex)\n((complex_sub:complex->complex->complex) (y2:complex) (y3:complex)))\n((complex_mul:complex->complex->complex)\n ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex))\n(x3:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n~((x3:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((y3:complex) = (Cx:real->complex) ((real_of_num:num->real)0))\n==> (complex_mul:complex->complex->complex) (y1:complex)\n    ((complex_sub:complex->complex->complex) (x2:complex) (x3:complex)) =\n    (complex_mul:complex->complex->complex) (x1:complex)\n    ((complex_sub:complex->complex->complex) (y2:complex) (y3:complex))"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Simson's theorem (Chou, p7).                                              *)
 (* ------------------------------------------------------------------------- *)
 
-time COMPLEX_ARITH
- `(Cx(&2) * u2 * x2 + Cx(&2) * u3 * x1 - u3 pow 2 - u2 pow 2 = Cx(&0)) /\
-  (Cx(&2) * u1 * x2 - u1 pow 2 = Cx(&0)) /\
-  (--(x3 pow 2) + Cx(&2) * x2 * x3 + Cx(&2) * u4 * x1 - u4 pow 2 = Cx(&0)) /\
-  (u3 * x5 + (--u2 + u1) * x4 - u1 * u3 = Cx(&0)) /\
-  ((u2 - u1) * x5 + u3 * x4 + (--u2 + u1) * x3 - u3 * u4 = Cx(&0)) /\
-  (u3 * x7 - u2 * x6 = Cx(&0)) /\
-  (u2 * x7 + u3 * x6 - u2 * x3 - u3 * u4 = Cx(&0)) /\
-  ~(Cx(&4) * u1 * u3 = Cx(&0)) /\
-  ~(Cx(&2) * u1 = Cx(&0)) /\
-  ~(--(u3 pow 2) - u2 pow 2 + Cx(&2) * u1 * u2 - u1 pow 2 = Cx(&0)) /\
-  ~(u3 = Cx(&0)) /\
-  ~(--(u3 pow 2) - u2 pow 2 = Cx(&0)) /\
-  ~(u2 = Cx(&0))
-  ==> (x4 * x7 + (--x5 + x3) * x6 - x3 * x4 = Cx(&0))`;;
+(Miz3_inline.theorem "@binding:Complex/grobner_examples.ml:332:0:__miz3_expression_332_0:0" {miz|parameter x2 x1 u4 u1 u3 u2 x7 x5 x6 x3 x4 be complex;
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)2))
+((complex_mul:complex->complex->complex) (u2:complex) (x2:complex)))
+((complex_sub:complex->complex->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)2))
+  ((complex_mul:complex->complex->complex) (u3:complex) (x1:complex)))
+ ((complex_pow:complex->num->complex) (u3:complex) 2))
+((complex_pow:complex->num->complex) (u2:complex) 2)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_sub:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((Cx:real->complex) ((real_of_num:num->real)2))
+((complex_mul:complex->complex->complex) (u1:complex) (x2:complex)))
+((complex_pow:complex->num->complex) (u1:complex) 2) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_add:complex->complex->complex)
+((complex_neg:complex->complex)
+((complex_pow:complex->num->complex) (x3:complex) 2))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+ ((complex_mul:complex->complex->complex) (x2:complex) (x3:complex)))
+((complex_sub:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+ ((complex_mul:complex->complex->complex) (u4:complex) (x1:complex)))
+((complex_pow:complex->num->complex) (u4:complex) 2))) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u3:complex) (x5:complex))
+((complex_sub:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_neg:complex->complex) (u2:complex))
+  (u1:complex))
+ (x4:complex))
+((complex_mul:complex->complex->complex) (u1:complex) (u3:complex))) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((complex_sub:complex->complex->complex) (u2:complex) (u1:complex))
+(x5:complex))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex) (u3:complex) (x4:complex))
+((complex_sub:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_neg:complex->complex) (u2:complex))
+  (u1:complex))
+ (x3:complex))
+((complex_mul:complex->complex->complex) (u3:complex) (u4:complex)))) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_sub:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u3:complex) (x7:complex))
+((complex_mul:complex->complex->complex) (u2:complex) (x6:complex)) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex) (u2:complex) (x7:complex))
+((complex_sub:complex->complex->complex)
+ ((complex_sub:complex->complex->complex)
+  ((complex_mul:complex->complex->complex) (u3:complex) (x6:complex))
+ ((complex_mul:complex->complex->complex) (u2:complex) (x3:complex)))
+((complex_mul:complex->complex->complex) (u3:complex) (u4:complex))) =
+(Cx:real->complex) ((real_of_num:num->real)0) /\
+~((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)4))
+  ((complex_mul:complex->complex->complex) (u1:complex) (u3:complex)) =
+  (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((complex_mul:complex->complex->complex)
+  ((Cx:real->complex) ((real_of_num:num->real)2))
+  (u1:complex) =
+  (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((complex_add:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_neg:complex->complex)
+   ((complex_pow:complex->num->complex) (u3:complex) 2))
+  ((complex_pow:complex->num->complex) (u2:complex) 2))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)2))
+   ((complex_mul:complex->complex->complex) (u1:complex) (u2:complex)))
+  ((complex_pow:complex->num->complex) (u1:complex) 2)) =
+  (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((complex_sub:complex->complex->complex)
+  ((complex_neg:complex->complex)
+  ((complex_pow:complex->num->complex) (u3:complex) 2))
+  ((complex_pow:complex->num->complex) (u2:complex) 2) =
+  (Cx:real->complex) ((real_of_num:num->real)0)) /\
+~((u2:complex) = (Cx:real->complex) ((real_of_num:num->real)0))
+==> (complex_add:complex->complex->complex)
+    ((complex_mul:complex->complex->complex) (x4:complex) (x7:complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((complex_add:complex->complex->complex)
+       ((complex_neg:complex->complex) (x5:complex))
+      (x3:complex))
+     (x6:complex))
+    ((complex_mul:complex->complex->complex) (x3:complex) (x4:complex))) =
+    (Cx:real->complex) ((real_of_num:num->real)0) [1] by ACCEPT_TAC (time COMPLEX_ARITH
+  (parse_term
+     "(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)2))\n((complex_mul:complex->complex->complex) (u2:complex) (x2:complex)))\n((complex_sub:complex->complex->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_mul:complex->complex->complex)\n   ((Cx:real->complex) ((real_of_num:num->real)2))\n  ((complex_mul:complex->complex->complex) (u3:complex) (x1:complex)))\n ((complex_pow:complex->num->complex) (u3:complex) 2))\n((complex_pow:complex->num->complex) (u2:complex) 2)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_sub:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((Cx:real->complex) ((real_of_num:num->real)2))\n((complex_mul:complex->complex->complex) (u1:complex) (x2:complex)))\n((complex_pow:complex->num->complex) (u1:complex) 2) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_add:complex->complex->complex)\n((complex_neg:complex->complex)\n((complex_pow:complex->num->complex) (x3:complex) 2))\n((complex_add:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n ((complex_mul:complex->complex->complex) (x2:complex) (x3:complex)))\n((complex_sub:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n ((complex_mul:complex->complex->complex) (u4:complex) (x1:complex)))\n((complex_pow:complex->num->complex) (u4:complex) 2))) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u3:complex) (x5:complex))\n((complex_sub:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_neg:complex->complex) (u2:complex))\n  (u1:complex))\n (x4:complex))\n((complex_mul:complex->complex->complex) (u1:complex) (u3:complex))) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex)\n ((complex_sub:complex->complex->complex) (u2:complex) (u1:complex))\n(x5:complex))\n((complex_add:complex->complex->complex)\n ((complex_mul:complex->complex->complex) (u3:complex) (x4:complex))\n((complex_sub:complex->complex->complex)\n ((complex_mul:complex->complex->complex)\n  ((complex_add:complex->complex->complex)\n   ((complex_neg:complex->complex) (u2:complex))\n  (u1:complex))\n (x3:complex))\n((complex_mul:complex->complex->complex) (u3:complex) (u4:complex)))) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_sub:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u3:complex) (x7:complex))\n((complex_mul:complex->complex->complex) (u2:complex) (x6:complex)) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n(complex_add:complex->complex->complex)\n((complex_mul:complex->complex->complex) (u2:complex) (x7:complex))\n((complex_sub:complex->complex->complex)\n ((complex_sub:complex->complex->complex)\n  ((complex_mul:complex->complex->complex) (u3:complex) (x6:complex))\n ((complex_mul:complex->complex->complex) (u2:complex) (x3:complex)))\n((complex_mul:complex->complex->complex) (u3:complex) (u4:complex))) =\n(Cx:real->complex) ((real_of_num:num->real)0) /\\\n~((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)4))\n  ((complex_mul:complex->complex->complex) (u1:complex) (u3:complex)) =\n  (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((complex_mul:complex->complex->complex)\n  ((Cx:real->complex) ((real_of_num:num->real)2))\n  (u1:complex) =\n  (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((complex_add:complex->complex->complex)\n  ((complex_sub:complex->complex->complex)\n   ((complex_neg:complex->complex)\n   ((complex_pow:complex->num->complex) (u3:complex) 2))\n  ((complex_pow:complex->num->complex) (u2:complex) 2))\n  ((complex_sub:complex->complex->complex)\n   ((complex_mul:complex->complex->complex)\n    ((Cx:real->complex) ((real_of_num:num->real)2))\n   ((complex_mul:complex->complex->complex) (u1:complex) (u2:complex)))\n  ((complex_pow:complex->num->complex) (u1:complex) 2)) =\n  (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((u3:complex) = (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((complex_sub:complex->complex->complex)\n  ((complex_neg:complex->complex)\n  ((complex_pow:complex->num->complex) (u3:complex) 2))\n  ((complex_pow:complex->num->complex) (u2:complex) 2) =\n  (Cx:real->complex) ((real_of_num:num->real)0)) /\\\n~((u2:complex) = (Cx:real->complex) ((real_of_num:num->real)0))\n==> (complex_add:complex->complex->complex)\n    ((complex_mul:complex->complex->complex) (x4:complex) (x7:complex))\n    ((complex_sub:complex->complex->complex)\n     ((complex_mul:complex->complex->complex)\n      ((complex_add:complex->complex->complex)\n       ((complex_neg:complex->complex) (x5:complex))\n      (x3:complex))\n     (x6:complex))\n    ((complex_mul:complex->complex->complex) (x3:complex) (x4:complex))) =\n    (Cx:real->complex) ((real_of_num:num->real)0)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Determinants from Coq convex hull paper (some require reals or order).    *)
@@ -357,45 +2293,743 @@ let det3 = new_definition
     a12 * (a21 * a33 - a31 * a23) +
     a13 * (a21 * a32 - a31 * a22)`;;
 
-let DET_TRANSPOSE = prove
+let DET_TRANSPOSE = Miz3_inline.prove
  (`det3(a1,b1,c1,a2,b2,c2,a3,b3,c3) =
    det3(a1,a2,a3,b1,b2,b3,c1,c2,c3)`,
-  REWRITE_TAC[det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:360:4:DET_TRANSPOSE:0", {miz|parameter a1 a2 a3 b1 b2 b3 c1 c2 c3 be complex;
+det3 (a1,b1,c1,a2,b2,c2,a3,b3,c3) = det3 (a1,a2,a3,b1,b2,b3,c1,c2,c3) by (REWRITE_TAC [det3] THEN CONV_TAC (time COMPLEX_ARITH));
+|miz}));;
 
 let sdet3 = new_definition
   `sdet3(p,q,r) = det3(FST p,SND p,Cx(&1),
                        FST q,SND q,Cx(&1),
                        FST r,SND r,Cx(&1))`;;
 
-let SDET3_PERMUTE_1 = prove
+let SDET3_PERMUTE_1 = Miz3_inline.prove
  (`sdet3(p,q,r) = sdet3(q,r,p)`,
-  REWRITE_TAC[sdet3; det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:370:4:SDET3_PERMUTE_1:0", {miz|parameter q r p be complex#complex;
+sdet3 (p,q,r) = sdet3 (q,r,p) by (REWRITE_TAC [sdet3; det3] THEN CONV_TAC (time COMPLEX_ARITH));
+|miz}));;
 
-let SDET3_PERMUTE_2 = prove
+let SDET3_PERMUTE_2 = Miz3_inline.prove
  (`sdet3(p,q,r) = --(sdet3(p,r,q))`,
-  REWRITE_TAC[sdet3; det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:374:4:SDET3_PERMUTE_2:0", {miz|parameter p r q be complex#complex;
+(sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((p:complex#complex),(q:complex#complex),(r:complex#complex)) =
+(complex_neg:complex->complex)
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((p:complex#complex),(r:complex#complex),(q:complex#complex))) [1]
+proof
+  (complex_add:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (q:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (r:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1)))))
+  ((complex_mul:complex->complex->complex)
+   ((SND:complex#complex->complex) (p:complex#complex))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (r:complex#complex))
+  ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((SND:complex#complex->complex) (r:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (r:complex#complex))
+  ((SND:complex#complex->complex) (q:complex#complex))))) =
+  (complex_neg:complex->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (r:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (q:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (p:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((SND:complex#complex->complex) (q:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (q:complex#complex))
+  ((SND:complex#complex->complex) (r:complex#complex)))))) [2]
+    by CONV_TAC (time COMPLEX_ARITH);
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sdet3; det3]),2;
+|miz}));;
 
-let SDET_SUM = prove
+let SDET_SUM = Miz3_inline.prove
  (`sdet3(p,q,r) - sdet3(t,q,r) - sdet3(p,t,r) - sdet3(p,q,t) = Cx(&0)`,
-  REWRITE_TAC[sdet3; det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:378:4:SDET_SUM:0", {miz|parameter r p q t be complex#complex;
+(complex_sub:complex->complex->complex)
+((complex_sub:complex->complex->complex)
+ ((complex_sub:complex->complex->complex)
+  ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+  ((p:complex#complex),(q:complex#complex),(r:complex#complex)))
+ ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+ ((t:complex#complex),(q:complex#complex),(r:complex#complex))))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((p:complex#complex),(t:complex#complex),(r:complex#complex))))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((p:complex#complex),(q:complex#complex),(t:complex#complex))) =
+(Cx:real->complex) ((real_of_num:num->real)0) [1]
+proof
+  (complex_sub:complex->complex->complex)
+  ((complex_sub:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_add:complex->complex->complex)
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((FST:complex#complex->complex) (p:complex#complex))
+      ((complex_sub:complex->complex->complex)
+       ((complex_mul:complex->complex->complex)
+        ((SND:complex#complex->complex) (q:complex#complex))
+       ((Cx:real->complex) ((real_of_num:num->real)1)))
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (r:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (p:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((FST:complex#complex->complex) (q:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (r:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1))))))
+    ((complex_mul:complex->complex->complex)
+     ((Cx:real->complex) ((real_of_num:num->real)1))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (q:complex#complex))
+     ((SND:complex#complex->complex) (r:complex#complex)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (r:complex#complex))
+    ((SND:complex#complex->complex) (q:complex#complex))))))
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (t:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (q:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (r:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (t:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (q:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1))))))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)1))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (q:complex#complex))
+    ((SND:complex#complex->complex) (r:complex#complex)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((SND:complex#complex->complex) (q:complex#complex)))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (t:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (p:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (t:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (t:complex#complex))
+   ((SND:complex#complex->complex) (r:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (r:complex#complex))
+  ((SND:complex#complex->complex) (t:complex#complex)))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (q:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (t:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (p:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (q:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (t:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((SND:complex#complex->complex) (t:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (t:complex#complex))
+  ((SND:complex#complex->complex) (q:complex#complex)))))) =
+  (Cx:real->complex) ((real_of_num:num->real)0) [2]
+    by CONV_TAC (time COMPLEX_ARITH);
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sdet3; det3]),2;
+|miz}));;
 
-let SDET_CRAMER = prove
+let SDET_CRAMER = Miz3_inline.prove
  (`sdet3(s,t,q) * sdet3(t,p,r) = sdet3(t,q,r) * sdet3(s,t,p) +
                                  sdet3(t,p,q) * sdet3(s,t,r)`,
-  REWRITE_TAC[sdet3; det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:382:4:SDET_CRAMER:0", {miz|parameter p q s t r be complex#complex;
+(complex_mul:complex->complex->complex)
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((s:complex#complex),(t:complex#complex),(q:complex#complex)))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((t:complex#complex),(p:complex#complex),(r:complex#complex))) =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+ ((t:complex#complex),(q:complex#complex),(r:complex#complex)))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((s:complex#complex),(t:complex#complex),(p:complex#complex))))
+((complex_mul:complex->complex->complex)
+ ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+ ((t:complex#complex),(p:complex#complex),(q:complex#complex)))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((s:complex#complex),(t:complex#complex),(r:complex#complex)))) [1]
+proof
+  (complex_mul:complex->complex->complex)
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (s:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (t:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (q:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (s:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (t:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (t:complex#complex))
+   ((SND:complex#complex->complex) (q:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (q:complex#complex))
+  ((SND:complex#complex->complex) (t:complex#complex))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (t:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (p:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (t:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((SND:complex#complex->complex) (r:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (r:complex#complex))
+  ((SND:complex#complex->complex) (p:complex#complex)))))) =
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (t:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (q:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (r:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (t:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (q:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1))))))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)1))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (q:complex#complex))
+    ((SND:complex#complex->complex) (r:complex#complex)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((SND:complex#complex->complex) (q:complex#complex))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (s:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (t:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (s:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (t:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (t:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (p:complex#complex))
+  ((SND:complex#complex->complex) (t:complex#complex)))))))
+  ((complex_mul:complex->complex->complex)
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (t:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (p:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (q:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (t:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (p:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (q:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1))))))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)1))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((SND:complex#complex->complex) (q:complex#complex)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (q:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (s:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (t:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (r:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (s:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (t:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (r:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (t:complex#complex))
+   ((SND:complex#complex->complex) (r:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (r:complex#complex))
+  ((SND:complex#complex->complex) (t:complex#complex))))))) [2]
+    by CONV_TAC (time COMPLEX_ARITH);
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sdet3; det3]),2;
+|miz}));;
 
-let SDET_NZ = prove
+let SDET_NZ = Miz3_inline.prove
  (`!p q r. ~(sdet3(p,q,r) = Cx(&0))
            ==> ~(p = q) /\ ~(q = r) /\ ~(r = p)`,
-  REWRITE_TAC[FORALL_PAIR_THM; PAIR_EQ; sdet3; det3] THEN
-  CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:387:4:SDET_NZ:0", {miz|!(p:complex#complex) (q:complex#complex) (r:complex#complex). (~(sdet3 (p,q,r) = Cx (&0)) ==> ~(p = q) /\ ~(q = r) /\ ~(r = p)) by (REWRITE_TAC [FORALL_PAIR_THM; PAIR_EQ; sdet3; det3] THEN CONV_TAC (time COMPLEX_ARITH));
+|miz}));;
 
-let SDET_LINCOMB = prove
+let SDET_LINCOMB = Miz3_inline.prove
  (`(FST p * sdet3(i,j,k) =
     FST i * sdet3(j,k,p) + FST j * sdet3(k,i,p) + FST k * sdet3(i,j,p)) /\
    (SND p * sdet3(i,j,k) =
     SND i * sdet3(j,k,p) + SND j * sdet3(k,i,p) + SND k * sdet3(i,j,p))`,
-  REWRITE_TAC[sdet3; det3] THEN CONV_TAC(time COMPLEX_ARITH));;
+  ("@binding:Complex/grobner_examples.ml:393:4:SDET_LINCOMB:0", {miz|parameter k i j p be complex#complex;
+(complex_mul:complex->complex->complex)
+((FST:complex#complex->complex) (p:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((i:complex#complex),(j:complex#complex),(k:complex#complex))) =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((FST:complex#complex->complex) (i:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((j:complex#complex),(k:complex#complex),(p:complex#complex))))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((FST:complex#complex->complex) (j:complex#complex))
+ ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+ ((k:complex#complex),(i:complex#complex),(p:complex#complex))))
+((complex_mul:complex->complex->complex)
+ ((FST:complex#complex->complex) (k:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((i:complex#complex),(j:complex#complex),(p:complex#complex))))) /\
+(complex_mul:complex->complex->complex)
+((SND:complex#complex->complex) (p:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((i:complex#complex),(j:complex#complex),(k:complex#complex))) =
+(complex_add:complex->complex->complex)
+((complex_mul:complex->complex->complex)
+ ((SND:complex#complex->complex) (i:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((j:complex#complex),(k:complex#complex),(p:complex#complex))))
+((complex_add:complex->complex->complex)
+ ((complex_mul:complex->complex->complex)
+  ((SND:complex#complex->complex) (j:complex#complex))
+ ((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+ ((k:complex#complex),(i:complex#complex),(p:complex#complex))))
+((complex_mul:complex->complex->complex)
+ ((SND:complex#complex->complex) (k:complex#complex))
+((sdet3:(complex#complex)#(complex#complex)#complex#complex->complex)
+((i:complex#complex),(j:complex#complex),(p:complex#complex))))) [1]
+proof
+  (complex_mul:complex->complex->complex)
+  ((FST:complex#complex->complex) (p:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (j:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (k:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (i:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (k:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (j:complex#complex))
+   ((SND:complex#complex->complex) (k:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (k:complex#complex))
+  ((SND:complex#complex->complex) (j:complex#complex)))))) =
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (i:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (k:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (j:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (k:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (k:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (p:complex#complex))
+  ((SND:complex#complex->complex) (k:complex#complex)))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (j:complex#complex))
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (k:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (i:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (p:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (k:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (i:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1))))))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)1))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((SND:complex#complex->complex) (p:complex#complex)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((SND:complex#complex->complex) (i:complex#complex)))))))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (k:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (j:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (i:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (j:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (p:complex#complex))
+  ((SND:complex#complex->complex) (j:complex#complex)))))))) /\
+  (complex_mul:complex->complex->complex)
+  ((SND:complex#complex->complex) (p:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (j:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (k:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (i:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (k:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (j:complex#complex))
+   ((SND:complex#complex->complex) (k:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (k:complex#complex))
+  ((SND:complex#complex->complex) (j:complex#complex)))))) =
+  (complex_add:complex->complex->complex)
+  ((complex_mul:complex->complex->complex)
+   ((SND:complex#complex->complex) (i:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (k:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (j:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (k:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (k:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (p:complex#complex))
+  ((SND:complex#complex->complex) (k:complex#complex)))))))
+  ((complex_add:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (j:complex#complex))
+   ((complex_add:complex->complex->complex)
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (k:complex#complex))
+     ((complex_sub:complex->complex->complex)
+      ((complex_mul:complex->complex->complex)
+       ((SND:complex#complex->complex) (i:complex#complex))
+      ((Cx:real->complex) ((real_of_num:num->real)1)))
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (p:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (k:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((FST:complex#complex->complex) (i:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1))))))
+   ((complex_mul:complex->complex->complex)
+    ((Cx:real->complex) ((real_of_num:num->real)1))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((SND:complex#complex->complex) (p:complex#complex)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((SND:complex#complex->complex) (i:complex#complex)))))))
+  ((complex_mul:complex->complex->complex)
+   ((SND:complex#complex->complex) (k:complex#complex))
+  ((complex_add:complex->complex->complex)
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (i:complex#complex))
+    ((complex_sub:complex->complex->complex)
+     ((complex_mul:complex->complex->complex)
+      ((SND:complex#complex->complex) (j:complex#complex))
+     ((Cx:real->complex) ((real_of_num:num->real)1)))
+    ((complex_mul:complex->complex->complex)
+     ((SND:complex#complex->complex) (p:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))))
+   ((complex_mul:complex->complex->complex)
+    ((SND:complex#complex->complex) (i:complex#complex))
+   ((complex_sub:complex->complex->complex)
+    ((complex_mul:complex->complex->complex)
+     ((FST:complex#complex->complex) (j:complex#complex))
+    ((Cx:real->complex) ((real_of_num:num->real)1)))
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (p:complex#complex))
+   ((Cx:real->complex) ((real_of_num:num->real)1))))))
+  ((complex_mul:complex->complex->complex)
+   ((Cx:real->complex) ((real_of_num:num->real)1))
+  ((complex_sub:complex->complex->complex)
+   ((complex_mul:complex->complex->complex)
+    ((FST:complex#complex->complex) (j:complex#complex))
+   ((SND:complex#complex->complex) (p:complex#complex)))
+  ((complex_mul:complex->complex->complex)
+   ((FST:complex#complex->complex) (p:complex#complex))
+  ((SND:complex#complex->complex) (j:complex#complex)))))))) [2]
+    by CONV_TAC (time COMPLEX_ARITH);
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sdet3; det3]),2;
+|miz}));;
 
 (***** I'm not sure if this is true; there must be some
        sufficient degenerate conditions....
@@ -490,9 +3124,16 @@ let (EXPAND_COORDS_TAC:tactic) =
      GEN_REWRITE_TAC DEPTH_CONV [FORALL_PAIR_THM; EXISTS_PAIR_THM] THEN
      REPEAT GEN_TAC) (asl,w);;
 
-let PAIR_BETA_THM = prove
+let PAIR_BETA_THM = Miz3_inline.prove
  (`(\(x,y). P x y) (a,b) = P a b`,
-  CONV_TAC(LAND_CONV GEN_BETA_CONV) THEN REFL_TAC);;
+  ("@binding:Complex/grobner_examples.ml:493:4:PAIR_BETA_THM:0", {miz|parameter P be ?222018->?222017->?222003;
+parameter a be ?222018;
+parameter b be ?222017;
+(\((x:?222018),(y:?222017)).
+     (P:?222018->?222017->?222003) (x:?222018) (y:?222017))
+((a:?222018),(b:?222017)) =
+(P:?222018->?222017->?222003) (a:?222018) (b:?222017) by (CONV_TAC (LAND_CONV GEN_BETA_CONV) THEN REFL_TAC);
+|miz}));;
 
 let GEOM_TAC =
   EXPAND_COORDS_TAC THEN
@@ -505,19 +3146,36 @@ let GEOM_TAC =
 (* Centroid (Chou, example 142).                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let CENTROID = time prove
+let CENTROID = time Miz3_inline.prove
  (`is_midpoint d (b,c) /\
    is_midpoint e (a,c) /\
    is_midpoint f (a,b) /\
    is_intersection m (b,e) (a,d)
    ==> collinear c f m`,
-  GEOM_TAC THEN CONV_TAC GROBNER_REAL_ARITH);;
+  ("@binding:Complex/grobner_examples.ml:508:4:CENTROID:0", {miz|parameter b e a d c f m be real#real;
+is_midpoint d (b,c) /\
+is_midpoint e (a,c) /\
+is_midpoint f (a,b) /\
+is_intersection m (b,e) (a,d)
+==> collinear c f m
+proof
+  now [sufficient]
+    let p1'''''' p2''''' p2'''''' p1''''' p1'''' p2''' p2'''' p1''' p1'' p2 p2'' p2' p1' p1 be real;
+    thus (&2 * p1''' = p1'''''' + p1'' /\ &2 * p2''' = p2'''''' + p2'') /\
+    (&2 * p1''''' = p1'''' + p1'' /\ &2 * p2''''' = p2'''' + p2'') /\
+    (&2 * p1' = p1'''' + p1'''''' /\ &2 * p2' = p2'''' + p2'''''') /\
+    (p1'''''' - p1) * (p2 - p2''''') = (p2'''''' - p2) * (p1 - p1''''') /\
+    (p1'''' - p1) * (p2 - p2''') = (p2'''' - p2) * (p1 - p1''')
+    ==> (p1'' - p1') * (p2' - p2) = (p2'' - p2') * (p1' - p1) by CONV_TAC GROBNER_REAL_ARITH;
+  end;
+qed by GEOM_TAC, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Gauss's theorem (Chou, example 15).                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let GAUSS = time prove
+let GAUSS = time Miz3_inline.prove
  (`collinear x a0 a3 /\
    collinear x a1 a2 /\
    collinear y a2 a3 /\
@@ -526,7 +3184,35 @@ let GAUSS = time prove
    is_midpoint m2 (a0,a2) /\
    is_midpoint m3 (x,y)
    ==> collinear m1 m2 m3`,
-  GEOM_TAC THEN CONV_TAC GROBNER_REAL_ARITH);;
+  ("@binding:Complex/grobner_examples.ml:520:4:GAUSS:0", {miz|parameter a1 a3 a0 a2 x y m1 m2 m3 be real#real;
+collinear x a0 a3 /\
+collinear x a1 a2 /\
+collinear y a2 a3 /\
+collinear y a1 a0 /\
+is_midpoint m1 (a1,a3) /\
+is_midpoint m2 (a0,a2) /\
+is_midpoint m3 (x,y)
+==> collinear m1 m2 m3
+proof
+  now [sufficient]
+    let p1'''''''' p1''''''' p2'''''''' p2''''''' p1'''''' p1''''' p2'''''' p2''''' p1'''' p1''' p2'''' p2''' p1'' p2 p2'' p2' p1' p1 be real;
+    thus (p1'''' - p1'''''') * (p2'''''' - p2''''''') =
+    (p2'''' - p2'''''') * (p1'''''' - p1''''''') /\
+    (p1'''' - p1'''''''') * (p2'''''''' - p2''''') =
+    (p2'''' - p2'''''''') * (p1'''''''' - p1''''') /\
+    (p1''' - p1''''') * (p2''''' - p2''''''') =
+    (p2''' - p2''''') * (p1''''' - p1''''''') /\
+    (p1''' - p1'''''''') * (p2'''''''' - p2'''''') =
+    (p2''' - p2'''''''') * (p1'''''''' - p1'''''') /\
+    (&2 * p1'' = p1'''''''' + p1''''''' /\
+     &2 * p2'' = p2'''''''' + p2''''''') /\
+    (&2 * p1' = p1'''''' + p1''''' /\ &2 * p2' = p2'''''' + p2''''') /\
+    &2 * p1 = p1'''' + p1''' /\
+    &2 * p2 = p2'''' + p2'''
+    ==> (p1'' - p1') * (p2' - p2) = (p2'' - p2') * (p1' - p1) by CONV_TAC GROBNER_REAL_ARITH;
+  end;
+qed by GEOM_TAC, sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Simson's theorem (Chou, example 288).                                     *)

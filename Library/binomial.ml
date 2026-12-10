@@ -295,7 +295,7 @@ qed by INDUCT_TAC, base, step;
 
 let BINOM_GE_TOP = Miz3_inline.prove
  (`!m n. 1 <= m /\ m < n ==> n <= binom(n,m)`,
-  ("@binding:Library/binomial.ml:50:4:BINOM_GE_TOP:0", {miz|!(m:num) (n:num). (1 <= m /\ m < n ==> n <= binom (n,m))
+  ("@binding:Library/binomial.ml:50:4:BINOM_GE_TOP:0", {miz|forall m n. 1 <= m /\ m < n ==> n <= binom (n,m)
 proof
   forall n. 1 <= 0 /\ 0 < n ==> n <= binom (n,0) [base]
   proof
@@ -320,25 +320,23 @@ proof
           1 <= SUC m /\ SUC m < SUC n ==> SUC n <= binom (n,SUC m) + binom (n,m) [sufficient]
           proof
             assume 1 <= SUC m /\ SUC m < SUC n [hyp4];
-            1 <= SUC m [part] by MESON_TAC, hyp4;
-            SUC m < SUC n [part2] by MESON_TAC, hyp4;
             cases;
             suppose m = 0 [case_hyp];
-            qed by (ASM_SIMP_TAC [BINOM_1; ARITH_SUC; binom] THEN REWRITE_TAC [ADD1; LE_REFL]), hyp2, hyp3, part, part2, case_hyp;
+            qed by (ASM_SIMP_TAC [BINOM_1; ARITH_SUC; binom] THEN REWRITE_TAC [ADD1; LE_REFL]), hyp2, hyp3, hyp4, case_hyp;
             suppose ~(m = 0) [case_hyp2];
               n + 1 <= binom (n,m + 1) + binom (n,m) [sufficient2]
               proof
                 (1 <= m /\ m < n ==> n <= binom (n,m))
                 ==> n + 1 <= binom (n,m + 1) + binom (n,m) [sufficient3]
                 proof
-                  1 <= m /\ m < n [first] by ASM_ARITH_TAC, hyp3, part, part2, case_hyp2;
+                  1 <= m /\ m < n [first] by ASM_ARITH_TAC, hyp3, hyp4, case_hyp2;
                   n <= binom (n,m) ==> n + 1 <= binom (n,m + 1) + binom (n,m) [second]
                   proof
-                    ~(binom (n,m + 1) = 0) [sufficient4] by (REWRITE_TAC [BINOM_EQ_0] THEN ASM_ARITH_TAC), hyp3, part, part2, case_hyp2;
+                    ~(binom (n,m + 1) = 0) [sufficient4] by (REWRITE_TAC [BINOM_EQ_0] THEN ASM_ARITH_TAC), hyp3, hyp4, case_hyp2;
                   qed by MATCH_MP_TAC
-                    (ARITH_RULE (parse_term "~(c = 0) ==> n <= b ==> n + 1 <= c + b")), hyp3, part, part2, case_hyp2, sufficient4;
-                qed by ANTS_TAC, hyp3, part, part2, case_hyp2, first, second;
-              qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num"))), hyp2, hyp3, part, part2, case_hyp2, sufficient3;
+                    (ARITH_RULE (parse_term "~(c = 0) ==> n <= b ==> n + 1 <= c + b")), hyp3, hyp4, case_hyp2, sufficient4;
+                qed by ANTS_TAC, hyp3, hyp4, case_hyp2, first, second;
+              qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "n:num"))), hyp2, hyp3, hyp4, case_hyp2, sufficient3;
             qed by REWRITE_TAC [ADD1; LE_REFL], sufficient2;
           end;
         qed by REWRITE_TAC [binom], sufficient;
@@ -2326,20 +2324,17 @@ let DIVIDES_COPRIME_BINOM = Miz3_inline.prove
 
 let DIVIDES_PRIME_BINOM = Miz3_inline.prove
  (`!n p. prime p /\ 0 < n /\ n < p ==> p divides binom(p,n)`,
-  ("@binding:Library/binomial.ml:278:4:DIVIDES_PRIME_BINOM:0", {miz|!(n:num) (p:num). (prime p /\ 0 < n /\ n < p ==> p divides binom (p,n))
+  ("@binding:Library/binomial.ml:278:4:DIVIDES_PRIME_BINOM:0", {miz|forall n p. prime p /\ 0 < n /\ n < p ==> p divides binom (p,n)
 proof
   let n p be num;
   assume prime p /\ 0 < n /\ n < p [hyp];
-  prime p [part] by MESON_TAC, hyp;
-  0 < n [part2] by MESON_TAC, hyp;
-  n < p [part3] by MESON_TAC, hyp;
   coprime (p,n) [sufficient]
   proof
     cases;
     suppose p divides n [case_hyp];
-    qed by (FIRST_ASSUM ((o) MP_TAC (MATCH_MP DIVIDES_LE)) THEN ASM_ARITH_TAC), part, part2, part3, case_hyp;
+    qed by (FIRST_ASSUM ((o) MP_TAC (MATCH_MP DIVIDES_LE)) THEN ASM_ARITH_TAC), hyp, case_hyp;
     suppose ~(p divides n) [case_hyp2];
-    qed by ASM_MESON_TAC [PRIME_COPRIME_EQ_NONDIVISIBLE], part, part2, part3, case_hyp2;
+    qed by ASM_MESON_TAC [PRIME_COPRIME_EQ_NONDIVISIBLE], hyp, case_hyp2;
   end;
 qed by MATCH_MP_TAC DIVIDES_COPRIME_BINOM, sufficient;
 |miz}));;
@@ -2818,12 +2813,13 @@ let APPELL_SEQUENCE = Miz3_inline.prove
                         (\l. &(binom(k,l)) * c l * x pow (k - l)) *
                      y pow (n - k)) =
            sum (0..n) (\k. &(binom(n,k)) * c k * (x + y) pow (n - k))`,
-  ("@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0", {miz|!(c:num->real) (n:num) (x:real) (y:real). (sum (0..n)
-(\k.
-     &(binom (n,k)) *
-     sum (0..k) (\l. &(binom (k,l)) * c l * x pow (k - l)) *
-     y pow (n - k)) =
-sum (0..n) (\k. &(binom (n,k)) * c k * (x + y) pow (n - k)))
+  ("@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0", {miz|forall c n x y.
+    sum (0..n)
+    (\k.
+         &(binom (n,k)) *
+         sum (0..k) (\l. &(binom (k,l)) * c l * x pow (k - l)) *
+         y pow (n - k)) =
+    sum (0..n) (\k. &(binom (n,k)) * c k * (x + y) pow (n - k))
 proof
   let c be num->real;
   let n be num;
@@ -3491,7 +3487,7 @@ proof
                       &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient10]
                       proof
                         &(binom (n,k)) * &(binom (k,j)) =
-                        &(binom (n,j)) * &(binom (n - j,k - j)) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], part, part2, part3, part4;
+                        &(binom (n,j)) * &(binom (n - j,k - j)) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], part4;
                       qed by MATCH_MP_TAC
                         (REAL_RING
                            (parse_term
