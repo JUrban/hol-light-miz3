@@ -4,7 +4,7 @@
 
 The exporter runs the original tactics and uses their actual goals and hypotheses to write Miz3. An introduced variable becomes a `let`, an implication can introduce an `assume`, and an existential witness can become a `take` or `consider`. Conjunctions, the two directions of an equivalence, complementary cases, induction, and intermediate claims have separate presentation rules. Routine rewrites can share a justification. A source proof which uses one solver call can have a single justification. These rules apply across HOL theories. The exporter also handles a recurring list-induction pattern with nested cases.
 
-When HOL splits a conjunction into assumptions, the exporter first tries citing the original conjunction. If a tactic consumes the separate hypotheses, it emits the projections that make that justification replay. A tactic that performs several case splits can yield one flat list of HOL goals. When the added assumptions describe successive complementary alternatives, the exporter writes nested `cases` and `suppose` blocks. Other multi-branch tactics use separate labels for their branches. When successive reductions introduce only justified facts, those facts can appear in the same proof block. Introductions, case arguments and induction steps retain their scopes. The arithmetic proof `LT_ADD2` exercises this distinction.
+When HOL splits a conjunction into assumptions, the exporter first tries citing the original conjunction. If a tactic consumes the separate hypotheses, it emits the projections that make that justification replay. A tactic that performs several case splits can yield one flat list of HOL goals. If all leaves under a decision use the same routine rewrite, try it on the parent with exactly the assumptions already available there. Omit the decision only when this closes the parent. When the added assumptions describe successive complementary alternatives, the exporter writes nested `cases` and `suppose` blocks. Other multi-branch tactics use separate labels for their branches. When successive reductions introduce only justified facts, those facts can appear in the same proof block. Introductions, case arguments and induction steps retain their scopes. The arithmetic proof `LT_ADD2` exercises this distinction. A `let` consumes the next universal quantifier in the thesis. Keep quantified variables in source order. Combine consecutive binders of the same type. Sequences and series often alternate a sequence with its real limit.
 
 For example, compare `ADD_SYM` in `arith.ml`, `REAL_INV_INV` in `real.ml`, and `FORALL_SUBSET_UNION` in `sets.ml`. Inspect what each claim tells a reader and whether the source argument survives. The presentation tag records how a body was generated. Some generated proofs still expose technical tactics, particularly when an assumption changes shape or a theorem is instantiated several times.
 
@@ -12,7 +12,45 @@ A proposed presentation must reparse and prove the original statement in the sou
 
 For a list of tactics passed to `prove_by_refinement`, replay each entry on the first pending goal. HOL's `THEN` and `THENL` still govern branching inside that entry. Both the Rqe and Jordan wrappers can label intermediate assumptions, and Jordan also has a configurable per-step tactic. The same exporter presents the resulting proof tree. The rewritten ML keeps the original wrapper and statement quotation, with one checked Miz3 tactic in the list. An interactive sequence of `e` commands uses the same first-goal traversal.
 
-The structured renderer tries ordinary HOL notation with the types of variables already in scope. Where a closed expression needs an explicit type, it tests annotations on the relevant subterms and removes redundant ones. Each candidate must parse to the original typed term. A kernel-generated type name can still appear in a polymorphic clause. Inspect actual written proofs in multiple developments when changing this printer, including closed polymorphic expressions and numerals in a different overload context.
+The structured renderer tries ordinary HOL notation with the types of variables already in scope. Where a closed expression needs an explicit type, it tests annotations on the relevant subterms and removes redundant ones. Each candidate must parse to the original typed term. When only the later reader rejects a presentation, retry the spelling against both sets of HOL parsing rules. Both interpretations must recover the same typed term. A kernel-generated type name can still appear in a polymorphic clause. Inspect actual written proofs in multiple developments when changing this printer, including closed polymorphic expressions and numerals in a different overload context.
+
+A worked example is the generated proof of `LT_ADD2`. The two inequalities first yield the hypothesis needed by `LTE_ADD2`.
+
+```text
+forall m n p q. m < p /\ n < q ==> m + n < p + q
+proof
+  let m n p q be num;
+  assume m < p /\ n < q [hyp];
+  n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, hyp;
+  m < p /\ n <= q [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MATCH_MP_TAC LTE_ADD2, sufficient;
+```
+
+For a renderer change, compare written proofs on the same original sequents across developments. Include a proof that needs the distinction the renderer normally removes. The conjunction comparison covered 18 proofs in arithmetic, real arithmetic, sets, iteration, binomial coefficients and closure relations. Seventeen lost all standalone conjunct projections. `APPELL_SEQUENCE` retained four. Across this set the projection count fell from 49 to four. In `Library/prime.ml`, `MULT_LCM_GCD` went from three case splits to two and `LE_LCM` from six to four. Both shorter proofs also passed in a complete original file with just these two replacements.
+
+Read the statement as well as the steps. A structured proof can still have an unnecessarily long header. If a later theory removes a notation, try the later HOL printer's spelling and check it in both grammars. In the pinned analysis development, `LIM_ADD`, `LIM_MUL`, `LIM_NEG`, `LIM_INV` and `LIM_SUB` together lost 112 explicit header annotations. All five limits, together with the controls `CONT_SUB` and `CONT_DIV`, passed the independent reader. The `LIM_ADD` header shrank from 584 to 141 bytes by spelling the limit relation `tends_real_real` and retaining ordinary arithmetic notation. Inspect an overloaded formula, a proof with alternating binder types, and an example where a case is genuinely needed. Use the independent reader's full-sequent comparison for every published change.
+
+<details>
+<summary>Read the checked proof of the real limit addition rule</summary>
+
+The original proof rewrites real limits as net limits and applies `NET_ADD`. The point `x` is a free HOL variable declared as a Miz3 parameter.
+
+```text
+parameter x be real;
+forall f g l m.
+    (f tends_real_real l) x /\ (g tends_real_real m) x
+    ==> ((\x. f x + g x) tends_real_real l + m) x
+proof
+  let f g be real->real;
+  let l m be real;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) /\
+  (g tends m) (mtop mr1,tendsto (mr1,x))
+  ==> ((\x. f x + g x) tends l + m) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_ADD, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
+```
+
+</details>
 
 To revisit older checked proofs, pass `--refresh-presentations` with the previous native corpus as `--seed`. This reuses upstream proofs, declarations, and independently checked structured proofs produced with the same renderer. Earlier structured proofs and detailed tactic traces are reconsidered in the ordinary source runs. Seed archives without a producer version can still supply native proofs and declarations. Fresh archives record the renderer fingerprint, so an interrupted sweep can resume with the same renderer.
 

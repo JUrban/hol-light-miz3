@@ -44,17 +44,66 @@ let test_miz3_hol_import () =
   let arithmetic = `(&0:real) = &0` and saved= !the_interface in
   Fun.protect ~finally:(fun () -> the_interface:=saved)
     (fun () -> prioritize_int (); short arithmetic ["real_of_num";"NUMERAL"]);
+  let source_syntax=Miz3_parse_scope.snapshot () in
+  let old_reader= !Miz3_hol_input.reader_syntax and old_check= !Miz3_hol_input.check_reader in
+  Fun.protect ~finally:(fun () ->
+    Miz3_hol_input.reader_syntax:=old_reader;Miz3_hol_input.check_reader:=old_check)
+    (fun () -> Miz3_parse_scope.with_syntax source_syntax (fun () ->
+      prioritize_int ();
+      let reader=Miz3_parse_scope.snapshot () in
+      prioritize_real ();
+      let goal=`(&0:real) = &0` in
+      let tree=prooftree_of_script ([],goal) [Tac("REFL_TAC",REFL_TAC)] in
+      Miz3_hol_input.reader_syntax:=reader;
+      Miz3_hol_input.check_reader:=(fun f -> Miz3_parse_scope.with_syntax reader f);
+      match Miz3_hol_input.tactic_sketch tree with
+      | Miz3_hol_input.Sketch("readable-direct",step) ->
+          let text=string_of_miz3_theorem step in
+          let reread ()=exact "real literal in an integer reader" (REFL(lhand goal)) (thm_of_string text) in
+          reread (); Miz3_parse_scope.with_syntax reader reread
+      | _ -> failwith "two-grammar direct presentation"));
+  Fun.protect ~finally:(fun () ->
+    Miz3_hol_input.reader_syntax:=old_reader;Miz3_hol_input.check_reader:=old_check)
+    (fun () -> Miz3_parse_scope.with_syntax source_syntax (fun () ->
+      let goal=`SUC 2 + 1 = SUC 2 + 1` in
+      let reader=Miz3_parse_scope.snapshot () in
+      override_interface ("miz3_successor",`SUC`);
+      Miz3_hol_input.reader_syntax:=reader;
+      Miz3_hol_input.check_reader:=(fun f -> Miz3_parse_scope.with_syntax reader f);
+      let tree=prooftree_of_script ([],goal) [Tac("REFL_TAC",REFL_TAC)] in
+      match Miz3_hol_input.tactic_sketch tree with
+      | Miz3_hol_input.Sketch("readable-direct",step) ->
+          let text=string_of_miz3_theorem step in
+          let tokens=List.map (function _,Ident t,_ | _,Resword t,_ -> t) (lex2 text) in
+          if List.mem ":" tokens || not(List.mem "+" tokens && List.mem "SUC" tokens)
+          then failwith ("explicit atoms after a removed source alias: " ^ text);
+          let check ()=exact "removed source alias" (REFL(lhand goal)) (thm_of_string text) in
+          check (); Miz3_parse_scope.with_syntax reader check
+      | _ -> failwith "missing two-grammar notation"));
   let four_cases=`(p:bool) /\ q <=> q /\ p` in
   let split_text="MAP_EVERY ASM_CASES_TAC [`p:bool`; `q:bool`]" in
-  let script=[Tac(split_text,MAP_EVERY ASM_CASES_TAC [`p:bool`;`q:bool`]);
-              Tac("ASM_REWRITE_TAC []",ASM_REWRITE_TAC [])] in
-  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],four_cases) script) with
-   | Miz3_hol_input.Sketch("readable-structured",step) ->
-       let text=string_of_miz3_theorem step in
-       let decisions=List.filter (function _,Resword "cases",_ -> true | _ -> false) (lex2 text) in
-       if List.length decisions<>3 then failwith ("nested case splits: " ^ text);
-       exact "two independent decisions" (run_script(four_cases,script)) (thm_of_string text)
-   | _ -> failwith "missing nested case proof");
+  let check_decisions code expected =
+    let script=[Tac(split_text,MAP_EVERY ASM_CASES_TAC [`p:bool`;`q:bool`]);
+                Tac(code,exec_tactic code)] in
+    match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],four_cases) script) with
+    | Miz3_hol_input.Sketch("readable-structured",step) ->
+        let text=string_of_miz3_theorem step in
+        let decisions=List.filter (function _,Resword "cases",_ -> true | _ -> false) (lex2 text) in
+        if List.length decisions<>expected then failwith ("nested case splits: " ^ text);
+        exact "case decisions" (run_script(four_cases,script)) (thm_of_string text)
+    | _ -> failwith "missing nested case proof" in
+  check_decisions "ASM_REWRITE_TAC []" 1;
+  check_decisions "(fun ((asl,_) as g) -> if List.length asl=2 then ASM_REWRITE_TAC [] g else NO_TAC g)" 3;
+  let mixed=`!(f:num->real) (a:real) (g:num->real) (b:real) (c:real).
+    f 0 + a + g 1 + b + c = f 0 + a + g 1 + b + c` in
+  let mixed_script=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("REFL_TAC",REFL_TAC)] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],mixed) mixed_script) with
+    | Miz3_hol_input.Sketch("readable-structured",step) ->
+        let text=string_of_miz3_theorem step in
+        let groups=List.filter (function _,Resword "let",_ -> true | _ -> false) (lex2 text) in
+        if List.length groups<>4 then failwith ("quantifier introduction order: " ^ text);
+        exact "ordered mixed-type binders" (run_script(mixed,mixed_script)) (thm_of_string text)
+    | _ -> failwith "missing ordered mixed-type introductions");
   let first_goal=Miz3_hol_input.first_goal_tree in
   let goal=`T /\ (1=1)` in
   let commands=[[Tac("CONJ_TAC",CONJ_TAC)];[Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH)];

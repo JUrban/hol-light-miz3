@@ -369,7 +369,21 @@ module Miz3_hol_input = struct
       (fun () -> step_of_prooftree "" 1 [] t)
   let on_structured_fallback = ref (fun (_:string) -> ())
   let tactic_sketch ?(fallback="tactic") tree =
-    let checked render=Miz3_readable.checked !check_reader render tree in
+    let checked render =
+      let attempt ()=Miz3_readable.checked !check_reader render tree in
+      match attempt () with
+      | Result.Error reason when String.starts_with ~prefix:"reader read-back:" reason &&
+          not(Miz3_parse_scope.same (syntax ()) !reader_syntax) ->
+          (* Keep source notation when possible. A later overload can make a
+             previously readable header or intermediate fact mean something
+             else. Ask the printer to choose a spelling in both grammars. *)
+          let previous= !miz3_second_parse and spelling= !miz3_reader_spelling in
+          Fun.protect ~finally:(fun () ->
+            miz3_second_parse:=previous; miz3_reader_spelling:=spelling) (fun () ->
+            miz3_second_parse:=Some(fun parse -> with_syntax !reader_syntax parse);
+            miz3_reader_spelling:=Some(fun render -> with_syntax !reader_syntax render);
+            attempt ())
+      | result -> result in
     match checked Miz3_readable_list.generate with
     | Ok step -> Sketch("readable-list-induction",step)
     | Result.Error _ ->

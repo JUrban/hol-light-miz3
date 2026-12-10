@@ -947,6 +947,7 @@ let miz3_explicit_term fmt tm =
 (* An importer can require printed claims to parse both in the final reader
    and at their original source position. Ordinary Miz3 uses one grammar. *)
 let miz3_second_parse : ((unit -> bool) -> bool) option ref = ref None;;
+let miz3_reader_spelling : ((unit -> string) -> string) option ref = ref None;;
 let string_of_term1,miz3_compact_term1 =
   let render = print_to_string1 pp_print_term
   and explicit = print_to_string1 miz3_explicit_term in
@@ -1001,6 +1002,14 @@ let string_of_term1,miz3_compact_term1 =
         print_types_of_subterms := 0;
         let plain = render prefix width t in
         if matches plain then Some plain else
+        (* A source file may remove an infix alias before the reader starts.
+           HOL's later printer often uses the underlying constant name while
+           preserving the surrounding arithmetic and logical notation. *)
+        let other = Option.map (fun in_reader ->
+          in_reader (fun () -> render prefix width t)) !miz3_reader_spelling in
+        match other with
+        | Some spelling when spelling<>plain && matches spelling -> Some spelling
+        | _ ->
         let needs_type u =
           if is_var u then tyvars(type_of u)<>[] || mem (fst(dest_var u)) mizar_words
           else if is_const u then tyvars(get_const_type(fst(dest_const u)))<>[]

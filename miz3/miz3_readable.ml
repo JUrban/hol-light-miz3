@@ -18,9 +18,17 @@ module Miz3_readable = struct
       ". (" ^ print body ^ ")" in
     let inferred=claim tm in
     if String.length inferred<String.length typed then inferred else typed
-  let let_vars vars = List.map (fun vs ->
+  let let_groups groups = List.map (fun vs ->
     "let " ^ String.concat " " (List.map name vs) ^ " be " ^
-    string_of_type(type_of(List.hd vs)) ^ ";") (miz3_group_vars vars)
+    string_of_type(type_of(List.hd vs)) ^ ";") groups
+
+  (* Each let consumes the next universal quantifier in the thesis. Group
+     adjacent variables of one type without changing their binder order. *)
+  let quantified_lets vars =
+    let group v = function
+      | (w::_ as vs)::rest when type_of v=type_of w -> (v::vs)::rest
+      | groups -> [v]::groups in
+    let_groups (List.fold_right group vars [])
   let indent = List.map (fun s -> "  " ^ String.concat "\n  " (String.split_on_char '\n' s))
   let assumptions (asl,_) = List.rev_map (concl o snd) asl
   let difference xs ys = List.filter (fun x -> not(List.exists (aconv x) ys)) xs
@@ -31,14 +39,15 @@ module Miz3_readable = struct
   let cites_context s =
     not(List.exists (fun prefix -> String.starts_with ~prefix s)
       ["MATCH_MP_TAC ";"EQ_TAC";"CONJ_TAC";"AP_TERM_TAC";"INDUCT_TAC";"LIST_INDUCT_TAC";"REWRITE_TAC ["])
+  let routine_rewrite s = List.exists (fun prefix -> String.starts_with ~prefix s)
+    ["ASM_REWRITE_TAC ";"REWRITE_TAC ";"ASM_SIMP_TAC ";"SIMP_TAC "]
+  let closes_by tac goal =
+    try let _,gs,_=(TIMED_TAC 1 (tac THEN NO_TAC)) goal in gs=[]
+    with Failure _ | Timeout -> false
   let leaf_labels s tac (asl,w) context =
     let original=List.rev asl in
-    let simple=List.exists (fun prefix -> String.starts_with ~prefix s)
-      ["ASM_REWRITE_TAC ";"REWRITE_TAC ";"ASM_SIMP_TAC ";"SIMP_TAC "] in
-    let closes rows =
-      try let _,gs,_=(TIMED_TAC 1 (tac THEN NO_TAC)) (List.rev rows,w) in gs=[]
-      with Failure _ | Timeout -> false in
-    let kept=if not simple || original=[] then original else if closes [] then []
+    let closes rows=closes_by tac (List.rev rows,w) in
+    let kept=if not(routine_rewrite s) || original=[] then original else if closes [] then []
       else if List.length original>5 then original else
         List.fold_left (fun rows row ->
           let smaller=List.filter (fun other -> other!=row) rows in
@@ -121,10 +130,10 @@ module Miz3_readable = struct
       and extra=difference (assumptions child) (assumptions g) in
       let statements,context=List.fold_left (fun (acc,c) a ->
         let line,c'=add_ass c stem a in (line,Some(snd(List.hd c')))::acc,c') ([],context) extra in
-      List.map (fun line -> line,None) (let_vars vars) @ List.rev statements,context in
+      List.map (fun line -> line,None) (let_groups (miz3_group_vars vars)) @ List.rev statements,context in
     let intros context sequence =
       List.fold_left (fun (lines,c) -> function
-        | Variables vs -> lines @ let_vars vs,c
+        | Variables vs -> lines @ quantified_lets vs,c
         | Premise(p,parts) ->
             let line,c'=add_ass c "hyp" p in
             if parts=[p] then lines@[line],c' else
@@ -204,9 +213,21 @@ module Miz3_readable = struct
         (* A single tactical can perform several case splits. Recover the
            successive binary decisions from the hypotheses on its leaves. *)
         let multiple_cases () =
-          let rec split context = function
+          (* If every leaf below a decision used the same routine rewrite,
+             check whether that rewrite already closes the parent. Quote only
+             the assumptions available before making the decision. *)
+          let shared_rewrite asl = function
+            | (Prooftree(_,(s,tac),[]),_)::others
+                when routine_rewrite s && List.for_all (function
+                  | Prooftree(_,(other,_),[]),_ -> other=s | _ -> false) others &&
+                  closes_by tac (asl,w) -> Some(s,tac)
+            | _ -> None in
+          let rec split context asl = function
             | [child,[]] -> body context child
             | (_,first)::_ as rows ->
+                (match shared_rewrite asl rows with
+                 | Some(s,tac) -> [],By(cite s (leaf_labels s tac (asl,w) context))
+                 | None ->
                 let has p facts=List.exists (aconv p) facts in
                 let opposite p=if is_neg p then dest_neg p else mk_neg p in
                 let covers p=List.for_all (fun (_,facts) ->
@@ -216,14 +237,14 @@ module Miz3_readable = struct
                   let subset=List.filter_map (fun (t,facts) -> if has q facts then
                     Some(t,List.filter (fun v -> not(aconv q v)) facts) else None) rows in
                   if subset=[] then unsupported ();
-                  q,(fun inner -> split inner subset) in
-                cases context [arm p;arm (opposite p)]
+                  q,(fun inner -> split inner (("",ASSUME q)::asl) subset) in
+                cases context [arm p;arm (opposite p)])
             | [] -> unsupported () in
           let row child =
             let cg=goal child in
             if not(aconv w (snd cg)) || difference asm (assumptions cg)<>[] then unsupported ();
             child,difference (assumptions cg) asm in
-          split context (List.map row children) in
+          split context (fst g) (List.map row children) in
         match children with
         | [] -> [],By(cite s (leaf_labels s tactic g context))
         | [child] ->
