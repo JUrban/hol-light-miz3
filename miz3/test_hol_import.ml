@@ -24,6 +24,13 @@ let test_miz3_hol_import () =
      "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
      "arith.ml","LE_ADD2",["consider ";"take "];
      "sets.ml","LIST_OF_SET_SING",["[empty]";"[singleton]";"SELECT_UNIQUE"]];
+  (match miz3_of_hol_extended (Filename.concat !hol_dir "arith.ml") "LT_ADD2" with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       let blocks=List.filter (function _,Resword "proof",_ -> true | _ -> false) (lex2 text) in
+       if List.length blocks<>1 then failwith ("nested arithmetic reductions: " ^ text);
+       exact "flat arithmetic reductions" LT_ADD2 (thm_of_string text)
+   | _ -> failwith "missing arithmetic reduction proof");
   let short tm forbidden =
     let text=Miz3_readable.claim tm in
     let err,reparsed=term_of_hol false (frees tm) (lex2 text) in
@@ -37,6 +44,17 @@ let test_miz3_hol_import () =
   let arithmetic = `(&0:real) = &0` and saved= !the_interface in
   Fun.protect ~finally:(fun () -> the_interface:=saved)
     (fun () -> prioritize_int (); short arithmetic ["real_of_num";"NUMERAL"]);
+  let four_cases=`(p:bool) /\ q <=> q /\ p` in
+  let split_text="MAP_EVERY ASM_CASES_TAC [`p:bool`; `q:bool`]" in
+  let script=[Tac(split_text,MAP_EVERY ASM_CASES_TAC [`p:bool`;`q:bool`]);
+              Tac("ASM_REWRITE_TAC []",ASM_REWRITE_TAC [])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],four_cases) script) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       let decisions=List.filter (function _,Resword "cases",_ -> true | _ -> false) (lex2 text) in
+       if List.length decisions<>3 then failwith ("nested case splits: " ^ text);
+       exact "two independent decisions" (run_script(four_cases,script)) (thm_of_string text)
+   | _ -> failwith "missing nested case proof");
   let first_goal=Miz3_hol_input.first_goal_tree in
   let goal=`T /\ (1=1)` in
   let commands=[[Tac("CONJ_TAC",CONJ_TAC)];[Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH)];
@@ -58,6 +76,18 @@ let test_miz3_hol_import () =
   let old=thm_of_string "!(set:?92037). (set:?92037) = (set:?92037) by REWRITE_TAC[];" in
   if hyp old<>[] || not(aconv (concl old) both) then failwith "typed reserved HOL binder";
   short both ["(=)";"set :?"];
+  let swapped=`(p:bool) /\ q ==> q /\ p` in
+  let compound code expected =
+    let script=[Tac("STRIP_TAC",STRIP_TAC);Tac(code,exec_tactic code)] in
+    match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],swapped) script) with
+    | Miz3_hol_input.Sketch("readable-structured",step) ->
+        let text=string_of_miz3_theorem step in
+        let projected=List.exists (function _,Ident "part",_ -> true | _ -> false) (lex2 text) in
+        if projected<>expected then failwith ("compound assumption presentation: " ^ text);
+        exact "compound assumption" (run_script(swapped,script)) (thm_of_string text)
+    | _ -> failwith "missing compound-assumption proof" in
+  compound "ASM_MESON_TAC []" false;
+  compound "(fun ((asl,_) as g) -> if List.length asl=2 then ASM_MESON_TAC [] g else NO_TAC g)" true;
   let literal = `T` in
   let closed = [Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH);
                 Par [[Tac("NO_TAC",NO_TAC)]]] in

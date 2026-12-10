@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Load rewritten developments in a fresh HOL and compare every embedded sequent."""
 import argparse
+import gzip
 from hashlib import md5, sha256
 import json
 from pathlib import Path
+import shutil
 import tempfile
 from zipfile import ZipFile
 
@@ -58,8 +60,21 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
     targets=set(expected if expected is not None else loads)
     required={r['selector'] for r in rows if r['file'] in targets}
     if not required: raise ValueError(f'No embedded proofs in requested files {targets}')
-    # One binary file allows exact comparisons without thousands of filesystem blocks.
-    with ZipFile(reference/'original-sequents.zip') as z,(work/'expected.bin').open('wb') as stream:
+    # A large source tree can have several file checks running at once.
+    # Stream each reference through gzip where available. Keep the uncompressed
+    # format usable on HOL installations without the command-line utility.
+    expected_path=work/'expected.bin'
+    gunzip=shutil.which('gzip')
+    if gunzip:
+        expected_stream=gzip.open(expected_path,'wb',compresslevel=1)
+        exe=ml_string(gunzip)
+        open_expected=f'Unix.open_process_args_in {exe} [|{exe};"-dc";"--";{ml_string(expected_path)}|]'
+        close_expected='match Unix.close_process_in ic with Unix.WEXITED 0 -> () | _ -> failwith "cannot decompress the sequent index"'
+    else:
+        expected_stream=expected_path.open('wb')
+        open_expected='open_in_bin '+ml_string(expected_path)
+        close_expected='close_in ic'
+    with expected_stream as stream, ZipFile(reference/'original-sequents.zip') as z:
         for r in rows:
             i=r['selector']
             s=z.read(md5(i.encode()).hexdigest()+'.sequent')
@@ -90,20 +105,22 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
         text+='List.iter (Miz3_inline.prerequisite '+ml_string(facts)+') ['+';'.join(map(ml_string,ids))+'];;\n'
     text+='let miz3_expected = Hashtbl.create 4096 and miz3_required = Hashtbl.create 1024;;\n'
     text+=f'let miz3_oc = open_out_bin {ml_string(work/"embedded.tsv")};;\n'
-    text+='''let () = let ic=open_in_bin EXPECTED in
-  Fun.protect ~finally:(fun () -> close_in ic) (fun () ->
+    text+='''unset_jrh_lexer;;
+let () = let ic=OPEN_EXPECTED in
+  Fun.protect ~finally:(fun () -> CLOSE_EXPECTED) (fun () ->
     try while true do
       let row=input_line ic in match String.split_on_char '\\t' row with
        | [required;id;size] -> let s=really_input_string ic (int_of_string size) in
           Hashtbl.add miz3_expected id s; if required="1" then Hashtbl.add miz3_required id ()
        | _ -> failwith "bad sequent index"
     done with End_of_file -> ());;
+set_jrh_lexer;;
 let () = Miz3_inline.on_checked := (fun id th ->
   if Miz3_hol_recheck.sequent th <> Hashtbl.find miz3_expected id then
     failwith ("different original sequent at " ^ id);
   Hashtbl.remove miz3_required id;
   output_string miz3_oc (id ^ "\\tchecked\\n"); flush miz3_oc);;
-'''.replace('EXPECTED',ml_string(work/'expected.bin'))
+'''.replace('OPEN_EXPECTED',open_expected).replace('CLOSE_EXPECTED',close_expected)
     visible=source_view(tree,stock or runtime,work)
     text+=f'hol_dir := {ml_string(visible)};;\nSys.chdir {ml_string(visible)};;\nload_path := {ml_string(visible)} :: !load_path;;\n'
     # Existing core declarations in the stock bootstrap have different file

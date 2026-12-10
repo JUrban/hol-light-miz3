@@ -148,11 +148,24 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
             if stamp.is_file():add('miz3-reference/checks/'+name+'-runtime.tsv',stamp.read_bytes())
             add('miz3-reference/checks/'+name+'.tsv',''.join(l+'\n' for l in lines))
         nverified=sum(len(files[f]) for f,x in checks_by_file.items() if x)
+        examples={row['selector'].rsplit(':',2)[-2]:row['file'] for row in rows
+                  if row.get('presentation')=='readable-structured'}
+        example_text=', '.join(f'`{name}` in `{examples[name]}`' for name in
+                              ('ADD_SYM','LT_ADD2','REAL_INV_INV','DIVIDES_PRIME_BINOM') if name in examples)
+        methods=(f"The exporter selected {presentations['readable-structured']:,} general structured proofs, "
+                 f"{presentations['readable-direct']:,} direct justifications and "
+                 f"{presentations['readable-list-induction']:,} list-induction presentations. "
+                 f"{presentations['upstream-miz3']:,} bodies came from upstream Miz3. "
+                 f"The remaining {presentations['other checked export']:,} use other checked renderings.")
+        if example_text:
+            methods+=' Examples of the general exporter include '+example_text+'.'
         guide=f"""# HOL Light with embedded Miz3 proofs
 
 This release includes all {len(tracked):,} tracked files from HOL Light commit `{pin}`. It contains {len(rows):,} independently checked Miz3 proofs in {len(files):,} original source files. The audit compared every byte outside the replaced expressions with the pinned Git sources. The checker and importer changes are under `miz3/`. The rest of the tracked tree comes from the same Git archive.
 
-Open `Library/card.ml` for the cardinal square theorem. Search for `let CARD_SQUARE_INFINITE`. In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
+{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition.
+
+In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
 
 ## Run a rewritten development
 

@@ -30,7 +30,7 @@ def scopes(path):
 
 
 def included(name):
-    if name.startswith('stock-comparison/') or name=='generator-evidence.tsv':
+    if name.startswith('stock-comparison/') or name in {'generator-evidence.tsv','comparison.tsv'}:
         return True
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')

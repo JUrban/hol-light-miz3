@@ -121,9 +121,28 @@ def inventoried_sources(meta, loaded):
         return {full} if full in loaded else set()
     return set(loaded)
 
-def rendered_presentation(info):
-    return any(flag == 'upstream-miz3' or flag.startswith('readable-')
-               for flag in info.split(','))
+PRESENTATION_SOURCES = (
+    'miz3_readable.ml', 'miz3_readable_list.ml', 'miz3_of_hol_input.ml',
+    'miz3_of_hol.ml', 'miz3.ml', 'miz3_hol_driver.ml', 'miz3_hol_history.ml',
+    'miz3_parse_scope.ml', 'miz3_source_scope.ml',
+)
+
+
+def same_presentation_runtime(z, members, prefix, current):
+    receipt = prefix+'toolchain-runtime.tsv'
+    run = prefix+'run.json'
+    if receipt in members:
+        recorded = dict(row.split('\t',1) for row in read_rows(z,receipt))
+    elif run in members:
+        recorded = json.loads(z.read(run)).get('runtime_sha256',{})
+    else:
+        return False
+    return all(recorded.get(name)==digest for name,digest in current.items())
+
+
+def rendered_presentation(info, current):
+    flags=info.split(',')
+    return 'upstream-miz3' in flags or (current and any(f.startswith('readable-') for f in flags))
 
 
 def learn(z,known,reached):
@@ -175,12 +194,13 @@ def run(args, *, workers=None):
     archives=out/'archives'; archives.mkdir(exist_ok=True)
     known=set(); reached=set()
     refresh=getattr(args,'refresh_presentations',False)
+    # Hash the same bytes the two ordinary workers will load. A seed can
+    # already have a structured proof from an older, more verbose exporter.
+    runtime = runtime_snapshot(root) if refresh or workers is None else None
     renderer=''
     if refresh:
-        fingerprint=hashlib.sha256()
-        for filename in ('miz3_readable.ml','miz3_readable_list.ml','miz3_of_hol_input.ml','miz3_of_hol.ml','miz3.ml'):
-            fingerprint.update((root/'miz3'/filename).read_bytes())
-        renderer=fingerprint.hexdigest()
+        digests={name:hashlib.sha256(runtime[name]).hexdigest() for name in PRESENTATION_SOURCES}
+        renderer=hashlib.sha256(json.dumps(digests,sort_keys=True).encode()).hexdigest()
     for seed in args.seed:
         with ZipFile(seed) as z:
             members=set(z.namelist())
@@ -189,10 +209,11 @@ def run(args, *, workers=None):
                 prefix=item.removesuffix('proofs/checked.tsv')
                 if prefix+'disk.tsv' not in members: continue
                 disk=dict(r.split('\t',1) for r in read_rows(z,prefix+'disk.tsv'))
+                current=refresh and same_presentation_runtime(z,members,prefix,digests)
                 for row in read_rows(z,item):
                     fields=row.split('\t',3)
                     i=fields[0]; info=fields[2] if len(fields)>2 else ''
-                    if refresh and not rendered_presentation(info):continue
+                    if refresh and not rendered_presentation(info,current):continue
                     key=hashlib.md5(i.encode()).hexdigest()
                     if disk.get(i)=='checked':
                         seq=z.read(prefix+'proofs/'+key+'.sequent')
@@ -230,7 +251,7 @@ def run(args, *, workers=None):
         setting='Miz3_binding_log.auto_local_proofs := true;;\n' if observed else ''
         return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+
                 ml_list(files)+' '+ml_string(shared)+' '+ml_string(receipt)+';;\n')
-    fixed_runtime = runtime_snapshot(root) if workers is None else None
+    fixed_runtime = runtime if workers is None else None
     if workers is not None:
         producer,reader=workers
     else:
@@ -435,7 +456,7 @@ if __name__=='__main__':
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
                    help='also capture a named local proof at its original byte offset in an entry file')
     p.add_argument('--refresh-presentations',action='store_true',
-                   help='re-export earlier tactic traces in the seed; reuse checked readable and native proofs')
+                   help='re-export earlier tactic traces and outdated presentations; reuse native proofs and current checked presentations')
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')

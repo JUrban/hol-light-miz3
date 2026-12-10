@@ -182,9 +182,8 @@ module Miz3_hol_input = struct
   let syntax = Miz3_parse_scope.snapshot
   let reader_syntax = ref (syntax ())
   let changed_fixity = ref false
-  let different_fixity (_,_,_,_,_,earlier,_) (_,_,_,_,_,later,_) =
-    List.exists (fun (symbol,fixity) -> match List.assoc_opt symbol later with
-      | Some other -> other<>fixity | None -> false) earlier
+  let different_fixity (_,_,_,bind1,pre1,inf1,_) (_,_,_,bind2,pre2,inf2,_) =
+    bind1<>bind2 || pre1<>pre2 || inf1<>inf2
   let with_syntax = Miz3_parse_scope.with_syntax
 
   let printed_quote s =
@@ -373,9 +372,19 @@ module Miz3_hol_input = struct
     let checked render=Miz3_readable.checked !check_reader render tree in
     match checked Miz3_readable_list.generate with
     | Ok step -> Sketch("readable-list-induction",step)
-    | Result.Error _ -> match checked Miz3_readable.generate with
-      | Ok step -> Sketch(Miz3_readable.presentation tree,step)
-      | Result.Error reason -> !on_structured_fallback reason; Sketch(fallback,finish tree)
+    | Result.Error _ ->
+        (* Some native justifications can use the original conjunction
+           whole. Others depend on HOL having split it into assumptions.
+           Check the shorter form first, then retain explicit projections
+           when the original tactic needs them. *)
+        let shared=ref false in
+        let first=checked (Miz3_readable.render (Some shared)) in
+        let result=match first with
+          | Result.Error _ when !shared -> checked Miz3_readable.generate
+          | _ -> first in
+        match result with
+        | Ok step -> Sketch(Miz3_readable.presentation tree,step)
+        | Result.Error reason -> !on_structured_fallback reason; Sketch(fallback,finish tree)
 
   let shared = Hashtbl.create 16
 

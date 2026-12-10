@@ -5,6 +5,10 @@ needs "miz3/make.ml";;
 needs "miz3/miz3_hol_batch.ml";;
 
 let run_miz3_development ?(ids=[]) ?(captured=miz3_captured_source) dir files jobs seconds =
+  (* Some developments require compiling this driver before their original
+     sources run. The ordinary reader checks files after those sources have
+     installed their own notation and overloads. *)
+  Miz3_hol_input.reader_syntax := Miz3_parse_scope.snapshot ();
   let history = Miz3_hol_history.of_bindings captured in
   List.iter (fun id -> if not (Hashtbl.mem history.Miz3_hol_history.entries id)
     then failwith ("Missing historical binding " ^ id)) ids;

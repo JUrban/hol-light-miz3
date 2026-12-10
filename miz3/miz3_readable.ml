@@ -50,6 +50,19 @@ module Miz3_readable = struct
     | [],By just -> [head ^ " by " ^ just ^ ";"]
     | _ -> [head;"proof"] @ indent lines @ [finish last]
 
+  (* Consecutive reductions in one scope are a forward calculation. Only
+     lift complete justified facts. A let, assume, thus, case or nested
+     proof belongs to its original block. *)
+  let intermediate head (lines,last as proved) =
+    let flat_fact line = match lex2 line with
+      | (_,Resword w,_)::_ when mem w mizar_words -> false
+      | tokens ->
+          List.exists (function _,Resword "by",_ -> true | _ -> false) tokens &&
+          (match List.rev tokens with (_,Resword ";",_)::_ -> true | _ -> false) in
+    match last with
+    | By just when List.for_all flat_fact lines -> lines @ [head ^ " by " ^ just ^ ";"]
+    | _ -> assertion head proved
+
   (* In a case lemma, an unused induction hypothesis can be left out. A
      now-block then proves the stronger case, and the final induction step is
      rechecked with that stronger premise. Keep introductions in the actual
@@ -87,7 +100,14 @@ module Miz3_readable = struct
     let t=rev_assoc v inst in
     if not(aconv (vsubst [t,v] b) (snd child)) then unsupported (); t
 
-  let generate tree =
+  let render share_premise tree =
+    let cite tactic labs = match share_premise with
+      | None -> cite tactic labs
+      | Some used when not !used -> cite tactic labs
+      | Some _ ->
+          let unique=List.fold_left (fun seen lab ->
+            if List.mem lab seen then seen else lab::seen) [] labs in
+          cite tactic (List.rev unique) in
     let used=Hashtbl.create 16 in
     let label stem =
       let n=1+Option.value (Hashtbl.find_opt used stem) ~default:0 in
@@ -109,10 +129,14 @@ module Miz3_readable = struct
             let line,c'=add_ass c "hyp" p in
             if parts=[p] then lines@[line],c' else
             let parent=snd(List.hd c') in
-            List.fold_left (fun (lines,c) part ->
-              let l=label "part" in
-              lines@[claim part ^ " [" ^ l ^ "] by MESON_TAC, " ^ parent ^ ";"],(part,l)::c)
-              (lines@[line],c') parts) ([],context) sequence in
+            (match share_premise with
+             | Some used ->
+                 used:=true;
+                 lines@[line],List.fold_left (fun c part -> (part,parent)::c) c' parts
+             | None -> List.fold_left (fun (lines,c) part ->
+                 let l=label "part" in
+                 lines@[claim part ^ " [" ^ l ^ "] by MESON_TAC, " ^ parent ^ ";"],(part,l)::c)
+                 (lines@[line],c') parts)) ([],context) sequence in
     let consider context g cg =
       let given,target=dest_imp(snd g) in
       if not(aconv target (snd cg)) then unsupported ();
@@ -162,13 +186,44 @@ module Miz3_readable = struct
           let proved=body inner child in
           let introductions=used_introductions introductions proved in
           let fact=claim(snd childgoal) in
-          let lines=if introductions=[] then assertion (fact ^ " [" ^ l ^ "]") proved
+          let head=fact ^ " [" ^ l ^ "]" in
+          let lines=if introductions=[] then
+              (if role="sufficient" then intermediate else assertion) head proved
             else ["now [" ^ l ^ "]"] @
               indent (introductions @ assertion ("thus " ^ fact) proved) @ ["end;"] in
           lines,l in
         let join roles kids =
           let parts,names=List.split(List.map2 sub roles kids) in
           List.concat parts,By(cite s ((if cites_context s then refs else [])@names)) in
+        let cases context arms =
+          let branch (p,prove) =
+            let lab=label "case_hyp" in
+            let lines,last=prove ((p,lab)::context) in
+            ["suppose " ^ claim p ^ " [" ^ lab ^ "];"] @ indent lines @ [finish last] in
+          "cases;" :: List.concat_map branch arms,End in
+        (* A single tactical can perform several case splits. Recover the
+           successive binary decisions from the hypotheses on its leaves. *)
+        let multiple_cases () =
+          let rec split context = function
+            | [child,[]] -> body context child
+            | (_,first)::_ as rows ->
+                let has p facts=List.exists (aconv p) facts in
+                let opposite p=if is_neg p then dest_neg p else mk_neg p in
+                let covers p=List.for_all (fun (_,facts) ->
+                  has p facts <> has (opposite p) facts) rows in
+                let p=List.find covers first in
+                let arm q =
+                  let subset=List.filter_map (fun (t,facts) -> if has q facts then
+                    Some(t,List.filter (fun v -> not(aconv q v)) facts) else None) rows in
+                  if subset=[] then unsupported ();
+                  q,(fun inner -> split inner subset) in
+                cases context [arm p;arm (opposite p)]
+            | [] -> unsupported () in
+          let row child =
+            let cg=goal child in
+            if not(aconv w (snd cg)) || difference asm (assumptions cg)<>[] then unsupported ();
+            child,difference (assumptions cg) asm in
+          split context (List.map row children) in
         match children with
         | [] -> [],By(cite s (leaf_labels s tactic g context))
         | [child] ->
@@ -239,12 +294,7 @@ module Miz3_readable = struct
           else (match aa,ab with
             | [u],[v] when aconv w wa && aconv w wb &&
                 (aconv (mk_neg u) v || aconv (mk_neg v) u) ->
-                let branch p t =
-                  let lab=label "case_hyp" in
-                  let lines,last=body ((p,lab)::context) t in
-                  ["suppose " ^ claim p ^ " [" ^ lab ^ "];"] @ indent lines @ [finish last] in
-                let first=branch u a in let second=branch v b in
-                ["cases;"] @ first @ second,End
+                cases context [u,(fun inner -> body inner a);v,(fun inner -> body inner b)]
             | _ when is_iff w && is_imp wa && is_imp wb &&
                      aconv (lhand w) (lhand wa) && aconv (rand w) (rand wa) &&
                      aconv (lhand wa) (rand wb) && aconv (rand wa) (lhand wb) ->
@@ -252,7 +302,8 @@ module Miz3_readable = struct
             | _ when String.ends_with ~suffix:"INDUCT_TAC" s || String.ends_with ~suffix:"_INDUCT" s ->
                 join ["base";"step"] children
             | _ -> join ["first";"second"] children)
-        | _ -> join (List.map (fun _ -> "case") children) children in
+        | _ -> (try multiple_cases () with Failure _ | Not_found ->
+                 join (List.map (fun _ -> "branch") children) children) in
     let g=goal tree in
     if fst g<>[] then unsupported ();
     let lines,last=body [] tree in
@@ -262,6 +313,8 @@ module Miz3_readable = struct
       ["parameter " ^ String.concat " " (List.map name vs) ^ " be " ^
        string_of_type(type_of(List.hd vs)) ^ ";"]) (miz3_group_vars(frees(snd g))) in
     String.concat "\n" (params@source) ^ "\n"
+  let generate tree = render None tree
+
   let presentation = function
     | Prooftree(_,_,[]) -> "readable-direct"
     | _ -> "readable-structured"
