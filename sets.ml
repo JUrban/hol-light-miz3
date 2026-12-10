@@ -1268,11 +1268,8 @@ let UNION_RESTRICT = Miz3_inline.prove
  (`!P s t:A->bool.
         {x | x IN (s UNION t) /\ P x} =
         {x | x IN s /\ P x} UNION {x | x IN t /\ P x}`,
-  ("@binding:sets.ml:502:4:UNION_RESTRICT:0", {miz|!(P:A->bool) (s:A->bool) (t:A->bool).
-    {(x:A) | (x:A) IN (s:A->bool) UNION (t:A->bool) /\
-             (P:A->bool) (x:A)} =
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:A->bool) (x:A)} UNION
-    {(x:A) | (x:A) IN (t:A->bool) /\ (P:A->bool) (x:A)} [1] by SET_TAC [];
+  ("@binding:sets.ml:502:4:UNION_RESTRICT:0", {miz|!(P:A->bool) (s:A->bool) (t:A->bool). ({x | x IN s UNION t /\ P x} =
+{x | x IN s /\ P x} UNION {x | x IN t /\ P x}) by SET_TAC [];
 |miz}));;
 
 let FORALL_SUBSET_UNION = Miz3_inline.prove
@@ -1280,83 +1277,40 @@ let FORALL_SUBSET_UNION = Miz3_inline.prove
         (!s. s SUBSET t UNION u ==> P s) <=>
         (!t' u'. t' SUBSET t /\ u' SUBSET u ==> P(t' UNION u'))`,
   ("@binding:sets.ml:508:4:FORALL_SUBSET_UNION:0", {miz|parameter P be (A->bool)->bool;
-!(t:A->bool) (u:A->bool).
-    (!(s:A->bool).
-         (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool)
-         ==> (P:(A->bool)->bool) (s:A->bool)) =
-    (!(t':A->bool) (u':A->bool).
-         (t':A->bool) SUBSET (t:A->bool) /\
-         (u':A->bool) SUBSET (u:A->bool)
-         ==> (P:(A->bool)->bool) ((t':A->bool) UNION (u':A->bool))) [1]
+!(t:A->bool) (u:A->bool). ((forall s. s SUBSET t UNION u ==> P s) <=>
+(forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u')))
 proof
   let t u be A->bool;
-  !(t':A->bool) (u':A->bool).
-      (u':A->bool) SUBSET (u:A->bool)
-      ==> (t':A->bool) SUBSET (t:A->bool)
-      ==> (!(s:A->bool).
-               (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool)
-               ==> (P:(A->bool)->bool) (s:A->bool))
-      ==> (P:(A->bool)->bool) ((t':A->bool) UNION (u':A->bool)) [2]
+  (forall s. s SUBSET t UNION u ==> P s)
+  ==> (forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u')) [forward]
   proof
+    assume forall s. s SUBSET t UNION u ==> P s [hyp];
     let t' u' be A->bool;
-    assume (u':A->bool) SUBSET (u:A->bool) [3];
-    assume (t':A->bool) SUBSET (t:A->bool) [4];
-    assume !(s:A->bool).
-               (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool)
-               ==> (P:(A->bool)->bool) (s:A->bool) [5];
-    (t':A->bool) UNION (u':A->bool) SUBSET
-    (t:A->bool) UNION (u:A->bool) [6]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),4,3;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),5,4,3,6;
-  (!(s:A->bool).
-       (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool)
-       ==> (P:(A->bool)->bool) (s:A->bool))
-  ==> (!(t':A->bool) (u':A->bool).
-           (t':A->bool) SUBSET (t:A->bool) /\
-           (u':A->bool) SUBSET (u:A->bool)
-           ==> (P:(A->bool)->bool) ((t':A->bool) UNION (u':A->bool))) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-  (!(t':A->bool) (u':A->bool).
-       (t':A->bool) SUBSET (t:A->bool) /\
-       (u':A->bool) SUBSET (u:A->bool)
-       ==> (P:(A->bool)->bool) ((t':A->bool) UNION (u':A->bool)))
-  ==> (!(s:A->bool).
-           (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool)
-           ==> (P:(A->bool)->bool) (s:A->bool)) [8]
+    assume t' SUBSET t /\ u' SUBSET u [hyp2];
+    t' SUBSET t [part] by MESON_TAC, hyp2;
+    u' SUBSET u [part2] by MESON_TAC, hyp2;
+    t' UNION u' SUBSET t UNION u [sufficient] by ASM SET_TAC [], part, part2;
+  qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, part, part2, sufficient;
+  (forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u'))
+  ==> (forall s. s SUBSET t UNION u ==> P s) [backward]
   proof
-    assume !(t':A->bool) (u':A->bool).
-               (t':A->bool) SUBSET (t:A->bool) /\
-               (u':A->bool) SUBSET (u:A->bool)
-               ==> (P:(A->bool)->bool)
-                   ((t':A->bool) UNION (u':A->bool)) [9];
+    assume forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u') [hyp3];
     let s be A->bool;
-    assume (s:A->bool) SUBSET (t:A->bool) UNION (u:A->bool) [10];
-    (s:A->bool) INTER (t:A->bool) SUBSET (t:A->bool) /\
-    (s:A->bool) INTER (u:A->bool) SUBSET (u:A->bool) [11]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),9,10;
-    (s:A->bool) INTER (t:A->bool) UNION (s:A->bool) INTER (u:A->bool) =
-    (s:A->bool) [12] by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),9,10;
-    (P:(A->bool)->bool)
-    ((s:A->bool) INTER (t:A->bool) UNION (s:A->bool) INTER (u:A->bool)) =
-    (P:(A->bool)->bool) (s:A->bool) [13]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (AP_TERM_TAC),9,10,12;
-    (P:(A->bool)->bool)
-    ((s:A->bool) INTER (t:A->bool) UNION (s:A->bool) INTER (u:A->bool))
-    ==> (P:(A->bool)->bool) (s:A->bool) [14]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC EQ_IMP),9,10,13;
-    ((s:A->bool) INTER (t:A->bool) SUBSET (t:A->bool) /\
-     (s:A->bool) INTER (u:A->bool) SUBSET (u:A->bool)
-     ==> (P:(A->bool)->bool)
-         ((s:A->bool) INTER (t:A->bool) UNION
-          (s:A->bool) INTER (u:A->bool)))
-    ==> (P:(A->bool)->bool) (s:A->bool) [15]
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (ANTS_TAC),9,10,11,14;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
-  ((o) MP_TAC
-     (SPECL [parse_term "s INTER t:A->bool"; parse_term "s INTER u:A->bool"]))),9,10,15;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),7,8;
+    assume s SUBSET t UNION u [hyp4];
+    (s INTER t SUBSET t /\ s INTER u SUBSET u
+     ==> P (s INTER t UNION s INTER u))
+    ==> P s [sufficient2]
+    proof
+      s INTER t SUBSET t /\ s INTER u SUBSET u [first] by ASM SET_TAC [], hyp3, hyp4;
+      P (s INTER t UNION s INTER u) ==> P s [second]
+      proof
+        P (s INTER t UNION s INTER u) <=> P s [sufficient3] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp3, hyp4;
+      qed by MATCH_MP_TAC EQ_IMP, sufficient3;
+    qed by ANTS_TAC, hyp3, hyp4, first, second;
+  qed by FIRST_ASSUM
+    ((o) MP_TAC
+       (SPECL [parse_term "s INTER t:A->bool"; parse_term "s INTER u:A->bool"])), hyp3, hyp4, sufficient2;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let EXISTS_SUBSET_UNION = Miz3_inline.prove
@@ -5532,39 +5486,23 @@ let INFINITE_NONEMPTY = Miz3_inline.prove
 
 let INFINITE_DIFF_FINITE = Miz3_inline.prove
  (`!s:A->bool t. INFINITE(s) /\ FINITE(t) ==> INFINITE(s DIFF t)`,
-  ("@binding:sets.ml:1564:4:INFINITE_DIFF_FINITE:0", {miz|!(s:A->bool) (t:A->bool).
-    (INFINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(A->bool)->bool) (t:A->bool)
-    ==> (INFINITE:(A->bool)->bool) ((s:A->bool) DIFF (t:A->bool)) [1]
+  ("@binding:sets.ml:1564:4:INFINITE_DIFF_FINITE:0", {miz|!(s:A->bool) (t:A->bool). (INFINITE s /\ FINITE t ==> INFINITE (s DIFF t))
 proof
   let s t be A->bool;
-  (FINITE:(A->bool)->bool) ((s:A->bool) DIFF (t:A->bool))
-  ==> (FINITE:(A->bool)->bool) (t:A->bool)
-  ==> (FINITE:(A->bool)->bool) (s:A->bool) [2]
+  FINITE t /\ ~INFINITE (s DIFF t) ==> ~INFINITE s [sufficient]
   proof
-    assume (FINITE:(A->bool)->bool) ((s:A->bool) DIFF (t:A->bool)) [3];
-    assume (FINITE:(A->bool)->bool) (t:A->bool) [4];
-    (s:A->bool) SUBSET (t:A->bool) UNION (s:A->bool) DIFF (t:A->bool) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (SET_TAC []),4,3;
-    (FINITE:(A->bool)->bool)
-    ((t:A->bool) UNION (s:A->bool) DIFF (t:A->bool)) /\
-    (s:A->bool) SUBSET (t:A->bool) UNION (s:A->bool) DIFF (t:A->bool) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [FINITE_UNION]),4,3,5;
-    ?(t:A->bool).
-        (FINITE:(A->bool)->bool) (t:A->bool) /\
-        (s:A->bool) SUBSET (t:A->bool) [7]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "(t:A->bool) UNION (s DIFF t)")),4,3,6;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),4,3,7;
-  (FINITE:(A->bool)->bool) (t:A->bool) /\
-  (FINITE:(A->bool)->bool) ((s:A->bool) DIFF (t:A->bool))
-  ==> (FINITE:(A->bool)->bool) (s:A->bool) [8]
-    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
-  (FINITE:(A->bool)->bool) (t:A->bool) /\
-  ~(INFINITE:(A->bool)->bool) ((s:A->bool) DIFF (t:A->bool))
-  ==> ~(INFINITE:(A->bool)->bool) (s:A->bool) [9]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INFINITE]),8;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (TAUT (parse_term "(b /\\ ~c ==> ~a) ==> a /\\ b ==> c"))),9;
+    FINITE t /\ FINITE (s DIFF t) ==> FINITE s [sufficient2]
+    proof
+      assume FINITE t /\ FINITE (s DIFF t) [hyp];
+      FINITE t [part] by MESON_TAC, hyp;
+      FINITE (s DIFF t) [part2] by MESON_TAC, hyp;
+      exists t. FINITE t /\ s SUBSET t [sufficient3]
+      proof
+        take t UNION s DIFF t;
+      qed by (ASM_REWRITE_TAC [FINITE_UNION] THEN SET_TAC []), part, part2;
+    qed by MATCH_MP_TAC FINITE_SUBSET, sufficient3;
+  qed by REWRITE_TAC [INFINITE], sufficient2;
+qed by MATCH_MP_TAC (TAUT (parse_term "(b /\\ ~c ==> ~a) ==> a /\\ b ==> c")), sufficient;
 |miz}));;
 
 let SUBSET_IMAGE_INJ = Miz3_inline.prove
@@ -13290,179 +13228,140 @@ let EXISTS_SMALL_SUBSET_IMAGE_INJ = Miz3_inline.prove
     (?t. FINITE t /\ CARD t < n /\ t SUBSET s /\
          (!x y. x IN t /\ y IN t ==> (f x = f y <=> x = y)) /\
          P (IMAGE f t))`,
-  ("@binding:sets.ml:2464:4:EXISTS_SMALL_SUBSET_IMAGE_INJ:0", {miz|!(P:(B->bool)->bool) (f:A->B) (s:A->bool) (n:num).
-    (?(t:B->bool).
-         (FINITE:(B->bool)->bool) (t:B->bool) /\
-         (CARD:(B->bool)->num) (t:B->bool) < (n:num) /\
-         (t:B->bool) SUBSET
-         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-         (P:(B->bool)->bool) (t:B->bool)) =
-    (?(t:A->bool).
-         (FINITE:(A->bool)->bool) (t:A->bool) /\
-         (CARD:(A->bool)->num) (t:A->bool) < (n:num) /\
-         (t:A->bool) SUBSET (s:A->bool) /\
-         (!(x:A) (y:A).
-              (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-              ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A)) /\
-         (P:(B->bool)->bool)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) [1]
+  ("@binding:sets.ml:2464:4:EXISTS_SMALL_SUBSET_IMAGE_INJ:0", {miz|!(P:(B->bool)->bool) (f:A->B) (s:A->bool) (n:num). ((exists t. FINITE t /\ CARD t < n /\ t SUBSET IMAGE f s /\ P t) <=>
+(exists t.
+     FINITE t /\
+     CARD t < n /\
+     t SUBSET s /\
+     (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y)) /\
+     P (IMAGE f t)))
 proof
-  !(s:A->bool) (P:(B->bool)->bool) (f:A->B) (n:num).
-      (?(t:B->bool).
-           (t:B->bool) SUBSET
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-           (P:(B->bool)->bool) (t:B->bool) /\
-           (FINITE:(B->bool)->bool) (t:B->bool) /\
-           (CARD:(B->bool)->num) (t:B->bool) < (n:num)) =
-      (?(t:A->bool).
-           (t:A->bool) SUBSET (s:A->bool) /\
-           ((!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A)) /\
-            (P:(B->bool)->bool)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-           (FINITE:(A->bool)->bool) (t:A->bool) /\
-           (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [2]
+  (((!) :(((B->bool)->bool)->bool)->bool)
+   (\(P :(B->bool)->bool).
+    (((!) :((A->B)->bool)->bool)
+     (\(f :A->B).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        (((!) :(num->bool)->bool)
+         (\(n :num).
+          ((((=) :bool->bool->bool)
+            (((?) :((B->bool)->bool)->bool)
+             (\(t :B->bool).
+              ((((/\) :bool->bool->bool)
+                ((((SUBSET) :(B->bool)->(B->bool)->bool) (t :B->bool))
+                 (((IMAGE :(A->B)->(A->bool)->B->bool) (f :A->B))
+                  (s :A->bool))))
+               ((((/\) :bool->bool->bool)
+                 ((P :(B->bool)->bool) (t :B->bool)))
+                ((((/\) :bool->bool->bool)
+                  ((FINITE :(B->bool)->bool) (t :B->bool)))
+                 ((((<) :num->num->bool)
+                   ((CARD :(B->bool)->num) (t :B->bool))) (n :num))))))))
+           (((?) :((A->bool)->bool)->bool)
+            (\(t :A->bool).
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(A->bool)->(A->bool)->bool) (t :A->bool))
+                (s :A->bool)))
+              ((((/\) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  (((!) :(A->bool)->bool)
+                   (\(x :A).
+                    (((!) :(A->bool)->bool)
+                     (\(y :A).
+                      ((((==>) :bool->bool->bool)
+                        ((((/\) :bool->bool->bool)
+                          ((((IN) :A->(A->bool)->bool) (x :A))
+                           (t :A->bool)))
+                         ((((IN) :A->(A->bool)->bool) (y :A))
+                          (t :A->bool))))
+                       ((((=) :bool->bool->bool)
+                         ((((=) :B->B->bool) ((f :A->B) (x :A)))
+                          ((f :A->B) (y :A))))
+                        ((((=) :A->A->bool) (x :A)) (y :A)))))))))
+                 ((P :(B->bool)->bool)
+                  (((IMAGE :(A->B)->(A->bool)->B->bool) (f :A->B))
+                   (t :A->bool)))))
+               ((((/\) :bool->bool->bool)
+                 ((FINITE :(A->bool)->bool) (t :A->bool)))
+                ((((<) :num->num->bool)
+                  ((CARD :(A->bool)->num) (t :A->bool))) (n :num)))))))))))))))) [sufficient]
   proof
-    let s be A->bool;
     let P be (B->bool)->bool;
     let f be A->B;
+    let s be A->bool;
     let n be num;
-    !(t:A->bool).
-        (((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(B->bool)->bool)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-         (CARD:(B->bool)->num)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) <
-         (n:num)) =
-        (((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(A->bool)->bool) (t:A->bool)) /\
-         (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [3]
+    (exists t.
+         t SUBSET s /\
+         (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y)) /\
+         P (IMAGE f t) /\
+         FINITE (IMAGE f t) /\
+         CARD (IMAGE f t) < n) <=>
+    (exists t.
+         t SUBSET s /\
+         ((forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y)) /\
+          P (IMAGE f t)) /\
+         FINITE t /\
+         CARD t < n) [sufficient2]
     proof
-      let t be A->bool;
-      (((t:A->bool) SUBSET (s:A->bool) /\
-        (!(x:A) (y:A).
-             (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-             ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-       (P:(B->bool)->bool)
-       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))
-       ==> (FINITE:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) =
-           (FINITE:(A->bool)->bool) (t:A->bool)) /\
-      ((((t:A->bool) SUBSET (s:A->bool) /\
-         (!(x:A) (y:A).
-              (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-              ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-        (P:(B->bool)->bool)
-        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-       (FINITE:(A->bool)->bool) (t:A->bool)
-       ==> ((CARD:(B->bool)->num)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) <
-            (n:num)) =
-           ((CARD:(A->bool)->num) (t:A->bool) < (n:num))) [4]
-        by MESON_TAC [CARD_IMAGE_INJ; FINITE_IMAGE_INJ_EQ];
-    qed
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT
-     (parse_term
-        "(p ==> (q <=> s)) /\\ (p /\\ s ==> (r <=> t))\n    ==> ((p /\\ q) /\\ r <=> (p /\\ s) /\\ t)"))),4;
-    (\(t:A->bool).
-         ((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(B->bool)->bool)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-         (CARD:(B->bool)->num)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) <
-         (n:num)) =
-    (\(t:A->bool).
-         ((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(A->bool)->bool) (t:A->bool)) /\
-         (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (ABS_TAC),3;
-    (?(t:A->bool).
-         ((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(B->bool)->bool)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-         (CARD:(B->bool)->num)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) <
-         (n:num)) =
-    (?(t:A->bool).
-         ((((t:A->bool) SUBSET (s:A->bool) /\
-            (!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A))) /\
-           (P:(B->bool)->bool)
-           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-          (FINITE:(A->bool)->bool) (t:A->bool)) /\
-         (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),5;
-    (?(t:A->bool).
-         (t:A->bool) SUBSET (s:A->bool) /\
-         (!(x:A) (y:A).
-              (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-              ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A)) /\
-         (P:(B->bool)->bool)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) /\
-         (FINITE:(B->bool)->bool)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) /\
-         (CARD:(B->bool)->num)
-         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool)) <
-         (n:num)) =
-    (?(t:A->bool).
-         (t:A->bool) SUBSET (s:A->bool) /\
-         ((!(x:A) (y:A).
-               (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-               ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A)) /\
-          (P:(B->bool)->bool)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-         (FINITE:(A->bool)->bool) (t:A->bool) /\
-         (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONJ_ASSOC]),6;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_SUBSET_IMAGE_INJ]),7;
-  !(P:(B->bool)->bool) (f:A->B) (s:A->bool) (n:num).
-      (?(t:B->bool).
-           (t:B->bool) SUBSET
-           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) /\
-           (P:(B->bool)->bool) (t:B->bool) /\
-           (FINITE:(B->bool)->bool) (t:B->bool) /\
-           (CARD:(B->bool)->num) (t:B->bool) < (n:num)) =
-      (?(t:A->bool).
-           (t:A->bool) SUBSET (s:A->bool) /\
-           ((!(x:A) (y:A).
-                 (x:A) IN (t:A->bool) /\ (y:A) IN (t:A->bool)
-                 ==> ((f:A->B) (x:A) = (f:A->B) (y:A)) = (x:A) = (y:A)) /\
-            (P:(B->bool)->bool)
-            ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (t:A->bool))) /\
-           (FINITE:(A->bool)->bool) (t:A->bool) /\
-           (CARD:(A->bool)->num) (t:A->bool) < (n:num)) [8]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
-  [TAUT (parse_term "p /\\ q /\\ r /\\ s <=> r /\\ s /\\ p /\\ q")]),8;
+      (exists t.
+           (((t SUBSET s /\
+              (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+             P (IMAGE f t)) /\
+            FINITE (IMAGE f t)) /\
+           CARD (IMAGE f t) < n) <=>
+      (exists t.
+           (((t SUBSET s /\
+              (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+             P (IMAGE f t)) /\
+            FINITE t) /\
+           CARD t < n) [sufficient3]
+      proof
+        (\t.
+             (((t SUBSET s /\
+                (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+               P (IMAGE f t)) /\
+              FINITE (IMAGE f t)) /\
+             CARD (IMAGE f t) < n) =
+        (\t.
+             (((t SUBSET s /\
+                (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+               P (IMAGE f t)) /\
+              FINITE t) /\
+             CARD t < n) [sufficient4]
+        proof
+          now [sufficient5]
+            let t be A->bool;
+            thus (((t SUBSET s /\
+               (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+              P (IMAGE f t)) /\
+             FINITE (IMAGE f t)) /\
+            CARD (IMAGE f t) < n <=>
+            (((t SUBSET s /\
+               (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+              P (IMAGE f t)) /\
+             FINITE t) /\
+            CARD t < n
+            proof
+              ((t SUBSET s /\
+                (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+               P (IMAGE f t)
+               ==> (FINITE (IMAGE f t) <=> FINITE t)) /\
+              (((t SUBSET s /\
+                 (forall x y. x IN t /\ y IN t ==> (f x = f y <=> x = y))) /\
+                P (IMAGE f t)) /\
+               FINITE t
+               ==> (CARD (IMAGE f t) < n <=> CARD t < n)) [sufficient6] by MESON_TAC [CARD_IMAGE_INJ; FINITE_IMAGE_INJ_EQ];
+            qed by MATCH_MP_TAC
+              (TAUT
+                 (parse_term
+                    "(p ==> (q <=> s)) /\\ (p /\\ s ==> (r <=> t))\n    ==> ((p /\\ q) /\\ r <=> (p /\\ s) /\\ t)")), sufficient6;
+          end;
+        qed by ABS_TAC, sufficient5;
+      qed by AP_TERM_TAC, sufficient4;
+    qed by REWRITE_TAC [CONJ_ASSOC], sufficient3;
+  qed by REWRITE_TAC [EXISTS_SUBSET_IMAGE_INJ], sufficient2;
+qed by ONCE_REWRITE_TAC
+  [TAUT (parse_term "p /\\ q /\\ r /\\ s <=> r /\\ s /\\ p /\\ q")], sufficient;
 |miz}));;
 
 let FORALL_SMALL_SUBSET_IMAGE_INJ = Miz3_inline.prove
@@ -27848,120 +27747,83 @@ let HAS_SIZE_IMAGE_INJ_RESTRICT = Miz3_inline.prove
       (!x y. x IN s /\ y IN s /\ f x = f y ==> x = y) /\
       {x | x IN s /\ P(f x)} HAS_SIZE n
       ==> {x | x IN t /\ P x} HAS_SIZE n`,
-  ("@binding:sets.ml:4429:4:HAS_SIZE_IMAGE_INJ_RESTRICT:0", {miz|!(f:A->B) (s:A->bool) (t:B->bool) (P:B->bool) (n:num).
-    (FINITE:(A->bool)->bool) (s:A->bool) /\
-    (FINITE:(B->bool)->bool) (t:B->bool) /\
-    (CARD:(A->bool)->num) (s:A->bool) =
-    (CARD:(B->bool)->num) (t:B->bool) /\
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-    (t:B->bool) /\
-    (!(x:A) (y:A).
-         (x:A) IN (s:A->bool) /\
-         (y:A) IN (s:A->bool) /\
-         (f:A->B) (x:A) = (f:A->B) (y:A)
-         ==> (x:A) = (y:A)) /\
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} HAS_SIZE
-    (n:num)
-    ==> {(x:B) | (x:B) IN (t:B->bool) /\ (P:B->bool) (x:B)} HAS_SIZE
-        (n:num) [1]
+  ("@binding:sets.ml:4429:4:HAS_SIZE_IMAGE_INJ_RESTRICT:0", {miz|!(f:A->B) (s:A->bool) (t:B->bool) (P:B->bool) (n:num). (FINITE s /\
+FINITE t /\
+CARD s = CARD t /\
+IMAGE f s SUBSET t /\
+(forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y) /\
+{x | x IN s /\ P (f x)} HAS_SIZE n
+==> {x | x IN t /\ P x} HAS_SIZE n)
 proof
-  !(f:A->B) (s:A->bool) (t:B->bool) (P:B->bool) (n:num).
-      {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} HAS_SIZE
-      (n:num)
-      ==> (!(x:A) (y:A).
-               (x:A) IN (s:A->bool) /\
-               (y:A) IN (s:A->bool) /\
-               (f:A->B) (x:A) = (f:A->B) (y:A)
-               ==> (x:A) = (y:A))
-      ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-          (t:B->bool)
-      ==> (CARD:(A->bool)->num) (s:A->bool) =
-          (CARD:(B->bool)->num) (t:B->bool)
-      ==> (FINITE:(B->bool)->bool) (t:B->bool)
-      ==> (FINITE:(A->bool)->bool) (s:A->bool)
-      ==> {(x:B) | (x:B) IN (t:B->bool) /\ (P:B->bool) (x:B)} HAS_SIZE
-          (n:num) [2]
+  let f be A->B;
+  let s be A->bool;
+  let t P be B->bool;
+  let n be num;
+  assume FINITE s /\
+  FINITE t /\
+  CARD s = CARD t /\
+  IMAGE f s SUBSET t /\
+  (forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y) /\
+  {x | x IN s /\ P (f x)} HAS_SIZE n [hyp];
+  FINITE s [part] by MESON_TAC, hyp;
+  FINITE t [part2] by MESON_TAC, hyp;
+  CARD s = CARD t [part3] by MESON_TAC, hyp;
+  IMAGE f s SUBSET t [part4] by MESON_TAC, hyp;
+  forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y [part5] by MESON_TAC, hyp;
+  {x | x IN s /\ P (f x)} HAS_SIZE n [part6] by MESON_TAC, hyp;
+  {x | x IN t /\ P x} = IMAGE f {x | x IN s /\ P (f x)} [first]
   proof
-    let f be A->B;
-    let s be A->bool;
-    let t P be B->bool;
-    let n be num;
-    assume {(x:A) | (x:A) IN (s:A->bool) /\
-                    (P:B->bool) ((f:A->B) (x:A))} HAS_SIZE
-           (n:num) [3];
-    assume !(x:A) (y:A).
-               (x:A) IN (s:A->bool) /\
-               (y:A) IN (s:A->bool) /\
-               (f:A->B) (x:A) = (f:A->B) (y:A)
-               ==> (x:A) = (y:A) [4];
-    assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-           (t:B->bool) [5];
-    assume (CARD:(A->bool)->num) (s:A->bool) =
-           (CARD:(B->bool)->num) (t:B->bool) [6];
-    assume (FINITE:(B->bool)->bool) (t:B->bool) [7];
-    assume (FINITE:(A->bool)->bool) (s:A->bool) [8];
-    (!(y:B).
-         (y:B) IN (t:B->bool)
-         ==> (?(x:A). (x:A) IN (s:A->bool) /\ (f:A->B) (x:A) = (y:B)))
-    ==> {(x:B) | (x:B) IN (t:B->bool) /\ (P:B->bool) (x:B)} =
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} [9]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,7,6,5,4,3;
-    ((FINITE:(A->bool)->bool) (s:A->bool) /\
-     (FINITE:(B->bool)->bool) (t:B->bool) /\
-     (CARD:(A->bool)->num) (s:A->bool) =
-     (CARD:(B->bool)->num) (t:B->bool) /\
-     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) SUBSET
-     (t:B->bool)
-     ==> (!(y:B).
-              (y:B) IN (t:B->bool)
-              ==> (?(x:A).
-                       (x:A) IN (s:A->bool) /\ (f:A->B) (x:A) = (y:B))) =
-         (!(x:A) (y:A).
-              (x:A) IN (s:A->bool) /\
-              (y:A) IN (s:A->bool) /\
-              (f:A->B) (x:A) = (f:A->B) (y:A)
-              ==> (x:A) = (y:A)))
-    ==> {(x:B) | (x:B) IN (t:B->bool) /\ (P:B->bool) (x:B)} =
-        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-        {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} [10]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,9;
-    {(x:B) | (x:B) IN (t:B->bool) /\ (P:B->bool) (x:B)} =
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} [11] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
-  (ISPECL
-     [parse_term "s:A->bool"; parse_term "t:B->bool"; parse_term "f:A->B"]
-     SURJECTIVE_IFF_INJECTIVE_GEN)),8,7,6,5,4,3,10;
-    !(x:A) (y:A).
-        (x:A) IN
-        {(x':A) | (x':A) IN (s:A->bool) /\
-                  (P:B->bool) ((f:A->B) (x':A))} /\
-        (y:A) IN
-        {(x':A) | (x':A) IN (s:A->bool) /\
-                  (P:B->bool) ((f:A->B) (x':A))} /\
-        (f:A->B) (x:A) = (f:A->B) (y:A)
-        ==> (x:A) = (y:A) [12]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),8,7,6,5,4,3;
-    (!(x:A) (y:A).
-         (x:A) IN
-         {(x':A) | (x':A) IN (s:A->bool) /\
-                   (P:B->bool) ((f:A->B) (x':A))} /\
-         (y:A) IN
-         {(x':A) | (x':A) IN (s:A->bool) /\
-                   (P:B->bool) ((f:A->B) (x':A))} /\
-         (f:A->B) (x:A) = (f:A->B) (y:A)
-         ==> (x:A) = (y:A)) /\
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} HAS_SIZE
-    (n:num) [13]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,5,4,3,12;
-    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
-    {(x:A) | (x:A) IN (s:A->bool) /\ (P:B->bool) ((f:A->B) (x:A))} HAS_SIZE
-    (n:num) [14]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC HAS_SIZE_IMAGE_INJ),8,7,6,5,4,3,13;
-  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+    (FINITE s /\ FINITE t /\ CARD s = CARD t /\ IMAGE f s SUBSET t
+     ==> ((forall y. y IN t ==> (exists x. x IN s /\ f x = y)) <=>
+          (forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)))
+    ==> {x | x IN t /\ P x} = IMAGE f {x | x IN s /\ P (f x)} [sufficient] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), part, part2, part3, part4, part5, part6;
+  qed by MP_TAC
+    (ISPECL
+       [parse_term "s:A->bool"; parse_term "t:B->bool"; parse_term "f:A->B"]
+       SURJECTIVE_IFF_INJECTIVE_GEN), part, part2, part3, part4, part5, part6, sufficient;
+  IMAGE f {x | x IN s /\ P (f x)} HAS_SIZE n [second]
+  proof
+    ((((/\) :bool->bool->bool)
+      (((!) :(A->bool)->bool)
+       (\(x :A).
+        (((!) :(A->bool)->bool)
+         (\(y :A).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((IN) :A->(A->bool)->bool) (x :A))
+               ((GSPEC :(A->bool)->A->bool)
+                (\(v :A).
+                 (((?) :(A->bool)->bool)
+                  (\(x :A).
+                   ((((SETSPEC :A->bool->A->bool) (v :A))
+                     ((((/\) :bool->bool->bool)
+                       ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+                      ((P :B->bool) ((f :A->B) (x :A))))) (x :A))))))))
+             ((((/\) :bool->bool->bool)
+               ((((IN) :A->(A->bool)->bool) (y :A))
+                ((GSPEC :(A->bool)->A->bool)
+                 (\(v :A).
+                  (((?) :(A->bool)->bool)
+                   (\(x :A).
+                    ((((SETSPEC :A->bool->A->bool) (v :A))
+                      ((((/\) :bool->bool->bool)
+                        ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+                       ((P :B->bool) ((f :A->B) (x :A))))) (x :A))))))))
+              ((((=) :B->B->bool) ((f :A->B) (x :A))) ((f :A->B) (y :A))))))
+           ((((=) :A->A->bool) (x :A)) (y :A))))))))
+     ((((HAS_SIZE) :(A->bool)->num->bool)
+       ((GSPEC :(A->bool)->A->bool)
+        (\(v :A).
+         (((?) :(A->bool)->bool)
+          (\(x :A).
+           ((((SETSPEC :A->bool->A->bool) (v :A))
+             ((((/\) :bool->bool->bool)
+               ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+              ((P :B->bool) ((f :A->B) (x :A))))) (x :A))))))) (n :num))) [sufficient2] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), part, part2, part3, part4, part5, part6;
+  qed by MATCH_MP_TAC HAS_SIZE_IMAGE_INJ, sufficient2;
+qed by SUBGOAL_THEN
   (parse_term "{x | x IN t /\\ P x} = IMAGE (f:A->B) {x | x IN s /\\ P(f x)}")
-  SUBST1_TAC),8,7,6,5,4,3,11,14;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  SUBST1_TAC, part, part2, part3, part4, part5, part6, first, second;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

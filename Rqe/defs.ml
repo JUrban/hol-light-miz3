@@ -77,14 +77,27 @@ let dest_interpsigns interpthm =
       polys,set,signs;;
 
 
-let interp_sing = prove(
+let interp_sing = Miz3_inline.prove(
   `interpsign set p s = interpsigns [p] set [s]`,
-  REWRITE_TAC[interpsigns;ALL2]);;
+  ("@binding:Rqe/defs.ml:78:4:interp_sing:0", {miz|parameter p be real->real;
+parameter set be real->bool;
+parameter s be sign;
+(interpsign (set :real->bool) p s <=>
+interpsigns [p] (set :real->bool) [s]) by REWRITE_TAC [interpsigns; ALL2];
+|miz}));;
 
-let interp_doub = prove(
+let interp_doub = Miz3_inline.prove(
   `interpsigns [p1] set [s1] ==> interpsigns pl set sl ==>
      interpsigns (CONS p1 pl) set (CONS s1 sl)`,
-  ASM_MESON_TAC[interpsigns;ALL2]);;
+  ("@binding:Rqe/defs.ml:82:4:interp_doub:0", {miz|parameter p1 be real->real;
+parameter pl be (real->real)list;
+parameter set be real->bool;
+parameter s1 be sign;
+parameter sl be (sign)list;
+interpsigns [p1] (set :real->bool) [s1]
+==> interpsigns pl (set :real->bool) sl
+==> interpsigns (CONS p1 pl) (set :real->bool) (CONS s1 sl) by ASM_MESON_TAC [interpsigns; ALL2];
+|miz}));;
 
 let mk_interpsigns thms =
   let thms' = map (PURE_REWRITE_RULE[interp_sing]) thms in

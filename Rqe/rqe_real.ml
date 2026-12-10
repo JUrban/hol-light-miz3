@@ -194,10 +194,8 @@ let REAL_DIV_DISTRIB_L = prove_by_refinement(
 let REAL_DIV_DISTRIB_R = prove_by_refinement(
   `!x y z. x / (y * z) = (&1 / y) * (x / z)`,
 (* {{{ Proof *)
-[
-  REWRITE_TAC[real_div;REAL_INV_MUL];
-  REAL_ARITH_TAC;
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/rqe_real.ml:106:4:REAL_DIV_DISTRIB_R:0", {miz|forall x y z. x / (y * z) = &1 / y * x / z by (REWRITE_TAC [real_div; REAL_INV_MUL] THEN REAL_ARITH_TAC);
+|miz}))]);;
 (* }}} *)
 
 let REAL_DIV_DISTRIB_2 = prove_by_refinement(
@@ -222,11 +220,12 @@ let DIV_ID = prove_by_refinement(
  `!x. ~(x = &0) ==> (x / x = &1)`,
 (* {{{ Proof *)
 
-[
-  REPEAT STRIP_TAC;
-  REWRITE_TAC[real_div];
-  ASM_MESON_TAC[REAL_MUL_LINV;REAL_MUL_SYM];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/rqe_real.ml:133:4:DIV_ID:0", {miz|forall x. ~(x = &0) ==> x / x = &1
+proof
+  let x be real;
+  assume ~(x = &0) [hyp];
+qed by (REWRITE_TAC [real_div] THEN ASM_MESON_TAC [REAL_MUL_LINV; REAL_MUL_SYM]), hyp;
+|miz}))]);;
 
 (* }}} *)
 
@@ -234,9 +233,9 @@ let POS_POW = prove_by_refinement(
  `!c x. &0 < c /\ &0 < x ==> &0 < c * x pow k`,
 (* {{{ Proof *)
 
-[
-  MESON_TAC[REAL_POW_LT;REAL_LT_MUL]
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/rqe_real.ml:145:4:POS_POW:0", {miz|parameter k be num;
+forall c x. &0 < c /\ &0 < x ==> &0 < c * x pow k by MESON_TAC [REAL_POW_LT; REAL_LT_MUL];
+|miz}))]);;
 
 (* }}} *)
 

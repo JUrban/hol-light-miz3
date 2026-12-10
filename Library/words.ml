@@ -2739,10 +2739,8 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let BIT_LSB_WORD = Miz3_inline.prove
  (`!n. bit 0 (word n) <=> ODD n`,
-  ("@binding:Library/words.ml:563:4:BIT_LSB_WORD:0", {miz|!(n:num).
-    (bit:num->(?150167)word->bool) 0
-    ((word:num->(?150167)word) (n:num)) =
-    (ODD:num->bool) (n:num) [1] by SIMP_TAC [BIT_WORD; DIV_1; EXP; DIMINDEX_GE_1; LE_1];
+  ("@binding:Library/words.ml:563:4:BIT_LSB_WORD:0", {miz|!(n:num). ((bit:num->(?146126)word->bool) 0 ((word:num->(?146126)word) n) <=>
+ODD n) by SIMP_TAC [BIT_WORD; DIV_1; EXP; DIMINDEX_GE_1; LE_1];
 |miz}));;
 
 let BIT_WORD_0 = Miz3_inline.prove
@@ -3127,35 +3125,20 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [VAL_WORD]),5;
 
 let WORD_BITVAL = Miz3_inline.prove
  (`!b. word(bitval b) = if b then word 1 else word 0`,
-  ("@binding:Library/words.ml:651:4:WORD_BITVAL:0", {miz|!(b:bool).
-    (word:num->(?150539)word) ((bitval:bool->num) (b:bool)) =
-    (if (b:bool)
-     then (word:num->(?150539)word) 1
-     else (word:num->(?150539)word) 0) [1]
-proof
-  !(b:bool).
-      (word:num->(?150539)word) (if (b:bool) then 1 else 0) =
-      (if (b:bool)
-       then (word:num->(?150539)word) 1
-       else (word:num->(?150539)word) 0) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [bitval]),2;
+  ("@binding:Library/words.ml:651:4:WORD_BITVAL:0", {miz|!(b:bool). ((word:num->(?146498)word) (bitval b) =
+(if b then (word:num->(?146498)word) 1 else (word:num->(?146498)word) 0)) by (REWRITE_TAC [bitval] THEN MESON_TAC []);
 |miz}));;
 
 let VAL_WORD_BITVAL = Miz3_inline.prove
  (`!b. val(word(bitval b)) = bitval b`,
-  ("@binding:Library/words.ml:655:4:VAL_WORD_BITVAL:0", {miz|!(b:bool).
-    (val:(?150551)word->num)
-    ((word:num->(?150551)word) ((bitval:bool->num) (b:bool))) =
-    (bitval:bool->num) (b:bool) [1]
+  ("@binding:Library/words.ml:655:4:VAL_WORD_BITVAL:0", {miz|!(b:bool). ((val:(?146510)word->num) ((word:num->(?146510)word) (bitval b)) =
+bitval b)
 proof
-  (val:(?150551)word->num)
-  ((word:num->(?150551)word) ((bitval:bool->num) (F:bool))) =
-  (bitval:bool->num) (F:bool) /\
-  (val:(?150551)word->num)
-  ((word:num->(?150551)word) ((bitval:bool->num) (T:bool))) =
-  (bitval:bool->num) (T:bool) [2]
-    by REWRITE_TAC [VAL_WORD_1; VAL_WORD_0; BITVAL_CLAUSES];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC bool_INDUCT),2;
+  (val:(?146510)word->num) ((word:num->(?146510)word) (bitval false)) =
+  bitval false /\
+  (val:(?146510)word->num) ((word:num->(?146510)word) (bitval true)) =
+  bitval true [sufficient] by REWRITE_TAC [VAL_WORD_1; VAL_WORD_0; BITVAL_CLAUSES];
+qed by MATCH_MP_TAC bool_INDUCT, sufficient;
 |miz}));;
 
 let VAL_WORD_EQ = Miz3_inline.prove
@@ -5393,17 +5376,7 @@ qed
 
 let IVAL_WORD_0 = Miz3_inline.prove
  (`ival(word 0) = &0`,
-  ("@binding:Library/words.ml:1048:4:IVAL_WORD_0:0", {miz|(ival:(?152743)word->int) ((word:num->(?152743)word) 0) =
-(int_of_num:num->int)0 [1]
-proof
-  (if ~(2 = 0) \/ (dimindex:(?152743->bool)->num) (:?152743) - 1 = 0
-   then (int_of_num:num->int)0
-   else (int_sub:int->int->int) ((int_of_num:num->int)0)
-        ((int_pow:int->num->int) ((int_of_num:num->int)2)
-        ((dimindex:(?152743->bool)->num) (:?152743)))) =
-  (int_of_num:num->int)0 [2] by CONV_TAC NUM_REDUCE_CONV;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ival; VAL_WORD_0; EXP_LT_0]),2;
+  ("@binding:Library/words.ml:1048:4:IVAL_WORD_0:0", {miz|(ival:(?148702)word->int) ((word:num->(?148702)word) 0) = &0 by (REWRITE_TAC [ival; VAL_WORD_0; EXP_LT_0] THEN CONV_TAC NUM_REDUCE_CONV);
 |miz}));;
 
 let IVAL_WORD_1 = Miz3_inline.prove
@@ -9254,12 +9227,12 @@ qed
 
 let WORD_POPCOUNT_0 = Miz3_inline.prove
  (`word_popcount(word 0) = 0`,
-  ("@binding:Library/words.ml:1798:4:WORD_POPCOUNT_0:0", {miz|(word_popcount:(?156545)word->num) ((word:num->(?156545)word) 0) = 0 [1] by REWRITE_TAC [WORD_POPCOUNT_EQ_0];
+  ("@binding:Library/words.ml:1798:4:WORD_POPCOUNT_0:0", {miz|(word_popcount:(?152504)word->num) ((word:num->(?152504)word) 0) = 0 by REWRITE_TAC [WORD_POPCOUNT_EQ_0];
 |miz}));;
 
 let WORD_POPCOUNT_1 = Miz3_inline.prove
  (`word_popcount(word 1) = 1`,
-  ("@binding:Library/words.ml:1802:4:WORD_POPCOUNT_1:0", {miz|(word_popcount:(?156553)word->num) ((word:num->(?156553)word) 1) = 1 [1] by REWRITE_TAC [word_popcount; BITS_OF_WORD_1; CARD_SING];
+  ("@binding:Library/words.ml:1802:4:WORD_POPCOUNT_1:0", {miz|(word_popcount:(?152512)word->num) ((word:num->(?152512)word) 1) = 1 by REWRITE_TAC [word_popcount; BITS_OF_WORD_1; CARD_SING];
 |miz}));;
 
 let WORD_POPCOUNT_BITVAL = Miz3_inline.prove
@@ -22154,53 +22127,93 @@ let WORD_SUBWORD_WORD = Miz3_inline.prove
         pos + len <= dimindex(:N)
         ==> word_subword (word n:N word) (pos,len) =
             word((n DIV 2 EXP pos) MOD 2 EXP len)`,
-  ("@binding:Library/words.ml:3980:4:WORD_SUBWORD_WORD:0", {miz|!(n:num) (pos:num) (len:num).
-    (pos:num) + (len:num) <= (dimindex:(N->bool)->num) (:N)
-    ==> (word_subword:(N)word->num#num->(?167659)word)
-        ((word:num->(N)word) (n:num))
-        ((pos:num),(len:num)) =
-        (word:num->(?167659)word)
-        (((n:num) DIV 2 EXP (pos:num)) MOD 2 EXP (len:num)) [1]
+  ("@binding:Library/words.ml:3980:4:WORD_SUBWORD_WORD:0", {miz|!(n:num) (pos:num) (len:num). (pos + len <= dimindex (:N)
+==> (word_subword:(N)word->num#num->(?163618)word) (word n) (pos,len) =
+    (word:num->(?163618)word) ((n DIV 2 EXP pos) MOD 2 EXP len))
 proof
   let n pos len be num;
-  assume (pos:num) + (len:num) <= (dimindex:(N->bool)->num) (:N) [2];
-  (MIN:num->num->num) ((dimindex:(N->bool)->num) (:N))
-  ((pos:num) + (len:num)) =
-  (pos:num) + (len:num) [3] by MIZ3_HOL_CONTEXT [""] (ASM_ARITH_TAC),2;
-  2 EXP
-  (MIN:num->num->num) ((dimindex:(N->bool)->num) (:N))
-  ((pos:num) + (len:num)) =
-  2 EXP ((pos:num) + (len:num)) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),2,3;
-  (n:num) MOD
-  2 EXP
-  (MIN:num->num->num) ((dimindex:(N->bool)->num) (:N))
-  ((pos:num) + (len:num)) =
-  (n:num) MOD 2 EXP ((pos:num) + (len:num)) [5]
-    by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),2,4;
-  (val:(N)word->num) ((word:num->(N)word) (n:num)) MOD
-  2 EXP ((pos:num) + (len:num)) =
-  (n:num) MOD 2 EXP ((pos:num) + (len:num)) [6]
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [VAL_WORD; MOD_MOD_EXP_MIN]),2,5;
-  ((DIV):num->num->num)
-  ((val:(N)word->num) ((word:num->(N)word) (n:num)) MOD
-   2 EXP ((pos:num) + (len:num))) =
-  ((DIV):num->num->num) ((n:num) MOD 2 EXP ((pos:num) + (len:num))) [7]
-    by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),2,6;
-  ((val:(N)word->num) ((word:num->(N)word) (n:num)) MOD
-   2 EXP ((pos:num) + (len:num))) DIV
-  2 EXP (pos:num) =
-  ((n:num) MOD 2 EXP ((pos:num) + (len:num))) DIV 2 EXP (pos:num) [8]
-    by MIZ3_HOL_BRANCHES [""] 1 (AP_THM_TAC),2,7;
-  (word:num->(?167659)word)
-  (((val:(N)word->num) ((word:num->(N)word) (n:num)) MOD
-    2 EXP ((pos:num) + (len:num))) DIV
-   2 EXP (pos:num)) =
-  (word:num->(?167659)word)
-  (((n:num) MOD 2 EXP ((pos:num) + (len:num))) DIV 2 EXP (pos:num)) [9]
-    by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),2,8;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [word_subword; DIV_MOD; GSYM EXP_ADD]),2,9;
+  assume pos + len <= dimindex (:N) [hyp];
+  ((((=) :(?163618)word->(?163618)word->bool)
+    ((word :num->(?163618)word)
+     ((((DIV) :num->num->num)
+       ((((MOD) :num->num->num)
+         ((val :(N)word->num) ((word :num->(N)word) (n :num))))
+        ((((EXP) :num->num->num)
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((((+) :num->num->num) (pos :num)) (len :num)))))
+      ((((EXP) :num->num->num)
+        ((NUMERAL :num->num)
+         ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (pos :num)))))
+   ((word :num->(?163618)word)
+    ((((DIV) :num->num->num)
+      ((((MOD) :num->num->num) (n :num))
+       ((((EXP) :num->num->num)
+         ((NUMERAL :num->num)
+          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+        ((((+) :num->num->num) (pos :num)) (len :num)))))
+     ((((EXP) :num->num->num)
+       ((NUMERAL :num->num)
+        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (pos :num))))) [sufficient]
+  proof
+    ((((=) :num->num->bool)
+      ((((DIV) :num->num->num)
+        ((((MOD) :num->num->num)
+          ((val :(N)word->num) ((word :num->(N)word) (n :num))))
+         ((((EXP) :num->num->num)
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+          ((((+) :num->num->num) (pos :num)) (len :num)))))
+       ((((EXP) :num->num->num)
+         ((NUMERAL :num->num)
+          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (pos :num))))
+     ((((DIV) :num->num->num)
+       ((((MOD) :num->num->num) (n :num))
+        ((((EXP) :num->num->num)
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((((+) :num->num->num) (pos :num)) (len :num)))))
+      ((((EXP) :num->num->num)
+        ((NUMERAL :num->num)
+         ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (pos :num)))) [sufficient2]
+    proof
+      ((((=) :(num->num)->(num->num)->bool)
+        (((DIV) :num->num->num)
+         ((((MOD) :num->num->num)
+           ((val :(N)word->num) ((word :num->(N)word) (n :num))))
+          ((((EXP) :num->num->num)
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+           ((((+) :num->num->num) (pos :num)) (len :num))))))
+       (((DIV) :num->num->num)
+        ((((MOD) :num->num->num) (n :num))
+         ((((EXP) :num->num->num)
+           ((NUMERAL :num->num)
+            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+          ((((+) :num->num->num) (pos :num)) (len :num)))))) [sufficient3]
+      proof
+        ((((=) :num->num->bool)
+          ((((MOD) :num->num->num)
+            ((val :(N)word->num) ((word :num->(N)word) (n :num))))
+           ((((EXP) :num->num->num)
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+            ((((+) :num->num->num) (pos :num)) (len :num)))))
+         ((((MOD) :num->num->num) (n :num))
+          ((((EXP) :num->num->num)
+            ((NUMERAL :num->num)
+             ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+           ((((+) :num->num->num) (pos :num)) (len :num))))) [sufficient4]
+        proof
+          n MOD 2 EXP MIN (dimindex (:N)) (pos + len) = n MOD 2 EXP (pos + len) [sufficient5]
+          proof
+            2 EXP MIN (dimindex (:N)) (pos + len) = 2 EXP (pos + len) [sufficient6] by (AP_TERM_TAC THEN ASM_ARITH_TAC), hyp;
+          qed by AP_TERM_TAC, sufficient6;
+        qed by REWRITE_TAC [VAL_WORD; MOD_MOD_EXP_MIN], sufficient5;
+      qed by AP_TERM_TAC, sufficient4;
+    qed by AP_THM_TAC, hyp, sufficient3;
+  qed by AP_TERM_TAC, sufficient2;
+qed by SIMP_TAC [word_subword; DIV_MOD; GSYM EXP_ADD], hyp, sufficient;
 |miz}));;
 
 let BIT_WORD_SUBWORD = Miz3_inline.prove
@@ -22387,11 +22400,10 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let WORD_SUBWORD_0 = Miz3_inline.prove
  (`!pos len. word_subword (word 0) (pos,len) = word 0`,
-  ("@binding:Library/words.ml:4013:4:WORD_SUBWORD_0:0", {miz|!(pos:num) (len:num).
-    (word_subword:(?167782)word->num#num->(?167788)word)
-    ((word:num->(?167782)word) 0)
-    ((pos:num),(len:num)) =
-    (word:num->(?167788)word) 0 [1] by REWRITE_TAC [word_subword; VAL_WORD_0; DIV_0; MOD_0];
+  ("@binding:Library/words.ml:4013:4:WORD_SUBWORD_0:0", {miz|!(pos:num) (len:num). ((word_subword:(?163741)word->num#num->(?163747)word)
+((word:num->(?163741)word) 0)
+(pos,len) =
+(word:num->(?163747)word) 0) by REWRITE_TAC [word_subword; VAL_WORD_0; DIV_0; MOD_0];
 |miz}));;
 
 let WORD_SUBWORD_JOIN_SELF = Miz3_inline.prove
@@ -30632,33 +30644,33 @@ let WORD_ADD_AC = Miz3_inline.prove
  (`word_add x y = word_add y x /\
    word_add (word_add x y) z = word_add x (word_add y z) /\
    word_add x (word_add y z) = word_add y (word_add x z)`,
-  ("@binding:Library/words.ml:4748:4:WORD_ADD_AC:0", {miz|parameter y x z be (?172036)word;
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-(x:(?172036)word)
-(y:(?172036)word) =
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-(y:(?172036)word)
-(x:(?172036)word) /\
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-((word_add:(?172036)word->(?172036)word->(?172036)word)
- (x:(?172036)word)
-(y:(?172036)word))
-(z:(?172036)word) =
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-(x:(?172036)word)
-((word_add:(?172036)word->(?172036)word->(?172036)word)
- (y:(?172036)word)
-(z:(?172036)word)) /\
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-(x:(?172036)word)
-((word_add:(?172036)word->(?172036)word->(?172036)word)
- (y:(?172036)word)
-(z:(?172036)word)) =
-(word_add:(?172036)word->(?172036)word->(?172036)word)
-(y:(?172036)word)
-((word_add:(?172036)word->(?172036)word->(?172036)word)
- (x:(?172036)word)
-(z:(?172036)word)) [1] by CONV_TAC WORD_RULE;
+  ("@binding:Library/words.ml:4748:4:WORD_ADD_AC:0", {miz|parameter y x z be (?167995)word;
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+(x:(?167995)word)
+(y:(?167995)word) =
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+(y:(?167995)word)
+(x:(?167995)word) /\
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+((word_add:(?167995)word->(?167995)word->(?167995)word)
+ (x:(?167995)word)
+(y:(?167995)word))
+(z:(?167995)word) =
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+(x:(?167995)word)
+((word_add:(?167995)word->(?167995)word->(?167995)word)
+ (y:(?167995)word)
+(z:(?167995)word)) /\
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+(x:(?167995)word)
+((word_add:(?167995)word->(?167995)word->(?167995)word)
+ (y:(?167995)word)
+(z:(?167995)word)) =
+(word_add:(?167995)word->(?167995)word->(?167995)word)
+(y:(?167995)word)
+((word_add:(?167995)word->(?167995)word->(?167995)word)
+ (x:(?167995)word)
+(z:(?167995)word)) by CONV_TAC WORD_RULE;
 |miz}));;
 
 let WORD_MUL_0 = Miz3_inline.prove
@@ -30696,33 +30708,33 @@ let WORD_MUL_AC = Miz3_inline.prove
  (`word_mul x y = word_mul y x /\
    word_mul (word_mul x y) z = word_mul x (word_mul y z) /\
    word_mul x (word_mul y z) = word_mul y (word_mul x z)`,
-  ("@binding:Library/words.ml:4768:4:WORD_MUL_AC:0", {miz|parameter y x z be (?172157)word;
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-(x:(?172157)word)
-(y:(?172157)word) =
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-(y:(?172157)word)
-(x:(?172157)word) /\
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-((word_mul:(?172157)word->(?172157)word->(?172157)word)
- (x:(?172157)word)
-(y:(?172157)word))
-(z:(?172157)word) =
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-(x:(?172157)word)
-((word_mul:(?172157)word->(?172157)word->(?172157)word)
- (y:(?172157)word)
-(z:(?172157)word)) /\
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-(x:(?172157)word)
-((word_mul:(?172157)word->(?172157)word->(?172157)word)
- (y:(?172157)word)
-(z:(?172157)word)) =
-(word_mul:(?172157)word->(?172157)word->(?172157)word)
-(y:(?172157)word)
-((word_mul:(?172157)word->(?172157)word->(?172157)word)
- (x:(?172157)word)
-(z:(?172157)word)) [1] by CONV_TAC WORD_RULE;
+  ("@binding:Library/words.ml:4768:4:WORD_MUL_AC:0", {miz|parameter y x z be (?168116)word;
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+(x:(?168116)word)
+(y:(?168116)word) =
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+(y:(?168116)word)
+(x:(?168116)word) /\
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+((word_mul:(?168116)word->(?168116)word->(?168116)word)
+ (x:(?168116)word)
+(y:(?168116)word))
+(z:(?168116)word) =
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+(x:(?168116)word)
+((word_mul:(?168116)word->(?168116)word->(?168116)word)
+ (y:(?168116)word)
+(z:(?168116)word)) /\
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+(x:(?168116)word)
+((word_mul:(?168116)word->(?168116)word->(?168116)word)
+ (y:(?168116)word)
+(z:(?168116)word)) =
+(word_mul:(?168116)word->(?168116)word->(?168116)word)
+(y:(?168116)word)
+((word_mul:(?168116)word->(?168116)word->(?168116)word)
+ (x:(?168116)word)
+(z:(?168116)word)) by CONV_TAC WORD_RULE;
 |miz}));;
 
 let WORD_SUB_0 = Miz3_inline.prove
@@ -30767,8 +30779,8 @@ let WORD_NEG_NEG = Miz3_inline.prove
 
 let WORD_NEG_0 = Miz3_inline.prove
  (`word_neg (word 0) = word 0`,
-  ("@binding:Library/words.ml:4794:4:WORD_NEG_0:0", {miz|(word_neg:(?172242)word->(?172242)word) ((word:num->(?172242)word) 0) =
-(word:num->(?172242)word) 0 [1] by CONV_TAC WORD_RULE;
+  ("@binding:Library/words.ml:4794:4:WORD_NEG_0:0", {miz|(word_neg:(?168201)word->(?168201)word) ((word:num->(?168201)word) 0) =
+(word:num->(?168201)word) 0 by CONV_TAC WORD_RULE;
 |miz}));;
 
 let WORD_NEG_SUB = Miz3_inline.prove
@@ -32497,32 +32509,21 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [WORD_ADD_XOR_GEN]),6;
 
 let WORD_BITVAL_NOT = Miz3_inline.prove
  (`!b. word(bitval(~b)) = word_sub (word 1) (word(bitval b))`,
-  ("@binding:Library/words.ml:5133:4:WORD_BITVAL_NOT:0", {miz|!(b:bool).
-    (word:num->(?174092)word) ((bitval:bool->num) (~(b:bool))) =
-    (word_sub:(?174092)word->(?174092)word->(?174092)word)
-    ((word:num->(?174092)word) 1)
-    ((word:num->(?174092)word) ((bitval:bool->num) (b:bool))) [1]
+  ("@binding:Library/words.ml:5133:4:WORD_BITVAL_NOT:0", {miz|!(b:bool). ((word:num->(?170051)word) (bitval (~b)) =
+(word_sub:(?170051)word->(?170051)word->(?170051)word)
+((word:num->(?170051)word) 1)
+((word:num->(?170051)word) (bitval b)))
 proof
   let b be bool;
-  (word:num->(?174092)word) 0 =
-  (word_sub:(?174092)word->(?174092)word->(?174092)word)
-  ((word:num->(?174092)word) 1)
-  ((word:num->(?174092)word) 1) [2] by CONV_TAC WORD_RULE;
-  (word:num->(?174092)word) ((bitval:bool->num) (~(T:bool))) =
-  (word_sub:(?174092)word->(?174092)word->(?174092)word)
-  ((word:num->(?174092)word) 1)
-  ((word:num->(?174092)word) ((bitval:bool->num) (T:bool))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [BITVAL_CLAUSES]),2;
-  (word:num->(?174092)word) 1 =
-  (word_sub:(?174092)word->(?174092)word->(?174092)word)
-  ((word:num->(?174092)word) 1)
-  ((word:num->(?174092)word) 0) [4] from CONV_TAC WORD_RULE;
-  (word:num->(?174092)word) ((bitval:bool->num) (~(F:bool))) =
-  (word_sub:(?174092)word->(?174092)word->(?174092)word)
-  ((word:num->(?174092)word) 1)
-  ((word:num->(?174092)word) ((bitval:bool->num) (F:bool))) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [BITVAL_CLAUSES]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),3,5;
+  (word:num->(?170051)word) (bitval (~true)) =
+  (word_sub:(?170051)word->(?170051)word->(?170051)word)
+  ((word:num->(?170051)word) 1)
+  ((word:num->(?170051)word) (bitval true)) [first] by (ASM_REWRITE_TAC [BITVAL_CLAUSES] THEN CONV_TAC WORD_RULE);
+  (word:num->(?170051)word) (bitval (~false)) =
+  (word_sub:(?170051)word->(?170051)word->(?170051)word)
+  ((word:num->(?170051)word) 1)
+  ((word:num->(?170051)word) (bitval false)) [second] by (ASM_REWRITE_TAC [BITVAL_CLAUSES] THEN CONV_TAC WORD_RULE);
+qed by BOOL_CASES_TAC (parse_term "b:bool"), first, second;
 |miz}));;
 
 let IVAL_WORD_NOT = Miz3_inline.prove
@@ -36395,39 +36396,36 @@ qed
 
 let WORD_MASK_ALT = Miz3_inline.prove
  (`!p. word_neg(word(bitval p)) = if p then word_neg(word 1) else word 0`,
-  ("@binding:Library/words.ml:5302:4:WORD_MASK_ALT:0", {miz|!(p:bool).
-    (word_neg:(?175082)word->(?175082)word)
-    ((word:num->(?175082)word) ((bitval:bool->num) (p:bool))) =
-    (if (p:bool)
-     then (word_neg:(?175082)word->(?175082)word)
-          ((word:num->(?175082)word) 1)
-     else (word:num->(?175082)word) 0) [1]
+  ("@binding:Library/words.ml:5302:4:WORD_MASK_ALT:0", {miz|!(p:bool). ((word_neg:(?171041)word->(?171041)word)
+((word:num->(?171041)word) (bitval p)) =
+(if p
+ then (word_neg:(?171041)word->(?171041)word)
+      ((word:num->(?171041)word) 1)
+ else (word:num->(?171041)word) 0))
 proof
-  (word_neg:(?175082)word->(?175082)word)
-  ((word:num->(?175082)word) ((bitval:bool->num) (F:bool))) =
-  (if (F:bool)
-   then (word_neg:(?175082)word->(?175082)word)
-        ((word:num->(?175082)word) 1)
-   else (word:num->(?175082)word) 0) /\
-  (word_neg:(?175082)word->(?175082)word)
-  ((word:num->(?175082)word) ((bitval:bool->num) (T:bool))) =
-  (if (T:bool)
-   then (word_neg:(?175082)word->(?175082)word)
-        ((word:num->(?175082)word) 1)
-   else (word:num->(?175082)word) 0) [2]
-    by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC bool_INDUCT),2;
+  (word_neg:(?171041)word->(?171041)word)
+  ((word:num->(?171041)word) (bitval false)) =
+  (if false
+   then (word_neg:(?171041)word->(?171041)word)
+        ((word:num->(?171041)word) 1)
+   else (word:num->(?171041)word) 0) /\
+  (word_neg:(?171041)word->(?171041)word)
+  ((word:num->(?171041)word) (bitval true)) =
+  (if true
+   then (word_neg:(?171041)word->(?171041)word)
+        ((word:num->(?171041)word) 1)
+   else (word:num->(?171041)word) 0) [sufficient] by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0];
+qed by MATCH_MP_TAC bool_INDUCT, sufficient;
 |miz}));;
 
 let WORD_MASK = Miz3_inline.prove
  (`!p. word_neg(word(bitval p)) = if p then word_not(word 0) else word 0`,
-  ("@binding:Library/words.ml:5307:4:WORD_MASK:0", {miz|!(p:bool).
-    (word_neg:(?175105)word->(?175105)word)
-    ((word:num->(?175105)word) ((bitval:bool->num) (p:bool))) =
-    (if (p:bool)
-     then (word_not:(?175105)word->(?175105)word)
-          ((word:num->(?175105)word) 0)
-     else (word:num->(?175105)word) 0) [1] by REWRITE_TAC [WORD_MASK_ALT; WORD_NEG_1];
+  ("@binding:Library/words.ml:5307:4:WORD_MASK:0", {miz|!(p:bool). ((word_neg:(?171064)word->(?171064)word)
+((word:num->(?171064)word) (bitval p)) =
+(if p
+ then (word_not:(?171064)word->(?171064)word)
+      ((word:num->(?171064)word) 0)
+ else (word:num->(?171064)word) 0)) by REWRITE_TAC [WORD_MASK_ALT; WORD_NEG_1];
 |miz}));;
 
 let BIT_WORD_MASK = Miz3_inline.prove
@@ -36499,34 +36497,23 @@ qed
 
 let WORD_NOT_MASK = Miz3_inline.prove
  (`!p. word_not(word_neg(word(bitval p))) = word_neg(word(bitval(~p)))`,
-  ("@binding:Library/words.ml:5324:4:WORD_NOT_MASK:0", {miz|!(p:bool).
-    (word_not:(?175202)word->(?175202)word)
-    ((word_neg:(?175202)word->(?175202)word)
-    ((word:num->(?175202)word) ((bitval:bool->num) (p:bool)))) =
-    (word_neg:(?175202)word->(?175202)word)
-    ((word:num->(?175202)word) ((bitval:bool->num) (~(p:bool)))) [1]
+  ("@binding:Library/words.ml:5324:4:WORD_NOT_MASK:0", {miz|!(p:bool). ((word_not:(?171161)word->(?171161)word)
+((word_neg:(?171161)word->(?171161)word)
+((word:num->(?171161)word) (bitval p))) =
+(word_neg:(?171161)word->(?171161)word)
+((word:num->(?171161)word) (bitval (~p))))
 proof
-  (word_not:(?175202)word->(?175202)word)
-  ((word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) 0)) =
-  (word_neg:(?175202)word->(?175202)word) ((word:num->(?175202)word) 1) /\
-  (word_not:(?175202)word->(?175202)word)
-  ((word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) 1)) =
-  (word_neg:(?175202)word->(?175202)word) ((word:num->(?175202)word) 0) [2]
-    by CONV_TAC WORD_RULE;
-  (word_not:(?175202)word->(?175202)word)
-  ((word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) ((bitval:bool->num) (~(F:bool)))) /\
-  (word_not:(?175202)word->(?175202)word)
-  ((word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175202)word->(?175202)word)
-  ((word:num->(?175202)word) ((bitval:bool->num) (~(T:bool)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [BITVAL_CLAUSES]),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC bool_INDUCT),3;
+  (word_not:(?171161)word->(?171161)word)
+  ((word_neg:(?171161)word->(?171161)word)
+  ((word:num->(?171161)word) (bitval false))) =
+  (word_neg:(?171161)word->(?171161)word)
+  ((word:num->(?171161)word) (bitval (~false))) /\
+  (word_not:(?171161)word->(?171161)word)
+  ((word_neg:(?171161)word->(?171161)word)
+  ((word:num->(?171161)word) (bitval true))) =
+  (word_neg:(?171161)word->(?171161)word)
+  ((word:num->(?171161)word) (bitval (~true))) [sufficient] by (REWRITE_TAC [BITVAL_CLAUSES] THEN CONV_TAC WORD_RULE);
+qed by MATCH_MP_TAC bool_INDUCT, sufficient;
 |miz}));;
 
 let WORD_AND_MASK = Miz3_inline.prove
@@ -36534,132 +36521,88 @@ let WORD_AND_MASK = Miz3_inline.prove
           if p then x else word 0) /\
    (!p x. word_and x (word_neg(word(bitval p))) =
           if p then x else word 0)`,
-  ("@binding:Library/words.ml:5329:4:WORD_AND_MASK:0", {miz|(!(p:bool) (x:(?175232)word).
-     (word_and:(?175232)word->(?175232)word->(?175232)word)
-     ((word_neg:(?175232)word->(?175232)word)
-     ((word:num->(?175232)word) ((bitval:bool->num) (p:bool))))
-     (x:(?175232)word) =
-     (if (p:bool)
-      then (x:(?175232)word)
-      else (word:num->(?175232)word) 0)) /\
-(!(p:bool) (x:(?175257)word).
-     (word_and:(?175257)word->(?175257)word->(?175257)word)
-     (x:(?175257)word)
-     ((word_neg:(?175257)word->(?175257)word)
-     ((word:num->(?175257)word) ((bitval:bool->num) (p:bool)))) =
-     (if (p:bool)
-      then (x:(?175257)word)
-      else (word:num->(?175257)word) 0)) [1]
+  ("@binding:Library/words.ml:5329:4:WORD_AND_MASK:0", {miz|(forall p (x:(?171191)word).
+     (word_and:(?171191)word->(?171191)word->(?171191)word)
+     ((word_neg:(?171191)word->(?171191)word)
+     ((word:num->(?171191)word) (bitval p)))
+     (x:(?171191)word) =
+     (if p then (x:(?171191)word) else (word:num->(?171191)word) 0)) /\
+(forall p (x:(?171216)word).
+     (word_and:(?171216)word->(?171216)word->(?171216)word)
+     (x:(?171216)word)
+     ((word_neg:(?171216)word->(?171216)word)
+     ((word:num->(?171216)word) (bitval p))) =
+     (if p then (x:(?171216)word) else (word:num->(?171216)word) 0))
 proof
-  !(p:bool) (x:(?175232)word).
-      (word_and:(?175232)word->(?175232)word->(?175232)word)
-      ((word_neg:(?175232)word->(?175232)word)
-      ((word:num->(?175232)word) ((bitval:bool->num) (p:bool))))
-      (x:(?175232)word) =
-      (if (p:bool)
-       then (x:(?175232)word)
-       else (word:num->(?175232)word) 0) [2]
-  proof
+  now [first]
     let p be bool;
-    let x be (?175232)word;
-    (p:bool)
-    ==> (word_and:(?175232)word->(?175232)word->(?175232)word)
-        ((word_not:(?175232)word->(?175232)word)
-        ((word:num->(?175232)word) 0))
-        (x:(?175232)word) =
-        (if (T:bool)
-         then (x:(?175232)word)
-         else (word:num->(?175232)word) 0) [3]
+    let x be (?171191)word;
+    thus (word_and:(?171191)word->(?171191)word->(?171191)word)
+    ((word_neg:(?171191)word->(?171191)word)
+    ((word:num->(?171191)word) (bitval p)))
+    (x:(?171191)word) =
+    (if p then (x:(?171191)word) else (word:num->(?171191)word) 0)
     proof
-      assume (p:bool) [4];
-      (word_and:(?175232)word->(?175232)word->(?175232)word)
-      ((word_not:(?175232)word->(?175232)word)
-      ((word:num->(?175232)word) 0))
-      (x:(?175232)word) =
-      (x:(?175232)word) [5]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),4;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
-    ~(p:bool)
-    ==> (word_and:(?175232)word->(?175232)word->(?175232)word)
-        ((word:num->(?175232)word) 0)
-        (x:(?175232)word) =
-        (if (F:bool)
-         then (x:(?175232)word)
-         else (word:num->(?175232)word) 0) [6]
-    proof
-      assume ~(p:bool) [7];
-      (word_and:(?175232)word->(?175232)word->(?175232)word)
-      ((word:num->(?175232)word) 0)
-      (x:(?175232)word) =
-      (word:num->(?175232)word) 0 [8]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,8;
-    (word_and:(?175232)word->(?175232)word->(?175232)word)
-    (if (p:bool)
-     then (word_not:(?175232)word->(?175232)word)
-          ((word:num->(?175232)word) 0)
-     else (word:num->(?175232)word) 0)
-    (x:(?175232)word) =
-    (if (p:bool)
-     then (x:(?175232)word)
-     else (word:num->(?175232)word) 0) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),9;
-  !(p:bool) (x:(?175257)word).
-      (word_and:(?175257)word->(?175257)word->(?175257)word)
-      (x:(?175257)word)
-      ((word_neg:(?175257)word->(?175257)word)
-      ((word:num->(?175257)word) ((bitval:bool->num) (p:bool)))) =
-      (if (p:bool)
-       then (x:(?175257)word)
-       else (word:num->(?175257)word) 0) [10]
-  proof
+      (word_and:(?171191)word->(?171191)word->(?171191)word)
+      (if p
+       then (word_not:(?171191)word->(?171191)word)
+            ((word:num->(?171191)word) 0)
+       else (word:num->(?171191)word) 0)
+      (x:(?171191)word) =
+      (if p then (x:(?171191)word) else (word:num->(?171191)word) 0) [sufficient]
+      proof
+        now [first2]
+          assume p [hyp];
+          thus (word_and:(?171191)word->(?171191)word->(?171191)word)
+          ((word_not:(?171191)word->(?171191)word) ((word:num->(?171191)word) 0))
+          (x:(?171191)word) =
+          (if true then (x:(?171191)word) else (word:num->(?171191)word) 0) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp;
+        end;
+        now [second]
+          assume ~p [hyp2];
+          thus (word_and:(?171191)word->(?171191)word->(?171191)word)
+          ((word:num->(?171191)word) 0)
+          (x:(?171191)word) =
+          (if false then (x:(?171191)word) else (word:num->(?171191)word) 0) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp2;
+        end;
+      qed by COND_CASES_TAC, first2, second;
+    qed by REWRITE_TAC [WORD_MASK], sufficient;
+  end;
+  now [second2]
     let p be bool;
-    let x be (?175257)word;
-    (p:bool)
-    ==> (word_and:(?175257)word->(?175257)word->(?175257)word)
-        (x:(?175257)word)
-        ((word_not:(?175257)word->(?175257)word)
-        ((word:num->(?175257)word) 0)) =
-        (if (T:bool)
-         then (x:(?175257)word)
-         else (word:num->(?175257)word) 0) [11]
+    let x be (?171216)word;
+    thus (word_and:(?171216)word->(?171216)word->(?171216)word)
+    (x:(?171216)word)
+    ((word_neg:(?171216)word->(?171216)word)
+    ((word:num->(?171216)word) (bitval p))) =
+    (if p then (x:(?171216)word) else (word:num->(?171216)word) 0)
     proof
-      assume (p:bool) [12];
-      (word_and:(?175257)word->(?175257)word->(?175257)word)
-      (x:(?175257)word)
-      ((word_not:(?175257)word->(?175257)word)
-      ((word:num->(?175257)word) 0)) =
-      (x:(?175257)word) [13]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),12;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),12,13;
-    ~(p:bool)
-    ==> (word_and:(?175257)word->(?175257)word->(?175257)word)
-        (x:(?175257)word)
-        ((word:num->(?175257)word) 0) =
-        (if (F:bool)
-         then (x:(?175257)word)
-         else (word:num->(?175257)word) 0) [14]
-    proof
-      assume ~(p:bool) [15];
-      (word_and:(?175257)word->(?175257)word->(?175257)word)
-      (x:(?175257)word)
-      ((word:num->(?175257)word) 0) =
-      (word:num->(?175257)word) 0 [16]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),15,16;
-    (word_and:(?175257)word->(?175257)word->(?175257)word)
-    (x:(?175257)word)
-    (if (p:bool)
-     then (word_not:(?175257)word->(?175257)word)
-          ((word:num->(?175257)word) 0)
-     else (word:num->(?175257)word) 0) =
-    (if (p:bool)
-     then (x:(?175257)word)
-     else (word:num->(?175257)word) 0) [17]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),11,14;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),17;
-qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,10;
+      (word_and:(?171216)word->(?171216)word->(?171216)word)
+      (x:(?171216)word)
+      (if p
+       then (word_not:(?171216)word->(?171216)word)
+            ((word:num->(?171216)word) 0)
+       else (word:num->(?171216)word) 0) =
+      (if p then (x:(?171216)word) else (word:num->(?171216)word) 0) [sufficient2]
+      proof
+        now [first3]
+          assume p [hyp3];
+          thus (word_and:(?171216)word->(?171216)word->(?171216)word)
+          (x:(?171216)word)
+          ((word_not:(?171216)word->(?171216)word) ((word:num->(?171216)word) 0)) =
+          (if true then (x:(?171216)word) else (word:num->(?171216)word) 0) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp3;
+        end;
+        now [second3]
+          assume ~p [hyp4];
+          thus (word_and:(?171216)word->(?171216)word->(?171216)word)
+          (x:(?171216)word)
+          ((word:num->(?171216)word) 0) =
+          (if false then (x:(?171216)word) else (word:num->(?171216)word) 0) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp4;
+        end;
+      qed by COND_CASES_TAC, first3, second3;
+    qed by REWRITE_TAC [WORD_MASK], sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
 let WORD_OR_MASK = Miz3_inline.prove
@@ -36667,146 +36610,112 @@ let WORD_OR_MASK = Miz3_inline.prove
           if p then word_neg(word(bitval p)) else x) /\
    (!p x. word_or x (word_neg(word(bitval p))) =
           if p then word_neg(word(bitval p)) else x)`,
-  ("@binding:Library/words.ml:5338:4:WORD_OR_MASK:0", {miz|(!(p:bool) (x:(?175287)word).
-     (word_or:(?175287)word->(?175287)word->(?175287)word)
-     ((word_neg:(?175287)word->(?175287)word)
-     ((word:num->(?175287)word) ((bitval:bool->num) (p:bool))))
-     (x:(?175287)word) =
-     (if (p:bool)
-      then (word_neg:(?175287)word->(?175287)word)
-           ((word:num->(?175287)word) ((bitval:bool->num) (p:bool)))
-      else (x:(?175287)word))) /\
-(!(p:bool) (x:(?175315)word).
-     (word_or:(?175315)word->(?175315)word->(?175315)word)
-     (x:(?175315)word)
-     ((word_neg:(?175315)word->(?175315)word)
-     ((word:num->(?175315)word) ((bitval:bool->num) (p:bool)))) =
-     (if (p:bool)
-      then (word_neg:(?175315)word->(?175315)word)
-           ((word:num->(?175315)word) ((bitval:bool->num) (p:bool)))
-      else (x:(?175315)word))) [1]
+  ("@binding:Library/words.ml:5338:4:WORD_OR_MASK:0", {miz|(forall p (x:(?171246)word).
+     (word_or:(?171246)word->(?171246)word->(?171246)word)
+     ((word_neg:(?171246)word->(?171246)word)
+     ((word:num->(?171246)word) (bitval p)))
+     (x:(?171246)word) =
+     (if p
+      then (word_neg:(?171246)word->(?171246)word)
+           ((word:num->(?171246)word) (bitval p))
+      else (x:(?171246)word))) /\
+(forall p (x:(?171274)word).
+     (word_or:(?171274)word->(?171274)word->(?171274)word)
+     (x:(?171274)word)
+     ((word_neg:(?171274)word->(?171274)word)
+     ((word:num->(?171274)word) (bitval p))) =
+     (if p
+      then (word_neg:(?171274)word->(?171274)word)
+           ((word:num->(?171274)word) (bitval p))
+      else (x:(?171274)word)))
 proof
-  !(p:bool) (x:(?175287)word).
-      (word_or:(?175287)word->(?175287)word->(?175287)word)
-      ((word_neg:(?175287)word->(?175287)word)
-      ((word:num->(?175287)word) ((bitval:bool->num) (p:bool))))
-      (x:(?175287)word) =
-      (if (p:bool)
-       then (word_neg:(?175287)word->(?175287)word)
-            ((word:num->(?175287)word) ((bitval:bool->num) (p:bool)))
-       else (x:(?175287)word)) [2]
-  proof
+  now [first]
     let p be bool;
-    let x be (?175287)word;
-    (p:bool)
-    ==> (word_or:(?175287)word->(?175287)word->(?175287)word)
-        ((word_not:(?175287)word->(?175287)word)
-        ((word:num->(?175287)word) 0))
-        (x:(?175287)word) =
-        (if (T:bool)
-         then (word_not:(?175287)word->(?175287)word)
-              ((word:num->(?175287)word) 0)
-         else (x:(?175287)word)) [3]
+    let x be (?171246)word;
+    thus (word_or:(?171246)word->(?171246)word->(?171246)word)
+    ((word_neg:(?171246)word->(?171246)word)
+    ((word:num->(?171246)word) (bitval p)))
+    (x:(?171246)word) =
+    (if p
+     then (word_neg:(?171246)word->(?171246)word)
+          ((word:num->(?171246)word) (bitval p))
+     else (x:(?171246)word))
     proof
-      assume (p:bool) [4];
-      (word_or:(?175287)word->(?175287)word->(?175287)word)
-      ((word_not:(?175287)word->(?175287)word)
-      ((word:num->(?175287)word) 0))
-      (x:(?175287)word) =
-      (word_not:(?175287)word->(?175287)word)
-      ((word:num->(?175287)word) 0) [5]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),4;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
-    ~(p:bool)
-    ==> (word_or:(?175287)word->(?175287)word->(?175287)word)
-        ((word:num->(?175287)word) 0)
-        (x:(?175287)word) =
-        (if (F:bool)
-         then (word:num->(?175287)word) 0
-         else (x:(?175287)word)) [6]
-    proof
-      assume ~(p:bool) [7];
-      (word_or:(?175287)word->(?175287)word->(?175287)word)
-      ((word:num->(?175287)word) 0)
-      (x:(?175287)word) =
-      (x:(?175287)word) [8]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,8;
-    (word_or:(?175287)word->(?175287)word->(?175287)word)
-    (if (p:bool)
-     then (word_not:(?175287)word->(?175287)word)
-          ((word:num->(?175287)word) 0)
-     else (word:num->(?175287)word) 0)
-    (x:(?175287)word) =
-    (if (p:bool)
-     then if (p:bool)
-          then (word_not:(?175287)word->(?175287)word)
-               ((word:num->(?175287)word) 0)
-          else (word:num->(?175287)word) 0
-     else (x:(?175287)word)) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),9;
-  !(p:bool) (x:(?175315)word).
-      (word_or:(?175315)word->(?175315)word->(?175315)word)
-      (x:(?175315)word)
-      ((word_neg:(?175315)word->(?175315)word)
-      ((word:num->(?175315)word) ((bitval:bool->num) (p:bool)))) =
-      (if (p:bool)
-       then (word_neg:(?175315)word->(?175315)word)
-            ((word:num->(?175315)word) ((bitval:bool->num) (p:bool)))
-       else (x:(?175315)word)) [10]
-  proof
+      (word_or:(?171246)word->(?171246)word->(?171246)word)
+      (if p
+       then (word_not:(?171246)word->(?171246)word)
+            ((word:num->(?171246)word) 0)
+       else (word:num->(?171246)word) 0)
+      (x:(?171246)word) =
+      (if p
+       then if p
+            then (word_not:(?171246)word->(?171246)word)
+                 ((word:num->(?171246)word) 0)
+            else (word:num->(?171246)word) 0
+       else (x:(?171246)word)) [sufficient]
+      proof
+        now [first2]
+          assume p [hyp];
+          thus (word_or:(?171246)word->(?171246)word->(?171246)word)
+          ((word_not:(?171246)word->(?171246)word) ((word:num->(?171246)word) 0))
+          (x:(?171246)word) =
+          (if true
+           then (word_not:(?171246)word->(?171246)word)
+                ((word:num->(?171246)word) 0)
+           else (x:(?171246)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp;
+        end;
+        now [second]
+          assume ~p [hyp2];
+          thus (word_or:(?171246)word->(?171246)word->(?171246)word)
+          ((word:num->(?171246)word) 0)
+          (x:(?171246)word) =
+          (if false then (word:num->(?171246)word) 0 else (x:(?171246)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp2;
+        end;
+      qed by COND_CASES_TAC, first2, second;
+    qed by REWRITE_TAC [WORD_MASK], sufficient;
+  end;
+  now [second2]
     let p be bool;
-    let x be (?175315)word;
-    (p:bool)
-    ==> (word_or:(?175315)word->(?175315)word->(?175315)word)
-        (x:(?175315)word)
-        ((word_not:(?175315)word->(?175315)word)
-        ((word:num->(?175315)word) 0)) =
-        (if (T:bool)
-         then (word_not:(?175315)word->(?175315)word)
-              ((word:num->(?175315)word) 0)
-         else (x:(?175315)word)) [11]
+    let x be (?171274)word;
+    thus (word_or:(?171274)word->(?171274)word->(?171274)word) (x:(?171274)word)
+    ((word_neg:(?171274)word->(?171274)word)
+    ((word:num->(?171274)word) (bitval p))) =
+    (if p
+     then (word_neg:(?171274)word->(?171274)word)
+          ((word:num->(?171274)word) (bitval p))
+     else (x:(?171274)word))
     proof
-      assume (p:bool) [12];
-      (word_or:(?175315)word->(?175315)word->(?175315)word)
-      (x:(?175315)word)
-      ((word_not:(?175315)word->(?175315)word)
-      ((word:num->(?175315)word) 0)) =
-      (word_not:(?175315)word->(?175315)word)
-      ((word:num->(?175315)word) 0) [13]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),12;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),12,13;
-    ~(p:bool)
-    ==> (word_or:(?175315)word->(?175315)word->(?175315)word)
-        (x:(?175315)word)
-        ((word:num->(?175315)word) 0) =
-        (if (F:bool)
-         then (word:num->(?175315)word) 0
-         else (x:(?175315)word)) [14]
-    proof
-      assume ~(p:bool) [15];
-      (word_or:(?175315)word->(?175315)word->(?175315)word)
-      (x:(?175315)word)
-      ((word:num->(?175315)word) 0) =
-      (x:(?175315)word) [16]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),15,16;
-    (word_or:(?175315)word->(?175315)word->(?175315)word)
-    (x:(?175315)word)
-    (if (p:bool)
-     then (word_not:(?175315)word->(?175315)word)
-          ((word:num->(?175315)word) 0)
-     else (word:num->(?175315)word) 0) =
-    (if (p:bool)
-     then if (p:bool)
-          then (word_not:(?175315)word->(?175315)word)
-               ((word:num->(?175315)word) 0)
-          else (word:num->(?175315)word) 0
-     else (x:(?175315)word)) [17]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),11,14;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),17;
-qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,10;
+      (word_or:(?171274)word->(?171274)word->(?171274)word) (x:(?171274)word)
+      (if p
+       then (word_not:(?171274)word->(?171274)word)
+            ((word:num->(?171274)word) 0)
+       else (word:num->(?171274)word) 0) =
+      (if p
+       then if p
+            then (word_not:(?171274)word->(?171274)word)
+                 ((word:num->(?171274)word) 0)
+            else (word:num->(?171274)word) 0
+       else (x:(?171274)word)) [sufficient2]
+      proof
+        now [first3]
+          assume p [hyp3];
+          thus (word_or:(?171274)word->(?171274)word->(?171274)word) (x:(?171274)word)
+          ((word_not:(?171274)word->(?171274)word) ((word:num->(?171274)word) 0)) =
+          (if true
+           then (word_not:(?171274)word->(?171274)word)
+                ((word:num->(?171274)word) 0)
+           else (x:(?171274)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp3;
+        end;
+        now [second3]
+          assume ~p [hyp4];
+          thus (word_or:(?171274)word->(?171274)word->(?171274)word) (x:(?171274)word)
+          ((word:num->(?171274)word) 0) =
+          (if false then (word:num->(?171274)word) 0 else (x:(?171274)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp4;
+        end;
+      qed by COND_CASES_TAC, first3, second3;
+    qed by REWRITE_TAC [WORD_MASK], sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
 let WORD_XOR_MASK = Miz3_inline.prove
@@ -36814,132 +36723,108 @@ let WORD_XOR_MASK = Miz3_inline.prove
           if p then word_not x else x) /\
    (!p x. word_xor x (word_neg(word(bitval p))) =
           if p then word_not x else x)`,
-  ("@binding:Library/words.ml:5347:4:WORD_XOR_MASK:0", {miz|(!(p:bool) (x:(?175344)word).
-     (word_xor:(?175344)word->(?175344)word->(?175344)word)
-     ((word_neg:(?175344)word->(?175344)word)
-     ((word:num->(?175344)word) ((bitval:bool->num) (p:bool))))
-     (x:(?175344)word) =
-     (if (p:bool)
-      then (word_not:(?175344)word->(?175344)word) (x:(?175344)word)
-      else (x:(?175344)word))) /\
-(!(p:bool) (x:(?175369)word).
-     (word_xor:(?175369)word->(?175369)word->(?175369)word)
-     (x:(?175369)word)
-     ((word_neg:(?175369)word->(?175369)word)
-     ((word:num->(?175369)word) ((bitval:bool->num) (p:bool)))) =
-     (if (p:bool)
-      then (word_not:(?175369)word->(?175369)word) (x:(?175369)word)
-      else (x:(?175369)word))) [1]
+  ("@binding:Library/words.ml:5347:4:WORD_XOR_MASK:0", {miz|(forall p (x:(?171303)word).
+     (word_xor:(?171303)word->(?171303)word->(?171303)word)
+     ((word_neg:(?171303)word->(?171303)word)
+     ((word:num->(?171303)word) (bitval p)))
+     (x:(?171303)word) =
+     (if p
+      then (word_not:(?171303)word->(?171303)word) (x:(?171303)word)
+      else (x:(?171303)word))) /\
+(forall p (x:(?171328)word).
+     (word_xor:(?171328)word->(?171328)word->(?171328)word)
+     (x:(?171328)word)
+     ((word_neg:(?171328)word->(?171328)word)
+     ((word:num->(?171328)word) (bitval p))) =
+     (if p
+      then (word_not:(?171328)word->(?171328)word) (x:(?171328)word)
+      else (x:(?171328)word)))
 proof
-  !(p:bool) (x:(?175344)word).
-      (word_xor:(?175344)word->(?175344)word->(?175344)word)
-      ((word_neg:(?175344)word->(?175344)word)
-      ((word:num->(?175344)word) ((bitval:bool->num) (p:bool))))
-      (x:(?175344)word) =
-      (if (p:bool)
-       then (word_not:(?175344)word->(?175344)word) (x:(?175344)word)
-       else (x:(?175344)word)) [2]
-  proof
+  now [first]
     let p be bool;
-    let x be (?175344)word;
-    (p:bool)
-    ==> (word_xor:(?175344)word->(?175344)word->(?175344)word)
-        ((word_not:(?175344)word->(?175344)word)
-        ((word:num->(?175344)word) 0))
-        (x:(?175344)word) =
-        (if (T:bool)
-         then (word_not:(?175344)word->(?175344)word) (x:(?175344)word)
-         else (x:(?175344)word)) [3]
+    let x be (?171303)word;
+    thus (word_xor:(?171303)word->(?171303)word->(?171303)word)
+    ((word_neg:(?171303)word->(?171303)word)
+    ((word:num->(?171303)word) (bitval p)))
+    (x:(?171303)word) =
+    (if p
+     then (word_not:(?171303)word->(?171303)word) (x:(?171303)word)
+     else (x:(?171303)word))
     proof
-      assume (p:bool) [4];
-      (word_xor:(?175344)word->(?175344)word->(?175344)word)
-      ((word_not:(?175344)word->(?175344)word)
-      ((word:num->(?175344)word) 0))
-      (x:(?175344)word) =
-      (word_not:(?175344)word->(?175344)word) (x:(?175344)word) [5]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),4;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
-    ~(p:bool)
-    ==> (word_xor:(?175344)word->(?175344)word->(?175344)word)
-        ((word:num->(?175344)word) 0)
-        (x:(?175344)word) =
-        (if (F:bool)
-         then (word_not:(?175344)word->(?175344)word) (x:(?175344)word)
-         else (x:(?175344)word)) [6]
-    proof
-      assume ~(p:bool) [7];
-      (word_xor:(?175344)word->(?175344)word->(?175344)word)
-      ((word:num->(?175344)word) 0)
-      (x:(?175344)word) =
-      (x:(?175344)word) [8]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,8;
-    (word_xor:(?175344)word->(?175344)word->(?175344)word)
-    (if (p:bool)
-     then (word_not:(?175344)word->(?175344)word)
-          ((word:num->(?175344)word) 0)
-     else (word:num->(?175344)word) 0)
-    (x:(?175344)word) =
-    (if (p:bool)
-     then (word_not:(?175344)word->(?175344)word) (x:(?175344)word)
-     else (x:(?175344)word)) [9]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),9;
-  !(p:bool) (x:(?175369)word).
-      (word_xor:(?175369)word->(?175369)word->(?175369)word)
-      (x:(?175369)word)
-      ((word_neg:(?175369)word->(?175369)word)
-      ((word:num->(?175369)word) ((bitval:bool->num) (p:bool)))) =
-      (if (p:bool)
-       then (word_not:(?175369)word->(?175369)word) (x:(?175369)word)
-       else (x:(?175369)word)) [10]
-  proof
+      (word_xor:(?171303)word->(?171303)word->(?171303)word)
+      (if p
+       then (word_not:(?171303)word->(?171303)word)
+            ((word:num->(?171303)word) 0)
+       else (word:num->(?171303)word) 0)
+      (x:(?171303)word) =
+      (if p
+       then (word_not:(?171303)word->(?171303)word) (x:(?171303)word)
+       else (x:(?171303)word)) [sufficient]
+      proof
+        now [first2]
+          assume p [hyp];
+          thus (word_xor:(?171303)word->(?171303)word->(?171303)word)
+          ((word_not:(?171303)word->(?171303)word) ((word:num->(?171303)word) 0))
+          (x:(?171303)word) =
+          (if true
+           then (word_not:(?171303)word->(?171303)word) (x:(?171303)word)
+           else (x:(?171303)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp;
+        end;
+        now [second]
+          assume ~p [hyp2];
+          thus (word_xor:(?171303)word->(?171303)word->(?171303)word)
+          ((word:num->(?171303)word) 0)
+          (x:(?171303)word) =
+          (if false
+           then (word_not:(?171303)word->(?171303)word) (x:(?171303)word)
+           else (x:(?171303)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp2;
+        end;
+      qed by COND_CASES_TAC, first2, second;
+    qed by REWRITE_TAC [WORD_MASK], sufficient;
+  end;
+  now [second2]
     let p be bool;
-    let x be (?175369)word;
-    (p:bool)
-    ==> (word_xor:(?175369)word->(?175369)word->(?175369)word)
-        (x:(?175369)word)
-        ((word_not:(?175369)word->(?175369)word)
-        ((word:num->(?175369)word) 0)) =
-        (if (T:bool)
-         then (word_not:(?175369)word->(?175369)word) (x:(?175369)word)
-         else (x:(?175369)word)) [11]
+    let x be (?171328)word;
+    thus (word_xor:(?171328)word->(?171328)word->(?171328)word)
+    (x:(?171328)word)
+    ((word_neg:(?171328)word->(?171328)word)
+    ((word:num->(?171328)word) (bitval p))) =
+    (if p
+     then (word_not:(?171328)word->(?171328)word) (x:(?171328)word)
+     else (x:(?171328)word))
     proof
-      assume (p:bool) [12];
-      (word_xor:(?175369)word->(?175369)word->(?175369)word)
-      (x:(?175369)word)
-      ((word_not:(?175369)word->(?175369)word)
-      ((word:num->(?175369)word) 0)) =
-      (word_not:(?175369)word->(?175369)word) (x:(?175369)word) [13]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),12;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),12,13;
-    ~(p:bool)
-    ==> (word_xor:(?175369)word->(?175369)word->(?175369)word)
-        (x:(?175369)word)
-        ((word:num->(?175369)word) 0) =
-        (if (F:bool)
-         then (word_not:(?175369)word->(?175369)word) (x:(?175369)word)
-         else (x:(?175369)word)) [14]
-    proof
-      assume ~(p:bool) [15];
-      (word_xor:(?175369)word->(?175369)word->(?175369)word)
-      (x:(?175369)word)
-      ((word:num->(?175369)word) 0) =
-      (x:(?175369)word) [16]
-        by MIZ3_HOL_CONTEXT [""] (CONV_TAC WORD_BITWISE_RULE),15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),15,16;
-    (word_xor:(?175369)word->(?175369)word->(?175369)word)
-    (x:(?175369)word)
-    (if (p:bool)
-     then (word_not:(?175369)word->(?175369)word)
-          ((word:num->(?175369)word) 0)
-     else (word:num->(?175369)word) 0) =
-    (if (p:bool)
-     then (word_not:(?175369)word->(?175369)word) (x:(?175369)word)
-     else (x:(?175369)word)) [17]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),11,14;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_MASK]),17;
-qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,10;
+      (word_xor:(?171328)word->(?171328)word->(?171328)word)
+      (x:(?171328)word)
+      (if p
+       then (word_not:(?171328)word->(?171328)word)
+            ((word:num->(?171328)word) 0)
+       else (word:num->(?171328)word) 0) =
+      (if p
+       then (word_not:(?171328)word->(?171328)word) (x:(?171328)word)
+       else (x:(?171328)word)) [sufficient2]
+      proof
+        now [first3]
+          assume p [hyp3];
+          thus (word_xor:(?171328)word->(?171328)word->(?171328)word)
+          (x:(?171328)word)
+          ((word_not:(?171328)word->(?171328)word) ((word:num->(?171328)word) 0)) =
+          (if true
+           then (word_not:(?171328)word->(?171328)word) (x:(?171328)word)
+           else (x:(?171328)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp3;
+        end;
+        now [second3]
+          assume ~p [hyp4];
+          thus (word_xor:(?171328)word->(?171328)word->(?171328)word)
+          (x:(?171328)word)
+          ((word:num->(?171328)word) 0) =
+          (if false
+           then (word_not:(?171328)word->(?171328)word) (x:(?171328)word)
+           else (x:(?171328)word)) by (ASM_REWRITE_TAC [] THEN CONV_TAC WORD_BITWISE_RULE), hyp4;
+        end;
+      qed by COND_CASES_TAC, first3, second3;
+    qed by REWRITE_TAC [WORD_MASK], sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
 let WORD_NEG_AND_MASK = Miz3_inline.prove
@@ -36947,155 +36832,149 @@ let WORD_NEG_AND_MASK = Miz3_inline.prove
           word_and (word_neg(word(bitval b))) (word_neg x)) /\
    (!b x. word_neg (word_and x (word_neg(word(bitval b)))) =
           word_and (word_neg x) (word_neg(word(bitval b))))`,
-  ("@binding:Library/words.ml:5356:4:WORD_NEG_AND_MASK:0", {miz|(!(b:bool) (x:(?175403)word).
-     (word_neg:(?175403)word->(?175403)word)
-     ((word_and:(?175403)word->(?175403)word->(?175403)word)
-      ((word_neg:(?175403)word->(?175403)word)
-      ((word:num->(?175403)word) ((bitval:bool->num) (b:bool))))
-     (x:(?175403)word)) =
-     (word_and:(?175403)word->(?175403)word->(?175403)word)
-     ((word_neg:(?175403)word->(?175403)word)
-     ((word:num->(?175403)word) ((bitval:bool->num) (b:bool))))
-     ((word_neg:(?175403)word->(?175403)word) (x:(?175403)word))) /\
-(!(b:bool) (x:(?175433)word).
-     (word_neg:(?175433)word->(?175433)word)
-     ((word_and:(?175433)word->(?175433)word->(?175433)word)
-      (x:(?175433)word)
-     ((word_neg:(?175433)word->(?175433)word)
-     ((word:num->(?175433)word) ((bitval:bool->num) (b:bool))))) =
-     (word_and:(?175433)word->(?175433)word->(?175433)word)
-     ((word_neg:(?175433)word->(?175433)word) (x:(?175433)word))
-     ((word_neg:(?175433)word->(?175433)word)
-     ((word:num->(?175433)word) ((bitval:bool->num) (b:bool))))) [1]
+  ("@binding:Library/words.ml:5356:4:WORD_NEG_AND_MASK:0", {miz|(forall b (x:(?171362)word).
+     (word_neg:(?171362)word->(?171362)word)
+     ((word_and:(?171362)word->(?171362)word->(?171362)word)
+      ((word_neg:(?171362)word->(?171362)word)
+      ((word:num->(?171362)word) (bitval b)))
+     (x:(?171362)word)) =
+     (word_and:(?171362)word->(?171362)word->(?171362)word)
+     ((word_neg:(?171362)word->(?171362)word)
+     ((word:num->(?171362)word) (bitval b)))
+     ((word_neg:(?171362)word->(?171362)word) (x:(?171362)word))) /\
+(forall b (x:(?171392)word).
+     (word_neg:(?171392)word->(?171392)word)
+     ((word_and:(?171392)word->(?171392)word->(?171392)word)
+      (x:(?171392)word)
+     ((word_neg:(?171392)word->(?171392)word)
+     ((word:num->(?171392)word) (bitval b)))) =
+     (word_and:(?171392)word->(?171392)word->(?171392)word)
+     ((word_neg:(?171392)word->(?171392)word) (x:(?171392)word))
+     ((word_neg:(?171392)word->(?171392)word)
+     ((word:num->(?171392)word) (bitval b))))
 proof
-  !(b:bool) (x:(?175403)word).
-      (word_neg:(?175403)word->(?175403)word)
-      ((word_and:(?175403)word->(?175403)word->(?175403)word)
-       ((word_neg:(?175403)word->(?175403)word)
-       ((word:num->(?175403)word) ((bitval:bool->num) (b:bool))))
-      (x:(?175403)word)) =
-      (word_and:(?175403)word->(?175403)word->(?175403)word)
-      ((word_neg:(?175403)word->(?175403)word)
-      ((word:num->(?175403)word) ((bitval:bool->num) (b:bool))))
-      ((word_neg:(?175403)word->(?175403)word) (x:(?175403)word)) [2]
-  proof
+  now [first]
     let b be bool;
-    let x be (?175403)word;
-    (b:bool)
-    ==> (word_neg:(?175403)word->(?175403)word) (x:(?175403)word) =
-        (if (T:bool)
-         then (word_neg:(?175403)word->(?175403)word) (x:(?175403)word)
-         else (word:num->(?175403)word) 0) [3]
+    let x be (?171362)word;
+    thus (word_neg:(?171362)word->(?171362)word)
+    ((word_and:(?171362)word->(?171362)word->(?171362)word)
+     ((word_neg:(?171362)word->(?171362)word)
+     ((word:num->(?171362)word) (bitval b)))
+    (x:(?171362)word)) =
+    (word_and:(?171362)word->(?171362)word->(?171362)word)
+    ((word_neg:(?171362)word->(?171362)word)
+    ((word:num->(?171362)word) (bitval b)))
+    ((word_neg:(?171362)word->(?171362)word) (x:(?171362)word))
     proof
-      assume (b:bool) [4];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [WORD_NEG_0]),4;
-    ~(b:bool)
-    ==> (word_neg:(?175403)word->(?175403)word)
-        ((word:num->(?175403)word) 0) =
-        (if (F:bool)
-         then (word_neg:(?175403)word->(?175403)word) (x:(?175403)word)
-         else (word:num->(?175403)word) 0) [5]
-    proof
-      assume ~(b:bool) [6];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [WORD_NEG_0]),6;
-    (word_neg:(?175403)word->(?175403)word)
-    (if (b:bool)
-     then (x:(?175403)word)
-     else (word:num->(?175403)word) 0) =
-    (if (b:bool)
-     then (word_neg:(?175403)word->(?175403)word) (x:(?175403)word)
-     else (word:num->(?175403)word) 0) [7]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_AND_MASK]),7;
-  !(x:(?175433)word) (b:bool).
-      (word_neg:(?175433)word->(?175433)word)
-      ((word_and:(?175433)word->(?175433)word->(?175433)word)
-       (x:(?175433)word)
-      ((word_neg:(?175433)word->(?175433)word)
-      ((word:num->(?175433)word) ((bitval:bool->num) (b:bool))))) =
-      (word_and:(?175433)word->(?175433)word->(?175433)word)
-      ((word_neg:(?175433)word->(?175433)word) (x:(?175433)word))
-      ((word_neg:(?175433)word->(?175433)word)
-      ((word:num->(?175433)word) ((bitval:bool->num) (b:bool)))) [8]
-  proof
-    let x be (?175433)word;
+      (word_neg:(?171362)word->(?171362)word)
+      (if b then (x:(?171362)word) else (word:num->(?171362)word) 0) =
+      (if b
+       then (word_neg:(?171362)word->(?171362)word) (x:(?171362)word)
+       else (word:num->(?171362)word) 0) [sufficient]
+      proof
+        now [first2]
+          assume b [hyp];
+          thus (word_neg:(?171362)word->(?171362)word) (x:(?171362)word) =
+          (if true
+           then (word_neg:(?171362)word->(?171362)word) (x:(?171362)word)
+           else (word:num->(?171362)word) 0) by ASM_REWRITE_TAC [WORD_NEG_0], hyp;
+        end;
+        now [second]
+          assume ~b [hyp2];
+          thus (word_neg:(?171362)word->(?171362)word) ((word:num->(?171362)word) 0) =
+          (if false
+           then (word_neg:(?171362)word->(?171362)word) (x:(?171362)word)
+           else (word:num->(?171362)word) 0) by ASM_REWRITE_TAC [WORD_NEG_0], hyp2;
+        end;
+      qed by COND_CASES_TAC, first2, second;
+    qed by REWRITE_TAC [WORD_AND_MASK], sufficient;
+  end;
+  now [second2]
+    let x be (?171392)word;
     let b be bool;
-    (b:bool)
-    ==> (word_neg:(?175433)word->(?175433)word) (x:(?175433)word) =
-        (if (T:bool)
-         then (word_neg:(?175433)word->(?175433)word) (x:(?175433)word)
-         else (word:num->(?175433)word) 0) [9]
+    thus (word_neg:(?171392)word->(?171392)word)
+    ((word_and:(?171392)word->(?171392)word->(?171392)word)
+     (x:(?171392)word)
+    ((word_neg:(?171392)word->(?171392)word)
+    ((word:num->(?171392)word) (bitval b)))) =
+    (word_and:(?171392)word->(?171392)word->(?171392)word)
+    ((word_neg:(?171392)word->(?171392)word) (x:(?171392)word))
+    ((word_neg:(?171392)word->(?171392)word)
+    ((word:num->(?171392)word) (bitval b)))
     proof
-      assume (b:bool) [10];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [WORD_NEG_0]),10;
-    ~(b:bool)
-    ==> (word_neg:(?175433)word->(?175433)word)
-        ((word:num->(?175433)word) 0) =
-        (if (F:bool)
-         then (word_neg:(?175433)word->(?175433)word) (x:(?175433)word)
-         else (word:num->(?175433)word) 0) [11]
-    proof
-      assume ~(b:bool) [12];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [WORD_NEG_0]),12;
-    (word_neg:(?175433)word->(?175433)word)
-    (if (b:bool)
-     then (x:(?175433)word)
-     else (word:num->(?175433)word) 0) =
-    (if (b:bool)
-     then (word_neg:(?175433)word->(?175433)word) (x:(?175433)word)
-     else (word:num->(?175433)word) 0) [13]
-      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),9,11;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WORD_AND_MASK]),13;
-qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,8;
+      (word_neg:(?171392)word->(?171392)word)
+      (if b then (x:(?171392)word) else (word:num->(?171392)word) 0) =
+      (if b
+       then (word_neg:(?171392)word->(?171392)word) (x:(?171392)word)
+       else (word:num->(?171392)word) 0) [sufficient2]
+      proof
+        now [first3]
+          assume b [hyp3];
+          thus (word_neg:(?171392)word->(?171392)word) (x:(?171392)word) =
+          (if true
+           then (word_neg:(?171392)word->(?171392)word) (x:(?171392)word)
+           else (word:num->(?171392)word) 0) by ASM_REWRITE_TAC [WORD_NEG_0], hyp3;
+        end;
+        now [second3]
+          assume ~b [hyp4];
+          thus (word_neg:(?171392)word->(?171392)word) ((word:num->(?171392)word) 0) =
+          (if false
+           then (word_neg:(?171392)word->(?171392)word) (x:(?171392)word)
+           else (word:num->(?171392)word) 0) by ASM_REWRITE_TAC [WORD_NEG_0], hyp4;
+        end;
+      qed by COND_CASES_TAC, first3, second3;
+    qed by REWRITE_TAC [WORD_AND_MASK], sufficient2;
+  end;
+qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
 let WORD_AND_MASKS = Miz3_inline.prove
  (`!p q. word_and (word_neg(word(bitval p))) (word_neg(word(bitval q))) =
          word_neg(word(bitval(p /\ q)))`,
   ("@binding:Library/words.ml:5364:4:WORD_AND_MASKS:0", {miz|!(p:bool) (q:bool).
-    (word_and:(?175463)word->(?175463)word->(?175463)word)
-    ((word_neg:(?175463)word->(?175463)word)
-    ((word:num->(?175463)word) ((bitval:bool->num) (p:bool))))
-    ((word_neg:(?175463)word->(?175463)word)
-    ((word:num->(?175463)word) ((bitval:bool->num) (q:bool)))) =
-    (word_neg:(?175463)word->(?175463)word)
-    ((word:num->(?175463)word)
+    (word_and:(?171422)word->(?171422)word->(?171422)word)
+    ((word_neg:(?171422)word->(?171422)word)
+    ((word:num->(?171422)word) ((bitval:bool->num) (p:bool))))
+    ((word_neg:(?171422)word->(?171422)word)
+    ((word:num->(?171422)word) ((bitval:bool->num) (q:bool)))) =
+    (word_neg:(?171422)word->(?171422)word)
+    ((word:num->(?171422)word)
     ((bitval:bool->num) ((p:bool) /\ (q:bool)))) [1]
 proof
-  (word_and:(?175463)word->(?175463)word->(?175463)word)
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word)
+  (word_and:(?171422)word->(?171422)word->(?171422)word)
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word)
   ((bitval:bool->num) ((F:bool) /\ (F:bool)))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175463)word->(?175463)word->(?175463)word)
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word)
+  (word_and:(?171422)word->(?171422)word->(?171422)word)
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word)
   ((bitval:bool->num) ((F:bool) /\ (T:bool)))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175463)word->(?175463)word->(?175463)word)
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word)
+  (word_and:(?171422)word->(?171422)word->(?171422)word)
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word)
   ((bitval:bool->num) ((T:bool) /\ (F:bool)))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175463)word->(?175463)word->(?175463)word)
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175463)word->(?175463)word)
-  ((word:num->(?175463)word)
+  (word_and:(?171422)word->(?171422)word->(?171422)word)
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171422)word->(?171422)word)
+  ((word:num->(?171422)word)
   ((bitval:bool->num) ((T:bool) /\ (T:bool)))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
 qed
@@ -37106,49 +36985,49 @@ let WORD_OR_MASKS = Miz3_inline.prove
  (`!p q. word_or (word_neg(word(bitval p))) (word_neg(word(bitval q))) =
          word_neg(word(bitval(p \/ q)))`,
   ("@binding:Library/words.ml:5370:4:WORD_OR_MASKS:0", {miz|!(p:bool) (q:bool).
-    (word_or:(?175495)word->(?175495)word->(?175495)word)
-    ((word_neg:(?175495)word->(?175495)word)
-    ((word:num->(?175495)word) ((bitval:bool->num) (p:bool))))
-    ((word_neg:(?175495)word->(?175495)word)
-    ((word:num->(?175495)word) ((bitval:bool->num) (q:bool)))) =
-    (word_neg:(?175495)word->(?175495)word)
-    ((word:num->(?175495)word)
+    (word_or:(?171454)word->(?171454)word->(?171454)word)
+    ((word_neg:(?171454)word->(?171454)word)
+    ((word:num->(?171454)word) ((bitval:bool->num) (p:bool))))
+    ((word_neg:(?171454)word->(?171454)word)
+    ((word:num->(?171454)word) ((bitval:bool->num) (q:bool)))) =
+    (word_neg:(?171454)word->(?171454)word)
+    ((word:num->(?171454)word)
     ((bitval:bool->num) ((p:bool) \/ (q:bool)))) [1]
 proof
-  (word_or:(?175495)word->(?175495)word->(?175495)word)
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word)
+  (word_or:(?171454)word->(?171454)word->(?171454)word)
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word)
   ((bitval:bool->num) ((F:bool) \/ (F:bool)))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175495)word->(?175495)word->(?175495)word)
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word)
+  (word_or:(?171454)word->(?171454)word->(?171454)word)
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word)
   ((bitval:bool->num) ((F:bool) \/ (T:bool)))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175495)word->(?175495)word->(?175495)word)
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word)
+  (word_or:(?171454)word->(?171454)word->(?171454)word)
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word)
   ((bitval:bool->num) ((T:bool) \/ (F:bool)))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175495)word->(?175495)word->(?175495)word)
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175495)word->(?175495)word)
-  ((word:num->(?175495)word)
+  (word_or:(?171454)word->(?171454)word->(?171454)word)
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171454)word->(?171454)word)
+  ((word:num->(?171454)word)
   ((bitval:bool->num) ((T:bool) \/ (T:bool)))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
 qed
@@ -37159,49 +37038,49 @@ let WORD_XOR_MASKS = Miz3_inline.prove
  (`!p q. word_xor (word_neg(word(bitval p))) (word_neg(word(bitval q))) =
          word_neg(word(bitval(~(p <=> q))))`,
   ("@binding:Library/words.ml:5376:4:WORD_XOR_MASKS:0", {miz|!(p:bool) (q:bool).
-    (word_xor:(?175527)word->(?175527)word->(?175527)word)
-    ((word_neg:(?175527)word->(?175527)word)
-    ((word:num->(?175527)word) ((bitval:bool->num) (p:bool))))
-    ((word_neg:(?175527)word->(?175527)word)
-    ((word:num->(?175527)word) ((bitval:bool->num) (q:bool)))) =
-    (word_neg:(?175527)word->(?175527)word)
-    ((word:num->(?175527)word)
+    (word_xor:(?171486)word->(?171486)word->(?171486)word)
+    ((word_neg:(?171486)word->(?171486)word)
+    ((word:num->(?171486)word) ((bitval:bool->num) (p:bool))))
+    ((word_neg:(?171486)word->(?171486)word)
+    ((word:num->(?171486)word) ((bitval:bool->num) (q:bool)))) =
+    (word_neg:(?171486)word->(?171486)word)
+    ((word:num->(?171486)word)
     ((bitval:bool->num) (~((p:bool) = (q:bool))))) [1]
 proof
-  (word_xor:(?175527)word->(?175527)word->(?175527)word)
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word)
+  (word_xor:(?171486)word->(?171486)word->(?171486)word)
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word)
   ((bitval:bool->num) (~((F:bool) = (F:bool))))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175527)word->(?175527)word->(?175527)word)
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (F:bool))))
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word)
+  (word_xor:(?171486)word->(?171486)word->(?171486)word)
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (F:bool))))
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word)
   ((bitval:bool->num) (~((F:bool) = (T:bool))))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175527)word->(?175527)word->(?175527)word)
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (F:bool)))) =
-  (word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word)
+  (word_xor:(?171486)word->(?171486)word->(?171486)word)
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (F:bool)))) =
+  (word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word)
   ((bitval:bool->num) (~((T:bool) = (F:bool))))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175527)word->(?175527)word->(?175527)word)
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (T:bool))))
-  ((word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word) ((bitval:bool->num) (T:bool)))) =
-  (word_neg:(?175527)word->(?175527)word)
-  ((word:num->(?175527)word)
+  (word_xor:(?171486)word->(?171486)word->(?171486)word)
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (T:bool))))
+  ((word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word) ((bitval:bool->num) (T:bool)))) =
+  (word_neg:(?171486)word->(?171486)word)
+  ((word:num->(?171486)word)
   ((bitval:bool->num) (~((T:bool) = (T:bool))))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
 qed
@@ -37212,31 +37091,31 @@ let WORD_AND_CONDITIONS = Miz3_inline.prove
  (`!p q. word_and (word(bitval p)) (word(bitval q)) =
          word(bitval(p /\ q))`,
   ("@binding:Library/words.ml:5382:4:WORD_AND_CONDITIONS:0", {miz|!(p:bool) (q:bool).
-    (word_and:(?175554)word->(?175554)word->(?175554)word)
-    ((word:num->(?175554)word) ((bitval:bool->num) (p:bool)))
-    ((word:num->(?175554)word) ((bitval:bool->num) (q:bool))) =
-    (word:num->(?175554)word)
+    (word_and:(?171513)word->(?171513)word->(?171513)word)
+    ((word:num->(?171513)word) ((bitval:bool->num) (p:bool)))
+    ((word:num->(?171513)word) ((bitval:bool->num) (q:bool))) =
+    (word:num->(?171513)word)
     ((bitval:bool->num) ((p:bool) /\ (q:bool))) [1]
 proof
-  (word_and:(?175554)word->(?175554)word->(?175554)word)
-  ((word:num->(?175554)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175554)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175554)word) ((bitval:bool->num) ((F:bool) /\ (F:bool))) [2]
+  (word_and:(?171513)word->(?171513)word->(?171513)word)
+  ((word:num->(?171513)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171513)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171513)word) ((bitval:bool->num) ((F:bool) /\ (F:bool))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175554)word->(?175554)word->(?175554)word)
-  ((word:num->(?175554)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175554)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175554)word) ((bitval:bool->num) ((F:bool) /\ (T:bool))) [3]
+  (word_and:(?171513)word->(?171513)word->(?171513)word)
+  ((word:num->(?171513)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171513)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171513)word) ((bitval:bool->num) ((F:bool) /\ (T:bool))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175554)word->(?175554)word->(?175554)word)
-  ((word:num->(?175554)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175554)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175554)word) ((bitval:bool->num) ((T:bool) /\ (F:bool))) [4]
+  (word_and:(?171513)word->(?171513)word->(?171513)word)
+  ((word:num->(?171513)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171513)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171513)word) ((bitval:bool->num) ((T:bool) /\ (F:bool))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
-  (word_and:(?175554)word->(?175554)word->(?175554)word)
-  ((word:num->(?175554)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175554)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175554)word) ((bitval:bool->num) ((T:bool) /\ (T:bool))) [5]
+  (word_and:(?171513)word->(?171513)word->(?171513)word)
+  ((word:num->(?171513)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171513)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171513)word) ((bitval:bool->num) ((T:bool) /\ (T:bool))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_AND_0; WORD_AND_REFL];
 qed
   by MIZ3_HOL_BRANCHES [] 4 (REPEAT (then_ (MATCH_MP_TAC bool_INDUCT) CONJ_TAC)),2,3,4,5;
@@ -37246,31 +37125,31 @@ let WORD_OR_CONDITIONS = Miz3_inline.prove
  (`!p q. word_or (word(bitval p)) (word(bitval q)) =
          word(bitval(p \/ q))`,
   ("@binding:Library/words.ml:5388:4:WORD_OR_CONDITIONS:0", {miz|!(p:bool) (q:bool).
-    (word_or:(?175580)word->(?175580)word->(?175580)word)
-    ((word:num->(?175580)word) ((bitval:bool->num) (p:bool)))
-    ((word:num->(?175580)word) ((bitval:bool->num) (q:bool))) =
-    (word:num->(?175580)word)
+    (word_or:(?171539)word->(?171539)word->(?171539)word)
+    ((word:num->(?171539)word) ((bitval:bool->num) (p:bool)))
+    ((word:num->(?171539)word) ((bitval:bool->num) (q:bool))) =
+    (word:num->(?171539)word)
     ((bitval:bool->num) ((p:bool) \/ (q:bool))) [1]
 proof
-  (word_or:(?175580)word->(?175580)word->(?175580)word)
-  ((word:num->(?175580)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175580)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175580)word) ((bitval:bool->num) ((F:bool) \/ (F:bool))) [2]
+  (word_or:(?171539)word->(?171539)word->(?171539)word)
+  ((word:num->(?171539)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171539)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171539)word) ((bitval:bool->num) ((F:bool) \/ (F:bool))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175580)word->(?175580)word->(?175580)word)
-  ((word:num->(?175580)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175580)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175580)word) ((bitval:bool->num) ((F:bool) \/ (T:bool))) [3]
+  (word_or:(?171539)word->(?171539)word->(?171539)word)
+  ((word:num->(?171539)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171539)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171539)word) ((bitval:bool->num) ((F:bool) \/ (T:bool))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175580)word->(?175580)word->(?175580)word)
-  ((word:num->(?175580)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175580)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175580)word) ((bitval:bool->num) ((T:bool) \/ (F:bool))) [4]
+  (word_or:(?171539)word->(?171539)word->(?171539)word)
+  ((word:num->(?171539)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171539)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171539)word) ((bitval:bool->num) ((T:bool) \/ (F:bool))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
-  (word_or:(?175580)word->(?175580)word->(?175580)word)
-  ((word:num->(?175580)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175580)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175580)word) ((bitval:bool->num) ((T:bool) \/ (T:bool))) [5]
+  (word_or:(?171539)word->(?171539)word->(?171539)word)
+  ((word:num->(?171539)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171539)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171539)word) ((bitval:bool->num) ((T:bool) \/ (T:bool))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_OR_0; WORD_OR_REFL];
 qed
   by MIZ3_HOL_BRANCHES [] 4 (REPEAT (then_ (MATCH_MP_TAC bool_INDUCT) CONJ_TAC)),2,3,4,5;
@@ -37280,34 +37159,34 @@ let WORD_XOR_CONDITIONS = Miz3_inline.prove
  (`!p q. word_xor (word(bitval p)) (word(bitval q)) =
          word(bitval(~(p <=> q)))`,
   ("@binding:Library/words.ml:5394:4:WORD_XOR_CONDITIONS:0", {miz|!(p:bool) (q:bool).
-    (word_xor:(?175606)word->(?175606)word->(?175606)word)
-    ((word:num->(?175606)word) ((bitval:bool->num) (p:bool)))
-    ((word:num->(?175606)word) ((bitval:bool->num) (q:bool))) =
-    (word:num->(?175606)word)
+    (word_xor:(?171565)word->(?171565)word->(?171565)word)
+    ((word:num->(?171565)word) ((bitval:bool->num) (p:bool)))
+    ((word:num->(?171565)word) ((bitval:bool->num) (q:bool))) =
+    (word:num->(?171565)word)
     ((bitval:bool->num) (~((p:bool) = (q:bool)))) [1]
 proof
-  (word_xor:(?175606)word->(?175606)word->(?175606)word)
-  ((word:num->(?175606)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175606)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175606)word)
+  (word_xor:(?171565)word->(?171565)word->(?171565)word)
+  ((word:num->(?171565)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171565)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171565)word)
   ((bitval:bool->num) (~((F:bool) = (F:bool)))) [2]
     by REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175606)word->(?175606)word->(?175606)word)
-  ((word:num->(?175606)word) ((bitval:bool->num) (F:bool)))
-  ((word:num->(?175606)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175606)word)
+  (word_xor:(?171565)word->(?171565)word->(?171565)word)
+  ((word:num->(?171565)word) ((bitval:bool->num) (F:bool)))
+  ((word:num->(?171565)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171565)word)
   ((bitval:bool->num) (~((F:bool) = (T:bool)))) [3]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175606)word->(?175606)word->(?175606)word)
-  ((word:num->(?175606)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175606)word) ((bitval:bool->num) (F:bool))) =
-  (word:num->(?175606)word)
+  (word_xor:(?171565)word->(?171565)word->(?171565)word)
+  ((word:num->(?171565)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171565)word) ((bitval:bool->num) (F:bool))) =
+  (word:num->(?171565)word)
   ((bitval:bool->num) (~((T:bool) = (F:bool)))) [4]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
-  (word_xor:(?175606)word->(?175606)word->(?175606)word)
-  ((word:num->(?175606)word) ((bitval:bool->num) (T:bool)))
-  ((word:num->(?175606)word) ((bitval:bool->num) (T:bool))) =
-  (word:num->(?175606)word)
+  (word_xor:(?171565)word->(?171565)word->(?171565)word)
+  ((word:num->(?171565)word) ((bitval:bool->num) (T:bool)))
+  ((word:num->(?171565)word) ((bitval:bool->num) (T:bool))) =
+  (word:num->(?171565)word)
   ((bitval:bool->num) (~((T:bool) = (T:bool)))) [5]
     from REWRITE_TAC [BITVAL_CLAUSES; WORD_NEG_0; WORD_XOR_0; WORD_XOR_REFL];
 qed
@@ -38641,12 +38520,11 @@ qed
 
 let VAL_WORD_AND_MASK_WORD = Miz3_inline.prove
  (`!x k. val(word_and x (word(2 EXP k - 1))) = val x MOD 2 EXP k`,
-  ("@binding:Library/words.ml:5508:4:VAL_WORD_AND_MASK_WORD:0", {miz|!(x:(?176106)word) (k:num).
-    (val:(?176106)word->num)
-    ((word_and:(?176106)word->(?176106)word->(?176106)word)
-     (x:(?176106)word)
-    ((word:num->(?176106)word) (2 EXP (k:num) - 1))) =
-    (val:(?176106)word->num) (x:(?176106)word) MOD 2 EXP (k:num) [1] by REWRITE_TAC [GSYM WORD_OF_BITS_MASK; VAL_WORD_AND_MASK];
+  ("@binding:Library/words.ml:5508:4:VAL_WORD_AND_MASK_WORD:0", {miz|!(x:(?172065)word) (k:num). ((val:(?172065)word->num)
+((word_and:(?172065)word->(?172065)word->(?172065)word)
+ (x:(?172065)word)
+((word:num->(?172065)word) (2 EXP k - 1))) =
+(val:(?172065)word->num) (x:(?172065)word) MOD 2 EXP k) by REWRITE_TAC [GSYM WORD_OF_BITS_MASK; VAL_WORD_AND_MASK];
 |miz}));;
 
 let WORD_AND_MASK_WORD = Miz3_inline.prove
@@ -43867,116 +43745,87 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [WORD_EQ_BITS_ALT]),11;
 
 let WORD_BYTEREVERSE_REVERSEFIELDS = Miz3_inline.prove
  (`word_bytereverse = word_reversefields 8`,
-  ("@binding:Library/words.ml:6179:4:WORD_BYTEREVERSE_REVERSEFIELDS:0", {miz|(word_bytereverse:((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word) =
-(word_reversefields:num->((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word)
-8 [1]
+  ("@binding:Library/words.ml:6179:4:WORD_BYTEREVERSE_REVERSEFIELDS:0", {miz|(word_bytereverse:((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word) =
+(word_reversefields:num->((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word)
+8
 proof
-  !(x:((((?179845)tybit0)tybit0)tybit0)word).
-      (word_bytereverse:((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word)
-      (x:((((?179845)tybit0)tybit0)tybit0)word) =
-      (word_reversefields:num->((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word)
+  forall (x:((((?175804)tybit0)tybit0)tybit0)word).
+      (word_bytereverse:((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word)
+      (x:((((?175804)tybit0)tybit0)tybit0)word) =
+      (word_reversefields:num->((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word)
       8
-      (x:((((?179845)tybit0)tybit0)tybit0)word) [2]
+      (x:((((?175804)tybit0)tybit0)tybit0)word) [sufficient]
   proof
-    let x be ((((?179845)tybit0)tybit0)tybit0)word;
-    !(i:num).
-    (i:num) < 8 * (dimindex:(?179845->bool)->num) (:?179845)
-    ==> ((i:num) < 8 * (dimindex:(?179845->bool)->num) (:?179845) /\
-         (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-         (8 *
-          ((dimindex:(?179845->bool)->num) (:?179845) -
-           1 -
-           (i:num) DIV 8) +
-          (i:num) MOD 8)
-         (x:((((?179845)tybit0)tybit0)tybit0)word)) =
-        ((i:num) < 8 * (dimindex:(?179845->bool)->num) (:?179845) /\
-         (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-         (if (i:num) <
-             8 * (8 * (dimindex:(?179845->bool)->num) (:?179845)) DIV 8
-          then 8 *
-               ((8 * (dimindex:(?179845->bool)->num) (:?179845)) DIV 8 -
-                1 -
-                (i:num) DIV 8) +
-               (i:num) MOD 8
-          else (i:num))
-         (x:((((?179845)tybit0)tybit0)tybit0)word)) [3]
-      by SIMP_TAC [DIV_MULT; ARITH_EQ];
-    !(i:num).
-        (i:num) <
-        ((2 * 2) * 2) * (dimindex:(?179845->bool)->num) (:?179845)
-        ==> ((i:num) < 8 * (dimindex:(?179845->bool)->num) (:?179845) /\
-             (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-             (8 *
-              ((dimindex:(?179845->bool)->num) (:?179845) -
-               1 -
-               (i:num) DIV 8) +
-              (i:num) MOD 8)
-             (x:((((?179845)tybit0)tybit0)tybit0)word)) =
-            ((i:num) <
-             ((2 * 2) * 2) * (dimindex:(?179845->bool)->num) (:?179845) /\
-             (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-             (if (i:num) <
-                 8 *
-                 (((2 * 2) * 2) *
-                  (dimindex:(?179845->bool)->num) (:?179845)) DIV
-                 8
-              then 8 *
-                   ((((2 * 2) * 2) *
-                     (dimindex:(?179845->bool)->num) (:?179845)) DIV
-                    8 -
-                    1 -
-                    (i:num) DIV 8) +
-                   (i:num) MOD 8
-              else (i:num))
-             (x:((((?179845)tybit0)tybit0)tybit0)word)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC NUM_REDUCE_CONV),3;
-    !(i:num).
-        (i:num) <
-        (dimindex:((((?179845)tybit0)tybit0)tybit0->bool)->num)
-        (:(((?179845)tybit0)tybit0)tybit0)
-        ==> ((i:num) < 8 * (dimindex:(?179845->bool)->num) (:?179845) /\
-             (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-             (8 *
-              ((dimindex:(?179845->bool)->num) (:?179845) -
-               1 -
-               (i:num) DIV 8) +
-              (i:num) MOD 8)
-             (x:((((?179845)tybit0)tybit0)tybit0)word)) =
-            ((i:num) <
-             (dimindex:((((?179845)tybit0)tybit0)tybit0->bool)->num)
-             (:(((?179845)tybit0)tybit0)tybit0) /\
-             (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-             (if (i:num) <
-                 8 *
-                 (dimindex:((((?179845)tybit0)tybit0)tybit0->bool)->num)
-                 (:(((?179845)tybit0)tybit0)tybit0) DIV
-                 8
-              then 8 *
-                   ((dimindex:((((?179845)tybit0)tybit0)tybit0->bool)->num)
-                    (:(((?179845)tybit0)tybit0)tybit0) DIV
-                    8 -
-                    1 -
-                    (i:num) DIV 8) +
-                   (i:num) MOD 8
-              else (i:num))
-             (x:((((?179845)tybit0)tybit0)tybit0)word)) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DIMINDEX_TYBIT0; MULT_ASSOC]),4;
-    !(i:num).
-        (i:num) <
-        (dimindex:((((?179845)tybit0)tybit0)tybit0->bool)->num)
-        (:(((?179845)tybit0)tybit0)tybit0)
-        ==> (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-            (i:num)
-            ((word_bytereverse:((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word)
-            (x:((((?179845)tybit0)tybit0)tybit0)word)) =
-            (bit:num->((((?179845)tybit0)tybit0)tybit0)word->bool)
-            (i:num)
-            ((word_reversefields:num->((((?179845)tybit0)tybit0)tybit0)word->((((?179845)tybit0)tybit0)tybit0)word)
-             8
-            (x:((((?179845)tybit0)tybit0)tybit0)word)) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [BIT_WORD_BYTEREVERSE; BIT_WORD_REVERSEFIELDS]),5;
-  qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [WORD_EQ_BITS_ALT]),6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM]),2;
+    let x be ((((?175804)tybit0)tybit0)tybit0)word;
+    forall i.
+        i <
+        (dimindex:((((?175804)tybit0)tybit0)tybit0->bool)->num)
+        (:(((?175804)tybit0)tybit0)tybit0)
+        ==> ((bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool) i
+             ((word_bytereverse:((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word)
+             (x:((((?175804)tybit0)tybit0)tybit0)word)) <=>
+             (bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool) i
+             ((word_reversefields:num->((((?175804)tybit0)tybit0)tybit0)word->((((?175804)tybit0)tybit0)tybit0)word)
+              8
+             (x:((((?175804)tybit0)tybit0)tybit0)word))) [sufficient2]
+    proof
+      forall i.
+          i <
+          (dimindex:((((?175804)tybit0)tybit0)tybit0->bool)->num)
+          (:(((?175804)tybit0)tybit0)tybit0)
+          ==> (i < 8 * (dimindex:(?175804->bool)->num) (:?175804) /\
+               (bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool)
+               (8 *
+                ((dimindex:(?175804->bool)->num) (:?175804) - 1 - i DIV 8) +
+                i MOD 8)
+               (x:((((?175804)tybit0)tybit0)tybit0)word) <=>
+               i <
+               (dimindex:((((?175804)tybit0)tybit0)tybit0->bool)->num)
+               (:(((?175804)tybit0)tybit0)tybit0) /\
+               (bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool)
+               (if i <
+                   8 *
+                   (dimindex:((((?175804)tybit0)tybit0)tybit0->bool)->num)
+                   (:(((?175804)tybit0)tybit0)tybit0) DIV
+                   8
+                then 8 *
+                     ((dimindex:((((?175804)tybit0)tybit0)tybit0->bool)->num)
+                      (:(((?175804)tybit0)tybit0)tybit0) DIV
+                      8 -
+                      1 -
+                      i DIV 8) +
+                     i MOD 8
+                else i)
+               (x:((((?175804)tybit0)tybit0)tybit0)word)) [sufficient3]
+      proof
+        forall i.
+            i < ((2 * 2) * 2) * (dimindex:(?175804->bool)->num) (:?175804)
+            ==> (i < 8 * (dimindex:(?175804->bool)->num) (:?175804) /\
+                 (bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool)
+                 (8 *
+                  ((dimindex:(?175804->bool)->num) (:?175804) - 1 - i DIV 8) +
+                  i MOD 8)
+                 (x:((((?175804)tybit0)tybit0)tybit0)word) <=>
+                 i < ((2 * 2) * 2) * (dimindex:(?175804->bool)->num) (:?175804) /\
+                 (bit:num->((((?175804)tybit0)tybit0)tybit0)word->bool)
+                 (if i <
+                     8 *
+                     (((2 * 2) * 2) *
+                      (dimindex:(?175804->bool)->num) (:?175804)) DIV
+                     8
+                  then 8 *
+                       ((((2 * 2) * 2) *
+                         (dimindex:(?175804->bool)->num) (:?175804)) DIV
+                        8 -
+                        1 -
+                        i DIV 8) +
+                       i MOD 8
+                  else i)
+                 (x:((((?175804)tybit0)tybit0)tybit0)word)) [sufficient4] by (CONV_TAC NUM_REDUCE_CONV THEN SIMP_TAC [DIV_MULT; ARITH_EQ]);
+      qed by REWRITE_TAC [DIMINDEX_TYBIT0; MULT_ASSOC], sufficient4;
+    qed by REWRITE_TAC [BIT_WORD_BYTEREVERSE; BIT_WORD_REVERSEFIELDS], sufficient3;
+  qed by GEN_REWRITE_TAC I [WORD_EQ_BITS_ALT], sufficient2;
+qed by REWRITE_TAC [FUN_EQ_THM], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -47955,26 +47804,18 @@ parameter w be (N)word;
 let WORD_BLAST =
   let pth_lt = Miz3_inline.prove
    (`~(n = 0) ==> (val x < n <=> val x DIV n = 0)`,
-    ("@binding:Library/words.ml:6941:15:__miz3_local_291827:0", {miz|parameter x be (?182806)word;
+    ("@binding:Library/words.ml:6941:15:__miz3_local_291827:0", {miz|parameter x be (?178765)word;
 parameter n be num;
-~((n:num) = 0)
-==> ((val:(?182806)word->num) (x:(?182806)word) < (n:num)) =
-    (val:(?182806)word->num) (x:(?182806)word) DIV (n:num) =
-    0 [1] by SIMP_TAC [DIV_EQ_0];
+~(n = 0)
+==> ((val:(?178765)word->num) (x:(?178765)word) < n <=>
+     (val:(?178765)word->num) (x:(?178765)word) DIV n = 0) by SIMP_TAC [DIV_EQ_0];
 |miz}))
   and pth_le = Miz3_inline.prove
    (`val x <= n <=> val x DIV (n + 1) = 0`,
-    ("@binding:Library/words.ml:6944:15:__miz3_local_291924:0", {miz|parameter x be (?182833)word;
+    ("@binding:Library/words.ml:6944:15:__miz3_local_291924:0", {miz|parameter x be (?178792)word;
 parameter n be num;
-((val:(?182833)word->num) (x:(?182833)word) <= (n:num)) =
-(val:(?182833)word->num) (x:(?182833)word) DIV ((n:num) + 1) =
-0 [1]
-proof
-  ((val:(?182833)word->num) (x:(?182833)word) < (n:num) + 1) =
-  (val:(?182833)word->num) (x:(?182833)word) DIV ((n:num) + 1) =
-  0 [2] by SIMP_TAC [DIV_EQ_0; ADD_EQ_0; ARITH];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ARITH_RULE (parse_term "x <= n <=> x < n + 1")]),2;
+(val:(?178792)word->num) (x:(?178792)word) <= n <=>
+(val:(?178792)word->num) (x:(?178792)word) DIV (n + 1) = 0 by (REWRITE_TAC [ARITH_RULE (parse_term "x <= n <=> x < n + 1")] THEN SIMP_TAC [DIV_EQ_0; ADD_EQ_0; ARITH]);
 |miz}))
   and icong_lemma = INTEGER_RULE
     `(x:int == y) (mod n) <=> (x - y == &0) (mod n)`

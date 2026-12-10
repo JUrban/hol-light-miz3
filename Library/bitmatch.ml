@@ -57,58 +57,363 @@ let bitpat =
 let pat_size = new_definition `pat_size p = FST (dest_bitpat p)`;;
 let pat_set = new_definition `pat_set p = SND (dest_bitpat p)`;;
 
-let pat_set_lt = prove (`!p s. pat_set p s ==> s < 2 EXP pat_size p`,
-  REWRITE_TAC [pat_set; pat_size; bitpat]);;
+let pat_set_lt = Miz3_inline.prove (`!p s. pat_set p s ==> s < 2 EXP pat_size p`,
+  ("@binding:Library/bitmatch.ml:60:4:pat_set_lt:0", {miz|!(p:bitpat) (s:num). (pat_set p s ==> s < 2 EXP pat_size p) by REWRITE_TAC [pat_set; pat_size; bitpat];
+|miz}));;
 
-let pat_thm = prove (`p = mk_bitpat (n, f) /\ (!a. f a ==> a < 2 EXP n) ==>
+let pat_thm = Miz3_inline.prove (`p = mk_bitpat (n, f) /\ (!a. f a ==> a < 2 EXP n) ==>
   pat_size p = n /\ !s. pat_set p s = f s`,
-  REPEAT DISCH_TAC THEN
-  SUBGOAL_THEN `dest_bitpat (mk_bitpat (n,f)) = (n,f)`
-    (fun th -> ASM_REWRITE_TAC [pat_size; pat_set; th]) THEN
-  ASM_REWRITE_TAC [GSYM (CONJUNCT2 bitpat)] THEN
-  FIRST_X_ASSUM (ASSUME_TAC o MATCH_MP pat_set_lt));;
+  ("@binding:Library/bitmatch.ml:63:4:pat_thm:0", {miz|parameter n be num;
+parameter p be bitpat;
+parameter f be num->bool;
+p = mk_bitpat (n,f) /\ (forall a. f a ==> a < 2 EXP n)
+==> pat_size p = n /\ (forall s. pat_set p s <=> f s)
+proof
+  assume p = mk_bitpat (n,f) /\ (forall a. f a ==> a < 2 EXP n) [hyp];
+  dest_bitpat (mk_bitpat (n,f)) = n,f [sufficient] by ASM_REWRITE_TAC [GSYM (CONJUNCT2 bitpat)], hyp;
+qed by SUBGOAL_THEN (parse_term "dest_bitpat (mk_bitpat (n,f)) = (n,f)")
+  (fun th -> ASM_REWRITE_TAC [pat_size; pat_set; th]), hyp, sufficient;
+|miz}));;
 
 let NILPAT = new_definition `NILPAT = mk_bitpat(0,\s:num. s = 0)`;;
 
-let NILPAT_pat_size,NILPAT_pat_set = (CONJ_PAIR o prove)
- (`pat_size NILPAT = 0 /\ !s. pat_set NILPAT s <=> s = 0`,
-  MATCH_MP_TAC pat_thm THEN REWRITE_TAC [NILPAT] THEN
-  STRIP_TAC THEN DISCH_THEN SUBST1_TAC THEN ARITH_TAC);;
+let NILPAT_pat_size,NILPAT_pat_set = ((Miz3_inline.theorem "@binding:Library/bitmatch.ml:73:4:NILPAT_pat_size:0" {miz|((((=) :num->num->bool) ((pat_size :bitpat->num) (NILPAT :bitpat)))
+ ((NUMERAL :num->num) (_0 :num))) [1]
+proof
+  !(a:num). (a:num) = 0 ==> (a:num) < 2 EXP 0 [2]
+  proof
+    let a be num;
+    0 < 2 EXP 0 [3] by ARITH_TAC;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN SUBST1_TAC),3;
+  ((((/\) :bool->bool->bool)
+    ((((=) :bitpat->bitpat->bool) (NILPAT :bitpat))
+     ((mk_bitpat :num#(num->bool)->bitpat)
+      ((((,) :num->(num->bool)->num#(num->bool))
+        ((NUMERAL :num->num) (_0 :num)))
+       (\(s :num).
+        ((((=) :num->num->bool) (s :num))
+         ((NUMERAL :num->num) (_0 :num))))))))
+   (((!) :(num->bool)->bool)
+    (\(a :num).
+     ((((==>) :bool->bool->bool)
+       ((((=) :num->num->bool) (a :num))
+        ((NUMERAL :num->num) (_0 :num))))
+      ((((<) :num->num->bool) (a :num))
+       ((((EXP) :num->num->num)
+         ((NUMERAL :num->num)
+          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+        ((NUMERAL :num->num) (_0 :num)))))))) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NILPAT]),2;
+  ((((/\) :bool->bool->bool)
+    ((((=) :num->num->bool) ((pat_size :bitpat->num) (NILPAT :bitpat)))
+     ((NUMERAL :num->num) (_0 :num))))
+   (((!) :(num->bool)->bool)
+    (\(s :num).
+     ((((=) :bool->bool->bool)
+       (((pat_set :bitpat->num->bool) (NILPAT :bitpat)) (s :num)))
+      ((((=) :num->num->bool) (s :num))
+       ((NUMERAL :num->num) (_0 :num))))))) [5]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC pat_thm),4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "pat_size NILPAT = 0 /\\ !s. pat_set NILPAT s <=> s = 0") (ACCEPT_TAC o CONJUNCT1)),5;
+|miz}),(Miz3_inline.theorem "@binding:Library/bitmatch.ml:73:20:NILPAT_pat_set:0" {miz|(((!) :(num->bool)->bool)
+ (\(s :num).
+  ((((=) :bool->bool->bool)
+    (((pat_set :bitpat->num->bool) (NILPAT :bitpat)) (s :num)))
+   ((((=) :num->num->bool) (s :num)) ((NUMERAL :num->num) (_0 :num)))))) [1]
+proof
+  !(a:num). (a:num) = 0 ==> (a:num) < 2 EXP 0 [2]
+  proof
+    let a be num;
+    0 < 2 EXP 0 [3] by ARITH_TAC;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN SUBST1_TAC),3;
+  ((((/\) :bool->bool->bool)
+    ((((=) :bitpat->bitpat->bool) (NILPAT :bitpat))
+     ((mk_bitpat :num#(num->bool)->bitpat)
+      ((((,) :num->(num->bool)->num#(num->bool))
+        ((NUMERAL :num->num) (_0 :num)))
+       (\(s :num).
+        ((((=) :num->num->bool) (s :num))
+         ((NUMERAL :num->num) (_0 :num))))))))
+   (((!) :(num->bool)->bool)
+    (\(a :num).
+     ((((==>) :bool->bool->bool)
+       ((((=) :num->num->bool) (a :num))
+        ((NUMERAL :num->num) (_0 :num))))
+      ((((<) :num->num->bool) (a :num))
+       ((((EXP) :num->num->num)
+         ((NUMERAL :num->num)
+          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+        ((NUMERAL :num->num) (_0 :num)))))))) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NILPAT]),2;
+  ((((/\) :bool->bool->bool)
+    ((((=) :num->num->bool) ((pat_size :bitpat->num) (NILPAT :bitpat)))
+     ((NUMERAL :num->num) (_0 :num))))
+   (((!) :(num->bool)->bool)
+    (\(s :num).
+     ((((=) :bool->bool->bool)
+       (((pat_set :bitpat->num->bool) (NILPAT :bitpat)) (s :num)))
+      ((((=) :num->num->bool) (s :num))
+       ((NUMERAL :num->num) (_0 :num))))))) [5]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC pat_thm),4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "pat_size NILPAT = 0 /\\ !s. pat_set NILPAT s <=> s = 0") (ACCEPT_TAC o CONJUNCT2)),5;
+|miz}));;
 
 let CONSPAT = new_definition `CONSPAT p (a:N word) =
   let n = dimindex(:N) in
   mk_bitpat(n + pat_size p,
     \s:num. (?t. pat_set p t /\ s = val a + 2 EXP n * t))`;;
 
-let CONSPAT_pat_size,CONSPAT_pat_set = (CONJ_PAIR o prove)
- (`pat_size (CONSPAT p (a:N word)) = dimindex(:N) + pat_size p /\
-   !s. pat_set (CONSPAT p (a:N word)) s <=>
-     ?t. pat_set p t /\ s = val a + 2 EXP dimindex(:N) * t`,
-  MATCH_MP_TAC pat_thm THEN
-  REWRITE_TAC [CONV_RULE (ONCE_DEPTH_CONV let_CONV) CONSPAT] THEN
-  REPEAT STRIP_TAC THEN POP_ASSUM SUBST1_TAC THEN
-  MATCH_MP_TAC LTE_TRANS THEN EXISTS_TAC `2 EXP dimindex (:N) * SUC t` THEN
-  POP_ASSUM (fun th -> REWRITE_TAC [EXP_ADD; LE_MULT_LCANCEL; LE_SUC_LT;
-    MATCH_MP pat_set_lt th]) THEN
-  REWRITE_TAC [MULT_SUC; LT_ADD_RCANCEL; VAL_BOUND]);;
+let CONSPAT_pat_size,CONSPAT_pat_set = ((Miz3_inline.theorem "@binding:Library/bitmatch.ml:83:4:CONSPAT_pat_size:0" {miz|parameter a be (N)word;
+parameter p be bitpat;
+(pat_size:bitpat->num)
+((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word)) =
+(dimindex:(N->bool)->num) (:N) + (pat_size:bitpat->num) (p:bitpat) [1]
+proof
+  !(t:num) (a':num).
+      (a':num) =
+      (val:(N)word->num) (a:(N)word) +
+      2 EXP (dimindex:(N->bool)->num) (:N) * (t:num)
+      ==> (pat_set:bitpat->num->bool) (p:bitpat) (t:num)
+      ==> (a':num) <
+          2 EXP
+          ((dimindex:(N->bool)->num) (:N) +
+           (pat_size:bitpat->num) (p:bitpat)) [2]
+  proof
+    let t a' be num;
+    assume (a':num) =
+           (val:(N)word->num) (a:(N)word) +
+           2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) [3];
+    assume (pat_set:bitpat->num->bool) (p:bitpat) (t:num) [4];
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) [5]
+      from REWRITE_TAC [MULT_SUC; LT_ADD_RCANCEL; VAL_BOUND];
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) /\
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) <=
+    2 EXP
+    ((dimindex:(N->bool)->num) (:N) +
+     (pat_size:bitpat->num) (p:bitpat)) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  (fun th ->
+     REWRITE_TAC
+       [EXP_ADD; LE_MULT_LCANCEL; LE_SUC_LT; MATCH_MP pat_set_lt th])),4,5;
+    ?(n:num).
+        (val:(N)word->num) (a:(N)word) +
+        2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+        (n:num) /\
+        (n:num) <=
+        2 EXP
+        ((dimindex:(N->bool)->num) (:N) +
+         (pat_size:bitpat->num) (p:bitpat)) [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "2 EXP dimindex (:N) * SUC t")),4,6;
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP
+    ((dimindex:(N->bool)->num) (:N) +
+     (pat_size:bitpat->num) (p:bitpat)) [8]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC LTE_TRANS),4,7;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM SUBST1_TAC),4,3,8;
+  !(a':num).
+      (?(t:num).
+           (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+           (a':num) =
+           (val:(N)word->num) (a:(N)word) +
+           2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))
+      ==> (a':num) <
+          2 EXP
+          ((dimindex:(N->bool)->num) (:N) +
+           (pat_size:bitpat->num) (p:bitpat)) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  (CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word) =
+  (mk_bitpat:num#(num->bool)->bitpat)
+  ((dimindex:(N->bool)->num) (:N) + (pat_size:bitpat->num) (p:bitpat),
+   (\(s:num).
+        ?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (s:num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))) /\
+  (!(a':num).
+       (?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (a':num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))
+       ==> (a':num) <
+           2 EXP
+           ((dimindex:(N->bool)->num) (:N) +
+            (pat_size:bitpat->num) (p:bitpat))) [10]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONV_RULE (ONCE_DEPTH_CONV let_CONV) CONSPAT]),9;
+  (pat_size:bitpat->num)
+  ((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word)) =
+  (dimindex:(N->bool)->num) (:N) + (pat_size:bitpat->num) (p:bitpat) /\
+  (!(s:num).
+       (pat_set:bitpat->num->bool)
+       ((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word))
+       (s:num) =
+       (?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (s:num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))) [11]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC pat_thm),10;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "pat_size (CONSPAT p (a:N word)) = dimindex(:N) + pat_size p /\\\n   !s. pat_set (CONSPAT p (a:N word)) s <=>\n     ?t. pat_set p t /\\ s = val a + 2 EXP dimindex(:N) * t") (ACCEPT_TAC o CONJUNCT1)),11;
+|miz}),(Miz3_inline.theorem "@binding:Library/bitmatch.ml:83:21:CONSPAT_pat_set:0" {miz|parameter p be bitpat;
+parameter a be (N)word;
+!(s:num).
+    (pat_set:bitpat->num->bool)
+    ((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word))
+    (s:num) =
+    (?(t:num).
+         (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+         (s:num) =
+         (val:(N)word->num) (a:(N)word) +
+         2 EXP (dimindex:(N->bool)->num) (:N) * (t:num)) [1]
+proof
+  !(t:num) (a':num).
+      (a':num) =
+      (val:(N)word->num) (a:(N)word) +
+      2 EXP (dimindex:(N->bool)->num) (:N) * (t:num)
+      ==> (pat_set:bitpat->num->bool) (p:bitpat) (t:num)
+      ==> (a':num) <
+          2 EXP
+          ((dimindex:(N->bool)->num) (:N) +
+           (pat_size:bitpat->num) (p:bitpat)) [2]
+  proof
+    let t a' be num;
+    assume (a':num) =
+           (val:(N)word->num) (a:(N)word) +
+           2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) [3];
+    assume (pat_set:bitpat->num->bool) (p:bitpat) (t:num) [4];
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) [5]
+      from REWRITE_TAC [MULT_SUC; LT_ADD_RCANCEL; VAL_BOUND];
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) /\
+    2 EXP (dimindex:(N->bool)->num) (:N) * (SUC:num->num) (t:num) <=
+    2 EXP
+    ((dimindex:(N->bool)->num) (:N) +
+     (pat_size:bitpat->num) (p:bitpat)) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  (fun th ->
+     REWRITE_TAC
+       [EXP_ADD; LE_MULT_LCANCEL; LE_SUC_LT; MATCH_MP pat_set_lt th])),4,5;
+    ?(n:num).
+        (val:(N)word->num) (a:(N)word) +
+        2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+        (n:num) /\
+        (n:num) <=
+        2 EXP
+        ((dimindex:(N->bool)->num) (:N) +
+         (pat_size:bitpat->num) (p:bitpat)) [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "2 EXP dimindex (:N) * SUC t")),4,6;
+    (val:(N)word->num) (a:(N)word) +
+    2 EXP (dimindex:(N->bool)->num) (:N) * (t:num) <
+    2 EXP
+    ((dimindex:(N->bool)->num) (:N) +
+     (pat_size:bitpat->num) (p:bitpat)) [8]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC LTE_TRANS),4,7;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM SUBST1_TAC),4,3,8;
+  !(a':num).
+      (?(t:num).
+           (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+           (a':num) =
+           (val:(N)word->num) (a:(N)word) +
+           2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))
+      ==> (a':num) <
+          2 EXP
+          ((dimindex:(N->bool)->num) (:N) +
+           (pat_size:bitpat->num) (p:bitpat)) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  (CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word) =
+  (mk_bitpat:num#(num->bool)->bitpat)
+  ((dimindex:(N->bool)->num) (:N) + (pat_size:bitpat->num) (p:bitpat),
+   (\(s:num).
+        ?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (s:num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))) /\
+  (!(a':num).
+       (?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (a':num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))
+       ==> (a':num) <
+           2 EXP
+           ((dimindex:(N->bool)->num) (:N) +
+            (pat_size:bitpat->num) (p:bitpat))) [10]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONV_RULE (ONCE_DEPTH_CONV let_CONV) CONSPAT]),9;
+  (pat_size:bitpat->num)
+  ((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word)) =
+  (dimindex:(N->bool)->num) (:N) + (pat_size:bitpat->num) (p:bitpat) /\
+  (!(s:num).
+       (pat_set:bitpat->num->bool)
+       ((CONSPAT:bitpat->(N)word->bitpat) (p:bitpat) (a:(N)word))
+       (s:num) =
+       (?(t:num).
+            (pat_set:bitpat->num->bool) (p:bitpat) (t:num) /\
+            (s:num) =
+            (val:(N)word->num) (a:(N)word) +
+            2 EXP (dimindex:(N->bool)->num) (:N) * (t:num))) [11]
+    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC pat_thm),10;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "pat_size (CONSPAT p (a:N word)) = dimindex(:N) + pat_size p /\\\n   !s. pat_set (CONSPAT p (a:N word)) s <=>\n     ?t. pat_set p t /\\ s = val a + 2 EXP dimindex(:N) * t") (ACCEPT_TAC o CONJUNCT2)),11;
+|miz}));;
 
 reserve_words["BITPAT"; "bitmatch"];;
 
 let word1 = new_definition `word1 p = (word (bitval p)):1 word`;;
 
-let BIT0_WORD1 = prove (`bit 0 (word1 b) = b`,
-  REWRITE_TAC [word1; BIT_LSB; bitval; VAL_WORD] THEN DIMINDEX_TAC THEN
-  BOOL_CASES_TAC `b:bool` THEN REWRITE_TAC [] THEN ARITH_TAC);;
+let BIT0_WORD1 = Miz3_inline.prove (`bit 0 (word1 b) = b`,
+  ("@binding:Library/bitmatch.ml:99:4:BIT0_WORD1:0", {miz|parameter b be bool;
+bit 0 (word1 b) <=> b
+proof
+  ODD ((if b then 1 else 0) MOD 2 EXP dimindex (:1)) <=> b [sufficient]
+  proof
+    ODD ((if b then 1 else 0) MOD 2 EXP 1) <=> b [sufficient2]
+    proof
+      ODD ((if true then 1 else 0) MOD 2 EXP 1) <=> true [first] by (REWRITE_TAC [] THEN ARITH_TAC);
+      ODD ((if false then 1 else 0) MOD 2 EXP 1) <=> false [second] by (REWRITE_TAC [] THEN ARITH_TAC);
+    qed by BOOL_CASES_TAC (parse_term "b:bool"), first, second;
+  qed by DIMINDEX_TAC, sufficient2;
+qed by REWRITE_TAC [word1; BIT_LSB; bitval; VAL_WORD], sufficient;
+|miz}));;
 
-let VAL_WORD1 = prove (`val (word1 b) = bitval b`,
-  REWRITE_TAC [word1; VAL_WORD_BITVAL]);;
+let VAL_WORD1 = Miz3_inline.prove (`val (word1 b) = bitval b`,
+  ("@binding:Library/bitmatch.ml:103:4:VAL_WORD1:0", {miz|parameter b be bool;
+val (word1 b) = bitval b by REWRITE_TAC [word1; VAL_WORD_BITVAL];
+|miz}));;
 
-let WORD1_ODD = prove (`word1 (ODD n) = word n`,
-  CONV_TAC SYM_CONV THEN REWRITE_TAC [word1; WORD_EQ; DIMINDEX_CLAUSES] THEN
-  ASM_CASES_TAC `ODD n` THEN
-  ASM_REWRITE_TAC[ODD_MOD; BITVAL_CLAUSES; EXP_1; CONG] THEN
-  CONV_TAC NUM_REDUCE_CONV THEN
-  ASM_REWRITE_TAC[GSYM EVEN_MOD; GSYM ODD_MOD; GSYM NOT_ODD]);;
+let WORD1_ODD = Miz3_inline.prove (`word1 (ODD n) = word n`,
+  ("@binding:Library/bitmatch.ml:106:4:WORD1_ODD:0", {miz|parameter n be num;
+word1 (ODD n) = word n
+proof
+  word n = word1 (ODD n) [sufficient]
+  proof
+    (n == bitval (ODD n)) (mod (2 EXP 1)) [sufficient2]
+    proof
+      cases;
+      suppose ODD n [case_hyp];
+        n MOD 2 = 1 MOD 2 [sufficient3] by (CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC [GSYM EVEN_MOD; GSYM ODD_MOD; GSYM NOT_ODD]), case_hyp;
+      qed by ASM_REWRITE_TAC [ODD_MOD; BITVAL_CLAUSES; EXP_1; CONG], case_hyp, sufficient3;
+      suppose ~ODD n [case_hyp2];
+        n MOD 2 = 0 MOD 2 [sufficient4] by (CONV_TAC NUM_REDUCE_CONV THEN ASM_REWRITE_TAC [GSYM EVEN_MOD; GSYM ODD_MOD; GSYM NOT_ODD]), case_hyp2;
+      qed by ASM_REWRITE_TAC [ODD_MOD; BITVAL_CLAUSES; EXP_1; CONG], case_hyp2, sufficient4;
+    end;
+  qed by REWRITE_TAC [word1; WORD_EQ; DIMINDEX_CLAUSES], sufficient2;
+qed by CONV_TAC SYM_CONV, sufficient;
+|miz}));;
 
 let preparse_bitpat,preparse_bitmatch =
   let bitmatch_ptm = Varp("_BITMATCH",dpty)
@@ -299,30 +604,87 @@ let SPLIT_IF =
     (PROVE_HYP (DISCH p' th1) o PROVE_HYP (DISCH (mk_comb(tnot, p')) th2))
     (PINST [type_of a',A] [p',p; a',a; t1',t1; t2',t2] th);;
 
-let MATCH_SEQPATTERN = prove
+let MATCH_SEQPATTERN = Miz3_inline.prove
  (`_MATCH (e:A) (_SEQPATTERN c cs) =
    if ?y:B. c e y then _MATCH e c else _MATCH e cs`,
-  COND_CASES_TAC THEN ASM_REWRITE_TAC [_MATCH; _SEQPATTERN]);;
+  ("@binding:Library/bitmatch.ml:302:4:MATCH_SEQPATTERN:0", {miz|parameter c cs be A->B->bool;
+parameter e be A;
+_MATCH e (_SEQPATTERN c cs) =
+(if exists y. c e y then _MATCH e c else _MATCH e cs)
+proof
+  now [first]
+    assume exists y. c e y [hyp];
+    thus _MATCH e (_SEQPATTERN c cs) = _MATCH e c by ASM_REWRITE_TAC [_MATCH; _SEQPATTERN], hyp;
+  end;
+  now [second]
+    assume ~(exists y. c e y) [hyp2];
+    thus _MATCH e (_SEQPATTERN c cs) = _MATCH e cs by ASM_REWRITE_TAC [_MATCH; _SEQPATTERN], hyp2;
+  end;
+qed by COND_CASES_TAC, first, second;
+|miz}));;
 
-let BITMATCH_SEQPATTERN = prove
+let BITMATCH_SEQPATTERN = Miz3_inline.prove
  (`_BITMATCH (e:N word) (_SEQPATTERN c cs) =
    if ?y:B. c (val e) y then _BITMATCH e c else _BITMATCH e cs`,
-  REWRITE_TAC [_BITMATCH; MATCH_SEQPATTERN]);;
+  ("@binding:Library/bitmatch.ml:307:4:BITMATCH_SEQPATTERN:0", {miz|parameter c cs be num->B->bool;
+parameter e be (N)word;
+_BITMATCH e (_SEQPATTERN c cs) =
+(if exists y. c (val e) y then _BITMATCH e c else _BITMATCH e cs) by REWRITE_TAC [_BITMATCH; MATCH_SEQPATTERN];
+|miz}));;
 
-let BITMATCH_SEQPATTERN2 = prove
+let BITMATCH_SEQPATTERN2 = Miz3_inline.prove
  (`_BITMATCH (e:N word) (_SEQPATTERN c cs) =
    if ?y:B. c (val e) y then
      _BITMATCH e (_SEQPATTERN c (_ELSEPATTERN ARB))
    else _BITMATCH e cs`,
-  REWRITE_TAC [BITMATCH_SEQPATTERN] THEN COND_CASES_TAC THEN REWRITE_TAC []);;
+  ("@binding:Library/bitmatch.ml:312:4:BITMATCH_SEQPATTERN2:0", {miz|parameter c cs be num->B->bool;
+parameter e be (N)word;
+_BITMATCH e (_SEQPATTERN c cs) =
+(if exists y. c (val e) y
+ then _BITMATCH e (_SEQPATTERN c (_ELSEPATTERN ARB))
+ else _BITMATCH e cs)
+proof
+  (if exists y. c (val e) y then _BITMATCH e c else _BITMATCH e cs) =
+  (if exists y. c (val e) y
+   then if exists y. c (val e) y
+        then _BITMATCH e c
+        else (bitmatch e with _ -> ARB)
+   else _BITMATCH e cs) [sufficient]
+  proof
+    now [first]
+      assume exists y. c (val e) y [hyp];
+      thus _BITMATCH e c =
+      (if true
+       then if true then _BITMATCH e c else (bitmatch e with _ -> ARB)
+       else _BITMATCH e cs) by REWRITE_TAC [], hyp;
+    end;
+    now [second]
+      assume ~(exists y. c (val e) y) [hyp2];
+      thus _BITMATCH e cs =
+      (if false
+       then if false then _BITMATCH e c else (bitmatch e with _ -> ARB)
+       else _BITMATCH e cs) by REWRITE_TAC [], hyp2;
+    end;
+  qed by COND_CASES_TAC, first, second;
+qed by REWRITE_TAC [BITMATCH_SEQPATTERN], sufficient;
+|miz}));;
 
-let MATCH_ELSEPATTERN = prove
+let MATCH_ELSEPATTERN = Miz3_inline.prove
  (`_MATCH (e:B) (_ELSEPATTERN (a:A)) = a`,
-  REWRITE_TAC [_MATCH; _ELSEPATTERN] THEN METIS_TAC[]);;
+  ("@binding:Library/bitmatch.ml:319:4:MATCH_ELSEPATTERN:0", {miz|parameter e be B;
+parameter a be A;
+_MATCH e (_ELSEPATTERN a) = a
+proof
+  (if existsunique x. a = x then @x. a = x else @z. false) = a [sufficient] by METIS_TAC [];
+qed by REWRITE_TAC [_MATCH; _ELSEPATTERN], sufficient;
+|miz}));;
 
-let BITMATCH_ELSEPATTERN = prove
+let BITMATCH_ELSEPATTERN = Miz3_inline.prove
  (`_BITMATCH (e:N word) (_ELSEPATTERN (a:A)) = a`,
-  REWRITE_TAC [_BITMATCH; MATCH_ELSEPATTERN]);;
+  ("@binding:Library/bitmatch.ml:323:4:BITMATCH_ELSEPATTERN:0", {miz|parameter e be (N)word;
+parameter a be A;
+(bitmatch e with _ -> a) = a by REWRITE_TAC [_BITMATCH; MATCH_ELSEPATTERN];
+|miz}));;
 
 let pat_extract = new_definition `pat_extract p i b <=>
   (!n. pat_set p n ==> numbit i n = b)`;;
@@ -330,13 +692,46 @@ let pat_extract = new_definition `pat_extract p i b <=>
 let PAT_EXTRACT_THM =
   let N,n,m,i,p,b = `:N`,`n:num`,`m:num`,`i:num`,`p:bitpat`,`b:bool`
   and a,lt,pl,nb,di = `a:N word`,`(<)`,`(+)`,`numbit`,`dimindex(:N)` in
-  let word1_eq = prove
+  let word1_eq = Miz3_inline.prove
    (`pat_extract (CONSPAT p (word1 b)) 0 b`,
-    REWRITE_TAC [pat_extract; numbit; CONSPAT_pat_set; word1; VAL_WORD] THEN
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM SUBST1_TAC THEN
-    DIMINDEX_TAC THEN NUM_REDUCE_TAC THEN
-    REWRITE_TAC [DIV_1; EVEN_ADD; GSYM NOT_EVEN; EVEN_DOUBLE] THEN
-    BOOL_CASES_TAC `b:bool` THEN REWRITE_TAC [bitval] THEN ARITH_TAC) in
+    ("@binding:Library/bitmatch.ml:333:17:__miz3_local_13881:0", {miz|parameter p be bitpat;
+parameter b be bool;
+pat_extract (CONSPAT p (word1 b)) 0 b
+proof
+  forall n.
+      (exists t.
+           pat_set p t /\
+           n = bitval b MOD 2 EXP dimindex (:1) + 2 EXP dimindex (:1) * t)
+      ==> (ODD (n DIV 2 EXP 0) <=> b) [sufficient]
+  proof
+    now [sufficient2]
+      let t n be num;
+      assume pat_set p t [hyp];
+      assume n = bitval b MOD 2 EXP dimindex (:1) + 2 EXP dimindex (:1) * t [hyp2];
+      thus ODD (n DIV 2 EXP 0) <=> b
+      proof
+        ODD
+        ((bitval b MOD 2 EXP dimindex (:1) + 2 EXP dimindex (:1) * t) DIV
+         2 EXP 0) <=>
+        b [sufficient3]
+        proof
+          ODD ((bitval b MOD 2 EXP 1 + 2 EXP 1 * t) DIV 2 EXP 0) <=> b [sufficient4]
+          proof
+            ODD ((bitval b MOD 2 + 2 * t) DIV 1) <=> b [sufficient5]
+            proof
+              ~EVEN (bitval b MOD 2) <=> b [sufficient6]
+              proof
+                ~EVEN (bitval true MOD 2) <=> true [first] by (REWRITE_TAC [bitval] THEN ARITH_TAC), hyp;
+                ~EVEN (bitval false MOD 2) <=> false [second] by (REWRITE_TAC [bitval] THEN ARITH_TAC), hyp;
+              qed by BOOL_CASES_TAC (parse_term "b:bool"), hyp, first, second;
+            qed by REWRITE_TAC [DIV_1; EVEN_ADD; GSYM NOT_EVEN; EVEN_DOUBLE], sufficient6;
+          qed by NUM_REDUCE_TAC, hyp, sufficient5;
+        qed by DIMINDEX_TAC, hyp, sufficient4;
+      qed by FIRST_X_ASSUM SUBST1_TAC, hyp, hyp2, sufficient3;
+    end;
+  qed by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [pat_extract; numbit; CONSPAT_pat_set; word1; VAL_WORD], sufficient;
+|miz})) in
 
   let word_lt = (UNDISCH_ALL o prove)
    (`dimindex(:N) = n ==> numbit i m = b ==> (i < n <=> T) ==>
@@ -623,9 +1018,20 @@ let BM_IF_CONV =
   | Split_dt(_, bit, tr1, tr2) -> SPLIT_IF bit (of_tree tr2) (of_tree tr1) in
   of_tree o snd o bm_build_tree;;
 
-let MATCH_EQ = prove
+let MATCH_EQ = Miz3_inline.prove
  (`(r:A->B->bool) e = (\y. x = y) ==> _MATCH e r = x`,
-  REWRITE_TAC [_MATCH] THEN DISCH_THEN SUBST1_TAC THEN METIS_TAC[]);;
+  ("@binding:Library/bitmatch.ml:626:4:MATCH_EQ:0", {miz|parameter e be A;
+parameter r be A->B->bool;
+parameter x be B;
+r e = (\y. x = y) ==> _MATCH e r = x
+proof
+  r e = (\y. x = y)
+  ==> (if (existsunique) (r e) then (@) (r e) else @z. false) = x [sufficient]
+  proof
+    (if existsunique y. x = y then @y. x = y else @z. false) = x [sufficient2] by METIS_TAC [];
+  qed by DISCH_THEN SUBST1_TAC, sufficient2;
+qed by REWRITE_TAC [_MATCH], sufficient;
+|miz}));;
 
 let bitpat_inverts = new_definition
  `bitpat_inverts p f (x:A) <=> (!y. pat_set p y ==> f y = x)`;;
@@ -633,30 +1039,87 @@ let bitpat_inverts = new_definition
 let bitpat_down = new_definition
  `bitpat_down(:N) (f:num->A) (n:num) = f (n DIV 2 EXP dimindex(:N))`;;
 
-let CONSPAT_down_inverts = prove
+let CONSPAT_down_inverts = Miz3_inline.prove
  (`bitpat_inverts p f (x:A) ==>
    bitpat_inverts (CONSPAT p (a:N word)) (bitpat_down(:N) f) x`,
-  REWRITE_TAC [bitpat_inverts; bitpat_down; CONSPAT_pat_set] THEN
-  REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-  FIRST_X_ASSUM SUBST1_TAC THEN
-  IMP_REWRITE_TAC [DIV_MULT_ADD; DIV_LT; VAL_BOUND; EXP_2_NE_0] THEN
-  ASM_REWRITE_TAC [ADD]);;
+  ("@binding:Library/bitmatch.ml:636:4:CONSPAT_down_inverts:0", {miz|parameter p be bitpat;
+parameter a be (N)word;
+parameter f be num->A;
+parameter x be A;
+bitpat_inverts p f x
+==> bitpat_inverts (CONSPAT p a) (bitpat_down (:N) f) x
+proof
+  (forall y. pat_set p y ==> f y = x)
+  ==> (forall y.
+           (exists t. pat_set p t /\ y = val a + 2 EXP dimindex (:N) * t)
+           ==> f (y DIV 2 EXP dimindex (:N)) = x) [sufficient]
+  proof
+    now [sufficient2]
+      let t y be num;
+      assume forall y. pat_set p y ==> f y = x [hyp];
+      assume pat_set p t [hyp2];
+      assume y = val a + 2 EXP dimindex (:N) * t [hyp3];
+      thus f (y DIV 2 EXP dimindex (:N)) = x
+      proof
+        pat_set p (y DIV 2 EXP dimindex (:N)) [sufficient3]
+        proof
+          pat_set p ((val a + 2 EXP dimindex (:N) * t) DIV 2 EXP dimindex (:N)) [sufficient4]
+          proof
+            pat_set p (0 + t) [sufficient5] by ASM_REWRITE_TAC [ADD], hyp2;
+          qed by IMP_REWRITE_TAC [DIV_MULT_ADD; DIV_LT; VAL_BOUND; EXP_2_NE_0], hyp2, sufficient5;
+        qed by FIRST_X_ASSUM SUBST1_TAC, hyp2, hyp3, sufficient4;
+      qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, sufficient3;
+    end;
+  qed by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [bitpat_inverts; bitpat_down; CONSPAT_pat_set], sufficient;
+|miz}));;
 
-let CONSPAT_word_inverts = prove
+let CONSPAT_word_inverts = Miz3_inline.prove
  (`bitpat_inverts (CONSPAT p (a:N word)) word a`,
-  REWRITE_TAC [bitpat_inverts; CONSPAT_pat_set] THEN
-  REPEAT STRIP_TAC THEN FIRST_X_ASSUM SUBST1_TAC THEN
-  REWRITE_TAC [WORD_VAL_GALOIS; MOD_MULT_ADD] THEN
-  REWRITE_TAC [GSYM WORD_VAL_GALOIS; WORD_VAL]);;
+  ("@binding:Library/bitmatch.ml:645:4:CONSPAT_word_inverts:0", {miz|parameter p be bitpat;
+parameter a be (N)word;
+bitpat_inverts (CONSPAT p a) word a
+proof
+  forall y.
+      (exists t. pat_set p t /\ y = val a + 2 EXP dimindex (:N) * t)
+      ==> word y = a [sufficient]
+  proof
+    now [sufficient2]
+      let t y be num;
+      assume pat_set p t [hyp];
+      assume y = val a + 2 EXP dimindex (:N) * t [hyp2];
+      thus word y = a
+      proof
+        word (val a + 2 EXP dimindex (:N) * t) = a [sufficient3] by (REWRITE_TAC [WORD_VAL_GALOIS; MOD_MULT_ADD] THEN REWRITE_TAC [GSYM WORD_VAL_GALOIS; WORD_VAL]), hyp;
+      qed by FIRST_X_ASSUM SUBST1_TAC, hyp, hyp2, sufficient3;
+    end;
+  qed by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [bitpat_inverts; CONSPAT_pat_set], sufficient;
+|miz}));;
 
-let bitpat_inverts_comp = MESON [bitpat_inverts; o_DEF]
- `bitpat_inverts p f (x:A) ==> bitpat_inverts p (g o f) (g x:B)`;;
+let bitpat_inverts_comp = (Miz3_inline.theorem "@binding:Library/bitmatch.ml:652:4:bitpat_inverts_comp:0" {miz|parameter p be bitpat;
+parameter f be num->A;
+parameter g be A->B;
+parameter x be A;
+(bitpat_inverts:bitpat->(num->A)->A->bool) (p:bitpat) (f:num->A) (x:A)
+==> (bitpat_inverts:bitpat->(num->B)->B->bool) (p:bitpat)
+    ((g:A->B) o (f:num->A))
+    ((g:A->B) (x:A)) [1] by ACCEPT_TAC (MESON [bitpat_inverts; o_DEF]
+  (parse_term "bitpat_inverts p f (x:A) ==> bitpat_inverts p (g o f) (g x:B)"));
+|miz});;
 
 let CONSPAT_word1_inverts =
   (* `bitpat_inverts (CONSPAT p (word1 b)) (bit 0 o word) b` *)
-  REWRITE_RULE [BIT0_WORD1]
-    (PART_MATCH rand (MATCH_MP bitpat_inverts_comp CONSPAT_word_inverts)
-      (lhs (concl BIT0_WORD1)));;
+  (Miz3_inline.theorem "@binding:Library/bitmatch.ml:655:4:CONSPAT_word1_inverts:0" {miz|parameter p be bitpat;
+parameter b be bool;
+(bitpat_inverts:bitpat->(num->bool)->bool->bool)
+((CONSPAT:bitpat->(1)word->bitpat) (p:bitpat)
+((word1:bool->(1)word) (b:bool)))
+((bit:num->(1)word->bool) 0 o (word:num->(1)word))
+(b:bool) [1] by ACCEPT_TAC (REWRITE_RULE [BIT0_WORD1]
+  (PART_MATCH rand (MATCH_MP bitpat_inverts_comp CONSPAT_word_inverts)
+     (lhs (concl BIT0_WORD1))));
+|miz});;
 
 (* Given a pattern `p` and a target variable `z`,
   (build_inverts `p`) produces an association list mapping `z`
@@ -828,8 +1291,9 @@ let inst_bitpat_numeral =
     let dN = `dimindex(:N)` in
     fun N -> DIMINDEX_CONV (inst [N,eN] dN) in
 
-  let w0 = prove (`pat_set NILPAT _0`,
-    REWRITE_TAC [NILPAT_pat_set; NUMERAL])
+  let w0 = Miz3_inline.prove (`pat_set NILPAT _0`,
+    ("@binding:Library/bitmatch.ml:831:11:__miz3_local_34454:0", {miz|pat_set (BITPAT []) _0 by REWRITE_TAC [NILPAT_pat_set; NUMERAL];
+|miz}))
   and wS,(w1T,w1F) =
     let pth = prove
      (`pat_set p x ==>
@@ -1038,13 +1502,76 @@ let bitpat_irrefutable_thm =
   and ep,dN,pl,_1 = `p:bitpat`,`dimindex(:N)`,`(+)`,`1`
   and e2n = `e DIV 2 EXP n`
   and pth,pth1 =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`dimindex(:N) = n ==> pat_set p (e DIV 2 EXP n) ==>
        pat_set (CONSPAT p (word e:N word)) e`,
-      REWRITE_TAC [CONSPAT_pat_set] THEN DISCH_THEN (SUBST1_TAC o SYM) THEN
-      DISCH_THEN (fun th -> EXISTS_TAC `e DIV 2 EXP dimindex(:N)` THEN
-        REWRITE_TAC [th; VAL_WORD; ADD_SYM; MULT_SYM;
-          GSYM (MATCH_MP DIVISION (SPEC `n:num` EXP_2_NE_0))])) in
+      ("@binding:Library/bitmatch.ml:1041:14:__miz3_local_43136:0", {miz|parameter n e be num;
+parameter p be bitpat;
+((((==>) :bool->bool->bool)
+  ((((=) :num->num->bool) ((dimindex :(N->bool)->num) (UNIV :N->bool)))
+   (n :num)))
+ ((((==>) :bool->bool->bool)
+   (((pat_set :bitpat->num->bool) (p :bitpat))
+    ((((DIV) :num->num->num) (e :num))
+     ((((EXP) :num->num->num)
+       ((NUMERAL :num->num)
+        ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (n :num)))))
+  (((pat_set :bitpat->num->bool)
+    (((CONSPAT :bitpat->(N)word->bitpat) (p :bitpat))
+     ((word :num->(N)word) (e :num)))) (e :num))))
+proof
+  ((((==>) :bool->bool->bool)
+    ((((=) :num->num->bool) ((dimindex :(N->bool)->num) (UNIV :N->bool)))
+     (n :num)))
+   ((((==>) :bool->bool->bool)
+     (((pat_set :bitpat->num->bool) (p :bitpat))
+      ((((DIV) :num->num->num) (e :num))
+       ((((EXP) :num->num->num)
+         ((NUMERAL :num->num)
+          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))) (n :num)))))
+    (((?) :(num->bool)->bool)
+     (\(t :num).
+      ((((/\) :bool->bool->bool)
+        (((pat_set :bitpat->num->bool) (p :bitpat)) (t :num)))
+       ((((=) :num->num->bool) (e :num))
+        ((((+) :num->num->num)
+          ((val :(N)word->num) ((word :num->(N)word) (e :num))))
+         ((((*) :num->num->num)
+           ((((EXP) :num->num->num)
+             ((NUMERAL :num->num)
+              ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+            ((dimindex :(N->bool)->num) (UNIV :N->bool)))) (t :num))))))))) [sufficient]
+  proof
+    ((((==>) :bool->bool->bool)
+      (((pat_set :bitpat->num->bool) (p :bitpat))
+       ((((DIV) :num->num->num) (e :num))
+        ((((EXP) :num->num->num)
+          ((NUMERAL :num->num)
+           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+         ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
+     (((?) :(num->bool)->bool)
+      (\(t :num).
+       ((((/\) :bool->bool->bool)
+         (((pat_set :bitpat->num->bool) (p :bitpat)) (t :num)))
+        ((((=) :num->num->bool) (e :num))
+         ((((+) :num->num->num)
+           ((val :(N)word->num) ((word :num->(N)word) (e :num))))
+          ((((*) :num->num->num)
+            ((((EXP) :num->num->num)
+              ((NUMERAL :num->num)
+               ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))
+             ((dimindex :(N->bool)->num) (UNIV :N->bool)))) (t :num)))))))) [sufficient2] by DISCH_THEN
+      (fun th ->
+         then_ (EXISTS_TAC (parse_term "e DIV 2 EXP dimindex(:N)"))
+           (REWRITE_TAC
+              [th;
+              VAL_WORD;
+              ADD_SYM;
+              MULT_SYM;
+              GSYM (MATCH_MP DIVISION (SPEC (parse_term "n:num") EXP_2_NE_0))]));
+  qed by DISCH_THEN ((o) SUBST1_TAC SYM), sufficient2;
+qed by REWRITE_TAC [CONSPAT_pat_set], sufficient;
+|miz})) in
     UNDISCH_ALL pth,
     (UNDISCH o prove)
      (`pat_set p (e DIV 2 EXP 1) ==> pat_set (CONSPAT p (word1 (ODD e))) e`,

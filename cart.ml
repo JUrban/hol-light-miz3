@@ -16,23 +16,21 @@ let dimindex = new_definition
 
 let DIMINDEX_NONZERO = Miz3_inline.prove
  (`!s:A->bool. ~(dimindex(s) = 0)`,
-  ("@binding:cart.ml:17:4:DIMINDEX_NONZERO:0", {miz|!(s:A->bool). ~((dimindex:(A->bool)->num) (s:A->bool) = 0) [1]
+  ("@binding:cart.ml:17:4:DIMINDEX_NONZERO:0", {miz|!(s:A->bool). (~(dimindex s = 0))
 proof
   let s be A->bool;
-  (FINITE:(A->bool)->bool) (:A) ==> ~((CARD:(A->bool)->num) (:A) = 0) [2]
+  ~((if FINITE (:A) then CARD (:A) else 1) = 0) [sufficient]
   proof
-    assume (FINITE:(A->bool)->bool) (:A) [3];
-    ~((:A) = {}) [4] by MIZ3_HOL_CONTEXT [""] (SET_TAC []),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [CARD_EQ_0; ARITH]),3,4;
-  ~(FINITE:(A->bool)->bool) (:A) ==> ~(1 = 0) [5]
-  proof
-    assume ~(FINITE:(A->bool)->bool) (:A) [6];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [CARD_EQ_0; ARITH]),6;
-  ~((if (FINITE:(A->bool)->bool) (:A)
-     then (CARD:(A->bool)->num) (:A)
-     else 1) =
-    0) [7] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [dimindex]),7;
+    now [first]
+      assume FINITE (:A) [hyp];
+      thus ~(CARD (:A) = 0) by (ASM_SIMP_TAC [CARD_EQ_0; ARITH] THEN SET_TAC []), hyp;
+    end;
+    now [second]
+      assume ~FINITE (:A) [hyp2];
+      thus ~(1 = 0) by ASM_SIMP_TAC [CARD_EQ_0; ARITH], hyp2;
+    end;
+  qed by COND_CASES_TAC, first, second;
+qed by REWRITE_TAC [dimindex], sufficient;
 |miz}));;
 
 let DIMINDEX_GE_1 = Miz3_inline.prove
@@ -246,24 +244,11 @@ let finite_index = new_definition
 let CART_EQ = Miz3_inline.prove
  (`!x:A^B y.
     (x = y) <=> !i. 1 <= i /\ i <= dimindex(:B) ==> (x$i = y$i)`,
-  ("@binding:cart.ml:120:4:CART_EQ:0", {miz|!(x:A^B) (y:A^B).
-    ((x:A^B) = (y:A^B)) =
-    (!(i:num).
-         1 <= (i:num) /\ (i:num) <= (dimindex:(B->bool)->num) (:B)
-         ==> (x:A^B)$(i:num) = (y:A^B)$(i:num)) [1]
+  ("@binding:cart.ml:120:4:CART_EQ:0", {miz|!(x:A^B) (y:A^B). (x = y <=> (forall i. 1 <= i /\ i <= dimindex (:B) ==> x$i = y$i))
 proof
   let x y be A^B;
-  ((x:A^B) = (y:A^B)) =
-  (dest_cart:A^B->(B)finite_image->A) (x:A^B) =
-  (dest_cart:A^B->(B)finite_image->A) (y:A^B) [2]
-    by MESON_TAC [cart_tybij];
-  ((x:A^B) = (y:A^B)) =
-  (!(k:(B)finite_image).
-       (dest_cart:A^B->(B)finite_image->A) (x:A^B) (k:(B)finite_image) =
-       (dest_cart:A^B->(B)finite_image->A) (y:A^B) (k:(B)finite_image)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM FUN_EQ_THM; ETA_AX]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [finite_index; GSYM FORALL_FINITE_INDEX]),3;
+  x = y <=> (forall k. dest_cart x k = dest_cart y k) [sufficient] by (REWRITE_TAC [GSYM FUN_EQ_THM; ETA_AX] THEN MESON_TAC [cart_tybij]);
+qed by REWRITE_TAC [finite_index; GSYM FORALL_FINITE_INDEX], sufficient;
 |miz}));;
 
 parse_as_binder "lambda";;
@@ -766,11 +751,7 @@ qed
 
 let PASTECART_FST_SND = Miz3_inline.prove
  (`!z. pastecart (fstcart z) (sndcart z):A^(M,N)finite_sum = z`,
-  ("@binding:cart.ml:227:4:PASTECART_FST_SND:0", {miz|!(z:A^(M,N)finite_sum).
-    (pastecart:A^M->A^N->A^(M,N)finite_sum)
-    ((fstcart:A^(M,N)finite_sum->A^M) (z:A^(M,N)finite_sum))
-    ((sndcart:A^(M,N)finite_sum->A^N) (z:A^(M,N)finite_sum)) =
-    (z:A^(M,N)finite_sum) [1]
+  ("@binding:cart.ml:227:4:PASTECART_FST_SND:0", {miz|!(z:A^(M,N)finite_sum). (pastecart (fstcart z) (sndcart z) = z)
 proof
   (((!) :(A^(M,N)finite_sum->bool)->bool)
    (\(z :A^(M,N)finite_sum).
@@ -779,8 +760,7 @@ proof
       ((((==>) :bool->bool->bool)
         ((((/\) :bool->bool->bool)
           ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           (i :num)))
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
          ((((<=) :num->num->bool) (i :num))
           ((dimindex :((M,N)finite_sum->bool)->num)
            (UNIV :(M,N)finite_sum->bool)))))
@@ -792,79 +772,48 @@ proof
             (i :num)))
           (((($) :A^N->num->A)
             (((lambda) :(num->A)->A^N)
-             (\(i' :num).
-              (((($) :A^(M,N)finite_sum->num->A)
-                (z :A^(M,N)finite_sum))
-               ((((+) :num->num->num) (i' :num))
+             (\(i :num).
+              (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
+               ((((+) :num->num->num) (i :num))
                 ((dimindex :(M->bool)->num) (UNIV :M->bool)))))))
            ((((-) :num->num->num) (i :num))
             ((dimindex :(M->bool)->num) (UNIV :M->bool))))))
         (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
-         (i :num)))))))) [2]
+         (i :num)))))))) [sufficient]
   proof
     let z be A^(M,N)finite_sum;
     let i be num;
-    (i:num) <= (dimindex:(M->bool)->num) (:M)
-    ==> 1 <= (i:num) /\
-        (i:num) <=
-        (dimindex:((M,N)finite_sum->bool)->num) (:(M,N)finite_sum)
-    ==> (z:A^(M,N)finite_sum)$(i:num) = (z:A^(M,N)finite_sum)$(i:num) [3]
-    proof
-      assume (i:num) <= (dimindex:(M->bool)->num) (:M) [4];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),4;
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((<=) :num->num->bool) (i :num))
-        ((dimindex :(M->bool)->num) (UNIV :M->bool)))))
-     ((((==>) :bool->bool->bool)
-       ((((/\) :bool->bool->bool)
-         ((((<=) :num->num->bool)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-          (i :num)))
-        ((((<=) :num->num->bool) (i :num))
-         ((dimindex :((M,N)finite_sum->bool)->num)
-          (UNIV :(M,N)finite_sum->bool)))))
-      ((((=) :A->A->bool)
-        (((($) :A^N->num->A)
-          (((lambda) :(num->A)->A^N)
-           (\(i' :num).
-            (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
-             ((((+) :num->num->num) (i' :num))
-              ((dimindex :(M->bool)->num) (UNIV :M->bool)))))))
-         ((((-) :num->num->num) (i :num))
-          ((dimindex :(M->bool)->num) (UNIV :M->bool)))))
-       (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
-        (i :num))))) [5]
-    proof
-      assume ~((i:num) <= (dimindex:(M->bool)->num) (:M)) [6];
-      ((((==>) :bool->bool->bool)
+    now [first]
+      assume i <= dimindex (:M) [hyp];
+      thus 1 <= i /\ i <= dimindex (:(M,N)finite_sum) ==> z$i = z$i by ASM_REWRITE_TAC [], hyp;
+    end;
+    now [second]
+      assume ~(i <= dimindex (:M)) [hyp2];
+      thus ((((==>) :bool->bool->bool)
         ((((/\) :bool->bool->bool)
           ((((<=) :num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           (i :num)))
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
          ((((<=) :num->num->bool) (i :num))
           ((dimindex :((M,N)finite_sum->bool)->num)
            (UNIV :(M,N)finite_sum->bool)))))
        ((((=) :A->A->bool)
          (((($) :A^N->num->A)
            (((lambda) :(num->A)->A^N)
-            (\(i' :num).
+            (\(i :num).
              (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
-              ((((+) :num->num->num) (i' :num))
+              ((((+) :num->num->num) (i :num))
                ((dimindex :(M->bool)->num) (UNIV :M->bool)))))))
           ((((-) :num->num->num) (i :num))
            ((dimindex :(M->bool)->num) (UNIV :M->bool)))))
-        (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum))
-         (i :num)))) [7] by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC
-  [DIMINDEX_FINITE_SUM;
-  LAMBDA_BETA;
-  ARITH_RULE (parse_term "i <= a + b ==> i - a <= b");
-  ARITH_RULE (parse_term "~(i <= a) ==> 1 <= i - a");
-  ARITH_RULE (parse_term "~(i <= a) ==> ((i - a) + a = i)")]),6;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,7;
-  qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [pastecart; fstcart; sndcart; CART_EQ; LAMBDA_BETA]),2;
+        (((($) :A^(M,N)finite_sum->num->A) (z :A^(M,N)finite_sum)) (i :num)))) by ASM_SIMP_TAC
+        [DIMINDEX_FINITE_SUM;
+        LAMBDA_BETA;
+        ARITH_RULE (parse_term "i <= a + b ==> i - a <= b");
+        ARITH_RULE (parse_term "~(i <= a) ==> 1 <= i - a");
+        ARITH_RULE (parse_term "~(i <= a) ==> ((i - a) + a = i)")], hyp2;
+    end;
+  qed by COND_CASES_TAC, first, second;
+qed by SIMP_TAC [pastecart; fstcart; sndcart; CART_EQ; LAMBDA_BETA], sufficient;
 |miz}));;
 
 let PASTECART_EQ = Miz3_inline.prove
@@ -3146,52 +3095,123 @@ let PCROSS_DIFF = Miz3_inline.prove
         s PCROSS (t DIFF u) = (s PCROSS t) DIFF (s PCROSS u)) /\
    (!(s:A^M->bool) t (u:A^N->bool).
         (s DIFF t) PCROSS u = (s PCROSS u) DIFF (t PCROSS u))`,
-  ("@binding:cart.ml:690:4:PCROSS_DIFF:0", {miz|(!(s:A^M->bool) (t:A^N->bool) (u:A^N->bool).
-     (s:A^M->bool) PCROSS ((t:A^N->bool) DIFF (u:A^N->bool)) =
-     (s:A^M->bool) PCROSS (t:A^N->bool) DIFF
-     (s:A^M->bool) PCROSS (u:A^N->bool)) /\
-(!(s:A^M->bool) (t:A^M->bool) (u:A^N->bool).
-     ((s:A^M->bool) DIFF (t:A^M->bool)) PCROSS (u:A^N->bool) =
-     (s:A^M->bool) PCROSS (u:A^N->bool) DIFF
-     (t:A^M->bool) PCROSS (u:A^N->bool)) [1]
+  ("@binding:cart.ml:690:4:PCROSS_DIFF:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((A^M->bool)->bool)->bool)
+   (\(s :A^M->bool).
+    (((!) :((A^N->bool)->bool)->bool)
+     (\(t :A^N->bool).
+      (((!) :((A^N->bool)->bool)->bool)
+       (\(u :A^N->bool).
+        ((((=) :(A^(M,N)finite_sum->bool)->(A^(M,N)finite_sum->bool)->bool)
+          ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+            (s :A^M->bool))
+           ((((DIFF) :(A^N->bool)->(A^N->bool)->A^N->bool)
+             (t :A^N->bool)) (u :A^N->bool))))
+         ((((DIFF) :(A^(M,N)finite_sum->bool)->(A^(M,N)finite_sum->bool)->A^(M,N)finite_sum->bool)
+           ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+             (s :A^M->bool)) (t :A^N->bool)))
+          ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+            (s :A^M->bool)) (u :A^N->bool)))))))))))
+ (((!) :((A^M->bool)->bool)->bool)
+  (\(s :A^M->bool).
+   (((!) :((A^M->bool)->bool)->bool)
+    (\(t :A^M->bool).
+     (((!) :((A^N->bool)->bool)->bool)
+      (\(u :A^N->bool).
+       ((((=) :(A^(M,N)finite_sum->bool)->(A^(M,N)finite_sum->bool)->bool)
+         ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+           ((((DIFF) :(A^M->bool)->(A^M->bool)->A^M->bool)
+             (s :A^M->bool)) (t :A^M->bool))) (u :A^N->bool)))
+        ((((DIFF) :(A^(M,N)finite_sum->bool)->(A^(M,N)finite_sum->bool)->A^(M,N)finite_sum->bool)
+          ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+            (s :A^M->bool)) (u :A^N->bool)))
+         ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
+           (t :A^M->bool)) (u :A^N->bool)))))))))))
 proof
-  !(t:A^N->bool) (u:A^N->bool) (x:A^M) (s:A^M->bool) (y:A^N).
-      ((x:A^M) IN (s:A^M->bool) /\
-       (y:A^N) IN (t:A^N->bool) /\
-       ~((y:A^N) IN (u:A^N->bool))) =
-      (((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (t:A^N->bool)) /\
-       ~((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (u:A^N->bool))) [2]
+  ((((/\) :bool->bool->bool)
+    (((!) :((A^M->bool)->bool)->bool)
+     (\(s :A^M->bool).
+      (((!) :((A^N->bool)->bool)->bool)
+       (\(t :A^N->bool).
+        (((!) :((A^N->bool)->bool)->bool)
+         (\(u :A^N->bool).
+          (((!) :(A^M->bool)->bool)
+           (\(x :A^M).
+            (((!) :(A^N->bool)->bool)
+             (\(y :A^N).
+              ((((=) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                   (s :A^M->bool)))
+                 ((((/\) :bool->bool->bool)
+                   ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                    (t :A^N->bool)))
+                  (((~) :bool->bool)
+                   ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                    (u :A^N->bool))))))
+               ((((/\) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                    (s :A^M->bool)))
+                  ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                   (t :A^N->bool))))
+                (((~) :bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                    (s :A^M->bool)))
+                  ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                   (u :A^N->bool)))))))))))))))))
+   (((!) :((A^M->bool)->bool)->bool)
+    (\(s :A^M->bool).
+     (((!) :((A^M->bool)->bool)->bool)
+      (\(t :A^M->bool).
+       (((!) :((A^N->bool)->bool)->bool)
+        (\(u :A^N->bool).
+         (((!) :(A^M->bool)->bool)
+          (\(x :A^M).
+           (((!) :(A^N->bool)->bool)
+            (\(y :A^N).
+             ((((=) :bool->bool->bool)
+               ((((/\) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                    (s :A^M->bool)))
+                  (((~) :bool->bool)
+                   ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                    (t :A^M->bool)))))
+                ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                 (u :A^N->bool))))
+              ((((/\) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                   (s :A^M->bool)))
+                 ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                  (u :A^N->bool))))
+               (((~) :bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
+                   (t :A^M->bool)))
+                 ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
+                  (u :A^N->bool))))))))))))))))) [sufficient]
   proof
-    let t u be A^N->bool;
-    let x be A^M;
-    let s be A^M->bool;
-    let y be A^N;
-  qed by CONV_TAC TAUT;
-  !(s:A^M->bool) (t:A^M->bool) (x:A^M) (y:A^N) (u:A^N->bool).
-      (((x:A^M) IN (s:A^M->bool) /\ ~((x:A^M) IN (t:A^M->bool))) /\
-       (y:A^N) IN (u:A^N->bool)) =
-      (((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (u:A^N->bool)) /\
-       ~((x:A^M) IN (t:A^M->bool) /\ (y:A^N) IN (u:A^N->bool))) [3]
-  proof
-    let s t be A^M->bool;
-    let x be A^M;
-    let y be A^N;
-    let u be A^N->bool;
-  qed by CONV_TAC TAUT;
-  (!(s:A^M->bool) (t:A^N->bool) (u:A^N->bool) (x:A^M) (y:A^N).
-       ((x:A^M) IN (s:A^M->bool) /\
-        (y:A^N) IN (t:A^N->bool) /\
-        ~((y:A^N) IN (u:A^N->bool))) =
-       (((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (t:A^N->bool)) /\
-        ~((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (u:A^N->bool)))) /\
-  (!(s:A^M->bool) (t:A^M->bool) (u:A^N->bool) (x:A^M) (y:A^N).
-       (((x:A^M) IN (s:A^M->bool) /\ ~((x:A^M) IN (t:A^M->bool))) /\
-        (y:A^N) IN (u:A^N->bool)) =
-       (((x:A^M) IN (s:A^M->bool) /\ (y:A^N) IN (u:A^N->bool)) /\
-        ~((x:A^M) IN (t:A^M->bool) /\ (y:A^N) IN (u:A^N->bool)))) [4]
-    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; FORALL_PASTECART; IN_DIFF; PASTECART_IN_PCROSS]),4;
+    now [first]
+      let t u be A^N->bool;
+      let x be A^M;
+      let s be A^M->bool;
+      let y be A^N;
+      thus x IN s /\ y IN t /\ ~(y IN u) <=>
+      (x IN s /\ y IN t) /\ ~(x IN s /\ y IN u) by CONV_TAC TAUT;
+    end;
+    now [second]
+      let s t be A^M->bool;
+      let x be A^M;
+      let y be A^N;
+      let u be A^N->bool;
+      thus (x IN s /\ ~(x IN t)) /\ y IN u <=>
+      (x IN s /\ y IN u) /\ ~(x IN t /\ y IN u) by CONV_TAC TAUT;
+    end;
+  qed by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [EXTENSION; FORALL_PASTECART; IN_DIFF; PASTECART_IN_PCROSS], sufficient;
 |miz}));;
 
 let INTER_PCROSS = Miz3_inline.prove

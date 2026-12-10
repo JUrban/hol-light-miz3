@@ -23,34 +23,19 @@ let integer = new_definition
 let is_int = Miz3_inline.prove
  (`integer(x) <=> ?n. x = &n \/ x = -- &n`,
   ("@binding:int.ml:23:4:is_int:0", {miz|parameter x be real;
-(integer:real->bool) (x:real) =
-(?(n:num).
-     (x:real) = (real_of_num:num->real)(n:num) \/
-     (x:real) = (real_neg:real->real) ((real_of_num:num->real)(n:num))) [1]
+integer x <=> (exists n. x = &n \/ x = -- &n)
 proof
-  !(n:num).
-      ((real_abs:real->real) (x:real) = (real_of_num:num->real)(n:num)) =
-      ((x:real) = (real_of_num:num->real)(n:num) \/
-       (x:real) =
-       (real_neg:real->real) ((real_of_num:num->real)(n:num))) [2]
+  (exists n. abs x = &n) <=> (exists n. x = &n \/ x = -- &n) [sufficient]
   proof
-    let n be num;
-  qed by REAL_ARITH_TAC;
-  (\(n:num).
-       (real_abs:real->real) (x:real) = (real_of_num:num->real)(n:num)) =
-  (\(n:num).
-       (x:real) = (real_of_num:num->real)(n:num) \/
-       (x:real) =
-       (real_neg:real->real) ((real_of_num:num->real)(n:num))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (ABS_TAC),2;
-  (?(n:num).
-       (real_abs:real->real) (x:real) = (real_of_num:num->real)(n:num)) =
-  (?(n:num).
-       (x:real) = (real_of_num:num->real)(n:num) \/
-       (x:real) =
-       (real_neg:real->real) ((real_of_num:num->real)(n:num))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [integer]),4;
+    (\n. abs x = &n) = (\n. x = &n \/ x = -- &n) [sufficient2]
+    proof
+      now [sufficient3]
+        let n be num;
+        thus abs x = &n <=> x = &n \/ x = -- &n by REAL_ARITH_TAC;
+      end;
+    qed by ABS_TAC, sufficient3;
+  qed by AP_TERM_TAC, sufficient2;
+qed by REWRITE_TAC [integer], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -6650,25 +6635,17 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_REM_EQ]),3;
 
 let INT_SUB_REM = Miz3_inline.prove
  (`!m n p. (m rem p - n rem p) rem p = (m - n) rem p`,
-  ("@binding:int.ml:1463:4:INT_SUB_REM:0", {miz|!(m:int) (n:int) (p:int).
-    (int_sub:int->int->int) ((m:int) rem (p:int)) ((n:int) rem (p:int)) rem
-    (p:int) =
-    (int_sub:int->int->int) (m:int) (n:int) rem (p:int) [1]
+  ("@binding:int.ml:1463:4:INT_SUB_REM:0", {miz|!(m:int) (n:int) (p:int). ((m rem p - n rem p) rem p = (m - n) rem p)
 proof
   let m n p be int;
-  ((m:int) rem (p:int) == (m:int))
-  ((int_mod:int->int->int->bool) (p:int)) /\
-  ((n:int) rem (p:int) == (n:int))
-  ((int_mod:int->int->int->bool) (p:int)) [2]
-    by REWRITE_TAC [INT_REM_MOD_SELF];
-  ((int_sub:int->int->int) ((m:int) rem (p:int)) ((n:int) rem (p:int)) ==
-   (int_sub:int->int->int) (m:int) (n:int))
-  ((int_mod:int->int->int->bool) (p:int)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (INTEGER_RULE
-     (parse_term
-        "(x:int == x') (mod n) /\\ (y == y') (mod n)\n    ==> (x - y == x' - y') (mod n)"))),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_REM_EQ]),3;
+  (m rem p - n rem p == m - n) (mod p) [sufficient]
+  proof
+    (m rem p == m) (mod p) /\ (n rem p == n) (mod p) [sufficient2] by REWRITE_TAC [INT_REM_MOD_SELF];
+  qed by MATCH_MP_TAC
+    (INTEGER_RULE
+       (parse_term
+          "(x:int == x') (mod n) /\\ (y == y') (mod n)\n    ==> (x - y == x' - y') (mod n)")), sufficient2;
+qed by REWRITE_TAC [INT_REM_EQ], sufficient;
 |miz}));;
 
 let INT_MUL_REM = Miz3_inline.prove
@@ -10158,38 +10135,13 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let INT_DIVIDES_DIVIDES_DIV_EQ = Miz3_inline.prove
  (`!n d e. d divides n /\ e divides (n div d) <=> (d * e) divides n`,
-  ("@binding:int.ml:1764:4:INT_DIVIDES_DIVIDES_DIV_EQ:0", {miz|!(n:int) (d:int) (e:int).
-    ((int_divides:int->int->bool) (d:int) (n:int) /\
-     (int_divides:int->int->bool) (e:int) ((n:int) div (d:int))) =
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (d:int) (e:int))
-    (n:int) [1]
+  ("@binding:int.ml:1764:4:INT_DIVIDES_DIVIDES_DIV_EQ:0", {miz|!(n:int) (d:int) (e:int). (d divides n /\ e divides n div d <=> d * e divides n)
 proof
-  !(d:int) (e:int) (n:int).
-      ((int_divides:int->int->bool) (d:int) (n:int) /\
-       (int_divides:int->int->bool) (e:int) ((n:int) div (d:int))) =
-      (int_divides:int->int->bool)
-      ((int_mul:int->int->int) (d:int) (e:int))
-      (n:int) [2]
-  proof
-    let d e n be int;
-    (int_divides:int->int->bool) ((int_mul:int->int->int) (d:int) (e:int))
-    (n:int)
-    ==> (int_divides:int->int->bool) (d:int) (n:int) [3] by INTEGER_TAC;
-    ((int_divides:int->int->bool)
-     ((int_mul:int->int->int) (d:int) (e:int))
-     (n:int)
-     ==> (int_divides:int->int->bool) (d:int) (n:int)) /\
-    ((int_divides:int->int->bool) (d:int) (n:int)
-     ==> (int_divides:int->int->bool) (e:int) ((n:int) div (d:int)) =
-         (int_divides:int->int->bool)
-         ((int_mul:int->int->int) (d:int) (e:int))
-         (n:int)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_DIVIDES_DIVIDES_DIV]),3;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC
-  (TAUT (parse_term "(r ==> p) /\\ (p ==> (q <=> r)) ==> (p /\\ q <=> r)"))),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let n d e be int;
+  (d * e divides n ==> d divides n) /\
+  (d divides n ==> (e divides n div d <=> d * e divides n)) [sufficient] by (REWRITE_TAC [INT_DIVIDES_DIVIDES_DIV] THEN INTEGER_TAC);
+qed by MATCH_MP_TAC
+  (TAUT (parse_term "(r ==> p) /\\ (p ==> (q <=> r)) ==> (p /\\ q <=> r)")), sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -14513,36 +14465,12 @@ let REAL_ABS_ZPOW = Miz3_inline.prove
 
 let REAL_SGN_ZPOW = Miz3_inline.prove
  (`!x n. real_sgn(x zpow n) = real_sgn(x) zpow n`,
-  ("@binding:int.ml:2755:4:REAL_SGN_ZPOW:0", {miz|!(x:real) (n:int).
-    (real_sgn:real->real)
-    ((real_zpow:real->int->real) (x:real) (n:int)) =
-    (real_zpow:real->int->real) ((real_sgn:real->real) (x:real))
-    (n:int) [1]
+  ("@binding:int.ml:2755:4:REAL_SGN_ZPOW:0", {miz|!(x:real) (n:int). (real_sgn (x zpow n) = real_sgn x zpow n)
 proof
-  !(x:real) (n:num).
-      (real_sgn:real->real)
-      ((real_inv:real->real)
-      ((real_pow:real->num->real) (x:real) (n:num))) =
-      (real_inv:real->real)
-      ((real_sgn:real->real)
-      ((real_pow:real->num->real) (x:real) (n:num))) [2]
-    by REWRITE_TAC [REAL_SGN_INV; REAL_INV_SGN];
-  !(x:real).
-      (!(n:num).
-           (real_sgn:real->real)
-           ((real_pow:real->num->real) (x:real) (n:num)) =
-           (real_pow:real->num->real) ((real_sgn:real->real) (x:real))
-           (n:num)) /\
-      (!(n:num).
-           (real_sgn:real->real)
-           ((real_inv:real->real)
-           ((real_pow:real->num->real) (x:real) (n:num))) =
-           (real_inv:real->real)
-           ((real_pow:real->num->real) ((real_sgn:real->real) (x:real))
-           (n:num))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM REAL_SGN_POW]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_INT_CASES; REAL_ZPOW_POW]),3;
+  forall x.
+      (forall n. real_sgn (x pow n) = real_sgn x pow n) /\
+      (forall n. real_sgn (inv (x pow n)) = inv (real_sgn x pow n)) [sufficient] by (REWRITE_TAC [GSYM REAL_SGN_POW] THEN REWRITE_TAC [REAL_SGN_INV; REAL_INV_SGN]);
+qed by REWRITE_TAC [FORALL_INT_CASES; REAL_ZPOW_POW], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

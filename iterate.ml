@@ -20,19 +20,14 @@ let numseg = new_definition
 
 let FINITE_NUMSEG = Miz3_inline.prove
  (`!m n. FINITE(m..n)`,
-  ("@binding:iterate.ml:21:4:FINITE_NUMSEG:0", {miz|!(m:num) (n:num). (FINITE:(num->bool)->bool) ((m:num)..(n:num)) [1]
+  ("@binding:iterate.ml:21:4:FINITE_NUMSEG:0", {miz|!(m:num) (n:num). (FINITE (m..n))
 proof
   let m n be num;
-  (m:num)..(n:num) SUBSET {(x:num) | (x:num) <= (n:num)} [2]
-    by SIMP_TAC [SUBSET; IN_ELIM_THM; numseg];
-  (FINITE:(num->bool)->bool) {(x:num) | (x:num) <= (n:num)} /\
-  (m:num)..(n:num) SUBSET {(x:num) | (x:num) <= (n:num)} [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FINITE_NUMSEG_LE]),2;
-  ?(t:num->bool).
-      (FINITE:(num->bool)->bool) (t:num->bool) /\
-      (m:num)..(n:num) SUBSET (t:num->bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "{x:num | x <= n}")),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_SUBSET),4;
+  exists t. FINITE t /\ m..n SUBSET t [sufficient]
+  proof
+    take {x | x <= n};
+  qed by (REWRITE_TAC [FINITE_NUMSEG_LE] THEN SIMP_TAC [SUBSET; IN_ELIM_THM; numseg]);
+qed by MATCH_MP_TAC FINITE_SUBSET, sufficient;
 |miz}));;
 
 let NUMSEG_COMBINE_R = Miz3_inline.prove
@@ -7665,371 +7660,92 @@ let ITERATE_OP_GEN = Miz3_inline.prove
                 FINITE(support op f s) /\ FINITE(support op g s)
                 ==> iterate op s (\x. op (f x) (g x)) =
                     op (iterate op s f) (iterate op s g)`,
-  ("@binding:iterate.ml:802:4:ITERATE_OP_GEN:0", {miz|!(op:B->B->B).
-    (monoidal:(B->B->B)->bool) (op:B->B->B)
-    ==> (!(f:A->B) (g:A->B) (s:A->bool).
-             (FINITE:(A->bool)->bool)
-             ((support:(B->B->B)->(A->B)->(A->bool)->A->bool)
-              (op:B->B->B)
-              (f:A->B)
-             (s:A->bool)) /\
-             (FINITE:(A->bool)->bool)
-             ((support:(B->B->B)->(A->B)->(A->bool)->A->bool)
-              (op:B->B->B)
-              (g:A->B)
-             (s:A->bool))
-             ==> (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-                 (s:A->bool)
-                 (\(x:A).
-                      (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-                 (op:B->B->B)
-                 ((iterate:(B->B->B)->(A->bool)->(A->B)->B)
-                  (op:B->B->B)
-                  (s:A->bool)
-                 (f:A->B))
-                 ((iterate:(B->B->B)->(A->bool)->(A->B)->B)
-                  (op:B->B->B)
-                  (s:A->bool)
-                 (g:A->B))) [1]
+  ("@binding:iterate.ml:802:4:ITERATE_OP_GEN:0", {miz|!(op:B->B->B). (((((==>) :bool->bool->bool)
+  ((monoidal :(B->B->B)->bool) (op :B->B->B)))
+ (((!) :((A->B)->bool)->bool)
+  (\(f :A->B).
+   (((!) :((A->B)->bool)->bool)
+    (\(g :A->B).
+     (((!) :((A->bool)->bool)->bool)
+      (\(s :A->bool).
+       ((((==>) :bool->bool->bool)
+         ((((/\) :bool->bool->bool)
+           ((FINITE :(A->bool)->bool)
+            ((((support :(B->B->B)->(A->B)->(A->bool)->A->bool)
+               (op :B->B->B)) (f :A->B)) (s :A->bool))))
+          ((FINITE :(A->bool)->bool)
+           ((((support :(B->B->B)->(A->B)->(A->bool)->A->bool)
+              (op :B->B->B)) (g :A->B)) (s :A->bool)))))
+        ((((=) :B->B->bool)
+          ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
+            (s :A->bool))
+           (\(x :A).
+            (((op :B->B->B) ((f :A->B) (x :A))) ((g :A->B) (x :A))))))
+         (((op :B->B->B)
+           ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
+             (s :A->bool)) (f :A->B)))
+          ((((iterate :(B->B->B)->(A->bool)->(A->B)->B) (op :B->B->B))
+            (s :A->bool)) (g :A->B)))))))))))))
 proof
-  !(f:A->B) (g:A->B) (op:B->B->B) (s:A->bool).
-      (FINITE:(A->bool)->bool)
-      ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-       (g:A->B)
-      (s:A->bool))
-      ==> (FINITE:(A->bool)->bool)
-          ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-           (f:A->B)
-          (s:A->bool))
-      ==> (monoidal:(B->B->B)->bool) (op:B->B->B)
-      ==> (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-          (s:A->bool)
-          (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-          (op:B->B->B)
-          ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-           (s:A->bool)
-          (f:A->B))
-          ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-           (s:A->bool)
-          (g:A->B)) [2]
+  let op be B->B->B;
+  assume monoidal op [hyp];
+  let f g be A->B;
+  let s be A->bool;
+  assume FINITE (support op f s) /\ FINITE (support op g s) [hyp2];
+  FINITE (support op f s) [part] by MESON_TAC, hyp2;
+  FINITE (support op g s) [part2] by MESON_TAC, hyp2;
+  iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) =
+  op (iterate op (support op f s) f) (iterate op (support op g s) g) [sufficient]
   proof
-    let f g be A->B;
-    let op be B->B->B;
-    let s be A->bool;
-    assume (FINITE:(A->bool)->bool)
-           ((support:(B->B->B)->(A->B)->(A->bool)->A->bool)
-            (op:B->B->B)
-            (g:A->B)
-           (s:A->bool)) [3];
-    assume (FINITE:(A->bool)->bool)
-           ((support:(B->B->B)->(A->B)->(A->bool)->A->bool)
-            (op:B->B->B)
-            (f:A->B)
-           (s:A->bool)) [4];
-    assume (monoidal:(B->B->B)->bool) (op:B->B->B) [5];
-    (!(x:A).
-         (x:A) IN (s:A->bool) /\
-         ~((op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)) =
-           (neutral:(B->B->B)->B) (op:B->B->B))
-         ==> (x:A) IN (s:A->bool) /\
-             ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-             (x:A) IN (s:A->bool) /\
-             ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-    (!(x:A).
-         ((x:A) IN (s:A->bool) /\
-          ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-          (x:A) IN (s:A->bool) /\
-          ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-         ~((x:A) IN (s:A->bool) /\
-           ~((op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)) =
-             (neutral:(B->B->B)->B) (op:B->B->B)))
-         ==> (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)) =
-             (neutral:(B->B->B)->B) (op:B->B->B)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [monoidal]),5,4,3;
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-    (s:A->bool) SUBSET
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (f:A->B)
-    (s:A->bool) UNION
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (g:A->B)
-    (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (f:A->B)
-         (s:A->bool) UNION
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (g:A->B)
-         (s:A->bool) /\
-         ~((x:A) IN
-           (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-           (\(x':A). (op:B->B->B) ((f:A->B) (x':A)) ((g:A->B) (x':A)))
-           (s:A->bool))
-         ==> (\(x':A).
-                  (op:B->B->B) ((f:A->B) (x':A)) ((g:A->B) (x':A)))
-             (x:A) =
-             (neutral:(B->B->B)->B) (op:B->B->B)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION]),5,4,3,6;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-    (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET))),5,4,3,7;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-    (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) [9]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC SYM_CONV),5,4,3,8;
-    (!(x:A).
-         (x:A) IN (s:A->bool) /\
-         ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))
-         ==> (x:A) IN (s:A->bool) /\
-             ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-             (x:A) IN (s:A->bool) /\
-             ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-    (!(x:A).
-         ((x:A) IN (s:A->bool) /\
-          ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-          (x:A) IN (s:A->bool) /\
-          ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-         ~((x:A) IN (s:A->bool) /\
-           ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)))
-         ==> (f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) [10]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [monoidal]),5,4,3;
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (f:A->B)
-    (s:A->bool) SUBSET
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (f:A->B)
-    (s:A->bool) UNION
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (g:A->B)
-    (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (f:A->B)
-         (s:A->bool) UNION
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (g:A->B)
-         (s:A->bool) /\
-         ~((x:A) IN
-           (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-           (f:A->B)
-           (s:A->bool))
-         ==> (f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) [11]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION]),5,4,3,10;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (f:A->B) =
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-    (s:A->bool))
-    (f:A->B) [12]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET))),5,4,3,11;
-    (!(x:A).
-         (x:A) IN (s:A->bool) /\
-         ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))
-         ==> (x:A) IN (s:A->bool) /\
-             ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-             (x:A) IN (s:A->bool) /\
-             ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-    (!(x:A).
-         ((x:A) IN (s:A->bool) /\
-          ~((f:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) \/
-          (x:A) IN (s:A->bool) /\
-          ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B))) /\
-         ~((x:A) IN (s:A->bool) /\
-           ~((g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)))
-         ==> (g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) [13]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [monoidal]),5,4,3;
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (g:A->B)
-    (s:A->bool) SUBSET
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (f:A->B)
-    (s:A->bool) UNION
-    (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-    (g:A->B)
-    (s:A->bool) /\
-    (!(x:A).
-         (x:A) IN
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (f:A->B)
-         (s:A->bool) UNION
-         (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (g:A->B)
-         (s:A->bool) /\
-         ~((x:A) IN
-           (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-           (g:A->B)
-           (s:A->bool))
-         ==> (g:A->B) (x:A) = (neutral:(B->B->B)->B) (op:B->B->B)) [14]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION]),5,4,3,13;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (g:A->B) =
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-    (s:A->bool))
-    (g:A->B) [15]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET))),5,4,3,14;
-    (op:B->B->B)
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-      (s:A->bool) UNION
-      (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-      (s:A->bool))
-    (f:A->B))
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-      (s:A->bool) UNION
-      (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-      (s:A->bool))
-    (g:A->B)) =
-    (op:B->B->B)
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-     (s:A->bool))
-    (f:A->B))
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-     (s:A->bool))
-    (g:A->B)) [16]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (BINOP_TAC),5,4,3,12,15;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (op:B->B->B)
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-     (s:A->bool))
-    (f:A->B))
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-     (s:A->bool))
-    (g:A->B)) [17]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [ITERATE_OP; FINITE_UNION]),5,4,3,16;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-    (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) /\
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (f:A->B)
-     (s:A->bool) UNION
-     (support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (g:A->B)
-     (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (op:B->B->B)
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-     (s:A->bool))
-    (f:A->B))
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-     (s:A->bool))
-    (g:A->B)) [18]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),5,4,3,9,17;
-    ?(y:B).
-        (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-        ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-         (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-        (s:A->bool))
-        (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-        (y:B) /\
-        (y:B) =
-        (op:B->B->B)
-        ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-         ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-          (f:A->B)
-         (s:A->bool))
-        (f:A->B))
-        ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-         ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-          (g:A->B)
-         (s:A->bool))
-        (g:A->B)) [19]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC
-  (parse_term
-     "iterate op (support op f s UNION support op g s)\n                         (\\x. op ((f:A->B) x) (g x))")),5,4,3,18;
-    (iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-    ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-     (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A)))
-    (s:A->bool))
-    (\(x:A). (op:B->B->B) ((f:A->B) (x:A)) ((g:A->B) (x:A))) =
-    (op:B->B->B)
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (f:A->B)
-     (s:A->bool))
-    (f:A->B))
-    ((iterate:(B->B->B)->(A->bool)->(A->B)->B) (op:B->B->B)
-     ((support:(B->B->B)->(A->B)->(A->bool)->A->bool) (op:B->B->B)
-      (g:A->B)
-     (s:A->bool))
-    (g:A->B)) [20]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC EQ_TRANS),5,4,3,19;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM ITERATE_SUPPORT]),5,4,3,20;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+    exists y.
+        iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) =
+        y /\
+        y =
+        op (iterate op (support op f s) f) (iterate op (support op g s) g) [sufficient2]
+    proof
+      take iterate op (support op f s UNION support op g s) (\x. op (f x) (g x));
+      thus iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) =
+      iterate op (support op f s UNION support op g s) (\x. op (f x) (g x))
+      proof
+        iterate op (support op f s UNION support op g s) (\x. op (f x) (g x)) =
+        iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) [sufficient6]
+        proof
+          support op (\x. op (f x) (g x)) s SUBSET
+          support op f s UNION support op g s /\
+          (forall x.
+               x IN support op f s UNION support op g s /\
+               ~(x IN support op (\x. op (f x) (g x)) s)
+               ==> (\x. op (f x) (g x)) x = neutral op) [sufficient7] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
+        qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient7;
+      qed by CONV_TAC SYM_CONV, hyp, part, part2, sufficient6;
+      thus iterate op (support op f s UNION support op g s) (\x. op (f x) (g x)) =
+      op (iterate op (support op f s) f) (iterate op (support op g s) g)
+      proof
+        op (iterate op (support op f s UNION support op g s) f)
+        (iterate op (support op f s UNION support op g s) g) =
+        op (iterate op (support op f s) f) (iterate op (support op g s) g) [sufficient3]
+        proof
+          iterate op (support op f s UNION support op g s) f =
+          iterate op (support op f s) f [first]
+          proof
+            support op f s SUBSET support op f s UNION support op g s /\
+            (forall x.
+                 x IN support op f s UNION support op g s /\ ~(x IN support op f s)
+                 ==> f x = neutral op) [sufficient4] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
+          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient4;
+          iterate op (support op f s UNION support op g s) g =
+          iterate op (support op g s) g [second]
+          proof
+            support op g s SUBSET support op f s UNION support op g s /\
+            (forall x.
+                 x IN support op f s UNION support op g s /\ ~(x IN support op g s)
+                 ==> g x = neutral op) [sufficient5] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, part, part2;
+          qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, part, part2, sufficient5;
+        qed by BINOP_TAC, hyp, part, part2, first, second;
+      qed by ASM_SIMP_TAC [ITERATE_OP; FINITE_UNION], hyp, part, part2, sufficient3;
+    end;
+  qed by MATCH_MP_TAC EQ_TRANS, sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM ITERATE_SUPPORT], hyp, part, part2, sufficient;
 |miz}));;
 
 let ITERATE_CLAUSES_NUMSEG = Miz3_inline.prove
@@ -16782,36 +16498,40 @@ let NSUM_IMAGE = Miz3_inline.prove
  (`!(f:A->B) g s.
         (!x y. x IN s /\ y IN s /\ (f x = f y) ==> (x = y))
         ==> (nsum (IMAGE f s) g = nsum s (g o f))`,
-  ("@binding:iterate.ml:1462:4:NSUM_IMAGE:0", {miz|!(f:A->B) (g:B->num) (s:A->bool).
-    (!(x:A) (y:A).
-         (x:A) IN (s:A->bool) /\
-         (y:A) IN (s:A->bool) /\
-         (f:A->B) (x:A) = (f:A->B) (y:A)
-         ==> (x:A) = (y:A))
-    ==> (nsum:(B->bool)->(B->num)->num)
-        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-        (g:B->num) =
-        (nsum:(A->bool)->(A->num)->num) (s:A->bool)
-        ((g:B->num) o (f:A->B)) [1]
+  ("@binding:iterate.ml:1462:4:NSUM_IMAGE:0", {miz|!(f:A->B) (g:B->num) (s:A->bool). ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+==> nsum (IMAGE f s) g = nsum s (g o f))
 proof
-  (monoidal:(num->num->num)->bool) ((+):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_ADD];
-  !(f:A->B) (g:B->num) (s:A->bool).
-      (!(x:A) (y:A).
-           (x:A) IN (s:A->bool) /\
-           (y:A) IN (s:A->bool) /\
-           (f:A->B) (x:A) = (f:A->B) (y:A)
-           ==> (x:A) = (y:A))
-      ==> (iterate:(num->num->num)->(B->bool)->(B->num)->num)
-          ((+):num->num->num)
-          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool))
-          (g:B->num) =
-          (iterate:(num->num->num)->(A->bool)->(A->num)->num)
-          ((+):num->num->num)
-          (s:A->bool)
-          ((g:B->num) o (f:A->B)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_IMAGE),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nsum; GSYM NEUTRAL_ADD]),3;
+  (((!) :((A->B)->bool)->bool)
+   (\(f :A->B).
+    (((!) :((B->num)->bool)->bool)
+     (\(g :B->num).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(A->bool)->bool)
+           (\(x :A).
+            (((!) :(A->bool)->bool)
+             (\(y :A).
+              ((((==>) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+                 ((((/\) :bool->bool->bool)
+                   ((((IN) :A->(A->bool)->bool) (y :A)) (s :A->bool)))
+                  ((((=) :B->B->bool) ((f :A->B) (x :A)))
+                   ((f :A->B) (y :A))))))
+               ((((=) :A->A->bool) (x :A)) (y :A))))))))
+         ((((=) :num->num->bool)
+           ((((iterate :(num->num->num)->(B->bool)->(B->num)->num)
+              ((+) :num->num->num))
+             (((IMAGE :(A->B)->(A->bool)->B->bool) (f :A->B))
+              (s :A->bool))) (g :B->num)))
+          ((((iterate :(num->num->num)->(A->bool)->(A->num)->num)
+             ((+) :num->num->num)) (s :A->bool))
+           ((((o) :(B->num)->(A->B)->A->num) (g :B->num)) (f :A->B))))))))))) [sufficient]
+  proof
+    monoidal (+) [sufficient2] by REWRITE_TAC [MONOIDAL_ADD];
+  qed by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
+qed by REWRITE_TAC [nsum; GSYM NEUTRAL_ADD], sufficient;
 |miz}));;
 
 let NSUM_SUPERSET = Miz3_inline.prove
@@ -31103,116 +30823,40 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),7;
 let POLYNOMIAL_FUNCTION_FINITE_ROOTS = Miz3_inline.prove
  (`!p a. polynomial_function p
          ==> (FINITE {x | p x = a} <=> ~(!x. p x = a))`,
-  ("@binding:iterate.ml:3093:4:POLYNOMIAL_FUNCTION_FINITE_ROOTS:0", {miz|!(p:real->real) (a:real).
-    (polynomial_function:(real->real)->bool) (p:real->real)
-    ==> (FINITE:(real->bool)->bool)
-        {(x:real) | (p:real->real) (x:real) = (a:real)} =
-        ~(!(x:real). (p:real->real) (x:real) = (a:real)) [1]
+  ("@binding:iterate.ml:3093:4:POLYNOMIAL_FUNCTION_FINITE_ROOTS:0", {miz|!(p:real->real) (a:real). (polynomial_function p
+==> (FINITE {x | p x = a} <=> ~(forall x. p x = a)))
 proof
-  !(p:real->real).
-      (polynomial_function:(real->real)->bool) (p:real->real)
-      ==> (FINITE:(real->bool)->bool)
-          {(x:real) | (p:real->real) (x:real) =
-                      (real_of_num:num->real)0} =
-          ~(!(x:real).
-                (p:real->real) (x:real) = (real_of_num:num->real)0) [2]
+  forall p a.
+      polynomial_function p
+      ==> (FINITE {x | p x - a = &0} <=> ~(forall x. p x - a = &0)) [sufficient]
   proof
-    let p be real->real;
-    !(m:num) (c:num->real).
-        (!(x:real).
-             (p:real->real) (x:real) =
-             (sum:(num->bool)->(num->real)->real) (0..(m:num))
-             (\(i:num).
-                  (real_mul:real->real->real) ((c:num->real) (i:num))
-                  ((real_pow:real->num->real) (x:real) (i:num))))
-        ==> (FINITE:(real->bool)->bool)
-            {(x:real) | (p:real->real) (x:real) =
-                        (real_of_num:num->real)0} =
-            ~(!(x:real).
-                  (p:real->real) (x:real) = (real_of_num:num->real)0) [3]
+    forall p.
+        polynomial_function p
+        ==> (FINITE {x | p x = &0} <=> ~(forall x. p x = &0)) [sufficient2]
     proof
-      let m be num;
-      let c be num->real;
-      assume !(x:real).
-                 (p:real->real) (x:real) =
-                 (sum:(num->bool)->(num->real)->real) (0..(m:num))
-                 (\(i:num).
-                      (real_mul:real->real->real)
-                      ((c:num->real) (i:num))
-                      ((real_pow:real->num->real) (x:real) (i:num))) [4];
-      ~ ~(!(x:real).
-              (p:real->real) (x:real) = (real_of_num:num->real)0)
-      ==> ~(FINITE:(real->bool)->bool)
-           {(x:real) | (p:real->real) (x:real) =
-                       (real_of_num:num->real)0} [5]
-        by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [UNIV_GSPEC; GSYM INFINITE; real_INFINITE]),4;
-      (FINITE:(real->bool)->bool)
-      {(x:real) | (p:real->real) (x:real) = (real_of_num:num->real)0}
-      ==> ~(!(x:real).
-                (p:real->real) (x:real) = (real_of_num:num->real)0) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM]),4,5;
-      (!(i:num).
-           (i:num) IN 0..(m:num)
-           ==> (c:num->real) (i:num) = (real_of_num:num->real)0)
-      ==> (!(x:real).
-               (sum:(num->bool)->(num->real)->real) (0..(m:num))
-               (\(x':num).
-                    (real_mul:real->real->real)
-                    ((real_of_num:num->real)0)
-                    ((real_pow:real->num->real) (x:real) (x':num))) =
-               (real_of_num:num->real)0) [7]
-        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_MUL_LZERO; SUM_0]),4;
-      ~(?(i:num).
-            (i:num) IN 0..(m:num) /\
-            ~((c:num->real) (i:num) = (real_of_num:num->real)0))
-      ==> (!(x:real).
-               (sum:(num->bool)->(num->real)->real) (0..(m:num))
-               (\(i:num).
-                    (real_mul:real->real->real) ((c:num->real) (i:num))
-                    ((real_pow:real->num->real) (x:real) (i:num))) =
-               (real_of_num:num->real)0) [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [NOT_EXISTS_THM; TAUT (parse_term "~(p /\\ ~q) <=> p ==> q")]),4,7;
-      ~(FINITE:(real->bool)->bool)
-       {(x:real) | (p:real->real) (x:real) = (real_of_num:num->real)0}
-      ==> ~ ~(!(x:real).
-                  (p:real->real) (x:real) = (real_of_num:num->real)0) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_POLYFUN_FINITE_ROOTS]),4,8;
-      ~(!(x:real). (p:real->real) (x:real) = (real_of_num:num->real)0)
-      ==> (FINITE:(real->bool)->bool)
-          {(x:real) | (p:real->real) (x:real) =
-                      (real_of_num:num->real)0} [10]
-        by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM]),4,9;
-    qed by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),4,6,10;
-    (?(m:num) (c:num->real).
-         !(x:real).
-             (p:real->real) (x:real) =
-             (sum:(num->bool)->(num->real)->real) (0..(m:num))
-             (\(i:num).
-                  (real_mul:real->real->real) ((c:num->real) (i:num))
-                  ((real_pow:real->num->real) (x:real) (i:num))))
-    ==> (FINITE:(real->bool)->bool)
-        {(x:real) | (p:real->real) (x:real) = (real_of_num:num->real)0} =
-        ~(!(x:real).
-              (p:real->real) (x:real) = (real_of_num:num->real)0) [11]
-      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [polynomial_function]),11;
-  !(p:real->real) (a:real).
-      (polynomial_function:(real->real)->bool) (p:real->real)
-      ==> (FINITE:(real->bool)->bool)
-          {(x:real) | (real_sub:real->real->real)
-                      ((p:real->real) (x:real))
-                      (a:real) =
-                      (real_of_num:num->real)0} =
-          ~(!(x:real).
-                (real_sub:real->real->real) ((p:real->real) (x:real))
-                (a:real) =
-                (real_of_num:num->real)0) [12]
-    by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN
-  (parse_term
-     "!p. polynomial_function p ==> (FINITE {x | p x = &0} <=> ~(!x. p x = &0))")
-  (fun th ->
-     SIMP_TAC [th; POLYNOMIAL_FUNCTION_SUB; POLYNOMIAL_FUNCTION_CONST])),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_0]),12;
+      let p be real->real;
+      (exists m c. forall x. p x = sum (0..m) (\i. c i * x pow i))
+      ==> (FINITE {x | p x = &0} <=> ~(forall x. p x = &0)) [sufficient3]
+      proof
+        assume exists m c. forall x. p x = sum (0..m) (\i. c i * x pow i) [given];
+        consider m c such that forall x. p x = sum (0..m) (\i. c i * x pow i) [given_fact] by MESON_TAC, given;
+        FINITE {x | p x = &0} ==> ~(forall x. p x = &0) [forward] by (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM] THEN SIMP_TAC [UNIV_GSPEC; GSYM INFINITE; real_INFINITE]), given_fact;
+        ~(forall x. p x = &0) ==> FINITE {x | p x = &0} [backward]
+        proof
+          ~FINITE {x | p x = &0} ==> ~ ~(forall x. p x = &0) [sufficient4]
+          proof
+            ~(exists i. i IN 0..m /\ ~(c i = &0))
+            ==> (forall x. sum (0..m) (\i. c i * x pow i) = &0) [sufficient5] by (SIMP_TAC [NOT_EXISTS_THM; TAUT (parse_term "~(p /\\ ~q) <=> p ==> q")] THEN REWRITE_TAC [REAL_MUL_LZERO; SUM_0]), given_fact;
+          qed by ASM_REWRITE_TAC [REAL_POLYFUN_FINITE_ROOTS], given_fact, sufficient5;
+        qed by ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM], given_fact, sufficient4;
+      qed by EQ_TAC, forward, backward;
+    qed by REWRITE_TAC [polynomial_function], sufficient3;
+  qed by SUBGOAL_THEN
+    (parse_term
+       "!p. polynomial_function p ==> (FINITE {x | p x = &0} <=> ~(!x. p x = &0))")
+    (fun th ->
+       SIMP_TAC [th; POLYNOMIAL_FUNCTION_SUB; POLYNOMIAL_FUNCTION_CONST]), sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM REAL_SUB_0], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

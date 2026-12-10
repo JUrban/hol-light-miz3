@@ -123,9 +123,8 @@ let LAST_SING = prove_by_refinement(
   `!h. LAST [h] = h`,
 (* {{{ Proof *)
 
-[
-  MESON_TAC[LAST];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/rqe_list.ml:120:4:LAST_SING:0", {miz|!(h:?177719). (LAST [h] = h) by MESON_TAC [LAST];
+|miz}))]);;
 
 (* }}} *)
 
@@ -158,11 +157,18 @@ let HD_APPEND = prove_by_refinement(
 let LENGTH_0 = prove_by_refinement(
   `!l. (LENGTH l = 0) <=> (l = [])`,
 (* {{{ Proof *)
-[
-  LIST_INDUCT_TAC;
-  REWRITE_TAC[LENGTH];
-  ASM_MESON_TAC[LENGTH;NOT_CONS_NIL;ARITH_RULE `~(0 = SUC n)`];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/rqe_list.ml:156:4:LENGTH_0:0", {miz|!(l:(?177827)list). (LENGTH l = 0 <=> l = [])
+proof
+  LENGTH ([] :(?177827)list) = 0 <=>
+  ([] :(?177827)list) = ([] :(?177827)list) [base] by REWRITE_TAC [LENGTH];
+  now [step]
+    let h be ?177827;
+    let t be (?177827)list;
+    assume (LENGTH t = 0 <=> t = []) [hyp];
+    thus (LENGTH (CONS h t) = 0 <=> CONS h t = []) by ASM_MESON_TAC [LENGTH; NOT_CONS_NIL; ARITH_RULE (parse_term "~(0 = SUC n)")], hyp;
+  end;
+qed by LIST_INDUCT_TAC, base, step;
+|miz}))]);;
 (* }}} *)
 
 let LENGTH_1 = prove_by_refinement(
