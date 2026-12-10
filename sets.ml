@@ -1727,33 +1727,17 @@ let NOT_EMPTY_INSERT = Miz3_inline.prove
 let INSERT_UNION = Miz3_inline.prove
  (`!x:A. !s t. (x INSERT s) UNION t =
                if x IN t then s UNION t else x INSERT (s UNION t)`,
-  ("@binding:sets.ml:707:4:INSERT_UNION:0", {miz|!(x:A) (s:A->bool) (t:A->bool).
-    (x:A) INSERT (s:A->bool) UNION (t:A->bool) =
-    (if (x:A) IN (t:A->bool)
-     then (s:A->bool) UNION (t:A->bool)
-     else (x:A) INSERT ((s:A->bool) UNION (t:A->bool))) [1]
+  ("@binding:sets.ml:707:4:INSERT_UNION:0", {miz|!(x:A) s t. (x INSERT s UNION t =
+(if x IN t then s UNION t else x INSERT (s UNION t)))
 proof
   let x be A;
   let s t be A->bool;
-  (x:A) IN (t:A->bool)
-  ==> (x:A) INSERT (s:A->bool) UNION (t:A->bool) =
-      (s:A->bool) UNION (t:A->bool) [2]
-  proof
-    assume (x:A) IN (t:A->bool) [3];
-    (x:A) IN (t:A->bool)
-    ==> (x:A) INSERT (s:A->bool) UNION (t:A->bool) =
-        (s:A->bool) UNION (t:A->bool) [4] by SET_TAC [];
-  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,4;
-  ~((x:A) IN (t:A->bool))
-  ==> (x:A) INSERT (s:A->bool) UNION (t:A->bool) =
-      (x:A) INSERT ((s:A->bool) UNION (t:A->bool)) [5]
-  proof
-    assume ~((x:A) IN (t:A->bool)) [6];
-    ~((x:A) IN (t:A->bool))
-    ==> (x:A) INSERT (s:A->bool) UNION (t:A->bool) =
-        (x:A) INSERT ((s:A->bool) UNION (t:A->bool)) [7] by SET_TAC [];
-  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,7;
-qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
+  cases;
+  suppose x IN t [case_hyp];
+  qed by SET_TAC, case_hyp;
+  suppose ~(x IN t) [case_hyp2];
+  qed by SET_TAC, case_hyp2;
+end;
 |miz}));;
 
 let INSERT_UNION_EQ = Miz3_inline.prove
@@ -1823,40 +1807,16 @@ let SUBSET_INSERT = Miz3_inline.prove
 let INSERT_DIFF = Miz3_inline.prove
  (`!s t. !x:A. (x INSERT s) DIFF t =
                if x IN t then s DIFF t else x INSERT (s DIFF t)`,
-  ("@binding:sets.ml:735:4:INSERT_DIFF:0", {miz|!(s:A->bool) (t:A->bool) (x:A).
-    (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-    (if (x:A) IN (t:A->bool)
-     then (s:A->bool) DIFF (t:A->bool)
-     else (x:A) INSERT ((s:A->bool) DIFF (t:A->bool))) [1]
+  ("@binding:sets.ml:735:4:INSERT_DIFF:0", {miz|!(s:A->bool) t x. (x INSERT s DIFF t = (if x IN t then s DIFF t else x INSERT (s DIFF t)))
 proof
-  !(x:A) (s:A->bool) (t:A->bool).
-      (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-      (if (x:A) IN (t:A->bool)
-       then (s:A->bool) DIFF (t:A->bool)
-       else (x:A) INSERT ((s:A->bool) DIFF (t:A->bool))) [2]
-  proof
-    let x be A;
-    let s t be A->bool;
-    (x:A) IN (t:A->bool)
-    ==> (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-        (s:A->bool) DIFF (t:A->bool) [3]
-    proof
-      assume (x:A) IN (t:A->bool) [4];
-      (x:A) IN (t:A->bool)
-      ==> (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-          (s:A->bool) DIFF (t:A->bool) [5] by SET_TAC [];
-    qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),4,5;
-    ~((x:A) IN (t:A->bool))
-    ==> (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-        (x:A) INSERT ((s:A->bool) DIFF (t:A->bool)) [6]
-    proof
-      assume ~((x:A) IN (t:A->bool)) [7];
-      ~((x:A) IN (t:A->bool))
-      ==> (x:A) INSERT (s:A->bool) DIFF (t:A->bool) =
-          (x:A) INSERT ((s:A->bool) DIFF (t:A->bool)) [8] by SET_TAC [];
-    qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),7,8;
-  qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let s t be A->bool;
+  let x be A;
+  cases;
+  suppose x IN t [case_hyp];
+  qed by SET_TAC, case_hyp;
+  suppose ~(x IN t) [case_hyp2];
+  qed by SET_TAC, case_hyp2;
+end;
 |miz}));;
 
 let INSERT_AC = Miz3_inline.prove
@@ -1975,33 +1935,17 @@ let DELETE_INSERT = Miz3_inline.prove
  (`!x:A. !y s.
       (x INSERT s) DELETE y =
         if x = y then s DELETE y else x INSERT (s DELETE y)`,
-  ("@binding:sets.ml:803:4:DELETE_INSERT:0", {miz|!(x:A) (y:A) (s:A->bool).
-    ((x:A) INSERT (s:A->bool)) DELETE (y:A) =
-    (if (x:A) = (y:A)
-     then (s:A->bool) DELETE (y:A)
-     else (x:A) INSERT ((s:A->bool) DELETE (y:A))) [1]
+  ("@binding:sets.ml:803:4:DELETE_INSERT:0", {miz|!(x:A) y s. ((x INSERT s) DELETE y =
+(if x = y then s DELETE y else x INSERT (s DELETE y)))
 proof
   let x y be A;
   let s be A->bool;
-  (x:A) = (y:A)
-  ==> ((x:A) INSERT (s:A->bool)) DELETE (y:A) =
-      (s:A->bool) DELETE (y:A) [2]
-  proof
-    assume (x:A) = (y:A) [3];
-    (x:A) = (y:A)
-    ==> ((x:A) INSERT (s:A->bool)) DELETE (y:A) =
-        (s:A->bool) DELETE (y:A) [4] by SET_TAC [];
-  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,4;
-  ~((x:A) = (y:A))
-  ==> ((x:A) INSERT (s:A->bool)) DELETE (y:A) =
-      (x:A) INSERT ((s:A->bool) DELETE (y:A)) [5]
-  proof
-    assume ~((x:A) = (y:A)) [6];
-    ~((x:A) = (y:A))
-    ==> ((x:A) INSERT (s:A->bool)) DELETE (y:A) =
-        (x:A) INSERT ((s:A->bool) DELETE (y:A)) [7] by SET_TAC [];
-  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),6,7;
-qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
+  cases;
+  suppose x = y [case_hyp];
+  qed by SET_TAC, case_hyp;
+  suppose ~(x = y) [case_hyp2];
+  qed by SET_TAC, case_hyp2;
+end;
 |miz}));;
 
 let INSERT_DELETE = Miz3_inline.prove

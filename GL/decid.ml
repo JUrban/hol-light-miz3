@@ -8,7 +8,7 @@
 (* Lemmata.                                                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let HOLDS_NNFC_UNFOLD = prove
+let HOLDS_NNFC_UNFOLD = Miz3_inline.prove
  (`(!V w:W. ~holds (W,R) V False w) /\
    (!V w. holds (W,R) V True w) /\
    (!V s w. holds (W,R) V (Atom s) w <=> V s w) /\
@@ -24,62 +24,1071 @@ let HOLDS_NNFC_UNFOLD = prove
       holds (W,R) V (p <-> q) w <=>
       (holds (W,R) V p w \/ ~holds (W,R) V q w) /\
       (~holds (W,R) V p w \/ holds (W,R) V q w))`,
-  REWRITE_TAC[holds] THEN MESON_TAC[]);;
+  ("@binding:GL/decid.ml:11:4:HOLDS_NNFC_UNFOLD:0", {miz|parameter W be W->bool;
+parameter R be W->W->bool;
+(!(V:(char)list->W->bool) (w:W).
+     ~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (False:form)
+      (w:W)) /\
+(!(V:(char)list->W->bool) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     (True:form)
+     (w:W)) /\
+(!(V:(char)list->W->bool) (s:(char)list) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     ((Atom:(char)list->form) (s:(char)list))
+     (w:W) =
+     (V:(char)list->W->bool) (s:(char)list) (w:W)) /\
+(!(V:(char)list->W->bool) (p:form) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     (Not (p:form))
+     (w:W) =
+     ~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (p:form)
+      (w:W)) /\
+(!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     ((p:form) && (q:form))
+     (w:W) =
+     ((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (p:form)
+      (w:W) /\
+      (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (q:form)
+      (w:W))) /\
+(!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     ((p:form) || (q:form))
+     (w:W) =
+     ((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (p:form)
+      (w:W) \/
+      (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (q:form)
+      (w:W))) /\
+(!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     ((p:form) --> (q:form))
+     (w:W) =
+     (~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+       ((W:W->bool),(R:W->W->bool))
+       (V:(char)list->W->bool)
+       (p:form)
+       (w:W) \/
+      (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+      ((W:W->bool),(R:W->W->bool))
+      (V:(char)list->W->bool)
+      (q:form)
+      (w:W))) /\
+(!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+     (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+     ((W:W->bool),(R:W->W->bool))
+     (V:(char)list->W->bool)
+     ((p:form) <-> (q:form))
+     (w:W) =
+     (((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+       ((W:W->bool),(R:W->W->bool))
+       (V:(char)list->W->bool)
+       (p:form)
+       (w:W) \/
+       ~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (q:form)
+        (w:W)) /\
+      (~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (p:form)
+        (w:W) \/
+       (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+       ((W:W->bool),(R:W->W->bool))
+       (V:(char)list->W->bool)
+       (q:form)
+       (w:W)))) [1]
+proof
+  (!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+       ((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (p:form)
+        (w:W)
+        ==> (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+            ((W:W->bool),(R:W->W->bool))
+            (V:(char)list->W->bool)
+            (q:form)
+            (w:W)) =
+       (~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+         ((W:W->bool),(R:W->W->bool))
+         (V:(char)list->W->bool)
+         (p:form)
+         (w:W) \/
+        (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (q:form)
+        (w:W))) /\
+  (!(p:form) (V:(char)list->W->bool) (q:form) (w:W).
+       ((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (p:form)
+        (w:W) =
+        (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+        ((W:W->bool),(R:W->W->bool))
+        (V:(char)list->W->bool)
+        (q:form)
+        (w:W)) =
+       (((holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+         ((W:W->bool),(R:W->W->bool))
+         (V:(char)list->W->bool)
+         (p:form)
+         (w:W) \/
+         ~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+          ((W:W->bool),(R:W->W->bool))
+          (V:(char)list->W->bool)
+          (q:form)
+          (w:W)) /\
+        (~(holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+          ((W:W->bool),(R:W->W->bool))
+          (V:(char)list->W->bool)
+          (p:form)
+          (w:W) \/
+         (holds:(W->bool)#(W->W->bool)->((char)list->W->bool)->form->W->bool)
+         ((W:W->bool),(R:W->W->bool))
+         (V:(char)list->W->bool)
+         (q:form)
+         (w:W)))) [2] by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [holds]),2;
+|miz}));;
 
 let COMPLETENESS_NUM =
-  let COMPLETENESS_THEOREM_NUM =
-    REWRITE_RULE[num_INFINITE]
-      (INST_TYPE [`:num`,`:A`] COMPLETENESS_THEOREM_GEN)
-  in
-  let HOLDS_BOX_EQ = prove
-   (`!W R p w:A.
-       ITF (W,R) /\ w IN W
-       ==> (holds (W,R) V (Box p) w <=>
-            (!y. y IN W /\ R w y ==> holds (W,R) V (Box p --> p) y))`,
-    INTRO_TAC "!W R p w; WR w" THEN REWRITE_TAC[holds] THEN
-    EQ_TAC THENL [MESON_TAC[]; ALL_TAC] THEN
-    CLAIM_TAC "tnt" `TRANSNT(W:A->bool,R)` THENL
-    [MATCH_MP_TAC ITF_NT THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC
-     (REWRITE_RULE [holds_in; holds; RIGHT_IMP_FORALL_THM; IMP_IMP]
-                   TRANSNT_IMP_LOB) THEN
-    EXISTS_TAC `w:A` THEN HYP_TAC "tnt" (REWRITE_RULE[TRANSNT]) THEN
-    ASM_REWRITE_TAC[] THEN
-    ASM_MESON_TAC[])
-  in
- prove
- (`!p. (!W R V w:num.
-          (!x y z:num. R y z ==> R x y ==> R x z) /\
-          (!p w. w IN W /\
-                 (!y. y IN W /\ R w y /\ holds (W,R) V (Box p) y
-                      ==> holds (W,R) V p y)
-                 ==> holds (W,R) V (Box p) w) /\
-          (!Q p w. w IN W /\
-                   (!y. y IN W /\ R w y /\ holds (W,R) V (Box p) y
-                        ==> holds (W,R) V p y \/ Q)
-                   ==> holds (W,R) V (Box p) w \/ Q) /\
-          (!w w'. R w w'
-                  ==> !p. holds (W,R) V (Box p) w ==> holds (W,R) V p w') /\
-          (!p w. holds (W,R) V (Box p) w
-                 ==> !w'. R w w' ==> holds (W,R) V p w') /\
-          w IN W
-          ==> holds (W,R) V p w)
-       ==> |-- p`,
-  GEN_TAC THEN REWRITE_TAC[IMP_IMP] THEN DISCH_TAC THEN
-  MATCH_MP_TAC COMPLETENESS_THEOREM_NUM THEN
-  REWRITE_TAC[valid; FORALL_PAIR_THM; holds_in] THEN
-  REPEAT GEN_TAC THEN INTRO_TAC "itf" THEN REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-  [ASM_MESON_TAC[ITF]; ALL_TAC] THEN
-  MATCH_MP_TAC (MESON [] `P /\ (P ==> Q) ==> P /\ Q`) THEN
-  CONJ_TAC THENL
-  [REPEAT STRIP_TAC THEN ASM_SIMP_TAC[HOLDS_BOX_EQ] THEN
-   ONCE_REWRITE_TAC[holds] THEN ASM_MESON_TAC[];
-   ALL_TAC] THEN
-  DISCH_TAC THEN
-  CONJ_TAC THENL [POP_ASSUM MP_TAC THEN MESON_TAC[]; ALL_TAC] THEN
-  ONCE_REWRITE_TAC[holds] THEN ASM_MESON_TAC[ITF]);;
+  (Miz3_inline.theorem "@binding:GL/decid.ml:29:4:COMPLETENESS_NUM:0" {miz|!(p:form).
+    (!(W:num->bool) (R:num->num->bool) (V:(char)list->num->bool) 
+         (w:num).
+         (!(x:num) (y:num) (z:num).
+              (R:num->num->bool) (y:num) (z:num)
+              ==> (R:num->num->bool) (x:num) (y:num)
+              ==> (R:num->num->bool) (x:num) (z:num)) /\
+         (!(p:form) (w:num).
+              (w:num) IN (W:num->bool) /\
+              (!(y:num).
+                   (y:num) IN (W:num->bool) /\
+                   (R:num->num->bool) (w:num) (y:num) /\
+                   (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((W:num->bool),(R:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (y:num)
+                   ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((W:num->bool),(R:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (p:form)
+                       (y:num))
+              ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                  ((W:num->bool),(R:num->num->bool))
+                  (V:(char)list->num->bool)
+                  (Box (p:form))
+                  (w:num)) /\
+         (!(Q:bool) (p:form) (w:num).
+              (w:num) IN (W:num->bool) /\
+              (!(y:num).
+                   (y:num) IN (W:num->bool) /\
+                   (R:num->num->bool) (w:num) (y:num) /\
+                   (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((W:num->bool),(R:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (y:num)
+                   ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((W:num->bool),(R:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (p:form)
+                       (y:num) \/
+                       (Q:bool))
+              ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                  ((W:num->bool),(R:num->num->bool))
+                  (V:(char)list->num->bool)
+                  (Box (p:form))
+                  (w:num) \/
+                  (Q:bool)) /\
+         (!(w:num) (w':num).
+              (R:num->num->bool) (w:num) (w':num)
+              ==> (!(p:form).
+                       (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((W:num->bool),(R:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (Box (p:form))
+                       (w:num)
+                       ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                           ((W:num->bool),(R:num->num->bool))
+                           (V:(char)list->num->bool)
+                           (p:form)
+                           (w':num))) /\
+         (!(p:form) (w:num).
+              (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+              ((W:num->bool),(R:num->num->bool))
+              (V:(char)list->num->bool)
+              (Box (p:form))
+              (w:num)
+              ==> (!(w':num).
+                       (R:num->num->bool) (w:num) (w':num)
+                       ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                           ((W:num->bool),(R:num->num->bool))
+                           (V:(char)list->num->bool)
+                           (p:form)
+                           (w':num))) /\
+         (w:num) IN (W:num->bool)
+         ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+             ((W:num->bool),(R:num->num->bool))
+             (V:(char)list->num->bool)
+             (p:form)
+             (w:num))
+    ==> (|-- :form->bool) (p:form) [1]
+proof
+  let p be form;
+  (!(W:num->bool) (R:num->num->bool) (V:(char)list->num->bool) 
+       (w:num).
+       (!(x:num) (y:num) (z:num).
+            (R:num->num->bool) (y:num) (z:num) /\
+            (R:num->num->bool) (x:num) (y:num)
+            ==> (R:num->num->bool) (x:num) (z:num)) /\
+       (!(p:form) (w:num).
+            (w:num) IN (W:num->bool) /\
+            (!(y:num).
+                 (y:num) IN (W:num->bool) /\
+                 (R:num->num->bool) (w:num) (y:num) /\
+                 (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                 ((W:num->bool),(R:num->num->bool))
+                 (V:(char)list->num->bool)
+                 (Box (p:form))
+                 (y:num)
+                 ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((W:num->bool),(R:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (p:form)
+                     (y:num))
+            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                ((W:num->bool),(R:num->num->bool))
+                (V:(char)list->num->bool)
+                (Box (p:form))
+                (w:num)) /\
+       (!(Q:bool) (p:form) (w:num).
+            (w:num) IN (W:num->bool) /\
+            (!(y:num).
+                 (y:num) IN (W:num->bool) /\
+                 (R:num->num->bool) (w:num) (y:num) /\
+                 (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                 ((W:num->bool),(R:num->num->bool))
+                 (V:(char)list->num->bool)
+                 (Box (p:form))
+                 (y:num)
+                 ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((W:num->bool),(R:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (p:form)
+                     (y:num) \/
+                     (Q:bool))
+            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                ((W:num->bool),(R:num->num->bool))
+                (V:(char)list->num->bool)
+                (Box (p:form))
+                (w:num) \/
+                (Q:bool)) /\
+       (!(w:num) (w':num).
+            (R:num->num->bool) (w:num) (w':num)
+            ==> (!(p:form).
+                     (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((W:num->bool),(R:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (Box (p:form))
+                     (w:num)
+                     ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((W:num->bool),(R:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (p:form)
+                         (w':num))) /\
+       (!(p:form) (w:num).
+            (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+            ((W:num->bool),(R:num->num->bool))
+            (V:(char)list->num->bool)
+            (Box (p:form))
+            (w:num)
+            ==> (!(w':num).
+                     (R:num->num->bool) (w:num) (w':num)
+                     ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((W:num->bool),(R:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (p:form)
+                         (w':num))) /\
+       (w:num) IN (W:num->bool)
+       ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+           ((W:num->bool),(R:num->num->bool))
+           (V:(char)list->num->bool)
+           (p:form)
+           (w:num))
+  ==> (|-- :form->bool) (p:form) [2]
+  proof
+    assume !(W:num->bool) (R:num->num->bool) (V:(char)list->num->bool) 
+               (w:num).
+               (!(x:num) (y:num) (z:num).
+                    (R:num->num->bool) (y:num) (z:num) /\
+                    (R:num->num->bool) (x:num) (y:num)
+                    ==> (R:num->num->bool) (x:num) (z:num)) /\
+               (!(p:form) (w:num).
+                    (w:num) IN (W:num->bool) /\
+                    (!(y:num).
+                         (y:num) IN (W:num->bool) /\
+                         (R:num->num->bool) (w:num) (y:num) /\
+                         (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((W:num->bool),(R:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (Box (p:form))
+                         (y:num)
+                         ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                             ((W:num->bool),(R:num->num->bool))
+                             (V:(char)list->num->bool)
+                             (p:form)
+                             (y:num))
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((W:num->bool),(R:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num)) /\
+               (!(Q:bool) (p:form) (w:num).
+                    (w:num) IN (W:num->bool) /\
+                    (!(y:num).
+                         (y:num) IN (W:num->bool) /\
+                         (R:num->num->bool) (w:num) (y:num) /\
+                         (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((W:num->bool),(R:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (Box (p:form))
+                         (y:num)
+                         ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                             ((W:num->bool),(R:num->num->bool))
+                             (V:(char)list->num->bool)
+                             (p:form)
+                             (y:num) \/
+                             (Q:bool))
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((W:num->bool),(R:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num) \/
+                        (Q:bool)) /\
+               (!(w:num) (w':num).
+                    (R:num->num->bool) (w:num) (w':num)
+                    ==> (!(p:form).
+                             (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                             ((W:num->bool),(R:num->num->bool))
+                             (V:(char)list->num->bool)
+                             (Box (p:form))
+                             (w:num)
+                             ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                 ((W:num->bool),(R:num->num->bool))
+                                 (V:(char)list->num->bool)
+                                 (p:form)
+                                 (w':num))) /\
+               (!(p:form) (w:num).
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((W:num->bool),(R:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (w:num)
+                    ==> (!(w':num).
+                             (R:num->num->bool) (w:num) (w':num)
+                             ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                 ((W:num->bool),(R:num->num->bool))
+                                 (V:(char)list->num->bool)
+                                 (p:form)
+                                 (w':num))) /\
+               (w:num) IN (W:num->bool)
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((W:num->bool),(R:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (p:form)
+                   (w:num) [3];
+    !(p1:num->bool) (p2:num->num->bool).
+        (ITF:(num->bool)#(num->num->bool)->bool)
+        ((p1:num->bool),(p2:num->num->bool))
+        ==> (!(V:(char)list->num->bool) (w:num).
+                 (w:num) IN (p1:num->bool)
+                 ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((p1:num->bool),(p2:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (p:form)
+                     (w:num)) [4]
+    proof
+      let p1 be num->bool;
+      let p2 be num->num->bool;
+      (ITF:(num->bool)#(num->num->bool)->bool)
+      ((p1:num->bool),(p2:num->num->bool))
+      ==> (!(V:(char)list->num->bool) (w:num).
+               (w:num) IN (p1:num->bool)
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (p:form)
+                   (w:num)) [5]
+      proof
+        assume (ITF:(num->bool)#(num->num->bool)->bool)
+               ((p1:num->bool),(p2:num->num->bool)) [6];
+        !(V:(char)list->num->bool) (w:num).
+            (w:num) IN (p1:num->bool)
+            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                ((p1:num->bool),(p2:num->num->bool))
+                (V:(char)list->num->bool)
+                (p:form)
+                (w:num) [7]
+        proof
+          let V be (char)list->num->bool;
+          let w be num;
+          assume (w:num) IN (p1:num->bool) [8];
+          !(x:num) (y:num) (z:num).
+              (p2:num->num->bool) (y:num) (z:num) /\
+              (p2:num->num->bool) (x:num) (y:num)
+              ==> (p2:num->num->bool) (x:num) (z:num) [9]
+            by MIZ3_HOL_CONTEXT ["itf"; ""] (ASM_MESON_TAC [ITF]),6,8;
+          !(p:form) (w':num).
+              (!(y:num).
+                   (y:num) IN (p1:num->bool) /\
+                   (p2:num->num->bool) (w':num) (y:num) /\
+                   (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (y:num)
+                   ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((p1:num->bool),(p2:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (p:form)
+                       (y:num))
+              ==> (w':num) IN (p1:num->bool)
+              ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                  ((p1:num->bool),(p2:num->num->bool))
+                  (V:(char)list->num->bool)
+                  (Box (p:form))
+                  (w':num) [10]
+          proof
+            let p be form;
+            let w' be num;
+            assume !(y:num).
+                       (y:num) IN (p1:num->bool) /\
+                       (p2:num->num->bool) (w':num) (y:num) /\
+                       (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((p1:num->bool),(p2:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (Box (p:form))
+                       (y:num)
+                       ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                           ((p1:num->bool),(p2:num->num->bool))
+                           (V:(char)list->num->bool)
+                           (p:form)
+                           (y:num) [11];
+            assume (w':num) IN (p1:num->bool) [12];
+            !(y:num).
+                (y:num) IN (p1:num->bool) /\
+                (p2:num->num->bool) (w':num) (y:num)
+                ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (p:form)
+                    (y:num) [13]
+              by MIZ3_HOL_CONTEXT ["itf"; ""; ""; ""] (ASM_MESON_TAC []),6,8,12,11;
+            !(y:num).
+                (y:num) IN (p1:num->bool) /\
+                (p2:num->num->bool) (w':num) (y:num)
+                ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form) --> (p:form))
+                    (y:num) [14]
+              by MIZ3_HOL_BRANCHES ["itf"; ""; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),6,8,12,11,13;
+          qed
+            by MIZ3_HOL_BRANCHES ["itf"; ""; ""; ""] 1 (exec_tactic "let HOLDS_BOX_EQ =\n  prove\n    ((parse_term\n        \"!W R p w:A.\\n       ITF (W,R) /\\\\ w IN W\\n       ==> (holds (W,R) V (Box p) w <=>\\n            (!y. y IN W /\\\\ R w y ==> holds (W,R) V (Box p --> p) y))\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (thenl_\n                           (then_\n                              (thenl_\n                                 (then_\n                                    (then_ (INTRO_TAC \"!W R p w; WR w\")\n                                       (REWRITE_TAC [holds])) EQ_TAC)\n                                 [MESON_TAC []; ALL_TAC])\n                              (CLAIM_TAC \"tnt\"\n                                 (parse_term \"TRANSNT(W:A->bool,R)\")))\n                           [then_ (MATCH_MP_TAC ITF_NT) (ASM_REWRITE_TAC []);\n                           ALL_TAC]) (REPEAT STRIP_TAC))\n                     (MATCH_MP_TAC\n                        (REWRITE_RULE\n                           [holds_in; holds; RIGHT_IMP_FORALL_THM; IMP_IMP]\n                           TRANSNT_IMP_LOB))) (EXISTS_TAC (parse_term \"w:A\")))\n               (HYP_TAC \"tnt\" (REWRITE_RULE [TRANSNT]))) (ASM_REWRITE_TAC []))\n         (ASM_MESON_TAC []))) in\nASM_SIMP_TAC [HOLDS_BOX_EQ]"),6,8,12,11,14;
+          !(p:form) (w:num).
+              (w:num) IN (p1:num->bool) /\
+              (!(y:num).
+                   (y:num) IN (p1:num->bool) /\
+                   (p2:num->num->bool) (w:num) (y:num) /\
+                   (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (y:num)
+                   ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((p1:num->bool),(p2:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (p:form)
+                       (y:num))
+              ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                  ((p1:num->bool),(p2:num->num->bool))
+                  (V:(char)list->num->bool)
+                  (Box (p:form))
+                  (w:num) [15]
+            by MIZ3_HOL_BRANCHES ["itf"; ""] 1 (REPEAT STRIP_TAC),6,8,10;
+          (!(p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num))
+          ==> (!(Q:bool) (p:form) (w:num).
+                   (w:num) IN (p1:num->bool) /\
+                   (!(y:num).
+                        (y:num) IN (p1:num->bool) /\
+                        (p2:num->num->bool) (w:num) (y:num) /\
+                        (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (y:num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (y:num) \/
+                            (Q:bool))
+                   ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                       ((p1:num->bool),(p2:num->num->bool))
+                       (V:(char)list->num->bool)
+                       (Box (p:form))
+                       (w:num) \/
+                       (Q:bool)) /\
+              (!(w:num) (w':num).
+                   (p2:num->num->bool) (w:num) (w':num)
+                   ==> (!(p:form).
+                            (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (Box (p:form))
+                            (w:num)
+                            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                ((p1:num->bool),(p2:num->num->bool))
+                                (V:(char)list->num->bool)
+                                (p:form)
+                                (w':num))) /\
+              (!(p:form) (w:num).
+                   (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num)
+                   ==> (!(w':num).
+                            (p2:num->num->bool) (w:num) (w':num)
+                            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                ((p1:num->bool),(p2:num->num->bool))
+                                (V:(char)list->num->bool)
+                                (p:form)
+                                (w':num))) [16]
+          proof
+            assume !(p:form) (w:num).
+                       (w:num) IN (p1:num->bool) /\
+                       (!(y:num).
+                            (y:num) IN (p1:num->bool) /\
+                            (p2:num->num->bool) (w:num) (y:num) /\
+                            (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (Box (p:form))
+                            (y:num)
+                            ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                ((p1:num->bool),(p2:num->num->bool))
+                                (V:(char)list->num->bool)
+                                (p:form)
+                                (y:num))
+                       ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                           ((p1:num->bool),(p2:num->num->bool))
+                           (V:(char)list->num->bool)
+                           (Box (p:form))
+                           (w:num) [17];
+            (!(p:form) (w:num).
+                 (w:num) IN (p1:num->bool) /\
+                 (!(y:num).
+                      (y:num) IN (p1:num->bool) /\
+                      (p2:num->num->bool) (w:num) (y:num) /\
+                      (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                      ((p1:num->bool),(p2:num->num->bool))
+                      (V:(char)list->num->bool)
+                      (Box (p:form))
+                      (y:num)
+                      ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                          ((p1:num->bool),(p2:num->num->bool))
+                          (V:(char)list->num->bool)
+                          (p:form)
+                          (y:num))
+                 ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((p1:num->bool),(p2:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (Box (p:form))
+                     (w:num))
+            ==> (!(Q:bool) (p:form) (w:num).
+                     (w:num) IN (p1:num->bool) /\
+                     (!(y:num).
+                          (y:num) IN (p1:num->bool) /\
+                          (p2:num->num->bool) (w:num) (y:num) /\
+                          (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                          ((p1:num->bool),(p2:num->num->bool))
+                          (V:(char)list->num->bool)
+                          (Box (p:form))
+                          (y:num)
+                          ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                              ((p1:num->bool),(p2:num->num->bool))
+                              (V:(char)list->num->bool)
+                              (p:form)
+                              (y:num) \/
+                              (Q:bool))
+                     ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((p1:num->bool),(p2:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (Box (p:form))
+                         (w:num) \/
+                         (Q:bool)) [18]
+              by MIZ3_HOL_CONTEXT ["itf"; ""] (MESON_TAC []),6,8;
+            !(Q:bool) (p:form) (w:num).
+                (w:num) IN (p1:num->bool) /\
+                (!(y:num).
+                     (y:num) IN (p1:num->bool) /\
+                     (p2:num->num->bool) (w:num) (y:num) /\
+                     (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((p1:num->bool),(p2:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (Box (p:form))
+                     (y:num)
+                     ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((p1:num->bool),(p2:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (p:form)
+                         (y:num) \/
+                         (Q:bool))
+                ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (w:num) \/
+                    (Q:bool) [19]
+              by MIZ3_HOL_BRANCHES ["itf"; ""; ""] 1 (POP_ASSUM MP_TAC),6,8,17,18;
+            (!(w:num) (w':num).
+                 (p2:num->num->bool) (w:num) (w':num)
+                 ==> (!(p:form).
+                          (!(w':num).
+                               (w':num) IN (p1:num->bool) /\
+                               (p2:num->num->bool) (w:num) (w':num)
+                               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                   ((p1:num->bool),(p2:num->num->bool))
+                                   (V:(char)list->num->bool)
+                                   (p:form)
+                                   (w':num))
+                          ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                              ((p1:num->bool),(p2:num->num->bool))
+                              (V:(char)list->num->bool)
+                              (p:form)
+                              (w':num))) /\
+            (!(p:form) (w:num).
+                 (!(w':num).
+                      (w':num) IN (p1:num->bool) /\
+                      (p2:num->num->bool) (w:num) (w':num)
+                      ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                          ((p1:num->bool),(p2:num->num->bool))
+                          (V:(char)list->num->bool)
+                          (p:form)
+                          (w':num))
+                 ==> (!(w':num).
+                          (p2:num->num->bool) (w:num) (w':num)
+                          ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                              ((p1:num->bool),(p2:num->num->bool))
+                              (V:(char)list->num->bool)
+                              (p:form)
+                              (w':num))) [20]
+              by MIZ3_HOL_CONTEXT ["itf"; ""; ""] (ASM_MESON_TAC [ITF]),6,8,17;
+            (!(w:num) (w':num).
+                 (p2:num->num->bool) (w:num) (w':num)
+                 ==> (!(p:form).
+                          (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                          ((p1:num->bool),(p2:num->num->bool))
+                          (V:(char)list->num->bool)
+                          (Box (p:form))
+                          (w:num)
+                          ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                              ((p1:num->bool),(p2:num->num->bool))
+                              (V:(char)list->num->bool)
+                              (p:form)
+                              (w':num))) /\
+            (!(p:form) (w:num).
+                 (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                 ((p1:num->bool),(p2:num->num->bool))
+                 (V:(char)list->num->bool)
+                 (Box (p:form))
+                 (w:num)
+                 ==> (!(w':num).
+                          (p2:num->num->bool) (w:num) (w':num)
+                          ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                              ((p1:num->bool),(p2:num->num->bool))
+                              (V:(char)list->num->bool)
+                              (p:form)
+                              (w':num))) [21]
+              by MIZ3_HOL_BRANCHES ["itf"; ""; ""] 1 (ONCE_REWRITE_TAC [holds]),6,8,17,20;
+          qed
+            by MIZ3_HOL_BRANCHES ["itf"; ""; ""] 2 (CONJ_TAC),6,8,17,19,21;
+          (!(p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num)) /\
+          ((!(p:form) (w:num).
+                (w:num) IN (p1:num->bool) /\
+                (!(y:num).
+                     (y:num) IN (p1:num->bool) /\
+                     (p2:num->num->bool) (w:num) (y:num) /\
+                     (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                     ((p1:num->bool),(p2:num->num->bool))
+                     (V:(char)list->num->bool)
+                     (Box (p:form))
+                     (y:num)
+                     ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((p1:num->bool),(p2:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (p:form)
+                         (y:num))
+                ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (w:num))
+           ==> (!(Q:bool) (p:form) (w:num).
+                    (w:num) IN (p1:num->bool) /\
+                    (!(y:num).
+                         (y:num) IN (p1:num->bool) /\
+                         (p2:num->num->bool) (w:num) (y:num) /\
+                         (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                         ((p1:num->bool),(p2:num->num->bool))
+                         (V:(char)list->num->bool)
+                         (Box (p:form))
+                         (y:num)
+                         ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                             ((p1:num->bool),(p2:num->num->bool))
+                             (V:(char)list->num->bool)
+                             (p:form)
+                             (y:num) \/
+                             (Q:bool))
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num) \/
+                        (Q:bool)) /\
+               (!(w:num) (w':num).
+                    (p2:num->num->bool) (w:num) (w':num)
+                    ==> (!(p:form).
+                             (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                             ((p1:num->bool),(p2:num->num->bool))
+                             (V:(char)list->num->bool)
+                             (Box (p:form))
+                             (w:num)
+                             ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                 ((p1:num->bool),(p2:num->num->bool))
+                                 (V:(char)list->num->bool)
+                                 (p:form)
+                                 (w':num))) /\
+               (!(p:form) (w:num).
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (w:num)
+                    ==> (!(w':num).
+                             (p2:num->num->bool) (w:num) (w':num)
+                             ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                                 ((p1:num->bool),(p2:num->num->bool))
+                                 (V:(char)list->num->bool)
+                                 (p:form)
+                                 (w':num)))) [22]
+            by MIZ3_HOL_BRANCHES ["itf"; ""] 2 (CONJ_TAC),6,8,15,16;
+          (!(p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num)) /\
+          (!(Q:bool) (p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num) \/
+                        (Q:bool))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num) \/
+                   (Q:bool)) /\
+          (!(w:num) (w':num).
+               (p2:num->num->bool) (w:num) (w':num)
+               ==> (!(p:form).
+                        (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) /\
+          (!(p:form) (w:num).
+               (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+               ((p1:num->bool),(p2:num->num->bool))
+               (V:(char)list->num->bool)
+               (Box (p:form))
+               (w:num)
+               ==> (!(w':num).
+                        (p2:num->num->bool) (w:num) (w':num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) [23]
+            by MIZ3_HOL_BRANCHES ["itf"; ""] 1 (MATCH_MP_TAC (MESON [] (parse_term "P /\\ (P ==> Q) ==> P /\\ Q"))),6,8,22;
+          (!(x:num) (y:num) (z:num).
+               (p2:num->num->bool) (y:num) (z:num) /\
+               (p2:num->num->bool) (x:num) (y:num)
+               ==> (p2:num->num->bool) (x:num) (z:num)) /\
+          (!(p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num)) /\
+          (!(Q:bool) (p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num) \/
+                        (Q:bool))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num) \/
+                   (Q:bool)) /\
+          (!(w:num) (w':num).
+               (p2:num->num->bool) (w:num) (w':num)
+               ==> (!(p:form).
+                        (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) /\
+          (!(p:form) (w:num).
+               (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+               ((p1:num->bool),(p2:num->num->bool))
+               (V:(char)list->num->bool)
+               (Box (p:form))
+               (w:num)
+               ==> (!(w':num).
+                        (p2:num->num->bool) (w:num) (w':num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) [24]
+            by MIZ3_HOL_BRANCHES ["itf"; ""] 2 (CONJ_TAC),6,8,9,23;
+          (!(x:num) (y:num) (z:num).
+               (p2:num->num->bool) (y:num) (z:num) /\
+               (p2:num->num->bool) (x:num) (y:num)
+               ==> (p2:num->num->bool) (x:num) (z:num)) /\
+          (!(p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num)) /\
+          (!(Q:bool) (p:form) (w:num).
+               (w:num) IN (p1:num->bool) /\
+               (!(y:num).
+                    (y:num) IN (p1:num->bool) /\
+                    (p2:num->num->bool) (w:num) (y:num) /\
+                    (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                    ((p1:num->bool),(p2:num->num->bool))
+                    (V:(char)list->num->bool)
+                    (Box (p:form))
+                    (y:num)
+                    ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (p:form)
+                        (y:num) \/
+                        (Q:bool))
+               ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                   ((p1:num->bool),(p2:num->num->bool))
+                   (V:(char)list->num->bool)
+                   (Box (p:form))
+                   (w:num) \/
+                   (Q:bool)) /\
+          (!(w:num) (w':num).
+               (p2:num->num->bool) (w:num) (w':num)
+               ==> (!(p:form).
+                        (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                        ((p1:num->bool),(p2:num->num->bool))
+                        (V:(char)list->num->bool)
+                        (Box (p:form))
+                        (w:num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) /\
+          (!(p:form) (w:num).
+               (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+               ((p1:num->bool),(p2:num->num->bool))
+               (V:(char)list->num->bool)
+               (Box (p:form))
+               (w:num)
+               ==> (!(w':num).
+                        (p2:num->num->bool) (w:num) (w':num)
+                        ==> (holds:(num->bool)#(num->num->bool)->((char)list->num->bool)->form->num->bool)
+                            ((p1:num->bool),(p2:num->num->bool))
+                            (V:(char)list->num->bool)
+                            (p:form)
+                            (w':num))) /\
+          (w:num) IN (p1:num->bool) [25]
+            by MIZ3_HOL_BRANCHES ["itf"; ""] 1 (ASM_REWRITE_TAC []),6,8,24;
+        qed
+          by MIZ3_HOL_BRANCHES [""; "itf"; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),3,6,8,25;
+      qed by MIZ3_HOL_BRANCHES [""; "itf"] 1 (REPEAT STRIP_TAC),3,6,7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (INTRO_TAC "itf"),3,5;
+    (ITF:(num->bool)#(num->num->bool)->bool) |= (p:form) [26]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [valid; FORALL_PAIR_THM; holds_in]),3,4;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let COMPLETENESS_THEOREM_NUM =\n  REWRITE_RULE [num_INFINITE]\n    (INST_TYPE [((parse_type \"num\"), (parse_type \"A\"))]\n       COMPLETENESS_THEOREM_GEN) in\nMATCH_MP_TAC COMPLETENESS_THEOREM_NUM"),3,26;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_IMP]),2;
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* The work horse of the tactic.                                             *)
@@ -301,56 +1310,77 @@ let GL_RULE (tm:term) : thm =
 (* its own consistency                                                       *)
 (*---------------------------------------------------------------------------*)
 
-let GL_second_incompleteness_theorem = time GL_RULE
-  `|-- (Not (Box False) --> Not (Box (Diam True)))`;;
+let GL_second_incompleteness_theorem = (Miz3_inline.theorem "@binding:GL/decid.ml:304:4:GL_second_incompleteness_theorem:0" {miz|(|-- :form->bool) (Not Box (False:form) --> Not Box Diam (True:form)) [1] by ACCEPT_TAC (time GL_RULE (parse_term "|-- (Not (Box False) --> Not (Box (Diam True)))"));
+|miz});;
 
 (*---------------------------------------------------------------------------*)
 (* PA ignores unprovability statements                                       *)
 (*---------------------------------------------------------------------------*)
 
-let GL_PA_ignorance = time GL_RULE
-  `!p. |-- ((Box False) <-> Box (Diam p))`;;
+let GL_PA_ignorance = (Miz3_inline.theorem "@binding:GL/decid.ml:311:4:GL_PA_ignorance:0" {miz|!(p:form). (|-- :form->bool) (Box (False:form) <-> Box Diam (p:form)) [1] by ACCEPT_TAC (time GL_RULE (parse_term "!p. |-- ((Box False) <-> Box (Diam p))"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* If PA does not prove its inconsistency, then its consistency is           *)
 (*   undecidable.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let GL_PA_undecidability_of_consistency = time GL_RULE
-  `|-- ( Not (Box (Box False))
-         --> Not (Box (Not (Box False))) &&
-             Not (Box (Not (Not (Box False)))) )`;;
+let GL_PA_undecidability_of_consistency = (Miz3_inline.theorem "@binding:GL/decid.ml:319:4:GL_PA_undecidability_of_consistency:0" {miz|(|-- :form->bool)
+(Not Box Box (False:form) -->
+ Not Box Not Box (False:form) && Not Box Not Not Box (False:form)) [1] by ACCEPT_TAC (time GL_RULE
+  (parse_term
+     "|-- ( Not (Box (Box False))\n         --> Not (Box (Not (Box False))) &&\n             Not (Box (Not (Not (Box False)))) )"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* If a sentence is equivalent to its own unprovability, and if PA does not  *)
 (* prove its inconsistency, then that sentence is undecidable.               *)
 (* ------------------------------------------------------------------------- *)
 
-let GL_undecidability_of_Godels_formula = time GL_RULE
-  `!p. |-- ( Box (p <-> Not (Box p)) && Not (Box (Box False))
-             --> Not (Box p) && Not (Box (Not p)) )`;;
+let GL_undecidability_of_Godels_formula = (Miz3_inline.theorem "@binding:GL/decid.ml:329:4:GL_undecidability_of_Godels_formula:0" {miz|!(p:form).
+    (|-- :form->bool)
+    (Box ((p:form) <-> Not Box (p:form)) && Not Box Box (False:form) -->
+     Not Box (p:form) && Not Box Not (p:form)) [1] by ACCEPT_TAC (time GL_RULE
+  (parse_term
+     "!p. |-- ( Box (p <-> Not (Box p)) && Not (Box (Box False))\n             --> Not (Box p) && Not (Box (Not p)) )"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* If a reflection principle implies the second iterated consistency         *)
 (*   assertion, then the converse implication holds too.                     *)
 (* ------------------------------------------------------------------------- *)
 
-let GL_reflection_and_iterated_consistency = time GL_RULE
-  `!p. |-- ( Box ((Box p --> p) --> Diam (Diam True))
-             --> (Diam (Diam True) --> (Box p --> p)) )`;;
+let GL_reflection_and_iterated_consistency = (Miz3_inline.theorem "@binding:GL/decid.ml:338:4:GL_reflection_and_iterated_consistency:0" {miz|!(p:form).
+    (|-- :form->bool)
+    (Box ((Box (p:form) --> (p:form)) --> Diam Diam (True:form)) -->
+     Diam Diam (True:form) -->
+     Box (p:form) -->
+     (p:form)) [1] by ACCEPT_TAC (time GL_RULE
+  (parse_term
+     "!p. |-- ( Box ((Box p --> p) --> Diam (Diam True))\n             --> (Diam (Diam True) --> (Box p --> p)) )"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* A Godel sentence is equiconsistent with a consistency statement           *)
 (* ------------------------------------------------------------------------- *)
 
-let GL_Godel_sentence_equiconsistent_consistency = time GL_RULE
-  `!p. |-- ( Box (p <-> Not (Box p)) <-> Box (p <-> Not (Box False)) )`;;
+let GL_Godel_sentence_equiconsistent_consistency = (Miz3_inline.theorem "@binding:GL/decid.ml:346:4:GL_Godel_sentence_equiconsistent_consistency:0" {miz|!(p:form).
+    (|-- :form->bool)
+    (Box ((p:form) <-> Not Box (p:form)) <->
+     Box ((p:form) <-> Not Box (False:form))) [1] by ACCEPT_TAC (time GL_RULE
+  (parse_term
+     "!p. |-- ( Box (p <-> Not (Box p)) <-> Box (p <-> Not (Box False)) )"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* For any arithmetical senteces p q, p is equivalent to unprovability       *)
 (* of q --> p iff p is equivalent to consistency of q                        *)
 (* ------------------------------------------------------------------------- *)
 
-let GL_arithmetical_fixpoint = time GL_RULE
-  `!p q. |-- ( Dotbox (p <-> Not (Box (q --> p))) <->
-               Dotbox (p <-> Diam q) )`;;
+let GL_arithmetical_fixpoint = (Miz3_inline.theorem "@binding:GL/decid.ml:354:4:GL_arithmetical_fixpoint:0" {miz|!(p:form) (q:form).
+    (|-- :form->bool)
+    (Dotbox ((p:form) <-> Not Box ((q:form) --> (p:form))) <->
+     Dotbox ((p:form) <-> Diam (q:form))) [1] by ACCEPT_TAC (time GL_RULE
+  (parse_term
+     "!p q. |-- ( Dotbox (p <-> Not (Box (q --> p))) <->\n               Dotbox (p <-> Diam q) )"));
+|miz});;

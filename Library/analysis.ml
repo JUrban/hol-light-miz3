@@ -21127,163 +21127,39 @@ let NET_ADD = Miz3_inline.prove(
         dorder g
         ==> (x --> x0)(mtop(mr1),g) /\ (y --> y0)(mtop(mr1),g)
             ==> ((\n. x(n) + y(n)) --> (x0 + y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3005:4:NET_ADD:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real).
-    (dorder:(A->A->bool)->bool) (g:A->A->bool)
-    ==> ((x:A->real) tends (x0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) /\
-        ((y:A->real) tends (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool))
-    ==> ((\(n:A).
-              (real_add:real->real->real) ((x:A->real) (n:A))
-              ((y:A->real) (n:A))) tends
-         (real_add:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [1]
+  ("@binding:Library/analysis.ml:3005:4:NET_ADD:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real). (dorder g
+==> (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g)
+==> ((\n. x n + y n) tends x0 + y0) (mtop mr1,g))
 proof
-  !(x:A->real) (y:A->real) (x0:real) (y0:real) (g:A->A->bool).
-      (dorder:(A->A->bool)->bool) (g:A->A->bool)
-      ==> ((x:A->real) tends (x0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) /\
-          ((y:A->real) tends (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool))
-      ==> ((\(n:A).
-                (real_add:real->real->real) ((x:A->real) (n:A))
-                ((y:A->real) (n:A))) tends
-           (real_add:real->real->real) (x0:real) (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) [2]
+  let g be A->A->bool;
+  let x be A->real;
+  let x0 be real;
+  let y be A->real;
+  let y0 be real;
+  assume dorder g [hyp];
+  ((\n. x n - x0) tends &0) (mtop mr1,g) /\
+  ((\n. y n - y0) tends &0) (mtop mr1,g)
+  ==> ((\n. (\n. x n + y n) n - (x0 + y0)) tends &0) (mtop mr1,g) [sufficient]
   proof
-    let x y be A->real;
-    let x0 y0 be real;
-    let g be A->A->bool;
-    assume (dorder:(A->A->bool)->bool) (g:A->A->bool) [3];
-    !(n:A).
-        (real_add:real->real->real)
-        ((\(n':A).
-              (real_sub:real->real->real) ((x:A->real) (n':A))
-              (x0:real))
-        (n:A))
-        ((\(n':A).
-              (real_sub:real->real->real) ((y:A->real) (n':A))
-              (y0:real))
-        (n:A)) =
-        (real_sub:real->real->real)
-        ((\(n':A).
-              (real_add:real->real->real) ((x:A->real) (n':A))
-              ((y:A->real) (n':A)))
-        (n:A))
-        ((real_add:real->real->real) (x0:real) (y0:real)) [4]
+    ((\n. (\n. x n - x0) n + (\n. y n - y0) n) tends &0) (mtop mr1,g)
+    ==> ((\n. (\n. x n + y n) n - (x0 + y0)) tends &0) (mtop mr1,g) [sufficient2]
     proof
-      let n be A;
-      (real_add:real->real->real)
-      ((real_add:real->real->real) ((x:A->real) (n:A))
-      ((real_neg:real->real) (x0:real)))
-      ((real_add:real->real->real) ((y:A->real) (n:A))
-      ((real_neg:real->real) (y0:real))) =
-      (real_add:real->real->real)
-      ((real_add:real->real->real) ((x:A->real) (n:A))
-      ((y:A->real) (n:A)))
-      ((real_add:real->real->real) ((real_neg:real->real) (x0:real))
-      ((real_neg:real->real) (y0:real))) [5]
-        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_ADD_AC]),3;
-      (real_add:real->real->real)
-      ((real_sub:real->real->real) ((x:A->real) (n:A)) (x0:real))
-      ((real_sub:real->real->real) ((y:A->real) (n:A)) (y0:real)) =
-      (real_sub:real->real->real)
-      ((real_add:real->real->real) ((x:A->real) (n:A))
-      ((y:A->real) (n:A)))
-      ((real_add:real->real->real) (x0:real) (y0:real)) [6]
-        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [real_sub; REAL_NEG_ADD]),3,5;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC),3,6;
-    ((\(n:A).
-          (real_add:real->real->real)
-          ((\(n':A).
-                (real_sub:real->real->real) ((x:A->real) (n':A))
-                (x0:real))
-          (n:A))
-          ((\(n':A).
-                (real_sub:real->real->real) ((y:A->real) (n':A))
-                (y0:real))
-          (n:A))) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) =
-    ((\(n:A).
-          (real_sub:real->real->real)
-          ((\(n':A).
-                (real_add:real->real->real) ((x:A->real) (n':A))
-                ((y:A->real) (n':A)))
-          (n:A))
-          ((real_add:real->real->real) (x0:real) (y0:real))) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [7] by MIZ3_HOL_BRANCHES [""] 1 (EQUAL_TAC),3,4;
-    ((\(n:A).
-          (real_add:real->real->real)
-          ((\(n':A).
-                (real_sub:real->real->real) ((x:A->real) (n':A))
-                (x0:real))
-          (n:A))
-          ((\(n':A).
-                (real_sub:real->real->real) ((y:A->real) (n':A))
-                (y0:real))
-          (n:A))) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool))
-    ==> ((\(n:A).
-              (real_sub:real->real->real)
-              ((\(n':A).
-                    (real_add:real->real->real) ((x:A->real) (n':A))
-                    ((y:A->real) (n':A)))
-              (n:A))
-              ((real_add:real->real->real) (x0:real) (y0:real))) tends
-         (real_of_num:num->real)0)
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [8]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC EQ_IMP),3,7;
-    ((\(n:A).
-          (real_sub:real->real->real) ((x:A->real) (n:A)) (x0:real)) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) /\
-    ((\(n:A).
-          (real_sub:real->real->real) ((y:A->real) (n:A)) (y0:real)) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool))
-    ==> ((\(n:A).
-              (real_sub:real->real->real)
-              ((\(n':A).
-                    (real_add:real->real->real) ((x:A->real) (n':A))
-                    ((y:A->real) (n':A)))
-              (n:A))
-              ((real_add:real->real->real) (x0:real) (y0:real))) tends
-         (real_of_num:num->real)0)
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [9]
-      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
-  (fun th ->
-     FIRST_ASSUM ((o) ((o) MP_TAC (C MATCH_MP th)) (MATCH_MP NET_NULL_ADD)))),3,8;
-    ((x:A->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) /\
-    ((y:A->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool))
-    ==> ((\(n:A).
-              (real_add:real->real->real) ((x:A->real) (n:A))
-              ((y:A->real) (n:A))) tends
-         (real_add:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [10]
-      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [NET_NULL]),3,9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT GEN_TAC),3,10;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+      ((\n. (\n. x n - x0) n + (\n. y n - y0) n) tends &0) (mtop mr1,g) <=>
+      ((\n. (\n. x n + y n) n - (x0 + y0)) tends &0) (mtop mr1,g) [sufficient3]
+      proof
+        now [sufficient4]
+          let n be A;
+          thus (\n. x n - x0) n + (\n. y n - y0) n = (\n. x n + y n) n - (x0 + y0)
+          proof
+            x n - x0 + y n - y0 = (x n + y n) - (x0 + y0) [sufficient5] by (REWRITE_TAC [real_sub; REAL_NEG_ADD] THEN REWRITE_TAC [REAL_ADD_AC]), hyp;
+          qed by BETA_TAC, hyp, sufficient5;
+        end;
+      qed by EQUAL_TAC, hyp, sufficient4;
+    qed by MATCH_MP_TAC EQ_IMP, sufficient3;
+  qed by DISCH_THEN
+    (fun th ->
+       FIRST_ASSUM ((o) ((o) MP_TAC (C MATCH_MP th)) (MATCH_MP NET_NULL_ADD))), hyp, sufficient2;
+qed by ONCE_REWRITE_TAC [NET_NULL], hyp, sufficient;
 |miz}));;
 
 let NET_NEG = Miz3_inline.prove(
@@ -21403,82 +21279,23 @@ let NET_SUB = Miz3_inline.prove(
       dorder g
       ==> (x --> x0)(mtop(mr1),g) /\ (y --> y0)(mtop(mr1),g)
           ==> ((\n. x(n) - y(n)) --> (x0 - y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3029:4:NET_SUB:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real).
-    (dorder:(A->A->bool)->bool) (g:A->A->bool)
-    ==> ((x:A->real) tends (x0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) /\
-        ((y:A->real) tends (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool))
-    ==> ((\(n:A).
-              (real_sub:real->real->real) ((x:A->real) (n:A))
-              ((y:A->real) (n:A))) tends
-         (real_sub:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [1]
+  ("@binding:Library/analysis.ml:3029:4:NET_SUB:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real). (dorder g
+==> (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g)
+==> ((\n. x n - y n) tends x0 - y0) (mtop mr1,g))
 proof
-  !(x:A->real) (y:A->real) (x0:real) (y0:real) (g:A->A->bool).
-      (dorder:(A->A->bool)->bool) (g:A->A->bool)
-      ==> ((x:A->real) tends (x0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) /\
-          ((y:A->real) tends (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool))
-      ==> ((\(n:A).
-                (real_sub:real->real->real) ((x:A->real) (n:A))
-                ((y:A->real) (n:A))) tends
-           (real_sub:real->real->real) (x0:real) (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) [2]
-  proof
-    let x y be A->real;
-    let x0 y0 be real;
-    let g be A->A->bool;
-    assume (dorder:(A->A->bool)->bool) (g:A->A->bool) [3];
-    assume ((x:A->real) tends (x0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) /\
-           ((y:A->real) tends (y0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) [4];
-    ((y:A->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),3,4;
-    ((\(n:A). (real_neg:real->real) ((y:A->real) (n:A))) tends
-     (real_neg:real->real) (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM (fun th -> ONCE_REWRITE_TAC [GSYM (MATCH_MP NET_NEG th)])),3,4,5;
-    ((x:A->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) /\
-    ((\(n:A). (real_neg:real->real) ((y:A->real) (n:A))) tends
-     (real_neg:real->real) (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),3,4,6;
-    ((\(n:A).
-          (real_add:real->real->real) ((x:A->real) (n:A))
-          ((\(n':A). (real_neg:real->real) ((y:A->real) (n':A))) (n:A))) tends
-     (real_add:real->real->real) (x0:real)
-     ((real_neg:real->real) (y0:real)))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_ADD))),3,4,7;
-    ((\(n:A).
-          (real_add:real->real->real) ((x:A->real) (n:A))
-          ((real_neg:real->real) ((y:A->real) (n:A)))) tends
-     (real_add:real->real->real) (x0:real)
-     ((real_neg:real->real) (y0:real)))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [9]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC
-  (EXACT_CONV [X_BETA_CONV (parse_term "n:A") (parse_term "--(y(n:A))")])),3,4,8;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_sub]),3,4,9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let g be A->A->bool;
+  let x be A->real;
+  let x0 be real;
+  let y be A->real;
+  let y0 be real;
+  assume dorder g [hyp];
+  assume (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g) [hyp2];
+  ((\n. --y n) tends --y0) (mtop mr1,g) [sufficient4] by (FIRST_ASSUM (fun th -> ONCE_REWRITE_TAC [GSYM (MATCH_MP NET_NEG th)]) THEN ASM_REWRITE_TAC []), hyp, hyp2;
+  (x tends x0) (mtop mr1,g) /\ ((\n. --y n) tends --y0) (mtop mr1,g) [sufficient3] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient4;
+  ((\n. x n + (\n. --y n) n) tends x0 + --y0) (mtop mr1,g) [sufficient2] by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_ADD)), hyp, hyp2, sufficient3;
+  ((\n. x n + --y n) tends x0 + --y0) (mtop mr1,g) [sufficient] by CONV_TAC
+    (EXACT_CONV [X_BETA_CONV (parse_term "n:A") (parse_term "--(y(n:A))")]), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [real_sub], sufficient;
 |miz}));;
 
 let NET_MUL = Miz3_inline.prove(
@@ -22943,86 +22760,26 @@ let NET_DIV = Miz3_inline.prove(
        ==> (x --> x0)(mtop(mr1),g) /\
            (y --> y0)(mtop(mr1),g) /\ ~(y0 = &0)
            ==> ((\n. x(n) / y(n)) --> (x0 / y0))(mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3135:4:NET_DIV:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real).
-    (dorder:(A->A->bool)->bool) (g:A->A->bool)
-    ==> ((x:A->real) tends (x0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) /\
-        ((y:A->real) tends (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) /\
-        ~((y0:real) = (real_of_num:num->real)0)
-    ==> ((\(n:A).
-              (real_div:real->real->real) ((x:A->real) (n:A))
-              ((y:A->real) (n:A))) tends
-         (real_div:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:A->A->bool)) [1]
+  ("@binding:Library/analysis.ml:3135:4:NET_DIV:0", {miz|!(g:A->A->bool) (x:A->real) (x0:real) (y:A->real) (y0:real). (dorder g
+==> (x tends x0) (mtop mr1,g) /\
+    (y tends y0) (mtop mr1,g) /\
+    ~(y0 = &0)
+==> ((\n. x n / y n) tends x0 / y0) (mtop mr1,g))
 proof
-  !(x:A->real) (y:A->real) (x0:real) (y0:real) (g:A->A->bool).
-      (dorder:(A->A->bool)->bool) (g:A->A->bool)
-      ==> ((x:A->real) tends (x0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) /\
-          ((y:A->real) tends (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) /\
-          ~((y0:real) = (real_of_num:num->real)0)
-      ==> ((\(n:A).
-                (real_div:real->real->real) ((x:A->real) (n:A))
-                ((y:A->real) (n:A))) tends
-           (real_div:real->real->real) (x0:real) (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) [2]
-  proof
-    let x y be A->real;
-    let x0 y0 be real;
-    let g be A->A->bool;
-    assume (dorder:(A->A->bool)->bool) (g:A->A->bool) [3];
-    assume ((x:A->real) tends (x0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) /\
-           ((y:A->real) tends (y0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) /\
-           ~((y0:real) = (real_of_num:num->real)0) [4];
-    ((y:A->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) /\
-    ~((y0:real) = (real_of_num:num->real)0) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),3,4;
-    ((\(n:A). (real_inv:real->real) ((y:A->real) (n:A))) tends
-     (real_inv:real->real) (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_INV))),3,4,5;
-    ((x:A->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) /\
-    ((\(n:A). (real_inv:real->real) ((y:A->real) (n:A))) tends
-     (real_inv:real->real) (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),3,4,6;
-    ((\(n:A).
-          (real_mul:real->real->real) ((x:A->real) (n:A))
-          ((\(n':A). (real_inv:real->real) ((y:A->real) (n':A))) (n:A))) tends
-     (real_mul:real->real->real) (x0:real)
-     ((real_inv:real->real) (y0:real)))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_MUL))),3,4,7;
-    ((\(n:A).
-          (real_mul:real->real->real) ((x:A->real) (n:A))
-          ((real_inv:real->real) ((y:A->real) (n:A)))) tends
-     (real_mul:real->real->real) (x0:real)
-     ((real_inv:real->real) (y0:real)))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:A->A->bool)) [9]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC
-  (EXACT_CONV [X_BETA_CONV (parse_term "n:A") (parse_term "inv(y(n:A))")])),3,4,8;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [real_div]),3,4,9;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let g be A->A->bool;
+  let x be A->real;
+  let x0 be real;
+  let y be A->real;
+  let y0 be real;
+  assume dorder g [hyp];
+  assume (x tends x0) (mtop mr1,g) /\ (y tends y0) (mtop mr1,g) /\ ~(y0 = &0) [hyp2];
+  ((\n. inv (y n)) tends inv y0) (mtop mr1,g) [sufficient4] by (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_INV)) THEN ASM_REWRITE_TAC []), hyp, hyp2;
+  (x tends x0) (mtop mr1,g) /\
+  ((\n. inv (y n)) tends inv y0) (mtop mr1,g) [sufficient3] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient4;
+  ((\n. x n * (\n. inv (y n)) n) tends x0 * inv y0) (mtop mr1,g) [sufficient2] by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_MUL)), hyp, hyp2, sufficient3;
+  ((\n. x n * inv (y n)) tends x0 * inv y0) (mtop mr1,g) [sufficient] by CONV_TAC
+    (EXACT_CONV [X_BETA_CONV (parse_term "n:A") (parse_term "inv(y(n:A))")]), hyp, hyp2, sufficient2;
+qed by REWRITE_TAC [real_div], sufficient;
 |miz}));;
 
 let NET_ABS = Miz3_inline.prove(
@@ -23555,289 +23312,309 @@ proof
     let g be A->A->bool;
     let x y be A->real;
     let x0 y0 be real;
-    assume (dorder:(A->A->bool)->bool) (g:A->A->bool) [3];
-    assume ((x:A->real) tends (x0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) /\
-           ((y:A->real) tends (y0:real))
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:A->A->bool)) /\
-           (?(N:A).
-                (g:A->A->bool) (N:A) (N:A) /\
-                (!(n:A).
-                     (g:A->A->bool) (n:A) (N:A)
-                     ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                         ((y:A->real) (n:A)))) [4];
-    (real_lt:real->real->bool) ((real_of_num:num->real)0)
-    ((real_sub:real->real->real) (x0:real) (y0:real))
-    ==> (F:bool) [5]
-    proof
-      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-             ((real_sub:real->real->real) (x0:real) (y0:real)) [6];
-      (?(N:A).
-           (g:A->A->bool) (N:A) (N:A) /\
-           (!(n:A).
-                (g:A->A->bool) (n:A) (N:A)
-                ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                    ((y:A->real) (n:A))))
-      ==> ((x:A->real) tends (x0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool)) /\
-          ((y:A->real) tends (y0:real))
-          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-           (g:A->A->bool))
-      ==> (F:bool) [7]
-      proof
-        assume ?(N:A).
-                   (g:A->A->bool) (N:A) (N:A) /\
-                   (!(n:A).
-                        (g:A->A->bool) (n:A) (N:A)
-                        ==> (real_le:real->real->bool)
-                            ((x:A->real) (n:A))
-                            ((y:A->real) (n:A))) [8];
-        !(N:A).
-            (g:A->A->bool) (N:A) (N:A)
-            ==> (!(n:A).
-                     (g:A->A->bool) (n:A) (N:A)
-                     ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                         ((y:A->real) (n:A)) /\
-                         (\(m:A).
-                              (real_lt:real->real->bool)
-                              ((mdist:(real)metric->real#real->real)
-                               (mr1:(real)metric)
-                              ((x:A->real) (m:A),(x0:real)))
-                              ((real_div:real->real->real)
-                               ((real_sub:real->real->real) (x0:real)
-                               (y0:real))
-                              ((real_of_num:num->real)2)) /\
-                              (real_lt:real->real->bool)
-                              ((mdist:(real)metric->real#real->real)
-                               (mr1:(real)metric)
-                              ((y:A->real) (m:A),(y0:real)))
-                              ((real_div:real->real->real)
-                               ((real_sub:real->real->real) (x0:real)
-                               (y0:real))
-                              ((real_of_num:num->real)2)))
-                         (n:A))
-            ==> (F:bool) [9]
-        proof
-          let N be A;
-          assume (g:A->A->bool) (N:A) (N:A) [10];
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) ((x:A->real) (N:A)) (x0:real)))
-          ((real_div:real->real->real)
-           ((real_sub:real->real->real) (x0:real) (y0:real))
-          ((real_of_num:num->real)2)) /\
-          (real_lt:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) ((y:A->real) (N:A)) (y0:real)))
-          ((real_div:real->real->real)
-           ((real_sub:real->real->real) (x0:real) (y0:real))
-          ((real_of_num:num->real)2))
-          ==> (real_le:real->real->bool) ((x:A->real) (N:A))
-              ((y:A->real) (N:A))
-          ==> (F:bool) [11]
-          proof
-            assume (real_lt:real->real->bool)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real) ((x:A->real) (N:A))
-                   (x0:real)))
-                   ((real_div:real->real->real)
-                    ((real_sub:real->real->real) (x0:real) (y0:real))
-                   ((real_of_num:num->real)2)) /\
-                   (real_lt:real->real->bool)
-                   ((real_abs:real->real)
-                   ((real_sub:real->real->real) ((y:A->real) (N:A))
-                   (y0:real)))
-                   ((real_div:real->real->real)
-                    ((real_sub:real->real->real) (x0:real) (y0:real))
-                   ((real_of_num:num->real)2)) [12];
-            (real_lt:real->real->bool) (y0:real) (x0:real) [13]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_LT]),3,6,10,12,6;
-            (real_lt:real->real->bool) (y0:real) (x0:real) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) ((y:A->real) (N:A)) (y0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2)) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) ((x:A->real) (N:A)) (x0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2)) [14]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,6,10,12,13;
-            ?(x0:real) (y0:real).
-                (real_lt:real->real->bool) (x0:real) (y0:real) /\
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real) ((y:A->real) (N:A))
-                (x0:real)))
-                ((real_div:real->real->real)
-                 ((real_sub:real->real->real) (y0:real) (x0:real))
-                ((real_of_num:num->real)2)) /\
-                (real_lt:real->real->bool)
-                ((real_abs:real->real)
-                ((real_sub:real->real->real) ((x:A->real) (N:A))
-                (y0:real)))
-                ((real_div:real->real->real)
-                 ((real_sub:real->real->real) (y0:real) (x0:real))
-                ((real_of_num:num->real)2)) [15]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "y0:real"; parse_term "x0:real"]),3,6,10,12,14;
-            (real_lt:real->real->bool) ((y:A->real) (N:A))
-            ((x:A->real) (N:A)) [16]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC ABS_BETWEEN2),3,6,10,12,15;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_NOT_LE]),3,6,10,12,16;
-          ~((real_le:real->real->bool) ((x:A->real) (N:A))
-            ((y:A->real) (N:A)) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) ((x:A->real) (N:A)) (x0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2)) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) ((y:A->real) (N:A)) (y0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2))) [17]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),3,6,10,11;
-          ~((real_le:real->real->bool) ((x:A->real) (N:A))
-            ((y:A->real) (N:A)) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (x0:real) ((x:A->real) (N:A))))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2)) /\
-            (real_lt:real->real->bool)
-            ((real_abs:real->real)
-            ((real_sub:real->real->real) (y0:real) ((y:A->real) (N:A))))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2))) [18]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [ABS_SUB]),3,6,10,17;
-          ~((real_le:real->real->bool) ((x:A->real) (N:A))
-            ((y:A->real) (N:A)) /\
-            (real_lt:real->real->bool)
-            ((mdist:(real)metric->real#real->real) (mr1:(real)metric)
-            ((x:A->real) (N:A),(x0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2)) /\
-            (real_lt:real->real->bool)
-            ((mdist:(real)metric->real#real->real) (mr1:(real)metric)
-            ((y:A->real) (N:A),(y0:real)))
-            ((real_div:real->real->real)
-             ((real_sub:real->real->real) (x0:real) (y0:real))
-            ((real_of_num:num->real)2))) [19]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [MR1_DEF]),3,6,10,18;
-          ((g:A->A->bool) (N:A) (N:A)
-           ==> (real_le:real->real->bool) ((x:A->real) (N:A))
-               ((y:A->real) (N:A)) /\
-               (real_lt:real->real->bool)
-               ((mdist:(real)metric->real#real->real)
-                (mr1:(real)metric)
-               ((x:A->real) (N:A),(x0:real)))
-               ((real_div:real->real->real)
-                ((real_sub:real->real->real) (x0:real) (y0:real))
-               ((real_of_num:num->real)2)) /\
-               (real_lt:real->real->bool)
-               ((mdist:(real)metric->real#real->real)
-                (mr1:(real)metric)
-               ((y:A->real) (N:A),(y0:real)))
-               ((real_div:real->real->real)
-                ((real_sub:real->real->real) (x0:real) (y0:real))
-               ((real_of_num:num->real)2)))
-          ==> (F:bool) [20]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),3,6,10,19;
-          (!(n:A).
-               (g:A->A->bool) (n:A) (N:A)
-               ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                   ((y:A->real) (n:A)) /\
-                   (real_lt:real->real->bool)
-                   ((mdist:(real)metric->real#real->real)
-                    (mr1:(real)metric)
-                   ((x:A->real) (n:A),(x0:real)))
-                   ((real_div:real->real->real)
-                    ((real_sub:real->real->real) (x0:real) (y0:real))
-                   ((real_of_num:num->real)2)) /\
-                   (real_lt:real->real->bool)
-                   ((mdist:(real)metric->real#real->real)
-                    (mr1:(real)metric)
-                   ((y:A->real) (n:A),(y0:real)))
-                   ((real_div:real->real->real)
-                    ((real_sub:real->real->real) (x0:real) (y0:real))
-                   ((real_of_num:num->real)2)))
-          ==> (F:bool) [21]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "N:A")))),3,6,10,20;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (BETA_TAC),3,6,10,21;
-        (?(N:A).
-             (g:A->A->bool) (N:A) (N:A) /\
-             (!(n:A).
-                  (g:A->A->bool) (n:A) (N:A)
-                  ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                      ((y:A->real) (n:A)) /\
-                      (\(m:A).
-                           (real_lt:real->real->bool)
-                           ((mdist:(real)metric->real#real->real)
-                            (mr1:(real)metric)
-                           ((x:A->real) (m:A),(x0:real)))
-                           ((real_div:real->real->real)
-                            ((real_sub:real->real->real) (x0:real)
-                            (y0:real))
-                           ((real_of_num:num->real)2)) /\
-                           (real_lt:real->real->bool)
-                           ((mdist:(real)metric->real#real->real)
-                            (mr1:(real)metric)
-                           ((y:A->real) (m:A),(y0:real)))
-                           ((real_div:real->real->real)
-                            ((real_sub:real->real->real) (x0:real)
-                            (y0:real))
-                           ((real_of_num:num->real)2)))
-                      (n:A)))
-        ==> (F:bool) [22]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
-  (X_CHOOSE_THEN (parse_term "N:A") (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),3,6,9;
-        (?(N:A).
-             (g:A->A->bool) (N:A) (N:A) /\
-             (!(n:A).
-                  (g:A->A->bool) (n:A) (N:A)
-                  ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                      ((y:A->real) (n:A)))) /\
-        (?(n:A).
-             (g:A->A->bool) (n:A) (n:A) /\
-             (!(m:A).
-                  (g:A->A->bool) (m:A) (n:A)
-                  ==> (real_lt:real->real->bool)
-                      ((mdist:(real)metric->real#real->real)
-                       (mr1:(real)metric)
-                      ((x:A->real) (m:A),(x0:real)))
-                      ((real_div:real->real->real)
-                       ((real_sub:real->real->real) (x0:real)
-                       (y0:real))
-                      ((real_of_num:num->real)2)) /\
-                      (real_lt:real->real->bool)
-                      ((mdist:(real)metric->real#real->real)
-                       (mr1:(real)metric)
-                      ((y:A->real) (m:A),(y0:real)))
-                      ((real_div:real->real->real)
-                       ((real_sub:real->real->real) (x0:real)
-                       (y0:real))
-                      ((real_of_num:num->real)2))))
-        ==> (F:bool) [23]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (DORDER_THEN MP_TAC)),3,6,22;
+    (dorder:(A->A->bool)->bool) (g:A->A->bool)
+    ==> ((x:A->real) tends (x0:real))
+        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+         (g:A->A->bool)) /\
+        ((y:A->real) tends (y0:real))
+        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+         (g:A->A->bool)) /\
         (?(N:A).
              (g:A->A->bool) (N:A) (N:A) /\
              (!(n:A).
                   (g:A->A->bool) (n:A) (N:A)
                   ==> (real_le:real->real->bool) ((x:A->real) (n:A))
                       ((y:A->real) (n:A))))
-        ==> (?(n:A).
+    ==> (real_le:real->real->bool) (x0:real) (y0:real) [3]
+    proof
+      assume (dorder:(A->A->bool)->bool) (g:A->A->bool) [4];
+      ((x:A->real) tends (x0:real))
+      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+       (g:A->A->bool)) /\
+      ((y:A->real) tends (y0:real))
+      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+       (g:A->A->bool)) /\
+      (?(N:A).
+           (g:A->A->bool) (N:A) (N:A) /\
+           (!(n:A).
+                (g:A->A->bool) (n:A) (N:A)
+                ==> (real_le:real->real->bool) ((x:A->real) (n:A))
+                    ((y:A->real) (n:A))))
+      ==> (real_le:real->real->bool) (x0:real) (y0:real) [5]
+      proof
+        assume ((x:A->real) tends (x0:real))
+               ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+                (g:A->A->bool)) /\
+               ((y:A->real) tends (y0:real))
+               ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+                (g:A->A->bool)) /\
+               (?(N:A).
+                    (g:A->A->bool) (N:A) (N:A) /\
+                    (!(n:A).
+                         (g:A->A->bool) (n:A) (N:A)
+                         ==> (real_le:real->real->bool)
+                             ((x:A->real) (n:A))
+                             ((y:A->real) (n:A)))) [6];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_sub:real->real->real) (x0:real) (y0:real))
+        ==> (F:bool) [7]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_sub:real->real->real) (x0:real) (y0:real)) [8];
+          (?(N:A).
+               (g:A->A->bool) (N:A) (N:A) /\
+               (!(n:A).
+                    (g:A->A->bool) (n:A) (N:A)
+                    ==> (real_le:real->real->bool) ((x:A->real) (n:A))
+                        ((y:A->real) (n:A))))
+          ==> ((x:A->real) tends (x0:real))
+              ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+               (g:A->A->bool)) /\
+              ((y:A->real) tends (y0:real))
+              ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+               (g:A->A->bool))
+          ==> (F:bool) [9]
+          proof
+            assume ?(N:A).
+                       (g:A->A->bool) (N:A) (N:A) /\
+                       (!(n:A).
+                            (g:A->A->bool) (n:A) (N:A)
+                            ==> (real_le:real->real->bool)
+                                ((x:A->real) (n:A))
+                                ((y:A->real) (n:A))) [10];
+            !(N:A).
+                (g:A->A->bool) (N:A) (N:A)
+                ==> (!(n:A).
+                         (g:A->A->bool) (n:A) (N:A)
+                         ==> (real_le:real->real->bool)
+                             ((x:A->real) (n:A))
+                             ((y:A->real) (n:A)) /\
+                             (\(m:A).
+                                  (real_lt:real->real->bool)
+                                  ((mdist:(real)metric->real#real->real)
+                                   (mr1:(real)metric)
+                                  ((x:A->real) (m:A),(x0:real)))
+                                  ((real_div:real->real->real)
+                                   ((real_sub:real->real->real)
+                                    (x0:real)
+                                   (y0:real))
+                                  ((real_of_num:num->real)2)) /\
+                                  (real_lt:real->real->bool)
+                                  ((mdist:(real)metric->real#real->real)
+                                   (mr1:(real)metric)
+                                  ((y:A->real) (m:A),(y0:real)))
+                                  ((real_div:real->real->real)
+                                   ((real_sub:real->real->real)
+                                    (x0:real)
+                                   (y0:real))
+                                  ((real_of_num:num->real)2)))
+                             (n:A))
+                ==> (F:bool) [11]
+            proof
+              let N be A;
+              assume (g:A->A->bool) (N:A) (N:A) [12];
+              (real_lt:real->real->bool)
+              ((real_abs:real->real)
+              ((real_sub:real->real->real) ((x:A->real) (N:A))
+              (x0:real)))
+              ((real_div:real->real->real)
+               ((real_sub:real->real->real) (x0:real) (y0:real))
+              ((real_of_num:num->real)2)) /\
+              (real_lt:real->real->bool)
+              ((real_abs:real->real)
+              ((real_sub:real->real->real) ((y:A->real) (N:A))
+              (y0:real)))
+              ((real_div:real->real->real)
+               ((real_sub:real->real->real) (x0:real) (y0:real))
+              ((real_of_num:num->real)2))
+              ==> (real_le:real->real->bool) ((x:A->real) (N:A))
+                  ((y:A->real) (N:A))
+              ==> (F:bool) [13]
+              proof
+                assume (real_lt:real->real->bool)
+                       ((real_abs:real->real)
+                       ((real_sub:real->real->real) ((x:A->real) (N:A))
+                       (x0:real)))
+                       ((real_div:real->real->real)
+                       ((real_sub:real->real->real) (x0:real) (y0:real))
+                       ((real_of_num:num->real)2)) /\
+                       (real_lt:real->real->bool)
+                       ((real_abs:real->real)
+                       ((real_sub:real->real->real) ((y:A->real) (N:A))
+                       (y0:real)))
+                       ((real_div:real->real->real)
+                       ((real_sub:real->real->real) (x0:real) (y0:real))
+                       ((real_of_num:num->real)2)) [14];
+                (real_lt:real->real->bool) (y0:real) (x0:real) [15]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_LT]),4,8,12,14,8;
+                (real_lt:real->real->bool) (y0:real) (x0:real) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) ((y:A->real) (N:A))
+                (y0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2)) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) ((x:A->real) (N:A))
+                (x0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2)) [16]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,8,12,14,15;
+                ?(x0:real) (y0:real).
+                    (real_lt:real->real->bool) (x0:real) (y0:real) /\
+                    (real_lt:real->real->bool)
+                    ((real_abs:real->real)
+                    ((real_sub:real->real->real) ((y:A->real) (N:A))
+                    (x0:real)))
+                    ((real_div:real->real->real)
+                     ((real_sub:real->real->real) (y0:real) (x0:real))
+                    ((real_of_num:num->real)2)) /\
+                    (real_lt:real->real->bool)
+                    ((real_abs:real->real)
+                    ((real_sub:real->real->real) ((x:A->real) (N:A))
+                    (y0:real)))
+                    ((real_div:real->real->real)
+                     ((real_sub:real->real->real) (y0:real) (x0:real))
+                    ((real_of_num:num->real)2)) [17]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "y0:real"; parse_term "x0:real"]),4,8,12,14,16;
+                (real_lt:real->real->bool) ((y:A->real) (N:A))
+                ((x:A->real) (N:A)) [18]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC ABS_BETWEEN2),4,8,12,14,17;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [REAL_NOT_LE]),4,8,12,14,18;
+              ~((real_le:real->real->bool) ((x:A->real) (N:A))
+                ((y:A->real) (N:A)) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) ((x:A->real) (N:A))
+                (x0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2)) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) ((y:A->real) (N:A))
+                (y0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2))) [19]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),4,8,12,13;
+              ~((real_le:real->real->bool) ((x:A->real) (N:A))
+                ((y:A->real) (N:A)) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) (x0:real)
+                ((x:A->real) (N:A))))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2)) /\
+                (real_lt:real->real->bool)
+                ((real_abs:real->real)
+                ((real_sub:real->real->real) (y0:real)
+                ((y:A->real) (N:A))))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2))) [20]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [ABS_SUB]),4,8,12,19;
+              ~((real_le:real->real->bool) ((x:A->real) (N:A))
+                ((y:A->real) (N:A)) /\
+                (real_lt:real->real->bool)
+                ((mdist:(real)metric->real#real->real)
+                 (mr1:(real)metric)
+                ((x:A->real) (N:A),(x0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2)) /\
+                (real_lt:real->real->bool)
+                ((mdist:(real)metric->real#real->real)
+                 (mr1:(real)metric)
+                ((y:A->real) (N:A),(y0:real)))
+                ((real_div:real->real->real)
+                 ((real_sub:real->real->real) (x0:real) (y0:real))
+                ((real_of_num:num->real)2))) [21]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [MR1_DEF]),4,8,12,20;
+              ((g:A->A->bool) (N:A) (N:A)
+               ==> (real_le:real->real->bool) ((x:A->real) (N:A))
+                   ((y:A->real) (N:A)) /\
+                   (real_lt:real->real->bool)
+                   ((mdist:(real)metric->real#real->real)
+                    (mr1:(real)metric)
+                   ((x:A->real) (N:A),(x0:real)))
+                   ((real_div:real->real->real)
+                    ((real_sub:real->real->real) (x0:real) (y0:real))
+                   ((real_of_num:num->real)2)) /\
+                   (real_lt:real->real->bool)
+                   ((mdist:(real)metric->real#real->real)
+                    (mr1:(real)metric)
+                   ((y:A->real) (N:A),(y0:real)))
+                   ((real_div:real->real->real)
+                    ((real_sub:real->real->real) (x0:real) (y0:real))
+                   ((real_of_num:num->real)2)))
+              ==> (F:bool) [22]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,8,12,21;
+              (!(n:A).
+                   (g:A->A->bool) (n:A) (N:A)
+                   ==> (real_le:real->real->bool) ((x:A->real) (n:A))
+                       ((y:A->real) (n:A)) /\
+                       (real_lt:real->real->bool)
+                       ((mdist:(real)metric->real#real->real)
+                        (mr1:(real)metric)
+                       ((x:A->real) (n:A),(x0:real)))
+                       ((real_div:real->real->real)
+                        ((real_sub:real->real->real) (x0:real)
+                        (y0:real))
+                       ((real_of_num:num->real)2)) /\
+                       (real_lt:real->real->bool)
+                       ((mdist:(real)metric->real#real->real)
+                        (mr1:(real)metric)
+                       ((y:A->real) (n:A),(y0:real)))
+                       ((real_div:real->real->real)
+                        ((real_sub:real->real->real) (x0:real)
+                        (y0:real))
+                       ((real_of_num:num->real)2)))
+              ==> (F:bool) [23]
+                by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "N:A")))),4,8,12,22;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (BETA_TAC)),4,8,12,23;
+            (?(N:A).
+                 (g:A->A->bool) (N:A) (N:A) /\
+                 (!(n:A).
+                      (g:A->A->bool) (n:A) (N:A)
+                      ==> (real_le:real->real->bool)
+                          ((x:A->real) (n:A))
+                          ((y:A->real) (n:A)) /\
+                          (\(m:A).
+                               (real_lt:real->real->bool)
+                               ((mdist:(real)metric->real#real->real)
+                                (mr1:(real)metric)
+                               ((x:A->real) (m:A),(x0:real)))
+                               ((real_div:real->real->real)
+                                ((real_sub:real->real->real) (x0:real)
+                                (y0:real))
+                               ((real_of_num:num->real)2)) /\
+                               (real_lt:real->real->bool)
+                               ((mdist:(real)metric->real#real->real)
+                                (mr1:(real)metric)
+                               ((y:A->real) (m:A),(y0:real)))
+                               ((real_div:real->real->real)
+                                ((real_sub:real->real->real) (x0:real)
+                                (y0:real))
+                               ((real_of_num:num->real)2)))
+                          (n:A)))
+            ==> (F:bool) [24]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "N:A") (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)))),4,8,11;
+            (?(N:A).
+                 (g:A->A->bool) (N:A) (N:A) /\
+                 (!(n:A).
+                      (g:A->A->bool) (n:A) (N:A)
+                      ==> (real_le:real->real->bool)
+                          ((x:A->real) (n:A))
+                          ((y:A->real) (n:A)))) /\
+            (?(n:A).
                  (g:A->A->bool) (n:A) (n:A) /\
                  (!(m:A).
                       (g:A->A->bool) (m:A) (n:A)
@@ -23857,156 +23634,191 @@ proof
                            ((real_sub:real->real->real) (x0:real)
                            (y0:real))
                           ((real_of_num:num->real)2))))
-        ==> (F:bool) [24]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th1 -> DISCH_THEN (fun th2 -> MP_TAC (CONJ th1 th2)))),3,6,23;
-        (?(n:A).
-             (g:A->A->bool) (n:A) (n:A) /\
-             (!(m:A).
-                  (g:A->A->bool) (m:A) (n:A)
-                  ==> (real_lt:real->real->bool)
-                      ((mdist:(real)metric->real#real->real)
-                       (mr1:(real)metric)
-                      ((x:A->real) (m:A),(x0:real)))
-                      ((real_div:real->real->real)
-                       ((real_sub:real->real->real) (x0:real)
-                       (y0:real))
-                      ((real_of_num:num->real)2)) /\
-                      (real_lt:real->real->bool)
-                      ((mdist:(real)metric->real#real->real)
-                       (mr1:(real)metric)
-                      ((y:A->real) (m:A),(y0:real)))
-                      ((real_div:real->real->real)
-                       ((real_sub:real->real->real) (x0:real)
-                       (y0:real))
-                      ((real_of_num:num->real)2))))
-        ==> (F:bool) [25]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_exists)) concl)),3,6,8,24;
-        ~((?(n:A).
-               (g:A->A->bool) (n:A) (n:A) /\
-               (!(m:A).
-                    (g:A->A->bool) (m:A) (n:A)
-                    ==> (real_lt:real->real->bool)
-                        ((mdist:(real)metric->real#real->real)
-                         (mr1:(real)metric)
-                        ((x:A->real) (m:A),(x0:real)))
-                        ((real_div:real->real->real)
-                         ((real_sub:real->real->real) (x0:real)
-                         (y0:real))
-                        ((real_of_num:num->real)2)))) /\
-          (?(n:A).
-               (g:A->A->bool) (n:A) (n:A) /\
-               (!(m:A).
-                    (g:A->A->bool) (m:A) (n:A)
-                    ==> (real_lt:real->real->bool)
-                        ((mdist:(real)metric->real#real->real)
-                         (mr1:(real)metric)
-                        ((y:A->real) (m:A),(y0:real)))
-                        ((real_div:real->real->real)
-                         ((real_sub:real->real->real) (x0:real)
-                         (y0:real))
-                        ((real_of_num:num->real)2))))) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (DORDER_THEN MP_TAC)),3,6,8,25;
-        ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-         ((real_div:real->real->real)
-          ((real_sub:real->real->real) (x0:real) (y0:real))
-         ((real_of_num:num->real)2))
-         ==> (?(n:A).
-                  (g:A->A->bool) (n:A) (n:A) /\
-                  (!(m:A).
-                       (g:A->A->bool) (m:A) (n:A)
-                       ==> (real_lt:real->real->bool)
-                           ((mdist:(real)metric->real#real->real)
-                            (mr1:(real)metric)
-                           ((x:A->real) (m:A),(x0:real)))
-                           ((real_div:real->real->real)
-                            ((real_sub:real->real->real) (x0:real)
-                            (y0:real))
-                           ((real_of_num:num->real)2))))) /\
-        ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-         ((real_div:real->real->real)
-          ((real_sub:real->real->real) (x0:real) (y0:real))
-         ((real_of_num:num->real)2))
-         ==> (?(n:A).
-                  (g:A->A->bool) (n:A) (n:A) /\
-                  (!(m:A).
-                       (g:A->A->bool) (m:A) (n:A)
-                       ==> (real_lt:real->real->bool)
-                           ((mdist:(real)metric->real#real->real)
-                            (mr1:(real)metric)
-                           ((y:A->real) (m:A),(y0:real)))
-                           ((real_div:real->real->real)
-                            ((real_sub:real->real->real) (x0:real)
-                            (y0:real))
-                           ((real_of_num:num->real)2)))))
-        ==> (F:bool) [27]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_HALF1]),3,6,8,26;
-        ~((!(e:real).
-               (real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (e:real)
-               ==> (?(n:A).
-                        (g:A->A->bool) (n:A) (n:A) /\
-                        (!(m:A).
-                             (g:A->A->bool) (m:A) (n:A)
-                             ==> (real_lt:real->real->bool)
-                                 ((mdist:(real)metric->real#real->real)
-                                  (mr1:(real)metric)
-                                 ((x:A->real) (m:A),(x0:real)))
-                                 (e:real)))) /\
-          (!(e:real).
-               (real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (e:real)
-               ==> (?(n:A).
-                        (g:A->A->bool) (n:A) (n:A) /\
-                        (!(m:A).
-                             (g:A->A->bool) (m:A) (n:A)
-                             ==> (real_lt:real->real->bool)
-                                 ((mdist:(real)metric->real#real->real)
-                                  (mr1:(real)metric)
-                                 ((y:A->real) (m:A),(y0:real)))
-                                 (e:real))))) [28] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
+            ==> (F:bool) [25]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (DORDER_THEN MP_TAC)),4,8,24;
+            (?(N:A).
+                 (g:A->A->bool) (N:A) (N:A) /\
+                 (!(n:A).
+                      (g:A->A->bool) (n:A) (N:A)
+                      ==> (real_le:real->real->bool)
+                          ((x:A->real) (n:A))
+                          ((y:A->real) (n:A))))
+            ==> (?(n:A).
+                     (g:A->A->bool) (n:A) (n:A) /\
+                     (!(m:A).
+                          (g:A->A->bool) (m:A) (n:A)
+                          ==> (real_lt:real->real->bool)
+                              ((mdist:(real)metric->real#real->real)
+                               (mr1:(real)metric)
+                              ((x:A->real) (m:A),(x0:real)))
+                              ((real_div:real->real->real)
+                               ((real_sub:real->real->real) (x0:real)
+                               (y0:real))
+                              ((real_of_num:num->real)2)) /\
+                              (real_lt:real->real->bool)
+                              ((mdist:(real)metric->real#real->real)
+                               (mr1:(real)metric)
+                              ((y:A->real) (m:A),(y0:real)))
+                              ((real_div:real->real->real)
+                               ((real_sub:real->real->real) (x0:real)
+                               (y0:real))
+                              ((real_of_num:num->real)2))))
+            ==> (F:bool) [26]
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th1 -> DISCH_THEN (fun th2 -> MP_TAC (CONJ th1 th2)))),4,8,25;
+            (?(n:A).
+                 (g:A->A->bool) (n:A) (n:A) /\
+                 (!(m:A).
+                      (g:A->A->bool) (m:A) (n:A)
+                      ==> (real_lt:real->real->bool)
+                          ((mdist:(real)metric->real#real->real)
+                           (mr1:(real)metric)
+                          ((x:A->real) (m:A),(x0:real)))
+                          ((real_div:real->real->real)
+                           ((real_sub:real->real->real) (x0:real)
+                           (y0:real))
+                          ((real_of_num:num->real)2)) /\
+                          (real_lt:real->real->bool)
+                          ((mdist:(real)metric->real#real->real)
+                           (mr1:(real)metric)
+                          ((y:A->real) (m:A),(y0:real)))
+                          ((real_div:real->real->real)
+                           ((real_sub:real->real->real) (x0:real)
+                           (y0:real))
+                          ((real_of_num:num->real)2))))
+            ==> (F:bool) [27]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_exists)) concl)),4,8,10,26;
+            ~((?(n:A).
+                   (g:A->A->bool) (n:A) (n:A) /\
+                   (!(m:A).
+                        (g:A->A->bool) (m:A) (n:A)
+                        ==> (real_lt:real->real->bool)
+                            ((mdist:(real)metric->real#real->real)
+                             (mr1:(real)metric)
+                            ((x:A->real) (m:A),(x0:real)))
+                            ((real_div:real->real->real)
+                             ((real_sub:real->real->real) (x0:real)
+                             (y0:real))
+                            ((real_of_num:num->real)2)))) /\
+              (?(n:A).
+                   (g:A->A->bool) (n:A) (n:A) /\
+                   (!(m:A).
+                        (g:A->A->bool) (m:A) (n:A)
+                        ==> (real_lt:real->real->bool)
+                            ((mdist:(real)metric->real#real->real)
+                             (mr1:(real)metric)
+                            ((y:A->real) (m:A),(y0:real)))
+                            ((real_div:real->real->real)
+                             ((real_sub:real->real->real) (x0:real)
+                             (y0:real))
+                            ((real_of_num:num->real)2))))) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (DORDER_THEN MP_TAC)),4,8,10,27;
+            ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_div:real->real->real)
+              ((real_sub:real->real->real) (x0:real) (y0:real))
+             ((real_of_num:num->real)2))
+             ==> (?(n:A).
+                      (g:A->A->bool) (n:A) (n:A) /\
+                      (!(m:A).
+                           (g:A->A->bool) (m:A) (n:A)
+                           ==> (real_lt:real->real->bool)
+                               ((mdist:(real)metric->real#real->real)
+                                (mr1:(real)metric)
+                               ((x:A->real) (m:A),(x0:real)))
+                               ((real_div:real->real->real)
+                                ((real_sub:real->real->real) (x0:real)
+                                (y0:real))
+                               ((real_of_num:num->real)2))))) /\
+            ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_div:real->real->real)
+              ((real_sub:real->real->real) (x0:real) (y0:real))
+             ((real_of_num:num->real)2))
+             ==> (?(n:A).
+                      (g:A->A->bool) (n:A) (n:A) /\
+                      (!(m:A).
+                           (g:A->A->bool) (m:A) (n:A)
+                           ==> (real_lt:real->real->bool)
+                               ((mdist:(real)metric->real#real->real)
+                                (mr1:(real)metric)
+                               ((y:A->real) (m:A),(y0:real)))
+                               ((real_div:real->real->real)
+                                ((real_sub:real->real->real) (x0:real)
+                                (y0:real))
+                               ((real_of_num:num->real)2)))))
+            ==> (F:bool) [29]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_HALF1]),4,8,10,28;
+            ~((!(e:real).
+                   (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (e:real)
+                   ==> (?(n:A).
+                            (g:A->A->bool) (n:A) (n:A) /\
+                            (!(m:A).
+                                 (g:A->A->bool) (m:A) (n:A)
+                                 ==> (real_lt:real->real->bool)
+                                     ((mdist:(real)metric->real#real->real)
+                                      (mr1:(real)metric)
+                                     ((x:A->real) (m:A),(x0:real)))
+                                     (e:real)))) /\
+              (!(e:real).
+                   (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (e:real)
+                   ==> (?(n:A).
+                            (g:A->A->bool) (n:A) (n:A) /\
+                            (!(m:A).
+                                 (g:A->A->bool) (m:A) (n:A)
+                                 ==> (real_lt:real->real->bool)
+                                     ((mdist:(real)metric->real#real->real)
+                                      (mr1:(real)metric)
+                                     ((y:A->real) (m:A),(y0:real)))
+                                     (e:real))))) [30]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN
   ((o)
      ((o) ((o) MP_TAC (end_itlist CONJ))
-        (map (SPEC (parse_term "(x0 - y0) / &2")))) CONJUNCTS)),3,6,8,27;
+        (map (SPEC (parse_term "(x0 - y0) / &2")))) CONJUNCTS)),4,8,10,29;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [MTOP_TENDS]),4,8,10,30;
+          ~((((x:A->real) tends (x0:real))
+             ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+              (g:A->A->bool)) /\
+             ((y:A->real) tends (y0:real))
+             ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+              (g:A->A->bool))) /\
+            (?(N:A).
+                 (g:A->A->bool) (N:A) (N:A) /\
+                 (!(n:A).
+                      (g:A->A->bool) (n:A) (N:A)
+                      ==> (real_le:real->real->bool)
+                          ((x:A->real) (n:A))
+                          ((y:A->real) (n:A))))) [31]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),4,8,9;
+          ((x:A->real) tends (x0:real))
+          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+           (g:A->A->bool)) /\
+          ((y:A->real) tends (y0:real))
+          ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
+           (g:A->A->bool)) /\
+          (?(N:A).
+               (g:A->A->bool) (N:A) (N:A) /\
+               (!(n:A).
+                    (g:A->A->bool) (n:A) (N:A)
+                    ==> (real_le:real->real->bool) ((x:A->real) (n:A))
+                        ((y:A->real) (n:A))))
+          ==> (F:bool) [32]
+            by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONJ_ASSOC]),4,8,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_conj)) concl)),4,6,8,32;
+        ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
+         ((real_sub:real->real->real) (x0:real) (y0:real)) [33]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),4,6,7;
+        ~(real_lt:real->real->bool) (y0:real) (x0:real) [34]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_LT]),4,6,33;
+        ~ ~(real_le:real->real->bool) (x0:real) (y0:real) [35]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (PURE_ONCE_REWRITE_TAC [REAL_NOT_LE]),4,6,34;
       qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [MTOP_TENDS]),3,6,8,28;
-      ~((((x:A->real) tends (x0:real))
-         ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-          (g:A->A->bool)) /\
-         ((y:A->real) tends (y0:real))
-         ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-          (g:A->A->bool))) /\
-        (?(N:A).
-             (g:A->A->bool) (N:A) (N:A) /\
-             (!(n:A).
-                  (g:A->A->bool) (n:A) (N:A)
-                  ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                      ((y:A->real) (n:A))))) [29]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),3,6,7;
-      ((x:A->real) tends (x0:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (g:A->A->bool)) /\
-      ((y:A->real) tends (y0:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (g:A->A->bool)) /\
-      (?(N:A).
-           (g:A->A->bool) (N:A) (N:A) /\
-           (!(n:A).
-                (g:A->A->bool) (n:A) (N:A)
-                ==> (real_le:real->real->bool) ((x:A->real) (n:A))
-                    ((y:A->real) (n:A))))
-      ==> (F:bool) [30]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONJ_ASSOC]),3,6,29;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_conj)) concl)),3,4,6,30;
-    ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
-     ((real_sub:real->real->real) (x0:real) (y0:real)) [31]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_TAC),3,4,5;
-    ~(real_lt:real->real->bool) (y0:real) (x0:real) [32]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [GSYM REAL_SUB_LT]),3,4,31;
-    ~ ~(real_le:real->real->bool) (x0:real) (y0:real) [33]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (PURE_ONCE_REWRITE_TAC [REAL_NOT_LE]),3,4,32;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "a <=> ~ ~a")]),3,4,33;
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC I [TAUT (parse_term "a <=> ~ ~a")]),4,6,35;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (REPEAT GEN_TAC),4,5;
+  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),3;
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
@@ -24116,80 +23928,34 @@ qed
 
 let SEQ_ADD = Miz3_inline.prove(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) + y(n)) --> (x0 + y0)`,
-  ("@binding:Library/analysis.ml:3244:4:SEQ_ADD:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) tends_num_real (x0:real) /\
-    (y:num->real) tends_num_real (y0:real)
-    ==> (\(n:num).
-             (real_add:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) tends_num_real
-        (real_add:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:3244:4:SEQ_ADD:0", {miz|forall x x0 y y0.
+    x tends_num_real x0 /\ y tends_num_real y0
+    ==> (\n. x n + y n) tends_num_real x0 + y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) tends_num_real (x0:real) /\
-      (y:num->real) tends_num_real (y0:real)
-      ==> (\(n:num).
-               (real_add:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) tends_num_real
-          (real_add:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (dorder:(num->num->bool)->bool) ((>=):num->num->bool) [3]
-      by MATCH_ACCEPT_TAC DORDER_NGE;
-    ((x:num->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool)) /\
-    ((y:num->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool))
-    ==> ((\(n:num).
-              (real_add:real->real->real) ((x:num->real) (n:num))
-              ((y:num->real) (n:num))) tends
-         (real_add:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         ((>=):num->num->bool)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_ADD),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_num_real]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (dorder :(num->num->bool)->bool) (>=) [sufficient2] by MATCH_ACCEPT_TAC DORDER_NGE;
+  (x tends x0) (mtop mr1,(>=)) /\ (y tends y0) (mtop mr1,(>=))
+  ==> ((\n. x n + y n) tends x0 + y0) (mtop mr1,(>=)) [sufficient] by MATCH_MP_TAC NET_ADD, sufficient2;
+qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
 let SEQ_MUL = Miz3_inline.prove(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) * y(n)) --> (x0 * y0)`,
-  ("@binding:Library/analysis.ml:3250:4:SEQ_MUL:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) tends_num_real (x0:real) /\
-    (y:num->real) tends_num_real (y0:real)
-    ==> (\(n:num).
-             (real_mul:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) tends_num_real
-        (real_mul:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:3250:4:SEQ_MUL:0", {miz|forall x x0 y y0.
+    x tends_num_real x0 /\ y tends_num_real y0
+    ==> (\n. x n * y n) tends_num_real x0 * y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) tends_num_real (x0:real) /\
-      (y:num->real) tends_num_real (y0:real)
-      ==> (\(n:num).
-               (real_mul:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) tends_num_real
-          (real_mul:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (dorder:(num->num->bool)->bool) ((>=):num->num->bool) [3]
-      by MATCH_ACCEPT_TAC DORDER_NGE;
-    ((x:num->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool)) /\
-    ((y:num->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool))
-    ==> ((\(n:num).
-              (real_mul:real->real->real) ((x:num->real) (n:num))
-              ((y:num->real) (n:num))) tends
-         (real_mul:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         ((>=):num->num->bool)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_MUL),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_num_real]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (dorder :(num->num->bool)->bool) (>=) [sufficient2] by MATCH_ACCEPT_TAC DORDER_NGE;
+  (x tends x0) (mtop mr1,(>=)) /\ (y tends y0) (mtop mr1,(>=))
+  ==> ((\n. x n * y n) tends x0 * y0) (mtop mr1,(>=)) [sufficient] by MATCH_MP_TAC NET_MUL, sufficient2;
+qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
 let SEQ_NEG = Miz3_inline.prove(
@@ -24240,84 +24006,37 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_num_real]),3;
 
 let SEQ_SUB = Miz3_inline.prove(
   `!x x0 y y0. x --> x0 /\ y --> y0 ==> (\n. x(n) - y(n)) --> (x0 - y0)`,
-  ("@binding:Library/analysis.ml:3268:4:SEQ_SUB:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) tends_num_real (x0:real) /\
-    (y:num->real) tends_num_real (y0:real)
-    ==> (\(n:num).
-             (real_sub:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) tends_num_real
-        (real_sub:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:3268:4:SEQ_SUB:0", {miz|forall x x0 y y0.
+    x tends_num_real x0 /\ y tends_num_real y0
+    ==> (\n. x n - y n) tends_num_real x0 - y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) tends_num_real (x0:real) /\
-      (y:num->real) tends_num_real (y0:real)
-      ==> (\(n:num).
-               (real_sub:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) tends_num_real
-          (real_sub:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (dorder:(num->num->bool)->bool) ((>=):num->num->bool) [3]
-      by MATCH_ACCEPT_TAC DORDER_NGE;
-    ((x:num->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool)) /\
-    ((y:num->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool))
-    ==> ((\(n:num).
-              (real_sub:real->real->real) ((x:num->real) (n:num))
-              ((y:num->real) (n:num))) tends
-         (real_sub:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         ((>=):num->num->bool)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_SUB),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_num_real]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (dorder :(num->num->bool)->bool) (>=) [sufficient2] by MATCH_ACCEPT_TAC DORDER_NGE;
+  (x tends x0) (mtop mr1,(>=)) /\ (y tends y0) (mtop mr1,(>=))
+  ==> ((\n. x n - y n) tends x0 - y0) (mtop mr1,(>=)) [sufficient] by MATCH_MP_TAC NET_SUB, sufficient2;
+qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
 let SEQ_DIV = Miz3_inline.prove(
   `!x x0 y y0. x --> x0 /\ y --> y0 /\ ~(y0 = &0) ==>
                   (\n. x(n) / y(n)) --> (x0 / y0)`,
-  ("@binding:Library/analysis.ml:3274:4:SEQ_DIV:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) tends_num_real (x0:real) /\
-    (y:num->real) tends_num_real (y0:real) /\
-    ~((y0:real) = (real_of_num:num->real)0)
-    ==> (\(n:num).
-             (real_div:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) tends_num_real
-        (real_div:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:3274:4:SEQ_DIV:0", {miz|forall x x0 y y0.
+    x tends_num_real x0 /\ y tends_num_real y0 /\ ~(y0 = &0)
+    ==> (\n. x n / y n) tends_num_real x0 / y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) tends_num_real (x0:real) /\
-      (y:num->real) tends_num_real (y0:real) /\
-      ~((y0:real) = (real_of_num:num->real)0)
-      ==> (\(n:num).
-               (real_div:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) tends_num_real
-          (real_div:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (dorder:(num->num->bool)->bool) ((>=):num->num->bool) [3]
-      by MATCH_ACCEPT_TAC DORDER_NGE;
-    ((x:num->real) tends (x0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool)) /\
-    ((y:num->real) tends (y0:real))
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     ((>=):num->num->bool)) /\
-    ~((y0:real) = (real_of_num:num->real)0)
-    ==> ((\(n:num).
-              (real_div:real->real->real) ((x:num->real) (n:num))
-              ((y:num->real) (n:num))) tends
-         (real_div:real->real->real) (x0:real) (y0:real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         ((>=):num->num->bool)) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_DIV),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_num_real]),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (dorder :(num->num->bool)->bool) (>=) [sufficient2] by MATCH_ACCEPT_TAC DORDER_NGE;
+  (x tends x0) (mtop mr1,(>=)) /\
+  (y tends y0) (mtop mr1,(>=)) /\
+  ~(y0 = &0)
+  ==> ((\n. x n / y n) tends x0 / y0) (mtop mr1,(>=)) [sufficient] by MATCH_MP_TAC NET_DIV, sufficient2;
+qed by REWRITE_TAC [tends_num_real], sufficient;
 |miz}));;
 
 let SEQ_UNIQ = Miz3_inline.prove(
@@ -30395,9 +30114,9 @@ let SEQ_SUBSEQ = Miz3_inline.prove
                  (l:real)) [1]
 proof
   !(f:num->real) (a:num) (b:num) (l:real) (e:real).
-      (!(e':real).
+      (!(e:real).
            (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           (e':real)
+           (e:real)
            ==> (?(N:num).
                     !(n:num).
                         (N:num) <= (n:num)
@@ -30406,7 +30125,7 @@ proof
                             ((real_sub:real->real->real)
                              ((f:num->real) (n:num))
                             (l:real)))
-                            (e':real)))
+                            (e:real)))
       ==> ~((a:num) = 0)
       ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
           (e:real)
@@ -30428,7 +30147,7 @@ proof
     proof
       let a n b be num;
       assume ~((a:num) = 0) [4];
-      ~((a:num) = 0) ==> 1 <= (a:num) \/ (n:num) = 0 [5] by ARITH_TAC;
+      ~((a:num) = 0) ==> 1 <= (a:num) \/ (n:num) = 0 [5] from ARITH_TAC;
       1 <= (a:num) \/ (n:num) = 0 [6]
         by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),4,5;
       1 * (n:num) <= (a:num) * (n:num) [7]
@@ -30441,9 +30160,9 @@ proof
   qed by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "!a b n. ~(a = 0) ==> n <= a * n + b")
   (fun th -> MESON_TAC [th; LE_TRANS])),8;
   !(f:num->real) (l:real) (a:num) (b:num) (e:real).
-      (!(e':real).
+      (!(e:real).
            (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           (e':real)
+           (e:real)
            ==> (?(N:num).
                     !(n:num).
                         (N:num) <= (n:num)
@@ -30452,7 +30171,7 @@ proof
                             ((real_sub:real->real->real)
                              ((f:num->real) (n:num))
                             (l:real)))
-                            (e':real)))
+                            (e:real)))
       ==> ~((a:num) = 0)
       ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
           (e:real)
@@ -37823,72 +37542,24 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let SER_ADD = Miz3_inline.prove(
   `!x x0 y y0. x sums x0 /\ y sums y0 ==> (\n. x(n) + y(n)) sums (x0 + y0)`,
-  ("@binding:Library/analysis.ml:4374:4:SER_ADD:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) sums (x0:real) /\ (y:num->real) sums (y0:real)
-    ==> (\(n:num).
-             (real_add:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) sums
-        (real_add:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:4374:4:SER_ADD:0", {miz|forall x x0 y y0.
+    x sums x0 /\ y sums y0 ==> (\n. x n + y n) sums x0 + y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) sums (x0:real) /\ (y:num->real) sums (y0:real)
-      ==> (\(n:num).
-               (real_add:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) sums
-          (real_add:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (\(n:num). (psum:num#num->(num->real)->real) (0,(n:num)) (x:num->real)) tends_num_real
-    (x0:real) /\
-    (\(n:num). (psum:num#num->(num->real)->real) (0,(n:num)) (y:num->real)) tends_num_real
-    (y0:real)
-    ==> (\(n:num).
-         (real_add:real->real->real)
-         ((\(n':num).
-               (psum:num#num->(num->real)->real) (0,(n':num))
-               (x:num->real))
-         (n:num))
-         ((\(n':num).
-               (psum:num#num->(num->real)->real) (0,(n':num))
-               (y:num->real))
-         (n:num))) tends_num_real
-    (real_add:real->real->real) (x0:real) (y0:real) [3]
-      by MATCH_ACCEPT_TAC SEQ_ADD;
-    (\(n:num).
-         (psum:num#num->(num->real)->real) (0,(n:num)) (x:num->real)) tends_num_real
-    (x0:real) /\
-    (\(n:num).
-         (psum:num#num->(num->real)->real) (0,(n:num)) (y:num->real)) tends_num_real
-    (y0:real)
-    ==> (\(n:num).
-             (real_add:real->real->real)
-             ((\(n':num).
-                   (psum:num#num->(num->real)->real) (0,(n':num))
-                   (x:num->real))
-             (n:num))
-             ((psum:num#num->(num->real)->real) (0,(n:num))
-             (y:num->real))) tends_num_real
-        (real_add:real->real->real) (x0:real) (y0:real) [4] by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC
-  ((o) RAND_CONV EXACT_CONV
-     [X_BETA_CONV (parse_term "n:num") (parse_term "sum(0,n) y")])),3;
-    (\(n:num).
-         (psum:num#num->(num->real)->real) (0,(n:num)) (x:num->real)) tends_num_real
-    (x0:real) /\
-    (\(n:num).
-         (psum:num#num->(num->real)->real) (0,(n:num)) (y:num->real)) tends_num_real
-    (y0:real)
-    ==> (\(n:num).
-             (real_add:real->real->real)
-             ((psum:num#num->(num->real)->real) (0,(n:num))
-             (x:num->real))
-             ((psum:num#num->(num->real)->real) (0,(n:num))
-             (y:num->real))) tends_num_real
-        (real_add:real->real->real) (x0:real) (y0:real) [5] by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC
-  ((o) RAND_CONV EXACT_CONV
-     [X_BETA_CONV (parse_term "n:num") (parse_term "sum(0,n) x")])),4;
-  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sums; SUM_ADD]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (\n. sum (0,n) x) tends_num_real x0 /\
+  (\n. sum (0,n) y) tends_num_real y0
+  ==> (\n. (\n. sum (0,n) x) n + sum (0,n) y) tends_num_real x0 + y0 [sufficient2] by (CONV_TAC
+    ((o) RAND_CONV EXACT_CONV
+       [X_BETA_CONV (parse_term "n:num") (parse_term "sum(0,n) y")]) THEN MATCH_ACCEPT_TAC SEQ_ADD);
+  (\n. sum (0,n) x) tends_num_real x0 /\
+  (\n. sum (0,n) y) tends_num_real y0
+  ==> (\n. sum (0,n) x + sum (0,n) y) tends_num_real x0 + y0 [sufficient] by CONV_TAC
+    ((o) RAND_CONV EXACT_CONV
+       [X_BETA_CONV (parse_term "n:num") (parse_term "sum(0,n) x")]), sufficient2;
+qed by REWRITE_TAC [sums; SUM_ADD], sufficient;
 |miz}));;
 
 let SER_CMUL = Miz3_inline.prove(
@@ -37978,48 +37649,20 @@ qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [REAL_NEG_MINUS1]),2;
 
 let SER_SUB = Miz3_inline.prove(
   `!x x0 y y0. x sums x0 /\ y sums y0 ==> (\n. x(n) - y(n)) sums (x0 - y0)`,
-  ("@binding:Library/analysis.ml:4393:4:SER_SUB:0", {miz|!(x:num->real) (x0:real) (y:num->real) (y0:real).
-    (x:num->real) sums (x0:real) /\ (y:num->real) sums (y0:real)
-    ==> (\(n:num).
-             (real_sub:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) sums
-        (real_sub:real->real->real) (x0:real) (y0:real) [1]
+  ("@binding:Library/analysis.ml:4393:4:SER_SUB:0", {miz|forall x x0 y y0.
+    x sums x0 /\ y sums y0 ==> (\n. x n - y n) sums x0 - y0
 proof
-  !(x:num->real) (y:num->real) (x0:real) (y0:real).
-      (x:num->real) sums (x0:real) /\ (y:num->real) sums (y0:real)
-      ==> (\(n:num).
-               (real_sub:real->real->real) ((x:num->real) (n:num))
-               ((y:num->real) (n:num))) sums
-          (real_sub:real->real->real) (x0:real) (y0:real) [2]
-  proof
-    let x y be num->real;
-    let x0 y0 be real;
-    (\(n:num).
-     (real_add:real->real->real) ((x:num->real) (n:num))
-     ((real_neg:real->real) ((y:num->real) (n:num)))) sums
-    (real_add:real->real->real) (x0:real) ((real_neg:real->real) (y0:real))
-    ==> (\(n:num).
-         (real_sub:real->real->real) ((x:num->real) (n:num))
-         ((y:num->real) (n:num))) sums
-    (real_sub:real->real->real) (x0:real) (y0:real) [3]
-      by REWRITE_TAC [real_sub];
-    (\(n:num).
-         (real_add:real->real->real) ((x:num->real) (n:num))
-         ((\(n':num). (real_neg:real->real) ((y:num->real) (n':num)))
-         (n:num))) sums
-    (real_add:real->real->real) (x0:real)
-    ((real_neg:real->real) (y0:real))
-    ==> (\(n:num).
-             (real_sub:real->real->real) ((x:num->real) (n:num))
-             ((y:num->real) (n:num))) sums
-        (real_sub:real->real->real) (x0:real) (y0:real) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (BETA_TAC),3;
-  qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
+  let x be num->real;
+  let x0 be real;
+  let y be num->real;
+  let y0 be real;
+  (\n. x n + (\n. --y n) n) sums x0 + --y0
+  ==> (\n. x n - y n) sums x0 - y0 [sufficient] by (BETA_TAC THEN REWRITE_TAC [real_sub]);
+qed by DISCH_THEN
   (fun th ->
      MP_TAC
        (MATCH_MP SER_ADD
-          (CONJ (CONJUNCT1 th) (MATCH_MP SER_NEG (CONJUNCT2 th)))))),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+          (CONJ (CONJUNCT1 th) (MATCH_MP SER_NEG (CONJUNCT2 th))))), sufficient;
 |miz}));;
 
 let SER_CDIV = Miz3_inline.prove(
@@ -40707,189 +40350,68 @@ let SEQ_TRUNCATION = Miz3_inline.prove
  (`!f l n b.
         f sums l /\ (!m. abs(sum(n,m) f) <= b)
         ==> abs(l - sum(0,n) f) <= b`,
-  ("@binding:Library/analysis.ml:4656:4:SEQ_TRUNCATION:0", {miz|!(f:num->real) (l:real) (n:num) (b:real).
-    (f:num->real) sums (l:real) /\
-    (!(m:num).
-         (real_le:real->real->bool)
-         ((real_abs:real->real)
-         ((psum:num#num->(num->real)->real) ((n:num),(m:num))
-         (f:num->real)))
-         (b:real))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [1]
+  ("@binding:Library/analysis.ml:4656:4:SEQ_TRUNCATION:0", {miz|forall f l n b.
+    f sums l /\ (forall m. abs (sum (n,m) f) <= b)
+    ==> abs (l - sum (0,n) f) <= b
 proof
-  !(l:real) (b:real) (n:num) (f:num->real).
-      (!(m:num).
-           (real_le:real->real->bool)
-           ((real_abs:real->real)
-           ((psum:num#num->(num->real)->real) ((n:num),(m:num))
-           (f:num->real)))
-           (b:real))
-      ==> (f:num->real) sums (l:real)
-      ==> (real_le:real->real->bool)
-          ((real_abs:real->real)
-          ((real_sub:real->real->real) (l:real)
-          ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-          (b:real) [2]
+  let f be num->real;
+  let l be real;
+  let n be num;
+  let b be real;
+  assume f sums l /\ (forall m. abs (sum (n,m) f) <= b) [hyp];
+  f sums l [part] by MESON_TAC, hyp;
+  forall m. abs (sum (n,m) f) <= b [part2] by MESON_TAC, hyp;
+  summable f ==> abs (l - sum (0,n) f) <= b [sufficient]
   proof
-    let l b be real;
-    let n be num;
-    let f be num->real;
-    assume !(m:num).
-               (real_le:real->real->bool)
-               ((real_abs:real->real)
-               ((psum:num#num->(num->real)->real) ((n:num),(m:num))
-               (f:num->real)))
-               (b:real) [3];
-    assume (f:num->real) sums (l:real) [4];
-    (\(n':num).
-         (real_abs:real->real)
-         ((\(n'':num).
-               (psum:num#num->(num->real)->real) (0,(n'':num))
-               (\(n''':num). (f:num->real) ((n''':num) + (n:num))))
-         (n':num))) tends_num_real
-    (real_abs:real->real)
-    ((real_sub:real->real->real) (l:real)
-    ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real)))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [5]
+    (\n'. f (n' + n)) sums suminf f - sum (0,n) f
+    ==> abs (l - sum (0,n) f) <= b [sufficient2]
     proof
-      assume (\(n':num).
-                  (real_abs:real->real)
-                  ((\(n'':num).
-                        (psum:num#num->(num->real)->real) (0,(n'':num))
-                        (\(n''':num).
-                             (f:num->real) ((n''':num) + (n:num))))
-                  (n':num))) tends_num_real
-             (real_abs:real->real)
-             ((real_sub:real->real->real) (l:real)
-             ((psum:num#num->(num->real)->real) (0,(n:num))
-             (f:num->real))) [6];
-      ?(N:num).
-          !(n':num).
-              (n':num) >= (N:num)
-              ==> (real_le:real->real->bool)
-                  ((real_abs:real->real)
-                  ((psum:num#num->(num->real)->real) (0,(n':num))
-                  (\(n'':num). (f:num->real) ((n'':num) + (n:num)))))
-                  (b:real) [7]
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [GSYM SUM_REINDEX; ADD_CLAUSES]),4,3,6;
-      (\(r:num). (b:real)) tends_num_real (b:real) /\
-      (?(N:num).
-           !(n':num).
-               (n':num) >= (N:num)
-               ==> (real_le:real->real->bool)
-                   ((\(n'':num).
-                         (real_abs:real->real)
-                         ((\(n''':num).
-                               (psum:num#num->(num->real)->real)
-                               (0,(n''':num))
-                               (\(n'''':num).
-                                    (f:num->real)
-                                    ((n'''':num) + (n:num))))
-                         (n'':num)))
-                   (n':num))
-                   ((\(r:num). (b:real)) (n':num))) [8]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [SEQ_CONST]),4,3,6,7;
-      ?(g:num->real).
-          (g:num->real) tends_num_real (b:real) /\
-          (?(N:num).
-               !(n':num).
-                   (n':num) >= (N:num)
-                   ==> (real_le:real->real->bool)
-                       ((\(n'':num).
-                             (real_abs:real->real)
-                             ((\(n''':num).
-                                   (psum:num#num->(num->real)->real)
-                                   (0,(n''':num))
-                                   (\(n'''':num).
-                                        (f:num->real)
-                                        ((n'''':num) + (n:num))))
-                             (n'':num)))
-                       (n':num))
-                       ((g:num->real) (n':num))) [9]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "\\r:num. b:real")),4,3,6,8;
-      ?(f':num->real).
-          (f':num->real) tends_num_real
-          (real_abs:real->real)
-          ((real_sub:real->real->real) (l:real)
-          ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))) /\
-          (?(g:num->real).
-               (g:num->real) tends_num_real (b:real) /\
-               (?(N:num).
-                    !(n':num).
-                        (n':num) >= (N:num)
-                        ==> (real_le:real->real->bool)
-                            ((f':num->real) (n':num))
-                            ((g:num->real) (n':num)))) [10] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
-  (fun th ->
-     thenl_ (then_ (EXISTS_TAC (lhand (concl th))) CONJ_TAC)
-       [ACCEPT_TAC th; ALL_TAC])),4,3,6,9;
-      ?(f':num->real) (g:num->real).
-          (f':num->real) tends_num_real
-          (real_abs:real->real)
-          ((real_sub:real->real->real) (l:real)
-          ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))) /\
-          (g:num->real) tends_num_real (b:real) /\
-          (?(N:num).
-               !(n':num).
-                   (n':num) >= (N:num)
-                   ==> (real_le:real->real->bool)
-                       ((f':num->real) (n':num))
-                       ((g:num->real) (n':num))) [11]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [RIGHT_EXISTS_AND_THM]),4,3,6,10;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SEQ_LE),4,3,6,11;
-    (\(n':num).
-         (psum:num#num->(num->real)->real) (0,(n':num))
-         (\(n'':num). (f:num->real) ((n'':num) + (n:num)))) tends_num_real
-    (real_sub:real->real->real) (l:real)
-    ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [12]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC (MATCH_MP SEQ_ABS_IMP))),4,3,5;
-    (\(n':num).
-         (psum:num#num->(num->real)->real) (0,(n':num))
-         (\(n'':num). (f:num->real) ((n'':num) + (n:num)))) tends_num_real
-    (real_sub:real->real->real)
-    ((suminf:(num->real)->real) (f:num->real))
-    ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [13]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP SUM_UNIQ))),4,3,12;
-    (\(n':num). (f:num->real) ((n':num) + (n:num))) sums
-    (real_sub:real->real->real)
-    ((suminf:(num->real)->real) (f:num->real))
-    ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [14]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [sums]),4,3,13;
-    (summable:(num->real)->bool) (f:num->real)
-    ==> (real_le:real->real->bool)
-        ((real_abs:real->real)
-        ((real_sub:real->real->real) (l:real)
-        ((psum:num#num->(num->real)->real) (0,(n:num)) (f:num->real))))
-        (b:real) [15]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
-  ((o) ((o) MP_TAC (SPEC (parse_term "n:num"))) (MATCH_MP SER_OFFSET))),4,3,14;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP SUM_SUMMABLE))),4,3,15;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+      (\n'. sum (0,n') (\n'. f (n' + n))) tends_num_real
+      suminf f - sum (0,n) f
+      ==> abs (l - sum (0,n) f) <= b [sufficient3]
+      proof
+        (\n'. sum (0,n') (\n'. f (n' + n))) tends_num_real l - sum (0,n) f
+        ==> abs (l - sum (0,n) f) <= b [sufficient4]
+        proof
+          now [sufficient5]
+            assume (\n'. abs ((\n'. sum (0,n') (\n'. f (n' + n))) n')) tends_num_real
+            abs (l - sum (0,n) f) [hyp2];
+            thus abs (l - sum (0,n) f) <= b
+            proof
+              exists f' g.
+                  f' tends_num_real abs (l - sum (0,n) f) /\
+                  g tends_num_real b /\
+                  (exists N. forall n. n >= N ==> f' n <= g n) [sufficient6]
+              proof
+                exists f'.
+                    f' tends_num_real abs (l - sum (0,n) f) /\
+                    (exists g.
+                         g tends_num_real b /\
+                         (exists N. forall n. n >= N ==> f' n <= g n)) [sufficient7]
+                proof
+                  exists g.
+                      g tends_num_real b /\
+                      (exists N.
+                           forall n'.
+                               n' >= N
+                               ==> (\n'. abs ((\n'. sum (0,n') (\n'. f (n' + n))) n')) n' <=
+                                   g n') [sufficient8]
+                  proof
+                    take (\(r :num). (b :real));
+                  qed by (REWRITE_TAC [SEQ_CONST] THEN ASM_REWRITE_TAC [GSYM SUM_REINDEX; ADD_CLAUSES]), part, part2, hyp2;
+                qed by FIRST_ASSUM
+                  (fun th ->
+                     thenl_ (then_ (EXISTS_TAC (lhand (concl th))) CONJ_TAC)
+                       [ACCEPT_TAC th; ALL_TAC]), part, part2, hyp2, sufficient8;
+              qed by REWRITE_TAC [RIGHT_EXISTS_AND_THM], sufficient7;
+            qed by MATCH_MP_TAC SEQ_LE, sufficient6;
+          end;
+        qed by DISCH_THEN ((o) ASSUME_TAC (MATCH_MP SEQ_ABS_IMP)), part, part2, sufficient5;
+      qed by FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP SUM_UNIQ)), part, part2, sufficient4;
+    qed by REWRITE_TAC [sums], sufficient3;
+  qed by DISCH_THEN
+    ((o) ((o) MP_TAC (SPEC (parse_term "n:num"))) (MATCH_MP SER_OFFSET)), part, part2, sufficient2;
+qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP SUM_SUMMABLE)), part, part2, sufficient;
 |miz}));;
 
 (*============================================================================*)

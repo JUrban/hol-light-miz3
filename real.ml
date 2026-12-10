@@ -84,58 +84,19 @@ qed by REWRITE_TAC [LE_EXISTS], sufficient;
 
 let REAL_OF_NUM_SUB_CASES = Miz3_inline.prove
  (`!m n. &m - &n = if n <= m then &(m - n) else -- &(n - m)`,
-  ("@binding:real.ml:50:4:REAL_OF_NUM_SUB_CASES:0", {miz|!(m:num) (n:num).
-    (real_sub:real->real->real) ((real_of_num:num->real)(m:num))
-    ((real_of_num:num->real)(n:num)) =
-    (if (n:num) <= (m:num)
-     then (real_of_num:num->real)((m:num) - (n:num))
-     else (real_neg:real->real)
-          ((real_of_num:num->real)((n:num) - (m:num)))) [1]
+  ("@binding:real.ml:50:4:REAL_OF_NUM_SUB_CASES:0", {miz|forall m n. &m - &n = (if n <= m then &(m - n) else -- &(n - m))
 proof
-  !(n:num) (m:num).
-      (real_sub:real->real->real) ((real_of_num:num->real)(m:num))
-      ((real_of_num:num->real)(n:num)) =
-      (if (n:num) <= (m:num)
-       then (real_of_num:num->real)((m:num) - (n:num))
-       else (real_neg:real->real)
-            ((real_of_num:num->real)((n:num) - (m:num)))) [2]
-  proof
-    let n m be num;
-    (n:num) <= (m:num)
-    ==> (real_sub:real->real->real) ((real_of_num:num->real)(m:num))
-        ((real_of_num:num->real)(n:num)) =
-        (real_of_num:num->real)((m:num) - (n:num)) [3]
-    proof
-      assume (n:num) <= (m:num) [4];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [REAL_OF_NUM_SUB]),4;
-    ~((n:num) <= (m:num))
-    ==> (real_sub:real->real->real) ((real_of_num:num->real)(m:num))
-        ((real_of_num:num->real)(n:num)) =
-        (real_neg:real->real)
-        ((real_of_num:num->real)((n:num) - (m:num))) [5]
-    proof
-      assume ~((n:num) <= (m:num)) [6];
-      (m:num) <= (n:num) [7]
-        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [LE_CASES]),6;
-      (real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-      ((real_of_num:num->real)(m:num)) =
-      (real_of_num:num->real)((n:num) - (m:num)) [8]
-        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC REAL_OF_NUM_SUB),6,7;
-      (real_neg:real->real)
-      ((real_sub:real->real->real) ((real_of_num:num->real)(n:num))
-      ((real_of_num:num->real)(m:num))) =
-      (real_neg:real->real)
-      ((real_of_num:num->real)((n:num) - (m:num))) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (AP_TERM_TAC),6,8;
-      (real_sub:real->real->real) ((real_of_num:num->real)(m:num))
-      ((real_of_num:num->real)(n:num)) =
-      (real_neg:real->real)
-      ((real_of_num:num->real)((n:num) - (m:num))) [10]
-        by MIZ3_HOL_BRANCHES [""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM REAL_NEG_SUB]),6,9;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [REAL_OF_NUM_SUB]),6,10;
-  qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let m n be num;
+  cases;
+  suppose n <= m [case_hyp];
+  qed by ASM_SIMP_TAC [REAL_OF_NUM_SUB], case_hyp;
+  suppose ~(n <= m) [case_hyp2];
+    m <= n [sufficient3] by ASM_MESON_TAC [LE_CASES], case_hyp2;
+    &n - &m = &(n - m) [sufficient2] by MATCH_MP_TAC REAL_OF_NUM_SUB, sufficient3;
+    --(&n - &m) = -- &(n - m) [sufficient] by AP_TERM_TAC, sufficient2;
+    &m - &n = -- &(n - m) [reduced] by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_NEG_SUB], case_hyp2, sufficient;
+  qed by REWRITE_TAC, case_hyp2, reduced;
+end;
 |miz}));;
 
 let REAL_OF_NUM_CLAUSES = Miz3_inline.prove
@@ -5321,35 +5282,18 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC REAL_LE_TRANS),4;
 
 let REAL_POW2_ABS = Miz3_inline.prove
  (`!x. abs(x) pow 2 = x pow 2`,
-  ("@binding:real.ml:1234:4:REAL_POW2_ABS:0", {miz|!(x:real).
-    (real_pow:real->num->real) ((real_abs:real->real) (x:real)) 2 =
-    (real_pow:real->num->real) (x:real) 2 [1]
+  ("@binding:real.ml:1234:4:REAL_POW2_ABS:0", {miz|forall x. abs x pow 2 = x pow 2
 proof
   let x be real;
-  (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_pow:real->num->real) (x:real) 2 =
-      (real_pow:real->num->real) (x:real) 2 [2]
+  (if &0 <= x then x else --x) pow 2 = x pow 2 [sufficient]
   proof
-    assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-           (x:real) [3];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_POW_NEG; ARITH_EVEN]),3;
-  ~(real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_pow:real->num->real) ((real_neg:real->real) (x:real)) 2 =
-      (real_pow:real->num->real) (x:real) 2 [4]
-  proof
-    assume ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-            (x:real) [5];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_POW_NEG; ARITH_EVEN]),5;
-  (real_pow:real->num->real)
-  (if (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-   then (x:real)
-   else (real_neg:real->real) (x:real))
-  2 =
-  (real_pow:real->num->real) (x:real) 2 [6]
-    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_abs]),6;
+    cases;
+    suppose &0 <= x [case_hyp];
+    qed by REWRITE_TAC, case_hyp;
+    suppose ~(&0 <= x) [case_hyp2];
+    qed by ASM_REWRITE_TAC [REAL_POW_NEG; ARITH_EVEN], case_hyp2;
+  end;
+qed by REWRITE_TAC [real_abs], sufficient;
 |miz}));;
 
 let REAL_LE_SQUARE_ABS = Miz3_inline.prove
@@ -7786,57 +7730,15 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_sgn]),2;
 
 let REAL_INV_SGN = Miz3_inline.prove
  (`!x. real_inv(real_sgn x) = real_sgn x`,
-  ("@binding:real.ml:1612:4:REAL_INV_SGN:0", {miz|!(x:real).
-    (real_inv:real->real) ((real_sgn:real->real) (x:real)) =
-    (real_sgn:real->real) (x:real) [1]
+  ("@binding:real.ml:1612:4:REAL_INV_SGN:0", {miz|forall x. inv (real_sgn x) = real_sgn x
 proof
   let x be real;
-  (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_inv:real->real) ((real_of_num:num->real)1) =
-      (real_of_num:num->real)1 [2]
-  proof
-    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           (x:real) [3];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG]),3;
-  (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
-  ==> ~(real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_inv:real->real)
-      ((real_neg:real->real) ((real_of_num:num->real)1)) =
-      (real_neg:real->real) ((real_of_num:num->real)1) [4]
-  proof
-    assume (real_lt:real->real->bool) (x:real)
-           ((real_of_num:num->real)0) [5];
-    assume ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
-            (x:real) [6];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG]),6,5;
-  ~(real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
-  ==> ~(real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_inv:real->real) ((real_of_num:num->real)0) =
-      (real_of_num:num->real)0 [7]
-  proof
-    assume ~(real_lt:real->real->bool) (x:real)
-            ((real_of_num:num->real)0) [8];
-    assume ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
-            (x:real) [9];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG]),9,8;
-  (real_inv:real->real)
-  (if (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
-   then (real_of_num:num->real)1
-   else if (real_lt:real->real->bool) (x:real)
-           ((real_of_num:num->real)0)
-        then (real_neg:real->real) ((real_of_num:num->real)1)
-        else (real_of_num:num->real)0) =
-  (if (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
-   then (real_of_num:num->real)1
-   else if (real_lt:real->real->bool) (x:real)
-           ((real_of_num:num->real)0)
-        then (real_neg:real->real) ((real_of_num:num->real)1)
-        else (real_of_num:num->real)0) [10]
-    by MIZ3_HOL_BRANCHES [] 3 (REPEAT COND_CASES_TAC),2,4,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_sgn]),10;
+  inv (&1) = &1 [branch] by REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG];
+  inv (-- &1) = -- &1 [branch2] by REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG];
+  inv (&0) = &0 [branch3] by REWRITE_TAC [REAL_INV_0; REAL_INV_1; REAL_INV_NEG];
+  inv (if &0 < x then &1 else if x < &0 then -- &1 else &0) =
+  (if &0 < x then &1 else if x < &0 then -- &1 else &0) [sufficient] by REPEAT COND_CASES_TAC, branch, branch2, branch3;
+qed by REWRITE_TAC [real_sgn], sufficient;
 |miz}));;
 
 let REAL_SGN_EQ_INEQ = Miz3_inline.prove
@@ -8746,36 +8648,19 @@ qed
 
 let REAL_ABS_SQRT = Miz3_inline.prove
  (`!x. abs(sqrt x) = sqrt(abs x)`,
-  ("@binding:real.ml:1868:4:REAL_ABS_SQRT:0", {miz|!(x:real).
-    (real_abs:real->real) ((sqrt:real->real) (x:real)) =
-    (sqrt:real->real) ((real_abs:real->real) (x:real)) [1]
+  ("@binding:real.ml:1868:4:REAL_ABS_SQRT:0", {miz|forall x. abs (sqrt x) = sqrt (abs x)
 proof
   let x be real;
-  (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (sqrt:real->real) (x:real) =
-      (sqrt:real->real)
-      (if (T:bool) then (x:real) else (real_neg:real->real) (x:real)) [2]
+  (if &0 <= x then sqrt x else --sqrt x) =
+  sqrt (if &0 <= x then x else --x) [sufficient]
   proof
-    assume (real_le:real->real->bool) ((real_of_num:num->real)0)
-           (x:real) [3];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SQRT_NEG]),3;
-  ~(real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-  ==> (real_neg:real->real) ((sqrt:real->real) (x:real)) =
-      (sqrt:real->real)
-      (if (F:bool) then (x:real) else (real_neg:real->real) (x:real)) [4]
-  proof
-    assume ~(real_le:real->real->bool) ((real_of_num:num->real)0)
-            (x:real) [5];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [SQRT_NEG]),5;
-  (if (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-   then (sqrt:real->real) (x:real)
-   else (real_neg:real->real) ((sqrt:real->real) (x:real))) =
-  (sqrt:real->real)
-  (if (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real)
-   then (x:real)
-   else (real_neg:real->real) (x:real)) [6]
-    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_abs; SQRT_LE_0]),6;
+    cases;
+    suppose &0 <= x [case_hyp];
+    qed by REWRITE_TAC, case_hyp;
+    suppose ~(&0 <= x) [case_hyp2];
+    qed by ASM_REWRITE_TAC [SQRT_NEG], case_hyp2;
+  end;
+qed by REWRITE_TAC [real_abs; SQRT_LE_0], sufficient;
 |miz}));;
 
 let SQRT_MONO_LT = Miz3_inline.prove

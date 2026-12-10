@@ -555,7 +555,7 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 
 let MAP_APPEND = Miz3_inline.prove
  (`!f:A->B. !l1 l2. MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2)`,
-  ("@binding:lists.ml:202:4:MAP_APPEND:0", {miz|!(f:A->B) (l1:(A)list) (l2:(A)list). (MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2))
+  ("@binding:lists.ml:202:4:MAP_APPEND:0", {miz|!(f:A->B) l1 l2. (MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2))
 proof
   let f be A->B;
   set P = (\l1:(A)list. forall l2. MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2));
@@ -679,7 +679,7 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 
 let MAP_o = Miz3_inline.prove
  (`!f:A->B. !g:B->C. !l. MAP (g o f) l = MAP g (MAP f l)`,
-  ("@binding:lists.ml:225:4:MAP_o:0", {miz|!(f:A->B) (g:B->C) (l:(A)list). (MAP (g o f) l = MAP g (MAP f l))
+  ("@binding:lists.ml:225:4:MAP_o:0", {miz|!(f:A->B) (g:B->C) l. (MAP (g o f) l = MAP g (MAP f l))
 proof
   let f be A->B;
   let g be B->C;
@@ -696,7 +696,7 @@ qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 
 let MAP_EQ = Miz3_inline.prove
  (`!(f:A->B) g l. ALL (\x. f x = g x) l ==> (MAP f l = MAP g l)`,
-  ("@binding:lists.ml:230:4:MAP_EQ:0", {miz|!(f:A->B) (g:A->B) (l:(A)list). (ALL (\x. f x = g x) l ==> MAP f l = MAP g l)
+  ("@binding:lists.ml:230:4:MAP_EQ:0", {miz|!(f:A->B) g l. (ALL (\x. f x = g x) l ==> MAP f l = MAP g l)
 proof
   let f be A->B;
   let g be A->B;

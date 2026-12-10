@@ -744,18 +744,15 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 
 let EXP_ZERO = Miz3_inline.prove
  (`!n. 0 EXP n = if n = 0 then 1 else 0`,
-  ("@binding:arith.ml:232:4:EXP_ZERO:0", {miz|!(n:num). 0 EXP (n:num) = (if (n:num) = 0 then 1 else 0) [1]
+  ("@binding:arith.ml:232:4:EXP_ZERO:0", {miz|forall n. 0 EXP n = (if n = 0 then 1 else 0)
 proof
   let n be num;
-  (n:num) = 0 ==> 0 EXP (n:num) = 1 [2]
-  proof
-    assume (n:num) = 0 [3];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [EXP_EQ_0; EXP_EQ_1]),3;
-  ~((n:num) = 0) ==> 0 EXP (n:num) = 0 [4]
-  proof
-    assume ~((n:num) = 0) [5];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [EXP_EQ_0; EXP_EQ_1]),5;
-qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
+  cases;
+  suppose n = 0 [case_hyp];
+  qed by ASM_REWRITE_TAC [EXP_EQ_0; EXP_EQ_1], case_hyp;
+  suppose ~(n = 0) [case_hyp2];
+  qed by ASM_REWRITE_TAC [EXP_EQ_0; EXP_EQ_1], case_hyp2;
+end;
 |miz}));;
 
 let EXP_ADD = Miz3_inline.prove
@@ -5829,33 +5826,31 @@ let MOD_EQ_SELF = Miz3_inline.prove
 
 let MOD_CASES = Miz3_inline.prove
  (`!n p. n < 2 * p ==> n MOD p = if n < p then n else n - p`,
-  ("@binding:arith.ml:1192:4:MOD_CASES:0", {miz|!(n:num) (p:num). (n < 2 * p ==> n MOD p = (if n < p then n else n - p))
+  ("@binding:arith.ml:1192:4:MOD_CASES:0", {miz|forall n p. n < 2 * p ==> n MOD p = (if n < p then n else n - p)
 proof
   let n p be num;
   assume n < 2 * p [hyp];
-  now [first]
-    assume n < p [hyp2];
-    thus n MOD p = n by ASM_SIMP_TAC [MOD_LT], hyp, hyp2;
-  end;
-  now [second]
-    assume ~(n < p) [hyp3];
-    thus n MOD p = n - p
+  cases;
+  suppose n < p [case_hyp];
+  qed by ASM_SIMP_TAC [MOD_LT], case_hyp;
+  suppose ~(n < p) [case_hyp2];
+    n MOD p = n - p [reduced]
     proof
       exists q. n = q * p + n - p /\ n - p < p [sufficient]
       proof
         take 1;
         now [sufficient2]
-          assume p <= n [hyp4];
+          assume p <= n [hyp2];
           thus n = 1 * p + n - p /\ n - p < p
           proof
-            thus n = 1 * p + n - p by (REWRITE_TAC [MULT_CLAUSES] THEN ASM_MESON_TAC [SUB_ADD; ADD_SYM]), hyp, hyp4;
-            thus n - p < p by ASM_MESON_TAC [LT_ADD_RCANCEL; SUB_ADD; MULT_2; LT_ADD2], hyp, hyp4;
+            thus n = 1 * p + n - p by (REWRITE_TAC [MULT_CLAUSES] THEN ASM_MESON_TAC [SUB_ADD; ADD_SYM]), hyp, hyp2;
+            thus n - p < p by ASM_MESON_TAC [LT_ADD_RCANCEL; SUB_ADD; MULT_2; LT_ADD2], hyp, hyp2;
           end;
         end;
-      qed by RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT]), hyp, hyp3, sufficient2;
+      qed by RULE_ASSUM_TAC (REWRITE_RULE [NOT_LT]), hyp, case_hyp2, sufficient2;
     qed by MATCH_MP_TAC MOD_UNIQ, sufficient;
-  end;
-qed by COND_CASES_TAC, hyp, first, second;
+  qed by REWRITE_TAC, case_hyp2, reduced;
+end;
 |miz}));;
 
 let MOD_ADD_CASES = Miz3_inline.prove

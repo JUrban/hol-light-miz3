@@ -8,7 +8,8 @@
 
 let pthm = prove_by_refinement(
   `(\ (x:A) .T) (@(x:A). T)`,
-  [BETA_TAC]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:9:4:pthm:0", {miz|((\(x :A). (T :bool)) (((@) :(A->bool)->A) (\(x :A). (T :bool)))) by BETA_TAC;
+|miz}))]);;
 
 let abbrev_type ty s = let (a,b) = new_basic_type_definition s
    ("mk_"^s,"dest_"^s)
@@ -151,9 +152,10 @@ let SELECT_THM = prove_by_refinement(
   `!(P:A->bool) Q. (((?y. P y) ==> (!t. (P t ==> Q t))) /\ ((~(?y. P y)) ==>
      (!t. Q t))) ==> Q ((@) P)`,
   (* {{{ proof *)
-  [
-  MESON_TAC[SELECT_EXIST];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:150:4:SELECT_THM:0", {miz|!(P:A->bool) (Q:A->bool). (((exists y. P y) ==> (forall t. P t ==> Q t)) /\
+(~(exists y. P y) ==> (forall t. Q t))
+==> Q ((@) P)) by MESON_TAC [SELECT_EXIST];
+|miz}))]);;
   (* }}} *)
 
 let SELECT_TAC  =
@@ -410,10 +412,11 @@ let real_poly_tac = CONV_TAC real_poly_conv;;
 let test_real_poly_tac = prove_by_refinement(
   `!x y . (x + (&.2)*y)*(x- (&.2)*y) = (x*x -. (&.4)*y*y)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  real_poly_tac;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:410:4:test_real_poly_tac:0", {miz|forall x y. (x + &2 * y) * (x - &2 * y) = x * x - &4 * y * y
+proof
+  let x y be real;
+qed by real_poly_tac;
+|miz}))]);;
   (* }}} *)
 
 
@@ -444,35 +447,31 @@ let test_real_poly_tac = prove_by_refinement(
 let strict_lemma = prove_by_refinement(
   `!A B C. (A+B = C) ==> ((&.0 <. B) ==> (A <. C)  )`,
   (* {{{ proof *)
-  [
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:444:4:strict_lemma:0", {miz|forall A B C. A + B = C ==> &0 < B ==> A < C by REAL_ARITH_TAC;
+|miz}))]);;
   (* }}} *)
 
 let weak_lemma = prove_by_refinement(
   `!A B C. (A+B = C) ==> ((&.0 <=. B) ==> (A <=. C))`,
   (* {{{ proof *)
-  [
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:452:4:weak_lemma:0", {miz|forall A B C. A + B = C ==> &0 <= B ==> A <= C by REAL_ARITH_TAC;
+|miz}))]);;
   (* }}} *)
 
 let strip_lt_lemma = prove_by_refinement(
   `!B1 B2 C. ((&.0 <. (B1+B2)) ==> C) ==>
          ((&.0 <. B2) ==> ((&.0 <=. B1) ==> C))`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[REAL_LET_ADD];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:460:4:strip_lt_lemma:0", {miz|forall B1 B2 C. (&0 < B1 + B2 ==> C) ==> &0 < B2 ==> &0 <= B1 ==> C by ASM_MESON_TAC [REAL_LET_ADD];
+|miz}))]);;
   (* }}} *)
 
 let strip_le_lemma = prove_by_refinement(
   `!B1 B2 C. ((&.0 <=. (B1+B2)) ==> C) ==>
          ((&.0 <=. B2) ==> ((&.0 <=. B1) ==> C))`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[REAL_LE_ADD];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:469:4:strip_le_lemma:0", {miz|forall B1 B2 C. (&0 <= B1 + B2 ==> C) ==> &0 <= B2 ==> &0 <= B1 ==> C by ASM_MESON_TAC [REAL_LE_ADD];
+|miz}))]);;
   (* }}} *)
 
 let is_x_prod_le tm =
@@ -503,45 +502,40 @@ let switch_lemma_le = prove_by_refinement(
   `!A B C. ((&.0 <= A) ==> (&.0 <= B) ==> C) =
        ((&.0 <=. B) ==> (&.0 <= A) ==> C)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:502:4:switch_lemma_le:0", {miz|forall A B C. &0 <= A ==> &0 <= B ==> C <=> &0 <= B ==> &0 <= A ==> C by ASM_MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 let switch_lemma_let = prove_by_refinement(
   `!A B C. ((&.0 < A) ==> (&.0 <= B) ==> C) =
        ((&.0 <=. B) ==> (&.0 < A) ==> C)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:511:4:switch_lemma_let:0", {miz|forall A B C. &0 < A ==> &0 <= B ==> C <=> &0 <= B ==> &0 < A ==> C by ASM_MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 let switch_lemma_lt = prove_by_refinement(
   `!A B C. ((&.0 < A) ==> (&.0 < B) ==> C) =
        ((&.0 <. B) ==> (&.0 < A)  ==> C)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:520:4:switch_lemma_lt:0", {miz|forall A B C. &0 < A ==> &0 < B ==> C <=> &0 < B ==> &0 < A ==> C by ASM_MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 let expand_prod_lt = prove_by_refinement(
   `!B1 B2 C. (&.0 < B1*B2 ==> C) ==>
               ((&.0 <. B1) ==> (&.0 <. B2) ==> C)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[REAL_LT_MUL ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:529:4:expand_prod_lt:0", {miz|forall B1 B2 C. (&0 < B1 * B2 ==> C) ==> &0 < B1 ==> &0 < B2 ==> C by ASM_MESON_TAC [REAL_LT_MUL];
+|miz}))]);;
   (* }}} *)
 
 let expand_prod_le = prove_by_refinement(
   `!B1 B2 C. (&.0 <= B1*B2 ==> C) ==>
               ((&.0 <=. B1) ==> (&.0 <=. B2) ==> C)`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[REAL_LE_MUL ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:538:4:expand_prod_le:0", {miz|forall B1 B2 C. (&0 <= B1 * B2 ==> C) ==> &0 <= B1 ==> &0 <= B2 ==> C by ASM_MESON_TAC [REAL_LE_MUL];
+|miz}))]);;
   (* }}} *)
 
 
@@ -584,10 +578,16 @@ let test_ineq_tac  = prove_by_refinement(
   `!x y z. (&.0 <= x*y) /\ (&.0 <. z) ==>
              (x*y)  <. x*x + (&.3)*x*y + &.4 `,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  ineq_lt_tac `x * y + x pow 2 + &2 * (&.0 + x * y) + &2 * &2 = x * x + &3 * x * y + &4`;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:583:4:test_ineq_tac:0", {miz|forall x y z. &0 <= x * y /\ &0 < z ==> x * y < x * x + &3 * x * y + &4
+proof
+  let x y z be real;
+  assume &0 <= x * y /\ &0 < z [hyp];
+  &0 <= x * y [part] by MESON_TAC, hyp;
+  &0 < z [part2] by MESON_TAC, hyp;
+qed by ineq_lt_tac
+  (parse_term
+     "x * y + x pow 2 + &2 * (&.0 + x * y) + &2 * &2 = x * x + &3 * x * y + &4"), part2, part;
+|miz}))]);;
   (* }}} *)
 
 
@@ -628,33 +628,47 @@ let rec tag_quant var_name tm =
 let quant_left_CONV  =
   (* ~! -> ?~ *)
   let iprove f = prove(f,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
-  let NOT_FORALL_TAG = prove(`!P. ~(TAGB(!x. P x)) <=> (?x:A. ~(P x))`,
-                             REWRITE_TAC[tagb;NOT_FORALL_THM]) in
+  let NOT_FORALL_TAG = Miz3_inline.prove(`!P. ~(TAGB(!x. P x)) <=> (?x:A. ~(P x))`,
+                             ("@binding:Jordan/tactics_ext2.ml:631:23:__miz3_local_19759:0", {miz|!(P:A->bool). (~TAGB (forall x. P x) <=> (exists x. ~P x)) by REWRITE_TAC [tagb; NOT_FORALL_THM];
+|miz})) in
  let SKOLEM_TAG =
-  prove(`!P. (?y. TAGB (!(x:A). P x ((y:A->B) x))) <=>
-     ( (!(x:A). ?y. P x ((y:B))))`,REWRITE_TAC[tagb;SKOLEM_THM]) in
+  Miz3_inline.prove(`!P. (?y. TAGB (!(x:A). P x ((y:A->B) x))) <=>
+     ( (!(x:A). ?y. P x ((y:B))))`,("@binding:Jordan/tactics_ext2.ml:634:2:__miz3_local_19894:0", {miz|!(P:A->B->bool). ((exists y. TAGB (forall x. P x (y x))) <=> (forall x. exists y. P x y)) by REWRITE_TAC [tagb; SKOLEM_THM];
+|miz})) in
  let SKOLEM_TAG2 =
-   prove(`!P. (!x:A. TAGB(?y:B. P x y)) <=> (?y. !x. P x (y x))`,
-         REWRITE_TAC[tagb;SKOLEM_THM]) in
+   Miz3_inline.prove(`!P. (!x:A. TAGB(?y:B. P x y)) <=> (?y. !x. P x (y x))`,
+         ("@binding:Jordan/tactics_ext2.ml:637:3:__miz3_local_20037:0", {miz|!(P:A->B->bool). ((forall x. TAGB (exists y. P x y)) <=> (exists y. forall x. P x (y x))) by REWRITE_TAC [tagb; SKOLEM_THM];
+|miz})) in
  (* !1 !2 -> !2 !1 *)
  let SWAP_FORALL_TAG =
-  prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
-    REWRITE_TAC[SWAP_FORALL_THM;tagb]) in
+  Miz3_inline.prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
+    ("@binding:Jordan/tactics_ext2.ml:641:2:__miz3_local_20189:0", {miz|!(P:A->B->bool). ((forall x. TAGB (forall y. P x y)) <=> (forall y x. P x y)) by REWRITE_TAC [SWAP_FORALL_THM; tagb];
+|miz})) in
  let SWAP_EXISTS_THM = iprove
   `!P:A->B->bool. (?x. TAGB (?y. P x y)) <=> (?y x. P x y)` in
  (* ! /\ ! -> ! /\ *)
- let AND_FORALL_TAG = prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
-   (!x. P x /\ Q x))`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let LEFT_AND_FORALL_TAG = prove(`!P Q. (TAGB (!x. P x) /\  Q) <=>
-   (!x. P x /\ Q )`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_AND_FORALL_TAG = prove(`!P Q. P /\ TAGB (!x. Q x) <=>
-   (!x. P  /\ Q x)`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let TRIV_OR_FORALL_TAG = prove
+ let AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
+   (!x. P x /\ Q x))`,("@binding:Jordan/tactics_ext2.ml:646:22:__miz3_local_20433:0", {miz|!(P:?207193->bool) (Q:?207193->bool). (TAGB (forall x. P x) /\ TAGB (forall x. Q x) <=> (forall x. P x /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let LEFT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\  Q) <=>
+   (!x. P x /\ Q )`,("@binding:Jordan/tactics_ext2.ml:648:27:__miz3_local_20570:0", {miz|!(P:?207219->bool) (Q:bool). (TAGB (forall x. P x) /\ Q <=> (forall x. P x /\ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let RIGHT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q. P /\ TAGB (!x. Q x) <=>
+   (!x. P  /\ Q x)`,("@binding:Jordan/tactics_ext2.ml:650:28:__miz3_local_20695:0", {miz|!(P:bool) (Q:?207245->bool). (P /\ TAGB (forall x. Q x) <=> (forall x. P /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let TRIV_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB (!x:A. P) \/ TAGB (!x:A. Q) <=> (!x:A. P \/ Q)`,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:652:26:__miz3_local_20815:0", {miz|!(P:bool) (Q:bool). (((((=) :bool->bool->bool)
+  ((((\/) :bool->bool->bool)
+    ((TAGB :bool->bool) (((!) :(A->bool)->bool) (\(x :A). (P :bool)))))
+   ((TAGB :bool->bool) (((!) :(A->bool)->bool) (\(x :A). (Q :bool))))))
+ (((!) :(A->bool)->bool)
+  (\(x :A). ((((\/) :bool->bool->bool) (P :bool)) (Q :bool)))))) by REWRITE_TAC [tagb];
+|miz})) in
+ let RIGHT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. (P ==> TAGB (!x:A. Q x)) <=> (!x. P ==> Q x)`,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
+  ("@binding:Jordan/tactics_ext2.ml:655:28:__miz3_local_20951:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (forall x. Q x) <=> (forall x. P ==> Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
  let OR_EXISTS_THM = iprove
   `!P Q. TAGB (?x. P x) \/ TAGB (?x. Q x) <=> (?x:A. P x \/ Q x)` in
  let LEFT_OR_EXISTS_THM = iprove
@@ -673,21 +687,26 @@ let quant_left_CONV  =
  `!P Q. (TAGB (?x:A. P) ==> TAGB (!x:A. Q)) <=> (!x:A. P ==> Q) ` in
  let TRIV_EXISTS_IMP_THM = iprove
  `!P Q. (TAGB(!x:A. P) ==> TAGB (?x:A. Q)) <=> (?x:A. P ==> Q) ` in
- let NOT_EXISTS_TAG = prove(
+ let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. ~(TAGB(?x:A. P x)) <=> (!x. ~(P x))`,
- REWRITE_TAC[tagb;NOT_EXISTS_THM]) in
- let LEFT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:676:22:__miz3_local_21917:0", {miz|!(P:A->bool). (~TAGB (exists x. P x) <=> (forall x. ~P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
+|miz})) in
+ let LEFT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB(!x:A. P x) \/ Q <=> (!x. P x \/ Q)`,
- REWRITE_TAC[tagb;LEFT_OR_FORALL_THM]) in
- let RIGHT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:679:26:__miz3_local_22032:0", {miz|!(P:A->bool) (Q:bool). (TAGB (forall x. P x) \/ Q <=> (forall x. P x \/ Q)) by REWRITE_TAC [tagb; LEFT_OR_FORALL_THM];
+|miz})) in
+ let RIGHT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. P \/ TAGB(!x:A. Q x) <=> (!x. P \/ Q x)`,
-  REWRITE_TAC[tagb;RIGHT_OR_FORALL_THM]) in
- let LEFT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:682:27:__miz3_local_22158:0", {miz|!(P:bool) (Q:A->bool). (P \/ TAGB (forall x. Q x) <=> (forall x. P \/ Q x)) by REWRITE_TAC [tagb; RIGHT_OR_FORALL_THM];
+|miz})) in
+ let LEFT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. (TAGB(!x:A. P x) ==> Q) <=> (?x. P x ==> Q)`,
- REWRITE_TAC[tagb;LEFT_IMP_FORALL_THM]) in
- let RIGHT_IMP_EXISTS_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:685:27:__miz3_local_22286:0", {miz|!(P:A->bool) (Q:bool). (TAGB (forall x. P x) ==> Q <=> (exists x. P x ==> Q)) by REWRITE_TAC [tagb; LEFT_IMP_FORALL_THM];
+|miz})) in
+ let RIGHT_IMP_EXISTS_TAG = Miz3_inline.prove
  (`!P Q. (P ==> TAGB(?x:A. Q x)) <=> (?x:A. P ==> Q x)`,
- REWRITE_TAC[tagb;RIGHT_IMP_EXISTS_THM]) in
+ ("@binding:Jordan/tactics_ext2.ml:688:28:__miz3_local_22418:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (exists x. Q x) <=> (exists x. P ==> Q x)) by REWRITE_TAC [tagb; RIGHT_IMP_EXISTS_THM];
+|miz})) in
   fun var_name tm ->
      REWRITE_RULE [tagb]
        (TOP_SWEEP_CONV
@@ -711,33 +730,47 @@ let quant_left_CONV  =
 let quant_left_noswap_CONV  =
   (* ~! -> ?~ *)
   let iprove f = prove(f,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
-  let NOT_FORALL_TAG = prove(`!P. ~(TAGB(!x. P x)) <=> (?x:A. ~(P x))`,
-                             REWRITE_TAC[tagb;NOT_FORALL_THM]) in
+  let NOT_FORALL_TAG = Miz3_inline.prove(`!P. ~(TAGB(!x. P x)) <=> (?x:A. ~(P x))`,
+                             ("@binding:Jordan/tactics_ext2.ml:714:23:__miz3_local_23453:0", {miz|!(P:A->bool). (~TAGB (forall x. P x) <=> (exists x. ~P x)) by REWRITE_TAC [tagb; NOT_FORALL_THM];
+|miz})) in
  let SKOLEM_TAG =
-  prove(`!P. (?y. TAGB (!(x:A). P x ((y:A->B) x))) <=>
-     ( (!(x:A). ?y. P x ((y:B))))`,REWRITE_TAC[tagb;SKOLEM_THM]) in
+  Miz3_inline.prove(`!P. (?y. TAGB (!(x:A). P x ((y:A->B) x))) <=>
+     ( (!(x:A). ?y. P x ((y:B))))`,("@binding:Jordan/tactics_ext2.ml:717:2:__miz3_local_23588:0", {miz|!(P:A->B->bool). ((exists y. TAGB (forall x. P x (y x))) <=> (forall x. exists y. P x y)) by REWRITE_TAC [tagb; SKOLEM_THM];
+|miz})) in
  let SKOLEM_TAG2 =
-   prove(`!P. (!x:A. TAGB(?y:B. P x y)) <=> (?y. !x. P x (y x))`,
-         REWRITE_TAC[tagb;SKOLEM_THM]) in
+   Miz3_inline.prove(`!P. (!x:A. TAGB(?y:B. P x y)) <=> (?y. !x. P x (y x))`,
+         ("@binding:Jordan/tactics_ext2.ml:720:3:__miz3_local_23731:0", {miz|!(P:A->B->bool). ((forall x. TAGB (exists y. P x y)) <=> (exists y. forall x. P x (y x))) by REWRITE_TAC [tagb; SKOLEM_THM];
+|miz})) in
  (* !1 !2 -> !2 !1 *)
  let SWAP_FORALL_TAG =
-  prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
-    REWRITE_TAC[SWAP_FORALL_THM;tagb]) in
+  Miz3_inline.prove(`!P:A->B->bool. (!x. TAGB(! y. P x y)) <=> (!y x. P x y)`,
+    ("@binding:Jordan/tactics_ext2.ml:724:2:__miz3_local_23883:0", {miz|!(P:A->B->bool). ((forall x. TAGB (forall y. P x y)) <=> (forall y x. P x y)) by REWRITE_TAC [SWAP_FORALL_THM; tagb];
+|miz})) in
  let SWAP_EXISTS_THM = iprove
   `!P:A->B->bool. (?x. TAGB (?y. P x y)) <=> (?y x. P x y)` in
  (* ! /\ ! -> ! /\ *)
- let AND_FORALL_TAG = prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
-   (!x. P x /\ Q x))`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let LEFT_AND_FORALL_TAG = prove(`!P Q. (TAGB (!x. P x) /\  Q) <=>
-   (!x. P x /\ Q )`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_AND_FORALL_TAG = prove(`!P Q. P /\ TAGB (!x. Q x) <=>
-   (!x. P  /\ Q x)`,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let TRIV_OR_FORALL_TAG = prove
+ let AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\ TAGB (!x. Q x) <=>
+   (!x. P x /\ Q x))`,("@binding:Jordan/tactics_ext2.ml:729:22:__miz3_local_24127:0", {miz|!(P:?207841->bool) (Q:?207841->bool). (TAGB (forall x. P x) /\ TAGB (forall x. Q x) <=> (forall x. P x /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let LEFT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q. (TAGB (!x. P x) /\  Q) <=>
+   (!x. P x /\ Q )`,("@binding:Jordan/tactics_ext2.ml:731:27:__miz3_local_24264:0", {miz|!(P:?207867->bool) (Q:bool). (TAGB (forall x. P x) /\ Q <=> (forall x. P x /\ Q)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let RIGHT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q. P /\ TAGB (!x. Q x) <=>
+   (!x. P  /\ Q x)`,("@binding:Jordan/tactics_ext2.ml:733:28:__miz3_local_24389:0", {miz|!(P:bool) (Q:?207893->bool). (P /\ TAGB (forall x. Q x) <=> (forall x. P /\ Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let TRIV_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB (!x:A. P) \/ TAGB (!x:A. Q) <=> (!x:A. P \/ Q)`,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:735:26:__miz3_local_24509:0", {miz|!(P:bool) (Q:bool). (((((=) :bool->bool->bool)
+  ((((\/) :bool->bool->bool)
+    ((TAGB :bool->bool) (((!) :(A->bool)->bool) (\(x :A). (P :bool)))))
+   ((TAGB :bool->bool) (((!) :(A->bool)->bool) (\(x :A). (Q :bool))))))
+ (((!) :(A->bool)->bool)
+  (\(x :A). ((((\/) :bool->bool->bool) (P :bool)) (Q :bool)))))) by REWRITE_TAC [tagb];
+|miz})) in
+ let RIGHT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. (P ==> TAGB (!x:A. Q x)) <=> (!x. P ==> Q x)`,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
+  ("@binding:Jordan/tactics_ext2.ml:738:28:__miz3_local_24645:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (forall x. Q x) <=> (forall x. P ==> Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
  let OR_EXISTS_THM = iprove
   `!P Q. TAGB (?x. P x) \/ TAGB (?x. Q x) <=> (?x:A. P x \/ Q x)` in
  let LEFT_OR_EXISTS_THM = iprove
@@ -756,21 +789,26 @@ let quant_left_noswap_CONV  =
  `!P Q. (TAGB (?x:A. P) ==> TAGB (!x:A. Q)) <=> (!x:A. P ==> Q) ` in
  let TRIV_EXISTS_IMP_THM = iprove
  `!P Q. (TAGB(!x:A. P) ==> TAGB (?x:A. Q)) <=> (?x:A. P ==> Q) ` in
- let NOT_EXISTS_TAG = prove(
+ let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. ~(TAGB(?x:A. P x)) <=> (!x. ~(P x))`,
- REWRITE_TAC[tagb;NOT_EXISTS_THM]) in
- let LEFT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:759:22:__miz3_local_25611:0", {miz|!(P:A->bool). (~TAGB (exists x. P x) <=> (forall x. ~P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
+|miz})) in
+ let LEFT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB(!x:A. P x) \/ Q <=> (!x. P x \/ Q)`,
- REWRITE_TAC[tagb;LEFT_OR_FORALL_THM]) in
- let RIGHT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:762:26:__miz3_local_25726:0", {miz|!(P:A->bool) (Q:bool). (TAGB (forall x. P x) \/ Q <=> (forall x. P x \/ Q)) by REWRITE_TAC [tagb; LEFT_OR_FORALL_THM];
+|miz})) in
+ let RIGHT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. P \/ TAGB(!x:A. Q x) <=> (!x. P \/ Q x)`,
-  REWRITE_TAC[tagb;RIGHT_OR_FORALL_THM]) in
- let LEFT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:765:27:__miz3_local_25852:0", {miz|!(P:bool) (Q:A->bool). (P \/ TAGB (forall x. Q x) <=> (forall x. P \/ Q x)) by REWRITE_TAC [tagb; RIGHT_OR_FORALL_THM];
+|miz})) in
+ let LEFT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. (TAGB(!x:A. P x) ==> Q) <=> (?x. P x ==> Q)`,
- REWRITE_TAC[tagb;LEFT_IMP_FORALL_THM]) in
- let RIGHT_IMP_EXISTS_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:768:27:__miz3_local_25980:0", {miz|!(P:A->bool) (Q:bool). (TAGB (forall x. P x) ==> Q <=> (exists x. P x ==> Q)) by REWRITE_TAC [tagb; LEFT_IMP_FORALL_THM];
+|miz})) in
+ let RIGHT_IMP_EXISTS_TAG = Miz3_inline.prove
  (`!P Q. (P ==> TAGB(?x:A. Q x)) <=> (?x:A. P ==> Q x)`,
- REWRITE_TAC[tagb;RIGHT_IMP_EXISTS_THM]) in
+ ("@binding:Jordan/tactics_ext2.ml:771:28:__miz3_local_26112:0", {miz|!(P:bool) (Q:A->bool). (P ==> TAGB (exists x. Q x) <=> (exists x. P ==> Q x)) by REWRITE_TAC [tagb; RIGHT_IMP_EXISTS_THM];
+|miz})) in
   fun var_name tm ->
      REWRITE_RULE [tagb]
        (TOP_SWEEP_CONV
@@ -793,37 +831,51 @@ let quant_left_noswap_CONV  =
 let quant_right_CONV  =
   (* ~! -> ?~ *)
   let iprove f = prove(f,REWRITE_TAC[tagb] THEN ITAUT_TAC) in
-  let NOT_FORALL_TAG = prove(`!P. TAGB(?x:A. ~(P x)) <=> ~((!x. P x))`,
-                             REWRITE_TAC[tagb;GSYM NOT_FORALL_THM]) in
+  let NOT_FORALL_TAG = Miz3_inline.prove(`!P. TAGB(?x:A. ~(P x)) <=> ~((!x. P x))`,
+                             ("@binding:Jordan/tactics_ext2.ml:796:23:__miz3_local_27084:0", {miz|!(P:A->bool). (TAGB (exists x. ~P x) <=> ~(forall x. P x)) by REWRITE_TAC [tagb; GSYM NOT_FORALL_THM];
+|miz})) in
  let SKOLEM_TAG =
-  prove(`!P. ( TAGB(!(x:A). ?y. P x ((y:B)))) <=>
+  Miz3_inline.prove(`!P. ( TAGB(!(x:A). ?y. P x ((y:B)))) <=>
    (?y.  (!(x:A). P x ((y:A->B) x)))`,
-   REWRITE_TAC[tagb;GSYM SKOLEM_THM])
+   ("@binding:Jordan/tactics_ext2.ml:799:2:__miz3_local_27224:0", {miz|!(P:A->B->bool). (TAGB (forall x. exists y. P x y) <=> (exists y. forall x. P x (y x))) by REWRITE_TAC [tagb; GSYM SKOLEM_THM];
+|miz}))
    in
  let SKOLEM_TAG2 =
-   prove(`!P. TAGB(?y. !x. P x (y x)) <=> (!x:A. (?y:B. P x y))`,
-         REWRITE_TAC[tagb;GSYM SKOLEM_THM]) in
+   Miz3_inline.prove(`!P. TAGB(?y. !x. P x (y x)) <=> (!x:A. (?y:B. P x y))`,
+         ("@binding:Jordan/tactics_ext2.ml:804:3:__miz3_local_27377:0", {miz|!(P:A->B->bool). (TAGB (exists y. forall x. P x (y x)) <=> (forall x. exists y. P x y)) by REWRITE_TAC [tagb; GSYM SKOLEM_THM];
+|miz})) in
  (* !1 !2 -> !2 !1.. *)
  let SWAP_FORALL_TAG =
-  prove(`!P:A->B->bool.  TAGB(!y x. P x y) <=> (!x. (! y. P x y))`,
-    REWRITE_TAC[GSYM SWAP_FORALL_THM;tagb]) in
+  Miz3_inline.prove(`!P:A->B->bool.  TAGB(!y x. P x y) <=> (!x. (! y. P x y))`,
+    ("@binding:Jordan/tactics_ext2.ml:808:2:__miz3_local_27536:0", {miz|!(P:A->B->bool). (TAGB (forall y x. P x y) <=> (forall x y. P x y)) by REWRITE_TAC [GSYM SWAP_FORALL_THM; tagb];
+|miz})) in
  let SWAP_EXISTS_THM = iprove
   `!P:A->B->bool.  TAGB (?y x. P x y) <=> (?x. (?y. P x y))` in
  (* ! /\ ! -> ! /\ *)
  let AND_FORALL_TAG = iprove`!P Q. TAGB(!x. P x /\ Q x) <=>
    ((!x. P x) /\ (!x. Q x))` in
- let LEFT_AND_FORALL_TAG = prove(`!P Q.
+ let LEFT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q.
    TAGB(!x. P x /\ Q ) <=> ((!x. P x) /\  Q)`,
-   REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_AND_FORALL_TAG = prove(`!P Q.
+   ("@binding:Jordan/tactics_ext2.ml:815:27:__miz3_local_27884:0", {miz|!(P:?208514->bool) (Q:bool). (TAGB (forall x. P x /\ Q) <=> (forall x. P x) /\ Q) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let RIGHT_AND_FORALL_TAG = Miz3_inline.prove(`!P Q.
    TAGB(!x. P  /\ Q x) <=> P /\  (!x. Q x)`,
-   REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let TRIV_OR_FORALL_TAG = prove
+   ("@binding:Jordan/tactics_ext2.ml:818:28:__miz3_local_28012:0", {miz|!(P:bool) (Q:?208540->bool). (TAGB (forall x. P /\ Q x) <=> P /\ (forall x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
+ let TRIV_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q.   TAGB(!x:A. P \/ Q) <=>(!x:A. P) \/  (!x:A. Q)`,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
- let RIGHT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:821:26:__miz3_local_28136:0", {miz|!(P:bool) (Q:bool). (((((=) :bool->bool->bool)
+  ((TAGB :bool->bool)
+   (((!) :(A->bool)->bool)
+    (\(x :A). ((((\/) :bool->bool->bool) (P :bool)) (Q :bool))))))
+ ((((\/) :bool->bool->bool)
+   (((!) :(A->bool)->bool) (\(x :A). (P :bool))))
+  (((!) :(A->bool)->bool) (\(x :A). (Q :bool)))))) by REWRITE_TAC [tagb];
+|miz})) in
+ let RIGHT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB (!x. P ==> Q x) <=> (P ==>  (!x:A. Q x)) `,
-  REWRITE_TAC[tagb] THEN ITAUT_TAC) in
+  ("@binding:Jordan/tactics_ext2.ml:824:28:__miz3_local_28268:0", {miz|!(P:bool) (Q:A->bool). (TAGB (forall x. P ==> Q x) <=> P ==> (forall x. Q x)) by (REWRITE_TAC [tagb] THEN ITAUT_TAC);
+|miz})) in
  let OR_EXISTS_THM = iprove
   `!P Q.  TAGB(?x:A. P x \/ Q x) <=> (?x. P x) \/ (?x. Q x) ` in
  let LEFT_OR_EXISTS_THM = iprove
@@ -842,21 +894,26 @@ let quant_right_CONV  =
  `!P Q. TAGB(!x:A. P ==> Q)  <=> ( (?x:A. P) ==>  (!x:A. Q)) ` in
  let TRIV_EXISTS_IMP_THM = iprove
  `!P Q. TAGB(?x:A. P ==> Q)  <=> ((!x:A. P) ==>  (?x:A. Q)) ` in
- let NOT_EXISTS_TAG = prove(
+ let NOT_EXISTS_TAG = Miz3_inline.prove(
  `!P. TAGB(!x. ~(P x)) <=> ~((?x:A. P x)) `,
- REWRITE_TAC[tagb;NOT_EXISTS_THM]) in
- let LEFT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:845:22:__miz3_local_29240:0", {miz|!(P:A->bool). (TAGB (forall x. ~P x) <=> ~(exists x. P x)) by REWRITE_TAC [tagb; NOT_EXISTS_THM];
+|miz})) in
+ let LEFT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB(!x. P x \/ Q) <=> (!x:A. P x) \/ Q `,
- REWRITE_TAC[tagb;LEFT_OR_FORALL_THM]) in
- let RIGHT_OR_FORALL_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:848:26:__miz3_local_29356:0", {miz|!(P:A->bool) (Q:bool). (TAGB (forall x. P x \/ Q) <=> (forall x. P x) \/ Q) by REWRITE_TAC [tagb; LEFT_OR_FORALL_THM];
+|miz})) in
+ let RIGHT_OR_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB(!x. P \/ Q x) <=> P \/ (!x:A. Q x) `,
-  REWRITE_TAC[tagb;RIGHT_OR_FORALL_THM]) in
- let LEFT_IMP_FORALL_TAG = prove
+  ("@binding:Jordan/tactics_ext2.ml:851:27:__miz3_local_29483:0", {miz|!(P:bool) (Q:A->bool). (TAGB (forall x. P \/ Q x) <=> P \/ (forall x. Q x)) by REWRITE_TAC [tagb; RIGHT_OR_FORALL_THM];
+|miz})) in
+ let LEFT_IMP_FORALL_TAG = Miz3_inline.prove
  (`!P Q. TAGB(?x. P x ==> Q) <=> ((!x:A. P x) ==> Q) `,
- REWRITE_TAC[tagb;LEFT_IMP_FORALL_THM]) in
- let RIGHT_IMP_EXISTS_TAG = prove
+ ("@binding:Jordan/tactics_ext2.ml:854:27:__miz3_local_29612:0", {miz|!(P:A->bool) (Q:bool). (TAGB (exists x. P x ==> Q) <=> (forall x. P x) ==> Q) by REWRITE_TAC [tagb; LEFT_IMP_FORALL_THM];
+|miz})) in
+ let RIGHT_IMP_EXISTS_TAG = Miz3_inline.prove
  (`!P Q. TAGB(?x:A. P ==> Q x) <=> (P ==> (?x:A. Q x)) `,
- REWRITE_TAC[tagb;RIGHT_IMP_EXISTS_THM]) in
+ ("@binding:Jordan/tactics_ext2.ml:857:28:__miz3_local_29745:0", {miz|!(P:bool) (Q:A->bool). (TAGB (exists x. P ==> Q x) <=> P ==> (exists x. Q x)) by REWRITE_TAC [tagb; RIGHT_IMP_EXISTS_THM];
+|miz})) in
   fun var_name tm ->
      REWRITE_RULE [tagb]
        (TOP_SWEEP_CONV

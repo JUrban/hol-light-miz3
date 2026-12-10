@@ -12802,7 +12802,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC term_INDUCT),44;
 (* Prove existence of INST_CORE.                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let INST_CORE_EXISTS = prove
+let INST_CORE_EXISTS = Miz3_inline.prove
  (`?INST_CORE.
   (!env tyin x ty.
         INST_CORE env tyin (Var x ty) =
@@ -12831,15 +12831,1256 @@ let INST_CORE_EXISTS = prove
             if ~(w = Var x ty') then tres else
             let x' = VARIANT (RESULT(INST_CORE [] tyin t)) x ty' in
             INST_CORE env tyin (Abs x' ty (VSUBST [Var x' ty,Var x ty] t)))`,
-  W(fun (asl,w) -> MATCH_MP_TAC(DISCH_ALL
-   (pure_prove_recursive_function_exists w))) THEN
-  EXISTS_TAC `MEASURE(\(env:(term#term)list,tyin:(type#type)list,t).
-                        sizeof t)` THEN
-  REWRITE_TAC[WF_MEASURE; MEASURE_LE; MEASURE] THEN
-  CONV_TAC(ONCE_DEPTH_CONV GEN_BETA_CONV) THEN
-  SIMP_TAC[MEM; PAIR_EQ; term_INJ; RIGHT_EXISTS_AND_THM; LEFT_EXISTS_AND_THM;
-           GSYM EXISTS_REFL; SIZEOF_VSUBST; LE_REFL; sizeof] THEN
-  REPEAT STRIP_TAC THEN ARITH_TAC);;
+  ("@binding:Model/syntax.ml:554:4:INST_CORE_EXISTS:0", {miz|?(INST_CORE:(term#term)list->(type#type)list->term->result).
+    (!(env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+         (ty:type).
+         (INST_CORE:(term#term)list->(type#type)list->term->result)
+         (env:(term#term)list)
+         (tyin:(type#type)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type)) =
+         (let (tm:term) =
+              (Var:(char)list->type->term) (x:(char)list) (ty:type)
+          and (tm':term) =
+              (Var:(char)list->type->term) (x:(char)list)
+              ((TYPE_SUBST:(type#type)list->type->type)
+               (tyin:(type#type)list)
+              (ty:type)) in
+          if (REV_ASSOCD:term->(term#term)list->term->term) (tm':term)
+             (env:(term#term)list)
+             (tm:term) =
+             (tm:term)
+          then (Result:term->result) (tm':term)
+          else (Clash:term->result) (tm':term))) /\
+    (!(env:(term#term)list) (tyin:(type#type)list) (ty:type).
+         (INST_CORE:(term#term)list->(type#type)list->term->result)
+         (env:(term#term)list)
+         (tyin:(type#type)list)
+         ((Equal:type->term) (ty:type)) =
+         (Result:term->result)
+         ((Equal:type->term)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))) /\
+    (!(env:(term#term)list) (tyin:(type#type)list) (ty:type).
+         (INST_CORE:(term#term)list->(type#type)list->term->result)
+         (env:(term#term)list)
+         (tyin:(type#type)list)
+         ((Select:type->term) (ty:type)) =
+         (Result:term->result)
+         ((Select:type->term)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))) /\
+    (!(env:(term#term)list) (tyin:(type#type)list) (s:term) 
+         (t:term).
+         (INST_CORE:(term#term)list->(type#type)list->term->result)
+         (env:(term#term)list)
+         (tyin:(type#type)list)
+         ((Comb:term->term->term) (s:term) (t:term)) =
+         (let (sres:result) =
+              (INST_CORE:(term#term)list->(type#type)list->term->result)
+              (env:(term#term)list)
+              (tyin:(type#type)list)
+              (s:term) in
+          if (IS_CLASH:result->bool) (sres:result)
+          then (sres:result)
+          else let (tres:result) =
+                   (INST_CORE:(term#term)list->(type#type)list->term->result)
+                   (env:(term#term)list)
+                   (tyin:(type#type)list)
+                   (t:term) in
+               if (IS_CLASH:result->bool) (tres:result)
+               then (tres:result)
+               else let (s':term) = (RESULT:result->term) (sres:result)
+                    and (t':term) = (RESULT:result->term) (tres:result) in
+                    (Result:term->result)
+                    ((Comb:term->term->term) (s':term) (t':term)))) /\
+    (!(env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+         (ty:type) (t:term).
+         (INST_CORE:(term#term)list->(type#type)list->term->result)
+         (env:(term#term)list)
+         (tyin:(type#type)list)
+         ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+         (t:term)) =
+         (let (ty':type) =
+              (TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+              (ty:type) in
+          let (env':(term#term)list) =
+              (CONS:term#term->(term#term)list->(term#term)list)
+              ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+               (Var:(char)list->type->term) (x:(char)list) (ty':type))
+              (env:(term#term)list) in
+          let (tres:result) =
+              (INST_CORE:(term#term)list->(type#type)list->term->result)
+              (env':(term#term)list)
+              (tyin:(type#type)list)
+              (t:term) in
+          if (IS_RESULT:result->bool) (tres:result)
+          then (Result:term->result)
+               ((Abs:(char)list->type->term->term) (x:(char)list)
+                (ty':type)
+               ((RESULT:result->term) (tres:result)))
+          else let (w:term) = (CLASH:result->term) (tres:result) in
+               if ~((w:term) =
+                    (Var:(char)list->type->term) (x:(char)list)
+                    (ty':type))
+               then (tres:result)
+               else let (x':(char)list) =
+                        (VARIANT:term->(char)list->type->(char)list)
+                        ((RESULT:result->term)
+                        ((INST_CORE:(term#term)list->(type#type)list->term->result)
+                         []
+                         (tyin:(type#type)list)
+                        (t:term)))
+                        (x:(char)list)
+                        (ty':type) in
+                    (INST_CORE:(term#term)list->(type#type)list->term->result)
+                    (env:(term#term)list)
+                    (tyin:(type#type)list)
+                    ((Abs:(char)list->type->term->term) (x':(char)list)
+                     (ty:type)
+                    ((VSUBST:(term#term)list->term->term)
+                     [(Var:(char)list->type->term) (x':(char)list)
+                      (ty:type),
+                      (Var:(char)list->type->term) (x:(char)list)
+                      (ty:type)]
+                    (t:term))))) [1]
+proof
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (x:(char)list) 
+      (ty:type) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+      (IS_RESULT:result->bool)
+      ((INST_CORE':(term#term)list#(type#type)list#term->result)
+      ((CONS:term#term->(term#term)list->(term#term)list)
+       ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+        (Var:(char)list->type->term) (x:(char)list)
+        ((TYPE_SUBST:(type#type)list->type->type)
+         (tyin:(type#type)list)
+        (ty:type)))
+       (env:(term#term)list),
+       (tyin:(type#type)list),
+       (t:term)))
+      ==> (sizeof:term->num) (t:term) < 2 + (sizeof:term->num) (t:term) [2]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let x be (char)list;
+    let ty be type;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let t be term;
+    assume (IS_RESULT:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))) [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),3;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (x:(char)list) 
+      (ty:type) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+      ~(IS_RESULT:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term)))
+      ==> (sizeof:term->num) (t:term) < 2 + (sizeof:term->num) (t:term) [4]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let x be (char)list;
+    let ty be type;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let t be term;
+    assume ~(IS_RESULT:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((CONS:term#term->(term#term)list->(term#term)list)
+             ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+              (Var:(char)list->type->term) (x:(char)list)
+              ((TYPE_SUBST:(type#type)list->type->type)
+               (tyin:(type#type)list)
+              (ty:type)))
+             (env:(term#term)list),
+             (tyin:(type#type)list),
+             (t:term))) [5];
+  qed by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),5;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (x:(char)list) 
+      (ty:type) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+      (CLASH:result->term)
+      ((INST_CORE':(term#term)list#(type#type)list#term->result)
+      ((CONS:term#term->(term#term)list->(term#term)list)
+       ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+        (Var:(char)list->type->term) (x:(char)list)
+        ((TYPE_SUBST:(type#type)list->type->type)
+         (tyin:(type#type)list)
+        (ty:type)))
+       (env:(term#term)list),
+       (tyin:(type#type)list),
+       (t:term))) =
+      (Var:(char)list->type->term) (x:(char)list)
+      ((TYPE_SUBST:(type#type)list->type->type) (tyin:(type#type)list)
+      (ty:type))
+      ==> ~(IS_RESULT:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term)))
+      ==> (sizeof:term->num) (t:term) < 2 + (sizeof:term->num) (t:term) [6]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let x be (char)list;
+    let ty be type;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let t be term;
+    assume (CLASH:result->term)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))) =
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)) [7];
+    assume ~(IS_RESULT:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((CONS:term#term->(term#term)list->(term#term)list)
+             ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+              (Var:(char)list->type->term) (x:(char)list)
+              ((TYPE_SUBST:(type#type)list->type->type)
+               (tyin:(type#type)list)
+              (ty:type)))
+             (env:(term#term)list),
+             (tyin:(type#type)list),
+             (t:term))) [8];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),8,7;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (x:(char)list) 
+      (ty:type) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+      ~((CLASH:result->term)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) =
+        (Var:(char)list->type->term) (x:(char)list)
+        ((TYPE_SUBST:(type#type)list->type->type)
+         (tyin:(type#type)list)
+        (ty:type)))
+      ==> ~(IS_RESULT:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term)))
+      ==> (sizeof:term->num) (t:term) <=
+          2 + (sizeof:term->num) (t:term) [9]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let x be (char)list;
+    let ty be type;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let t be term;
+    assume ~((CLASH:result->term)
+             ((INST_CORE':(term#term)list#(type#type)list#term->result)
+             ((CONS:term#term->(term#term)list->(term#term)list)
+              ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+               (Var:(char)list->type->term) (x:(char)list)
+               ((TYPE_SUBST:(type#type)list->type->type)
+                (tyin:(type#type)list)
+               (ty:type)))
+              (env:(term#term)list),
+              (tyin:(type#type)list),
+              (t:term))) =
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type))) [10];
+    assume ~(IS_RESULT:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((CONS:term#term->(term#term)list->(term#term)list)
+             ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+              (Var:(char)list->type->term) (x:(char)list)
+              ((TYPE_SUBST:(type#type)list->type->type)
+               (tyin:(type#type)list)
+              (ty:type)))
+             (env:(term#term)list),
+             (tyin:(type#type)list),
+             (t:term))) [11];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),11,10;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (env:(term#term)list) 
+      (tyin:(type#type)list) (s:term) (t:term).
+      (IS_CLASH:result->bool)
+      ((INST_CORE':(term#term)list#(type#type)list#term->result)
+      ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+      ==> (sizeof:term->num) (s:term) <=
+          1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [12]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let s t be term;
+    assume (IS_CLASH:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term))) [13];
+  qed by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),13;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (env:(term#term)list) 
+      (tyin:(type#type)list) (s:term) (t:term).
+      ~(IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+      ==> (sizeof:term->num) (t:term) <
+          1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [14]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let s t be term;
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(s:term))) [15];
+  qed by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),15;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (env:(term#term)list) 
+      (tyin:(type#type)list) (s:term) (t:term).
+      (IS_CLASH:result->bool)
+      ((INST_CORE':(term#term)list#(type#type)list#term->result)
+      ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+      ==> ~(IS_CLASH:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+      ==> (sizeof:term->num) (t:term) <=
+          1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [16]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let s t be term;
+    assume (IS_CLASH:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((env:(term#term)list),(tyin:(type#type)list),(t:term))) [17];
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(s:term))) [18];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),18,17;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (env:(term#term)list) 
+      (tyin:(type#type)list) (s:term) (t:term).
+      ~(IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+      ==> ~(IS_CLASH:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+      ==> (sizeof:term->num) (t:term) <
+          1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [19]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let s t be term;
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(t:term))) [20];
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(s:term))) [21];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),21,20;
+  !(INST_CORE':(term#term)list#(type#type)list#term->result) (env:(term#term)list) 
+      (tyin:(type#type)list) (s:term) (t:term).
+      ~(IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+      ==> ~(IS_CLASH:result->bool)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+      ==> (sizeof:term->num) (s:term) <
+          1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [22]
+  proof
+    let INST_CORE' be (term#term)list#(type#type)list#term->result;
+    let env be (term#term)list;
+    let tyin be (type#type)list;
+    let s t be term;
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(t:term))) [23];
+    assume ~(IS_CLASH:result->bool)
+            ((INST_CORE':(term#term)list#(type#type)list#term->result)
+            ((env:(term#term)list),(tyin:(type#type)list),(s:term))) [24];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ARITH_TAC),24,23;
+  !(t:term).
+      (sizeof:term->num) (t:term) < 2 + (sizeof:term->num) (t:term) [25]
+  proof
+    let t be term;
+  qed from ARITH_TAC;
+  !(s:term) (t:term).
+      (sizeof:term->num) (s:term) <
+      1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term) [26]
+  proof
+    let s t be term;
+  qed from ARITH_TAC;
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       (IS_RESULT:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           2 + (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           2 + (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) /\
+       (CLASH:result->term)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term))) =
+       (Var:(char)list->type->term) (x:(char)list)
+       ((TYPE_SUBST:(type#type)list->type->type) (tyin:(type#type)list)
+       (ty:type))
+       ==> (sizeof:term->num) (t:term) <
+           2 + (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) /\
+       ~((CLASH:result->term)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term))) =
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+       ==> (sizeof:term->num) (t:term) <=
+           2 + (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (sizeof:term->num) (s:term) <=
+           1 +
+           (sizeof:term->num) (s:term) +
+           (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (sizeof:term->num) (t:term) <
+           1 +
+           (sizeof:term->num) (s:term) +
+           (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (t:term) <=
+           1 +
+           (sizeof:term->num) (s:term) +
+           (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           1 +
+           (sizeof:term->num) (s:term) +
+           (sizeof:term->num) (t:term)) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (s:term) <
+           1 +
+           (sizeof:term->num) (s:term) +
+           (sizeof:term->num) (t:term)) /\
+  (!(t:term).
+       (sizeof:term->num) (t:term) < 2 + (sizeof:term->num) (t:term)) /\
+  (!(s:term) (t:term).
+       (sizeof:term->num) (s:term) <
+       1 + (sizeof:term->num) (s:term) + (sizeof:term->num) (t:term)) [27]
+    by MIZ3_HOL_BRANCHES [] 11 (REPEAT STRIP_TAC),2,4,6,9,12,14,16,19,22,25,26;
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       (IS_RESULT:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           (sizeof:term->num)
+           ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+           (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           (sizeof:term->num)
+           ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+           (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) /\
+       (CLASH:result->term)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term))) =
+       (Var:(char)list->type->term) (x:(char)list)
+       ((TYPE_SUBST:(type#type)list->type->type) (tyin:(type#type)list)
+       (ty:type))
+       ==> (sizeof:term->num)
+           ((Abs:(char)list->type->term->term)
+            ((VARIANT:term->(char)list->type->(char)list)
+             ((RESULT:result->term)
+             ((INST_CORE':(term#term)list#(type#type)list#term->result)
+             ([],(tyin:(type#type)list),(t:term))))
+             (x:(char)list)
+            ((TYPE_SUBST:(type#type)list->type->type)
+             (tyin:(type#type)list)
+            (ty:type)))
+            (ty:type)
+           ((VSUBST:(term#term)list->term->term)
+            [(Var:(char)list->type->term)
+             ((VARIANT:term->(char)list->type->(char)list)
+              ((RESULT:result->term)
+              ((INST_CORE':(term#term)list#(type#type)list#term->result)
+              ([],(tyin:(type#type)list),(t:term))))
+              (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+             (ty:type),
+             (Var:(char)list->type->term) (x:(char)list) (ty:type)]
+           (t:term))) <=
+           (sizeof:term->num)
+           ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+           (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) /\
+       (CLASH:result->term)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term))) =
+       (Var:(char)list->type->term) (x:(char)list)
+       ((TYPE_SUBST:(type#type)list->type->type) (tyin:(type#type)list)
+       (ty:type))
+       ==> (sizeof:term->num) (t:term) <
+           (sizeof:term->num)
+           ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+           (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term))) /\
+       ~((CLASH:result->term)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term))) =
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+       ==> (sizeof:term->num) (t:term) <=
+           (sizeof:term->num)
+           ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+           (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (sizeof:term->num) (s:term) <=
+           (sizeof:term->num)
+           ((Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (sizeof:term->num) (t:term) <
+           (sizeof:term->num)
+           ((Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (t:term) <=
+           (sizeof:term->num)
+           ((Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (t:term) <
+           (sizeof:term->num)
+           ((Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (sizeof:term->num) (s:term) <
+           (sizeof:term->num)
+           ((Comb:term->term->term) (s:term) (t:term))) /\
+  (!(x:(char)list) (ty:type) (t:term).
+       (sizeof:term->num) (t:term) <
+       (sizeof:term->num)
+       ((Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+       (t:term))) /\
+  (!(s:term) (t:term).
+       (sizeof:term->num) (s:term) <
+       (sizeof:term->num) ((Comb:term->term->term) (s:term) (t:term))) [28] by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC
+  [MEM;
+  PAIR_EQ;
+  term_INJ;
+  RIGHT_EXISTS_AND_THM;
+  LEFT_EXISTS_AND_THM;
+  GSYM EXISTS_REFL;
+  SIZEOF_VSUBST;
+  LE_REFL;
+  sizeof]),27;
+  (WF:((term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)->bool)
+  ((MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+  (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+       (sizeof:term->num) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       (T:bool) /\
+       (IS_RESULT:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((CONS:term#term->(term#term)list->(term#term)list)
+        ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+        (env:(term#term)list),
+        (tyin:(type#type)list),
+        (t:term)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+            (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       (T:bool) /\
+       ~(IS_RESULT:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((CONS:term#term->(term#term)list->(term#term)list)
+         ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+          (Var:(char)list->type->term) (x:(char)list)
+          ((TYPE_SUBST:(type#type)list->type->type)
+           (tyin:(type#type)list)
+          (ty:type)))
+         (env:(term#term)list),
+         (tyin:(type#type)list),
+         (t:term)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+            (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ((T:bool) /\
+        ~(IS_RESULT:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term)))) /\
+       ~ ~((CLASH:result->term)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))) =
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+       ==> (!(y:(term#term)list#(type#type)list#term).
+                (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                (\((env:(term#term)list),
+                   (tyin:(type#type)list),
+                   (t:term)).
+                     (sizeof:term->num) (t:term))
+                (y:(term#term)list#(type#type)list#term)
+                ((env:(term#term)list),
+                 (tyin:(type#type)list),
+                 (Abs:(char)list->type->term->term)
+                 ((VARIANT:term->(char)list->type->(char)list)
+                  ((RESULT:result->term)
+                  ((INST_CORE':(term#term)list#(type#type)list#term->result)
+                  ([],(tyin:(type#type)list),(t:term))))
+                  (x:(char)list)
+                 ((TYPE_SUBST:(type#type)list->type->type)
+                  (tyin:(type#type)list)
+                 (ty:type)))
+                 (ty:type)
+                 ((VSUBST:(term#term)list->term->term)
+                  [(Var:(char)list->type->term)
+                   ((VARIANT:term->(char)list->type->(char)list)
+                    ((RESULT:result->term)
+                    ((INST_CORE':(term#term)list#(type#type)list#term->result)
+                    ([],(tyin:(type#type)list),(t:term))))
+                    (x:(char)list)
+                   ((TYPE_SUBST:(type#type)list->type->type)
+                    (tyin:(type#type)list)
+                   (ty:type)))
+                   (ty:type),
+                   (Var:(char)list->type->term) (x:(char)list)
+                   (ty:type)]
+                 (t:term)))
+                ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                    (\((env:(term#term)list),
+                       (tyin:(type#type)list),
+                       (t:term)).
+                         (sizeof:term->num) (t:term))
+                    (y:(term#term)list#(type#type)list#term)
+                    ((env:(term#term)list),
+                     (tyin:(type#type)list),
+                     (Abs:(char)list->type->term->term) (x:(char)list)
+                     (ty:type)
+                     (t:term)))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ((T:bool) /\
+        ~(IS_RESULT:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term)))) /\
+       ~ ~((CLASH:result->term)
+           ((INST_CORE':(term#term)list#(type#type)list#term->result)
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))) =
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ([],(tyin:(type#type)list),(t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+            (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       ((T:bool) /\
+        ~(IS_RESULT:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term)))) /\
+       ~((CLASH:result->term)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((CONS:term#term->(term#term)list->(term#term)list)
+          ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+           (Var:(char)list->type->term) (x:(char)list)
+           ((TYPE_SUBST:(type#type)list->type->type)
+            (tyin:(type#type)list)
+           (ty:type)))
+          (env:(term#term)list),
+          (tyin:(type#type)list),
+          (t:term))) =
+         (Var:(char)list->type->term) (x:(char)list)
+         ((TYPE_SUBST:(type#type)list->type->type)
+          (tyin:(type#type)list)
+         (ty:type)))
+       ==> (!(y:(term#term)list#(type#type)list#term).
+                (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                (\((env:(term#term)list),
+                   (tyin:(type#type)list),
+                   (t:term)).
+                     (sizeof:term->num) (t:term))
+                (y:(term#term)list#(type#type)list#term)
+                ((CONS:term#term->(term#term)list->(term#term)list)
+                 ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+                  (Var:(char)list->type->term) (x:(char)list)
+                  ((TYPE_SUBST:(type#type)list->type->type)
+                   (tyin:(type#type)list)
+                  (ty:type)))
+                 (env:(term#term)list),
+                 (tyin:(type#type)list),
+                 (t:term))
+                ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                    (\((env:(term#term)list),
+                       (tyin:(type#type)list),
+                       (t:term)).
+                         (sizeof:term->num) (t:term))
+                    (y:(term#term)list#(type#type)list#term)
+                    ((env:(term#term)list),
+                     (tyin:(type#type)list),
+                     (Abs:(char)list->type->term->term) (x:(char)list)
+                     (ty:type)
+                     (t:term)))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       (T:bool) /\
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (!(y:(term#term)list#(type#type)list#term).
+                (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                (\((env:(term#term)list),
+                   (tyin:(type#type)list),
+                   (t:term)).
+                     (sizeof:term->num) (t:term))
+                (y:(term#term)list#(type#type)list#term)
+                ((env:(term#term)list),(tyin:(type#type)list),(s:term))
+                ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                    (\((env:(term#term)list),
+                       (tyin:(type#type)list),
+                       (t:term)).
+                         (sizeof:term->num) (t:term))
+                    (y:(term#term)list#(type#type)list#term)
+                    ((env:(term#term)list),
+                     (tyin:(type#type)list),
+                     (Comb:term->term->term) (s:term) (t:term)))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       (T:bool) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(s:term)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((env:(term#term)list),(tyin:(type#type)list),(t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ((T:bool) /\
+        ~(IS_CLASH:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((env:(term#term)list),(tyin:(type#type)list),(s:term)))) /\
+       (IS_CLASH:result->bool)
+       ((INST_CORE':(term#term)list#(type#type)list#term->result)
+       ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (!(y:(term#term)list#(type#type)list#term).
+                (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                (\((env:(term#term)list),
+                   (tyin:(type#type)list),
+                   (t:term)).
+                     (sizeof:term->num) (t:term))
+                (y:(term#term)list#(type#type)list#term)
+                ((env:(term#term)list),(tyin:(type#type)list),(t:term))
+                ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+                    (\((env:(term#term)list),
+                       (tyin:(type#type)list),
+                       (t:term)).
+                         (sizeof:term->num) (t:term))
+                    (y:(term#term)list#(type#type)list#term)
+                    ((env:(term#term)list),
+                     (tyin:(type#type)list),
+                     (Comb:term->term->term) (s:term) (t:term)))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ((T:bool) /\
+        ~(IS_CLASH:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((env:(term#term)list),(tyin:(type#type)list),(s:term)))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((env:(term#term)list),(tyin:(type#type)list),(t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Comb:term->term->term) (s:term) (t:term))) /\
+  (!(INST_CORE':(term#term)list#(type#type)list#term->result) 
+       (s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       ((T:bool) /\
+        ~(IS_CLASH:result->bool)
+         ((INST_CORE':(term#term)list#(type#type)list#term->result)
+         ((env:(term#term)list),(tyin:(type#type)list),(s:term)))) /\
+       ~(IS_CLASH:result->bool)
+        ((INST_CORE':(term#term)list#(type#type)list#term->result)
+        ((env:(term#term)list),(tyin:(type#type)list),(t:term)))
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Comb:term->term->term) (s:term) (t:term))) /\
+  (!(env:(term#term)list) (tyin:(type#type)list) (x:(char)list) 
+       (ty:type) (t:term).
+       (T:bool)
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((CONS:term#term->(term#term)list->(term#term)list)
+            ((Var:(char)list->type->term) (x:(char)list) (ty:type),
+             (Var:(char)list->type->term) (x:(char)list)
+             ((TYPE_SUBST:(type#type)list->type->type)
+              (tyin:(type#type)list)
+             (ty:type)))
+            (env:(term#term)list),
+            (tyin:(type#type)list),
+            (t:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Abs:(char)list->type->term->term) (x:(char)list) (ty:type)
+            (t:term))) /\
+  (!(s:term) (env:(term#term)list) (tyin:(type#type)list) (t:term).
+       (T:bool)
+       ==> (MEASURE:((term#term)list#(type#type)list#term->num)->(term#term)list#(type#type)list#term->(term#term)list#(type#type)list#term->bool)
+           (\((env:(term#term)list),(tyin:(type#type)list),(t:term)).
+                (sizeof:term->num) (t:term))
+           ((env:(term#term)list),(tyin:(type#type)list),(s:term))
+           ((env:(term#term)list),
+            (tyin:(type#type)list),
+            (Comb:term->term->term) (s:term) (t:term))) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [WF_MEASURE; MEASURE_LE; MEASURE]),28;
+  ?v.
+      WF v /\
+      (!INST_CORE env tyin x ty t.
+           T /\
+           IS_RESULT
+           (INST_CORE
+           (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t))
+           ==> v
+               (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)
+               (env,tyin,Abs x ty t)) /\
+      (!INST_CORE env tyin x ty t.
+           T /\
+           ~IS_RESULT
+            (INST_CORE
+            (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t))
+           ==> v
+               (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)
+               (env,tyin,Abs x ty t)) /\
+      (!INST_CORE env tyin x ty t.
+           (T /\
+            ~IS_RESULT
+             (INST_CORE
+             (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t))) /\
+           ~ ~(CLASH
+               (INST_CORE
+               (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)) =
+               Var x (TYPE_SUBST tyin ty))
+           ==> (!y.
+                    v y
+                    (env,
+                     tyin,
+                     Abs
+                     (VARIANT (RESULT (INST_CORE ([],tyin,t))) x
+                     (TYPE_SUBST tyin ty))
+                     ty
+                     (VSUBST
+                      [Var
+                       (VARIANT (RESULT (INST_CORE ([],tyin,t))) x
+                       (TYPE_SUBST tyin ty))
+                       ty,
+                       Var x ty]
+                     t))
+                    ==> v y (env,tyin,Abs x ty t))) /\
+      (!INST_CORE env tyin x ty t.
+           (T /\
+            ~IS_RESULT
+             (INST_CORE
+             (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t))) /\
+           ~ ~(CLASH
+               (INST_CORE
+               (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)) =
+               Var x (TYPE_SUBST tyin ty))
+           ==> v ([],tyin,t) (env,tyin,Abs x ty t)) /\
+      (!INST_CORE env tyin x ty t.
+           (T /\
+            ~IS_RESULT
+             (INST_CORE
+             (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t))) /\
+           ~(CLASH
+             (INST_CORE
+             (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)) =
+             Var x (TYPE_SUBST tyin ty))
+           ==> (!y.
+                    v y
+                    (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,
+                     tyin,
+                     t)
+                    ==> v y (env,tyin,Abs x ty t))) /\
+      (!INST_CORE s env tyin t.
+           T /\ IS_CLASH (INST_CORE (env,tyin,s))
+           ==> (!y. v y (env,tyin,s) ==> v y (env,tyin,Comb s t))) /\
+      (!INST_CORE s env tyin t.
+           T /\ ~IS_CLASH (INST_CORE (env,tyin,s))
+           ==> v (env,tyin,t) (env,tyin,Comb s t)) /\
+      (!INST_CORE s env tyin t.
+           (T /\ ~IS_CLASH (INST_CORE (env,tyin,s))) /\
+           IS_CLASH (INST_CORE (env,tyin,t))
+           ==> (!y. v y (env,tyin,t) ==> v y (env,tyin,Comb s t))) /\
+      (!INST_CORE s env tyin t.
+           (T /\ ~IS_CLASH (INST_CORE (env,tyin,s))) /\
+           ~IS_CLASH (INST_CORE (env,tyin,t))
+           ==> v (env,tyin,t) (env,tyin,Comb s t)) /\
+      (!INST_CORE s env tyin t.
+           (T /\ ~IS_CLASH (INST_CORE (env,tyin,s))) /\
+           ~IS_CLASH (INST_CORE (env,tyin,t))
+           ==> v (env,tyin,s) (env,tyin,Comb s t)) /\
+      (!env tyin x ty t.
+           T
+           ==> v
+               (CONS (Var x ty,Var x (TYPE_SUBST tyin ty)) env,tyin,t)
+               (env,tyin,Abs x ty t)) /\
+      (!s env tyin t. T ==> v (env,tyin,s) (env,tyin,Comb s t)) [30]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC
+  (parse_term
+     "MEASURE(\\(env:(term#term)list,tyin:(type#type)list,t).\n                        sizeof t)")),29;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (W
+  (fun (asl, w) ->
+     MATCH_MP_TAC (DISCH_ALL (pure_prove_recursive_function_exists w)))),30;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* So define it.                                                             *)

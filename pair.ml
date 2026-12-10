@@ -79,42 +79,21 @@ let SND_DEF = new_definition
 
 let PAIR_EQ = Miz3_inline.prove
  (`!(x:A) (y:B) a b. (x,y = a,b) <=> (x = a) /\ (y = b)`,
-  ("@binding:pair.ml:73:4:PAIR_EQ:0", {miz|!(x:A) (y:B) (a:A) (b:B).
-    ((x:A),(y:B) = (a:A),(b:B)) = ((x:A) = (a:A) /\ (y:B) = (b:B)) [1]
+  ("@binding:pair.ml:73:4:PAIR_EQ:0", {miz|!(x:A) (y:B) a b. (x,y = a,b <=> x = a /\ y = b)
 proof
-  !(x:A) (a:A) (y:B) (b:B).
-      ((x:A),(y:B) = (a:A),(b:B)) = ((x:A) = (a:A) /\ (y:B) = (b:B)) [2]
+  let x be A;
+  let y be B;
+  let a be A;
+  let b be B;
+  x,y = a,b ==> x = a /\ y = b [forward]
   proof
-    let x a be A;
-    let y b be B;
-    (!(x':A) (x'':B).
-     ((x':A) = (x:A) /\ (x'':B) = (y:B)) =
-     ((x':A) = (a:A) /\ (x'':B) = (b:B)))
-    ==> (x:A) = (a:A) /\ (y:B) = (b:B) [3] by MESON_TAC [];
-    (mk_pair:A->B->A->B->bool) (x:A) (y:B) =
-    (mk_pair:A->B->A->B->bool) (a:A) (b:B)
-    ==> (x:A) = (a:A) /\ (y:B) = (b:B) [4]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [mk_pair_def; FUN_EQ_THM]),3;
-    (REP_prod:A#B->A->B->bool)
-    ((ABS_prod:(A->B->bool)->A#B)
-    ((mk_pair:A->B->A->B->bool) (x:A) (y:B))) =
-    (REP_prod:A#B->A->B->bool)
-    ((ABS_prod:(A->B->bool)->A#B)
-    ((mk_pair:A->B->A->B->bool) (a:A) (b:B)))
-    ==> (x:A) = (a:A) /\ (y:B) = (b:B) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REP_ABS_PAIR]),4;
-    (ABS_prod:(A->B->bool)->A#B)
-    ((mk_pair:A->B->A->B->bool) (x:A) (y:B)) =
-    (ABS_prod:(A->B->bool)->A#B)
-    ((mk_pair:A->B->A->B->bool) (a:A) (b:B))
-    ==> (x:A) = (a:A) /\ (y:B) = (b:B) [6]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "REP_prod:A#B->A->B->bool")))),5;
-    (x:A),(y:B) = (a:A),(b:B) ==> (x:A) = (a:A) /\ (y:B) = (b:B) [7]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [COMMA_DEF]),6;
-    (x:A) = (a:A) /\ (y:B) = (b:B) ==> (x:A),(y:B) = (a:A),(b:B) [8]
-      by MESON_TAC [];
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),7,8;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+    mk_pair x y = mk_pair a b ==> x = a /\ y = b [sufficient3] by (REWRITE_TAC [mk_pair_def; FUN_EQ_THM] THEN MESON_TAC []);
+    REP_prod (ABS_prod (mk_pair x y)) = REP_prod (ABS_prod (mk_pair a b))
+    ==> x = a /\ y = b [sufficient2] by REWRITE_TAC [REP_ABS_PAIR], sufficient3;
+    ABS_prod (mk_pair x y) = ABS_prod (mk_pair a b) ==> x = a /\ y = b [sufficient] by DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "REP_prod:A#B->A->B->bool"))), sufficient2;
+  qed by REWRITE_TAC [COMMA_DEF], sufficient;
+  x = a /\ y = b ==> x,y = a,b [backward] by MESON_TAC [];
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let PAIR_SURJECTIVE = Miz3_inline.prove

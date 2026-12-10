@@ -485,9 +485,7 @@ let REAL_POLY_NEG_CLAUSES = Miz3_inline.prove
 
 let REAL_POS = Miz3_inline.prove
  (`!n. &0 <= &n`,
-  ("@binding:realarith.ml:145:4:REAL_POS:0", {miz|!(n:num).
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_of_num:num->real)(n:num)) [1] by REWRITE_TAC [REAL_OF_NUM_LE; LE_0];
+  ("@binding:realarith.ml:145:4:REAL_POS:0", {miz|forall n. &0 <= &n by REWRITE_TAC [REAL_OF_NUM_LE; LE_0];
 |miz}));;
 
 let REAL_LT_NZ = Miz3_inline.prove

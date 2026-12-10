@@ -29,10 +29,25 @@ let DIV_TAC t =   EVERY[ REP_GEN_TAC;
 
 let DIVIDE_DIVIDE = prove_by_refinement(
   `!a b c. (((a || b) /\ (b || c)) ==> (a || c))`,
-   [
-   DIV_TAC `m'*m`;
-   ASM_REWRITE_TAC[MULT_ASSOC]
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:30:4:DIVIDE_DIVIDE:0", {miz|!(a:num) (b:num) (c:num).
+    (DIVIDE:num->num->bool) (a:num) (b:num) /\
+    (DIVIDE:num->num->bool) (b:num) (c:num)
+    ==> (DIVIDE:num->num->bool) (a:num) (c:num) [1]
+proof
+  !(b:num) (c:num) (m':num) (m:num) (a:num).
+      (c:num) = (m':num) * (b:num)
+      ==> (b:num) = (m:num) * (a:num)
+      ==> (c:num) = ((m':num) * (m:num)) * (a:num) [2]
+  proof
+    let b c m' m a be num;
+    assume (c:num) = (m':num) * (b:num) [3];
+    assume (b:num) = (m:num) * (a:num) [4];
+    (c:num) = ((m':num) * (m:num)) * (a:num) [5]
+      by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"] (ASM_REWRITE_TAC [MULT_ASSOC]),4,3;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),4,3,5;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "(m':num) * (m:num)")),2;
+|miz}))]);;
 
 let DIVIDE_EQ = prove_by_refinement(
    `! a b. (((a || b) /\ (b || a)) ==> (a = b))`,
@@ -50,87 +65,181 @@ let DIVIDE_EQ = prove_by_refinement(
 
 let DIVIDE_SUM = prove_by_refinement(
   `!a b h. (((h || a) /\ (h||b)) ==> (h || (a+b)))`,
-  [
-  DIV_TAC `m+m'`;
-  ASM_REWRITE_TAC[ARITH;RIGHT_ADD_DISTRIB];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:51:4:DIVIDE_SUM:0", {miz|!(a:num) (b:num) (h:num).
+    (DIVIDE:num->num->bool) (h:num) (a:num) /\
+    (DIVIDE:num->num->bool) (h:num) (b:num)
+    ==> (DIVIDE:num->num->bool) (h:num) ((a:num) + (b:num)) [1]
+proof
+  !(a:num) (b:num) (m:num) (m':num) (h:num).
+      (b:num) = (m':num) * (h:num)
+      ==> (a:num) = (m:num) * (h:num)
+      ==> (a:num) + (b:num) = ((m:num) + (m':num)) * (h:num) [2]
+  proof
+    let a b m m' h be num;
+    assume (b:num) = (m':num) * (h:num) [3];
+    assume (a:num) = (m:num) * (h:num) [4];
+    (a:num) + (b:num) = ((m:num) + (m':num)) * (h:num) [5]
+      by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"] (ASM_REWRITE_TAC [ARITH; RIGHT_ADD_DISTRIB]),4,3;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),4,3,5;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "(m:num) + (m':num)")),2;
+|miz}))]);;
 
 let DIVIDE_SUMMAND = prove_by_refinement(
   `!a b h. (((h|| b) /\ (h || (a+b))) ==> (h|| a))`,
-   [
-   DIV_TAC `m'-m`;
-   REWRITE_TAC[RIGHT_SUB_DISTRIB];
-   REPEAT (FIRST_X_ASSUM  (fun th -> REWRITE_TAC[GSYM th]));
-   ARITH_TAC;
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:58:4:DIVIDE_SUMMAND:0", {miz|!(a:num) (b:num) (h:num).
+    (DIVIDE:num->num->bool) (h:num) (b:num) /\
+    (DIVIDE:num->num->bool) (h:num) ((a:num) + (b:num))
+    ==> (DIVIDE:num->num->bool) (h:num) (a:num) [1]
+proof
+  !(b:num) (a:num) (m':num) (m:num) (h:num).
+      (a:num) + (b:num) = (m':num) * (h:num)
+      ==> (b:num) = (m:num) * (h:num)
+      ==> (a:num) = ((m':num) - (m:num)) * (h:num) [2]
+  proof
+    let b a m' m h be num;
+    assume (a:num) + (b:num) = (m':num) * (h:num) [3];
+    assume (b:num) = (m:num) * (h:num) [4];
+    (a:num) = ((a:num) + (b:num)) - (b:num) [5] from ARITH_TAC;
+    (a:num) = (m':num) * (h:num) - (m:num) * (h:num) [6]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REPEAT (FIRST_X_ASSUM (fun th -> REWRITE_TAC [GSYM th]))),4,3,5;
+    (a:num) = ((m':num) - (m:num)) * (h:num) [7]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [RIGHT_SUB_DISTRIB]),4,3,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),4,3,7;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "(m':num) - (m:num)")),2;
+|miz}))]);;
 
 let DIVIDE_PROD = prove_by_refinement(
    `!a b h. (((h|| a) ==> (h || (b*a))))`,
-   [
-   DIV_TAC `b*m`;
-   ASM_REWRITE_TAC[MULT_ASSOC];
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:67:4:DIVIDE_PROD:0", {miz|!(a:num) (b:num) (h:num).
+    (DIVIDE:num->num->bool) (h:num) (a:num)
+    ==> (DIVIDE:num->num->bool) (h:num) ((b:num) * (a:num)) [1]
+proof
+  !(a:num) (b:num) (m:num) (h:num).
+      (a:num) = (m:num) * (h:num)
+      ==> (b:num) * (a:num) = ((b:num) * (m:num)) * (h:num) [2]
+  proof
+    let a b m h be num;
+    assume (a:num) = (m:num) * (h:num) [3];
+    (b:num) * (a:num) = ((b:num) * (m:num)) * (h:num) [4]
+      by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_REWRITE_TAC [MULT_ASSOC]),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "(b:num) * (m:num)")),2;
+|miz}))]);;
 
 let DIVIDE_PROD2 = prove_by_refinement(
    `!a b h. (((h|| a) ==> (h || (a*b))))`,
-   [
-   DIV_TAC `b*m`;
-   ASM_REWRITE_TAC[MULT_AC]
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:74:4:DIVIDE_PROD2:0", {miz|!(a:num) (b:num) (h:num).
+    (DIVIDE:num->num->bool) (h:num) (a:num)
+    ==> (DIVIDE:num->num->bool) (h:num) ((a:num) * (b:num)) [1]
+proof
+  !(a:num) (b:num) (m:num) (h:num).
+      (a:num) = (m:num) * (h:num)
+      ==> (a:num) * (b:num) = ((b:num) * (m:num)) * (h:num) [2]
+  proof
+    let a b m h be num;
+    assume (a:num) = (m:num) * (h:num) [3];
+    (a:num) * (b:num) = ((b:num) * (m:num)) * (h:num) [4]
+      by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_REWRITE_TAC [MULT_AC]),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "(b:num) * (m:num)")),2;
+|miz}))]);;
 
 let GCD = new_definition(`GCD a b = @g.
         ((g || a) /\ (g || b) /\
         (!h. (((h || a) /\ (h || b)) ==> (h || g))))`);;
 
-let gcd_certificate = prove(`!a b g. ((? r s r' s' a' b'.
+let gcd_certificate = Miz3_inline.prove(`!a b g. ((? r s r' s' a' b'.
         ((a = a'*g) /\ (b = b'*g) /\ (g +r'*a+s'*b= r*a + s*b)))
         ==> (GCD a b = g))`,
-        let tac1 = (
-        (REPEAT GEN_TAC)
-        THEN (DISCH_TAC)
-        THEN (REPEAT (POP_ASSUM CHOOSE_TAC))
-        THEN (REWRITE_TAC[GCD])
-        THEN (MATCH_MP_TAC SELECT_UNIQUE)
-        THEN BETA_TAC
-        THEN GEN_TAC
-        THEN EQ_TAC) and
-
-        ygbranch = (
-        DISCH_TAC
-        THEN (MATCH_MP_TAC DIVIDE_EQ)
-        THEN CONJ_TAC) and
-
-        ydivg_branch = (
-        (SUBGOAL_TAC (` (y || (r*a + s*b))/\ (y || (r'*a +s'*b))`))
-        THENL [((ASM MESON_TAC)[DIVIDE_SUM;DIVIDE_PROD]);
-        ((ASM MESON_TAC)[DIVIDE_SUMMAND])]
-        ) and
-
-        gdivy_branch = (
-        (UNDISCH_TAC
-          (`(y||a) /\ (y ||b) /\ (!h. (((h||a)/\(h||b))==> (h||y)))`))
-        THEN (TAUT_TAC (` (A ==> B) ==> ((C /\ D/\ A)==> B)`))
-        THEN (DISCH_TAC)
-        THEN (POP_ASSUM MATCH_MP_TAC)
-        THEN (REWRITE_TAC[DIVIDE])
-        THEN (CONJ_TAC)
-        THEN ((ASM MESON_TAC)[])
-                ) and
-
-        yghyp_branch = (
-        (DISCH_TAC)
-        THEN (let x t = REWRITE_TAC[t] in (POP_ASSUM x))
-        THEN (CONJ_TAC)
-        THENL [((ASM MESON_TAC)[DIVIDE]);ALL_TAC]
-        THEN (CONJ_TAC)
-        THENL [((ASM MESON_TAC)[DIVIDE]);ALL_TAC]
-        THEN GEN_TAC
-        THEN DISCH_TAC
-        THEN (SUBGOAL_TAC (` (h || (r*a + s*b))/\ (h || (r'*a+s'*b))`))
-        THENL [((ASM MESON_TAC)[DIVIDE_SUM;DIVIDE_PROD]);
-                ((ASM MESON_TAC)[DIVIDE_SUMMAND])]
-                ) in
-        tac1 THENL [ygbranch THENL [ydivg_branch;gdivy_branch];yghyp_branch]);;
+        ("@binding:Jordan/num_ext_gcd.ml:85:4:gcd_certificate:0", {miz|!(a:num) (b:num) (g:num).
+    (?(r:num) (s:num) (r':num) (s':num) (a':num) (b':num).
+         (a:num) = (a':num) * (g:num) /\
+         (b:num) = (b':num) * (g:num) /\
+         (g:num) + (r':num) * (a:num) + (s':num) * (b:num) =
+         (r:num) * (a:num) + (s:num) * (b:num))
+    ==> (GCD:num->num->num) (a:num) (b:num) = (g:num) [1]
+proof
+  !(a':num) (b':num) (r':num) (s':num) (r:num) (s:num) (a:num) 
+      (b:num) (y:num) (g:num).
+      (a:num) = (a':num) * (g:num) /\
+      (b:num) = (b':num) * (g:num) /\
+      (g:num) + (r':num) * (a:num) + (s':num) * (b:num) =
+      (r:num) * (a:num) + (s:num) * (b:num)
+      ==> (DIVIDE:num->num->bool) (y:num) (a:num) /\
+          (DIVIDE:num->num->bool) (y:num) (b:num) /\
+          (!(h:num).
+               (DIVIDE:num->num->bool) (h:num) (a:num) /\
+               (DIVIDE:num->num->bool) (h:num) (b:num)
+               ==> (DIVIDE:num->num->bool) (h:num) (y:num))
+      ==> (y:num) = (g:num) [2]
+  proof
+    let a' b' r' s' r s a b y g be num;
+    assume (a:num) = (a':num) * (g:num) /\
+           (b:num) = (b':num) * (g:num) /\
+           (g:num) + (r':num) * (a:num) + (s':num) * (b:num) =
+           (r:num) * (a:num) + (s:num) * (b:num) [3];
+    (DIVIDE:num->num->bool) (y:num) (a:num) /\
+    (DIVIDE:num->num->bool) (y:num) (b:num) /\
+    (!(h:num).
+         (DIVIDE:num->num->bool) (h:num) (a:num) /\
+         (DIVIDE:num->num->bool) (h:num) (b:num)
+         ==> (DIVIDE:num->num->bool) (h:num) (y:num))
+    ==> (DIVIDE:num->num->bool) (y:num) (g:num) [4]
+    proof
+      assume (DIVIDE:num->num->bool) (y:num) (a:num) /\
+             (DIVIDE:num->num->bool) (y:num) (b:num) /\
+             (!(h:num).
+                (DIVIDE:num->num->bool) (h:num) (a:num) /\
+                (DIVIDE:num->num->bool) (h:num) (b:num)
+                ==> (DIVIDE:num->num->bool) (h:num) (y:num)) [5];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let tac1 =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n                   (REPEAT (POP_ASSUM CHOOSE_TAC))) (REWRITE_TAC [GCD]))\n             (MATCH_MP_TAC SELECT_UNIQUE)) BETA_TAC) GEN_TAC) EQ_TAC\nand ygbranch = then_ (then_ DISCH_TAC (MATCH_MP_TAC DIVIDE_EQ)) CONJ_TAC\nand ydivg_branch =\n  thenl_\n    (SUBGOAL_TAC\n       (parse_term\n          \"(DIVIDE:num->num->bool) (y:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (y:num) ((r':num) * (a:num) + (s':num) * (b:num))\"))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]]\nand gdivy_branch =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (UNDISCH_TAC\n                      (parse_term\n                         \"(DIVIDE:num->num->bool) (y:num) (a:num) /\\\\\\n(DIVIDE:num->num->bool) (y:num) (b:num) /\\\\\\n(!(h:num).\\n     (DIVIDE:num->num->bool) (h:num) (a:num) /\\\\\\n     (DIVIDE:num->num->bool) (h:num) (b:num)\\n     ==> (DIVIDE:num->num->bool) (h:num) (y:num))\"))\n                   (TAUT_TAC\n                      (parse_term \" (A ==> B) ==> ((C /\\\\ D/\\\\ A)==> B)\")))\n                DISCH_TAC) (POP_ASSUM MATCH_MP_TAC)) (REWRITE_TAC [DIVIDE]))\n       CONJ_TAC) (ASM MESON_TAC [])\nand yghyp_branch =\n  thenl_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_ DISCH_TAC\n                            (let x t = REWRITE_TAC [t] in POP_ASSUM x))\n                         CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC])\n                   CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC]) GEN_TAC)\n          DISCH_TAC)\n       (SUBGOAL_TAC\n          (parse_term\n             \"(DIVIDE:num->num->bool) (h:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (h:num) ((r':num) * (a:num) + (s':num) * (b:num))\")))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]] in\nydivg_branch"),3,5;
+    (DIVIDE:num->num->bool) (y:num) (a:num) /\
+    (DIVIDE:num->num->bool) (y:num) (b:num) /\
+    (!(h:num).
+         (DIVIDE:num->num->bool) (h:num) (a:num) /\
+         (DIVIDE:num->num->bool) (h:num) (b:num)
+         ==> (DIVIDE:num->num->bool) (h:num) (y:num))
+    ==> (DIVIDE:num->num->bool) (g:num) (y:num) [6]
+    proof
+      assume (DIVIDE:num->num->bool) (y:num) (a:num) /\
+             (DIVIDE:num->num->bool) (y:num) (b:num) /\
+             (!(h:num).
+                  (DIVIDE:num->num->bool) (h:num) (a:num) /\
+                  (DIVIDE:num->num->bool) (h:num) (b:num)
+                  ==> (DIVIDE:num->num->bool) (h:num) (y:num)) [7];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let tac1 =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n                   (REPEAT (POP_ASSUM CHOOSE_TAC))) (REWRITE_TAC [GCD]))\n             (MATCH_MP_TAC SELECT_UNIQUE)) BETA_TAC) GEN_TAC) EQ_TAC\nand ygbranch = then_ (then_ DISCH_TAC (MATCH_MP_TAC DIVIDE_EQ)) CONJ_TAC\nand ydivg_branch =\n  thenl_\n    (SUBGOAL_TAC\n       (parse_term\n          \"(DIVIDE:num->num->bool) (y:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (y:num) ((r':num) * (a:num) + (s':num) * (b:num))\"))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]]\nand gdivy_branch =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (UNDISCH_TAC\n                      (parse_term\n                         \"(DIVIDE:num->num->bool) (y:num) (a:num) /\\\\\\n(DIVIDE:num->num->bool) (y:num) (b:num) /\\\\\\n(!(h:num).\\n     (DIVIDE:num->num->bool) (h:num) (a:num) /\\\\\\n     (DIVIDE:num->num->bool) (h:num) (b:num)\\n     ==> (DIVIDE:num->num->bool) (h:num) (y:num))\"))\n                   (TAUT_TAC\n                      (parse_term \" (A ==> B) ==> ((C /\\\\ D/\\\\ A)==> B)\")))\n                DISCH_TAC) (POP_ASSUM MATCH_MP_TAC)) (REWRITE_TAC [DIVIDE]))\n       CONJ_TAC) (ASM MESON_TAC [])\nand yghyp_branch =\n  thenl_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_ DISCH_TAC\n                            (let x t = REWRITE_TAC [t] in POP_ASSUM x))\n                         CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC])\n                   CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC]) GEN_TAC)\n          DISCH_TAC)\n       (SUBGOAL_TAC\n          (parse_term\n             \"(DIVIDE:num->num->bool) (h:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (h:num) ((r':num) * (a:num) + (s':num) * (b:num))\")))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]] in\ngdivy_branch"),3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 2 (exec_tactic "let tac1 =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n                   (REPEAT (POP_ASSUM CHOOSE_TAC))) (REWRITE_TAC [GCD]))\n             (MATCH_MP_TAC SELECT_UNIQUE)) BETA_TAC) GEN_TAC) EQ_TAC\nand ygbranch = then_ (then_ DISCH_TAC (MATCH_MP_TAC DIVIDE_EQ)) CONJ_TAC\nand ydivg_branch =\n  thenl_\n    (SUBGOAL_TAC\n       (parse_term\n          \"(DIVIDE:num->num->bool) (y:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (y:num) ((r':num) * (a:num) + (s':num) * (b:num))\"))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]]\nand gdivy_branch =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (UNDISCH_TAC\n                      (parse_term\n                         \"(DIVIDE:num->num->bool) (y:num) (a:num) /\\\\\\n(DIVIDE:num->num->bool) (y:num) (b:num) /\\\\\\n(!(h:num).\\n     (DIVIDE:num->num->bool) (h:num) (a:num) /\\\\\\n     (DIVIDE:num->num->bool) (h:num) (b:num)\\n     ==> (DIVIDE:num->num->bool) (h:num) (y:num))\"))\n                   (TAUT_TAC\n                      (parse_term \" (A ==> B) ==> ((C /\\\\ D/\\\\ A)==> B)\")))\n                DISCH_TAC) (POP_ASSUM MATCH_MP_TAC)) (REWRITE_TAC [DIVIDE]))\n       CONJ_TAC) (ASM MESON_TAC [])\nand yghyp_branch =\n  thenl_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_ DISCH_TAC\n                            (let x t = REWRITE_TAC [t] in POP_ASSUM x))\n                         CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC])\n                   CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC]) GEN_TAC)\n          DISCH_TAC)\n       (SUBGOAL_TAC\n          (parse_term\n             \"(DIVIDE:num->num->bool) (h:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (h:num) ((r':num) * (a:num) + (s':num) * (b:num))\")))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]] in\nygbranch"),3,4,6;
+  !(a':num) (b':num) (r':num) (s':num) (r:num) (s:num) (g:num) 
+      (a:num) (b:num) (y:num).
+      (a:num) = (a':num) * (g:num) /\
+      (b:num) = (b':num) * (g:num) /\
+      (g:num) + (r':num) * (a:num) + (s':num) * (b:num) =
+      (r:num) * (a:num) + (s:num) * (b:num)
+      ==> (y:num) = (g:num)
+      ==> (DIVIDE:num->num->bool) (y:num) (a:num) /\
+          (DIVIDE:num->num->bool) (y:num) (b:num) /\
+          (!(h:num).
+               (DIVIDE:num->num->bool) (h:num) (a:num) /\
+               (DIVIDE:num->num->bool) (h:num) (b:num)
+               ==> (DIVIDE:num->num->bool) (h:num) (y:num)) [8]
+  proof
+    let a' b' r' s' r s g a b y be num;
+    assume (a:num) = (a':num) * (g:num) /\
+           (b:num) = (b':num) * (g:num) /\
+           (g:num) + (r':num) * (a:num) + (s':num) * (b:num) =
+           (r:num) * (a:num) + (s:num) * (b:num) [9];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (exec_tactic "let tac1 =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n                   (REPEAT (POP_ASSUM CHOOSE_TAC))) (REWRITE_TAC [GCD]))\n             (MATCH_MP_TAC SELECT_UNIQUE)) BETA_TAC) GEN_TAC) EQ_TAC\nand ygbranch = then_ (then_ DISCH_TAC (MATCH_MP_TAC DIVIDE_EQ)) CONJ_TAC\nand ydivg_branch =\n  thenl_\n    (SUBGOAL_TAC\n       (parse_term\n          \"(DIVIDE:num->num->bool) (y:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (y:num) ((r':num) * (a:num) + (s':num) * (b:num))\"))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]]\nand gdivy_branch =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (UNDISCH_TAC\n                      (parse_term\n                         \"(DIVIDE:num->num->bool) (y:num) (a:num) /\\\\\\n(DIVIDE:num->num->bool) (y:num) (b:num) /\\\\\\n(!(h:num).\\n     (DIVIDE:num->num->bool) (h:num) (a:num) /\\\\\\n     (DIVIDE:num->num->bool) (h:num) (b:num)\\n     ==> (DIVIDE:num->num->bool) (h:num) (y:num))\"))\n                   (TAUT_TAC\n                      (parse_term \" (A ==> B) ==> ((C /\\\\ D/\\\\ A)==> B)\")))\n                DISCH_TAC) (POP_ASSUM MATCH_MP_TAC)) (REWRITE_TAC [DIVIDE]))\n       CONJ_TAC) (ASM MESON_TAC [])\nand yghyp_branch =\n  thenl_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_ DISCH_TAC\n                            (let x t = REWRITE_TAC [t] in POP_ASSUM x))\n                         CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC])\n                   CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC]) GEN_TAC)\n          DISCH_TAC)\n       (SUBGOAL_TAC\n          (parse_term\n             \"(DIVIDE:num->num->bool) (h:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (h:num) ((r':num) * (a:num) + (s':num) * (b:num))\")))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]] in\nyghyp_branch"),9;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "let tac1 =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_ (then_ (REPEAT GEN_TAC) DISCH_TAC)\n                   (REPEAT (POP_ASSUM CHOOSE_TAC))) (REWRITE_TAC [GCD]))\n             (MATCH_MP_TAC SELECT_UNIQUE)) BETA_TAC) GEN_TAC) EQ_TAC\nand ygbranch = then_ (then_ DISCH_TAC (MATCH_MP_TAC DIVIDE_EQ)) CONJ_TAC\nand ydivg_branch =\n  thenl_\n    (SUBGOAL_TAC\n       (parse_term\n          \"(DIVIDE:num->num->bool) (y:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (y:num) ((r':num) * (a:num) + (s':num) * (b:num))\"))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]]\nand gdivy_branch =\n  then_\n    (then_\n       (then_\n          (then_\n             (then_\n                (then_\n                   (UNDISCH_TAC\n                      (parse_term\n                         \"(DIVIDE:num->num->bool) (y:num) (a:num) /\\\\\\n(DIVIDE:num->num->bool) (y:num) (b:num) /\\\\\\n(!(h:num).\\n     (DIVIDE:num->num->bool) (h:num) (a:num) /\\\\\\n     (DIVIDE:num->num->bool) (h:num) (b:num)\\n     ==> (DIVIDE:num->num->bool) (h:num) (y:num))\"))\n                   (TAUT_TAC\n                      (parse_term \" (A ==> B) ==> ((C /\\\\ D/\\\\ A)==> B)\")))\n                DISCH_TAC) (POP_ASSUM MATCH_MP_TAC)) (REWRITE_TAC [DIVIDE]))\n       CONJ_TAC) (ASM MESON_TAC [])\nand yghyp_branch =\n  thenl_\n    (then_\n       (then_\n          (then_\n             (thenl_\n                (then_\n                   (thenl_\n                      (then_\n                         (then_ DISCH_TAC\n                            (let x t = REWRITE_TAC [t] in POP_ASSUM x))\n                         CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC])\n                   CONJ_TAC) [ASM MESON_TAC [DIVIDE]; ALL_TAC]) GEN_TAC)\n          DISCH_TAC)\n       (SUBGOAL_TAC\n          (parse_term\n             \"(DIVIDE:num->num->bool) (h:num) ((r:num) * (a:num) + (s:num) * (b:num)) /\\\\\\n(DIVIDE:num->num->bool) (h:num) ((r':num) * (a:num) + (s':num) * (b:num))\")))\n    [ASM MESON_TAC [DIVIDE_SUM; DIVIDE_PROD]; ASM MESON_TAC [DIVIDE_SUMMAND]] in\ntac1"),2,8;
+|miz}));;
 
 (* Now compute gcd with CAML num calculations,
    then check the answer in HOL-light *)
@@ -243,7 +352,19 @@ let test_suite_num_ext_gcd  =
        (10,100);(100,10);(17,100);(100,17)] in
    print_string "num_ext_gcd loaded\n";;
 
-let divide = DIVIDE and
-    gcd = GCD and
+let divide = (Miz3_inline.theorem "@binding:Jordan/num_ext_gcd.ml:246:4:divide:0" {miz|!(b:num) (a:num).
+    (DIVIDE:num->num->bool) (a:num) (b:num) =
+    (?(m:num). (b:num) = (m:num) * (a:num)) [1] by ACCEPT_TAC (DIVIDE);
+|miz}) and
+    gcd = (Miz3_inline.theorem "@binding:Jordan/num_ext_gcd.ml:247:4:gcd:0" {miz|!(a:num) (b:num).
+    (GCD:num->num->num) (a:num) (b:num) =
+    (@(g:num).
+         (DIVIDE:num->num->bool) (g:num) (a:num) /\
+         (DIVIDE:num->num->bool) (g:num) (b:num) /\
+         (!(h:num).
+              (DIVIDE:num->num->bool) (h:num) (a:num) /\
+              (DIVIDE:num->num->bool) (h:num) (b:num)
+              ==> (DIVIDE:num->num->bool) (h:num) (g:num))) [1] by ACCEPT_TAC (GCD);
+|miz}) and
     gcd_conv = GCD_CONV;;
 

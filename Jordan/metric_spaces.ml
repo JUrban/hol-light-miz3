@@ -24,30 +24,42 @@ let Q_ELIM_THM = prove_by_refinement(
   `!P Q R . (?(u:B). (?(x:A). (u = P x) /\ (Q x)) /\ (R u)) <=>
     (?x. (Q x) /\ R( P x))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:23:4:Q_ELIM_THM:0", {miz|!(P:A->B) (Q:A->bool) (R:B->bool). ((exists u. (exists x. u = P x /\ Q x) /\ R u) <=>
+(exists x. Q x /\ R (P x)))
+proof
+  let P be A->B;
+  let Q be A->bool;
+  let R be B->bool;
+qed by MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 let Q_ELIM_THM' = prove_by_refinement(
   `!P Q R. (!(t:B). (?(x:A). P x /\ (t = Q x)) ==> R t) <=>
     (!x. P x ==> R (Q x))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:33:4:Q_ELIM_THM':0", {miz|!(P:A->bool) (Q:A->B) (R:B->bool). ((forall t. (exists x. P x /\ t = Q x) ==> R t) <=>
+(forall x. P x ==> R (Q x)))
+proof
+  let P be A->bool;
+  let Q be A->B;
+  let R be B->bool;
+qed by MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 let Q_ELIM_THM'' = prove_by_refinement(
   `!P Q R. (!(t:B). (?(x:A).  (t = Q x) /\ P x ) ==> R t) <=>
     (!x. P x ==> R (Q x))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:43:4:Q_ELIM_THM'':0", {miz|!(P:A->bool) (Q:A->B) (R:B->bool). ((forall t. (exists x. t = Q x /\ P x) ==> R t) <=>
+(forall x. P x ==> R (Q x)))
+proof
+  let P be A->bool;
+  let Q be A->B;
+  let R be B->bool;
+qed by MESON_TAC [];
+|miz}))]);;
   (* }}} *)
 
 
@@ -141,20 +153,46 @@ let SUBSET_UNIONS_INSERT = prove_by_refinement(
   `!(A:A->bool) B C. A SUBSET (UNIONS (B INSERT C)) <=>
            (A DIFF B) SUBSET (UNIONS C)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  SET_TAC[UNIONS;SUBSET;INSERT];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:140:4:SUBSET_UNIONS_INSERT:0", {miz|!(A:A->bool) (B:A->bool) (C:(A->bool)->bool). (A SUBSET UNIONS (B INSERT C) <=> A DIFF B SUBSET UNIONS C)
+proof
+  let A B be A->bool;
+  let C be (A->bool)->bool;
+qed by SET_TAC [UNIONS; SUBSET; INSERT];
+|miz}))]);;
   (* }}} *)
 
 let UNIONS_DELETE2 = prove_by_refinement(
   `!(A:A->bool) B C. (A SUBSET (UNIONS B)) /\ (A INTER C = EMPTY) ==>
                 (A SUBSET (UNIONS (B DELETE (C))))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  ASM SET_TAC[SUBSET;UNIONS;INTER;EMPTY;DELETE];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:150:4:UNIONS_DELETE2:0", {miz|!(A:A->bool) (B:(A->bool)->bool) (C:A->bool).
+    (A:A->bool) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool) (B:(A->bool)->bool) /\
+    (A:A->bool) INTER (C:A->bool) = {}
+    ==> (A:A->bool) SUBSET
+        (UNIONS:((A->bool)->bool)->A->bool)
+        ((B:(A->bool)->bool) DELETE (C:A->bool)) [1]
+proof
+  !(A:A->bool) (C:A->bool) (B:(A->bool)->bool).
+      (A:A->bool) SUBSET
+      (UNIONS:((A->bool)->bool)->A->bool) (B:(A->bool)->bool)
+      ==> (A:A->bool) INTER (C:A->bool) = {}
+      ==> (A:A->bool) SUBSET
+          (UNIONS:((A->bool)->bool)->A->bool)
+          ((B:(A->bool)->bool) DELETE (C:A->bool)) [2]
+  proof
+    let A C be A->bool;
+    let B be (A->bool)->bool;
+    assume (A:A->bool) SUBSET
+           (UNIONS:((A->bool)->bool)->A->bool) (B:(A->bool)->bool) [3];
+    assume (A:A->bool) INTER (C:A->bool) = {} [4];
+    (A:A->bool) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool)
+    ((B:(A->bool)->bool) DELETE (C:A->bool)) [5]
+      by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"] (ASM SET_TAC [SUBSET; UNIONS; INTER; EMPTY; DELETE]),4,3;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 
@@ -290,9 +328,8 @@ let delete_inters = prove_by_refinement(
 let EQ_EMPTY = prove_by_refinement(
   `!(A:A->bool) . (A = EMPTY) <=> (!x. ~(A x))`,
   (* {{{ proof *)
-  [
-  ASM_MESON_TAC[EMPTY_EXISTS;IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:290:4:EQ_EMPTY:0", {miz|!(A:A->bool). (A = {} <=> (forall x. ~A x)) by ASM_MESON_TAC [EMPTY_EXISTS; IN];
+|miz}))]);;
   (* }}} *)
 
 let UNIONS_EQ_EMPTY = prove_by_refinement(
@@ -422,9 +459,8 @@ let IMAGE_I = prove_by_refinement(
 let EMPTY_NOT_EXISTS = prove_by_refinement(
   `!X. (X = {}) <=> (~(?(u:A). X u))`,
   (* {{{ proof *)
-  [
-  MESON_TAC [IN;EMPTY_EXISTS];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:422:4:EMPTY_NOT_EXISTS:0", {miz|!(X:A->bool). (X = {} <=> ~(exists u. X u)) by MESON_TAC [IN; EMPTY_EXISTS];
+|miz}))]);;
   (* }}} *)
 
 let DIFF_SURJ = prove_by_refinement(
@@ -452,11 +488,13 @@ let union_subset = prove_by_refinement(
   `!Z1 Z2 A. ((Z1 UNION Z2) SUBSET (A:A->bool)) <=>
      (Z1 SUBSET A) /\ (Z2 SUBSET A)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[UNION;SUBSET;IN;IN_ELIM_THM'];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:451:4:union_subset:0", {miz|!(Z1:A->bool) (Z2:A->bool) (A:A->bool). (Z1 UNION Z2 SUBSET A <=> Z1 SUBSET A /\ Z2 SUBSET A)
+proof
+  let Z1 Z2 A be A->bool;
+  (forall x. Z1 x \/ Z2 x ==> A x) <=>
+  (forall x. Z1 x ==> A x) /\ (forall x. Z2 x ==> A x) [sufficient] by ASM_MESON_TAC [];
+qed by REWRITE_TAC [UNION; SUBSET; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let preimage_disjoint = prove_by_refinement(
@@ -479,21 +517,59 @@ let preimage_union = prove_by_refinement(
        (Z SUBSET ((preimage X f A) UNION (preimage X f B))) <=>
      (Z SUBSET X) /\ (IMAGE f Z SUBSET (A UNION B))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[preimage;IMAGE;UNION;SUBSET;IN;IN_ELIM_THM' ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:477:4:preimage_union:0", {miz|!(f:A->B) (A:B->bool) (B:B->bool) (X:A->bool) (Z:A->bool). (Z SUBSET preimage X f A UNION preimage X f B <=>
+Z SUBSET X /\ IMAGE f Z SUBSET A UNION B)
+proof
+  let f be A->B;
+  let A B be B->bool;
+  let X Z be A->bool;
+  (forall x. Z x ==> X x /\ A (f x) \/ X x /\ B (f x)) <=>
+  (forall x. Z x ==> X x) /\
+  (forall x. (exists x'. Z x' /\ x = f x') ==> A x \/ B x) [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [preimage; IMAGE; UNION; SUBSET; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let subset_preimage = prove_by_refinement(
   `!(f:A->B) A X Z. (Z SUBSET (preimage X f A)) <=> (Z SUBSET X) /\
         (IMAGE f Z SUBSET A)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;preimage;IMAGE;IN;IN_ELIM_THM'];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:489:4:subset_preimage:0", {miz|!(f:A->B) (A:B->bool) (X:A->bool) (Z:A->bool). (Z SUBSET preimage X f A <=> Z SUBSET X /\ IMAGE f Z SUBSET A)
+proof
+  (((!) :((A->B)->bool)->bool)
+   (\(f :A->B).
+    (((!) :((B->bool)->bool)->bool)
+     (\(A :B->bool).
+      (((!) :((A->bool)->bool)->bool)
+       (\(X :A->bool).
+        (((!) :((A->bool)->bool)->bool)
+         (\(Z :A->bool).
+          ((((=) :bool->bool->bool)
+            (((!) :(A->bool)->bool)
+             (\(x :A).
+              ((((==>) :bool->bool->bool) ((Z :A->bool) (x :A)))
+               ((((/\) :bool->bool->bool) ((X :A->bool) (x :A)))
+                ((A :B->bool) ((f :A->B) (x :A))))))))
+           ((((/\) :bool->bool->bool)
+             (((!) :(A->bool)->bool)
+              (\(x :A).
+               ((((==>) :bool->bool->bool) ((Z :A->bool) (x :A)))
+                ((X :A->bool) (x :A))))))
+            (((!) :(B->bool)->bool)
+             (\(x :B).
+              ((((==>) :bool->bool->bool)
+                (((?) :(A->bool)->bool)
+                 (\(x' :A).
+                  ((((/\) :bool->bool->bool) ((Z :A->bool) (x' :A)))
+                   ((((=) :B->B->bool) (x :B)) ((f :A->B) (x' :A)))))))
+               ((A :B->bool) (x :B))))))))))))))) [sufficient]
+  proof
+    let f be A->B;
+    let A be B->bool;
+    let X Z be A->bool;
+  qed by MESON_TAC [];
+qed by REWRITE_TAC [SUBSET; preimage; IMAGE; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let preimage_unions = prove_by_refinement(
@@ -545,13 +621,19 @@ let INTER_THM = prove_by_refinement(
 let REAL_SUM_SQUARE_POS = prove_by_refinement(
   `!m n x . &.0 <=. sum(m,n) (\i. (x i)*.(x i))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  MATCH_MP_TAC SUM_POS_GEN;
-  DISCH_ALL_TAC;
-  BETA_TAC;
-  REWRITE_TAC[REAL_LE_SQUARE];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:545:4:REAL_SUM_SQUARE_POS:0", {miz|forall m n x. &0 <= sum (m,n) (\i. x i * x i)
+proof
+  let m n be num;
+  let x be num->real;
+  forall n. m <=| n ==> &0 <= (\i. x i * x i) n [sufficient]
+  proof
+    now [sufficient2]
+      let n be num;
+      thus &0 <= x n * x n by REWRITE_TAC [REAL_LE_SQUARE];
+    end;
+  qed by !EVERY_STEP_TAC, sufficient2;
+qed by MATCH_MP_TAC SUM_POS_GEN, sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* twopow , DUPLICATE OF TWOPOW_MK_POS *)
@@ -575,13 +657,18 @@ let twopow_pos = prove_by_refinement(
 let twopow_double = prove_by_refinement(
   `!n. &.2 * (twopow (--: (&: (n+1)))) = twopow (--: (&:n))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[TWOPOW_NEG;REAL_POW_ADD;POW_1;REAL_INV_MUL    ];
-  REWRITE_TAC [REAL_ARITH `a*b*cc = (a*cc)*b`];
-  REWRITE_TAC [REAL_RINV_2 ];
-  REAL_ARITH_TAC ;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:575:4:twopow_double:0", {miz|forall n. &2 * twopow (--: (&:(n +| 1))) = twopow (--: (&:n))
+proof
+  let n be num;
+  &2 * inv (&2 pow n) * inv (&2) = inv (&2 pow n) [sufficient]
+  proof
+    (&2 * inv (&2)) * inv (&2 pow n) = inv (&2 pow n) [sufficient2]
+    proof
+      &1 * inv (&2 pow n) = inv (&2 pow n) [sufficient3] by REAL_ARITH_TAC;
+    qed by REWRITE_TAC [REAL_RINV_2], sufficient3;
+  qed by REWRITE_TAC [REAL_ARITH (parse_term "a*b*cc = (a*cc)*b")], sufficient2;
+qed by REWRITE_TAC [TWOPOW_NEG; REAL_POW_ADD; POW_1; REAL_INV_MUL], sufficient;
+|miz}))]);;
   (* }}} *)
 
 

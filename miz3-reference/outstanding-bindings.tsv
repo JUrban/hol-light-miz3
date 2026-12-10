@@ -49,7 +49,28 @@ selector	producer	independent_checker	run	detail
 @binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: itlist")
 @binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	1800s
 @binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	1800s
-@binding:Model/syntax.ml:554:4:INST_CORE_EXISTS:0	check_failed		runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/	header=true errors=4,0,0
+@binding:GL/completeness.ml:976:23:GL_STDWORLDS_INDUCT:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:GL/completeness.ml:976:43:GL_STDWORLDS_CASES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:GL/completeness.ml:976:4:GL_STDWORLDS_RULES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:GL/modal.ml:110:19:IN_MINOR_INDUCT:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:GL/modal.ml:110:35:IN_MINOR_CASES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:GL/modal.ml:110:4:IN_MINOR_RULES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
+@binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=1,0,0
+@binding:Jordan/metric_spaces.ml:250:4:inters_subset:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/metric_spaces.ml:260:4:delete_inters:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/metric_spaces.ml:343:4:INTERS_EQ_EMPTY:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/metric_spaces.ml:462:4:preimage_disjoint:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,2,0
+@binding:Jordan/metric_spaces.ml:499:4:preimage_unions:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,2,0
+@binding:Jordan/metric_spaces.ml:826:4:euclid_add_closure:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/metric_spaces.ml:86:4:SUBSET_INTERS:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:1789:4:sum_vector_EXISTS:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:212:4:prod_EXISTS:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:2132:4:PI_EST:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,4,0
+@binding:Jordan/misc_defs_and_lemmas.ml:552:4:EMPTY_EXISTS:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/misc_defs_and_lemmas.ml:928:4:num_infinite:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Jordan/num_ext_gcd.ml:37:4:DIVIDE_EQ:0	timeout		runs/repair-wave-96-ordered-binders/ordered-binders/	150s
+@binding:Jordan/tactics_ext2.ml:1446:4:drop_ant_tac_example:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
 @binding:Rqe/asym.ml:1007:4:lem:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1043:4:NONCONSTANT_LENGTH:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1054:4:NONCONSTANT_DIFF_NIL:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
@@ -442,5 +463,3 @@ selector	producer	independent_checker	run	detail
 @binding:Rqe/work_thms.ml:935:4:HD_LEM:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:973:4:BUTLAST_LENGTH:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/work_thms.ml:989:4:ALL2_LEM:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
-@binding:Unity/mk_leadsto.ml:4250:4:LEADSTO_cor14:0	source_failed		runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/	Failure("unsupported HOL theorem expression: prove_thm")
-@binding:Unity/mk_leadsto.ml:4250:4:LEADSTO_cor14:0	check_failed		runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/	header=true errors=0,1,0

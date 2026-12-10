@@ -1,0 +1,1 @@
+forall n. &0 <= &n by REWRITE_TAC [REAL_OF_NUM_LE; LE_0];
