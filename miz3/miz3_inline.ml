@@ -8,12 +8,13 @@ module Miz3_inline = struct
     Fun.protect ~finally:(fun () -> timeout := old) (fun () ->
       timeout := max 180 old; f ())
   let prerequisite dir id = with_parser (fun () -> Miz3_hol_recheck.check dir id)
-  let check id text = with_parser (fun () ->
+  let check ?(native=false) id text = with_parser (fun () ->
       by_item_cache := undefined; just_cache := undefined;
-      try thm_of_string text with ex ->
+      try (if native then miz3_native_thm_of_string else thm_of_string) text with ex ->
         Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex)
   let save id th = !on_checked id th; Miz3_import_facts.register id th; th
   let theorem id text = save id (check id text)
+  let native_theorem id text = save id (check ~native:true id text)
   let open_theorem count id text =
     let closed=check id text in
     save id (Miz3_hol_recheck.restore_hypotheses count closed)
@@ -31,4 +32,7 @@ module Miz3_inline = struct
     let result = if tys=[] then restored else INST_TYPE tys restored in
     if concl result <> goal then mismatch ();
     ignore(save id restored); result
+  (* Keep the surrounding HOL88 or TAC_PROOF call and its original arguments. *)
+  let tactic (id,text) ((_,goal) as state) =
+    ACCEPT_TAC (prove (goal,(id,text))) state
 end;;

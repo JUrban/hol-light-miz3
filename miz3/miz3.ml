@@ -1551,6 +1551,15 @@ let REWRITE_THESIS_TAC =
 
 let thesis_var = `thesis:bool`;;
 
+(* Original Miz3 discharges a subproof in its final justification. Tactic
+   imports can need the proved fact earlier, before HOL generalizes a variable. *)
+let miz3_eager_facts = ref true;;
+
+let miz3_native_quotation f =
+  let before = !miz3_eager_facts in
+  Fun.protect ~finally:(fun () -> miz3_eager_facts := before) (fun () ->
+    miz3_eager_facts := false; f ());;
+
 let rec tactic_of_step fake step (asl,w as g) =
   let justify tac just g =
     let (mvs,inst),gls,jst = tac g in
@@ -1560,7 +1569,7 @@ let rec tactic_of_step fake step (asl,w as g) =
           tactic_of_just fake just g1 in
         let mvs'' = union mvs' mvs in
         let inst'' = compose_insts inst' inst in
-        let closed = if gls' = [] && e = 0 then Some(jst' null_inst []) else None in
+        let closed = if !miz3_eager_facts && gls' = [] && e = 0 then Some(jst' null_inst []) else None in
         let g2 = match closed with None -> g2 | Some fact ->
           (* SUBGOAL_THEN passes an assumption of the lemma to its
              continuation. Replace that temporary hypothesis with the
@@ -1854,11 +1863,13 @@ let check_proof steps =
 
 exception Mizar_error of step list * (int * int * int);;
 
-let thm steps =
+let miz3_checked_theorem steps =
   let steps',(n1,n2,n3 as n),th = check_proof steps in
   if n1 + n2 + n3 = 0 then th else raise (Mizar_error(steps',n));;
 
-let thm_of_string = thm o parse_proof;;
+let thm steps = miz3_native_quotation (fun () -> miz3_checked_theorem steps);;
+let thm_of_string = miz3_checked_theorem o parse_proof;;
+let miz3_native_thm_of_string = thm o parse_proof;;
 
 (* A proof can cite a version of a theorem which was shadowed later in
    the source. Keep these citations separate from OCaml toplevel names. *)

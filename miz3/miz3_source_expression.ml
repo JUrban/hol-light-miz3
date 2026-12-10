@@ -3,6 +3,13 @@
    The ordinary reader and the user-facing source retain the original shape. *)
 module Miz3_source_expression = struct
   open Parsetree
+  let reading_source = ref false
+
+  let read_source input =
+    let previous = !reading_source in
+    Fun.protect ~finally:(fun () -> reading_source := previous) (fun () ->
+      reading_source := true; !Toploop.parse_use_file input)
+
   let rule name =
     String.ends_with ~suffix:"_CONV" name || String.ends_with ~suffix:"_RULE" name ||
     String.ends_with ~suffix:"_ARITH" name ||
@@ -21,22 +28,67 @@ module Miz3_source_expression = struct
     | n,_::_ -> n="prove" || rule n
     | _ -> false
 
-  (* These local lemmas execute once while the outer value is initialized.
-     Siblings in a nonrecursive let-group cannot refer to one another.
-     Stop before later groups or functions introduce a dynamic environment. *)
+  module Names = Map.Make(String)
+  let local_name loc = Printf.sprintf "__miz3_local_%d" loc.Location.loc_start.Lexing.pos_cnum
+
+  let direct_proof expr = match call expr [] with
+    | "prove",[{pexp_desc=Pexp_tuple [_;_];_}]
+    | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+              {pexp_desc=Pexp_tuple [_;_];_}] -> true
+    | _ -> false
+
+  let pattern_bindings pattern =
+    let names=ref [] and local_module=ref false and base=Ast_iterator.default_iterator in
+    let pat self p =
+      (match p.ppat_desc with
+       | Ppat_var n | Ppat_alias(_,n) -> names:=n.Location.txt :: !names
+       | Ppat_unpack _ -> local_module:=true
+       | _ -> ());
+      base.pat self p in
+    let iter={base with pat} in iter.pat iter pattern; !names,!local_module
+
+  (* Walk eager let initializers only. A local name used by a proof must
+     resolve to another observed proof. A plain value, tactic or argument
+     with the same name must never be picked up from the toplevel. *)
+  let local_dependencies scope rhs =
+    if Names.is_empty scope then Some [] else
+    let used=ref Names.empty and supported=ref true in
+    let base=Ast_iterator.default_iterator in
+    let expr self e =
+      (match e.pexp_desc with
+       | Pexp_ident {Location.txt=Longident.Lident n;_} ->
+           (match Names.find_opt n scope with
+            | Some(Some loc) -> used:=Names.add n loc !used
+            | Some None -> supported:=false
+            | None -> ())
+       | _ -> ());
+      if !supported then base.expr self e in
+    let iter={base with expr} in iter.expr iter rhs;
+    if !supported then Some(Names.bindings !used) else None
+
   let initial_expression_proofs transform expr =
-    match expr.pexp_desc with
-    | Pexp_let(Asttypes.Nonrecursive,bindings,body) ->
-        let rewrite b = match b.pvb_pat.ppat_desc,call b.pvb_expr [] with
-          | Ppat_var _,("prove",[{pexp_desc=Pexp_tuple [_;_];_}])
-          | Ppat_var _,("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
-                               {pexp_desc=Pexp_tuple [_;_];_}]) ->
-              let loc=b.pvb_expr.pexp_loc in
-              let name=Printf.sprintf "__miz3_local_%d" loc.Location.loc_start.Lexing.pos_cnum in
-              {b with pvb_expr=transform name loc b.pvb_expr}
-          | _ -> b in
-        {expr with pexp_desc=Pexp_let(Asttypes.Nonrecursive,List.map rewrite bindings,body)}
-    | _ -> expr
+    let rec walk scope e = match e.pexp_desc with
+      | Pexp_let(recursion,bindings,body) ->
+          let after=ref scope and introduced_module=ref false in
+          let rewrite b =
+            let bound,has_module=pattern_bindings b.pvb_pat in
+            if has_module then introduced_module:=true;
+            List.iter (fun n -> after:=Names.add n None !after) bound;
+            if recursion=Asttypes.Recursive then b else
+            match b.pvb_pat.ppat_desc,b.pvb_expr with
+            | Ppat_var n,rhs when direct_proof rhs ->
+                (match local_dependencies scope rhs with
+                 | Some deps ->
+                     let loc=rhs.pexp_loc in
+                     after:=Names.add n.Location.txt (Some loc) !after;
+                     {b with pvb_expr=transform (local_name loc) loc deps rhs}
+                 | None -> b)
+            | _,rhs -> {b with pvb_expr=walk scope rhs} in
+          let bs=List.map rewrite bindings in
+          let body=if !introduced_module then body else walk !after body in
+          {e with pexp_desc=Pexp_let(recursion,bs,body)}
+      | _ -> e in
+    walk Names.empty expr
 
   (* A value which syntactically returns a function cannot itself be
      replaced as a theorem. Its initializer proofs have distinct source spans. *)

@@ -25,6 +25,24 @@ module Miz3_binding_log = struct
   let local_sites : (string * int) list ref = ref []
   let local_value entry theorem = capture_value entry theorem; theorem
 
+  (* A native quotation is already checked while executing the source. Its
+     OCaml theorem object reaches this binding observer immediately afterward.
+     Only a direct native quotation in the source AST may use this witness. *)
+  let pending_native = ref (None : thm option)
+  let native_bindings = Hashtbl.create 32
+  let note_native theorem = pending_native := Some theorem; theorem
+  let observe_native_file file =
+    let previous = !on_theorem in
+    on_theorem := (fun id theorem ->
+      (match !pending_native,String.split_on_char ':' id with
+       | Some checked,_::source::_ when source=file && checked==theorem ->
+           Hashtbl.replace native_bindings id checked
+       | _ -> ());
+      pending_native := None; previous id theorem)
+  let was_native id theorem =
+    match Hashtbl.find_opt native_bindings id with
+    | Some checked -> checked==theorem | None -> false
+
   let capture entries =
     let env = !Toploop.toplevel_env in
     match !theorem_type with
@@ -184,22 +202,43 @@ module Miz3_binding_log = struct
         else None in
     let sections = Sys.getenv_opt "MIZ3_OBSERVE_SECTION_PROOFS" = Some "1" in
     Toploop.parse_use_file := (fun input ->
+      if !Miz3_source_expression.reading_source then original input else
       List.concat_map (fun phrase -> match phrase with
         | Ptop_def original_items ->
             let items=Miz3_source_expression.rewrite
               ~in_source:(fun loc -> Option.is_some(entry_of ("",loc))) original_items in
             let items=if !local_sites=[] && not !auto_local_proofs then items else
-              let wrap automatic name loc rhs = match entry_of(name,loc) with
-                | Some((file,_,_,_) as key) when automatic && !auto_local_proofs || List.mem (file,loc.Location.loc_start.Lexing.pos_cnum) !local_sites ->
+              let map_locals visit = List.map (fun item -> match item.pstr_desc with
+                | Pstr_eval(e,attrs) -> {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (visit true) e,attrs)}
+                | Pstr_value(recursion,bs) -> {item with pstr_desc=Pstr_value(recursion,
+                    List.map (fun b -> Miz3_source_expression.initial_local_proofs
+                      (visit (Miz3_source_expression.returns_function b.pvb_expr)) b) bs)}
+                | _ -> item) items in
+              let offset loc=loc.Location.loc_start.Lexing.pos_cnum in
+              let wanted=Hashtbl.create 8 in
+              (match original_items with
+               | item::_ when !local_sites<>[] ->
+                   (match entry_of("",item.pstr_loc) with
+                    | Some(file,_,_,_) when List.exists (fun (f,_) -> f=file) !local_sites ->
+                        let earlier=Hashtbl.create 8 in
+                        let rec require pos =
+                          if not(Hashtbl.mem wanted pos) then begin
+                            Hashtbl.add wanted pos ();
+                            List.iter require (Option.value (Hashtbl.find_opt earlier pos) ~default:[])
+                          end in
+                        ignore(map_locals (fun _ _ loc deps rhs ->
+                          let pos=offset loc in
+                          Hashtbl.add earlier pos (List.map (fun (_,l) -> offset l) deps);
+                          if List.mem (file,pos) !local_sites then require pos;
+                          rhs))
+                    | _ -> ())
+               | _ -> ());
+              let wrap automatic name loc _ rhs = match entry_of(name,loc) with
+                | Some key when automatic && !auto_local_proofs || Hashtbl.mem wanted (offset loc) ->
                     let fn=Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Miz3_binding_log","local_value"))) in
                     Exp.apply ~loc fn [Asttypes.Nolabel,entry_expression key;Asttypes.Nolabel,rhs]
                 | _ -> rhs in
-              List.map (fun item -> match item.pstr_desc with
-                | Pstr_eval(e,attrs) -> {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (wrap true) e,attrs)}
-                | Pstr_value(recursion,bs) -> {item with pstr_desc=Pstr_value(recursion,
-                    List.map (fun b -> Miz3_source_expression.initial_local_proofs
-                      (wrap (Miz3_source_expression.returns_function b.pvb_expr)) b) bs)}
-                | _ -> item) items in
+              map_locals wrap in
             let phrase=Ptop_def items in
             let entries = List.filter_map entry_of (structure_names [] items) in
             let hidden = Hashtbl.create 16 in

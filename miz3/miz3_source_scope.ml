@@ -18,6 +18,22 @@ module Miz3_source_scope = struct
     Miz3_binding_log.on_theorem := (fun id th ->
       Hashtbl.replace saved id (snapshot (), !save_rewrites (), !save_syntax ()); previous id th)
 
+  (* Native files can change their automatic prover and citation horizon
+     between quotations. Save those values only for the selected source. *)
+  let native_settings = Hashtbl.create 32
+  let track_native_settings file horizon prover =
+    let previous = !Miz3_binding_log.on_theorem in
+    Miz3_binding_log.on_theorem := (fun id th ->
+      (match String.split_on_char ':' id with
+       | _::path::_ when path=file ->
+           let h = !horizon and p = !prover in
+           Hashtbl.replace native_settings id (fun () ->
+             let old_h = !horizon and old_p = !prover in
+             horizon := h; prover := p;
+             fun () -> horizon := old_h; prover := old_p)
+       | _ -> ());
+      previous id th)
+
   let at id convert =
     match Hashtbl.find_opt saved id with
     | None -> convert ()
@@ -34,4 +50,10 @@ module Miz3_source_scope = struct
       the_interface := interface; the_overload_skeletons := overloads;
       Fun.protect ~finally:(fun () -> Toploop.toplevel_env := current;
         the_interface := interface0; the_overload_skeletons := overloads0; restore_syntax (); restore_rewrites ()) convert
+  let at_native id f =
+    match Hashtbl.find_opt native_settings id with
+    | None -> f ()
+    | Some enter ->
+        let restore = enter () in
+        Fun.protect ~finally:restore (fun () -> at id f)
 end;;

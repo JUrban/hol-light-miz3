@@ -195,3 +195,48 @@ python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/isum-native \
 A top-level expression of the form `let lemma = prove (...) in register lemma` keeps its registration code in the released source. The program can also execute a local proof when called later with an input term. Its executions must be studied in their runtime context.
 
 The source audit identifies proof-generating functions separately in `proof-generators.tsv` when their type was observed during an ordinary source load. For example, `VECTOR_ARITH` and `MATRIX_ARITH` in `Multivariate/vectors.ml` both accept a HOL term and compute a theorem when called. The ledger records their original call expressions, byte offsets and actual `term -> thm` signatures. Their theorem-producing callers can have independently checked Miz3 bodies.
+
+Full corpus profiles observe local proofs evaluated during the initialization of a registration expression or a function-valued binding. The reader follows successive and nested OCaml `let` initializers. When a tactic cites an earlier private lemma, the written Miz3 proof refers to the source selector of that lemma. The independent HOL reader checks the preceding proof from disk before resolving that reference. A `--local-site` request for the dependent lemma also captures its private prerequisites. Calls inside function bodies execute when the function is called and remain in the original ML. The importer skips a static call when it depends on an unsupported local value.
+
+For an upstream Miz3 sample whose emitted proofs are all original native quotations in one source file, the independent reader opens each saved `.miz` file at its original ML expression position. It compares the complete original sequent before returning the theorem to the rest of the source. This preserves declaration order when names are rebound. The producer still executes the original file. The independent step uses the configured checker budget and restores the former setting before the next ML expression. The native ZIP retains `native-reader.ml`, `native-replay-source.ml`, and the hashes of the substituted proof expressions in `native-replay-positions.tsv`.
+
+A completed original profile can have an empty proof manifest. For example, `Examples/rectypes.ml` evaluates recursive datatype declarations, and a repeated profile can find all of its original theorem sequents in a checked seed. The worker validates the manifest against the producer's successful proof rows. For an empty manifest it writes an empty `disk.tsv` and an explanatory `disk-plan.json`. The original source load, exact binding inventory and producer classifications remain in the archive. A failed producer row keeps the profile partial until that sequent receives a verified repair.
+
+For developments with the same first dependency, the command below builds separate observed and ordinary HOL contexts. Each process evaluates the dependency once. Each original entry then starts in an isolated fork. HOL's OCaml parser must find the same first `needs` command in every entry, and the complete parsed entry must agree before and after the shared load. Each sealed run records the source digest, dependency digest, syntax-tree digest and preparation time in `shared-first-need.tsv`.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/analysis-developments \
+  --profile 100/lhopital --profile 100/stirling --profile 100/piseries \
+  --shared-first-need Library/analysis.ml --profiles-at-once 1 \
+  --seconds 1800 --load-seconds 14400
+```
+
+A development can rebind the ML name of a HOL definition. In `100/reciprocity.ml`, `nproduct` is defined again after importing `Library/products.ml`. When an earlier cited theorem is exactly the primitive definition stored by the HOL kernel, the importer emits a lookup in `definitions ()`. The resulting proof can be checked after the ML name has been rebound. Other historical proof bindings continue to use their checked proof files.
+
+For upstream Miz3 quotations, the native checker uses Wiedijk's deferred subproof justifications. For proofs generated from HOL tactics, the text reader can supply an already proved intermediate fact before a later tactic generalizes a variable. In Richter's `AtMost2Sides`, using that tactic-oriented behavior for an original quotation made a set inference time out. The original quotation and its disk replay now use the same deferred behavior. The source builder emits `Miz3_inline.native_theorem` for these quotations. To check a standalone original quotation directly, use `miz3_native_thm_of_string`. The geometry driver can use the source-position reader when its original startup matches the pinned Miz3 startup followed by `HilbertAxiom.ml`.
+
+## Source settings and alternate editions
+
+The native Lagrange sample changes `horizon` between theorem bindings. The importer records the automatic prover and horizon visible at a native source binding. The ordinary checker rereads the physical proof file while executing the original file at that position. If the manifest includes generated proofs from an earlier dependency, it reads those in a separate pass and checks the original sequents of any source-position prerequisites.
+
+The Unity and Arithmetic drivers bind OCaml identifiers also used to compile Miz3. The corpus driver compiles the checker in the original core, then observes the whole development. HOL88 `prove_thm (name, statement, tactic)` and `TAC_PROOF (([], statement), tactic)` use the Miz3 tactic translator. When their original tactic spans are available, the release keeps the surrounding call, theorem name and statement. Unity's infix and binder definition constructors run as written.
+
+The two Richter native geometry editions share their mathematical content. The font edition's documented Emacs conversion emits set difference at 112 occurrences where the ASCII edition uses point deletion. In a release containing the completed edition receipts, `miz3-reference/source-editions.tsv` links the corrected ASCII rendering, the Unicode source positions, all original sequent digests and the corresponding native proof digests. To execute the normalized edition in a fresh HOL Light session from the release root, run the following.
+
+```ocaml
+needs "miz3/make.ml";;
+let font_original_thm = thm;;
+let thm steps =
+  try font_original_thm steps with Mizar_error(_,(0,n,0)) when n > 0 ->
+    let original_timeout = !timeout in
+    Fun.protect ~finally:(fun () -> timeout := original_timeout) (fun () ->
+      by_item_cache := undefined; just_cache := undefined;
+      timeout := 1200; font_original_thm steps);;
+loadt "miz3-reference/source-editions/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml";;
+```
+
+All 198 normalized bindings matched their original HOL sequents. The independent stock run retried `EuclidPropositionI_28` once after its initial 50-second inference budget. The driver above reproduces the retry policy and requires a successful Miz3 check.
+
+For the explicit two- and three-second `TIMED_TAC` calls in `miz3/Samples/other_mizs.ml`, the file runner attempts the original wall-time allowance first. If HOL raises `Timeout`, it repeats the same tactic on the same goal once with 60 seconds. Each retry appears in the original or independent HOL transcript and in `explicit-timing-retries.tsv`. Loading the file directly uses its original timing.
+
+The batch launchers copy the Miz3 ML files once at startup and use those exact bytes in both ordinary and observed HOL sessions. Mathematical source files come from the pinned development. A long-running job can therefore finish while the working importer is edited. Canonical run archives include `toolchain-runtime.tsv` with the observed file hashes. For a private core lemma, give the ordinary two-session command `run_hol_miz3.py --binding` its full source selector. The observer starts collecting that byte position during the original core bootstrap.

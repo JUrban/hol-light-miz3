@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -29,12 +30,16 @@ def session(root, commands, log, marker):
             raise SystemExit(f"HOL did not complete. See {log}")
 
 
-def observe_source(root, shadow):
+def observe_source(root, shadow, *, local_sites=()):
     for src in root.iterdir():
         if src.name != "hol_lib.ml":
             (shadow / src.name).symlink_to(src, target_is_directory=src.is_dir())
     loader = (root / "hol_lib.ml").read_text()
-    for landmark, hook in [("fusion", 'loads "miz3/miz3_binding_log.ml";;\nMiz3_binding_log.install !hol_dir;;'),
+    install = 'loads "miz3/miz3_binding_log.ml";;\nMiz3_binding_log.install !hol_dir;;'
+    if local_sites:
+        entries = ';'.join(f'({ml_string(file)},{offset})' for file,offset in sorted(local_sites))
+        install += f'\nMiz3_binding_log.local_sites := [{entries}];;'
+    for landmark, hook in [("fusion", install),
                            ("printer", 'loads "miz3/miz3_source_scope.ml";;\nMiz3_source_scope.install ();;'),
                            ("parser", 'loads "miz3/miz3_parse_scope.ml";;\nMiz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;'),
                            ("simp", 'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;')]:
@@ -43,6 +48,33 @@ def observe_source(root, shadow):
             raise ValueError(f"cannot place source observer after {landmark} in hol_lib.ml")
         loader = loader.replace(anchor, anchor+'\n'+hook+'\n')
     (shadow / "hol_lib.ml").write_text(loader)
+
+
+def runtime_snapshot(root):
+    # The observer's saved OCaml modules have to agree with the code its
+    # children load later, possibly hours into the development sweep.
+    runtime = root / "miz3"
+    return {f.name: f.read_bytes() for f in sorted(runtime.glob("*.ml"))}
+
+
+def stage_runtime(root, shadow, files):
+    library = shadow / "miz3"
+    library.unlink()  # the temporary checkout initially links this directory
+    library.mkdir()
+    for entry in (root / "miz3").iterdir():
+        if entry.name not in files and entry.suffix != ".ml":
+            (library / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
+    for name, data in files.items():
+        (library / name).write_bytes(data)
+
+
+def stage_checkout(root, shadow, files, *, observed, local_sites=()):
+    if observed:
+        observe_source(root,shadow,local_sites=local_sites)
+    else:
+        for entry in root.iterdir():
+            (shadow/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())
+    stage_runtime(root,shadow,files)
 
 
 def main():
@@ -86,17 +118,28 @@ def main():
             else:
                 print("The producer recorded no failures. Its independent disk report is still missing.")
             return
+    local_sites = set()
+    for ident in ids:
+        site = re.fullmatch(r'@binding:(.+):[0-9]+:[0-9]+:__miz3_local_([0-9]+):[0-9]+',ident)
+        if site:
+            file = site[1]
+            if not (root/file).resolve().is_relative_to(root) or not (root/file).is_file():
+                parser.error(f"unknown source for local binding {ident}")
+            local_sites.add((file,int(site[2])))
+    runtime = runtime_snapshot(root)
     selectors = '[' + ';'.join(ml_string(s) for s in sorted(ids)) + ']'
     (out/"run.json").write_text(json.dumps(dict(roots=args.load, selected_files=args.select,
-        requested_selectors=sorted(ids), jobs=args.jobs, seconds=args.seconds),indent=2)+"\n")
+        requested_selectors=sorted(ids), captured_local_sites=sorted(local_sites),
+        runtime_sha256={f:hashlib.sha256(data).hexdigest() for f,data in runtime.items()}, jobs=args.jobs, seconds=args.seconds),indent=2)+"\n")
     proofs = out / "proofs"
     with tempfile.TemporaryDirectory(prefix="miz3-hol-") as tmp:
         shadow = Path(tmp)
-        observe_source(root, shadow)
+        stage_checkout(root,shadow,runtime,observed=True,local_sites=local_sites)
         # One enclosing phrase makes a failed source load abort generation.
         init = 'use_file_raise_failure := true;;\nlet miz3_ready = ref false;;\n'
         required = ''.join('needs ' + ml_string(f) + ';\n' for f in args.load)
-        commands = init+'let () = '+required+'loadt "miz3/miz3_hol_driver.ml"; miz3_ready := true;;\n'
+        check_sites = 'Miz3_binding_log.require_local_sites ();\n' if local_sites else ''
+        commands = init+'let () = '+required+check_sites+'loadt "miz3/miz3_hol_driver.ml"; miz3_ready := true;;\n'
         commands += (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
                      f'run_miz3_development ~ids:{selectors} {ml_string(str(proofs))} {files} {args.jobs} {args.seconds}.;;')
         session(shadow, commands, out / 'producer.log', 'MIZ3_BATCH_COMPLETE')
@@ -105,7 +148,10 @@ def main():
     cmd = (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
            f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} '
            f'{ml_string(str(proofs))} {ml_string(str(out / "disk.tsv"))}; print_endline "MIZ3_DISK_COMPLETE";;')
-    session(root, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
+    with tempfile.TemporaryDirectory(prefix="miz3-reader-") as tmp:
+        ordinary=Path(tmp)
+        stage_checkout(root,ordinary,runtime,observed=False)
+        session(ordinary, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
     rows = (proofs / "results.tsv").read_text().splitlines()
     disk = (out / 'disk.tsv').read_text().splitlines()
     checked = sum(row.endswith('\tchecked') for row in disk)

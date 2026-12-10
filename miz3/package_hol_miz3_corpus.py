@@ -34,9 +34,9 @@ def included(name):
         return True
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
-    return name in {'disk.tsv','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml',
+    return name in {'disk.tsv','toolchain-runtime.tsv','native-original-comparisons.tsv','native-checker-timing.tsv','native-checker-comparison.ml','edition-receipts.tsv','font-edition-normalized.ml','definition-repair.tsv','context.tsv','kernel-lookup.ml','shared-first-need.tsv','stock-position-checks.tsv','stock-position-observer.ml','disk-plan.json','independent-superseded.json','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml',
                     'run.json','original.log','independent.log','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv',
-                    'prefix-positions.tsv','prefix-load.log','prefix-source.json'}
+                    'prefix-positions.tsv','prefix-load.log','prefix-source.json','native-replay-positions.tsv','native-reader.ml','native-replay-source.ml'}
 
 def upstream_reference(name):
     source=name.removeprefix('source/')
@@ -77,6 +77,8 @@ def pack(root, output, inputs, spans=None, replays=()):
     upstream_proofs = []
     upstream_errors = []
     stock_comparisons = []
+    timed_retries = []
+    editions = []
     generators = []
     prefix_positions = []
     inventories, accounted = defaultdict(set), set()
@@ -107,6 +109,25 @@ def pack(root, output, inputs, spans=None, replays=()):
                         file,line,binding,reason,detail=row.split('\t')
                         upstream_errors.append((file,line,binding,reason,detail,run+'original.log'))
                     disk = dict(line.split('\t',1) for line in rows('disk.tsv'))
+                    if 'edition-receipts.tsv' in names:
+                        spec=json.loads(read('profile.json'))
+                        normalized=read(spec['normalized_member'])
+                        source,companion=spec['source'],spec['companion']
+                        if (source not in tracked or companion not in tracked or
+                                hashlib.sha256((root/source).read_bytes()).hexdigest()!=spec['source_sha256'] or
+                                hashlib.sha256((root/companion).read_bytes()).hexdigest()!=spec['companion_sha256'] or
+                                hashlib.sha256(normalized).hexdigest()!=spec['normalized_sha256']):
+                            raise ValueError('Equivalent source edition digest mismatch in '+run)
+                        editions.append((spec,rows('edition-receipts.tsv'),run))
+                    if 'stock-position-checks.tsv' in names:
+                        for line in rows('stock-position-checks.tsv'):
+                            ident,sequent_digest,proof_digest=line.split('\t')
+                            stem='proofs/'+hashlib.md5(ident.encode()).hexdigest()
+                            if (disk.get(ident)!='checked' or
+                                    hashlib.sha256(read(stem+'.sequent')).hexdigest()!=sequent_digest or
+                                    hashlib.sha256(read(stem+'.miz')).hexdigest()!=proof_digest):
+                                raise ValueError(f'Native source-position check differs at {ident}')
+                            stock_comparisons.append((ident,sequent_digest,proof_digest,run+'stock-position-checks.tsv'))
                     if 'prefix-positions.tsv' in names:
                         spec=json.loads(read('prefix-source.json'))
                         for line in rows('prefix-positions.tsv'):
@@ -120,12 +141,27 @@ def pack(root, output, inputs, spans=None, replays=()):
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))
                         profile = meta['profile']
+                        budget=meta.get('explicit_timeouts')
+                        if budget:
+                            file,=meta['roots']
+                            for phase in ('original','independent'):
+                                log=phase+'.log'
+                                if log not in names:continue
+                                for n,secondary,goal in re.findall(
+                                        rb'^MIZ3_EXPLICIT_TIMEOUT_RETRY first=(\d+) second=(\d+) goal=([a-f0-9]{32})$',
+                                        read(log),re.M):
+                                    if int(n) not in budget['first_seconds'] or int(secondary)!=budget['retry_seconds']:
+                                        raise ValueError('Timing receipt differs from configured source budget in '+run)
+                                    timed_retries.append((file,phase,n.decode(),secondary.decode(),goal.decode(),run+log))
                         # Early focused runs used source/<path> even when the
                         # upstream test recipe already named that entry.
                         aliases=entry_names[tuple(meta['roots'])]
                         if profile not in profiles and len(aliases)==1:
                             profile=aliases[0]
                         state = read('status.txt').decode().strip()
+                        if state=='independent load failed' and 'independent-superseded.json' in names and not rows('proofs/checked.tsv'):
+                            state='redundant source reload retired'
+
                         if not profiles.get(profile) and state.startswith('missing'):
                             state = 'upstream build recipe'
                         elif state=='missing upstream load target' and meta['roots']!=profiles.get(profile):
@@ -192,6 +228,25 @@ def pack(root, output, inputs, spans=None, replays=()):
                        for member,seq in successes[ident]):
                 raise ValueError('Stock checker comparison lacks an independent proof at '+ident)
         table('stock-comparisons.tsv',['selector','stock_sequent_sha256','upstream_proof_sha256','report'],stock_comparisons)
+        edition_rows=[]
+        for spec,records,run in editions:
+            ids=set()
+            for row in records:
+                name,line,first,last,ident,kind,md5sum,seq,proof=row.split('\t')
+                if ident in ids or (ident,md5sum) not in accounted:
+                    raise ValueError('Missing canonical binding for equivalent source: '+ident)
+                ids.add(ident)
+                if kind=='upstream-miz3' and not any(s==seq and hashlib.sha256(z.read(p)).hexdigest()==proof
+                                                     for p,s in successes.get(ident,())):
+                    raise ValueError('Missing native proof for equivalent source: '+ident)
+            if len(ids)!=spec['bindings']:
+                raise ValueError('Incomplete equivalent source inventory in '+run)
+            edition_rows.append((spec['source'],spec['companion'],str(spec['matched_native_quotations']),
+                                 str(spec['matched_declarations']),spec['normalized_sha256'],
+                                 run+spec['normalized_member'],run+'edition-receipts.tsv'))
+        table('source-editions.tsv',['file','companion','native_proofs','declarations','normalized_sha256',
+                                    'normalized_file','binding_receipts'],edition_rows)
+        table('explicit-timing-retries.tsv',['file','phase','original_seconds','retry_seconds','goal_digest','run_log'],timed_retries)
         table('source-exceptions.tsv',['file','line','binding','cause','original_checker_diagnostic','run_log'],sorted(upstream_errors))
         table('prefix-positions.tsv',['selector','file','rewritten_sha256','run_log'],sorted(prefix_positions))
         repeated=set()
@@ -231,6 +286,8 @@ def pack(root, output, inputs, spans=None, replays=()):
             missing.extend((name,ident,digest) for ident,digest in sorted(gaps))
             if any(s=='checked' or s=='partial' and inventories[name] for s,_ in observed):
                 state = 'partial' if gaps else 'checked'
+            elif any(s=='checked equivalent source edition' for s,_ in observed):
+                state='checked equivalent source edition'
             elif any(s=='upstream source error reproduced' for s,_ in observed):
                 state='upstream source error reproduced'
             elif observed:
@@ -269,7 +326,7 @@ def pack(root, output, inputs, spans=None, replays=()):
         z.writestr('tracked-sources.txt',''.join(f+'\n' for f in tracked))
         for filename in RUNTIME:
             z.write(root/'miz3'/filename,'hol-light/miz3/'+filename)
-        count = dict(commit=pin,checked_selectors=len(successes),checked_local_proofs=len(local_proofs),
+        count = dict(commit=pin,checked_selectors=len(successes),checked_source_editions=len(edition_rows),checked_local_proofs=len(local_proofs),
                      upstream_native_proofs=len({row[0] for row in upstream_proofs}),
                      anonymous_expression_proofs=sum(i.rsplit(':',2)[-2].startswith('__miz3_expression_') for i in successes),checked_source_files=len({i.rsplit(':',4)[0] for i in successes}),
                      additional_replay_successes=len(repeated),declarations=len(declared),observed_unresolved_selectors=len(unresolved),
@@ -284,7 +341,7 @@ Use `proof-index.tsv` to find the native proof and its original sequent. Repeate
 
 `profiles.tsv` inventories the upstream test targets and supplemental source candidates. A checked profile can reuse earlier independent proof receipts for exactly matching source selectors and sequent digests. A source load can also complete with zero new theorem bindings. An upstream build recipe may require a separate tool or non-OCaml driver. Pending profiles have no completed attempt in this snapshot.
 
-To reproduce the proofs, build the pinned upstream checkout in OCaml 4.14 and copy the supplied `hol-light/miz3/` files into it. Load the original development in HOL (see the run's `profile.json`, `run.json` or source inventory), then load `miz3/miz3_hol_recheck.ml`. Invoke `Miz3_hol_recheck.replay ~jobs:2 ~seconds:240 "/absolute/path/to/run/proofs" "/tmp/check.tsv";;`. For a prefix-specific profile, load its archived `replay_driver` in the pinned checkout. An optional `.rule` file records the HOL inference that converts a checked implication into the original open sequent. `anonymous-expressions.tsv`, when present, distinguishes known source calls from independently checked proofs. The per-run `proofs/checked.tsv` gives prerequisite order. The companion source release embeds proved text in the original OCaml files.
+To reproduce the proofs, build the pinned upstream checkout in OCaml 4.14 and copy the supplied `hol-light/miz3/` files into it. Load the original development in HOL (see the run's `profile.json`, `run.json` or source inventory), then load `miz3/miz3_hol_recheck.ml`. Invoke `Miz3_hol_recheck.replay ~jobs:2 ~seconds:240 "/absolute/path/to/run/proofs" "/tmp/check.tsv";;`. For a prefix-specific profile, load its archived `replay_driver` in the pinned checkout. An optional `.rule` file records the HOL inference that converts a checked implication into the original open sequent. `anonymous-expressions.tsv`, when present, distinguishes known source calls from independently checked proofs. The per-run `proofs/checked.tsv` gives prerequisite order. The companion source release embeds proved text in the original OCaml files. For an alternate source edition, `source-editions.tsv` links the normalized ML source and receipts for its individual bindings to their canonical proofs.
 """)
     with ZipFile(tmp) as z:
         if z.testzip() is not None or len(z.namelist())!=len(set(z.namelist())):

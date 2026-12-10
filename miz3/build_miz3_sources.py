@@ -86,9 +86,9 @@ def accept_scope(read, prefix, proofs, origin):
                 continue
             variants = variants.union(hashlib.sha256(s).hexdigest() for s in (old[1], seq))
         if old is None or 'source-and-reader-grammar' in flags:
-            proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants)
+            proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,"upstream-miz3" in flags)
         elif variants != old[5]:
-            proofs[ident]=old[:5]+(variants,)
+            proofs[ident]=old[:5]+(variants,)+old[6:]
 
 
 def literal(text):
@@ -96,7 +96,7 @@ def literal(text):
     while b'|'+tag+b'}' in text: tag+=b'z'
     return b'{'+tag+b'|'+text+b'|'+tag+b'}'
 
-def prove_head(source, start, stop):
+def proof_constructor(source, start, stop):
     # The HOL AST has identified a direct (optionally timed) call. Locate
     # its identifier without disturbing intervening comments or parentheses.
     i=start; depth=0
@@ -105,11 +105,19 @@ def prove_head(source, start, stop):
         if depth:
             if source[i:i+2]==b'*)': depth-=1;i+=2
             else:i+=1
-        elif source[i:i+5]==b'prove':return i
+        elif match:=re.match(rb'(prove_thm|TAC_PROOF|prove)\b',source[i:stop]):
+            return i,match[1]
         elif source[i:i+4]==b'time':i+=4
         elif source[i] in b' \t\r\n()':i+=1
         else:break
     raise ValueError(('cannot locate prove identifier',start,source[start:start+48]))
+
+
+def prove_head(source, start, stop):
+    head,kind=proof_constructor(source,start,stop)
+    if kind!=b'prove':
+        raise ValueError('Expected a literal prove call in the syntax inventory')
+    return head
 
 
 def generate(root,out,spans,proofs):
@@ -159,7 +167,7 @@ def generate(root,out,spans,proofs):
                     if rule.startswith('UNDISCH '):
                         fn=b'open_theorem '+str(int(rule.split()[1])).encode()
                     else:
-                        fn=b'undisch_theorem' if rule else b'theorem'
+                        fn=b'undisch_theorem' if rule else b'native_theorem' if proofs[ident][6] else b'theorem'
                     return b'(Miz3_inline.'+fn+b' '+arg+b' '+literal(proofs[ident][0])+b')'
                 positions=iter(range(len(names)))
                 def replace_name(match):
@@ -170,9 +178,12 @@ def generate(root,out,spans,proofs):
                     return body(name)
                 new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
                 if direct:
-                    head=prove_head(original,start,a)
-                    new=b'Miz3_inline.prove'+original[head+5:a]+new
-                    a=head
+                    head,constructor=proof_constructor(original,start,a)
+                    if constructor==b'prove':
+                        new=b'Miz3_inline.prove'+original[head+5:a]+new
+                        a=head
+                    else:
+                        new=b'(Miz3_inline.tactic '+new+b')'
                 ids=[entries[n][0] for n in bound]
                 if not 0<=start<=a<b<=stop<=len(original): raise ValueError((path,ids,a,b))
                 edits.append((a,b,new,ids))
@@ -212,6 +223,7 @@ def generate(root,out,spans,proofs):
     for i in ordered:
         (directory/(key(i)+'.miz')).write_bytes(proofs[i][0])
         (directory/(key(i)+'.sequent')).write_bytes(proofs[i][1])
+        if proofs[i][6]:(directory/(key(i)+'.native')).touch()
         if proofs[i][4]:(directory/(key(i)+'.rule')).write_text(proofs[i][4]+'\n')
     (directory/'order.txt').write_text(''.join(i+'\n' for i in ordered))
     print(f'{len(included)} embedded proofs in {len(set(r["file"] for r in maps))} files; {len(proofs)-len(included)} unplaced')

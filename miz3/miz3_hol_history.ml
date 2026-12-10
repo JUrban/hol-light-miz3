@@ -26,6 +26,26 @@ module Miz3_hol_history = struct
       | _ -> invalid_arg ("invalid HOL source selector " ^ id)) chronological;
     {entries;by_name}
 
+  (* A later ML binding can shadow an earlier primitive definition. Recover
+     that exact theorem from the kernel's own definition table. It has no
+     Miz3 proof file to register as a historical proof prerequisite. *)
+  let primitive_definition theorem =
+    try
+      let constant th = fst(dest_const(lhand(concl th))) in
+      let name=constant theorem in
+      let original=List.find (fun th -> constant th=name) (definitions ()) in
+      if not(equals_thm original theorem) then None else
+      let var="miz3_definition" in
+      let apply f x=call (ident f) [x] in
+      let lhs=apply "lhand" (apply "concl" (ident var)) in
+      let symbol=apply "fst" (apply "dest_const" lhs) in
+      let matches=Ast_helper.Exp.fun_ Asttypes.Nolabel None
+        (Ast_helper.Pat.var (Location.mknoloc var)) (call (ident "=") [symbol;str name]) in
+      let unit_value=Ast_helper.Exp.construct (Location.mknoloc (Longident.Lident "()")) None in
+      let find=Ast_helper.Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "List","find"))) in
+      Some(call find [matches;apply "definitions" unit_value])
+    with Failure _ | Not_found -> None
+
   let prepare h entry filename b =
     (* Initializers of a simultaneous list or tuple binding see the preceding
        versions of all its components, even when a sibling is recorded first. *)
@@ -71,14 +91,35 @@ module Miz3_hol_history = struct
     let replace self expr = match expr.pexp_desc with
       | Pexp_ident loc when Hashtbl.mem refs (expr.pexp_loc,loc.Location.txt) ->
           let e = Hashtbl.find refs (expr.pexp_loc,loc.Location.txt) in
-          if not (List.mem e.id !used) then used := e.id::!used;
-          Miz3_import_facts.register e.id e.theorem;
-          let getter = Ast_helper.Exp.ident (Location.mknoloc
-             (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
-          call getter [str e.id]
+          (match primitive_definition e.theorem with
+           | Some lookup -> lookup
+           | None ->
+              if not (List.mem e.id !used) then used := e.id::!used;
+              Miz3_import_facts.register e.id e.theorem;
+              let getter = Ast_helper.Exp.ident (Location.mknoloc
+                 (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+              call getter [str e.id])
       | _ -> Ast_mapper.default_mapper.expr self expr in
     let mapper = {Ast_mapper.default_mapper with expr=replace} in
     let rhs = mapper.expr mapper b.rhs in rhs,List.rev !used
+
+  let bind_local_facts h entry dependencies rhs =
+    let bind (name,loc) (body,used) =
+      let pos=loc.Location.loc_start in
+      let short=Miz3_source_expression.local_name loc in
+      let versions=Option.value (Hashtbl.find_opt h.by_name short) ~default:[] in
+      let previous=List.find_opt (fun e -> e.file=entry.file && e.order<entry.order &&
+        e.line=pos.Lexing.pos_lnum && e.column=pos.Lexing.pos_cnum-pos.Lexing.pos_bol) versions in
+      match previous with
+      | None -> failwith ("Missing earlier local proof " ^ short ^ " for " ^ entry.id)
+      | Some e ->
+          Miz3_import_facts.register e.id e.theorem;
+          let getter=Ast_helper.Exp.ident (Location.mknoloc
+            (Longident.Ldot(Longident.Lident "Miz3_import_facts","get"))) in
+          let pat=Ast_helper.Pat.var (Location.mknoloc name) in
+          let binding=Ast_helper.Vb.mk pat (call getter [str e.id]) in
+          Ast_helper.Exp.let_ Asttypes.Nonrecursive [binding] body,e.id::used in
+    List.fold_right bind dependencies (rhs,[])
 
   let import h ~root ~at id =
     let entry = Hashtbl.find h.entries id in
@@ -87,8 +128,10 @@ module Miz3_hol_history = struct
     let current = !Toploop.toplevel_env in
     let imported,deps = at id (fun () -> with_values current (fun () ->
       let rhs = Miz3_hol_input.qualify_rhs entry.name (input_expression b) in
+      let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in
-      import_rhs ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,deps)) in
+      import_rhs ~file:filename ~occurrence:entry.occurrence ~stock:entry.theorem b rhs,
+      List.sort_uniq compare (locals @ deps))) in
     (match imported with
      | Sketch("UNDISCH",(_,_,Have(t,_,_))) when
          hyp entry.theorem <> [] && aconv (concl (DISCH_ALL entry.theorem)) t -> ()

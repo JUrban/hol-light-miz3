@@ -7,6 +7,8 @@ module Miz3_hol_batch = struct
   open Miz3_hol_history
 
   include Miz3_hol_jobs
+  let original_native = ref (fun (_:string) (_:thm) -> false)
+  let at_native = ref (fun (_:string) f -> f ())
   let receipt dir e status info deps =
     write (Filename.concat dir (key e.id ^ ".tsv"))
       (String.concat "\t" [e.id;status;cell info;String.concat "|" deps] ^ "\n")
@@ -43,15 +45,22 @@ module Miz3_hol_batch = struct
         let prefix = Filename.concat dir (key e.id) in
         write (prefix ^ ".miz") txt;
         phase := "check";
-        let parsed = parse_proof txt in
+        if kind="upstream-miz3" && used=[] && hyp e.theorem=[] &&
+           !original_native e.id e.theorem then
+          receipt dir e "checked" "upstream-miz3,checked-at-original-binding" []
+        else begin
         let open_rule=kind="UNDISCH" in
         let count = List.length (hyp e.theorem) in
         let statement=if open_rule then Miz3_hol_recheck.closed_statement e.theorem else concl e.theorem in
         (* Upstream quotations may derive their statement from a sequence
            of "thus" steps. In both formats compare the whole kernel sequent. *)
-        let header = kind="upstream-miz3" ||
-          List.exists (function _,_,Have(t,_,_) -> aconv t statement | _ -> false) parsed in
-        let steps,(a,b,c),th = check_proof parsed in
+        let inspect () =
+          let parsed = parse_proof txt in
+          let header = kind="upstream-miz3" ||
+            List.exists (function _,_,Have(t,_,_) -> aconv t statement | _ -> false) parsed in
+          header,check_proof parsed in
+        let header,(steps,(a,b,c),th) = if kind="upstream-miz3" then
+          !at_native e.id (fun () -> miz3_native_quotation inspect) else inspect () in
         if header && (a,b,c)=(0,0,0) && hyp th=[] &&
            Miz3_hol_recheck.sequent (if open_rule then Miz3_hol_recheck.restore_hypotheses count th else th)=Miz3_hol_recheck.sequent e.theorem
         then begin
@@ -63,6 +72,7 @@ module Miz3_hol_batch = struct
         else begin
           write (prefix ^ ".diagnostic") (string_of_src 0 (src_of_steps steps));
           receipt dir e "check_failed" (Printf.sprintf "header=%b errors=%d,%d,%d" header a b c) used
+        end
         end
     with ex -> receipt dir e (!phase ^ "_failed") (Printexc.to_string ex) !deps
 

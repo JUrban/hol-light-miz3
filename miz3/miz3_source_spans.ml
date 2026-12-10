@@ -18,6 +18,9 @@ module Miz3_source_spans = struct
         try Hashtbl.iter (fun (line,col,name) b ->
           let start,stop = span b.rhs in
           let a,z = match arguments b.rhs [] with
+            | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;_];_};t];_}]
+                when list_items asl=Some [] -> span t
+            | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};_;t];_}]
             | "prove",[{pexp_desc=Pexp_tuple [_;t];_}]
             | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                       {pexp_desc=Pexp_tuple [_;t];_}] -> span t

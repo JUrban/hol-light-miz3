@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from hol_miz3_worker import WarmHOL
+from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
 from run_hol_miz3 import ml_string
 
 
@@ -134,7 +134,24 @@ def learn(z,known,reached):
     reached.update(complete-missing)
 
 
+def has_proofs_to_check(directory):
+    results=[row.split('\t') for row in (directory/'proofs/results.tsv').read_text().splitlines()]
+    manifest=[row.split('\t') for row in (directory/'proofs/checked.tsv').read_text().splitlines()]
+    successful=[row[0] for row in results if row[1]=='checked']
+    if [row[0] for row in manifest]!=successful or len(successful)!=len(set(successful)):
+        raise ValueError(f'Producer manifest does not match the successful proofs in {directory}')
+    if successful:return True
+    # Original HOL has already evaluated all declarations and observed the
+    # exact sequents used for cache hits. There is no new proof text to read.
+    (directory/'disk.tsv').write_text('')
+    receipt={'proofs_written':0,'observed_result_rows':len(results),
+             'reason':'No new proof text in the completed producer manifest'}
+    (directory/'disk-plan.json').write_text(json.dumps(receipt)+'\n')
+    return False
+
+
 def run(args, *, workers=None):
+    from miz3_native_positions import GEOMETRY_DRIVER, native_reader, native_source, timing_setup
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
     profiles,tracked=upstream_plan(root,closures=closures)
@@ -180,12 +197,35 @@ def run(args, *, workers=None):
         temporary.write_text(''.join(row+'\n' for row in known))
         temporary.replace(knownfile)
     publish_known()
-    producer,reader=workers or (WarmHOL(root,out,True),WarmHOL(root,out,False))
+    shared=getattr(args,'shared_first_need',None)
+    if shared:
+        if not args.profile or shared not in tracked or workers is not None:
+            raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
+        for name,roots in profiles.items():
+            if (len(roots)!=1 or roots[0].startswith(('miz3/','Mizarlight/','RichterHilbertAxiomGeometry/miz3/'))
+                    or roots[0] in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml')):
+                raise ValueError('This profile has separate startup commands: '+name)
+    def preparation(observed):
+        if not shared:return ''
+        files=sorted({roots[0] for roots in profiles.values()})
+        receipt=out/('shared-observed.tsv' if observed else 'shared-reader.tsv')
+        setting='Miz3_binding_log.auto_local_proofs := true;;\n' if observed else ''
+        return (setting+'needs "miz3/miz3_shared_context.ml";;\nMiz3_shared_context.prepare '+
+                ml_list(files)+' '+ml_string(shared)+' '+ml_string(receipt)+';;\n')
+    fixed_runtime = runtime_snapshot(root) if workers is None else None
+    if workers is not None:
+        producer,reader=workers
+    else:
+        producer=WarmHOL(root,out,True,preparation=preparation(True),runtime=fixed_runtime)
+        def ordinary_server():
+            return WarmHOL(root,out,False,preparation=preparation(False),runtime=fixed_runtime)
+        reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
     state_lock=Lock()
     def process(item):
         name,roots=item
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
+        if shared:cache_name+='\0shared-first-need\0'+shared
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
         archive=archives/(key+'.zip')
         if archive.exists(): return
@@ -194,7 +234,11 @@ def run(args, *, workers=None):
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         meta=dict(profile=name,roots=roots)
         if sites:meta['local_sites']=sites
+        if shared:meta['shared_first_need']=shared
         (directory/'profile.json').write_text(json.dumps(meta))
+        if fixed_runtime is not None:
+            (directory/'toolchain-runtime.tsv').write_text(''.join(
+                f'{file}\t{hashlib.sha256(data).hexdigest()}\n' for file,data in fixed_runtime.items()))
         if implementation_profile(name):
             status=implementation_profile(name)
             (directory/'status.txt').write_text(status+'\n')
@@ -205,17 +249,38 @@ def run(args, *, workers=None):
             # Boyer_Moore opens Unix at top level. Compile Miz3's standard
             # HOL_BY dependency before Unix.time shadows HOL's timing wrapper.
             preload='needs "Examples/holby.ml";;\n' if any(f in ('Boyer_Moore/make.ml','Examples/mizar.ml') for f in roots) else ''
-            native_example=any(f.startswith('miz3/Samples/') or f=='RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml' for f in roots)
-            if native_example:
+            native_file=native_source(root,roots)
+            native_example=any(f.startswith('miz3/Samples/') for f in roots) or bool(native_file)
+            if native_example and roots!=[GEOMETRY_DRIVER]:
                 # The original quotations run while their ML file is loading.
                 # Apply the same wall-time allowance as the subsequent disk replay.
                 preload=f'needs "miz3/make.ml";;\ntimeout := {int(args.seconds)};;\n'
+            timing=timing_setup(roots)
+            if timing:
+                preload+=timing+'miz3_recorded_timing := true;;\n'
+                meta['explicit_timeouts']={'first_seconds':[2,3],'retry_seconds':60,'trigger':'HOL Timeout'}
+                (directory/'profile.json').write_text(json.dumps(meta))
+            reader_preload=preload
+            if native_file and roots!=[GEOMETRY_DRIVER]:
+                preload+='Miz3_source_scope.track_native_settings '+ml_string(native_file)+' horizon default_prover;;\n'
+                preload+=('Miz3_binding_log.observe_native_file '+ml_string(native_file)+';;\n'
+                          'let miz3_accept_native = thm;;\n'
+                          'let thm steps = Miz3_binding_log.note_native (miz3_accept_native steps);;\n')
+            # UNITY binds e to a term and Arithmetic binds alpha to a theorem.
+            # Compile the checker while its core tactic and alpha-conversion
+            # bindings are still visible. Observe the actual theories afterward.
+            early_checker=any(f in ('Unity/make.ml','Arithmetic/make.ml') for f in roots)
+            if early_checker:
+                preload='needs "miz3/miz3_corpus_profile.ml";;\n'
+                reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
             load=''.join('loadt '+ml_string(f)+';;\n' for f in roots)
             get_files="""let miz3_original_files = List.map fst miz3_load_receipts @
         (Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1))
         |> List.filter (fun f -> String.contains f '/') |> List.sort_uniq compare;;\n"""
             if preload:
                 get_files+='let miz3_original_files = subtract miz3_original_files miz3_preload_files;;\n'
+            if native_file and roots==[GEOMETRY_DRIVER]:
+                get_files+='let miz3_original_files = List.filter (fun f -> List.mem f '+ml_list([GEOMETRY_DRIVER,native_file])+') miz3_original_files;;\n'
             # Mizarlight installs a Camlp5 grammar reserving words such as
             # "at" and "proof". Compile the native tools before that grammar
             # changes. Retain the theorem environment being loaded below.
@@ -233,7 +298,7 @@ def run(args, *, workers=None):
                 meta.update(inline_roots=['Mizarlight/make.ml'],replay_driver=prefix.name)
                 (directory/'profile.json').write_text(json.dumps(meta))
             early='needs "miz3/miz3_corpus_profile.ml";;\n' if dialect else ''
-            capture=''
+            capture=' ~captured:(Miz3_binding_log.bindings ())' if early_checker else ''
             if dialect:
                 get_files+='let miz3_original_files = List.filter (String.starts_with ~prefix:"Mizarlight/") miz3_original_files;;\n'
                 get_files+='Miz3_hol_input.reader_syntax := Miz3_parse_scope.snapshot ();;\n'
@@ -247,25 +312,45 @@ def run(args, *, workers=None):
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
                 traced+='Miz3_binding_log.require_local_sites ();;\n'
             source=early+preloaded+traced+'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+'needs "miz3/miz3_corpus_profile.ml";;\n'
+            if native_file and roots!=[GEOMETRY_DRIVER]:
+                source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
+                         'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
             source+='Miz3_hol_jobs.write '+ml_string(directory/'loaded.tsv')+' (String.concat "\\n" miz3_original_files);;\n'
             source+=f'miz3_profile{capture} {ml_string(directory)} miz3_original_files {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
+            if native_file:
+                source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+ml_list([native_file])+' '+ml_string(directory/'native-spans.tsv')+';;'
             print('Importing',name,flush=True)
             produced=directory/'original.ok'
             if not produced.is_file(): loaded.unlink(missing_ok=True)
             if not produced.is_file() and not producer.wait(producer.start(directory,source,'original'),loading=loaded,load_seconds=args.load_seconds):
                 status='source load timeout' if (directory/'original.timeout').exists() else 'source load or importer failed'
             else:
-                cold_loaded=directory/'independent-loaded.ok'; cold_loaded.unlink(missing_ok=True)
-                check=preload+load+'close_out (open_out '+ml_string(cold_loaded)+');;\nneeds "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
-                if dialect:check='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'+check
-                check+=f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} {ml_string(directory/"proofs")} {ml_string(directory/"disk.tsv")};;'
-                status='checked' if reader.wait(reader.start(directory,check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds) else 'independent load failed'
+                if not has_proofs_to_check(directory):
+                    status='checked'
+                else:
+                    cold_loaded=directory/'independent-loaded.ok'; cold_loaded.unlink(missing_ok=True)
+                    check=reader_preload+load+'close_out (open_out '+ml_string(cold_loaded)+');;\nneeds "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
+                    if dialect:check='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'+check
+                    check+=f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} {ml_string(directory/"proofs")} {ml_string(directory/"disk.tsv")};;'
+                    positioned=native_reader(root,directory,roots,args.seconds,cold_loaded,jobs=args.jobs)
+                    if positioned is not None:check=positioned
+                    status='checked' if reader.wait(reader.start(directory,check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds) else 'independent load failed'
                 if status=='checked':
                     produced=(directory/'proofs/results.tsv').read_text().splitlines()
                     disk=(directory/'disk.tsv').read_text().splitlines()
-                    if any(r.split('\t')[1] not in ('declaration','checked') for r in produced) or any(r.split('\t',1)[1]!='checked' for r in disk):
+                    expected={r.split('\t',1)[0] for r in (directory/'proofs/checked.tsv').read_text().splitlines()}
+                    witnessed={r.split('\t',1)[0] for r in disk if r.endswith('\tchecked')}
+                    if len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
                         status='partial'
             (directory/'status.txt').write_text(status+'\n')
+        if shared:
+            prefix_evidence=[]
+            for role in ('observed','reader'):
+                receipt=out/('shared-'+role+'.tsv')
+                if receipt.is_file():
+                    prefix_evidence.extend(role+'\t'+line for line in receipt.read_text().splitlines()
+                                           if line.split('\t',1)[0] in roots)
+            (directory/'shared-first-need.tsv').write_text(''.join(line+'\n' for line in prefix_evidence))
         archive_profile(directory,archive)
         with ZipFile(archive) as z:
             with state_lock:
@@ -317,6 +402,8 @@ if __name__=='__main__':
                    help='also capture a named local proof at its original byte offset in an entry file')
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
+    p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
+    p.add_argument('--shared-first-need',help='fork after the identical first needs command in the selected single-file entries')
     p.add_argument('--plan-only',action='store_true')
     p.add_argument('--jobs',type=int,default=2)
     p.add_argument('--seconds',type=int,default=180)

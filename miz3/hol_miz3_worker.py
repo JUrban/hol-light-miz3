@@ -7,19 +7,17 @@ import tempfile
 import time
 from threading import Lock
 
-from run_hol_miz3 import ml_string, observe_source
+from run_hol_miz3 import ml_string, runtime_snapshot, stage_checkout, stage_runtime
 
 
 class WarmHOL:
-    def __init__(self, root, work, observed):
+    def __init__(self, root, work, observed, *, preparation="", runtime=None):
         self.write_lock = Lock()
         self.temp = tempfile.TemporaryDirectory(prefix="native-miz3-")
         self.base = Path(self.temp.name)
-        self.root = root
-        if observed:
-            self.root = self.base / "hol"
-            self.root.mkdir()
-            observe_source(root, self.root)
+        self.root = self.base / "hol"
+        self.root.mkdir()
+        stage_checkout(root,self.root,runtime if runtime is not None else runtime_snapshot(root),observed=observed)
         env = dict(os.environ, HOLLIGHT_DIR=str(self.root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
         args = [str(root/"ocaml-hol"), "-I", str(self.root)]
         if env.get("OCAML_TOPLEVEL_PATH"):
@@ -30,7 +28,10 @@ class WarmHOL:
                                         cwd=self.root, env=env, text=True)
         self.ready = self.base/"ready"
         self.failed = self.base/"failed"
-        self.send('use_file_raise_failure := true;;\nlet () = try loadt "miz3/miz3_warm_worker.ml"; close_out (open_out '+ml_string(self.ready)+') with _ -> close_out (open_out '+ml_string(self.failed)+');;')
+        setup = self.base/"prepare.ml"
+        setup.write_text('loadt "miz3/miz3_warm_worker.ml";;\n'+preparation)
+        self.send('use_file_raise_failure := true;;\nlet () = try loadt '+ml_string(setup)+
+                  '; close_out (open_out '+ml_string(self.ready)+') with ex -> prerr_endline (Printexc.to_string ex); close_out (open_out '+ml_string(self.failed)+');;')
         self.send('Sys.set_signal Sys.sigchld Sys.Signal_ignore;;')
 
     def send(self, command):
@@ -80,3 +81,24 @@ class WarmHOL:
             self.process.wait()
         self.log.close()
         self.temp.cleanup()
+
+
+class DeferredHOL:
+    """Start a frozen independent server only when a proof actually needs reading."""
+    def __init__(self, factory):
+        self.factory = factory
+        self.lock = Lock()
+        self.server = None
+
+    def start(self, *args):
+        with self.lock:
+            if self.server is None:
+                self.server = self.factory()
+        return self.server.start(*args)
+
+    def wait(self, job, **limits):
+        return self.server.wait(job, **limits)
+
+    def close(self):
+        if self.server is not None:
+            self.server.close()

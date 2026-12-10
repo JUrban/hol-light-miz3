@@ -27,7 +27,8 @@ module Miz3_hol_input = struct
 
   type layout = Single | Tuple | Fixed_list
   type binding = {rhs:expression; pattern:pattern; index:int; names:string list; layout:layout;
-                  transcript:(expression * expression list) option}
+                  transcript:(expression * expression list) option;
+                  local_deps:(string * Location.t) list}
   type imported = Sketch of string * step | Native of string | Declaration of string * string
   let files = Hashtbl.create 32
 
@@ -44,11 +45,11 @@ module Miz3_hol_input = struct
 
   let read file =
     let table = Hashtbl.create 128 in
-    let local name loc rhs =
+    let local name loc local_deps rhs =
       let pos=loc.Location.loc_start in
       let pattern=Pat.var ~loc (Location.mkloc name loc) in
       Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None};
+        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None;local_deps};
       rhs in
     let unit_arg = function
       | {pexp_desc=Pexp_construct({Location.txt=Longident.Lident "()";_},None);_} -> true
@@ -83,7 +84,7 @@ module Miz3_hol_input = struct
             let name = String.concat "." (scope @ [v.Location.txt]) in
             let pos = v.Location.loc.Location.loc_start in
             Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
-              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript}) vs) bindings
+              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript;local_deps=[]}) vs) bindings
       | Pstr_module b -> (match b.pmb_name.Location.txt with
           | Some name -> scan_module (scope @ [name]) b.pmb_expr | None -> ())
       | _ -> ()) items
@@ -97,7 +98,7 @@ module Miz3_hol_input = struct
       Location.init buf file;
       let active = ref None in
       List.iter (function Ptop_def st -> scan [] active (Miz3_source_expression.rewrite st)
-                        | _ -> active := None) (!Toploop.parse_use_file buf));
+                        | _ -> active := None) (Miz3_source_expression.read_source buf));
     table
 
   (* Retain the real RHS for source offsets. Resolve historical tactic names
@@ -456,7 +457,10 @@ module Miz3_hol_input = struct
        "new_axiom";"lift_function";"define_quotient_type"] in
     let readable_file = Filename.basename (Filename.dirname file)="RichterHilbertAxiomGeometry" in
     let declarations = if readable_file then
-      "NewAxiom"::"NewDefinition"::declarations else declarations in
+      "NewAxiom"::"NewDefinition"::declarations
+      else if Filename.basename(Filename.dirname file)="Unity" then
+        "new_infix_definition"::"new_binder_definition"::declarations
+      else declarations in
     let declares = ref None in
     let visit self e =
       (match e.pexp_desc with
@@ -515,6 +519,10 @@ module Miz3_hol_input = struct
     | "theorem",[argument] when readable_file -> readable_theorem file (concl stock) (scope argument)
     | "theorem",[quotation;steps] when Filename.basename(Filename.dirname file)="Mizarlight" ->
         mizarlight_theorem file (concl stock) quotation steps
+    | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;g];_};t];_}]
+        when list_items asl=Some [] ->
+        Sketch("tactic",finish (snd (proof ~expected:(concl stock) ~scope ~printed g t)))
+    | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};g;t];_}]
     | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                 {pexp_desc=Pexp_tuple [g;t];_}]) ->
@@ -549,7 +557,7 @@ module Miz3_hol_input = struct
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
-         "EQ_MP";"SPEC";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
+         "EQ_MP";"SPEC";"SPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
          "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
     | _,[] when b.layout=Single &&
         (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) -> rule "alias" rhs

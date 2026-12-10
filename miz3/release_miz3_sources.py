@@ -14,8 +14,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from miz3_proof_sites import read_scan, compare_sites
 
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_of_hol_input.ml miz3_binding_log.ml '
-           'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
-           'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
+           'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
+           'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
            'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py '
            'run_hol_miz3.py run_hol_miz3_corpus.py hol_miz3_worker.py build_miz3_sources.py '
            'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py HOL_IMPORT.md').split()
@@ -109,11 +109,21 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                 unplaced={line.split('\t',1)[0] for line in (reference/'unplaced.tsv').read_text().splitlines()}
                 if json.loads(native.read('summary.json'))['commit']!=pin or selectors!={r['selector'] for r in rows}|unplaced:
                     raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
-                for ledger in ('profiles.tsv','source-coverage.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
+                for ledger in ('profiles.tsv','source-coverage.tsv','explicit-timing-retries.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
                     add('miz3-reference/'+ledger,native.read(ledger))
                 for ledger in ('upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
                     if ledger in native.NameToInfo:
                         add('miz3-reference/'+ledger,native.read(ledger))
+                if 'source-editions.tsv' in native.NameToInfo:
+                    records=native.read('source-editions.tsv').decode().splitlines()[1:]
+                    rows_out=['file\tcompanion\tnative_proofs\tdeclarations\tnormalized_sha256\tnormalized_file\tbinding_receipts']
+                    for line in records:
+                        file,companion,proofs,decls,digest,source_member,receipt_member=line.split('\t')
+                        artifact='miz3-reference/source-editions/'+file
+                        add(artifact,native.read(source_member))
+                        add(artifact+'.tsv',native.read(receipt_member))
+                        rows_out.append('\t'.join([file,companion,proofs,decls,digest,artifact,artifact+'.tsv']))
+                    add('miz3-reference/source-editions.tsv','\n'.join(rows_out)+'\n')
                 if 'prefix-positions.tsv' in native.NameToInfo:
                     header,*records=native.read('prefix-positions.tsv').decode().splitlines()
                     exact=[]
