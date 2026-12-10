@@ -1,5 +1,5 @@
 profile	status	entry_files	runs
-TacticTrace/make-test	selected bindings checked		runs/corpus/9976ce3f0877ea14e34e/|runs/repair-wave-32-tactictrace-build/9976ce3f0877ea14e34e/|runs/repair-wave-71-core-locals/bootstrap-local-proofs/
+TacticTrace/make-test	selected bindings checked		runs/corpus/9976ce3f0877ea14e34e/|runs/repair-wave-32-tactictrace-build/9976ce3f0877ea14e34e/|runs/repair-wave-71-core-locals/bootstrap-local-proofs/|runs/repair-wave-78-readable-list-proofs/readable-list-proofs/
 100/arithmetic	checked	100/arithmetic.ml	runs/corpus/b2241e4f43d763f05eea/
 Examples/safetyliveness	checked	Examples/safetyliveness.ml	runs/corpus/d9dddce928c5f6e9f91f/
 Examples/dickson	checked	Examples/dickson.ml	runs/corpus/6336f93f0ef95d11f39b/
@@ -76,7 +76,7 @@ RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/m
 Library/matroids	loaded as dependency	Library/matroids.ml	
 Arithmetic/make	selected bindings partial	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
-Unity/make	partial	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
+Unity/make	partial	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	source load or importer failed	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/
 Library/words	checked	Library/words.ml	runs/corpus-main/16d6d56e9687b090bca4/|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/
 GL/make	source load or importer failed	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/
@@ -97,7 +97,7 @@ Examples/pseudoprime	pending	Examples/pseudoprime.ml
 100/divharmonic	pending	100/divharmonic.ml	
 100/leibniz	pending	100/leibniz.ml	
 100/stirling	checked	100/stirling.ml	runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/
-100/bernoulli	pending	100/bernoulli.ml	
+100/bernoulli	checked	100/bernoulli.ml	runs/repair-wave-08-anonymous/b45414764ba308e02c9a/
 100/arithmetic_geometric_mean	pending	100/arithmetic_geometric_mean.ml	
 100/cubic	pending	100/cubic.ml	
 100/triangular	pending	100/triangular.ml	
@@ -211,7 +211,7 @@ source/Tutorial/Embedding_of_logics_shallow.ml	pending	Tutorial/Embedding_of_log
 source/Rqe/rqe_num.ml	loaded as dependency	Rqe/rqe_num.ml	
 source/Mizarlight/pa_f.ml	pending	Mizarlight/pa_f.ml	
 source/Minisat/sat_script.ml	loaded as dependency	Minisat/sat_script.ml	
-source/Unity/mk_gen_induct.ml	source load observed; binding coverage pending	Unity/mk_gen_induct.ml	
+source/Unity/mk_gen_induct.ml	loaded as dependency	Unity/mk_gen_induct.ml	
 source/miz3/Samples/drinker.ml	checked	miz3/Samples/drinker.ml	runs/repair-wave-31-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-51-canonical-native-reader/423fcf0cbb72b8d7c4d0/
 source/Rqe/basic.ml	loaded as dependency	Rqe/basic.ml	
 source/Formal_ineqs/verifier_options.hl	pending	Formal_ineqs/verifier_options.hl	
@@ -351,7 +351,7 @@ source/Proofrecording/diffs/basics.ml	HOL implementation or alternate kernel	Pro
 source/IsabelleLight/new_tactics.ml	loaded as dependency	IsabelleLight/new_tactics.ml	
 source/Rqe/rol.ml	source load observed; binding coverage pending	Rqe/rol.ml	
 source/Boyer_Moore/shells.ml	pending	Boyer_Moore/shells.ml	
-source/Unity/mk_comp_unity.ml	source load observed; binding coverage pending	Unity/mk_comp_unity.ml	
+source/Unity/mk_comp_unity.ml	loaded as dependency	Unity/mk_comp_unity.ml	
 source/Proofrecording/diffs/bool.ml	HOL implementation or alternate kernel	Proofrecording/diffs/bool.ml	
 source/WZ/nonexamples.ml	pending	WZ/nonexamples.ml	
 source/Formal_ineqs/informal/informal_nat.hl	pending	Formal_ineqs/informal/informal_nat.hl	
@@ -369,7 +369,7 @@ source/Arithmetic/fol.ml	pending	Arithmetic/fol.ml
 source/Permutation/qsort.ml	loaded as dependency	Permutation/qsort.ml	
 source/Permutation/permutation.ml	loaded as dependency	Permutation/permutation.ml	
 source/Rqe/rqe_main.ml	loaded as dependency	Rqe/rqe_main.ml	
-source/Unity/mk_ensures.ml	source load observed; binding coverage pending	Unity/mk_ensures.ml	
+source/Unity/mk_ensures.ml	loaded as dependency	Unity/mk_ensures.ml	
 source/Arithmetic/arithprov.ml	pending	Arithmetic/arithprov.ml	
 source/Complex/grobner_examples.ml	pending	Complex/grobner_examples.ml	
 source/Arithmetic/godel.ml	pending	Arithmetic/godel.ml	
@@ -388,13 +388,13 @@ source/Proofrecording/diffs/proofobjects_trt.ml	HOL implementation or alternate 
 source/Arithmetic/sigmacomplete.ml	pending	Arithmetic/sigmacomplete.ml	
 source/Model/modelset.ml	pending	Model/modelset.ml	
 source/Proofrecording/diffs/tactics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/tactics.ml	
-source/Unity/mk_state_logic.ml	source load observed; binding coverage pending	Unity/mk_state_logic.ml	
+source/Unity/mk_state_logic.ml	loaded as dependency	Unity/mk_state_logic.ml	
 source/Formal_ineqs/lib/ssreflect/ssreflect.hl	pending	Formal_ineqs/lib/ssreflect/ssreflect.hl	
 source/GL/k4lr.ml	pending	GL/k4lr.ml	
 source/RichterHilbertAxiomGeometry/readable.ml	loaded as dependency	RichterHilbertAxiomGeometry/readable.ml	
 source/IEEE/common.hl	pending	IEEE/common.hl	
 source/Logic/linear.ml	pending	Logic/linear.ml	
-source/Unity/mk_unless.ml	source load observed; binding coverage pending	Unity/mk_unless.ml	
+source/Unity/mk_unless.ml	loaded as dependency	Unity/mk_unless.ml	
 source/Logic/resolution.ml	pending	Logic/resolution.ml	
 source/Library/tactician_light.ml	pending	Library/tactician_light.ml	
 source/Formal_ineqs/informal/informal_interval.hl	pending	Formal_ineqs/informal/informal_interval.hl	

@@ -20007,8 +20007,7 @@ let DIFFERENTIABLE_RULE =
   let pth = Miz3_inline.prove
    (`(f diffl l) x ==> f differentiable x`, ("@binding:Library/transc.ml:1241:12:__miz3_local_61867:0", {miz|parameter l x be real;
 parameter f be real->real;
-((f:real->real) diffl (l:real)) (x:real)
-==> (f:real->real) differentiable (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (MESON_TAC [differentiable])));
+(f diffl l) x ==> f differentiable x by MESON_TAC [differentiable];
 |miz})) in
   let match_pth = MATCH_MP pth in
   fun tm ->
@@ -20025,9 +20024,7 @@ let DIFFERENTIABLE_CONV = EQT_INTRO o DIFFERENTIABLE_RULE;;
 let CONTINUOUS_RULE =
   let pth = Miz3_inline.prove
    (`!f x. f differentiable x ==> f contl x`,
-    ("@binding:Library/transc.ml:1256:12:__miz3_local_62427:0", {miz|!(f:real->real) (x:real).
-    (f:real->real) differentiable (x:real)
-    ==> (f:real->real) contl (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (MESON_TAC [differentiable; DIFF_CONT])));
+    ("@binding:Library/transc.ml:1256:12:__miz3_local_62427:0", {miz|!(f:real->real) (x:real). (f differentiable x ==> f contl x) by MESON_TAC [differentiable; DIFF_CONT];
 |miz})) in
   let match_pth = PART_MATCH rand pth in
   fun tm ->
@@ -23616,17 +23613,8 @@ qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
 let DIFF_SQRT_COMPOSITE = Miz3_inline.prove
  (`!g m x. (g diffl m)(x) /\ &0 < g x
            ==> ((\x. sqrt(g x)) diffl (inv(&2 * sqrt(g x)) * m))(x)`,
-  ("@binding:Library/transc.ml:1802:26:__miz3_local_86336:0", {miz|!(g:real->real) (m:real) (x:real).
-    ((g:real->real) diffl (m:real)) (x:real) /\
-    (real_lt:real->real->bool) ((real_of_num:num->real)0)
-    ((g:real->real) (x:real))
-    ==> ((\(x:real). (sqrt:real->real) ((g:real->real) (x:real))) diffl
-         (real_mul:real->real->real)
-         ((real_inv:real->real)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((sqrt:real->real) ((g:real->real) (x:real)))))
-         (m:real))
-        (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (SIMP_TAC [DIFF_CHAIN; DIFF_SQRT])));
+  ("@binding:Library/transc.ml:1802:26:__miz3_local_86336:0", {miz|!(g:real->real) (m:real) (x:real). ((g diffl m) x /\ &0 < g x
+==> ((\x. sqrt (g x)) diffl inv (&2 * sqrt (g x)) * m) x) by SIMP_TAC [DIFF_CHAIN; DIFF_SQRT];
 |miz})) in
 add_to_diff_net (SPEC_ALL DIFF_SQRT_COMPOSITE);;
 
@@ -36237,17 +36225,8 @@ let DIFF_TAN_COMPOSITE = Miz3_inline.prove
    ==> ((\x. tan(g x)) diffl (inv(cos(g x) pow 2) * m))(x)`,
   ("@binding:Library/transc.ml:2660:25:__miz3_local_126493:0", {miz|parameter g be real->real;
 parameter m x be real;
-((g:real->real) diffl (m:real)) (x:real) /\
-~((cos:real->real) ((g:real->real) (x:real)) =
-  (real_of_num:num->real)0)
-==> ((\(x:real). (tan:real->real) ((g:real->real) (x:real))) diffl
-     (real_mul:real->real->real)
-     ((real_inv:real->real)
-     ((real_pow:real->num->real)
-      ((cos:real->real) ((g:real->real) (x:real)))
-     2))
-     (m:real))
-    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_TAN])));
+(g diffl m) x /\ ~(cos (g x) = &0)
+==> ((\x. tan (g x)) diffl inv (cos (g x) pow 2) * m) x by ASM_SIMP_TAC [DIFF_CHAIN; DIFF_TAN];
 |miz})) in
 add_to_diff_net DIFF_TAN_COMPOSITE;;
 
@@ -41142,14 +41121,7 @@ let DIFF_ATN_COMPOSITE = Miz3_inline.prove
  (`(g diffl m)(x) ==> ((\x. atn(g x)) diffl (inv(&1 + (g x) pow 2) * m))(x)`,
   ("@binding:Library/transc.ml:3077:25:__miz3_local_146043:0", {miz|parameter g be real->real;
 parameter m x be real;
-((g:real->real) diffl (m:real)) (x:real)
-==> ((\(x:real). (atn:real->real) ((g:real->real) (x:real))) diffl
-     (real_mul:real->real->real)
-     ((real_inv:real->real)
-     ((real_add:real->real->real) ((real_of_num:num->real)1)
-     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2)))
-     (m:real))
-    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ATN])));
+(g diffl m) x ==> ((\x. atn (g x)) diffl inv (&1 + g x pow 2) * m) x by ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ATN];
 |miz})) in
 add_to_diff_net DIFF_ATN_COMPOSITE;;
 
@@ -42500,20 +42472,8 @@ let DIFF_ASN_COMPOSITE = Miz3_inline.prove
    ==> ((\x. asn(g x)) diffl (inv(sqrt (&1 - g(x) pow 2)) * m))(x)`,
   ("@binding:Library/transc.ml:3223:25:__miz3_local_151989:0", {miz|parameter g be real->real;
 parameter m x be real;
-((g:real->real) diffl (m:real)) (x:real) /\
-(real_lt:real->real->bool)
-((real_neg:real->real) ((real_of_num:num->real)1))
-((g:real->real) (x:real)) /\
-(real_lt:real->real->bool) ((g:real->real) (x:real))
-((real_of_num:num->real)1)
-==> ((\(x:real). (asn:real->real) ((g:real->real) (x:real))) diffl
-     (real_mul:real->real->real)
-     ((real_inv:real->real)
-     ((sqrt:real->real)
-     ((real_sub:real->real->real) ((real_of_num:num->real)1)
-     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2))))
-     (m:real))
-    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ASN])));
+(g diffl m) x /\ -- &1 < g x /\ g x < &1
+==> ((\x. asn (g x)) diffl inv (sqrt (&1 - g x pow 2)) * m) x by ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ASN];
 |miz})) in
 add_to_diff_net DIFF_ASN_COMPOSITE;;
 
@@ -43538,21 +43498,8 @@ let DIFF_ACS_COMPOSITE = Miz3_inline.prove
    ==> ((\x. acs(g x)) diffl (--inv(sqrt(&1 - g(x) pow 2)) * m))(x)`,
   ("@binding:Library/transc.ml:3317:25:__miz3_local_156220:0", {miz|parameter g be real->real;
 parameter m x be real;
-((g:real->real) diffl (m:real)) (x:real) /\
-(real_lt:real->real->bool)
-((real_neg:real->real) ((real_of_num:num->real)1))
-((g:real->real) (x:real)) /\
-(real_lt:real->real->bool) ((g:real->real) (x:real))
-((real_of_num:num->real)1)
-==> ((\(x:real). (acs:real->real) ((g:real->real) (x:real))) diffl
-     (real_mul:real->real->real)
-     ((real_neg:real->real)
-     ((real_inv:real->real)
-     ((sqrt:real->real)
-     ((real_sub:real->real->real) ((real_of_num:num->real)1)
-     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2)))))
-     (m:real))
-    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ACS])));
+(g diffl m) x /\ -- &1 < g x /\ g x < &1
+==> ((\x. acs (g x)) diffl --inv (sqrt (&1 - g x pow 2)) * m) x by ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ACS];
 |miz})) in
 add_to_diff_net DIFF_ACS_COMPOSITE;;
 
@@ -59004,617 +58951,171 @@ let INTEGRAL_LE = Miz3_inline.prove
         a <= b /\ integrable(a,b) f /\ integrable(a,b) g /\
         (!x. a <= x /\ x <= b ==> f(x) <= g(x))
         ==> integral(a,b) f <= integral(a,b) g`,
-  ("@binding:Library/transc.ml:4439:4:INTEGRAL_LE:0", {miz|!(f:real->real) (g:real->real) (a:real) (b:real) 
-    (i:?185381) (j:?185385).
-    (real_le:real->real->bool) (a:real) (b:real) /\
-    (integrable:real#real->(real->real)->bool) ((a:real),(b:real))
-    (f:real->real) /\
-    (integrable:real#real->(real->real)->bool) ((a:real),(b:real))
-    (g:real->real) /\
-    (!(x:real).
-         (real_le:real->real->bool) (a:real) (x:real) /\
-         (real_le:real->real->bool) (x:real) (b:real)
-         ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-             ((g:real->real) (x:real)))
-    ==> (real_le:real->real->bool)
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (f:real->real))
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (g:real->real)) [1]
+  ("@binding:Library/transc.ml:4439:4:INTEGRAL_LE:0", {miz|!(f:real->real) (g:real->real) (a:real) (b:real) (i:?187346) (j:?187350). (a <= b /\
+integrable (a,b) f /\
+integrable (a,b) g /\
+(forall x. a <= x /\ x <= b ==> f x <= g x)
+==> integral (a,b) f <= integral (a,b) g)
 proof
-  !(f:real->real) (g:real->real) (a:real) (b:real).
-      (!(x:real).
-           (real_le:real->real->bool) (a:real) (x:real) /\
-           (real_le:real->real->bool) (x:real) (b:real)
-           ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-               ((g:real->real) (x:real)))
-      ==> (integrable:real#real->(real->real)->bool)
-          ((a:real),(b:real))
-          (g:real->real)
-      ==> (integrable:real#real->(real->real)->bool)
-          ((a:real),(b:real))
-          (f:real->real)
-      ==> (real_le:real->real->bool) (a:real) (b:real)
-      ==> (real_le:real->real->bool)
-          ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-          (f:real->real))
-          ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-          (g:real->real)) [2]
-  proof
-    let f g be real->real;
-    let a b be real;
-    assume !(x:real).
-               (real_le:real->real->bool) (a:real) (x:real) /\
-               (real_le:real->real->bool) (x:real) (b:real)
-               ==> (real_le:real->real->bool) ((f:real->real) (x:real))
-                   ((g:real->real) (x:real)) [3];
-    assume (integrable:real#real->(real->real)->bool)
-           ((a:real),(b:real))
-           (g:real->real) [4];
-    assume (integrable:real#real->(real->real)->bool)
-           ((a:real),(b:real))
-           (f:real->real) [5];
-    assume (real_le:real->real->bool) (a:real) (b:real) [6];
-    (defint:real#real->(real->real)->real->bool) ((a:real),(b:real))
-    (f:real->real)
-    ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-    (f:real->real))
-    ==> (defint:real#real->(real->real)->real->bool)
-        ((a:real),(b:real))
-        (g:real->real)
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (g:real->real))
-    ==> (real_le:real->real->bool)
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (f:real->real))
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (g:real->real)) [7]
+  let f g be real->real;
+  let a b be real;
+  let i be ?187346;
+  let j be ?187350;
+  assume a <= b /\
+  integrable (a,b) f /\
+  integrable (a,b) g /\
+  (forall x. a <= x /\ x <= b ==> f x <= g x) [hyp];
+  a <= b [part] by MESON_TAC, hyp;
+  integrable (a,b) f [part2] by MESON_TAC, hyp;
+  integrable (a,b) g [part3] by MESON_TAC, hyp;
+  forall x. a <= x /\ x <= b ==> f x <= g x [part4] by MESON_TAC, hyp;
+  now [sufficient]
+    assume defint (a,b) g (integral (a,b) g) [hyp2];
+    assume defint (a,b) f (integral (a,b) f) [hyp3];
+    thus integral (a,b) f <= integral (a,b) g
     proof
-      assume (defint:real#real->(real->real)->real->bool)
-             ((a:real),(b:real))
-             (f:real->real)
-             ((integral:real#real->(real->real)->real)
-              ((a:real),(b:real))
-             (f:real->real)) [8];
-      assume (defint:real#real->(real->real)->real->bool)
-             ((a:real),(b:real))
-             (g:real->real)
-             ((integral:real#real->(real->real)->real)
-              ((a:real),(b:real))
-             (g:real->real)) [9];
-      !(e:real).
-          (real_sub:real->real->real)
-          ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-          (f:real->real))
-          ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-          (g:real->real)) =
-          (e:real)
-          ==> ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
-               (e:real) [10]
+      ~(&0 < integral (a,b) f - integral (a,b) g) [sufficient2]
       proof
-        let e be real;
-        assume (real_sub:real->real->real)
-               ((integral:real#real->(real->real)->real)
-                ((a:real),(b:real))
-               (f:real->real))
-               ((integral:real#real->(real->real)->real)
-                ((a:real),(b:real))
-               (g:real->real)) =
-               (e:real) [11];
-        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
-        ==> (F:bool) [12]
-        proof
-          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                 (e:real) [13];
-          !(g1:real->real).
-              (!(D:num->real) (p:num->real).
-                   (tdiv:real#real->(num->real)#(num->real)->bool)
-                   ((a:real),(b:real))
-                   ((D:num->real),(p:num->real)) /\
-                   (fine:(real->real)->(num->real)#(num->real)->bool)
-                   (g1:real->real)
-                   ((D:num->real),(p:num->real))
-                   ==> (real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((rsum:(num->real)#(num->real)->(real->real)->real)
-                         ((D:num->real),(p:num->real))
-                        (g:real->real))
-                       ((integral:real#real->(real->real)->real)
-                        ((a:real),(b:real))
-                       (g:real->real))))
-                       ((real_div:real->real->real) (e:real)
-                       ((real_of_num:num->real)2)))
-              ==> (gauge:(real->bool)->(real->real)->bool)
-                  (\(x:real).
-                       (real_le:real->real->bool) (a:real) (x:real) /\
-                       (real_le:real->real->bool) (x:real) (b:real))
-                  (g1:real->real)
-              ==> ~(?(g':real->real).
-                        (gauge:(real->bool)->(real->real)->bool)
-                        (\(x:real).
-                             (real_le:real->real->bool) (a:real)
-                             (x:real) /\
-                             (real_le:real->real->bool) (x:real)
-                             (b:real))
-                        (g':real->real) /\
-                        (!(D:num->real) (p:num->real).
-                             (tdiv:real#real->(num->real)#(num->real)->bool)
-                             ((a:real),(b:real))
-                             ((D:num->real),(p:num->real)) /\
-                             (fine:(real->real)->(num->real)#(num->real)->bool)
-                             (g':real->real)
-                             ((D:num->real),(p:num->real))
-                             ==> (real_lt:real->real->bool)
-                                 ((real_abs:real->real)
-                                 ((real_sub:real->real->real)
-                                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                                   ((D:num->real),(p:num->real))
-                                  (f:real->real))
-                                 ((integral:real#real->(real->real)->real)
-                                  ((a:real),(b:real))
-                                 (f:real->real))))
-                                 ((real_div:real->real->real) (e:real)
-                                 ((real_of_num:num->real)2)))) [14]
+        now [sufficient3]
+          let e be real;
+          assume integral (a,b) f - integral (a,b) g = e [hyp4];
+          thus ~(&0 < e)
           proof
-            let g1 be real->real;
-            assume !(D:num->real) (p:num->real).
-                       (tdiv:real#real->(num->real)#(num->real)->bool)
-                       ((a:real),(b:real))
-                       ((D:num->real),(p:num->real)) /\
-                       (fine:(real->real)->(num->real)#(num->real)->bool)
-                       (g1:real->real)
-                       ((D:num->real),(p:num->real))
-                       ==> (real_lt:real->real->bool)
-                           ((real_abs:real->real)
-                           ((real_sub:real->real->real)
-                            ((rsum:(num->real)#(num->real)->(real->real)->real)
-                             ((D:num->real),(p:num->real))
-                            (g:real->real))
-                           ((integral:real#real->(real->real)->real)
-                            ((a:real),(b:real))
-                           (g:real->real))))
-                           ((real_div:real->real->real) (e:real)
-                           ((real_of_num:num->real)2)) [15];
-            assume (gauge:(real->bool)->(real->real)->bool)
-                   (\(x:real).
-                        (real_le:real->real->bool) (a:real) (x:real) /\
-                        (real_le:real->real->bool) (x:real) (b:real))
-                   (g1:real->real) [16];
-            !(g2:real->real).
-                (!(D:num->real) (p:num->real).
-                     (tdiv:real#real->(num->real)#(num->real)->bool)
-                     ((a:real),(b:real))
-                     ((D:num->real),(p:num->real)) /\
-                     (fine:(real->real)->(num->real)#(num->real)->bool)
-                     (g2:real->real)
-                     ((D:num->real),(p:num->real))
-                     ==> (real_lt:real->real->bool)
-                         ((real_abs:real->real)
-                         ((real_sub:real->real->real)
-                          ((rsum:(num->real)#(num->real)->(real->real)->real)
-                           ((D:num->real),(p:num->real))
-                          (f:real->real))
-                         ((integral:real#real->(real->real)->real)
-                          ((a:real),(b:real))
-                         (f:real->real))))
-                         ((real_div:real->real->real) (e:real)
-                         ((real_of_num:num->real)2)))
-                ==> (gauge:(real->bool)->(real->real)->bool)
-                    (\(x:real).
-                         (real_le:real->real->bool) (a:real) (x:real) /\
-                         (real_le:real->real->bool) (x:real) (b:real))
-                    (g2:real->real)
-                ==> (F:bool) [17]
-            proof
-              let g2 be real->real;
-              assume !(D:num->real) (p:num->real).
-                         (tdiv:real#real->(num->real)#(num->real)->bool)
-                         ((a:real),(b:real))
-                         ((D:num->real),(p:num->real)) /\
-                         (fine:(real->real)->(num->real)#(num->real)->bool)
-                         (g2:real->real)
-                         ((D:num->real),(p:num->real))
-                         ==> (real_lt:real->real->bool)
-                             ((real_abs:real->real)
-                             ((real_sub:real->real->real)
-                              ((rsum:(num->real)#(num->real)->(real->real)->real)
-                               ((D:num->real),(p:num->real))
-                              (f:real->real))
-                             ((integral:real#real->(real->real)->real)
-                              ((a:real),(b:real))
-                             (f:real->real))))
-                             ((real_div:real->real->real) (e:real)
-                             ((real_of_num:num->real)2)) [18];
-              assume (gauge:(real->bool)->(real->real)->bool)
-                     (\(x:real).
-                          (real_le:real->real->bool) (a:real) (x:real) /\
-                          (real_le:real->real->bool) (x:real) (b:real))
-                     (g2:real->real) [19];
-              !(D:num->real) (p:num->real).
-                  ~((tdiv:real#real->(num->real)#(num->real)->bool)
-                    ((a:real),(b:real))
-                    ((D:num->real),(p:num->real)) /\
-                    (fine:(real->real)->(num->real)#(num->real)->bool)
-                    (\(x:real).
-                         if (real_lt:real->real->bool)
-                            ((g1:real->real) (x:real))
-                            ((g2:real->real) (x:real))
-                         then (g1:real->real) (x:real)
-                         else (g2:real->real) (x:real))
-                    ((D:num->real),(p:num->real))) [20]
+            now [sufficient4]
+              assume &0 < e [hyp5];
+              thus false
               proof
-                let D p be num->real;
-                (fine:(real->real)->(num->real)#(num->real)->bool)
-                (\(x:real).
-                     if (real_lt:real->real->bool)
-                        ((g1:real->real) (x:real))
-                        ((g2:real->real) (x:real))
-                     then (g1:real->real) (x:real)
-                     else (g2:real->real) (x:real))
-                ((D:num->real),(p:num->real))
-                ==> (tdiv:real#real->(num->real)#(num->real)->bool)
-                    ((a:real),(b:real))
-                    ((D:num->real),(p:num->real))
-                ==> (F:bool) [21]
+                (&0 < e / &2
+                 ==> (exists g'.
+                          gauge (\x. a <= x /\ x <= b) g' /\
+                          (forall D p.
+                               tdiv (a,b) (D,p) /\ fine g' (D,p)
+                               ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)))
+                ==> (&0 < e / &2
+                     ==> (exists g.
+                              gauge (\x. a <= x /\ x <= b) g /\
+                              (forall D p.
+                                   tdiv (a,b) (D,p) /\ fine g (D,p)
+                                   ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)))
+                ==> false [sufficient5]
                 proof
-                  assume (fine:(real->real)->(num->real)#(num->real)->bool)
-                         (\(x:real).
-                              if (real_lt:real->real->bool)
-                                 ((g1:real->real) (x:real))
-                                 ((g2:real->real) (x:real))
-                              then (g1:real->real) (x:real)
-                              else (g2:real->real) (x:real))
-                         ((D:num->real),(p:num->real)) [22];
-                  assume (tdiv:real#real->(num->real)#(num->real)->bool)
-                         ((a:real),(b:real))
-                         ((D:num->real),(p:num->real)) [23];
-                  !(r:num).
-                      0 <= (r:num) /\
-                      (r:num) <
-                      (dsize:(num->real)->num) (D:num->real) + 0
-                      ==> (real_le:real->real->bool)
-                          ((\(n:num).
-                                (real_mul:real->real->real)
-                                ((f:real->real)
-                                ((p:num->real) (n:num)))
-                                ((real_sub:real->real->real)
-                                 ((D:num->real)
-                                 ((SUC:num->num) (n:num)))
-                                ((D:num->real) (n:num))))
-                          (r:num))
-                          ((\(n:num).
-                                (real_mul:real->real->real)
-                                ((g:real->real)
-                                ((p:num->real) (n:num)))
-                                ((real_sub:real->real->real)
-                                 ((D:num->real)
-                                 ((SUC:num->num) (n:num)))
-                                ((D:num->real) (n:num))))
-                          (r:num)) [24]
+                  (exists g'.
+                       gauge (\x. a <= x /\ x <= b) g' /\
+                       (forall D p.
+                            tdiv (a,b) (D,p) /\ fine g' (D,p)
+                            ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2))
+                  ==> ~(exists g.
+                            gauge (\x. a <= x /\ x <= b) g /\
+                            (forall D p.
+                                 tdiv (a,b) (D,p) /\ fine g (D,p)
+                                 ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)) [sufficient6]
                   proof
-                    let r be num;
-                    (r:num) < (dsize:(num->real)->num) (D:num->real)
-                    ==> 0 <= (r:num)
-                    ==> (real_le:real->real->bool)
-                        ((real_mul:real->real->real)
-                         ((f:real->real) ((p:num->real) (r:num)))
-                        ((real_sub:real->real->real)
-                         ((D:num->real) ((SUC:num->num) (r:num)))
-                        ((D:num->real) (r:num))))
-                        ((real_mul:real->real->real)
-                         ((g:real->real) ((p:num->real) (r:num)))
-                        ((real_sub:real->real->real)
-                         ((D:num->real) ((SUC:num->num) (r:num)))
-                        ((D:num->real) (r:num)))) [25]
-                    proof
-                      assume (r:num) <
-                             (dsize:(num->real)->num) (D:num->real) [26];
-                      assume 0 <= (r:num) [27];
-                      (real_le:real->real->bool)
-                      ((f:real->real) ((p:num->real) (r:num)))
-                      ((g:real->real) ((p:num->real) (r:num))) /\
-                      (real_le:real->real->bool)
-                      ((D:num->real) (r:num))
-                      ((D:num->real) ((SUC:num->num) (r:num))) [28]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [TDIV_BOUNDS; REAL_LT_IMP_LE; DIVISION_THM; tdiv]),6,3,11,13,16,19,23,22,27,26;
-                      (real_le:real->real->bool)
-                      ((f:real->real) ((p:num->real) (r:num)))
-                      ((g:real->real) ((p:num->real) (r:num))) /\
-                      (real_le:real->real->bool)
-                      ((real_of_num:num->real)0)
-                      ((real_sub:real->real->real)
-                       ((D:num->real) ((SUC:num->num) (r:num)))
-                      ((D:num->real) (r:num))) [29]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_SUB_LE]),6,3,11,13,16,19,23,22,27,26,28;
-                    qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_RMUL),6,3,11,13,16,19,23,22,27,26,29;
-                    0 <= (r:num) /\
-                    (r:num) < (dsize:(num->real)->num) (D:num->real)
-                    ==> (real_le:real->real->bool)
-                        ((real_mul:real->real->real)
-                         ((f:real->real) ((p:num->real) (r:num)))
-                        ((real_sub:real->real->real)
-                         ((D:num->real) ((SUC:num->num) (r:num)))
-                        ((D:num->real) (r:num))))
-                        ((real_mul:real->real->real)
-                         ((g:real->real) ((p:num->real) (r:num)))
-                        ((real_sub:real->real->real)
-                         ((D:num->real) ((SUC:num->num) (r:num)))
-                        ((D:num->real) (r:num)))) [30]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,3,11,13,16,19,23,22,25;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD_CLAUSES]),6,3,11,13,16,19,23,22,30;
-                  (real_le:real->real->bool)
-                  ((psum:num#num->(num->real)->real)
-                   (0,(dsize:(num->real)->num) (D:num->real))
-                  (\(n:num).
-                       (real_mul:real->real->real)
-                       ((f:real->real) ((p:num->real) (n:num)))
-                       ((real_sub:real->real->real)
-                        ((D:num->real) ((SUC:num->num) (n:num)))
-                       ((D:num->real) (n:num)))))
-                  ((psum:num#num->(num->real)->real)
-                   (0,(dsize:(num->real)->num) (D:num->real))
-                  (\(n:num).
-                       (real_mul:real->real->real)
-                       ((g:real->real) ((p:num->real) (n:num)))
-                       ((real_sub:real->real->real)
-                        ((D:num->real) ((SUC:num->num) (n:num)))
-                       ((D:num->real) (n:num))))) [31]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_LE),6,3,11,13,16,19,23,22,24;
-                  (real_le:real->real->bool)
-                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                   ((D:num->real),(p:num->real))
-                  (f:real->real))
-                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                   ((D:num->real),(p:num->real))
-                  (g:real->real)) [32]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [rsum]),6,3,11,13,16,19,23,22,31;
-                  (real_sub:real->real->real)
-                  ((integral:real#real->(real->real)->real)
-                   ((a:real),(b:real))
-                  (f:real->real))
-                  ((integral:real#real->(real->real)->real)
-                   ((a:real),(b:real))
-                  (g:real->real)) =
-                  (e:real) /\
-                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
-                  (e:real) /\
-                  (real_le:real->real->bool)
-                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                   ((D:num->real),(p:num->real))
-                  (f:real->real))
-                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                   ((D:num->real),(p:num->real))
-                  (g:real->real)) [33]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,3,11,13,16,19,23,22,32;
-                  (real_lt:real->real->bool)
-                  ((real_abs:real->real)
-                  ((real_sub:real->real->real)
-                   ((rsum:(num->real)#(num->real)->(real->real)->real)
-                    ((D:num->real),(p:num->real))
-                   (g:real->real))
-                  ((integral:real#real->(real->real)->real)
-                   ((a:real),(b:real))
-                  (g:real->real))))
-                  ((real_div:real->real->real) (e:real)
-                  ((real_of_num:num->real)2))
-                  ==> ~(real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((rsum:(num->real)#(num->real)->(real->real)->real)
-                         ((D:num->real),(p:num->real))
-                        (f:real->real))
-                       ((integral:real#real->(real->real)->real)
-                        ((a:real),(b:real))
-                       (f:real->real))))
-                       ((real_div:real->real->real) (e:real)
-                       ((real_of_num:num->real)2)) [34]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
-  (REAL_ARITH
-     (parse_term
-        "ih - ig = e /\\ &0 < e /\\ sh <= sg\n    ==> abs(sg - ig) < e / &2 ==> ~(abs(sh - ih) < e / &2)"))),6,3,11,13,16,19,23,22,33;
-                  ((tdiv:real#real->(num->real)#(num->real)->bool)
-                   ((a:real),(b:real))
-                   ((D:num->real),(p:num->real)) /\
-                   (fine:(real->real)->(num->real)#(num->real)->bool)
-                   (g1:real->real)
-                   ((D:num->real),(p:num->real))
-                   ==> (real_lt:real->real->bool)
-                       ((real_abs:real->real)
-                       ((real_sub:real->real->real)
-                        ((rsum:(num->real)#(num->real)->(real->real)->real)
-                         ((D:num->real),(p:num->real))
-                        (g:real->real))
-                       ((integral:real#real->(real->real)->real)
-                        ((a:real),(b:real))
-                       (g:real->real))))
-                       ((real_div:real->real->real) (e:real)
-                       ((real_of_num:num->real)2)))
-                  ==> ((tdiv:real#real->(num->real)#(num->real)->bool)
-                       ((a:real),(b:real))
-                       ((D:num->real),(p:num->real)) /\
-                       (fine:(real->real)->(num->real)#(num->real)->bool)
-                       (g2:real->real)
-                       ((D:num->real),(p:num->real))
-                       ==> (real_lt:real->real->bool)
-                           ((real_abs:real->real)
-                           ((real_sub:real->real->real)
-                            ((rsum:(num->real)#(num->real)->(real->real)->real)
-                             ((D:num->real),(p:num->real))
-                            (f:real->real))
-                           ((integral:real#real->(real->real)->real)
-                            ((a:real),(b:real))
-                           (f:real->real))))
-                           ((real_div:real->real->real) (e:real)
-                           ((real_of_num:num->real)2)))
-                  ==> (F:bool) [35]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> ASM_REWRITE_TAC [MATCH_MP FINE_MIN th])),6,3,11,13,16,19,23,22,34;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
-  (FIRST_X_ASSUM
-     ((o) MP_TAC (SPECL [parse_term "D:num->real"; parse_term "p:num->real"])))),6,3,11,13,16,15,19,18,23,22,35;
-              qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),6,3,11,13,16,15,19,18,21;
-              ((real_le:real->real->bool) (a:real) (b:real) /\
-               (gauge:(real->bool)->(real->real)->bool)
-               (\(x:real).
-                    (real_le:real->real->bool) (a:real) (x:real) /\
-                    (real_le:real->real->bool) (x:real) (b:real))
-               (\(x:real).
-                    if (real_lt:real->real->bool)
-                       ((g1:real->real) (x:real))
-                       ((g2:real->real) (x:real))
-                    then (g1:real->real) (x:real)
-                    else (g2:real->real) (x:real))
-               ==> (?(D:num->real) (p:num->real).
-                        (tdiv:real#real->(num->real)#(num->real)->bool)
-                        ((a:real),(b:real))
-                        ((D:num->real),(p:num->real)) /\
-                        (fine:(real->real)->(num->real)#(num->real)->bool)
-                        (\(x:real).
-                             if (real_lt:real->real->bool)
-                                ((g1:real->real) (x:real))
-                                ((g2:real->real) (x:real))
-                             then (g1:real->real) (x:real)
-                             else (g2:real->real) (x:real))
-                        ((D:num->real),(p:num->real))))
-              ==> (F:bool) [36]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GAUGE_MIN; NOT_EXISTS_THM]),6,3,11,13,16,15,19,18,20;
-            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
-  (SPECL
-     [parse_term "a:real";
-     parse_term "b:real";
-     parse_term "\\x:real. if g1(x) < g2(x) then g1(x) else g2(x)"]
-     DIVISION_EXISTS)),6,3,11,13,16,15,19,18,36;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "g2:real->real") STRIP_ASSUME_TAC)),6,3,11,13,16,15,17;
-          (?(g':real->real).
-               (gauge:(real->bool)->(real->real)->bool)
-               (\(x:real).
-                    (real_le:real->real->bool) (a:real) (x:real) /\
-                    (real_le:real->real->bool) (x:real) (b:real))
-               (g':real->real) /\
-               (!(D:num->real) (p:num->real).
-                    (tdiv:real#real->(num->real)#(num->real)->bool)
-                    ((a:real),(b:real))
-                    ((D:num->real),(p:num->real)) /\
-                    (fine:(real->real)->(num->real)#(num->real)->bool)
-                    (g':real->real)
-                    ((D:num->real),(p:num->real))
-                    ==> (real_lt:real->real->bool)
-                        ((real_abs:real->real)
-                        ((real_sub:real->real->real)
-                         ((rsum:(num->real)#(num->real)->(real->real)->real)
-                          ((D:num->real),(p:num->real))
-                         (g:real->real))
-                        ((integral:real#real->(real->real)->real)
-                         ((a:real),(b:real))
-                        (g:real->real))))
-                        ((real_div:real->real->real) (e:real)
-                        ((real_of_num:num->real)2))))
-          ==> ~(?(g':real->real).
-                    (gauge:(real->bool)->(real->real)->bool)
-                    (\(x:real).
-                         (real_le:real->real->bool) (a:real) (x:real) /\
-                         (real_le:real->real->bool) (x:real) (b:real))
-                    (g':real->real) /\
-                    (!(D:num->real) (p:num->real).
-                         (tdiv:real#real->(num->real)#(num->real)->bool)
-                         ((a:real),(b:real))
-                         ((D:num->real),(p:num->real)) /\
-                         (fine:(real->real)->(num->real)#(num->real)->bool)
-                         (g':real->real)
-                         ((D:num->real),(p:num->real))
-                         ==> (real_lt:real->real->bool)
-                             ((real_abs:real->real)
-                             ((real_sub:real->real->real)
-                              ((rsum:(num->real)#(num->real)->(real->real)->real)
-                               ((D:num->real),(p:num->real))
-                              (f:real->real))
-                             ((integral:real#real->(real->real)->real)
-                              ((a:real),(b:real))
-                             (f:real->real))))
-                             ((real_div:real->real->real) (e:real)
-                             ((real_of_num:num->real)2)))) [37]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "g1:real->real") STRIP_ASSUME_TAC)),6,3,11,13,14;
-          ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-           ((real_div:real->real->real) (e:real)
-           ((real_of_num:num->real)2))
-           ==> (?(g':real->real).
-                    (gauge:(real->bool)->(real->real)->bool)
-                    (\(x:real).
-                         (real_le:real->real->bool) (a:real) (x:real) /\
-                         (real_le:real->real->bool) (x:real) (b:real))
-                    (g':real->real) /\
-                    (!(D:num->real) (p:num->real).
-                         (tdiv:real#real->(num->real)#(num->real)->bool)
-                         ((a:real),(b:real))
-                         ((D:num->real),(p:num->real)) /\
-                         (fine:(real->real)->(num->real)#(num->real)->bool)
-                         (g':real->real)
-                         ((D:num->real),(p:num->real))
-                         ==> (real_lt:real->real->bool)
-                             ((real_abs:real->real)
-                             ((real_sub:real->real->real)
-                              ((rsum:(num->real)#(num->real)->(real->real)->real)
-                               ((D:num->real),(p:num->real))
-                              (g:real->real))
-                             ((integral:real#real->(real->real)->real)
-                              ((a:real),(b:real))
-                             (g:real->real))))
-                             ((real_div:real->real->real) (e:real)
-                             ((real_of_num:num->real)2)))))
-          ==> ((real_lt:real->real->bool) ((real_of_num:num->real)0)
-               ((real_div:real->real->real) (e:real)
-               ((real_of_num:num->real)2))
-               ==> (?(g':real->real).
-                        (gauge:(real->bool)->(real->real)->bool)
-                        (\(x:real).
-                             (real_le:real->real->bool) (a:real)
-                             (x:real) /\
-                             (real_le:real->real->bool) (x:real)
-                             (b:real))
-                        (g':real->real) /\
-                        (!(D:num->real) (p:num->real).
-                             (tdiv:real#real->(num->real)#(num->real)->bool)
-                             ((a:real),(b:real))
-                             ((D:num->real),(p:num->real)) /\
-                             (fine:(real->real)->(num->real)#(num->real)->bool)
-                             (g':real->real)
-                             ((D:num->real),(p:num->real))
-                             ==> (real_lt:real->real->bool)
-                                 ((real_abs:real->real)
-                                 ((real_sub:real->real->real)
-                                  ((rsum:(num->real)#(num->real)->(real->real)->real)
-                                   ((D:num->real),(p:num->real))
-                                  (f:real->real))
-                                 ((integral:real#real->(real->real)->real)
-                                  ((a:real),(b:real))
-                                 (f:real->real))))
-                                 ((real_div:real->real->real) (e:real)
-                                 ((real_of_num:num->real)2)))))
-          ==> (F:bool) [38]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_ARITH (parse_term "&0 < e / &2 <=> &0 < e")]),6,3,11,13,37;
-        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT
-  (FIRST_X_ASSUM
-     ((o) ((o) MP_TAC (SPEC (parse_term "e / &2")))
-        (GEN_REWRITE_RULE I [defint])))),6,3,9,8,11,13,38;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),6,3,9,8,11,12;
-      ~(real_lt:real->real->bool) ((real_of_num:num->real)0)
-       ((real_sub:real->real->real)
-        ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-        (f:real->real))
-       ((integral:real#real->(real->real)->real) ((a:real),(b:real))
-       (g:real->real))) [39]
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "e = integral(a,b) f - integral(a,b) g")),6,3,9,8,10;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "~(&0 < x - y) ==> x <= y"))),6,3,9,8,39;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) ASSUME_TAC (MATCH_MP INTEGRABLE_DEFINT)))),6,5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+                    now [sufficient7]
+                      let g1 be real->real;
+                      assume gauge (\x. a <= x /\ x <= b) g1 [hyp6];
+                      assume forall D p.
+                          tdiv (a,b) (D,p) /\ fine g1 (D,p)
+                          ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2 [hyp7];
+                      thus ~(exists g.
+                            gauge (\x. a <= x /\ x <= b) g /\
+                            (forall D p.
+                                 tdiv (a,b) (D,p) /\ fine g (D,p)
+                                 ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2))
+                      proof
+                        now [sufficient8]
+                          let g2 be real->real;
+                          assume gauge (\x. a <= x /\ x <= b) g2 [hyp8];
+                          assume forall D p.
+                              tdiv (a,b) (D,p) /\ fine g2 (D,p)
+                              ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2 [hyp9];
+                          thus false
+                          proof
+                            (a <= b /\
+                             gauge (\x. a <= x /\ x <= b) (\x. if g1 x < g2 x then g1 x else g2 x)
+                             ==> (exists D p.
+                                      tdiv (a,b) (D,p) /\
+                                      fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)))
+                            ==> false [sufficient9]
+                            proof
+                              forall D p.
+                                  ~(tdiv (a,b) (D,p) /\
+                                    fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)) [sufficient10]
+                              proof
+                                let D p be num->real;
+                                now [sufficient11]
+                                  assume tdiv (a,b) (D,p) [hyp10];
+                                  assume fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p) [hyp11];
+                                  thus false
+                                  proof
+                                    (tdiv (a,b) (D,p) /\ fine g1 (D,p)
+                                     ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)
+                                    ==> (tdiv (a,b) (D,p) /\ fine g2 (D,p)
+                                         ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)
+                                    ==> false [sufficient12]
+                                    proof
+                                      abs (rsum (D,p) g - integral (a,b) g) < e / &2
+                                      ==> ~(abs (rsum (D,p) f - integral (a,b) f) < e / &2) [sufficient13]
+                                      proof
+                                        integral (a,b) f - integral (a,b) g = e /\
+                                        &0 < e /\
+                                        rsum (D,p) f <= rsum (D,p) g [sufficient14]
+                                        proof
+                                          rsum (D,p) f <= rsum (D,p) g [sufficient15]
+                                          proof
+                                            sum (0,dsize D) (\n. f (p n) * (D (SUC n) - D n)) <=
+                                            sum (0,dsize D) (\n. g (p n) * (D (SUC n) - D n)) [sufficient16]
+                                            proof
+                                              forall r.
+                                                  0 <= r /\ r < dsize D + 0
+                                                  ==> (\n. f (p n) * (D (SUC n) - D n)) r <=
+                                                      (\n. g (p n) * (D (SUC n) - D n)) r [sufficient17]
+                                              proof
+                                                let r be num;
+                                                0 <= r /\ r < dsize D
+                                                ==> f (p r) * (D (SUC r) - D r) <= g (p r) * (D (SUC r) - D r) [sufficient18]
+                                                proof
+                                                  assume 0 <= r /\ r < dsize D [hyp12];
+                                                  0 <= r [part5] by MESON_TAC, hyp12;
+                                                  r < dsize D [part6] by MESON_TAC, hyp12;
+                                                  f (p r) <= g (p r) /\ &0 <= D (SUC r) - D r [sufficient19] by (REWRITE_TAC [REAL_SUB_LE] THEN ASM_MESON_TAC [TDIV_BOUNDS; REAL_LT_IMP_LE; DIVISION_THM; tdiv]), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, part5, part6;
+                                                qed by MATCH_MP_TAC REAL_LE_RMUL, sufficient19;
+                                              qed by REWRITE_TAC [ADD_CLAUSES], sufficient18;
+                                            qed by MATCH_MP_TAC SUM_LE, sufficient17;
+                                          qed by REWRITE_TAC [rsum], sufficient16;
+                                        qed by ASM_REWRITE_TAC [], part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient15;
+                                      qed by MATCH_MP_TAC
+                                        (REAL_ARITH
+                                           (parse_term
+                                              "ih - ig = e /\\ &0 < e /\\ sh <= sg\n    ==> abs(sg - ig) < e / &2 ==> ~(abs(sh - ih) < e / &2)")), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient14;
+                                    qed by FIRST_ASSUM (fun th -> ASM_REWRITE_TAC [MATCH_MP FINE_MIN th]), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient13;
+                                  qed by REPEAT
+                                    (FIRST_X_ASSUM
+                                       ((o) MP_TAC (SPECL [parse_term "D:num->real"; parse_term "p:num->real"]))), part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, sufficient12;
+                                end;
+                              qed by STRIP_TAC, part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient11;
+                            qed by ASM_SIMP_TAC [GAUGE_MIN; NOT_EXISTS_THM], part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient10;
+                          qed by MP_TAC
+                            (SPECL
+                               [parse_term "a:real";
+                               parse_term "b:real";
+                               parse_term "\\x:real. if g1(x) < g2(x) then g1(x) else g2(x)"]
+                               DIVISION_EXISTS), part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient9;
+                        end;
+                      qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "g2:real->real") STRIP_ASSUME_TAC), part, part4, hyp4, hyp5, hyp6, hyp7, sufficient8;
+                    end;
+                  qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "g1:real->real") STRIP_ASSUME_TAC), part, part4, hyp4, hyp5, sufficient7;
+                qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "&0 < e / &2 <=> &0 < e")], part, part4, hyp4, hyp5, sufficient6;
+              qed by REPEAT
+                (FIRST_X_ASSUM
+                   ((o) ((o) MP_TAC (SPEC (parse_term "e / &2")))
+                      (GEN_REWRITE_RULE I [defint]))), part, part4, hyp2, hyp3, hyp4, hyp5, sufficient5;
+            end;
+          qed by DISCH_TAC, part, part4, hyp2, hyp3, hyp4, sufficient4;
+        end;
+      qed by ABBREV_TAC (parse_term "e = integral(a,b) f - integral(a,b) g"), part, part4, hyp2, hyp3, sufficient3;
+    qed by MATCH_MP_TAC (REAL_ARITH (parse_term "~(&0 < x - y) ==> x <= y")), sufficient2;
+  end;
+qed by REPEAT (FIRST_X_ASSUM ((o) ASSUME_TAC (MATCH_MP INTEGRABLE_DEFINT))), part, part2, part3, part4, sufficient;
 |miz}));;
 
 let DEFINT_LE = Miz3_inline.prove
@@ -82003,9 +81504,7 @@ let INTEGRABLE_RULE =
    (`(!x. f contl x) ==> integrable(a,b) f`,
     ("@binding:Library/transc.ml:5380:12:__miz3_local_256542:0", {miz|parameter a b be real;
 parameter f be real->real;
-(!(x:real). (f:real->real) contl (x:real))
-==> (integrable:real#real->(real->real)->bool) ((a:real),(b:real))
-    (f:real->real) [1] by MESON_TAC [INTEGRABLE_CONTINUOUS];
+(forall x. f contl x) ==> integrable (a,b) f by MESON_TAC [INTEGRABLE_CONTINUOUS];
 |miz})) in
   let match_pth = PART_MATCH rand pth
   and forsimp = GEN_REWRITE_RULE LAND_CONV [FORALL_SIMP] in
@@ -92041,42 +91540,18 @@ qed
 let DIFF_LN_COMPOSITE = Miz3_inline.prove
  (`!g m x. (g diffl m)(x) /\ &0 < g x
            ==> ((\x. ln(g x)) diffl (inv(g x) * m))(x)`,
-  ("@binding:Library/transc.ml:5860:24:__miz3_local_280699:0", {miz|!(g:real->real) (m:real) (x:real).
-    ((g:real->real) diffl (m:real)) (x:real) /\
-    (real_lt:real->real->bool) ((real_of_num:num->real)0)
-    ((g:real->real) (x:real))
-    ==> ((\(x:real). (ln:real->real) ((g:real->real) (x:real))) diffl
-         (real_mul:real->real->real)
-         ((real_inv:real->real) ((g:real->real) (x:real)))
-         (m:real))
-        (x:real) [1]
+  ("@binding:Library/transc.ml:5860:24:__miz3_local_280699:0", {miz|!(g:real->real) (m:real) (x:real). ((g diffl m) x /\ &0 < g x ==> ((\x. ln (g x)) diffl inv (g x) * m) x)
 proof
-  !(g:real->real) (m:real) (x:real).
-      (real_lt:real->real->bool) ((real_of_num:num->real)0)
-      ((g:real->real) (x:real))
-      ==> ((g:real->real) diffl (m:real)) (x:real)
-      ==> ((\(x:real). (ln:real->real) ((g:real->real) (x:real))) diffl
-           (real_mul:real->real->real)
-           ((real_inv:real->real) ((g:real->real) (x:real)))
-           (m:real))
-          (x:real) [2]
+  let g be real->real;
+  let m x be real;
+  assume (g diffl m) x /\ &0 < g x [hyp];
+  (g diffl m) x [part] by MESON_TAC, hyp;
+  &0 < g x [part2] by MESON_TAC, hyp;
+  (ln diffl inv (g x)) (g x) /\ (g diffl m) x [sufficient]
   proof
-    let g be real->real;
-    let m x be real;
-    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
-           ((g:real->real) (x:real)) [3];
-    assume ((g:real->real) diffl (m:real)) (x:real) [4];
-    ((ln:real->real) diffl
-     (real_inv:real->real) ((g:real->real) (x:real)))
-    ((g:real->real) (x:real)) [5]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIFF_LN),4,3,3;
-    ((ln:real->real) diffl
-     (real_inv:real->real) ((g:real->real) (x:real)))
-    ((g:real->real) (x:real)) /\
-    ((g:real->real) diffl (m:real)) (x:real) [6]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,3,5;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIFF_CHAIN),4,3,6;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+    (ln diffl inv (g x)) (g x) [sufficient2] by MATCH_MP_TAC DIFF_LN, part2;
+  qed by ASM_REWRITE_TAC [], part, part2, sufficient2;
+qed by MATCH_MP_TAC DIFF_CHAIN, sufficient;
 |miz})) in
 add_to_diff_net (SPEC_ALL DIFF_LN_COMPOSITE);;
 

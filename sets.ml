@@ -23804,151 +23804,17 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM LENGTH_EQ_NIL]),2;
 
 let LIST_OF_SET_SING = Miz3_inline.prove
  (`!a:A. list_of_set {a} = [a]`,
-  ("@binding:sets.ml:3858:4:LIST_OF_SET_SING:0", {miz|!(a:A). (list_of_set:(A->bool)->(A)list) {(a:A)} = [(a:A)] [1]
+  ("@binding:sets.ml:3858:4:LIST_OF_SET_SING:0", {miz|!(a:A). (list_of_set {a} = [a])
 proof
   let a be A;
-  !(a0:A) (a1:(A)list).
-      ((set_of_list:(A)list->A->bool) (a1:(A)list) = {(a:A)} /\
-       (LENGTH:(A)list->num) (a1:(A)list) = (SUC:num->num) 0) =
-      (a1:(A)list) =
-      [(a:A)]
-      ==> ((set_of_list:(A)list->A->bool)
-           ((CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list)) =
-           {(a:A)} /\
-           (SUC:num->num) ((LENGTH:(A)list->num) (a1:(A)list)) =
-           (SUC:num->num) 0) =
-          (CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list) =
-          [(a:A)] [2]
-  proof
-    let a0 be A;
-    ({(a0:A)} = {(a:A)}) = (a0:A) = (a:A) [3] by SET_TAC [];
-    ((set_of_list:(A)list->A->bool) [(a0:A)] = {(a:A)} /\
-     (SUC:num->num) ((LENGTH:(A)list->num) []) = (SUC:num->num) 0) =
-    [(a0:A)] =
-    [(a:A)] [4]
-      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [LENGTH; set_of_list; CONS_11; SUC_INJ; NOT_CONS_NIL; NOT_SUC]),3;
-    ((set_of_list:(A)list->A->bool) [] = {(a:A)} /\
-     (LENGTH:(A)list->num) [] = (SUC:num->num) 0) =
-    [] =
-    [(a:A)]
-    ==> ((set_of_list:(A)list->A->bool) [(a0:A)] = {(a:A)} /\
-         (SUC:num->num) ((LENGTH:(A)list->num) []) = (SUC:num->num) 0) =
-        [(a0:A)] =
-        [(a:A)] [5] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (K ALL_TAC)),4;
-    !(h:A) (t:(A)list).
-        (((set_of_list:(A)list->A->bool) (t:(A)list) = {(a:A)} /\
-          (LENGTH:(A)list->num) (t:(A)list) = (SUC:num->num) 0) =
-         (t:(A)list) =
-         [(a:A)]
-         ==> ((set_of_list:(A)list->A->bool)
-              ((CONS:A->(A)list->(A)list) (a0:A) (t:(A)list)) =
-              {(a:A)} /\
-              (SUC:num->num) ((LENGTH:(A)list->num) (t:(A)list)) =
-              (SUC:num->num) 0) =
-             (CONS:A->(A)list->(A)list) (a0:A) (t:(A)list) =
-             [(a:A)])
-        ==> ((set_of_list:(A)list->A->bool)
-             ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-             {(a:A)} /\
-             (LENGTH:(A)list->num)
-             ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-             (SUC:num->num) 0) =
-            (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) =
-            [(a:A)]
-        ==> ((set_of_list:(A)list->A->bool)
-             ((CONS:A->(A)list->(A)list) (a0:A)
-             ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-             {(a:A)} /\
-             (SUC:num->num)
-             ((LENGTH:(A)list->num)
-             ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-             (SUC:num->num) 0) =
-            (CONS:A->(A)list->(A)list) (a0:A)
-            ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-            [(a:A)] [6]
-    proof
-      let h be A;
-      let t be (A)list;
-      assume ((set_of_list:(A)list->A->bool) (t:(A)list) = {(a:A)} /\
-              (LENGTH:(A)list->num) (t:(A)list) = (SUC:num->num) 0) =
-             (t:(A)list) =
-             [(a:A)]
-             ==> ((set_of_list:(A)list->A->bool)
-                  ((CONS:A->(A)list->(A)list) (a0:A) (t:(A)list)) =
-                  {(a:A)} /\
-                  (SUC:num->num) ((LENGTH:(A)list->num) (t:(A)list)) =
-                  (SUC:num->num) 0) =
-                 (CONS:A->(A)list->(A)list) (a0:A) (t:(A)list) =
-                 [(a:A)] [7];
-      ((set_of_list:(A)list->A->bool)
-       ((CONS:A->(A)list->(A)list) (a0:A)
-       ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-       {(a:A)} /\
-       (SUC:num->num)
-       ((LENGTH:(A)list->num)
-       ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-       (SUC:num->num) 0) =
-      (CONS:A->(A)list->(A)list) (a0:A)
-      ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-      [(a:A)] [8]
-        by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [LENGTH; set_of_list; CONS_11; SUC_INJ; NOT_CONS_NIL; NOT_SUC]),7;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (K ALL_TAC)),7,8;
-  qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),5,6;
-  ~((set_of_list:(A)list->A->bool) [] = {(a:A)} /\
-    (LENGTH:(A)list->num) [] = (CARD:(A->bool)->num) {(a:A)}) /\
-  (!(a0:A) (a1:(A)list).
-       ((set_of_list:(A)list->A->bool) (a1:(A)list) = {(a:A)} /\
-        (LENGTH:(A)list->num) (a1:(A)list) =
-        (CARD:(A->bool)->num) {(a:A)}) =
-       (a1:(A)list) =
-       [(a:A)]
-       ==> ((set_of_list:(A)list->A->bool)
-            ((CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list)) =
-            {(a:A)} /\
-            (LENGTH:(A)list->num)
-            ((CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list)) =
-            (CARD:(A->bool)->num) {(a:A)}) =
-           (CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list) =
-           [(a:A)]) [9]
-    by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [LENGTH; CARD_CLAUSES; FINITE_EMPTY; NOT_IN_EMPTY; NOT_SUC]),2;
-  (\(l:(A)list).
-       (set_of_list:(A)list->A->bool) (l:(A)list) = {(a:A)} /\
-       (LENGTH:(A)list->num) (l:(A)list) =
-       (CARD:(A->bool)->num) {(a:A)})
-  [] =
-  [] =
-  [(a:A)] /\
-  (!(a0:A) (a1:(A)list).
-       (\(l:(A)list).
-            (set_of_list:(A)list->A->bool) (l:(A)list) = {(a:A)} /\
-            (LENGTH:(A)list->num) (l:(A)list) =
-            (CARD:(A->bool)->num) {(a:A)})
-       (a1:(A)list) =
-       (a1:(A)list) =
-       [(a:A)]
-       ==> (\(l:(A)list).
-                (set_of_list:(A)list->A->bool) (l:(A)list) = {(a:A)} /\
-                (LENGTH:(A)list->num) (l:(A)list) =
-                (CARD:(A->bool)->num) {(a:A)})
-           ((CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list)) =
-           (CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list) =
-           [(a:A)]) [10]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_CONS_NIL]),9;
-  !(y:(A)list).
-      (\(l:(A)list).
-           (set_of_list:(A)list->A->bool) (l:(A)list) = {(a:A)} /\
-           (LENGTH:(A)list->num) (l:(A)list) =
-           (CARD:(A->bool)->num) {(a:A)})
-      (y:(A)list) =
-      (y:(A)list) =
-      [(a:A)] [11]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC list_INDUCT),10;
-  (@(l:(A)list).
-       (set_of_list:(A)list->A->bool) (l:(A)list) = {(a:A)} /\
-       (LENGTH:(A)list->num) (l:(A)list) =
-       (CARD:(A->bool)->num) {(a:A)}) =
-  [(a:A)] [12] by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC SELECT_UNIQUE),11;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [list_of_set]),12;
+  set P = (\y:(A)list. set_of_list y = {a} /\ LENGTH y = CARD {a} <=> y = [a]);
+  (P []) [empty] by SIMP_TAC, CARD_CLAUSES, FINITE_EMPTY, LENGTH, NOT_CONS_NIL, NOT_IN_EMPTY, NOT_SUC;
+  (!h. P [h]) [singleton] by (SIMP_TAC [CARD_CLAUSES; CONS_11; FINITE_EMPTY; LENGTH; set_of_list] THEN SET_TAC []);
+  (!h k t. P (CONS h (CONS k t))) [longer] by SIMP_TAC, CARD_CLAUSES, CONS_11, FINITE_EMPTY, LENGTH, NOT_CONS_NIL, NOT_IN_EMPTY, NOT_SUC, SUC_INJ;
+  !h t. P (CONS h t) [cons]
+    by GEN_TAC THEN LIST_INDUCT_TAC, singleton, longer;
+  !y. P y [unique] by LIST_INDUCT_TAC, empty, cons;
+qed by REWRITE_TAC [list_of_set] THEN MATCH_MP_TAC SELECT_UNIQUE THEN BETA_TAC, unique;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

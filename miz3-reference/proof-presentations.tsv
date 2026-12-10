@@ -1,4 +1,6 @@
 presentation	bindings
-other checked export	9745
-readable-structured	19
+other checked export	9998
+readable-direct	15
+readable-list-induction	34
+readable-structured	144
 upstream-miz3	210

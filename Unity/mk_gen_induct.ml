@@ -20,7 +20,12 @@
 let GEN_INDUCT_thm = prove_thm
   ("GEN_INDUCT_thm",
    (`!P. (!(m:num). (!n. n < m ==> (P n)) ==> (P m)) ==> (!m. P m)`),
-    MATCH_ACCEPT_TAC num_WF);;
+    (Miz3_inline.tactic ("@binding:Unity/mk_gen_induct.ml:20:4:GEN_INDUCT_thm:0", {miz|!(P:num->bool).
+    (!(m:num).
+         (!(n:num). (n:num) < (m:num) ==> (P:num->bool) (n:num))
+         ==> (P:num->bool) (m:num))
+    ==> (!(m:num). (P:num->bool) (m:num)) [1] by MATCH_ACCEPT_TAC num_WF;
+|miz})));;
 
 (* Emacs editor information
 |  Local variables:

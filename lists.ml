@@ -233,145 +233,62 @@ parameter t be (A)list;
 
 let APPEND_NIL = Miz3_inline.prove
  (`!l:A list. APPEND l [] = l`,
-  ("@binding:lists.ml:157:4:APPEND_NIL:0", {miz|!(l:(A)list).
-    (APPEND:(A)list->(A)list->(A)list) (l:(A)list) [] = (l:(A)list) [1]
+  ("@binding:lists.ml:157:4:APPEND_NIL:0", {miz|!(l:(A)list). (APPEND l [] = l)
 proof
-  (APPEND:(A)list->(A)list->(A)list) [] [] = [] [2]
-    by ASM_REWRITE_TAC [APPEND];
-  !(h:A) (t:(A)list).
-      (APPEND:(A)list->(A)list->(A)list) (t:(A)list) [] = (t:(A)list)
-      ==> (APPEND:(A)list->(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-          [] =
-          (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) [3]
-  proof
+  set P = (\l:(A)list. APPEND l [] = l);
+  (P []) [empty] by SIMP_TAC, APPEND;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (APPEND:(A)list->(A)list->(A)list) (t:(A)list) [] =
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let APPEND_ASSOC = Miz3_inline.prove
  (`!(l:A list) m n. APPEND l (APPEND m n) = APPEND (APPEND l m) n`,
-  ("@binding:lists.ml:161:4:APPEND_ASSOC:0", {miz|!(l:(A)list) (m:(A)list) (n:(A)list).
-    (APPEND:(A)list->(A)list->(A)list) (l:(A)list)
-    ((APPEND:(A)list->(A)list->(A)list) (m:(A)list) (n:(A)list)) =
-    (APPEND:(A)list->(A)list->(A)list)
-    ((APPEND:(A)list->(A)list->(A)list) (l:(A)list) (m:(A)list))
-    (n:(A)list) [1]
+  ("@binding:lists.ml:161:4:APPEND_ASSOC:0", {miz|!(l:(A)list) (m:(A)list) (n:(A)list). (APPEND l (APPEND m n) = APPEND (APPEND l m) n)
 proof
-  !(m:(A)list) (n:(A)list).
-      (APPEND:(A)list->(A)list->(A)list) []
-      ((APPEND:(A)list->(A)list->(A)list) (m:(A)list) (n:(A)list)) =
-      (APPEND:(A)list->(A)list->(A)list)
-      ((APPEND:(A)list->(A)list->(A)list) [] (m:(A)list))
-      (n:(A)list) [2] by ASM_REWRITE_TAC [APPEND];
-  !(h:A) (t:(A)list).
-      (!(m:(A)list) (n:(A)list).
-           (APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-           ((APPEND:(A)list->(A)list->(A)list) (m:(A)list) (n:(A)list)) =
-           (APPEND:(A)list->(A)list->(A)list)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list) (m:(A)list))
-           (n:(A)list))
-      ==> (!(m:(A)list) (n:(A)list).
-               (APPEND:(A)list->(A)list->(A)list)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               ((APPEND:(A)list->(A)list->(A)list) (m:(A)list)
-               (n:(A)list)) =
-               (APPEND:(A)list->(A)list->(A)list)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (m:(A)list))
-               (n:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. forall m n. APPEND l (APPEND m n) = APPEND (APPEND l m) n);
+  (P []) [empty] by SIMP_TAC, APPEND;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(m:(A)list) (n:(A)list).
-               (APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               ((APPEND:(A)list->(A)list->(A)list) (m:(A)list)
-               (n:(A)list)) =
-               (APPEND:(A)list->(A)list->(A)list)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (m:(A)list))
-               (n:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let REVERSE_APPEND = Miz3_inline.prove
  (`!(l:A list) m. REVERSE (APPEND l m) = APPEND (REVERSE m) (REVERSE l)`,
-  ("@binding:lists.ml:165:4:REVERSE_APPEND:0", {miz|!(l:(A)list) (m:(A)list).
-    (REVERSE:(A)list->(A)list)
-    ((APPEND:(A)list->(A)list->(A)list) (l:(A)list) (m:(A)list)) =
-    (APPEND:(A)list->(A)list->(A)list)
-    ((REVERSE:(A)list->(A)list) (m:(A)list))
-    ((REVERSE:(A)list->(A)list) (l:(A)list)) [1]
+  ("@binding:lists.ml:165:4:REVERSE_APPEND:0", {miz|!(l:(A)list) (m:(A)list). (REVERSE (APPEND l m) = APPEND (REVERSE m) (REVERSE l))
 proof
-  !(m:(A)list).
-      (REVERSE:(A)list->(A)list)
-      ((APPEND:(A)list->(A)list->(A)list) [] (m:(A)list)) =
-      (APPEND:(A)list->(A)list->(A)list)
-      ((REVERSE:(A)list->(A)list) (m:(A)list))
-      ((REVERSE:(A)list->(A)list) []) [2]
-    by ASM_REWRITE_TAC [APPEND; REVERSE; APPEND_NIL; APPEND_ASSOC];
-  !(h:A) (t:(A)list).
-      (!(m:(A)list).
-           (REVERSE:(A)list->(A)list)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list) (m:(A)list)) =
-           (APPEND:(A)list->(A)list->(A)list)
-           ((REVERSE:(A)list->(A)list) (m:(A)list))
-           ((REVERSE:(A)list->(A)list) (t:(A)list)))
-      ==> (!(m:(A)list).
-               (REVERSE:(A)list->(A)list)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (m:(A)list)) =
-               (APPEND:(A)list->(A)list->(A)list)
-               ((REVERSE:(A)list->(A)list) (m:(A)list))
-               ((REVERSE:(A)list->(A)list)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))) [3]
-  proof
+  set P = (\l:(A)list. forall m. REVERSE (APPEND l m) = APPEND (REVERSE m) (REVERSE l));
+  (P []) [empty] by SIMP_TAC, APPEND, APPEND_NIL, REVERSE;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(m:(A)list).
-               (REVERSE:(A)list->(A)list)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (m:(A)list)) =
-               (APPEND:(A)list->(A)list->(A)list)
-               ((REVERSE:(A)list->(A)list) (m:(A)list))
-               ((REVERSE:(A)list->(A)list) (t:(A)list)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [APPEND; REVERSE; APPEND_NIL; APPEND_ASSOC]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, APPEND_ASSOC, REVERSE, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let REVERSE_REVERSE = Miz3_inline.prove
  (`!l:A list. REVERSE(REVERSE l) = l`,
-  ("@binding:lists.ml:170:4:REVERSE_REVERSE:0", {miz|!(l:(A)list).
-    (REVERSE:(A)list->(A)list) ((REVERSE:(A)list->(A)list) (l:(A)list)) =
-    (l:(A)list) [1]
+  ("@binding:lists.ml:170:4:REVERSE_REVERSE:0", {miz|!(l:(A)list). (REVERSE (REVERSE l) = l)
 proof
-  (REVERSE:(A)list->(A)list) ((REVERSE:(A)list->(A)list) []) = [] [2]
-    by ASM_REWRITE_TAC [REVERSE; REVERSE_APPEND; APPEND];
-  !(h:A) (t:(A)list).
-      (REVERSE:(A)list->(A)list)
-      ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-      (t:(A)list)
-      ==> (REVERSE:(A)list->(A)list)
-          ((REVERSE:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) [3]
-  proof
+  set P = (\l:(A)list. REVERSE (REVERSE l) = l);
+  (P []) [empty] by SIMP_TAC, REVERSE;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (REVERSE:(A)list->(A)list)
-           ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-           (t:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REVERSE; REVERSE_APPEND; APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, REVERSE, REVERSE_APPEND, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let REVERSE_EQ_EMPTY = Miz3_inline.prove
@@ -623,150 +540,68 @@ qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
 
 let LENGTH_APPEND = Miz3_inline.prove
  (`!(l:A list) m. LENGTH(APPEND l m) = LENGTH l + LENGTH m`,
-  ("@binding:lists.ml:198:4:LENGTH_APPEND:0", {miz|!(l:(A)list) (m:(A)list).
-    (LENGTH:(A)list->num)
-    ((APPEND:(A)list->(A)list->(A)list) (l:(A)list) (m:(A)list)) =
-    (LENGTH:(A)list->num) (l:(A)list) +
-    (LENGTH:(A)list->num) (m:(A)list) [1]
+  ("@binding:lists.ml:198:4:LENGTH_APPEND:0", {miz|!(l:(A)list) (m:(A)list). (LENGTH (APPEND l m) = LENGTH l + LENGTH m)
 proof
-  !(m:(A)list).
-      (LENGTH:(A)list->num)
-      ((APPEND:(A)list->(A)list->(A)list) [] (m:(A)list)) =
-      (LENGTH:(A)list->num) [] + (LENGTH:(A)list->num) (m:(A)list) [2]
-    by ASM_REWRITE_TAC [APPEND; LENGTH; ADD_CLAUSES];
-  !(h:A) (t:(A)list).
-      (!(m:(A)list).
-           (LENGTH:(A)list->num)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list) (m:(A)list)) =
-           (LENGTH:(A)list->num) (t:(A)list) +
-           (LENGTH:(A)list->num) (m:(A)list))
-      ==> (!(m:(A)list).
-               (LENGTH:(A)list->num)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (m:(A)list)) =
-               (LENGTH:(A)list->num)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) +
-               (LENGTH:(A)list->num) (m:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. forall m. LENGTH (APPEND l m) = LENGTH l + LENGTH m);
+  (P []) [empty] by SIMP_TAC, ADD_CLAUSES, APPEND, LENGTH;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(m:(A)list).
-               (LENGTH:(A)list->num)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (m:(A)list)) =
-               (LENGTH:(A)list->num) (t:(A)list) +
-               (LENGTH:(A)list->num) (m:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [APPEND; LENGTH; ADD_CLAUSES]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ADD_CLAUSES, APPEND, LENGTH, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_APPEND = Miz3_inline.prove
  (`!f:A->B. !l1 l2. MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2)`,
-  ("@binding:lists.ml:202:4:MAP_APPEND:0", {miz|!(f:A->B) (l1:(A)list) (l2:(A)list).
-    (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-    ((APPEND:(A)list->(A)list->(A)list) (l1:(A)list) (l2:(A)list)) =
-    (APPEND:(B)list->(B)list->(B)list)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l1:(A)list))
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l2:(A)list)) [1]
+  ("@binding:lists.ml:202:4:MAP_APPEND:0", {miz|!(f:A->B) (l1:(A)list) (l2:(A)list). (MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2))
 proof
   let f be A->B;
-  !(l2:(A)list).
-      (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-      ((APPEND:(A)list->(A)list->(A)list) [] (l2:(A)list)) =
-      (APPEND:(B)list->(B)list->(B)list)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) [])
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l2:(A)list)) [2]
-    by ASM_REWRITE_TAC [MAP; APPEND];
-  !(h:A) (t:(A)list).
-      (!(l2:(A)list).
-           (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-           (l2:(A)list)) =
-           (APPEND:(B)list->(B)list->(B)list)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list))
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l2:(A)list)))
-      ==> (!(l2:(A)list).
-               (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (l2:(A)list)) =
-               (APPEND:(B)list->(B)list->(B)list)
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l2:(A)list))) [3]
-  proof
+  set P = (\l1:(A)list. forall l2. MAP f (APPEND l1 l2) = APPEND (MAP f l1) (MAP f l2));
+  (P []) [empty] by SIMP_TAC, APPEND, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(l2:(A)list).
-               (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (l2:(A)list)) =
-               (APPEND:(B)list->(B)list->(B)list)
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list))
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l2:(A)list)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP; APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let LENGTH_MAP = Miz3_inline.prove
  (`!l. !f:A->B. LENGTH (MAP f l) = LENGTH l`,
-  ("@binding:lists.ml:206:4:LENGTH_MAP:0", {miz|!(l:(A)list) (f:A->B).
-    (LENGTH:(B)list->num)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) =
-    (LENGTH:(A)list->num) (l:(A)list) [1]
+  ("@binding:lists.ml:206:4:LENGTH_MAP:0", {miz|!(l:(A)list) (f:A->B). (LENGTH (MAP f l) = LENGTH l)
 proof
-  !(f:A->B).
-      (LENGTH:(B)list->num)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) =
-      (LENGTH:(A)list->num) [] [2] by ASM_REWRITE_TAC [MAP; LENGTH];
-  !(h:A) (t:(A)list).
-      (!(f:A->B).
-           (LENGTH:(B)list->num)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-           (LENGTH:(A)list->num) (t:(A)list))
-      ==> (!(f:A->B).
-               (LENGTH:(B)list->num)
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-               (LENGTH:(A)list->num)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) [3]
-  proof
+  set P = (\l:(A)list. (((!) :((A->B)->bool)->bool)
+ (\(f :A->B).
+  ((((=) :num->num->bool)
+    ((LENGTH :(B)list->num)
+     (((MAP :(A->B)->(A)list->(B)list) (f :A->B)) (l :(A)list))))
+   ((LENGTH :(A)list->num) (l :(A)list))))));
+  (P []) [empty] by SIMP_TAC, LENGTH, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(f:A->B).
-               (LENGTH:(B)list->num)
-               ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-               (LENGTH:(A)list->num) (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP; LENGTH]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, LENGTH, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let LENGTH_EQ_NIL = Miz3_inline.prove
  (`!l:A list. (LENGTH l = 0) <=> (l = [])`,
-  ("@binding:lists.ml:210:4:LENGTH_EQ_NIL:0", {miz|!(l:(A)list).
-    ((LENGTH:(A)list->num) (l:(A)list) = 0) = (l:(A)list) = [] [1]
+  ("@binding:lists.ml:210:4:LENGTH_EQ_NIL:0", {miz|!(l:(A)list). (LENGTH l = 0 <=> l = [])
 proof
-  ((((=) :bool->bool->bool)
-    ((((=) :num->num->bool) ((LENGTH :(A)list->num) (NIL :(A)list)))
-     ((NUMERAL :num->num) (_0 :num))))
-   ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))) [2]
-    by REWRITE_TAC [LENGTH; NOT_CONS_NIL; NOT_SUC];
-  !(h:A) (t:(A)list).
-      ((LENGTH:(A)list->num) (t:(A)list) = 0) = (t:(A)list) = []
-      ==> ((LENGTH:(A)list->num)
-           ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-           0) =
-          (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) =
-          [] [3]
-  proof
+  set P = (\l:(A)list. LENGTH l = 0 <=> l = []);
+  (P []) [empty] by SIMP_TAC, LENGTH;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ((LENGTH:(A)list->num) (t:(A)list) = 0) = (t:(A)list) = [] [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LENGTH; NOT_CONS_NIL; NOT_SUC]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, LENGTH, NOT_CONS_NIL, NOT_SUC, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let LENGTH_EQ_CONS = Miz3_inline.prove
@@ -829,266 +664,117 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 
 let LENGTH_REVERSE = Miz3_inline.prove
  (`!l:A list. LENGTH(REVERSE l) = LENGTH l`,
-  ("@binding:lists.ml:219:4:LENGTH_REVERSE:0", {miz|!(l:(A)list).
-    (LENGTH:(A)list->num) ((REVERSE:(A)list->(A)list) (l:(A)list)) =
-    (LENGTH:(A)list->num) (l:(A)list) [1]
+  ("@binding:lists.ml:219:4:LENGTH_REVERSE:0", {miz|!(l:(A)list). (LENGTH (REVERSE l) = LENGTH l)
 proof
-  (LENGTH:(A)list->num) ((REVERSE:(A)list->(A)list) []) =
-  (LENGTH:(A)list->num) [] [2]
-    by ASM_REWRITE_TAC [REVERSE; LENGTH_APPEND; LENGTH];
-  !(h:A) (t:(A)list).
-      (LENGTH:(A)list->num) ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-      (LENGTH:(A)list->num) (t:(A)list)
-      ==> (LENGTH:(A)list->num)
-          ((REVERSE:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (LENGTH:(A)list->num)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. LENGTH (REVERSE l) = LENGTH l);
+  (P []) [empty] by SIMP_TAC, REVERSE;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (LENGTH:(A)list->num)
-           ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-           (LENGTH:(A)list->num) (t:(A)list) [4];
-    (LENGTH:(A)list->num) (t:(A)list) + (SUC:num->num) 0 =
-    (SUC:num->num) ((LENGTH:(A)list->num) (t:(A)list)) [5]
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ADD_CLAUSES; MULT_CLAUSES]),4;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REVERSE; LENGTH_APPEND; LENGTH]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ADD_CLAUSES, LENGTH, LENGTH_APPEND, REVERSE, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_o = Miz3_inline.prove
  (`!f:A->B. !g:B->C. !l. MAP (g o f) l = MAP g (MAP f l)`,
-  ("@binding:lists.ml:225:4:MAP_o:0", {miz|!(f:A->B) (g:B->C) (l:(A)list).
-    (MAP:(A->C)->(A)list->(C)list) ((g:B->C) o (f:A->B)) (l:(A)list) =
-    (MAP:(B->C)->(B)list->(C)list) (g:B->C)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) [1]
+  ("@binding:lists.ml:225:4:MAP_o:0", {miz|!(f:A->B) (g:B->C) (l:(A)list). (MAP (g o f) l = MAP g (MAP f l))
 proof
   let f be A->B;
   let g be B->C;
-  (MAP:(A->C)->(A)list->(C)list) ((g:B->C) o (f:A->B)) [] =
-  (MAP:(B->C)->(B)list->(C)list) (g:B->C)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) [2]
-    by ASM_REWRITE_TAC [MAP; o_THM];
-  !(h:A) (t:(A)list).
-      (MAP:(A->C)->(A)list->(C)list) ((g:B->C) o (f:A->B)) (t:(A)list) =
-      (MAP:(B->C)->(B)list->(C)list) (g:B->C)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list))
-      ==> (MAP:(A->C)->(A)list->(C)list) ((g:B->C) o (f:A->B))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (MAP:(B->C)->(B)list->(C)list) (g:B->C)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) [3]
-  proof
+  set P = (\l:(A)list. MAP (g o f) l = MAP g (MAP f l));
+  (P []) [empty] by SIMP_TAC, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (MAP:(A->C)->(A)list->(C)list) ((g:B->C) o (f:A->B))
-           (t:(A)list) =
-           (MAP:(B->C)->(B)list->(C)list) (g:B->C)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP; o_THM]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, MAP, o_THM, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_EQ = Miz3_inline.prove
  (`!(f:A->B) g l. ALL (\x. f x = g x) l ==> (MAP f l = MAP g l)`,
-  ("@binding:lists.ml:230:4:MAP_EQ:0", {miz|!(f:A->B) (g:A->B) (l:(A)list).
-    (ALL:(A->bool)->(A)list->bool)
-    (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-    (l:(A)list)
-    ==> (MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list) =
-        (MAP:(A->B)->(A)list->(B)list) (g:A->B) (l:(A)list) [1]
+  ("@binding:lists.ml:230:4:MAP_EQ:0", {miz|!(f:A->B) (g:A->B) (l:(A)list). (ALL (\x. f x = g x) l ==> MAP f l = MAP g l)
 proof
   let f be A->B;
   let g be A->B;
-  (ALL:(A->bool)->(A)list->bool)
-  (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-  []
-  ==> (MAP:(A->B)->(A)list->(B)list) (f:A->B) [] =
-      (MAP:(A->B)->(A)list->(B)list) (g:A->B) [] [2]
-    by REWRITE_TAC [MAP; ALL];
-  !(h:A) (t:(A)list).
-      ((ALL:(A->bool)->(A)list->bool)
-       (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-       (t:(A)list)
-       ==> (MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list) =
-           (MAP:(A->B)->(A)list->(B)list) (g:A->B) (t:(A)list))
-      ==> (ALL:(A->bool)->(A)list->bool)
-          (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-      ==> (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (MAP:(A->B)->(A)list->(B)list) (g:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL (\x. f x = g x) l ==> MAP f l = MAP g l);
+  (P []) [empty] by SIMP_TAC, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL:(A->bool)->(A)list->bool)
-           (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-           (t:(A)list)
-           ==> (MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list) =
-               (MAP:(A->B)->(A)list->(B)list) (g:A->B) (t:(A)list) [4];
-    (f:A->B) (h:A) = (g:A->B) (h:A) /\
-    (ALL:(A->bool)->(A)list->bool)
-    (\(x:A). (f:A->B) (x:A) = (g:A->B) (x:A))
-    (t:(A)list)
-    ==> (CONS:B->(B)list->(B)list) ((f:A->B) (h:A))
-        ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-        (CONS:B->(B)list->(B)list) ((g:A->B) (h:A))
-        ((MAP:(A->B)->(A)list->(B)list) (g:A->B) (t:(A)list)) [5]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [MAP; ALL]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ALL_IMP = Miz3_inline.prove
  (`!P Q l:A list. (!x. MEM x l /\ P x ==> Q x) /\ ALL P l ==> ALL Q l`,
-  ("@binding:lists.ml:235:4:ALL_IMP:0", {miz|!(P:A->bool) (Q:A->bool) (l:(A)list).
-    (!(x:A).
-         (MEM:A->(A)list->bool) (x:A) (l:(A)list) /\ (P:A->bool) (x:A)
-         ==> (Q:A->bool) (x:A)) /\
-    (ALL:(A->bool)->(A)list->bool) (P:A->bool) (l:(A)list)
-    ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (l:(A)list) [1]
+  ("@binding:lists.ml:235:4:ALL_IMP:0", {miz|!(P:A->bool) (Q:A->bool) (l:(A)list). ((forall x. MEM x l /\ P x ==> Q x) /\ ALL P l ==> ALL Q l)
 proof
   let P be A->bool;
   let Q be A->bool;
-  (!(x:A).
-       (MEM:A->(A)list->bool) (x:A) [] /\ (P:A->bool) (x:A)
-       ==> (Q:A->bool) (x:A)) /\
-  (ALL:(A->bool)->(A)list->bool) (P:A->bool) []
-  ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) [] [2]
-    by REWRITE_TAC [MEM; ALL];
-  !(h:A) (t:(A)list).
-      ((!(x:A).
-            (MEM:A->(A)list->bool) (x:A) (t:(A)list) /\
-            (P:A->bool) (x:A)
-            ==> (Q:A->bool) (x:A)) /\
-       (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-       ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list))
-      ==> (!(x:A).
-               (MEM:A->(A)list->bool) (x:A)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) /\
-               (P:A->bool) (x:A)
-               ==> (Q:A->bool) (x:A)) /\
-          (ALL:(A->bool)->(A)list->bool) (P:A->bool)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-      ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. (forall x. MEM x l /\ P x ==> Q x) /\ ALL P l ==> ALL Q l);
+  (P []) [empty] by SIMP_TAC, ALL;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (!(x:A).
-                (MEM:A->(A)list->bool) (x:A) (t:(A)list) /\
-                (P:A->bool) (x:A)
-                ==> (Q:A->bool) (x:A)) /\
-           (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-           ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list) [4];
-    (!(x:A).
-         ((x:A) = (h:A) \/ (MEM:A->(A)list->bool) (x:A) (t:(A)list)) /\
-         (P:A->bool) (x:A)
-         ==> (Q:A->bool) (x:A)) /\
-    (P:A->bool) (h:A) /\
-    (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-    ==> (Q:A->bool) (h:A) /\
-        (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list) [5]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [MEM; ALL]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, MEM, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let NOT_EX = Miz3_inline.prove
  (`!P l:A list. ~(EX P l) <=> ALL (\x. ~(P x)) l`,
-  ("@binding:lists.ml:240:4:NOT_EX:0", {miz|!(P:A->bool) (l:(A)list).
-    ~(EX:(A->bool)->(A)list->bool) (P:A->bool) (l:(A)list) =
-    (ALL:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-    (l:(A)list) [1]
+  ("@binding:lists.ml:240:4:NOT_EX:0", {miz|!(P:A->bool) (l:(A)list). (~EX P l <=> ALL (\x. ~P x) l)
 proof
   let P be A->bool;
-  ~(EX:(A->bool)->(A)list->bool) (P:A->bool) [] =
-  (ALL:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A)) [] [2]
-    by ASM_REWRITE_TAC [EX; ALL; DE_MORGAN_THM];
-  !(h:A) (t:(A)list).
-      ~(EX:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list) =
-      (ALL:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-      (t:(A)list)
-      ==> ~(EX:(A->bool)->(A)list->bool) (P:A->bool)
-           ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (ALL:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ~EX P l <=> ALL (\x. ~P x) l);
+  (P []) [empty] by SIMP_TAC, ALL, EX;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~(EX:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list) =
-           (ALL:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-           (t:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [EX; ALL; DE_MORGAN_THM]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, DE_MORGAN_THM, EX, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let NOT_ALL = Miz3_inline.prove
  (`!P l:A list. ~(ALL P l) <=> EX (\x. ~(P x)) l`,
-  ("@binding:lists.ml:245:4:NOT_ALL:0", {miz|!(P:A->bool) (l:(A)list).
-    ~(ALL:(A->bool)->(A)list->bool) (P:A->bool) (l:(A)list) =
-    (EX:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-    (l:(A)list) [1]
+  ("@binding:lists.ml:245:4:NOT_ALL:0", {miz|!(P:A->bool) (l:(A)list). (~ALL P l <=> EX (\x. ~P x) l)
 proof
   let P be A->bool;
-  ~(ALL:(A->bool)->(A)list->bool) (P:A->bool) [] =
-  (EX:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A)) [] [2]
-    by ASM_REWRITE_TAC [EX; ALL; DE_MORGAN_THM];
-  !(h:A) (t:(A)list).
-      ~(ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list) =
-      (EX:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-      (t:(A)list)
-      ==> ~(ALL:(A->bool)->(A)list->bool) (P:A->bool)
-           ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (EX:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ~ALL P l <=> EX (\x. ~P x) l);
+  (P []) [empty] by SIMP_TAC, ALL, EX;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~(ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list) =
-           (EX:(A->bool)->(A)list->bool) (\(x:A). ~(P:A->bool) (x:A))
-           (t:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [EX; ALL; DE_MORGAN_THM]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, DE_MORGAN_THM, EX, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ALL_MAP = Miz3_inline.prove
  (`!P (f:A->B) l. ALL P (MAP f l) <=> ALL (P o f) l`,
-  ("@binding:lists.ml:250:4:ALL_MAP:0", {miz|!(P:B->bool) (f:A->B) (l:(A)list).
-    (ALL:(B->bool)->(B)list->bool) (P:B->bool)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) =
-    (ALL:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B)) (l:(A)list) [1]
+  ("@binding:lists.ml:250:4:ALL_MAP:0", {miz|!(P:B->bool) (f:A->B) (l:(A)list). (ALL P (MAP f l) <=> ALL (P o f) l)
 proof
   let P be B->bool;
   let f be A->B;
-  (ALL:(B->bool)->(B)list->bool) (P:B->bool)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) =
-  (ALL:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B)) [] [2]
-    by ASM_REWRITE_TAC [ALL; MAP; o_THM];
-  !(h:A) (t:(A)list).
-      (ALL:(B->bool)->(B)list->bool) (P:B->bool)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-      (ALL:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-      (t:(A)list)
-      ==> (ALL:(B->bool)->(B)list->bool) (P:B->bool)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (ALL:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL P (MAP f l) <=> ALL (P o f) l);
+  (P []) [empty] by SIMP_TAC, ALL, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL:(B->bool)->(B)list->bool) (P:B->bool)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-           (ALL:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ALL; MAP; o_THM]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, MAP, o_THM, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ALL_EQ = Miz3_inline.prove
@@ -1170,22 +856,17 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 
 let ALL_T = Miz3_inline.prove
  (`!l:A list. ALL (\x. T) l`,
-  ("@binding:lists.ml:262:4:ALL_T:0", {miz|!(l:(A)list).
-    (ALL:(A->bool)->(A)list->bool) (\(x:A). (T:bool)) (l:(A)list) [1]
+  ("@binding:lists.ml:262:4:ALL_T:0", {miz|!(l:(A)list). (ALL (\x. true) l)
 proof
-  (ALL:(A->bool)->(A)list->bool) (\(x:A). (T:bool)) [] [2]
-    by ASM_REWRITE_TAC [ALL];
-  !(h:A) (t:(A)list).
-      (ALL:(A->bool)->(A)list->bool) (\(x:A). (T:bool)) (t:(A)list)
-      ==> (ALL:(A->bool)->(A)list->bool) (\(x:A). (T:bool))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL (\x. true) l);
+  (P []) [empty] by SIMP_TAC, ALL;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL:(A->bool)->(A)list->bool) (\(x:A). (T:bool))
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ALL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_EQ_ALL2 = Miz3_inline.prove
@@ -1312,123 +993,34 @@ qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),2,3,5,7;
 
 let ALL2_MAP = Miz3_inline.prove
  (`!P (f:A->B) l. ALL2 P (MAP f l) l <=> ALL (\a. P (f a) a) l`,
-  ("@binding:lists.ml:272:4:ALL2_MAP:0", {miz|!(P:B->A->bool) (f:A->B) (l:(A)list).
-    (ALL2:(B->A->bool)->(B)list->(A)list->bool) (P:B->A->bool)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list))
-    (l:(A)list) =
-    (ALL:(A->bool)->(A)list->bool)
-    (\(a:A). (P:B->A->bool) ((f:A->B) (a:A)) (a:A))
-    (l:(A)list) [1]
+  ("@binding:lists.ml:272:4:ALL2_MAP:0", {miz|!(P:B->A->bool) (f:A->B) (l:(A)list). (ALL2 P (MAP f l) l <=> ALL (\a. P (f a) a) l)
 proof
   let P be B->A->bool;
   let f be A->B;
-  (ALL2:(B->A->bool)->(B)list->(A)list->bool) (P:B->A->bool)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) [])
-  [] =
-  (ALL:(A->bool)->(A)list->bool)
-  (\(a:A). (P:B->A->bool) ((f:A->B) (a:A)) (a:A))
-  [] [2] by ASM_REWRITE_TAC [ALL2; MAP; ALL];
-  !(h:A) (t:(A)list).
-      (ALL2:(B->A->bool)->(B)list->(A)list->bool) (P:B->A->bool)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list))
-      (t:(A)list) =
-      (ALL:(A->bool)->(A)list->bool)
-      (\(a:A). (P:B->A->bool) ((f:A->B) (a:A)) (a:A))
-      (t:(A)list)
-      ==> (ALL2:(B->A->bool)->(B)list->(A)list->bool) (P:B->A->bool)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (ALL:(A->bool)->(A)list->bool)
-          (\(a:A). (P:B->A->bool) ((f:A->B) (a:A)) (a:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL2 P (MAP f l) l <=> ALL (\a. P (f a) a) l);
+  (P []) [empty] by SIMP_TAC, ALL, ALL2, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL2:(B->A->bool)->(B)list->(A)list->bool) (P:B->A->bool)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list))
-           (t:(A)list) =
-           (ALL:(A->bool)->(A)list->bool)
-           (\(a:A). (P:B->A->bool) ((f:A->B) (a:A)) (a:A))
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ALL2; MAP; ALL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, ALL2, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_EQ_DEGEN = Miz3_inline.prove
  (`!l (f:A->A). ALL (\x. f(x) = x) l ==> (MAP f l = l)`,
-  ("@binding:lists.ml:277:4:MAP_EQ_DEGEN:0", {miz|!(l:(A)list) (f:A->A).
-    (ALL:(A->bool)->(A)list->bool) (\(x:A). (f:A->A) (x:A) = (x:A))
-    (l:(A)list)
-    ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A) (l:(A)list) =
-        (l:(A)list) [1]
+  ("@binding:lists.ml:277:4:MAP_EQ_DEGEN:0", {miz|!(l:(A)list) (f:A->A). (ALL (\x. f x = x) l ==> MAP f l = l)
 proof
-  !(f:A->A).
-      (ALL:(A->bool)->(A)list->bool) (\(x:A). (f:A->A) (x:A) = (x:A))
-      []
-      ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A) [] = [] [2]
-    by REWRITE_TAC [ALL; MAP; CONS_11];
-  !(h:A) (t:(A)list).
-      (!(f:A->A).
-           (ALL:(A->bool)->(A)list->bool)
-           (\(x:A). (f:A->A) (x:A) = (x:A))
-           (t:(A)list)
-           ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A) (t:(A)list) =
-               (t:(A)list))
-      ==> (!(f:A->A).
-               (ALL:(A->bool)->(A)list->bool)
-               (\(x:A). (f:A->A) (x:A) = (x:A))
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A)
-                   ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-                   (CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. forall f. ALL (\x. f x = x) l ==> MAP f l = l);
+  (P []) [empty] by SIMP_TAC, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(f:A->A).
-               (ALL:(A->bool)->(A)list->bool)
-               (\(x:A). (f:A->A) (x:A) = (x:A))
-               (t:(A)list)
-               ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A) (t:(A)list) =
-                   (t:(A)list) [4];
-    !(f:A->A).
-        (ALL:(A->bool)->(A)list->bool) (\(x:A). (f:A->A) (x:A) = (x:A))
-        (t:(A)list)
-        ==> (f:A->A) (h:A) = (h:A)
-        ==> (f:A->A) (h:A) = (h:A) [5]
-    proof
-      let f be A->A;
-      assume (ALL:(A->bool)->(A)list->bool)
-             (\(x:A). (f:A->A) (x:A) = (x:A))
-             (t:(A)list) [6];
-      assume (f:A->A) (h:A) = (h:A) [7];
-    qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),4,7,6;
-    !(f:A->A).
-        (ALL:(A->bool)->(A)list->bool) (\(x:A). (f:A->A) (x:A) = (x:A))
-        (t:(A)list)
-        ==> (f:A->A) (h:A) = (h:A)
-        ==> (MAP:(A->A)->(A)list->(A)list) (f:A->A) (t:(A)list) =
-            (t:(A)list) [8]
-    proof
-      let f be A->A;
-      assume (ALL:(A->bool)->(A)list->bool)
-             (\(x:A). (f:A->A) (x:A) = (x:A))
-             (t:(A)list) [9];
-      assume (f:A->A) (h:A) = (h:A) [10];
-      (MAP:(A->A)->(A)list->(A)list) (f:A->A) (t:(A)list) = (t:(A)list) [11]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,10,9,9;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),4,10,9,11;
-    !(f:A->A).
-        (f:A->A) (h:A) = (h:A) /\
-        (ALL:(A->bool)->(A)list->bool) (\(x:A). (f:A->A) (x:A) = (x:A))
-        (t:(A)list)
-        ==> (f:A->A) (h:A) = (h:A) /\
-            (MAP:(A->A)->(A)list->(A)list) (f:A->A) (t:(A)list) =
-            (t:(A)list) [12]
-      by MIZ3_HOL_BRANCHES [""] 2 (REPEAT STRIP_TAC),4,5,8;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ALL; MAP; CONS_11]),4,12;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ALL2_AND_RIGHT = Miz3_inline.prove
@@ -1623,57 +1215,19 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),6,7;
 let ITLIST_APPEND = Miz3_inline.prove
  (`!(f:A->B->B) a l1 l2.
         ITLIST f (APPEND l1 l2) a = ITLIST f l1 (ITLIST f l2 a)`,
-  ("@binding:lists.ml:289:4:ITLIST_APPEND:0", {miz|!(f:A->B->B) (a:B) (l1:(A)list) (l2:(A)list).
-    (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-    ((APPEND:(A)list->(A)list->(A)list) (l1:(A)list) (l2:(A)list))
-    (a:B) =
-    (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) (l1:(A)list)
-    ((ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) (l2:(A)list) (a:B)) [1]
+  ("@binding:lists.ml:289:4:ITLIST_APPEND:0", {miz|!(f:A->B->B) (a:B) (l1:(A)list) (l2:(A)list). (ITLIST f (APPEND l1 l2) a = ITLIST f l1 (ITLIST f l2 a))
 proof
   let f be A->B->B;
   let a be B;
-  !(l2:(A)list).
-      (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-      ((APPEND:(A)list->(A)list->(A)list) [] (l2:(A)list))
-      (a:B) =
-      (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) []
-      ((ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) (l2:(A)list)
-      (a:B)) [2] by ASM_REWRITE_TAC [ITLIST; APPEND];
-  !(h:A) (t:(A)list).
-      (!(l2:(A)list).
-           (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-           (l2:(A)list))
-           (a:B) =
-           (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) (t:(A)list)
-           ((ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B) (l2:(A)list)
-           (a:B)))
-      ==> (!(l2:(A)list).
-               (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (l2:(A)list))
-               (a:B) =
-               (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-               ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               ((ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-                (l2:(A)list)
-               (a:B))) [3]
-  proof
+  set P = (\l1:(A)list. forall l2. ITLIST f (APPEND l1 l2) a = ITLIST f l1 (ITLIST f l2 a));
+  (P []) [empty] by SIMP_TAC, APPEND, ITLIST;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(l2:(A)list).
-               (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (l2:(A)list))
-               (a:B) =
-               (ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-               (t:(A)list)
-               ((ITLIST:(A->B->B)->(A)list->B->B) (f:A->B->B)
-                (l2:(A)list)
-               (a:B)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ITLIST; APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, ITLIST, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ITLIST_EXTRA = Miz3_inline.prove
@@ -1690,53 +1244,19 @@ parameter b be B;
 
 let ALL_MP = Miz3_inline.prove
  (`!P Q (l:A list). ALL (\x. P x ==> Q x) l /\ ALL P l ==> ALL Q l`,
-  ("@binding:lists.ml:299:4:ALL_MP:0", {miz|!(P:A->bool) (Q:A->bool) (l:(A)list).
-    (ALL:(A->bool)->(A)list->bool)
-    (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-    (l:(A)list) /\
-    (ALL:(A->bool)->(A)list->bool) (P:A->bool) (l:(A)list)
-    ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (l:(A)list) [1]
+  ("@binding:lists.ml:299:4:ALL_MP:0", {miz|!(P:A->bool) (Q:A->bool) (l:(A)list). (ALL (\x. P x ==> Q x) l /\ ALL P l ==> ALL Q l)
 proof
   let P be A->bool;
   let Q be A->bool;
-  (ALL:(A->bool)->(A)list->bool)
-  (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-  [] /\
-  (ALL:(A->bool)->(A)list->bool) (P:A->bool) []
-  ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) [] [2]
-    by REWRITE_TAC [ALL];
-  !(h:A) (t:(A)list).
-      ((ALL:(A->bool)->(A)list->bool)
-       (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-       (t:(A)list) /\
-       (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-       ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list))
-      ==> (ALL:(A->bool)->(A)list->bool)
-          (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) /\
-          (ALL:(A->bool)->(A)list->bool) (P:A->bool)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-      ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL (\x. P x ==> Q x) l /\ ALL P l ==> ALL Q l);
+  (P []) [empty] by SIMP_TAC, ALL;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL:(A->bool)->(A)list->bool)
-           (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-           (t:(A)list) /\
-           (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-           ==> (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list) [4];
-    (((P:A->bool) (h:A) ==> (Q:A->bool) (h:A)) /\
-     (ALL:(A->bool)->(A)list->bool)
-     (\(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
-     (t:(A)list)) /\
-    (P:A->bool) (h:A) /\
-    (ALL:(A->bool)->(A)list->bool) (P:A->bool) (t:(A)list)
-    ==> (Q:A->bool) (h:A) /\
-        (ALL:(A->bool)->(A)list->bool) (Q:A->bool) (t:(A)list) [5]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC []),4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ALL]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let AND_ALL = Miz3_inline.prove
@@ -1949,36 +1469,19 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 
 let EX_MAP = Miz3_inline.prove
  (`!P (f:A->B) l. EX P (MAP f l) <=> EX (P o f) l`,
-  ("@binding:lists.ml:328:4:EX_MAP:0", {miz|!(P:B->bool) (f:A->B) (l:(A)list).
-    (EX:(B->bool)->(B)list->bool) (P:B->bool)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) =
-    (EX:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B)) (l:(A)list) [1]
+  ("@binding:lists.ml:328:4:EX_MAP:0", {miz|!(P:B->bool) (f:A->B) (l:(A)list). (EX P (MAP f l) <=> EX (P o f) l)
 proof
   let P be B->bool;
   let f be A->B;
-  (EX:(B->bool)->(B)list->bool) (P:B->bool)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) =
-  (EX:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B)) [] [2]
-    by ASM_REWRITE_TAC [MAP; EX; o_THM];
-  !(h:A) (t:(A)list).
-      (EX:(B->bool)->(B)list->bool) (P:B->bool)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-      (EX:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-      (t:(A)list)
-      ==> (EX:(B->bool)->(B)list->bool) (P:B->bool)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (EX:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. EX P (MAP f l) <=> EX (P o f) l);
+  (P []) [empty] by SIMP_TAC, EX, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (EX:(B->bool)->(B)list->bool) (P:B->bool)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-           (EX:(A->bool)->(A)list->bool) ((P:B->bool) o (f:A->B))
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP; EX; o_THM]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, EX, MAP, o_THM, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let EXISTS_EX = Miz3_inline.prove
@@ -2081,46 +1584,18 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 
 let MEM_APPEND = Miz3_inline.prove
  (`!(x:A) l1 l2. MEM x (APPEND l1 l2) <=> MEM x l1 \/ MEM x l2`,
-  ("@binding:lists.ml:343:4:MEM_APPEND:0", {miz|!(x:A) (l1:(A)list) (l2:(A)list).
-    (MEM:A->(A)list->bool) (x:A)
-    ((APPEND:(A)list->(A)list->(A)list) (l1:(A)list) (l2:(A)list)) =
-    ((MEM:A->(A)list->bool) (x:A) (l1:(A)list) \/
-     (MEM:A->(A)list->bool) (x:A) (l2:(A)list)) [1]
+  ("@binding:lists.ml:343:4:MEM_APPEND:0", {miz|!(x:A) (l1:(A)list) (l2:(A)list). (MEM x (APPEND l1 l2) <=> MEM x l1 \/ MEM x l2)
 proof
   let x be A;
-  !(l2:(A)list).
-      (MEM:A->(A)list->bool) (x:A)
-      ((APPEND:(A)list->(A)list->(A)list) [] (l2:(A)list)) =
-      ((MEM:A->(A)list->bool) (x:A) [] \/
-       (MEM:A->(A)list->bool) (x:A) (l2:(A)list)) [2]
-    by ASM_REWRITE_TAC [MEM; APPEND; DISJ_ACI];
-  !(h:A) (t:(A)list).
-      (!(l2:(A)list).
-           (MEM:A->(A)list->bool) (x:A)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-           (l2:(A)list)) =
-           ((MEM:A->(A)list->bool) (x:A) (t:(A)list) \/
-            (MEM:A->(A)list->bool) (x:A) (l2:(A)list)))
-      ==> (!(l2:(A)list).
-               (MEM:A->(A)list->bool) (x:A)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (l2:(A)list)) =
-               ((MEM:A->(A)list->bool) (x:A)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) \/
-                (MEM:A->(A)list->bool) (x:A) (l2:(A)list))) [3]
-  proof
+  set P = (\l1:(A)list. forall l2. MEM x (APPEND l1 l2) <=> MEM x l1 \/ MEM x l2);
+  (P []) [empty] by SIMP_TAC, APPEND, MEM;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(l2:(A)list).
-               (MEM:A->(A)list->bool) (x:A)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (l2:(A)list)) =
-               ((MEM:A->(A)list->bool) (x:A) (t:(A)list) \/
-                (MEM:A->(A)list->bool) (x:A) (l2:(A)list)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MEM; APPEND; DISJ_ACI]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, DISJ_ACI, MEM, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MEM_MAP = Miz3_inline.prove
@@ -3874,41 +3349,18 @@ qed
 
 let ALL2_ALL = Miz3_inline.prove
  (`!P (l:A list). ALL2 P l l <=> ALL (\x. P x x) l`,
-  ("@binding:lists.ml:464:4:ALL2_ALL:0", {miz|!(P:A->A->bool) (l:(A)list).
-    (ALL2:(A->A->bool)->(A)list->(A)list->bool) (P:A->A->bool)
-    (l:(A)list)
-    (l:(A)list) =
-    (ALL:(A->bool)->(A)list->bool) (\(x:A). (P:A->A->bool) (x:A) (x:A))
-    (l:(A)list) [1]
+  ("@binding:lists.ml:464:4:ALL2_ALL:0", {miz|!(P:A->A->bool) (l:(A)list). (ALL2 P l l <=> ALL (\x. P x x) l)
 proof
   let P be A->A->bool;
-  (ALL2:(A->A->bool)->(A)list->(A)list->bool) (P:A->A->bool) [] [] =
-  (ALL:(A->bool)->(A)list->bool) (\(x:A). (P:A->A->bool) (x:A) (x:A))
-  [] [2] by ASM_REWRITE_TAC [ALL2; ALL];
-  !(h:A) (t:(A)list).
-      (ALL2:(A->A->bool)->(A)list->(A)list->bool) (P:A->A->bool)
-      (t:(A)list)
-      (t:(A)list) =
-      (ALL:(A->bool)->(A)list->bool)
-      (\(x:A). (P:A->A->bool) (x:A) (x:A))
-      (t:(A)list)
-      ==> (ALL2:(A->A->bool)->(A)list->(A)list->bool) (P:A->A->bool)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (ALL:(A->bool)->(A)list->bool)
-          (\(x:A). (P:A->A->bool) (x:A) (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ALL2 P l l <=> ALL (\x. P x x) l);
+  (P []) [empty] by SIMP_TAC, ALL, ALL2;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (ALL2:(A->A->bool)->(A)list->(A)list->bool) (P:A->A->bool)
-           (t:(A)list)
-           (t:(A)list) =
-           (ALL:(A->bool)->(A)list->bool)
-           (\(x:A). (P:A->A->bool) (x:A) (x:A))
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ALL2; ALL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL, ALL2, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let APPEND_EQ_NIL = Miz3_inline.prove
@@ -3920,44 +3372,17 @@ let APPEND_EQ_NIL = Miz3_inline.prove
 
 let APPEND_LCANCEL = Miz3_inline.prove
  (`!l1 l2 l3:A list. APPEND l1 l2 = APPEND l1 l3 <=> l2 = l3`,
-  ("@binding:lists.ml:473:4:APPEND_LCANCEL:0", {miz|!(l1:(A)list) (l2:(A)list) (l3:(A)list).
-    ((APPEND:(A)list->(A)list->(A)list) (l1:(A)list) (l2:(A)list) =
-     (APPEND:(A)list->(A)list->(A)list) (l1:(A)list) (l3:(A)list)) =
-    (l2:(A)list) =
-    (l3:(A)list) [1]
+  ("@binding:lists.ml:473:4:APPEND_LCANCEL:0", {miz|!(l1:(A)list) (l2:(A)list) (l3:(A)list). (APPEND l1 l2 = APPEND l1 l3 <=> l2 = l3)
 proof
-  !(l2:(A)list) (l3:(A)list).
-      ((APPEND:(A)list->(A)list->(A)list) [] (l2:(A)list) =
-       (APPEND:(A)list->(A)list->(A)list) [] (l3:(A)list)) =
-      (l2:(A)list) =
-      (l3:(A)list) [2] by ASM_REWRITE_TAC [APPEND; CONS_11];
-  !(h:A) (t:(A)list).
-      (!(l2:(A)list) (l3:(A)list).
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list) (l2:(A)list) =
-            (APPEND:(A)list->(A)list->(A)list) (t:(A)list) (l3:(A)list)) =
-           (l2:(A)list) =
-           (l3:(A)list))
-      ==> (!(l2:(A)list) (l3:(A)list).
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-                (l2:(A)list) =
-                (APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-                (l3:(A)list)) =
-               (l2:(A)list) =
-               (l3:(A)list)) [3]
-  proof
+  set P = (\l1:(A)list. forall l2 l3. APPEND l1 l2 = APPEND l1 l3 <=> l2 = l3);
+  (P []) [empty] by SIMP_TAC, APPEND;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(l2:(A)list) (l3:(A)list).
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-                (l2:(A)list) =
-                (APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-                (l3:(A)list)) =
-               (l2:(A)list) =
-               (l3:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [APPEND; CONS_11]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, CONS_11, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let APPEND_RCANCEL = Miz3_inline.prove
@@ -4355,35 +3780,18 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),5,6;
 
 let MAP_EQ_NIL  = Miz3_inline.prove
  (`!(f:A->B) l. MAP f l = [] <=> l = []`,
-  ("@binding:lists.ml:496:4:MAP_EQ_NIL:0", {miz|!(f:A->B) (l:(A)list).
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list) = []) =
-    (l:(A)list) =
-    [] [1]
+  ("@binding:lists.ml:496:4:MAP_EQ_NIL:0", {miz|!(f:A->B) (l:(A)list). (MAP f l = [] <=> l = [])
 proof
   let f be A->B;
-  ((((=) :bool->bool->bool)
-    ((((=) :(B)list->(B)list->bool)
-      (((MAP :(A->B)->(A)list->(B)list) (f :A->B)) (NIL :(A)list)))
-     (NIL :(B)list)))
-   ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))) [2]
-    by REWRITE_TAC [MAP; NOT_CONS_NIL];
-  !(h:A) (t:(A)list).
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list) = []) =
-      (t:(A)list) =
-      []
-      ==> ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-           ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-           []) =
-          (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) =
-          [] [3]
-  proof
+  set P = (\l:(A)list. MAP f l = [] <=> l = []);
+  (P []) [empty] by SIMP_TAC, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list) = []) =
-           (t:(A)list) =
-           [] [4];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [MAP; NOT_CONS_NIL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, MAP, NOT_CONS_NIL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let INJECTIVE_MAP = Miz3_inline.prove
@@ -4578,25 +3986,17 @@ qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,11;
 
 let MAP_ID = Miz3_inline.prove
  (`!l. MAP (\x:A. x) l = l`,
-  ("@binding:lists.ml:519:4:MAP_ID:0", {miz|!(l:(A)list).
-    (MAP:(A->A)->(A)list->(A)list) (\(x:A). (x:A)) (l:(A)list) =
-    (l:(A)list) [1]
+  ("@binding:lists.ml:519:4:MAP_ID:0", {miz|!(l:(A)list). (MAP (\x. x) l = l)
 proof
-  (MAP:(A->A)->(A)list->(A)list) (\(x:A). (x:A)) [] = [] [2]
-    by ASM_REWRITE_TAC [MAP];
-  !(h:A) (t:(A)list).
-      (MAP:(A->A)->(A)list->(A)list) (\(x:A). (x:A)) (t:(A)list) =
-      (t:(A)list)
-      ==> (MAP:(A->A)->(A)list->(A)list) (\(x:A). (x:A))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) [3]
-  proof
+  set P = (\l:(A)list. MAP (\x. x) l = l);
+  (P []) [empty] by SIMP_TAC, MAP;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (MAP:(A->A)->(A)list->(A)list) (\(x:A). (x:A)) (t:(A)list) =
-           (t:(A)list) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, MAP, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let MAP_I = Miz3_inline.prove
@@ -4813,76 +4213,32 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
 
 let LENGTH_TL = Miz3_inline.prove
  (`!l:A list. ~(l = []) ==> LENGTH(TL l) = LENGTH l - 1`,
-  ("@binding:lists.ml:550:4:LENGTH_TL:0", {miz|!(l:(A)list).
-    ~((l:(A)list) = [])
-    ==> (LENGTH:(A)list->num) ((TL:(A)list->(A)list) (l:(A)list)) =
-        (LENGTH:(A)list->num) (l:(A)list) - 1 [1]
+  ("@binding:lists.ml:550:4:LENGTH_TL:0", {miz|!(l:(A)list). (~(l = []) ==> LENGTH (TL l) = LENGTH l - 1)
 proof
-  ((((==>) :bool->bool->bool)
-    (((~) :bool->bool)
-     ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))))
-   ((((=) :num->num->bool)
-     ((LENGTH :(A)list->num) ((TL :(A)list->(A)list) (NIL :(A)list))))
-    ((((-) :num->num->num) ((LENGTH :(A)list->num) (NIL :(A)list)))
-     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))) [2]
-    by REWRITE_TAC [LENGTH; TL; ARITH; SUC_SUB1];
-  !(h:A) (t:(A)list).
-      (~((t:(A)list) = [])
-       ==> (LENGTH:(A)list->num) ((TL:(A)list->(A)list) (t:(A)list)) =
-           (LENGTH:(A)list->num) (t:(A)list) - 1)
-      ==> ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = [])
-      ==> (LENGTH:(A)list->num)
-          ((TL:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (LENGTH:(A)list->num)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) -
-          1 [3]
-  proof
+  set P = (\l:(A)list. ~(l = []) ==> LENGTH (TL l) = LENGTH l - 1);
+  (P []) [empty] by SIMP_TAC;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~((t:(A)list) = [])
-           ==> (LENGTH:(A)list->num)
-               ((TL:(A)list->(A)list) (t:(A)list)) =
-               (LENGTH:(A)list->num) (t:(A)list) - 1 [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LENGTH; TL; ARITH; SUC_SUB1]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, LENGTH, SUC_SUB1, TL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let LAST_REVERSE = Miz3_inline.prove
  (`!l:A list. ~(l = []) ==> LAST(REVERSE l) = HD l`,
-  ("@binding:lists.ml:554:4:LAST_REVERSE:0", {miz|!(l:(A)list).
-    ~((l:(A)list) = [])
-    ==> (LAST:(A)list->A) ((REVERSE:(A)list->(A)list) (l:(A)list)) =
-        (HD:(A)list->A) (l:(A)list) [1]
+  ("@binding:lists.ml:554:4:LAST_REVERSE:0", {miz|!(l:(A)list). (~(l = []) ==> LAST (REVERSE l) = HD l)
 proof
-  ((((==>) :bool->bool->bool)
-    (((~) :bool->bool)
-     ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))))
-   ((((=) :A->A->bool)
-     ((LAST :(A)list->A) ((REVERSE :(A)list->(A)list) (NIL :(A)list))))
-    ((HD :(A)list->A) (NIL :(A)list)))) [2]
-    by REWRITE_TAC [HD; REVERSE; LAST; LAST_APPEND; NOT_CONS_NIL];
-  !(h:A) (t:(A)list).
-      (~((t:(A)list) = [])
-       ==> (LAST:(A)list->A) ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-           (HD:(A)list->A) (t:(A)list))
-      ==> ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = [])
-      ==> (LAST:(A)list->A)
-          ((REVERSE:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (HD:(A)list->A)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ~(l = []) ==> LAST (REVERSE l) = HD l);
+  (P []) [empty] by SIMP_TAC;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~((t:(A)list) = [])
-           ==> (LAST:(A)list->A)
-               ((REVERSE:(A)list->(A)list) (t:(A)list)) =
-               (HD:(A)list->A) (t:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [HD; REVERSE; LAST; LAST_APPEND; NOT_CONS_NIL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, HD, LAST, LAST_APPEND, NOT_CONS_NIL, REVERSE, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let HD_REVERSE = Miz3_inline.prove
@@ -5145,158 +4501,47 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 
 let LAST_EL = Miz3_inline.prove
  (`!l:A list. ~(l = []) ==> LAST l = EL (LENGTH l - 1) l`,
-  ("@binding:lists.ml:580:4:LAST_EL:0", {miz|!(l:(A)list).
-    ~((l:(A)list) = [])
-    ==> (LAST:(A)list->A) (l:(A)list) =
-        (EL:num->(A)list->A) ((LENGTH:(A)list->num) (l:(A)list) - 1)
-        (l:(A)list) [1]
+  ("@binding:lists.ml:580:4:LAST_EL:0", {miz|!(l:(A)list). (~(l = []) ==> LAST l = EL (LENGTH l - 1) l)
 proof
-  ((((==>) :bool->bool->bool)
-    (((~) :bool->bool)
-     ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))))
-   ((((=) :A->A->bool) ((LAST :(A)list->A) (NIL :(A)list)))
-    (((EL :num->(A)list->A)
-      ((((-) :num->num->num) ((LENGTH :(A)list->num) (NIL :(A)list)))
-       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-     (NIL :(A)list)))) [2] by REWRITE_TAC [LAST; LENGTH; SUC_SUB1];
-  !(h:A) (t:(A)list).
-      (~((t:(A)list) = [])
-       ==> (LAST:(A)list->A) (t:(A)list) =
-           (EL:num->(A)list->A) ((LENGTH:(A)list->num) (t:(A)list) - 1)
-           (t:(A)list))
-      ==> ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = [])
-      ==> (LAST:(A)list->A)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) =
-          (EL:num->(A)list->A)
-          ((LENGTH:(A)list->num)
-           ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) -
-           1)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. ~(l = []) ==> LAST l = EL (LENGTH l - 1) l);
+  (P []) [empty] by SIMP_TAC;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~((t:(A)list) = [])
-           ==> (LAST:(A)list->A) (t:(A)list) =
-               (EL:num->(A)list->A)
-               ((LENGTH:(A)list->num) (t:(A)list) - 1)
-               (t:(A)list) [4];
-    ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = [])
-    ==> (if (t:(A)list) = []
-         then (h:A)
-         else (LAST:(A)list->A) (t:(A)list)) =
-        (EL:num->(A)list->A) ((LENGTH:(A)list->num) (t:(A)list))
-        ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [5]
-    proof
-      assume ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = []) [6];
-      (t:(A)list) = []
-      ==> (h:A) =
-          (EL:num->(A)list->A) ((LENGTH:(A)list->num) (t:(A)list))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [7]
-      proof
-        assume (t:(A)list) = [] [8];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [LENGTH; EL; HD; EL_CONS; LENGTH_EQ_NIL]),4,6,8;
-      ~((t:(A)list) = [])
-      ==> (LAST:(A)list->A) (t:(A)list) =
-          (EL:num->(A)list->A) ((LENGTH:(A)list->num) (t:(A)list))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [9]
-      proof
-        assume ~((t:(A)list) = []) [10];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [LENGTH; EL; HD; EL_CONS; LENGTH_EQ_NIL]),4,6,10;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),4,6,7,9;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [LAST; LENGTH; SUC_SUB1]),4,5;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, EL_CONS, LAST, LENGTH, LENGTH_EQ_NIL, SUC_SUB1, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let HD_APPEND = Miz3_inline.prove
  (`!l m:A list. HD(APPEND l m) = if l = [] then HD m else HD l`,
-  ("@binding:lists.ml:586:4:HD_APPEND:0", {miz|!(l:(A)list) (m:(A)list).
-    (HD:(A)list->A)
-    ((APPEND:(A)list->(A)list->(A)list) (l:(A)list) (m:(A)list)) =
-    (if (l:(A)list) = []
-     then (HD:(A)list->A) (m:(A)list)
-     else (HD:(A)list->A) (l:(A)list)) [1]
+  ("@binding:lists.ml:586:4:HD_APPEND:0", {miz|!(l:(A)list) (m:(A)list). (HD (APPEND l m) = (if l = [] then HD m else HD l))
 proof
-  (((!) :((A)list->bool)->bool)
-   (\(m :(A)list).
-    ((((=) :A->A->bool)
-      ((HD :(A)list->A)
-       (((APPEND :(A)list->(A)list->(A)list) (NIL :(A)list))
-        (m :(A)list))))
-     ((((COND :bool->A->A->A)
-        ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list)))
-       ((HD :(A)list->A) (m :(A)list)))
-      ((HD :(A)list->A) (NIL :(A)list)))))) [2]
-    by REWRITE_TAC [HD; APPEND; NOT_CONS_NIL];
-  !(h:A) (t:(A)list).
-      (!(m:(A)list).
-           (HD:(A)list->A)
-           ((APPEND:(A)list->(A)list->(A)list) (t:(A)list) (m:(A)list)) =
-           (if (t:(A)list) = []
-            then (HD:(A)list->A) (m:(A)list)
-            else (HD:(A)list->A) (t:(A)list)))
-      ==> (!(m:(A)list).
-               (HD:(A)list->A)
-               ((APPEND:(A)list->(A)list->(A)list)
-                ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))
-               (m:(A)list)) =
-               (if (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = []
-                then (HD:(A)list->A) (m:(A)list)
-                else (HD:(A)list->A)
-                     ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))) [3]
-  proof
+  set P = (\l:(A)list. forall m. HD (APPEND l m) = (if l = [] then HD m else HD l));
+  (P []) [empty] by SIMP_TAC, APPEND;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume !(m:(A)list).
-               (HD:(A)list->A)
-               ((APPEND:(A)list->(A)list->(A)list) (t:(A)list)
-               (m:(A)list)) =
-               (if (t:(A)list) = []
-                then (HD:(A)list->A) (m:(A)list)
-                else (HD:(A)list->A) (t:(A)list)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [HD; APPEND; NOT_CONS_NIL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, APPEND, HD, NOT_CONS_NIL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let CONS_HD_TL = Miz3_inline.prove
  (`!l:A list. ~(l = []) ==> l = CONS (HD l) (TL l)`,
-  ("@binding:lists.ml:590:4:CONS_HD_TL:0", {miz|!(l:(A)list).
-    ~((l:(A)list) = [])
-    ==> (l:(A)list) =
-        (CONS:A->(A)list->(A)list) ((HD:(A)list->A) (l:(A)list))
-        ((TL:(A)list->(A)list) (l:(A)list)) [1]
+  ("@binding:lists.ml:590:4:CONS_HD_TL:0", {miz|!(l:(A)list). (~(l = []) ==> l = CONS (HD l) (TL l))
 proof
-  ((((==>) :bool->bool->bool)
-    (((~) :bool->bool)
-     ((((=) :(A)list->(A)list->bool) (NIL :(A)list)) (NIL :(A)list))))
-   ((((=) :(A)list->(A)list->bool) (NIL :(A)list))
-    (((CONS :A->(A)list->(A)list) ((HD :(A)list->A) (NIL :(A)list)))
-     ((TL :(A)list->(A)list) (NIL :(A)list))))) [2]
-    by REWRITE_TAC [NOT_CONS_NIL; HD; TL];
-  !(h:A) (t:(A)list).
-      (~((t:(A)list) = [])
-       ==> (t:(A)list) =
-           (CONS:A->(A)list->(A)list) ((HD:(A)list->A) (t:(A)list))
-           ((TL:(A)list->(A)list) (t:(A)list)))
-      ==> ~((CONS:A->(A)list->(A)list) (h:A) (t:(A)list) = [])
-      ==> (CONS:A->(A)list->(A)list) (h:A) (t:(A)list) =
-          (CONS:A->(A)list->(A)list)
-          ((HD:(A)list->A)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))
-          ((TL:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) [3]
-  proof
+  set P = (\l:(A)list. ~(l = []) ==> l = CONS (HD l) (TL l));
+  (P []) [empty] by SIMP_TAC;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume ~((t:(A)list) = [])
-           ==> (t:(A)list) =
-               (CONS:A->(A)list->(A)list) ((HD:(A)list->A) (t:(A)list))
-               ((TL:(A)list->(A)list) (t:(A)list)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [NOT_CONS_NIL; HD; TL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, HD, TL, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let EL_MAP = Miz3_inline.prove
@@ -5403,39 +4648,18 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),5,6;
 
 let MAP_REVERSE = Miz3_inline.prove
  (`!(f:A->B) l. REVERSE(MAP f l) = MAP f (REVERSE l)`,
-  ("@binding:lists.ml:599:4:MAP_REVERSE:0", {miz|!(f:A->B) (l:(A)list).
-    (REVERSE:(B)list->(B)list)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) =
-    (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-    ((REVERSE:(A)list->(A)list) (l:(A)list)) [1]
+  ("@binding:lists.ml:599:4:MAP_REVERSE:0", {miz|!(f:A->B) (l:(A)list). (REVERSE (MAP f l) = MAP f (REVERSE l))
 proof
   let f be A->B;
-  (REVERSE:(B)list->(B)list)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) =
-  (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-  ((REVERSE:(A)list->(A)list) []) [2]
-    by ASM_REWRITE_TAC [MAP; REVERSE; MAP_APPEND];
-  !(h:A) (t:(A)list).
-      (REVERSE:(B)list->(B)list)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-      (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-      ((REVERSE:(A)list->(A)list) (t:(A)list))
-      ==> (REVERSE:(B)list->(B)list)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((REVERSE:(A)list->(A)list)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) [3]
-  proof
+  set P = (\l:(A)list. REVERSE (MAP f l) = MAP f (REVERSE l));
+  (P []) [empty] by SIMP_TAC, MAP, REVERSE;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (REVERSE:(B)list->(B)list)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-           (MAP:(A->B)->(A)list->(B)list) (f:A->B)
-           ((REVERSE:(A)list->(A)list) (t:(A)list)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MAP; REVERSE; MAP_APPEND]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, MAP, MAP_APPEND, REVERSE, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let ALL_FILTER = Miz3_inline.prove
@@ -5778,45 +5002,19 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC list_INDUCT),3;
 let PAIRWISE_MAP = Miz3_inline.prove
  (`!R f:A->B l.
         PAIRWISE R (MAP f l) <=> PAIRWISE (\x y. R (f x) (f y)) l`,
-  ("@binding:lists.ml:636:4:PAIRWISE_MAP:0", {miz|!(R:B->B->bool) (f:A->B) (l:(A)list).
-    (PAIRWISE:(B->B->bool)->(B)list->bool) (R:B->B->bool)
-    ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (l:(A)list)) =
-    (PAIRWISE:(A->A->bool)->(A)list->bool)
-    (\(x:A) (y:A). (R:B->B->bool) ((f:A->B) (x:A)) ((f:A->B) (y:A)))
-    (l:(A)list) [1]
+  ("@binding:lists.ml:636:4:PAIRWISE_MAP:0", {miz|!(R:B->B->bool) (f:A->B) (l:(A)list). (PAIRWISE R (MAP f l) <=> PAIRWISE (\x y. R (f x) (f y)) l)
 proof
   let R be B->B->bool;
   let f be A->B;
-  (PAIRWISE:(B->B->bool)->(B)list->bool) (R:B->B->bool)
-  ((MAP:(A->B)->(A)list->(B)list) (f:A->B) []) =
-  (PAIRWISE:(A->A->bool)->(A)list->bool)
-  (\(x:A) (y:A). (R:B->B->bool) ((f:A->B) (x:A)) ((f:A->B) (y:A)))
-  [] [2] by ASM_REWRITE_TAC [PAIRWISE; MAP; ALL_MAP; o_DEF];
-  !(h:A) (t:(A)list).
-      (PAIRWISE:(B->B->bool)->(B)list->bool) (R:B->B->bool)
-      ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-      (PAIRWISE:(A->A->bool)->(A)list->bool)
-      (\(x:A) (y:A). (R:B->B->bool) ((f:A->B) (x:A)) ((f:A->B) (y:A)))
-      (t:(A)list)
-      ==> (PAIRWISE:(B->B->bool)->(B)list->bool) (R:B->B->bool)
-          ((MAP:(A->B)->(A)list->(B)list) (f:A->B)
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list))) =
-          (PAIRWISE:(A->A->bool)->(A)list->bool)
-          (\(x:A) (y:A).
-               (R:B->B->bool) ((f:A->B) (x:A)) ((f:A->B) (y:A)))
-          ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)) [3]
-  proof
+  set P = (\l:(A)list. PAIRWISE R (MAP f l) <=> PAIRWISE (\x y. R (f x) (f y)) l);
+  (P []) [empty] by SIMP_TAC, MAP, PAIRWISE;
+  now [step]
     let h be A;
     let t be (A)list;
-    assume (PAIRWISE:(B->B->bool)->(B)list->bool) (R:B->B->bool)
-           ((MAP:(A->B)->(A)list->(B)list) (f:A->B) (t:(A)list)) =
-           (PAIRWISE:(A->A->bool)->(A)list->bool)
-           (\(x:A) (y:A).
-                (R:B->B->bool) ((f:A->B) (x:A)) ((f:A->B) (y:A)))
-           (t:(A)list) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [PAIRWISE; MAP; ALL_MAP; o_DEF]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+    assume P t [ih];
+    thus P (CONS h t) by SIMP_TAC, ALL_MAP, MAP, PAIRWISE, o_DEF, ih;
+  end;
+qed by MATCH_MP_TAC list_INDUCT THEN BETA_TAC THEN CONJ_TAC, empty, step;
 |miz}));;
 
 let PAIRWISE_IMPLIES = Miz3_inline.prove

@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/binomial.ml": "53ddf392cde7798a5106f61d6048711781f1ea1d2fb7bf8e0f04a300373b3fbb"
-  },
-  "loads": [
-    "Library/binomial.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

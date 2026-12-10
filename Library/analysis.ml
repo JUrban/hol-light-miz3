@@ -12564,7 +12564,7 @@ let REAL_SUM_CONV =
   let pth = Miz3_inline.prove
    (`sum(0,1) f = f 0`,
     ("@binding:Library/analysis.ml:2116:12:__miz3_local_84399:0", {miz|parameter f be num->real;
-(psum:num#num->(num->real)->real) (0,1) (f:num->real) = (f:num->real) 0 [1] by REWRITE_TAC [num_CONV (parse_term "1"); sum; REAL_ADD_LID; ADD_CLAUSES];
+sum (0,1) f = f 0 by REWRITE_TAC [num_CONV (parse_term "1"); sum; REAL_ADD_LID; ADD_CLAUSES];
 |miz})) in
   let conv0 = GEN_REWRITE_CONV I [CONJUNCT1 sum; pth]
   and conv1 = REWR_CONV(CONJUNCT2 sum) in
@@ -12586,7 +12586,7 @@ let REAL_HORNER_SUM_CONV =
   let pth = Miz3_inline.prove
    (`sum(0,1) f = f 0`,
     ("@binding:Library/analysis.ml:2136:12:__miz3_local_85009:0", {miz|parameter f be num->real;
-(psum:num#num->(num->real)->real) (0,1) (f:num->real) = (f:num->real) 0 [1] by REWRITE_TAC [num_CONV (parse_term "1"); sum; REAL_ADD_LID; ADD_CLAUSES];
+sum (0,1) f = f 0 by REWRITE_TAC [num_CONV (parse_term "1"); sum; REAL_ADD_LID; ADD_CLAUSES];
 |miz})) in
   let conv0 = GEN_REWRITE_CONV I [CONJUNCT1 sum; pth]
   and conv1 = REWR_CONV SUM_HORNER in
