@@ -339,6 +339,13 @@ let rec by_item_of_toks toks =
            "PURE_ONCE_REWRITE_RULE";"SIMP_RULE";"PURE_SIMP_RULE";
            "SPEC";"ISPEC";"SPECL";"ISPECL";"AP_TERM";"AP_THM";"MATCH_MP"] ->
         Tactic(s,(exec_thmtactic ("miz3_forward_rule (" ^ s ^ ")")) o hd)
+    | [_,Ident "SYM",_] ->
+        Tactic(s,(exec_thmtactic "miz3_forward_rule SYM") o hd)
+    | [_,Ident "SUBS",_] ->
+        (* The cited equations act on the final cited fact. Resolve the
+           inference in the same OCaml scope as every other justification. *)
+        Tactic(s,exec_thmlist_tactic
+          "(fun facts -> match List.rev facts with th::(_::_ as eqs) -> miz3_forward_rule (SUBS (List.rev eqs)) th | _ -> failwith \"SUBS requires an equation and a fact\")")
     | [_,Ident s,_] -> Label s
     | _ -> failwith "by_item_of_toks" in
   by_item_cache := (s |-> i) !by_item_cache;
@@ -1569,7 +1576,7 @@ let tactic_of_by fake l l' b =
     | (Label s)::l' -> s::(find_labs l')
     | _::l' -> find_labs l' in
   try
-    let thms = find_thms l b in
+    let thms = find_thms l (b || name="SUBS") in
     let thms' = find_thms l' true in
     let thms'' = thms@thms' in
     if fake && (mem Hole l || mem Hole l') || not (!growth_mode) && grow then

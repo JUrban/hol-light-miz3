@@ -476,11 +476,21 @@ module Miz3_hol_input = struct
            when the original tactic needs them. *)
         let attempt forward_facts =
           let with_quotes format_tactic =
-            let shared=ref false in
-            let render=Miz3_readable.render ~forward_facts ~named_instance ~assumption_rule
-              ~rewrite_names ~combined_rewrite ~format_tactic in
-            match checked (render (Some shared)) with
-            | Result.Error _ when !shared -> checked (render None)
+            let with_sets implicit_sets =
+              let with_groups closed_groups =
+                let shared=ref false in
+                let render=Miz3_readable.render ~closed_groups ~implicit_sets ~forward_facts ~named_instance
+                  ~assumption_rule ~rewrite_names ~combined_rewrite ~format_tactic in
+                match checked (render (Some shared)) with
+                | Result.Error _ when !shared -> checked (render None)
+                | result -> result in
+              let moved=ref false in
+              match with_groups (Some moved) with
+              | Result.Error _ when !moved -> with_groups None
+              | result -> result in
+            let used=ref false in
+            match with_sets (Some used) with
+            | Result.Error _ when !used -> with_sets None
             | result -> result in
           let changed=ref false and cache=Hashtbl.create 16 in
           let quote s=match Hashtbl.find_opt cache s with
@@ -669,6 +679,30 @@ module Miz3_hol_input = struct
       ignore(miz3_invented_inst tm goal);
       Sketch(kind,finish (tree goal steps)) in
     scan.expr scan rhs;
+    (* new_inductive_set wraps an inductive relation definition in membership
+       notation. Check the rules, induction principle or cases against the
+       matching raw result in HOL's registry. A surrounding derived proof
+       remains a separate obligation. *)
+    (match arguments rhs [] with
+     | "new_nested_recursive_definition",[_;_] when b.layout=Single &&
+           Filename.basename(Filename.dirname file)="Logic" ->
+         (* Logic/fol.ml returns a specialization of the new specification
+            after fixing the outer parameters of the recursive equations. *)
+         let name=List.hd b.names in
+         let registered ((names,_),equations)=names=[name] && hyp stock=[] &&
+           (try let _,goals,_=MATCH_ACCEPT_TAC equations ([],concl stock) in goals=[]
+            with Failure _ -> false) in
+         if List.exists registered !the_specifications then
+           declares:=Some "new_nested_recursive_definition/new_specification"
+     | "new_inductive_set",[_] when b.layout=Tuple && List.length b.names=3 ->
+         let normalize th=concl(PURE_REWRITE_RULE [IN] th) in
+         let expected=normalize stock in
+         let matches (r,i,c)=
+           let raw=List.nth [r;i;c] b.index in
+           hyp raw=hyp stock && aconv (normalize raw) expected in
+         if List.exists matches !the_inductive_definitions then
+           declares:=Some "new_inductive_set/new_inductive_definition"
+     | _ -> ());
     match !declares with
     | Some head -> Declaration(head,text rhs)
     | None ->
@@ -779,7 +813,7 @@ module Miz3_hol_input = struct
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
          "EQ_MP";"SPEC";"SPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
-         "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
+         "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"prove_constructors_injective";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
     | _,[] when b.layout=Single &&
         (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) -> rule "alias" rhs
     | ("map",[_;_] | "CONJUNCTS",[_]) when b.layout = Fixed_list ->

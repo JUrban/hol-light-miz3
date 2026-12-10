@@ -386,6 +386,37 @@ let test_miz3_hol_import () =
       failwith "source parser was unavailable");
   if not (Miz3_parse_scope.same initial (Miz3_parse_scope.snapshot ())) then
     failwith "temporary source parser escaped its binding";
+  let moved lines =
+    let used=ref false in
+    ignore(Miz3_readable.intermediate (Some used) "consequence [final_fact]"
+      (lines,Miz3_readable.By "MESON_TAC, intermediate")); !used in
+  if not(moved ["now [intermediate]";"  assume P [a];";"  thus P by a;";"end;"]) ||
+     not(moved ["P [intermediate]";"proof";"  let x be num;";"  thus P by MESON_TAC;";"end;"]) ||
+     moved ["P [intermediate]";"proof";"  let x be num;"] ||
+     moved ["let x be num;";"P x [intermediate] by MESON_TAC;"] ||
+     moved ["set k = m+1;";"P k [intermediate] by MESON_TAC;"] ||
+     moved ["thus P";"proof";"  let x be num;";"qed by MESON_TAC;"]
+  then failwith "scope of a closed intermediate subproof";
+  let check_set_step issue goal script markers =
+    match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],goal) script) with
+    | Miz3_hol_input.Sketch(method_name,step) when String.starts_with ~prefix:"readable-" method_name ->
+        let text=string_of_miz3_theorem step in
+        if not(List.for_all (contains text) markers) || contains text "MIZ3_HOL_BRANCHES" then failwith issue;
+        let old= !horizon in
+        Fun.protect ~finally:(fun () -> horizon:=old) (fun () ->
+          List.iter (fun h -> horizon:=h; by_item_cache:=undefined; just_cache:=undefined;
+            exact issue (run_script(goal,script)) (thm_of_string text)) [0;1])
+    | _ -> failwith issue in
+  let k=Tac("ABBREV_TAC `k=m+1`",ABBREV_TAC `k=m+1`) in
+  check_set_step "implicit abbreviation under a changed hypothesis"
+    `!m:num. m+1 < 3 ==> m+1 <= 4`
+    [Tac("GEN_TAC",GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);k;Tac("ASM_ARITH_TAC",ASM_ARITH_TAC)]
+    ["set k = m + 1;";"k <= 4 [result]";"qed by result;"];
+  check_set_step "named abbreviation for an explicit source expansion"
+    `!m:num. m+1=(m+1)+0`
+    [Tac("GEN_TAC",GEN_TAC);k;Tac("EXPAND_TAC \"k\"",EXPAND_TAC "k");
+     Tac("REWRITE_TAC [ADD_CLAUSES]",REWRITE_TAC [ADD_CLAUSES])]
+    ["set k = m + 1 [definition]";"by SYM, definition";"by SUBS, definition, result"];
   let parsed_set s =
     let source=parse_term s in
     let error,tm=term_of_hol false (frees source) (lex2 s) in

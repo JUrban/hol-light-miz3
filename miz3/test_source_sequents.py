@@ -1,7 +1,7 @@
 """Regression checks for comparing archived HOL type-variable contexts."""
 import unittest
 
-from build_miz3_sources import invented_type_key
+from build_miz3_sources import conjunct_statement, invented_type_key
 
 
 class SourceSequentTests(unittest.TestCase):
@@ -12,6 +12,14 @@ class SourceSequentTests(unittest.TestCase):
         collapsed = b't3:fun[v2:?3t3:fun[v2:?3v2:?3]]'
         self.assertNotEqual(invented_type_key(source), invented_type_key(collapsed))
         self.assertNotEqual(invented_type_key(b'v1:A'), invented_type_key(b'v2:?3'))
+
+    def test_conjunct_statement_uses_only_the_earlier_conclusion(self):
+        self.assertEqual(conjunct_statement(b'CONJUNCT1 swapseq_RULES'),
+                         b'fst (dest_conj (concl swapseq_RULES))')
+        self.assertEqual(conjunct_statement(b" CONJUNCT2 Library.rule' "),
+                         b"snd (dest_conj (concl Library.rule'))")
+        for expression in (b'CONJUNCT1 (new_definition x)', b'CONJUNCT1 p q', b'CONJUNCT12 p'):
+            self.assertIsNone(conjunct_statement(expression))
 
     def test_names_are_read_at_their_declared_length(self):
         for tag in (b'f', b'c'):

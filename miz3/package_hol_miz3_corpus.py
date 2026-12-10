@@ -31,8 +31,10 @@ def scopes(path):
 
 
 def included(name, interrupted=False):
+    if name.startswith('ordinary-declarations/') and name.endswith('.sequent'):
+        return True
     if name.startswith('stock-comparison/') or name in {
-            'generator-evidence.tsv','comparison.tsv','interruption.json','original-loaded.ok',
+            'generator-evidence.tsv','comparison.tsv','declaration-comparison.tsv','interruption.json','original-loaded.ok',
             'candidate-inventory.tsv','candidate-results.tsv','matched-originals.tsv','recovery.json'}:
         return True
     if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
@@ -103,6 +105,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     timed_retries = []
     editions = []
     generators = []
+    declaration_sources = []
     prefix_positions = []
     inventories, accounted = defaultdict(set), set()
     file_inventories = defaultdict(set)
@@ -216,11 +219,34 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             if file not in tracked or not re.fullmatch('[a-f0-9]{32}',digest):
                                 raise ValueError(f'Invalid source-load receipt in {run}')
                             load_evidence[file].add(run+'load-trace.tsv')
+                    compared={}
+                    for row in rows('declaration-comparison.tsv')[1:]:
+                        ident,observed,digest,entry,registry=row.split('\t')
+                        name=ident.rsplit(':',2)[-2]
+                        member='ordinary-declarations/'+name+'.sequent'
+                        raw=read(member)
+                        if (ident in compared or hashlib.md5(raw).hexdigest()!=observed or
+                                inventory.get(ident)!=observed or hashlib.sha256(raw).hexdigest()!=digest or
+                                entry not in meta.get('roots',[])):
+                            raise ValueError(f'Invalid independent declaration comparison for {ident} in {run}')
+                        compared[ident]=(raw,run+member,registry)
+                    declaration_ids={i for i,state,_,_ in results if state=='declaration' and
+                                     'proofs/'+hashlib.md5(i.encode()).hexdigest()+'.sequent' in names}
+                    if not compared.keys()<=declaration_ids:
+                        raise ValueError('Unmatched independent declaration comparison in '+run)
                     for ident,source,info,_ in results:
                         independent = disk.get(ident,'')
                         observations.append((ident,run,source,independent,info))
                         if source=='declaration':
                             declared.add(ident)
+                            member='proofs/'+hashlib.md5(ident.encode()).hexdigest()+'.sequent'
+                            if member in names:
+                                raw=read(member)
+                                if ident in inventory and hashlib.md5(raw).hexdigest()!=inventory[ident]:
+                                    raise ValueError(f'Declaration sequent differs from original inventory: {ident}')
+                                ordinary,receipt,registry=compared.pop(ident,(raw,'',''))
+                                if raw!=ordinary:raise ValueError(f'Declaration differs in ordinary HOL: {ident}')
+                                declaration_sources.append((ident,info,hashlib.sha256(raw).hexdigest(),run+member,receipt,registry))
                             if ident in inventory:
                                 accounted.add((ident,inventory[ident]))
                         elif source=='checked' and independent=='checked':
@@ -259,6 +285,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                 raise ValueError('Different source for proof generator '+name)
             if signature.encode() not in z.read(log).splitlines():
                 raise ValueError('Missing source type receipt for proof generator '+name)
+        table('declaration-sequents.tsv',['selector','constructor','sequent_sha256','canonical_sequent','ordinary_source_sequent','registry'],sorted(declaration_sources))
         table('proof-generators.tsv',['file','original_start','original_end','enclosing_binding','original_sha256',
               'original_call','observed_OCaml_signature','original_HOL_run'],sorted(set(generators)))
         local_proofs={i for i in successes if i.rsplit(':',2)[-2].startswith('__miz3_local_')}

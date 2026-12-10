@@ -65,6 +65,16 @@ def read_corpus(path, proofs, origin=None):
 
 def accept_scope(read, prefix, proofs, origin):
     disk=dict(row.split('\t',1) for row in read(prefix+'disk.tsv').decode().splitlines())
+    # The observer identifies which component actually declared a constant.
+    # This also recognizes a defining call under a source-local OCaml let.
+    try:
+        results=read(prefix+'proofs/results.tsv').decode().splitlines()
+    except (FileNotFoundError,KeyError):
+        results=[]  # Early standalone bundles carry the successful rows only.
+    declared_pairs=frozenset(r[0] for line in results if len(r:=line.split('\t'))>=3
+                            and r[1]=='declaration' and r[2] in {
+                                'OBJECTIFY/new_definition','OBJECTIFY_RTC/new_definition',
+                                'OBJECTIFY_RTCP/new_definition'})
     for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
         ident,state,detail,deps=line.split('\t')
         if state!='checked' or disk.get(ident)!='checked': continue
@@ -98,7 +108,7 @@ def accept_scope(read, prefix, proofs, origin):
                   (old_presentation is None and 'source-and-reader-grammar' in flags))))
         if prefer:
             proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
-                           'upstream-miz3' in flags,presentation)
+                           'upstream-miz3' in flags,presentation,declared_pairs)
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 
@@ -132,8 +142,17 @@ def prove_head(source, start, stop):
     return head
 
 
+def conjunct_statement(rhs):
+    """Recover the declared goal from an earlier theorem's conjunction."""
+    match = re.fullmatch(rb"\s*CONJUNCT([12])\s+([A-Za-z_][A-Za-z_0-9']*(?:\.[A-Za-z_][A-Za-z_0-9']*)*)\s*", rhs)
+    if match is None:
+        return None
+    projection = b'fst' if match[1] == b'1' else b'snd'
+    return projection + b' (dest_conj (concl ' + match[2] + b'))'
+
+
 def statement_prefix(proof):
-    text,sequent,_,_,_,variants,native,presentation=proof
+    text,sequent,_,_,_,variants,native,presentation=proof[:8]
     if native or variants or not (presentation or '').startswith('readable-'):
         return b''
     # A fresh execution can rename automatically invented type variables.
@@ -174,10 +193,18 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
                 # OBJECTIFY creates a new constant and returns its correctness
                 # theorem. Preserve the defining call once and discard that
                 # returned theorem before reading its separately checked proof.
-                generator_pair=(path.startswith('Arithmetic/') and shape.startswith('(') and
+                generator_pair=False
+                if (path.startswith('Arithmetic/') and shape.startswith('(') and
                     len(names)==2 and len(bound)==2 and set(entries)=={names[1]} and
-                    re.match(rb'\s*OBJECTIFY(?:_RTC|_RTCP)?\b',original[start:stop]) is not None and
-                    json.dumps(names[0]).encode() in original[start:stop])
+                    json.dumps(names[0]).encode() in original[start:stop]):
+                    ident=entries[names[1]][0]
+                    released=proofs[ident]
+                    declarations=released[8] if len(released)>8 else ()
+                    occurrence=ident.rsplit(':',1)[-1]
+                    generator_pair=any(f'@binding:{path}:{ln}:{col}:{variable}:{occurrence}' in declarations
+                                       for ln,col,variable,_,_ in variables if variable==names[0])
+                    if not generator_pair:
+                        generator_pair=re.match(rb'\s*OBJECTIFY(?:_RTC|_RTCP)?\b',original[start:stop]) is not None
                 if generator_pair:bound=[names[1]]
                 if len(bound)!=len(entries) or set(bound)!=set(entries): continue
                 # A wildcard is still a position in the source list. Preserve
@@ -189,7 +216,14 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
                 direct=len(entries)==1 and first[1]>=0 and not ignored and not generator_pair
                 # Direct prove calls retain their HOL quotation. The inline
                 # checker instantiates the chosen proof to that exact source type.
-                if not direct and any(proofs[row[0]][5] for row in entries.values()): continue
+                projected_goal=None
+                if not direct and any(proofs[row[0]][5] for row in entries.values()):
+                    # A derived conjunct has no quotation of its own. Obtain
+                    # the original type from the earlier theorem at this source
+                    # position. The written Miz3 body must prove that goal.
+                    if len(entries)==1 and shape==bound[0] and not proofs[first[0]][4]:
+                        projected_goal=conjunct_statement(original[start:stop])
+                    if projected_goal is None:continue
                 a,b=(first[1],first[2]) if direct else (start,stop)
                 if direct:
                     head,constructor=proof_constructor(original,start,a)
@@ -202,6 +236,9 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
                     if direct:
                         text=proofs[ident][0][len(prefixes.get(ident,b'')):]
                         return b'('+arg+b', '+literal(text)+b')'
+                    if projected_goal is not None:
+                        return (b'(Miz3_inline.prove ('+projected_goal+b', ('+arg+b', '+
+                                literal(proofs[ident][0])+b')))')
                     rule=proofs[ident][4]
                     if rule.startswith('UNDISCH '):
                         fn=b'open_theorem '+str(int(rule.split()[1])).encode()

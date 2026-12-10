@@ -78,7 +78,8 @@ module Miz3_readable = struct
   let leaf_labels s tac (asl,w) context =
     let original=List.rev asl in
     let closes rows=closes_by tac (List.rev rows,w) in
-    let kept=if not(routine_rewrite s) || original=[] then original else if closes [] then []
+    let shrink=routine_rewrite s || List.mem s ["ASM_ARITH_TAC";"ASM_REAL_ARITH_TAC";"ASM_INT_ARITH_TAC"] in
+    let kept=if not shrink || original=[] then original else if closes [] then []
       else if List.length original>5 then original else
         List.fold_left (fun rows row ->
           let smaller=List.filter (fun other -> other!=row) rows in
@@ -93,14 +94,32 @@ module Miz3_readable = struct
   (* Consecutive reductions in one scope are a forward calculation. Only
      lift complete justified facts. A let, assume, thus, case or nested
      proof belongs to its original block. *)
-  let intermediate head (lines,last as proved) =
-    let flat_fact line = match lex2 line with
+  let intermediate groups head (lines,last as proved) =
+    let ordinary line = match lex2 line with
       | (_,Resword w,_)::_ when mem w mizar_words -> false
-      | tokens ->
-          List.exists (function _,Resword "by",_ -> true | _ -> false) tokens &&
-          (match List.rev tokens with (_,Resword ";",_)::_ -> true | _ -> false) in
-    match last with
-    | By just when List.for_all flat_fact lines -> lines @ [head ^ " by " ^ just ^ ";"]
+      | _ -> true in
+    let flat_fact line = ordinary line &&
+      List.exists (function _,Resword "by",_ -> true | _ -> false) (lex2 line) &&
+      String.ends_with ~suffix:";" line in
+    (* A rendered Have or Now subproof owns its indented lines and its
+       closing step. Moving the complete lemma preserves its binders.
+       Introductions and thesis-directed steps at this level stay put. *)
+    let rec closed = function
+      | [] -> true
+      | line::rest when flat_fact line -> closed rest
+      | line::"proof"::rest when ordinary line && String.ends_with ~suffix:"]" line ->
+          close_block rest
+      | line::rest when String.starts_with ~prefix:"now [" line &&
+                        String.ends_with ~suffix:"]" line -> close_block rest
+      | _ -> false
+    and close_block = function
+      | line::rest when String.starts_with ~prefix:"  " line -> close_block rest
+      | line::rest when line="end;" || String.starts_with ~prefix:"qed by " line -> closed rest
+      | _ -> false in
+    let lift just=lines @ [head ^ " by " ^ just ^ ";"] in
+    match last,groups with
+    | By just,_ when List.for_all flat_fact lines -> lift just
+    | By just,Some used when closed lines -> used:=true;lift just
     | _ -> assertion head proved
 
   (* In a case lemma, an unused induction hypothesis can be left out. A
@@ -156,7 +175,7 @@ module Miz3_readable = struct
          with Failure _ | Noparse | Timeout -> original)
     | _ -> original
 
-  let render ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
+  let render ?(closed_groups=Some(ref false)) ?(implicit_sets=Some(ref false)) ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
       ?(assumption_rule=(fun _ -> None)) ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None))
       ?(format_tactic=Fun.id) share_premise tree =
     let cite tactic labs =
@@ -273,6 +292,7 @@ module Miz3_readable = struct
              | _ -> unsupported ())
         | _ -> unsupported () in
       walk 0 initial first_label tree in
+    let intermediate=intermediate closed_groups in
     let steps=ref 0 in
     let rec body context t =
       incr steps; if !steps>180 then unsupported ();
@@ -350,6 +370,37 @@ module Miz3_readable = struct
           split context (fst g) (List.map row children) in
         match children with
         | [] -> [],By(cite s (leaf_labels s tactic g context))
+        | [child] when forward_facts<>None && tactic_named "ABBREV_TAC" s ->
+            (match forward_facts with Some used -> used:=true | None -> ());
+            let cg=goal child in
+            let v=match difference (miz3_goal_frees cg) (miz3_goal_frees g) with
+              | [v] -> v | _ -> unsupported () in
+            let child_facts=assumptions cg in
+            let folded=List.find (fun fact -> is_eq fact && aconv (rand fact) v &&
+              not(vfree_in v (lhand fact))) child_facts in
+            let rhs=lhand folded in
+            if not(aconv w (vsubst [rhs,v] (snd cg))) then unsupported ();
+            let def=label "definition" and fold=label "fold" in
+            let implicit=match implicit_sets with Some used -> used:=true; true | None -> false in
+            let set="set " ^ name v ^ " = " ^ claim rhs ^ (if implicit then ";" else " [" ^ def ^ "];") in
+            let folded_fact=claim folded ^ " [" ^ fold ^ (if implicit then "] by REFL_TAC;" else "] by SYM, " ^ def ^ ";") in
+            let derive (lines,inner) fact =
+              if List.exists (fun (t,_) -> aconv t fact) inner then lines,inner else
+              let expanded=vsubst [rhs,v] fact in
+              let _,prior=List.find (fun (p,_) -> aconv expanded p) context in
+              if implicit then lines,(fact,prior)::inner else
+              let lab=label "given" in
+              let just=claim fact ^ " [" ^ lab ^ "] by SUBS, " ^ fold ^ ", " ^ prior ^ ";" in
+              lines@[just,Some lab],(fact,lab)::inner in
+            let givens,inner=List.fold_left derive ([],(folded,fold)::context) child_facts in
+            let lines,last=body inner child in
+            let givens=used_introductions givens (lines,last) in
+            let folded=used_introductions [folded_fact,Some fold] (givens@lines,last) in
+            let intro=set::folded@givens in
+            if aconv w (snd cg) then intro@lines,last else
+            let l=label "result" in
+            intro @ intermediate (claim(snd cg) ^ " [" ^ l ^ "]") (lines,last),
+            By(if implicit then l else cite "SUBS" [def;l])
         | [child] when forward_facts<>None && (s="RES_TAC" || tactic_named "ASSUME_TAC" s) &&
             aconv w (snd(goal child)) && difference asm (assumptions(goal child))=[] &&
             difference (miz3_goal_frees(goal child)) (miz3_goal_frees g)=[] ->

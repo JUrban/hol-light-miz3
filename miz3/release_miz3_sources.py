@@ -161,7 +161,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                     raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
                 for ledger in ('profiles.tsv','source-coverage.tsv','explicit-timing-retries.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
                     add('miz3-reference/'+ledger,native.read(ledger))
-                for ledger in ('source-proofs.tsv','upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
+                for ledger in ('source-proofs.tsv','declaration-sequents.tsv','upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
                     if ledger in native.NameToInfo:
                         add('miz3-reference/'+ledger,native.read(ledger))
                 if 'source-editions.tsv' in native.NameToInfo:

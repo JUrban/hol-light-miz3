@@ -19,7 +19,7 @@ module Miz3_hol_batch = struct
 
   let receipt dir e status info deps =
     let base=Filename.concat dir (key e.id) in
-    if status<>"declaration" then record_sequent base e;
+    record_sequent base e;
     write (base ^ ".tsv")
       (String.concat "\t" [e.id;status;cell info;String.concat "|" deps] ^ "\n")
 
@@ -32,7 +32,7 @@ module Miz3_hol_batch = struct
       Buffer.add_string rows row;
       match String.split_on_char '\t' row with
       | id::status::_ when id=e.id ->
-          if status<>"declaration" then record_sequent base e;
+          record_sequent base e;
           if status="checked" then Buffer.add_string checked row
       | _ -> failwith ("mismatched receipt for " ^ e.id)) ordered;
     write (Filename.concat dir "results.tsv") (Buffer.contents rows);
