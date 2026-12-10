@@ -28,8 +28,14 @@ let QE_SIMPLIFY_CONV =
      TAUT `~(p /\ q \/ ~p /\ r) <=> p /\ ~q \/ ~p /\ ~r`] in
   GEN_REWRITE_CONV TOP_SWEEP_CONV tauts;;
 
-let OR_ASSOC = TAUT `(a \/ b) \/ c <=> a \/ b \/ c`;;
-let forall_thm = prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,MESON_TAC[])
+let OR_ASSOC = (Miz3_inline.theorem "@binding:Rqe/lift_qelim.ml:31:4:OR_ASSOC:0" {miz|parameter a b c be bool;
+(((a:bool) \/ (b:bool)) \/ (c:bool)) =
+((a:bool) \/ (b:bool) \/ (c:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "(a \\/ b) \\/ c <=> a \\/ b \\/ c"));
+|miz});;
+let forall_thm = Miz3_inline.prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,("@binding:Rqe/lift_qelim.ml:32:4:forall_thm:0", {miz|!(P:?186933->bool).
+    (!(x:?186933). (P:?186933->bool) (x:?186933)) =
+    ~(?(x:?186933). ~(P:?186933->bool) (x:?186933)) [1] by MESON_TAC [];
+|miz}))
 and or_exists_conv = PURE_REWRITE_CONV[OR_EXISTS_THM]
 and triv_exists_conv = REWR_CONV EXISTS_SIMP
 and push_exists_conv = REWR_CONV RIGHT_EXISTS_AND_THM

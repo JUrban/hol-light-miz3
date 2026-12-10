@@ -56,7 +56,9 @@ let k0 = prove_by_refinement(
 let interpsigns = new_definition
   `interpsigns polyl set signl = ALL2 (interpsign set) polyl signl`;;
 
-let t0 = TAUT `a /\ T <=> a`;;
+let t0 = (Miz3_inline.theorem "@binding:Rqe/defs.ml:59:4:t0:0" {miz|parameter a be bool;
+((a:bool) /\ (T:bool)) = (a:bool) [1] by ACCEPT_TAC (TAUT (parse_term "a /\\ T <=> a"));
+|miz});;
 let interpsigns_thms interpthm =
   let ret = map BETA_RULE(
     CONJUNCTS (PURE_REWRITE_RULE[interpsign;interpsigns;ALL2;t0] interpthm)) in
@@ -253,8 +255,20 @@ mk_all2_interpsigns
 
 (* }}} *)
 
-let all2_thm0 = GEN_ALL(EQT_ELIM(hd (CONJUNCTS ALL2)));;
-let all2_thm = GEN_ALL (REWRITE_RULE[AND_IMP_THM] (fst (EQ_IMP_RULE (GSYM (last (CONJUNCTS ALL2))))));;
+let all2_thm0 = (Miz3_inline.theorem "@binding:Rqe/defs.ml:256:4:all2_thm0:0" {miz|!(P:A->B->bool).
+    (ALL2:(A->B->bool)->(A)list->(B)list->bool) (P:A->B->bool) [] [] [1] by ACCEPT_TAC (GEN_ALL (EQT_ELIM (hd (CONJUNCTS ALL2))));
+|miz});;
+let all2_thm = (Miz3_inline.theorem "@binding:Rqe/defs.ml:257:4:all2_thm:0" {miz|!(P:A->B->bool) (h1:A) (t1:(A)list) (h2:B) (t2:(B)list).
+    (P:A->B->bool) (h1:A) (h2:B)
+    ==> (ALL2:(A->B->bool)->(A)list->(B)list->bool) (P:A->B->bool)
+        (t1:(A)list)
+        (t2:(B)list)
+    ==> (ALL2:(A->B->bool)->(A)list->(B)list->bool) (P:A->B->bool)
+        ((CONS:A->(A)list->(A)list) (h1:A) (t1:(A)list))
+        ((CONS:B->(B)list->(B)list) (h2:B) (t2:(B)list)) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [AND_IMP_THM]
+     (fst (EQ_IMP_RULE (GSYM (last (CONJUNCTS ALL2)))))));
+|miz});;
 
 let mk_all2_interpsigns part_thm is_thms =
   let is_tm = fst(dest_comb(fst (dest_comb (concl (hd is_thms))))) in

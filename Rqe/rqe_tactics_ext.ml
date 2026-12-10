@@ -130,7 +130,10 @@ let TYPE_TACL (f:term list -> tactic) tml =
 let CLAIM t =
   TYPE_TAC (C SUBGOAL_THEN MP_TAC) t;;
 
-let lem = TAUT `(a = b) <=> (a ==> b) /\ (b ==> a)`;;
+let lem = (Miz3_inline.theorem "@binding:Rqe/rqe_tactics_ext.ml:133:4:lem:0" {miz|parameter b a be bool;
+((a:bool) = (b:bool)) =
+(((a:bool) ==> (b:bool)) /\ ((b:bool) ==> (a:bool))) [1] by ACCEPT_TAC (TAUT (parse_term "(a = b) <=> (a ==> b) /\\ (b ==> a)"));
+|miz});;
 let MATCH_EQ_MP t1 t2 =
   try EQ_MP t1 t2 with Failure _ ->
   let k1 = (SPEC_ALL (PURE_REWRITE_RULE[lem] t1)) in

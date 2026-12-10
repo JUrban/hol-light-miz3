@@ -25,10 +25,33 @@ t1 < t2
 let FINDSIGN =
   let p_tm = `p:real`
   and c_tm = `c:real`
-  and fth = prove
+  and fth = Miz3_inline.prove
    (`r (a * b * p) (&0) ==> (a * b = &1) ==> r p (&0)`,
-    DISCH_THEN(fun th -> DISCH_TAC THEN MP_TAC th) THEN
-    ASM_REWRITE_TAC[REAL_MUL_ASSOC; REAL_MUL_LID]) in
+    ("@binding:Rqe/signs.ml:28:12:__miz3_local_757:0", {miz|parameter a b p be real;
+parameter r be real->real->bool;
+(r:real->real->bool)
+((real_mul:real->real->real) (a:real)
+((real_mul:real->real->real) (b:real) (p:real)))
+((real_of_num:num->real)0)
+==> (real_mul:real->real->real) (a:real) (b:real) =
+    (real_of_num:num->real)1
+==> (r:real->real->bool) (p:real) ((real_of_num:num->real)0) [1]
+proof
+  (real_mul:real->real->real) (a:real) (b:real) =
+  (real_of_num:num->real)1
+  ==> (r:real->real->bool)
+      ((real_mul:real->real->real) (a:real)
+      ((real_mul:real->real->real) (b:real) (p:real)))
+      ((real_of_num:num->real)0)
+  ==> (r:real->real->bool) (p:real) ((real_of_num:num->real)0) [2]
+  proof
+    assume (real_mul:real->real->real) (a:real) (b:real) =
+           (real_of_num:num->real)1 [3];
+  qed
+    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_MUL_ASSOC; REAL_MUL_LID]),3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> then_ DISCH_TAC (MP_TAC th))),2;
+|miz})) in
   let rec FINDSIGN vars sgns p =
   try
     try SIGN_CONST p with Failure _ ->

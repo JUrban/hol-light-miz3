@@ -40,11 +40,26 @@ let is_constant vars p =
 (* We only use this as a handy way to do derivatives.                        *)
 (* ------------------------------------------------------------------------- *)
 
-let POLY = prove
+let POLY = Miz3_inline.prove
  (`(poly [] x = &0) /\
    (poly [__c__] x = __c__) /\
    (poly (CONS __h__ __t__) x = __h__ + x * poly __t__ x)`,
-   REWRITE_TAC[poly] THEN REAL_ARITH_TAC);;
+   ("@binding:Rqe/poly_ext.ml:43:4:POLY:0", {miz|parameter __c__ __h__ x be real;
+parameter __t__ be (real)list;
+(poly:(real)list->real->real) [] (x:real) = (real_of_num:num->real)0 /\
+(poly:(real)list->real->real) [(__c__:real)] (x:real) = (__c__:real) /\
+(poly:(real)list->real->real)
+((CONS:real->(real)list->(real)list) (__h__:real) (__t__:(real)list))
+(x:real) =
+(real_add:real->real->real) (__h__:real)
+((real_mul:real->real->real) (x:real)
+((poly:(real)list->real->real) (__t__:(real)list) (x:real))) [1]
+proof
+  (real_add:real->real->real) (__c__:real)
+  ((real_mul:real->real->real) (x:real) ((real_of_num:num->real)0)) =
+  (__c__:real) [2] by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [poly]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Convert in and out of list representations.                               *)
@@ -113,50 +128,752 @@ val it : Hol.thm = |- poly [&5; &6; &7] x = &5 + x * (&6 + x * &7)
 (* let poly_diff = new_definition *)
 (*   `poly_diff l = if l = [] then [] else poly_diff_aux 1 (TL l)`;; *)
 
-let POLY_DIFF_CLAUSES = prove
+let POLY_DIFF_CLAUSES = Miz3_inline.prove
  (`(poly_diff [] = []) /\
    (poly_diff [c] = []) /\
    (poly_diff (CONS h t) = poly_diff_aux 1 t)`,
-  REWRITE_TAC[poly_diff; NOT_CONS_NIL; HD; TL; poly_diff_aux]);;
+  ("@binding:Rqe/poly_ext.ml:116:4:POLY_DIFF_CLAUSES:0", {miz|parameter c h be real;
+parameter t be (real)list;
+(poly_diff:(real)list->(real)list) [] = [] /\
+(poly_diff:(real)list->(real)list) [(c:real)] = [] /\
+(poly_diff:(real)list->(real)list)
+((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) =
+(poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list) [1] by REWRITE_TAC [poly_diff; NOT_CONS_NIL; HD; TL; poly_diff_aux];
+|miz}));;
 
-let POLY_DIFF_LEMMA = prove
+let POLY_DIFF_LEMMA = Miz3_inline.prove
  (`!l n x. ((\x. (x pow (SUC n)) * poly l x) diffl
                    ((x pow n) * poly (poly_diff_aux (SUC n) l) x))(x)`,
 (* {{{ Proof *)
 
-  LIST_INDUCT_TAC THEN
-  REWRITE_TAC[poly; poly_diff_aux; REAL_MUL_RZERO; DIFF_CONST] THEN
-  MAP_EVERY X_GEN_TAC [`n:num`; `x:real`] THEN
-  REWRITE_TAC[REAL_LDISTRIB; REAL_MUL_ASSOC] THEN
-  ONCE_REWRITE_TAC[GSYM(ONCE_REWRITE_RULE[REAL_MUL_SYM] (CONJUNCT2 pow))] THEN
-  POP_ASSUM(MP_TAC o SPECL [`SUC n`; `x:real`]) THEN
-  SUBGOAL_THEN `(((\x. (x pow (SUC n)) * h)) diffl
-                        ((x pow n) * &(SUC n) * h))(x)`
-  (fun th -> DISCH_THEN(MP_TAC o CONJ th)) THENL
-   [REWRITE_TAC[REAL_MUL_ASSOC] THEN ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
-    MP_TAC(SPEC `\x. x pow (SUC n)` DIFF_CMUL) THEN BETA_TAC THEN
-    DISCH_THEN MATCH_MP_TAC THEN
-    MP_TAC(SPEC `SUC n` DIFF_POW) THEN REWRITE_TAC[SUC_SUB1] THEN
-    DISCH_THEN(MATCH_ACCEPT_TAC o ONCE_REWRITE_RULE[REAL_MUL_SYM]);
-    DISCH_THEN(MP_TAC o MATCH_MP DIFF_ADD) THEN BETA_TAC THEN
-    REWRITE_TAC[REAL_MUL_ASSOC]]);;
+  ("@binding:Rqe/poly_ext.ml:122:4:POLY_DIFF_LEMMA:0", {miz|!(l:(real)list) (n:num) (x:real).
+    ((\(x:real).
+          (real_mul:real->real->real)
+          ((real_pow:real->num->real) (x:real)
+          ((SUC:num->num) (n:num)))
+          ((poly:(real)list->real->real) (l:(real)list) (x:real))) diffl
+     (real_mul:real->real->real)
+     ((real_pow:real->num->real) (x:real) (n:num))
+     ((poly:(real)list->real->real)
+      ((poly_diff_aux:num->(real)list->(real)list)
+       ((SUC:num->num) (n:num))
+      (l:(real)list))
+     (x:real)))
+    (x:real) [1]
+proof
+  !(n:num) (x:real).
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+            ((poly:(real)list->real->real) [] (x:real))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) (n:num))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) (n:num))
+        [])
+       (x:real)))
+      (x:real) [2]
+    by REWRITE_TAC [poly; poly_diff_aux; REAL_MUL_RZERO; DIFF_CONST];
+  !(h:real) (t:(real)list).
+      (!(n:num) (x:real).
+           ((\(x:real).
+                 (real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num)))
+                 ((poly:(real)list->real->real) (t:(real)list)
+                 (x:real))) diffl
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) (n:num))
+            ((poly:(real)list->real->real)
+             ((poly_diff_aux:num->(real)list->(real)list)
+              ((SUC:num->num) (n:num))
+             (t:(real)list))
+            (x:real)))
+           (x:real))
+      ==> (!(n:num) (x:real).
+               ((\(x:real).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real) (x:real)
+                     ((SUC:num->num) (n:num)))
+                     ((poly:(real)list->real->real)
+                      ((CONS:real->(real)list->(real)list) (h:real)
+                      (t:(real)list))
+                     (x:real))) diffl
+                (real_mul:real->real->real)
+                ((real_pow:real->num->real) (x:real) (n:num))
+                ((poly:(real)list->real->real)
+                 ((poly_diff_aux:num->(real)list->(real)list)
+                  ((SUC:num->num) (n:num))
+                 ((CONS:real->(real)list->(real)list) (h:real)
+                 (t:(real)list)))
+                (x:real)))
+               (x:real)) [3]
+  proof
+    let h be real;
+    let t be (real)list;
+    assume !(n:num) (x:real).
+               ((\(x:real).
+                     (real_mul:real->real->real)
+                     ((real_pow:real->num->real) (x:real)
+                     ((SUC:num->num) (n:num)))
+                     ((poly:(real)list->real->real) (t:(real)list)
+                     (x:real))) diffl
+                (real_mul:real->real->real)
+                ((real_pow:real->num->real) (x:real) (n:num))
+                ((poly:(real)list->real->real)
+                 ((poly_diff_aux:num->(real)list->(real)list)
+                  ((SUC:num->num) (n:num))
+                 (t:(real)list))
+                (x:real)))
+               (x:real) [4];
+    !(n:num) (x:real).
+        ((\(x:real).
+              (real_mul:real->real->real)
+              ((real_pow:real->num->real) (x:real)
+              ((SUC:num->num) (n:num)))
+              ((real_add:real->real->real) (h:real)
+              ((real_mul:real->real->real) (x:real)
+              ((poly:(real)list->real->real) (t:(real)list) (x:real))))) diffl
+         (real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) (n:num))
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)((SUC:num->num) (n:num)))
+          (h:real))
+         ((real_mul:real->real->real) (x:real)
+         ((poly:(real)list->real->real)
+          ((poly_diff_aux:num->(real)list->(real)list)
+           ((SUC:num->num) ((SUC:num->num) (n:num)))
+          (t:(real)list))
+         (x:real)))))
+        (x:real) [5]
+    proof
+      let n be num;
+      let x be real;
+      (!(x:real).
+           ((\(x:real).
+                 (real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num))) diffl
+            (real_mul:real->real->real)
+            ((real_of_num:num->real)((SUC:num->num) (n:num)))
+            ((real_pow:real->num->real) (x:real) (n:num)))
+           (x:real))
+      ==> ((\(x:real).
+                (real_pow:real->num->real) (x:real)
+                ((SUC:num->num) (n:num))) diffl
+           (real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) (n:num))
+           ((real_of_num:num->real)((SUC:num->num) (n:num))))
+          (x:real) [6]
+        from DISCH_THEN ((o) MATCH_ACCEPT_TAC (ONCE_REWRITE_RULE [REAL_MUL_SYM]));
+      (!(x:real).
+           ((\(x:real).
+                 (real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num))) diffl
+            (real_mul:real->real->real)
+            ((real_of_num:num->real)((SUC:num->num) (n:num)))
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num) - 1)))
+           (x:real))
+      ==> ((\(x:real).
+                (real_pow:real->num->real) (x:real)
+                ((SUC:num->num) (n:num))) diffl
+           (real_mul:real->real->real)
+           ((real_pow:real->num->real) (x:real) (n:num))
+           ((real_of_num:num->real)((SUC:num->num) (n:num))))
+          (x:real) [7]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUC_SUB1]),6;
+      ((\(x:real).
+            (real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_of_num:num->real)((SUC:num->num) (n:num))))
+      (x:real) [8]
+        by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "SUC n") DIFF_POW)),7;
+      (!(c:real) (l:real) (x:real).
+           ((\(x:real).
+                 (real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num))) diffl
+            (l:real))
+           (x:real)
+           ==> ((\(x:real).
+                     (real_mul:real->real->real) (c:real)
+                     ((real_pow:real->num->real) (x:real)
+                     ((SUC:num->num) (n:num)))) diffl
+                (real_mul:real->real->real) (c:real) (l:real))
+               (x:real))
+      ==> ((\(x:real).
+                (real_mul:real->real->real) (h:real)
+                ((real_pow:real->num->real) (x:real)
+                ((SUC:num->num) (n:num)))) diffl
+           (real_mul:real->real->real) (h:real)
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) (n:num))
+           ((real_of_num:num->real)((SUC:num->num) (n:num)))))
+          (x:real) [9]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN MATCH_MP_TAC),8;
+      (!(c:real) (l:real) (x:real).
+           ((\(x:real).
+                 (real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num))) diffl
+            (l:real))
+           (x:real)
+           ==> ((\(x:real).
+                     (real_mul:real->real->real) (c:real)
+                     ((\(x:real).
+                           (real_pow:real->num->real) (x:real)
+                           ((SUC:num->num) (n:num)))
+                     (x:real))) diffl
+                (real_mul:real->real->real) (c:real) (l:real))
+               (x:real))
+      ==> ((\(x:real).
+                (real_mul:real->real->real) (h:real)
+                ((real_pow:real->num->real) (x:real)
+                ((SUC:num->num) (n:num)))) diffl
+           (real_mul:real->real->real) (h:real)
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) (n:num))
+           ((real_of_num:num->real)((SUC:num->num) (n:num)))))
+          (x:real) [10]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (BETA_TAC)),9;
+      ((\(x:real).
+            (real_mul:real->real->real) (h:real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))) diffl
+       (real_mul:real->real->real) (h:real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_of_num:num->real)((SUC:num->num) (n:num)))))
+      (x:real) [11]
+        by MIZ3_HOL_BRANCHES [] 1 (MP_TAC (SPEC (parse_term "\\x. x pow (SUC n)") DIFF_CMUL)),10;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+            (h:real)) diffl
+       (real_mul:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_of_num:num->real)((SUC:num->num) (n:num))))
+       (h:real))
+      (x:real) [12]
+        by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [REAL_MUL_SYM]),11;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+            (h:real)) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_mul:real->real->real)
+        ((real_of_num:num->real)((SUC:num->num) (n:num)))
+       (h:real)))
+      (x:real) [13]
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_MUL_ASSOC]),12;
+      ((\(x:real).
+            (real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real)
+             ((SUC:num->num) (n:num)))
+            (h:real))
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real)
+             ((SUC:num->num) ((SUC:num->num) (n:num))))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+       (real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_mul:real->real->real)
+        ((real_of_num:num->real)((SUC:num->num) (n:num)))
+       (h:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real))))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real)
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num)))
+                (h:real))
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) ((SUC:num->num) (n:num))))
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real) (n:num))
+            ((real_of_num:num->real)((SUC:num->num) (n:num))))
+           (h:real))
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+           ((poly:(real)list->real->real)
+            ((poly_diff_aux:num->(real)list->(real)list)
+             ((SUC:num->num) ((SUC:num->num) (n:num)))
+            (t:(real)list))
+           (x:real))))
+          (x:real) [14] from REWRITE_TAC [REAL_MUL_ASSOC];
+      ((\(x:real).
+            (real_add:real->real->real)
+            ((\(x:real).
+                  (real_mul:real->real->real)
+                  ((real_pow:real->num->real) (x:real)
+                  ((SUC:num->num) (n:num)))
+                  (h:real))
+            (x:real))
+            ((\(x:real).
+                  (real_mul:real->real->real)
+                  ((real_pow:real->num->real) (x:real)
+                  ((SUC:num->num) ((SUC:num->num) (n:num))))
+                  ((poly:(real)list->real->real) (t:(real)list)
+                  (x:real)))
+            (x:real))) diffl
+       (real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_mul:real->real->real)
+        ((real_of_num:num->real)((SUC:num->num) (n:num)))
+       (h:real)))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real))))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real)
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num)))
+                (h:real))
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) ((SUC:num->num) (n:num))))
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real) (n:num))
+            ((real_of_num:num->real)((SUC:num->num) (n:num))))
+           (h:real))
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+           ((poly:(real)list->real->real)
+            ((poly_diff_aux:num->(real)list->(real)list)
+             ((SUC:num->num) ((SUC:num->num) (n:num)))
+            (t:(real)list))
+           (x:real))))
+          (x:real) [15]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (BETA_TAC)),14;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+            (h:real)) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) (n:num))
+       ((real_mul:real->real->real)
+        ((real_of_num:num->real)((SUC:num->num) (n:num)))
+       (h:real)))
+      (x:real) /\
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) ((SUC:num->num) (n:num))))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real)
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num)))
+                (h:real))
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) ((SUC:num->num) (n:num))))
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real) (n:num))
+            ((real_of_num:num->real)((SUC:num->num) (n:num))))
+           (h:real))
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+           ((poly:(real)list->real->real)
+            ((poly_diff_aux:num->(real)list->(real)list)
+             ((SUC:num->num) ((SUC:num->num) (n:num)))
+            (t:(real)list))
+           (x:real))))
+          (x:real) [16]
+        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP DIFF_ADD))),15;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) ((SUC:num->num) (n:num))))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real)
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) (n:num)))
+                (h:real))
+                ((real_mul:real->real->real)
+                 ((real_pow:real->num->real) (x:real)
+                 ((SUC:num->num) ((SUC:num->num) (n:num))))
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real) (n:num))
+            ((real_of_num:num->real)((SUC:num->num) (n:num))))
+           (h:real))
+           ((real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real)
+            ((SUC:num->num) (n:num)))
+           ((poly:(real)list->real->real)
+            ((poly_diff_aux:num->(real)list->(real)list)
+             ((SUC:num->num) ((SUC:num->num) (n:num)))
+            (t:(real)list))
+           (x:real))))
+          (x:real) [17] by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN
+  (parse_term
+     "(((\\x. (x pow (SUC n)) * h)) diffl\n                        ((x pow n) * &(SUC n) * h))(x)")
+  (fun th -> DISCH_THEN ((o) MP_TAC (CONJ th)))),13,16;
+      ((\(x:real).
+            (real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real)
+             ((SUC:num->num) (n:num)))
+            (h:real))
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real)
+             ((SUC:num->num) ((SUC:num->num) (n:num))))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+       (real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) (n:num))
+        ((real_of_num:num->real)((SUC:num->num) (n:num))))
+       (h:real))
+       ((real_mul:real->real->real)
+        ((real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real))))
+      (x:real) [18]
+        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (SPECL [parse_term "SUC n"; parse_term "x:real"]))),4,17;
+      ((\(x:real).
+            (real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) (x:real)
+             ((SUC:num->num) (n:num)))
+            (h:real))
+            ((real_mul:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_pow:real->num->real) (x:real)
+              ((SUC:num->num) (n:num)))
+             (x:real))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+       (real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) (n:num))
+        ((real_of_num:num->real)((SUC:num->num) (n:num))))
+       (h:real))
+       ((real_mul:real->real->real)
+        ((real_mul:real->real->real)
+         ((real_pow:real->num->real) (x:real) (n:num))
+        (x:real))
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list)
+         ((SUC:num->num) ((SUC:num->num) (n:num)))
+        (t:(real)list))
+       (x:real))))
+      (x:real) [19]
+        by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [GSYM (ONCE_REWRITE_RULE [REAL_MUL_SYM] (CONJUNCT2 pow))]),4,18;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_LDISTRIB; REAL_MUL_ASSOC]),4,19;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [poly; poly_diff_aux; REAL_MUL_RZERO; DIFF_CONST]),4,5;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+|miz}));;
 
 (* }}} *)
 
-let POLY_DIFF = prove
+let POLY_DIFF = Miz3_inline.prove
  (`!l x. ((\x. poly l x) diffl (poly (poly_diff l) x))(x)`,
 (* {{{ Proof *)
 
-  LIST_INDUCT_TAC THEN REWRITE_TAC[POLY_DIFF_CLAUSES] THEN
-  ONCE_REWRITE_TAC[SYM(ETA_CONV `\x. poly l x`)] THEN
-  REWRITE_TAC[poly; DIFF_CONST] THEN
-  MAP_EVERY X_GEN_TAC [`x:real`] THEN
-  MP_TAC(SPECL [`t:(real)list`; `0`; `x:real`] POLY_DIFF_LEMMA) THEN
-  REWRITE_TAC[SYM(num_CONV `1`)] THEN REWRITE_TAC[pow; REAL_MUL_LID] THEN
-  REWRITE_TAC[POW_1] THEN
-  DISCH_THEN(MP_TAC o CONJ (SPECL [`h:real`; `x:real`] DIFF_CONST)) THEN
-  DISCH_THEN(MP_TAC o MATCH_MP DIFF_ADD) THEN BETA_TAC THEN
-  REWRITE_TAC[REAL_ADD_LID]);;
+  ("@binding:Rqe/poly_ext.ml:146:4:POLY_DIFF:0", {miz|!(l:(real)list) (x:real).
+    ((\(x:real). (poly:(real)list->real->real) (l:(real)list) (x:real)) diffl
+     (poly:(real)list->real->real)
+     ((poly_diff:(real)list->(real)list) (l:(real)list))
+     (x:real))
+    (x:real) [1]
+proof
+  !(x:real).
+      ((\(x:real).
+            (\(x:real). (poly:(real)list->real->real) [] (x:real))
+            (x:real)) diffl
+       (\(x:real). (poly:(real)list->real->real) [] (x:real)) (x:real))
+      (x:real) [2]
+    by MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [poly; DIFF_CONST])));
+  !(x:real).
+      ((\(x:real). (poly:(real)list->real->real) [] (x:real)) diffl
+       (poly:(real)list->real->real) [] (x:real))
+      (x:real) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SYM (ETA_CONV (parse_term "\\x. poly l x"))]),2;
+  !(x:real).
+      ((\(x:real). (poly:(real)list->real->real) [] (x:real)) diffl
+       (poly:(real)list->real->real)
+       ((poly_diff:(real)list->(real)list) [])
+       (x:real))
+      (x:real) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [POLY_DIFF_CLAUSES]),3;
+  !(h:real) (t:(real)list).
+      (!(x:real).
+           ((\(x:real).
+                 (poly:(real)list->real->real) (t:(real)list) (x:real)) diffl
+            (poly:(real)list->real->real)
+            ((poly_diff:(real)list->(real)list) (t:(real)list))
+            (x:real))
+           (x:real))
+      ==> (!(x:real).
+               ((\(x:real).
+                     (poly:(real)list->real->real)
+                     ((CONS:real->(real)list->(real)list) (h:real)
+                     (t:(real)list))
+                     (x:real)) diffl
+                (poly:(real)list->real->real)
+                ((poly_diff:(real)list->(real)list)
+                ((CONS:real->(real)list->(real)list) (h:real)
+                (t:(real)list)))
+                (x:real))
+               (x:real)) [5]
+  proof
+    let h be real;
+    let t be (real)list;
+    assume !(x:real).
+               ((\(x:real).
+                     (poly:(real)list->real->real) (t:(real)list)
+                     (x:real)) diffl
+                (poly:(real)list->real->real)
+                ((poly_diff:(real)list->(real)list) (t:(real)list))
+                (x:real))
+               (x:real) [6];
+    !(x:real).
+        ((\(x:real).
+              (real_add:real->real->real) (h:real)
+              ((real_mul:real->real->real) (x:real)
+              ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+         (poly:(real)list->real->real)
+         ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+         (x:real))
+        (x:real) [7]
+    proof
+      let x be real;
+      ((\(x:real).
+            (real_add:real->real->real) (h:real)
+            ((real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+       (real_add:real->real->real) ((real_of_num:num->real)0)
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [8]
+        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [REAL_ADD_LID]),6;
+      ((\(x:real).
+            (real_add:real->real->real)
+            ((\(x:real). (h:real)) (x:real))
+            ((\(x:real).
+                  (real_mul:real->real->real) (x:real)
+                  ((poly:(real)list->real->real) (t:(real)list)
+                  (x:real)))
+            (x:real))) diffl
+       (real_add:real->real->real) ((real_of_num:num->real)0)
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [9]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC)),6,8;
+      ((\(x:real). (h:real)) diffl (real_of_num:num->real)0) (x:real) /\
+      ((\(x:real).
+            (real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (poly:(real)list->real->real)
+       ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [10]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP DIFF_ADD))),6,9;
+      ((\(x:real).
+            (real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (poly:(real)list->real->real)
+       ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [11]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN
+  ((o) MP_TAC
+     (CONJ (SPECL [parse_term "h:real"; parse_term "x:real"] DIFF_CONST)))),6,10;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) 1)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (poly:(real)list->real->real)
+       ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [POW_1]),6,11;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) 1)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 0)
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [13]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [pow; REAL_MUL_LID]),6,12;
+      ((\(x:real).
+            (real_mul:real->real->real)
+            ((real_pow:real->num->real) (x:real) ((SUC:num->num) 0))
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) diffl
+       (real_mul:real->real->real)
+       ((real_pow:real->num->real) (x:real) 0)
+       ((poly:(real)list->real->real)
+        ((poly_diff_aux:num->(real)list->(real)list) ((SUC:num->num) 0)
+        (t:(real)list))
+       (x:real)))
+      (x:real)
+      ==> ((\(x:real).
+                (real_add:real->real->real) (h:real)
+                ((real_mul:real->real->real) (x:real)
+                ((poly:(real)list->real->real) (t:(real)list) (x:real)))) diffl
+           (poly:(real)list->real->real)
+           ((poly_diff_aux:num->(real)list->(real)list) 1
+           (t:(real)list))
+           (x:real))
+          (x:real) [14]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SYM (num_CONV (parse_term "1"))]),6,13;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
+  (SPECL [parse_term "t:(real)list"; parse_term "0"; parse_term "x:real"]
+     POLY_DIFF_LEMMA)),6,14;
+    !(x:real).
+        ((\(x:real).
+              (\(x:real).
+                   (poly:(real)list->real->real)
+                   ((CONS:real->(real)list->(real)list) (h:real)
+                   (t:(real)list))
+                   (x:real))
+              (x:real)) diffl
+         (\(x:real).
+              (poly:(real)list->real->real)
+              ((poly_diff_aux:num->(real)list->(real)list) 1
+              (t:(real)list))
+              (x:real))
+         (x:real))
+        (x:real) [15]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [poly; DIFF_CONST])),6,7;
+    !(x:real).
+        ((\(x:real).
+              (poly:(real)list->real->real)
+              ((CONS:real->(real)list->(real)list) (h:real)
+              (t:(real)list))
+              (x:real)) diffl
+         (poly:(real)list->real->real)
+         ((poly_diff_aux:num->(real)list->(real)list) 1 (t:(real)list))
+         (x:real))
+        (x:real) [16]
+      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [SYM (ETA_CONV (parse_term "\\x. poly l x"))]),6,15;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [POLY_DIFF_CLAUSES]),6,16;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),4,5;
+|miz}));;
 
 (* }}} *)
 
@@ -729,9 +1446,18 @@ let POW_PROD_SUM = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let lem1 = REAL_ARITH `x * x = x pow 2`;;
-let lem2 = GSYM (CONJUNCT2 real_pow);;
-let lem3 = REAL_ARITH `!x. x = x pow 1`;;
+let lem1 = (Miz3_inline.theorem "@binding:Rqe/poly_ext.ml:732:4:lem1:0" {miz|parameter x be real;
+(real_mul:real->real->real) (x:real) (x:real) =
+(real_pow:real->num->real) (x:real) 2 [1] by ACCEPT_TAC (REAL_ARITH (parse_term "x * x = x pow 2"));
+|miz});;
+let lem2 = (Miz3_inline.theorem "@binding:Rqe/poly_ext.ml:733:4:lem2:0" {miz|parameter x be real;
+!(n:num).
+    (real_mul:real->real->real) (x:real)
+    ((real_pow:real->num->real) (x:real) (n:num)) =
+    (real_pow:real->num->real) (x:real) ((SUC:num->num) (n:num)) [1] by ACCEPT_TAC (GSYM (CONJUNCT2 real_pow));
+|miz});;
+let lem3 = (Miz3_inline.theorem "@binding:Rqe/poly_ext.ml:734:4:lem3:0" {miz|!(x:real). (x:real) = (real_pow:real->num->real) (x:real) 1 [1] by ACCEPT_TAC (REAL_ARITH (parse_term "!x. x = x pow 1"));
+|miz});;
 
 let SIMP_POW_CONV tm =
   let thm1 = ((REWRITE_CONV [GSYM REAL_MUL_ASSOC;lem1;lem2;POW_PROD_SUM]) THENC (ARITH_SIMP_CONV[])) tm in

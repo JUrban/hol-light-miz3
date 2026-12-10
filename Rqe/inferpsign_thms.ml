@@ -354,9 +354,14 @@ let NEQ_MULT_GT_LEM = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let unknown_thm = prove(
+let unknown_thm = Miz3_inline.prove(
   `!set p. (interpsign set p Unknown)`,
-    MESON_TAC[interpsign]);;
+    ("@binding:Rqe/inferpsign_thms.ml:357:4:unknown_thm:0", {miz|!(set:real->bool) (p:real->real).
+    (interpsign:(real->bool)->(real->real)->sign->bool)
+    (set:real->bool)
+    (p:real->real)
+    (Unknown:sign) [1] by MESON_TAC [interpsign];
+|miz}));;
 
 let ips_gt_nz_thm = prove_by_refinement(
   `!x. x > &0 ==> x <> &0`,

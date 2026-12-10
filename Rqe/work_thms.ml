@@ -704,7 +704,14 @@ let SUBLIST_APPEND_TL = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let SUBLIST_TRANS2 = REWRITE_RULE[IMP_AND_THM] SUBLIST_TRANS;;
+let SUBLIST_TRANS2 = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:707:4:SUBLIST_TRANS2:0" {miz|!(l1:(?196594)list) (l2:(?196594)list) (l3:(?196594)list).
+    (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
+    (l2:(?196594)list) /\
+    (SUBLIST:(?196594)list->(?196594)list->bool) (l2:(?196594)list)
+    (l3:(?196594)list)
+    ==> (SUBLIST:(?196594)list->(?196594)list->bool) (l1:(?196594)list)
+        (l3:(?196594)list) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_TRANS);
+|miz});;
 
 let APPEND_CONS = prove_by_refinement(
   `!h l1 l2. APPEND l1 (CONS h l2) = APPEND (APPEND l1 [h]) l2`,
@@ -745,7 +752,19 @@ let SUBLIST_APPEND = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let SUBLIST_APPEND2 = REWRITE_RULE[IMP_AND_THM] SUBLIST_APPEND;;
+let SUBLIST_APPEND2 = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:748:4:SUBLIST_APPEND2:0" {miz|!(l1:(?197118)list) (l2:(?197118)list) (m1:(?197118)list) (m2:(?197118)list).
+    (SUBLIST:(?197118)list->(?197118)list->bool) (l1:(?197118)list)
+    (l2:(?197118)list) /\
+    (SUBLIST:(?197118)list->(?197118)list->bool) (m1:(?197118)list)
+    (m2:(?197118)list)
+    ==> (SUBLIST:(?197118)list->(?197118)list->bool)
+        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
+         (l1:(?197118)list)
+        (m1:(?197118)list))
+        ((APPEND:(?197118)list->(?197118)list->(?197118)list)
+         (l2:(?197118)list)
+        (m2:(?197118)list)) [1] by MIZ3_HOL_RULE (REWRITE_RULE [IMP_AND_THM] SUBLIST_APPEND);
+|miz});;
 
 let ROL_APPEND2 = prove_by_refinement(
   `!l2 l1. real_ordered_list (APPEND l1 l2) ==>
@@ -6689,8 +6708,15 @@ let PRE_LEM = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let EVEN_PRE = GEN_ALL (CONJUNCT1 (SPEC_ALL PRE_LEM));;
-let ODD_PRE = GEN_ALL (CONJUNCT2 (SPEC_ALL PRE_LEM));;
+let EVEN_PRE = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:6692:4:EVEN_PRE:0" {miz|!(n:num).
+    (ODD:num->bool) (n:num)
+    ==> (EVEN:num->bool) ((PRE:num->num) (n:num)) [1] by ACCEPT_TAC (GEN_ALL (CONJUNCT1 (SPEC_ALL PRE_LEM)));
+|miz});;
+let ODD_PRE = (Miz3_inline.theorem "@binding:Rqe/work_thms.ml:6693:4:ODD_PRE:0" {miz|!(n:num).
+    ~((n:num) = 0)
+    ==> (EVEN:num->bool) (n:num)
+    ==> (ODD:num->bool) ((PRE:num->num) (n:num)) [1] by ACCEPT_TAC (GEN_ALL (CONJUNCT2 (SPEC_ALL PRE_LEM)));
+|miz});;
 
 let INFERPSIGN_POS_EVEN = prove_by_refinement(
   `!a n p ps q qs pts r rs s s1 s2 s3 rest sgns.

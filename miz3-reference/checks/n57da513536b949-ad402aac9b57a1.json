@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Library/multiplicative.ml": "d739f2a1268c1d6c7f1140320ba3dfabffe8cd16de389d839835e5bbc87cad2a",
+    "Library/pocklington.ml": "f8149b6120ebc25305f4ed4259434b214140435e41a6b109bb451ff85c4df7b5",
+    "Library/prime.ml": "8036c8954cb893c9c3c44820d8726b4904f5097db6834ab796617027402efb26",
+    "Library/products.ml": "93d7a4db15aaaa8fd495603420e395977a60e673899955708c023cfd096c938f"
+  },
+  "loads": [
+    "Library/multiplicative.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

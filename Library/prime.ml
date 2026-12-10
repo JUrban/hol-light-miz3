@@ -669,63 +669,63 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM DIVIDES_ANTISYM]),2;
 let DIVIDES_NSUM = Miz3_inline.prove
  (`!n f s. FINITE s /\ (!i. i IN s ==> n divides (f i))
            ==> n divides nsum s f`,
-  ("@binding:Library/prime.ml:183:4:DIVIDES_NSUM:0", {miz|!(n:num) (f:?144041->num) (s:?144041->bool).
-    (FINITE:(?144041->bool)->bool) (s:?144041->bool) /\
-    (!(i:?144041).
-         (i:?144041) IN (s:?144041->bool)
+  ("@binding:Library/prime.ml:183:4:DIVIDES_NSUM:0", {miz|!(n:num) (f:?156772->num) (s:?156772->bool).
+    (FINITE:(?156772->bool)->bool) (s:?156772->bool) /\
+    (!(i:?156772).
+         (i:?156772) IN (s:?156772->bool)
          ==> (num_divides:num->num->bool) (n:num)
-             ((f:?144041->num) (i:?144041)))
+             ((f:?156772->num) (i:?156772)))
     ==> (num_divides:num->num->bool) (n:num)
-        ((nsum:(?144041->bool)->(?144041->num)->num) (s:?144041->bool)
-        (f:?144041->num)) [1]
+        ((nsum:(?156772->bool)->(?156772->num)->num) (s:?156772->bool)
+        (f:?156772->num)) [1]
 proof
   let n be num;
-  !(f:?144041->num) (s:?144041->bool).
-      (FINITE:(?144041->bool)->bool) (s:?144041->bool) /\
-      (!(i:?144041).
-           (i:?144041) IN (s:?144041->bool)
+  !(f:?156772->num) (s:?156772->bool).
+      (FINITE:(?156772->bool)->bool) (s:?156772->bool) /\
+      (!(i:?156772).
+           (i:?156772) IN (s:?156772->bool)
            ==> (num_divides:num->num->bool) (n:num)
-               ((f:?144041->num) (i:?144041)))
+               ((f:?156772->num) (i:?156772)))
       ==> (num_divides:num->num->bool) (n:num)
-          ((nsum:(?144041->bool)->(?144041->num)->num)
-           (s:?144041->bool)
-          (f:?144041->num)) [2]
+          ((nsum:(?156772->bool)->(?156772->num)->num)
+           (s:?156772->bool)
+          (f:?156772->num)) [2]
   proof
-    let f be ?144041->num;
-    ((!(i:?144041).
-    (i:?144041) IN {}
-    ==> (num_divides:num->num->bool) (n:num) ((f:?144041->num) (i:?144041)))
+    let f be ?156772->num;
+    ((!(i:?156772).
+    (i:?156772) IN {}
+    ==> (num_divides:num->num->bool) (n:num) ((f:?156772->num) (i:?156772)))
     ==> (num_divides:num->num->bool) (n:num)
-    ((nsum:(?144041->bool)->(?144041->num)->num) {} (f:?144041->num))) /\
-    (!(x:?144041) (s:?144041->bool).
-    ((!(i:?144041).
-     (i:?144041) IN (s:?144041->bool)
+    ((nsum:(?156772->bool)->(?156772->num)->num) {} (f:?156772->num))) /\
+    (!(x:?156772) (s:?156772->bool).
+    ((!(i:?156772).
+     (i:?156772) IN (s:?156772->bool)
      ==> (num_divides:num->num->bool) (n:num)
-         ((f:?144041->num) (i:?144041)))
+         ((f:?156772->num) (i:?156772)))
     ==> (num_divides:num->num->bool) (n:num)
-    ((nsum:(?144041->bool)->(?144041->num)->num) (s:?144041->bool)
-    (f:?144041->num))) /\
-    ~((x:?144041) IN (s:?144041->bool)) /\
-    (FINITE:(?144041->bool)->bool) (s:?144041->bool)
-    ==> (!(i:?144041).
-        (i:?144041) IN (x:?144041) INSERT (s:?144041->bool)
+    ((nsum:(?156772->bool)->(?156772->num)->num) (s:?156772->bool)
+    (f:?156772->num))) /\
+    ~((x:?156772) IN (s:?156772->bool)) /\
+    (FINITE:(?156772->bool)->bool) (s:?156772->bool)
+    ==> (!(i:?156772).
+        (i:?156772) IN (x:?156772) INSERT (s:?156772->bool)
         ==> (num_divides:num->num->bool) (n:num)
-            ((f:?144041->num) (i:?144041)))
+            ((f:?156772->num) (i:?156772)))
     ==> (num_divides:num->num->bool) (n:num)
-    ((nsum:(?144041->bool)->(?144041->num)->num)
-    ((x:?144041) INSERT (s:?144041->bool))
-    (f:?144041->num))) [3]
+    ((nsum:(?156772->bool)->(?156772->num)->num)
+    ((x:?156772) INSERT (s:?156772->bool))
+    (f:?156772->num))) [3]
       by ASM_SIMP_TAC [DIVIDES_0; NSUM_CLAUSES; FORALL_IN_INSERT; DIVIDES_ADD];
-    !(s:?144041->bool).
-        (FINITE:(?144041->bool)->bool) (s:?144041->bool)
-        ==> (!(i:?144041).
-                 (i:?144041) IN (s:?144041->bool)
+    !(s:?156772->bool).
+        (FINITE:(?156772->bool)->bool) (s:?156772->bool)
+        ==> (!(i:?156772).
+                 (i:?156772) IN (s:?156772->bool)
                  ==> (num_divides:num->num->bool) (n:num)
-                     ((f:?144041->num) (i:?144041)))
+                     ((f:?156772->num) (i:?156772)))
         ==> (num_divides:num->num->bool) (n:num)
-            ((nsum:(?144041->bool)->(?144041->num)->num)
-             (s:?144041->bool)
-            (f:?144041->num)) [4]
+            ((nsum:(?156772->bool)->(?156772->num)->num)
+             (s:?156772->bool)
+            (f:?156772->num)) [4]
       by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
   qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ]),4;
 qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
@@ -2662,18 +2662,18 @@ qed
 let COPRIME_NPRODUCT = Miz3_inline.prove
  (`!s n. FINITE s /\ (!x. x IN s ==> coprime(n,a x))
          ==> coprime(n,nproduct s a)`,
-  ("@binding:Library/prime.ml:548:4:COPRIME_NPRODUCT:0", {miz|parameter a be ?146961->num;
-!(s:?146961->bool) (n:num).
-    (FINITE:(?146961->bool)->bool) (s:?146961->bool) /\
-    (!(x:?146961).
-         (x:?146961) IN (s:?146961->bool)
+  ("@binding:Library/prime.ml:548:4:COPRIME_NPRODUCT:0", {miz|parameter a be ?159692->num;
+!(s:?159692->bool) (n:num).
+    (FINITE:(?159692->bool)->bool) (s:?159692->bool) /\
+    (!(x:?159692).
+         (x:?159692) IN (s:?159692->bool)
          ==> (num_coprime:num#num->bool)
-             ((n:num),(a:?146961->num) (x:?146961)))
+             ((n:num),(a:?159692->num) (x:?159692)))
     ==> (num_coprime:num#num->bool)
         ((n:num),
-         (nproduct:(?146961->bool)->(?146961->num)->num)
-         (s:?146961->bool)
-         (a:?146961->num)) [1] by SIMP_TAC [COPRIME_NPRODUCT_EQ];
+         (nproduct:(?159692->bool)->(?159692->num)->num)
+         (s:?159692->bool)
+         (a:?159692->num)) [1] by SIMP_TAC [COPRIME_NPRODUCT_EQ];
 |miz}));;
 
 let COPRIME_DIVISORS = Miz3_inline.prove

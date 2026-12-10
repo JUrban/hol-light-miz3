@@ -55,43 +55,131 @@ let dest_plus =
     dest_binop rp
   with _ -> failwith "dest_plus";;
 
-let REAL_DENSE = prove(
+let REAL_DENSE = Miz3_inline.prove(
   `!x y. x < y ==> ?z. x < z /\ z < y`,
 (* {{{ Proof *)
-  REPEAT STRIP_TAC THEN
-  CLAIM `&0 < y - x` THENL
-  [REWRITE_TAC[REAL_LT_SUB_LADD;REAL_ADD_LID] THEN
-     POP_ASSUM MATCH_ACCEPT_TAC;
-   DISCH_THEN (ASSUME_TAC o (MATCH_MP REAL_DOWN)) THEN
-     POP_ASSUM MP_TAC THEN STRIP_TAC THEN
-     EXISTS_TAC `e + x` THEN
-     STRIP_TAC THENL
-     [ONCE_REWRITE_TAC[REAL_ADD_SYM] THEN
-      CONV_TAC (LAND_CONV (ONCE_REWRITE_CONV[GSYM REAL_ADD_RID])) THEN
-      MATCH_MP_TAC REAL_LET_ADD2 THEN
-      STRIP_TAC THENL
-      [MATCH_ACCEPT_TAC REAL_LE_REFL;
-       FIRST_ASSUM MATCH_ACCEPT_TAC];
-      MATCH_EQ_MP_TAC ((GEN `y:real` (GEN `z:real` (ISPECL [`y:real`;`z:real`;`-- x`] REAL_LT_RADD)))) THEN
-      REWRITE_TAC[GSYM REAL_ADD_ASSOC;REAL_ADD_RINV;REAL_ADD_RID] THEN
-      REWRITE_TAC[GSYM real_sub] THEN
-      FIRST_ASSUM MATCH_ACCEPT_TAC]]);;
+  ("@binding:Rqe/rqe_real.ml:58:4:REAL_DENSE:0", {miz|!(x:real) (y:real).
+    (real_lt:real->real->bool) (x:real) (y:real)
+    ==> (?(z:real).
+             (real_lt:real->real->bool) (x:real) (z:real) /\
+             (real_lt:real->real->bool) (z:real) (y:real)) [1]
+proof
+  let x y be real;
+  assume (real_lt:real->real->bool) (x:real) (y:real) [2];
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_sub:real->real->real) (y:real) (x:real)) [3]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [REAL_LT_SUB_LADD; REAL_ADD_LID]),2,2;
+  (?(e:real).
+       (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real) /\
+       (real_lt:real->real->bool) (e:real)
+       ((real_sub:real->real->real) (y:real) (x:real)))
+  ==> (?(z:real).
+           (real_lt:real->real->bool) (x:real) (z:real) /\
+           (real_lt:real->real->bool) (z:real) (y:real)) [4]
+  proof
+    assume ?(e:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (e:real) /\
+               (real_lt:real->real->bool) (e:real)
+               ((real_sub:real->real->real) (y:real) (x:real)) [5];
+    !(e:real).
+        (real_lt:real->real->bool) (e:real)
+        ((real_sub:real->real->real) (y:real) (x:real))
+        ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            (e:real)
+        ==> (?(z:real).
+                 (real_lt:real->real->bool) (x:real) (z:real) /\
+                 (real_lt:real->real->bool) (z:real) (y:real)) [6]
+    proof
+      let e be real;
+      assume (real_lt:real->real->bool) (e:real)
+             ((real_sub:real->real->real) (y:real) (x:real)) [7];
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (e:real) [8];
+      (real_le:real->real->bool) (x:real) (x:real) [9]
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (MATCH_ACCEPT_TAC REAL_LE_REFL),2,8,7;
+      (real_le:real->real->bool) (x:real) (x:real) /\
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real) [10]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (STRIP_TAC),2,8,7,9,8;
+      (real_lt:real->real->bool)
+      ((real_add:real->real->real) (x:real) ((real_of_num:num->real)0))
+      ((real_add:real->real->real) (x:real) (e:real)) [11]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC REAL_LET_ADD2),2,8,7,10;
+      (real_lt:real->real->bool) (x:real)
+      ((real_add:real->real->real) (x:real) (e:real)) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (CONV_TAC (LAND_CONV (ONCE_REWRITE_CONV [GSYM REAL_ADD_RID]))),2,8,7,11;
+      (real_lt:real->real->bool) (x:real)
+      ((real_add:real->real->real) (e:real) (x:real)) [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ONCE_REWRITE_TAC [REAL_ADD_SYM]),2,8,7,12;
+      (real_lt:real->real->bool) (e:real)
+      ((real_add:real->real->real) (y:real)
+      ((real_neg:real->real) (x:real))) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM real_sub]),2,8,7,7;
+      (real_lt:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_add:real->real->real) (e:real) (x:real))
+      ((real_neg:real->real) (x:real)))
+      ((real_add:real->real->real) (y:real)
+      ((real_neg:real->real) (x:real))) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_ADD_ASSOC; REAL_ADD_RINV; REAL_ADD_RID]),2,8,7,14;
+      (real_lt:real->real->bool)
+      ((real_add:real->real->real) (e:real) (x:real))
+      (y:real) [16] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_EQ_MP_TAC
+  (GEN (parse_term "y:real")
+     (GEN (parse_term "z:real")
+        (ISPECL [parse_term "y:real"; parse_term "z:real"; parse_term "-- x"]
+           REAL_LT_RADD)))),2,8,7,15;
+      (real_lt:real->real->bool) (x:real)
+      ((real_add:real->real->real) (e:real) (x:real)) /\
+      (real_lt:real->real->bool)
+      ((real_add:real->real->real) (e:real) (x:real))
+      (y:real) [17]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (STRIP_TAC),2,8,7,13,16;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "e + x")),2,8,7,17;
+    (?(e:real).
+         (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real) /\
+         (real_lt:real->real->bool) (e:real)
+         ((real_sub:real->real->real) (y:real) (x:real)))
+    ==> (?(z:real).
+             (real_lt:real->real->bool) (x:real) (z:real) /\
+             (real_lt:real->real->bool) (z:real) (y:real)) [18]
+      by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),2,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM MP_TAC),2,5,18;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_sub:real->real->real) (y:real) (x:real))
+  ==> (?(z:real).
+           (real_lt:real->real->bool) (x:real) (z:real) /\
+           (real_lt:real->real->bool) (z:real) (y:real)) [19]
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) ASSUME_TAC (MATCH_MP REAL_DOWN))),2,4;
+qed by MIZ3_HOL_BRANCHES [""] 2 (CLAIM (parse_term "&0 < y - x")),2,3,19;
+|miz}));;
 (* }}} *)
 
-let REAL_LT_EXISTS = prove(
+let REAL_LT_EXISTS = Miz3_inline.prove(
   `!x. ?y. x < y`,
 (* {{{ Proof *)
-  GEN_TAC THEN
-  EXISTS_TAC `x + &1` THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Rqe/rqe_real.ml:81:4:REAL_LT_EXISTS:0", {miz|!(x:real). ?(y:real). (real_lt:real->real->bool) (x:real) (y:real) [1]
+proof
+  let x be real;
+  (real_lt:real->real->bool) (x:real)
+  ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)) [2]
+    by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "x + &1")),2;
+|miz}));;
 (* }}} *)
 
-let REAL_GT_EXISTS = prove(
+let REAL_GT_EXISTS = Miz3_inline.prove(
   `!x. ?y. y < x`,
 (* {{{ Proof *)
-  GEN_TAC THEN
-  EXISTS_TAC `x - &1` THEN
-  REAL_ARITH_TAC);;
+  ("@binding:Rqe/rqe_real.ml:89:4:REAL_GT_EXISTS:0", {miz|!(x:real). ?(y:real). (real_lt:real->real->bool) (y:real) (x:real) [1]
+proof
+  let x be real;
+  (real_lt:real->real->bool)
+  ((real_sub:real->real->real) (x:real) ((real_of_num:num->real)1))
+  (x:real) [2] by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "x - &1")),2;
+|miz}));;
 (* }}} *)
 
 let REAL_DIV_DISTRIB_L = prove_by_refinement(
@@ -410,16 +498,22 @@ let REAL_NEG_DIV = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let REAL_GT_IMP_NZ = prove(
+let REAL_GT_IMP_NZ = Miz3_inline.prove(
   `!x. x < &0 ==> ~(x = &0)`,
 (* {{{ Proof *)
- REAL_ARITH_TAC);;
+ ("@binding:Rqe/rqe_real.ml:413:4:REAL_GT_IMP_NZ:0", {miz|!(x:real).
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> ~((x:real) = (real_of_num:num->real)0) [1] by REAL_ARITH_TAC;
+|miz}));;
 (* }}} *)
 
-let REAL_NEG_NZ = prove(
+let REAL_NEG_NZ = Miz3_inline.prove(
   `!x. x < &0 ==> ~(x = &0)`,
 (* {{{ Proof *)
-  REAL_ARITH_TAC);;
+  ("@binding:Rqe/rqe_real.ml:419:4:REAL_NEG_NZ:0", {miz|!(x:real).
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> ~((x:real) = (real_of_num:num->real)0) [1] by REAL_ARITH_TAC;
+|miz}));;
 (* }}} *)
 
 let PARITY_POW_LT = prove_by_refinement(

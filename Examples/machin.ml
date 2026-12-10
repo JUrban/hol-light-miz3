@@ -459,16 +459,51 @@ let BOUND_SUMPROD_RULE =
     `abs(x1) <= b1 /\ abs(x2) <= b2 ==> abs(x1 + x2) <= b1 + b2`
   and pth_sub = REAL_ARITH
     `abs(x1) <= b1 /\ abs(x2) <= b2 ==> abs(x1 - x2) <= b1 + b2`
-  and pth_mul = prove
+  and pth_mul = Miz3_inline.prove
    (`abs(x1) <= b1 /\ abs(x2) <= b2 ==> abs(x1 * x2) <= b1 * b2`,
-    REWRITE_TAC[REAL_ABS_MUL] THEN
-    SIMP_TAC[REAL_LE_MUL2; REAL_ABS_POS])
+    ("@binding:Examples/machin.ml:76:16:__miz3_local_3249:0", {miz|parameter x1 x2 b1 b2 be real;
+(real_le:real->real->bool) ((real_abs:real->real) (x1:real)) (b1:real) /\
+(real_le:real->real->bool) ((real_abs:real->real) (x2:real)) (b2:real)
+==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_mul:real->real->real) (x1:real) (x2:real)))
+    ((real_mul:real->real->real) (b1:real) (b2:real)) [1]
+proof
+  (real_le:real->real->bool) ((real_abs:real->real) (x1:real))
+  (b1:real) /\
+  (real_le:real->real->bool) ((real_abs:real->real) (x2:real))
+  (b2:real)
+  ==> (real_le:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (x1:real))
+      ((real_abs:real->real) (x2:real)))
+      ((real_mul:real->real->real) (b1:real) (b2:real)) [2]
+    by SIMP_TAC [REAL_LE_MUL2; REAL_ABS_POS];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ABS_MUL]),2;
+|miz}))
   and pth_neg = REAL_ARITH
     `abs(x1) <= b1 ==> abs(--x1) <= b1`
-  and pth_pow = prove
+  and pth_pow = Miz3_inline.prove
    (`abs(x) <= b1 ==> abs(x pow n) <= b1 pow n`,
-    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[REAL_ABS_POW] THEN
-    MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REWRITE_TAC[REAL_ABS_POS])
+    ("@binding:Examples/machin.ml:82:16:__miz3_local_3481:0", {miz|parameter x b1 be real;
+parameter n be num;
+(real_le:real->real->bool) ((real_abs:real->real) (x:real)) (b1:real)
+==> (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_pow:real->num->real) (x:real) (n:num)))
+    ((real_pow:real->num->real) (b1:real) (n:num)) [1]
+proof
+  assume (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+         (b1:real) [2];
+  (real_le:real->real->bool) ((real_of_num:num->real)0)
+  ((real_abs:real->real) (x:real)) /\
+  (real_le:real->real->bool) ((real_abs:real->real) (x:real)) (b1:real) [3]
+    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_ABS_POS]),2;
+  (real_le:real->real->bool)
+  ((real_pow:real->num->real) ((real_abs:real->real) (x:real)) (n:num))
+  ((real_pow:real->num->real) (b1:real) (n:num)) [4]
+    by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC REAL_POW_LE2),2,3;
+qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [REAL_ABS_POW]),2,4;
+|miz}))
   and pth_abs = REAL_ARITH `abs(x) <= b ==> abs(abs(x)) <= b`
   and pth_triv = REAL_ARITH `abs(x) <= abs(x)`
   and n_tm = `n:num` in
@@ -6323,10 +6358,17 @@ let ATN_ADD_CONV =
             else failwith "ATN_ADD_CONV: Atn of nonconstant";;
 
 let ATN_CMUL_CONV =
-  let pth_base = prove
+  let pth_base = Miz3_inline.prove
    (`(&0 * atn(x) = &0) /\
      (&1 * atn(x) = atn(x))`,
-    REWRITE_TAC[REAL_MUL_LZERO; REAL_MUL_LID])
+    ("@binding:Examples/machin.ml:595:17:__miz3_local_27272:0", {miz|parameter x be real;
+(real_mul:real->real->real) ((real_of_num:num->real)0)
+((atn:real->real) (x:real)) =
+(real_of_num:num->real)0 /\
+(real_mul:real->real->real) ((real_of_num:num->real)1)
+((atn:real->real) (x:real)) =
+(atn:real->real) (x:real) [1] by REWRITE_TAC [REAL_MUL_LZERO; REAL_MUL_LID];
+|miz}))
   and pth_0,pth_1 = (CONJ_PAIR o prove)
    (`(&(NUMERAL(BIT0 n)) * atn(x) =
       &(NUMERAL n) * atn(x) + &(NUMERAL n) * atn(x)) /\

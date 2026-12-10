@@ -550,15 +550,191 @@ let NORMALIZE_PAIR = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let POLY_NORMALIZE = prove
+let POLY_NORMALIZE = Miz3_inline.prove
  (`!p. poly (normalize p) = poly p`,
 (* {{{ Proof *)
-  LIST_INDUCT_TAC THEN REWRITE_TAC[normalize; poly] THEN
-  ASM_CASES_TAC `h = &0` THEN ASM_REWRITE_TAC[] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[poly; FUN_EQ_THM] THEN
-  UNDISCH_TAC `poly (normalize t) = poly t` THEN
-  DISCH_THEN(SUBST1_TAC o SYM) THEN ASM_REWRITE_TAC[poly] THEN
-  REWRITE_TAC[REAL_MUL_RZERO; REAL_ADD_LID]);;
+  ("@binding:Rqe/asym.ml:553:4:POLY_NORMALIZE:0", {miz|!(p:(real)list).
+    (poly:(real)list->real->real)
+    ((normalize:(real)list->(real)list) (p:(real)list)) =
+    (poly:(real)list->real->real) (p:(real)list) [1]
+proof
+  (poly:(real)list->real->real) ((normalize:(real)list->(real)list) []) =
+  (poly:(real)list->real->real) [] [2] by REWRITE_TAC [normalize; poly];
+  !(h:real) (t:(real)list).
+      (poly:(real)list->real->real)
+      ((normalize:(real)list->(real)list) (t:(real)list)) =
+      (poly:(real)list->real->real) (t:(real)list)
+      ==> (poly:(real)list->real->real)
+          ((normalize:(real)list->(real)list)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) =
+          (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [3]
+  proof
+    let h be real;
+    let t be (real)list;
+    assume (poly:(real)list->real->real)
+           ((normalize:(real)list->(real)list) (t:(real)list)) =
+           (poly:(real)list->real->real) (t:(real)list) [4];
+    (h:real) = (real_of_num:num->real)0
+    ==> (poly:(real)list->real->real)
+        (if (normalize:(real)list->(real)list) (t:(real)list) = []
+         then if (h:real) = (real_of_num:num->real)0
+              then []
+              else [(h:real)]
+         else (CONS:real->(real)list->(real)list) (h:real)
+              ((normalize:(real)list->(real)list) (t:(real)list))) =
+        (poly:(real)list->real->real)
+        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [5]
+    proof
+      assume (h:real) = (real_of_num:num->real)0 [6];
+      (normalize:(real)list->(real)list) (t:(real)list) = []
+      ==> (poly:(real)list->real->real) [] =
+          (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list)
+           ((real_of_num:num->real)0)
+          (t:(real)list)) [7]
+      proof
+        assume (normalize:(real)list->(real)list) (t:(real)list) = [] [8];
+        !(x:real).
+            (real_of_num:num->real)0 =
+            (real_add:real->real->real) ((real_of_num:num->real)0)
+            ((real_mul:real->real->real) (x:real)
+            ((real_of_num:num->real)0)) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_MUL_RZERO; REAL_ADD_LID]),6,8;
+        !(x:real).
+            (real_of_num:num->real)0 =
+            (real_add:real->real->real) ((real_of_num:num->real)0)
+            ((real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real)
+             ((normalize:(real)list->(real)list) (t:(real)list))
+            (x:real))) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [poly]),6,8,9;
+        (poly:(real)list->real->real)
+        ((normalize:(real)list->(real)list) (t:(real)list)) =
+        (poly:(real)list->real->real) (t:(real)list)
+        ==> (!(x:real).
+                 (real_of_num:num->real)0 =
+                 (real_add:real->real->real) ((real_of_num:num->real)0)
+                 ((real_mul:real->real->real) (x:real)
+                 ((poly:(real)list->real->real) (t:(real)list)
+                 (x:real)))) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),6,8,10;
+        !(x:real).
+            (real_of_num:num->real)0 =
+            (real_add:real->real->real) ((real_of_num:num->real)0)
+            ((real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) [12]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "poly (normalize t) = poly t")),4,6,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [poly; FUN_EQ_THM]),4,6,8,12;
+      ~((normalize:(real)list->(real)list) (t:(real)list) = [])
+      ==> (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list)
+           ((real_of_num:num->real)0)
+          ((normalize:(real)list->(real)list) (t:(real)list))) =
+          (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list)
+           ((real_of_num:num->real)0)
+          (t:(real)list)) [13]
+      proof
+        assume ~((normalize:(real)list->(real)list) (t:(real)list) =
+                 []) [14];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [poly; FUN_EQ_THM]),4,6,14;
+      (poly:(real)list->real->real)
+      (if (normalize:(real)list->(real)list) (t:(real)list) = []
+       then []
+       else (CONS:real->(real)list->(real)list)
+            ((real_of_num:num->real)0)
+            ((normalize:(real)list->(real)list) (t:(real)list))) =
+      (poly:(real)list->real->real)
+      ((CONS:real->(real)list->(real)list) ((real_of_num:num->real)0)
+      (t:(real)list)) [15]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),4,6,7,13;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,6,15;
+    ~((h:real) = (real_of_num:num->real)0)
+    ==> (poly:(real)list->real->real)
+        (if (normalize:(real)list->(real)list) (t:(real)list) = []
+         then if (h:real) = (real_of_num:num->real)0
+              then []
+              else [(h:real)]
+         else (CONS:real->(real)list->(real)list) (h:real)
+              ((normalize:(real)list->(real)list) (t:(real)list))) =
+        (poly:(real)list->real->real)
+        ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [16]
+    proof
+      assume ~((h:real) = (real_of_num:num->real)0) [17];
+      (normalize:(real)list->(real)list) (t:(real)list) = []
+      ==> (poly:(real)list->real->real) [(h:real)] =
+          (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [18]
+      proof
+        assume (normalize:(real)list->(real)list) (t:(real)list) = [] [19];
+        !(x:real).
+            (real_add:real->real->real) (h:real)
+            ((real_mul:real->real->real) (x:real)
+            ((real_of_num:num->real)0)) =
+            (real_add:real->real->real) (h:real)
+            ((real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real)
+             ((normalize:(real)list->(real)list) (t:(real)list))
+            (x:real))) [20]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [poly]),17,19;
+        (poly:(real)list->real->real)
+        ((normalize:(real)list->(real)list) (t:(real)list)) =
+        (poly:(real)list->real->real) (t:(real)list)
+        ==> (!(x:real).
+                 (real_add:real->real->real) (h:real)
+                 ((real_mul:real->real->real) (x:real)
+                 ((real_of_num:num->real)0)) =
+                 (real_add:real->real->real) (h:real)
+                 ((real_mul:real->real->real) (x:real)
+                 ((poly:(real)list->real->real) (t:(real)list)
+                 (x:real)))) [21]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),17,19,20;
+        !(x:real).
+            (real_add:real->real->real) (h:real)
+            ((real_mul:real->real->real) (x:real)
+            ((real_of_num:num->real)0)) =
+            (real_add:real->real->real) (h:real)
+            ((real_mul:real->real->real) (x:real)
+            ((poly:(real)list->real->real) (t:(real)list) (x:real))) [22]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (UNDISCH_TAC (parse_term "poly (normalize t) = poly t")),4,17,19,21;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [poly; FUN_EQ_THM]),4,17,19,22;
+      ~((normalize:(real)list->(real)list) (t:(real)list) = [])
+      ==> (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list) (h:real)
+          ((normalize:(real)list->(real)list) (t:(real)list))) =
+          (poly:(real)list->real->real)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [23]
+      proof
+        assume ~((normalize:(real)list->(real)list) (t:(real)list) =
+                 []) [24];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [poly; FUN_EQ_THM]),4,17,24;
+      (poly:(real)list->real->real)
+      (if (normalize:(real)list->(real)list) (t:(real)list) = []
+       then [(h:real)]
+       else (CONS:real->(real)list->(real)list) (h:real)
+            ((normalize:(real)list->(real)list) (t:(real)list))) =
+      (poly:(real)list->real->real)
+      ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [25]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),4,17,18,23;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,17,25;
+    (poly:(real)list->real->real)
+    (if (normalize:(real)list->(real)list) (t:(real)list) = []
+     then if (h:real) = (real_of_num:num->real)0
+          then []
+          else [(h:real)]
+     else (CONS:real->(real)list->(real)list) (h:real)
+          ((normalize:(real)list->(real)list) (t:(real)list))) =
+    (poly:(real)list->real->real)
+    ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list)) [26]
+      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "h = &0")),4,5,16;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [normalize; poly]),4,26;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+|miz}));;
 (* }}} *)
 
 let NORMAL_CONS = prove_by_refinement(

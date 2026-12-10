@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/lagrange1.ml": "9d4e0abb737db2a4d8d306f96fa960c34bb0226fb11b3647c23546f46b3b26a5"
+  },
+  "loads": [
+    "miz3/Samples/lagrange1.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

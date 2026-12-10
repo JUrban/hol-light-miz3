@@ -1968,26 +1968,217 @@ let LEADSTO_cor3 = prove_thm
   ("LEADSTO_cor3",
    (`!(p:'a->bool) q st Pr.
         (p LEADSTO q)(CONS st  Pr) = ((p  /\*  (Not q)) LEADSTO q)(CONS st  Pr)`),
-   REPEAT GEN_TAC THEN
-   EQ_TAC THEN
-   REPEAT STRIP_TAC THENL
-    [
-     ASSUME_TAC (REWRITE_RULE [NOT_NOT_lemma]
-      (SPECL [(`Not (q:'a->bool)`); (`CONS (st:'a->'a) Pr`)] UNLESS_thm2)) THEN
-     IMP_RES_TAC LEADSTO_thm29 THEN
-     ASSUME_TAC (REWRITE_RULE [P_AND_NOT_P_lemma]
-      (ASSUME (`(((p:'a->bool) /\* (Not q)) LEADSTO
-                 ((q /\* (Not q)) \/* q))(CONS st Pr)`))) THEN
-     ACCEPT_TAC (REWRITE_RULE [OR_False_lemma]
-      (ONCE_REWRITE_RULE [OR_COMM_lemma] (ASSUME
-        (`(((p:'a->bool) /\* (Not q)) LEADSTO (False \/* q))(CONS st Pr)`))))
-    ;
-     ASSUME_TAC (MP
-      (SPECL [(`(p:'a->bool) /\* q`); (`q:'a->bool`); (`st:'a->'a`); (`Pr:('a->'a)list`)]
-              LEADSTO_thm25)
-      (SPECL [(`p:'a->bool`); (`q:'a->bool`)] AND_IMPLY_WEAK_lemma)) THEN
-     IMP_RES_TAC LEADSTO_cor1
-    ]);;
+   (Miz3_inline.tactic ("@binding:Unity/mk_leadsto.ml:1637:4:LEADSTO_cor3:0", {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->'a)->bool)->bool)
+     (\(st :'a->'a).
+      (((!) :(('a->'a)list->bool)->bool)
+       (\(Pr :('a->'a)list).
+        ((((=) :bool->bool->bool)
+          (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+            (Pr :('a->'a)list))))
+         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+             ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+           (q :'a->bool))
+          (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+           (Pr :('a->'a)list)))))))))))) [1]
+proof
+  let p q be 'a->bool;
+  let st be 'a->'a;
+  let Pr be ('a->'a)list;
+  ((((==>) :bool->bool->bool)
+    (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+       (p :'a->bool)) (q :'a->bool))
+     (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+      (Pr :('a->'a)list))))
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+       ((Not :('a->bool)->'a->bool) (q :'a->bool)))) (q :'a->bool))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list)))) [2]
+  proof
+    assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              (p :'a->bool)) (q :'a->bool))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list))) [3];
+    ((((==>) :bool->bool->bool)
+      (((!) :(('a->bool)->bool)->bool)
+       (\(q' :'a->bool).
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+          ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+             ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+           (q' :'a->bool)))
+         (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+          (Pr :('a->'a)list))))))
+     ((((==>) :bool->bool->bool)
+       (((!) :(('a->bool)->bool)->bool)
+        (\(q' :'a->bool).
+         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+              ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                (p :'a->bool))
+               ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+             ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+           ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+             ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (q :'a->bool))
+                  ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+                (q :'a->bool)))
+              ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+            (q' :'a->bool)))
+          (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+           (Pr :('a->'a)list))))))
+      ((((==>) :bool->bool->bool)
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+          ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+             ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+           (q :'a->bool)))
+         (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+          (Pr :('a->'a)list))))
+       ((((==>) :bool->bool->bool)
+         (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            ((Not :('a->bool)->'a->bool) (q :'a->bool))) (q :'a->bool))
+          (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+           (Pr :('a->'a)list))))
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+          (q :'a->bool))
+         (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+          (Pr :('a->'a)list))))))) [4]
+    proof
+      assume (((!) :(('a->bool)->bool)->bool)
+              (\(q' :'a->bool).
+               (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (p :'a->bool))
+                   ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+                 ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                   ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                     (q :'a->bool))
+                    ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+                  (q' :'a->bool)))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))))) [5];
+      assume (((!) :(('a->bool)->bool)->bool)
+              (\(q' :'a->bool).
+               (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                      (p :'a->bool))
+                     ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+                   ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+                 ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                   ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                     ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                       ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                         (q :'a->bool))
+                        ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+                      (q :'a->bool)))
+                    ((Not :('a->bool)->'a->bool) (q' :'a->bool))))
+                  (q' :'a->bool)))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))))) [6];
+      assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  (p :'a->bool))
+                 ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (q :'a->bool))
+                  ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+                (q :'a->bool)))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))) [7];
+      assume (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((Not :('a->bool)->'a->bool) (q :'a->bool)))
+               (q :'a->bool))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))) [8];
+      ((((==>) :bool->bool->bool)
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+          ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+            (False :'a->bool)) (q :'a->bool)))
+         (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+          (Pr :('a->'a)list))))
+       (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+           ((Not :('a->bool)->'a->bool) (q :'a->bool)))) (q :'a->bool))
+        (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+         (Pr :('a->'a)list)))) [9]
+      proof
+        assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (p :'a->bool))
+                   ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+                 ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                   (False :'a->bool)) (q :'a->bool)))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))) [10];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ACCEPT_TAC
+  (REWRITE_RULE [OR_False_lemma]
+     (ONCE_REWRITE_RULE [OR_COMM_lemma]
+        (ASSUME
+           (parse_term
+              "(((p:'a->bool) /\\* (Not q)) LEADSTO (False \\/* q))(CONS st Pr)"))))),3,8,7,6,5,10;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASSUME_TAC
+  (REWRITE_RULE [P_AND_NOT_P_lemma]
+     (ASSUME
+        (parse_term
+           "(((p:'a->bool) /\\* (Not q)) LEADSTO\n                 ((q /\\* (Not q)) \\/* q))(CONS st Pr)")))),3,8,7,6,5,9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (then_
+  (ASSUME_TAC
+     (REWRITE_RULE [NOT_NOT_lemma]
+        (SPECL
+           [parse_term "Not (q:'a->bool)"; parse_term "CONS (st:'a->'a) Pr"]
+           UNLESS_thm2))) (IMP_RES_TAC LEADSTO_thm29)),3,4;
+  ((((==>) :bool->bool->bool)
+    (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+       ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+        ((Not :('a->bool)->'a->bool) (q :'a->bool)))) (q :'a->bool))
+     (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+      (Pr :('a->'a)list))))
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      (p :'a->bool)) (q :'a->bool))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list)))) [11]
+  proof
+    assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                (p :'a->bool))
+               ((Not :('a->bool)->'a->bool) (q :'a->bool))))
+             (q :'a->bool))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list))) [12];
+  qed by MIZ3_HOL_CONTEXT [""] (then_
+  (ASSUME_TAC
+     (MP
+        (SPECL
+           [parse_term "(p:'a->bool) /\\* q";
+           parse_term "q:'a->bool";
+           parse_term "st:'a->'a";
+           parse_term "Pr:('a->'a)list"] LEADSTO_thm25)
+        (SPECL [parse_term "p:'a->bool"; parse_term "q:'a->bool"]
+           AND_IMPLY_WEAK_lemma))) (IMP_RES_TAC LEADSTO_cor1)),12;
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,11;
+|miz})));;
 
 
 (* Prove:
@@ -2019,22 +2210,251 @@ let LEADSTO_cor5 = prove_thm
    (`!(p:'a->bool) q r st Pr.
           ((p /\* q) LEADSTO r)(CONS st Pr)
                ==> (p LEADSTO ((Not q) \/* r))(CONS st Pr)`),
-   REPEAT STRIP_TAC THEN
-   ONCE_REWRITE_TAC [LEADSTO_cor3] THEN
-   REWRITE_TAC [NOT_OR_AND_NOT_lemma; NOT_NOT_lemma] THEN
-   ASSUME_TAC (REWRITE_RULE [NOT_NOT_lemma]
-    (SPECL [(`Not (r:'a->bool)`); (`CONS (st:'a->'a) Pr`)] UNLESS_thm2)) THEN
-   IMP_RES_TAC LEADSTO_thm29 THEN
-   ASSUME_TAC (REWRITE_RULE [AND_ASSOC_lemma; P_AND_NOT_P_lemma] (ASSUME
-    (`((((p:'a->bool) /\* q) /\* (Not r)) LEADSTO ((r /\* (Not r)) \/* r))
-                                               (CONS st Pr)`))) THEN
-   ASSUME_TAC (REWRITE_RULE [OR_False_lemma] (ONCE_REWRITE_RULE
-    [OR_COMM_lemma] (ASSUME (`(((p:'a->bool) /\* (q /\* (Not r))) LEADSTO
-                             (False \/* r))(CONS st Pr)`)))) THEN
-   ASSUME_TAC (MP
-    (SPEC_ALL (SPECL [(`r:'a->bool`); (`(Not (q:'a->bool)) \/* r`)] LEADSTO_thm25))
-    (SPECL [(`r:'a->bool`); (`Not (q:'a->bool)`)] SYM_OR_IMPLY_WEAK_lemma)) THEN
-   IMP_RES_TAC LEADSTO_thm1);;
+   (Miz3_inline.tactic ("@binding:Unity/mk_leadsto.ml:1687:4:LEADSTO_cor5:0", {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(r :'a->bool).
+      (((!) :(('a->'a)->bool)->bool)
+       (\(st :'a->'a).
+        (((!) :(('a->'a)list->bool)->bool)
+         (\(Pr :('a->'a)list).
+          ((((==>) :bool->bool->bool)
+            (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (p :'a->bool)) (q :'a->bool))) (r :'a->bool))
+             (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+               (st :'a->'a)) (Pr :('a->'a)list))))
+           (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              (p :'a->bool))
+             ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+               ((Not :('a->bool)->'a->bool) (q :'a->bool)))
+              (r :'a->bool)))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list)))))))))))))) [1]
+proof
+  let p q r be 'a->bool;
+  let st be 'a->'a;
+  let Pr be ('a->'a)list;
+  assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+             (q :'a->bool))) (r :'a->bool))
+          (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+           (Pr :('a->'a)list))) [2];
+  ((((==>) :bool->bool->bool)
+    (((!) :(('a->bool)->bool)->bool)
+     (\(r' :'a->bool).
+      (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+         ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            (q :'a->bool)))
+          ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+        ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (r :'a->bool))
+           ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+         (r' :'a->bool)))
+       (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+        (Pr :('a->'a)list))))))
+   ((((==>) :bool->bool->bool)
+     (((!) :(('a->bool)->bool)->bool)
+      (\(r' :'a->bool).
+       (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+              ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                (p :'a->bool)) (q :'a->bool)))
+             ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+           ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+         ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+             ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (r :'a->bool))
+                ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+              (r :'a->bool)))
+            ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+          (r' :'a->bool)))
+        (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+         (Pr :('a->'a)list))))))
+    ((((==>) :bool->bool->bool)
+      (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+         ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            (q :'a->bool)))
+          ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+        ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (r :'a->bool))
+           ((Not :('a->bool)->'a->bool) (r :'a->bool)))) (r :'a->bool)))
+       (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+        (Pr :('a->'a)list))))
+     ((((==>) :bool->bool->bool)
+       (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+          ((Not :('a->bool)->'a->bool) (r :'a->bool))) (r :'a->bool))
+        (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+         (Pr :('a->'a)list))))
+      (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+         ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+           ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+        ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+          ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))
+       (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+        (Pr :('a->'a)list))))))) [3]
+  proof
+    assume (((!) :(('a->bool)->bool)->bool)
+            (\(r' :'a->bool).
+             (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (p :'a->bool)) (q :'a->bool)))
+                 ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (r :'a->bool))
+                  ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+                (r' :'a->bool)))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))))) [4];
+    assume (((!) :(('a->bool)->bool)->bool)
+            (\(r' :'a->bool).
+             (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                      (p :'a->bool)) (q :'a->bool)))
+                   ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+                 ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                     ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                       (r :'a->bool))
+                      ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+                    (r :'a->bool)))
+                  ((Not :('a->bool)->'a->bool) (r' :'a->bool))))
+                (r' :'a->bool)))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))))) [5];
+    assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  (p :'a->bool)) (q :'a->bool)))
+               ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+             ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (r :'a->bool))
+                ((Not :('a->bool)->'a->bool) (r :'a->bool))))
+              (r :'a->bool)))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list))) [6];
+    assume (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              ((Not :('a->bool)->'a->bool) (r :'a->bool)))
+             (r :'a->bool))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list))) [7];
+    ((((==>) :bool->bool->bool)
+      (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+         ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+           ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+        ((((\/*) :('a->bool)->('a->bool)->'a->bool) (False :'a->bool))
+         (r :'a->bool)))
+       (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+        (Pr :('a->'a)list))))
+     (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+        ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+         ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+          ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+       ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+         ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))
+      (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+       (Pr :('a->'a)list)))) [8]
+    proof
+      assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  (p :'a->bool))
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (q :'a->bool))
+                  ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 (False :'a->bool)) (r :'a->bool)))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))) [9];
+      ((((==>) :bool->bool->bool)
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+             ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+          (r :'a->bool))
+         (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+          (Pr :('a->'a)list))))
+       (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+          ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+           ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+            ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+         ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+           ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))
+        (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+         (Pr :('a->'a)list)))) [10]
+      proof
+        assume (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (p :'a->bool))
+                   ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                     (q :'a->bool))
+                    ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+                 (r :'a->bool))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))) [11];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (then_
+  (ASSUME_TAC
+     (MP
+        (SPEC_ALL
+           (SPECL
+              [parse_term "r:'a->bool";
+              parse_term "(Not (q:'a->bool)) \\/* r"] LEADSTO_thm25))
+        (SPECL [parse_term "r:'a->bool"; parse_term "Not (q:'a->bool)"]
+           SYM_OR_IMPLY_WEAK_lemma))) (IMP_RES_TAC LEADSTO_thm1)),2,7,6,5,4,9,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASSUME_TAC
+  (REWRITE_RULE [OR_False_lemma]
+     (ONCE_REWRITE_RULE [OR_COMM_lemma]
+        (ASSUME
+           (parse_term
+              "(((p:'a->bool) /\\* (q /\\* (Not r))) LEADSTO\n                             (False \\/* r))(CONS st Pr)"))))),2,7,6,5,4,9,10;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASSUME_TAC
+  (REWRITE_RULE [AND_ASSOC_lemma; P_AND_NOT_P_lemma]
+     (ASSUME
+        (parse_term
+           "((((p:'a->bool) /\\* q) /\\* (Not r)) LEADSTO ((r /\\* (Not r)) \\/* r))\n                                               (CONS st Pr)")))),2,7,6,5,4,8;
+  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+     ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+      ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+       ((Not :('a->bool)->'a->bool) (r :'a->bool)))))
+    ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+      ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))
+   (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+    (Pr :('a->'a)list))) [12] by MIZ3_HOL_BRANCHES [""] 1 (then_
+  (ASSUME_TAC
+     (REWRITE_RULE [NOT_NOT_lemma]
+        (SPECL
+           [parse_term "Not (r:'a->bool)"; parse_term "CONS (st:'a->'a) Pr"]
+           UNLESS_thm2))) (IMP_RES_TAC LEADSTO_thm29)),2,3;
+  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+     ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+      ((Not :('a->bool)->'a->bool)
+       ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+         ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))))
+    ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+      ((Not :('a->bool)->'a->bool) (q :'a->bool))) (r :'a->bool)))
+   (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+    (Pr :('a->'a)list))) [13]
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [NOT_OR_AND_NOT_lemma; NOT_NOT_lemma]),2,12;
+qed by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [LEADSTO_cor3]),2,13;
+|miz})));;
 
 
 (* Prove:

@@ -61,9 +61,11 @@ let CHOP_LIST = new_recursive_definition num_RECURSION
      let a,b = CHOP_LIST n (TL l) in
       CONS (HD l) a,b)`;;
 
-let REM_NIL = prove(
+let REM_NIL = Miz3_inline.prove(
  `REMOVE x [] = []`,
- MESON_TAC[REMOVE]);;
+ ("@binding:Rqe/rqe_list.ml:64:4:REM_NIL:0", {miz|parameter x be ?177602;
+(REMOVE:?177602->(?177602)list->(?177602)list) (x:?177602) [] = [] [1] by MESON_TAC [REMOVE];
+|miz}));;
 
 let REM_FALSE = prove_by_refinement(
  `!x l. ~(MEM x (REMOVE x l))`,

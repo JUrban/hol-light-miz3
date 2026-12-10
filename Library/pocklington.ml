@@ -11971,99 +11971,99 @@ let NPRODUCT_CMUL = Miz3_inline.prove
  (`!s a c.
         FINITE s
         ==> nproduct s (\m. c * a(m)) = c EXP (CARD s) * nproduct s a`,
-  ("@binding:Library/pocklington.ml:1380:4:NPRODUCT_CMUL:0", {miz|!(s:?165578->bool) (a:?165578->num) (c:num).
-    (FINITE:(?165578->bool)->bool) (s:?165578->bool)
-    ==> (nproduct:(?165578->bool)->(?165578->num)->num)
-        (s:?165578->bool)
-        (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
-        (c:num) EXP (CARD:(?165578->bool)->num) (s:?165578->bool) *
-        (nproduct:(?165578->bool)->(?165578->num)->num)
-        (s:?165578->bool)
-        (a:?165578->num) [1]
+  ("@binding:Library/pocklington.ml:1380:4:NPRODUCT_CMUL:0", {miz|!(s:?177228->bool) (a:?177228->num) (c:num).
+    (FINITE:(?177228->bool)->bool) (s:?177228->bool)
+    ==> (nproduct:(?177228->bool)->(?177228->num)->num)
+        (s:?177228->bool)
+        (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
+        (c:num) EXP (CARD:(?177228->bool)->num) (s:?177228->bool) *
+        (nproduct:(?177228->bool)->(?177228->num)->num)
+        (s:?177228->bool)
+        (a:?177228->num) [1]
 proof
-  !(x:?165578) (s:?165578->bool).
-      (!(a:?165578->num) (c:num).
-           (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+  !(x:?177228) (s:?177228->bool).
+      (!(a:?177228->num) (c:num).
+           (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
            ((*):num->num->num)
-           (s:?165578->bool)
-           (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
-           (c:num) EXP (CARD:(?165578->bool)->num) (s:?165578->bool) *
-           (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+           (s:?177228->bool)
+           (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
+           (c:num) EXP (CARD:(?177228->bool)->num) (s:?177228->bool) *
+           (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
            ((*):num->num->num)
-           (s:?165578->bool)
-           (a:?165578->num)) /\
-      ~((x:?165578) IN (s:?165578->bool)) /\
-      (FINITE:(?165578->bool)->bool) (s:?165578->bool)
-      ==> (!(a:?165578->num) (c:num).
-               ((c:num) * (a:?165578->num) (x:?165578)) *
+           (s:?177228->bool)
+           (a:?177228->num)) /\
+      ~((x:?177228) IN (s:?177228->bool)) /\
+      (FINITE:(?177228->bool)->bool) (s:?177228->bool)
+      ==> (!(a:?177228->num) (c:num).
+               ((c:num) * (a:?177228->num) (x:?177228)) *
                (c:num) EXP
-               (CARD:(?165578->bool)->num) (s:?165578->bool) *
-               (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+               (CARD:(?177228->bool)->num) (s:?177228->bool) *
+               (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                ((*):num->num->num)
-               (s:?165578->bool)
-               (a:?165578->num) =
+               (s:?177228->bool)
+               (a:?177228->num) =
                ((c:num) *
                 (c:num) EXP
-                (CARD:(?165578->bool)->num) (s:?165578->bool)) *
-               (a:?165578->num) (x:?165578) *
-               (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+                (CARD:(?177228->bool)->num) (s:?177228->bool)) *
+               (a:?177228->num) (x:?177228) *
+               (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                ((*):num->num->num)
-               (s:?165578->bool)
-               (a:?165578->num)) [2] by REWRITE_TAC [MULT_AC];
-  (!(a:?165578->num) (c:num).
-       (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+               (s:?177228->bool)
+               (a:?177228->num)) [2] by REWRITE_TAC [MULT_AC];
+  (!(a:?177228->num) (c:num).
+       (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
        ((*):num->num->num)
        {}
-       (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
-       (c:num) EXP (CARD:(?165578->bool)->num) {} *
-       (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+       (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
+       (c:num) EXP (CARD:(?177228->bool)->num) {} *
+       (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
        ((*):num->num->num)
        {}
-       (a:?165578->num)) /\
-  (!(x:?165578) (s:?165578->bool).
-       (!(a:?165578->num) (c:num).
-            (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+       (a:?177228->num)) /\
+  (!(x:?177228) (s:?177228->bool).
+       (!(a:?177228->num) (c:num).
+            (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
             ((*):num->num->num)
-            (s:?165578->bool)
-            (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
-            (c:num) EXP (CARD:(?165578->bool)->num) (s:?165578->bool) *
-            (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+            (s:?177228->bool)
+            (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
+            (c:num) EXP (CARD:(?177228->bool)->num) (s:?177228->bool) *
+            (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
             ((*):num->num->num)
-            (s:?165578->bool)
-            (a:?165578->num)) /\
-       ~((x:?165578) IN (s:?165578->bool)) /\
-       (FINITE:(?165578->bool)->bool) (s:?165578->bool)
-       ==> (!(a:?165578->num) (c:num).
-                (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+            (s:?177228->bool)
+            (a:?177228->num)) /\
+       ~((x:?177228) IN (s:?177228->bool)) /\
+       (FINITE:(?177228->bool)->bool) (s:?177228->bool)
+       ==> (!(a:?177228->num) (c:num).
+                (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                 ((*):num->num->num)
-                ((x:?165578) INSERT (s:?165578->bool))
-                (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
+                ((x:?177228) INSERT (s:?177228->bool))
+                (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
                 (c:num) EXP
-                (CARD:(?165578->bool)->num)
-                ((x:?165578) INSERT (s:?165578->bool)) *
-                (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+                (CARD:(?177228->bool)->num)
+                ((x:?177228) INSERT (s:?177228->bool)) *
+                (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                 ((*):num->num->num)
-                ((x:?165578) INSERT (s:?165578->bool))
-                (a:?165578->num))) [3] by MIZ3_HOL_BRANCHES [] 1 (ASM_SIMP_TAC
+                ((x:?177228) INSERT (s:?177228->bool))
+                (a:?177228->num))) [3] by MIZ3_HOL_BRANCHES [] 1 (ASM_SIMP_TAC
   [ITERATE_CLAUSES;
   MONOIDAL_MUL;
   NEUTRAL_MUL;
   CARD_CLAUSES;
   EXP;
   MULT_CLAUSES]),2;
-  !(s:?165578->bool).
-      (FINITE:(?165578->bool)->bool) (s:?165578->bool)
-      ==> (!(a:?165578->num) (c:num).
-               (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+  !(s:?177228->bool).
+      (FINITE:(?177228->bool)->bool) (s:?177228->bool)
+      ==> (!(a:?177228->num) (c:num).
+               (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                ((*):num->num->num)
-               (s:?165578->bool)
-               (\(m:?165578). (c:num) * (a:?165578->num) (m:?165578)) =
+               (s:?177228->bool)
+               (\(m:?177228). (c:num) * (a:?177228->num) (m:?177228)) =
                (c:num) EXP
-               (CARD:(?165578->bool)->num) (s:?165578->bool) *
-               (iterate:(num->num->num)->(?165578->bool)->(?165578->num)->num)
+               (CARD:(?177228->bool)->num) (s:?177228->bool) *
+               (iterate:(num->num->num)->(?177228->bool)->(?177228->num)->num)
                ((*):num->num->num)
-               (s:?165578->bool)
-               (a:?165578->num)) [4]
+               (s:?177228->bool)
+               (a:?177228->num)) [4]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC FINITE_INDUCT_STRONG),3;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct; RIGHT_FORALL_IMP_THM]),4;
@@ -12075,18 +12075,18 @@ let ITERATE_OVER_COPRIME = Miz3_inline.prove
         (!x y. (x == y) (mod n) ==> f x = f y)
         ==> iterate op {d | coprime(d,n) /\ d < n} (\m. f(k * m)) =
             iterate op {d | coprime(d,n) /\ d < n} f`,
-  ("@binding:Library/pocklington.ml:1390:4:ITERATE_OVER_COPRIME:0", {miz|(((!) :((?165762->?165762->?165762)->bool)->bool)
- (\(op :?165762->?165762->?165762).
-  (((!) :((num->?165762)->bool)->bool)
-   (\(f :num->?165762).
+  ("@binding:Library/pocklington.ml:1390:4:ITERATE_OVER_COPRIME:0", {miz|(((!) :((?177412->?177412->?177412)->bool)->bool)
+ (\(op :?177412->?177412->?177412).
+  (((!) :((num->?177412)->bool)->bool)
+   (\(f :num->?177412).
     (((!) :(num->bool)->bool)
      (\(n :num).
       (((!) :(num->bool)->bool)
        (\(k :num).
         ((((==>) :bool->bool->bool)
           ((((/\) :bool->bool->bool)
-            ((monoidal :(?165762->?165762->?165762)->bool)
-             (op :?165762->?165762->?165762)))
+            ((monoidal :(?177412->?177412->?177412)->bool)
+             (op :?177412->?177412->?177412)))
            ((((/\) :bool->bool->bool)
              ((num_coprime :num#num->bool)
               ((((,) :num->num->num#num) (k :num)) (n :num))))
@@ -12098,12 +12098,12 @@ let ITERATE_OVER_COPRIME = Miz3_inline.prove
                   (((((==) :num->num->(num->num->bool)->bool) (x :num))
                     (y :num))
                    ((num_mod :num->num->num->bool) (n :num))))
-                 ((((=) :?165762->?165762->bool)
-                   ((f :num->?165762) (x :num)))
-                  ((f :num->?165762) (y :num)))))))))))
-         ((((=) :?165762->?165762->bool)
-           ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-              (op :?165762->?165762->?165762))
+                 ((((=) :?177412->?177412->bool)
+                   ((f :num->?177412) (x :num)))
+                  ((f :num->?177412) (y :num)))))))))))
+         ((((=) :?177412->?177412->bool)
+           ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+              (op :?177412->?177412->?177412))
              ((GSPEC :(num->bool)->num->bool)
               (\(v :num).
                (((?) :(num->bool)->bool)
@@ -12115,10 +12115,10 @@ let ITERATE_OVER_COPRIME = Miz3_inline.prove
                     ((((<) :num->num->bool) (d :num)) (n :num))))
                   (d :num)))))))
             (\(m :num).
-             ((f :num->?165762)
+             ((f :num->?177412)
               ((((*) :num->num->num) (k :num)) (m :num))))))
-          ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-             (op :?165762->?165762->?165762))
+          ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+             (op :?177412->?177412->?177412))
             ((GSPEC :(num->bool)->num->bool)
              (\(v :num).
               (((?) :(num->bool)->bool)
@@ -12128,20 +12128,20 @@ let ITERATE_OVER_COPRIME = Miz3_inline.prove
                     ((num_coprime :num#num->bool)
                      ((((,) :num->num->num#num) (d :num)) (n :num))))
                    ((((<) :num->num->bool) (d :num)) (n :num))))
-                 (d :num))))))) (f :num->?165762)))))))))))) [1]
+                 (d :num))))))) (f :num->?177412)))))))))))) [1]
 proof
   (((!) :(num->bool)->bool)
    (\(k :num).
     (((!) :(num->bool)->bool)
      (\(n :num).
-      (((!) :((?165762->?165762->?165762)->bool)->bool)
-       (\(op :?165762->?165762->?165762).
-        (((!) :((num->?165762)->bool)->bool)
-         (\(f :num->?165762).
+      (((!) :((?177412->?177412->?177412)->bool)->bool)
+       (\(op :?177412->?177412->?177412).
+        (((!) :((num->?177412)->bool)->bool)
+         (\(f :num->?177412).
           ((((==>) :bool->bool->bool)
             ((((/\) :bool->bool->bool)
-              ((monoidal :(?165762->?165762->?165762)->bool)
-               (op :?165762->?165762->?165762)))
+              ((monoidal :(?177412->?177412->?177412)->bool)
+               (op :?177412->?177412->?177412)))
              ((((/\) :bool->bool->bool)
                ((num_coprime :num#num->bool)
                 ((((,) :num->num->num#num) (k :num)) (n :num))))
@@ -12153,12 +12153,12 @@ proof
                     (((((==) :num->num->(num->num->bool)->bool)
                        (x :num)) (y :num))
                      ((num_mod :num->num->num->bool) (n :num))))
-                   ((((=) :?165762->?165762->bool)
-                     ((f :num->?165762) (x :num)))
-                    ((f :num->?165762) (y :num)))))))))))
-           ((((=) :?165762->?165762->bool)
-             ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-                (op :?165762->?165762->?165762))
+                   ((((=) :?177412->?177412->bool)
+                     ((f :num->?177412) (x :num)))
+                    ((f :num->?177412) (y :num)))))))))))
+           ((((=) :?177412->?177412->bool)
+             ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+                (op :?177412->?177412->?177412))
                ((GSPEC :(num->bool)->num->bool)
                 (\(v :num).
                  (((?) :(num->bool)->bool)
@@ -12170,10 +12170,10 @@ proof
                       ((((<) :num->num->bool) (d :num)) (n :num))))
                     (d :num)))))))
               (\(m :num).
-               ((f :num->?165762)
+               ((f :num->?177412)
                 ((((*) :num->num->num) (k :num)) (m :num))))))
-            ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-               (op :?165762->?165762->?165762))
+            ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+               (op :?177412->?177412->?177412))
               ((GSPEC :(num->bool)->num->bool)
                (\(v :num).
                 (((?) :(num->bool)->bool)
@@ -12183,18 +12183,18 @@ proof
                       ((num_coprime :num#num->bool)
                        ((((,) :num->num->num#num) (d :num)) (n :num))))
                      ((((<) :num->num->bool) (d :num)) (n :num))))
-                   (d :num))))))) (f :num->?165762)))))))))))) [2]
+                   (d :num))))))) (f :num->?177412)))))))))))) [2]
   proof
     let k n be num;
-    let op be ?165762->?165762->?165762;
-    let f be num->?165762;
+    let op be ?177412->?177412->?177412;
+    let f be num->?177412;
     ((((==>) :bool->bool->bool)
       ((((=) :num->num->bool) (n :num))
        ((NUMERAL :num->num) (_0 :num))))
      ((((==>) :bool->bool->bool)
        ((((/\) :bool->bool->bool)
-         ((monoidal :(?165762->?165762->?165762)->bool)
-          (op :?165762->?165762->?165762)))
+         ((monoidal :(?177412->?177412->?177412)->bool)
+          (op :?177412->?177412->?177412)))
         ((((/\) :bool->bool->bool)
           ((num_coprime :num#num->bool)
            ((((,) :num->num->num#num) (k :num)) (n :num))))
@@ -12205,12 +12205,12 @@ proof
              ((((==>) :bool->bool->bool)
                (((((==) :num->num->(num->num->bool)->bool) (x :num))
                  (y :num)) ((num_mod :num->num->num->bool) (n :num))))
-              ((((=) :?165762->?165762->bool)
-                ((f :num->?165762) (x :num)))
-               ((f :num->?165762) (y :num)))))))))))
-      ((((=) :?165762->?165762->bool)
-        ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-           (op :?165762->?165762->?165762))
+              ((((=) :?177412->?177412->bool)
+                ((f :num->?177412) (x :num)))
+               ((f :num->?177412) (y :num)))))))))))
+      ((((=) :?177412->?177412->bool)
+        ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+           (op :?177412->?177412->?177412))
           ((GSPEC :(num->bool)->num->bool)
            (\(v :num).
             (((?) :(num->bool)->bool)
@@ -12222,10 +12222,10 @@ proof
                  ((((<) :num->num->bool) (d :num)) (n :num))))
                (d :num)))))))
          (\(m :num).
-          ((f :num->?165762)
+          ((f :num->?177412)
            ((((*) :num->num->num) (k :num)) (m :num))))))
-       ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-          (op :?165762->?165762->?165762))
+       ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+          (op :?177412->?177412->?177412))
          ((GSPEC :(num->bool)->num->bool)
           (\(v :num).
            (((?) :(num->bool)->bool)
@@ -12235,7 +12235,7 @@ proof
                  ((num_coprime :num#num->bool)
                   ((((,) :num->num->num#num) (d :num)) (n :num))))
                 ((((<) :num->num->bool) (d :num)) (n :num)))) (d :num)))))))
-        (f :num->?165762))))) [3]
+        (f :num->?177412))))) [3]
     proof
       assume (n:num) = 0 [4];
     qed
@@ -12246,8 +12246,8 @@ proof
         ((NUMERAL :num->num) (_0 :num)))))
      ((((==>) :bool->bool->bool)
        ((((/\) :bool->bool->bool)
-         ((monoidal :(?165762->?165762->?165762)->bool)
-          (op :?165762->?165762->?165762)))
+         ((monoidal :(?177412->?177412->?177412)->bool)
+          (op :?177412->?177412->?177412)))
         ((((/\) :bool->bool->bool)
           ((num_coprime :num#num->bool)
            ((((,) :num->num->num#num) (k :num)) (n :num))))
@@ -12258,12 +12258,12 @@ proof
              ((((==>) :bool->bool->bool)
                (((((==) :num->num->(num->num->bool)->bool) (x :num))
                  (y :num)) ((num_mod :num->num->num->bool) (n :num))))
-              ((((=) :?165762->?165762->bool)
-                ((f :num->?165762) (x :num)))
-               ((f :num->?165762) (y :num)))))))))))
-      ((((=) :?165762->?165762->bool)
-        ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-           (op :?165762->?165762->?165762))
+              ((((=) :?177412->?177412->bool)
+                ((f :num->?177412) (x :num)))
+               ((f :num->?177412) (y :num)))))))))))
+      ((((=) :?177412->?177412->bool)
+        ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+           (op :?177412->?177412->?177412))
           ((GSPEC :(num->bool)->num->bool)
            (\(v :num).
             (((?) :(num->bool)->bool)
@@ -12275,10 +12275,10 @@ proof
                  ((((<) :num->num->bool) (d :num)) (n :num))))
                (d :num)))))))
          (\(m :num).
-          ((f :num->?165762)
+          ((f :num->?177412)
            ((((*) :num->num->num) (k :num)) (m :num))))))
-       ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-          (op :?165762->?165762->?165762))
+       ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+          (op :?177412->?177412->?177412))
          ((GSPEC :(num->bool)->num->bool)
           (\(v :num).
            (((?) :(num->bool)->bool)
@@ -12288,7 +12288,7 @@ proof
                  ((num_coprime :num#num->bool)
                   ((((,) :num->num->num#num) (d :num)) (n :num))))
                 ((((<) :num->num->bool) (d :num)) (n :num)))) (d :num)))))))
-        (f :num->?165762))))) [5]
+        (f :num->?177412))))) [5]
     proof
       assume ~((n:num) = 0) [6];
       ((((==>) :bool->bool->bool)
@@ -12299,18 +12299,18 @@ proof
             ((((==>) :bool->bool->bool)
               (((((==) :num->num->(num->num->bool)->bool) (x :num))
                 (y :num)) ((num_mod :num->num->num->bool) (n :num))))
-             ((((=) :?165762->?165762->bool)
-               ((f :num->?165762) (x :num)))
-              ((f :num->?165762) (y :num)))))))))
+             ((((=) :?177412->?177412->bool)
+               ((f :num->?177412) (x :num)))
+              ((f :num->?177412) (y :num)))))))))
        ((((==>) :bool->bool->bool)
          ((num_coprime :num#num->bool)
           ((((,) :num->num->num#num) (k :num)) (n :num))))
         ((((==>) :bool->bool->bool)
-          ((monoidal :(?165762->?165762->?165762)->bool)
-           (op :?165762->?165762->?165762)))
-         ((((=) :?165762->?165762->bool)
-           ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-              (op :?165762->?165762->?165762))
+          ((monoidal :(?177412->?177412->?177412)->bool)
+           (op :?177412->?177412->?177412)))
+         ((((=) :?177412->?177412->bool)
+           ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+              (op :?177412->?177412->?177412))
              ((GSPEC :(num->bool)->num->bool)
               (\(v :num).
                (((?) :(num->bool)->bool)
@@ -12322,10 +12322,10 @@ proof
                     ((((<) :num->num->bool) (d :num)) (n :num))))
                   (d :num)))))))
             (\(m :num).
-             ((f :num->?165762)
+             ((f :num->?177412)
               ((((*) :num->num->num) (k :num)) (m :num))))))
-          ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-             (op :?165762->?165762->?165762))
+          ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+             (op :?177412->?177412->?177412))
             ((GSPEC :(num->bool)->num->bool)
              (\(v :num).
               (((?) :(num->bool)->bool)
@@ -12335,16 +12335,16 @@ proof
                     ((num_coprime :num#num->bool)
                      ((((,) :num->num->num#num) (d :num)) (n :num))))
                    ((((<) :num->num->bool) (d :num)) (n :num))))
-                 (d :num))))))) (f :num->?165762)))))) [7]
+                 (d :num))))))) (f :num->?177412)))))) [7]
       proof
         assume !(x:num) (y:num).
                    ((x:num) == (y:num))
                    ((num_mod:num->num->num->bool) (n:num))
-                   ==> (f:num->?165762) (x:num) =
-                       (f:num->?165762) (y:num) [8];
+                   ==> (f:num->?177412) (x:num) =
+                       (f:num->?177412) (y:num) [8];
         assume (num_coprime:num#num->bool) ((k:num),(n:num)) [9];
-        assume (monoidal:(?165762->?165762->?165762)->bool)
-               (op:?165762->?165762->?165762) [10];
+        assume (monoidal:(?177412->?177412->?177412)->bool)
+               (op:?177412->?177412->?177412) [10];
         ?(m:num).
             ((k:num) * (m:num) == 1)
             ((num_mod:num->num->num->bool) (n:num)) [11]
@@ -12356,9 +12356,9 @@ proof
                ((((*) :num->num->num) (k :num)) (m :num)))
               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
              ((num_mod :num->num->num->bool) (n :num))))
-           ((((=) :?165762->?165762->bool)
-             ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-                (op :?165762->?165762->?165762))
+           ((((=) :?177412->?177412->bool)
+             ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+                (op :?177412->?177412->?177412))
                ((GSPEC :(num->bool)->num->bool)
                 (\(v :num).
                  (((?) :(num->bool)->bool)
@@ -12370,10 +12370,10 @@ proof
                       ((((<) :num->num->bool) (d :num)) (n :num))))
                     (d :num)))))))
               (\(m :num).
-               ((f :num->?165762)
+               ((f :num->?177412)
                 ((((*) :num->num->num) (k :num)) (m :num))))))
-            ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-               (op :?165762->?165762->?165762))
+            ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+               (op :?177412->?177412->?177412))
               ((GSPEC :(num->bool)->num->bool)
                (\(v :num).
                 (((?) :(num->bool)->bool)
@@ -12383,7 +12383,7 @@ proof
                       ((num_coprime :num#num->bool)
                        ((((,) :num->num->num#num) (d :num)) (n :num))))
                      ((((<) :num->num->bool) (d :num)) (n :num))))
-                   (d :num))))))) (f :num->?165762)))))) [12]
+                   (d :num))))))) (f :num->?177412)))))) [12]
         proof
           let m be num;
           assume ((k:num) * (m:num) == 1)
@@ -12445,8 +12445,8 @@ proof
           !(x:num).
               (x:num) < (n:num)
               ==> (num_coprime:num#num->bool) ((x:num),(n:num))
-              ==> (f:num->?165762) (((k:num) * (x:num)) MOD (n:num)) =
-                  (f:num->?165762) ((k:num) * (x:num)) [29]
+              ==> (f:num->?177412) (((k:num) * (x:num)) MOD (n:num)) =
+                  (f:num->?177412) ((k:num) * (x:num)) [29]
           proof
             let x be num;
             assume (x:num) < (n:num) [30];
@@ -12472,8 +12472,8 @@ proof
                (x:num) < (n:num)
                ==> ((m:num) * (k:num) * (x:num) == (x:num))
                    ((num_mod:num->num->num->bool) (n:num)) /\
-                   (f:num->?165762) (((k:num) * (x:num)) MOD (n:num)) =
-                   (f:num->?165762) ((k:num) * (x:num))) [34]
+                   (f:num->?177412) (((k:num) * (x:num)) MOD (n:num)) =
+                   (f:num->?177412) ((k:num) * (x:num))) [34]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 4 (REPEAT STRIP_TAC),6,10,9,8,13,14,19,24,29;
           (!(y:num).
                (num_coprime:num#num->bool) ((y:num),(n:num)) /\
@@ -12493,8 +12493,8 @@ proof
                    ((m:num) * ((k:num) * (x:num)) MOD (n:num)) MOD
                    (n:num) =
                    (x:num) /\
-                   (f:num->?165762) (((k:num) * (x:num)) MOD (n:num)) =
-                   (f:num->?165762) ((k:num) * (x:num))) [35]
+                   (f:num->?177412) (((k:num) * (x:num)) MOD (n:num)) =
+                   (f:num->?177412) ((k:num) * (x:num))) [35]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"~(n = 0) ==> ((a * x MOD n == b) (mod n) <=> (a * x == b) (mod n))\"),\n      (MESON_TAC [CONG_REFL; CONG_SYM; CONG_TRANS; CONG_MULT; CONG_MOD])) in\nASM_SIMP_TAC\n  [COPRIME_LMOD; CONG_MOD_LT; CONG_LMOD; DIVISION; lemma; COPRIME_LMUL]"),6,10,9,8,13,34;
           ((((/\) :bool->bool->bool)
             (((!) :(num->bool)->bool)
@@ -12579,14 +12579,14 @@ proof
                       ((((MOD) :num->num->num)
                         ((((*) :num->num->num) (k :num)) (x :num)))
                        (n :num))) (x :num)))) (x :num)))
-                ((((=) :?165762->?165762->bool)
-                  ((f :num->?165762)
+                ((((=) :?177412->?177412->bool)
+                  ((f :num->?177412)
                    ((\(x :num).
                      ((((MOD) :num->num->num)
                        ((((*) :num->num->num) (k :num)) (x :num)))
                       (n :num))) (x :num))))
                  ((\(m :num).
-                   ((f :num->?165762)
+                   ((f :num->?177412)
                     ((((*) :num->num->num) (k :num)) (m :num))))
                   (x :num))))))))) [36]
             by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM])),6,10,9,8,13,35;
@@ -12660,17 +12660,17 @@ proof
                      ((((=) :num->num->bool)
                        ((k' :num->num) ((h :num->num) (x :num))))
                       (x :num)))
-                    ((((=) :?165762->?165762->bool)
-                      ((f :num->?165762) ((h :num->num) (x :num))))
+                    ((((=) :?177412->?177412->bool)
+                      ((f :num->?177412) ((h :num->num) (x :num))))
                      ((\(m :num).
-                       ((f :num->?165762)
+                       ((f :num->?177412)
                         ((((*) :num->num->num) (k :num)) (m :num))))
                       (x :num))))))))))))) [37]
             by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
   [parse_term "\\x. (k * x) MOD n"; parse_term "\\x. (m * x) MOD n"])),6,10,9,8,13,36;
-          ((((=) :?165762->?165762->bool)
-            ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-               (op :?165762->?165762->?165762))
+          ((((=) :?177412->?177412->bool)
+            ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+               (op :?177412->?177412->?177412))
               ((GSPEC :(num->bool)->num->bool)
                (\(v :num).
                 (((?) :(num->bool)->bool)
@@ -12682,10 +12682,10 @@ proof
                      ((((<) :num->num->bool) (d :num)) (n :num))))
                    (d :num)))))))
              (\(m :num).
-              ((f :num->?165762)
+              ((f :num->?177412)
                ((((*) :num->num->num) (k :num)) (m :num))))))
-           ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-              (op :?165762->?165762->?165762))
+           ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+              (op :?177412->?177412->?177412))
              ((GSPEC :(num->bool)->num->bool)
               (\(v :num).
                (((?) :(num->bool)->bool)
@@ -12695,7 +12695,7 @@ proof
                      ((num_coprime :num#num->bool)
                       ((((,) :num->num->num#num) (d :num)) (n :num))))
                     ((((<) :num->num->bool) (d :num)) (n :num))))
-                  (d :num))))))) (f :num->?165762))) [38]
+                  (d :num))))))) (f :num->?177412))) [38]
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_EQ_GENERAL_INVERSES))),6,10,9,8,13,37;
         qed
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ALL_TAC),6,10,9,8,13,38;
@@ -12703,8 +12703,8 @@ proof
         by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "?m. (k * m == 1) (mod n)") CHOOSE_TAC),6,10,9,8,11,12;
       ((((==>) :bool->bool->bool)
         ((((/\) :bool->bool->bool)
-          ((monoidal :(?165762->?165762->?165762)->bool)
-           (op :?165762->?165762->?165762)))
+          ((monoidal :(?177412->?177412->?177412)->bool)
+           (op :?177412->?177412->?177412)))
          ((((/\) :bool->bool->bool)
            ((num_coprime :num#num->bool)
             ((((,) :num->num->num#num) (k :num)) (n :num))))
@@ -12715,12 +12715,12 @@ proof
               ((((==>) :bool->bool->bool)
                 (((((==) :num->num->(num->num->bool)->bool) (x :num))
                   (y :num)) ((num_mod :num->num->num->bool) (n :num))))
-               ((((=) :?165762->?165762->bool)
-                 ((f :num->?165762) (x :num)))
-                ((f :num->?165762) (y :num)))))))))))
-       ((((=) :?165762->?165762->bool)
-         ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-            (op :?165762->?165762->?165762))
+               ((((=) :?177412->?177412->bool)
+                 ((f :num->?177412) (x :num)))
+                ((f :num->?177412) (y :num)))))))))))
+       ((((=) :?177412->?177412->bool)
+         ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+            (op :?177412->?177412->?177412))
            ((GSPEC :(num->bool)->num->bool)
             (\(v :num).
              (((?) :(num->bool)->bool)
@@ -12732,10 +12732,10 @@ proof
                   ((((<) :num->num->bool) (d :num)) (n :num))))
                 (d :num)))))))
           (\(m :num).
-           ((f :num->?165762)
+           ((f :num->?177412)
             ((((*) :num->num->num) (k :num)) (m :num))))))
-        ((((iterate :(?165762->?165762->?165762)->(num->bool)->(num->?165762)->?165762)
-           (op :?165762->?165762->?165762))
+        ((((iterate :(?177412->?177412->?177412)->(num->bool)->(num->?177412)->?177412)
+           (op :?177412->?177412->?177412))
           ((GSPEC :(num->bool)->num->bool)
            (\(v :num).
             (((?) :(num->bool)->bool)
@@ -12745,7 +12745,7 @@ proof
                   ((num_coprime :num#num->bool)
                    ((((,) :num->num->num#num) (d :num)) (n :num))))
                  ((((<) :num->num->bool) (d :num)) (n :num))))
-               (d :num))))))) (f :num->?165762)))) [39]
+               (d :num))))))) (f :num->?177412)))) [39]
         by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),6,7;
     qed by MIZ3_HOL_BRANCHES [""] 1 (ALL_TAC),6,39;
   qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),3,5;

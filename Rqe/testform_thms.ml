@@ -36,11 +36,13 @@ the formula to be tested, is the same.
 
 (* --------------------------------  T   -------------------------------- *)
 
-let t_thm = prove(`!set:real->bool. (!x. set x ==> T)`,MESON_TAC[]);;
+let t_thm = Miz3_inline.prove(`!set:real->bool. (!x. set x ==> T)`,("@binding:Rqe/testform_thms.ml:39:4:t_thm:0", {miz|!(set:real->bool) (x:real). (set:real->bool) (x:real) ==> (T:bool) [1] by MESON_TAC [];
+|miz}));;
 
 (* --------------------------------  F  --------------------------------- *)
 
-let f_thm = prove(`!set:real->bool. ~(?x. set x /\ F)`,MESON_TAC[]);;
+let f_thm = Miz3_inline.prove(`!set:real->bool. ~(?x. set x /\ F)`,("@binding:Rqe/testform_thms.ml:43:4:f_thm:0", {miz|!(set:real->bool). ~(?(x:real). (set:real->bool) (x:real) /\ (F:bool)) [1] by MESON_TAC [];
+|miz}));;
 
 (* --------------------------------  ~  --------------------------------- *)
 

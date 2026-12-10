@@ -1753,27 +1753,27 @@ let RATIONAL_INV_EQ = Miz3_inline.prove
 
 let RATIONAL_SUM = Miz3_inline.prove
  (`!s x. (!i. i IN s ==> rational(x i)) ==> rational(sum s x)`,
-  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?181993->bool) (x:?181993->real).
-    (!(i:?181993).
-         (i:?181993) IN (s:?181993->bool)
-         ==> (rational:real->bool) ((x:?181993->real) (i:?181993)))
+  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?195698->bool) (x:?195698->real).
+    (!(i:?195698).
+         (i:?195698) IN (s:?195698->bool)
+         ==> (rational:real->bool) ((x:?195698->real) (i:?195698)))
     ==> (rational:real->bool)
-        ((sum:(?181993->bool)->(?181993->real)->real) (s:?181993->bool)
-        (x:?181993->real)) [1]
+        ((sum:(?195698->bool)->(?195698->real)->real) (s:?195698->bool)
+        (x:?195698->real)) [1]
 proof
-  let s be ?181993->bool;
-  let x be ?181993->real;
-  assume !(i:?181993).
-             (i:?181993) IN (s:?181993->bool)
-             ==> (rational:real->bool) ((x:?181993->real) (i:?181993)) [2];
+  let s be ?195698->bool;
+  let x be ?195698->real;
+  assume !(i:?195698).
+             (i:?195698) IN (s:?195698->bool)
+             ==> (rational:real->bool) ((x:?195698->real) (i:?195698)) [2];
   (rational:real->bool) ((real_of_num:num->real)0) /\
   (!(x:real) (y:real).
        (rational:real->bool) (x:real) /\ (rational:real->bool) (y:real)
        ==> (rational:real->bool)
            ((real_add:real->real->real) (x:real) (y:real))) /\
-  (!(a:?181993).
-       (a:?181993) IN (s:?181993->bool)
-       ==> (rational:real->bool) ((x:?181993->real) (a:?181993))) [3]
+  (!(a:?195698).
+       (a:?195698) IN (s:?195698->bool)
+       ==> (rational:real->bool) ((x:?195698->real) (a:?195698))) [3]
     by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [RATIONAL_CLOSED]),2;
 qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUM_CLOSED),2,3;
 |miz}));;

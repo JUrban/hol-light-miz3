@@ -22,11 +22,46 @@ let ROL_SING = prove_by_refinement(
 ]);;
 (* }}} *)
 
-let ROL_TAIL = prove(
+let ROL_TAIL = Miz3_inline.prove(
   `!l. ~(l = []) /\ real_ordered_list l ==> real_ordered_list (TL l)`,
 (* {{{ Proof *)
-  LIST_INDUCT_TAC THEN
-  MESON_TAC[real_ordered_list;TL];
+  ("@binding:Rqe/rol.ml:25:4:ROL_TAIL:0", {miz|!(l:(real)list).
+    ~((l:(real)list) = []) /\
+    (real_ordered_list:(real)list->bool) (l:(real)list)
+    ==> (real_ordered_list:(real)list->bool)
+        ((TL:(real)list->(real)list) (l:(real)list)) [1]
+proof
+  ((((==>) :bool->bool->bool)
+    ((((/\) :bool->bool->bool)
+      (((~) :bool->bool)
+       ((((=) :(real)list->(real)list->bool) (NIL :(real)list))
+        (NIL :(real)list))))
+     ((real_ordered_list :(real)list->bool) (NIL :(real)list))))
+   ((real_ordered_list :(real)list->bool)
+    ((TL :(real)list->(real)list) (NIL :(real)list)))) [2]
+    by MESON_TAC [real_ordered_list; TL];
+  !(h:real) (t:(real)list).
+      (~((t:(real)list) = []) /\
+       (real_ordered_list:(real)list->bool) (t:(real)list)
+       ==> (real_ordered_list:(real)list->bool)
+           ((TL:(real)list->(real)list) (t:(real)list)))
+      ==> ~((CONS:real->(real)list->(real)list) (h:real) (t:(real)list) =
+            []) /\
+          (real_ordered_list:(real)list->bool)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))
+      ==> (real_ordered_list:(real)list->bool)
+          ((TL:(real)list->(real)list)
+          ((CONS:real->(real)list->(real)list) (h:real) (t:(real)list))) [3]
+  proof
+    let h be real;
+    let t be (real)list;
+    assume ~((t:(real)list) = []) /\
+           (real_ordered_list:(real)list->bool) (t:(real)list)
+           ==> (real_ordered_list:(real)list->bool)
+               ((TL:(real)list->(real)list) (t:(real)list)) [4];
+  qed by MIZ3_HOL_CONTEXT [""] (MESON_TAC [real_ordered_list; TL]),4;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+|miz});
 );;
 (* }}} *)
 
@@ -319,9 +354,15 @@ rol_insert (|- x1 < x4)
   (|- real_ordered_list [x1; x2; x3; x4]);
 *)
 
-let lem1 = prove(
+let lem1 = Miz3_inline.prove(
   `!e x l. e < x /\ (LAST l = e) ==> LAST l < x`,
-  MESON_TAC[]);;
+  ("@binding:Rqe/rol.ml:322:4:lem1:0", {miz|!(e:real) (x:real) (l:(real)list).
+    (real_lt:real->real->bool) (e:real) (x:real) /\
+    (LAST:(real)list->real) (l:(real)list) = (e:real)
+    ==> (real_lt:real->real->bool)
+        ((LAST:(real)list->real) (l:(real)list))
+        (x:real) [1] by MESON_TAC [];
+|miz}));;
 
 let ROL_INSERT_MIDDLE place_thm rol_thm =
   let [pl1;pl2] = CONJUNCTS place_thm in
@@ -450,7 +491,8 @@ let rol_thm = ASSUME `real_ordered_list [x;y;z]`
 rol_thms rol_thm
 *)
 
-let lem = prove(`!x. ?y. y = x`,MESON_TAC[]);;
+let lem = Miz3_inline.prove(`!x. ?y. y = x`,("@binding:Rqe/rol.ml:453:4:lem:0", {miz|!(x:?185978). ?(y:?185978). (y:?185978) = (x:?185978) [1] by MESON_TAC [];
+|miz}));;
 
 let rec interleave l1 l2 =
   match l1 with
@@ -461,7 +503,8 @@ let rec interleave l1 l2 =
           | h1::t1 -> h::h1::(interleave t t1);;
 
 
-let lem0 = prove(`?x:real. T`,MESON_TAC[]);;
+let lem0 = Miz3_inline.prove(`?x:real. T`,("@binding:Rqe/rol.ml:464:4:lem0:0", {miz|?(x:real). (T:bool) [1] by MESON_TAC [];
+|miz}));;
 
 let lem1 = prove_by_refinement(
   `!x. (?y. y < x) /\ (?y. y = x) /\ (?y. x < y)`,
@@ -529,9 +572,10 @@ mk_rol k0
 *)
 
 let real_nil = `[]:real list`;;
-let ROL_NIL = prove
+let ROL_NIL = Miz3_inline.prove
   (`real_ordered_list ([]:real list)`,
-   REWRITE_TAC[real_ordered_list]);;
+   ("@binding:Rqe/rol.ml:532:4:ROL_NIL:0", {miz|(real_ordered_list:(real)list->bool) [] [1] by REWRITE_TAC [real_ordered_list];
+|miz}));;
 
 let ROL_REMOVE x rol_thm =
   let list = dest_list (snd (dest_comb (concl rol_thm))) in
@@ -577,16 +621,27 @@ let rol_thm =  (ASSUME `real_ordered_list [-- &1; &0; &1]`)
 let x = `&0`
 *)
 
-let lem = prove(
+let lem = Miz3_inline.prove(
   `!y x. x < y \/ (x = y) \/ y < x`,
 (* {{{ Proof *)
-REAL_ARITH_TAC);;
+("@binding:Rqe/rol.ml:580:4:lem:0", {miz|!(y:real) (x:real).
+    (real_lt:real->real->bool) (x:real) (y:real) \/
+    (x:real) = (y:real) \/
+    (real_lt:real->real->bool) (y:real) (x:real) [1] by REAL_ARITH_TAC;
+|miz}));;
 (* }}} *)
 
-let lem2 = prove(
+let lem2 = Miz3_inline.prove(
   `!x y z. y < z ==> (y < x <=> (y < x /\ x < z) \/ (x = z) \/ z < x)`,
 (* {{{ Proof *)
-  REAL_ARITH_TAC);;
+  ("@binding:Rqe/rol.ml:586:4:lem2:0", {miz|!(x:real) (y:real) (z:real).
+    (real_lt:real->real->bool) (y:real) (z:real)
+    ==> (real_lt:real->real->bool) (y:real) (x:real) =
+        ((real_lt:real->real->bool) (y:real) (x:real) /\
+         (real_lt:real->real->bool) (x:real) (z:real) \/
+         (x:real) = (z:real) \/
+         (real_lt:real->real->bool) (z:real) (x:real)) [1] by REAL_ARITH_TAC;
+|miz}));;
 (* }}} *)
 
 

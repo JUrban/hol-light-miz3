@@ -18,10 +18,12 @@ let odd_tm = `ODD`;;
 let nmax = new_definition(
  `nmax (n:num) m = if n <= m then m else n`);;
 
-let SUC_1 = prove(
+let SUC_1 = Miz3_inline.prove(
   `1 + x = SUC x`,
 (* {{{ Proof *)
-  ARITH_TAC);;
+  ("@binding:Rqe/rqe_num.ml:21:4:SUC_1:0", {miz|parameter x be num;
+1 + (x:num) = (SUC:num->num) (x:num) [1] by ARITH_TAC;
+|miz}));;
 (* }}} *)
 
 let even_tm = `EVEN`;;
