@@ -41,29 +41,90 @@ and NEMPTY = new_definition `NEMPTY:num->bool = {}`
 and NZERO  = new_definition `NZERO = {_0}`
 and NNODE  = new_definition `NNODE s t = IMAGE BIT0 s UNION IMAGE BIT1 t`;;
 
-let NTRIE_RELATIONS = prove
+let NTRIE_RELATIONS = Miz3_inline.prove
  (`NNODE NEMPTY NEMPTY = NEMPTY /\
    NNODE NZERO  NEMPTY = NZERO`,
-  REWRITE_TAC[NEMPTY; NZERO; NNODE] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:44:4:NTRIE_RELATIONS:0", {miz|(NNODE:(num->bool)->(num->bool)->num->bool) (NEMPTY:num->bool)
+(NEMPTY:num->bool) =
+(NEMPTY:num->bool) /\
+(NNODE:(num->bool)->(num->bool)->num->bool) (NZERO:num->bool)
+(NEMPTY:num->bool) =
+(NZERO:num->bool) [1]
+proof
+  (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num) {} UNION
+  (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} =
+  {} /\
+  (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num) {(_0:num)} UNION
+  (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} =
+  {(_0:num)} [2] by SET_TAC [ARITH_EQ];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NEMPTY; NZERO; NNODE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Membership.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_IN = prove
+let NTRIE_IN = Miz3_inline.prove
  (`(!s n. NUMERAL n IN NTRIE s <=> n IN s) /\
    (!n. ~(n IN NEMPTY)) /\
    (!n. n IN NZERO <=> n = _0) /\
    (!s t. _0 IN NNODE s t <=> _0 IN s) /\
    (!s t n. BIT0 n IN NNODE s t <=> n IN s) /\
    (!s t n. BIT1 n IN NNODE s t <=> n IN t)`,
-  REWRITE_TAC[NUMERAL; NTRIE; NEMPTY; NZERO; NNODE] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:53:4:NTRIE_IN:0", {miz|(!(s:num->bool) (n:num).
+     ((NUMERAL:num->num) (n:num) IN
+      (NTRIE:(num->bool)->num->bool) (s:num->bool)) =
+     ((n:num) IN (s:num->bool))) /\
+(!(n:num). ~((n:num) IN (NEMPTY:num->bool))) /\
+(!(n:num). ((n:num) IN (NZERO:num->bool)) = (n:num) = (_0:num)) /\
+(!(s:num->bool) (t:num->bool).
+     ((_0:num) IN
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((_0:num) IN (s:num->bool))) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     ((BIT0:num->num) (n:num) IN
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((n:num) IN (s:num->bool))) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     ((BIT1:num->num) (n:num) IN
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((n:num) IN (t:num->bool))) [1]
+proof
+  (!(n:num). ~((n:num) IN {})) /\
+  (!(n:num). ((n:num) IN {(_0:num)}) = (n:num) = (_0:num)) /\
+  (!(s:num->bool) (t:num->bool).
+       ((_0:num) IN
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       ((_0:num) IN (s:num->bool))) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       ((BIT0:num->num) (n:num) IN
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       ((n:num) IN (s:num->bool))) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       ((BIT1:num->num) (n:num) IN
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       ((n:num) IN (t:num->bool))) [2] by SET_TAC [ARITH_EQ];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; NTRIE; NEMPTY; NZERO; NNODE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Inclusion.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_SUBSET = prove
+let NTRIE_SUBSET = Miz3_inline.prove
  (`(!s t. NTRIE s SUBSET NTRIE t <=> s SUBSET t) /\
    (!s. NEMPTY SUBSET s) /\
    (!s:num->bool. s SUBSET s) /\
@@ -73,16 +134,130 @@ let NTRIE_SUBSET = prove
    (!s t. NZERO SUBSET NNODE s t <=> NZERO SUBSET s) /\
    (!s1 s2 t1 t2.
       NNODE s1 t1 SUBSET NNODE s2 t2 <=> s1 SUBSET s2 /\ t1 SUBSET t2)`,
-  REWRITE_TAC[NTRIE; NEMPTY; NZERO; NNODE; SUBSET; FORALL_IN_UNION;
-              FORALL_IN_IMAGE; FORALL_IN_INSERT] THEN
-  REWRITE_TAC[IN_UNION; IN_IMAGE; IN_INSERT; NOT_IN_EMPTY; ARITH_EQ] THEN
-  SET_TAC[]);;
+  ("@binding:Ntrie/ntrie.ml:66:4:NTRIE_SUBSET:0", {miz|(!(s:num->bool) (t:num->bool).
+     ((NTRIE:(num->bool)->num->bool) (s:num->bool) SUBSET
+      (NTRIE:(num->bool)->num->bool) (t:num->bool)) =
+     ((s:num->bool) SUBSET (t:num->bool))) /\
+(!(s:num->bool). (NEMPTY:num->bool) SUBSET (s:num->bool)) /\
+(!(s:num->bool). (s:num->bool) SUBSET (s:num->bool)) /\
+~((NZERO:num->bool) SUBSET (NEMPTY:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool) SUBSET
+      (NEMPTY:num->bool)) =
+     ((s:num->bool) SUBSET (NEMPTY:num->bool) /\
+      (t:num->bool) SUBSET (NEMPTY:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool) SUBSET
+      (NZERO:num->bool)) =
+     ((s:num->bool) SUBSET (NZERO:num->bool) /\
+      (t:num->bool) SUBSET (NEMPTY:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     ((NZERO:num->bool) SUBSET
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((NZERO:num->bool) SUBSET (s:num->bool))) /\
+(!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s1:num->bool)
+      (t1:num->bool) SUBSET
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s2:num->bool)
+      (t2:num->bool)) =
+     ((s1:num->bool) SUBSET (s2:num->bool) /\
+      (t1:num->bool) SUBSET (t2:num->bool))) [1]
+proof
+  (!(s:num->bool).
+       (?(x:num). (_0:num) = (x:num) /\ (x:num) IN (s:num->bool)) =
+       ((_0:num) IN (s:num->bool))) /\
+  (!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+       ((!(x:num).
+             (x:num) IN (s1:num->bool)
+             ==> (?(x':num).
+                      (x:num) = (x':num) /\ (x':num) IN (s2:num->bool))) /\
+        (!(x:num).
+             (x:num) IN (t1:num->bool)
+             ==> (?(x':num).
+                      (x:num) = (x':num) /\ (x':num) IN (t2:num->bool)))) =
+       ((!(x:num).
+             (x:num) IN (s1:num->bool) ==> (x:num) IN (s2:num->bool)) /\
+        (!(x:num).
+             (x:num) IN (t1:num->bool) ==> (x:num) IN (t2:num->bool)))) [2]
+    by SET_TAC [];
+  (!(s:num->bool) (x:num). (x:num) IN {} ==> (x:num) IN (s:num->bool)) /\
+  ~((_0:num) IN {}) /\
+  (!(s:num->bool) (t:num->bool).
+       ((!(x:num).
+             (x:num) IN (s:num->bool) ==> (BIT0:num->num) (x:num) IN {}) /\
+        (!(x:num).
+             (x:num) IN (t:num->bool) ==> (BIT1:num->num) (x:num) IN {})) =
+       ((!(x:num). (x:num) IN (s:num->bool) ==> (x:num) IN {}) /\
+        (!(x:num). (x:num) IN (t:num->bool) ==> (x:num) IN {}))) /\
+  (!(s:num->bool) (t:num->bool).
+       ((!(x:num).
+             (x:num) IN (s:num->bool)
+             ==> (BIT0:num->num) (x:num) IN {(_0:num)}) /\
+        (!(x:num).
+             (x:num) IN (t:num->bool)
+             ==> (BIT1:num->num) (x:num) IN {(_0:num)})) =
+       ((!(x:num). (x:num) IN (s:num->bool) ==> (x:num) IN {(_0:num)}) /\
+        (!(x:num). (x:num) IN (t:num->bool) ==> (x:num) IN {}))) /\
+  (!(s:num->bool) (t:num->bool).
+       ((_0:num) IN
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool) /\
+        (!(x:num).
+             (x:num) IN {}
+             ==> (x:num) IN
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT0:num->num)
+                 (s:num->bool) UNION
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT1:num->num)
+                 (t:num->bool))) =
+       ((_0:num) IN (s:num->bool) /\
+        (!(x:num). (x:num) IN {} ==> (x:num) IN (s:num->bool)))) /\
+  (!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+       ((!(x:num).
+             (x:num) IN (s1:num->bool)
+             ==> (BIT0:num->num) (x:num) IN
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT0:num->num)
+                 (s2:num->bool) UNION
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT1:num->num)
+                 (t2:num->bool)) /\
+        (!(x:num).
+             (x:num) IN (t1:num->bool)
+             ==> (BIT1:num->num) (x:num) IN
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT0:num->num)
+                 (s2:num->bool) UNION
+                 (IMAGE:(num->num)->(num->bool)->num->bool)
+                 (BIT1:num->num)
+                 (t2:num->bool))) =
+       ((!(x:num).
+             (x:num) IN (s1:num->bool) ==> (x:num) IN (s2:num->bool)) /\
+        (!(x:num).
+             (x:num) IN (t1:num->bool) ==> (x:num) IN (t2:num->bool)))) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_UNION; IN_IMAGE; IN_INSERT; NOT_IN_EMPTY; ARITH_EQ]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [NTRIE;
+  NEMPTY;
+  NZERO;
+  NNODE;
+  SUBSET;
+  FORALL_IN_UNION;
+  FORALL_IN_IMAGE;
+  FORALL_IN_INSERT]),3;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Equality.                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_EQ = prove
+let NTRIE_EQ = Miz3_inline.prove
  (`(!s t. NTRIE s = NTRIE t <=> s = t) /\
    ~(NZERO = NEMPTY) /\
    ~(NEMPTY = NZERO) /\
@@ -91,27 +266,159 @@ let NTRIE_EQ = prove
    (!s t. NNODE s t = NZERO <=> s = NZERO /\ t = NEMPTY) /\
    (!s t. NZERO = NNODE s t <=> s = NZERO /\ t = NEMPTY) /\
    (!s1 s2 t1 t2. NNODE s1 t1 = NNODE s2 t2 <=> s1 = s2 /\ t1 = t2)`,
-  REWRITE_TAC[GSYM SUBSET_ANTISYM_EQ; NTRIE_SUBSET; NEMPTY; NZERO] THEN
-  SET_TAC[]);;
+  ("@binding:Ntrie/ntrie.ml:85:4:NTRIE_EQ:0", {miz|(!(s:num->bool) (t:num->bool).
+     ((NTRIE:(num->bool)->num->bool) (s:num->bool) =
+      (NTRIE:(num->bool)->num->bool) (t:num->bool)) =
+     (s:num->bool) =
+     (t:num->bool)) /\
+~((NZERO:num->bool) = (NEMPTY:num->bool)) /\
+~((NEMPTY:num->bool) = (NZERO:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool) =
+      (NEMPTY:num->bool)) =
+     ((s:num->bool) = (NEMPTY:num->bool) /\
+      (t:num->bool) = (NEMPTY:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     ((NEMPTY:num->bool) =
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((s:num->bool) = (NEMPTY:num->bool) /\
+      (t:num->bool) = (NEMPTY:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool) =
+      (NZERO:num->bool)) =
+     ((s:num->bool) = (NZERO:num->bool) /\
+      (t:num->bool) = (NEMPTY:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     ((NZERO:num->bool) =
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+      (t:num->bool)) =
+     ((s:num->bool) = (NZERO:num->bool) /\
+      (t:num->bool) = (NEMPTY:num->bool))) /\
+(!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s1:num->bool)
+      (t1:num->bool) =
+      (NNODE:(num->bool)->(num->bool)->num->bool) (s2:num->bool)
+      (t2:num->bool)) =
+     ((s1:num->bool) = (s2:num->bool) /\
+      (t1:num->bool) = (t2:num->bool))) [1]
+proof
+  (!(s:num->bool) (t:num->bool).
+       (((s:num->bool) SUBSET {(_0:num)} /\ (t:num->bool) SUBSET {}) /\
+        {(_0:num)} SUBSET (s:num->bool)) =
+       (((s:num->bool) SUBSET {(_0:num)} /\
+         {(_0:num)} SUBSET (s:num->bool)) /\
+        (t:num->bool) SUBSET {})) /\
+  (!(s:num->bool) (t:num->bool).
+       ({(_0:num)} SUBSET (s:num->bool) /\
+        (s:num->bool) SUBSET {(_0:num)} /\
+        (t:num->bool) SUBSET {}) =
+       (((s:num->bool) SUBSET {(_0:num)} /\
+         {(_0:num)} SUBSET (s:num->bool)) /\
+        (t:num->bool) SUBSET {})) /\
+  (!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+       (((s1:num->bool) SUBSET (s2:num->bool) /\
+         (t1:num->bool) SUBSET (t2:num->bool)) /\
+        (s2:num->bool) SUBSET (s1:num->bool) /\
+        (t2:num->bool) SUBSET (t1:num->bool)) =
+       (((s1:num->bool) SUBSET (s2:num->bool) /\
+         (s2:num->bool) SUBSET (s1:num->bool)) /\
+        (t1:num->bool) SUBSET (t2:num->bool) /\
+        (t2:num->bool) SUBSET (t1:num->bool))) [2] by SET_TAC [];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ; NTRIE_SUBSET; NEMPTY; NZERO]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Singleton.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_SING = prove
+let NTRIE_SING = Miz3_inline.prove
  (`(!n. {NUMERAL n} = NTRIE {n}) /\
    {_0} = NZERO /\
    (!n. {BIT0 n} = if n = _0 then NZERO else NNODE {n} NEMPTY) /\
    (!n. {BIT1 n} = NNODE NEMPTY {n})`,
-  REWRITE_TAC[NUMERAL; NTRIE; NEMPTY; NZERO; NNODE] THEN
-  REPEAT STRIP_TAC THEN REPEAT COND_CASES_TAC THEN
-  ASM_REWRITE_TAC[] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:101:4:NTRIE_SING:0", {miz|(!(n:num).
+     {(NUMERAL:num->num) (n:num)} =
+     (NTRIE:(num->bool)->num->bool) {(n:num)}) /\
+{(_0:num)} = (NZERO:num->bool) /\
+(!(n:num).
+     {(BIT0:num->num) (n:num)} =
+     (if (n:num) = (_0:num)
+      then (NZERO:num->bool)
+      else (NNODE:(num->bool)->(num->bool)->num->bool) {(n:num)}
+           (NEMPTY:num->bool))) /\
+(!(n:num).
+     {(BIT1:num->num) (n:num)} =
+     (NNODE:(num->bool)->(num->bool)->num->bool) (NEMPTY:num->bool)
+     {(n:num)}) [1]
+proof
+  !(n:num).
+      {(BIT0:num->num) (n:num)} =
+      (if (n:num) = (_0:num)
+       then {(_0:num)}
+       else (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+            {(n:num)} UNION
+            (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+            {}) [2]
+  proof
+    let n be num;
+    (n:num) = (_0:num) ==> {(BIT0:num->num) (n:num)} = {(_0:num)} [3]
+    proof
+      assume (n:num) = (_0:num) [4];
+      {(BIT0:num->num) (_0:num)} = {(_0:num)} [5]
+        by MIZ3_HOL_CONTEXT [""] (SET_TAC [ARITH_EQ]),4;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,5;
+    ~((n:num) = (_0:num))
+    ==> {(BIT0:num->num) (n:num)} =
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        {(n:num)} UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} [6]
+    proof
+      assume ~((n:num) = (_0:num)) [7];
+      {(BIT0:num->num) (n:num)} =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      {(n:num)} UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} [8]
+        by MIZ3_HOL_CONTEXT [""] (SET_TAC [ARITH_EQ]),7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,8;
+  qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT COND_CASES_TAC),3,6;
+  !(n:num).
+      {(BIT1:num->num) (n:num)} =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num) {} UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      {(n:num)} [9]
+  proof
+    let n be num;
+    {(BIT1:num->num) (n:num)} =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num) {} UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    {(n:num)} [10] by SET_TAC [ARITH_EQ];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),10;
+  (!(n:num).
+       {(BIT0:num->num) (n:num)} =
+       (if (n:num) = (_0:num)
+        then {(_0:num)}
+        else (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+             {(n:num)} UNION
+             (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+             {})) /\
+  (!(n:num).
+       {(BIT1:num->num) (n:num)} =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num) {} UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       {(n:num)}) [11] by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,9;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; NTRIE; NEMPTY; NZERO; NNODE]),11;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Insertion.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_INSERT = prove
+let NTRIE_INSERT = Miz3_inline.prove
  (`(!s n. NUMERAL n INSERT NTRIE s = NTRIE (n INSERT s)) /\
    _0 INSERT NEMPTY = NZERO /\
    _0 INSERT NZERO = NZERO /\
@@ -121,15 +428,213 @@ let NTRIE_INSERT = prove
    (!n. BIT1 n INSERT NZERO = NNODE NZERO {n}) /\
    (!s t n. BIT0 n INSERT NNODE s t = NNODE (n INSERT s) t) /\
    (!s t n. BIT1 n INSERT NNODE s t = NNODE s (n INSERT t))`,
-  REWRITE_TAC[NUMERAL; NTRIE; NEMPTY; NZERO; NNODE] THEN
-  REPEAT STRIP_TAC THEN REPEAT COND_CASES_TAC THEN
-  ASM_REWRITE_TAC[] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:114:4:NTRIE_INSERT:0", {miz|(!(s:num->bool) (n:num).
+     (NUMERAL:num->num) (n:num) INSERT
+     (NTRIE:(num->bool)->num->bool) (s:num->bool) =
+     (NTRIE:(num->bool)->num->bool) ((n:num) INSERT (s:num->bool))) /\
+(_0:num) INSERT (NEMPTY:num->bool) = (NZERO:num->bool) /\
+(_0:num) INSERT (NZERO:num->bool) = (NZERO:num->bool) /\
+(!(s:num->bool) (t:num->bool).
+     (_0:num) INSERT
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((_0:num) INSERT (s:num->bool))
+     (t:num->bool)) /\
+(!(n:num).
+     (BIT0:num->num) (n:num) INSERT (NZERO:num->bool) =
+     (if (n:num) = (_0:num)
+      then (NZERO:num->bool)
+      else (NNODE:(num->bool)->(num->bool)->num->bool)
+           ((n:num) INSERT (NZERO:num->bool))
+           (NEMPTY:num->bool))) /\
+(!(n:num).
+     (BIT1:num->num) (n:num) INSERT (NZERO:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool) (NZERO:num->bool)
+     {(n:num)}) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     (BIT0:num->num) (n:num) INSERT
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((n:num) INSERT (s:num->bool))
+     (t:num->bool)) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     (BIT1:num->num) (n:num) INSERT
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     ((n:num) INSERT (t:num->bool))) [1]
+proof
+  {(_0:num), (_0:num)} = {(_0:num)} [2] by SET_TAC [ARITH_EQ];
+  !(s:num->bool) (t:num->bool).
+      (_0:num) INSERT
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      ((_0:num) INSERT (s:num->bool)) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      (t:num->bool) [3]
+  proof
+    let s t be num->bool;
+    (_0:num) INSERT
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    ((_0:num) INSERT (s:num->bool)) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    (t:num->bool) [4] by SET_TAC [ARITH_EQ];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),4;
+  !(n:num).
+      {(BIT0:num->num) (n:num), (_0:num)} =
+      (if (n:num) = (_0:num)
+       then {(_0:num)}
+       else (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+            {(n:num), (_0:num)} UNION
+            (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+            {}) [5]
+  proof
+    let n be num;
+    (n:num) = (_0:num)
+    ==> {(BIT0:num->num) (n:num), (_0:num)} = {(_0:num)} [6]
+    proof
+      assume (n:num) = (_0:num) [7];
+      {(BIT0:num->num) (_0:num), (_0:num)} = {(_0:num)} [8]
+        by MIZ3_HOL_CONTEXT [""] (SET_TAC [ARITH_EQ]),7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),7,8;
+    ~((n:num) = (_0:num))
+    ==> {(BIT0:num->num) (n:num), (_0:num)} =
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        {(n:num), (_0:num)} UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} [9]
+    proof
+      assume ~((n:num) = (_0:num)) [10];
+      {(BIT0:num->num) (n:num), (_0:num)} =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      {(n:num), (_0:num)} UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num) {} [11]
+        by MIZ3_HOL_CONTEXT [""] (SET_TAC [ARITH_EQ]),10;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),10,11;
+  qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT COND_CASES_TAC),6,9;
+  !(n:num).
+      {(BIT1:num->num) (n:num), (_0:num)} =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      {(_0:num)} UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      {(n:num)} [12]
+  proof
+    let n be num;
+    {(BIT1:num->num) (n:num), (_0:num)} =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    {(_0:num)} UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    {(n:num)} [13] by SET_TAC [ARITH_EQ];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),13;
+  !(n:num) (s:num->bool) (t:num->bool).
+      (BIT0:num->num) (n:num) INSERT
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      ((n:num) INSERT (s:num->bool)) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      (t:num->bool) [14]
+  proof
+    let n be num;
+    let s t be num->bool;
+    (BIT0:num->num) (n:num) INSERT
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    ((n:num) INSERT (s:num->bool)) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    (t:num->bool) [15] by SET_TAC [ARITH_EQ];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),15;
+  !(s:num->bool) (t:num->bool) (n:num).
+      (BIT1:num->num) (n:num) INSERT
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      (s:num->bool) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      ((n:num) INSERT (t:num->bool)) [16]
+  proof
+    let s t be num->bool;
+    let n be num;
+    (BIT1:num->num) (n:num) INSERT
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    (s:num->bool) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    ((n:num) INSERT (t:num->bool)) [17] by SET_TAC [ARITH_EQ];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),17;
+  {(_0:num), (_0:num)} = {(_0:num)} /\
+  (!(s:num->bool) (t:num->bool).
+       (_0:num) INSERT
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((_0:num) INSERT (s:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(n:num).
+       {(BIT0:num->num) (n:num), (_0:num)} =
+       (if (n:num) = (_0:num)
+        then {(_0:num)}
+        else (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+             {(n:num), (_0:num)} UNION
+             (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+             {})) /\
+  (!(n:num).
+       {(BIT1:num->num) (n:num), (_0:num)} =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       {(_0:num)} UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       {(n:num)}) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       (BIT0:num->num) (n:num) INSERT
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((n:num) INSERT (s:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       (BIT1:num->num) (n:num) INSERT
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       ((n:num) INSERT (t:num->bool))) [18]
+    by MIZ3_HOL_BRANCHES [] 6 (REPEAT STRIP_TAC),2,3,5,12,14,16;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; NTRIE; NEMPTY; NZERO; NNODE]),18;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Union.                                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_UNION = prove
+let NTRIE_UNION = Miz3_inline.prove
  (`(!s t. NTRIE s UNION NTRIE t = NTRIE (s UNION t)) /\
    (!s. s UNION NEMPTY = s) /\
    (!s. NEMPTY UNION s = s) /\
@@ -137,7 +642,77 @@ let NTRIE_UNION = prove
    (!s t. NNODE s t UNION NZERO = NNODE (s UNION NZERO) t) /\
    (!s t. NZERO UNION NNODE s t = NNODE (s UNION NZERO) t) /\
    (!s t r q. NNODE s t UNION NNODE r q = NNODE (s UNION r) (t UNION q))`,
- REWRITE_TAC[NUMERAL; NTRIE; NEMPTY; NZERO; NNODE] THEN SET_TAC[ARITH_EQ]);;
+ ("@binding:Ntrie/ntrie.ml:132:4:NTRIE_UNION:0", {miz|(!(s:num->bool) (t:num->bool).
+     (NTRIE:(num->bool)->num->bool) (s:num->bool) UNION
+     (NTRIE:(num->bool)->num->bool) (t:num->bool) =
+     (NTRIE:(num->bool)->num->bool) ((s:num->bool) UNION (t:num->bool))) /\
+(!(s:num->bool).
+     (s:num->bool) UNION (NEMPTY:num->bool) = (s:num->bool)) /\
+(!(s:num->bool).
+     (NEMPTY:num->bool) UNION (s:num->bool) = (s:num->bool)) /\
+(NZERO:num->bool) UNION (NZERO:num->bool) = (NZERO:num->bool) /\
+(!(s:num->bool) (t:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) UNION
+     (NZERO:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) UNION (NZERO:num->bool))
+     (t:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     (NZERO:num->bool) UNION
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) UNION (NZERO:num->bool))
+     (t:num->bool)) /\
+(!(s:num->bool) (t:num->bool) (r:num->bool) (q:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) UNION
+     (NNODE:(num->bool)->(num->bool)->num->bool) (r:num->bool)
+     (q:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) UNION (r:num->bool))
+     ((t:num->bool) UNION (q:num->bool))) [1]
+proof
+  (!(s:num->bool). (s:num->bool) UNION {} = (s:num->bool)) /\
+  (!(s:num->bool). {} UNION (s:num->bool) = (s:num->bool)) /\
+  {(_0:num)} UNION {(_0:num)} = {(_0:num)} /\
+  (!(s:num->bool) (t:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) UNION
+       {(_0:num)} =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) UNION {(_0:num)}) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s:num->bool) (t:num->bool).
+       {(_0:num)} UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) UNION {(_0:num)}) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s:num->bool) (t:num->bool) (r:num->bool) (q:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (r:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (q:num->bool) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) UNION (r:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       ((t:num->bool) UNION (q:num->bool))) [2] by SET_TAC [ARITH_EQ];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; NTRIE; NEMPTY; NZERO; NNODE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Intersection.                                                             *)
@@ -145,7 +720,7 @@ let NTRIE_UNION = prove
 (* "reduced".  It has to be used in conjuction with NTRIE_RELATIONS.         *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_INTER = prove
+let NTRIE_INTER = Miz3_inline.prove
  (`(!s t. NTRIE s INTER NTRIE t = NTRIE (s INTER t)) /\
    (!s. NEMPTY INTER s = NEMPTY) /\
    (!s. s INTER NEMPTY = NEMPTY) /\
@@ -154,7 +729,67 @@ let NTRIE_INTER = prove
    (!s t. NNODE s t INTER NZERO = NZERO INTER s) /\
    (!s1 s2 t1 t2.
       NNODE s1 t1 INTER NNODE s2 t2 = NNODE (s1 INTER s2) (t1 INTER t2))`,
-  REWRITE_TAC[NTRIE; NEMPTY; NZERO; NNODE] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:148:4:NTRIE_INTER:0", {miz|(!(s:num->bool) (t:num->bool).
+     (NTRIE:(num->bool)->num->bool) (s:num->bool) INTER
+     (NTRIE:(num->bool)->num->bool) (t:num->bool) =
+     (NTRIE:(num->bool)->num->bool) ((s:num->bool) INTER (t:num->bool))) /\
+(!(s:num->bool).
+     (NEMPTY:num->bool) INTER (s:num->bool) = (NEMPTY:num->bool)) /\
+(!(s:num->bool).
+     (s:num->bool) INTER (NEMPTY:num->bool) = (NEMPTY:num->bool)) /\
+(NZERO:num->bool) INTER (NZERO:num->bool) = (NZERO:num->bool) /\
+(!(s:num->bool) (t:num->bool).
+     (NZERO:num->bool) INTER
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NZERO:num->bool) INTER (s:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) INTER
+     (NZERO:num->bool) =
+     (NZERO:num->bool) INTER (s:num->bool)) /\
+(!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s1:num->bool)
+     (t1:num->bool) INTER
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s2:num->bool)
+     (t2:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s1:num->bool) INTER (s2:num->bool))
+     ((t1:num->bool) INTER (t2:num->bool))) [1]
+proof
+  (!(s:num->bool). {} INTER (s:num->bool) = {}) /\
+  (!(s:num->bool). (s:num->bool) INTER {} = {}) /\
+  {(_0:num)} INTER {(_0:num)} = {(_0:num)} /\
+  (!(s:num->bool) (t:num->bool).
+       {(_0:num)} INTER
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       {(_0:num)} INTER (s:num->bool)) /\
+  (!(s:num->bool) (t:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) INTER
+       {(_0:num)} =
+       {(_0:num)} INTER (s:num->bool)) /\
+  (!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s1:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t1:num->bool)) INTER
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s2:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t2:num->bool)) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s1:num->bool) INTER (s2:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       ((t1:num->bool) INTER (t2:num->bool))) [2] by SET_TAC [ARITH_EQ];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NTRIE; NEMPTY; NZERO; NNODE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Deletion.                                                                 *)
@@ -162,22 +797,180 @@ let NTRIE_INTER = prove
 (* "reduced".  It has to be used in conjuction with NTRIE_RELATIONS.         *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_DELETE = prove
+let NTRIE_DELETE = Miz3_inline.prove
  (`(!s n. NTRIE s DELETE NUMERAL n = NTRIE (s DELETE n)) /\
    (!n. NEMPTY DELETE n = NEMPTY) /\
    (!n. NZERO DELETE n = if n = _0 then NEMPTY else NZERO) /\
    (!s t. NNODE s t DELETE _0 = NNODE (s DELETE _0) t) /\
    (!s t n. NNODE s t DELETE BIT0 n = NNODE (s DELETE n) t) /\
    (!s t n. NNODE s t DELETE BIT1 n = NNODE s (t DELETE n))`,
-  REWRITE_TAC[NUMERAL; NTRIE; NEMPTY; NZERO; NNODE] THEN
-  REPEAT STRIP_TAC THEN REPEAT COND_CASES_TAC THEN
-  ASM_REWRITE_TAC[] THEN ASM SET_TAC[ARITH_EQ; ARITH_ZERO]);;
+  ("@binding:Ntrie/ntrie.ml:165:4:NTRIE_DELETE:0", {miz|(!(s:num->bool) (n:num).
+     (NTRIE:(num->bool)->num->bool) (s:num->bool) DELETE
+     (NUMERAL:num->num) (n:num) =
+     (NTRIE:(num->bool)->num->bool) ((s:num->bool) DELETE (n:num))) /\
+(!(n:num). (NEMPTY:num->bool) DELETE (n:num) = (NEMPTY:num->bool)) /\
+(!(n:num).
+     (NZERO:num->bool) DELETE (n:num) =
+     (if (n:num) = (_0:num)
+      then (NEMPTY:num->bool)
+      else (NZERO:num->bool))) /\
+(!(s:num->bool) (t:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) DELETE
+     (_0:num) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) DELETE (_0:num))
+     (t:num->bool)) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) DELETE
+     (BIT0:num->num) (n:num) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) DELETE (n:num))
+     (t:num->bool)) /\
+(!(s:num->bool) (t:num->bool) (n:num).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) DELETE
+     (BIT1:num->num) (n:num) =
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     ((t:num->bool) DELETE (n:num))) [1]
+proof
+  !(n:num). {} DELETE (n:num) = {} [2]
+  proof
+    let n be num;
+    {} DELETE (n:num) = {} [3] by ASM SET_TAC [ARITH_EQ; ARITH_ZERO];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),3;
+  !(n:num).
+      {(_0:num)} DELETE (n:num) =
+      (if (n:num) = (_0:num) then {} else {(_0:num)}) [4]
+  proof
+    let n be num;
+    (n:num) = (_0:num) ==> {(_0:num)} DELETE (n:num) = {} [5]
+    proof
+      assume (n:num) = (_0:num) [6];
+      {(_0:num)} DELETE (_0:num) = {} [7]
+        by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC [ARITH_EQ; ARITH_ZERO]),6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,7;
+    ~((n:num) = (_0:num)) ==> {(_0:num)} DELETE (n:num) = {(_0:num)} [8]
+    proof
+      assume ~((n:num) = (_0:num)) [9];
+      {(_0:num)} DELETE (n:num) = {(_0:num)} [10]
+        by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC [ARITH_EQ; ARITH_ZERO]),9;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),9,10;
+  qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT COND_CASES_TAC),5,8;
+  !(s:num->bool) (t:num->bool).
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) DELETE
+      (_0:num) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      ((s:num->bool) DELETE (_0:num)) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      (t:num->bool) [11]
+  proof
+    let s t be num->bool;
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) DELETE
+    (_0:num) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    ((s:num->bool) DELETE (_0:num)) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    (t:num->bool) [12] by ASM SET_TAC [ARITH_EQ; ARITH_ZERO];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),12;
+  !(s:num->bool) (t:num->bool) (n:num).
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) DELETE
+      (BIT0:num->num) (n:num) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      ((s:num->bool) DELETE (n:num)) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      (t:num->bool) [13]
+  proof
+    let s t be num->bool;
+    let n be num;
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) DELETE
+    (BIT0:num->num) (n:num) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    ((s:num->bool) DELETE (n:num)) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    (t:num->bool) [14] by ASM SET_TAC [ARITH_EQ; ARITH_ZERO];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),14;
+  !(s:num->bool) (t:num->bool) (n:num).
+      ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) DELETE
+      (BIT1:num->num) (n:num) =
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+      (s:num->bool) UNION
+      (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+      ((t:num->bool) DELETE (n:num)) [15]
+  proof
+    let s t be num->bool;
+    let n be num;
+    ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+     (s:num->bool) UNION
+     (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+     (t:num->bool)) DELETE
+    (BIT1:num->num) (n:num) =
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+    (s:num->bool) UNION
+    (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+    ((t:num->bool) DELETE (n:num)) [16]
+      by ASM SET_TAC [ARITH_EQ; ARITH_ZERO];
+  qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT COND_CASES_TAC),16;
+  (!(n:num). {} DELETE (n:num) = {}) /\
+  (!(n:num).
+       {(_0:num)} DELETE (n:num) =
+       (if (n:num) = (_0:num) then {} else {(_0:num)})) /\
+  (!(s:num->bool) (t:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) DELETE
+       (_0:num) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) DELETE (_0:num)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) DELETE
+       (BIT0:num->num) (n:num) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) DELETE (n:num)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s:num->bool) (t:num->bool) (n:num).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) DELETE
+       (BIT1:num->num) (n:num) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       (s:num->bool) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       ((t:num->bool) DELETE (n:num))) [17]
+    by MIZ3_HOL_BRANCHES [] 5 (REPEAT STRIP_TAC),2,4,11,13,15;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; NTRIE; NEMPTY; NZERO; NNODE]),17;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Disjointedness.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_DISJOINT = prove
+let NTRIE_DISJOINT = Miz3_inline.prove
  (`(!s t. DISJOINT (NTRIE s) (NTRIE t) <=> DISJOINT s t) /\
    (!s. DISJOINT s NEMPTY) /\
    (!s. DISJOINT NEMPTY s) /\
@@ -186,14 +979,50 @@ let NTRIE_DISJOINT = prove
    (!s t. DISJOINT (NNODE s t) NZERO <=> DISJOINT s NZERO) /\
    (!s1 s2 t1 t2. DISJOINT (NNODE s1 t1) (NNODE s2 t2) <=>
                   DISJOINT s1 s2 /\ DISJOINT t1 t2)`,
-  REWRITE_TAC[NTRIE; DISJOINT; GSYM NEMPTY;
-              NTRIE_INTER; INTER_ACI; NTRIE_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:180:4:NTRIE_DISJOINT:0", {miz|(!(s:num->bool) (t:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool)
+     ((NTRIE:(num->bool)->num->bool) (s:num->bool))
+     ((NTRIE:(num->bool)->num->bool) (t:num->bool)) =
+     (DISJOINT:(num->bool)->(num->bool)->bool) (s:num->bool)
+     (t:num->bool)) /\
+(!(s:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool) (s:num->bool)
+     (NEMPTY:num->bool)) /\
+(!(s:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool) (NEMPTY:num->bool)
+     (s:num->bool)) /\
+~(DISJOINT:(num->bool)->(num->bool)->bool) (NZERO:num->bool)
+ (NZERO:num->bool) /\
+(!(s:num->bool) (t:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool) (NZERO:num->bool)
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool)) =
+     (DISJOINT:(num->bool)->(num->bool)->bool) (s:num->bool)
+     (NZERO:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool)
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool))
+     (NZERO:num->bool) =
+     (DISJOINT:(num->bool)->(num->bool)->bool) (s:num->bool)
+     (NZERO:num->bool)) /\
+(!(s1:num->bool) (s2:num->bool) (t1:num->bool) (t2:num->bool).
+     (DISJOINT:(num->bool)->(num->bool)->bool)
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s1:num->bool)
+     (t1:num->bool))
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s2:num->bool)
+     (t2:num->bool)) =
+     ((DISJOINT:(num->bool)->(num->bool)->bool) (s1:num->bool)
+      (s2:num->bool) /\
+      (DISJOINT:(num->bool)->(num->bool)->bool) (t1:num->bool)
+      (t2:num->bool))) [1] by REWRITE_TAC [NTRIE; DISJOINT; GSYM NEMPTY; NTRIE_INTER; INTER_ACI; NTRIE_EQ];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Difference.                                                               *)
 (* ------------------------------------------------------------------------- *)
 
-let NTRIE_DIFF = prove
+let NTRIE_DIFF = Miz3_inline.prove
  (`(!s t. NTRIE s DIFF NTRIE t = NTRIE (s DIFF t)) /\
    (!s. NEMPTY DIFF s = NEMPTY) /\
    (!s. s DIFF NEMPTY = s) /\
@@ -202,7 +1031,71 @@ let NTRIE_DIFF = prove
    (!s t. NNODE s t DIFF NZERO = NNODE (s DIFF NZERO) t) /\
    (!s1 t1 s2 t2. NNODE s1 t1 DIFF NNODE s2 t2 =
                   NNODE (s1 DIFF s2) (t1 DIFF t2))`,
-  REWRITE_TAC[NTRIE; NEMPTY; NZERO; NNODE] THEN SET_TAC[ARITH_EQ]);;
+  ("@binding:Ntrie/ntrie.ml:196:4:NTRIE_DIFF:0", {miz|(!(s:num->bool) (t:num->bool).
+     (NTRIE:(num->bool)->num->bool) (s:num->bool) DIFF
+     (NTRIE:(num->bool)->num->bool) (t:num->bool) =
+     (NTRIE:(num->bool)->num->bool) ((s:num->bool) DIFF (t:num->bool))) /\
+(!(s:num->bool).
+     (NEMPTY:num->bool) DIFF (s:num->bool) = (NEMPTY:num->bool)) /\
+(!(s:num->bool). (s:num->bool) DIFF (NEMPTY:num->bool) = (s:num->bool)) /\
+(NZERO:num->bool) DIFF (NZERO:num->bool) = (NEMPTY:num->bool) /\
+(!(s:num->bool) (t:num->bool).
+     (NZERO:num->bool) DIFF
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) =
+     (NZERO:num->bool) DIFF (s:num->bool)) /\
+(!(s:num->bool) (t:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool) DIFF
+     (NZERO:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s:num->bool) DIFF (NZERO:num->bool))
+     (t:num->bool)) /\
+(!(s1:num->bool) (t1:num->bool) (s2:num->bool) (t2:num->bool).
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s1:num->bool)
+     (t1:num->bool) DIFF
+     (NNODE:(num->bool)->(num->bool)->num->bool) (s2:num->bool)
+     (t2:num->bool) =
+     (NNODE:(num->bool)->(num->bool)->num->bool)
+     ((s1:num->bool) DIFF (s2:num->bool))
+     ((t1:num->bool) DIFF (t2:num->bool))) [1]
+proof
+  (!(s:num->bool). {} DIFF (s:num->bool) = {}) /\
+  (!(s:num->bool). (s:num->bool) DIFF {} = (s:num->bool)) /\
+  {(_0:num)} DIFF {(_0:num)} = {} /\
+  (!(s:num->bool) (t:num->bool).
+       {(_0:num)} DIFF
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) =
+       {(_0:num)} DIFF (s:num->bool)) /\
+  (!(s:num->bool) (t:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) DIFF
+       {(_0:num)} =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s:num->bool) DIFF {(_0:num)}) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       (t:num->bool)) /\
+  (!(s1:num->bool) (t1:num->bool) (s2:num->bool) (t2:num->bool).
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s1:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t1:num->bool)) DIFF
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s2:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t2:num->bool)) =
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+       ((s1:num->bool) DIFF (s2:num->bool)) UNION
+       (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+       ((t1:num->bool) DIFF (t2:num->bool))) [2] by SET_TAC [ARITH_EQ];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NTRIE; NEMPTY; NZERO; NNODE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Image.                                                                    *)
@@ -211,17 +1104,71 @@ let NTRIE_DIFF = prove
 let NTRIE_IMAGE_DEF = new_definition
   `!f:num->A acc s. NTRIE_IMAGE f acc s = IMAGE f s UNION acc`;;
 
-let NTRIE_IMAGE = prove
+let NTRIE_IMAGE = Miz3_inline.prove
  (`(!f:num->A acc. NTRIE_IMAGE f acc NEMPTY = acc) /\
    (!f:num->A acc. NTRIE_IMAGE f acc NZERO = f _0 INSERT acc) /\
    (!f:num->A acc s t.
       NTRIE_IMAGE f acc (NNODE s t) =
       NTRIE_IMAGE (\n. f (BIT1 n)) (NTRIE_IMAGE (\n. f (BIT0 n)) acc s) t)`,
-  REWRITE_TAC[NTRIE; NEMPTY; NZERO; NNODE; NTRIE_IMAGE_DEF] THEN SET_TAC[]);;
+  ("@binding:Ntrie/ntrie.ml:214:4:NTRIE_IMAGE:0", {miz|(!(f:num->A) (acc:A->bool).
+     (NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool) (f:num->A)
+     (acc:A->bool)
+     (NEMPTY:num->bool) =
+     (acc:A->bool)) /\
+(!(f:num->A) (acc:A->bool).
+     (NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool) (f:num->A)
+     (acc:A->bool)
+     (NZERO:num->bool) =
+     (f:num->A) (_0:num) INSERT (acc:A->bool)) /\
+(!(f:num->A) (acc:A->bool) (s:num->bool) (t:num->bool).
+     (NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool) (f:num->A)
+     (acc:A->bool)
+     ((NNODE:(num->bool)->(num->bool)->num->bool) (s:num->bool)
+     (t:num->bool)) =
+     (NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool)
+     (\(n:num). (f:num->A) ((BIT1:num->num) (n:num)))
+     ((NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool)
+      (\(n:num). (f:num->A) ((BIT0:num->num) (n:num)))
+      (acc:A->bool)
+     (s:num->bool))
+     (t:num->bool)) [1]
+proof
+  (!(f:num->A) (acc:A->bool).
+       (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A) {} UNION
+       (acc:A->bool) =
+       (acc:A->bool)) /\
+  (!(f:num->A) (acc:A->bool).
+       (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A) {(_0:num)} UNION
+       (acc:A->bool) =
+       (f:num->A) (_0:num) INSERT (acc:A->bool)) /\
+  (!(f:num->A) (acc:A->bool) (s:num->bool) (t:num->bool).
+       (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
+       ((IMAGE:(num->num)->(num->bool)->num->bool) (BIT0:num->num)
+        (s:num->bool) UNION
+        (IMAGE:(num->num)->(num->bool)->num->bool) (BIT1:num->num)
+        (t:num->bool)) UNION
+       (acc:A->bool) =
+       (IMAGE:(num->A)->(num->bool)->A->bool)
+       (\(n:num). (f:num->A) ((BIT1:num->num) (n:num)))
+       (t:num->bool) UNION
+       (IMAGE:(num->A)->(num->bool)->A->bool)
+       (\(n:num). (f:num->A) ((BIT0:num->num) (n:num)))
+       (s:num->bool) UNION
+       (acc:A->bool)) [2] by SET_TAC [];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NTRIE; NEMPTY; NZERO; NNODE; NTRIE_IMAGE_DEF]),2;
+|miz}));;
 
-let IMAGE_EQ_NTRIE_IMAGE = prove
+let IMAGE_EQ_NTRIE_IMAGE = Miz3_inline.prove
   (`!f:num->A s. IMAGE f (NTRIE s) = NTRIE_IMAGE (\n. f (NUMERAL n)) {} s`,
-   REWRITE_TAC [NUMERAL; NTRIE; ETA_AX; NTRIE_IMAGE_DEF; UNION_EMPTY]);;
+   ("@binding:Ntrie/ntrie.ml:222:4:IMAGE_EQ_NTRIE_IMAGE:0", {miz|!(f:num->A) (s:num->bool).
+    (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
+    ((NTRIE:(num->bool)->num->bool) (s:num->bool)) =
+    (NTRIE_IMAGE:(num->A)->(A->bool)->(num->bool)->A->bool)
+    (\(n:num). (f:num->A) ((NUMERAL:num->num) (n:num)))
+    {}
+    (s:num->bool) [1] by REWRITE_TAC [NUMERAL; NTRIE; ETA_AX; NTRIE_IMAGE_DEF; UNION_EMPTY];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Constructor and destructor for ntries.                                    *)

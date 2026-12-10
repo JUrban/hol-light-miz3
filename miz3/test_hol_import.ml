@@ -1,0 +1,134 @@
+needs "miz3/miz3_of_hol_input.ml";;
+needs "miz3/miz3_hol_recheck.ml";;
+
+let test_miz3_hol_import () =
+  let exact name a b =
+    if not (aconv (concl a) (concl b) && hyp a = hyp b) then
+      failwith ("different HOL sequent: " ^ name) in
+  let p = `p:bool` and q = `q:bool` in
+  let cache_fact fact =
+    let items = [Thm("premise",fact); Tactic("use cited fact",fun ths -> ACCEPT_TAC (hd ths))] in
+    let context = map (fun tm -> "",ASSUME tm) (hyp fact) in
+    let err,(_,goals,justify) = tactic_of_by false items [] true (context,p) in
+    if err<>0 || goals<>[] then failwith "uncertified cache regression";
+    justify null_inst [] in
+  just_cache := undefined;
+  let branch = ADD_ASSUM q (ASSUME p) in
+  exact "cached proof with an extra branch assumption" branch (cache_fact branch);
+  exact "cached proof after leaving that branch" (ASSUME p) (cache_fact (ASSUME p));
+  let check (file,name) =
+    let original = exec_thm name in
+    let text = miz3_of_hol_text (Filename.concat !hol_dir file) name in
+    exact name original (thm_of_string text);
+    if name = "HAS_SIZE_CLAUSES" then begin
+      let filename = Filename.temp_file "miz3-roundtrip-" ".miz" in
+      Fun.protect ~finally:(fun () -> Sys.remove filename) (fun () ->
+        let out = open_out_bin filename in
+        Fun.protect ~finally:(fun () -> close_out out) (fun () -> output_string out text);
+        exact name original (check_file filename);
+        exact name original (check_file filename))
+    end in
+  List.iter check
+    ["sets.ml","HAS_SIZE_CLAUSES"; "calc_rat.ml","RAT_LEMMA4";
+     "wf.ml","WF_REC_INVARIANT"; "pair.ml","CHOICE_PAIRED_THM";
+     "lists.ml","MAP_EQ_NIL"; "sets.ml","HAS_INF_LE";
+     "real.ml","SQRT_WORKS_GEN"; "lists.ml","APPEND_ASSOC";
+     "arith.ml","DIV_REFL"; "lists.ml","MAP_EQ_DEGEN";
+     "sets.ml","CROSS_INTERS_INTERS"; "sets.ml","CROSS_EMPTY"];
+  let rejected s = try ignore(thm_of_string s); false with Mizar_error _ -> true in
+  if not (rejected "(roundtrip_p:bool) = roundtrip_p by REFL_TAC;") then
+    failwith "accepted an undeclared parameter";
+  if not (rejected "parameter roundtrip_p be bool; roundtrip_p by NO_TAC;") then
+    failwith "accepted an unproved parameterized claim";
+  if not (rejected "parameter roundtrip_p be bool; roundtrip_p by #;") then
+    failwith "accepted a hole";
+  exact "ordinary parameter identifier" (prove (`!parameter:bool. parameter = parameter`,REWRITE_TAC[]))
+    (thm_of_string "!parameter:bool. parameter = parameter by REWRITE_TAC[];");
+  let roundtrip_with name code tac statement =
+    let script = [Tac(code,tac)] in
+    let tree = prooftree_of_script ([],statement) script in
+    let text = string_of_miz3_theorem (step_of_prooftree "" 1 [] tree) in
+    exact name (prove(statement,tac)) (thm_of_string text) in
+  let roundtrip name = roundtrip_with name "REWRITE_TAC[]" (REWRITE_TAC[]) in
+  let numeric_f = mk_var("F",`:num`) in
+  let bound = mk_forall(numeric_f,mk_eq(mk_comb(`SUC`,numeric_f),mk_comb(`SUC`,numeric_f))) in
+  let previous_types = !print_types_of_subterms in
+  Fun.protect ~finally:(fun () -> print_types_of_subterms := previous_types) (fun () ->
+    print_types_of_subterms := 2; roundtrip "bound F with an inferred non-Boolean type" bound);
+  let transcript = Filename.temp_file "miz3-interactive-" ".ml" in
+  let open_file = Filename.temp_file "miz3-open-rule-" ".ml" in
+  Fun.protect ~finally:(fun () -> Sys.remove open_file) (fun () ->
+    let oc = open_out_bin open_file in
+    Fun.protect ~finally:(fun () -> close_out oc) (fun () ->
+      output_string oc "let result = CONJUNCT2 (CONJ (ASSUME `p:bool`) (ADD_ASSUM `q:bool` (DISCH `r:bool` (ASSUME `r:bool`))));;\n");
+    let original = CONJUNCT2 (CONJ (ASSUME `p:bool`)
+      (ADD_ASSUM `q:bool` (DISCH `r:bool` (ASSUME `r:bool`)))) in
+    match Miz3_hol_input.import ~file:open_file ~line:1 ~column:4 ~name:"result" ~occurrence:0 ~stock:original with
+    | Miz3_hol_input.Sketch("UNDISCH",step) ->
+        let closed=thm_of_string (string_of_miz3_theorem step) in
+        exact "two hypotheses and an implication as conclusion" original
+          (Miz3_hol_recheck.restore_hypotheses 2 closed)
+    | _ -> failwith "missing open-sequent rule");
+  Fun.protect ~finally:(fun () -> Sys.remove transcript) (fun () ->
+    let oc = open_out_bin transcript in
+    Fun.protect ~finally:(fun () -> close_out oc) (fun () ->
+      output_string oc
+        "g `T /\\ T`;;\ne CONJ_TAC;;\nb();;\ne CONJ_TAC;;\ne (ACCEPT_TAC TRUTH);;\ne (ACCEPT_TAC TRUTH);;\nlet closed = top_thm();;\ng `T /\\ T`;;\ne CONJ_TAC;;\nlet incomplete = top_thm();;\n");
+    let stock = CONJ TRUTH TRUTH in
+    let load name line = Miz3_hol_input.import ~file:transcript ~line ~column:4
+      ~name ~occurrence:0 ~stock in
+    (match load "closed" 7 with
+     | Miz3_hol_input.Sketch("interactive proof",step) ->
+         exact "interactive branching and undo" stock (thm_of_string (string_of_miz3_theorem step))
+     | _ -> failwith "interactive transcript was not reconstructed");
+    if can (load "incomplete") 10 then failwith "accepted an incomplete interactive proof");
+  let no_assumptions =
+    "(fun ((asl,_) as g) -> if asl = [] then REFL_TAC g else NO_TAC g)" in
+  let cleared = [Tac("GEN_TAC",GEN_TAC); Tac("DISCH_TAC",DISCH_TAC);
+                 Tac("POP_ASSUM_LIST (K ALL_TAC)",POP_ASSUM_LIST (K ALL_TAC));
+                 Tac(no_assumptions,exec_tactic no_assumptions)] in
+  let goal = `!a:num. a = 17 ==> a = a` in
+  let tree = prooftree_of_script ([],goal) cleared in
+  exact "empty source assumptions inside a nested proof" (run_script(goal,cleared))
+    (thm_of_string (string_of_miz3_theorem (step_of_prooftree "" 1 [] tree)));
+  let number = mk_var("same",`:num`) and prop = mk_var("same",bool_ty) in
+  roundtrip "free variables sharing a spelling"
+    (mk_conj(mk_eq(number,number),mk_eq(prop,prop)));
+  let disjoint = mk_conj(mk_forall(prop,mk_eq(prop,prop)),prop) in
+  if miz3_printable_term disjoint <> disjoint then
+    failwith "renamed a binder because of a free variable outside its scope";
+  let nested = mk_forall(number,mk_forall(prop,mk_conj(mk_eq(number,number),prop))) in
+  if not (aconv (miz3_printable_term nested) nested) then
+    failwith "same spelling in nested scopes captured a variable";
+  let dyn n = mk_var("u",mk_vartype n) in
+  let u = dyn "?101" and v = dyn "?202" in
+  exact "reconstructed rule with a fresh invented type" (REFL v)
+    (prove(mk_eq(v,v),MIZ3_HOL_RULE (REFL u)));
+  let named = dyn "A" in
+  if can (miz3_invented_inst (mk_eq(named,named))) (mk_eq(v,v)) then
+    failwith "renamed an explicitly named type variable";
+  let demonstration source =
+    match !Toploop.parse_use_file (Lexing.from_string source) with
+    | [Parsetree.Ptop_def [{pstr_desc=Parsetree.Pstr_eval(e,_);_}]] ->
+        Miz3_source_expression.proof_call e
+    | _ -> false in
+  if not (demonstration "time (HOL_BY []) `T`;;" &&
+          demonstration "time REAL_QELIM_CONV `T`;;") ||
+     demonstration "time print_endline \"finished\";;" then
+    failwith "incorrect anonymous theorem-call classification";
+  let initial = Miz3_parse_scope.snapshot () in
+  install_parser ("miz3_scope_regression",(fun _ -> raise Noparse));
+  let extended = Miz3_parse_scope.snapshot () in
+  delete_parser "miz3_scope_regression";
+  Miz3_parse_scope.with_syntax extended (fun () ->
+    if not (List.mem_assoc "miz3_scope_regression" (installed_parsers ())) then
+      failwith "source parser was unavailable");
+  if not (Miz3_parse_scope.same initial (Miz3_parse_scope.snapshot ())) then
+    failwith "temporary source parser escaped its binding";
+  let internal = mk_var("GEN%PVAR%123",bool_ty) in
+  roundtrip "internal HOL binder spelling" (mk_forall(internal,mk_eq(internal,internal)));
+  let s = `{SUC n | n IN s}` and t = `{SUC n | n IN t}` in
+  roundtrip_with "ordered rewrite on repeated comprehensions"
+    "REWRITE_TAC[EQ_SYM_EQ]" (REWRITE_TAC[EQ_SYM_EQ])
+    (mk_eq(mk_neg(mk_eq(s,t)),mk_neg(mk_eq(t,s))));
+  print_endline "Miz3 HOL import regression passed";;

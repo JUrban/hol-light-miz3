@@ -1,0 +1,10 @@
+@binding:100/cantor.ml:9:4:CANTOR_THM_INJ:0	checked
+@binding:100/cantor.ml:15:4:CANTOR_THM_SURJ:0	checked
+@binding:100/cantor.ml:25:4:CANTOR:0	checked
+@binding:100/cantor.ml:39:4:CANTOR_THM_INJ':0	checked
+@binding:100/cantor.ml:54:4:CANTOR_LAWVERE:0	checked
+@binding:100/cantor.ml:62:4:CANTOR:0	checked
+@binding:100/cantor.ml:67:4:CANTOR_TAYLOR:0	checked
+@binding:100/cantor.ml:75:4:SURJECTIVE_COMPOSE:0	checked
+@binding:100/cantor.ml:80:4:INJECTIVE_SURJECTIVE_PREIMAGE:0	checked
+@binding:100/cantor.ml:87:4:CANTOR_JOHNSTONE:0	checked

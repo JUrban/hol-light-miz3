@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/dickson.ml": "c0761a972369af07d37eb45b404fc7e98e49f212c782db379ab73ffb53c32992"
+  },
+  "loads": [
+    "Examples/dickson.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

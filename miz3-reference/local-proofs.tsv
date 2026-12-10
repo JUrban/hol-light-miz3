@@ -1,0 +1,10 @@
+selector	proof	sequent_sha256
+@binding:Library/calc_real.ml:947:13:__miz3_local_46416:0	runs/repair-wave-44-source-Library-calc_real.ml/44dd137e64562455d67e/proofs/f1c3d256e94222569c3a5b5fb6f85a7a.miz	e4b99648f2f167cfadc289e801d089d0822790ece58ea6e40a7008cdc36a4759
+@binding:Library/calc_real.ml:950:13:__miz3_local_46493:0	runs/repair-wave-44-source-Library-calc_real.ml/44dd137e64562455d67e/proofs/d6501c19f939f5531368cd688d417a76.miz	f641d82ad5806f72a5b14e9b03bfacc8fb4ebab484c928b7e0fb5d1c86808ce9
+@binding:Library/calc_real.ml:954:13:__miz3_local_46619:0	runs/repair-wave-44-source-Library-calc_real.ml/44dd137e64562455d67e/proofs/d939fcdb4a7f7002c26e791df17629f7.miz	56ef0370483058443bc780b7dce7236427616528d7d758c5494c452b2db07ec5
+@binding:Library/isum.ml:286:9:__miz3_local_13144:0	runs/repair-wave-46-source-Library-isum.ml/aa1a728984f645ccc933/proofs/dc637a43cc3cf8cd3803c1277eb5e2b0.miz	ed7dd86aa1f60201e0eb1e16587ac819cedc8ae43f04c6681b69aa005226e7ad
+@binding:Library/isum.ml:286:9:__miz3_local_13144:0	runs/repair-wave-48-automatic-initializers/74d978c6ebd0370968b8/proofs/dc637a43cc3cf8cd3803c1277eb5e2b0.miz	ed7dd86aa1f60201e0eb1e16587ac819cedc8ae43f04c6681b69aa005226e7ad
+@binding:Library/isum.ml:34:16:__miz3_local_1481:0	runs/repair-wave-42-source-Library-isum.ml/aa1a728984f645ccc933/proofs/a0ff078e3f75697e6708c27b4d18449e.miz	477b10c9a4b43afbc42863bfc34141a31c7cf4a24b41d9b3be7b91b7c7b37400
+@binding:Library/isum.ml:34:16:__miz3_local_1481:0	runs/repair-wave-48-automatic-initializers/74d978c6ebd0370968b8/proofs/a0ff078e3f75697e6708c27b4d18449e.miz	477b10c9a4b43afbc42863bfc34141a31c7cf4a24b41d9b3be7b91b7c7b37400
+@binding:Library/isum.ml:38:19:__miz3_local_1636:0	runs/repair-wave-42-source-Library-isum.ml/aa1a728984f645ccc933/proofs/f47badae8af2b3a57d1d2497e589f79f.miz	f6d3c82f659132c46d9aa6c078b67391cd8e9b42568db7ceb1d7e98bfd70456f
+@binding:Library/isum.ml:38:19:__miz3_local_1636:0	runs/repair-wave-48-automatic-initializers/74d978c6ebd0370968b8/proofs/f47badae8af2b3a57d1d2497e589f79f.miz	f6d3c82f659132c46d9aa6c078b67391cd8e9b42568db7ceb1d7e98bfd70456f

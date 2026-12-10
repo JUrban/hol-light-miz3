@@ -60,7 +60,9 @@ let TRACE_SIMILAR = prove
 
 let TRACE_MUL_CYCLIC = prove
  (`!A:real^P^M B C:real^M^N. trace(A ** B ** C) = trace(B ** C ** A)`,
-  SMT_TAC[MATRIX_MUL_ASSOC; TRACE_MUL_SYM]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[MATRIX_MUL_ASSOC] THEN
+  GEN_REWRITE_TAC RAND_CONV [TRACE_MUL_SYM] THEN
+  REWRITE_TAC[MATRIX_MUL_ASSOC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Definition of determinant.                                                *)
@@ -80,7 +82,7 @@ let IN_DIMINDEX_SWAP = prove
              1 <= n /\ n <= dimindex(:N) /\
              1 <= j /\ j <= dimindex(:N)
            ==> 1 <= swap(m,n) j /\ swap(m,n) j <= dimindex(:N)`,
-  SMT_TAC[swap]);;
+  REWRITE_TAC[swap] THEN ARITH_TAC);;
 
 let LAMBDA_BETA_PERM = prove
  (`!p i. p permutes 1..dimindex(:N) /\ 1 <= i /\ i <= dimindex(:N)
@@ -248,7 +250,8 @@ let DET_IDENTICAL_COLUMNS = prove
                     1 <= j /\ j <= dimindex(:N) /\ ~(i = j) /\
                     column i A = column j A
                     ==> det A = &0`,
-  SMT_TAC[DET_IDENTICAL_ROWS; DET_TRANSP; ROW_TRANSP]);;
+  REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[GSYM DET_TRANSP] THEN
+  MATCH_MP_TAC DET_IDENTICAL_ROWS THEN ASM_MESON_TAC[ROW_TRANSP]);;
 
 let DET_ZERO_ROW = prove
  (`!A:real^N^N i.
@@ -420,7 +423,13 @@ let BOUNDED_FUNCTIONS_BIJECTIONS_2 = prove
                                (!i. ~(1 <= i /\ i <= k) ==> f i = i)}} /\
            (\(y,g) i. if i = SUC k then y else g(i))
               ((\h. h(SUC k),(\i. if i = SUC k then i else h(i))) h) = h`,
-  SMT_TAC[]);;
+  REWRITE_TAC[IN_ELIM_PAIR_THM] THEN
+  CONV_TAC(REDEPTH_CONV GEN_BETA_CONV) THEN REWRITE_TAC[IN_ELIM_THM] THEN
+  X_GEN_TAC `h:num->num` THEN REPEAT STRIP_TAC THENL
+   [FIRST_X_ASSUM MATCH_MP_TAC THEN ARITH_TAC;
+    ASM_MESON_TAC[ARITH_RULE `i <= k ==> i <= SUC k /\ ~(i = SUC k)`];
+    ASM_MESON_TAC[ARITH_RULE `i <= SUC k /\ ~(i = SUC k) ==> i <= k`];
+    REWRITE_TAC[FUN_EQ_THM] THEN ASM_MESON_TAC[LE_REFL]]);;
 
 let FINITE_BOUNDED_FUNCTIONS = prove
  (`!s k. FINITE s
@@ -489,7 +498,7 @@ let DET_LINEAR_ROWS_VSUM_LEMMA = prove
   MAP_EVERY X_GEN_TAC [`y:num`; `g:num->num`] THEN AP_TERM_TAC THEN
   SIMP_TAC[CART_EQ; LAMBDA_BETA] THEN
   REPEAT STRIP_TAC THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-  ASM_SMT_TAC[LE; ARITH_RULE `~(SUC k <= k)`]);;
+  ASM_MESON_TAC[LE; ARITH_RULE `~(SUC k <= k)`]);;
 
 let DET_LINEAR_ROWS_VSUM = prove
  (`!s a.
@@ -557,7 +566,7 @@ let DET_MUL = prove
      [REPEAT GEN_TAC THEN
       ASM_CASES_TAC `1 <= x /\ x <= dimindex(:N)` THEN
       ASM_CASES_TAC `1 <= y /\ y <= dimindex(:N)` THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       ALL_TAC] THEN
     ASM_MESON_TAC[];
     ALL_TAC] THEN
@@ -573,7 +582,7 @@ let DET_MUL = prove
   BINOP_TAC THENL
    [SUBGOAL_THEN `sign(q o inverse p) = sign(p:num->num) * sign(q:num->num)`
      (fun t -> SIMP_TAC[REAL_MUL_ASSOC; SIGN_IDEMPOTENT; REAL_MUL_LID; t]) THEN
-    ASM_SMT_TAC[SIGN_COMPOSE; PERMUTES_INVERSE; PERMUTATION_PERMUTES;
+    ASM_MESON_TAC[SIGN_COMPOSE; PERMUTES_INVERSE; PERMUTATION_PERMUTES;
                   FINITE_NUMSEG; SIGN_INVERSE; REAL_MUL_SYM];
     ALL_TAC] THEN
   GEN_REWRITE_TAC (RAND_CONV o RAND_CONV)
@@ -645,7 +654,7 @@ let DET_MATRIX_INV = prove
   GEN_TAC THEN ASM_CASES_TAC `invertible(A:real^N^N)` THENL
    [MATCH_MP_TAC(REAL_FIELD `a * b = &1 ==> a = inv b`) THEN
     ASM_SIMP_TAC[GSYM DET_MUL; MATRIX_INV; DET_I];
-    ASM_SMT_TAC[DET_EQ_0; INVERTIBLE_MATRIX_INV; REAL_INV_0]]);;
+    ASM_MESON_TAC[DET_EQ_0; INVERTIBLE_MATRIX_INV; REAL_INV_0]]);;
 
 let MATRIX_MUL_LINV = prove
  (`!A:real^N^N. ~(det A = &0) ==> matrix_inv A ** A = mat 1`,
@@ -694,7 +703,10 @@ let INVERTIBLE_COVARIANCE_RANK = prove
 
 let HOMOGENEOUS_LINEAR_EQUATIONS_DET = prove
  (`!A:real^N^N. (?x. ~(x = vec 0) /\ A ** x = vec 0) <=> det A = &0`,
-  SMT_TAC[DET_EQ_0_RANK; MATRIX_NONFULL_LINEAR_EQUATIONS_EQ; RANK_BOUND]);;
+  GEN_TAC THEN
+  REWRITE_TAC[MATRIX_NONFULL_LINEAR_EQUATIONS_EQ; DET_EQ_0_RANK] THEN
+  MATCH_MP_TAC(ARITH_RULE `r <= MIN N N ==> (~(r = N) <=> r < N)`) THEN
+  REWRITE_TAC[RANK_BOUND]);;
 
 let INVERTIBLE_MATRIX_MUL = prove
  (`!A:real^N^N B:real^N^N.
@@ -918,7 +930,7 @@ let COFACTOR_TRANSP = prove
   SIMP_TAC[cofactor; CART_EQ; LAMBDA_BETA; transp] THEN REPEAT STRIP_TAC THEN
   GEN_REWRITE_TAC RAND_CONV [GSYM DET_TRANSP] THEN
   AP_TERM_TAC THEN SIMP_TAC[cofactor; CART_EQ; LAMBDA_BETA; transp] THEN
-  SMT_TAC[]);;
+  MESON_TAC[]);;
 
 let COFACTOR_COLUMN = prove
  (`!A:real^N^N.
@@ -981,7 +993,9 @@ let MATRIX_LEFT_INVERSE_COFACTOR = prove
  (`!A:real^N^N A':real^N^N.
         A' ** A = mat 1 <=>
         ~(det A = &0) /\ A' = inv(det A) %% transp(cofactor A)`,
-  SMT_TAC[MATRIX_LEFT_RIGHT_INVERSE; MATRIX_RIGHT_INVERSE_COFACTOR]);;
+  REPEAT GEN_TAC THEN
+  ONCE_REWRITE_TAC[MATRIX_LEFT_RIGHT_INVERSE] THEN
+  REWRITE_TAC[MATRIX_RIGHT_INVERSE_COFACTOR]);;
 
 let MATRIX_INV_COFACTOR = prove
  (`!A. ~(det A = &0) ==> matrix_inv A = inv(det A) %% transp(cofactor A)`,
@@ -1512,7 +1526,10 @@ let EIGENVALUES_CHARACTERISTIC_ALT = prove
 let EIGENVALUES_CHARACTERISTIC = prove
  (`!A:real^N^N c.
         (?v. ~(v = vec 0) /\ A ** v = c % v) <=> det(c %% mat 1 - A) = &0`,
-  SMT_TAC[DET_NEG; EIGENVALUES_CHARACTERISTIC_ALT; MATRIX_NEG_SUB]);;
+  ONCE_REWRITE_TAC[GSYM MATRIX_NEG_SUB] THEN
+  ASM_REWRITE_TAC[EIGENVALUES_CHARACTERISTIC_ALT; DET_NEG] THEN
+  REWRITE_TAC[REAL_ENTIRE; REAL_POW_EQ_0] THEN
+  CONV_TAC REAL_RAT_REDUCE_CONV);;
 
 let INVERTIBLE_EIGENVALUES = prove
  (`!A:real^N^N.
@@ -1571,7 +1588,7 @@ let CHARACTERISTIC_POLYNOMIAL = prove
       `\i. (if i = 0 then &0 else a(i - 1)) -
            (if i = SUC n then &0 else (A:real^N^N)$(SUC n)$(SUC n) * a i)` THEN
       ASM_REWRITE_TAC[NOT_SUC; LE; SUC_SUB1; REAL_SUB_RZERO] THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[LE_REFL]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[LE_REFL]; ALL_TAC] THEN
       REWRITE_TAC[REAL_SUB_RDISTRIB; SUM_SUB_NUMSEG] THEN
       GEN_TAC THEN BINOP_TAC THENL
        [SIMP_TAC[SUM_CLAUSES_LEFT; ARITH_RULE `0 <= SUC n`] THEN
@@ -1745,7 +1762,10 @@ let DIAGONAL_MATRIX_MUL = prove
  (`!A:real^N^N B:real^N^N.
         diagonal_matrix A /\ diagonal_matrix B
         ==> diagonal_matrix(A ** B)`,
-  SMT_TAC[DIAGONAL_MATRIX_MUL_COMPONENT; diagonal_matrix]);;
+  REPEAT GEN_TAC THEN
+  GEN_REWRITE_TAC RAND_CONV [diagonal_matrix] THEN
+  SIMP_TAC[DIAGONAL_MATRIX_MUL_COMPONENT] THEN
+  SIMP_TAC[diagonal_matrix; REAL_MUL_LZERO]);;
 
 let DIAGONAL_MATRIX_MUL_EQ = prove
  (`!A:real^M^N B:real^N^M.
@@ -1795,7 +1815,10 @@ let DET_DIAGONAL = prove
  (`!A:real^N^N.
         diagonal_matrix A
         ==> det(A) = product(1..dimindex(:N)) (\i. A$i$i)`,
-  SMT_TAC[DET_LOWERTRIANGULAR; diagonal_matrix]);;
+  REWRITE_TAC[diagonal_matrix] THEN
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC DET_LOWERTRIANGULAR THEN
+  REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
+  ASM_MESON_TAC[LT_REFL]);;
 
 let INVERTIBLE_DIAGONAL_MATRIX = prove
  (`!D:real^N^N.
@@ -2149,7 +2172,9 @@ let DOT_VECTORIZE = prove
 
 let NORM_VECTORIZE_TRANSP = prove
  (`!A:real^N^M. norm(vectorize(transp A)) = norm(vectorize A)`,
-  SMT_TAC[DOT_VECTORIZE; NORM_EQ; TRACE_MUL_SYM; TRANSP_TRANSP]);;
+  REPEAT STRIP_TAC THEN
+  REWRITE_TAC[NORM_EQ; DOT_VECTORIZE; TRANSP_TRANSP] THEN
+  MATCH_ACCEPT_TAC TRACE_MUL_SYM);;
 
 let COMPATIBLE_NORM_VECTORIZE = prove
  (`!A:real^N^M x. norm(A ** x) <= norm(vectorize A) * norm x`,
@@ -2625,7 +2650,7 @@ let orthogonal_transformation = new_definition
 let ORTHOGONAL_TRANSFORMATION = prove
  (`!f. orthogonal_transformation f <=> linear f /\ !v. norm(f v) = norm(v)`,
   GEN_TAC THEN REWRITE_TAC[orthogonal_transformation] THEN EQ_TAC THENL
-   [MESON_TAC[vector_norm]; SIMP_TAC[DOT_NORM] THEN SMT_TAC[LINEAR_ADD]]);;
+   [MESON_TAC[vector_norm]; SIMP_TAC[DOT_NORM] THEN MESON_TAC[LINEAR_ADD]]);;
 
 let ORTHOGONAL_ORTHOGONAL_TRANSFORMATION = prove
  (`!f x y:real^N.
@@ -2764,7 +2789,9 @@ let DET_ORTHOGONAL_MATRIX = prove
 
 let ORTHOGONAL_MATRIX_IMP_INVERTIBLE = prove
  (`!A:real^N^N. orthogonal_matrix A ==> invertible A`,
-  SMT_TAC[DET_ORTHOGONAL_MATRIX; INVERTIBLE_DET_NZ]);;
+  GEN_TAC THEN REWRITE_TAC[INVERTIBLE_DET_NZ] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP DET_ORTHOGONAL_MATRIX) THEN
+  REAL_ARITH_TAC);;
 
 let MATRIX_MUL_LTRANSP_DOT_COLUMN = prove
  (`!A:real^N^M. transp A ** A = (lambda i j. (column i A) dot (column j A))`,
@@ -2893,7 +2920,11 @@ let ORTHOGONAL_MATRIX_INV = prove
 
 let ORTHOGONAL_MATRIX_INV_EQ = prove
  (`!A:real^N^N. orthogonal_matrix(matrix_inv A) <=> orthogonal_matrix A`,
-  SMT_TAC[MATRIX_INV_INV; ORTHOGONAL_MATRIX_INV; ORTHOGONAL_MATRIX_TRANSP]);;
+  MATCH_MP_TAC(MESON[]
+   `(!x. f(f x) = x) /\ (!x. P x ==> P(f x)) ==> (!x. P(f x) <=> P x)`) THEN
+  REWRITE_TAC[MATRIX_INV_INV] THEN REPEAT STRIP_TAC THEN
+  FIRST_ASSUM(SUBST1_TAC o MATCH_MP ORTHOGONAL_MATRIX_INV) THEN
+  ASM_REWRITE_TAC[ORTHOGONAL_MATRIX_TRANSP]);;
 
 let ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS = prove
  (`!f:real^N->real^N v w a b.
@@ -2969,7 +3000,7 @@ let MATRIX_INV_ORTHOGONAL_LMUL = prove
   REWRITE_TAC[symmetric_matrix] THEN
   REWRITE_TAC[MATRIX_TRANSP_MUL; GSYM MATRIX_MUL_ASSOC] THEN
   ASM_SIMP_TAC[ORTHOGONAL_MATRIX_INV; TRANSP_TRANSP] THEN
-  REWRITE_TAC[SMT[MATRIX_MUL_ASSOC]
+  REWRITE_TAC[MESON[MATRIX_MUL_ASSOC]
    `(A:real^M^N) ** transp U ** U ** (B:real^P^M) =
     A ** (transp U ** U) ** B`] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[orthogonal_matrix]) THEN
@@ -3167,7 +3198,7 @@ let ORTHOGONAL_TRANSFORMATION_ISOMETRY = prove
         orthogonal_transformation f <=>
         (f(vec 0) = vec 0) /\ (!x y. dist(f x,f y) = dist(x,y))`,
   GEN_TAC THEN REWRITE_TAC[ORTHOGONAL_TRANSFORMATION] THEN EQ_TAC THENL
-   [SMT_TAC[LINEAR_0; LINEAR_SUB; dist]; STRIP_TAC] THEN
+   [MESON_TAC[LINEAR_0; LINEAR_SUB; dist]; STRIP_TAC] THEN
   ASM_SIMP_TAC[ISOMETRY_LINEAR] THEN X_GEN_TAC `x:real^N` THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^N`; `vec 0:real^N`]) THEN
   ASM_REWRITE_TAC[dist; VECTOR_SUB_RZERO]);;
@@ -3260,7 +3291,7 @@ let ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT = prove
   FIRST_ASSUM(MP_TAC o MATCH_MP ORTHOGONAL_TRANSFORMATION_INVERSE_o) THEN
   POP_ASSUM MP_TAC THEN REWRITE_TAC[FUN_EQ_THM; o_THM; I_THM] THEN
   REWRITE_TAC[ORTHOGONAL_TRANSFORMATION] THEN
-  REPEAT STRIP_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[]);;
+  REPEAT STRIP_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Reading operator norms off eigenvalue bases or diagonalizations.          *)
@@ -3305,7 +3336,7 @@ let NORM_LE_MAX_EIGENVECTOR_SPAN = prove
         ==> norm(f x) <= l * norm x`,
   REPEAT GEN_TAC THEN ASM_CASES_TAC `b:real^N->bool = {}` THENL
    [ASM_REWRITE_TAC[SPAN_EMPTY; IN_SING] THEN
-    SMT_TAC[LINEAR_0; NORM_0; REAL_MUL_RZERO; REAL_LE_REFL];
+    MESON_TAC[LINEAR_0; NORM_0; REAL_MUL_RZERO; REAL_LE_REFL];
     STRIP_TAC] THEN
   GEN_REWRITE_TAC I [NORM_LE_SQUARE] THEN CONJ_TAC THENL
    [MATCH_MP_TAC REAL_LE_MUL THEN REWRITE_TAC[NORM_POS_LE] THEN
@@ -3666,7 +3697,7 @@ let ROTATION_MATRIX_EXISTS_BASIS = prove
   ASSUME_TAC THENL
    [SIMP_TAC[row; LAMBDA_BETA; LAMBDA_ETA; VECTOR_MUL_LID; VECTOR_MUL_LNEG];
     ASM_SIMP_TAC[ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS] THEN
-    ASM_SMT_TAC[ORTHOGONAL_LNEG; ORTHOGONAL_RNEG; NORM_NEG]]);;
+    ASM_MESON_TAC[ORTHOGONAL_LNEG; ORTHOGONAL_RNEG; NORM_NEG]]);;
 
 let ROTATION_EXISTS_1 = prove
  (`!a b:real^N.
@@ -3837,7 +3868,7 @@ let ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS = prove
      `!i j. 1 <= i /\ i <= n /\ 1 <= j /\ j <= n /\ ~(i = j)
             ==> ~(v i:real^N = v j)`
     ASSUME_TAC THENL
-     [ASM_SMT_TAC[ORTHOGONAL_REFL; NORM_0; REAL_ARITH `~(&1 = &0)`];
+     [ASM_MESON_TAC[ORTHOGONAL_REFL; NORM_0; REAL_ARITH `~(&1 = &0)`];
       ALL_TAC] THEN
     SUBGOAL_THEN `CARD(IMAGE (v:num->real^N) (1..n)) = n` ASSUME_TAC THENL
      [W(MP_TAC o PART_MATCH (lhs o rand) CARD_IMAGE_INJ o lhs o snd) THEN
@@ -3909,7 +3940,7 @@ let ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS = prove
     CONJ_TAC THENL
      [ALL_TAC; ASM_MESON_TAC[ARITH_RULE `~(i <= n) ==> n + 1 <= i`]] THEN
     REWRITE_TAC[pairwise] THEN MATCH_MP_TAC WLOG_LT THEN REWRITE_TAC[] THEN
-    CONJ_TAC THENL [SMT_TAC[ORTHOGONAL_SYM]; ALL_TAC] THEN
+    CONJ_TAC THENL [MESON_TAC[ORTHOGONAL_SYM]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN DISCH_TAC THEN
     ASM_CASES_TAC `j:num <= n` THEN ASM_REWRITE_TAC[IN_NUMSEG] THENL
      [COND_CASES_TAC THEN ASM_SIMP_TAC[] THEN ASM_ARITH_TAC; ALL_TAC] THEN
@@ -3999,259 +4030,7 @@ let ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS = prove
     MATCH_MP_TAC MONO_EXISTS THEN SIMP_TAC[orthogonal_transformation] THEN
     GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `i:num` THEN DISCH_TAC THEN
     ASM_CASES_TAC `(v:num->real^N) i = vec 0` THEN ASM_SIMP_TAC[] THEN
-    ASM_SMT_TAC[LINEAR_0; NORM_EQ_0]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Induction on matrix structure via elementary row operations and            *)
-(* elementary matrices (permutation, scaling, row addition).                  *)
-(* ------------------------------------------------------------------------- *)
-
-let INDUCT_MATRIX_ROW_OPERATIONS = prove
- (`!P:real^N^N->bool.
-        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
-        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
-                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
-                    ==> A$i$j = &0) ==> P A) /\
-        (!A m n. P A /\ 1 <= m /\ m <= dimindex(:N) /\
-                 1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-                 ==> P(lambda i j. A$i$(swap(m,n) j))) /\
-        (!A m n c. P A /\ 1 <= m /\ m <= dimindex(:N) /\
-                   1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-                   ==> P(lambda i. if i = m then row m A + c % row n A
-                                   else row i A))
-        ==> !A. P A`,
-  GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "zero_row") MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "diagonal") MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "swap_cols") (LABEL_TAC "row_op")) THEN
-  SUBGOAL_THEN
-   `!k A:real^N^N.
-        (!i j. 1 <= i /\ i <= dimindex(:N) /\
-               k <= j /\ j <= dimindex(:N) /\ ~(i = j)
-               ==> A$i$j = &0)
-        ==> P A`
-   (fun th -> GEN_TAC THEN MATCH_MP_TAC th THEN
-              EXISTS_TAC `dimindex(:N) + 1` THEN ARITH_TAC) THEN
-  MATCH_MP_TAC num_INDUCTION THEN CONJ_TAC THENL
-   [REPEAT STRIP_TAC THEN USE_THEN "diagonal" MATCH_MP_TAC THEN
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_REWRITE_TAC[LE_0];
-    ALL_TAC] THEN
-  X_GEN_TAC `k:num` THEN DISCH_THEN(LABEL_TAC "ind_hyp") THEN
-  DISJ_CASES_THEN2 SUBST1_TAC ASSUME_TAC (ARITH_RULE `k = 0 \/ 1 <= k`) THEN
-  ASM_REWRITE_TAC[ARITH] THEN
-  ASM_CASES_TAC `k <= dimindex(:N)` THENL
-   [ALL_TAC;
-    REPEAT STRIP_TAC THEN REMOVE_THEN "ind_hyp" MATCH_MP_TAC THEN
-    ASM_ARITH_TAC] THEN
-  SUBGOAL_THEN
-   `!A:real^N^N.
-        ~(A$k$k = &0) /\
-        (!i j. 1 <= i /\ i <= dimindex (:N) /\
-               SUC k <= j /\ j <= dimindex (:N) /\ ~(i = j)
-               ==> A$i$j = &0)
-        ==> P A`
-  (LABEL_TAC "nonzero_hyp") THENL
-   [ALL_TAC;
-    X_GEN_TAC `A:real^N^N` THEN DISCH_TAC THEN
-    ASM_CASES_TAC `row k (A:real^N^N) = vec 0` THENL
-     [REMOVE_THEN "zero_row" MATCH_MP_TAC THEN ASM_SMT_TAC[];
-      ALL_TAC] THEN
-    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
-    SIMP_TAC[VEC_COMPONENT; row; LAMBDA_BETA] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `l:num` THEN STRIP_TAC THEN
-    ASM_CASES_TAC `l:num = k` THENL
-     [REMOVE_THEN "nonzero_hyp" MATCH_MP_TAC THEN ASM_SMT_TAC[];
-      ALL_TAC] THEN
-    REMOVE_THEN "swap_cols" (MP_TAC o SPECL
-     [`(lambda i j. (A:real^N^N)$i$swap(k,l) j):real^N^N`;
-      `k:num`; `l:num`]) THEN
-    ASM_SIMP_TAC[LAMBDA_BETA] THEN ANTS_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-      SIMP_TAC[CART_EQ; LAMBDA_BETA] THEN
-      REPEAT STRIP_TAC THEN REWRITE_TAC[swap] THEN
-      REPEAT(COND_CASES_TAC THEN ASM_SIMP_TAC[LAMBDA_BETA])] THEN
-    REMOVE_THEN "nonzero_hyp" MATCH_MP_TAC THEN
-    ONCE_REWRITE_TAC[ARITH_RULE `SUC k <= i <=> 1 <= i /\ SUC k <= i`] THEN
-    ASM_SIMP_TAC[LAMBDA_BETA] THEN
-    ASM_REWRITE_TAC[swap] THEN MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN
-    STRIP_TAC THEN SUBGOAL_THEN `l:num <= k` ASSUME_TAC THENL
-     [FIRST_X_ASSUM(MP_TAC o SPECL [`k:num`; `l:num`]) THEN
-      ASM_REWRITE_TAC[] THEN ARITH_TAC;
-      ALL_TAC] THEN
-    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_ARITH_TAC] THEN
-   SUBGOAL_THEN
-   `!l A:real^N^N.
-        ~(A$k$k = &0) /\
-        (!i j. 1 <= i /\ i <= dimindex (:N) /\
-               SUC k <= j /\ j <= dimindex (:N) /\ ~(i = j)
-               ==> A$i$j = &0) /\
-        (!i. l <= i /\ i <= dimindex(:N) /\ ~(i = k) ==> A$i$k = &0)
-        ==> P A`
-   MP_TAC THENL
-    [ALL_TAC;
-     DISCH_THEN(MP_TAC o SPEC `dimindex(:N) + 1`) THEN
-     REWRITE_TAC[CONJ_ASSOC; ARITH_RULE `~(n + 1 <= i /\ i <= n)`]] THEN
-   MATCH_MP_TAC num_INDUCTION THEN CONJ_TAC THENL
-    [GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-     DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "main") (LABEL_TAC "aux")) THEN
-     USE_THEN "ind_hyp" MATCH_MP_TAC THEN
-     MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
-     ASM_CASES_TAC `j:num = k` THENL
-      [ASM_REWRITE_TAC[] THEN USE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
-       REMOVE_THEN "main" MATCH_MP_TAC THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  X_GEN_TAC `l:num` THEN DISCH_THEN(LABEL_TAC "inner_hyp") THEN
-  GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "main") (LABEL_TAC "aux")) THEN
-  ASM_CASES_TAC `l:num = k` THENL
-   [REMOVE_THEN "inner_hyp" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    REPEAT STRIP_TAC THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
-    ALL_TAC] THEN
-  DISJ_CASES_TAC(ARITH_RULE `l = 0 \/ 1 <= l`) THENL
-   [REMOVE_THEN "ind_hyp" MATCH_MP_TAC THEN
-    MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `j:num = k` THENL
-     [ASM_REWRITE_TAC[] THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
-      REMOVE_THEN "main" MATCH_MP_TAC THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  ASM_CASES_TAC `l <= dimindex(:N)` THENL
-   [ALL_TAC;
-    REMOVE_THEN "inner_hyp" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_ARITH_TAC] THEN
-  REMOVE_THEN "inner_hyp" (MP_TAC o SPECL
-   [`(lambda i. if i = l then row l (A:real^N^N) + --(A$l$k/A$k$k) % row k A
-                else row i A):real^N^N`]) THEN
-  ANTS_TAC THENL
-   [SUBGOAL_THEN `!i. l <= i ==> 1 <= i` ASSUME_TAC THENL
-     [ASM_ARITH_TAC; ALL_TAC] THEN
-    ONCE_REWRITE_TAC[ARITH_RULE `SUC k <= j <=> 1 <= j /\ SUC k <= j`] THEN
-    ASM_SIMP_TAC[LAMBDA_BETA; row; COND_COMPONENT;
-                 VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT] THEN
-    ASM_SIMP_TAC[REAL_FIELD `~(y = &0) ==> x + --(x / y) * y = &0`] THEN
-    REWRITE_TAC[AND_FORALL_THM] THEN X_GEN_TAC `i:num` THEN
-    ASM_CASES_TAC `i:num = l` THEN ASM_REWRITE_TAC[] THENL
-     [REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC(REAL_RING `x = &0 /\ y = &0 ==> x + z * y = &0`) THEN
-      CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
-      REPEAT STRIP_TAC THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC];
-    ALL_TAC] THEN
-  DISCH_TAC THEN REMOVE_THEN "row_op" (MP_TAC o SPECL
-   [`(lambda i. if i = l then row l A + --(A$l$k / A$k$k) % row k A
-                else row i (A:real^N^N)):real^N^N`;
-    `l:num`; `k:num`; `(A:real^N^N)$l$k / A$k$k`]) THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-  ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA; VECTOR_ADD_COMPONENT;
-               VECTOR_MUL_COMPONENT; row; COND_COMPONENT] THEN
-  REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-  REAL_ARITH_TAC);;
-
-let INDUCT_MATRIX_ELEMENTARY = prove
- (`!P:real^N^N->bool.
-        (!A B. P A /\ P B ==> P(A ** B)) /\
-        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
-        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
-                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
-                    ==> A$i$j = &0) ==> P A) /\
-        (!m n. 1 <= m /\ m <= dimindex(:N) /\
-               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-               ==> P(lambda i j. (mat 1:real^N^N)$i$(swap(m,n) j))) /\
-        (!m n c. 1 <= m /\ m <= dimindex(:N) /\
-                 1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-                 ==> P(lambda i j. if i = m /\ j = n then c
-                                   else if i = j then &1 else &0))
-        ==> !A. P A`,
-  GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  DISCH_THEN(fun th ->
-    MATCH_MP_TAC INDUCT_MATRIX_ROW_OPERATIONS THEN MP_TAC th) THEN
-  REPEAT(MATCH_MP_TAC MONO_AND THEN CONJ_TAC) THEN REWRITE_TAC[] THEN
-  DISCH_THEN(fun th -> X_GEN_TAC `A:real^N^N` THEN MP_TAC th) THEN
-  REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
-  DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
-  UNDISCH_TAC `(P:real^N^N->bool) A` THENL
-   [REWRITE_TAC[GSYM IMP_CONJ]; REWRITE_TAC[GSYM IMP_CONJ_ALT]] THEN
-  DISCH_THEN(ANTE_RES_THEN MP_TAC) THEN MATCH_MP_TAC EQ_IMP THEN
-  AP_TERM_TAC THEN REWRITE_TAC[CART_EQ] THEN
-  X_GEN_TAC `i:num` THEN STRIP_TAC THEN
-  X_GEN_TAC `j:num` THEN STRIP_TAC THEN
-  ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA; matrix_mul; row] THENL
-   [ASM_SIMP_TAC[mat; IN_DIMINDEX_SWAP; LAMBDA_BETA] THEN
-    ONCE_REWRITE_TAC[COND_RAND] THEN
-    SIMP_TAC[SUM_DELTA; REAL_MUL_RZERO; REAL_MUL_RID] THEN
-    COND_CASES_TAC THEN REWRITE_TAC[] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[swap; IN_NUMSEG]) THEN ASM_ARITH_TAC;
-    ALL_TAC] THEN
-  ASM_CASES_TAC `i:num = m` THEN ASM_REWRITE_TAC[] THENL
-   [ALL_TAC;
-    ONCE_REWRITE_TAC[COND_RAND] THEN ONCE_REWRITE_TAC[COND_RATOR] THEN
-    REWRITE_TAC[REAL_MUL_LZERO] THEN
-    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [EQ_SYM_EQ] THEN
-    ASM_SIMP_TAC[SUM_DELTA; LAMBDA_BETA; IN_NUMSEG; REAL_MUL_LID]] THEN
-  ASM_SIMP_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; LAMBDA_BETA] THEN
-  MATCH_MP_TAC EQ_TRANS THEN
-  EXISTS_TAC
-    `sum {m,n} (\k. (if k = n then c else if m = k then &1 else &0) *
-                    (A:real^N^N)$k$j)` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC SUM_SUPERSET THEN
-    ASM_SIMP_TAC[SUBSET; IN_INSERT; NOT_IN_EMPTY; DE_MORGAN_THM;
-                 IN_NUMSEG; REAL_MUL_LZERO] THEN
-    ASM_ARITH_TAC;
-    ASM_SIMP_TAC[SUM_CLAUSES; FINITE_RULES; IN_INSERT; NOT_IN_EMPTY] THEN
-    REAL_ARITH_TAC]);;
-
-let INDUCT_MATRIX_ELEMENTARY_ALT = prove
- (`!P:real^N^N->bool.
-        (!A B. P A /\ P B ==> P(A ** B)) /\
-        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
-        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
-                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
-                    ==> A$i$j = &0) ==> P A) /\
-        (!m n. 1 <= m /\ m <= dimindex(:N) /\
-               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-               ==> P(lambda i j. (mat 1:real^N^N)$i$(swap(m,n) j))) /\
-        (!m n. 1 <= m /\ m <= dimindex(:N) /\
-               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
-               ==> P(lambda i j. if i = m /\ j = n \/ i = j then &1 else &0))
-        ==> !A. P A`,
-  GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC INDUCT_MATRIX_ELEMENTARY THEN
-  ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC `c = &0` THENL
-   [FIRST_X_ASSUM(fun th -> MATCH_MP_TAC th THEN
-        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`]) THEN
-    ASM_SIMP_TAC[LAMBDA_BETA; COND_ID];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `(lambda i j. if i = m /\ j = n then c else if i = j then &1 else &0) =
-  ((lambda i j. if i = j then if j = n then inv c else &1 else &0):real^N^N) **
-    ((lambda i j. if i = m /\ j = n \/ i = j then &1 else &0):real^N^N) **
-    ((lambda i j. if i = j then if j = n then c else &1 else &0):real^N^N)`
-  SUBST1_TAC THENL
-   [ALL_TAC;
-    REPEAT(MATCH_MP_TAC(ASSUME `!A B:real^N^N. P A /\ P B ==> P(A ** B)`) THEN
-           CONJ_TAC) THEN
-    ASM_SIMP_TAC[] THEN FIRST_X_ASSUM(fun th -> MATCH_MP_TAC th THEN
-        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`]) THEN
-    ASM_SIMP_TAC[LAMBDA_BETA]] THEN
-  SIMP_TAC[CART_EQ; matrix_mul; LAMBDA_BETA] THEN
-  X_GEN_TAC `i:num` THEN STRIP_TAC THEN
-  X_GEN_TAC `j:num` THEN STRIP_TAC THEN
-  ASM_SIMP_TAC[SUM_DELTA; IN_NUMSEG; REAL_ARITH
-       `(if p then &1 else &0) * (if q then c else &0) =
-        if q then if p then c else &0 else &0`] THEN
-  REWRITE_TAC[REAL_ARITH
-   `(if p then x else &0) * y = (if p then x * y else &0)`] THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [EQ_SYM_EQ] THEN
-  ASM_SIMP_TAC[SUM_DELTA; IN_NUMSEG] THEN
-  ASM_CASES_TAC `i:num = m` THEN ASM_REWRITE_TAC[] THEN
-  ASM_CASES_TAC `j:num = n` THEN ASM_REWRITE_TAC[REAL_MUL_LID; EQ_SYM_EQ] THEN
-  ASM_CASES_TAC `i:num = n` THEN
-  ASM_SIMP_TAC[REAL_MUL_LINV; REAL_MUL_LID; REAL_MUL_RZERO]);;
+    ASM_MESON_TAC[LINEAR_0; NORM_EQ_0]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Reflection of a vector about 0 along a line.                              *)
@@ -4663,7 +4442,7 @@ let LINEAR_INVARIANTS =
     CONJ_TAC THENL
      [ONCE_REWRITE_TAC[GSYM VECTOR_SUB_EQ] THEN
       SIMP_TAC[GSYM LINEAR_SUB; GSYM NORM_EQ_0];
-      SMT_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
+      MESON_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
                 ORTHOGONAL_TRANSFORMATION_INJECTIVE; ORTHOGONAL_TRANSFORMATION;
                 LINEAR_SURJECTIVE_IFF_INJECTIVE]]) in
   fun f ths ->
@@ -4715,7 +4494,7 @@ let GEOM_ORIGIN_CONV,GEOM_TRANSLATE_CONV =
   let GEOM_ORIGIN_CONV avoid tm =
     let x,tm0 = dest_forall tm in
     let th0 = ISPEC x pth in
-    let x' = mk_genvar(genvar_index [tm],type_of x) in
+    let x' = genvar(type_of x) in
     let ith = ISPEC x' qth in
     let th1 = PARTIAL_EXPAND_QUANTS_CONV avoid (ASSUME(concl ith)) tm0 in
     let th2 = CONV_RULE(RAND_CONV(SUBS_CONV(CONJUNCTS th0))) th1 in
@@ -4756,12 +4535,10 @@ let GEOM_TRANSLATE_TAC avoid (asl,w) =
    REWRITE_TAC[]) (asl,w);;
 
 (* ------------------------------------------------------------------------- *)
-(* Rename existential variables in conclusion to new variables (genvars of  *)
-(* the terms tms and the theorem, hypotheses included), so they occur in    *)
-(* neither.                                                                  *)
+(* Rename existential variables in conclusion to fresh genvars.              *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_GENVARS_RULE =
+let EXISTS_GENVAR_RULE =
   let rec rule vs th =
     match vs with
       [] -> th
@@ -4769,9 +4546,7 @@ let EXISTS_GENVARS_RULE =
                 let th1 = rule ovs (ASSUME bod) in
                 let th2 = SIMPLE_CHOOSE x (SIMPLE_EXISTS x th1) in
                 PROVE_HYP th (CONV_RULE (GEN_ALPHA_CONV v) th2) in
-  fun tms th ->
-    let tys = map type_of (fst(strip_exists(concl th))) in
-    rule (genvars (concl th::hyp th @ tms) tys) th;;
+  fun th -> rule (map (genvar o type_of) (fst(strip_exists(concl th)))) th;;
 
 (* ------------------------------------------------------------------------- *)
 (* Rotate so that WLOG some point is a +ve multiple of basis vector k.       *)
@@ -4834,7 +4609,7 @@ let GEOM_BASIS_MULTIPLE_RULE =
   fun k tm ->
     let x,bod = dest_forall tm in
     let th0 = ISPECL [x; mk_small_numeral k] ROTATION_RIGHTWARD_LINE in
-    let th1 = EXISTS_GENVARS_RULE [tm]
+    let th1 = EXISTS_GENVAR_RULE
      (MP th0 (EQT_ELIM(arithconv(lhand(concl th0))))) in
     let [a;f],tm1 = strip_exists(concl th1) in
     let th_orth,th2 = CONJ_PAIR(ASSUME tm1) in
@@ -4909,7 +4684,7 @@ let GEOM_TRANSFORM_TAC =
     CONJ_TAC THENL
      [ONCE_REWRITE_TAC[GSYM VECTOR_SUB_EQ] THEN
       SIMP_TAC[GSYM LINEAR_SUB; GSYM NORM_EQ_0];
-      SMT_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
+      MESON_TAC[ORTHOGONAL_TRANSFORMATION_SURJECTIVE;
                 ORTHOGONAL_TRANSFORMATION_INJECTIVE; ORTHOGONAL_TRANSFORMATION;
                 LINEAR_SURJECTIVE_IFF_INJECTIVE]])
   and aths = (CONJUNCTS o prove)
@@ -5022,11 +4797,9 @@ let GEOM_NORMALIZE_RULE =
     let th2 = CONV_RULE (RAND_CONV
      (PARTIAL_EXPAND_QUANTS_CONV avoid vth)) th1 in
     let th3 = SCALING_THEOREMS x in
-    let n = genvar_index(concl th2::concl th3::hyp th2 @ hyp th3) in
     let th3' = (end_itlist CONJ (map
        (fun th -> let avs,_ = strip_forall(concl th) in
-                  let gvs = map2 (fun v i -> mk_genvar(i,type_of v))
-                                 avs (n--(n + length avs - 1)) in
+                  let gvs = map (genvar o type_of) avs in
                   GENL gvs (SPECL gvs th))
        (CONJUNCTS th3))) in
     let th4 = GEN_REWRITE_RULE (RAND_CONV o REDEPTH_CONV)
@@ -5171,7 +4944,7 @@ let GEOM_EQUAL_DIMENSION_RULE =
     REWRITE_TAC[QUANTIFY_SURJECTION_HIGHER_THM] THEN
     REWRITE_TAC[IMAGE_CLAUSES; MAP] THEN MESON_TAC[LINEAR_0]) in
   fun dth th ->
-    let eth = EXISTS_GENVARS_RULE (concl th::hyp th) (MATCH_MP bth dth) in
+    let eth = EXISTS_GENVAR_RULE (MATCH_MP bth dth) in
     let f,bod = dest_exists(concl eth) in
     let lsth,neth = CONJ_PAIR(ASSUME bod) in
     let cth,qth = CONJ_PAIR(MATCH_MP pth lsth) in

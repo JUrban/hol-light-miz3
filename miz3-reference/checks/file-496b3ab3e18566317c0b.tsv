@@ -1,0 +1,4 @@
+@binding:100/subsequence.ml:5:4:lemma:0	checked
+@binding:100/subsequence.ml:17:4:PIGEONHOLE_LEMMA:0	checked
+@binding:100/subsequence.ml:48:4:MONO_ON_SUBSET:0	checked
+@binding:100/subsequence.ml:56:4:ERDOS_SZEKERES:0	checked

@@ -3,7 +3,6 @@
 (* ========================================================================= *)
 
 needs "Library/primitive.ml";;
-prioritize_real();;
 
 (* ------------------------------------------------------------------------- *)
 (* Some fairly generic lemmas, but it's not quite clear where to put them.   *)
@@ -482,7 +481,7 @@ let JACOBI_OF_2 = prove
       MATCH_MP_TAC(NUMBER_RULE
        `(d:num) divides a ==> (d divides (a + b) <=> d divides b)`) THEN
       MATCH_MP_TAC(NUMBER_RULE
-       `(e:num) divides d /\ d divides a /\ d divides b
+       `e divides d /\ d divides a /\ d divides b
         ==> d * e divides a * b`) THEN
       ASM_SIMP_TAC[lemma0] THEN REWRITE_TAC[DIVIDES_2; ARITH]]) in
   GEN_TAC THEN COND_CASES_TAC THENL
@@ -573,7 +572,7 @@ let JACOBI_RECIPROCITY_ALT = prove
     ASM_SIMP_TAC[DIVIDES_DIVIDES_DIV; GSYM DIVIDES_2;
                  ODD_MULT; DIVIDES_ADD; lemma0] THEN
     MATCH_MP_TAC(NUMBER_RULE
-     `(d:num) divides a * b /\ a * b + a + b = c
+     `d divides a * b /\ a * b + a + b = c
       ==> (d divides c <=> d divides (a + b))`) THEN
     ASM_SIMP_TAC[DIVIDES_MUL2; lemma0] THEN
     REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [ODD_EXISTS])) THEN
@@ -801,48 +800,12 @@ let JACOBI_EQ_1 = prove
   MATCH_MP_TAC(MESON[INT_POW_ONE] `x:int = &1 ==> x pow n = &1`) THEN
   COND_CASES_TAC THENL [ASM_MESON_TAC[COPRIME_PRIME_EQ]; ALL_TAC] THEN
   COND_CASES_TAC THEN REWRITE_TAC[] THEN ASM_MESON_TAC[NUMBER_RULE
-   `(a:num == b) (mod m) /\ n divides m ==> (a == b) (mod n)`]);;
+   `(a == b) (mod m) /\ n divides m ==> (a == b) (mod n)`]);;
 
 let JACOBI_NE_MINUS1 = prove
  (`!n a. (?x. (x EXP 2 == a) (mod n)) ==> ~(jacobi(a,n) = -- &1)`,
   REPEAT GEN_TAC THEN ASM_CASES_TAC `coprime(a:num,n)` THEN
   ASM_SIMP_TAC[JACOBI_ZERO; JACOBI_EQ_1] THEN CONV_TAC INT_REDUCE_CONV);;
-
-let JACOBI_SUM_RESIDUES = prove
- (`!p. prime p /\ ~(p = 2) ==> isum {t | t < p} (\t. jacobi(t,p)) = &0`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP PRIME_IMP_NZ) THEN
-  SUBGOAL_THEN
-   `?c. c < p /\ coprime(p,c) /\ ~(?x. (x EXP 2 == c) (mod p))`
-  STRIP_ASSUME_TAC THENL
-   [REWRITE_TAC[QUADRATIC_NONRESIDUE_EXISTS] THEN
-    MP_TAC(SPEC `p:num` PRIME_GE_2) THEN ASM_REWRITE_TAC[] THEN
-    ASM_ARITH_TAC;
-    ALL_TAC] THEN
-  SUBGOAL_THEN `jacobi(c,p) = --(&1)` ASSUME_TAC THENL
-   [ASM_SIMP_TAC[JACOBI_PRIME] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    UNDISCH_TAC `coprime(p:num,c)` THEN
-    ASM_SIMP_TAC[PRIME_COPRIME_EQ];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `isum {t | t < p} (\t. jacobi((c * t) MOD p,p)) =
-    isum {t | t < p} (\t. jacobi(t,p))`
-  MP_TAC THENL
-   [MP_TAC(SPECL [`c:num`; `1`; `p:num`] CONG_SOLVE) THEN
-    ANTS_TAC THENL [ASM_MESON_TAC[COPRIME_SYM]; ALL_TAC] THEN
-    DISCH_THEN(X_CHOOSE_TAC `b:num`) THEN
-    MATCH_MP_TAC ISUM_EQ_GENERAL_INVERSES THEN
-    EXISTS_TAC `\t. (c * t) MOD p` THEN EXISTS_TAC `\t. (b * t) MOD p` THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; MOD_LT_EQ; MOD_MULT_RMOD] THEN
-    CONJ_TAC THEN X_GEN_TAC `t:num` THEN DISCH_TAC THEN
-    MATCH_MP_TAC EQ_TRANS THEN EXISTS_TAC `t MOD p` THEN
-    (CONJ_TAC THENL [ALL_TAC; ASM_SIMP_TAC[MOD_LT]]) THEN
-    REWRITE_TAC[GSYM CONG] THEN
-    UNDISCH_TAC `(c * b == 1) (mod (p:num))` THEN CONV_TAC NUMBER_RULE;
-    REWRITE_TAC[JACOBI_MOD; JACOBI_LMUL] THEN
-    ASM_SIMP_TAC[ISUM_LMUL; FINITE_NUMSEG_LT] THEN
-    SPEC_TAC(`isum {t | t < p} (\t. jacobi(t,p))`,`s:int`) THEN
-    INT_ARITH_TAC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Integer version. The totalization at zero is a bit blunter; it's hard to  *)

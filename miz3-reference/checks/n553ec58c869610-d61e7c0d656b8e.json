@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/harmonicsum.ml": "9e6308524e8bb8ea7af787afff5adeab6fc0fb5b2179a94068e32c12fe428ceb"
+  },
+  "loads": [
+    "Examples/harmonicsum.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

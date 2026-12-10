@@ -134,19 +134,90 @@ let C_DEF = new_recursive_definition exp_RECURSION
 (* My key lemmas; UPDATE_DIFFERENT and S'_APPEND are the same as Robert's.   *)
 (* ------------------------------------------------------------------------- *)
 
-let cellth = CONJ (distinctness "cell") (injectivity "cell");;
+let cellth = (Miz3_inline.theorem "@binding:Examples/mccarthy.ml:137:4:cellth:0" {miz|(!(a':num). ~((Acc:cell) = (Reg:num->cell) (a':num))) /\
+(!(a:num) (a':num).
+     ((Reg:num->cell) (a:num) = (Reg:num->cell) (a':num)) =
+     (a:num) =
+     (a':num)) [1] by ACCEPT_TAC (CONJ (distinctness "cell") (injectivity "cell"));
+|miz});;
 
-let S'_APPEND = prove
+let S'_APPEND = Miz3_inline.prove
  (`!p1 p2 s. S' (APPEND p1 p2) s = S' p2 (S' p1 s)`,
-  LIST_INDUCT_TAC THEN ASM_SIMP_TAC[S'_DEF; APPEND]);;
+  ("@binding:Examples/mccarthy.ml:139:4:S'_APPEND:0", {miz|!(p1:(inst)list) (p2:(inst)list) (s:cell->num).
+    (S':(inst)list->(cell->num)->cell->num)
+    ((APPEND:(inst)list->(inst)list->(inst)list) (p1:(inst)list)
+    (p2:(inst)list))
+    (s:cell->num) =
+    (S':(inst)list->(cell->num)->cell->num) (p2:(inst)list)
+    ((S':(inst)list->(cell->num)->cell->num) (p1:(inst)list)
+    (s:cell->num)) [1]
+proof
+  !(p2:(inst)list) (s:cell->num).
+      (S':(inst)list->(cell->num)->cell->num)
+      ((APPEND:(inst)list->(inst)list->(inst)list) [] (p2:(inst)list))
+      (s:cell->num) =
+      (S':(inst)list->(cell->num)->cell->num) (p2:(inst)list)
+      ((S':(inst)list->(cell->num)->cell->num) [] (s:cell->num)) [2]
+    by ASM_SIMP_TAC [S'_DEF; APPEND];
+  !(h:inst) (t:(inst)list).
+      (!(p2:(inst)list) (s:cell->num).
+           (S':(inst)list->(cell->num)->cell->num)
+           ((APPEND:(inst)list->(inst)list->(inst)list) (t:(inst)list)
+           (p2:(inst)list))
+           (s:cell->num) =
+           (S':(inst)list->(cell->num)->cell->num) (p2:(inst)list)
+           ((S':(inst)list->(cell->num)->cell->num) (t:(inst)list)
+           (s:cell->num)))
+      ==> (!(p2:(inst)list) (s:cell->num).
+               (S':(inst)list->(cell->num)->cell->num)
+               ((APPEND:(inst)list->(inst)list->(inst)list)
+                ((CONS:inst->(inst)list->(inst)list) (h:inst)
+                (t:(inst)list))
+               (p2:(inst)list))
+               (s:cell->num) =
+               (S':(inst)list->(cell->num)->cell->num) (p2:(inst)list)
+               ((S':(inst)list->(cell->num)->cell->num)
+                ((CONS:inst->(inst)list->(inst)list) (h:inst)
+                (t:(inst)list))
+               (s:cell->num))) [3]
+  proof
+    let h be inst;
+    let t be (inst)list;
+    assume !(p2:(inst)list) (s:cell->num).
+               (S':(inst)list->(cell->num)->cell->num)
+               ((APPEND:(inst)list->(inst)list->(inst)list)
+                (t:(inst)list)
+               (p2:(inst)list))
+               (s:cell->num) =
+               (S':(inst)list->(cell->num)->cell->num) (p2:(inst)list)
+               ((S':(inst)list->(cell->num)->cell->num) (t:(inst)list)
+               (s:cell->num)) [4];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [S'_DEF; APPEND]),4;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+|miz}));;
 
-let UPDATE_DIFFERENT = prove
+let UPDATE_DIFFERENT = Miz3_inline.prove
  (`!x y z s. ~(x = y) ==> (update x z s y = s y)`,
-  SIMP_TAC[update_def]);;
+  ("@binding:Examples/mccarthy.ml:143:4:UPDATE_DIFFERENT:0", {miz|!(x:?143185) (y:?143185) (z:?143176) (s:?143185->?143176).
+    ~((x:?143185) = (y:?143185))
+    ==> (update:?143185->?143176->(?143185->?143176)->?143185->?143176)
+        (x:?143185)
+        (z:?143176)
+        (s:?143185->?143176)
+        (y:?143185) =
+        (s:?143185->?143176) (y:?143185) [1] by SIMP_TAC [update_def];
+|miz}));;
 
-let UPDATE_SAME = prove
+let UPDATE_SAME = Miz3_inline.prove
  (`!x z s. update x z s x = z`,
-  SIMP_TAC[update_def]);;
+  ("@binding:Examples/mccarthy.ml:147:4:UPDATE_SAME:0", {miz|!(x:?143202) (z:?143199) (s:?143202->?143199).
+    (update:?143202->?143199->(?143202->?143199)->?143202->?143199)
+    (x:?143202)
+    (z:?143199)
+    (s:?143202->?143199)
+    (x:?143202) =
+    (z:?143199) [1] by SIMP_TAC [update_def];
+|miz}));;
 
 (*
  *  The Correctness Condition
@@ -181,13 +252,386 @@ let UPDATE_SAME = prove
  *  otherwise would not be proven automatically by the simplifier.
  *)
 
-let CORRECTNESS_THEOREM = prove
+let CORRECTNESS_THEOREM = Miz3_inline.prove
  (`!e map s s' r.
       (!v. map v < r) ==>
       (!v. s v = s' (Reg (map v))) ==>
           (S' (C e map r) s' Acc = E e s) /\
           (!x. (x < r) ==> (S' (C e map r) s' (Reg x) = s' (Reg x)))`,
-  MATCH_MP_TAC exp_INDUCT THEN
-  REWRITE_TAC[E_DEF; S_DEF; S'_DEF; update_def; C_DEF; S'_APPEND] THEN
-  SIMP_TAC[ARITH_RULE `(x < y ==> x < y + 1 /\ ~(x = y)) /\ x < x + 1`; cellth;
-           UPDATE_SAME; UPDATE_DIFFERENT; GSYM SKOLEM_THM; EXISTS_REFL]);;
+  ("@binding:Examples/mccarthy.ml:184:4:CORRECTNESS_THEOREM:0", {miz|!(e:exp) (map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+    (!(v:(char)list). (map:(char)list->num) (v:(char)list) < (r:num))
+    ==> (!(v:(char)list).
+             (s:(char)list->num) (v:(char)list) =
+             (s':cell->num)
+             ((Reg:num->cell) ((map:(char)list->num) (v:(char)list))))
+    ==> (S':(inst)list->(cell->num)->cell->num)
+        ((C:exp->((char)list->num)->num->(inst)list) (e:exp)
+         (map:(char)list->num)
+        (r:num))
+        (s':cell->num)
+        (Acc:cell) =
+        (E:exp->((char)list->num)->num) (e:exp) (s:(char)list->num) /\
+        (!(x:num).
+             (x:num) < (r:num)
+             ==> (S':(inst)list->(cell->num)->cell->num)
+                 ((C:exp->((char)list->num)->num->(inst)list) (e:exp)
+                  (map:(char)list->num)
+                 (r:num))
+                 (s':cell->num)
+                 ((Reg:num->cell) (x:num)) =
+                 (s':cell->num) ((Reg:num->cell) (x:num))) [1]
+proof
+  (!(a:num) (map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+       (!(v:(char)list).
+            (map:(char)list->num) (v:(char)list) < (r:num))
+       ==> (!(v:(char)list).
+                (s:(char)list->num) (v:(char)list) =
+                (s':cell->num)
+                ((Reg:num->cell)
+                ((map:(char)list->num) (v:(char)list))))
+       ==> (!(x:num).
+                (x:num) < (r:num)
+                ==> (if (Reg:num->cell) (x:num) = (Acc:cell)
+                     then (a:num)
+                     else (s':cell->num) ((Reg:num->cell) (x:num))) =
+                    (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+  (!(a:(char)list) (map:(char)list->num) (s:(char)list->num) (s':cell->num) 
+       (r:num).
+       (!(v:(char)list).
+            (map:(char)list->num) (v:(char)list) < (r:num))
+       ==> (!(v:(char)list).
+                (s:(char)list->num) (v:(char)list) =
+                (s':cell->num)
+                ((Reg:num->cell)
+                ((map:(char)list->num) (v:(char)list))))
+       ==> (s':cell->num)
+           ((Reg:num->cell) ((map:(char)list->num) (a:(char)list))) =
+           (s:(char)list->num) (a:(char)list) /\
+           (!(x:num).
+                (x:num) < (r:num)
+                ==> (if (Reg:num->cell) (x:num) = (Acc:cell)
+                     then (s':cell->num)
+                          ((Reg:num->cell)
+                          ((map:(char)list->num) (a:(char)list)))
+                     else (s':cell->num) ((Reg:num->cell) (x:num))) =
+                    (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+  (!(a0:exp) (a1:exp).
+       (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+            (!(v:(char)list).
+                 (map:(char)list->num) (v:(char)list) < (r:num))
+            ==> (!(v:(char)list).
+                     (s:(char)list->num) (v:(char)list) =
+                     (s':cell->num)
+                     ((Reg:num->cell)
+                     ((map:(char)list->num) (v:(char)list))))
+            ==> (S':(inst)list->(cell->num)->cell->num)
+                ((C:exp->((char)list->num)->num->(inst)list) (a0:exp)
+                 (map:(char)list->num)
+                (r:num))
+                (s':cell->num)
+                (Acc:cell) =
+                (E:exp->((char)list->num)->num) (a0:exp)
+                (s:(char)list->num) /\
+                (!(x:num).
+                     (x:num) < (r:num)
+                     ==> (S':(inst)list->(cell->num)->cell->num)
+                         ((C:exp->((char)list->num)->num->(inst)list)
+                          (a0:exp)
+                          (map:(char)list->num)
+                         (r:num))
+                         (s':cell->num)
+                         ((Reg:num->cell) (x:num)) =
+                         (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+       (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+            (!(v:(char)list).
+                 (map:(char)list->num) (v:(char)list) < (r:num))
+            ==> (!(v:(char)list).
+                     (s:(char)list->num) (v:(char)list) =
+                     (s':cell->num)
+                     ((Reg:num->cell)
+                     ((map:(char)list->num) (v:(char)list))))
+            ==> (S':(inst)list->(cell->num)->cell->num)
+                ((C:exp->((char)list->num)->num->(inst)list) (a1:exp)
+                 (map:(char)list->num)
+                (r:num))
+                (s':cell->num)
+                (Acc:cell) =
+                (E:exp->((char)list->num)->num) (a1:exp)
+                (s:(char)list->num) /\
+                (!(x:num).
+                     (x:num) < (r:num)
+                     ==> (S':(inst)list->(cell->num)->cell->num)
+                         ((C:exp->((char)list->num)->num->(inst)list)
+                          (a1:exp)
+                          (map:(char)list->num)
+                         (r:num))
+                         (s':cell->num)
+                         ((Reg:num->cell) (x:num)) =
+                         (s':cell->num) ((Reg:num->cell) (x:num))))
+       ==> (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+                (!(v:(char)list).
+                     (map:(char)list->num) (v:(char)list) < (r:num))
+                ==> (!(v:(char)list).
+                         (s:(char)list->num) (v:(char)list) =
+                         (s':cell->num)
+                         ((Reg:num->cell)
+                         ((map:(char)list->num) (v:(char)list))))
+                ==> (S':(inst)list->(cell->num)->cell->num)
+                    ((C:exp->((char)list->num)->num->(inst)list)
+                     (a1:exp)
+                     (map:(char)list->num)
+                    ((r:num) + 1))
+                    ((update:cell->num->(cell->num)->cell->num)
+                     ((Reg:num->cell) (r:num))
+                     ((S':(inst)list->(cell->num)->cell->num)
+                      ((C:exp->((char)list->num)->num->(inst)list)
+                       (a0:exp)
+                       (map:(char)list->num)
+                      (r:num))
+                      (s':cell->num)
+                     (Acc:cell))
+                    ((S':(inst)list->(cell->num)->cell->num)
+                     ((C:exp->((char)list->num)->num->(inst)list)
+                      (a0:exp)
+                      (map:(char)list->num)
+                     (r:num))
+                    (s':cell->num)))
+                    ((Reg:num->cell) (r:num)) +
+                    (S':(inst)list->(cell->num)->cell->num)
+                    ((C:exp->((char)list->num)->num->(inst)list)
+                     (a1:exp)
+                     (map:(char)list->num)
+                    ((r:num) + 1))
+                    ((update:cell->num->(cell->num)->cell->num)
+                     ((Reg:num->cell) (r:num))
+                     ((S':(inst)list->(cell->num)->cell->num)
+                      ((C:exp->((char)list->num)->num->(inst)list)
+                       (a0:exp)
+                       (map:(char)list->num)
+                      (r:num))
+                      (s':cell->num)
+                     (Acc:cell))
+                    ((S':(inst)list->(cell->num)->cell->num)
+                     ((C:exp->((char)list->num)->num->(inst)list)
+                      (a0:exp)
+                      (map:(char)list->num)
+                     (r:num))
+                    (s':cell->num)))
+                    (Acc:cell) =
+                    (E:exp->((char)list->num)->num) (a0:exp)
+                    (s:(char)list->num) +
+                    (E:exp->((char)list->num)->num) (a1:exp)
+                    (s:(char)list->num) /\
+                    (!(x:num).
+                         (x:num) < (r:num)
+                         ==> (if (Reg:num->cell) (x:num) = (Acc:cell)
+                              then (S':(inst)list->(cell->num)->cell->num)
+                                   ((C:exp->((char)list->num)->num->(inst)list)
+                                    (a1:exp)
+                                    (map:(char)list->num)
+                                   ((r:num) + 1))
+                                   ((update:cell->num->(cell->num)->cell->num)
+                                    ((Reg:num->cell) (r:num))
+                                    ((S':(inst)list->(cell->num)->cell->num)
+                                     ((C:exp->((char)list->num)->num->(inst)list)
+                                      (a0:exp)
+                                      (map:(char)list->num)
+                                     (r:num))
+                                     (s':cell->num)
+                                    (Acc:cell))
+                                   ((S':(inst)list->(cell->num)->cell->num)
+                                    ((C:exp->((char)list->num)->num->(inst)list)
+                                     (a0:exp)
+                                     (map:(char)list->num)
+                                    (r:num))
+                                   (s':cell->num)))
+                                   ((Reg:num->cell) (r:num)) +
+                                   (S':(inst)list->(cell->num)->cell->num)
+                                   ((C:exp->((char)list->num)->num->(inst)list)
+                                    (a1:exp)
+                                    (map:(char)list->num)
+                                   ((r:num) + 1))
+                                   ((update:cell->num->(cell->num)->cell->num)
+                                    ((Reg:num->cell) (r:num))
+                                    ((S':(inst)list->(cell->num)->cell->num)
+                                     ((C:exp->((char)list->num)->num->(inst)list)
+                                      (a0:exp)
+                                      (map:(char)list->num)
+                                     (r:num))
+                                     (s':cell->num)
+                                    (Acc:cell))
+                                   ((S':(inst)list->(cell->num)->cell->num)
+                                    ((C:exp->((char)list->num)->num->(inst)list)
+                                     (a0:exp)
+                                     (map:(char)list->num)
+                                    (r:num))
+                                   (s':cell->num)))
+                                   (Acc:cell)
+                              else (S':(inst)list->(cell->num)->cell->num)
+                                   ((C:exp->((char)list->num)->num->(inst)list)
+                                    (a1:exp)
+                                    (map:(char)list->num)
+                                   ((r:num) + 1))
+                                   ((update:cell->num->(cell->num)->cell->num)
+                                    ((Reg:num->cell) (r:num))
+                                    ((S':(inst)list->(cell->num)->cell->num)
+                                     ((C:exp->((char)list->num)->num->(inst)list)
+                                      (a0:exp)
+                                      (map:(char)list->num)
+                                     (r:num))
+                                     (s':cell->num)
+                                    (Acc:cell))
+                                   ((S':(inst)list->(cell->num)->cell->num)
+                                    ((C:exp->((char)list->num)->num->(inst)list)
+                                     (a0:exp)
+                                     (map:(char)list->num)
+                                    (r:num))
+                                   (s':cell->num)))
+                                   ((Reg:num->cell) (x:num))) =
+                             (s':cell->num) ((Reg:num->cell) (x:num))))) [2] by SIMP_TAC
+  [ARITH_RULE (parse_term "(x < y ==> x < y + 1 /\\ ~(x = y)) /\\ x < x + 1");
+  cellth;
+  UPDATE_SAME;
+  UPDATE_DIFFERENT;
+  GSYM SKOLEM_THM;
+  EXISTS_REFL];
+  (!(a:num) (map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+       (!(v:(char)list).
+            (map:(char)list->num) (v:(char)list) < (r:num))
+       ==> (!(v:(char)list).
+                (s:(char)list->num) (v:(char)list) =
+                (s':cell->num)
+                ((Reg:num->cell)
+                ((map:(char)list->num) (v:(char)list))))
+       ==> (S':(inst)list->(cell->num)->cell->num)
+           ((C:exp->((char)list->num)->num->(inst)list)
+            ((Lit:num->exp) (a:num))
+            (map:(char)list->num)
+           (r:num))
+           (s':cell->num)
+           (Acc:cell) =
+           (E:exp->((char)list->num)->num) ((Lit:num->exp) (a:num))
+           (s:(char)list->num) /\
+           (!(x:num).
+                (x:num) < (r:num)
+                ==> (S':(inst)list->(cell->num)->cell->num)
+                    ((C:exp->((char)list->num)->num->(inst)list)
+                     ((Lit:num->exp) (a:num))
+                     (map:(char)list->num)
+                    (r:num))
+                    (s':cell->num)
+                    ((Reg:num->cell) (x:num)) =
+                    (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+  (!(a:(char)list) (map:(char)list->num) (s:(char)list->num) (s':cell->num) 
+       (r:num).
+       (!(v:(char)list).
+            (map:(char)list->num) (v:(char)list) < (r:num))
+       ==> (!(v:(char)list).
+                (s:(char)list->num) (v:(char)list) =
+                (s':cell->num)
+                ((Reg:num->cell)
+                ((map:(char)list->num) (v:(char)list))))
+       ==> (S':(inst)list->(cell->num)->cell->num)
+           ((C:exp->((char)list->num)->num->(inst)list)
+            ((Var:(char)list->exp) (a:(char)list))
+            (map:(char)list->num)
+           (r:num))
+           (s':cell->num)
+           (Acc:cell) =
+           (E:exp->((char)list->num)->num)
+           ((Var:(char)list->exp) (a:(char)list))
+           (s:(char)list->num) /\
+           (!(x:num).
+                (x:num) < (r:num)
+                ==> (S':(inst)list->(cell->num)->cell->num)
+                    ((C:exp->((char)list->num)->num->(inst)list)
+                     ((Var:(char)list->exp) (a:(char)list))
+                     (map:(char)list->num)
+                    (r:num))
+                    (s':cell->num)
+                    ((Reg:num->cell) (x:num)) =
+                    (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+  (!(a0:exp) (a1:exp).
+       (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+            (!(v:(char)list).
+                 (map:(char)list->num) (v:(char)list) < (r:num))
+            ==> (!(v:(char)list).
+                     (s:(char)list->num) (v:(char)list) =
+                     (s':cell->num)
+                     ((Reg:num->cell)
+                     ((map:(char)list->num) (v:(char)list))))
+            ==> (S':(inst)list->(cell->num)->cell->num)
+                ((C:exp->((char)list->num)->num->(inst)list) (a0:exp)
+                 (map:(char)list->num)
+                (r:num))
+                (s':cell->num)
+                (Acc:cell) =
+                (E:exp->((char)list->num)->num) (a0:exp)
+                (s:(char)list->num) /\
+                (!(x:num).
+                     (x:num) < (r:num)
+                     ==> (S':(inst)list->(cell->num)->cell->num)
+                         ((C:exp->((char)list->num)->num->(inst)list)
+                          (a0:exp)
+                          (map:(char)list->num)
+                         (r:num))
+                         (s':cell->num)
+                         ((Reg:num->cell) (x:num)) =
+                         (s':cell->num) ((Reg:num->cell) (x:num)))) /\
+       (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+            (!(v:(char)list).
+                 (map:(char)list->num) (v:(char)list) < (r:num))
+            ==> (!(v:(char)list).
+                     (s:(char)list->num) (v:(char)list) =
+                     (s':cell->num)
+                     ((Reg:num->cell)
+                     ((map:(char)list->num) (v:(char)list))))
+            ==> (S':(inst)list->(cell->num)->cell->num)
+                ((C:exp->((char)list->num)->num->(inst)list) (a1:exp)
+                 (map:(char)list->num)
+                (r:num))
+                (s':cell->num)
+                (Acc:cell) =
+                (E:exp->((char)list->num)->num) (a1:exp)
+                (s:(char)list->num) /\
+                (!(x:num).
+                     (x:num) < (r:num)
+                     ==> (S':(inst)list->(cell->num)->cell->num)
+                         ((C:exp->((char)list->num)->num->(inst)list)
+                          (a1:exp)
+                          (map:(char)list->num)
+                         (r:num))
+                         (s':cell->num)
+                         ((Reg:num->cell) (x:num)) =
+                         (s':cell->num) ((Reg:num->cell) (x:num))))
+       ==> (!(map:(char)list->num) (s:(char)list->num) (s':cell->num) (r:num).
+                (!(v:(char)list).
+                     (map:(char)list->num) (v:(char)list) < (r:num))
+                ==> (!(v:(char)list).
+                         (s:(char)list->num) (v:(char)list) =
+                         (s':cell->num)
+                         ((Reg:num->cell)
+                         ((map:(char)list->num) (v:(char)list))))
+                ==> (S':(inst)list->(cell->num)->cell->num)
+                    ((C:exp->((char)list->num)->num->(inst)list)
+                     ((Plus:exp->exp->exp) (a0:exp) (a1:exp))
+                     (map:(char)list->num)
+                    (r:num))
+                    (s':cell->num)
+                    (Acc:cell) =
+                    (E:exp->((char)list->num)->num)
+                    ((Plus:exp->exp->exp) (a0:exp) (a1:exp))
+                    (s:(char)list->num) /\
+                    (!(x:num).
+                         (x:num) < (r:num)
+                         ==> (S':(inst)list->(cell->num)->cell->num)
+                             ((C:exp->((char)list->num)->num->(inst)list)
+                              ((Plus:exp->exp->exp) (a0:exp) (a1:exp))
+                              (map:(char)list->num)
+                             (r:num))
+                             (s':cell->num)
+                             ((Reg:num->cell) (x:num)) =
+                             (s':cell->num) ((Reg:num->cell) (x:num))))) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [E_DEF; S_DEF; S'_DEF; update_def; C_DEF; S'_APPEND]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC exp_INDUCT),3;
+|miz}));;

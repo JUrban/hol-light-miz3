@@ -1,0 +1,8 @@
+@binding:QBF/qbf.ml:552:4:FORALL_SIMP2:0	checked
+@binding:QBF/qbf.ml:573:4:AX_UXU:0	checked
+@binding:QBF/qbf.ml:577:4:AX_EXE:0	checked
+@binding:QBF/qbf.ml:605:4:AX_XUU:0	checked
+@binding:QBF/qbf.ml:609:4:AX_XEE:0	checked
+@binding:QBF/qbf.ml:637:4:AX_UUU:0	checked
+@binding:QBF/qbf.ml:641:4:AX_EUE:0	checked
+@binding:QBF/qbf.ml:645:4:AX_UEE:0	checked

@@ -700,161 +700,456 @@ let HOL_RULE tm =
 (* Tautology examples (Pelletier problems).                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let prop_1 = time HOL_RULE
- `p ==> q <=> ~q ==> ~p`;;
+let prop_1 = (Miz3_inline.theorem "@binding:Examples/holby.ml:703:4:prop_1:0" {miz|parameter q p be bool;
+((p:bool) ==> (q:bool)) = (~(q:bool) ==> ~(p:bool)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p ==> q <=> ~q ==> ~p"));
+|miz});;
 
-let prop_2 = time HOL_RULE
- `~ ~p <=> p`;;
+let prop_2 = (Miz3_inline.theorem "@binding:Examples/holby.ml:706:4:prop_2:0" {miz|parameter p be bool;
+~ ~(p:bool) = (p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "~ ~p <=> p"));
+|miz});;
 
-let prop_3 = time HOL_RULE
- `~(p ==> q) ==> q ==> p`;;
+let prop_3 = (Miz3_inline.theorem "@binding:Examples/holby.ml:709:4:prop_3:0" {miz|parameter q p be bool;
+~((p:bool) ==> (q:bool)) ==> (q:bool) ==> (p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "~(p ==> q) ==> q ==> p"));
+|miz});;
 
-let prop_4 = time HOL_RULE
- `~p ==> q <=> ~q ==> p`;;
+let prop_4 = (Miz3_inline.theorem "@binding:Examples/holby.ml:712:4:prop_4:0" {miz|parameter q p be bool;
+(~(p:bool) ==> (q:bool)) = (~(q:bool) ==> (p:bool)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "~p ==> q <=> ~q ==> p"));
+|miz});;
 
-let prop_5 = time HOL_RULE
- `(p \/ q ==> p \/ r) ==> p \/ (q ==> r)`;;
+let prop_5 = (Miz3_inline.theorem "@binding:Examples/holby.ml:715:4:prop_5:0" {miz|parameter p q r be bool;
+((p:bool) \/ (q:bool) ==> (p:bool) \/ (r:bool))
+==> (p:bool) \/ ((q:bool) ==> (r:bool)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(p \\/ q ==> p \\/ r) ==> p \\/ (q ==> r)"));
+|miz});;
 
-let prop_6 = time HOL_RULE
- `p \/ ~p`;;
+let prop_6 = (Miz3_inline.theorem "@binding:Examples/holby.ml:718:4:prop_6:0" {miz|parameter p be bool;
+(p:bool) \/ ~(p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p \\/ ~p"));
+|miz});;
 
-let prop_7 = time HOL_RULE
- `p \/ ~ ~ ~p`;;
+let prop_7 = (Miz3_inline.theorem "@binding:Examples/holby.ml:721:4:prop_7:0" {miz|parameter p be bool;
+(p:bool) \/ ~ ~ ~(p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p \\/ ~ ~ ~p"));
+|miz});;
 
-let prop_8 = time HOL_RULE
- `((p ==> q) ==> p) ==> p`;;
+let prop_8 = (Miz3_inline.theorem "@binding:Examples/holby.ml:724:4:prop_8:0" {miz|parameter q p be bool;
+(((p:bool) ==> (q:bool)) ==> (p:bool)) ==> (p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "((p ==> q) ==> p) ==> p"));
+|miz});;
 
-let prop_9 = time HOL_RULE
- `(p \/ q) /\ (~p \/ q) /\ (p \/ ~q) ==> ~(~q \/ ~q)`;;
+let prop_9 = (Miz3_inline.theorem "@binding:Examples/holby.ml:727:4:prop_9:0" {miz|parameter p q be bool;
+((p:bool) \/ (q:bool)) /\
+(~(p:bool) \/ (q:bool)) /\
+((p:bool) \/ ~(q:bool))
+==> ~(~(q:bool) \/ ~(q:bool)) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term "(p \\/ q) /\\ (~p \\/ q) /\\ (p \\/ ~q) ==> ~(~q \\/ ~q)"));
+|miz});;
 
-let prop_10 = time HOL_RULE
- `(q ==> r) /\ (r ==> p /\ q) /\ (p ==> q /\ r) ==> (p <=> q)`;;
+let prop_10 = (Miz3_inline.theorem "@binding:Examples/holby.ml:730:4:prop_10:0" {miz|parameter r p q be bool;
+((q:bool) ==> (r:bool)) /\
+((r:bool) ==> (p:bool) /\ (q:bool)) /\
+((p:bool) ==> (q:bool) /\ (r:bool))
+==> (p:bool) = (q:bool) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term
+     "(q ==> r) /\\ (r ==> p /\\ q) /\\ (p ==> q /\\ r) ==> (p <=> q)"));
+|miz});;
 
-let prop_11 = time HOL_RULE
- `p <=> p`;;
+let prop_11 = (Miz3_inline.theorem "@binding:Examples/holby.ml:733:4:prop_11:0" {miz|parameter p be bool;
+(p:bool) = (p:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p <=> p"));
+|miz});;
 
-let prop_12 = time HOL_RULE
- `((p <=> q) <=> r) <=> (p <=> (q <=> r))`;;
+let prop_12 = (Miz3_inline.theorem "@binding:Examples/holby.ml:736:4:prop_12:0" {miz|parameter p q r be bool;
+(((p:bool) = (q:bool)) = (r:bool)) = (p:bool) = (q:bool) = (r:bool) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "((p <=> q) <=> r) <=> (p <=> (q <=> r))"));
+|miz});;
 
-let prop_13 = time HOL_RULE
- `p \/ q /\ r <=> (p \/ q) /\ (p \/ r)`;;
+let prop_13 = (Miz3_inline.theorem "@binding:Examples/holby.ml:739:4:prop_13:0" {miz|parameter q p r be bool;
+((p:bool) \/ (q:bool) /\ (r:bool)) =
+(((p:bool) \/ (q:bool)) /\ ((p:bool) \/ (r:bool))) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p \\/ q /\\ r <=> (p \\/ q) /\\ (p \\/ r)"));
+|miz});;
 
-let prop_14 = time HOL_RULE
- `(p <=> q) <=> (q \/ ~p) /\ (~q \/ p)`;;
+let prop_14 = (Miz3_inline.theorem "@binding:Examples/holby.ml:742:4:prop_14:0" {miz|parameter q p be bool;
+((p:bool) = (q:bool)) =
+(((q:bool) \/ ~(p:bool)) /\ (~(q:bool) \/ (p:bool))) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(p <=> q) <=> (q \\/ ~p) /\\ (~q \\/ p)"));
+|miz});;
 
-let prop_15 = time HOL_RULE
- `p ==> q <=> ~p \/ q`;;
+let prop_15 = (Miz3_inline.theorem "@binding:Examples/holby.ml:745:4:prop_15:0" {miz|parameter p q be bool;
+((p:bool) ==> (q:bool)) = (~(p:bool) \/ (q:bool)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "p ==> q <=> ~p \\/ q"));
+|miz});;
 
-let prop_16 = time HOL_RULE
- `(p ==> q) \/ (q ==> p)`;;
+let prop_16 = (Miz3_inline.theorem "@binding:Examples/holby.ml:748:4:prop_16:0" {miz|parameter q p be bool;
+((p:bool) ==> (q:bool)) \/ ((q:bool) ==> (p:bool)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(p ==> q) \\/ (q ==> p)"));
+|miz});;
 
-let prop_17 = time HOL_RULE
- `p /\ (q ==> r) ==> s <=> (~p \/ q \/ s) /\ (~p \/ ~r \/ s)`;;
+let prop_17 = (Miz3_inline.theorem "@binding:Examples/holby.ml:751:4:prop_17:0" {miz|parameter q p r s be bool;
+((p:bool) /\ ((q:bool) ==> (r:bool)) ==> (s:bool)) =
+((~(p:bool) \/ (q:bool) \/ (s:bool)) /\
+ (~(p:bool) \/ ~(r:bool) \/ (s:bool))) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term
+     "p /\\ (q ==> r) ==> s <=> (~p \\/ q \\/ s) /\\ (~p \\/ ~r \\/ s)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Congruence closure examples.                                              *)
 (* ------------------------------------------------------------------------- *)
 
-time HOL_RULE
- `(f(f(f(f(f(x))))) = x) /\ (f(f(f(x))) = x) ==> (f(x) = x)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:758:0:__miz3_expression_758_0:0" {miz|parameter f be ?143431->?143431;
+parameter x be ?143431;
+(f:?143431->?143431)
+((f:?143431->?143431)
+((f:?143431->?143431)
+((f:?143431->?143431) ((f:?143431->?143431) (x:?143431))))) =
+(x:?143431) /\
+(f:?143431->?143431)
+((f:?143431->?143431) ((f:?143431->?143431) (x:?143431))) =
+(x:?143431)
+==> (f:?143431->?143431) (x:?143431) = (x:?143431) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term "(f(f(f(f(f(x))))) = x) /\\ (f(f(f(x))) = x) ==> (f(x) = x)"));
+|miz});;
 
-time HOL_RULE
- `(f(f(f(f(f(f(x)))))) = x) /\ (f(f(f(f(x)))) = x) ==> (f(f(x)) = x)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:761:0:__miz3_expression_761_0:0" {miz|parameter f be ?143460->?143460;
+parameter x be ?143460;
+(f:?143460->?143460)
+((f:?143460->?143460)
+((f:?143460->?143460)
+((f:?143460->?143460)
+((f:?143460->?143460) ((f:?143460->?143460) (x:?143460)))))) =
+(x:?143460) /\
+(f:?143460->?143460)
+((f:?143460->?143460)
+((f:?143460->?143460) ((f:?143460->?143460) (x:?143460)))) =
+(x:?143460)
+==> (f:?143460->?143460) ((f:?143460->?143460) (x:?143460)) =
+    (x:?143460) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(f(f(f(f(f(f(x)))))) = x) /\\ (f(f(f(f(x)))) = x) ==> (f(f(x)) = x)"));
+|miz});;
 
-time HOL_RULE `(f a = a) ==> (f(f a) = a)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:764:0:__miz3_expression_764_0:0" {miz|parameter f be ?143472->?143472;
+parameter a be ?143472;
+(f:?143472->?143472) (a:?143472) = (a:?143472)
+==> (f:?143472->?143472) ((f:?143472->?143472) (a:?143472)) =
+    (a:?143472) [1] by MIZ3_HOL_RULE (time HOL_RULE (parse_term "(f a = a) ==> (f(f a) = a)"));
+|miz});;
 
-time HOL_RULE
-  `(a = f a) /\ ((g b (f a))=(f (f a))) /\ ((g a b)=(f (g b a)))
-   ==> (g a b = a)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:766:0:__miz3_expression_766_0:0" {miz|parameter f be ?143500->?143500;
+parameter g be ?143500->?143500->?143500;
+parameter b a be ?143500;
+(a:?143500) = (f:?143500->?143500) (a:?143500) /\
+(g:?143500->?143500->?143500) (b:?143500)
+((f:?143500->?143500) (a:?143500)) =
+(f:?143500->?143500) ((f:?143500->?143500) (a:?143500)) /\
+(g:?143500->?143500->?143500) (a:?143500) (b:?143500) =
+(f:?143500->?143500)
+((g:?143500->?143500->?143500) (b:?143500) (a:?143500))
+==> (g:?143500->?143500->?143500) (a:?143500) (b:?143500) = (a:?143500) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(a = f a) /\\ ((g b (f a))=(f (f a))) /\\ ((g a b)=(f (g b a)))\n   ==> (g a b = a)"));
+|miz});;
 
-time HOL_RULE
-  `((s(s(s(s(s(s(s(s(s(s(s(s(s(s(s a)))))))))))))))=a) /\
-   ((s (s (s (s (s (s (s (s (s (s a))))))))))=a) /\
-   ((s (s (s (s (s (s a))))))=a)
-   ==> (a = s a)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:770:0:__miz3_expression_770_0:0" {miz|parameter s be ?143555->?143555;
+parameter a be ?143555;
+(s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555) ((s:?143555->?143555) (a:?143555))))))))))))))) =
+(a:?143555) /\
+(s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555) ((s:?143555->?143555) (a:?143555)))))))))) =
+(a:?143555) /\
+(s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555)
+((s:?143555->?143555) ((s:?143555->?143555) (a:?143555)))))) =
+(a:?143555)
+==> (a:?143555) = (s:?143555->?143555) (a:?143555) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "((s(s(s(s(s(s(s(s(s(s(s(s(s(s(s a)))))))))))))))=a) /\\\n   ((s (s (s (s (s (s (s (s (s (s a))))))))))=a) /\\\n   ((s (s (s (s (s (s a))))))=a)\n   ==> (a = s a)"));
+|miz});;
 
-time HOL_RULE `(u = v) ==> (P u <=> P v)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:776:0:__miz3_expression_776_0:0" {miz|parameter u v be ?143565;
+parameter P be ?143565->bool;
+(u:?143565) = (v:?143565)
+==> (P:?143565->bool) (u:?143565) = (P:?143565->bool) (v:?143565) [1] by MIZ3_HOL_RULE (time HOL_RULE (parse_term "(u = v) ==> (P u <=> P v)"));
+|miz});;
 
-time HOL_RULE
-  `(b + c + d + e + f + g + h + i + j + k + l + m =
-    m + l + k + j + i + h + g + f + e + d + c + b)
-   ==> (a + b + c + d + e + f + g + h + i + j + k + l + m =
-        a + m + l + k + j + i + h + g + f + e + d + c + b)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:778:0:__miz3_expression_778_0:0" {miz|parameter a m l k j i h g f e d c b be num;
+(b:num) +
+(c:num) +
+(d:num) +
+(e:num) +
+(f:num) +
+(g:num) +
+(h:num) +
+(i:num) +
+(j:num) +
+(k:num) +
+(l:num) +
+(m:num) =
+(m:num) +
+(l:num) +
+(k:num) +
+(j:num) +
+(i:num) +
+(h:num) +
+(g:num) +
+(f:num) +
+(e:num) +
+(d:num) +
+(c:num) +
+(b:num)
+==> (a:num) +
+    (b:num) +
+    (c:num) +
+    (d:num) +
+    (e:num) +
+    (f:num) +
+    (g:num) +
+    (h:num) +
+    (i:num) +
+    (j:num) +
+    (k:num) +
+    (l:num) +
+    (m:num) =
+    (a:num) +
+    (m:num) +
+    (l:num) +
+    (k:num) +
+    (j:num) +
+    (i:num) +
+    (h:num) +
+    (g:num) +
+    (f:num) +
+    (e:num) +
+    (d:num) +
+    (c:num) +
+    (b:num) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term
+     "(b + c + d + e + f + g + h + i + j + k + l + m =\n    m + l + k + j + i + h + g + f + e + d + c + b)\n   ==> (a + b + c + d + e + f + g + h + i + j + k + l + m =\n        a + m + l + k + j + i + h + g + f + e + d + c + b)"));
+|miz});;
 
-time HOL_RULE
-  `(f(f(f(f(a)))) = a) /\ (f(f(f(f(f(f(a)))))) = a) /\
-   something(irrelevant) /\ (11 + 12 = 23) /\
-   (f(f(f(f(b)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\
-   ~(otherthing) /\ ~(f(a) = a) /\ ~(f(b) = b) /\
-   P(f(f(f(a)))) ==> P(f(a))`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:784:0:__miz3_expression_784_0:0" {miz|parameter something be ?143738->bool;
+parameter irrelevant be ?143738;
+parameter c b a be ?143788;
+parameter otherthing be bool;
+parameter P be ?143788->bool;
+parameter f be ?143788->?143788;
+(f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788) ((f:?143788->?143788) (a:?143788)))) =
+(a:?143788) /\
+(f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788) ((f:?143788->?143788) (a:?143788)))))) =
+(a:?143788) /\
+(something:?143738->bool) (irrelevant:?143738) /\
+11 + 12 = 23 /\
+(f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788) ((f:?143788->?143788) (b:?143788)))) =
+(f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788)
+((f:?143788->?143788) ((f:?143788->?143788) (c:?143788)))))))))) /\
+~(otherthing:bool) /\
+~((f:?143788->?143788) (a:?143788) = (a:?143788)) /\
+~((f:?143788->?143788) (b:?143788) = (b:?143788)) /\
+(P:?143788->bool)
+((f:?143788->?143788)
+((f:?143788->?143788) ((f:?143788->?143788) (a:?143788))))
+==> (P:?143788->bool) ((f:?143788->?143788) (a:?143788)) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(f(f(f(f(a)))) = a) /\\ (f(f(f(f(f(f(a)))))) = a) /\\\n   something(irrelevant) /\\ (11 + 12 = 23) /\\\n   (f(f(f(f(b)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\\\n   ~(otherthing) /\\ ~(f(a) = a) /\\ ~(f(b) = b) /\\\n   P(f(f(f(a)))) ==> P(f(a))"));
+|miz});;
 
-time HOL_RULE
-  `((a = b) \/ (c = d)) /\ ((a = c) \/ (b = d)) ==> (a = d) \/ (b = c)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:791:0:__miz3_expression_791_0:0" {miz|parameter a d b c be ?143815;
+((a:?143815) = (b:?143815) \/ (c:?143815) = (d:?143815)) /\
+((a:?143815) = (c:?143815) \/ (b:?143815) = (d:?143815))
+==> (a:?143815) = (d:?143815) \/ (b:?143815) = (c:?143815) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "((a = b) \\/ (c = d)) /\\ ((a = c) \\/ (b = d)) ==> (a = d) \\/ (b = c)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Various combined examples.                                                *)
 (* ------------------------------------------------------------------------- *)
 
-time HOL_RULE
-  `(f(f(f(f(a:A)))) = a) /\ (f(f(f(f(f(f(a)))))) = a) /\
-   something(irrelevant) /\ (11 + 12 = 23) /\
-   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\
-   ~(otherthing) /\ ~(f(a) = a) /\ ~(f(b) = b) /\
-   P(f(a)) /\ ~(f(f(f(a))) = f(a)) ==> ?x. P(f(f(f(x))))`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:798:0:__miz3_expression_798_0:0" {miz|parameter something be ?143843->bool;
+parameter irrelevant be ?143843;
+parameter c b a be A;
+parameter otherthing be bool;
+parameter P be A->bool;
+parameter f be A->A;
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))) = (a:A) /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))))) =
+(a:A) /\
+(something:?143843->bool) (irrelevant:?143843) /\
+11 + 12 = 23 /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (b:A)))) =
+(f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (c:A)))))))))) /\
+~(otherthing:bool) /\
+~((f:A->A) (a:A) = (a:A)) /\
+~((f:A->A) (b:A) = (b:A)) /\
+(P:A->bool) ((f:A->A) (a:A)) /\
+~((f:A->A) ((f:A->A) ((f:A->A) (a:A))) = (f:A->A) (a:A))
+==> (?(x:A). (P:A->bool) ((f:A->A) ((f:A->A) ((f:A->A) (x:A))))) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(f(f(f(f(a:A)))) = a) /\\ (f(f(f(f(f(f(a)))))) = a) /\\\n   something(irrelevant) /\\ (11 + 12 = 23) /\\\n   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\\\n   ~(otherthing) /\\ ~(f(a) = a) /\\ ~(f(b) = b) /\\\n   P(f(a)) /\\ ~(f(f(f(a))) = f(a)) ==> ?x. P(f(f(f(x))))"));
+|miz});;
 
-time HOL_RULE
-  `(f(f(f(f(a:A)))) = a) /\ (f(f(f(f(f(f(a)))))) = a) /\
-   something(irrelevant) /\ (11 + 12 = 23) /\
-   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\
-   ~(otherthing) /\ ~(f(a) = a) /\ ~(f(b) = b) /\
-   P(f(a))
-   ==> P(f(f(f(a))))`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:805:0:__miz3_expression_805_0:0" {miz|parameter something be ?143933->bool;
+parameter irrelevant be ?143933;
+parameter c b a be A;
+parameter otherthing be bool;
+parameter P be A->bool;
+parameter f be A->A;
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))) = (a:A) /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))))) =
+(a:A) /\
+(something:?143933->bool) (irrelevant:?143933) /\
+11 + 12 = 23 /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (b:A)))) =
+(f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (c:A)))))))))) /\
+~(otherthing:bool) /\
+~((f:A->A) (a:A) = (a:A)) /\
+~((f:A->A) (b:A) = (b:A)) /\
+(P:A->bool) ((f:A->A) (a:A))
+==> (P:A->bool) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(f(f(f(f(a:A)))) = a) /\\ (f(f(f(f(f(f(a)))))) = a) /\\\n   something(irrelevant) /\\ (11 + 12 = 23) /\\\n   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\\\n   ~(otherthing) /\\ ~(f(a) = a) /\\ ~(f(b) = b) /\\\n   P(f(a))\n   ==> P(f(f(f(a))))"));
+|miz});;
 
-time HOL_RULE
-  `(f(f(f(f(a:A)))) = a) /\ (f(f(f(f(f(f(a)))))) = a) /\
-   something(irrelevant) /\ (11 + 12 = 23) /\
-   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\
-   ~(otherthing) /\ ~(f(a) = a) /\ ~(f(b) = b) /\
-   P(f(a))
-   ==> ?x. P(f(f(f(x))))`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:813:0:__miz3_expression_813_0:0" {miz|parameter something be ?144009->bool;
+parameter irrelevant be ?144009;
+parameter c b a be A;
+parameter otherthing be bool;
+parameter P be A->bool;
+parameter f be A->A;
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))) = (a:A) /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (a:A)))))) =
+(a:A) /\
+(something:?144009->bool) (irrelevant:?144009) /\
+11 + 12 = 23 /\
+(f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (b:A)))) =
+(f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A)
+((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) ((f:A->A) (c:A)))))))))) /\
+~(otherthing:bool) /\
+~((f:A->A) (a:A) = (a:A)) /\
+~((f:A->A) (b:A) = (b:A)) /\
+(P:A->bool) ((f:A->A) (a:A))
+==> (?(x:A). (P:A->bool) ((f:A->A) ((f:A->A) ((f:A->A) (x:A))))) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(f(f(f(f(a:A)))) = a) /\\ (f(f(f(f(f(f(a)))))) = a) /\\\n   something(irrelevant) /\\ (11 + 12 = 23) /\\\n   (f(f(f(f(b:A)))) = f(f(f(f(f(f(f(f(f(f(c))))))))))) /\\\n   ~(otherthing) /\\ ~(f(a) = a) /\\ ~(f(b) = b) /\\\n   P(f(a))\n   ==> ?x. P(f(f(f(x))))"));
+|miz});;
 
-time HOL_RULE
-  `(a = f a) /\ ((g b (f a))=(f (f a))) /\ ((g a b)=(f (g b a))) /\
-   (!x y. ~P (g x y))
-   ==> ~P(a)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:821:0:__miz3_expression_821_0:0" {miz|parameter f be ?144106->?144106;
+parameter b a be ?144106;
+parameter g be ?144106->?144106->?144106;
+parameter P be ?144106->bool;
+(a:?144106) = (f:?144106->?144106) (a:?144106) /\
+(g:?144106->?144106->?144106) (b:?144106)
+((f:?144106->?144106) (a:?144106)) =
+(f:?144106->?144106) ((f:?144106->?144106) (a:?144106)) /\
+(g:?144106->?144106->?144106) (a:?144106) (b:?144106) =
+(f:?144106->?144106)
+((g:?144106->?144106->?144106) (b:?144106) (a:?144106)) /\
+(!(x:?144106) (y:?144106).
+     ~(P:?144106->bool)
+      ((g:?144106->?144106->?144106) (x:?144106) (y:?144106)))
+==> ~(P:?144106->bool) (a:?144106) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(a = f a) /\\ ((g b (f a))=(f (f a))) /\\ ((g a b)=(f (g b a))) /\\\n   (!x y. ~P (g x y))\n   ==> ~P(a)"));
+|miz});;
 
-time HOL_RULE
- `(!x y. x + y = y + x) /\ (1 + 2 = x) /\ (x = 3) ==> (3 = 2 + 1)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:826:0:__miz3_expression_826_0:0" {miz|parameter x be num;
+(!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) /\
+1 + 2 = (x:num) /\
+(x:num) = 3
+==> 3 = 2 + 1 [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term
+     "(!x y. x + y = y + x) /\\ (1 + 2 = x) /\\ (x = 3) ==> (3 = 2 + 1)"));
+|miz});;
 
-time HOL_RULE
- `(!x:num y. x + y = y + x) ==> (1 + 2 = 2 + 1)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:829:0:__miz3_expression_829_0:0" {miz|(!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num))
+==> 1 + 2 = 2 + 1 [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(!x:num y. x + y = y + x) ==> (1 + 2 = 2 + 1)"));
+|miz});;
 
-time HOL_RULE
- `(!x:num y. ~(x + y = y + x)) ==> ~(1 + 2 = 2 + 1)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:832:0:__miz3_expression_832_0:0" {miz|(!(x:num) (y:num). ~((x:num) + (y:num) = (y:num) + (x:num)))
+==> ~(1 + 2 = 2 + 1) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term "(!x:num y. ~(x + y = y + x)) ==> ~(1 + 2 = 2 + 1)"));
+|miz});;
 
-time HOL_RULE
- `(1 + 2 = 2 + 1) ==> ?x:num y. x + y = y + x`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:835:0:__miz3_expression_835_0:0" {miz|1 + 2 = 2 + 1
+==> (?(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(1 + 2 = 2 + 1) ==> ?x:num y. x + y = y + x"));
+|miz});;
 
-time HOL_RULE
- `(1 + x = x + 1) ==> ?x:num y. x + y = y + x`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:838:0:__miz3_expression_838_0:0" {miz|parameter x be num;
+1 + (x:num) = (x:num) + 1
+==> (?(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(1 + x = x + 1) ==> ?x:num y. x + y = y + x"));
+|miz});;
 
-time (HOL_BY []) `?x. P x ==> !y. P y`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:841:0:__miz3_expression_841_0:0" {miz|parameter P be ?144276->bool;
+?(x:?144276).
+    (P:?144276->bool) (x:?144276)
+    ==> (!(y:?144276). (P:?144276->bool) (y:?144276)) [1] by MIZ3_HOL_RULE (time (HOL_BY []) (parse_term "?x. P x ==> !y. P y"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Testing the HOL extensions.                                               *)
 (* ------------------------------------------------------------------------- *)
 
-time HOL_RULE `1 + 1 = 2`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:847:0:__miz3_expression_847_0:0" {miz|1 + 1 = 2 [1] by ACCEPT_TAC (time HOL_RULE (parse_term "1 + 1 = 2"));
+|miz});;
 
-time HOL_RULE `(\x. x + 1) 2 = 2 + 1`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:849:0:__miz3_expression_849_0:0" {miz|(\(x:num). (x:num) + 1) 2 = 2 + 1 [1] by MIZ3_HOL_RAW (fun () -> (fun _ -> (ACCEPT_TAC (time HOL_RULE (parse_term "(\\x. x + 1) 2 = 2 + 1")))));
+|miz});;
 
-time HOL_RULE `!x. x < 2 ==> 2 * x <= 3`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:851:0:__miz3_expression_851_0:0" {miz|!(x:num). (x:num) < 2 ==> 2 * (x:num) <= 3 [1] by ACCEPT_TAC (time HOL_RULE (parse_term "!x. x < 2 ==> 2 * x <= 3"));
+|miz});;
 
-time HOL_RULE `y IN {x | x < 2} <=> y < 2`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:853:0:__miz3_expression_853_0:0" {miz|parameter y be num;
+((y:num) IN {(x:num) | (x:num) < 2}) = ((y:num) < 2) [1] by ACCEPT_TAC (time HOL_RULE (parse_term "y IN {x | x < 2} <=> y < 2"));
+|miz});;
 
-time HOL_RULE `(!x. (x = a) \/ x > a) ==> (1 + x = a) \/ 1 + x > a`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:855:0:__miz3_expression_855_0:0" {miz|parameter x a be num;
+(!(x:num). (x:num) = (a:num) \/ (x:num) > (a:num))
+==> 1 + (x:num) = (a:num) \/ 1 + (x:num) > (a:num) [1] by ACCEPT_TAC (time HOL_RULE
+  (parse_term "(!x. (x = a) \\/ x > a) ==> (1 + x = a) \\/ 1 + x > a"));
+|miz});;
 
-time HOL_RULE `(\(x,y). x + y)(1,2) + 5 = (1 + 2) + 5`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:857:0:__miz3_expression_857_0:0" {miz|(\((x:num),(y:num)). (x:num) + (y:num)) (1,2) + 5 = (1 + 2) + 5 [1] by ACCEPT_TAC (time HOL_RULE (parse_term "(\\(x,y). x + y)(1,2) + 5 = (1 + 2) + 5"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* These and only these should go to MESON.                                  *)
@@ -863,14 +1158,36 @@ time HOL_RULE `(\(x,y). x + y)(1,2) + 5 = (1 + 2) + 5`;;
 print_string "***** Now the following (only) should use MESON";
 print_newline();;
 
-time HOL_RULE `?x y. x = y`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:866:0:__miz3_expression_866_0:0" {miz|?(x:?144398) (y:?144398). (x:?144398) = (y:?144398) [1] by MIZ3_HOL_RULE (time HOL_RULE (parse_term "?x y. x = y"));
+|miz});;
 
-time HOL_RULE `(!Y X Z. p(X,Y) /\ p(Y,Z) ==> p(X,Z)) /\
-               (!Y X Z. q(X,Y) /\ q(Y,Z) ==> q(X,Z)) /\
-               (!Y X. q(X,Y) ==> q(Y,X)) /\
-               (!X Y. p(X,Y) \/ q(X,Y))
-               ==> p(a,b) \/ q(c,d)`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:868:0:__miz3_expression_868_0:0" {miz|parameter p q be ?144520#?144520->bool;
+parameter a b c d be ?144520;
+(!(Y:?144520) (X:?144520) (Z:?144520).
+     (p:?144520#?144520->bool) ((X:?144520),(Y:?144520)) /\
+     (p:?144520#?144520->bool) ((Y:?144520),(Z:?144520))
+     ==> (p:?144520#?144520->bool) ((X:?144520),(Z:?144520))) /\
+(!(Y:?144520) (X:?144520) (Z:?144520).
+     (q:?144520#?144520->bool) ((X:?144520),(Y:?144520)) /\
+     (q:?144520#?144520->bool) ((Y:?144520),(Z:?144520))
+     ==> (q:?144520#?144520->bool) ((X:?144520),(Z:?144520))) /\
+(!(Y:?144520) (X:?144520).
+     (q:?144520#?144520->bool) ((X:?144520),(Y:?144520))
+     ==> (q:?144520#?144520->bool) ((Y:?144520),(X:?144520))) /\
+(!(X:?144520) (Y:?144520).
+     (p:?144520#?144520->bool) ((X:?144520),(Y:?144520)) \/
+     (q:?144520#?144520->bool) ((X:?144520),(Y:?144520)))
+==> (p:?144520#?144520->bool) ((a:?144520),(b:?144520)) \/
+    (q:?144520#?144520->bool) ((c:?144520),(d:?144520)) [1] by MIZ3_HOL_RULE (time HOL_RULE
+  (parse_term
+     "(!Y X Z. p(X,Y) /\\ p(Y,Z) ==> p(X,Z)) /\\\n               (!Y X Z. q(X,Y) /\\ q(Y,Z) ==> q(X,Z)) /\\\n               (!Y X. q(X,Y) ==> q(Y,X)) /\\\n               (!X Y. p(X,Y) \\/ q(X,Y))\n               ==> p(a,b) \\/ q(c,d)"));
+|miz});;
 
-time HOL_BY [PAIR_EQ] `(1,2) IN {(x,y) | x < y} <=> 1 < 2`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:874:0:__miz3_expression_874_0:0" {miz|(1,2 IN {(x:num),(y:num) | (x:num) < (y:num)}) = (1 < 2) [1] by ACCEPT_TAC (time HOL_BY [PAIR_EQ] (parse_term "(1,2) IN {(x,y) | x < y} <=> 1 < 2"));
+|miz});;
 
-HOL_BY [] `?x. !y. P x ==> P y`;;
+(Miz3_inline.theorem "@binding:Examples/holby.ml:876:0:__miz3_expression_876_0:0" {miz|parameter P be ?144572->bool;
+?(x:?144572).
+    !(y:?144572).
+        (P:?144572->bool) (x:?144572) ==> (P:?144572->bool) (y:?144572) [1] by MIZ3_HOL_RULE (HOL_BY [] (parse_term "?x. !y. P x ==> P y"));
+|miz});;

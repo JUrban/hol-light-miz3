@@ -1,4 +1,4 @@
-needs "miz3.ml";;
+needs "miz3/miz3.ml";;
 
 type script_step =
 | Tac of string * tactic
@@ -126,16 +126,9 @@ let goal_of_prooftree t =
   | Open_goal(g) -> g;;
 
 let rec step_of_prooftree prefix n context t =
-  let frees_of_goal (asl,w) =
-    union (flat (map (frees o concl o snd) asl)) (frees w) in
-  let rec extra_ass ass' ass =
-    if subset ass' ass then [] else (hd ass')::(extra_ass (tl ass') ass) in
-  let rec lets prefix l =
-    match l with
-    | [] -> []
-    | t::_ ->
-        let l',l'' = partition ((=) (type_of t) o type_of) l in
-        step_of_substep prefix (Let l')::lets prefix l'' in
+  let frees_of_goal = miz3_goal_frees and extra_ass = miz3_extra_assms in
+  let lets prefix vars =
+    map (fun vs -> step_of_substep prefix (Let vs)) (miz3_group_vars vars) in
   let rec intros prefix n ass =
     match ass with
     | [] -> [],n,[]
@@ -144,12 +137,6 @@ let rec step_of_prooftree prefix n context t =
         let lab = string_of_int n in
         (step_of_substep prefix (Assume(a,[lab]))::steps),
         n',((a,lab)::context) in
-  let shift_labels steps =
-    let labels = rev (labels_of_steps [] [] steps) in
-    let labels' =
-      map ((fun s -> [s],[string_of_int (int_of_string s - 1)]) o hd o fst)
-        labels in
-      snd (renumber_steps labels' [] steps) in
   let rec steps_of_prooftrees prefix n context (asl,_ as g) tl =
     match tl with
     | [] -> [],[],n,context
@@ -187,19 +174,21 @@ let rec step_of_prooftree prefix n context t =
           else
             let lab = string_of_int n in
             let steps,n',context' = intros prefix' (n + 1) ass in
-            let steps',just,n'',context'' =
-              steps_of_prooftree prefix' n' (rev context'@context) t' in
+            (* A tactic can remove d from its child and an induction can
+               reintroduce a different d further down. Miz3's let then hides
+               outer labels which use the previous variable. Reprove such
+               facts in the inner scope from its own assumptions. *)
+            let visible = filter (fun (claim,_) ->
+              not (exists (fun v -> free_in v claim) vars)) context in
+            let steps',just,n'',_ =
+              steps_of_prooftree prefix' n' (rev context'@visible) t' in
             let qed = [rewrap_step (step_of_substep prefix (Qed just))] in
-            let steps'',n''' =
-              if steps' = [] then (steps'@qed),n'' else
-              match last steps' with
-              | _,_,Have(w''',_,Proof(_,steps''',_)) when w''' = w' ->
-                 (butlast steps'@
-                  map (outdent (String.length !proof_indent))
-                    (shift_labels steps''')),n''
-              | _ -> (steps'@qed),n'' in
+            (* Keep the nested proof's scope. Flattening it can leave an
+               assumption label accessible only in a preceding sibling. *)
+            let steps'' = steps'@qed in
             let steps''',labs,n'''',context''' =
-              steps_of_prooftrees prefix n''' ((w'',lab)::context'') g tl' in
+              (* Only the proved lemma escapes this subproof. *)
+              steps_of_prooftrees prefix n'' ((w'',lab)::context) g tl' in
             (step_of_substep prefix
               (Have(w'',[lab],
                Proof (Some (step_of_substep prefix Bracket_proof),
@@ -212,7 +201,38 @@ let rec step_of_prooftree prefix n context t =
           steps_of_prooftrees prefix n context g tl in
         let b_labs = map ((fun x -> Label x) o C assoc context o concl o snd)
           (rev (fst g)) in
-        steps,By((Tactic(s,K tac))::b_labs,f_labs,false),n',context'
+        let names = rev (map fst (fst g)) in
+        let args = "[" ^ String.concat "; " (map (Printf.sprintf "%S") names) ^ "]" in
+        let just = if tl <> [] then
+          let count = length tl in
+          let code = "MIZ3_HOL_BRANCHES " ^ args ^ " " ^ string_of_int count ^ " (" ^ s ^ ")" in
+          By(Tactic(code,MIZ3_HOL_BRANCHES names count tac)::(b_labs@f_labs),[],false)
+        (* Even unnamed assumptions are part of the source goal. Miz3's
+           default horizon can otherwise add a fact that changes ASM_REWRITE_TAC. *)
+        else if names <> [] then
+          By(Tactic("MIZ3_HOL_CONTEXT " ^ args ^ " (" ^ s ^ ")",
+                    MIZ3_HOL_CONTEXT names tac)::b_labs,f_labs,false)
+        else By(Tactic(s,K tac)::b_labs,f_labs,false) in
+        (* The source tactic receives the unmodified child goal. Miz3's
+           usual preprocessing contracts redexes before a justification,
+           which can erase the pattern required by a source rewrite. *)
+        let redex = can (find_term (fun t -> is_comb t && is_abs (rator t))) in
+        let beta = miz3_has_beta () in
+        let raw = redex w || exists (redex o concl o snd) (fst g) in
+        let just = if beta && not raw then just else match just with
+          | By(Tactic(code,run)::ls,from,b) ->
+              let code = if tl=[] && names=[] then "(fun _ -> (" ^ code ^ "))" else code in
+              let wrapper,apply = if beta then "MIZ3_HOL_RAW",MIZ3_HOL_RAW
+                                  else "MIZ3_HOL_UNREDUCED",MIZ3_HOL_UNREDUCED in
+              By(Tactic(wrapper ^ " (fun () -> " ^ code ^ ")",
+                        apply (fun () -> run))::ls,from,b)
+          | _ -> just in
+        (* A source tactic may clear all assumptions inside a nested proof.
+           A Miz3 "from" justification disables the implicit preceding fact. *)
+        let just = match tl,names,context,just with
+          | [],[],_::_,By([tactic],[],false) -> By([],[tactic],true)
+          | _ -> just in
+        steps,just,n',context'
     | Open_goal(g) -> [],By([Hole],[],false),n,context in
   let prefix' = prefix^(!proof_indent) in
   match t with
@@ -223,11 +243,21 @@ let rec step_of_prooftree prefix n context t =
       | _,_,Have(_,_,just) ->
           step_of_substep prefix (Have(w,[string_of_int n],
             if length steps = 1 then just else
-            let steps',_,_,_ =
+            let steps',labs,_,_ =
               steps_of_prooftrees prefix' (n + 1) context g [t] in
+            (* References in the final justification belong to the same
+               numbering pass as the body printed immediately before it. *)
+            let body,final = match last steps',labs with
+              | (_,_,Have(claim,ls,j)),[Label lab] when claim=w && mem lab ls ->
+                  butlast steps',j
+              | _,[Label lab] ->
+                  (* A projection can already have been proved in the
+                     middle of its combined proof. Follow the returned label. *)
+                  steps',By([Tactic("ACCEPT_TAC",fun ths -> ACCEPT_TAC (hd ths));Label lab],[],false)
+              | _ -> failwith "step_of_prooftree" in
             Proof (Some (step_of_substep prefix Bracket_proof),
-              (butlast steps'@
-            [rewrap_step (step_of_substep prefix (Qed just))]), None)))
+              (body@
+            [rewrap_step (step_of_substep prefix (Qed final))]), None)))
       | _ -> failwith "step_of_prooftree")
   | _ -> failwith "step_of_prooftree";;
 
@@ -235,3 +265,11 @@ let miz3_of_hol filename lemmaname =
   let tm,l = read_script1 filename lemmaname in
   step_of_prooftree "" 1 [] (prooftree_of_script ([],tm) l);;
 
+
+(* Emit a file that the ordinary Miz3 checker can read on its own. *)
+let string_of_miz3_theorem ((_,_,body) as step) =
+  let vars = match body with Have(t,_,_) -> frees t
+    | _ -> failwith "expected a Miz3 theorem" in
+  let parameters = map (fun vs -> step_of_substep "" (Parameter vs))
+                       (miz3_group_vars vars) in
+  string_of_src 0 (src_of_steps (parameters @ [step]));;

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/bondy.ml": "915c11b6670ac58ac4817a5e32fd332dde465c4b46d0651165cb05f0d9721d59"
+  },
+  "loads": [
+    "Examples/bondy.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

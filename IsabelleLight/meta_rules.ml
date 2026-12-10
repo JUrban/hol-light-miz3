@@ -73,7 +73,9 @@ let MTAUT tm =
 (* meta-theorems from normal theorems.                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let MIMP_THM = MTAUT `(p==>q) <=> (p===>q)`;;
+let MIMP_THM = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:76:4:MIMP_THM:0" {miz|parameter p q be bool;
+((p:bool) ==> (q:bool)) = ((p:bool) ===> (q:bool)) [1] by ACCEPT_TAC (MTAUT (parse_term "(p==>q) <=> (p===>q)"));
+|miz});;
 let MIMP_RULE = PURE_REWRITE_RULE[MIMP_THM];;
 
 
@@ -234,31 +236,88 @@ let gm t = ignore( g t ) ; e (REPEAT MDISCH_TAC);;
 (* Isabelle's natural deduction rules as thms with meta-level implication.   *)
 (* ------------------------------------------------------------------------- *)
 
-let conjI = MTAUT `p===>q===>p/\q`;;
-let conjunct1 = MTAUT `p/\q===>p`;;
-let conjunct2 = MTAUT `p/\q===>q`;;
-let conjE = MTAUT `p/\q===>(p===>q===>r)===>r`;;
-let disjI1 = MTAUT `p===>p\/q`;;
-let disjI2 = MTAUT `q===>p\/q`;;
-let disjE = MTAUT `p\/q===>(p===>r)===>(q===>r)===>r`;;
+let conjI = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:237:4:conjI:0" {miz|parameter p q be bool;
+(p:bool) ===> (q:bool) ===> (p:bool) /\ (q:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p===>q===>p/\\q"));
+|miz});;
+let conjunct1 = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:238:4:conjunct1:0" {miz|parameter q p be bool;
+(p:bool) /\ (q:bool) ===> (p:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p/\\q===>p"));
+|miz});;
+let conjunct2 = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:239:4:conjunct2:0" {miz|parameter p q be bool;
+(p:bool) /\ (q:bool) ===> (q:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p/\\q===>q"));
+|miz});;
+let conjE = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:240:4:conjE:0" {miz|parameter p q r be bool;
+(p:bool) /\ (q:bool) ===>
+((p:bool) ===> (q:bool) ===> (r:bool)) ===>
+(r:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p/\\q===>(p===>q===>r)===>r"));
+|miz});;
+let disjI1 = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:241:4:disjI1:0" {miz|parameter p q be bool;
+(p:bool) ===> (p:bool) \/ (q:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p===>p\\/q"));
+|miz});;
+let disjI2 = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:242:4:disjI2:0" {miz|parameter p q be bool;
+(q:bool) ===> (p:bool) \/ (q:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "q===>p\\/q"));
+|miz});;
+let disjE = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:243:4:disjE:0" {miz|parameter p q r be bool;
+(p:bool) \/ (q:bool) ===>
+((p:bool) ===> (r:bool)) ===>
+((q:bool) ===> (r:bool)) ===>
+(r:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "p\\/q===>(p===>r)===>(q===>r)===>r"));
+|miz});;
 
-let impI = MTAUT `(p===>q)===>(p==>q)`;;
-let impE = MTAUT `(p==>q)===>p===>(q===>r)===>r`;;
-let mp = MTAUT `(p==>q)===>(p===>q)`;;
+let impI = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:245:4:impI:0" {miz|parameter p q be bool;
+((p:bool) ===> (q:bool)) ===> ((p:bool) ==> (q:bool)) [1] by ACCEPT_TAC (MTAUT (parse_term "(p===>q)===>(p==>q)"));
+|miz});;
+let impE = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:246:4:impE:0" {miz|parameter p q r be bool;
+((p:bool) ==> (q:bool)) ===>
+(p:bool) ===>
+((q:bool) ===> (r:bool)) ===>
+(r:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "(p==>q)===>p===>(q===>r)===>r"));
+|miz});;
+let mp = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:247:4:mp:0" {miz|parameter p q be bool;
+((p:bool) ==> (q:bool)) ===> (p:bool) ===> (q:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "(p==>q)===>(p===>q)"));
+|miz});;
 
-let iffI = MTAUT `(a===>b)===>(b===>a)===>(a<=>b)`;;
-let iffE = MTAUT `(a<=>b)===>((a==>b) ===> (b==>a) ===> r) ===> r`;;
+let iffI = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:249:4:iffI:0" {miz|parameter a b be bool;
+((a:bool) ===> (b:bool)) ===>
+((b:bool) ===> (a:bool)) ===>
+(a:bool) = (b:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "(a===>b)===>(b===>a)===>(a<=>b)"));
+|miz});;
+let iffE = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:250:4:iffE:0" {miz|parameter b a r be bool;
+(a:bool) = (b:bool) ===>
+(((a:bool) ==> (b:bool)) ===> ((b:bool) ==> (a:bool)) ===> (r:bool)) ===>
+(r:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "(a<=>b)===>((a==>b) ===> (b==>a) ===> r) ===> r"));
+|miz});;
 
-let allE = prove( `(!x:A. P x) ===> (P (a:A) ===> (r:bool)) ===> r` ,
-                  MIMP_TAC THEN MESON_TAC[]);;
-let exI = prove (`P (a:A)===> ?x:A. P x`,
-                          MIMP_TAC THEN
-			  DISCH_TAC THEN
-			    (EXISTS_TAC `a:A`) THEN
-			    (FIRST_ASSUM ACCEPT_TAC));;
+let allE = Miz3_inline.prove( `(!x:A. P x) ===> (P (a:A) ===> (r:bool)) ===> r` ,
+                  ("@binding:IsabelleLight/meta_rules.ml:252:4:allE:0", {miz|parameter P be A->bool;
+parameter a be A;
+parameter r be bool;
+(!(x:A). (P:A->bool) (x:A)) ===>
+((P:A->bool) (a:A) ===> (r:bool)) ===>
+(r:bool) [1]
+proof
+  (!(x:A). (P:A->bool) (x:A))
+  ==> ((P:A->bool) (a:A) ==> (r:bool))
+  ==> (r:bool) [2] by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (MIMP_TAC),2;
+|miz}));;
+let exI = Miz3_inline.prove (`P (a:A)===> ?x:A. P x`,
+                          ("@binding:IsabelleLight/meta_rules.ml:254:4:exI:0", {miz|parameter a be A;
+parameter P be A->bool;
+(P:A->bool) (a:A) ===> (?(x:A). (P:A->bool) (x:A)) [1]
+proof
+  (P:A->bool) (a:A) ==> (?(x:A). (P:A->bool) (x:A)) [2]
+  proof
+    assume (P:A->bool) (a:A) [3];
+  qed by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "a:A")),3,3;
+qed by MIZ3_HOL_BRANCHES [] 1 (MIMP_TAC),2;
+|miz}));;
 
-let notI = MTAUT `(p===>F)===> ~p`;;
-let notE = MTAUT `~a ===> a ===> r`;;
+let notI = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:260:4:notI:0" {miz|parameter p be bool;
+((p:bool) ===> (F:bool)) ===> ~(p:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "(p===>F)===> ~p"));
+|miz});;
+let notE = (Miz3_inline.theorem "@binding:IsabelleLight/meta_rules.ml:261:4:notE:0" {miz|parameter a r be bool;
+~(a:bool) ===> (a:bool) ===> (r:bool) [1] by ACCEPT_TAC (MTAUT (parse_term "~a ===> a ===> r"));
+|miz});;
 
 
 (* ------------------------------------------------------------------------- *)

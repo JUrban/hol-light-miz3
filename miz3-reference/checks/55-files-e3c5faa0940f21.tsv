@@ -1,0 +1,11 @@
+@binding:Examples/dlo.ml:213:4:MAX_LT:0	checked
+@binding:Examples/dlo.ml:217:4:MIN_GT:0	checked
+@binding:Examples/dlo.ml:221:4:ALL_LT_LEMMA:0	checked
+@binding:Examples/dlo.ml:227:4:ALL_GT_LEMMA:0	checked
+@binding:Examples/dlo.ml:238:4:REAL_DENSE:0	checked
+@binding:Examples/dlo.ml:244:4:REAL_LT_EXISTS:0	checked
+@binding:Examples/dlo.ml:249:4:REAL_GT_EXISTS:0	checked
+@binding:Examples/dlo.ml:268:4:PROFORMA_LEFT:0	checked
+@binding:Examples/dlo.ml:272:4:PROFORMA_RIGHT:0	checked
+@binding:Examples/dlo.ml:276:4:PROFORMA_BOTH:0	checked
+@binding:Examples/dlo.ml:363:4:forall_thm:0	checked

@@ -66,13 +66,19 @@ let MEASURABLE_INTEGRABLE = prove
 
 let MEASURE_INTEGRAL = prove
  (`!s. measurable s ==> measure s = drop (integral s (\x. vec 1))`,
-  SMT_TAC[HAS_MEASURE_MEASURE; INTEGRAL_UNIQUE; LIFT_DROP; has_measure]);;
+  REPEAT STRIP_TAC THEN CONV_TAC SYM_CONV THEN
+  REWRITE_TAC[GSYM LIFT_EQ; LIFT_DROP] THEN
+  MATCH_MP_TAC INTEGRAL_UNIQUE THEN
+  ASM_REWRITE_TAC[GSYM has_measure; GSYM HAS_MEASURE_MEASURE]);;
 
 let MEASURE_INTEGRAL_UNIV = prove
  (`!s. measurable s
        ==> measure s =
            drop(integral UNIV (\x. if x IN s then vec 1 else vec 0))`,
-  SMT_TAC[HAS_MEASURE; HAS_MEASURE_MEASURE; INTEGRAL_UNIQUE; LIFT_DROP]);;
+  REPEAT STRIP_TAC THEN CONV_TAC SYM_CONV THEN
+  REWRITE_TAC[GSYM LIFT_EQ; LIFT_DROP] THEN
+  MATCH_MP_TAC INTEGRAL_UNIQUE THEN
+  ASM_REWRITE_TAC[GSYM HAS_MEASURE; GSYM HAS_MEASURE_MEASURE]);;
 
 let INTEGRAL_MEASURE = prove
  (`!s. measurable s ==> integral s (\x. vec 1) = lift(measure s)`,
@@ -316,7 +322,12 @@ let HAS_MEASURE_SUBSET = prove
  (`!s1 s2:real^N->bool m1 m2.
         s1 has_measure m1 /\ s2 has_measure m2 /\ s1 SUBSET s2
         ==> m1 <= m2`,
-  SMT_TAC[DROP_VEC; HAS_INTEGRAL_SUBSET_DROP_LE; LIFT_DROP; has_measure]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[has_measure] THEN STRIP_TAC THEN
+  GEN_REWRITE_TAC BINOP_CONV [GSYM(CONJUNCT2 LIFT_DROP)] THEN
+  MATCH_MP_TAC(ISPEC `(\x. vec 1):real^N->real^1`
+    HAS_INTEGRAL_SUBSET_DROP_LE) THEN
+  MAP_EVERY EXISTS_TAC [`s1:real^N->bool`; `s2:real^N->bool`] THEN
+  ASM_REWRITE_TAC[DROP_VEC; REAL_POS]);;
 
 let MEASURE_SUBSET = prove
  (`!s t. measurable s /\ measurable t /\ s SUBSET t
@@ -401,8 +412,9 @@ let MEASURABLE_MEASURE_POS_LT = prove
 let NEGLIGIBLE_INTERVAL = prove
  (`(!a b. negligible(interval[a,b]) <=> interval(a,b) = {}) /\
    (!a b. negligible(interval(a,b)) <=> interval(a,b) = {})`,
-  SMT_TAC[CONTENT_EQ_0_INTERIOR; HAS_MEASURE_0; HAS_MEASURE_INTERVAL;
-          HAS_MEASURE_UNIQUE; INTERIOR_CLOSED_INTERVAL]);;
+  REWRITE_TAC[GSYM HAS_MEASURE_0] THEN
+  MESON_TAC[HAS_MEASURE_INTERVAL; CONTENT_EQ_0_INTERIOR;
+            INTERIOR_CLOSED_INTERVAL; HAS_MEASURE_UNIQUE]);;
 
 let MEASURABLE_UNIONS = prove
  (`!f:(real^N->bool)->bool.
@@ -448,12 +460,22 @@ let MEASURE_DIFF_SUBSET = prove
 let HAS_MEASURE_UNION_NEGLIGIBLE = prove
  (`!s t:real^N->bool m.
         s has_measure m /\ negligible t ==> (s UNION t) has_measure m`,
-  SMT_TAC[HAS_INTEGRAL_SPIKE; HAS_MEASURE]);;
+  REWRITE_TAC[HAS_MEASURE] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC HAS_INTEGRAL_SPIKE THEN
+  MAP_EVERY EXISTS_TAC
+   [`(\x. if x IN s then vec 1 else vec 0):real^N->real^1`;
+    `t:real^N->bool`] THEN
+  ASM_SIMP_TAC[IN_DIFF; IN_UNIV; IN_UNION]);;
 
 let HAS_MEASURE_DIFF_NEGLIGIBLE = prove
  (`!s t:real^N->bool m.
         s has_measure m /\ negligible t ==> (s DIFF t) has_measure m`,
-  SMT_TAC[HAS_INTEGRAL_SPIKE; HAS_MEASURE]);;
+  REWRITE_TAC[HAS_MEASURE] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC HAS_INTEGRAL_SPIKE THEN
+  MAP_EVERY EXISTS_TAC
+   [`(\x. if x IN s then vec 1 else vec 0):real^N->real^1`;
+    `t:real^N->bool`] THEN
+  ASM_SIMP_TAC[IN_DIFF; IN_UNIV; IN_UNION]);;
 
 let HAS_MEASURE_UNION_NEGLIGIBLE_EQ = prove
  (`!s t:real^N->bool m.
@@ -604,7 +626,9 @@ let HAS_MEASURE_DISJOINT_UNIONS = prove
         (!s. s IN f ==> s has_measure (m s)) /\
         (!s t. s IN f /\ t IN f /\ ~(s = t) ==> DISJOINT s t)
         ==> (UNIONS f) has_measure (sum f m)`,
-  SMT_TAC[DISJOINT; HAS_MEASURE_NEGLIGIBLE_UNIONS; NEGLIGIBLE_EMPTY]);;
+  REWRITE_TAC[DISJOINT] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC HAS_MEASURE_NEGLIGIBLE_UNIONS THEN
+  ASM_SIMP_TAC[NEGLIGIBLE_EMPTY]);;
 
 let MEASURE_DISJOINT_UNIONS = prove
  (`!m f:(real^N->bool)->bool.
@@ -649,7 +673,9 @@ let HAS_MEASURE_DISJOINT_UNIONS_IMAGE = prove
         (!x. x IN s ==> measurable(f x)) /\
         (!x y. x IN s /\ y IN s /\ ~(x = y) ==> DISJOINT (f x) (f y))
         ==> (UNIONS (IMAGE f s)) has_measure (sum s (\x. measure(f x)))`,
-  SMT_TAC[DISJOINT; HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE; NEGLIGIBLE_EMPTY]);;
+  REWRITE_TAC[DISJOINT] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC HAS_MEASURE_NEGLIGIBLE_UNIONS_IMAGE THEN
+  ASM_SIMP_TAC[NEGLIGIBLE_EMPTY]);;
 
 let MEASURE_DISJOINT_UNIONS_IMAGE = prove
  (`!f:A->real^N->bool s.
@@ -738,7 +764,9 @@ let MEASURE_UNION_LE = prove
  (`!s t:real^N->bool.
         measurable s /\ measurable t
         ==> measure(s UNION t) <= measure s + measure t`,
-  SMT_TAC[MEASURABLE_INTER; MEASURE_POS_LE; MEASURE_UNION]);;
+  REPEAT STRIP_TAC THEN ASM_SIMP_TAC[MEASURE_UNION] THEN
+  REWRITE_TAC[REAL_ARITH `a + b - c <= a + b <=> &0 <= c`] THEN
+  MATCH_MP_TAC MEASURE_POS_LE THEN ASM_SIMP_TAC[MEASURABLE_INTER]);;
 
 let MEASURE_UNIONS_LE = prove
  (`!f:(real^N->bool)->bool.
@@ -1108,7 +1136,7 @@ let HAS_MEASURE_AFFINITY = prove
   DISCH_THEN(MP_TAC o SPEC `--(inv m % c):real^N` o
     MATCH_MP HAS_INTEGRAL_AFFINITY) THEN
   ASM_REWRITE_TAC[IMAGE_AFFINITY_INTERVAL; REAL_INV_INV] THEN
-  SIMP_TAC[COND_ID] THEN COND_CASES_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  SIMP_TAC[COND_ID] THEN COND_CASES_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[VECTOR_ADD_LDISTRIB; VECTOR_MUL_ASSOC;
                VECTOR_MUL_LNEG; VECTOR_MUL_RNEG] THEN
   ASM_SIMP_TAC[REAL_MUL_RINV; VECTOR_MUL_LID; VECTOR_NEG_NEG] THEN
@@ -1154,7 +1182,7 @@ let HAS_MEASURE_STRETCH = prove
   ONCE_REWRITE_TAC[HAS_INTEGRAL] THEN REWRITE_TAC[IN_UNIV] THEN
   DISCH_TAC THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
   SUBGOAL_THEN `&0 < abs(product(1..dimindex(:N)) m)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[REAL_ABS_NZ; REAL_LT_DIV; PRODUCT_EQ_0_NUMSEG];
+   [ASM_MESON_TAC[REAL_ABS_NZ; REAL_LT_DIV; PRODUCT_EQ_0_NUMSEG];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `e:real / abs(product(1..dimindex(:N)) m)`) THEN
   ASM_SIMP_TAC[REAL_LT_DIV] THEN
@@ -1248,7 +1276,7 @@ let HAS_MEASURE_STRETCH = prove
       REWRITE_TAC[REAL_ABS_MUL; REAL_ABS_ABS] THEN
       ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN
       ASM_SIMP_TAC[GSYM REAL_LT_RDIV_EQ] THEN
-      ASM_SMT_TAC[NORM_1; DROP_SUB; LIFT_DROP]]]);;
+      ASM_MESON_TAC[NORM_1; DROP_SUB; LIFT_DROP]]]);;
 
 let HAS_MEASURE_TRANSLATION = prove
  (`!s m a. s has_measure m ==> (IMAGE (\x:real^N. a + x) s) has_measure m`,
@@ -1364,7 +1392,9 @@ let MEASURE_AFFINITY = prove
 
 let NEGLIGIBLE_SCALING = prove
  (`!s c. negligible s ==> negligible (IMAGE (\x:real^N. c % x) s)`,
-  SMT_TAC[HAS_MEASURE_0; HAS_MEASURE_SCALING]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM HAS_MEASURE_0] THEN
+  DISCH_THEN(MP_TAC o SPEC `c:real` o MATCH_MP HAS_MEASURE_SCALING) THEN
+  REWRITE_TAC[REAL_MUL_RZERO]);;
 
 let NEGLIGIBLE_SCALING_EQ = prove
  (`!s:real^N->bool c.
@@ -1451,7 +1481,9 @@ let MEASURABLE_NESTED_UNIONS = prove
         (!n. measure(s n) <= B) /\
         (!n. s(n) SUBSET s(SUC n))
         ==> measurable(UNIONS { s(n) | n IN (:num) })`,
-  SMT_TAC[HAS_MEASURE_NESTED_UNIONS]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_MEASURE_NESTED_UNIONS) THEN
+  SIMP_TAC[]);;
 
 let HAS_MEASURE_COUNTABLE_NEGLIGIBLE_UNIONS = prove
  (`!s:num->real^N->bool B.
@@ -1614,7 +1646,7 @@ let MEASURABLE_COUNTABLE_UNIONS_STRONG = prove
         (!n. measurable(s n)) /\
         (!n. measure(UNIONS {s k | k <= n}) <= B)
         ==> measurable(UNIONS { s(n) | n IN (:num) })`,
-  SMT_TAC[MEASURE_COUNTABLE_UNIONS_LE_STRONG]);;
+  MESON_TAC[MEASURE_COUNTABLE_UNIONS_LE_STRONG; REAL_LE_REFL]);;
 
 let MEASURABLE_COUNTABLE_UNIONS = prove
  (`!s:num->real^N->bool B.
@@ -1651,7 +1683,13 @@ let MEASURE_COUNTABLE_UNIONS_LE_GEN = prove
          (!d:real^N->bool. d IN D ==> measurable d) /\
          (!D'. D' SUBSET D /\ FINITE D' ==> sum D' (\d. measure d) <= B)
          ==> measurable(UNIONS D) /\ measure(UNIONS D) <= B`,
-  SMT_TAC[MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN; MEASURE_UNIONS_LE]);;
+  REPEAT GEN_TAC THEN STRIP_TAC THEN
+  MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
+  ASM_REWRITE_TAC[] THEN X_GEN_TAC `D':(real^N->bool)->bool` THEN
+  STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `D':(real^N->bool)->bool`) THEN
+  ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REAL_LE_TRANS) THEN
+  MATCH_MP_TAC MEASURE_UNIONS_LE THEN ASM SET_TAC[]);;
 
 let MEASURABLE_COUNTABLE_INTERS = prove
  (`!s:num->real^N->bool.
@@ -2061,7 +2099,7 @@ let HAS_MEASURE_ELEMENTARY = prove
   ASM_SIMP_TAC[LIFT_SUM] THEN
   MATCH_MP_TAC HAS_INTEGRAL_COMBINE_DIVISION THEN
   ASM_REWRITE_TAC[o_THM] THEN REWRITE_TAC[GSYM has_measure] THEN
-  ASM_SMT_TAC[HAS_MEASURE_INTERVAL; division_of]);;
+  ASM_MESON_TAC[HAS_MEASURE_INTERVAL; division_of]);;
 
 let MEASURABLE_ELEMENTARY = prove
  (`!d s. d division_of s ==> measurable s`,
@@ -2221,7 +2259,7 @@ let MULTIPART_MEASURES = prove
         PART_MEASURES) THEN
     ANTS_TAC THENL
      [ASM_SIMP_TAC[REAL_LE_DIV; REAL_POS; MEASURE_POS_LE];
-      MATCH_MP_TAC MONO_EXISTS THEN STRIP_TAC THEN ASM_SMT_TAC[]] THEN
+      MATCH_MP_TAC MONO_EXISTS THEN STRIP_TAC THEN ASM SET_TAC[]] THEN
     CONJ_TAC THENL
      [MATCH_MP_TAC MEASURABLE_DIFF THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC MEASURABLE_UNIONS THEN
@@ -2412,7 +2450,7 @@ let STARLIKE_NEGLIGIBLE_BOUNDED_MEASURABLE = prove
     DISCH_THEN(MP_TAC o SPECL [`vec 0:real^N`; `x:real^N`; `&n / &N`]) THEN
     ASM_REWRITE_TAC[VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
     DISCH_THEN MATCH_MP_TAC THEN SIMP_TAC[REAL_LE_DIV; REAL_POS] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_NUMSEG]) THEN
     DISCH_THEN(MP_TAC o MATCH_MP (ARITH_RULE
      `1 <= n /\ n <= N ==> 0 < N /\ n <= N`)) THEN
@@ -2896,7 +2934,7 @@ let COVERING_LEMMA = prove
       MATCH_MP_TAC WLOG_LE THEN CONJ_TAC THENL
        [REPEAT GEN_TAC THEN
         GEN_REWRITE_TAC RAND_CONV [SWAP_FORALL_THM] THEN
-        REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN SMT_TAC[];
+        REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN SET_TAC[];
         ALL_TAC] THEN
       MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN DISCH_TAC THEN
       MAP_EVERY X_GEN_TAC [`v:num^N`; `w:num^N`] THEN REPEAT DISCH_TAC THEN
@@ -2953,7 +2991,7 @@ let COVERING_LEMMA = prove
       MP_TAC(SPECL [`&1 / &2`; `e / norm(b - a:real^N)`]
         REAL_ARCH_POW_INV) THEN
       SUBGOAL_THEN `&0 < norm(b - a:real^N)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[VECTOR_SUB_EQ; NORM_POS_LT; INTERVAL_SING]; ALL_TAC] THEN
+       [ASM_MESON_TAC[VECTOR_SUB_EQ; NORM_POS_LT; INTERVAL_SING]; ALL_TAC] THEN
       CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_SIMP_TAC[REAL_LT_DIV] THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `n:num` THEN
       REWRITE_TAC[real_div; REAL_MUL_LID; REAL_POW_INV] THEN DISCH_TAC THEN
@@ -3104,7 +3142,7 @@ let COVERING_LEMMA = prove
       X_GEN_TAC `k:real^N->bool` THEN REPEAT STRIP_TAC THEN
       MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `{l:real^N->bool | l IN d /\ k SUBSET l}` THEN
-      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       ASM SET_TAC[]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `d:(real^N->bool)->bool` STRIP_ASSUME_TAC) THEN
@@ -3114,7 +3152,7 @@ let COVERING_LEMMA = prove
   ASM_SIMP_TAC[IN_ELIM_THM] THEN REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC COUNTABLE_SUBSET THEN EXISTS_TAC `d:(real^N->bool)->bool` THEN
     ASM_REWRITE_TAC[] THEN SET_TAC[];
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     ALL_TAC] THEN
   FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
    (REWRITE_RULE[IMP_CONJ] SUBSET_TRANS)) THEN
@@ -3132,8 +3170,8 @@ let COVERING_LEMMA = prove
     ASM_SIMP_TAC[] THEN SET_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `\l:real^N->bool. l IN d /\ x IN l`) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN ASM_SMT_TAC[]);;
+  REWRITE_TAC[] THEN ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
+  MATCH_MP_TAC MONO_EXISTS THEN ASM SET_TAC[]);;
 
 let COUNTABLE_ELEMENTARY_DIVISION = prove
  (`!d. COUNTABLE d /\ (!k. k IN d ==> ?a b:real^N. k = interval[a,b])
@@ -3196,7 +3234,7 @@ let COUNTABLE_ELEMENTARY_DIVISION = prove
     GEN_TAC THEN MATCH_MP_TAC FINITE_IMP_COUNTABLE THEN
     ASM_MESON_TAC[DIVISION_OF_FINITE];
     MAP_EVERY X_GEN_TAC [`n:num`; `k:real^N->bool`] THEN
-    ASM_SMT_TAC[division_of];
+    ASM_MESON_TAC[division_of];
     REWRITE_TAC[RIGHT_IMP_FORALL_THM; IMP_IMP] THEN
     GEN_REWRITE_TAC BINDER_CONV [SWAP_FORALL_THM] THEN
     MATCH_MP_TAC WLOG_LE THEN
@@ -3206,7 +3244,7 @@ let COUNTABLE_ELEMENTARY_DIVISION = prove
     STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `n:num`]) THEN
     ASM_REWRITE_TAC[] THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [division_of] o
-      SPEC `n:num`) THEN ASM_SMT_TAC[];
+      SPEC `n:num`) THEN ASM SET_TAC[];
     REWRITE_TAC[lemma] THEN MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THEN
     REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE; IN_UNIV;
                 FORALL_IN_UNIONS; SUBSET; IN_UNIONS; EXISTS_IN_IMAGE]
@@ -3222,7 +3260,7 @@ let COUNTABLE_ELEMENTARY_DIVISION = prove
       DISCH_THEN(MP_TAC o last o CONJUNCTS) THEN
       REWRITE_TAC[EXTENSION; IN_UNIONS; EXISTS_IN_GSPEC] THEN
       DISCH_THEN(MP_TAC o SPEC `y:real^N`) THEN
-      ASM_SMT_TAC[ARITH_RULE `n < SUC n`]]]);;
+      ASM_MESON_TAC[ARITH_RULE `n < SUC n`]]]);;
 
 let EXPAND_CLOSED_OPEN_INTERVAL = prove
  (`!a b:real^N e.
@@ -3344,8 +3382,8 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
                 `g:real^N->real^N->bool`] COVERING_LEMMA) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN
   X_GEN_TAC `d:(real^N->bool)->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[INTERIOR_EMPTY]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[INTERIOR_EMPTY]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   MP_TAC(ISPECL [`(\x. if x IN s then vec 1 else vec 0):real^N->real^1`;
                  `a:real^N`; `b:real^N`; `g:real^N->real^N->bool`;
                  `e:real`]
@@ -3362,7 +3400,7 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
     ASM_SIMP_TAC[] THEN
     SUBGOAL_THEN
      `?x y:real^N u v:real^N. k = interval[x,y] /\ l = interval[u,v]`
-    MP_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
     DISCH_THEN(REPEAT_TCL CHOOSE_THEN (CONJUNCTS_THEN SUBST_ALL_TAC)) THEN
     REWRITE_TAC[INTERIOR_CLOSED_INTERVAL] THEN DISCH_TAC THEN
     MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
@@ -3391,7 +3429,7 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
       ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN
       REWRITE_TAC[lemma; RIGHT_FORALL_IMP_THM; IMP_CONJ; PAIR_EQ] THEN
       ASM_SIMP_TAC[] THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_SMT_TAC[SUBSET]];
+      CONJ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[SUBSET]];
       ALL_TAC] THEN
     USE_THEN "+" (MP_TAC o REWRITE_RULE[IN_INTER]) THEN
     SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN
@@ -3404,7 +3442,7 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
     SUBST1_TAC THENL
      [ONCE_REWRITE_TAC[GSYM DROP_EQ] THEN
       ASM_SIMP_TAC[LIFT_DROP; DROP_VSUM; o_DEF; DROP_CMUL; DROP_VEC] THEN
-      SIMP_TAC[REAL_MUL_RID; ETA_AX] THEN ASM_SMT_TAC[MEASURE_ELEMENTARY];
+      SIMP_TAC[REAL_MUL_RID; ETA_AX] THEN ASM_MESON_TAC[MEASURE_ELEMENTARY];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `vsum D (\k. integral k (\x:real^N. if x IN s then vec 1 else vec 0)) =
@@ -3413,7 +3451,7 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
      [ASM_SIMP_TAC[LIFT_SUM; o_DEF] THEN MATCH_MP_TAC VSUM_EQ THEN
       X_GEN_TAC `k:real^N->bool` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
       SUBGOAL_THEN `measurable(k:real^N->bool)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
+       [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
       ASM_SIMP_TAC[GSYM INTEGRAL_MEASURE_UNIV; MEASURABLE_INTER] THEN
       REWRITE_TAC[MESON[IN_INTER]
         `(if x IN k INTER s then a else b) =
@@ -3433,14 +3471,14 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
     ONCE_REWRITE_TAC[SIMPLE_IMAGE] THEN CONV_TAC SYM_CONV THEN
     MATCH_MP_TAC MEASURE_NEGLIGIBLE_UNIONS_IMAGE_STRONG THEN
     ASM_SIMP_TAC[FINITE_RESTRICT] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_INTER];
+     [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_INTER];
       ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`k:real^N->bool`; `l:real^N->bool`] THEN
     STRIP_TAC THEN MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
-    EXISTS_TAC `k INTER l:real^N->bool` THEN ASM_SIMP_TAC[] THEN ASM_SMT_TAC[];
+    EXISTS_TAC `k INTER l:real^N->bool` THEN ASM_SIMP_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   ASM_CASES_TAC `FINITE(d:(real^N->bool)->bool)` THENL
-   [ASM_SMT_TAC[SUBSET_REFL]; ALL_TAC] THEN
+   [ASM_MESON_TAC[SUBSET_REFL]; ALL_TAC] THEN
   MP_TAC(ISPEC `d:(real^N->bool)->bool` COUNTABLE_AS_INJECTIVE_IMAGE) THEN
   ASM_REWRITE_TAC[INFINITE] THEN
   DISCH_THEN(X_CHOOSE_THEN `s:num->real^N->bool`
@@ -3454,7 +3492,7 @@ let MEASURABLE_OUTER_INTERVALS_BOUNDED = prove
   RULE_ASSUM_TAC(REWRITE_RULE[IMP_IMP; RIGHT_IMP_FORALL_THM]) THEN
   REPEAT CONJ_TAC THENL
    [ASM_MESON_TAC[MEASURABLE_INTERVAL; MEASURABLE_INTER];
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     X_GEN_TAC `n:num` THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `IMAGE (s:num->real^N->bool) (0..n)`) THEN
     SIMP_TAC[FINITE_IMAGE; FINITE_NUMSEG; IMAGE_SUBSET; SUBSET_UNIV] THEN
@@ -3698,7 +3736,7 @@ let MEASURABLE_OUTER_OPEN_INTERVALS = prove
     REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE; IN_UNIV] THEN
     MAP_EVERY X_GEN_TAC [`n:num`; `x:real^N`] THEN
     ASM_REWRITE_TAC[IN_UNIONS; EXISTS_IN_IMAGE; IN_UNIV] THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     ALL_TAC] THEN
   ONCE_REWRITE_TAC[GSYM SIMPLE_IMAGE] THEN
   MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE THEN
@@ -3844,7 +3882,7 @@ let OPEN_MEASURABLE_INNER_DIVISION = prove
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `p:(real^N->bool)->bool` THEN
     DISCH_TAC THEN
     SUBGOAL_THEN `UNIONS p :real^N->bool = UNIONS d` SUBST1_TAC THENL
-     [ASM_SMT_TAC[division_of]; ALL_TAC] THEN
+     [ASM_MESON_TAC[division_of]; ALL_TAC] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `UNIONS D :real^N->bool` THEN
@@ -3995,7 +4033,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
        [REPEAT STRIP_TAC THEN
         ASM_CASES_TAC `!x y. (g:real^N->real^N) x = g y ==> x = y` THENL
          [ALL_TAC;
-          ASM_SMT_TAC[NEGLIGIBLE_LINEAR_SINGULAR_IMAGE;
+          ASM_MESON_TAC[NEGLIGIBLE_LINEAR_SINGULAR_IMAGE;
                         NEGLIGIBLE_INTER]] THEN
         MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
         EXISTS_TAC `frontier(IMAGE (g:real^N->real^N) k INTER IMAGE g l) UNION
@@ -4008,7 +4046,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
         MATCH_MP_TAC NEGLIGIBLE_UNION THEN CONJ_TAC THENL
          [MATCH_MP_TAC NEGLIGIBLE_CONVEX_FRONTIER THEN
           MATCH_MP_TAC CONVEX_INTER THEN CONJ_TAC THEN
-          MATCH_MP_TAC CONVEX_LINEAR_IMAGE THEN ASM_SMT_TAC[CONVEX_INTERVAL];
+          MATCH_MP_TAC CONVEX_LINEAR_IMAGE THEN ASM_MESON_TAC[CONVEX_INTERVAL];
           ALL_TAC] THEN
         REWRITE_TAC[INTERIOR_INTER] THEN MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
         EXISTS_TAC `IMAGE (g:real^N->real^N) (interior k) INTER
@@ -4022,7 +4060,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
           MATCH_MP_TAC(SET_RULE
            `s SUBSET u /\ t SUBSET v ==> (s INTER t) SUBSET (u INTER v)`) THEN
           CONJ_TAC THEN MATCH_MP_TAC INTERIOR_IMAGE_SUBSET THEN
-          ASM_SMT_TAC[LINEAR_CONTINUOUS_AT]];
+          ASM_MESON_TAC[LINEAR_CONTINUOUS_AT]];
         ALL_TAC] THEN
       DISCH_THEN(fun th -> MP_TAC(SPEC `f:real^N->real^N` th) THEN
           MP_TAC(SPEC `\x:real^N. x` th)) THEN
@@ -4034,7 +4072,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
         MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
         MATCH_MP_TAC EQ_TRANS THEN
         EXISTS_TAC `sum d (\k:real^N->bool. m * measure k)` THEN CONJ_TAC THENL
-         [MATCH_MP_TAC SUM_EQ THEN ASM_SMT_TAC[MEASURE_UNIQUE]; ALL_TAC] THEN
+         [MATCH_MP_TAC SUM_EQ THEN ASM_MESON_TAC[MEASURE_UNIQUE]; ALL_TAC] THEN
         REWRITE_TAC[SUM_LMUL] THEN AP_TERM_TAC THEN
         CONV_TAC SYM_CONV THEN MATCH_MP_TAC MEASURE_NEGLIGIBLE_UNIONS THEN
         ASM_REWRITE_TAC[GSYM HAS_MEASURE_MEASURE] THEN
@@ -4081,7 +4119,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
       EXISTS_TAC `\n:num. m % lift(measure(s n:real^N->bool))` THEN
       CONJ_TAC THENL
        [REWRITE_TAC[GSYM LIFT_CMUL; LIFT_EQ] THEN
-        ASM_SMT_TAC[MEASURE_UNIQUE];
+        ASM_MESON_TAC[MEASURE_UNIQUE];
         REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC SERIES_CMUL THEN
         ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
@@ -4107,7 +4145,7 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
        [ALL_TAC;
         MATCH_MP_TAC REAL_EQ_IMP_LE THEN CONV_TAC SYM_CONV THEN
         MATCH_MP_TAC MEASURE_DIFF_SUBSET THEN
-        REPEAT(CONJ_TAC THENL [ASM_SMT_TAC[measurable]; ALL_TAC]) THEN
+        REPEAT(CONJ_TAC THENL [ASM_MESON_TAC[measurable]; ALL_TAC]) THEN
         MATCH_MP_TAC IMAGE_SUBSET THEN ASM_SIMP_TAC[UNIONS_SUBSET]] THEN
       UNDISCH_TAC `!a b. IMAGE (f:real^N->real^N) (interval [a,b])
                          has_measure m * measure (interval [a,b])` THEN
@@ -4214,6 +4252,253 @@ let HAS_MEASURE_LINEAR_SUFFICIENT = prove
   MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC `C * norm(x:real^N)` THEN
   ASM_REWRITE_TAC[] THEN GEN_REWRITE_TAC RAND_CONV [REAL_MUL_SYM] THEN
   ASM_SIMP_TAC[REAL_LT_LMUL_EQ]);;
+
+let INDUCT_MATRIX_ROW_OPERATIONS = prove
+ (`!P:real^N^N->bool.
+        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
+        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
+                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
+                    ==> A$i$j = &0) ==> P A) /\
+        (!A m n. P A /\ 1 <= m /\ m <= dimindex(:N) /\
+                 1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+                 ==> P(lambda i j. A$i$(swap(m,n) j))) /\
+        (!A m n c. P A /\ 1 <= m /\ m <= dimindex(:N) /\
+                   1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+                   ==> P(lambda i. if i = m then row m A + c % row n A
+                                   else row i A))
+        ==> !A. P A`,
+  GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "zero_row") MP_TAC) THEN
+  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "diagonal") MP_TAC) THEN
+  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "swap_cols") (LABEL_TAC "row_op")) THEN
+  SUBGOAL_THEN
+   `!k A:real^N^N.
+        (!i j. 1 <= i /\ i <= dimindex(:N) /\
+               k <= j /\ j <= dimindex(:N) /\ ~(i = j)
+               ==> A$i$j = &0)
+        ==> P A`
+   (fun th -> GEN_TAC THEN MATCH_MP_TAC th THEN
+              EXISTS_TAC `dimindex(:N) + 1` THEN ARITH_TAC) THEN
+  MATCH_MP_TAC num_INDUCTION THEN CONJ_TAC THENL
+   [REPEAT STRIP_TAC THEN USE_THEN "diagonal" MATCH_MP_TAC THEN
+    REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
+    ASM_REWRITE_TAC[LE_0];
+    ALL_TAC] THEN
+  X_GEN_TAC `k:num` THEN DISCH_THEN(LABEL_TAC "ind_hyp") THEN
+  DISJ_CASES_THEN2 SUBST1_TAC ASSUME_TAC (ARITH_RULE `k = 0 \/ 1 <= k`) THEN
+  ASM_REWRITE_TAC[ARITH] THEN
+  ASM_CASES_TAC `k <= dimindex(:N)` THENL
+   [ALL_TAC;
+    REPEAT STRIP_TAC THEN REMOVE_THEN "ind_hyp" MATCH_MP_TAC THEN
+    ASM_ARITH_TAC] THEN
+  SUBGOAL_THEN
+   `!A:real^N^N.
+        ~(A$k$k = &0) /\
+        (!i j. 1 <= i /\ i <= dimindex (:N) /\
+               SUC k <= j /\ j <= dimindex (:N) /\ ~(i = j)
+               ==> A$i$j = &0)
+        ==> P A`
+  (LABEL_TAC "nonzero_hyp") THENL
+   [ALL_TAC;
+    X_GEN_TAC `A:real^N^N` THEN DISCH_TAC THEN
+    ASM_CASES_TAC `row k (A:real^N^N) = vec 0` THENL
+     [REMOVE_THEN "zero_row" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      ALL_TAC] THEN
+    FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
+    SIMP_TAC[VEC_COMPONENT; row; LAMBDA_BETA] THEN
+    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; LEFT_IMP_EXISTS_THM] THEN
+    X_GEN_TAC `l:num` THEN STRIP_TAC THEN
+    ASM_CASES_TAC `l:num = k` THENL
+     [REMOVE_THEN "nonzero_hyp" MATCH_MP_TAC THEN ASM_MESON_TAC[];
+      ALL_TAC] THEN
+    REMOVE_THEN "swap_cols" (MP_TAC o SPECL
+     [`(lambda i j. (A:real^N^N)$i$swap(k,l) j):real^N^N`;
+      `k:num`; `l:num`]) THEN
+    ASM_SIMP_TAC[LAMBDA_BETA] THEN ANTS_TAC THENL
+     [ALL_TAC;
+      MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
+      SIMP_TAC[CART_EQ; LAMBDA_BETA] THEN
+      REPEAT STRIP_TAC THEN REWRITE_TAC[swap] THEN
+      REPEAT(COND_CASES_TAC THEN ASM_SIMP_TAC[LAMBDA_BETA])] THEN
+    REMOVE_THEN "nonzero_hyp" MATCH_MP_TAC THEN
+    ONCE_REWRITE_TAC[ARITH_RULE `SUC k <= i <=> 1 <= i /\ SUC k <= i`] THEN
+    ASM_SIMP_TAC[LAMBDA_BETA] THEN
+    ASM_REWRITE_TAC[swap] THEN MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN
+    STRIP_TAC THEN SUBGOAL_THEN `l:num <= k` ASSUME_TAC THENL
+     [FIRST_X_ASSUM(MP_TAC o SPECL [`k:num`; `l:num`]) THEN
+      ASM_REWRITE_TAC[] THEN ARITH_TAC;
+      ALL_TAC] THEN
+    REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
+    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
+    ASM_ARITH_TAC] THEN
+   SUBGOAL_THEN
+   `!l A:real^N^N.
+        ~(A$k$k = &0) /\
+        (!i j. 1 <= i /\ i <= dimindex (:N) /\
+               SUC k <= j /\ j <= dimindex (:N) /\ ~(i = j)
+               ==> A$i$j = &0) /\
+        (!i. l <= i /\ i <= dimindex(:N) /\ ~(i = k) ==> A$i$k = &0)
+        ==> P A`
+   MP_TAC THENL
+    [ALL_TAC;
+     DISCH_THEN(MP_TAC o SPEC `dimindex(:N) + 1`) THEN
+     REWRITE_TAC[CONJ_ASSOC; ARITH_RULE `~(n + 1 <= i /\ i <= n)`]] THEN
+   MATCH_MP_TAC num_INDUCTION THEN CONJ_TAC THENL
+    [GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+     DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "main") (LABEL_TAC "aux")) THEN
+     USE_THEN "ind_hyp" MATCH_MP_TAC THEN
+     MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
+     ASM_CASES_TAC `j:num = k` THENL
+      [ASM_REWRITE_TAC[] THEN USE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
+       REMOVE_THEN "main" MATCH_MP_TAC THEN ASM_ARITH_TAC];
+    ALL_TAC] THEN
+  X_GEN_TAC `l:num` THEN DISCH_THEN(LABEL_TAC "inner_hyp") THEN
+  GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  DISCH_THEN(CONJUNCTS_THEN2 (LABEL_TAC "main") (LABEL_TAC "aux")) THEN
+  ASM_CASES_TAC `l:num = k` THENL
+   [REMOVE_THEN "inner_hyp" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
+    REPEAT STRIP_TAC THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
+    ALL_TAC] THEN
+  DISJ_CASES_TAC(ARITH_RULE `l = 0 \/ 1 <= l`) THENL
+   [REMOVE_THEN "ind_hyp" MATCH_MP_TAC THEN
+    MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN STRIP_TAC THEN
+    ASM_CASES_TAC `j:num = k` THENL
+     [ASM_REWRITE_TAC[] THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC;
+      REMOVE_THEN "main" MATCH_MP_TAC THEN ASM_ARITH_TAC];
+    ALL_TAC] THEN
+  ASM_CASES_TAC `l <= dimindex(:N)` THENL
+   [ALL_TAC;
+    REMOVE_THEN "inner_hyp" MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
+    ASM_ARITH_TAC] THEN
+  REMOVE_THEN "inner_hyp" (MP_TAC o SPECL
+   [`(lambda i. if i = l then row l (A:real^N^N) + --(A$l$k/A$k$k) % row k A
+                else row i A):real^N^N`]) THEN
+  ANTS_TAC THENL
+   [SUBGOAL_THEN `!i. l <= i ==> 1 <= i` ASSUME_TAC THENL
+     [ASM_ARITH_TAC; ALL_TAC] THEN
+    ONCE_REWRITE_TAC[ARITH_RULE `SUC k <= j <=> 1 <= j /\ SUC k <= j`] THEN
+    ASM_SIMP_TAC[LAMBDA_BETA; row; COND_COMPONENT;
+                 VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT] THEN
+    ASM_SIMP_TAC[REAL_FIELD `~(y = &0) ==> x + --(x / y) * y = &0`] THEN
+    REWRITE_TAC[AND_FORALL_THM] THEN X_GEN_TAC `i:num` THEN
+    ASM_CASES_TAC `i:num = l` THEN ASM_REWRITE_TAC[] THENL
+     [REPEAT STRIP_TAC THEN
+      MATCH_MP_TAC(REAL_RING `x = &0 /\ y = &0 ==> x + z * y = &0`) THEN
+      CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
+      REPEAT STRIP_TAC THEN REMOVE_THEN "aux" MATCH_MP_TAC THEN ASM_ARITH_TAC];
+    ALL_TAC] THEN
+  DISCH_TAC THEN REMOVE_THEN "row_op" (MP_TAC o SPECL
+   [`(lambda i. if i = l then row l A + --(A$l$k / A$k$k) % row k A
+                else row i (A:real^N^N)):real^N^N`;
+    `l:num`; `k:num`; `(A:real^N^N)$l$k / A$k$k`]) THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
+  ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA; VECTOR_ADD_COMPONENT;
+               VECTOR_MUL_COMPONENT; row; COND_COMPONENT] THEN
+  REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
+  REAL_ARITH_TAC);;
+
+let INDUCT_MATRIX_ELEMENTARY = prove
+ (`!P:real^N^N->bool.
+        (!A B. P A /\ P B ==> P(A ** B)) /\
+        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
+        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
+                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
+                    ==> A$i$j = &0) ==> P A) /\
+        (!m n. 1 <= m /\ m <= dimindex(:N) /\
+               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+               ==> P(lambda i j. (mat 1:real^N^N)$i$(swap(m,n) j))) /\
+        (!m n c. 1 <= m /\ m <= dimindex(:N) /\
+                 1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+                 ==> P(lambda i j. if i = m /\ j = n then c
+                                   else if i = j then &1 else &0))
+        ==> !A. P A`,
+  GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  DISCH_THEN(fun th ->
+    MATCH_MP_TAC INDUCT_MATRIX_ROW_OPERATIONS THEN MP_TAC th) THEN
+  REPEAT(MATCH_MP_TAC MONO_AND THEN CONJ_TAC) THEN REWRITE_TAC[] THEN
+  DISCH_THEN(fun th -> X_GEN_TAC `A:real^N^N` THEN MP_TAC th) THEN
+  REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
+  DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN ASM_REWRITE_TAC[] THEN
+  UNDISCH_TAC `(P:real^N^N->bool) A` THENL
+   [REWRITE_TAC[GSYM IMP_CONJ]; REWRITE_TAC[GSYM IMP_CONJ_ALT]] THEN
+  DISCH_THEN(ANTE_RES_THEN MP_TAC) THEN MATCH_MP_TAC EQ_IMP THEN
+  AP_TERM_TAC THEN REWRITE_TAC[CART_EQ] THEN
+  X_GEN_TAC `i:num` THEN STRIP_TAC THEN
+  X_GEN_TAC `j:num` THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[CART_EQ; LAMBDA_BETA; matrix_mul; row] THENL
+   [ASM_SIMP_TAC[mat; IN_DIMINDEX_SWAP; LAMBDA_BETA] THEN
+    ONCE_REWRITE_TAC[COND_RAND] THEN
+    SIMP_TAC[SUM_DELTA; REAL_MUL_RZERO; REAL_MUL_RID] THEN
+    COND_CASES_TAC THEN REWRITE_TAC[] THEN
+    RULE_ASSUM_TAC(REWRITE_RULE[swap; IN_NUMSEG]) THEN ASM_ARITH_TAC;
+    ALL_TAC] THEN
+  ASM_CASES_TAC `i:num = m` THEN ASM_REWRITE_TAC[] THENL
+   [ALL_TAC;
+    ONCE_REWRITE_TAC[COND_RAND] THEN ONCE_REWRITE_TAC[COND_RATOR] THEN
+    REWRITE_TAC[REAL_MUL_LZERO] THEN
+    GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [EQ_SYM_EQ] THEN
+    ASM_SIMP_TAC[SUM_DELTA; LAMBDA_BETA; IN_NUMSEG; REAL_MUL_LID]] THEN
+  ASM_SIMP_TAC[VECTOR_ADD_COMPONENT; VECTOR_MUL_COMPONENT; LAMBDA_BETA] THEN
+  MATCH_MP_TAC EQ_TRANS THEN
+  EXISTS_TAC
+    `sum {m,n} (\k. (if k = n then c else if m = k then &1 else &0) *
+                    (A:real^N^N)$k$j)` THEN
+  CONJ_TAC THENL
+   [MATCH_MP_TAC SUM_SUPERSET THEN
+    ASM_SIMP_TAC[SUBSET; IN_INSERT; NOT_IN_EMPTY; DE_MORGAN_THM;
+                 IN_NUMSEG; REAL_MUL_LZERO] THEN
+    ASM_ARITH_TAC;
+    ASM_SIMP_TAC[SUM_CLAUSES; FINITE_RULES; IN_INSERT; NOT_IN_EMPTY] THEN
+    REAL_ARITH_TAC]);;
+
+let INDUCT_MATRIX_ELEMENTARY_ALT = prove
+ (`!P:real^N^N->bool.
+        (!A B. P A /\ P B ==> P(A ** B)) /\
+        (!A i. 1 <= i /\ i <= dimindex(:N) /\ row i A = vec 0 ==> P A) /\
+        (!A. (!i j. 1 <= i /\ i <= dimindex(:N) /\
+                    1 <= j /\ j <= dimindex(:N) /\ ~(i = j)
+                    ==> A$i$j = &0) ==> P A) /\
+        (!m n. 1 <= m /\ m <= dimindex(:N) /\
+               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+               ==> P(lambda i j. (mat 1:real^N^N)$i$(swap(m,n) j))) /\
+        (!m n. 1 <= m /\ m <= dimindex(:N) /\
+               1 <= n /\ n <= dimindex(:N) /\ ~(m = n)
+               ==> P(lambda i j. if i = m /\ j = n \/ i = j then &1 else &0))
+        ==> !A. P A`,
+  GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC INDUCT_MATRIX_ELEMENTARY THEN
+  ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
+  ASM_CASES_TAC `c = &0` THENL
+   [FIRST_X_ASSUM(fun th -> MATCH_MP_TAC th THEN
+        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`]) THEN
+    ASM_SIMP_TAC[LAMBDA_BETA; COND_ID];
+    ALL_TAC] THEN
+  SUBGOAL_THEN
+   `(lambda i j. if i = m /\ j = n then c else if i = j then &1 else &0) =
+  ((lambda i j. if i = j then if j = n then inv c else &1 else &0):real^N^N) **
+    ((lambda i j. if i = m /\ j = n \/ i = j then &1 else &0):real^N^N) **
+    ((lambda i j. if i = j then if j = n then c else &1 else &0):real^N^N)`
+  SUBST1_TAC THENL
+   [ALL_TAC;
+    REPEAT(MATCH_MP_TAC(ASSUME `!A B:real^N^N. P A /\ P B ==> P(A ** B)`) THEN
+           CONJ_TAC) THEN
+    ASM_SIMP_TAC[] THEN FIRST_X_ASSUM(fun th -> MATCH_MP_TAC th THEN
+        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`]) THEN
+    ASM_SIMP_TAC[LAMBDA_BETA]] THEN
+  SIMP_TAC[CART_EQ; matrix_mul; LAMBDA_BETA] THEN
+  X_GEN_TAC `i:num` THEN STRIP_TAC THEN
+  X_GEN_TAC `j:num` THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[SUM_DELTA; IN_NUMSEG; REAL_ARITH
+       `(if p then &1 else &0) * (if q then c else &0) =
+        if q then if p then c else &0 else &0`] THEN
+  REWRITE_TAC[REAL_ARITH
+   `(if p then x else &0) * y = (if p then x * y else &0)`] THEN
+  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [EQ_SYM_EQ] THEN
+  ASM_SIMP_TAC[SUM_DELTA; IN_NUMSEG] THEN
+  ASM_CASES_TAC `i:num = m` THEN ASM_REWRITE_TAC[] THEN
+  ASM_CASES_TAC `j:num = n` THEN ASM_REWRITE_TAC[REAL_MUL_LID; EQ_SYM_EQ] THEN
+  ASM_CASES_TAC `i:num = n` THEN
+  ASM_SIMP_TAC[REAL_MUL_LINV; REAL_MUL_LID; REAL_MUL_RZERO]);;
 
 let INDUCT_LINEAR_ELEMENTARY = prove
  (`!P. (!f g. linear f /\ linear g /\ P f /\ P g ==> P(f o g)) /\
@@ -4402,7 +4687,7 @@ let HAS_MEASURE_SHEAR_INTERVAL = prove
     THEN (CONJ_TAC THENL
       [MATCH_MP_TAC NEGLIGIBLE_HYPERPLANE THEN
        REWRITE_TAC[VECTOR_SUB_EQ] THEN
-       ASM_SMT_TAC[BASIS_INJ];
+       ASM_MESON_TAC[BASIS_INJ];
        ASM_SIMP_TAC[DOT_LSUB; DOT_BASIS; SUBSET; IN_ELIM_THM;
                     NOT_IN_EMPTY] THEN
        FIRST_X_ASSUM(MP_TAC o SPEC `m:num`) THEN ASM_REWRITE_TAC[] THEN
@@ -4555,7 +4840,7 @@ let HAS_MEASURE_LINEAR_IMAGE = prove
         rand o lhand o rand o snd) THEN
     ASM_SIMP_TAC[PERMUTES_SWAP; IN_NUMSEG; ETA_AX] THEN
     DISCH_THEN(K ALL_TAC) THEN
-    REWRITE_TAC[DET_I; REAL_ABS_SIGN_PERMUTATION; REAL_MUL_RID; REAL_MUL_LID] THEN
+    REWRITE_TAC[DET_I; REAL_ABS_SIGN; REAL_MUL_RID; REAL_MUL_LID] THEN
     ASM_CASES_TAC `interval[a:real^N,b] = {}` THENL
      [ASM_SIMP_TAC[IMAGE_CLAUSES; HAS_MEASURE_EMPTY; MEASURE_EMPTY];
       ALL_TAC] THEN
@@ -4575,7 +4860,7 @@ let HAS_MEASURE_LINEAR_IMAGE = prove
       DISCH_TAC THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `swap(m,n) (i:num)`) THEN
       ASM_SIMP_TAC[IN_DIMINDEX_SWAP] THEN
-      ASM_SMT_TAC[REWRITE_RULE[FUN_EQ_THM; o_THM; I_THM] SWAP_IDEMPOTENT];
+      ASM_MESON_TAC[REWRITE_RULE[FUN_EQ_THM; o_THM; I_THM] SWAP_IDEMPOTENT];
       ALL_TAC] THEN
     REWRITE_TAC[HAS_MEASURE_MEASURABLE_MEASURE; MEASURABLE_INTERVAL] THEN
     REWRITE_TAC[MEASURE_INTERVAL] THEN
@@ -4649,13 +4934,17 @@ let HAS_MEASURE_LINEAR_IMAGE = prove
 let MEASURABLE_LINEAR_IMAGE = prove
  (`!f:real^N->real^N s.
         linear f /\ measurable s ==> measurable(IMAGE f s)`,
-  SMT_TAC[HAS_MEASURE_LINEAR_IMAGE; HAS_MEASURE_MEASURABLE_MEASURE]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_MEASURE_LINEAR_IMAGE) THEN
+  SIMP_TAC[HAS_MEASURE_MEASURABLE_MEASURE]);;
 
 let MEASURE_LINEAR_IMAGE = prove
  (`!f:real^N->real^N s.
         linear f /\ measurable s
         ==> measure(IMAGE f s) = abs(det(matrix f)) * measure s`,
-  SMT_TAC[HAS_MEASURE_LINEAR_IMAGE; HAS_MEASURE_MEASURABLE_MEASURE]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_MEASURE_LINEAR_IMAGE) THEN
+  SIMP_TAC[HAS_MEASURE_MEASURABLE_MEASURE]);;
 
 let HAS_MEASURE_LINEAR_IMAGE_ALT = prove
  (`!f:real^N->real^N s m.
@@ -4672,7 +4961,9 @@ let MEASURE_LINEAR_IMAGE_SAME = prove
  (`!f:real^N->real^N s.
         linear f /\ measurable s /\ abs(det(matrix f)) = &1
         ==> measure(IMAGE f s) = measure s`,
-  SMT_TAC[HAS_MEASURE_LINEAR_IMAGE_SAME; HAS_MEASURE_MEASURABLE_MEASURE]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_MEASURE_LINEAR_IMAGE_SAME) THEN
+  SIMP_TAC[HAS_MEASURE_MEASURABLE_MEASURE]);;
 
 let MEASURABLE_LINEAR_IMAGE_EQ = prove
  (`!f:real^N->real^N s.
@@ -4684,7 +4975,9 @@ add_linear_invariants [MEASURABLE_LINEAR_IMAGE_EQ];;
 
 let NEGLIGIBLE_LINEAR_IMAGE = prove
  (`!f:real^N->real^N s. linear f /\ negligible s ==> negligible(IMAGE f s)`,
-  SMT_TAC[HAS_MEASURE_0; HAS_MEASURE_LINEAR_IMAGE_ALT]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM HAS_MEASURE_0] THEN DISCH_TAC THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP HAS_MEASURE_LINEAR_IMAGE_ALT) THEN
+  REWRITE_TAC[REAL_MUL_RZERO]);;
 
 let NEGLIGIBLE_LINEAR_IMAGE_EQ = prove
  (`!f:real^N->real^N s.
@@ -4792,7 +5085,7 @@ let MEASURABLE_LINEAR_IMAGE_EQ_GEN = prove
       SIMP_TAC[linear; CART_EQ; LAMBDA_BETA; VECTOR_ADD_COMPONENT;
                VECTOR_MUL_COMPONENT];
       SIMP_TAC[CART_EQ; LAMBDA_BETA; o_DEF] THEN
-      ASM_SMT_TAC[CART_EQ]]]);;
+      ASM_MESON_TAC[CART_EQ]]]);;
 
 let MEASURE_ISOMETRY = prove
  (`!f:real^M->real^N s.
@@ -4951,7 +5244,7 @@ let CONGRUENT_IMAGE_STD_SIMPLEX = prove
     REWRITE_TAC[REAL_MUL_LID; ARITH; REAL_SUB_RZERO] THEN
     COND_CASES_TAC THEN ASM_SIMP_TAC[REAL_ADD_RID] THEN
     ASM_REWRITE_TAC[REAL_ARITH `x + y - x:real = y`] THEN
-    ASM_SMT_TAC[DIMINDEX_GE_1;
+    ASM_MESON_TAC[DIMINDEX_GE_1;
                   ARITH_RULE `1 <= n /\ ~(2 <= n) ==> n = 1`]]);;
 
 let HAS_MEASURE_IMAGE_STD_SIMPLEX = prove
@@ -4998,7 +5291,7 @@ let HAS_MEASURE_IMAGE_STD_SIMPLEX = prove
         ASM_SIMP_TAC[SUM_DELTA; IN_NUMSEG]];
       ALL_TAC] THEN
     ASM_SIMP_TAC[PERMUTES_INVERSE; DET_PERMUTE_ROWS; ETA_AX] THEN
-    REWRITE_TAC[REAL_ABS_MUL; REAL_ABS_SIGN_PERMUTATION; REAL_MUL_LID] THEN
+    REWRITE_TAC[REAL_ABS_MUL; REAL_ABS_SIGN; REAL_MUL_LID] THEN
     MATCH_MP_TAC(REAL_ARITH `x = &1 ==> abs x = &1`) THEN
     ASM_SIMP_TAC[DET_LOWERTRIANGULAR; GSYM NOT_LT; LAMBDA_BETA] THEN
     REWRITE_TAC[LT_REFL; PRODUCT_CONST_NUMSEG; REAL_POW_ONE]]);;
@@ -5030,7 +5323,7 @@ let HAS_MEASURE_STD_SIMPLEX = prove
   ANTS_TAC THENL
    [MAP_EVERY X_GEN_TAC [`p:num->num`; `q:num->num`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `?i. i IN 1..dimindex(:N) /\ ~(p i:num = q i)` MP_TAC THENL
-     [ASM_SMT_TAC[permutes; FUN_EQ_THM]; ALL_TAC] THEN
+     [ASM_MESON_TAC[permutes; FUN_EQ_THM]; ALL_TAC] THEN
     GEN_REWRITE_TAC LAND_CONV [num_WOP] THEN
     REWRITE_TAC[TAUT `a ==> ~(b /\ ~c) <=> a /\ b ==> c`] THEN
     REWRITE_TAC[IN_NUMSEG] THEN
@@ -5044,20 +5337,20 @@ let HAS_MEASURE_STD_SIMPLEX = prove
     REWRITE_TAC[SUBSET; IN_INTER; IN_ELIM_THM; DOT_LSUB; VECTOR_SUB_EQ] THEN
     ASM_SIMP_TAC[DOT_BASIS; GSYM IN_NUMSEG; PERMUTES_IN_IMAGE] THEN
     SUBGOAL_THEN `?l. (q:num->num) l = p(k:num)` STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[permutes]; ALL_TAC] THEN
+     [ASM_MESON_TAC[permutes]; ALL_TAC] THEN
     SUBGOAL_THEN `1 <= l /\ l <= dimindex(:N)` STRIP_ASSUME_TAC THENL
      [ASM_MESON_TAC[PERMUTES_IN_IMAGE; IN_NUMSEG]; ALL_TAC] THEN
     SUBGOAL_THEN `k:num < l` ASSUME_TAC THENL
      [REWRITE_TAC[GSYM NOT_LE] THEN REWRITE_TAC[LE_LT] THEN
-      ASM_SMT_TAC[PERMUTES_INJECTIVE; IN_NUMSEG];
+      ASM_MESON_TAC[PERMUTES_INJECTIVE; IN_NUMSEG];
       ALL_TAC] THEN
     SUBGOAL_THEN `?m. (p:num->num) m = q(k:num)` STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[permutes]; ALL_TAC] THEN
+     [ASM_MESON_TAC[permutes]; ALL_TAC] THEN
     SUBGOAL_THEN `1 <= m /\ m <= dimindex(:N)` STRIP_ASSUME_TAC THENL
      [ASM_MESON_TAC[PERMUTES_IN_IMAGE; IN_NUMSEG]; ALL_TAC] THEN
     SUBGOAL_THEN `k:num < m` ASSUME_TAC THENL
      [REWRITE_TAC[GSYM NOT_LE] THEN REWRITE_TAC[LE_LT] THEN
-      ASM_SMT_TAC[PERMUTES_INJECTIVE; IN_NUMSEG];
+      ASM_MESON_TAC[PERMUTES_INJECTIVE; IN_NUMSEG];
       ALL_TAC] THEN
     X_GEN_TAC `x:real^N` THEN REWRITE_TAC[lemma] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`k:num`; `l:num`]) THEN
@@ -5642,7 +5935,7 @@ let AUSTIN_LEMMA = prove
    [ASM_SIMP_TAC[] THEN
     CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC MEASURABLE_UNIONS THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT]
       FINITE_SUBSET)) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; FINITE_DELETE];
@@ -5660,7 +5953,7 @@ let AUSTIN_LEMMA = prove
       DISCH_THEN(SUBST1_TAC o SYM) THEN
       MATCH_MP_TAC MEASURE_SUBSET THEN REPEAT CONJ_TAC THENL
        [ASM_SIMP_TAC[MEASURABLE_UNIONS];
-        ASM_SMT_TAC[MEASURABLE_UNIONS; MEASURABLE_DIFF;
+        ASM_MESON_TAC[MEASURABLE_UNIONS; MEASURABLE_DIFF;
                      MEASURABLE_INTERVAL; MEASURABLE_UNION];
         SET_TAC[]]];
     ASM_REWRITE_TAC[REAL_ARITH `a * x + y <= (x + z) * a <=> y <= z * a`] THEN
@@ -5746,7 +6039,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   ONCE_REWRITE_TAC[NEGLIGIBLE_ON_INTERVALS] THEN
   MAP_EVERY X_GEN_TAC [`a:real^M`; `b:real^M`] THEN
   ASM_CASES_TAC `negligible(interval[a:real^M,b])` THENL
-   [ASM_SMT_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[NEGLIGIBLE_INTERVAL]) THEN
   RULE_ASSUM_TAC(REWRITE_RULE[INTERVAL_NE_EMPTY]) THEN
   REWRITE_TAC[NEGLIGIBLE_OUTER_LE] THEN
@@ -5754,7 +6047,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   MP_TAC(ISPECL [`f:real^M->real^N`; `a - vec 1:real^M`; `b + vec 1:real^M`]
     HENSTOCK_LEMMA) THEN
   ANTS_TAC THENL
-   [ASM_SMT_TAC[INTEGRABLE_ON_SUBINTERVAL; SUBSET_UNIV]; ALL_TAC] THEN
+   [ASM_MESON_TAC[INTEGRABLE_ON_SUBINTERVAL; SUBSET_UNIV]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `(e * mu) / &2 / &6 pow (dimindex(:M))`) THEN
   ASM_SIMP_TAC[REAL_HALF; REAL_LT_DIV; REAL_LT_MUL;
                REAL_POW_LT; REAL_OF_NUM_LT; ARITH] THEN
@@ -5833,12 +6126,12 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
     ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
     REWRITE_TAC[MEASURABLE_INTERVAL] THEN
     CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC MEASURABLE_UNIONS THEN
-    ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL];
+    ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -5855,10 +6148,10 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
       ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
        [ASM_SIMP_TAC[MEASURABLE_MEASURE_POS_LT; REAL_HALF] THEN
         ASM_SIMP_TAC[GSYM MEASURABLE_MEASURE_EQ_0] THEN
-        CONJ_TAC THENL [ASM_SMT_TAC[MEASURABLE_INTERVAL]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_MESON_TAC[MEASURABLE_INTERVAL]; ALL_TAC] THEN
         REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
         REPEAT(CONJ_TAC THENL
-          [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_UNIONS];
+          [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_UNIONS];
            ALL_TAC]) THEN
         ASM SET_TAC[];
         MATCH_MP_TAC MONO_EXISTS THEN SIMP_TAC[] THEN REAL_ARITH_TAC]];
@@ -5892,7 +6185,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   CONJ_TAC THENL
    [MATCH_MP_TAC MEASURE_SUBSET THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC MEASURABLE_UNIONS THEN
-      ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL];
+      ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL];
       MATCH_MP_TAC MEASURABLE_UNIONS THEN
       ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN
       EXPAND_TAC "box2" THEN REWRITE_TAC[MEASURABLE_INTERVAL];
@@ -5902,7 +6195,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
       UNDISCH_TAC `(z:real^M) IN k` THEN SPEC_TAC(`z:real^M`,`z:real^M`) THEN
       REWRITE_TAC[GSYM SUBSET] THEN MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `ball(tag k:real^M,uv(tag(k:real^M->bool)))` THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       EXPAND_TAC "box2" THEN REWRITE_TAC[SUBSET; IN_BALL; IN_INTERVAL] THEN
       X_GEN_TAC `z:real^M` THEN REWRITE_TAC[dist] THEN DISCH_TAC THEN
       REWRITE_TAC[VECTOR_SUB_COMPONENT; VECTOR_ADD_COMPONENT; dist;
@@ -5910,7 +6203,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
 
       SIMP_TAC[REAL_ARITH `x - h <= y /\ y <= x + h <=> abs(x - y) <= h`] THEN
       REWRITE_TAC[GSYM VECTOR_SUB_COMPONENT] THEN
-      ASM_SMT_TAC[COMPONENT_LE_NORM; REAL_LT_IMP_LE; REAL_LE_TRANS]];
+      ASM_MESON_TAC[COMPONENT_LE_NORM; REAL_LT_IMP_LE; REAL_LE_TRANS]];
     ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_TRANS THEN
   EXISTS_TAC `measure(UNIONS (IMAGE (\k:real^M->bool.
@@ -5932,7 +6225,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
      `fp /\ (mb /\ mb') /\ (db /\ db') /\ (m1 /\ m2 ==> p)
       ==> (fp /\ mb /\ db ==> m1) ==> (fp /\ mb' /\ db' ==> m2) ==> p`) THEN
     SUBGOAL_THEN `FINITE(p:(real^M->bool)->bool)` ASSUME_TAC THENL
-     [ASM_SMT_TAC[FINITE_SUBSET]; ASM_SIMP_TAC[FINITE_IMAGE]] THEN
+     [ASM_MESON_TAC[FINITE_SUBSET]; ASM_SIMP_TAC[FINITE_IMAGE]] THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [MAP_EVERY EXPAND_TAC ["box"; "box2"] THEN
       REWRITE_TAC[MEASURABLE_INTERVAL];
@@ -5971,7 +6264,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
         SUBGOAL_THEN `&0 <= uv((tag:(real^M->bool)->real^M) k1) /\
                       &0 <= uv((tag:(real^M->bool)->real^M) k2)`
         STRIP_ASSUME_TAC THENL
-         [ASM_SMT_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
+         [ASM_MESON_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
         FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
         MATCH_MP_TAC MONO_NOT THEN REWRITE_TAC[AND_FORALL_THM] THEN
         MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `i:num` THEN
@@ -6000,7 +6293,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
     ALL_TAC] THEN
   SIMP_TAC[GSYM REAL_LE_RDIV_EQ; REAL_POW_LT; REAL_OF_NUM_LT; ARITH] THEN
   SUBGOAL_THEN `FINITE(p:(real^M->bool)->bool)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[FINITE_SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_LCANCEL_IMP THEN
   EXISTS_TAC `mu:real` THEN ASM_REWRITE_TAC[] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC
@@ -6019,8 +6312,8 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
         REWRITE_TAC[VECTOR_SUB_COMPONENT; VECTOR_ADD_COMPONENT; dist;
                    VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID] THEN
         GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-         `&0 < u ==> x <= x /\ x <= x + u`) THEN ASM_SMT_TAC[SUBSET];
-        ASM_SMT_TAC[SUBSET];
+         `&0 < u ==> x <= x /\ x <= x + u`) THEN ASM_MESON_TAC[SUBSET];
+        ASM_MESON_TAC[SUBSET];
         EXPAND_TAC "box" THEN MESON_TAC[]];
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [pairwise]) THEN
       REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
@@ -6038,7 +6331,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
         SUBGOAL_THEN `&0 <= uv((tag:(real^M->bool)->real^M) k1) /\
                       &0 <= uv((tag:(real^M->bool)->real^M) k2)`
         STRIP_ASSUME_TAC THENL
-         [ASM_SMT_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
+         [ASM_MESON_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
         FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
         MATCH_MP_TAC MONO_NOT THEN REWRITE_TAC[AND_FORALL_THM] THEN
         MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `i:num` THEN
@@ -6056,7 +6349,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
         MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `i:num` THEN
         DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN
         ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC];
-      ASM_SMT_TAC[SUBSET]];
+      ASM_MESON_TAC[SUBSET]];
     ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `e = e' /\ y <= x ==> x < e ==> y <= e'`) THEN
   CONJ_TAC THENL [REWRITE_TAC[real_div; REAL_MUL_AC]; ALL_TAC] THEN
@@ -6076,7 +6369,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   EXISTS_TAC `k:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
    `&0 < uv(tag(k:real^M->bool):real^M):real` ASSUME_TAC
-  THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+  THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `&0 < measure(box(uv(tag(k:real^M->bool):real^M):real) (tag k):real^M->bool)`
   MP_TAC THENL
@@ -6098,7 +6391,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT = prove
   SUBGOAL_THEN
    `mu <= dist(i (uv(tag(k:real^M->bool):real^M):real) (tag k):real^N,
                f(tag k))`
-  MP_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `x = y ==> m <= x ==> m <= y`) THEN
   ONCE_REWRITE_TAC[DIST_SYM] THEN EXPAND_TAC "i" THEN
   REWRITE_TAC[dist; VECTOR_SUB_LDISTRIB] THEN
@@ -6175,7 +6468,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
   ONCE_REWRITE_TAC[NEGLIGIBLE_ON_INTERVALS] THEN
   MAP_EVERY X_GEN_TAC [`a:real^M`; `b:real^M`] THEN
   ASM_CASES_TAC `negligible(interval[a:real^M,b])` THENL
-   [ASM_SMT_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[NEGLIGIBLE_INTERVAL]) THEN
   RULE_ASSUM_TAC(REWRITE_RULE[INTERVAL_NE_EMPTY]) THEN
   REWRITE_TAC[NEGLIGIBLE_OUTER_LE] THEN
@@ -6226,7 +6519,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
       REWRITE_TAC[NORM_LE_L1] THEN MATCH_MP_TAC SUM_BOUND_LT_GEN THEN
       REWRITE_TAC[FINITE_NUMSEG; NUMSEG_EMPTY; IN_NUMSEG] THEN
       SIMP_TAC[NOT_LT; DIMINDEX_GE_1; CARD_NUMSEG_1; VECTOR_SUB_COMPONENT] THEN
-      ASM_SMT_TAC[REAL_LET_TRANS];
+      ASM_MESON_TAC[REAL_LET_TRANS];
       UNDISCH_TAC `(x:real^M) IN interval[a,b]` THEN
       EXPAND_TAC "box" THEN REWRITE_TAC[SUBSET; IN_INTERVAL] THEN
       DISCH_THEN(fun th -> X_GEN_TAC `y:real^M` THEN MP_TAC th) THEN
@@ -6261,12 +6554,12 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
   STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
     ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
     REWRITE_TAC[MEASURABLE_INTERVAL] THEN
     CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC MEASURABLE_UNIONS THEN
-    ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL];
+    ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL];
     ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
@@ -6283,10 +6576,10 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
       ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
        [ASM_SIMP_TAC[MEASURABLE_MEASURE_POS_LT; REAL_HALF] THEN
         ASM_SIMP_TAC[GSYM MEASURABLE_MEASURE_EQ_0] THEN
-        CONJ_TAC THENL [ASM_SMT_TAC[MEASURABLE_INTERVAL]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_MESON_TAC[MEASURABLE_INTERVAL]; ALL_TAC] THEN
         REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
         REPEAT(CONJ_TAC THENL
-          [ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_UNIONS];
+          [ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL; MEASURABLE_UNIONS];
            ALL_TAC]) THEN
         ASM SET_TAC[];
         MATCH_MP_TAC MONO_EXISTS THEN SIMP_TAC[] THEN REAL_ARITH_TAC]];
@@ -6320,7 +6613,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
   CONJ_TAC THENL
    [MATCH_MP_TAC MEASURE_SUBSET THEN REPEAT CONJ_TAC THENL
      [MATCH_MP_TAC MEASURABLE_UNIONS THEN
-      ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL];
+      ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL];
       MATCH_MP_TAC MEASURABLE_UNIONS THEN
       ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN
       EXPAND_TAC "box" THEN REWRITE_TAC[MEASURABLE_INTERVAL];
@@ -6330,18 +6623,18 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
       UNDISCH_TAC `(z:real^M) IN k` THEN SPEC_TAC(`z:real^M`,`z:real^M`) THEN
       REWRITE_TAC[GSYM SUBSET] THEN MATCH_MP_TAC SUBSET_TRANS THEN
       EXISTS_TAC `ball(tag k:real^M,uv(tag(k:real^M->bool)))` THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       EXPAND_TAC "box" THEN REWRITE_TAC[SUBSET; IN_BALL; IN_INTERVAL] THEN
       X_GEN_TAC `z:real^M` THEN REWRITE_TAC[dist] THEN DISCH_TAC THEN
       REWRITE_TAC[VECTOR_SUB_COMPONENT; VECTOR_ADD_COMPONENT; dist;
                   VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID] THEN
       SIMP_TAC[REAL_ARITH `x - h <= y /\ y <= x + h <=> abs(x - y) <= h`] THEN
       REWRITE_TAC[GSYM VECTOR_SUB_COMPONENT] THEN
-      ASM_SMT_TAC[COMPONENT_LE_NORM; REAL_LT_IMP_LE; REAL_LE_TRANS]];
+      ASM_MESON_TAC[COMPONENT_LE_NORM; REAL_LT_IMP_LE; REAL_LE_TRANS]];
     ALL_TAC] THEN
   SIMP_TAC[GSYM REAL_LE_RDIV_EQ; REAL_POW_LT; REAL_OF_NUM_LT; ARITH] THEN
   SUBGOAL_THEN `FINITE(p:(real^M->bool)->bool)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[FINITE_SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC REAL_LE_LCANCEL_IMP THEN
   EXISTS_TAC `mu:real` THEN ASM_REWRITE_TAC[] THEN
   FIRST_X_ASSUM(MP_TAC o SPEC
@@ -6360,8 +6653,8 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
         REWRITE_TAC[VECTOR_SUB_COMPONENT; VECTOR_ADD_COMPONENT; dist;
                    VECTOR_MUL_COMPONENT; VEC_COMPONENT; REAL_MUL_RID] THEN
         GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-         `&0 < u ==> x - u <= x /\ x <= x + u`) THEN ASM_SMT_TAC[SUBSET];
-        ASM_SMT_TAC[SUBSET];
+         `&0 < u ==> x - u <= x /\ x <= x + u`) THEN ASM_MESON_TAC[SUBSET];
+        ASM_MESON_TAC[SUBSET];
         EXPAND_TAC "box" THEN MESON_TAC[]];
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [pairwise]) THEN
       REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
@@ -6379,7 +6672,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
         SUBGOAL_THEN `&0 <= uv((tag:(real^M->bool)->real^M) k1) /\
                       &0 <= uv((tag:(real^M->bool)->real^M) k2)`
         STRIP_ASSUME_TAC THENL
-         [ASM_SMT_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
+         [ASM_MESON_TAC[SUBSET; REAL_LT_IMP_LE]; ASM_REWRITE_TAC[]] THEN
         FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
         MATCH_MP_TAC MONO_NOT THEN REWRITE_TAC[AND_FORALL_THM] THEN
         MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `i:num` THEN
@@ -6389,7 +6682,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
          `i1 SUBSET s1 /\ i2 SUBSET s2
           ==> DISJOINT s1 s2 ==> i1 INTER i2 = {}`) THEN
         REWRITE_TAC[INTERIOR_SUBSET]];
-      ASM_SMT_TAC[SUBSET]];
+      ASM_MESON_TAC[SUBSET]];
     ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `e = e' /\ y <= x ==> x < e ==> y <= e'`) THEN
   CONJ_TAC THENL [REWRITE_TAC[real_div; REAL_MUL_AC]; ALL_TAC] THEN
@@ -6409,7 +6702,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
   EXISTS_TAC `k:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN
    `&0 < uv(tag(k:real^M->bool):real^M):real` ASSUME_TAC
-  THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+  THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
   SUBGOAL_THEN
    `&0
     < measure(box(uv(tag(k:real^M->bool):real^M):real) (tag k):real^M->bool)`
@@ -6432,7 +6725,7 @@ let INTEGRABLE_CCONTINUOUS_EXPLICIT_SYMMETRIC = prove
   SUBGOAL_THEN
    `mu <= dist(i (uv(tag(k:real^M->bool):real^M):real) (tag k):real^N,
                f(tag k))`
-  MP_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+  MP_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
   MATCH_MP_TAC(REAL_ARITH `x = y ==> m <= x ==> m <= y`) THEN
   ONCE_REWRITE_TAC[DIST_SYM] THEN EXPAND_TAC "i" THEN
   REWRITE_TAC[dist; VECTOR_SUB_LDISTRIB] THEN
@@ -6978,7 +7271,7 @@ let MEASURABLE_ON_COMPOSE_CONTINUOUS_OPEN_INTERVAL = prove
     X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
     REWRITE_TAC[o_DEF] THEN MATCH_MP_TAC LIM_CONTINUOUS_FUNCTION THEN
     CONJ_TAC THENL
-     [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_INTERVAL];
+     [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_INTERVAL];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `((\n. (lambda i. ((a:real^N)$i + ((b:real^N)$i - a$i) / (&n + &2))))
@@ -7363,7 +7656,7 @@ let MEASURABLE_ON_SPIKE_SET = prove
   X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `x:real^M`) THEN
   MAP_EVERY ASM_CASES_TAC [`(x:real^M) IN s`; `(x:real^M) IN t`] THEN
-  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
+  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
 
 let MEASURABLE_ON_SPIKE_SET_EQ = prove
  (`!f:real^M->real^N s t.
@@ -7525,7 +7818,7 @@ let MEASURABLE_ON_LIMIT = prove
       X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
       ASM_CASES_TAC `(x:real^M) IN s` THEN ASM_REWRITE_TAC[LIM_CONST] THEN
       MATCH_MP_TAC LIM_CONTINUOUS_FUNCTION THEN CONJ_TAC THENL
-       [ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV];
+       [ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV];
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[]]];
     REWRITE_TAC[o_THM] THEN ASM SET_TAC[]]);;
 
@@ -7581,7 +7874,7 @@ let ABSOLUTELY_INTEGRABLE_BOUNDED_MEASURABLE_PRODUCT = prove
   REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ]
         MEASURABLE_ON_BILINEAR)) THEN
-    ASM_SMT_TAC[ABSOLUTELY_INTEGRABLE_MEASURABLE];
+    ASM_MESON_TAC[ABSOLUTELY_INTEGRABLE_MEASURABLE];
     REWRITE_TAC[LIFT_CMUL] THEN
     REPEAT(MATCH_MP_TAC INTEGRABLE_CMUL) THEN
     RULE_ASSUM_TAC(REWRITE_RULE[absolutely_integrable_on]) THEN
@@ -7966,7 +8259,7 @@ let ABSOLUTELY_INTEGRABLE_IMPROPER_SIMPLE = prove
     EXPAND_TAC "i" THEN REWRITE_TAC[IN_UNIV] THEN ASM_SIMP_TAC[];
     REPEAT GEN_TAC THEN REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
     REWRITE_TAC[REAL_LE_REFL; LIFT_DROP; DROP_VEC; NORM_POS_LE] THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     X_GEN_TAC `x:real^M` THEN ASM_CASES_TAC `(x:real^M) IN interval(a,b)` THEN
     ASM_REWRITE_TAC[] THENL
      [MATCH_MP_TAC LIM_EVENTUALLY THEN
@@ -7978,9 +8271,9 @@ let ABSOLUTELY_INTEGRABLE_IMPROPER_SIMPLE = prove
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `n:num` THEN
       MP_TAC(SPEC `\m n. (i:num->real^M->bool) m SUBSET i n`
         TRANSITIVE_STEPWISE_LE) THEN
-      ASM_REWRITE_TAC[SUBSET_REFL; SUBSET_TRANS] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[SUBSET_REFL; SUBSET_TRANS] THEN ASM SET_TAC[];
       SUBGOAL_THEN `!n. ~(x IN (i:num->real^M->bool) n)` MP_TAC THENL
-       [ASM_SMT_TAC[]; ASM_SIMP_TAC[LIM_CONST]]];
+       [ASM SET_TAC[]; ASM_SIMP_TAC[LIM_CONST]]];
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
       BOUNDED_SUBSET)) THEN
     REWRITE_TAC[SUBSET; FORALL_IN_GSPEC] THEN
@@ -8061,7 +8354,7 @@ let ABSOLUTELY_INTEGRABLE_IMPROPER = prove
        [ASM_MESON_TAC[INTEGRABLE_SUBINTERVAL;
                       ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE];
         RULE_ASSUM_TAC(ONCE_REWRITE_RULE[INTEGRABLE_COMPONENTWISE]) THEN
-        ASM_SMT_TAC[]];
+        ASM_MESON_TAC[]];
       ALL_TAC];
     MATCH_MP_TAC
      ABSOLUTELY_INTEGRABLE_ABSOLUTELY_INTEGRABLE_COMPONENT_LBOUND THEN
@@ -8086,7 +8379,7 @@ let ABSOLUTELY_INTEGRABLE_IMPROPER = prove
     CONJ_TAC THENL
      [X_GEN_TAC `n:num` THEN MATCH_MP_TAC INTEGRABLE_SUB THEN CONJ_TAC THENL
        [RULE_ASSUM_TAC(ONCE_REWRITE_RULE[INTEGRABLE_COMPONENTWISE]) THEN
-        ASM_SMT_TAC[];
+        ASM_MESON_TAC[];
         ASM_MESON_TAC[INTEGRABLE_SUBINTERVAL;
                       ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE]];
       ALL_TAC]] THEN
@@ -8245,7 +8538,7 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `u:real^M` THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `v:real^M` THEN
       DISCH_THEN SUBST_ALL_TAC THEN
-      ASM_SMT_TAC[SUBSET; INTERIOR_CLOSED_INTERVAL; IN_INTER];
+      ASM_MESON_TAC[SUBSET; INTERIOR_CLOSED_INTERVAL; IN_INTER];
       ALL_TAC] THEN
     GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
     REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM] THEN MAP_EVERY X_GEN_TAC
@@ -8262,16 +8555,16 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
      [REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
       X_GEN_TAC `y:real^M` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(y:real^M) IN UNIONS D` MP_TAC THENL
-       [ASM_SMT_TAC[SUBSET]; REWRITE_TAC[UNIONS_IMAGE]] THEN
+       [ASM_MESON_TAC[SUBSET]; REWRITE_TAC[UNIONS_IMAGE]] THEN
       REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN MATCH_MP_TAC MONO_EXISTS THEN
       X_GEN_TAC `d:real^M->bool` THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       SUBGOAL_THEN `(y:real^M) IN ball(z(d:real^M->bool),r(z d))` MP_TAC THENL
-       [ASM_SMT_TAC[SUBSET]; REWRITE_TAC[IN_BALL; dist]] THEN
+       [ASM_MESON_TAC[SUBSET]; REWRITE_TAC[IN_BALL; dist]] THEN
       ONCE_REWRITE_TAC[NORM_SUB] THEN DISCH_TAC THEN
       SUBGOAL_THEN
        `y IN t /\
         norm((f:real^M->real^N) y - f(z d)) <= B * norm(y - z(d:real^M->bool))`
-      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_INTERVAL] THEN X_GEN_TAC `i:num` THEN STRIP_TAC THEN
       REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_SUB_COMPONENT] THEN
       REWRITE_TAC[REAL_ARITH
@@ -8295,7 +8588,7 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
       REWRITE_TAC[VECTOR_SUB_COMPONENT] THEN CONJ_TAC THENL
        [SUBGOAL_THEN `y IN interval[(u:(real^M->bool)->real^M) d,v d] /\
                       (z d) IN interval[u d,v d]`
-        MP_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTERVAL]] THEN
+        MP_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[IN_INTERVAL]] THEN
         DISCH_THEN(CONJUNCTS_THEN (MP_TAC o SPEC `j:num`)) THEN
         ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
         MATCH_MP_TAC REAL_EQ_IMP_LE THEN FIRST_X_ASSUM(MP_TAC o SPECL
@@ -8318,7 +8611,7 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
     EXISTS_TAC `(&2 * B * &(dimindex(:M))) pow (dimindex(:N)) *
                 sum D' (\d:real^M->bool. measure d)` THEN
     SUBGOAL_THEN `FINITE(D':(real^M->bool)->bool)` ASSUME_TAC THENL
-     [ASM_SMT_TAC[FINITE_SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[FINITE_SUBSET]; ALL_TAC] THEN
     CONJ_TAC THENL
      [REWRITE_TAC[GSYM SUM_LMUL] THEN MATCH_MP_TAC SUM_LE THEN
       ASM_REWRITE_TAC[MEASURE_INTERVAL] THEN X_GEN_TAC `d:real^M->bool` THEN
@@ -8329,13 +8622,13 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
       ASM_SIMP_TAC[REAL_LE_MUL_EQ; REAL_OF_NUM_LT; LE_1; DIMINDEX_GE_1] THEN
       SUBGOAL_THEN `d = interval[u d:real^M,v d]`
        (fun th -> GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [th])
-      THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       REWRITE_TAC[MEASURE_INTERVAL; CONTENT_CLOSED_INTERVAL_CASES] THEN
       SUBGOAL_THEN
        `!i. 1 <= i /\ i <= dimindex(:M)
             ==> ((u:(real^M->bool)->real^M) d)$i <= (v d:real^M)$i`
       MP_TAC THENL
-       [ASM_SMT_TAC[SUBSET; INTERVAL_NE_EMPTY; REAL_LT_IMP_LE]; ALL_TAC] THEN
+       [ASM_MESON_TAC[SUBSET; INTERVAL_NE_EMPTY; REAL_LT_IMP_LE]; ALL_TAC] THEN
       SIMP_TAC[REAL_SUB_LE; DIMINDEX_GE_1; LE_REFL] THEN DISCH_TAC THEN
       REWRITE_TAC[PRODUCT_CONST_NUMSEG; REAL_POW_MUL] THEN
       ASM_SIMP_TAC[REAL_LE_LMUL_EQ; REAL_POW_LT; REAL_OF_NUM_LT; ARITH;
@@ -8361,7 +8654,7 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
         SUBGOAL_THEN
          `(u:(real^M->bool)->real^M) d IN interval[u d,v d] /\
           (v:(real^M->bool)->real^M) d IN interval[u d,v d]`
-        MP_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET]] THEN
+        MP_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET]] THEN
         ASM_REWRITE_TAC[ENDS_IN_INTERVAL; INTERVAL_NE_EMPTY];
         GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM CARD_NUMSEG_1] THEN
         SIMP_TAC[GSYM PRODUCT_CONST; FINITE_NUMSEG] THEN
@@ -8385,14 +8678,14 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
           MEASURE_ELEMENTARY) THEN
         ANTS_TAC THENL
          [ASM_REWRITE_TAC[division_of] THEN
-          CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET]] THEN
+          CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET]] THEN
           GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
            [ASM SET_TAC[]; ASM_MESON_TAC[SUBSET; INTERIOR_EMPTY]];
           DISCH_THEN SUBST1_TAC THEN MATCH_MP_TAC REAL_EQ_IMP_LE THEN
-          MATCH_MP_TAC SUM_EQ THEN ASM_SMT_TAC[MEASURE_INTERVAL; SUBSET]];
+          MATCH_MP_TAC SUM_EQ THEN ASM_MESON_TAC[MEASURE_INTERVAL; SUBSET]];
         MATCH_MP_TAC MEASURE_SUBSET THEN CONJ_TAC THENL
          [MATCH_MP_TAC MEASURABLE_UNIONS THEN
-          ASM_SMT_TAC[MEASURABLE_INTERVAL; SUBSET];
+          ASM_MESON_TAC[MEASURABLE_INTERVAL; SUBSET];
           ASM_REWRITE_TAC[] THEN MATCH_MP_TAC SUBSET_TRANS THEN
           EXISTS_TAC `UNIONS D:real^M->bool` THEN
           ASM_SIMP_TAC[SUBSET_UNIONS] THEN
@@ -8401,7 +8694,7 @@ let NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE = prove
           REWRITE_TAC[RIGHT_FORALL_IMP_THM; IMP_CONJ] THEN
           DISCH_TAC THEN REWRITE_TAC[GSYM SUBSET] THEN
           SUBGOAL_THEN `d SUBSET ball(z d:real^M,r(z d))` MP_TAC THENL
-           [ASM_SMT_TAC[];
+           [ASM_MESON_TAC[];
             REWRITE_TAC[SUBSET; IN_BALL; dist] THEN
             ASM_MESON_TAC[NORM_SUB]]]]]) in
   REPEAT STRIP_TAC THEN
@@ -8613,7 +8906,7 @@ let BABY_SARD = prove
     REWRITE_TAC[TAUT `p ==> q /\ r <=> (p ==> q) /\ (p ==> r)`] THEN
     REWRITE_TAC[FORALL_AND_THM] THEN REPEAT STRIP_TAC THEN
     SUBGOAL_THEN `!x. x IN s ==> linear((f':real^M->real^M->real^N) x)`
-    ASSUME_TAC THENL [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
+    ASSUME_TAC THENL [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[NEGLIGIBLE_OUTER_LE] THEN
     X_GEN_TAC `e:real` THEN DISCH_TAC THEN
     SUBGOAL_THEN
@@ -8698,10 +8991,10 @@ let BABY_SARD = prove
      [X_GEN_TAC `k:real^M->bool` THEN DISCH_TAC THEN
       SUBGOAL_THEN `?u v:real^M. k = interval[u,v]`
        (REPEAT_TCL CHOOSE_THEN SUBST_ALL_TAC)
-      THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `?x:real^M. x IN (s INTER interval[u,v]) /\
                                interval[u,v] SUBSET ball(x,r x)`
-      MP_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTER]] THEN
+      MP_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[IN_INTER]] THEN
       DISCH_THEN(X_CHOOSE_THEN `x:real^M` STRIP_ASSUME_TAC) THEN
       MP_TAC(ISPECL [`IMAGE ((f':real^M->real^M->real^N) x) (:real^M)`;
                `(f:real^M->real^N) x`;
@@ -8713,7 +9006,7 @@ let BABY_SARD = prove
         MP_TAC(ISPEC `matrix ((f':real^M->real^M->real^N) x)`
           RANK_DIM_IM) THEN
         ASM_SIMP_TAC[MATRIX_WORKS] THEN REWRITE_TAC[ETA_AX] THEN
-        ASM_SMT_TAC[];
+        ASM_MESON_TAC[];
         ALL_TAC] THEN
       MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `t:real^N->bool` THEN
       REPEAT(MATCH_MP_TAC MONO_AND THEN REWRITE_TAC[]) THEN CONJ_TAC THENL
@@ -8724,7 +9017,7 @@ let BABY_SARD = prove
         STRIP_TAC THEN REMOVE_THEN "*"
          (MP_TAC o SPECL [`x:real^M`; `y:real^M`]) THEN
         ANTS_TAC THENL
-         [ASM_SMT_TAC[IN_BALL; SUBSET; NORM_SUB; dist]; ALL_TAC] THEN
+         [ASM_MESON_TAC[IN_BALL; SUBSET; NORM_SUB; dist]; ALL_TAC] THEN
         DISCH_THEN(fun th -> CONJ_TAC THEN MP_TAC th) THENL
          [REWRITE_TAC[GSYM REAL_MUL_ASSOC] THEN MATCH_MP_TAC(NORM_ARITH
            `norm(z) <= B /\ d <= B
@@ -8773,7 +9066,7 @@ let BABY_SARD = prove
          [MATCH_MP_TAC REAL_POW_MONO_INV THEN ASM_REWRITE_TAC[NORM_POS_LE] THEN
           SUBGOAL_THEN `u IN ball(x:real^M,r x) /\ v IN ball(x,r x)` MP_TAC
           THENL
-           [ASM_SMT_TAC[SUBSET; ENDS_IN_INTERVAL; INTERIOR_EMPTY];
+           [ASM_MESON_TAC[SUBSET; ENDS_IN_INTERVAL; INTERIOR_EMPTY];
             REWRITE_TAC[IN_BALL] THEN
             SUBGOAL_THEN `(r:real^M->real) x <= &1 / &2` MP_TAC THENL
               [ASM_REWRITE_TAC[]; CONV_TAC NORM_ARITH]];
@@ -8809,13 +9102,13 @@ let BABY_SARD = prove
       X_GEN_TAC `D':(real^M->bool)->bool` THEN STRIP_TAC THEN
       W(MP_TAC o PART_MATCH (lhand o rand) MEASURE_UNIONS_LE_IMAGE o
         lhand o snd) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC
        `sum D' (\k:real^M->bool.
                   e / &(2 * c) pow (dimindex(:M)) * measure k)` THEN CONJ_TAC
-      THENL [MATCH_MP_TAC SUM_LE THEN ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+      THENL [MATCH_MP_TAC SUM_LE THEN ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       REWRITE_TAC[SUM_LMUL] THEN
       REWRITE_TAC[REAL_ARITH `e / b * x:real = (e * x) / b`] THEN
       ASM_SIMP_TAC[REAL_POW_LT; REAL_LE_LDIV_EQ; REAL_LE_LMUL_EQ] THEN
@@ -8823,19 +9116,19 @@ let BABY_SARD = prove
               MEASURE_ELEMENTARY) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[division_of] THEN
-        CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET]] THEN
+        CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET]] THEN
         GEN_TAC THEN DISCH_TAC THEN CONJ_TAC THENL
          [ASM SET_TAC[]; ASM_MESON_TAC[SUBSET; INTERIOR_EMPTY]];
         ALL_TAC] THEN
       MATCH_MP_TAC(REAL_ARITH `y = z /\ x <= e ==> x = y ==> z <= e`) THEN
       CONJ_TAC THENL
-       [MATCH_MP_TAC SUM_EQ THEN ASM_SMT_TAC[MEASURE_INTERVAL; SUBSET];
+       [MATCH_MP_TAC SUM_EQ THEN ASM_MESON_TAC[MEASURE_INTERVAL; SUBSET];
         ALL_TAC] THEN
       MATCH_MP_TAC REAL_LE_TRANS THEN
       EXISTS_TAC `measure(interval[--(vec c):real^M,vec c])` THEN CONJ_TAC THENL
        [MATCH_MP_TAC MEASURE_SUBSET THEN REWRITE_TAC[MEASURABLE_INTERVAL] THEN
         CONJ_TAC THENL [MATCH_MP_TAC MEASURABLE_UNIONS; ASM SET_TAC[]] THEN
-        ASM_SMT_TAC[SUBSET; MEASURABLE_INTERVAL];
+        ASM_MESON_TAC[SUBSET; MEASURABLE_INTERVAL];
         SIMP_TAC[MEASURE_INTERVAL; CONTENT_CLOSED_INTERVAL_CASES] THEN
         REWRITE_TAC[VEC_COMPONENT; VECTOR_NEG_COMPONENT; REAL_ARITH
          `x - --x = &2 * x /\ (--x <= x <=> &0 <= &2 * x)`] THEN
@@ -9450,7 +9743,7 @@ let MEASURABLE_ON_LINEAR_IMAGE_EQ_GEN = prove
       ASM_MESON_TAC[LE_REFL];
       GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [GSYM o_DEF] THEN
       MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
-      ASM_SMT_TAC[LINEAR_CONTINUOUS_ON; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_MESON_TAC[LINEAR_CONTINUOUS_ON; CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       X_GEN_TAC `y:real^N` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `(h:real^N->real^M) y`) THEN
       ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -9466,9 +9759,9 @@ let MEASURABLE_ON_LINEAR_IMAGE_EQ_GEN = prove
    [SUBGOAL_THEN `IMAGE (f:real^M->real^N) UNIV = UNIV` MP_TAC THENL
      [ALL_TAC; ASM SET_TAC[]] THEN
     REWRITE_TAC[EXTENSION; IN_UNIV; IN_IMAGE] THEN
-    ASM_SMT_TAC[LINEAR_SURJECTIVE_IFF_INJECTIVE_GEN];
+    ASM_MESON_TAC[LINEAR_SURJECTIVE_IFF_INJECTIVE_GEN];
     ALL_TAC] THEN
-  EQ_TAC THENL [ASM_SMT_TAC[lemma]; DISCH_TAC] THEN
+  EQ_TAC THENL [ASM_MESON_TAC[lemma]; DISCH_TAC] THEN
   MP_TAC(ISPECL [`(h:real^N->real^P) o (f:real^M->real^N)`;
                  `g:real^N->real^M`; `f:real^M->real^N`;
                  `IMAGE (f:real^M->real^N) s`] lemma) THEN
@@ -9920,7 +10213,7 @@ let MEASURABLE_ON_PREIMAGE_ORTHANT_LE = prove
      [REWRITE_TAC[EXTENSION; UNIONS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
       X_GEN_TAC `x:real^M` THEN SIMP_TAC[LAMBDA_BETA] THEN
       SPEC_TAC(`(f:real^M->real^N) x`,`y:real^N`) THEN GEN_TAC THEN
-      ASM_CASES_TAC `(y:real^N)$k <= a` THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+      ASM_CASES_TAC `(y:real^N)$k <= a` THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
       ASM_REWRITE_TAC[] THEN
       MP_TAC(SPEC
        `sup {(y:real^N)$j | j IN 1..dimindex(:N)}` REAL_ARCH_SIMPLE) THEN
@@ -10213,7 +10506,7 @@ let MEASURABLE_ON_SIMPLE_FUNCTION_LIMIT_INCREASING = prove
       MATCH_MP_TAC VSUM_EQ_0 THEN
       X_GEN_TAC `k:real` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
       REWRITE_TAC[VECTOR_MUL_EQ_0] THEN DISJ2_TAC THEN
-      REWRITE_TAC[indicator; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
+      REWRITE_TAC[indicator; IN_ELIM_THM] THEN ASM_MESON_TAC[]];
     X_GEN_TAC `x:real^N` THEN REWRITE_TAC[LIM_SEQUENTIALLY] THEN
     MP_TAC(ISPECL [`&2`; `abs(drop((f:real^N->real^1) x))`]
         REAL_ARCH_POW) THEN
@@ -10311,7 +10604,7 @@ let ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET_EQ,
       ONCE_REWRITE_TAC[GSYM INTEGRABLE_RESTRICT_UNIV] THEN
       MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN ABS_TAC THEN
       REWRITE_TAC[indicator] THEN
-      ASM_SMT_TAC[DROP_VEC; VECTOR_MUL_LZERO; VECTOR_MUL_LID; SUBSET]];
+      ASM_MESON_TAC[DROP_VEC; VECTOR_MUL_LZERO; VECTOR_MUL_LID; SUBSET]];
     FIRST_ASSUM(fun th ->
      MP_TAC(SPEC
       `{x:real^M | (if x IN s then f x else vec 0:real^1)$1 > &0}` th) THEN
@@ -10448,7 +10741,7 @@ let MEASURABLE_ON_REAL_SGN = prove
         (\x. lift(f x)) measurable_on s
         ==> (\x. lift(real_sgn(f x))) measurable_on s`,
   REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[GSYM MEASURABLE_ON_UNIV] THEN
-  REWRITE_TAC[real_sgn; SMT[DROP_VEC; REAL_LT_REFL; LIFT_DROP]
+  REWRITE_TAC[real_sgn; MESON[DROP_VEC; REAL_LT_REFL; LIFT_DROP]
    `(if P x then lift(if &0 < f x then &1 else if f x < &0 then -- &1 else &0)
      else vec 0) =
      if (&0 < (if P x then f x else &0)) then lift(&1)
@@ -10715,7 +11008,7 @@ let NEGLIGIBLE_DISJOINT_TRANSLATES = prove
   REWRITE_TAC[IN_IMAGE; UNWIND_THM1; VECTOR_ARITH
    `d + e:real^N = z + y <=> e + d - z = y`] THEN
   SUBGOAL_THEN `x IN interval[a:real^N,b]` MP_TAC THENL
-   [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTERVAL]] THEN
+   [ASM SET_TAC[]; REWRITE_TAC[IN_INTERVAL]] THEN
   MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `i:num` THEN
   DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN
   ASM_REWRITE_TAC[VECTOR_ADD_COMPONENT; VECTOR_SUB_COMPONENT] THEN
@@ -10723,7 +11016,7 @@ let NEGLIGIBLE_DISJOINT_TRANSLATES = prove
    `abs(d) <= &1
     ==> a <= x /\ x <= b ==> a - &1 <= x + d /\ x + d <= b + &1`) THEN
   SUBGOAL_THEN `e IN cball(z:real^N,&1)` MP_TAC THENL
-   [ASM_SMT_TAC[]; REWRITE_TAC[IN_CBALL]] THEN
+   [ASM SET_TAC[]; REWRITE_TAC[IN_CBALL]] THEN
   REWRITE_TAC[ONCE_REWRITE_RULE[DIST_SYM] dist] THEN
   REWRITE_TAC[GSYM VECTOR_SUB_COMPONENT] THEN
   MESON_TAC[REAL_LE_TRANS; COMPONENT_LE_NORM]);;
@@ -11204,13 +11497,13 @@ let LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_OPEN = prove
  (`!f:real^M->real^N s t.
         f measurable_on s /\ lebesgue_measurable s /\ open t
         ==> lebesgue_measurable {x | x IN s /\ f(x) IN t}`,
-  SMT_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN]);;
+  MESON_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN]);;
 
 let LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED = prove
  (`!f:real^M->real^N s t.
         f measurable_on s /\ lebesgue_measurable s /\ closed t
         ==> lebesgue_measurable {x | x IN s /\ f(x) IN t}`,
-  SMT_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED]);;
+  MESON_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_CLOSED]);;
 
 let MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_OPEN_EQ = prove
  (`!f:real^M->real^N s.
@@ -11300,13 +11593,13 @@ let MEASURABLE_MEASURABLE_PREIMAGE_OPEN = prove
  (`!f:real^M->real^N s t.
         f measurable_on s /\ measurable s /\ open t
         ==> measurable {x | x IN s /\ f(x) IN t}`,
-  SMT_TAC[MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN]);;
+  MESON_TAC[MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN]);;
 
 let MEASURABLE_MEASURABLE_PREIMAGE_CLOSED = prove
  (`!f:real^M->real^N s t.
         f measurable_on s /\ measurable s /\ closed t
         ==> measurable {x | x IN s /\ f(x) IN t}`,
-  SMT_TAC[MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED]);;
+  MESON_TAC[MEASURABLE_ON_MEASURABLE_PREIMAGE_CLOSED]);;
 
 let MEASURABLE_ON_MEASURABLE_PREIMAGE_OPEN_EQ = prove
  (`!f:real^M->real^N s.
@@ -11332,7 +11625,7 @@ let LEBESGUE_MEASURABLE_LEBESGUE_MEASURABLE_PREIMAGE_BOREL = prove
  (`!f:real^M->real^N s t.
         f measurable_on s /\ lebesgue_measurable s /\ borel t
         ==> lebesgue_measurable {x | x IN s /\ f(x) IN t}`,
-  SMT_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL]);;
+  MESON_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL]);;
 
 let MEASURABLE_ON_LEBESGUE_MEASURABLE_PREIMAGE_BOREL_EQ = prove
  (`!f:real^M->real^N s.
@@ -11455,7 +11748,7 @@ let SUSLIN_LEBESGUE_MEASURABLE = prove
   X_GEN_TAC `x:real^N` THEN REWRITE_TAC[IN_ELIM_THM; NOT_EXISTS_THM] THEN
   STRIP_TAC THEN
   REWRITE_TAC[suslin_operation; IN_INTER; IN_ELIM_THM] THEN
-  CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+  CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
   REWRITE_TAC[UNIONS_GSPEC; INTERS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
   SUBGOAL_THEN
    `?l:num->num list.
@@ -11463,19 +11756,19 @@ let SUSLIN_LEBESGUE_MEASURABLE = prove
         (!n m. m < n ==> EL m (l(SUC n)) = EL m (l n))`
   STRIP_ASSUME_TAC THENL
    [MATCH_MP_TAC DEPENDENT_CHOICE THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[LENGTH]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[LENGTH]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`n:num`; `l:num list`] THEN STRIP_TAC THEN
     MATCH_MP_TAC(MESON[] `(?t h. P(APPEND t [h])) ==> (?l. P l)`) THEN
     EXISTS_TAC `l:num list` THEN
     ASM_SIMP_TAC[LENGTH; LENGTH_APPEND; EL_APPEND; ADD_CLAUSES] THEN
     SUBGOAL_THEN `~(x IN (h:num list->real^N->bool) l)` MP_TAC THENL
      [ASM_REWRITE_TAC[]; EXPAND_TAC "h" THEN REWRITE_TAC[UNIONS_GSPEC]] THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     EXISTS_TAC `(\n. EL n (l(SUC n))):num->num` THEN
     X_GEN_TAC `n:num` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
     SUBGOAL_THEN
      `list_of_seq (\n. EL n (l (SUC n))) n :num list = l n`
-    SUBST1_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    SUBST1_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     ASM_SIMP_TAC[LIST_EQ; LENGTH_LIST_OF_SEQ; EL_LIST_OF_SEQ] THEN
     X_GEN_TAC `m:num` THEN REWRITE_TAC[GSYM LE_SUC_LT] THEN
     SIMP_TAC[LE_EXISTS; LEFT_IMP_EXISTS_THM] THEN
@@ -11590,7 +11883,7 @@ let MEASURABLE_ON_LIFT_INV = prove
         REWRITE_TAC[EXTENSION; IN_IMAGE; o_THM; LIFT_DROP; IN_ELIM_THM] THEN
         REWRITE_TAC[LIFT_EQ; EXISTS_LIFT; LIFT_DROP; IN_DELETE;
                     GSYM LIFT_NUM] THEN
-        ASM_SMT_TAC[REAL_INV_INV; REAL_INV_EQ_0]]]) in
+        ASM_MESON_TAC[REAL_INV_INV; REAL_INV_EQ_0]]]) in
   REPEAT STRIP_TAC THEN
   MATCH_MP_TAC(REWRITE_RULE[IMP_IMP] MEASURABLE_ON_SPIKE_SET) THEN
   EXISTS_TAC `{x:real^N | x IN s /\ ~(f x = &0)}` THEN CONJ_TAC THENL
@@ -12082,9 +12375,9 @@ let PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE = prove
         ==> ((!t. lebesgue_measurable t /\ t SUBSET s
                   ==> lebesgue_measurable (IMAGE f t)) <=>
              (!t. negligible t /\ t SUBSET s ==> negligible (IMAGE f t)))`,
-  SMT_TAC[LEBESGUE_MEASURABLE_CONTINUOUS_IMAGE;
-          NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE;
-          PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE]);;
+  MESON_TAC[LEBESGUE_MEASURABLE_CONTINUOUS_IMAGE;
+            PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE;
+            NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE]);;
 
 let PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT = prove
  (`!f:real^M->real^N.
@@ -12093,9 +12386,9 @@ let PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT = prove
                   ==> lebesgue_measurable (IMAGE f t)) <=>
              (!t. negligible t /\ t SUBSET s
                   ==> lebesgue_measurable(IMAGE f t)))`,
-  SMT_TAC[NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE;
-          PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE;
-          PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE]);;
+  SIMP_TAC[PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE] THEN
+  MESON_TAC[PRESERVES_LEBESGUE_MEASURABLE_IMP_PRESERVES_NEGLIGIBLE;
+            NEGLIGIBLE_IMP_LEBESGUE_MEASURABLE]);;
 
 let LEBESGUE_MEASURABLE_DIFFERENTIABLE_IMAGE = prove
  (`!f:real^M->real^N s.
@@ -12131,7 +12424,7 @@ let MEASURABLE_LINEAR_IMAGE_GEN = prove
     MATCH_MP_TAC NEGLIGIBLE_DIFFERENTIABLE_IMAGE_LOWDIM THEN
     ASM_SIMP_TAC[DIFFERENTIABLE_ON_LINEAR];
     ASM_CASES_TAC `!x y. (f:real^M->real^N) x = f y ==> x = y` THENL
-     [ASM_SMT_TAC[MEASURABLE_LINEAR_IMAGE_EQ_GEN]; ALL_TAC] THEN
+     [ASM_MESON_TAC[MEASURABLE_LINEAR_IMAGE_EQ_GEN]; ALL_TAC] THEN
     MATCH_MP_TAC NEGLIGIBLE_IMP_MEASURABLE THEN
     MATCH_MP_TAC NEGLIGIBLE_LOWDIM THEN
     MP_TAC(ISPECL [`f:real^M->real^N`; `(:real^M)`]
@@ -12392,7 +12685,7 @@ let MEASURABLE_ON_CONTINUOUS_COMPOSE_REV = prove
   REPLICATE_TAC 4 (DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
   MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ]
    (REWRITE_RULE[CONJ_ASSOC] MEASURABLE_ON_COMPOSE_REV)) THEN
-  ASM_SMT_TAC[PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT]);;
+  ASM_MESON_TAC[PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE_ALT]);;
 
 let MEASURABLE_ON_COMPOSE_GEN = prove
  (`!f:real^N->real^P g:real^M->real^N s t.
@@ -12425,7 +12718,9 @@ let MEASURABLE_ON_COMPOSE_ALT = prove
       g measurable_on s /\
       f measurable_on t
       ==> (f o g) measurable_on s`,
-  SMT_TAC[DOUBLE_LEBESGUE_MEASURABLE_ON; MEASURABLE_ON_COMPOSE_GEN]);;
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURABLE_ON_COMPOSE_GEN THEN
+  EXISTS_TAC `t:real^N->bool` THEN ASM_REWRITE_TAC[] THEN
+  ASM_SIMP_TAC[DOUBLE_LEBESGUE_MEASURABLE_ON]);;
 
 let MEASURABLE_ON_CONTINUOUS_COMPOSE = prove
  (`!f:real^N->real^P g:real^M->real^N s t.
@@ -12552,7 +12847,7 @@ let MEASURABLE_EQ_ALMOST_BAIRE2 = prove
       DISCH_THEN(X_CHOOSE_THEN `q:real` STRIP_ASSUME_TAC) THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `q:real`) THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC MONO_EXISTS THEN
-      ASM_SMT_TAC[REAL_LT_TRANS; REAL_LT_IMP_LE; REAL_LET_TRANS];
+      ASM_MESON_TAC[REAL_LT_TRANS; REAL_LT_IMP_LE; REAL_LET_TRANS];
       MATCH_MP_TAC COUNTABLE_INTERSECTION_OF_INTERS THEN
       SIMP_TAC[SIMPLE_IMAGE; COUNTABLE_IMAGE; COUNTABLE_RESTRICT;
                COUNTABLE_RATIONAL; FORALL_IN_IMAGE] THEN
@@ -12571,7 +12866,7 @@ let MEASURABLE_EQ_ALMOST_BAIRE2 = prove
       REWRITE_TAC[CLOSED_CBALL] THEN
       GEN_TAC THEN MATCH_MP_TAC CONTINUOUS_SUB THEN
       REWRITE_TAC[ETA_AX] THEN
-      ASM_SMT_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV]];
+      ASM_MESON_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_AT; OPEN_UNIV; IN_UNIV]];
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `g:real^M->real^N` THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC `k:real^M->bool` THEN
@@ -13220,7 +13515,7 @@ let WIENER_COVERING_LEMMA_BALLS = prove
     CONV_TAC NORM_ARITH;
     DISCH_THEN(X_CHOOSE_THEN `c:A->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `(n:A) INSERT c` THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[PAIRWISE_INSERT; IMAGE_CLAUSES; UNIONS_INSERT] THEN
     ASM SET_TAC[]]);;
 
@@ -13272,7 +13567,7 @@ let WIENER_COVERING_LEMMA_CBALLS = prove
     CONV_TAC NORM_ARITH;
     DISCH_THEN(X_CHOOSE_THEN `c:A->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `(n:A) INSERT c` THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_REWRITE_TAC[PAIRWISE_INSERT; IMAGE_CLAUSES; UNIONS_INSERT] THEN
     ASM SET_TAC[]]);;
 
@@ -13323,11 +13618,11 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
      [ASM SET_TAC[];
       X_GEN_TAC `i:A` THEN DISCH_TAC THEN
       TRANS_TAC REAL_LE_TRANS `B / &2 pow n` THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+      CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
       REWRITE_TAC[real_div] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
       CONJ_TAC THENL
        [SUBGOAL_THEN `&0 < r(i:A) /\ r i <= B` MP_TAC THENL
-         [ASM_SMT_TAC[]; REAL_ARITH_TAC];
+         [ASM SET_TAC[]; REAL_ARITH_TAC];
         REWRITE_TAC[REAL_INV_POW] THEN MATCH_MP_TAC REAL_POW_MONO_INV THEN
         CONV_TAC REAL_RAT_REDUCE_CONV THEN ARITH_TAC];
       REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM SET_TAC[];
@@ -13335,7 +13630,7 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
       ALL_TAC] THEN
     X_GEN_TAC `i:A` THEN STRIP_TAC THEN
     ASM_CASES_TAC `B / &2 pow n < r(i:A)` THENL
-     [ASM_SMT_TAC[]; RULE_ASSUM_TAC(REWRITE_RULE[REAL_NOT_LT])] THEN
+     [ASM SET_TAC[]; RULE_ASSUM_TAC(REWRITE_RULE[REAL_NOT_LT])] THEN
     MATCH_MP_TAC(MESON[]
      `(!j. P j ==> Q j ==> R j) /\ (?j. P j /\ Q j)
       ==> (?j. P j /\ Q j /\ R j)`) THEN
@@ -13349,7 +13644,7 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
             ==> !z. dist(i,z) <= r ==> dist(j,z) < &5 * s`) THEN
       TRANS_TAC REAL_LET_TRANS `B / &2 pow n` THEN ASM_REWRITE_TAC[] THENL
        [MATCH_MP_TAC(REAL_ARITH `&0 < j /\ a <= j ==> a < &2 * j`) THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         REWRITE_TAC[REAL_ARITH `a / b < &2 * c <=> a / &2 / b < c`] THEN
         REWRITE_TAC[real_div; GSYM REAL_MUL_ASSOC; GSYM REAL_INV_MUL] THEN
         REWRITE_TAC[GSYM real_div; GSYM(CONJUNCT2 real_pow)] THEN
@@ -13364,7 +13659,7 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
     REWRITE_TAC[UNIONS_UNION; IMAGE_UNION] THEN
     SUBGOAL_THEN `~(cball((a:A->real^N) i,r i) = {})` MP_TAC THENL
      [ASM_SIMP_TAC[CBALL_EQ_EMPTY; REAL_NOT_LT]; ASM SET_TAC[]] THEN
-    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM SET_TAC[];
     REWRITE_TAC[FORALL_AND_THM; LEFT_IMP_EXISTS_THM] THEN
     X_GEN_TAC `c:num->A->bool` THEN STRIP_TAC THEN
     EXISTS_TAC `UNIONS (IMAGE (c:num->A->bool) (:num))` THEN
@@ -13396,7 +13691,7 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
       MATCH_MP_TAC WLOG_LE THEN CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC(MESON[]
        `(!x y. P x y ==> Q x y) ==> (!x y. P x y ==> Q x y \/ R x y)`) THEN
-      MATCH_MP_TAC TRANSITIVE_STEPWISE_LE THEN ASM_SMT_TAC[];
+      MATCH_MP_TAC TRANSITIVE_STEPWISE_LE THEN ASM SET_TAC[];
       X_GEN_TAC `i:A` THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`inv(&2)`; `(r:A->real) i / B`] REAL_ARCH_POW_INV) THEN
       SUBGOAL_THEN `&0 < (r:A->real) i /\ r i <= B` STRIP_ASSUME_TAC THENL
@@ -13406,7 +13701,7 @@ let VITALI_COVERING_LEMMA_CBALLS_BALLS = prove
       REWRITE_TAC[GSYM REAL_INV_POW] THEN
       REWRITE_TAC[ONCE_REWRITE_RULE[REAL_MUL_SYM] (GSYM real_div)] THEN
       CONV_TAC REAL_RAT_REDUCE_CONV THEN
-      REWRITE_TAC[UNIONS_IMAGE; IN_UNIV; IN_ELIM_THM] THEN ASM_SMT_TAC[]]]);;
+      REWRITE_TAC[UNIONS_IMAGE; IN_UNIV; IN_ELIM_THM] THEN ASM SET_TAC[]]]);;
 
 let VITALI_COVERING_LEMMA_CBALLS = prove
  (`!s a:A->real^N r k B.
@@ -13477,7 +13772,7 @@ let VITALI_COVERING_THEOREM_CBALLS = prove
     ABBREV_TAC `k' = {i | i IN k /\ (r:A->real) i <= &1}` THEN
     FIRST_X_ASSUM(MP_TAC o SPECL
      [`k':A->bool`; `a:A->real^N`; `r:A->real`; `s:real^N->bool`]) THEN
-    ANTS_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    ANTS_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN REWRITE_TAC[IN_ELIM_THM] THEN
     ASM_MESON_TAC[REAL_ARITH
@@ -13530,7 +13825,7 @@ let VITALI_COVERING_THEOREM_CBALLS = prove
      [REPEAT(FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE LAND_CONV [dist])) THEN
       CONV_TAC NORM_ARITH;
       MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
-      ASM_SMT_TAC[]];
+      ASM SET_TAC[]];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`IMAGE (\i. cball((a:A->real^N) i,r i)) d`;
@@ -13567,7 +13862,7 @@ let VITALI_COVERING_THEOREM_CBALLS = prove
     FIRST_X_ASSUM(MP_TAC o SPEC `i:A`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `j:A` STRIP_ASSUME_TAC) THEN
     REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM] THEN EXISTS_TAC `j:A` THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     REWRITE_TAC[IN_DIFF] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
      `DISJOINT s (UNIONS (IMAGE f k))
@@ -13644,11 +13939,11 @@ let VITALI_COVERING_THEOREM_BALLS = prove
     SIMP_TAC[REWRITE_RULE[SUBSET] BALL_SUBSET_CBALL] THEN ASM_REAL_ARITH_TAC;
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:A->bool` THEN
     REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
-     [ASM_SMT_TAC[];
+     [ASM SET_TAC[];
       FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
         PAIRWISE_IMP)) THEN
       REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
-      ASM_SMT_TAC[BALL_SUBSET_CBALL; SET_RULE
+      ASM_MESON_TAC[BALL_SUBSET_CBALL; SET_RULE
        `s SUBSET s' /\ t SUBSET t' /\ DISJOINT s' t' ==> DISJOINT s t`];
       MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN
       EXISTS_TAC `s DIFF UNIONS {cball((a:A->real^N) i,r i) | i IN c} UNION
@@ -13815,7 +14110,7 @@ let NEGLIGIBLE_EQ_ZERO_DENSITY_ALT = prove
       MATCH_MP_TAC(REAL_ARITH `x = y ==> x <= e ==> y <= e`) THEN
       MATCH_MP_TAC MEASURE_NEGLIGIBLE_SYMDIFF] THEN
      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        NEGLIGIBLE_SUBSET)) THEN SMT_TAC[]] THEN
+        NEGLIGIBLE_SUBSET)) THEN SET_TAC[]] THEN
   MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
   ASM_SIMP_TAC[COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
   ONCE_REWRITE_TAC[CONJ_SYM] THEN
@@ -13823,14 +14118,14 @@ let NEGLIGIBLE_EQ_ZERO_DENSITY_ALT = prove
   X_GEN_TAC `d:real^N#real->bool` THEN STRIP_TAC THEN
   W(MP_TAC o PART_MATCH (lhand o rand)
     MEASURE_UNIONS_LE_IMAGE o lhand o snd) THEN
-  ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
   TRANS_TAC REAL_LE_TRANS
    `sum d (\p:real^N#real.
                 e / measure(ball(z:real^N,&1)) * measure(ball p))` THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
+    REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM SET_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[SUM_LMUL] THEN
   ONCE_REWRITE_TAC[REAL_ARITH `a / b * c:real = (a * c) / b`] THEN
@@ -13842,10 +14137,10 @@ let NEGLIGIBLE_EQ_ZERO_DENSITY_ALT = prove
     MATCH_MP_TAC MEASURE_DISJOINT_UNIONS_IMAGE THEN
     ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
      [REWRITE_TAC[FORALL_PAIR_THM; MEASURABLE_BALL]; ALL_TAC] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[];
+    RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM SET_TAC[];
     MATCH_MP_TAC MEASURE_SUBSET THEN
     REWRITE_TAC[MEASURABLE_BALL; UNIONS_SUBSET; FORALL_IN_IMAGE] THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC MEASURABLE_UNIONS THEN
     ASM_SIMP_TAC[FORALL_IN_IMAGE; FORALL_PAIR_THM;
                  MEASURABLE_BALL; FINITE_IMAGE]]);;
@@ -13907,7 +14202,7 @@ let LEBESGUE_MEASURABLE_POINTS_OF_CONVERGENCE = prove
     ASM_CASES_TAC `(z:real^M) IN s` THEN ASM_REWRITE_TAC[] THEN
     W(MP_TAC o PART_MATCH (lhand o rand)
       FORALL_POS_MONO_1_EQ o lhand o snd) THEN
-    ANTS_TAC THENL [SMT_TAC[REAL_LT_TRANS]; DISCH_THEN SUBST1_TAC] THEN
+    ANTS_TAC THENL [MESON_TAC[REAL_LT_TRANS]; DISCH_THEN SUBST1_TAC] THEN
     MATCH_MP_TAC(MESON[]
      `(!n. P n ==> Q n) /\ (!n. Q(n + 1) ==> P n)
       ==> ((!n. P n) <=> (!n. Q n))`) THEN
@@ -14853,7 +15148,7 @@ let MEASURABLE_ON_PARTIAL_DERIVATIVES = prove
         MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] LIM_TRANSFORM_EVENTUALLY) THEN
         MATCH_MP_TAC ALWAYS_EVENTUALLY THEN X_GEN_TAC `n:num` THEN
         EXPAND_TAC "z" THEN REWRITE_TAC[o_DEF] THEN
-        ASM_SMT_TAC[LINEAR_CMUL]]]) in
+        ASM_MESON_TAC[LINEAR_CMUL]]]) in
   REPLICATE_TAC 3 GEN_TAC THEN
   MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
   REPEAT STRIP_TAC THEN ASM_SIMP_TAC
@@ -14966,7 +15261,7 @@ let MEASURABLE_ON_PARTIAL_DERIVATIVES = prove
     MATCH_MP_TAC CONTINUOUS_ON_SUB THEN REWRITE_TAC[CONTINUOUS_ON_CONST] THEN
     SIMP_TAC[MATRIX_VECTOR_MUL_LINEAR; LINEAR_CONTINUOUS_ON] THEN
     REWRITE_TAC[CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN] THEN
-    ASM_SMT_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN; differentiable];
+    ASM_MESON_TAC[DIFFERENTIABLE_IMP_CONTINUOUS_WITHIN; differentiable];
     ALL_TAC] THEN
   MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC
    `{x | x IN s /\
@@ -15538,7 +15833,7 @@ let LUZIN = prove
   REPEAT CONJ_TAC THENL
    [MATCH_MP_TAC COMPACT_INTERS THEN
     ASM_SIMP_TAC[FORALL_IN_GSPEC; COMPACT_UNION] THEN SET_TAC[];
-    REWRITE_TAC[INTERS_GSPEC] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[INTERS_GSPEC] THEN ASM SET_TAC[];
     REWRITE_TAC[DIFF_INTERS; SET_RULE
      `{f y | y IN {g x | x IN s}} = {f(g x) | x IN s}`] THEN
     MATCH_MP_TAC(REAL_ARITH `&0 < e /\ x <= e / &2 ==> x < e`) THEN
@@ -15792,7 +16087,7 @@ let LUZIN_SIGMA = prove
      X_GEN_TAC `b:real^M` THEN DISCH_TAC THEN
      X_GEN_TAC `l:real^M->bool` THEN REPEAT DISCH_TAC THEN
      ASM_CASES_TAC `a:real^M = b` THENL
-      [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+      [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM SET_TAC[]; ALL_TAC] THEN
      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [CART_EQ]) THEN
      REWRITE_TAC[NOT_FORALL_THM; NOT_IMP] THEN
      DISCH_THEN(X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC) THEN
@@ -15977,7 +16272,7 @@ let LEBESGUE_MEASURABLE_PREIMAGE_CARD_LE = prove
        [REWRITE_TAC[SUBSET; INTERS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
         GEN_TAC THEN STRIP_TAC THEN MATCH_MP_TAC CARD_LE_UNIONS_CHAIN THEN
         ASM_REWRITE_TAC[RIGHT_FORALL_IMP_THM; IMP_CONJ; FORALL_IN_GSPEC] THEN
-        MATCH_MP_TAC WLOG_LE THEN CONJ_TAC THENL [SMT_TAC[]; ALL_TAC] THEN
+        MATCH_MP_TAC WLOG_LE THEN CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
         SUBGOAL_THEN `!m n. m <= n ==> (c:num->real^M->bool) m SUBSET c n`
         MP_TAC THENL [MATCH_MP_TAC TRANSITIVE_STEPWISE_LE; SET_TAC[]] THEN
         ASM_REWRITE_TAC[] THEN SET_TAC[];
@@ -16149,7 +16444,7 @@ let LEBESGUE_MEASURABLE_DOMAIN_OF_INJECTIVITY = prove
       EXISTS_TAC `(a:real^M) INSERT t` THEN
       ASM_REWRITE_TAC[LEBESGUE_MEASURABLE_INSERT] THEN ASM SET_TAC[];
       EXISTS_TAC `t:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
-      ASM_SMT_TAC[]]]);;
+      ASM SET_TAC[]]]);;
 
 let BOREL_DOMAIN_OF_INJECTIVITY = prove
  (`!f:real^M->real^N s.
@@ -16441,7 +16736,13 @@ let BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY_OUTER = prove
                          ==> ?u. IMAGE f t SUBSET u /\
                                  measurable u /\ measure u < e)
         ==> (!t. t SUBSET s /\ negligible t ==> negligible(IMAGE f t))`,
-  SMT_TAC[MEASURE_EQ_0; NEGLIGIBLE_IMP_MEASURABLE; NEGLIGIBLE_OUTER]);;
+  REPEAT GEN_TAC THEN DISCH_THEN(LABEL_TAC "*") THEN
+  REPEAT STRIP_TAC THEN REWRITE_TAC[NEGLIGIBLE_OUTER] THEN
+  X_GEN_TAC `e:real` THEN DISCH_TAC THEN
+  REMOVE_THEN "*" (MP_TAC o SPEC `e:real`) THEN
+  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN
+  FIRST_X_ASSUM MATCH_MP_TAC THEN
+  ASM_SIMP_TAC[MEASURE_EQ_0; NEGLIGIBLE_IMP_MEASURABLE]);;
 
 let BANACH_SPROPERTY_IMP_LUZIN_NPROPERTY = prove
  (`!f:real^M->real^N s.
@@ -16578,9 +16879,9 @@ let BANACH_SPROPERTY_IMP_FINITE_PREIMAGES = prove
      [MATCH_MP_TAC(TAUT
        `r /\ s /\ (q ==> p) /\ q ==> p /\ q /\ r /\ s`) THEN
       CONJ_TAC THENL [ASM SET_TAC[]; ASM_SIMP_TAC[SUBSET_REFL]] THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[SUBSET_TRANS; SUBSET_DIFF]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[SUBSET_TRANS; SUBSET_DIFF]; ALL_TAC] THEN
       CONJ_TAC THENL
-       [ASM_SMT_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET; SUBSET_DIFF];
+       [ASM_MESON_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET; SUBSET_DIFF];
         MATCH_MP_TAC LEBESGUE_MEASURABLE_DIFF THEN ASM_REWRITE_TAC[] THEN
         MATCH_MP_TAC LEBESGUE_MEASURABLE_UNIONS THEN
         ASM_SIMP_TAC[FORALL_IN_GSPEC; MEASURABLE_IMP_LEBESGUE_MEASURABLE] THEN
@@ -16594,7 +16895,7 @@ let BANACH_SPROPERTY_IMP_FINITE_PREIMAGES = prove
     ANTS_TAC THENL
      [ASM_SIMP_TAC[SUBSET_REFL] THEN MATCH_MP_TAC MEASURABLE_DIFF THEN
       CONJ_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THENL
-       [REWRITE_TAC[SUBSET_DIFF]; ASM_SMT_TAC[]] THEN
+       [REWRITE_TAC[SUBSET_DIFF]; ASM SET_TAC[]] THEN
       MATCH_MP_TAC MEASURABLE_DIFF THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC MEASURABLE_UNIONS THEN ASM_SIMP_TAC[FORALL_IN_GSPEC] THEN
       ONCE_REWRITE_TAC[SIMPLE_IMAGE_GEN] THEN
@@ -16641,7 +16942,7 @@ let BANACH_SPROPERTY_IMP_FINITE_PREIMAGES = prove
     DISCH_THEN(MP_TAC o GEN `n:num` o SPEC `(c:num->real^M->bool) n`) THEN
     ASM_REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; REAL_NOT_LT] THEN
     MATCH_MP_TAC(MESON[] `(!n. P n) /\ ~(!n. ~Q n) ==> ?n. P n /\ Q n`) THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[REAL_NOT_LT]] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[REAL_NOT_LT]] THEN
     DISCH_TAC THEN
     MP_TAC(ISPEC `measure(s:real^M->bool) / d` REAL_ARCH_LT) THEN
     REWRITE_TAC[NOT_EXISTS_THM; REAL_NOT_LT] THEN X_GEN_TAC `n:num` THEN
@@ -16748,7 +17049,7 @@ let ABSOLUTELY_CONTINUOUS_MEASURE_IMAGE = prove
      [MATCH_MP_TAC INTERS_SUBSET THEN
       ONCE_REWRITE_TAC[SIMPLE_IMAGE] THEN
       REWRITE_TAC[EMPTY_UNIONS; IMAGE_EQ_EMPTY; FORALL_IN_IMAGE] THEN
-      REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN ASM_SMT_TAC[];
+      REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN ASM SET_TAC[];
       REWRITE_TAC[NEGLIGIBLE_OUTER] THEN X_GEN_TAC `d:real` THEN DISCH_TAC THEN
       MP_TAC(ISPECL [`inv(&2)`; `d:real`] REAL_ARCH_POW_INV) THEN
       ASM_REWRITE_TAC[REAL_POW_INV] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
@@ -16777,7 +17078,7 @@ let ABSOLUTELY_CONTINUOUS_MEASURE_IMAGE = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
         ASM_SIMP_TAC[FINITE_NUMSEG; SUBSET; IN_NUMSEG; MEASURE_POS_LE] THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         TRANS_TAC REAL_LE_TRANS `sum(SUC N..M) (\n. inv(&2 pow n))` THEN
         ASM_SIMP_TAC[SUM_LE_NUMSEG; REAL_LT_IMP_LE] THEN
         REWRITE_TAC[SUM_GP; REAL_INV_POW] THEN
@@ -16807,8 +17108,8 @@ let ABSOLUTELY_CONTINUOUS_MEASURE_IMAGE = prove
   REWRITE_TAC[IN_IMAGE] THEN
   DISCH_THEN(X_CHOOSE_THEN `x:real^M` STRIP_ASSUME_TAC) THEN
   REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `x:real^M`)) THEN
-  REPEAT(ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC]) THEN
-  ASM_SMT_TAC[LE_TRANS]);;
+  REPEAT(ANTS_TAC THENL [ASM SET_TAC[]; DISCH_TAC]) THEN
+  ASM_MESON_TAC[LE_TRANS]);;
 
 let ABSOLUTELY_CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_GEN = prove
  (`!f:real^N->real^N s.
@@ -17149,7 +17450,7 @@ let MEASURABLE_LOCALLY_LIPSCHITZ_IMAGE,MEASURE_LOCALLY_LIPSCHITZ_IMAGE =
     W(MP_TAC o PART_MATCH (rand o rand) MEASURE_DISJOINT_UNIONS_IMAGE o
         lhand o snd) THEN
     ASM_REWRITE_TAC[FORALL_PAIR_THM; MEASURABLE_BALL] THEN ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[];
+     [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM SET_TAC[];
       DISCH_THEN(SUBST1_TAC o SYM)] THEN
     MATCH_MP_TAC MEASURE_SUBSET THEN
     ASM_SIMP_TAC[MEASURABLE_UNIONS; FORALL_IN_IMAGE; FORALL_PAIR_THM;
@@ -17335,7 +17636,7 @@ let MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE,
         ONCE_REWRITE_TAC[TAUT `(p /\ q) /\ r <=> r /\ p /\ q`] THEN
         REWRITE_TAC[UNWIND_THM2; VECTOR_ARITH
          `x:real^N = a + b <=> b = x - a`] THEN
-        REWRITE_TAC[IN_BALL_0; GSYM dist] THEN ASM_SMT_TAC[DIST_SYM];
+        REWRITE_TAC[IN_BALL_0; GSYM dist] THEN ASM_MESON_TAC[DIST_SYM];
         DISCH_THEN(SUBST1_TAC o SYM) THEN
         MATCH_MP_TAC LEBESGUE_MEASURABLE_LINEAR_IMAGE_GEN THEN
         REWRITE_TAC[LE_REFL; LINEAR_SCALING] THEN
@@ -17412,14 +17713,14 @@ let MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE,
     ASM_REWRITE_TAC[LE_REFL] THEN MATCH_MP_TAC DIFFERENTIABLE_ON_SUBSET THEN
     EXISTS_TAC `s:real^N->bool` THEN
     REWRITE_TAC[SUBSET_DIFF; differentiable_on; differentiable] THEN
-    ASM_SMT_TAC[]] THEN
+    ASM_MESON_TAC[]] THEN
   REWRITE_TAC[INTER_UNIONS; SIMPLE_IMAGE; GSYM IMAGE_o; IMAGE_UNIONS] THEN
   MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
   ASM_SIMP_TAC[SIMPLE_IMAGE; COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
   REWRITE_TAC[o_DEF] THEN CONJ_TAC THENL
    [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
      `s SUBSET t ==> (!x. x IN t ==> P x) ==> (!x. x IN s ==> P x)`)) THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   ONCE_REWRITE_TAC[CONJ_SYM] THEN REWRITE_TAC[FORALL_FINITE_SUBSET_IMAGE] THEN
   X_GEN_TAC `k:real^N#real->bool` THEN STRIP_TAC THEN
@@ -17428,7 +17729,7 @@ let MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE,
   ASM_REWRITE_TAC[MEASURABLE_BALL] THEN ANTS_TAC THENL
    [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
      `s SUBSET t ==> (!x. x IN t ==> P x) ==> (!x. x IN s ==> P x)`)) THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM SET_TAC[];
     MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS)] THEN
   TRANS_TAC REAL_LE_TRANS
    `sum k (\a:real^N#real. (B + e) * measure(ball a))` THEN
@@ -17436,7 +17737,7 @@ let MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE,
    [MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[] THEN
     REPEAT(FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
      `s SUBSET t ==> (!x. x IN t ==> P x) ==> (!x. x IN s ==> P x)`))) THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[FORALL_IN_GSPEC; o_THM] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[SUM_LMUL] THEN MATCH_MP_TAC REAL_LE_LMUL THEN
   CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -17445,7 +17746,7 @@ let MEASURABLE_BOUNDED_DIFFERENTIABLE_IMAGE,
   W(MP_TAC o PART_MATCH (rand o rand) MEASURE_DISJOINT_UNIONS_IMAGE o
       lhand o snd) THEN
   ASM_REWRITE_TAC[FORALL_PAIR_THM; MEASURABLE_BALL] THEN ANTS_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[];
+   [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM SET_TAC[];
     DISCH_THEN(SUBST1_TAC o SYM)] THEN
   MATCH_MP_TAC MEASURE_SUBSET THEN
   ASM_SIMP_TAC[MEASURABLE_UNIONS; FORALL_IN_IMAGE; FORALL_PAIR_THM;
@@ -17613,7 +17914,7 @@ let MEASURABLE_DIFFERENTIABLE_IMAGE,MEASURE_DIFFERENTIABLE_IMAGE =
       W(MP_TAC o PART_MATCH (lhs o rand) VSUM_IMAGE_NONZERO o rand o snd) THEN
       REWRITE_TAC[FINITE_NUMSEG] THEN ANTS_TAC THENL
        [MATCH_MP_TAC WLOG_LT THEN REWRITE_TAC[] THEN
-        CONJ_TAC THENL [SMT_TAC[]; ALL_TAC] THEN
+        CONJ_TAC THENL [MESON_TAC[]; ALL_TAC] THEN
         REWRITE_TAC[ARITH_RULE `k < n <=> k + 1 <= n`] THEN
         REWRITE_TAC[GSYM REAL_OF_NUM_LE; GSYM REAL_OF_NUM_ADD] THEN
         MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN
@@ -17788,12 +18089,12 @@ let NEGLIGIBLE_DIFFERENTIABLE_PREIMAGE = prove
      `IMAGE (g:real^N->real^M) (IMAGE (f:real^M->real^N) v INTER t)` THEN
     CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC NEGLIGIBLE_LOCALLY_LIPSCHITZ_IMAGE THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[LE_REFL]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[LE_REFL]; ALL_TAC] THEN
     ASM_SIMP_TAC[IN_INTER; IMP_CONJ; FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[NEGLIGIBLE_SUBSET; INTER_SUBSET]; ALL_TAC] THEN
     X_GEN_TAC `x:real^M` THEN REPEAT DISCH_TAC THEN
     EXISTS_TAC `ball((f:real^M->real^N) x,&1)` THEN
-    REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL; REAL_LT_01] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[OPEN_BALL; CENTRE_IN_BALL; REAL_LT_01] THEN ASM_MESON_TAC[];
     REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_UNIV; UNIONS_GSPEC] THEN
     X_GEN_TAC `x:real^M` THEN SIMP_TAC[] THEN
     DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
@@ -17803,7 +18104,7 @@ let NEGLIGIBLE_DIFFERENTIABLE_PREIMAGE = prove
         LINEAR_INJECTIVE_LEFT_INVERSE) THEN
     ASM_REWRITE_TAC[GSYM FULL_RANK_INJECTIVE] THEN
     ASM_SIMP_TAC[MATRIX_VECTOR_MUL_LINEAR; MATRIX_WORKS] THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[ETA_AX]] THEN
+    ANTS_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[ETA_AX]] THEN
     DISCH_THEN(X_CHOOSE_THEN `g:real^N->real^M` MP_TAC) THEN
     DISCH_THEN(MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ_ALT]
         LINEAR_INVERTIBLE_BOUNDED_BELOW_POS)) THEN
@@ -17879,7 +18180,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[MEASURABLE_ON_UNIV] THEN GEN_TAC THEN
         COND_CASES_TAC THEN REWRITE_TAC[DROP_VEC; REAL_POS] THEN ASM SET_TAC[];
-        MATCH_MP_TAC MONO_EXISTS THEN SMT_TAC[]];
+        MATCH_MP_TAC MONO_EXISTS THEN MESON_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN
      `!n y. lebesgue_measurable
@@ -17899,7 +18200,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
         ALL_TAC] THEN
       MATCH_MP_TAC LEBESGUE_MEASURABLE_DIFFERENTIABLE_IMAGE THEN
       ASM_REWRITE_TAC[LE_REFL; differentiable_on; differentiable] THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC] THEN
     SUBGOAL_THEN
      `!k. (h:num->real^N->real^1) k integrable_on IMAGE (g:real^N->real^N) s /\
@@ -17910,7 +18211,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
      [X_GEN_TAC `n:num` THEN
       ABBREV_TAC `r = IMAGE ((h:num->real^N->real^1) n) (:real^N)` THEN
       SUBGOAL_THEN `FINITE(r:real^1->bool)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM_MESON_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN
        `(h:num->real^N->real^1) n =
         \x. vsum r (\y. drop y % indicator {x | h n x = y} x)`
@@ -18043,7 +18344,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
             COND_CASES_TAC THEN ASM_REWRITE_TAC[VECTOR_MUL_RZERO; NORM_0] THEN
             REWRITE_TAC[NORM_1; DROP_CMUL; DROP_VEC; REAL_MUL_RID] THEN
             REWRITE_TAC[REAL_ARITH `abs x <= x <=> &0 <= x`] THEN
-            ASM_SMT_TAC[]];
+            ASM SET_TAC[]];
           DISCH_THEN SUBST1_TAC THEN
           REWRITE_TAC[DROP_VSUM; o_DEF] THEN MATCH_MP_TAC SUM_LE THEN
           ASM_SIMP_TAC[]]];
@@ -18096,7 +18397,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
       EXISTS_TAC `b:real` THEN ASM_REWRITE_TAC[] THEN
       X_GEN_TAC `n:num` THEN
       REWRITE_TAC[NORM_1; real_abs] THEN ASM_SIMP_TAC[INTEGRAL_DROP_POS] THEN
-      ASM_SMT_TAC[REAL_LE_TRANS];
+      ASM_MESON_TAC[REAL_LE_TRANS];
       STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC(ISPEC `sequentially` LIM_DROP_UBOUND) THEN
       EXISTS_TAC
@@ -18147,7 +18448,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
         REWRITE_TAC[IN_ELIM_THM] THEN DISCH_THEN(ASSUME_TAC o CONJUNCT1) THEN
         EXISTS_TAC `(g':real^N->real^N->real^N) x` THEN
         MATCH_MP_TAC HAS_DERIVATIVE_WITHIN_SUBSET THEN
-        EXISTS_TAC `s:real^N->bool` THEN ASM_SMT_TAC[];
+        EXISTS_TAC `s:real^N->bool` THEN ASM SET_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `(\x:real^N. (f:real^N->real^1)(g x)) measurable_on s'`
       MP_TAC THENL
@@ -18224,7 +18525,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
           REWRITE_TAC[REAL_ABS_ZERO] THEN X_GEN_TAC `x:real^N` THEN
           SIMP_TAC[RANK_EQ_FULL_DET] THEN STRIP_TAC THEN
           MATCH_MP_TAC HAS_DERIVATIVE_WITHIN_SUBSET THEN
-          EXISTS_TAC `s:real^N->bool` THEN ASM_SMT_TAC[]];
+          EXISTS_TAC `s:real^N->bool` THEN ASM SET_TAC[]];
         ONCE_REWRITE_TAC[GSYM INTEGRABLE_RESTRICT_UNIV] THEN
         FIRST_X_ASSUM(MP_TAC o
          GEN_REWRITE_RULE I [GSYM INTEGRABLE_RESTRICT_UNIV]) THEN
@@ -18257,7 +18558,7 @@ let ABSOLUTELY_INTEGRABLE_ON_IMAGE,INTEGRAL_ON_IMAGE_DROP_UBOUND_LE =
       SIMP_TAC[IN_ELIM_THM; LE_REFL; DET_EQ_0_RANK] THEN
       X_GEN_TAC `x:real^N` THEN STRIP_TAC THEN
       MATCH_MP_TAC HAS_DERIVATIVE_WITHIN_SUBSET THEN
-      EXISTS_TAC `s:real^N->bool` THEN ASM_SMT_TAC[]]) in
+      EXISTS_TAC `s:real^N->bool` THEN ASM SET_TAC[]]) in
   let version2 = prove
    (`!f:real^N->real^1 g:real^N->real^N g' s.
           (!x. x IN s ==> (g has_derivative g' x) (at x within s)) /\
@@ -18451,7 +18752,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
       REWRITE_TAC[ABSOLUTELY_INTEGRABLE_0; DROP_VEC] THEN
       ASM_SIMP_TAC[REAL_LE_MUL; REAL_ABS_POS; DROP_CMUL];
       EXISTS_TAC `g':real^N->real^N->real^N` THEN ASM_REWRITE_TAC[] THEN
-      ASM_SMT_TAC[]] THEN
+      ASM SET_TAC[]] THEN
     ASM_SIMP_TAC[GSYM DET_MUL; VECTOR_MUL_ASSOC; GSYM REAL_ABS_MUL] THEN
     X_GEN_TAC `x:real^N` THEN DISCH_TAC THEN CONV_TAC SYM_CONV THEN
     GEN_REWRITE_TAC RAND_CONV [GSYM VECTOR_MUL_LID] THEN
@@ -18472,7 +18773,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
     REPEAT STRIP_TAC THEN REWRITE_TAC[HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
     SPEC_TAC(`b:real^1`,`b:real^1`) THEN
     REWRITE_TAC[FORALL_LIFT; GSYM DROP_EQ; LIFT_DROP] THEN
-    REWRITE_TAC[SMT[REAL_LE_TRANS; REAL_LE_ANTISYM]
+    REWRITE_TAC[MESON[REAL_LE_TRANS; REAL_LE_ANTISYM]
      `(!b. P x /\ f x = b <=> Q x /\ g x = b) <=>
       (!b. P x /\ f x <= b <=> Q x /\ g x <= b)`] THEN
     GEN_TAC THEN CONV_TAC SYM_CONV THEN MATCH_MP_TAC version0 THEN
@@ -18504,7 +18805,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
      [REPEAT STRIP_TAC THEN
       MATCH_MP_TAC HAS_DERIVATIVE_WITHIN_SUBSET THENL
        [EXISTS_TAC `s:real^N->bool`; EXISTS_TAC `t:real^N->bool`] THEN
-      ASM_REWRITE_TAC[differentiable_on; differentiable] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[differentiable_on; differentiable] THEN ASM SET_TAC[];
       REWRITE_TAC[HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
       DISCH_THEN(LABEL_TAC "+")] THEN
     MP_TAC(ISPECL
@@ -18518,7 +18819,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
      [REPEAT STRIP_TAC THEN
       MATCH_MP_TAC HAS_DERIVATIVE_WITHIN_SUBSET THENL
        [EXISTS_TAC `s:real^N->bool`; EXISTS_TAC `t:real^N->bool`] THEN
-      ASM_REWRITE_TAC[differentiable_on; differentiable] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[differentiable_on; differentiable] THEN ASM SET_TAC[];
       REWRITE_TAC[HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
       DISCH_THEN(LABEL_TAC "-")] THEN
     EQ_TAC THEN STRIP_TAC THENL
@@ -18548,7 +18849,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
         REWRITE_TAC[GSYM REAL_ABS_NZ] THEN
         FIRST_X_ASSUM(MP_TAC o SPEC `(g:real^N->real^N) x`) THEN
         (SUBGOAL_THEN `(g:real^N->real^N) x IN t` ASSUME_TAC THENL
-         [ASM_SMT_TAC[]; ASM_REWRITE_TAC[]]) THEN
+         [ASM SET_TAC[]; ASM_REWRITE_TAC[]]) THEN
         DISCH_THEN(MP_TAC o
           AP_TERM `(det o matrix):(real^N->real^N)->real`) THEN
         RULE_ASSUM_TAC(REWRITE_RULE[has_derivative]) THEN
@@ -18766,7 +19067,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_INVERTIBLE = prove
     X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
     MATCH_MP_TAC HAS_DERIVATIVE_INVERSE_WITHIN THEN
     EXISTS_TAC `(g':real^M->real^M->real^M) x` THEN
-    ASM_SMT_TAC[FUN_IN_IMAGE; CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]) in
+    ASM_MESON_TAC[FUN_IN_IMAGE; CONTINUOUS_ON_EQ_CONTINUOUS_WITHIN]) in
   REPEAT STRIP_TAC THEN
   MP_TAC(ISPECL
    [`f:real^M->real^N`; `g:real^M->real^M`;
@@ -18944,9 +19245,9 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES = prove
            REWRITE_TAC[UNIONS_GSPEC; IN_NUMSEG; LE_0; IN_ELIM_THM] THEN
            GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
            FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [IN_UNIONS]) THEN
-           REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM_SMT_TAC[]]] THEN
+           REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM SET_TAC[]]] THEN
       ONCE_REWRITE_TAC[GSYM INTEGRABLE_RESTRICT_UNIV] THEN
-      MATCH_MP_TAC(SMT[MONOTONE_CONVERGENCE_INCREASING]
+      MATCH_MP_TAC(MESON[MONOTONE_CONVERGENCE_INCREASING]
        `!f. (!k. f k integrable_on s) /\
             (!k x. x IN s ==> drop (f k x) <= drop (f (SUC k) x)) /\
             (!x. x IN s ==> ((\k. f k x) --> g x) sequentially) /\
@@ -18974,7 +19275,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES = prove
           REWRITE_TAC[UNIONS_GSPEC; IN_NUMSEG; LE_0; IN_ELIM_THM] THEN
           GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
           FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [IN_UNIONS]) THEN
-          REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM_SMT_TAC[]];
+          REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM SET_TAC[]];
         ALL_TAC] THEN
       MP_TAC(GEN `n:num` (ISPECL
        [`\x. lift(norm((f:real^M->real^N) x))`; `g:real^M->real^M`;
@@ -19073,9 +19374,9 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES = prove
            REWRITE_TAC[UNIONS_GSPEC; IN_NUMSEG; LE_0; IN_ELIM_THM] THEN
            GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
            FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [IN_UNIONS]) THEN
-           REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM_SMT_TAC[]]] THEN
+           REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM SET_TAC[]]] THEN
       ONCE_REWRITE_TAC[GSYM INTEGRABLE_RESTRICT_UNIV] THEN
-      MATCH_MP_TAC(SMT[MONOTONE_CONVERGENCE_INCREASING]
+      MATCH_MP_TAC(MESON[MONOTONE_CONVERGENCE_INCREASING]
        `!f. (!k. f k integrable_on s) /\
             (!k x. x IN s ==> drop (f k x) <= drop (f (SUC k) x)) /\
             (!x. x IN s ==> ((\k. f k x) --> g x) sequentially) /\
@@ -19105,7 +19406,7 @@ let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES = prove
           REWRITE_TAC[UNIONS_GSPEC; IN_NUMSEG; LE_0; IN_ELIM_THM] THEN
           GEN_TAC THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
           FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [IN_UNIONS]) THEN
-          REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM_SMT_TAC[]];
+          REWRITE_TAC[EXISTS_IN_GSPEC] THEN ASM SET_TAC[]];
         ALL_TAC] THEN
       MP_TAC(GEN `n:num` (ISPECL
        [`\x. lift(norm((f:real^M->real^N) x))`; `g:real^M->real^M`;
@@ -19225,7 +19526,11 @@ let INTEGRAL_CHANGE_OF_VARIABLES = prove
         (\x. abs(det(matrix(g' x))) % f(g x)) absolutely_integrable_on s)
       ==> integral (IMAGE g s) f =
           integral s (\x. abs(det(matrix(g' x))) % f(g x))`,
-  SMT_TAC[HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES]);;
+  REPEAT GEN_TAC THEN
+  ONCE_REWRITE_TAC[TAUT `p /\ q /\ r /\ s <=> (p /\ q /\ r) /\ s`] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES) THEN
+  ASM_MESON_TAC[]);;
 
 let HAS_ABSOLUTE_INTEGRAL_CHANGE_OF_VARIABLES_1 = prove
  (`!f:real^1->real^N g:real^1->real^1 g' s b.
@@ -19693,7 +19998,7 @@ let ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS = prove
     MATCH_MP_TAC CONTINUOUS_ON_CASES THEN
     SIMP_TAC[CLOSED_INTERVAL; GSYM OPEN_CLOSED; OPEN_INTERVAL] THEN
     REWRITE_TAC[CONTINUOUS_ON_CONST] THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]; ASM_SMT_TAC[]];
+     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV]; ASM SET_TAC[]];
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `h:real^M->real^N`] THEN
   REWRITE_TAC[FORALL_IN_UNION; bounded; FORALL_IN_IMAGE; IN_UNIV] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
@@ -19714,11 +20019,11 @@ let ABSOLUTELY_INTEGRABLE_APPROXIMATE_CONTINUOUS = prove
       ASM_REWRITE_TAC[SET_RULE `{x | x IN s} = s`; MEASURABLE_ON_0] THEN
       MATCH_MP_TAC CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
       REWRITE_TAC[LEBESGUE_MEASURABLE_INTERVAL] THEN
-      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       REWRITE_TAC[INTEGRABLE_ON_OPEN_INTERVAL; INTEGRABLE_CONST];
       GEN_TAC THEN COND_CASES_TAC THEN ASM_SIMP_TAC[NORM_0; REAL_LT_IMP_LE]];
     DISCH_TAC] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `(!u v. h absolutely_integrable_on (s INTER interval[u,v])) /\
     (!u v. (h:real^M->real^N) absolutely_integrable_on (s DIFF interval[u,v]))`
@@ -20291,7 +20596,7 @@ let CONTINUOUS_MEASURE_DIFFERENTIABLE_IMAGE_TRANSLATION = prove
                   LEBESGUE_MEASURABLE_COMPACT;
                   LEBESGUE_MEASURABLE_UNION; LEBESGUE_MEASURABLE_DIFF] THEN
      REWRITE_TAC[LE_REFL] THEN MATCH_MP_TAC DIFFERENTIABLE_ON_SUBSET THEN
-     EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+     EXISTS_TAC `s:real^N->bool` THEN ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
      MATCH_MP_TAC MEASURABLE_COMPACT THEN
      MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
      ASM_SIMP_TAC[COMPACT_SUMS; COMPACT_CBALL] THEN
@@ -20744,7 +21049,7 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
      [MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET THEN
       EXISTS_TAC `v:real^N->bool` THEN
       ASM_SIMP_TAC[OPEN_CONNECTED_COMPONENT; LEBESGUE_MEASURABLE_OPEN] THEN
-      ASM_SMT_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET_TRANS];
+      ASM_MESON_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET_TRANS];
       ALL_TAC] THEN
     ANTS_TAC THENL
      [REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -20755,17 +21060,17 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
     ASM_SIMP_TAC[OPEN_CONNECTED_COMPONENT] THEN
     REWRITE_TAC[IN] THEN ASM_REWRITE_TAC[CONNECTED_COMPONENT_REFL_EQ] THEN
     CONJ_TAC THENL
-     [ASM_SMT_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET]; ALL_TAC] THEN
     X_GEN_TAC `y:real^N` THEN GEN_REWRITE_TAC LAND_CONV [GSYM IN] THEN
     DISCH_TAC THEN FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I
      [CONNECTED_IFF_CONNECTED_COMPONENT]) THEN
     REWRITE_TAC[FORALL_IN_IMAGE_2] THEN
     DISCH_THEN(MP_TAC o SPECL [`x:real^N`; `y:real^N`]) THEN ANTS_TAC THENL
-     [ASM_SMT_TAC[IN; CONNECTED_COMPONENT_REFL]; ALL_TAC] THEN
+     [ASM_MESON_TAC[IN; CONNECTED_COMPONENT_REFL]; ALL_TAC] THEN
     MATCH_MP_TAC(SET_RULE `s SUBSET t ==> s x ==> t x`) THEN
     REWRITE_TAC[ETA_AX] THEN MATCH_MP_TAC CONNECTED_COMPONENT_MONO THEN
     MATCH_MP_TAC IMAGE_SUBSET THEN
-    ASM_SMT_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET_TRANS];
+    ASM_MESON_TAC[CONNECTED_COMPONENT_SUBSET; SUBSET_TRANS];
     REPEAT STRIP_TAC] THEN
   REWRITE_TAC[CONNECTED_IFF_CONNECTED_COMPONENT] THEN
   REWRITE_TAC[FORALL_LIFT] THEN MATCH_MP_TAC REAL_WLOG_LE THEN
@@ -20796,7 +21101,7 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
    `?d. &0 < d /\ !r:real^N. r IN path_image g ==> ball(r,d) SUBSET s`
   STRIP_ASSUME_TAC THENL
    [ASM_CASES_TAC `s = (:real^N)` THENL
-     [ASM_SMT_TAC[SUBSET_UNIV; REAL_LT_01]; ALL_TAC] THEN
+     [ASM_MESON_TAC[SUBSET_UNIV; REAL_LT_01]; ALL_TAC] THEN
     EXISTS_TAC `setdist(path_image g,(:real^N) DIFF s)` THEN
     ASM_SIMP_TAC[SETDIST_POS_LT; SETDIST_EQ_0_COMPACT_CLOSED;
       COMPACT_PATH_IMAGE; GSYM OPEN_CLOSED; PATH_IMAGE_NONEMPTY] THEN
@@ -20824,7 +21129,7 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
    [CONJ_TAC THEN
     (ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
       [X_GEN_TAC `n:num` THEN EXISTS_TAC `inv(&n + &1)` THEN
-       REWRITE_TAC[REAL_LT_INV_EQ; REAL_ARITH `&0 < &n + &1`] THEN SMT_TAC[];
+       REWRITE_TAC[REAL_LT_INV_EQ; REAL_ARITH `&0 < &n + &1`] THEN SET_TAC[];
        ASM_REWRITE_TAC[IMAGE_AFFINITY_INTERVAL; DIAMETER_INTERVAL;
                        REAL_LE_INV_EQ; REAL_ARITH `&0 <= &n + &1`] THEN
        REWRITE_TAC[VECTOR_ARITH
@@ -20887,7 +21192,7 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
   ASSUME_TAC THENL
    [SUBGOAL_THEN
      `!a:real^N. interval[a,a + c] SUBSET ball(a,d)`
-    MP_TAC THENL [GEN_TAC; ASM_SMT_TAC[]] THEN
+    MP_TAC THENL [GEN_TAC; ASM SET_TAC[]] THEN
     ONCE_REWRITE_TAC[MESON[VECTOR_ADD_RID]
      `interval[a:real^N,b] = interval[a + vec 0,b]`] THEN
     REWRITE_TAC[INTERVAL_TRANSLATION; TRANSLATION_SUBSET_GALOIS_LEFT] THEN
@@ -20904,9 +21209,9 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
   ASM_SIMP_TAC[CONNECTED_PATH_IMAGE; GSYM IS_INTERVAL_CONNECTED_1] THEN
   REWRITE_TAC[IS_INTERVAL_1; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
   REWRITE_TAC[FORALL_IN_IMAGE] THEN DISCH_THEN(MP_TAC o SPEC `p:real^N`) THEN
-  ANTS_TAC THENL [ASM_SMT_TAC[PATHSTART_IN_PATH_IMAGE]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[PATHSTART_IN_PATH_IMAGE]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC `q:real^N`) THEN
-  ANTS_TAC THENL [ASM_SMT_TAC[PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[PATHFINISH_IN_PATH_IMAGE]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o SPEC
    `measure(interval[vec 0:real^N,c]) % y:real^1`) THEN
   SUBGOAL_THEN `~(interval(vec 0:real^N,c) = {})` ASSUME_TAC THENL
@@ -20941,11 +21246,11 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
      [ONCE_REWRITE_TAC[MESON[VECTOR_ADD_RID]
        `interval[a:real^N,b] = interval[a + vec 0,b]`] THEN
       ASM_REWRITE_TAC[INTERVAL_TRANSLATION; IMAGE_EQ_EMPTY];
-      ASM_SMT_TAC[ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET;
+      ASM_MESON_TAC[ABSOLUTELY_INTEGRABLE_ON_LEBESGUE_MEASURABLE_SUBSET;
                     LEBESGUE_MEASURABLE_INTERVAL]];
     MATCH_MP_TAC MONO_EXISTS] THEN
   X_GEN_TAC `x:real^N` THEN GEN_REWRITE_TAC RAND_CONV [CONJ_SYM] THEN
-  MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   DISCH_THEN(MP_TAC o GEN `m:num` o SPEC `inv(&m + &1)`) THEN
   REWRITE_TAC[REAL_LT_INV_EQ; REAL_ARITH `&0 < &m + &1`] THEN
   REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM; FORALL_AND_THM] THEN
@@ -20975,7 +21280,7 @@ let WEAK_LEBESGUE_POINTS_IMP_IVT = prove
       EXPAND_TAC "c" THEN REWRITE_TAC[IMAGE_AFFINITY_INTERVAL] THEN
       SIMP_TAC[REAL_LE_MUL; REAL_LE_INV_EQ; REAL_POS;
                REAL_ARITH `&0 <= &n + &1`] THEN
-      COND_CASES_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      COND_CASES_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[VECTOR_SUB_ADD2] THEN REWRITE_TAC[VECTOR_ARITH
        `k % b + (u - k % a):real^N = u + k % (b - a)`] THEN
       REWRITE_TAC[VECTOR_MUL_ASSOC];
@@ -21051,7 +21356,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
      `v INTER s = {} ==> t SUBSET s ==> v INTER t = {}`)) THEN
     MATCH_MP_TAC FRONTIER_OPEN_MAP_IMAGE_SUBSET THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_ON_SUBSET]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET]; ALL_TAC] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[OPEN_INTERIOR] THEN
     ASM_MESON_TAC[INTERIOR_SUBSET; CLOSURE_SUBSET; SUBSET_TRANS];
     ALL_TAC] THEN
@@ -21060,7 +21365,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
   STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[SUBSET_REFL]; ALL_TAC] THEN
   SUBGOAL_THEN `linear((f':real^N->real^N->real^N) a)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
   SUBGOAL_THEN
    `!n:num. bounded(c n) /\ convex(c n) /\ ~(interior(c n):real^N->bool = {})`
   ASSUME_TAC THENL
@@ -21111,7 +21416,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
     MATCH_MP_TAC DIFFERENTIABLE_ON_SUBSET THEN
     EXISTS_TAC `s:real^N->bool` THEN
     ASM_SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT] THEN
-    ASM_SMT_TAC[differentiable; CLOSURE_SUBSET; SUBSET_TRANS];
+    ASM_MESON_TAC[differentiable; CLOSURE_SUBSET; SUBSET_TRANS];
     DISCH_TAC] THEN
   MATCH_MP_TAC(ONCE_REWRITE_RULE[ADD_SYM] SEQ_OFFSET_REV) THEN
   EXISTS_TAC `N:num` THEN
@@ -21131,7 +21436,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
         MATCH_MP_TAC DIFFERENTIABLE_ON_SUBSET THEN
         EXISTS_TAC `s:real^N->bool` THEN
         ASM_SIMP_TAC[frontier; DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT] THEN
-        ASM_SMT_TAC[SUBSET_TRANS; SUBSET_DIFF; differentiable];
+        ASM_MESON_TAC[SUBSET_TRANS; SUBSET_DIFF; differentiable];
         MP_TAC(ISPEC `(c:num->real^N->bool)(N + n)` INTERIOR_SUBSET) THEN
         MP_TAC(ISPEC `(c:num->real^N->bool)(N + n)` CLOSURE_SUBSET) THEN
         REWRITE_TAC[frontier] THEN SET_TAC[]];
@@ -21186,10 +21491,10 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
   REWRITE_TAC[TAUT `p ==> q /\ r <=> (p ==> q) /\ (p ==> r)`] THEN
   REWRITE_TAC[FORALL_AND_THM] THEN STRIP_TAC THEN
   SUBGOAL_THEN `bounded(A:real^N->bool)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[COMPACT_IMP_BOUNDED]; ALL_TAC] THEN
+   [ASM_MESON_TAC[COMPACT_IMP_BOUNDED]; ALL_TAC] THEN
   SUBGOAL_THEN `~(A:real^N->bool = {}) /\ ~(interior A = {})`
   STRIP_ASSUME_TAC THENL
-   [MP_TAC(ISPEC `A:real^N->bool` INTERIOR_SUBSET) THEN ASM_SMT_TAC[];
+   [MP_TAC(ISPEC `A:real^N->bool` INTERIOR_SUBSET) THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `&0 < measure(A:real^N->bool)` ASSUME_TAC THENL
    [ASM_SIMP_TAC[MEASURABLE_MEASURE_POS_LT; MEASURABLE_COMPACT] THEN
@@ -21279,7 +21584,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC MEASURABLE_COMPACT THEN
         MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-        ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_TRANS];
+        ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_TRANS];
         SUBGOAL_THEN
          `negligible(IMAGE (f:real^N->real^N) (frontier(c(n:num))))`
         ASSUME_TAC THENL
@@ -21373,7 +21678,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
    [REPEAT STRIP_TAC THEN
     REWRITE_TAC[NORM_ARITH `norm(u:real^N) = dist(vec 0,u)`] THEN
     EXPAND_TAC "M" THEN MATCH_MP_TAC DIST_LE_DIAMETER THEN
-    ASM_SMT_TAC[SUBSET; INTERIOR_SUBSET];
+    ASM_MESON_TAC[SUBSET; INTERIOR_SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `!p. norm(a - (z:num->real^N) p) <= M * t p` ASSUME_TAC THENL
    [X_GEN_TAC `n:num` THEN
@@ -21384,7 +21689,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
       REPEAT(CONJ_TAC THENL [ASM_SIMP_TAC[BOUNDED_AFFINITY]; ALL_TAC]) THEN
       REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `vec 0:real^N` THEN
       REWRITE_TAC[VECTOR_MUL_RZERO; VECTOR_ADD_LID] THEN
-      ASM_SMT_TAC[SUBSET; INTERIOR_SUBSET];
+      ASM_MESON_TAC[SUBSET; INTERIOR_SUBSET];
       ASM_SIMP_TAC[DIAMETER_AFFINITY] THEN
       ASM_SIMP_TAC[real_abs; REAL_LT_IMP_LE] THEN
       REWRITE_TAC[REAL_MUL_AC; REAL_LE_REFL]];
@@ -21527,7 +21832,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
     ASM_SIMP_TAC[CONVEX_CLOSURE_INTERIOR] THEN
     ASM_SIMP_TAC[BOUNDED_INTERIOR; COMPACT_IMP_BOUNDED] THEN
     ASM_SIMP_TAC[CLOSURE_CLOSED; COMPACT_IMP_CLOSED] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[OPEN_SCALING_EQ; CONNECTED_SCALING_EQ] THEN
     ASM_SIMP_TAC[CONNECTED_LINEAR_IMAGE; CONVEX_CONNECTED;
                  CONVEX_INTERIOR] THEN
@@ -21560,7 +21865,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
         FIRST_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [GSYM th]) THEN
         REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `vec 0:real^N` THEN
         CONJ_TAC THENL [CONV_TAC VECTOR_ARITH; ALL_TAC] THEN
-        ASM_SMT_TAC[SUBSET; INTERIOR_SUBSET];
+        ASM_MESON_TAC[SUBSET; INTERIOR_SUBSET];
         EXPAND_TAC "b" THEN REWRITE_TAC[IN_CBALL_0]] THEN
       MATCH_MP_TAC(REAL_ARITH `x = y /\ a <= b ==> x <= a ==> y <= b`) THEN
       CONJ_TAC THENL [CONV_TAC NORM_ARITH; REWRITE_TAC[dist]] THEN
@@ -21641,7 +21946,7 @@ let MEASURE_DIFFERENTIABLE_IMAGE_APPROX_GEN = prove
   REMOVE_THEN "D" (MP_TAC o SPEC `y:real^N`) THEN
   GEN_REWRITE_TAC (funpow 3 LAND_CONV) [GSYM dist] THEN
   ONCE_REWRITE_TAC[DIST_SYM] THEN REWRITE_TAC[GSYM IN_BALL] THEN
-  (ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+  (ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
   MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
   TRANS_TAC REAL_LE_TRANS `k / M / &2 * &2 * M * t(n:num)` THEN
   ASM_SIMP_TAC[REAL_LE_LMUL_EQ; REAL_LT_DIV; REAL_HALF] THEN
@@ -21708,7 +22013,7 @@ let CONNECTED_JACOBIAN_RANGE = prove
   MP_TAC THENL
    [REPEAT STRIP_TAC THEN
     W(MP_TAC o PART_MATCH (rand o rand) MATRIX_INVERTIBLE o snd) THEN
-    REWRITE_TAC[INVERTIBLE_DET_NZ] THEN ASM_SMT_TAC[has_derivative];
+    REWRITE_TAC[INVERTIBLE_DET_NZ] THEN ASM_MESON_TAC[has_derivative];
     GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]] THEN
   REWRITE_TAC[LEFT_IMP_EXISTS_THM; SKOLEM_THM] THEN
   X_GEN_TAC `g':real^N->real^N->real^N` THEN
@@ -21725,7 +22030,7 @@ let CONNECTED_JACOBIAN_RANGE = prove
   GEN_REWRITE_TAC BINOP_CONV [SWAP_FORALL_THM] THEN
   GEN_REWRITE_TAC I [AND_FORALL_THM] THEN X_GEN_TAC `a:real^N` THEN
   ASM_CASES_TAC `(a:real^N) IN s` THENL
-   [ASM_REWRITE_TAC[]; ASM_SMT_TAC[OPEN_IN_IMP_SUBSET; SUBSET]] THEN
+   [ASM_REWRITE_TAC[]; ASM_MESON_TAC[OPEN_IN_IMP_SUBSET; SUBSET]] THEN
   SUBGOAL_THEN `(f:real^N->real^N) continuous_on s` ASSUME_TAC THENL
    [MATCH_MP_TAC DIFFERENTIABLE_IMP_CONTINUOUS_ON THEN
     ASM_SIMP_TAC[DIFFERENTIABLE_ON_EQ_DIFFERENTIABLE_AT] THEN
@@ -21804,7 +22109,7 @@ let CONNECTED_JACOBIAN_RANGE = prove
       ASM_REWRITE_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN `linear((f':real^N->real^N->real^N) a)` ASSUME_TAC THENL
-   [ASM_SMT_TAC[has_derivative]; ALL_TAC] THEN
+   [ASM_MESON_TAC[has_derivative]; ALL_TAC] THEN
   X_GEN_TAC `c:num->real^N->bool` THEN STRIP_TAC THEN
   SUBGOAL_THEN `!n. compact((c:num->real^N->bool) n)` ASSUME_TAC THENL
    [X_GEN_TAC `n:num` THEN
@@ -21834,11 +22139,11 @@ let CONNECTED_JACOBIAN_RANGE = prove
     AP_TERM_TAC THEN REWRITE_TAC[GSYM DROP_EQ; LIFT_DROP] THEN
     MATCH_MP_TAC MEASURE_DIFFERENTIABLE_IMAGE_EQ THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_COMPACT; CONJ_ASSOC] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[HAS_DERIVATIVE_AT_WITHIN; SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[HAS_DERIVATIVE_AT_WITHIN; SUBSET]; ALL_TAC] THEN
     W(MP_TAC o PART_MATCH (rand o rand) MEASURABLE_DIFFERENTIABLE_IMAGE_EQ o
       snd) THEN
     ASM_SIMP_TAC[LEBESGUE_MEASURABLE_COMPACT] THEN ANTS_TAC THENL
-     [ASM_SMT_TAC[HAS_DERIVATIVE_AT_WITHIN; SUBSET];
+     [ASM_MESON_TAC[HAS_DERIVATIVE_AT_WITHIN; SUBSET];
       DISCH_THEN(SUBST1_TAC o SYM) THEN MATCH_MP_TAC MEASURABLE_COMPACT THEN
       MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
       ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_TRANS]];
@@ -22191,7 +22496,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     MATCH_MP_TAC FSIGMA_BAIRE1_PREIMAGE_OPEN THEN
     ASM_SIMP_TAC[OPEN_IMP_FSIGMA] THEN MATCH_MP_TAC BAIRE_PASTECART THEN
     SIMP_TAC[CONTINUOUS_ON_IMP_BAIRE; CONTINUOUS_ON_ID] THEN
-    MATCH_MP_TAC BAIRE1_DET_JACOBIAN THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC BAIRE1_DET_JACOBIAN THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
   REWRITE_TAC[fsigma; UNION_OF; LEFT_AND_EXISTS_THM] THEN
   REWRITE_TAC[NOT_EXISTS_THM; RIGHT_AND_EXISTS_THM] THEN
@@ -22232,7 +22537,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
   SUBGOAL_THEN
    `closure(frontier Y INTER A):real^N->bool = frontier Y INTER A`
   SUBST1_TAC THENL
-   [ASM_SMT_TAC[CLOSURE_CLOSED; FRONTIER_CLOSED; CLOSED_INTER]; ALL_TAC] THEN
+   [ASM_MESON_TAC[CLOSURE_CLOSED; FRONTIER_CLOSED; CLOSED_INTER]; ALL_TAC] THEN
   REWRITE_TAC[OPEN_IN_OPEN; LEFT_AND_EXISTS_THM] THEN
   ONCE_REWRITE_TAC[SWAP_EXISTS_THM] THEN
   ONCE_REWRITE_TAC[TAUT `(p /\ q) /\ r <=> q /\ p /\ r`] THEN
@@ -22241,7 +22546,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
   (ASM_CASES_TAC `open(s INTER w:real^N->bool)` THENL
     [DISCH_THEN(CONJUNCTS_THEN2 (K ALL_TAC) MP_TAC) THEN
      UNDISCH_TAC `open(s INTER w:real^N->bool)`;
-     ASM_SMT_TAC[OPEN_INTER]] THEN
+     ASM_MESON_TAC[OPEN_INTER]] THEN
    SUBGOAL_THEN `(s INTER w:real^N->bool) SUBSET s` MP_TAC THENL
     [SET_TAC[]; REWRITE_TAC[INTER_ASSOC]]) THEN
   SPEC_TAC(`s INTER w:real^N->bool`,`w:real^N->bool`) THEN
@@ -22300,7 +22605,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?a:real^N. a IN frontier Y /\ a IN W /\ a IN A`
-  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
    `?r. &0 < r /\ ball(a,r) SUBSET W /\
         (!x y. x IN ball(a,r) /\ y IN ball(a,r)
@@ -22310,11 +22615,11 @@ let CONNECTED_JACOBIAN_GRAPH = prove
      [`f:real^N->real^N`; `f':real^N->real^N->real^N`;
       `a:real^N`; `W:real^N->bool`]
      INVERSE_FUNCTION_THEOREM) THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[homeomorphism]] THEN
+    ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[homeomorphism]] THEN
     DISCH_THEN(X_CHOOSE_THEN `u:real^N->bool` STRIP_ASSUME_TAC) THEN
     MP_TAC(ISPEC `u:real^N->bool` OPEN_CONTAINS_BALL) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `a:real^N`) THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN ASM_SMT_TAC[];
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `?b:real^N. b IN ball(a,r / &3) /\ b IN Z`
@@ -22331,14 +22636,14 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `b IN ball(a:real^N,r)` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`a:real^N`; `r / &3`; `r:real`] SUBSET_BALL) THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ASM_SMT_TAC[]];
+    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ASM SET_TAC[]];
     ALL_TAC] THEN
-  SUBGOAL_THEN `(b:real^N) IN s` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  SUBGOAL_THEN `(b:real^N) IN s` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `~((b:real^N) IN frontier Y)` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   ABBREV_TAC `d = setdist({b:real^N},s INTER frontier Y)` THEN
   SUBGOAL_THEN `~(s INTER frontier Y:real^N->bool = {})` ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `&0 < d` ASSUME_TAC THENL
    [EXPAND_TAC "d" THEN REWRITE_TAC[SETDIST_POS_LT; SETDIST_EQ_0_SING] THEN
     ASM_REWRITE_TAC[] THEN
@@ -22348,8 +22653,8 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     ALL_TAC] THEN
   SUBGOAL_THEN `d < r / &3` ASSUME_TAC THENL
    [TRANS_TAC REAL_LET_TRANS `dist(b:real^N,a)` THEN CONJ_TAC THENL
-     [EXPAND_TAC "d" THEN MATCH_MP_TAC SETDIST_LE_DIST THEN ASM_SMT_TAC[];
-      ASM_SMT_TAC[IN_BALL; DIST_SYM]];
+     [EXPAND_TAC "d" THEN MATCH_MP_TAC SETDIST_LE_DIST THEN ASM SET_TAC[];
+      ASM_MESON_TAC[IN_BALL; DIST_SYM]];
     ALL_TAC] THEN
   SUBGOAL_THEN `ball(b:real^N,d) SUBSET Z` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`ball(b:real^N,d)`; `Z:real^N->bool`]
@@ -22385,7 +22690,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(x:real^N) IN s` MP_TAC THENL
      [SUBGOAL_THEN `x IN ball(a:real^N,r)` MP_TAC THENL
-       [ALL_TAC; ASM_SMT_TAC[]] THEN
+       [ALL_TAC; ASM SET_TAC[]] THEN
       MAP_EVERY UNDISCH_TAC
       [`b IN ball(a:real^N,r / &3)`; `dist(x:real^N,b) = d`; `d < r / &3`] THEN
       REWRITE_TAC[IN_BALL] THEN CONV_TAC NORM_ARITH;
@@ -22401,7 +22706,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     REWRITE_TAC[IN_BALL; IN_SPHERE] THEN CONV_TAC NORM_ARITH;
     ALL_TAC] THEN
   SUBGOAL_THEN `(a':real^N) IN W` ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `(a':real^N) IN Y` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN
@@ -22477,7 +22782,7 @@ let CONNECTED_JACOBIAN_GRAPH = prove
     ASM_REWRITE_TAC[REAL_LE_REFL];
     ALL_TAC] THEN
   SUBGOAL_THEN `(b':real^N) IN Z` ASSUME_TAC THENL
-   [MP_TAC(ISPECL [`b':real^N`; `p:real`] CENTRE_IN_BALL) THEN ASM_SMT_TAC[];
+   [MP_TAC(ISPECL [`b':real^N`; `p:real`] CENTRE_IN_BALL) THEN ASM SET_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(MP_TAC o
     SPEC `ball(lift(det(matrix((f':real^N->real^N->real^N) a'))),k)` o
@@ -22981,7 +23286,7 @@ let DOUBLE_LEBESGUE_MEASURABLE_RIGHT_INVERSE = prove
   ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM(SUBST1_TAC o SYM) THEN
   REWRITE_TAC[FORALL_IN_IMAGE] THEN ANTS_TAC THENL
    [ASM_MESON_TAC[MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET; SUBSET_TRANS];
-    MATCH_MP_TAC MONO_EXISTS THEN ASM_SMT_TAC[]]);;
+    MATCH_MP_TAC MONO_EXISTS THEN ASM SET_TAC[]]);;
 
 let MEASURABLE_ON_RIGHT_INVERSE = prove
  (`!f:real^M->real^N s.
@@ -23088,7 +23393,7 @@ let EGOROV = prove
         MEASURE_COUNTABLE_UNIONS_LE) THEN ASM_REWRITE_TAC[] THEN
     ANTS_TAC THENL
      [X_GEN_TAC `n:num`;
-      ASM_SMT_TAC[REAL_ARITH `&0 < d /\ x <= d / &2 ==> x < d`]] THEN
+      ASM_MESON_TAC[REAL_ARITH `&0 < d /\ x <= d / &2 ==> x < d`]] THEN
     TRANS_TAC REAL_LE_TRANS `sum(0..n) (\m. d / &2 pow (m + 2))` THEN
     ASM_SIMP_TAC[SUM_LE_NUMSEG; REAL_LT_IMP_LE] THEN
     REWRITE_TAC[REAL_POW_ADD; real_div; REAL_INV_POW; REAL_MUL_ASSOC] THEN
@@ -23202,10 +23507,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
       ASM_CASES_TAC `y:real^1 = x` THEN
       ASM_REWRITE_TAC[DIST_REFL; REAL_LT_REFL] THEN STRIP_TAC THEN
       SUBGOAL_THEN `y IN interval(a:real^1,b)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[DIST_SYM]; ALL_TAC] THEN
+       [ASM_MESON_TAC[DIST_SYM]; ALL_TAC] THEN
       SUBGOAL_THEN `x IN interval[a:real^1,b] /\ y IN interval[a:real^1,b]`
       STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
+       [ASM_MESON_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET]; ALL_TAC] THEN
       MP_TAC(SPECL [`drop x`; `drop y`] REAL_LT_TOTAL) THEN
       ASM_REWRITE_TAC[DROP_EQ] THEN STRIP_TAC THEN
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [continuous_at]) THEN
@@ -23316,8 +23621,8 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
      `e < m ==> a < e / &3  ==> a >= m / &3 pow 1 ==> F`)) THEN
     W(MP_TAC o PART_MATCH (lhand o rand) MEASURE_UNIONS_LE o lhand o snd) THEN
     ANTS_TAC THENL
-     [CONJ_TAC THENL [ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
-      ASM_SMT_TAC[SUBSET; IN_IMAGE; MEASURABLE_INTERVAL];
+     [CONJ_TAC THENL [ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
+      ASM_MESON_TAC[SUBSET; IN_IMAGE; MEASURABLE_INTERVAL];
       MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LET_TRANS)] THEN
     SUBGOAL_THEN
      `e / &3 = (abs B + &1) / (&3 * (abs B + &1) / e)`
@@ -23330,7 +23635,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
      [`D:(real^1->bool)->bool`; `UNIONS D:real^1->bool`]) THEN
     ANTS_TAC THENL
      [REWRITE_TAC[division_of; GSYM CONJ_ASSOC] THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
       SIMP_TAC[SET_RULE `s IN t ==> s SUBSET UNIONS t`] THEN
       REPEAT CONJ_TAC THENL
        [FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
@@ -23338,28 +23643,28 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
           ==> (!x. x IN t ==> P(f x)) ==> !x. x IN s ==> P x`)) THEN
         X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
         CONJ_TAC THENL [REWRITE_TAC[GSYM MEMBER_NOT_EMPTY]; MESON_TAC[]] THEN
-        ASM_SMT_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET];
+        ASM_MESON_TAC[INTERVAL_OPEN_SUBSET_CLOSED; SUBSET];
         REPEAT STRIP_TAC THEN MATCH_MP_TAC(SET_RULE
          `interior s SUBSET s /\ interior t SUBSET t /\
           DISJOINT s t ==> interior s INTER interior t = {}`) THEN
         REWRITE_TAC[INTERIOR_SUBSET] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[];
+        RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM SET_TAC[];
         FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
           `s SUBSET IMAGE f t
           ==> (!x. x IN t ==> f x SUBSET u) ==> UNIONS s SUBSET u`)) THEN
         REWRITE_TAC[SUBSET_INTERVAL_1] THEN X_GEN_TAC `x:real^1` THEN
         DISCH_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTERVAL_1]] THEN
+        ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[IN_INTERVAL_1]] THEN
         REAL_ARITH_TAC];
       MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] REAL_LE_TRANS) THEN
       REWRITE_TAC[GSYM SUM_RMUL] THEN MATCH_MP_TAC SUM_LE THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
       FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
          `s SUBSET IMAGE f t
           ==> (!x. x IN t ==> P(f x)) ==> !x. x IN s ==> P x`)) THEN
       X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTERVAL_1]] THEN
+      ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[IN_INTERVAL_1]] THEN
       STRIP_TAC THEN
       SUBGOAL_THEN `drop((u:real^1->real^1) x) <= drop(v x)` ASSUME_TAC THENL
        [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -23406,7 +23711,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
      [ALL_TAC;
       DISCH_THEN(X_CHOOSE_THEN `c:real^1->bool` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `c UNION UNIONS {frontier i:real^1->bool | i IN D}` THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `negligible(UNIONS {frontier i:real^1->bool | i IN D})`
       ASSUME_TAC THENL
        [MATCH_MP_TAC NEGLIGIBLE_UNIONS THEN
@@ -23528,7 +23833,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
          ==> (!x. x IN t ==> P(f x)) ==> !y. y IN s ==> P y`)) THEN
       X_GEN_TAC `x:real^1` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
+      ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
       EXISTS_TAC `interval[(c:real^1->real^1) x,d x]` THEN
       ASM_REWRITE_TAC[] THEN
       TRANS_TAC SUBSET_TRANS `interval((c:real^1->real^1) x,d x)` THEN
@@ -23542,7 +23847,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
       X_GEN_TAC `i:real^1->bool` THEN DISCH_TAC THEN
       MATCH_MP_TAC MEASURABLE_UNIONS THEN CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_RESTRICT THEN
-        ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE];
+        ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE];
         REWRITE_TAC[FORALL_IN_GSPEC; IMP_CONJ] THEN
         FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
          `s SUBSET IMAGE f t
@@ -23556,7 +23861,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
       MATCH_MP_TAC MEASURE_POS_LE THEN MATCH_MP_TAC MEASURABLE_UNIONS THEN
       CONJ_TAC THENL
        [MATCH_MP_TAC FINITE_RESTRICT THEN
-        ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE];
+        ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE];
         REWRITE_TAC[FORALL_IN_GSPEC; IMP_CONJ] THEN
         FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (SET_RULE
          `s SUBSET IMAGE f t
@@ -23579,7 +23884,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
     MAP_EVERY X_GEN_TAC [`l:real^1`; `r:real^1`] THEN STRIP_TAC THEN
     ASM_SIMP_TAC[GSYM REAL_LE_RDIV_EQ] THEN
     SUBGOAL_THEN `FINITE(d:(real^1->bool)->bool)` ASSUME_TAC THENL
-     [ASM_SMT_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
+     [ASM_MESON_TAC[FINITE_SUBSET; FINITE_IMAGE]; ALL_TAC] THEN
     W(MP_TAC o PART_MATCH (lhand o rand) MEASURE_UNIONS_LE o lhand o snd) THEN
     ASM_SIMP_TAC[FINITE_RESTRICT; FORALL_IN_GSPEC] THEN ANTS_TAC THENL
      [REWRITE_TAC[IMP_CONJ] THEN FIRST_X_ASSUM(MATCH_MP_TAC o
@@ -23615,13 +23920,13 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
         X_GEN_TAC `x:real^1` THEN REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
         REPEAT DISCH_TAC THEN EXISTS_TAC `x:real^1` THEN
         MATCH_MP_TAC(REWRITE_RULE[SUBSET] INTERVAL_OPEN_SUBSET_CLOSED) THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         ASM SET_TAC[];
         REPEAT STRIP_TAC THEN MATCH_MP_TAC(SET_RULE
          `interior s SUBSET s /\ interior t SUBSET t /\ DISJOINT s t
           ==> interior s INTER interior t = {}`) THEN
         REWRITE_TAC[INTERIOR_SUBSET] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_SMT_TAC[]];
+        RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN ASM_MESON_TAC[]];
       DISCH_THEN(X_CHOOSE_THEN `d'':(real^1->bool)->bool`
         STRIP_ASSUME_TAC)] THEN
     FIRST_ASSUM(ASSUME_TAC o MATCH_MP DIVISION_OF_FINITE) THEN
@@ -23655,7 +23960,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
         DISCH_TAC THEN
         ASM_SIMP_TAC[MEASURE_INTERVAL_1; GSYM INTERVAL_NE_EMPTY_1] THEN
         FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
+        ANTS_TAC THENL [ASM SET_TAC[]; STRIP_TAC] THEN
         MATCH_MP_TAC(REAL_ARITH
          `&0 <= k * a /\ x <= --k * a ==> a * k <= abs x - x`) THEN
         ASM_SIMP_TAC[REAL_LE_MUL; REAL_SUB_LE; GSYM INTERVAL_NE_EMPTY_1;
@@ -23667,10 +23972,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
          el 2 o CONJUNCTS) THEN
         ASM_REWRITE_TAC[EQ_INTERVAL] THEN
         GEN_REWRITE_TAC LAND_CONV [GSYM CONTRAPOS_THM] THEN
-        ANTS_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN MATCH_MP_TAC
+        ANTS_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN MATCH_MP_TAC
          (SET_RULE `!u. u SUBSET t /\ ~(u = {}) ==> ~(t = {})`) THEN
         EXISTS_TAC `interval((u:real^1->real^1) x,v x)` THEN
-        CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
         REWRITE_TAC[SUBSET_INTER] THEN CONJ_TAC THENL
          [REWRITE_TAC[GSYM(CONJUNCT1 INTERIOR_INTERVAL)] THEN
           MATCH_MP_TAC SUBSET_INTERIOR THEN ASM SET_TAC[];
@@ -23683,10 +23988,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
          [MP_TAC(ISPECL [`f:real^1->real^1`; `interval[l:real^1,r]`]
             HAS_BOUNDED_VARIATION_WORKS) THEN
           REWRITE_TAC[NORM_1; DROP_SUB] THEN
-          ANTS_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET_REFL]] THEN
+          ANTS_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET_REFL]] THEN
           FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
             HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-          RULE_ASSUM_TAC(REWRITE_RULE[division_of]) THEN ASM_SMT_TAC[];
+          RULE_ASSUM_TAC(REWRITE_RULE[division_of]) THEN ASM SET_TAC[];
           ASM_SIMP_TAC[GSYM DROP_SUB; GSYM(REWRITE_RULE[o_DEF] DROP_VSUM)] THEN
           AP_TERM_TAC THEN MATCH_MP_TAC ADDITIVE_DIVISION_1 THEN
           ASM_REWRITE_TAC[GSYM INTERVAL_NE_EMPTY_1]]];
@@ -23717,7 +24022,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
         DISCH_TAC THEN
         ASM_SIMP_TAC[MEASURE_INTERVAL_1; GSYM INTERVAL_NE_EMPTY_1] THEN
         FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC] THEN
+        ANTS_TAC THENL [ASM SET_TAC[]; STRIP_TAC] THEN
         MATCH_MP_TAC(REAL_ARITH `k * a <= x ==> a * k <= abs x + x`) THEN
         FIRST_X_ASSUM MATCH_MP_TAC THEN
         MP_TAC(ASSUME `D division_of interval[a:real^1,b]`) THEN
@@ -23726,10 +24031,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
          el 2 o CONJUNCTS) THEN
         ASM_REWRITE_TAC[EQ_INTERVAL; GSYM REAL_NOT_LE] THEN
         GEN_REWRITE_TAC LAND_CONV [GSYM CONTRAPOS_THM] THEN
-        ANTS_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN MATCH_MP_TAC
+        ANTS_TAC THENL [ALL_TAC; ASM_MESON_TAC[]] THEN MATCH_MP_TAC
          (SET_RULE `!u. u SUBSET t /\ ~(u = {}) ==> ~(t = {})`) THEN
         EXISTS_TAC `interval((u:real^1->real^1) x,v x)` THEN
-        CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
         REWRITE_TAC[SUBSET_INTER] THEN CONJ_TAC THENL
          [REWRITE_TAC[GSYM(CONJUNCT1 INTERIOR_INTERVAL)] THEN
           MATCH_MP_TAC SUBSET_INTERIOR THEN ASM SET_TAC[];
@@ -23741,10 +24046,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
          [MP_TAC(ISPECL [`f:real^1->real^1`; `interval[l:real^1,r]`]
             HAS_BOUNDED_VARIATION_WORKS) THEN
           REWRITE_TAC[NORM_1; DROP_SUB] THEN
-          ANTS_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET_REFL]] THEN
+          ANTS_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET_REFL]] THEN
           FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
             HAS_BOUNDED_VARIATION_ON_SUBSET)) THEN
-          RULE_ASSUM_TAC(REWRITE_RULE[division_of]) THEN ASM_SMT_TAC[];
+          RULE_ASSUM_TAC(REWRITE_RULE[division_of]) THEN ASM SET_TAC[];
           REWRITE_TAC[REAL_NEG_SUB] THEN
           ASM_SIMP_TAC[GSYM DROP_SUB; GSYM(REWRITE_RULE[o_DEF] DROP_VSUM)] THEN
           AP_TERM_TAC THEN MATCH_MP_TAC ADDITIVE_DIVISION_1 THEN
@@ -24082,7 +24387,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
         MATCH_MP_TAC REAL_INF_BOUNDS THEN
         REWRITE_TAC[GSYM REAL_ABS_BOUNDS; FORALL_IN_GSPEC] THEN
         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_SMT_TAC[ARITH_RULE `N:num <= n + N`];
+        ASM_MESON_TAC[ARITH_RULE `N:num <= n + N`];
         DISJ1_TAC THEN X_GEN_TAC `n:num` THEN
         MATCH_MP_TAC REAL_LE_INF_SUBSET THEN REWRITE_TAC[] THEN
         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN CONJ_TAC THENL
@@ -24093,7 +24398,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
           REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_LE; REAL_OF_NUM_LT] THEN
           ARITH_TAC;
           EXISTS_TAC `--B:real` THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-          ASM_SMT_TAC[ARITH_RULE `N:num <= n + N`;
+          ASM_MESON_TAC[ARITH_RULE `N:num <= n + N`;
                         REAL_ARITH `abs x <= B ==> --B <= x`]]];
       ALL_TAC] THEN
     SUBGOAL_THEN
@@ -24112,7 +24417,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
         MATCH_MP_TAC REAL_SUP_BOUNDS THEN
         REWRITE_TAC[GSYM REAL_ABS_BOUNDS; FORALL_IN_GSPEC] THEN
         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-        ASM_SMT_TAC[ARITH_RULE `N:num <= n + N`];
+        ASM_MESON_TAC[ARITH_RULE `N:num <= n + N`];
         DISJ2_TAC THEN X_GEN_TAC `n:num` THEN
         MATCH_MP_TAC REAL_SUP_LE_SUBSET THEN REWRITE_TAC[] THEN
         CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN CONJ_TAC THENL
@@ -24123,7 +24428,7 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
           REWRITE_TAC[REAL_OF_NUM_ADD; REAL_OF_NUM_LE; REAL_OF_NUM_LT] THEN
           ARITH_TAC;
           EXISTS_TAC `B:real` THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-          ASM_SMT_TAC[ARITH_RULE `N:num <= n + N`;
+          ASM_MESON_TAC[ARITH_RULE `N:num <= n + N`;
                         REAL_ARITH `abs x <= B ==> x <= B`]]];
       ALL_TAC] THEN
     SUBGOAL_THEN `k <= drop m - drop l` MP_TAC THENL
@@ -24141,14 +24446,14 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_COMPACT = prove
        `i <= u /\ v <= s ==> k <= v - u ==> k + i <= s`) THEN
       CONJ_TAC THENL
        [MATCH_MP_TAC INF_LE_ELEMENT; MATCH_MP_TAC ELEMENT_LE_SUP] THEN
-      (CONJ_TAC THENL [REWRITE_TAC[FORALL_IN_GSPEC]; ASM_SMT_TAC[]]) THENL
+      (CONJ_TAC THENL [REWRITE_TAC[FORALL_IN_GSPEC]; ASM SET_TAC[]]) THENL
        [EXISTS_TAC `--B:real`; EXISTS_TAC `B:real`] THEN
-      ASM_SMT_TAC[ARITH_RULE `N:num <= n + N`;
+      ASM_MESON_TAC[ARITH_RULE `N:num <= n + N`;
                     REAL_ARITH `abs x <= B ==> --B <= x /\ x <= B`];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o MATCH_MP lemma0) THEN ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `q:real` THEN
-    STRIP_TAC THEN CONJ_TAC THENL [ASM_SMT_TAC[IN]; ALL_TAC] THEN
+    STRIP_TAC THEN CONJ_TAC THENL [ASM_MESON_TAC[IN]; ALL_TAC] THEN
     X_GEN_TAC `n:num` THEN REWRITE_TAC[TAUT
      `p1 /\ q1 /\ p2 /\ q2 /\ r1 /\ r2 /\ s2 /\ s1 <=>
       (p1 /\ q1 /\ r1 /\ s1) /\ (p2 /\ q2 /\ r2 /\ s2)`] THEN
@@ -24371,7 +24676,10 @@ let LEBESGUE_DIFFERENTIATION_THEOREM_ALT = prove
         is_interval s /\ f has_bounded_variation_on s
         ==> ?t. t SUBSET s /\ negligible t /\
                 !x. x IN s DIFF t ==> f differentiable at x`,
-  SMT_TAC[LEBESGUE_DIFFERENTIATION_THEOREM]);;
+  REPEAT STRIP_TAC THEN
+  EXISTS_TAC `{x | x IN s /\ ~((f:real^1->real^N) differentiable at x)}` THEN
+  ASM_SIMP_TAC[LEBESGUE_DIFFERENTIATION_THEOREM; SUBSET_RESTRICT] THEN
+  REWRITE_TAC[IN_DIFF; IN_ELIM_THM] THEN CONV_TAC TAUT);;
 
 let LEBESGUE_DIFFERENTIATION_THEOREM_GEN = prove
  (`!f:real^1->real^N s.
@@ -24613,7 +24921,7 @@ let FUNDAMENTAL_THEOREM_OF_CALCULUS_ABSOLUTELY_CONTINUOUS = prove
      [ASM_MESON_TAC[PARTIAL_DIVISION_OF_TAGGED_DIVISION];
       REWRITE_TAC[SUBSET; FORALL_IN_UNIONS; FORALL_IN_IMAGE;
                   IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_PAIR_THM] THEN
-      ASM_SMT_TAC[tagged_partial_division_of; SUBSET];
+      ASM_MESON_TAC[tagged_partial_division_of; SUBSET];
       TRANS_TAC REAL_LET_TRANS `measure(u:real^1->bool)` THEN
       ASM_REWRITE_TAC[] THEN TRANS_TAC REAL_LE_TRANS
        `measure(UNIONS (IMAGE SND (p:(real^1#(real^1->bool))->bool)))` THEN
@@ -24643,7 +24951,7 @@ let FUNDAMENTAL_THEOREM_OF_CALCULUS_ABSOLUTELY_CONTINUOUS = prove
     MP_TAC THENL
      [FIRST_X_ASSUM(MP_TAC o
         GEN_REWRITE_RULE I [tagged_partial_division_of]) THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       DISCH_THEN(REPEAT_TCL CHOOSE_THEN
        (CONJUNCTS_THEN2 SUBST_ALL_TAC MP_TAC))] THEN
     ASM_CASES_TAC `interval[y:real^1,z] = {}` THEN
@@ -24929,12 +25237,12 @@ let ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE = prove
    `!c. c IN interval[a,b]
         ==> (f':real^1->real^1) absolutely_integrable_on interval[a,c] /\
             drop(integral(interval[a,c]) f') <= drop(f c) - drop(f a)`
-   (fun th -> ASM_SMT_TAC[ENDS_IN_INTERVAL; th]) THEN
+   (fun th -> ASM_MESON_TAC[ENDS_IN_INTERVAL; th]) THEN
   X_GEN_TAC `c:real^1` THEN DISCH_TAC THEN
   SUBGOAL_THEN `~(interval[a:real^1,c] = {})` MP_TAC THENL
    [ASM_MESON_TAC[INTERVAL_NE_EMPTY_1; IN_INTERVAL_1]; ALL_TAC] THEN
   SUBGOAL_THEN `interval[a:real^1,c] SUBSET interval[a,b]` ASSUME_TAC THENL
-   [ASM_SMT_TAC[SUBSET_INTERVAL_1; IN_INTERVAL_1; REAL_LE_REFL];
+   [ASM_MESON_TAC[SUBSET_INTERVAL_1; IN_INTERVAL_1; REAL_LE_REFL];
     ALL_TAC] THEN
   UNDISCH_TAC `negligible(s:real^1->bool)` THEN
   SUBGOAL_THEN
@@ -25172,7 +25480,7 @@ let ABSOLUTELY_INTEGRABLE_INCREASING_DERIVATIVE_ALT = prove
     EXISTS_TAC `s UNION t:real^1->bool` THEN
     ASM_REWRITE_TAC[NEGLIGIBLE_UNION_EQ] THEN
     SUBGOAL_THEN `interval[a:real^1,c] SUBSET interval[a,b]` MP_TAC THENL
-     [ASM_SMT_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
+     [ASM_MESON_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
       ASM SET_TAC[]]]);;
 
 let ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_DERIVATIVE = prove
@@ -25355,7 +25663,7 @@ let ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION = prove
      [`f:real^1->real^N`;
       `\x. lift (vector_variation (interval[a,x]) (f:real^1->real^N))`;
       `x:real^1`] THEN
-    REPEAT(CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+    REPEAT(CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ_ALT]
         EVENTUALLY_MONO)) THEN
     REWRITE_TAC[GSYM LIFT_SUB; NORM_LIFT] THEN
@@ -25387,7 +25695,7 @@ let ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION = prove
       REWRITE_TAC[SUBSET_INTERVAL_1] THEN ASM_REAL_ARITH_TAC];
     REPEAT(FIRST_X_ASSUM(MP_TAC o SPEC `x:real^1`)) THEN
     ASM_REWRITE_TAC[IN_DIFF; HAS_VECTOR_DERIVATIVE_AT_1D] THEN
-    REPEAT(ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC]) THEN
+    REPEAT(ANTS_TAC THENL [ASM SET_TAC[]; DISCH_TAC]) THEN
     FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ]
         LIM_DROP_LBOUND)) THEN
     REWRITE_TAC[TRIVIAL_LIMIT_AT; DROP_CMUL; DROP_SUB; LIFT_DROP] THEN
@@ -25455,8 +25763,8 @@ let ABSOLUTE_INTEGRAL_NORM_DERIVATIVE_LE_VARIATION_ALT = prove
     EXISTS_TAC `a INSERT b INSERT (s UNION t):real^1->bool` THEN
     ASM_REWRITE_TAC[NEGLIGIBLE_UNION_EQ; NEGLIGIBLE_INSERT] THEN
     SUBGOAL_THEN `interval[a:real^1,c] SUBSET interval[a,b]` MP_TAC THENL
-     [ASM_SMT_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
-      ASM_SMT_TAC[]]]);;
+     [ASM_MESON_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
+      ASM SET_TAC[]]]);;
 
 let VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_GEN = prove
  (`!f:real^1->real^N f' a b s.
@@ -25571,7 +25879,7 @@ let INCREASING_FTC_AE_IMP_ABSOLUTELY_CONTINUOUS = prove
    `interval[a:real^1,c] SUBSET interval[a,b] /\
     interval[c,b] SUBSET interval[a,b]`
   STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
+   [ASM_MESON_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
     ALL_TAC] THEN
   ANTS_TAC THENL
    [ASM SET_TAC[];
@@ -25623,15 +25931,15 @@ let VECTOR_VARIATION_INTEGRAL_NORM_DERIVATIVE_REV = prove
    `interval[a:real^1,c] SUBSET interval[a,b] /\
     interval[c,b] SUBSET interval[a,b]`
   STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
+   [ASM_MESON_TAC[IN_INTERVAL_1; SUBSET_INTERVAL_1; REAL_LE_REFL];
     ALL_TAC] THEN
   ANTS_TAC THENL
-   [ASM_SMT_TAC[HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET; SUBSET; IN_DIFF;
+   [ASM_MESON_TAC[HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET; SUBSET; IN_DIFF;
                   HAS_BOUNDED_VARIATION_ON_SUBSET];
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `b:real^1`))] THEN
   ANTS_TAC THENL [ASM_MESON_TAC[IN_INTERVAL_1; REAL_LE_REFL]; DISCH_TAC] THEN
   ANTS_TAC THENL
-   [ASM_SMT_TAC[HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET; SUBSET; IN_DIFF;
+   [ASM_MESON_TAC[HAS_VECTOR_DERIVATIVE_WITHIN_SUBSET; SUBSET; IN_DIFF;
                   HAS_BOUNDED_VARIATION_ON_SUBSET];
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `c:real^1`))] THEN
   ANTS_TAC THENL [ASM_MESON_TAC[IN_INTERVAL_1; REAL_LE_REFL]; DISCH_TAC] THEN
@@ -25708,7 +26016,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
          [ASM_REWRITE_TAC[ENDS_IN_INTERVAL] THEN ASM SET_TAC[];
           REWRITE_TAC[IN_IMAGE; LEFT_AND_EXISTS_THM] THEN
           REWRITE_TAC[RIGHT_AND_EXISTS_THM]] THEN
-        REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN ASM_SMT_TAC[]];
+        REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN ASM SET_TAC[]];
         ALL_TAC] THEN
     GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV)
      [IMP_IMP; RIGHT_IMP_EXISTS_THM; SKOLEM_THM] THEN
@@ -25786,7 +26094,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
       DISCH_THEN(K ALL_TAC) THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`k:real^1->bool`; `l:real^1->bool`]) THEN
       ASM_REWRITE_TAC[GSYM INTERIOR_INTER] THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC(SET_RULE `s SUBSET t ==> t = {} ==> s = {}`) THEN
       MATCH_MP_TAC SUBSET_INTERIOR THEN
       MATCH_MP_TAC(SET_RULE
@@ -25799,12 +26107,12 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
          DISCH_THEN SUBST1_TAC THEN DISJ2_TAC]) THEN
       REWRITE_TAC[real_min; real_max] THEN
       REPEAT(COND_CASES_TAC THEN REWRITE_TAC[LIFT_DROP]) THEN
-      ASM_SMT_TAC[];
+      ASM SET_TAC[];
       REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_IMAGE] THEN REPEAT STRIP_TAC THEN
       ASM_SIMP_TAC[INTERVAL_SUBSET_IS_INTERVAL] THEN DISJ2_TAC THEN
       REWRITE_TAC[real_min; real_max] THEN
       REPEAT(COND_CASES_TAC THEN REWRITE_TAC[LIFT_DROP]) THEN
-      ASM_SMT_TAC[];
+      ASM SET_TAC[];
       FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
        `m <= t + r / &2 ==> t < r / &2 /\ x <= m ==> x < r`)) THEN
       ASM_REWRITE_TAC[] THEN
@@ -25814,7 +26122,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
         STRIP_TAC THEN
         FIRST_X_ASSUM(MP_TAC o SPECL [`k:real^1->bool`; `l:real^1->bool`]) THEN
         ASM_REWRITE_TAC[CONTENT_EQ_0_INTERIOR; GSYM INTERIOR_INTER] THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+        ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
         MATCH_MP_TAC(SET_RULE `s SUBSET t ==> t = {} ==> s = {}`) THEN
         MATCH_MP_TAC SUBSET_INTERIOR THEN REWRITE_TAC[SUBSET_INTER] THEN
         CONJ_TAC THENL [FIRST_ASSUM(SUBST1_TAC o SYM); ALL_TAC] THEN
@@ -25826,7 +26134,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
           DISCH_THEN SUBST1_TAC THEN DISJ2_TAC]) THEN
         REWRITE_TAC[real_min; real_max] THEN
         REPEAT(COND_CASES_TAC THEN REWRITE_TAC[LIFT_DROP]) THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         DISCH_THEN SUBST1_TAC] THEN
       TRANS_TAC REAL_LE_TRANS `sum (dd:(real^1->bool)->bool) content` THEN
       CONJ_TAC THENL
@@ -25839,7 +26147,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
         SIMP_TAC[INTERVAL_SUBSET_IS_INTERVAL; IS_INTERVAL_INTERVAL] THEN
         DISJ2_TAC THEN REWRITE_TAC[real_min; real_max] THEN
         REPEAT(COND_CASES_TAC THEN REWRITE_TAC[LIFT_DROP]) THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         ALL_TAC] THEN
       MP_TAC(ISPECL [`dd:(real^1->bool)->bool`; `UNIONS dd:real^1->bool`]
           HAS_MEASURE_ELEMENTARY) THEN
@@ -25926,7 +26234,7 @@ let NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE,
           f absolutely_continuous_on s /\ is_interval s /\
           lebesgue_measurable t /\ t SUBSET s
           ==> lebesgue_measurable(IMAGE f t)`,
-    SMT_TAC[PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE;
+    MESON_TAC[PRESERVES_LEBESGUE_MEASURABLE_IFF_PRESERVES_NEGLIGIBLE;
               NEGLIGIBLE_ABSOLUTELY_CONTINUOUS_IMAGE;
               ABSOLUTELY_CONTINUOUS_ON_IMP_UNIFORMLY_CONTINUOUS;
               UNIFORMLY_CONTINUOUS_IMP_CONTINUOUS]) in
@@ -26467,7 +26775,7 @@ let ABSOLUTE_INTEGRAL_SUBSTITUTION = prove
     `a:real^1`; `b:real^1`]
    ABSOLUTE_INTEGRAL_ABSOLUTELY_CONTINUOUS_DERIVATIVE_EQ))) THEN
   ASM_REWRITE_TAC[o_THM] THEN ANTS_TAC THENL
-   [ALL_TAC; ASM_SMT_TAC[IN_INTERVAL_1; REAL_LE_REFL; INTEGRAL_UNIQUE]] THEN
+   [ALL_TAC; ASM_MESON_TAC[IN_INTERVAL_1; REAL_LE_REFL; INTEGRAL_UNIQUE]] THEN
   MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
    [MP_TAC(ISPECL [`ff:real^1->real^1`; `g:real^1->real^1`;
                    `interval[a:real^1,b]`;
@@ -26700,12 +27008,12 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
       ASM_REWRITE_TAC[];
       DISCH_THEN(MP_TAC o SPEC `x:real^1`)] THEN
     ASM_REWRITE_TAC[IN_INTER; IN_ELIM_THM; CENTRE_IN_BALL; REAL_HALF] THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[]; MATCH_MP_TAC MONO_EXISTS] THEN
+    ANTS_TAC THENL [ASM SET_TAC[]; MATCH_MP_TAC MONO_EXISTS] THEN
     X_GEN_TAC `r':real` THEN REWRITE_TAC[SUBSET_INTER] THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[GSYM CONJ_ASSOC] THEN
     MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
      [MP_TAC(ISPECL [`a:real^1`; `b:real^1`] INTERVAL_OPEN_SUBSET_CLOSED) THEN
-      ASM_SMT_TAC[];
+      ASM SET_TAC[];
       DISCH_TAC] THEN
     REPEAT(FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^1`; `r':real`])) THEN
     ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THENL
@@ -26742,7 +27050,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
     MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC
      `IMAGE (\x. integral (interval [a,x]) (f:real^1->real^1)) s DIFF
       UNIONS {cball ((c:real^1->real->real^1) x r,t x r) | x,r IN k}` THEN
-    ASM_REWRITE_TAC[] THEN SMT_TAC[]] THEN
+    ASM_REWRITE_TAC[] THEN SET_TAC[]] THEN
   MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
   REWRITE_TAC[FORALL_IN_GSPEC; MEASURABLE_CBALL] THEN
   SUBGOAL_THEN
@@ -26764,7 +27072,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
   CONJ_TAC THENL
    [MATCH_MP_TAC SUM_LE THEN ASM_REWRITE_TAC[FORALL_PAIR_THM] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_CBALL_BOUND THEN
-    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM SET_TAC[];
     REWRITE_TAC[REAL_POW_1; DIMINDEX_1]] THEN
   SUBGOAL_THEN
    `!x:real^1 r.
@@ -26774,10 +27082,10 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
   MP_TAC THENL
    [MAP_EVERY X_GEN_TAC [`x:real^1`; `r:real`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(x:real^1,r:real) IN k` (ANTE_RES_THEN MP_TAC) THENL
-     [ASM_SMT_TAC[]; STRIP_TAC] THEN
+     [ASM SET_TAC[]; STRIP_TAC] THEN
     FIRST_X_ASSUM(K ALL_TAC o SPECL [`x:real^1`; `r:real`; `x:real^1`]) THEN
     REPEAT(FIRST_X_ASSUM(MP_TAC o SPECL [`x:real^1`; `r:real`]) THEN
-           ANTS_TAC THENL [ASM_SMT_TAC[]; STRIP_TAC]) THEN
+           ANTS_TAC THENL [ASM SET_TAC[]; STRIP_TAC]) THEN
     FIRST_ASSUM(MP_TAC o MATCH_MP (SET_RULE
      `IMAGE f s = t ==> !y. y IN t ==> ?x. x IN s /\ f x = y`)) THEN
     DISCH_THEN(fun th ->
@@ -26820,7 +27128,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
     REWRITE_TAC[GSYM LIFT_EQ; LIFT_ADD; LIFT_DROP] THEN
     MATCH_MP_TAC INTEGRAL_COMBINE THEN ASM_REWRITE_TAC[] THEN
     (SUBGOAL_THEN `x IN interval(a:real^1,b)` MP_TAC THENL
-      [ASM_SMT_TAC[]; REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC]) THEN
+      [ASM SET_TAC[]; REWRITE_TAC[IN_INTERVAL_1] THEN STRIP_TAC]) THEN
     ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN
     UNDISCH_TAC `cball(x:real^1,r) SUBSET interval [a,b]` THEN
     REWRITE_TAC[SUBSET] THEN
@@ -26842,7 +27150,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
   REWRITE_TAC[tagged_partial_division_of; GSYM CONJ_ASSOC] THEN
   ASM_SIMP_TAC[FINITE_IMAGE] THEN
   ONCE_REWRITE_TAC[IMP_CONJ] THEN ANTS_TAC THENL
-   [REWRITE_TAC[IN_IMAGE; EXISTS_PAIR_THM; PAIR_EQ] THEN ASM_SMT_TAC[];
+   [REWRITE_TAC[IN_IMAGE; EXISTS_PAIR_THM; PAIR_EQ] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!x r x' r'. (x,r) IN l /\ (x',r') IN l /\ ~(x = x' /\ r = r')
@@ -26852,7 +27160,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
    [MAP_EVERY X_GEN_TAC [`x:real^1`; `r:real`; `x':real^1`; `r':real`] THEN
     STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPECL
      [`x:real^1`; `r:real`; `x':real^1`; `r':real`]) THEN
-    ASM_REWRITE_TAC[PAIR_EQ] THEN ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[PAIR_EQ] THEN ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC(SET_RULE
      `(?f. IMAGE f s SUBSET t /\ IMAGE f s' SUBSET t')
       ==> DISJOINT t t' ==> DISJOINT s s'`) THEN
@@ -26861,7 +27169,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
      `!t. s SUBSET t /\ IMAGE f t = v ==> IMAGE f s SUBSET v`)
     THENL
      [EXISTS_TAC `cball(x:real^1,r)`; EXISTS_TAC `cball(x':real^1,r')`] THEN
-    ASM_SIMP_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[];
+    ASM_SIMP_TAC[] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
     ALL_TAC] THEN
   ONCE_REWRITE_TAC[IMP_CONJ] THEN ANTS_TAC THENL
    [ASM_REWRITE_TAC[IN_IMAGE; EXISTS_PAIR_THM; PAIR_EQ] THEN
@@ -26870,11 +27178,11 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
      `interior s SUBSET s /\ interior t SUBSET t /\ DISJOINT s t
       ==> interior s INTER interior t = {}`) THEN
     REWRITE_TAC[INTERIOR_SUBSET] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     ALL_TAC] THEN
   ANTS_TAC THENL
    [REWRITE_TAC[fine; IN_IMAGE; EXISTS_PAIR_THM; PAIR_EQ] THEN
-    SIMP_TAC[LEFT_IMP_EXISTS_THM] THEN ASM_SMT_TAC[];
+    SIMP_TAC[LEFT_IMP_EXISTS_THM] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   W(MP_TAC o PART_MATCH (lhand o rand) SUM_IMAGE o lhand o lhand o snd) THEN
   ANTS_TAC THENL
@@ -26885,7 +27193,7 @@ let NEGLIGIBLE_IMAGE_INDEFINITE_INTEGRAL = prove
     ASM_REWRITE_TAC[FORALL_PAIR_THM; o_THM] THEN
     MAP_EVERY X_GEN_TAC [`x:real^1`; `r:real`] THEN STRIP_TAC THEN
     SUBGOAL_THEN `(f:real^1->real^1) x = vec 0` SUBST1_TAC THENL
-     [ASM_SMT_TAC[]; REWRITE_TAC[VECTOR_MUL_RZERO]] THEN
+     [ASM SET_TAC[]; REWRITE_TAC[VECTOR_MUL_RZERO]] THEN
     MATCH_MP_TAC REAL_LE_LMUL THEN REWRITE_TAC[REAL_POS] THEN
     ASM_SIMP_TAC[NORM_ARITH `norm(vec 0 - x:real^N) = norm x`]]);;
 
@@ -27322,9 +27630,45 @@ let ABSOLUTELY_INTEGRABLE_VECTOR_DERIVATIVE_ABSOLUTELY_CONTINUOUS = prove
     g absolutely_continuous_on interval[vec 0,vec 1]
     ==> (\t. vector_derivative g (at t))
         absolutely_integrable_on interval[vec 0,vec 1]`,
-  SMT_TAC[ABSOLUTELY_CONTINUOUS_ON_IMP_HAS_BOUNDED_VARIATION_ON;
-          ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_DERIVATIVE; BOUNDED_INTERVAL;
-          INTEGRABLE_SPIKE; VECTOR_DERIVATIVE_AT; absolutely_integrable_on]);;
+  GEN_TAC THEN DISCH_TAC THEN
+  SUBGOAL_THEN
+    `g:real^1->real^N has_bounded_variation_on interval[vec 0,vec 1]`
+    MP_TAC THENL
+  [MATCH_MP_TAC ABSOLUTELY_CONTINUOUS_ON_IMP_HAS_BOUNDED_VARIATION_ON THEN
+   ASM_REWRITE_TAC[BOUNDED_INTERVAL]; ALL_TAC] THEN
+  DISCH_THEN(MP_TAC o MATCH_MP
+    ABSOLUTELY_INTEGRABLE_BOUNDED_VARIATION_DERIVATIVE) THEN
+  REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
+  MAP_EVERY X_GEN_TAC [`gd:real^1->real^N`; `s1:real^1->bool`] THEN
+  STRIP_TAC THEN
+  REWRITE_TAC[absolutely_integrable_on] THEN CONJ_TAC THENL
+   [MP_TAC(ISPECL
+      [`gd:real^1->real^N`;
+       `\t:real^1. vector_derivative (g:real^1->real^N) (at t)`;
+       `s1:real^1->bool`;
+       `interval[vec 0:real^1,vec 1]`]
+      INTEGRABLE_SPIKE) THEN
+    CONV_TAC(LAND_CONV(DEPTH_CONV BETA_CONV)) THEN
+    REWRITE_TAC[IMP_IMP] THEN DISCH_THEN MATCH_MP_TAC THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [X_GEN_TAC `t:real^1` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
+      MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF];
+      ASM_MESON_TAC[absolutely_integrable_on]];
+    MP_TAC(ISPECL
+      [`\t:real^1. lift(norm((gd:real^1->real^N) t))`;
+       `\t:real^1. lift(norm(vector_derivative (g:real^1->real^N) (at t)))`;
+       `s1:real^1->bool`;
+       `interval[vec 0:real^1,vec 1]`]
+      INTEGRABLE_SPIKE) THEN
+    CONV_TAC(LAND_CONV(DEPTH_CONV BETA_CONV)) THEN
+    REWRITE_TAC[IMP_IMP] THEN DISCH_THEN MATCH_MP_TAC THEN
+    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
+     [X_GEN_TAC `t:real^1` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
+      AP_TERM_TAC THEN AP_TERM_TAC THEN
+      MATCH_MP_TAC VECTOR_DERIVATIVE_AT THEN
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[IN_DIFF];
+      ASM_MESON_TAC[absolutely_integrable_on]]]);;
 
 let ABSOLUTELY_CONTINUOUS_REVERSEPATH = prove
  (`!g:real^1->real^N.
@@ -27571,7 +27915,7 @@ let FUBINI_MEASURE = prove
       STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       ASM_REWRITE_TAC[MEASURE_PASTECART_INTERVAL];
       ALL_TAC] THEN
-    MATCH_MP_TAC(SMT[HAS_INTEGRAL_SPIKE]
+    MATCH_MP_TAC(MESON[HAS_INTEGRAL_SPIKE]
      `!t. negligible t /\ a = b /\ (!x. x IN s DIFF t ==> g x = f x)
           ==> (f has_integral a) s ==> (g has_integral b) s`) THEN
     EXISTS_TAC
@@ -27604,7 +27948,7 @@ let FUBINI_MEASURE = prove
     (SUBGOAL_THEN
       `?a b:real^(M,N)finite_sum c d:real^(M,N)finite_sum.
               k = interval[a,b] /\ l = interval[c,d]`
-     MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+     MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
     SIMP_TAC[LEFT_IMP_EXISTS_THM; NEGLIGIBLE_CONVEX_INTERIOR;
              CONVEX_INTER; CONVEX_INTERVAL] THEN
     REWRITE_TAC[FORALL_PASTECART; GSYM PCROSS_INTERVAL;
@@ -27666,7 +28010,7 @@ let FUBINI_MEASURE = prove
      [CONJ_TAC THENL
        [REPEAT GEN_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
         REPEAT(CONJ_TAC THENL
-         [ASM_SMT_TAC[MEASURE_PASTECART_ELEMENTARY]; ALL_TAC]) THEN
+         [ASM_MESON_TAC[MEASURE_PASTECART_ELEMENTARY]; ALL_TAC]) THEN
         ASM SET_TAC[];
         REWRITE_TAC[bounded; FORALL_IN_GSPEC; NORM_LIFT] THEN
         EXISTS_TAC `measure(s:real^(M,N)finite_sum->bool)` THEN
@@ -27675,7 +28019,7 @@ let FUBINI_MEASURE = prove
         CONJ_TAC THENL
          [MATCH_MP_TAC MEASURE_POS_LE;
           MATCH_MP_TAC MEASURE_SUBSET] THEN
-        ASM_SMT_TAC[MEASURABLE_ELEMENTARY]];
+        ASM_MESON_TAC[MEASURABLE_ELEMENTARY]];
       REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
     MAP_EVERY X_GEN_TAC [`f:real^M->real^1`; `t:real^M->bool`] THEN
     STRIP_TAC THEN REWRITE_TAC[GSYM HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
@@ -27694,16 +28038,16 @@ let FUBINI_MEASURE = prove
       ASM_SIMP_TAC[lemur; REAL_ARITH `abs x <= B ==> x <= B`] THEN
       ANTS_TAC THENL [ASM SET_TAC[]; STRIP_TAC] THEN
       ASM_REWRITE_TAC[HAS_MEASURE_MEASURABLE_MEASURE; GSYM LIFT_EQ] THEN
-      ASM_SMT_TAC[LIM_UNIQUE; TRIVIAL_LIMIT_SEQUENTIALLY; LIFT_DROP];
+      ASM_MESON_TAC[LIM_UNIQUE; TRIVIAL_LIMIT_SEQUENTIALLY; LIFT_DROP];
       CONJ_TAC THENL
        [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
           NEGLIGIBLE_SUBSET)) THEN
-        REWRITE_TAC[measurable] THEN ASM_SMT_TAC[];
+        REWRITE_TAC[measurable] THEN ASM SET_TAC[];
         MATCH_MP_TAC HAS_INTEGRAL_SPIKE THEN
         MAP_EVERY EXISTS_TAC [`f:real^M->real^1`; `t:real^M->bool`] THEN
         ASM_REWRITE_TAC[NEGLIGIBLE; IN_DIFF; IN_UNIV] THEN
         REWRITE_TAC[GSYM DROP_EQ; LIFT_DROP] THEN
-        CONJ_TAC THENL [ASM_SMT_TAC[MEASURE_UNIQUE]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_MESON_TAC[MEASURE_UNIQUE]; ALL_TAC] THEN
         ASM_REWRITE_TAC[HAS_INTEGRAL_INTEGRABLE_INTEGRAL] THEN
         MATCH_MP_TAC(ISPEC `sequentially` LIM_UNIQUE) THEN EXISTS_TAC
           `\k. lift(measure ((g:num->real^(M,N)finite_sum->bool) k))` THEN
@@ -27712,7 +28056,7 @@ let FUBINI_MEASURE = prove
                        `measure(s:real^(M,N)finite_sum->bool)`]
                   HAS_MEASURE_NESTED_UNIONS) THEN
         ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-        ASM_SMT_TAC[MEASURABLE_ELEMENTARY; MEASURE_SUBSET]]]) in
+        ASM_MESON_TAC[MEASURABLE_ELEMENTARY; MEASURE_SUBSET]]]) in
   let MEASURE_PASTECART_COMPACT = prove
    (`!s:real^(M,N)finite_sum->bool.
           compact s
@@ -27760,7 +28104,7 @@ let FUBINI_MEASURE = prove
     REWRITE_TAC[SET_RULE
      `{y | pastecart x y IN t /\ ~(pastecart x y IN s)} =
       {y | pastecart x y IN t} DIFF {y | pastecart x y IN s}`] THEN
-    MATCH_MP_TAC MEASURE_DIFF_SUBSET THEN ASM_SMT_TAC[]) in
+    MATCH_MP_TAC MEASURE_DIFF_SUBSET THEN ASM SET_TAC[]) in
   GEN_TAC THEN DISCH_TAC THEN
   SUBGOAL_THEN
    `?f. (!n. compact(f n) /\ f n SUBSET s /\ measurable(f n) /\
@@ -27828,7 +28172,7 @@ let FUBINI_MEASURE = prove
       X_GEN_TAC `x:real^M` THEN STRIP_TAC THEN
       MATCH_MP_TAC(REAL_ARITH `f <= f' /\ g' <= g ==> g' - f' <= g - f`) THEN
       CONJ_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
-      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
       REWRITE_TAC[bounded; FORALL_IN_GSPEC] THEN
       EXISTS_TAC `measure((g:num->real^(M,N)finite_sum->bool) 0) -
                   measure((f:num->real^(M,N)finite_sum->bool) 0)` THEN
@@ -27874,7 +28218,7 @@ let FUBINI_MEASURE = prove
       X_GEN_TAC `n:num` THEN REWRITE_TAC[GSYM drop; DROP_SUB; LIFT_DROP] THEN
       REWRITE_TAC[REAL_SUB_LE] THEN MATCH_MP_TAC MEASURE_SUBSET THEN
       ASM_REWRITE_TAC[] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[UNIONS_GSPEC]) THEN ASM_SMT_TAC[];
+      RULE_ASSUM_TAC(REWRITE_RULE[UNIONS_GSPEC]) THEN ASM SET_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(MP_TAC o fst o EQ_IMP_RULE) THEN ANTS_TAC THENL
      [MATCH_MP_TAC HAS_INTEGRAL_SPIKE THEN
@@ -27902,7 +28246,7 @@ let FUBINI_MEASURE = prove
                 ==> abs(g - f) < e`) THEN
         EXISTS_TAC `measure(s:real^(M,N)finite_sum->bool)` THEN
         EXISTS_TAC `inv(&n + &1)` THEN ASM_REWRITE_TAC[CONJ_ASSOC] THEN
-        CONJ_TAC THENL [ASM_SMT_TAC[MEASURE_SUBSET]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_MESON_TAC[MEASURE_SUBSET]; ALL_TAC] THEN
         TRANS_TAC REAL_LE_TRANS `inv(&N)` THEN
         ASM_SIMP_TAC[REAL_LT_IMP_LE] THEN MATCH_MP_TAC REAL_LE_INV2 THEN
         REWRITE_TAC[REAL_OF_NUM_LE; REAL_OF_NUM_LT; REAL_OF_NUM_ADD] THEN
@@ -27918,7 +28262,7 @@ let FUBINI_MEASURE = prove
       ASM_SIMP_TAC[IN_UNION; DE_MORGAN_THM] THEN CONJ_TAC THENL
        [MATCH_MP_TAC(REWRITE_RULE[IN_UNIV] NEGLIGIBLE_COUNTABLE_UNIONS) THEN
         ASM_REWRITE_TAC[];
-        CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+        CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
         REWRITE_TAC[UNIONS_GSPEC] THEN SET_TAC[]]];
     FIRST_X_ASSUM(K ALL_TAC o SPEC `x:real^M`) THEN STRIP_TAC] THEN
   SUBGOAL_THEN
@@ -27936,11 +28280,11 @@ let FUBINI_MEASURE = prove
      [`{y | pastecart x y IN (f:num->real^(M,N)finite_sum->bool) N}`;
       `{y | pastecart x y IN (g:num->real^(M,N)finite_sum->bool) N}`] THEN
     ASM_SIMP_TAC[] THEN ONCE_REWRITE_TAC[REAL_ABS_SUB] THEN
-    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THENL
    [MATCH_MP_TAC NEGLIGIBLE_SUBSET THEN EXISTS_TAC `t:real^M->bool` THEN
-    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+    ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   MP_TAC(ISPECL
    [`\n:num x:real^M. lift(measure {y:real^N | pastecart x y IN (g n)})`;
@@ -27949,7 +28293,7 @@ let FUBINI_MEASURE = prove
   ASM_REWRITE_TAC[LIFT_DROP; IN_UNIV; IN_DIFF] THEN ANTS_TAC THENL
    [REPEAT CONJ_TAC THENL
      [REPEAT STRIP_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
-      ASM_SIMP_TAC[IN_DIFF] THEN ASM_SMT_TAC[];
+      ASM_SIMP_TAC[IN_DIFF] THEN ASM SET_TAC[];
       X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
       REWRITE_TAC[LIM_SEQUENTIALLY] THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
       FIRST_X_ASSUM(fun th ->
@@ -27962,7 +28306,7 @@ let FUBINI_MEASURE = prove
       MATCH_MP_TAC(REAL_ARITH
        `f <= s /\ s <= g ==> abs(g - f) < e ==> abs(g - s) < e`) THEN
       CONJ_TAC THEN MATCH_MP_TAC MEASURE_SUBSET THEN
-      ASM_SIMP_TAC[IN_DIFF] THEN ASM_SMT_TAC[];
+      ASM_SIMP_TAC[IN_DIFF] THEN ASM SET_TAC[];
       REWRITE_TAC[bounded; FORALL_IN_GSPEC] THEN
       EXISTS_TAC `measure((g:num->real^(M,N)finite_sum->bool) 0)` THEN
       ASM_SIMP_TAC[NORM_LIFT; real_abs; MEASURE_POS_LE] THEN
@@ -28146,14 +28490,14 @@ let NEGLIGIBLE_PCROSS = prove
     MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
     ASM_SIMP_TAC[SIMPLE_IMAGE; COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
     CONJ_TAC THENL
-     [ASM_SMT_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL]; ALL_TAC] THEN
+     [ASM_MESON_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL]; ALL_TAC] THEN
     ONCE_REWRITE_TAC[CONJ_SYM] THEN
     REWRITE_TAC[FORALL_FINITE_SUBSET_IMAGE] THEN
     X_GEN_TAC `D:(real^M->bool)->bool` THEN STRIP_TAC THEN
     W(MP_TAC o PART_MATCH (lhand o rand) MEASURE_UNIONS_LE_IMAGE o
       lhand o snd) THEN
     ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN ANTS_TAC THENL
-     [ASM_SMT_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL; SUBSET];
+     [ASM_MESON_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL; SUBSET];
       MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS)] THEN
     TRANS_TAC REAL_LE_TRANS
      `sum D (\k:real^M->bool. measure k * content(interval[a:real^N,b]))` THEN
@@ -28178,10 +28522,10 @@ let NEGLIGIBLE_PCROSS = prove
      [MATCH_MP_TAC REAL_EQ_IMP_LE;
       MATCH_MP_TAC MEASURE_SUBSET THEN
       ASM_SIMP_TAC[SUBSET_UNIONS] THEN
-      ASM_SMT_TAC[MEASURABLE_UNIONS; MEASURABLE_INTERVAL; SUBSET]] THEN
+      ASM_MESON_TAC[MEASURABLE_UNIONS; MEASURABLE_INTERVAL; SUBSET]] THEN
     TRANS_TAC EQ_TRANS `sum (D:(real^M->bool)->bool) content` THEN
     CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_EQ THEN ASM_SMT_TAC[MEASURE_INTERVAL; SUBSET];
+     [MATCH_MP_TAC SUM_EQ THEN ASM_MESON_TAC[MEASURE_INTERVAL; SUBSET];
       CONV_TAC SYM_CONV THEN MATCH_MP_TAC MEASURE_ELEMENTARY THEN
       REWRITE_TAC[division_of] THEN ASM SET_TAC[]];
     ONCE_REWRITE_TAC[NEGLIGIBLE_ON_INTERVALS] THEN
@@ -28204,14 +28548,14 @@ let NEGLIGIBLE_PCROSS = prove
     MATCH_MP_TAC MEASURE_COUNTABLE_UNIONS_LE_STRONG_GEN THEN
     ASM_SIMP_TAC[SIMPLE_IMAGE; COUNTABLE_IMAGE; FORALL_IN_IMAGE] THEN
     CONJ_TAC THENL
-     [ASM_SMT_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL]; ALL_TAC] THEN
+     [ASM_MESON_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL]; ALL_TAC] THEN
     ONCE_REWRITE_TAC[CONJ_SYM] THEN
     REWRITE_TAC[FORALL_FINITE_SUBSET_IMAGE] THEN
     X_GEN_TAC `D:(real^N->bool)->bool` THEN STRIP_TAC THEN
     W(MP_TAC o PART_MATCH (lhand o rand) MEASURE_UNIONS_LE_IMAGE o
       lhand o snd) THEN
     ASM_SIMP_TAC[FINITE_IMAGE; FORALL_IN_IMAGE] THEN ANTS_TAC THENL
-     [ASM_SMT_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL; SUBSET];
+     [ASM_MESON_TAC[MEASURABLE_INTERVAL; PCROSS_INTERVAL; SUBSET];
       MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS)] THEN
     TRANS_TAC REAL_LE_TRANS
      `sum D (\k:real^N->bool. content(interval[a:real^M,b]) * measure k)` THEN
@@ -28236,10 +28580,10 @@ let NEGLIGIBLE_PCROSS = prove
      [MATCH_MP_TAC REAL_EQ_IMP_LE;
       MATCH_MP_TAC MEASURE_SUBSET THEN
       ASM_SIMP_TAC[SUBSET_UNIONS] THEN
-      ASM_SMT_TAC[MEASURABLE_UNIONS; MEASURABLE_INTERVAL; SUBSET]] THEN
+      ASM_MESON_TAC[MEASURABLE_UNIONS; MEASURABLE_INTERVAL; SUBSET]] THEN
     TRANS_TAC EQ_TRANS `sum (D:(real^N->bool)->bool) content` THEN
     CONJ_TAC THENL
-     [MATCH_MP_TAC SUM_EQ THEN ASM_SMT_TAC[MEASURE_INTERVAL; SUBSET];
+     [MATCH_MP_TAC SUM_EQ THEN ASM_MESON_TAC[MEASURE_INTERVAL; SUBSET];
       CONV_TAC SYM_CONV THEN MATCH_MP_TAC MEASURE_ELEMENTARY THEN
       REWRITE_TAC[division_of] THEN ASM SET_TAC[]]]);;
 
@@ -28250,7 +28594,7 @@ let FUBINI_TONELLI_MEASURE = prove
              negligible {x | ~measurable {y | pastecart x y IN s}} /\
              (\x. lift(measure {y | pastecart x y IN s})) integrable_on UNIV)`,
   REPEAT STRIP_TAC THEN EQ_TAC THENL
-   [ASM_SMT_TAC[FUBINI_MEASURE; integrable_on]; STRIP_TAC] THEN
+   [ASM_MESON_TAC[FUBINI_MEASURE; integrable_on]; STRIP_TAC] THEN
   MP_TAC(ISPECL
    [`\n. s INTER ball(vec 0:real^(M,N)finite_sum,&n)`;
     `drop(integral (:real^M)
@@ -28384,10 +28728,10 @@ let LEBESGUE_MEASURABLE_PCROSS = prove
       ASSUME_TAC(MATCH_MP FUBINI_NEGLIGIBLE_ALT th)) THEN
     SUBGOAL_THEN
      `~(s SUBSET {x:real^M | ~negligible {y:real^N | pastecart x y IN k}})`
-    MP_TAC THENL [ASM_SMT_TAC[NEGLIGIBLE_SUBSET]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_MESON_TAC[NEGLIGIBLE_SUBSET]; ALL_TAC] THEN
     SUBGOAL_THEN
      `~(t SUBSET {y:real^N | ~negligible {x:real^M | pastecart x y IN k}})`
-    MP_TAC THENL [ASM_SMT_TAC[NEGLIGIBLE_SUBSET]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_MESON_TAC[NEGLIGIBLE_SUBSET]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; NOT_FORALL_THM; NOT_IMP; IN_ELIM_THM] THEN
     DISCH_THEN(X_CHOOSE_THEN `y:real^N` STRIP_ASSUME_TAC) THEN
     DISCH_THEN(X_CHOOSE_THEN `x:real^M` STRIP_ASSUME_TAC) THEN
@@ -28403,7 +28747,7 @@ let LEBESGUE_MEASURABLE_PCROSS = prove
        MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
        SIMP_TAC[CONTINUOUS_ON_PASTECART;
                 CONTINUOUS_ON_CONST; CONTINUOUS_ON_ID] THEN
-       ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+       ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
        ALL_TAC])
     THENL
      [X_GEN_TAC `u:real^M` THEN DISCH_TAC THEN
@@ -28426,7 +28770,7 @@ let LEBESGUE_MEASURABLE_PCROSS = prove
       CONJ_TAC THEN GEN_REWRITE_TAC LAND_CONV [GSYM o_DEF] THEN
       MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
       SIMP_TAC[LINEAR_CONTINUOUS_ON; LINEAR_FSTCART; LINEAR_SNDCART] THEN
-      ASM_SMT_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
+      ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
       REWRITE_TAC[FORALL_PASTECART; IN_UNION; PASTECART_IN_PCROSS] THEN
       REWRITE_TAC[IN_UNIV; DE_MORGAN_THM; LIFT_CMUL; LIFT_DROP] THEN
       MAP_EVERY X_GEN_TAC [`x:real^M`; `y:real^N`] THEN STRIP_TAC THEN
@@ -28456,7 +28800,7 @@ let MEASURABLE_PCROSS = prove
    `lebesgue_measurable((s:real^M->bool) PCROSS (t:real^N->bool))`
   THENL
    [ASM_SIMP_TAC[FUBINI_TONELLI_MEASURE; PASTECART_IN_PCROSS];
-    ASM_SMT_TAC[LEBESGUE_MEASURABLE_PCROSS;
+    ASM_MESON_TAC[LEBESGUE_MEASURABLE_PCROSS;
     MEASURABLE_IMP_LEBESGUE_MEASURABLE]] THEN
   REWRITE_TAC[SET_RULE `{x | P /\ x IN s} = if P then s else {}`] THEN
   ONCE_REWRITE_TAC[COND_RAND] THEN
@@ -28489,7 +28833,7 @@ let HAS_MEASURE_PCROSS = prove
    `{x | if x IN s then P else F} = if P then s else {}`] THEN
   REWRITE_TAC[HAS_INTEGRAL_RESTRICT_UNIV] THEN STRIP_TAC THEN
   REWRITE_TAC[HAS_MEASURE_MEASURABLE_MEASURE; MEASURABLE_PCROSS] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[measurable]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[measurable]; ALL_TAC] THEN
   REWRITE_TAC[GSYM LIFT_EQ] THEN
   FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
           HAS_INTEGRAL_UNIQUE)) THEN
@@ -28606,7 +28950,7 @@ let LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LE_EQ,
                 k IN 1..dimindex(:N)}`
     SUBST1_TAC THENL
      [REWRITE_TAC[INTERS_GSPEC; EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN
-      REWRITE_TAC[FORALL_PASTECART; PASTECART_INJ] THEN SMT_TAC[];
+      REWRITE_TAC[FORALL_PASTECART; PASTECART_INJ] THEN MESON_TAC[];
       MATCH_MP_TAC LEBESGUE_MEASURABLE_INTERS THEN
       SIMP_TAC[SIMPLE_IMAGE; FINITE_IMAGE; FINITE_NUMSEG] THEN
       ASM_SIMP_TAC[FORALL_IN_IMAGE; IN_NUMSEG]];
@@ -28648,7 +28992,7 @@ let LEBESGUE_MEASURABLE_FUNCTION_ORDINATE_SET_LT_EQ,
                 k IN 1..dimindex(:N)}`
     SUBST1_TAC THENL
      [REWRITE_TAC[INTERS_GSPEC; EXTENSION; IN_ELIM_THM; IN_NUMSEG] THEN
-      REWRITE_TAC[FORALL_PASTECART; PASTECART_INJ] THEN SMT_TAC[];
+      REWRITE_TAC[FORALL_PASTECART; PASTECART_INJ] THEN MESON_TAC[];
       MATCH_MP_TAC LEBESGUE_MEASURABLE_INTERS THEN
       SIMP_TAC[SIMPLE_IMAGE; FINITE_IMAGE; FINITE_NUMSEG] THEN
       ASM_SIMP_TAC[FORALL_IN_IMAGE; IN_NUMSEG]];
@@ -28799,7 +29143,7 @@ let HAS_INTEGRAL_MEASURE_UNDER_CURVE = prove
   REWRITE_TAC[IN_ELIM_PASTECART_THM; SET_RULE `{x | x IN s} = s`] THEN
   ASM_REWRITE_TAC[MEASURE_INTERVAL_1; DROP_VEC; REAL_SUB_RZERO; LIFT_DROP] THEN
   REWRITE_TAC[ETA_AX; GSYM LIFT_EQ] THEN
-  ASM_SMT_TAC[integrable_on; INTEGRAL_UNIQUE]);;
+  ASM_MESON_TAC[integrable_on; INTEGRAL_UNIQUE]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Some miscellanous lemmas.                                                 *)
@@ -29057,14 +29401,18 @@ let FUBINI_INTEGRAL = prove
         f absolutely_integrable_on UNIV
         ==> integral UNIV f =
             integral UNIV (\x. integral UNIV (\y. f(pastecart x y)))`,
-  SMT_TAC[FUBINI_ABSOLUTELY_INTEGRABLE; INTEGRAL_UNIQUE]);;
+  REPEAT STRIP_TAC THEN FIRST_ASSUM
+   (MP_TAC o CONJUNCT2 o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE) THEN
+  DISCH_THEN(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN REFL_TAC);;
 
 let FUBINI_INTEGRAL_ALT = prove
  (`!f:real^(M,N)finite_sum->real^P.
         f absolutely_integrable_on UNIV
         ==> integral UNIV f =
             integral UNIV (\y. integral UNIV (\x. f(pastecart x y)))`,
-  SMT_TAC[FUBINI_ABSOLUTELY_INTEGRABLE_ALT; INTEGRAL_UNIQUE]);;
+  REPEAT STRIP_TAC THEN FIRST_ASSUM
+    (MP_TAC o CONJUNCT2 o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE_ALT) THEN
+  DISCH_THEN(SUBST1_TAC o MATCH_MP INTEGRAL_UNIQUE) THEN REFL_TAC);;
 
 let FUBINI_HAS_ABSOLUTE_INTEGRAL = prove
  (`!f:real^(M,N)finite_sum->real^P.
@@ -29178,7 +29526,7 @@ let FUBINI_INTEGRAL_SWAP = prove
                       (\x. integral (:real^N) (\y. f (pastecart x y))):real^P =
              integral (:real^N)
                       (\y. integral (:real^M) (\x. f (pastecart x y)))`,
-  SMT_TAC[FUBINI_INTEGRAL; FUBINI_INTEGRAL_ALT]);;
+  MESON_TAC[FUBINI_INTEGRAL; FUBINI_INTEGRAL_ALT]);;
 
 let FUBINI_HAS_INTEGRAL_SWAP = prove
  (`!f. f absolutely_integrable_on (:real^(M,N)finite_sum)
@@ -29186,8 +29534,10 @@ let FUBINI_HAS_INTEGRAL_SWAP = prove
             integral (:real^N)
                      (\y. integral (:real^M) (\x. f (pastecart x y))):real^P)
             (:real^M)`,
-  SMT_TAC[FUBINI_ABSOLUTELY_INTEGRABLE; FUBINI_ABSOLUTELY_INTEGRABLE_ALT;
-          INTEGRAL_UNIQUE]);;
+  REPEAT STRIP_TAC THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE) THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE_ALT) THEN
+  MESON_TAC[INTEGRAL_UNIQUE]);;
 
 let FUBINI_HAS_INTEGRAL_SWAP_ALT = prove
  (`!f. f absolutely_integrable_on (:real^(M,N)finite_sum)
@@ -29195,8 +29545,10 @@ let FUBINI_HAS_INTEGRAL_SWAP_ALT = prove
             integral (:real^M)
                       (\x. integral (:real^N) (\y. f (pastecart x y))):real^P)
             (:real^N)`,
-  SMT_TAC[FUBINI_ABSOLUTELY_INTEGRABLE; FUBINI_ABSOLUTELY_INTEGRABLE_ALT;
-          INTEGRAL_UNIQUE]);;
+  REPEAT STRIP_TAC THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE) THEN
+  FIRST_ASSUM(MP_TAC o MATCH_MP FUBINI_ABSOLUTELY_INTEGRABLE_ALT) THEN
+  MESON_TAC[INTEGRAL_UNIQUE]);;
 
 let FUBINI_INTEGRAL_INTERVAL = prove
  (`!f:real^(M,N)finite_sum->real^P a b c d.
@@ -29355,7 +29707,7 @@ let FUBINI_TONELLI = prove
       {x | ~((\y. (g:num->real^(M,N)finite_sum->real^1) n (pastecart x y))
              absolutely_integrable_on (:real^N))}` THEN
     ASM_REWRITE_TAC[NEGLIGIBLE_UNION_EQ] THEN REPEAT CONJ_TAC THENL
-     [ASM_SMT_TAC[integrable_on];
+     [ASM_MESON_TAC[integrable_on];
       MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
       MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_NORM THEN
       MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE_AE THEN
@@ -29830,7 +30182,7 @@ let FUBINI_NEGLIGIBLE_OFFSET = prove
         FUBINI_NEGLIGIBLE_REPLACEMENTS_ALT) THEN
   ASM_SIMP_TAC[LEBESGUE_MEASURABLE_LINEAR_IMAGE_GEN; LE_REFL] THEN
   MATCH_MP_TAC EQ_IMP THEN BINOP_TAC THENL
-   [ASM_SMT_TAC[NEGLIGIBLE_LINEAR_IMAGE_EQ;
+   [ASM_MESON_TAC[NEGLIGIBLE_LINEAR_IMAGE_EQ;
                   ORTHOGONAL_TRANSFORMATION_INJECTIVE];
     ALL_TAC] THEN
   SUBGOAL_THEN
@@ -29842,7 +30194,7 @@ let FUBINI_NEGLIGIBLE_OFFSET = prove
    [X_GEN_TAC `x:real^N` THEN MATCH_MP_TAC(SET_RULE
      `(!t. f(b t) = a t) /\ (!x. f(g x) = x) /\ (!y. g(f y) = y)
       ==> {t | a t IN s} = {t | b t IN IMAGE g s}`) THEN
-    ASM_SIMP_TAC[LINEAR_ADD] THEN ASM_SMT_TAC[LINEAR_CMUL; VECTOR_MUL_ASSOC];
+    ASM_SIMP_TAC[LINEAR_ADD] THEN ASM_MESON_TAC[LINEAR_CMUL; VECTOR_MUL_ASSOC];
     REWRITE_TAC[ONCE_REWRITE_RULE[REAL_MUL_SYM] (GSYM DROP_CMUL)]] THEN
   SUBGOAL_THEN
    `!P. {t:real^1 | P(norm(v:real^N) % t)} =
@@ -30103,7 +30455,9 @@ let DOUBLE_INTEGRABLE_CONVOLUTION = prove
         g absolutely_integrable_on (:real^M)
         ==> (\x. integral (:real^M) (\y. bop (f(x - y)) (g y)))
             integrable_on (:real^M)`,
-  SMT_TAC[HAS_DOUBLE_INTEGRAL_CONVOLUTION; integrable_on]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HAS_DOUBLE_INTEGRAL_CONVOLUTION) THEN
+  REWRITE_TAC[integrable_on] THEN MESON_TAC[]);;
 
 let DOUBLE_INTEGRAL_CONVOLUTION = prove
  (`!bop:real^N->real^P->real^Q f:real^M->real^N g:real^M->real^P.
@@ -31028,7 +31382,7 @@ let RADEMACHER_UNIV = prove
     EXISTS_TAC `(f':real^M->real^M->real^1) x` THEN
     MATCH_MP_TAC GATEAUX_DERIVATIVE_LIPSCHITZ THEN
     EXISTS_TAC `(:real^M)` THEN ASM_SIMP_TAC[IN_UNIV; OPEN_UNIV] THEN
-    ASM_SMT_TAC[]] THEN
+    ASM_MESON_TAC[]] THEN
   SUBGOAL_THEN
    `!v. lebesgue_measurable
           {x | ~(?l. ((\t. inv(drop t) %
@@ -31300,7 +31654,7 @@ let RADEMACHER_UNIV = prove
       REWRITE_TAC[EVENTUALLY_AT] THEN
       REWRITE_TAC[LEFT_IMP_EXISTS_THM; IMP_CONJ] THEN
       MATCH_MP_TAC FORALL_POS_MONO_1 THEN REWRITE_TAC[DIST_0; NORM_POS_LT] THEN
-      SMT_TAC[REAL_LT_TRANS]]] THEN
+      MESON_TAC[REAL_LT_TRANS]]] THEN
   UNDISCH_THEN `&0 < e` (K ALL_TAC) THEN
   X_GEN_TAC `e:real` THEN DISCH_TAC THEN
   MP_TAC(GEN `s:real^M->bool`
@@ -31339,7 +31693,7 @@ let RADEMACHER_UNIV = prove
        MATCH_MP_TAC CONTINUOUS_ON_COMPOSE THEN
        SIMP_TAC[CONTINUOUS_ON_ADD; CONTINUOUS_ON_ID; CONTINUOUS_ON_CONST];
        ALL_TAC]) THEN
-    MATCH_MP_TAC LIPSCHITZ_IMP_CONTINUOUS_ON THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC LIPSCHITZ_IMP_CONTINUOUS_ON THEN ASM_MESON_TAC[];
     DISCH_THEN SUBST1_TAC] THEN
   MATCH_MP_TAC(MESON[NEGLIGIBLE_EMPTY] `s = {} ==> negligible s`) THEN
   REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
@@ -31600,7 +31954,7 @@ let STEPANOV_GEN = prove
    [GEN_TAC THEN EXPAND_TAC "u" THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC LIPSCHITZ_ON_INF THEN SIMP_TAC[REAL_POS] THEN
     X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-    EXISTS_TAC `drop(f(x:real^M))` THEN ASM_SMT_TAC[];
+    EXISTS_TAC `drop(f(x:real^M))` THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!i x y. x IN b i INTER s /\ y IN b i INTER s
@@ -31609,7 +31963,7 @@ let STEPANOV_GEN = prove
    [GEN_TAC THEN EXPAND_TAC "v" THEN REWRITE_TAC[] THEN
     MATCH_MP_TAC LIPSCHITZ_ON_SUP THEN SIMP_TAC[REAL_POS] THEN
     X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-    EXISTS_TAC `drop(f(x:real^M))` THEN ASM_SMT_TAC[];
+    EXISTS_TAC `drop(f(x:real^M))` THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(!i:num x:real^M. x IN b i INTER s ==> drop(f x) <= drop(u i x)) /\
@@ -31646,9 +32000,9 @@ let STEPANOV_GEN = prove
       EXISTS_TAC `\x:real^M. lift C` THEN
       REWRITE_TAC[VECTOR_SUB_REFL; DROP_VEC; REAL_ABS_NUM; LIFT_DROP] THEN
       SIMP_TAC[REAL_LE_MUL; REAL_POS; NORM_POS_LE] THEN
-      ASM_SMT_TAC[REAL_ARITH `abs x <= C ==> x <= C`];
+      ASM_MESON_TAC[REAL_ARITH `abs x <= C ==> x <= C`];
       REWRITE_TAC[FORALL_IN_GSPEC] THEN REPEAT STRIP_TAC THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `(!i:num x:real^M. x IN b i INTER s ==> drop(v i x) <= drop(f x)) /\
@@ -31685,9 +32039,9 @@ let STEPANOV_GEN = prove
       EXISTS_TAC `\x:real^M. lift(--C)` THEN
       REWRITE_TAC[VECTOR_SUB_REFL; DROP_VEC; REAL_ABS_NUM; LIFT_DROP] THEN
       SIMP_TAC[REAL_LE_MUL; REAL_POS; NORM_POS_LE] THEN
-      ASM_SMT_TAC[REAL_ARITH `abs x <= C ==> --C <= x`];
+      ASM_MESON_TAC[REAL_ARITH `abs x <= C ==> --C <= x`];
       REWRITE_TAC[FORALL_IN_GSPEC] THEN REPEAT STRIP_TAC THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SMT_TAC[]];
+      FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_MESON_TAC[]];
     ALL_TAC] THEN
   SUBGOAL_THEN
    `!a. a IN t ==> ?i. a IN b i /\ (u:num->real^M->real^1) i a = v i a`
@@ -31721,7 +32075,7 @@ let STEPANOV_GEN = prove
     X_GEN_TAC `i:num` THEN REWRITE_TAC[IN_DIFF; IN_ELIM_THM; IN_NUMSEG] THEN
     REWRITE_TAC[LE_0; NOT_LE] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     REWRITE_TAC[GSYM DROP_EQ; GSYM REAL_LE_ANTISYM] THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[IN_INTER; REAL_LE_TRANS]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[IN_INTER; REAL_LE_TRANS]] THEN
     TRANS_TAC REAL_LE_TRANS `drop(f(x:real^M))` THEN CONJ_TAC THENL
      [SUBGOAL_THEN
        `f x = (\y:real^M. f x + &i % lift(norm(y - x))) x`
@@ -31780,7 +32134,7 @@ let STEPANOV_GEN = prove
         {x | x IN b INTER s /\ P x s}
         ==> negligible {x | x IN b INTER s /\ P x s}`) THEN
       (CONJ_TAC THENL
-        [MATCH_MP_TAC RADEMACHER THEN ASM_SMT_TAC[]; ALL_TAC]) THEN
+        [MATCH_MP_TAC RADEMACHER THEN ASM_MESON_TAC[]; ALL_TAC]) THEN
       REWRITE_TAC[EXTENSION; IN_ELIM_THM] THEN X_GEN_TAC `x:real^M` THEN
       MATCH_MP_TAC(TAUT `(p ==> (q <=> r)) ==> (p /\ ~q <=> p /\ ~r)`) THEN
       REWRITE_TAC[IN_INTER] THEN STRIP_TAC THEN
@@ -31813,7 +32167,7 @@ let STEPANOV_GEN = prove
   DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
   SUBGOAL_THEN
    `?i. a IN b i /\ (u:num->real^M->real^1) i a = v i a`
-  STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o MATCH_MP (REAL_ARITH
    `u = v ==> !f. v <= f /\ f <= u ==> u = f /\ v = f`) o
    GEN_REWRITE_RULE I [GSYM DROP_EQ]) THEN

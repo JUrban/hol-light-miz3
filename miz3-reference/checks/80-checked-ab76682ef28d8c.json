@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/Tactics_and_tacticals.ml": "19db4dcfe86660808285c8024b2d735d08d2b3b6388764f4c21c1c2d6f4f23e3"
+  },
+  "loads": [
+    "Tutorial/Tactics_and_tacticals.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

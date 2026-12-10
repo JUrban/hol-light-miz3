@@ -2,7 +2,7 @@ HOLLIGHT:=./hol.sh
 
 STANDALONE_EXAMPLES:=\
 	Library/agm \
-	Examples/apery \
+	Library/apery \
 	Library/bdd \
 	Examples/bdd_examples \
 	Library/binary \
@@ -16,13 +16,10 @@ STANDALONE_EXAMPLES:=\
 	Examples/brunn_minkowski \
 	Library/card \
 	Autoformalization/carleson \
-	Autoformalization/carleson_hunt \
-	Examples/coinduction \
 	Examples/combin \
 	Examples/complexpolygon \
 	Examples/cong \
 	Examples/cooper \
-	Library/cyclotomic \
 	Examples/dickson \
 	Examples/digit_serial_methods \
 	Examples/division_algebras \
@@ -30,14 +27,10 @@ STANDALONE_EXAMPLES:=\
 	Examples/doomsday \
 	Library/fieldtheory \
 	Autoformalization/fifteen_theorem \
-	Library/finite_fields \
 	Library/floor \
 	Examples/forster \
-	Library/galois \
 	Examples/gcdrecurrence \
-	Autoformalization/godel_completeness \
 	Library/grouptheory \
-	Autoformalization/hilbert_waring \
 	Examples/harmonicsum \
 	Examples/hol88 \
 	Examples/holby \
@@ -49,7 +42,6 @@ STANDALONE_EXAMPLES:=\
 	Library/jacobi \
 	Examples/kb \
 	Examples/lagrange_lemma \
-	Library/llist \
 	Examples/lucas_lehmer \
 	Examples/mangoldt \
 	Library/matroids \
@@ -60,21 +52,17 @@ STANDALONE_EXAMPLES:=\
 	Library/modmul_group \
 	Library/multiplicative \
 	Examples/multiwf \
-	Library/normal_basis \
 	Examples/padics \
 	Examples/pell \
 	Library/permutations \
-	Autoformalization/planar_graph \
 	Library/primitive \
 	Library/products \
 	Examples/prog \
 	Examples/prover9 \
 	Examples/pseudoprime \
-	Autoformalization/puiseux \
 	Library/q \
+	Library/rabin_test \
 	Examples/rectypes \
-	Library/ring_det \
-	Library/ring_groups \
 	Library/ringtheory \
 	Examples/safetyliveness \
 	Autoformalization/sarkovskii \
@@ -84,7 +72,6 @@ STANDALONE_EXAMPLES:=\
 	Examples/ste \
 	Examples/sylvester_gallai \
 	Library/symmetric_group \
-	Library/szemeredi \
 	Autoformalization/three_squares \
 	Examples/vitali \
 	Library/wo \
@@ -97,9 +84,7 @@ STANDALONE_EXAMPLES:=\
 	Library/rstc-reduct
 
 EXTENDED_EXAMPLES:=\
-	ANT/make \
 	Arithmetic/make \
-	Baker/make \
 	Boyer_Moore/make \
 	Cadical/make-test \
 	Complex/make \
@@ -125,18 +110,14 @@ EXTENDED_EXAMPLES:=\
 	RichterHilbertAxiomGeometry/miz3/make \
 	RichterHilbertAxiomGeometry/HilbertAxiom_read \
 	Rqe/make \
-	Sieve/make \
 	Unity/make \
 	WZ/make \
-	Multivariate/complex_field \
-	Multivariate/complex_ring \
 	Multivariate/cross \
 	Multivariate/cvectors \
 	Multivariate/flyspeck \
 	Multivariate/gamma \
 	Multivariate/geom \
 	Multivariate/homology \
-	Multivariate/infinite_galois \
 	Multivariate/lpspaces \
 	Multivariate/msum \
 	Multivariate/paracompact \
@@ -145,14 +126,15 @@ EXTENDED_EXAMPLES:=\
 	RichterHilbertAxiomGeometry/Topology \
 	RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read \
 	Functionspaces/make \
-	Formal_ineqs/make-ineqs
+	Formal_ineqs/make-ineqs \
+	TacticTrace/make-test
 
 GREAT_100_THEOREMS:= \
 	100/arithmetic_geometric_mean \
 	100/arithmetic \
 	100/ballot \
 	100/bernoulli \
-	100/bertrand \
+	100/bertrand-primerecip \
 	100/birthday \
 	100/buffon \
 	100/cantor \
@@ -199,7 +181,6 @@ GREAT_100_THEOREMS:= \
 	100/platonic \
 	100/pnt \
 	100/polyhedron \
-	100/primerecip \
 	100/ptolemy \
 	100/pythagoras \
 	100/quartic \
@@ -213,7 +194,6 @@ GREAT_100_THEOREMS:= \
 	100/transcendence \
 	100/triangular \
 	100/two_squares \
-	100/unsolvability \
 	100/wilson
 
 
@@ -258,14 +238,6 @@ $(LOGDIR)/Library/rstc-reduct.ready:
 	@(echo 'loadt "Library/rstc.ml";;'; echo 'loadt "Examples/reduct.ml";;') | (time $(HOLLIGHT)) >> $(LOGDIR)/Library/rstc-reduct 2>&1
 	@touch $(LOGDIR)/Library/rstc-reduct.ready
 
-$(LOGDIR)/Mizarlight/make.ready:
-	@mkdir -p $(LOGDIR)/$$(dirname Mizarlight/make)
-	@echo '### Loading Mizarlight/make.ml'
-	@echo '### Loading Mizarlight/make.ml' > $(LOGDIR)/Mizarlight/make
-	$(MAKE) -C Mizarlight pa_f.cmo
-	@echo 'loadt "Mizarlight/make.ml";;' | (time $(HOLLIGHT)) >> $(LOGDIR)/Mizarlight/make 2>&1
-	@touch $(LOGDIR)/Mizarlight/make.ready
-
 $(LOGDIR)/miz3/make-test.ready:
 	@mkdir -p $(LOGDIR)/$$(dirname miz3/make-test)
 	@echo '### Loading miz3/make.ml, miz3/test.ml (twice)'
@@ -290,6 +262,13 @@ $(LOGDIR)/Formal_ineqs/make-ineqs.ready:
 	@(echo 'loadt "Formal_ineqs/make.ml";;'; echo 'loadt "Formal_ineqs/examples.hl";;'; echo 'loadt "Formal_ineqs/examples_poly.hl";;'; echo 'loadt "Formal_ineqs/examples_flyspeck.hl";;') | (time $(HOLLIGHT)) >> $(LOGDIR)/Formal_ineqs/make-ineqs 2>&1
 	@touch $(LOGDIR)/Formal_ineqs/make-ineqs.ready
 
+$(LOGDIR)/100/bertrand-primerecip.ready:
+	@mkdir -p $(LOGDIR)/$$(dirname 100/bertrand-primerecip)
+	@echo '### Loading 100/bertrand.ml,100/primerecip.ml'
+	@echo '### Loading 100/bertrand.ml,100/primerecip.ml' > $(LOGDIR)/100/bertrand-primerecip
+	@(echo 'loadt "100/bertrand.ml";;'; echo 'loadt "100/primerecip.ml";;') | (time $(HOLLIGHT)) >> $(LOGDIR)/100/bertrand-primerecip 2>&1
+	@touch $(LOGDIR)/100/bertrand-primerecip.ready
+
 $(LOGDIR)/Cadical/make-test.ready:
 	@mkdir -p $(LOGDIR)/$$(dirname Cadical/make-test)
 	@echo '### Loading Cadical/make.ml,Cadical/test.ml'
@@ -300,6 +279,16 @@ $(LOGDIR)/Cadical/make-test.ready:
 		echo '### Error: skip Cadical/make.ml, Cadical/test.ml because cadical is not available' > $(LOGDIR)/Cadical/make-test ; \
 	fi
 	@touch $(LOGDIR)/Cadical/make-test.ready
+
+$(LOGDIR)/TacticTrace/make-test.ready:
+	@mkdir -p $(LOGDIR)/$$(dirname TacticTrace/make-test)
+	@echo '### Running TacticTrace/Makefile'
+	@$(MAKE) clean --quiet -C TacticTrace
+	@$(MAKE) --quiet -C TacticTrace > $(LOGDIR)/TacticTrace/make-test 2>&1
+	@export HOLLIGHT_DIR=`$(HOLLIGHT) -dir` && cd TacticTrace && ./build-hol-kernel.sh >> $(LOGDIR)/TacticTrace/make-test 2>&1
+	@$(MAKE) test --quiet -C TacticTrace >> $(LOGDIR)/TacticTrace/make-test 2>&1
+	@cat TacticTrace/examples/*.hollog >> $(LOGDIR)/TacticTrace/make-test
+	@touch $(LOGDIR)/TacticTrace/make-test.ready
 
 # Recall that $* is the stem matched by the %
 $(LOGDIR)/%.ready:

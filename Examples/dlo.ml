@@ -210,46 +210,398 @@ let MAXL = new_recursive_definition list_RECURSION
   `(MAXL [] default = default) /\
    (MAXL (CONS h t) default = max h (MAXL t default))`;;
 
-let MAX_LT = prove
+let MAX_LT = Miz3_inline.prove
  (`!x y z. max x y < z <=> x < z /\ y < z`,
-  REWRITE_TAC[real_max] THEN MESON_TAC[REAL_LET_TRANS; REAL_LE_TOTAL]);;
+  ("@binding:Examples/dlo.ml:213:4:MAX_LT:0", {miz|!(x:real) (y:real) (z:real).
+    (real_lt:real->real->bool)
+    ((real_max:real->real->real) (x:real) (y:real))
+    (z:real) =
+    ((real_lt:real->real->bool) (x:real) (z:real) /\
+     (real_lt:real->real->bool) (y:real) (z:real)) [1]
+proof
+  !(x:real) (y:real) (z:real).
+      (real_lt:real->real->bool)
+      (if (real_le:real->real->bool) (x:real) (y:real)
+       then (y:real)
+       else (x:real))
+      (z:real) =
+      ((real_lt:real->real->bool) (x:real) (z:real) /\
+       (real_lt:real->real->bool) (y:real) (z:real)) [2]
+    by MESON_TAC [REAL_LET_TRANS; REAL_LE_TOTAL];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_max]),2;
+|miz}));;
 
-let MIN_GT = prove
+let MIN_GT = Miz3_inline.prove
  (`!x y z. x < real_min y z <=> x < y /\ x < z`,
-  REWRITE_TAC[real_min] THEN MESON_TAC[REAL_LTE_TRANS; REAL_LE_TOTAL]);;
+  ("@binding:Examples/dlo.ml:217:4:MIN_GT:0", {miz|!(x:real) (y:real) (z:real).
+    (real_lt:real->real->bool) (x:real)
+    ((real_min:real->real->real) (y:real) (z:real)) =
+    ((real_lt:real->real->bool) (x:real) (y:real) /\
+     (real_lt:real->real->bool) (x:real) (z:real)) [1]
+proof
+  !(x:real) (y:real) (z:real).
+      (real_lt:real->real->bool) (x:real)
+      (if (real_le:real->real->bool) (y:real) (z:real)
+       then (y:real)
+       else (z:real)) =
+      ((real_lt:real->real->bool) (x:real) (y:real) /\
+       (real_lt:real->real->bool) (x:real) (z:real)) [2]
+    by MESON_TAC [REAL_LTE_TRANS; REAL_LE_TOTAL];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_min]),2;
+|miz}));;
 
-let ALL_LT_LEMMA = prove
+let ALL_LT_LEMMA = Miz3_inline.prove
  (`!left x lefts. ALL (\l. l < x) (CONS left lefts) <=> MAXL lefts left < x`,
-  GEN_TAC THEN GEN_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[MAXL; ALL] THEN
-  SPEC_TAC(`t:real list`,`t:real list`) THEN LIST_INDUCT_TAC THEN
-  REWRITE_TAC[ALL; MAXL; MAX_LT] THEN ASM_MESON_TAC[MAX_LT]);;
+  ("@binding:Examples/dlo.ml:221:4:ALL_LT_LEMMA:0", {miz|!(left:real) (x:real) (lefts:(real)list).
+    (ALL:(real->bool)->(real)list->bool)
+    (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+    ((CONS:real->(real)list->(real)list) (left:real)
+    (lefts:(real)list)) =
+    (real_lt:real->real->bool)
+    ((MAXL:(real)list->real->real) (lefts:(real)list) (left:real))
+    (x:real) [1]
+proof
+  let left be real;
+  !(x:real) (lefts:(real)list).
+      (ALL:(real->bool)->(real)list->bool)
+      (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+      ((CONS:real->(real)list->(real)list) (left:real)
+      (lefts:(real)list)) =
+      (real_lt:real->real->bool)
+      ((MAXL:(real)list->real->real) (lefts:(real)list) (left:real))
+      (x:real) [2]
+  proof
+    let x be real;
+    (ALL:(real->bool)->(real)list->bool)
+    (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+    [(left:real)] =
+    (real_lt:real->real->bool)
+    ((MAXL:(real)list->real->real) [] (left:real))
+    (x:real) [3] by REWRITE_TAC [MAXL; ALL];
+    !(h:real) (t:(real)list).
+        (ALL:(real->bool)->(real)list->bool)
+        (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+        ((CONS:real->(real)list->(real)list) (left:real)
+        (t:(real)list)) =
+        (real_lt:real->real->bool)
+        ((MAXL:(real)list->real->real) (t:(real)list) (left:real))
+        (x:real)
+        ==> (ALL:(real->bool)->(real)list->bool)
+            (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+            ((CONS:real->(real)list->(real)list) (left:real)
+            ((CONS:real->(real)list->(real)list) (h:real)
+            (t:(real)list))) =
+            (real_lt:real->real->bool)
+            ((MAXL:(real)list->real->real)
+             ((CONS:real->(real)list->(real)list) (h:real)
+             (t:(real)list))
+            (left:real))
+            (x:real) [4]
+    proof
+      let h be real;
+      let t be (real)list;
+      assume (ALL:(real->bool)->(real)list->bool)
+             (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+             ((CONS:real->(real)list->(real)list) (left:real)
+             (t:(real)list)) =
+             (real_lt:real->real->bool)
+             ((MAXL:(real)list->real->real) (t:(real)list) (left:real))
+             (x:real) [5];
+      ((real_lt:real->real->bool) (left:real) (x:real) /\
+       (real_lt:real->real->bool) (h:real) (x:real)) =
+      ((real_lt:real->real->bool) (h:real) (x:real) /\
+       (real_lt:real->real->bool) (left:real) (x:real)) [6]
+        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MAX_LT]),5;
+      ((real_lt:real->real->bool) (left:real) (x:real) /\
+       (real_lt:real->real->bool) (h:real) (x:real) /\
+       (ALL:(real->bool)->(real)list->bool)
+       (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+       []) =
+      (real_lt:real->real->bool)
+      ((real_max:real->real->real) (h:real)
+      ((MAXL:(real)list->real->real) [] (left:real)))
+      (x:real) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ALL; MAXL; MAX_LT]),5,6;
+      !(h':real) (t':(real)list).
+          ((real_lt:real->real->bool) (left:real) (x:real) /\
+           (real_lt:real->real->bool) (h:real) (x:real) /\
+           (ALL:(real->bool)->(real)list->bool)
+           (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+           (t':(real)list)) =
+          (real_lt:real->real->bool)
+          ((real_max:real->real->real) (h:real)
+          ((MAXL:(real)list->real->real) (t':(real)list) (left:real)))
+          (x:real)
+          ==> ((real_lt:real->real->bool) (left:real) (x:real) /\
+               (real_lt:real->real->bool) (h:real) (x:real) /\
+               (ALL:(real->bool)->(real)list->bool)
+               (\(l:real).
+                    (real_lt:real->real->bool) (l:real) (x:real))
+               ((CONS:real->(real)list->(real)list) (h':real)
+               (t':(real)list))) =
+              (real_lt:real->real->bool)
+              ((real_max:real->real->real) (h:real)
+              ((MAXL:(real)list->real->real)
+               ((CONS:real->(real)list->(real)list) (h':real)
+               (t':(real)list))
+              (left:real)))
+              (x:real) [8]
+      proof
+        let h' be real;
+        let t' be (real)list;
+        assume ((real_lt:real->real->bool) (left:real) (x:real) /\
+                (real_lt:real->real->bool) (h:real) (x:real) /\
+                (ALL:(real->bool)->(real)list->bool)
+                (\(l:real).
+                     (real_lt:real->real->bool) (l:real) (x:real))
+                (t':(real)list)) =
+               (real_lt:real->real->bool)
+               ((real_max:real->real->real) (h:real)
+               ((MAXL:(real)list->real->real) (t':(real)list)
+               (left:real)))
+               (x:real) [9];
+        ((real_lt:real->real->bool) (left:real) (x:real) /\
+         (real_lt:real->real->bool) (h:real) (x:real) /\
+         (real_lt:real->real->bool) (h':real) (x:real) /\
+         (ALL:(real->bool)->(real)list->bool)
+         (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+         (t':(real)list)) =
+        ((real_lt:real->real->bool) (h:real) (x:real) /\
+         (real_lt:real->real->bool) (h':real) (x:real) /\
+         (real_lt:real->real->bool)
+         ((MAXL:(real)list->real->real) (t':(real)list) (left:real))
+         (x:real)) [10]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [MAX_LT]),5,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL; MAXL; MAX_LT]),5,9,10;
+      !(t:(real)list).
+          ((real_lt:real->real->bool) (left:real) (x:real) /\
+           (real_lt:real->real->bool) (h:real) (x:real) /\
+           (ALL:(real->bool)->(real)list->bool)
+           (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+           (t:(real)list)) =
+          (real_lt:real->real->bool)
+          ((real_max:real->real->real) (h:real)
+          ((MAXL:(real)list->real->real) (t:(real)list) (left:real)))
+          (x:real) [11]
+        by MIZ3_HOL_BRANCHES [""] 2 (LIST_INDUCT_TAC),5,7,8;
+      ((real_lt:real->real->bool) (left:real) (x:real) /\
+       (real_lt:real->real->bool) (h:real) (x:real) /\
+       (ALL:(real->bool)->(real)list->bool)
+       (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+       (t:(real)list)) =
+      (real_lt:real->real->bool)
+      ((real_max:real->real->real) (h:real)
+      ((MAXL:(real)list->real->real) (t:(real)list) (left:real)))
+      (x:real) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC ((parse_term "t:real list"), (parse_term "t:real list"))),5,11;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [MAXL; ALL]),5,12;
+  qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+|miz}));;
 
-let ALL_GT_LEMMA = prove
+let ALL_GT_LEMMA = Miz3_inline.prove
  (`!right x rights.
         ALL (\r. x < r) (CONS right rights) <=> x < MINL rights right`,
-  GEN_TAC THEN GEN_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[MINL; ALL] THEN
-  SPEC_TAC(`t:real list`,`t:real list`) THEN LIST_INDUCT_TAC THEN
-  REWRITE_TAC[ALL; MINL; MIN_GT] THEN ASM_MESON_TAC[MIN_GT]);;
+  ("@binding:Examples/dlo.ml:227:4:ALL_GT_LEMMA:0", {miz|!(right:real) (x:real) (rights:(real)list).
+    (ALL:(real->bool)->(real)list->bool)
+    (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+    ((CONS:real->(real)list->(real)list) (right:real)
+    (rights:(real)list)) =
+    (real_lt:real->real->bool) (x:real)
+    ((MINL:(real)list->real->real) (rights:(real)list) (right:real)) [1]
+proof
+  let right be real;
+  !(x:real) (rights:(real)list).
+      (ALL:(real->bool)->(real)list->bool)
+      (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+      ((CONS:real->(real)list->(real)list) (right:real)
+      (rights:(real)list)) =
+      (real_lt:real->real->bool) (x:real)
+      ((MINL:(real)list->real->real) (rights:(real)list) (right:real)) [2]
+  proof
+    let x be real;
+    (ALL:(real->bool)->(real)list->bool)
+    (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+    [(right:real)] =
+    (real_lt:real->real->bool) (x:real)
+    ((MINL:(real)list->real->real) [] (right:real)) [3]
+      by REWRITE_TAC [MINL; ALL];
+    !(h:real) (t:(real)list).
+        (ALL:(real->bool)->(real)list->bool)
+        (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+        ((CONS:real->(real)list->(real)list) (right:real)
+        (t:(real)list)) =
+        (real_lt:real->real->bool) (x:real)
+        ((MINL:(real)list->real->real) (t:(real)list) (right:real))
+        ==> (ALL:(real->bool)->(real)list->bool)
+            (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+            ((CONS:real->(real)list->(real)list) (right:real)
+            ((CONS:real->(real)list->(real)list) (h:real)
+            (t:(real)list))) =
+            (real_lt:real->real->bool) (x:real)
+            ((MINL:(real)list->real->real)
+             ((CONS:real->(real)list->(real)list) (h:real)
+             (t:(real)list))
+            (right:real)) [4]
+    proof
+      let h be real;
+      let t be (real)list;
+      assume (ALL:(real->bool)->(real)list->bool)
+             (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+             ((CONS:real->(real)list->(real)list) (right:real)
+             (t:(real)list)) =
+             (real_lt:real->real->bool) (x:real)
+             ((MINL:(real)list->real->real) (t:(real)list)
+             (right:real)) [5];
+      ((real_lt:real->real->bool) (x:real) (right:real) /\
+       (real_lt:real->real->bool) (x:real) (h:real)) =
+      ((real_lt:real->real->bool) (x:real) (h:real) /\
+       (real_lt:real->real->bool) (x:real) (right:real)) [6]
+        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MIN_GT]),5;
+      ((real_lt:real->real->bool) (x:real) (right:real) /\
+       (real_lt:real->real->bool) (x:real) (h:real) /\
+       (ALL:(real->bool)->(real)list->bool)
+       (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+       []) =
+      (real_lt:real->real->bool) (x:real)
+      ((real_min:real->real->real) (h:real)
+      ((MINL:(real)list->real->real) [] (right:real))) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ALL; MINL; MIN_GT]),5,6;
+      !(h':real) (t':(real)list).
+          ((real_lt:real->real->bool) (x:real) (right:real) /\
+           (real_lt:real->real->bool) (x:real) (h:real) /\
+           (ALL:(real->bool)->(real)list->bool)
+           (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+           (t':(real)list)) =
+          (real_lt:real->real->bool) (x:real)
+          ((real_min:real->real->real) (h:real)
+          ((MINL:(real)list->real->real) (t':(real)list) (right:real)))
+          ==> ((real_lt:real->real->bool) (x:real) (right:real) /\
+               (real_lt:real->real->bool) (x:real) (h:real) /\
+               (ALL:(real->bool)->(real)list->bool)
+               (\(r:real).
+                    (real_lt:real->real->bool) (x:real) (r:real))
+               ((CONS:real->(real)list->(real)list) (h':real)
+               (t':(real)list))) =
+              (real_lt:real->real->bool) (x:real)
+              ((real_min:real->real->real) (h:real)
+              ((MINL:(real)list->real->real)
+               ((CONS:real->(real)list->(real)list) (h':real)
+               (t':(real)list))
+              (right:real))) [8]
+      proof
+        let h' be real;
+        let t' be (real)list;
+        assume ((real_lt:real->real->bool) (x:real) (right:real) /\
+                (real_lt:real->real->bool) (x:real) (h:real) /\
+                (ALL:(real->bool)->(real)list->bool)
+                (\(r:real).
+                     (real_lt:real->real->bool) (x:real) (r:real))
+                (t':(real)list)) =
+               (real_lt:real->real->bool) (x:real)
+               ((real_min:real->real->real) (h:real)
+               ((MINL:(real)list->real->real) (t':(real)list)
+               (right:real))) [9];
+        ((real_lt:real->real->bool) (x:real) (right:real) /\
+         (real_lt:real->real->bool) (x:real) (h:real) /\
+         (real_lt:real->real->bool) (x:real) (h':real) /\
+         (ALL:(real->bool)->(real)list->bool)
+         (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+         (t':(real)list)) =
+        ((real_lt:real->real->bool) (x:real) (h:real) /\
+         (real_lt:real->real->bool) (x:real) (h':real) /\
+         (real_lt:real->real->bool) (x:real)
+         ((MINL:(real)list->real->real) (t':(real)list) (right:real))) [10]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [MIN_GT]),5,9;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL; MINL; MIN_GT]),5,9,10;
+      !(t:(real)list).
+          ((real_lt:real->real->bool) (x:real) (right:real) /\
+           (real_lt:real->real->bool) (x:real) (h:real) /\
+           (ALL:(real->bool)->(real)list->bool)
+           (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+           (t:(real)list)) =
+          (real_lt:real->real->bool) (x:real)
+          ((real_min:real->real->real) (h:real)
+          ((MINL:(real)list->real->real) (t:(real)list) (right:real))) [11]
+        by MIZ3_HOL_BRANCHES [""] 2 (LIST_INDUCT_TAC),5,7,8;
+      ((real_lt:real->real->bool) (x:real) (right:real) /\
+       (real_lt:real->real->bool) (x:real) (h:real) /\
+       (ALL:(real->bool)->(real)list->bool)
+       (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+       (t:(real)list)) =
+      (real_lt:real->real->bool) (x:real)
+      ((real_min:real->real->real) (h:real)
+      ((MINL:(real)list->real->real) (t:(real)list) (right:real))) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (SPEC_TAC ((parse_term "t:real list"), (parse_term "t:real list"))),5,11;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [MINL; ALL]),5,12;
+  qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+|miz}));;
 
 (* ---------------------------------------------------------------------- *)
 (*  Axioms                                                                *)
 (* ---------------------------------------------------------------------- *)
 
-let REAL_DENSE = prove
+let REAL_DENSE = Miz3_inline.prove
  (`!x y. x < y ==> ?z. x < z /\ z < y`,
-  REPEAT STRIP_TAC THEN EXISTS_TAC `(x + y) / &2` THEN
-  SIMP_TAC[REAL_LT_LDIV_EQ; REAL_LT_RDIV_EQ; REAL_OF_NUM_LT; ARITH] THEN
-  POP_ASSUM MP_TAC THEN REAL_ARITH_TAC);;
+  ("@binding:Examples/dlo.ml:238:4:REAL_DENSE:0", {miz|!(x:real) (y:real).
+    (real_lt:real->real->bool) (x:real) (y:real)
+    ==> (?(z:real).
+             (real_lt:real->real->bool) (x:real) (z:real) /\
+             (real_lt:real->real->bool) (z:real) (y:real)) [1]
+proof
+  let x y be real;
+  assume (real_lt:real->real->bool) (x:real) (y:real) [2];
+  (real_lt:real->real->bool) (x:real) (y:real)
+  ==> (real_lt:real->real->bool)
+      ((real_mul:real->real->real) (x:real) ((real_of_num:num->real)2))
+      ((real_add:real->real->real) (x:real) (y:real)) /\
+      (real_lt:real->real->bool)
+      ((real_add:real->real->real) (x:real) (y:real))
+      ((real_mul:real->real->real) (y:real) ((real_of_num:num->real)2)) [3]
+    by REAL_ARITH_TAC;
+  (real_lt:real->real->bool)
+  ((real_mul:real->real->real) (x:real) ((real_of_num:num->real)2))
+  ((real_add:real->real->real) (x:real) (y:real)) /\
+  (real_lt:real->real->bool)
+  ((real_add:real->real->real) (x:real) (y:real))
+  ((real_mul:real->real->real) (y:real) ((real_of_num:num->real)2)) [4]
+    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),2,3;
+  (real_lt:real->real->bool) (x:real)
+  ((real_div:real->real->real)
+   ((real_add:real->real->real) (x:real) (y:real))
+  ((real_of_num:num->real)2)) /\
+  (real_lt:real->real->bool)
+  ((real_div:real->real->real)
+   ((real_add:real->real->real) (x:real) (y:real))
+  ((real_of_num:num->real)2))
+  (y:real) [5]
+    by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [REAL_LT_LDIV_EQ; REAL_LT_RDIV_EQ; REAL_OF_NUM_LT; ARITH]),2,4;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "(x + y) / &2")),2,5;
+|miz}));;
 
-let REAL_LT_EXISTS = prove(`!x. ?y. x < y`,
-  GEN_TAC THEN
-  EXISTS_TAC `x + &1` THEN
-  REAL_ARITH_TAC);;
+let REAL_LT_EXISTS = Miz3_inline.prove(`!x. ?y. x < y`,
+  ("@binding:Examples/dlo.ml:244:4:REAL_LT_EXISTS:0", {miz|!(x:real). ?(y:real). (real_lt:real->real->bool) (x:real) (y:real) [1]
+proof
+  let x be real;
+  (real_lt:real->real->bool) (x:real)
+  ((real_add:real->real->real) (x:real) ((real_of_num:num->real)1)) [2]
+    by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "x + &1")),2;
+|miz}));;
 
-let REAL_GT_EXISTS = prove(`!x. ?y. y < x`,
-  GEN_TAC THEN
-  EXISTS_TAC `x - &1` THEN
-  REAL_ARITH_TAC);;
+let REAL_GT_EXISTS = Miz3_inline.prove(`!x. ?y. y < x`,
+  ("@binding:Examples/dlo.ml:249:4:REAL_GT_EXISTS:0", {miz|!(x:real). ?(y:real). (real_lt:real->real->bool) (y:real) (x:real) [1]
+proof
+  let x be real;
+  (real_lt:real->real->bool)
+  ((real_sub:real->real->real) (x:real) ((real_of_num:num->real)1))
+  (x:real) [2] by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "x - &1")),2;
+|miz}));;
 
 (* ---------------------------------------------------------------------- *)
 (*  lfn_dlo                                                               *)
@@ -265,20 +617,73 @@ let LFN_DLO_CONV =
 (* Proforma theorems to support the main inference step.                     *)
 (* ------------------------------------------------------------------------- *)
 
-let PROFORMA_LEFT = prove
+let PROFORMA_LEFT = Miz3_inline.prove
  (`!l ls. (?x. ALL (\l. l < x) (CONS l ls)) <=> T`,
-  REWRITE_TAC[ALL_LT_LEMMA] THEN MESON_TAC[REAL_LT_EXISTS]);;
+  ("@binding:Examples/dlo.ml:268:4:PROFORMA_LEFT:0", {miz|!(l:real) (ls:(real)list).
+    (?(x:real).
+         (ALL:(real->bool)->(real)list->bool)
+         (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+         ((CONS:real->(real)list->(real)list) (l:real) (ls:(real)list))) =
+    (T:bool) [1]
+proof
+  !(l:real) (ls:(real)list).
+      ?(x:real).
+          (real_lt:real->real->bool)
+          ((MAXL:(real)list->real->real) (ls:(real)list) (l:real))
+          (x:real) [2] by MESON_TAC [REAL_LT_EXISTS];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ALL_LT_LEMMA]),2;
+|miz}));;
 
-let PROFORMA_RIGHT = prove
+let PROFORMA_RIGHT = Miz3_inline.prove
  (`!r rs. (?x. ALL (\r. x < r) (CONS r rs)) <=> T`,
-  REWRITE_TAC[ALL_GT_LEMMA] THEN MESON_TAC[REAL_GT_EXISTS]);;
+  ("@binding:Examples/dlo.ml:272:4:PROFORMA_RIGHT:0", {miz|!(r:real) (rs:(real)list).
+    (?(x:real).
+         (ALL:(real->bool)->(real)list->bool)
+         (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+         ((CONS:real->(real)list->(real)list) (r:real) (rs:(real)list))) =
+    (T:bool) [1]
+proof
+  !(r:real) (rs:(real)list).
+      ?(x:real).
+          (real_lt:real->real->bool) (x:real)
+          ((MINL:(real)list->real->real) (rs:(real)list) (r:real)) [2]
+    by MESON_TAC [REAL_GT_EXISTS];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ALL_GT_LEMMA]),2;
+|miz}));;
 
-let PROFORMA_BOTH = prove
+let PROFORMA_BOTH = Miz3_inline.prove
  (`!l ls r rs.
         (?x. ALL (\l. l < x) (CONS l ls) /\ ALL (\r. x < r) (CONS r rs)) <=>
         ALL (\l. ALL (\r. l < r) (CONS r rs)) (CONS l ls)`,
-  REWRITE_TAC[ALL_LT_LEMMA; ALL_GT_LEMMA] THEN
-  MESON_TAC[REAL_DENSE; REAL_LT_TRANS]);;
+  ("@binding:Examples/dlo.ml:276:4:PROFORMA_BOTH:0", {miz|!(l:real) (ls:(real)list) (r:real) (rs:(real)list).
+    (?(x:real).
+         (ALL:(real->bool)->(real)list->bool)
+         (\(l:real). (real_lt:real->real->bool) (l:real) (x:real))
+         ((CONS:real->(real)list->(real)list) (l:real) (ls:(real)list)) /\
+         (ALL:(real->bool)->(real)list->bool)
+         (\(r:real). (real_lt:real->real->bool) (x:real) (r:real))
+         ((CONS:real->(real)list->(real)list) (r:real) (rs:(real)list))) =
+    (ALL:(real->bool)->(real)list->bool)
+    (\(l:real).
+         (ALL:(real->bool)->(real)list->bool)
+         (\(r:real). (real_lt:real->real->bool) (l:real) (r:real))
+         ((CONS:real->(real)list->(real)list) (r:real) (rs:(real)list)))
+    ((CONS:real->(real)list->(real)list) (l:real) (ls:(real)list)) [1]
+proof
+  !(l:real) (ls:(real)list) (r:real) (rs:(real)list).
+      (?(x:real).
+           (real_lt:real->real->bool)
+           ((MAXL:(real)list->real->real) (ls:(real)list) (l:real))
+           (x:real) /\
+           (real_lt:real->real->bool) (x:real)
+           ((MINL:(real)list->real->real) (rs:(real)list) (r:real))) =
+      (real_lt:real->real->bool)
+      ((MAXL:(real)list->real->real) (ls:(real)list) (l:real))
+      ((MINL:(real)list->real->real) (rs:(real)list) (r:real)) [2]
+    by MESON_TAC [REAL_DENSE; REAL_LT_TRANS];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ALL_LT_LEMMA; ALL_GT_LEMMA]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Deal with ?x. <conjunction of strict inequalities all involving x>        *)
@@ -360,7 +765,10 @@ let dest_binop_op tm =
       (l,r,op)
   with Failure _ -> failwith "dest_binop_op";;
 
-let forall_thm = prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,MESON_TAC[])
+let forall_thm = Miz3_inline.prove(`!P. (!x. P x) <=> ~ (?x. ~ P x)`,("@binding:Examples/dlo.ml:363:4:forall_thm:0", {miz|!(P:?143706->bool).
+    (!(x:?143706). (P:?143706->bool) (x:?143706)) =
+    ~(?(x:?143706). ~(P:?143706->bool) (x:?143706)) [1] by MESON_TAC [];
+|miz}))
 and or_exists_conv = PURE_REWRITE_CONV[OR_EXISTS_THM]
 and triv_exists_conv = REWR_CONV EXISTS_SIMP
 and push_exists_conv = REWR_CONV RIGHT_EXISTS_AND_THM

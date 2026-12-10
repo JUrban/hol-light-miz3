@@ -143,9 +143,12 @@ let satOracle sat_solver t =
 ** exception satCheckError is raised
 *)
 
-let EQT_Imp1 = TAUT `!b. b ==> (b<=>T)`
-let EQF_Imp1 = TAUT `!b. (~b) ==> (b<=>F)`
-let EQT_Imp2 = TAUT `!b. (b<=>T) ==> b`;;
+let EQT_Imp1 = (Miz3_inline.theorem "@binding:Minisat/sat_tools.ml:146:4:EQT_Imp1:0" {miz|!(b:bool). (b:bool) ==> (b:bool) = (T:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!b. b ==> (b<=>T)"));
+|miz})
+let EQF_Imp1 = (Miz3_inline.theorem "@binding:Minisat/sat_tools.ml:147:4:EQF_Imp1:0" {miz|!(b:bool). ~(b:bool) ==> (b:bool) = (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!b. (~b) ==> (b<=>F)"));
+|miz})
+let EQT_Imp2 = (Miz3_inline.theorem "@binding:Minisat/sat_tools.ml:148:4:EQT_Imp2:0" {miz|!(b:bool). (b:bool) = (T:bool) ==> (b:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!b. (b<=>T) ==> b"));
+|miz});;
 
 exception Sat_check_error
 

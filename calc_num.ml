@@ -23,36 +23,102 @@ let DENUMERAL = GEN_REWRITE_RULE DEPTH_CONV [NUMERAL];;
 (* inefficient; log(n)^2 instead of log(n).                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let ARITH_ZERO = prove
+let ARITH_ZERO = Miz3_inline.prove
  (`(NUMERAL 0 = 0) /\
    (BIT0 _0 = _0)`,
-  REWRITE_TAC[NUMERAL; BIT0; DENUMERAL ADD_CLAUSES]);;
+  ("@binding:calc_num.ml:26:4:ARITH_ZERO:0", {miz|(NUMERAL:num->num) 0 = 0 /\ (BIT0:num->num) (_0:num) = (_0:num) [1] by REWRITE_TAC [NUMERAL; BIT0; DENUMERAL ADD_CLAUSES];
+|miz}));;
 
-let BIT0_0 = prove
+let BIT0_0 = Miz3_inline.prove
   (`BIT0 0 = 0`,
-   REWRITE_TAC [NUMERAL; ARITH_ZERO]);;
+   ("@binding:calc_num.ml:31:4:BIT0_0:0", {miz|(BIT0:num->num) 0 = 0 [1] by REWRITE_TAC [NUMERAL; ARITH_ZERO];
+|miz}));;
 
-let BIT1_0 = prove
+let BIT1_0 = Miz3_inline.prove
  (`BIT1 0 = 1`,
-  REWRITE_TAC [NUMERAL]);;
+  ("@binding:calc_num.ml:35:4:BIT1_0:0", {miz|(BIT1:num->num) 0 = 1 [1] by REWRITE_TAC [NUMERAL];
+|miz}));;
 
-let ARITH_SUC = prove
+let ARITH_SUC = Miz3_inline.prove
  (`(!n. SUC(NUMERAL n) = NUMERAL(SUC n)) /\
    (SUC _0 = BIT1 _0) /\
    (!n. SUC (BIT0 n) = BIT1 n) /\
    (!n. SUC (BIT1 n) = BIT0 (SUC n))`,
-  REWRITE_TAC[NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES]);;
+  ("@binding:calc_num.ml:39:4:ARITH_SUC:0", {miz|(!(n:num).
+     (SUC:num->num) ((NUMERAL:num->num) (n:num)) =
+     (NUMERAL:num->num) ((SUC:num->num) (n:num))) /\
+(SUC:num->num) (_0:num) = (BIT1:num->num) (_0:num) /\
+(!(n:num).
+     (SUC:num->num) ((BIT0:num->num) (n:num)) = (BIT1:num->num) (n:num)) /\
+(!(n:num).
+     (SUC:num->num) ((BIT1:num->num) (n:num)) =
+     (BIT0:num->num) ((SUC:num->num) (n:num))) [1] by REWRITE_TAC [NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES];
+|miz}));;
 
-let ARITH_PRE = prove
+let ARITH_PRE = Miz3_inline.prove
  (`(!n. PRE(NUMERAL n) = NUMERAL(PRE n)) /\
    (PRE _0 = _0) /\
    (!n. PRE(BIT0 n) = if n = _0 then _0 else BIT1 (PRE n)) /\
    (!n. PRE(BIT1 n) = BIT0 n)`,
-  REWRITE_TAC[NUMERAL; BIT1; BIT0; DENUMERAL PRE] THEN INDUCT_TAC THEN
-  REWRITE_TAC[NUMERAL; DENUMERAL PRE; DENUMERAL ADD_CLAUSES; DENUMERAL NOT_SUC;
-              ARITH_ZERO]);;
+  ("@binding:calc_num.ml:46:4:ARITH_PRE:0", {miz|(!(n:num).
+     (PRE:num->num) ((NUMERAL:num->num) (n:num)) =
+     (NUMERAL:num->num) ((PRE:num->num) (n:num))) /\
+(PRE:num->num) (_0:num) = (_0:num) /\
+(!(n:num).
+     (PRE:num->num) ((BIT0:num->num) (n:num)) =
+     (if (n:num) = (_0:num)
+      then (_0:num)
+      else (BIT1:num->num) ((PRE:num->num) (n:num)))) /\
+(!(n:num).
+     (PRE:num->num) ((BIT1:num->num) (n:num)) = (BIT0:num->num) (n:num)) [1]
+proof
+  (PRE:num->num) (0 + 0) =
+  (if 0 = (_0:num)
+   then (_0:num)
+   else (SUC:num->num) ((PRE:num->num) 0 + (PRE:num->num) 0)) [2] by REWRITE_TAC
+  [NUMERAL;
+  DENUMERAL PRE;
+  DENUMERAL ADD_CLAUSES;
+  DENUMERAL NOT_SUC;
+  ARITH_ZERO];
+  !(n:num).
+      (PRE:num->num) ((n:num) + (n:num)) =
+      (if (n:num) = (_0:num)
+       then (_0:num)
+       else (SUC:num->num)
+            ((PRE:num->num) (n:num) + (PRE:num->num) (n:num)))
+      ==> (PRE:num->num)
+          ((SUC:num->num) (n:num) + (SUC:num->num) (n:num)) =
+          (if (SUC:num->num) (n:num) = (_0:num)
+           then (_0:num)
+           else (SUC:num->num)
+                ((PRE:num->num) ((SUC:num->num) (n:num)) +
+                 (PRE:num->num) ((SUC:num->num) (n:num)))) [3]
+  proof
+    let n be num;
+    assume (PRE:num->num) ((n:num) + (n:num)) =
+           (if (n:num) = (_0:num)
+            then (_0:num)
+            else (SUC:num->num)
+                 ((PRE:num->num) (n:num) + (PRE:num->num) (n:num))) [4];
+  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC
+  [NUMERAL;
+  DENUMERAL PRE;
+  DENUMERAL ADD_CLAUSES;
+  DENUMERAL NOT_SUC;
+  ARITH_ZERO]),4;
+  !(n:num).
+      (PRE:num->num) ((n:num) + (n:num)) =
+      (if (n:num) = (_0:num)
+       then (_0:num)
+       else (SUC:num->num)
+            ((PRE:num->num) (n:num) + (PRE:num->num) (n:num))) [5]
+    by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; BIT1; BIT0; DENUMERAL PRE]),5;
+|miz}));;
 
-let ARITH_ADD = prove
+let ARITH_ADD = Miz3_inline.prove
  (`(!m n. NUMERAL(m) + NUMERAL(n) = NUMERAL(m + n)) /\
    (_0 + _0 = _0) /\
    (!n. _0 + BIT0 n = BIT0 n) /\
@@ -63,10 +129,55 @@ let ARITH_ADD = prove
    (!m n. BIT0 m + BIT1 n = BIT1 (m + n)) /\
    (!m n. BIT1 m + BIT0 n = BIT1 (m + n)) /\
    (!m n. BIT1 m + BIT1 n = BIT0 (SUC(m + n)))`,
-  PURE_REWRITE_TAC[NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES; SUC_INJ] THEN
-  REWRITE_TAC[ADD_AC]);;
+  ("@binding:calc_num.ml:55:4:ARITH_ADD:0", {miz|(!(m:num) (n:num).
+     (NUMERAL:num->num) (m:num) + (NUMERAL:num->num) (n:num) =
+     (NUMERAL:num->num) ((m:num) + (n:num))) /\
+(_0:num) + (_0:num) = (_0:num) /\
+(!(n:num).
+     (_0:num) + (BIT0:num->num) (n:num) = (BIT0:num->num) (n:num)) /\
+(!(n:num).
+     (_0:num) + (BIT1:num->num) (n:num) = (BIT1:num->num) (n:num)) /\
+(!(n:num).
+     (BIT0:num->num) (n:num) + (_0:num) = (BIT0:num->num) (n:num)) /\
+(!(n:num).
+     (BIT1:num->num) (n:num) + (_0:num) = (BIT1:num->num) (n:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) + (BIT0:num->num) (n:num) =
+     (BIT0:num->num) ((m:num) + (n:num))) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) + (BIT1:num->num) (n:num) =
+     (BIT1:num->num) ((m:num) + (n:num))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) + (BIT0:num->num) (n:num) =
+     (BIT1:num->num) ((m:num) + (n:num))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) + (BIT1:num->num) (n:num) =
+     (BIT0:num->num) ((SUC:num->num) ((m:num) + (n:num)))) [1]
+proof
+  (!(m:num) (n:num). (m:num) + (n:num) = (m:num) + (n:num)) /\
+  (_0:num) = (_0:num) /\
+  (!(n:num). (n:num) + (n:num) = (n:num) + (n:num)) /\
+  (!(n:num). (n:num) + (n:num) = (n:num) + (n:num)) /\
+  (!(n:num). (n:num) + (n:num) = (n:num) + (n:num)) /\
+  (!(n:num). (n:num) + (n:num) = (n:num) + (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) + (n:num) + (n:num) =
+       ((m:num) + (n:num)) + (m:num) + (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) + (n:num) + (n:num) =
+       ((m:num) + (n:num)) + (m:num) + (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) + (n:num) + (n:num) =
+       ((m:num) + (n:num)) + (m:num) + (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) + (n:num) + (n:num) =
+       ((m:num) + (n:num)) + (m:num) + (n:num)) [2]
+    by REWRITE_TAC [ADD_AC];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (PURE_REWRITE_TAC [NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES; SUC_INJ]),2;
+|miz}));;
 
-let ARITH_MULT = prove
+let ARITH_MULT = Miz3_inline.prove
  (`(!m n. NUMERAL(m) * NUMERAL(n) = NUMERAL(m * n)) /\
    (_0 * _0 = _0) /\
    (!n. _0 * BIT0 n = _0) /\
@@ -77,11 +188,75 @@ let ARITH_MULT = prove
    (!m n. BIT0 m * BIT1 n = BIT0 m + BIT0 (BIT0 (m * n))) /\
    (!m n. BIT1 m * BIT0 n = BIT0 n + BIT0 (BIT0 (m * n))) /\
    (!m n. BIT1 m * BIT1 n = BIT1 m + BIT0 n + BIT0 (BIT0 (m * n)))`,
-  PURE_REWRITE_TAC[NUMERAL; BIT0; BIT1; DENUMERAL MULT_CLAUSES;
-                   DENUMERAL ADD_CLAUSES; SUC_INJ] THEN
-  REWRITE_TAC[LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; ADD_AC]);;
+  ("@binding:calc_num.ml:69:4:ARITH_MULT:0", {miz|(!(m:num) (n:num).
+     (NUMERAL:num->num) (m:num) * (NUMERAL:num->num) (n:num) =
+     (NUMERAL:num->num) ((m:num) * (n:num))) /\
+(_0:num) * (_0:num) = (_0:num) /\
+(!(n:num). (_0:num) * (BIT0:num->num) (n:num) = (_0:num)) /\
+(!(n:num). (_0:num) * (BIT1:num->num) (n:num) = (_0:num)) /\
+(!(n:num). (BIT0:num->num) (n:num) * (_0:num) = (_0:num)) /\
+(!(n:num). (BIT1:num->num) (n:num) * (_0:num) = (_0:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) * (BIT0:num->num) (n:num) =
+     (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) * (BIT1:num->num) (n:num) =
+     (BIT0:num->num) (m:num) +
+     (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) * (BIT0:num->num) (n:num) =
+     (BIT0:num->num) (n:num) +
+     (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) * (BIT1:num->num) (n:num) =
+     (BIT1:num->num) (m:num) +
+     (BIT0:num->num) (n:num) +
+     (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) [1]
+proof
+  (!(m:num) (n:num). (m:num) * (n:num) = (m:num) * (n:num)) /\
+  (_0:num) = (_0:num) /\
+  (!(n:num). (_0:num) = (_0:num)) /\
+  (!(n:num). (_0:num) = (_0:num)) /\
+  (!(n:num). (_0:num) = (_0:num)) /\
+  (!(n:num). (_0:num) = (_0:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) * ((n:num) + (n:num)) =
+       ((m:num) * (n:num) + (m:num) * (n:num)) +
+       (m:num) * (n:num) +
+       (m:num) * (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) + ((m:num) + (m:num)) * ((n:num) + (n:num)) =
+       ((m:num) + (m:num)) +
+       ((m:num) * (n:num) + (m:num) * (n:num)) +
+       (m:num) * (n:num) +
+       (m:num) * (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) * ((n:num) + (n:num)) + (n:num) + (n:num) =
+       ((n:num) + (n:num)) +
+       ((m:num) * (n:num) + (m:num) * (n:num)) +
+       (m:num) * (n:num) +
+       (m:num) * (n:num)) /\
+  (!(m:num) (n:num).
+       (((m:num) + (m:num)) +
+        ((m:num) + (m:num)) * ((n:num) + (n:num))) +
+       (n:num) +
+       (n:num) =
+       ((m:num) + (m:num)) +
+       ((n:num) + (n:num)) +
+       ((m:num) * (n:num) + (m:num) * (n:num)) +
+       (m:num) * (n:num) +
+       (m:num) * (n:num)) [2]
+    by REWRITE_TAC [LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; ADD_AC];
+qed by MIZ3_HOL_BRANCHES [] 1 (PURE_REWRITE_TAC
+  [NUMERAL;
+  BIT0;
+  BIT1;
+  DENUMERAL MULT_CLAUSES;
+  DENUMERAL ADD_CLAUSES;
+  SUC_INJ]),2;
+|miz}));;
 
-let ARITH_EXP = prove
+let ARITH_EXP = Miz3_inline.prove
  (`(!m n. (NUMERAL m) EXP (NUMERAL n) = NUMERAL(m EXP n)) /\
    (_0 EXP _0 = BIT1 _0) /\
    (!m. (BIT0 m) EXP _0 = BIT1 _0) /\
@@ -94,25 +269,182 @@ let ARITH_EXP = prove
         BIT0 m * ((BIT0 m) EXP n) * ((BIT0 m) EXP n)) /\
    (!m n. (BIT1 m) EXP (BIT1 n) =
         BIT1 m * ((BIT1 m) EXP n) * ((BIT1 m) EXP n))`,
-  REWRITE_TAC[NUMERAL] THEN REPEAT STRIP_TAC THEN
-  TRY(GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [BIT0; BIT1]) THEN
-  REWRITE_TAC[DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD]);;
+  ("@binding:calc_num.ml:84:4:ARITH_EXP:0", {miz|(!(m:num) (n:num).
+     (NUMERAL:num->num) (m:num) EXP (NUMERAL:num->num) (n:num) =
+     (NUMERAL:num->num) ((m:num) EXP (n:num))) /\
+(_0:num) EXP (_0:num) = (BIT1:num->num) (_0:num) /\
+(!(m:num).
+     (BIT0:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+(!(m:num).
+     (BIT1:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+(!(n:num).
+     (_0:num) EXP (BIT0:num->num) (n:num) =
+     (_0:num) EXP (n:num) * (_0:num) EXP (n:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+     (BIT0:num->num) (m:num) EXP (n:num) *
+     (BIT0:num->num) (m:num) EXP (n:num)) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+     (BIT1:num->num) (m:num) EXP (n:num) *
+     (BIT1:num->num) (m:num) EXP (n:num)) /\
+(!(n:num). (_0:num) EXP (BIT1:num->num) (n:num) = (_0:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+     (BIT0:num->num) (m:num) *
+     (BIT0:num->num) (m:num) EXP (n:num) *
+     (BIT0:num->num) (m:num) EXP (n:num)) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+     (BIT1:num->num) (m:num) *
+     (BIT1:num->num) (m:num) EXP (n:num) *
+     (BIT1:num->num) (m:num) EXP (n:num)) [1]
+proof
+  (_0:num) EXP (_0:num) = (BIT1:num->num) (_0:num) [2]
+    by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  !(m:num).
+      (BIT0:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num) [3]
+  proof
+    let m be num;
+    (BIT0:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num) [4]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),4;
+  !(m:num).
+      (BIT1:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num) [5]
+  proof
+    let m be num;
+    (BIT1:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num) [6]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),6;
+  !(n:num).
+      (_0:num) EXP (BIT0:num->num) (n:num) =
+      (_0:num) EXP (n:num) * (_0:num) EXP (n:num) [7]
+  proof
+    let n be num;
+    (_0:num) EXP ((n:num) + (n:num)) =
+    (_0:num) EXP (n:num) * (_0:num) EXP (n:num) [8]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),8;
+  !(m:num) (n:num).
+      (BIT0:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+      (BIT0:num->num) (m:num) EXP (n:num) *
+      (BIT0:num->num) (m:num) EXP (n:num) [9]
+  proof
+    let m n be num;
+    (BIT0:num->num) (m:num) EXP ((n:num) + (n:num)) =
+    (BIT0:num->num) (m:num) EXP (n:num) *
+    (BIT0:num->num) (m:num) EXP (n:num) [10]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),10;
+  !(m:num) (n:num).
+      (BIT1:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+      (BIT1:num->num) (m:num) EXP (n:num) *
+      (BIT1:num->num) (m:num) EXP (n:num) [11]
+  proof
+    let m n be num;
+    (BIT1:num->num) (m:num) EXP ((n:num) + (n:num)) =
+    (BIT1:num->num) (m:num) EXP (n:num) *
+    (BIT1:num->num) (m:num) EXP (n:num) [12]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),12;
+  !(n:num). (_0:num) EXP (BIT1:num->num) (n:num) = (_0:num) [13]
+  proof
+    let n be num;
+    (_0:num) EXP (SUC:num->num) ((n:num) + (n:num)) = (_0:num) [14]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),14;
+  !(m:num) (n:num).
+      (BIT0:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+      (BIT0:num->num) (m:num) *
+      (BIT0:num->num) (m:num) EXP (n:num) *
+      (BIT0:num->num) (m:num) EXP (n:num) [15]
+  proof
+    let m n be num;
+    (BIT0:num->num) (m:num) EXP (SUC:num->num) ((n:num) + (n:num)) =
+    (BIT0:num->num) (m:num) *
+    (BIT0:num->num) (m:num) EXP (n:num) *
+    (BIT0:num->num) (m:num) EXP (n:num) [16]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),16;
+  !(m:num) (n:num).
+      (BIT1:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+      (BIT1:num->num) (m:num) *
+      (BIT1:num->num) (m:num) EXP (n:num) *
+      (BIT1:num->num) (m:num) EXP (n:num) [17]
+  proof
+    let m n be num;
+    (BIT1:num->num) (m:num) EXP (SUC:num->num) ((n:num) + (n:num)) =
+    (BIT1:num->num) (m:num) *
+    (BIT1:num->num) (m:num) EXP (n:num) *
+    (BIT1:num->num) (m:num) EXP (n:num) [18]
+      by REWRITE_TAC [DENUMERAL EXP; DENUMERAL MULT_CLAUSES; EXP_ADD];
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (TRY (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [BIT0; BIT1])),18;
+  (_0:num) EXP (_0:num) = (BIT1:num->num) (_0:num) /\
+  (!(m:num).
+       (BIT0:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+  (!(m:num).
+       (BIT1:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+  (!(n:num).
+       (_0:num) EXP (BIT0:num->num) (n:num) =
+       (_0:num) EXP (n:num) * (_0:num) EXP (n:num)) /\
+  (!(m:num) (n:num).
+       (BIT0:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+       (BIT0:num->num) (m:num) EXP (n:num) *
+       (BIT0:num->num) (m:num) EXP (n:num)) /\
+  (!(m:num) (n:num).
+       (BIT1:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+       (BIT1:num->num) (m:num) EXP (n:num) *
+       (BIT1:num->num) (m:num) EXP (n:num)) /\
+  (!(n:num). (_0:num) EXP (BIT1:num->num) (n:num) = (_0:num)) /\
+  (!(m:num) (n:num).
+       (BIT0:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+       (BIT0:num->num) (m:num) *
+       (BIT0:num->num) (m:num) EXP (n:num) *
+       (BIT0:num->num) (m:num) EXP (n:num)) /\
+  (!(m:num) (n:num).
+       (BIT1:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+       (BIT1:num->num) (m:num) *
+       (BIT1:num->num) (m:num) EXP (n:num) *
+       (BIT1:num->num) (m:num) EXP (n:num)) [19]
+    by MIZ3_HOL_BRANCHES [] 9 (REPEAT STRIP_TAC),2,3,5,7,9,11,13,15,17;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL]),19;
+|miz}));;
 
-let ARITH_EVEN = prove
+let ARITH_EVEN = Miz3_inline.prove
  (`(!n. EVEN(NUMERAL n) <=> EVEN n) /\
    (EVEN _0 <=> T) /\
    (!n. EVEN(BIT0 n) <=> T) /\
    (!n. EVEN(BIT1 n) <=> F)`,
-  REWRITE_TAC[NUMERAL; BIT1; BIT0; DENUMERAL EVEN; EVEN_ADD]);;
+  ("@binding:calc_num.ml:101:4:ARITH_EVEN:0", {miz|(!(n:num).
+     (EVEN:num->bool) ((NUMERAL:num->num) (n:num)) =
+     (EVEN:num->bool) (n:num)) /\
+(EVEN:num->bool) (_0:num) = (T:bool) /\
+(!(n:num). (EVEN:num->bool) ((BIT0:num->num) (n:num)) = (T:bool)) /\
+(!(n:num). (EVEN:num->bool) ((BIT1:num->num) (n:num)) = (F:bool)) [1] by REWRITE_TAC [NUMERAL; BIT1; BIT0; DENUMERAL EVEN; EVEN_ADD];
+|miz}));;
 
-let ARITH_ODD = prove
+let ARITH_ODD = Miz3_inline.prove
  (`(!n. ODD(NUMERAL n) <=> ODD n) /\
    (ODD _0 <=> F) /\
    (!n. ODD(BIT0 n) <=> F) /\
    (!n. ODD(BIT1 n) <=> T)`,
-  REWRITE_TAC[NUMERAL; BIT1; BIT0; DENUMERAL ODD; ODD_ADD]);;
+  ("@binding:calc_num.ml:108:4:ARITH_ODD:0", {miz|(!(n:num).
+     (ODD:num->bool) ((NUMERAL:num->num) (n:num)) =
+     (ODD:num->bool) (n:num)) /\
+(ODD:num->bool) (_0:num) = (F:bool) /\
+(!(n:num). (ODD:num->bool) ((BIT0:num->num) (n:num)) = (F:bool)) /\
+(!(n:num). (ODD:num->bool) ((BIT1:num->num) (n:num)) = (T:bool)) [1] by REWRITE_TAC [NUMERAL; BIT1; BIT0; DENUMERAL ODD; ODD_ADD];
+|miz}));;
 
-let ARITH_LE = prove
+let ARITH_LE = Miz3_inline.prove
  (`(!m n. NUMERAL m <= NUMERAL n <=> m <= n) /\
    ((_0 <= _0) <=> T) /\
    (!n. (BIT0 n <= _0) <=> n <= _0) /\
@@ -123,24 +455,174 @@ let ARITH_LE = prove
    (!m n. (BIT0 m <= BIT1 n) <=> m <= n) /\
    (!m n. (BIT1 m <= BIT0 n) <=> m < n) /\
    (!m n. (BIT1 m <= BIT1 n) <=> m <= n)`,
-  REWRITE_TAC[NUMERAL; BIT1; BIT0; DENUMERAL NOT_SUC;
-      DENUMERAL(GSYM NOT_SUC); SUC_INJ] THEN
-  REWRITE_TAC[DENUMERAL LE_0] THEN REWRITE_TAC[DENUMERAL LE; GSYM MULT_2] THEN
-  REWRITE_TAC[LE_MULT_LCANCEL; SUC_INJ;
-              DENUMERAL MULT_EQ_0; DENUMERAL NOT_SUC] THEN
-  REWRITE_TAC[DENUMERAL NOT_SUC] THEN REWRITE_TAC[LE_SUC_LT] THEN
-  REWRITE_TAC[LT_MULT_LCANCEL] THEN
-  SUBGOAL_THEN `2 = SUC 1` (fun th -> REWRITE_TAC[th]) THENL
-   [REWRITE_TAC[NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES];
-    REWRITE_TAC[DENUMERAL NOT_SUC; NOT_SUC; EQ_MULT_LCANCEL] THEN
-    REWRITE_TAC[ONCE_REWRITE_RULE[DISJ_SYM] LE_LT] THEN
-    MAP_EVERY X_GEN_TAC [`m:num`; `n:num`] THEN
-    SUBGOAL_THEN `~(SUC 1 * m = SUC (SUC 1 * n))`
-      (fun th -> REWRITE_TAC[th]) THEN
-    DISCH_THEN(MP_TAC o AP_TERM `EVEN`) THEN
-    REWRITE_TAC[EVEN_MULT; EVEN_ADD; NUMERAL; BIT1; EVEN]]);;
+  ("@binding:calc_num.ml:115:4:ARITH_LE:0", {miz|(!(m:num) (n:num).
+     ((NUMERAL:num->num) (m:num) <= (NUMERAL:num->num) (n:num)) =
+     ((m:num) <= (n:num))) /\
+((_0:num) <= (_0:num)) = (T:bool) /\
+(!(n:num).
+     ((BIT0:num->num) (n:num) <= (_0:num)) = ((n:num) <= (_0:num))) /\
+(!(n:num). ((BIT1:num->num) (n:num) <= (_0:num)) = (F:bool)) /\
+(!(n:num). ((_0:num) <= (BIT0:num->num) (n:num)) = (T:bool)) /\
+(!(n:num). ((_0:num) <= (BIT1:num->num) (n:num)) = (T:bool)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) <= (BIT0:num->num) (n:num)) =
+     ((m:num) <= (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) <= (BIT1:num->num) (n:num)) =
+     ((m:num) <= (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) <= (BIT0:num->num) (n:num)) =
+     ((m:num) < (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) <= (BIT1:num->num) (n:num)) =
+     ((m:num) <= (n:num))) [1]
+proof
+  2 = (SUC:num->num) 1 [2]
+    by REWRITE_TAC [NUMERAL; BIT0; BIT1; DENUMERAL ADD_CLAUSES];
+  !(m:num) (n:num).
+      ((SUC:num->num) 1 * (m:num) =
+       (SUC:num->num) ((SUC:num->num) 1 * (n:num)) \/
+       (m:num) = (n:num) \/
+       (m:num) < (n:num)) =
+      ((m:num) = (n:num) \/ (m:num) < (n:num)) [3]
+  proof
+    let m n be num;
+    (EVEN:num->bool) ((SUC:num->num) 1 * (m:num)) =
+    (EVEN:num->bool) ((SUC:num->num) ((SUC:num->num) 1 * (n:num)))
+    ==> (F:bool) [4]
+      by REWRITE_TAC [EVEN_MULT; EVEN_ADD; NUMERAL; BIT1; EVEN];
+    ~((SUC:num->num) 1 * (m:num) =
+      (SUC:num->num) ((SUC:num->num) 1 * (n:num))) [5]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "EVEN")))),4;
+  qed by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term "~(SUC 1 * m = SUC (SUC 1 * n))")
+  (fun th -> REWRITE_TAC [th])),5;
+  (!(m:num) (n:num).
+       ((SUC:num->num) 1 * (m:num) =
+        (SUC:num->num) ((SUC:num->num) 1 * (n:num)) \/
+        (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((m:num) = (n:num) \/ (m:num) < (n:num)) = ((m:num) <= (n:num))) [6]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ONCE_REWRITE_RULE [DISJ_SYM] LE_LT]),3;
+  (!(n:num).
+       ((SUC:num->num) 1 = (_0:num) \/ (n:num) = (_0:num)) =
+       (n:num) =
+       (_0:num)) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) 1 = 0 \/ (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) 1 * (m:num) =
+        (SUC:num->num) ((SUC:num->num) 1 * (n:num)) \/
+        (SUC:num->num) 1 = 0 \/
+        (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (~((SUC:num->num) 1 = 0) /\ (m:num) < (n:num)) =
+       ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) 1 * (m:num) = (SUC:num->num) 1 * (n:num) \/
+        ~((SUC:num->num) 1 = 0) /\ (m:num) < (n:num)) =
+       ((m:num) <= (n:num))) [7]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DENUMERAL NOT_SUC; NOT_SUC; EQ_MULT_LCANCEL]),6;
+  (!(n:num). (2 = (_0:num) \/ (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+  (!(m:num) (n:num).
+       (2 = 0 \/ (m:num) <= (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = (SUC:num->num) (2 * (n:num)) \/
+        2 = 0 \/
+        (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (~(2 = 0) /\ (m:num) < (n:num)) = ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = 2 * (n:num) \/ ~(2 = 0) /\ (m:num) < (n:num)) =
+       ((m:num) <= (n:num))) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "2 = SUC 1") (fun th -> REWRITE_TAC [th])),2,7;
+  (!(n:num). (2 = (_0:num) \/ (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+  (!(m:num) (n:num).
+       (2 = 0 \/ (m:num) <= (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = (SUC:num->num) (2 * (n:num)) \/
+        2 = 0 \/
+        (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num). (2 * (m:num) < 2 * (n:num)) = ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = 2 * (n:num) \/ 2 * (m:num) < 2 * (n:num)) =
+       ((m:num) <= (n:num))) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LT_MULT_LCANCEL]),8;
+  (!(n:num). (2 = (_0:num) \/ (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+  (!(m:num) (n:num).
+       (2 = 0 \/ (m:num) <= (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = (SUC:num->num) (2 * (n:num)) \/
+        2 = 0 \/
+        (m:num) <= (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) (2 * (m:num)) <= 2 * (n:num)) =
+       ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = 2 * (n:num) \/
+        (SUC:num->num) (2 * (m:num)) <= 2 * (n:num)) =
+       ((m:num) <= (n:num))) [10]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LE_SUC_LT]),9;
+  (!(n:num). (2 * (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+  (!(n:num). ~((SUC:num->num) (2 * (n:num)) = (_0:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) <= 2 * (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       (2 * (m:num) = (SUC:num->num) (2 * (n:num)) \/
+        2 * (m:num) <= 2 * (n:num)) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) (2 * (m:num)) <= 2 * (n:num)) =
+       ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) (2 * (m:num)) = (SUC:num->num) (2 * (n:num)) \/
+        (SUC:num->num) (2 * (m:num)) <= 2 * (n:num)) =
+       ((m:num) <= (n:num))) [11] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [LE_MULT_LCANCEL; SUC_INJ; DENUMERAL MULT_EQ_0; DENUMERAL NOT_SUC]),10;
+  (!(n:num). ((n:num) + (n:num) <= (_0:num)) = ((n:num) <= (_0:num))) /\
+  (!(n:num). ~((SUC:num->num) ((n:num) + (n:num)) <= (_0:num))) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num) <= (n:num) + (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num) <= (SUC:num->num) ((n:num) + (n:num))) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) ((m:num) + (m:num)) <= (n:num) + (n:num)) =
+       ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) ((m:num) + (m:num)) <=
+        (SUC:num->num) ((n:num) + (n:num))) =
+       ((m:num) <= (n:num))) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DENUMERAL LE; GSYM MULT_2]),11;
+  (_0:num) <= (_0:num) /\
+  (!(n:num). ((n:num) + (n:num) <= (_0:num)) = ((n:num) <= (_0:num))) /\
+  (!(n:num). ~((SUC:num->num) ((n:num) + (n:num)) <= (_0:num))) /\
+  (!(n:num). (_0:num) <= (n:num) + (n:num)) /\
+  (!(n:num). (_0:num) <= (SUC:num->num) ((n:num) + (n:num))) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num) <= (n:num) + (n:num)) = ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num) <= (SUC:num->num) ((n:num) + (n:num))) =
+       ((m:num) <= (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) ((m:num) + (m:num)) <= (n:num) + (n:num)) =
+       ((m:num) < (n:num))) /\
+  (!(m:num) (n:num).
+       ((SUC:num->num) ((m:num) + (m:num)) <=
+        (SUC:num->num) ((n:num) + (n:num))) =
+       ((m:num) <= (n:num))) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DENUMERAL LE_0]),12;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [NUMERAL; BIT1; BIT0; DENUMERAL NOT_SUC; DENUMERAL (GSYM NOT_SUC); SUC_INJ]),13;
+|miz}));;
 
-let ARITH_LT = prove
+let ARITH_LT = Miz3_inline.prove
  (`(!m n. NUMERAL m < NUMERAL n <=> m < n) /\
    ((_0 < _0) <=> F) /\
    (!n. (BIT0 n < _0) <=> F) /\
@@ -151,14 +633,74 @@ let ARITH_LT = prove
    (!m n. (BIT0 m < BIT1 n) <=> m <= n) /\
    (!m n. (BIT1 m < BIT0 n) <=> m < n) /\
    (!m n. (BIT1 m < BIT1 n) <=> m < n)`,
-  REWRITE_TAC[NUMERAL; GSYM NOT_LE; ARITH_LE] THEN
-  REWRITE_TAC[DENUMERAL LE]);;
+  ("@binding:calc_num.ml:143:4:ARITH_LT:0", {miz|(!(m:num) (n:num).
+     ((NUMERAL:num->num) (m:num) < (NUMERAL:num->num) (n:num)) =
+     ((m:num) < (n:num))) /\
+((_0:num) < (_0:num)) = (F:bool) /\
+(!(n:num). ((BIT0:num->num) (n:num) < (_0:num)) = (F:bool)) /\
+(!(n:num). ((BIT1:num->num) (n:num) < (_0:num)) = (F:bool)) /\
+(!(n:num). ((_0:num) < (BIT0:num->num) (n:num)) = ((_0:num) < (n:num))) /\
+(!(n:num). ((_0:num) < (BIT1:num->num) (n:num)) = (T:bool)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) < (BIT0:num->num) (n:num)) =
+     ((m:num) < (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) < (BIT1:num->num) (n:num)) =
+     ((m:num) <= (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) < (BIT0:num->num) (n:num)) =
+     ((m:num) < (n:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) < (BIT1:num->num) (n:num)) =
+     ((m:num) < (n:num))) [1] by REWRITE_TAC [NUMERAL; GSYM NOT_LE; ARITH_LE];
+|miz}));;
 
-let ARITH_GE = REWRITE_RULE[GSYM GE; GSYM GT] ARITH_LE;;
+let ARITH_GE = (Miz3_inline.theorem "@binding:calc_num.ml:157:4:ARITH_GE:0" {miz|(!(m:num) (n:num).
+     ((NUMERAL:num->num) (n:num) >= (NUMERAL:num->num) (m:num)) =
+     ((n:num) >= (m:num))) /\
+(_0:num) >= (_0:num) /\
+(!(n:num).
+     ((_0:num) >= (BIT0:num->num) (n:num)) = ((_0:num) >= (n:num))) /\
+(!(n:num). ~((_0:num) >= (BIT1:num->num) (n:num))) /\
+(!(n:num). (BIT0:num->num) (n:num) >= (_0:num)) /\
+(!(n:num). (BIT1:num->num) (n:num) >= (_0:num)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (n:num) >= (BIT0:num->num) (m:num)) =
+     ((n:num) >= (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (n:num) >= (BIT0:num->num) (m:num)) =
+     ((n:num) >= (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (n:num) >= (BIT1:num->num) (m:num)) =
+     ((n:num) > (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (n:num) >= (BIT1:num->num) (m:num)) =
+     ((n:num) >= (m:num))) [1] by ACCEPT_TAC (REWRITE_RULE [GSYM GE; GSYM GT] ARITH_LE);
+|miz});;
 
-let ARITH_GT = REWRITE_RULE[GSYM GE; GSYM GT] ARITH_LT;;
+let ARITH_GT = (Miz3_inline.theorem "@binding:calc_num.ml:159:4:ARITH_GT:0" {miz|(!(m:num) (n:num).
+     ((NUMERAL:num->num) (n:num) > (NUMERAL:num->num) (m:num)) =
+     ((n:num) > (m:num))) /\
+~((_0:num) > (_0:num)) /\
+(!(n:num). ~((_0:num) > (BIT0:num->num) (n:num))) /\
+(!(n:num). ~((_0:num) > (BIT1:num->num) (n:num))) /\
+(!(n:num). ((BIT0:num->num) (n:num) > (_0:num)) = ((n:num) > (_0:num))) /\
+(!(n:num). (BIT1:num->num) (n:num) > (_0:num)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (n:num) > (BIT0:num->num) (m:num)) =
+     ((n:num) > (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (n:num) > (BIT0:num->num) (m:num)) =
+     ((n:num) >= (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (n:num) > (BIT1:num->num) (m:num)) =
+     ((n:num) > (m:num))) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (n:num) > (BIT1:num->num) (m:num)) =
+     ((n:num) > (m:num))) [1] by ACCEPT_TAC (REWRITE_RULE [GSYM GE; GSYM GT] ARITH_LT);
+|miz});;
 
-let ARITH_EQ = prove
+let ARITH_EQ = Miz3_inline.prove
  (`(!m n. (NUMERAL m = NUMERAL n) <=> (m = n)) /\
    ((_0 = _0) <=> T) /\
    (!n. (BIT0 n = _0) <=> (n = _0)) /\
@@ -169,10 +711,42 @@ let ARITH_EQ = prove
    (!m n. (BIT0 m = BIT1 n) <=> F) /\
    (!m n. (BIT1 m = BIT0 n) <=> F) /\
    (!m n. (BIT1 m = BIT1 n) <=> (m = n))`,
-  REWRITE_TAC[NUMERAL; GSYM LE_ANTISYM; ARITH_LE] THEN
-  REWRITE_TAC[LET_ANTISYM; LTE_ANTISYM; DENUMERAL LE_0]);;
+  ("@binding:calc_num.ml:161:4:ARITH_EQ:0", {miz|(!(m:num) (n:num).
+     ((NUMERAL:num->num) (m:num) = (NUMERAL:num->num) (n:num)) =
+     (m:num) =
+     (n:num)) /\
+((_0:num) = (_0:num)) = (T:bool) /\
+(!(n:num). ((BIT0:num->num) (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+(!(n:num). ((BIT1:num->num) (n:num) = (_0:num)) = (F:bool)) /\
+(!(n:num). ((_0:num) = (BIT0:num->num) (n:num)) = (_0:num) = (n:num)) /\
+(!(n:num). ((_0:num) = (BIT1:num->num) (n:num)) = (F:bool)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) = (BIT0:num->num) (n:num)) =
+     (m:num) =
+     (n:num)) /\
+(!(m:num) (n:num).
+     ((BIT0:num->num) (m:num) = (BIT1:num->num) (n:num)) = (F:bool)) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) = (BIT0:num->num) (n:num)) = (F:bool)) /\
+(!(m:num) (n:num).
+     ((BIT1:num->num) (m:num) = (BIT1:num->num) (n:num)) =
+     (m:num) =
+     (n:num)) [1]
+proof
+  (!(n:num).
+       ((n:num) <= (_0:num)) =
+       ((n:num) <= (_0:num) /\ (_0:num) <= (n:num))) /\
+  (!(n:num).
+       ((n:num) <= (_0:num)) =
+       ((_0:num) <= (n:num) /\ (n:num) <= (_0:num))) /\
+  (!(m:num) (n:num). ~((m:num) <= (n:num) /\ (n:num) < (m:num))) /\
+  (!(m:num) (n:num). ~((m:num) < (n:num) /\ (n:num) <= (m:num))) [2]
+    by REWRITE_TAC [LET_ANTISYM; LTE_ANTISYM; DENUMERAL LE_0];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; GSYM LE_ANTISYM; ARITH_LE]),2;
+|miz}));;
 
-let ARITH_SUB = prove
+let ARITH_SUB = Miz3_inline.prove
  (`(!m n. NUMERAL m - NUMERAL n = NUMERAL(m - n)) /\
    (_0 - _0 = _0) /\
    (!n. _0 - BIT0 n = _0) /\
@@ -183,26 +757,378 @@ let ARITH_SUB = prove
    (!m n. BIT0 m - BIT1 n = PRE(BIT0 (m - n))) /\
    (!m n. BIT1 m - BIT0 n = if n <= m then BIT1 (m - n) else _0) /\
    (!m n. BIT1 m - BIT1 n = BIT0 (m - n))`,
-  REWRITE_TAC[NUMERAL; DENUMERAL SUB_0] THEN PURE_REWRITE_TAC[BIT0; BIT1] THEN
-  REWRITE_TAC[GSYM MULT_2; SUB_SUC; LEFT_SUB_DISTRIB] THEN
-  REWRITE_TAC[SUB] THEN REPEAT GEN_TAC THEN COND_CASES_TAC THEN
-  REWRITE_TAC[DENUMERAL SUB_EQ_0] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[NOT_LE]) THEN
-  ASM_REWRITE_TAC[LE_SUC_LT; LT_MULT_LCANCEL; ARITH_EQ] THEN
-  POP_ASSUM(CHOOSE_THEN SUBST1_TAC o REWRITE_RULE[LE_EXISTS]) THEN
-  REWRITE_TAC[ADD1; LEFT_ADD_DISTRIB] THEN
-  REWRITE_TAC[ADD_SUB2; GSYM ADD_ASSOC]);;
+  ("@binding:calc_num.ml:175:4:ARITH_SUB:0", {miz|(!(m:num) (n:num).
+     (NUMERAL:num->num) (m:num) - (NUMERAL:num->num) (n:num) =
+     (NUMERAL:num->num) ((m:num) - (n:num))) /\
+(_0:num) - (_0:num) = (_0:num) /\
+(!(n:num). (_0:num) - (BIT0:num->num) (n:num) = (_0:num)) /\
+(!(n:num). (_0:num) - (BIT1:num->num) (n:num) = (_0:num)) /\
+(!(n:num).
+     (BIT0:num->num) (n:num) - (_0:num) = (BIT0:num->num) (n:num)) /\
+(!(n:num).
+     (BIT1:num->num) (n:num) - (_0:num) = (BIT1:num->num) (n:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) - (BIT0:num->num) (n:num) =
+     (BIT0:num->num) ((m:num) - (n:num))) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) - (BIT1:num->num) (n:num) =
+     (PRE:num->num) ((BIT0:num->num) ((m:num) - (n:num)))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) - (BIT0:num->num) (n:num) =
+     (if (n:num) <= (m:num)
+      then (BIT1:num->num) ((m:num) - (n:num))
+      else (_0:num))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) - (BIT1:num->num) (n:num) =
+     (BIT0:num->num) ((m:num) - (n:num))) [1]
+proof
+  !(m:num) (n:num).
+      (SUC:num->num) (2 * (m:num)) - 2 * (n:num) =
+      (if (n:num) <= (m:num)
+       then (SUC:num->num) (2 * (m:num) - 2 * (n:num))
+       else (_0:num)) [2]
+  proof
+    let m n be num;
+    (n:num) <= (m:num)
+    ==> (SUC:num->num) (2 * (m:num)) - 2 * (n:num) =
+        (SUC:num->num) (2 * (m:num) - 2 * (n:num)) [3]
+    proof
+      assume (n:num) <= (m:num) [4];
+      !(d:num).
+          (SUC:num->num) (2 * ((n:num) + (d:num))) - 2 * (n:num) =
+          (SUC:num->num) (2 * ((n:num) + (d:num)) - 2 * (n:num)) [5]
+      proof
+        let d be num;
+        ((2 * (n:num) + 2 * (d:num)) + 1) - 2 * (n:num) =
+        (2 * (n:num) + 2 * (d:num)) - 2 * (n:num) + 1 [6]
+          by REWRITE_TAC [ADD_SUB2; GSYM ADD_ASSOC];
+      qed
+        by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ADD1; LEFT_ADD_DISTRIB]),6;
+      (SUC:num->num) (2 * (m:num)) - 2 * (n:num) =
+      (SUC:num->num) (2 * (m:num) - 2 * (n:num)) [7]
+        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS]))),4,5;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DENUMERAL SUB_EQ_0]),4,7;
+    ~((n:num) <= (m:num))
+    ==> (SUC:num->num) (2 * (m:num)) - 2 * (n:num) = (_0:num) [8]
+    proof
+      assume ~((n:num) <= (m:num)) [9];
+      (m:num) < (n:num) ==> (SUC:num->num) (2 * (m:num)) <= 2 * (n:num) [10]
+      proof
+        assume (m:num) < (n:num) [11];
+      qed
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [LE_SUC_LT; LT_MULT_LCANCEL; ARITH_EQ]),11;
+      (SUC:num->num) (2 * (m:num)) <= 2 * (n:num) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LE])),9,10;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [DENUMERAL SUB_EQ_0]),9,12;
+  qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,8;
+  (!(m:num) (n:num).
+       2 * (m:num) - (SUC:num->num) (2 * (n:num)) =
+       (PRE:num->num) (2 * (m:num) - 2 * (n:num))) /\
+  (!(m:num) (n:num).
+       (SUC:num->num) (2 * (m:num)) - 2 * (n:num) =
+       (if (n:num) <= (m:num)
+        then (SUC:num->num) (2 * (m:num) - 2 * (n:num))
+        else (_0:num))) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUB]),2;
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) - ((n:num) + (n:num)) =
+       (m:num) - (n:num) + (m:num) - (n:num)) /\
+  (!(m:num) (n:num).
+       ((m:num) + (m:num)) - (SUC:num->num) ((n:num) + (n:num)) =
+       (PRE:num->num) ((m:num) - (n:num) + (m:num) - (n:num))) /\
+  (!(m:num) (n:num).
+       (SUC:num->num) ((m:num) + (m:num)) - ((n:num) + (n:num)) =
+       (if (n:num) <= (m:num)
+        then (SUC:num->num) ((m:num) - (n:num) + (m:num) - (n:num))
+        else (_0:num))) /\
+  (!(m:num) (n:num).
+       (SUC:num->num) ((m:num) + (m:num)) -
+       (SUC:num->num) ((n:num) + (n:num)) =
+       (m:num) - (n:num) + (m:num) - (n:num)) [14]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM MULT_2; SUB_SUC; LEFT_SUB_DISTRIB]),13;
+  (!(m:num) (n:num).
+       (BIT0:num->num) (m:num) - (BIT0:num->num) (n:num) =
+       (BIT0:num->num) ((m:num) - (n:num))) /\
+  (!(m:num) (n:num).
+       (BIT0:num->num) (m:num) - (BIT1:num->num) (n:num) =
+       (PRE:num->num) ((BIT0:num->num) ((m:num) - (n:num)))) /\
+  (!(m:num) (n:num).
+       (BIT1:num->num) (m:num) - (BIT0:num->num) (n:num) =
+       (if (n:num) <= (m:num)
+        then (BIT1:num->num) ((m:num) - (n:num))
+        else (_0:num))) /\
+  (!(m:num) (n:num).
+       (BIT1:num->num) (m:num) - (BIT1:num->num) (n:num) =
+       (BIT0:num->num) ((m:num) - (n:num))) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (PURE_REWRITE_TAC [BIT0; BIT1]),14;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMERAL; DENUMERAL SUB_0]),15;
+|miz}));;
 
-let ARITH = end_itlist CONJ
-  [ARITH_ZERO; ARITH_SUC; ARITH_PRE;
-   ARITH_ADD; ARITH_MULT; ARITH_EXP;
-   ARITH_EVEN; ARITH_ODD;
-   ARITH_EQ; ARITH_LE; ARITH_LT; ARITH_GE; ARITH_GT;
-   ARITH_SUB];;
+let ARITH = (Miz3_inline.theorem "@binding:calc_num.ml:196:4:ARITH:0" {miz|((NUMERAL:num->num) 0 = 0 /\ (BIT0:num->num) (_0:num) = (_0:num)) /\
+((!(n:num).
+      (SUC:num->num) ((NUMERAL:num->num) (n:num)) =
+      (NUMERAL:num->num) ((SUC:num->num) (n:num))) /\
+ (SUC:num->num) (_0:num) = (BIT1:num->num) (_0:num) /\
+ (!(n:num).
+      (SUC:num->num) ((BIT0:num->num) (n:num)) =
+      (BIT1:num->num) (n:num)) /\
+ (!(n:num).
+      (SUC:num->num) ((BIT1:num->num) (n:num)) =
+      (BIT0:num->num) ((SUC:num->num) (n:num)))) /\
+((!(n:num).
+      (PRE:num->num) ((NUMERAL:num->num) (n:num)) =
+      (NUMERAL:num->num) ((PRE:num->num) (n:num))) /\
+ (PRE:num->num) (_0:num) = (_0:num) /\
+ (!(n:num).
+      (PRE:num->num) ((BIT0:num->num) (n:num)) =
+      (if (n:num) = (_0:num)
+       then (_0:num)
+       else (BIT1:num->num) ((PRE:num->num) (n:num)))) /\
+ (!(n:num).
+      (PRE:num->num) ((BIT1:num->num) (n:num)) =
+      (BIT0:num->num) (n:num))) /\
+((!(m:num) (n:num).
+      (NUMERAL:num->num) (m:num) + (NUMERAL:num->num) (n:num) =
+      (NUMERAL:num->num) ((m:num) + (n:num))) /\
+ (_0:num) + (_0:num) = (_0:num) /\
+ (!(n:num).
+      (_0:num) + (BIT0:num->num) (n:num) = (BIT0:num->num) (n:num)) /\
+ (!(n:num).
+      (_0:num) + (BIT1:num->num) (n:num) = (BIT1:num->num) (n:num)) /\
+ (!(n:num).
+      (BIT0:num->num) (n:num) + (_0:num) = (BIT0:num->num) (n:num)) /\
+ (!(n:num).
+      (BIT1:num->num) (n:num) + (_0:num) = (BIT1:num->num) (n:num)) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) + (BIT0:num->num) (n:num) =
+      (BIT0:num->num) ((m:num) + (n:num))) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) + (BIT1:num->num) (n:num) =
+      (BIT1:num->num) ((m:num) + (n:num))) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) + (BIT0:num->num) (n:num) =
+      (BIT1:num->num) ((m:num) + (n:num))) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) + (BIT1:num->num) (n:num) =
+      (BIT0:num->num) ((SUC:num->num) ((m:num) + (n:num))))) /\
+((!(m:num) (n:num).
+      (NUMERAL:num->num) (m:num) * (NUMERAL:num->num) (n:num) =
+      (NUMERAL:num->num) ((m:num) * (n:num))) /\
+ (_0:num) * (_0:num) = (_0:num) /\
+ (!(n:num). (_0:num) * (BIT0:num->num) (n:num) = (_0:num)) /\
+ (!(n:num). (_0:num) * (BIT1:num->num) (n:num) = (_0:num)) /\
+ (!(n:num). (BIT0:num->num) (n:num) * (_0:num) = (_0:num)) /\
+ (!(n:num). (BIT1:num->num) (n:num) * (_0:num) = (_0:num)) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) * (BIT0:num->num) (n:num) =
+      (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) * (BIT1:num->num) (n:num) =
+      (BIT0:num->num) (m:num) +
+      (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) * (BIT0:num->num) (n:num) =
+      (BIT0:num->num) (n:num) +
+      (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num)))) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) * (BIT1:num->num) (n:num) =
+      (BIT1:num->num) (m:num) +
+      (BIT0:num->num) (n:num) +
+      (BIT0:num->num) ((BIT0:num->num) ((m:num) * (n:num))))) /\
+((!(m:num) (n:num).
+      (NUMERAL:num->num) (m:num) EXP (NUMERAL:num->num) (n:num) =
+      (NUMERAL:num->num) ((m:num) EXP (n:num))) /\
+ (_0:num) EXP (_0:num) = (BIT1:num->num) (_0:num) /\
+ (!(m:num).
+      (BIT0:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+ (!(m:num).
+      (BIT1:num->num) (m:num) EXP (_0:num) = (BIT1:num->num) (_0:num)) /\
+ (!(n:num).
+      (_0:num) EXP (BIT0:num->num) (n:num) =
+      (_0:num) EXP (n:num) * (_0:num) EXP (n:num)) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+      (BIT0:num->num) (m:num) EXP (n:num) *
+      (BIT0:num->num) (m:num) EXP (n:num)) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) EXP (BIT0:num->num) (n:num) =
+      (BIT1:num->num) (m:num) EXP (n:num) *
+      (BIT1:num->num) (m:num) EXP (n:num)) /\
+ (!(n:num). (_0:num) EXP (BIT1:num->num) (n:num) = (_0:num)) /\
+ (!(m:num) (n:num).
+      (BIT0:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+      (BIT0:num->num) (m:num) *
+      (BIT0:num->num) (m:num) EXP (n:num) *
+      (BIT0:num->num) (m:num) EXP (n:num)) /\
+ (!(m:num) (n:num).
+      (BIT1:num->num) (m:num) EXP (BIT1:num->num) (n:num) =
+      (BIT1:num->num) (m:num) *
+      (BIT1:num->num) (m:num) EXP (n:num) *
+      (BIT1:num->num) (m:num) EXP (n:num))) /\
+((!(n:num).
+      (EVEN:num->bool) ((NUMERAL:num->num) (n:num)) =
+      (EVEN:num->bool) (n:num)) /\
+ (EVEN:num->bool) (_0:num) = (T:bool) /\
+ (!(n:num). (EVEN:num->bool) ((BIT0:num->num) (n:num)) = (T:bool)) /\
+ (!(n:num). (EVEN:num->bool) ((BIT1:num->num) (n:num)) = (F:bool))) /\
+((!(n:num).
+      (ODD:num->bool) ((NUMERAL:num->num) (n:num)) =
+      (ODD:num->bool) (n:num)) /\
+ (ODD:num->bool) (_0:num) = (F:bool) /\
+ (!(n:num). (ODD:num->bool) ((BIT0:num->num) (n:num)) = (F:bool)) /\
+ (!(n:num). (ODD:num->bool) ((BIT1:num->num) (n:num)) = (T:bool))) /\
+((!(m:num) (n:num).
+      ((NUMERAL:num->num) (m:num) = (NUMERAL:num->num) (n:num)) =
+      (m:num) =
+      (n:num)) /\
+ ((_0:num) = (_0:num)) = (T:bool) /\
+ (!(n:num). ((BIT0:num->num) (n:num) = (_0:num)) = (n:num) = (_0:num)) /\
+ (!(n:num). ((BIT1:num->num) (n:num) = (_0:num)) = (F:bool)) /\
+ (!(n:num). ((_0:num) = (BIT0:num->num) (n:num)) = (_0:num) = (n:num)) /\
+ (!(n:num). ((_0:num) = (BIT1:num->num) (n:num)) = (F:bool)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) = (BIT0:num->num) (n:num)) =
+      (m:num) =
+      (n:num)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) = (BIT1:num->num) (n:num)) = (F:bool)) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) = (BIT0:num->num) (n:num)) = (F:bool)) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) = (BIT1:num->num) (n:num)) =
+      (m:num) =
+      (n:num))) /\
+((!(m:num) (n:num).
+      ((NUMERAL:num->num) (m:num) <= (NUMERAL:num->num) (n:num)) =
+      ((m:num) <= (n:num))) /\
+ ((_0:num) <= (_0:num)) = (T:bool) /\
+ (!(n:num).
+      ((BIT0:num->num) (n:num) <= (_0:num)) = ((n:num) <= (_0:num))) /\
+ (!(n:num). ((BIT1:num->num) (n:num) <= (_0:num)) = (F:bool)) /\
+ (!(n:num). ((_0:num) <= (BIT0:num->num) (n:num)) = (T:bool)) /\
+ (!(n:num). ((_0:num) <= (BIT1:num->num) (n:num)) = (T:bool)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) <= (BIT0:num->num) (n:num)) =
+      ((m:num) <= (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) <= (BIT1:num->num) (n:num)) =
+      ((m:num) <= (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) <= (BIT0:num->num) (n:num)) =
+      ((m:num) < (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) <= (BIT1:num->num) (n:num)) =
+      ((m:num) <= (n:num)))) /\
+((!(m:num) (n:num).
+      ((NUMERAL:num->num) (m:num) < (NUMERAL:num->num) (n:num)) =
+      ((m:num) < (n:num))) /\
+ ((_0:num) < (_0:num)) = (F:bool) /\
+ (!(n:num). ((BIT0:num->num) (n:num) < (_0:num)) = (F:bool)) /\
+ (!(n:num). ((BIT1:num->num) (n:num) < (_0:num)) = (F:bool)) /\
+ (!(n:num).
+      ((_0:num) < (BIT0:num->num) (n:num)) = ((_0:num) < (n:num))) /\
+ (!(n:num). ((_0:num) < (BIT1:num->num) (n:num)) = (T:bool)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) < (BIT0:num->num) (n:num)) =
+      ((m:num) < (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (m:num) < (BIT1:num->num) (n:num)) =
+      ((m:num) <= (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) < (BIT0:num->num) (n:num)) =
+      ((m:num) < (n:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (m:num) < (BIT1:num->num) (n:num)) =
+      ((m:num) < (n:num)))) /\
+((!(m:num) (n:num).
+      ((NUMERAL:num->num) (n:num) >= (NUMERAL:num->num) (m:num)) =
+      ((n:num) >= (m:num))) /\
+ (_0:num) >= (_0:num) /\
+ (!(n:num).
+      ((_0:num) >= (BIT0:num->num) (n:num)) = ((_0:num) >= (n:num))) /\
+ (!(n:num). ~((_0:num) >= (BIT1:num->num) (n:num))) /\
+ (!(n:num). (BIT0:num->num) (n:num) >= (_0:num)) /\
+ (!(n:num). (BIT1:num->num) (n:num) >= (_0:num)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (n:num) >= (BIT0:num->num) (m:num)) =
+      ((n:num) >= (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (n:num) >= (BIT0:num->num) (m:num)) =
+      ((n:num) >= (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (n:num) >= (BIT1:num->num) (m:num)) =
+      ((n:num) > (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (n:num) >= (BIT1:num->num) (m:num)) =
+      ((n:num) >= (m:num)))) /\
+((!(m:num) (n:num).
+      ((NUMERAL:num->num) (n:num) > (NUMERAL:num->num) (m:num)) =
+      ((n:num) > (m:num))) /\
+ ~((_0:num) > (_0:num)) /\
+ (!(n:num). ~((_0:num) > (BIT0:num->num) (n:num))) /\
+ (!(n:num). ~((_0:num) > (BIT1:num->num) (n:num))) /\
+ (!(n:num).
+      ((BIT0:num->num) (n:num) > (_0:num)) = ((n:num) > (_0:num))) /\
+ (!(n:num). (BIT1:num->num) (n:num) > (_0:num)) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (n:num) > (BIT0:num->num) (m:num)) =
+      ((n:num) > (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (n:num) > (BIT0:num->num) (m:num)) =
+      ((n:num) >= (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT0:num->num) (n:num) > (BIT1:num->num) (m:num)) =
+      ((n:num) > (m:num))) /\
+ (!(m:num) (n:num).
+      ((BIT1:num->num) (n:num) > (BIT1:num->num) (m:num)) =
+      ((n:num) > (m:num)))) /\
+(!(m:num) (n:num).
+     (NUMERAL:num->num) (m:num) - (NUMERAL:num->num) (n:num) =
+     (NUMERAL:num->num) ((m:num) - (n:num))) /\
+(_0:num) - (_0:num) = (_0:num) /\
+(!(n:num). (_0:num) - (BIT0:num->num) (n:num) = (_0:num)) /\
+(!(n:num). (_0:num) - (BIT1:num->num) (n:num) = (_0:num)) /\
+(!(n:num).
+     (BIT0:num->num) (n:num) - (_0:num) = (BIT0:num->num) (n:num)) /\
+(!(n:num).
+     (BIT1:num->num) (n:num) - (_0:num) = (BIT1:num->num) (n:num)) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) - (BIT0:num->num) (n:num) =
+     (BIT0:num->num) ((m:num) - (n:num))) /\
+(!(m:num) (n:num).
+     (BIT0:num->num) (m:num) - (BIT1:num->num) (n:num) =
+     (PRE:num->num) ((BIT0:num->num) ((m:num) - (n:num)))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) - (BIT0:num->num) (n:num) =
+     (if (n:num) <= (m:num)
+      then (BIT1:num->num) ((m:num) - (n:num))
+      else (_0:num))) /\
+(!(m:num) (n:num).
+     (BIT1:num->num) (m:num) - (BIT1:num->num) (n:num) =
+     (BIT0:num->num) ((m:num) - (n:num))) [1] by ACCEPT_TAC (end_itlist CONJ
+  [ARITH_ZERO;
+  ARITH_SUC;
+  ARITH_PRE;
+  ARITH_ADD;
+  ARITH_MULT;
+  ARITH_EXP;
+  ARITH_EVEN;
+  ARITH_ODD;
+  ARITH_EQ;
+  ARITH_LE;
+  ARITH_LT;
+  ARITH_GE;
+  ARITH_GT;
+  ARITH_SUB]);
+|miz});;
 
-let EXP_2_NE_0 = prove
+let EXP_2_NE_0 = Miz3_inline.prove
  (`!n. ~(2 EXP n = 0)`,
-  REWRITE_TAC [EXP_EQ_0; ARITH_EQ]);;
+  ("@binding:calc_num.ml:203:4:EXP_2_NE_0:0", {miz|!(n:num). ~(2 EXP (n:num) = 0) [1] by REWRITE_TAC [EXP_EQ_0; ARITH_EQ];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Now more delicate conversions for situations where efficiency matters.    *)
@@ -443,7 +1369,7 @@ let NUM_SUC_CONV,NUM_ADD_CONV,NUM_MULT_CONV,NUM_EXP_CONV,
       REWRITE_TAC[EQ_MULT_LCANCEL; ARITH_EQ])
     and pth_base = (STANDARDIZE o prove)
      (`n = _0 + BIT1 _0 * n`,
-      SMT_TAC[ADD_CLAUSES; MULT_CLAUSES; NUMERAL])
+      MESON_TAC[ADD_CLAUSES; MULT_CLAUSES; NUMERAL])
     and pth_triv = (STANDARDIZE o prove)
      (`_0 = a + p * b <=> _0 = a + BIT0 p * b`,
       CONV_TAC(BINOP_CONV SYM_CONV) THEN
@@ -1558,10 +2484,3 @@ let EXP_MOD_CONV =
                 Comb(Comb(Const("EXP",_),m),k)),n)
       when is_numeral m && is_numeral k && is_numeral n -> fullconv tm
   | _ -> failwith "EXP_MOD_CONV";;
-
-(* ------------------------------------------------------------------------- *)
-(* Numerals are values for the SMT rule, which evaluates these operations on *)
-(* them.                                                                     *)
-(* ------------------------------------------------------------------------- *)
-
-extend_smt_values is_numeral num_red_conv_list;;

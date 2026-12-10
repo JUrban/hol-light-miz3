@@ -209,7 +209,10 @@ let CLOPEN_IN_COMPLEMENT = prove
         s SUBSET topspace top /\
         closed_in top (topspace top DIFF s) /\
         open_in top (topspace top DIFF s)`,
-  SMT_TAC[OPEN_IN_CLOSED_IN_EQ; closed_in]);;
+  REPEAT GEN_TAC THEN
+  GEN_REWRITE_TAC (LAND_CONV o LAND_CONV) [closed_in] THEN
+  GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [OPEN_IN_CLOSED_IN_EQ] THEN
+  MESON_TAC[]);;
 
 let OPEN_IN_DIFF = prove
  (`!top s t:A->bool.
@@ -316,7 +319,9 @@ let TOPSPACE_DISCRETE_TOPOLOGY = prove
 
 let CLOSED_IN_DISCRETE_TOPOLOGY = prove
  (`!u s:A->bool. closed_in (discrete_topology u) s <=> s SUBSET u`,
-  SMT_TAC[OPEN_IN_DISCRETE_TOPOLOGY; TOPSPACE_DISCRETE_TOPOLOGY; closed_in]);;
+  REWRITE_TAC[closed_in] THEN
+  REWRITE_TAC[OPEN_IN_DISCRETE_TOPOLOGY; TOPSPACE_DISCRETE_TOPOLOGY] THEN
+  SET_TAC[]);;
 
 let DISCRETE_SPACE_DISCRETE_TOPOLOGY = prove
  (`!u:A->bool. discrete_space(discrete_topology u)`,
@@ -511,7 +516,9 @@ let OPEN_IN_SUBTOPOLOGY_INTER_SUBSET = prove
  (`!top s u v:A->bool.
         open_in (subtopology top u) (u INTER s) /\ v SUBSET u
         ==> open_in (subtopology top v) (v INTER s)`,
-  SMT_TAC[OPEN_IN_SUBTOPOLOGY]);;
+  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
+  REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN MATCH_MP_TAC MONO_EXISTS THEN
+  ASM SET_TAC[]);;
 
 let OPEN_IN_SUBTOPOLOGY_INTER_OPEN_IN = prove
  (`!top s t u.
@@ -714,7 +721,9 @@ let CLOSED_IN_SUBTOPOLOGY_DIFF_OPEN = prove
  (`!top s t:A->bool.
         s SUBSET topspace top /\ open_in top t
         ==> closed_in (subtopology top s) (s DIFF t)`,
-  SMT_TAC[CLOSED_IN_SUBTOPOLOGY; OPEN_IN_CLOSED_IN_EQ]);;
+  REWRITE_TAC[OPEN_IN_CLOSED_IN_EQ; CLOSED_IN_SUBTOPOLOGY] THEN
+  REPEAT STRIP_TAC THEN
+  EXISTS_TAC `topspace top DIFF t:A->bool` THEN ASM SET_TAC[]);;
 
 let OPEN_IN_SUBTOPOLOGY_UNION = prove
  (`!top s t u:A->bool.
@@ -843,7 +852,9 @@ let OPEN_IN_SUBBASE = prove
         open_in (topology
            (ARBITRARY UNION_OF (FINITE INTERSECTION_OF B relative_to u))) s <=>
         (ARBITRARY UNION_OF (FINITE INTERSECTION_OF B relative_to u)) s`,
-  SMT_TAC[ISTOPOLOGY_SUBBASE; topology_tybij]);;
+  GEN_TAC THEN GEN_TAC THEN
+  REWRITE_TAC[GSYM(CONJUNCT2 topology_tybij); GSYM FUN_EQ_THM; ETA_AX] THEN
+  REWRITE_TAC[ISTOPOLOGY_SUBBASE]);;
 
 let TOPSPACE_SUBBASE = prove
  (`!B u:A->bool.
@@ -1101,7 +1112,10 @@ let CLOSURE_OF = prove
 let CLOSURE_OF_ALT = prove
  (`!top s:A->bool.
         top closure_of s = topspace top INTER s UNION top derived_set_of s`,
-  SMT_TAC[CLOSURE_OF; DERIVED_SET_OF_SUBSET_TOPSPACE]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[CLOSURE_OF] THEN
+  MP_TAC(ISPECL [`top:A topology`; `s:A->bool`]
+        DERIVED_SET_OF_SUBSET_TOPSPACE) THEN
+  SET_TAC[]);;
 
 let DERIVED_SET_OF_SUBSET_CLOSURE_OF = prove
  (`!top s:A->bool. top derived_set_of s SUBSET top closure_of s`,
@@ -1198,7 +1212,10 @@ let CLOSED_IN_CONTAINS_DERIVED_SET = prove
  (`!top s:A->bool.
         closed_in top s <=>
         top derived_set_of s SUBSET s /\ s SUBSET topspace top`,
-  SMT_TAC[CLOSURE_OF; CLOSURE_OF_SUBSET_EQ; DERIVED_SET_OF_SUBSET_TOPSPACE]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM CLOSURE_OF_SUBSET_EQ; CLOSURE_OF] THEN
+  MP_TAC(ISPECL [`top:A topology`; `s:A->bool`]
+    DERIVED_SET_OF_SUBSET_TOPSPACE) THEN
+  SET_TAC[]);;
 
 let DERIVED_SET_SUBSET_GEN = prove
  (`!top s:A->bool.
@@ -1275,7 +1292,12 @@ let CLOSURE_OF_UNIQUE = prove
  (`!top s t. s SUBSET t /\ closed_in top t /\
              (!t'. s SUBSET t' /\ closed_in top t' ==> t SUBSET t')
              ==> top closure_of s = t`,
-  SMT_TAC[CLOSED_IN_SUBSET; CLOSURE_OF_HULL; HULL_UNIQUE]);;
+  REPEAT STRIP_TAC THEN
+  W(MP_TAC o PART_MATCH (lhand o rand) CLOSURE_OF_HULL o lhand o snd) THEN
+  ANTS_TAC THENL
+   [ASM_MESON_TAC[CLOSED_IN_SUBSET; SUBSET_TRANS];
+    DISCH_THEN SUBST1_TAC] THEN
+  MATCH_MP_TAC HULL_UNIQUE THEN ASM_REWRITE_TAC[]);;
 
 let FORALL_IN_CLOSURE_OF_GEN = prove
  (`!top P s:A->bool.
@@ -1502,7 +1524,9 @@ let INTERIOR_OF_SUBSET_TOPSPACE = prove
 
 let INTERIOR_OF_SUBSET_SUBTOPOLOGY = prove
  (`!top s t:A->bool. (subtopology top s) interior_of t SUBSET s`,
-  SMT_TAC[INTERIOR_OF_SUBSET_TOPSPACE; TOPSPACE_SUBTOPOLOGY]);;
+  REPEAT STRIP_TAC THEN MP_TAC
+   (ISPEC `subtopology top (s:A->bool)` INTERIOR_OF_SUBSET_TOPSPACE) THEN
+  SIMP_TAC[TOPSPACE_SUBTOPOLOGY; SUBSET_INTER]);;
 
 let INTERIOR_OF_INTER = prove
  (`!top s t:A->bool.
@@ -1569,7 +1593,9 @@ let CLOSURE_OF_INTERIOR_OF = prove
  (`!top s:A->bool.
         top closure_of s =
         topspace top DIFF top interior_of (topspace top DIFF s)`,
-  SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; INTERIOR_OF_COMPLEMENT]);;
+  REWRITE_TAC[INTERIOR_OF_COMPLEMENT] THEN
+  REWRITE_TAC[SET_RULE `s = t DIFF (t DIFF s) <=> s SUBSET t`] THEN
+  REWRITE_TAC[CLOSURE_OF_SUBSET_TOPSPACE]);;
 
 let CLOSURE_OF_COMPLEMENT = prove
  (`!top s:A->bool.
@@ -1707,7 +1733,10 @@ let FRONTIER_OF_CLOSURES = prove
 let INTERIOR_OF_UNION_FRONTIER_OF = prove
  (`!top s:A->bool.
         top interior_of s UNION top frontier_of s = top closure_of s`,
-  SMT_TAC[INTERIOR_OF_SUBSET_CLOSURE_OF; frontier_of]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[frontier_of] THEN
+  MP_TAC(ISPECL [`top:A topology`; `s:A->bool`]
+    INTERIOR_OF_SUBSET_CLOSURE_OF) THEN
+  SET_TAC[]);;
 
 let FRONTIER_OF_RESTRICT = prove
  (`!top s:A->bool. top frontier_of s = top frontier_of (topspace top INTER s)`,
@@ -1835,7 +1864,9 @@ let FRONTIER_OF_DISJOINT_EQ_ALT = prove
  (`!top s:A->bool.
         s SUBSET (topspace top DIFF top frontier_of s) <=>
         open_in top s`,
-  SMT_TAC[FRONTIER_OF_DISJOINT_EQ; OPEN_IN_SUBSET]);;
+  REPEAT GEN_TAC THEN ASM_CASES_TAC `(s:A->bool) SUBSET topspace top` THENL
+   [ASM_SIMP_TAC[GSYM FRONTIER_OF_DISJOINT_EQ] THEN ASM SET_TAC[];
+    EQ_TAC THENL [ASM SET_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET]]]);;
 
 let FRONTIER_OF_INTER = prove
  (`!top s t:A->bool.
@@ -2478,14 +2509,6 @@ let CONTINUOUS_MAP_CONST = prove
   ASM_REWRITE_TAC[EMPTY_GSPEC; OPEN_IN_EMPTY] THEN
   REWRITE_TAC[SET_RULE `{x | x IN s} = s`; OPEN_IN_TOPSPACE]);;
 
-let CONTINUOUS_MAP_LOCALLY_CONSTANT = prove
- (`!top top' (f:A->B).
-        (!x. x IN topspace top ==> f x IN topspace top') /\
-        (!x. x IN topspace top
-             ==> ?u. open_in top u /\ x IN u /\ !y. y IN u ==> f y = f x)
-        ==> continuous_map (top,top') f`,
-  SMT_TAC[OPEN_IN_SUBOPEN; OPEN_IN_SUBSET; continuous_map]);;
-
 let CONTINUOUS_MAP_COMPOSE = prove
  (`!top top' top'' f:A->B g:B->C.
         continuous_map (top,top') f /\ continuous_map (top',top'') g
@@ -2495,7 +2518,7 @@ let CONTINUOUS_MAP_COMPOSE = prove
   SUBGOAL_THEN
    `{x:A | x IN topspace top /\ (g:B->C) (f x) IN u} =
     {x:A | x IN  topspace top /\ f x IN {y | y IN topspace top' /\ g y IN u}}`
-  SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM SIMP_TAC[]]);;
+  SUBST1_TAC THENL [ASM SET_TAC[]; ASM SIMP_TAC[]]);;
 
 let CONTINUOUS_MAP_EQ = prove
  (`!top top' f g:A->B.
@@ -2513,7 +2536,9 @@ let RESTRICTION_CONTINUOUS_MAP = prove
         topspace top SUBSET s
         ==> (continuous_map (top,top') (RESTRICTION s f) <=>
              continuous_map (top,top') f)`,
-  SMT_TAC[CONTINUOUS_MAP_EQ; RESTRICTION]);;
+  REPEAT GEN_TAC THEN DISCH_TAC THEN EQ_TAC THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] CONTINUOUS_MAP_EQ) THEN
+  REWRITE_TAC[RESTRICTION] THEN ASM SET_TAC[]);;
 
 let CONTINUOUS_MAP_IN_SUBTOPOLOGY = prove
  (`!top top' s f:A->B.
@@ -2544,7 +2569,11 @@ let CONTINUOUS_MAP_FROM_SUBTOPOLOGY = prove
  (`!top top' f:A->B s.
         continuous_map (top,top') f
         ==> continuous_map (subtopology top s,top') f`,
-  SMT_TAC[OPEN_IN_SUBTOPOLOGY; TOPSPACE_SUBTOPOLOGY; continuous_map]);;
+  SIMP_TAC[continuous_map; TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
+  REPEAT GEN_TAC THEN STRIP_TAC THEN X_GEN_TAC `u:B->bool` THEN
+  REPEAT STRIP_TAC THEN REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN
+  EXISTS_TAC `{x | x IN topspace top /\ (f:A->B) x IN u}` THEN
+  ASM_SIMP_TAC[] THEN SET_TAC[]);;
 
 let CONTINUOUS_MAP_INTO_FULLTOPOLOGY = prove
  (`!top top' f:A->B t.
@@ -2563,7 +2592,7 @@ let CONTINUOUS_MAP_FROM_SUBTOPOLOGY_MONO = prove
  (`!top top' f s t.
            continuous_map (subtopology top t,top') f /\ s SUBSET t
            ==> continuous_map (subtopology top s,top') f`,
-  SMT_TAC[CONTINUOUS_MAP_FROM_SUBTOPOLOGY; SUBTOPOLOGY_SUBTOPOLOGY;
+  MESON_TAC[CONTINUOUS_MAP_FROM_SUBTOPOLOGY; SUBTOPOLOGY_SUBTOPOLOGY;
             SET_RULE `s SUBSET t ==> t INTER s = s`]);;
 
 let CONTINUOUS_MAP_FROM_DISCRETE_TOPOLOGY = prove
@@ -2572,55 +2601,6 @@ let CONTINUOUS_MAP_FROM_DISCRETE_TOPOLOGY = prove
         IMAGE f u SUBSET topspace top`,
   REWRITE_TAC[continuous_map; OPEN_IN_DISCRETE_TOPOLOGY] THEN
   REWRITE_TAC[TOPSPACE_DISCRETE_TOPOLOGY; SUBSET_RESTRICT] THEN SET_TAC[]);;
-
-let CONTINUOUS_MAP_INTO_DISCRETE_TOPOLOGY = prove
- (`!top s (f:A->B).
-        continuous_map (top,discrete_topology s) f <=>
-        (!x. x IN topspace top ==> f x IN s) /\
-        (!x. x IN topspace top
-             ==> ?v. open_in top v /\ x IN v /\ !y. y IN v ==> f y = f x)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[continuous_map; TOPSPACE_DISCRETE_TOPOLOGY;
-              OPEN_IN_DISCRETE_TOPOLOGY] THEN
-  ASM_CASES_TAC `!x. x IN topspace top ==> (f:A->B) x IN s` THEN
-  ASM_REWRITE_TAC[] THEN EQ_TAC THEN DISCH_TAC THENL
-   [X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-    EXISTS_TAC `{y | y IN topspace top /\ (f:A->B) y IN {f x}}` THEN
-    REPEAT CONJ_TAC THENL
-     [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[SING_SUBSET];
-      ASM_REWRITE_TAC[IN_ELIM_THM; IN_SING];
-      SIMP_TAC[IN_ELIM_THM; IN_SING]];
-    X_GEN_TAC `u:B->bool` THEN DISCH_TAC THEN
-    ONCE_REWRITE_TAC[OPEN_IN_SUBOPEN] THEN
-    X_GEN_TAC `x:A` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `v:A->bool` THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    X_GEN_TAC `y:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `(f:A->B) y = f x` SUBST1_TAC THENL
-     [ASM_MESON_TAC[]; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]]]);;
-
-let CONTINUOUS_MAP_INTO_DISCRETE_TOPOLOGY_FIBRES = prove
- (`!top u (f:A->B).
-        continuous_map (top,discrete_topology u) f <=>
-        (!x. x IN topspace top ==> f x IN u) /\
-        !y. y IN u ==> open_in top {x | x IN topspace top /\ f x = y}`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[continuous_map; TOPSPACE_DISCRETE_TOPOLOGY;
-              OPEN_IN_DISCRETE_TOPOLOGY] THEN
-  ASM_CASES_TAC `!x. x IN topspace top ==> (f:A->B) x IN u` THEN
-  ASM_REWRITE_TAC[] THEN EQ_TAC THEN DISCH_TAC THENL
-   [X_GEN_TAC `y:B` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `{y:B}`) THEN
-    ASM_REWRITE_TAC[SING_SUBSET; IN_SING];
-    X_GEN_TAC `v:B->bool` THEN DISCH_TAC THEN
-    SUBGOAL_THEN
-     `{x | x IN topspace top /\ (f:A->B) x IN v} =
-      UNIONS {{x | x IN topspace top /\ f x = y} | y IN v}`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[UNIONS_GSPEC] THEN SET_TAC[];
-      MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      ASM SET_TAC[]]]);;
 
 let PASTING_LEMMA = prove
  (`!top top' (f:K->A->B) g t k.
@@ -2633,9 +2613,9 @@ let PASTING_LEMMA = prove
         ==> continuous_map(top,top') g`,
   REPEAT GEN_TAC THEN REWRITE_TAC[continuous_map; TOPSPACE_SUBTOPOLOGY] THEN
   ASM_CASES_TAC `!i. i IN k ==> (t:K->A->bool) i SUBSET topspace top` THENL
-   [ALL_TAC; ASM_SMT_TAC[OPEN_IN_SUBSET]] THEN
+   [ALL_TAC; ASM_MESON_TAC[OPEN_IN_SUBSET]] THEN
   ASM_SIMP_TAC[SET_RULE `s SUBSET t ==> t INTER s = s`] THEN STRIP_TAC THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; X_GEN_TAC `u:B->bool` THEN DISCH_TAC] THEN
+  CONJ_TAC THENL [ASM SET_TAC[]; X_GEN_TAC `u:B->bool` THEN DISCH_TAC] THEN
   SUBGOAL_THEN
    `{x | x IN topspace top /\ g x IN u} =
     UNIONS {{x | x IN (t i) /\ ((f:K->A->B) i x) IN u} |
@@ -2643,7 +2623,7 @@ let PASTING_LEMMA = prove
   SUBST1_TAC THENL
    [REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[];
     MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_GSPEC] THEN
-    ASM_SMT_TAC[OPEN_IN_TRANS_FULL]]);;
+    ASM_MESON_TAC[OPEN_IN_TRANS_FULL]]);;
 
 let PASTING_LEMMA_EXISTS = prove
  (`!top top' (f:K->A->B) t k.
@@ -2677,9 +2657,9 @@ let PASTING_LEMMA_LOCALLY_FINITE = prove
   REPEAT GEN_TAC THEN
   REWRITE_TAC[CONTINUOUS_MAP_CLOSED_IN; TOPSPACE_SUBTOPOLOGY] THEN
   ASM_CASES_TAC `!i. i IN k ==> (t:K->A->bool) i SUBSET topspace top` THENL
-   [ALL_TAC; ASM_SMT_TAC[CLOSED_IN_SUBSET]] THEN
+   [ALL_TAC; ASM_MESON_TAC[CLOSED_IN_SUBSET]] THEN
   ASM_SIMP_TAC[SET_RULE `s SUBSET t ==> t INTER s = s`] THEN STRIP_TAC THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; X_GEN_TAC `u:B->bool` THEN DISCH_TAC] THEN
+  CONJ_TAC THENL [ASM SET_TAC[]; X_GEN_TAC `u:B->bool` THEN DISCH_TAC] THEN
   SUBGOAL_THEN
    `{x | x IN topspace top /\ g x IN u} =
     UNIONS {{x | x IN (t i) /\ ((f:K->A->B) i x) IN u} |
@@ -2688,11 +2668,11 @@ let PASTING_LEMMA_LOCALLY_FINITE = prove
    [REWRITE_TAC[UNIONS_GSPEC] THEN ASM SET_TAC[];
     MATCH_MP_TAC CLOSED_IN_LOCALLY_FINITE_UNIONS THEN
     REWRITE_TAC[FORALL_IN_GSPEC] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[CLOSED_IN_TRANS_FULL]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[CLOSED_IN_TRANS_FULL]; ALL_TAC] THEN
     REWRITE_TAC[locally_finite_in; SET_RULE
      `{y | y IN {f x | x IN s} /\ P y} = IMAGE f {x | x IN s /\ P(f x)}`] THEN
     CONJ_TAC THENL
-     [REWRITE_TAC[FORALL_IN_GSPEC] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+     [REWRITE_TAC[FORALL_IN_GSPEC] THEN ASM SET_TAC[]; ALL_TAC] THEN
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(fun th -> MP_TAC(SPEC `x:A` th) THEN
         ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MONO_EXISTS) THEN
@@ -2720,7 +2700,7 @@ let PASTING_LEMMA_EXISTS_LOCALLY_FINITE = prove
    [MATCH_MP_TAC PASTING_LEMMA_LOCALLY_FINITE THEN
     MAP_EVERY EXISTS_TAC [`f:K->A->B`; `t:K->A->bool`; `k:K->bool`] THEN
     ASM SET_TAC[];
-    RULE_ASSUM_TAC(REWRITE_RULE[closed_in]) THEN ASM_SMT_TAC[]]);;
+    RULE_ASSUM_TAC(REWRITE_RULE[closed_in]) THEN ASM SET_TAC[]]);;
 
 let PASTING_LEMMA_CLOSED = prove
  (`!top top' (f:K->A->B) g t k.
@@ -2751,7 +2731,7 @@ let PASTING_LEMMA_EXISTS_CLOSED = prove
   MP_TAC PASTING_LEMMA_EXISTS_LOCALLY_FINITE THEN
   REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
   MATCH_MP_TAC MONO_IMP THEN SIMP_TAC[FINITE_RESTRICT] THEN
-  SMT_TAC[OPEN_IN_TOPSPACE]);;
+  MESON_TAC[OPEN_IN_TOPSPACE]);;
 
 let CONTINUOUS_MAP_CASES = prove
  (`!top top' P f g:A->B.
@@ -2778,7 +2758,7 @@ let CONTINUOUS_MAP_CASES = prove
   MP_TAC(ISPECL [`top:A topology`; `topspace top INTER {x:A | ~P x}`]
         CLOSURE_OF_SUBSET) THEN
   REWRITE_TAC[INTER_SUBSET; GSYM CLOSURE_OF_RESTRICT] THEN
-  ASM_SMT_TAC[]);;
+  ASM SET_TAC[]);;
 
 let CONTINUOUS_MAP_CASES_ALT = prove
  (`!top top' P f g:A->B.
@@ -2818,11 +2798,11 @@ let CONTINUOUS_MAP_CASES_FUNCTION = prove
     ASM_REWRITE_TAC[] THEN
     MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] SUBSET_TRANS) THEN
     MATCH_MP_TAC CLOSURE_OF_MONO THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[];
+    RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
     GEN_TAC THEN
     FIRST_ASSUM(MP_TAC o SPEC `u:C->bool` o  MATCH_MP
       CONTINUOUS_MAP_FRONTIER_FRONTIER_PREIMAGE_SUBSET) THEN
-    ASM_SMT_TAC[]]);;
+    ASM SET_TAC[]]);;
 
 let CONTINUOUS_MAP_SEPARATED_UNION = prove
  (`!top top' (f:A->B) s t.
@@ -3061,13 +3041,17 @@ let OPEN_MAP_FROM_SUBTOPOLOGY = prove
  (`!top top' (f:A->B) u.
         open_map(top,top') f /\ open_in top u
         ==> open_map (subtopology top u,top') f`,
-  SMT_TAC[OPEN_IN_INTER; OPEN_IN_SUBTOPOLOGY_ALT; open_map]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[open_map] THEN STRIP_TAC THEN
+  REWRITE_TAC[OPEN_IN_SUBTOPOLOGY_ALT; FORALL_IN_GSPEC] THEN
+  X_GEN_TAC `t:A->bool` THEN DISCH_TAC THEN ASM_SIMP_TAC[OPEN_IN_INTER]);;
 
 let CLOSED_MAP_FROM_SUBTOPOLOGY = prove
  (`!top top' (f:A->B) u.
         closed_map(top,top') f /\ closed_in top u
         ==> closed_map (subtopology top u,top') f`,
-  SMT_TAC[CLOSED_IN_INTER; CLOSED_IN_SUBTOPOLOGY_ALT; closed_map]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[closed_map] THEN STRIP_TAC THEN
+  REWRITE_TAC[CLOSED_IN_SUBTOPOLOGY_ALT; FORALL_IN_GSPEC] THEN
+  X_GEN_TAC `t:A->bool` THEN DISCH_TAC THEN ASM_SIMP_TAC[CLOSED_IN_INTER]);;
 
 let OPEN_MAP_RESTRICTION = prove
  (`!top top' (f:A->B) u v.
@@ -3218,7 +3202,7 @@ let CLOSED_MAP_FIBRE_NEIGHBOURHOOD = prove
   X_GEN_TAC `vv:B->B->bool` THEN DISCH_TAC THEN
   X_GEN_TAC `t:B->bool` THEN STRIP_TAC THEN
   EXISTS_TAC `UNIONS { (vv:B->B->bool) y | y IN t}` THEN CONJ_TAC THENL
-   [MATCH_MP_TAC OPEN_IN_UNIONS THEN ASM_SMT_TAC[]; ASM SET_TAC[]]);;
+   [MATCH_MP_TAC OPEN_IN_UNIONS THEN ASM SET_TAC[]; ASM SET_TAC[]]);;
 
 let OPEN_MAP_IN_SUBTOPOLOGY = prove
  (`!top top' s (f:A->B).
@@ -3411,7 +3395,7 @@ let QUOTIENT_MAP_FROM_COMPOSITION = prove
    `{x:A | x IN topspace top /\ (g:B->C) (f x) IN w} =
     {x | x IN topspace top /\
          f x IN {y | y IN topspace top' /\ g y IN w}}`
-  SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  SUBST1_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN
   EXISTS_TAC `top':B topology` THEN ASM_SIMP_TAC[continuous_map]);;
 
@@ -3472,7 +3456,7 @@ let CONTINUOUS_OPEN_QUOTIENT_MAP = prove
         open_map (top,top') f
         ==> (quotient_map (top,top') f <=>
              IMAGE f (topspace top) = topspace top')`,
-  SMT_TAC[CONTINUOUS_OPEN_IMP_QUOTIENT_MAP; quotient_map]);;
+  MESON_TAC[CONTINUOUS_OPEN_IMP_QUOTIENT_MAP; quotient_map]);;
 
 let CONTINUOUS_CLOSED_QUOTIENT_MAP = prove
  (`!top top' f:A->B.
@@ -3480,7 +3464,7 @@ let CONTINUOUS_CLOSED_QUOTIENT_MAP = prove
         closed_map (top,top') f
         ==> (quotient_map (top,top') f <=>
              IMAGE f (topspace top) = topspace top')`,
-  SMT_TAC[CONTINUOUS_CLOSED_IMP_QUOTIENT_MAP; quotient_map]);;
+  MESON_TAC[CONTINUOUS_CLOSED_IMP_QUOTIENT_MAP; quotient_map]);;
 
 let INJECTIVE_QUOTIENT_MAP = prove
  (`!top top' f:A->B.
@@ -3527,15 +3511,20 @@ let CONTINUOUS_COMPOSE_QUOTIENT_MAP_EQ = prove
         quotient_map (top,top') f
         ==> (continuous_map (top,top'') (g o f) <=>
              continuous_map (top',top'') g)`,
-  SMT_TAC[CONTINUOUS_COMPOSE_QUOTIENT_MAP; QUOTIENT_IMP_CONTINUOUS_MAP;
+  MESON_TAC[CONTINUOUS_COMPOSE_QUOTIENT_MAP; QUOTIENT_IMP_CONTINUOUS_MAP;
             CONTINUOUS_MAP_COMPOSE]);;
 
 let QUOTIENT_MAP_COMPOSE_EQ = prove
  (`!top top' top'' (f:A->B) (g:B->C).
         quotient_map(top,top') f
         ==> (quotient_map(top,top'') (g o f) <=> quotient_map(top',top'') g)`,
-  SMT_TAC[CONTINUOUS_COMPOSE_QUOTIENT_MAP_EQ; QUOTIENT_IMP_CONTINUOUS_MAP;
-          QUOTIENT_MAP_COMPOSE; QUOTIENT_MAP_FROM_COMPOSITION]);;
+  REPEAT STRIP_TAC THEN EQ_TAC THENL
+   [ALL_TAC; ASM_MESON_TAC[QUOTIENT_MAP_COMPOSE]] THEN
+  DISCH_THEN(fun th -> ASSUME_TAC th THEN MP_TAC th) THEN
+  MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ]
+   (REWRITE_RULE[CONJ_ASSOC] QUOTIENT_MAP_FROM_COMPOSITION)) THEN
+  ASM_MESON_TAC[CONTINUOUS_COMPOSE_QUOTIENT_MAP_EQ;
+                QUOTIENT_IMP_CONTINUOUS_MAP]);;
 
 let QUOTIENT_MAP_RESTRICTION = prove
  (`!top top' (f:A->B) u v.
@@ -3559,7 +3548,7 @@ let QUOTIENT_MAP_RESTRICTION = prove
      ==> (x IN t INTER {x | x IN t /\ f x IN v} /\ f x IN u <=>
           x IN t /\ f x IN u)`] THEN
   REPEAT STRIP_TAC THEN EQ_TAC THEN STRIP_TAC THEN
-  ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]);;
+  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
 
 let QUOTIENT_MAP_SATURATED_OPEN = prove
  (`!top top' f:A->B.
@@ -3662,123 +3651,6 @@ let DISCRETE_SPACE_QUOTIENT_MAP_IMAGE = prove
               TOPSPACE_DISCRETE_TOPOLOGY] THEN
   REPEAT STRIP_TAC THEN REWRITE_TAC[DISCRETE_SPACE_UNIQUE] THEN
   ASM_SIMP_TAC[SING_SUBSET]);;
-
-(* The quotient topology of top along f (the finest topology on IMAGE f      *)
-(* (topspace top) making f continuous): v is open iff its preimage is        *)
-(* (OPEN_IN_QUOTIENT_TOPOLOGY, CLOSED_IN_QUOTIENT_TOPOLOGY), f is a quotient *)
-(* map onto top' exactly when top' is the quotient topology                  *)
-(* (QUOTIENT_MAP_QUOTIENT_TOPOLOGY_EQ), a map out of it is continuous iff    *)
-(* its composite with f is (CONTINUOUS_MAP_FROM_QUOTIENT_TOPOLOGY), and for  *)
-(* f injective on topspace top its open sets are the images of the open sets *)
-(* of top (OPEN_IN_QUOTIENT_TOPOLOGY_INJ) and f is a homeomorphism onto it   *)
-(* (HOMEOMORPHIC_MAP_QUOTIENT_TOPOLOGY, with the homeomorphisms below).      *)
-
-let quotient_topology = new_definition
- `quotient_topology (top:A topology,f:A->B) =
-        topology {v | v SUBSET IMAGE f (topspace top) /\
-                      open_in top {x | x IN topspace top /\ f x IN v}}`;;
-
-let OPEN_IN_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B v.
-        open_in (quotient_topology (top,f)) v <=>
-        v SUBSET IMAGE f (topspace top) /\
-        open_in top {x | x IN topspace top /\ f x IN v}`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[quotient_topology] THEN
-  SUBGOAL_THEN
-   `open_in (topology {v | v SUBSET IMAGE f (topspace top) /\
-                           open_in top {x | x IN topspace top /\ f x IN v}}) =
-    {v | v SUBSET IMAGE (f:A->B) (topspace top) /\
-         open_in top {x | x IN topspace top /\ f x IN v}}`
-   (fun th -> REWRITE_TAC[th; IN_ELIM_THM]) THEN
-  REWRITE_TAC[GSYM(CONJUNCT2 topology_tybij)] THEN
-  REWRITE_TAC[istopology; IN_ELIM_THM; EMPTY_SUBSET; NOT_IN_EMPTY] THEN
-  REWRITE_TAC[EMPTY_GSPEC; OPEN_IN_EMPTY] THEN CONJ_TAC THENL
-   [MAP_EVERY X_GEN_TAC [`s:B->bool`; `t:B->bool`] THEN STRIP_TAC THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `{x | x IN topspace top /\ (f:A->B) x IN s INTER t} =
-      {x | x IN topspace top /\ f x IN s} INTER
-      {x | x IN topspace top /\ f x IN t}`
-    SUBST1_TAC THENL [SET_TAC[]; ASM_SIMP_TAC[OPEN_IN_INTER]];
-    X_GEN_TAC `k:(B->bool)->bool` THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    DISCH_TAC THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `{x | x IN topspace top /\ (f:A->B) x IN UNIONS k} =
-      UNIONS (IMAGE (\v. {x | x IN topspace top /\ f x IN v}) k)`
-    SUBST1_TAC THENL [SET_TAC[]; ALL_TAC] THEN
-    MATCH_MP_TAC OPEN_IN_UNIONS THEN REWRITE_TAC[FORALL_IN_IMAGE] THEN
-    ASM_MESON_TAC[]]);;
-
-let TOPSPACE_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B.
-        topspace(quotient_topology (top,f)) = IMAGE f (topspace top)`,
-  REPEAT GEN_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-   [SMT_TAC[OPEN_IN_TOPSPACE; OPEN_IN_QUOTIENT_TOPOLOGY];
-    MATCH_MP_TAC OPEN_IN_SUBSET THEN
-    REWRITE_TAC[OPEN_IN_QUOTIENT_TOPOLOGY; SUBSET_REFL] THEN
-    SUBGOAL_THEN
-     `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f (topspace top)} =
-      topspace top`
-     (fun th -> REWRITE_TAC[th; OPEN_IN_TOPSPACE]) THEN
-    SET_TAC[]]);;
-
-let CLOSED_IN_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B v.
-        closed_in (quotient_topology (top,f)) v <=>
-        v SUBSET IMAGE f (topspace top) /\
-        closed_in top {x | x IN topspace top /\ f x IN v}`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[closed_in; TOPSPACE_QUOTIENT_TOPOLOGY;
-              OPEN_IN_QUOTIENT_TOPOLOGY; SUBSET_DIFF] THEN
-  ASM_CASES_TAC `v SUBSET IMAGE (f:A->B) (topspace top)` THEN
-  ASM_REWRITE_TAC[] THEN
-  MATCH_MP_TAC(TAUT `q /\ (p <=> r) ==> (p <=> q /\ r)`) THEN
-  CONJ_TAC THENL [SET_TAC[]; AP_TERM_TAC THEN ASM SET_TAC[]]);;
-
-let QUOTIENT_MAP_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B. quotient_map (top,quotient_topology (top,f)) f`,
-  REWRITE_TAC[quotient_map; TOPSPACE_QUOTIENT_TOPOLOGY;
-              OPEN_IN_QUOTIENT_TOPOLOGY] THEN
-  SIMP_TAC[]);;
-
-let QUOTIENT_MAP_QUOTIENT_TOPOLOGY_EQ = prove
- (`!top top' f:A->B.
-        quotient_map (top,top') f <=> quotient_topology (top,f) = top'`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL
-   [REWRITE_TAC[quotient_map; TOPOLOGY_EQ; OPEN_IN_QUOTIENT_TOPOLOGY] THEN
-    STRIP_TAC THEN X_GEN_TAC `v:B->bool` THEN
-    ASM_CASES_TAC `v SUBSET topspace(top':B topology)` THEN
-    ASM_SIMP_TAC[] THEN ASM_MESON_TAC[OPEN_IN_SUBSET];
-    DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[QUOTIENT_MAP_QUOTIENT_TOPOLOGY]]);;
-
-let CONTINUOUS_MAP_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B. continuous_map (top,quotient_topology (top,f)) f`,
-  MESON_TAC[QUOTIENT_IMP_CONTINUOUS_MAP; QUOTIENT_MAP_QUOTIENT_TOPOLOGY]);;
-
-let CONTINUOUS_MAP_FROM_QUOTIENT_TOPOLOGY = prove
- (`!top top' (f:A->B) (g:B->C).
-        continuous_map (quotient_topology (top,f),top') g <=>
-        continuous_map (top,top') (g o f)`,
-  SMT_TAC[CONTINUOUS_COMPOSE_QUOTIENT_MAP_EQ;
-          QUOTIENT_MAP_QUOTIENT_TOPOLOGY]);;
-
-let OPEN_IN_QUOTIENT_TOPOLOGY_INJ = prove
- (`!top f:A->B.
-        (!x y. x IN topspace top /\ y IN topspace top ==> (f x = f y <=> x = y))
-        ==> !v. open_in (quotient_topology (top,f)) v <=>
-                ?w. open_in top w /\ v = IMAGE f w`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[OPEN_IN_QUOTIENT_TOPOLOGY] THEN
-  EQ_TAC THENL
-   [STRIP_TAC THEN EXISTS_TAC `{x | x IN topspace top /\ (f:A->B) x IN v}` THEN
-    ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
-    DISCH_THEN(X_CHOOSE_THEN `w:A->bool`
-     (CONJUNCTS_THEN2 ASSUME_TAC SUBST1_TAC)) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP OPEN_IN_SUBSET) THEN CONJ_TAC THENL
-     [ASM SET_TAC[];
-      SUBGOAL_THEN `{x | x IN topspace top /\ (f:A->B) x IN IMAGE f w} = w`
-       (fun th -> ASM_REWRITE_TAC[th]) THEN
-      ASM SET_TAC[]]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* A binary product topology where the two types can be different.           *)
@@ -3887,7 +3759,7 @@ let OPEN_IN_CROSS = prove
   DISCH_TAC THEN MAP_EVERY X_GEN_TAC [`x:A`; `y:B`] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(CONJUNCTS_THEN2
    (MP_TAC o SPEC `x:A`) (MP_TAC o SPEC `y:B`)) THEN
-  ASM_SMT_TAC[]);;
+  ASM SET_TAC[]);;
 
 let CLOSURE_OF_CROSS = prove
  (`!top1:A topology top2:B topology s t.
@@ -4099,19 +3971,6 @@ let CONTINUOUS_MAP_PROD = prove
   RULE_ASSUM_TAC(REWRITE_RULE[TOPSPACE_PROD_TOPOLOGY; CROSS_EQ_EMPTY]) THEN
   ASM_MESON_TAC[]);;
 
-let CONTINUOUS_MAP_PROD_TOPOLOGY_ID = prove
- (`!(top1:A topology) (top2:B topology) top3 top4.
-        continuous_map (top1,top3) (\x. x) /\
-        continuous_map (top2,top4) (\x. x)
-        ==> continuous_map (prod_topology top1 top2,prod_topology top3 top4)
-                           (\x. x)`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL [`top1:A topology`; `top2:B topology`; `top3:A topology`;
-                 `top4:B topology`; `\x:A. x`; `\x:B. x`]
-    CONTINUOUS_MAP_PROD) THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-  REWRITE_TAC[FUN_EQ_THM; FORALL_PAIR_THM]);;
-
 let OPEN_MAP_PROD = prove
  (`!top1 top1' top2 top2' (f:A->C) (g:B->D).
         open_map (prod_topology top1 top2,prod_topology top1' top2')
@@ -4160,7 +4019,7 @@ let OPEN_MAP_PROD = prove
   MAP_EVERY X_GEN_TAC [`u:A->bool`; `v:B->bool`] THEN STRIP_TAC THEN
   EXISTS_TAC `IMAGE (f:A->C) u CROSS IMAGE (g:B->D) v` THEN
   REWRITE_TAC[OPEN_IN_CROSS; IN_CROSS] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[open_map]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[open_map]; ALL_TAC] THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_CROSS] THEN
@@ -4228,7 +4087,7 @@ let PROD_TOPOLOGY_EQ = prove
   RULE_ASSUM_TAC(REWRITE_RULE
    [TOPSPACE_PROD_TOPOLOGY; CROSS_EQ; CROSS_EQ_EMPTY; DE_MORGAN_THM]) THEN
   ASM_REWRITE_TAC[OPEN_IN_CROSS; OPEN_IN_TOPSPACE] THEN
-  ASM_SMT_TAC[OPEN_IN_EMPTY; OPEN_IN_TOPSPACE]);;
+  ASM_MESON_TAC[OPEN_IN_EMPTY; OPEN_IN_TOPSPACE]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The usual (Tychonoff) product topology for general cartesian products.    *)
@@ -4304,7 +4163,7 @@ let SUBTOPOLOGY_CARTESIAN_PRODUCT = prove
   EXISTS_TAC `u:A->bool` THEN ASM_REWRITE_TAC[] THEN
   GEN_REWRITE_TAC I [EXTENSION] THEN
   REWRITE_TAC[IN_INTER; IN_ELIM_THM; cartesian_product] THEN
-  ASM_SMT_TAC[]);;
+  ASM SET_TAC[]);;
 
 let PRODUCT_TOPOLOGY_SUBBASE_ALT = prove
  (`!tops:K->A topology.
@@ -4340,7 +4199,7 @@ let PRODUCT_TOPOLOGY_SUBBASE_ALT = prove
   ASM_REWRITE_TAC[PSUBSET] THEN CONJ_TAC THENL
    [ASM_MESON_TAC[OPEN_IN_SUBSET]; DISCH_THEN SUBST_ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[TOPSPACE_PRODUCT_TOPOLOGY_ALT]) THEN
-  ASM_SMT_TAC[]);;
+  ASM SET_TAC[]);;
 
 let PRODUCT_TOPOLOGY_BASE_ALT = prove
  (`!(tops:K->A topology) k.
@@ -4385,9 +4244,9 @@ let PRODUCT_TOPOLOGY_BASE_ALT = prove
         X_GEN_TAC `f:K->A` THEN MATCH_MP_TAC(TAUT
          `(p ==> (q <=> r)) ==> (p /\ q <=> p /\ r)`) THEN
         STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-        EQ_TAC THENL [DISCH_TAC; ASM_SMT_TAC[]] THEN
+        EQ_TAC THENL [DISCH_TAC; ASM_MESON_TAC[]] THEN
         X_GEN_TAC `j:K` THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-        ASM_SMT_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]]];
+        ASM_MESON_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]]];
     REWRITE_TAC[FORALL_IN_GSPEC] THEN X_GEN_TAC `u:K->A->bool` THEN
     STRIP_TAC THEN REWRITE_TAC[relative_to] THEN
     EXISTS_TAC
@@ -4400,11 +4259,11 @@ let PRODUCT_TOPOLOGY_BASE_ALT = prove
       MATCH_MP_TAC FINITE_INTERSECTION_OF_INC THEN
       REWRITE_TAC[IN_ELIM_THM] THEN
       MAP_EVERY EXISTS_TAC [`i:K`; `(u:K->A->bool) i`] THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY; o_DEF] THEN
       GEN_REWRITE_TAC I [EXTENSION] THEN
       REWRITE_TAC[cartesian_product; IN_ELIM_THM; IN_INTER; INTERS_IMAGE] THEN
-      ASM_SMT_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]]]);;
+      ASM_MESON_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]]]);;
 
 let OPEN_IN_PRODUCT_TOPOLOGY_ALT = prove
  (`!k (tops:K->A topology) s.
@@ -4455,7 +4314,7 @@ let CONTINUOUS_MAP_COMPONENTWISE = prove
   ASM_CASES_TAC
     `!k x. k IN t /\ x IN topspace top
            ==> (f:A->K->B) x k IN topspace(tops k)`
-  THENL [ASM_SIMP_TAC[]; ASM_SMT_TAC[]] THEN
+  THENL [ASM_SIMP_TAC[]; ASM SET_TAC[]] THEN
   MATCH_MP_TAC(TAUT `q /\ (p <=> r) ==> (p <=> q /\ r)`) THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[RIGHT_IMP_FORALL_THM; IMP_IMP] THEN EQ_TAC THENL
@@ -4494,7 +4353,7 @@ let CONTINUOUS_MAP_COMPONENTWISE = prove
            (f:A->K->B) x IN topspace (product_topology t tops)} =
       topspace top`
     SUBST1_TAC THENL
-     [REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY_ALT] THEN ASM_SMT_TAC[];
+     [REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY_ALT] THEN ASM SET_TAC[];
       ALL_TAC] THEN
     ASM_CASES_TAC `w:((K->B)->bool)->bool = {}` THEN
     ASM_REWRITE_TAC[NOT_IN_EMPTY; SET_RULE `{f x | x | F} = {}`;
@@ -4518,7 +4377,12 @@ let CONTINUOUS_MAP_COMPONENTWISE_UNIV = prove
 let CONTINUOUS_MAP_PRODUCT_PROJECTION = prove
  (`!(tops:K->A topology) t k.
         k IN t ==> continuous_map (product_topology t tops,tops k) (\x. x k)`,
-  SMT_TAC[CONTINUOUS_MAP_COMPONENTWISE; CONTINUOUS_MAP_ID]);;
+  REPEAT STRIP_TAC THEN
+  MP_TAC(ISPECL
+   [`product_topology t (tops:K->A topology)`;
+    `tops:K->A topology`; `t:K->bool`; `\x:K->A. x`]
+        CONTINUOUS_MAP_COMPONENTWISE) THEN
+  ASM_SIMP_TAC[CONTINUOUS_MAP_ID]);;
 
 let OPEN_MAP_PRODUCT_PROJECTION = prove
  (`!(tops:K->A topology) t k.
@@ -4554,7 +4418,7 @@ let OPEN_MAP_PRODUCT_PROJECTION = prove
      [TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM]) THEN
     REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY_ALT; EXTENSIONAL; IN_ELIM_THM] THEN
     ASM SET_TAC[]] THEN
-  MATCH_MP_TAC(SMT[continuous_map]
+  MATCH_MP_TAC(MESON[continuous_map]
    `!top'. continuous_map (top,top') f /\ open_in top' u
            ==> open_in top {x | x IN topspace top /\ f x IN u}`) THEN
   EXISTS_TAC `product_topology t (tops:K->A topology)` THEN
@@ -4971,7 +4835,7 @@ let PRODUCT_TOPOLOGY_EQ = prove
     REWRITE_TAC[OPEN_IN_CARTESIAN_PRODUCT_GEN] THEN
     MATCH_MP_TAC(TAUT
      `(r ==> s) /\ ~p /\ q ==> (p \/ q ==> p \/ r) ==> s`) THEN
-    (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+    (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
     RULE_ASSUM_TAC(REWRITE_RULE
      [TOPSPACE_PRODUCT_TOPOLOGY; o_DEF; CARTESIAN_PRODUCT_EQ_EMPTY]) THEN
     REWRITE_TAC[o_DEF; CARTESIAN_PRODUCT_EQ_EMPTY] THEN
@@ -5053,203 +4917,6 @@ let DISCRETE_SPACE_PRODUCT_TOPOLOGY = prove
     EXISTS_TAC `cartesian_product k (u:K->A->bool)` THEN
     ASM_SIMP_TAC[DISCRETE_TOPOLOGY_CARTESIAN_PRODUCT] THEN
     ASM_SIMP_TAC[PRODUCT_TOPOLOGY_EQ; o_THM]]);;
-
-(* The topology of pointwise convergence on a set s of functions A->B, as    *)
-(* the subspace topology on s of product_topology (:A) (\x.                  *)
-(* discrete_topology (:B)). The sets of functions agreeing with f on a       *)
-(* finite set are open and form a base at f                                  *)
-(* (OPEN_IN_POINTWISE_TOPOLOGY_AGREE, POINTWISE_TOPOLOGY_NEIGHBOURHOOD); a   *)
-(* set is closed in the product iff it contains every function approximable  *)
-(* on finite sets by its members (CLOSED_IN_POINTWISE_PRODUCT); a map into   *)
-(* pointwise_topology s is continuous iff the fibres of its evaluations are  *)
-(* open (CONTINUOUS_MAP_POINTWISE_TOPOLOGY).                                 *)
-
-let pointwise_topology = new_definition
- `pointwise_topology (s:(A->B)->bool) =
-        subtopology (product_topology (:A) (\x. discrete_topology (:B))) s`;;
-
-let TOPSPACE_POINTWISE_PRODUCT = prove
- (`topspace(product_topology (:A) (\x. discrete_topology (:B))) = (:A->B)`,
-  REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY; o_DEF; TOPSPACE_DISCRETE_TOPOLOGY;
-              CARTESIAN_PRODUCT_UNIV]);;
-
-let TOPSPACE_POINTWISE_TOPOLOGY = prove
- (`!s:(A->B)->bool. topspace(pointwise_topology s) = s`,
-  REWRITE_TAC[pointwise_topology; TOPSPACE_SUBTOPOLOGY;
-              TOPSPACE_POINTWISE_PRODUCT; INTER_UNIV]);;
-
-let OPEN_IN_POINTWISE_PRODUCT_AGREE = prove
- (`!k (f:A->B).
-        FINITE k
-        ==> open_in (product_topology (:A) (\x. discrete_topology (:B)))
-                    {g | !x. x IN k ==> g x = f x}`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `{g | !x. x IN k ==> g x = (f:A->B) x} =
-    cartesian_product (:A) (\x. if x IN k then {f x} else (:B))`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_CARTESIAN_PRODUCT; IN_ELIM_THM;
-                EXTENSIONAL_UNIV; IN_UNIV] THEN
-    REWRITE_TAC[COND_RAND; IN_SING; IN_UNIV] THEN
-    REWRITE_TAC[TAUT `(if p then q else T) <=> (p ==> q)`];
-    REWRITE_TAC[OPEN_IN_CARTESIAN_PRODUCT_GEN] THEN DISJ2_TAC THEN
-    REWRITE_TAC[TOPSPACE_DISCRETE_TOPOLOGY; OPEN_IN_DISCRETE_TOPOLOGY;
-                SUBSET_UNIV; IN_UNIV] THEN
-    MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `k:A->bool` THEN
-    ASM_REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
-    X_GEN_TAC `i:A` THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[]]);;
-
-let POINTWISE_PRODUCT_NEIGHBOURHOOD = prove
- (`!w (f:A->B).
-        open_in (product_topology (:A) (\x. discrete_topology (:B))) w /\
-        f IN w
-        ==> ?k. FINITE k /\ {g | !x. x IN k ==> g x = f x} SUBSET w`,
-  REWRITE_TAC[OPEN_IN_PRODUCT_TOPOLOGY_ALT] THEN REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `f:A->B`) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `u:A->B->bool` STRIP_ASSUME_TAC) THEN
-  EXISTS_TAC
-   `{i | i IN (:A) /\ ~((u:A->B->bool) i = topspace(discrete_topology (:B)))}`
-  THEN ASM_REWRITE_TAC[] THEN
-  TRANS_TAC SUBSET_TRANS `cartesian_product (:A) (u:A->B->bool)` THEN
-  ASM_REWRITE_TAC[] THEN
-  UNDISCH_TAC `(f:A->B) IN cartesian_product (:A) u` THEN
-  REWRITE_TAC[SUBSET; IN_CARTESIAN_PRODUCT; IN_ELIM_THM; EXTENSIONAL_UNIV;
-              IN_UNIV; TOPSPACE_DISCRETE_TOPOLOGY] THEN
-  DISCH_TAC THEN X_GEN_TAC `g:A->B` THEN DISCH_TAC THEN
-  X_GEN_TAC `i:A` THEN
-  ASM_CASES_TAC `(u:A->B->bool) i = (:B)` THEN ASM_SIMP_TAC[IN_UNIV]);;
-
-let CLOSED_IN_POINTWISE_PRODUCT = prove
- (`!s:(A->B)->bool.
-        closed_in (product_topology (:A) (\x. discrete_topology (:B))) s <=>
-        !f. (!k. FINITE k ==> ?g. g IN s /\ !x. x IN k ==> g x = f x)
-            ==> f IN s`,
-  GEN_TAC THEN
-  REWRITE_TAC[closed_in; TOPSPACE_POINTWISE_PRODUCT; SUBSET_UNIV] THEN
-  EQ_TAC THENL
-   [DISCH_TAC THEN X_GEN_TAC `f:A->B` THEN
-    ONCE_REWRITE_TAC[GSYM CONTRAPOS_THM] THEN DISCH_TAC THEN
-    MP_TAC(ISPECL [`(:A->B) DIFF s`; `f:A->B`]
-                  POINTWISE_PRODUCT_NEIGHBOURHOOD) THEN
-    ASM_REWRITE_TAC[IN_DIFF; IN_UNIV] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; NOT_EXISTS_THM] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN SET_TAC[];
-    DISCH_TAC THEN ONCE_REWRITE_TAC[OPEN_IN_SUBOPEN] THEN
-    X_GEN_TAC `f:A->B` THEN REWRITE_TAC[IN_DIFF; IN_UNIV] THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `f:A->B`) THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; NOT_EXISTS_THM] THEN
-    DISCH_THEN(X_CHOOSE_THEN `k:A->bool` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `{g | !x. x IN k ==> g x = (f:A->B) x}` THEN
-    ASM_SIMP_TAC[OPEN_IN_POINTWISE_PRODUCT_AGREE] THEN ASM SET_TAC[]]);;
-
-let OPEN_IN_POINTWISE_TOPOLOGY_AGREE = prove
- (`!s k (f:A->B).
-        FINITE k
-        ==> open_in (pointwise_topology s)
-                    {g | g IN s /\ !x. x IN k ==> g x = f x}`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[pointwise_topology; OPEN_IN_SUBTOPOLOGY] THEN
-  EXISTS_TAC `{g | !x. x IN k ==> g x = (f:A->B) x}` THEN
-  ASM_SIMP_TAC[OPEN_IN_POINTWISE_PRODUCT_AGREE] THEN SET_TAC[]);;
-
-let OPEN_IN_POINTWISE_TOPOLOGY_POINT = prove
- (`!s x (y:B).
-        open_in (pointwise_topology s) {g:A->B | g IN s /\ g x = y}`,
-  REPEAT GEN_TAC THEN
-  MP_TAC(ISPECL [`s:(A->B)->bool`; `{x:A}`; `\z:A. (y:B)`]
-                OPEN_IN_POINTWISE_TOPOLOGY_AGREE) THEN
-  REWRITE_TAC[FINITE_SING; IN_SING; FORALL_UNWIND_THM2]);;
-
-let CLOSED_IN_POINTWISE_TOPOLOGY_AGREE = prove
- (`!s k (f:A->B).
-        closed_in (pointwise_topology s)
-                  {g | g IN s /\ !x. x IN k ==> g x = f x}`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[pointwise_topology; CLOSED_IN_SUBTOPOLOGY] THEN
-  EXISTS_TAC `{g | !x. x IN k ==> g x = (f:A->B) x}` THEN
-  CONJ_TAC THENL [ALL_TAC; SET_TAC[]] THEN
-  REWRITE_TAC[CLOSED_IN_POINTWISE_PRODUCT; IN_ELIM_THM] THEN
-  X_GEN_TAC `h:A->B` THEN DISCH_TAC THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPEC `{x:A}`) THEN
-  REWRITE_TAC[FINITE_SING; IN_SING; FORALL_UNWIND_THM2] THEN
-  ASM_MESON_TAC[]);;
-
-let POINTWISE_TOPOLOGY_NEIGHBOURHOOD = prove
- (`!s w (f:A->B).
-        open_in (pointwise_topology s) w /\ f IN w
-        ==> ?k. FINITE k /\ {g | g IN s /\ !x. x IN k ==> g x = f x} SUBSET w`,
-  REWRITE_TAC[pointwise_topology; OPEN_IN_SUBTOPOLOGY] THEN
-  REPEAT STRIP_TAC THEN FIRST_X_ASSUM SUBST_ALL_TAC THEN
-  MP_TAC(ISPECL [`t:(A->B)->bool`; `f:A->B`]
-                POINTWISE_PRODUCT_NEIGHBOURHOOD) THEN
-  ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN SET_TAC[]);;
-
-let CLOSURE_OF_POINTWISE_TOPOLOGY = prove
- (`!s t:(A->B)->bool.
-        t SUBSET s
-        ==> (pointwise_topology s) closure_of t =
-            {f | f IN s /\
-                 !k. FINITE k ==> ?g. g IN t /\ !x. x IN k ==> g x = f x}`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[EXTENSION; IN_CLOSURE_OF; TOPSPACE_POINTWISE_TOPOLOGY;
-              IN_ELIM_THM] THEN
-  X_GEN_TAC `f:A->B` THEN ASM_CASES_TAC `(f:A->B) IN s` THEN
-  ASM_REWRITE_TAC[] THEN EQ_TAC THEN DISCH_TAC THENL
-   [X_GEN_TAC `k:A->bool` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC
-     `{g | g IN s /\ !x. x IN k ==> g x = (f:A->B) x}`) THEN
-    ASM_SIMP_TAC[OPEN_IN_POINTWISE_TOPOLOGY_AGREE; IN_ELIM_THM] THEN
-    MESON_TAC[];
-    X_GEN_TAC `w:(A->B)->bool` THEN STRIP_TAC THEN
-    MP_TAC(ISPECL [`s:(A->B)->bool`; `w:(A->B)->bool`; `f:A->B`]
-                  POINTWISE_TOPOLOGY_NEIGHBOURHOOD) THEN
-    ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `k:A->bool` STRIP_ASSUME_TAC) THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `k:A->bool`) THEN ASM_REWRITE_TAC[] THEN
-    ASM SET_TAC[]]);;
-
-let CONTINUOUS_MAP_POINTWISE_TOPOLOGY = prove
- (`!top s (g:C->A->B).
-        continuous_map (top,pointwise_topology s) g <=>
-        (!z. z IN topspace top ==> g z IN s) /\
-        !x y. open_in top {z | z IN topspace top /\ g z x = y}`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[pointwise_topology; CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN
-  REWRITE_TAC[CONTINUOUS_MAP_COMPONENTWISE; IN_UNIV] THEN
-  REWRITE_TAC[CONTINUOUS_MAP_INTO_DISCRETE_TOPOLOGY_FIBRES; IN_UNIV] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_EXTENSIONAL; IN_UNIV] THEN
-  MESON_TAC[]);;
-
-let CONTINUOUS_MAP_POINTWISE_EVALUATION = prove
- (`!s x:A. continuous_map (pointwise_topology s,discrete_topology (:B))
-                          (\f:A->B. f x)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[CONTINUOUS_MAP_INTO_DISCRETE_TOPOLOGY_FIBRES; IN_UNIV] THEN
-  REWRITE_TAC[TOPSPACE_POINTWISE_TOPOLOGY; OPEN_IN_POINTWISE_TOPOLOGY_POINT]);;
-
-let CONTINUOUS_MAP_POINTWISE_ACTION = prove
- (`!s:(A->B)->bool.
-        continuous_map
-         (prod_topology (pointwise_topology s) (discrete_topology (:A)),
-          discrete_topology (:B))
-         (\z. FST z (SND z))`,
-  GEN_TAC THEN
-  REWRITE_TAC[CONTINUOUS_MAP_INTO_DISCRETE_TOPOLOGY_FIBRES; IN_UNIV] THEN
-  REWRITE_TAC[TOPSPACE_PROD_TOPOLOGY; TOPSPACE_POINTWISE_TOPOLOGY;
-              TOPSPACE_DISCRETE_TOPOLOGY] THEN
-  X_GEN_TAC `y:B` THEN
-  SUBGOAL_THEN
-   `{z | z IN (s:(A->B)->bool) CROSS (:A) /\ FST z (SND z) = y} =
-    UNIONS {{f | f IN s /\ f x = y} CROSS {x} | x IN (:A)}`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[UNIONS_GSPEC; EXTENSION; FORALL_PAIR_THM; IN_ELIM_THM;
-                IN_CROSS; IN_SING; IN_UNIV] THEN
-    MESON_TAC[];
-    MATCH_MP_TAC OPEN_IN_UNIONS THEN
-    REWRITE_TAC[FORALL_IN_GSPEC; IN_UNIV; OPEN_IN_CROSS] THEN
-    REWRITE_TAC[OPEN_IN_POINTWISE_TOPOLOGY_POINT; OPEN_IN_DISCRETE_TOPOLOGY;
-                SUBSET_UNIV]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Disjoint sum of arbitarily many spaces.                                   *)
@@ -5335,7 +5002,7 @@ let CLOSED_IN_SUM_TOPOLOGY = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[SUBSET_DIFF] THEN
   SIMP_TAC[IN_DIFF; disjoint_union; SUBSET; IN_ELIM_PAIR_THM; o_THM;
            FORALL_PAIR_THM] THEN
-  REWRITE_TAC[DIFF; IN_ELIM_THM] THEN SMT_TAC[]);;
+  REWRITE_TAC[DIFF; IN_ELIM_THM] THEN MESON_TAC[]);;
 
 let CLOSED_IN_DISJOINT_UNION = prove
  (`!k (top:K->A topology) u.
@@ -5448,7 +5115,7 @@ let HOMEOMORPHIC_MAP_EQ = prove
  (`!top top' f g:A->B.
         (!x. x IN topspace top ==> f x = g x) /\ homeomorphic_map (top,top') f
         ==> homeomorphic_map (top,top') g`,
-  SMT_TAC[QUOTIENT_MAP_EQ; homeomorphic_map]);;
+  REWRITE_TAC[homeomorphic_map] THEN MESON_TAC[QUOTIENT_MAP_EQ]);;
 
 let HOMEOMORPHIC_MAPS_EQ = prove
  (`!top top' f (f':A->B) g g'.
@@ -5458,7 +5125,7 @@ let HOMEOMORPHIC_MAPS_EQ = prove
         ==> homeomorphic_maps (top,top') (f',g')`,
   REPEAT GEN_TAC THEN REWRITE_TAC[homeomorphic_maps] THEN STRIP_TAC THEN
   GEN_REWRITE_TAC I [CONJ_ASSOC] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_EQ]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_EQ]; ALL_TAC] THEN
   REPEAT(FIRST_X_ASSUM
    (MP_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)) THEN
   ASM SET_TAC[]);;
@@ -5511,7 +5178,7 @@ let HOMEOMORPHIC_MAP_COMPOSE = prove
   CONJ_TAC THENL [ASM_MESON_TAC[QUOTIENT_MAP_COMPOSE]; ALL_TAC] THEN
   RULE_ASSUM_TAC(REWRITE_RULE
    [quotient_map; GSYM SUBSET_ANTISYM_EQ; SUBSET; FORALL_IN_IMAGE]) THEN
-  ASM_SMT_TAC[]);;
+  ASM_MESON_TAC[]);;
 
 let HOMEOMORPHIC_MAPS_COMPOSE = prove
  (`!top top' top'' (f:A->B) (g:B->C) h k.
@@ -5520,7 +5187,7 @@ let HOMEOMORPHIC_MAPS_COMPOSE = prove
         ==> homeomorphic_maps(top,top'') (g o f,h o k)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[homeomorphic_maps; o_THM] THEN STRIP_TAC THEN
   GEN_REWRITE_TAC I [CONJ_ASSOC] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC] THEN
   REPEAT(FIRST_X_ASSUM
    (MP_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)) THEN
   ASM SET_TAC[]);;
@@ -5534,18 +5201,17 @@ let HOMEOMORPHIC_EQ_EVERYTHING_MAP = prove
         IMAGE f (topspace top) = topspace top' /\
         !x y. x IN topspace top /\ y IN topspace top
               ==> (f x = f y <=> x = y)`,
-  SMT_TAC[INJECTIVE_QUOTIENT_MAP; homeomorphic_map]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[homeomorphic_map] THEN
+  ASM_CASES_TAC
+   `!x y. x IN topspace top /\ y IN topspace top
+          ==> ((f:A->B) x = f y <=> x = y)` THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC INJECTIVE_QUOTIENT_MAP THEN
+  ASM_REWRITE_TAC[]);;
 
 let HOMEOMORPHIC_IMP_QUOTIENT_MAP = prove
  (`!top top' (f:A->B).
         homeomorphic_map(top,top') f ==> quotient_map(top,top') f`,
   SIMP_TAC[homeomorphic_map]);;
-
-let HOMEOMORPHIC_MAP_QUOTIENT_TOPOLOGY = prove
- (`!top f:A->B.
-        (!x y. x IN topspace top /\ y IN topspace top ==> (f x = f y <=> x = y))
-        ==> homeomorphic_map (top,quotient_topology (top,f)) f`,
-  SIMP_TAC[homeomorphic_map; QUOTIENT_MAP_QUOTIENT_TOPOLOGY]);;
 
 let HOMEOMORPHIC_IMP_CONTINUOUS_MAP = prove
  (`!top top' f:A->B.
@@ -5583,7 +5249,10 @@ let BIJECTIVE_OPEN_IMP_HOMEOMORPHIC_MAP = prove
         (!x y. x IN topspace top /\ y IN topspace top
                ==> (f x = f y <=> x = y))
         ==> homeomorphic_map(top,top') f`,
-  SMT_TAC[CONTINUOUS_OPEN_IMP_QUOTIENT_MAP; homeomorphic_map]);;
+  REPEAT STRIP_TAC THEN
+  ASM_REWRITE_TAC[homeomorphic_map] THEN
+  MATCH_MP_TAC CONTINUOUS_OPEN_IMP_QUOTIENT_MAP THEN
+  ASM_REWRITE_TAC[]);;
 
 let BIJECTIVE_CLOSED_IMP_HOMEOMORPHIC_MAP = prove
  (`!top top' f:A->B.
@@ -5593,7 +5262,10 @@ let BIJECTIVE_CLOSED_IMP_HOMEOMORPHIC_MAP = prove
         (!x y. x IN topspace top /\ y IN topspace top
                ==> (f x = f y <=> x = y))
         ==> homeomorphic_map(top,top') f`,
-  SMT_TAC[CONTINUOUS_CLOSED_IMP_QUOTIENT_MAP; homeomorphic_map]);;
+  REPEAT STRIP_TAC THEN
+  ASM_REWRITE_TAC[homeomorphic_map] THEN
+  MATCH_MP_TAC CONTINUOUS_CLOSED_IMP_QUOTIENT_MAP THEN
+  ASM_REWRITE_TAC[]);;
 
 let OPEN_EQ_CONTINUOUS_INVERSE_MAP = prove
  (`!top top' (f:A->B) g.
@@ -5650,7 +5322,7 @@ let HOMEOMORPHIC_MAP_MAPS = prove
  (`!top top' f:A->B.
      homeomorphic_map (top,top') f <=> ?g. homeomorphic_maps (top,top') (f,g)`,
   REPEAT GEN_TAC THEN EQ_TAC THENL
-   [ALL_TAC; SMT_TAC[HOMEOMORPHIC_MAPS_MAP]] THEN
+   [ALL_TAC; MESON_TAC[HOMEOMORPHIC_MAPS_MAP]] THEN
   REWRITE_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN STRIP_TAC THEN
   FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM INJECTIVE_ON_ALT]) THEN
   REWRITE_TAC[INJECTIVE_ON_LEFT_INVERSE] THEN
@@ -5680,9 +5352,9 @@ let HOMEOMORPHIC_MAP_OPENNESS = prove
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [HOMEOMORPHIC_MAP_MAPS]) THEN
   REWRITE_TAC[LEFT_IMP_EXISTS_THM; HOMEOMORPHIC_MAPS_MAP] THEN
   X_GEN_TAC `g:B->A` THEN STRIP_TAC THEN EQ_TAC THENL
-   [DISCH_TAC; ASM_SMT_TAC[HOMEOMORPHIC_IMP_OPEN_MAP; open_map]] THEN
+   [DISCH_TAC; ASM_MESON_TAC[HOMEOMORPHIC_IMP_OPEN_MAP; open_map]] THEN
   SUBGOAL_THEN `u = IMAGE (g:B->A) (IMAGE f u)` SUBST1_TAC THENL
-   [ASM SET_TAC[]; ASM_SMT_TAC[HOMEOMORPHIC_IMP_OPEN_MAP; open_map]]);;
+   [ASM SET_TAC[]; ASM_MESON_TAC[HOMEOMORPHIC_IMP_OPEN_MAP; open_map]]);;
 
 let HOMEOMORPHIC_MAP_CLOSEDNESS = prove
  (`!(f:A->B) top top' u.
@@ -5692,9 +5364,9 @@ let HOMEOMORPHIC_MAP_CLOSEDNESS = prove
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [HOMEOMORPHIC_MAP_MAPS]) THEN
   REWRITE_TAC[LEFT_IMP_EXISTS_THM; HOMEOMORPHIC_MAPS_MAP] THEN
   X_GEN_TAC `g:B->A` THEN STRIP_TAC THEN EQ_TAC THENL
-   [DISCH_TAC; ASM_SMT_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]] THEN
+   [DISCH_TAC; ASM_MESON_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]] THEN
   SUBGOAL_THEN `u = IMAGE (g:B->A) (IMAGE f u)` SUBST1_TAC THENL
-   [ASM SET_TAC[]; ASM_SMT_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]]);;
+   [ASM SET_TAC[]; ASM_MESON_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]]);;
 
 let HOMEOMORPHIC_MAP_OPENNESS_EQ = prove
  (`!(f:A->B) top top' u.
@@ -5750,7 +5422,7 @@ let HOMEOMORPHIC_MAP_DERIVED_SET_OF = prove
   REPEAT STRIP_TAC THEN REWRITE_TAC[derived_set_of] THEN MATCH_MP_TAC(SET_RULE
    `t = IMAGE f s /\ (!x. x IN s ==> (P x <=> Q(f x)))
     ==> {y | y IN t /\ Q y} = IMAGE f {x | x IN s /\ P x}`) THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP]; ALL_TAC] THEN
   X_GEN_TAC `x:A` THEN DISCH_TAC THEN
   GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [MESON[OPEN_IN_SUBSET]
    `P /\ open_in top s <=> s SUBSET topspace top /\ P /\ open_in top s`] THEN
@@ -5884,7 +5556,7 @@ let HOMEOMORPHIC_MAP_SWAP = prove
         homeomorphic_map (prod_topology top top',prod_topology top' top)
                          (\(x,y). y,x)`,
   REWRITE_TAC[HOMEOMORPHIC_MAP_MAPS] THEN
-  SMT_TAC[HOMEOMORPHIC_MAPS_SWAP]);;
+  MESON_TAC[HOMEOMORPHIC_MAPS_SWAP]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Relation of homeomorphism between topological spaces.                     *)
@@ -5933,13 +5605,17 @@ let HOMEOMORPHIC_MAP_IMP_HOMEOMORPHIC_SPACE = prove
 let HOMEOMORPHIC_SPACE_IMP_CARD_EQ = prove
  (`!top:A topology top':B topology.
         top homeomorphic_space top' ==> topspace top =_c topspace top'`,
-  SMT_TAC[continuous_map; eq_c; homeomorphic_maps; homeomorphic_space]);;
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[homeomorphic_space; homeomorphic_maps; continuous_map; eq_c] THEN
+  MATCH_MP_TAC MONO_EXISTS THEN SET_TAC[]);;
 
 let HOMEOMORPHIC_SPACE_FINITENESS = prove
  (`!top:A topology top':B topology.
         top homeomorphic_space top'
         ==> (FINITE(topspace top) <=> FINITE(topspace top'))`,
-  SMT_TAC[CARD_FINITE_CONG; HOMEOMORPHIC_SPACE_IMP_CARD_EQ]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HOMEOMORPHIC_SPACE_IMP_CARD_EQ) THEN
+  DISCH_THEN(ACCEPT_TAC o MATCH_MP CARD_FINITE_CONG));;
 
 let HOMEOMORPHIC_SPACE_INFINITENESS = prove
  (`!top:A topology top':B topology.
@@ -5951,7 +5627,9 @@ let HOMEOMORPHIC_SPACE_COUNTABILITY = prove
  (`!top:A topology top':B topology.
         top homeomorphic_space top'
         ==> (COUNTABLE(topspace top) <=> COUNTABLE(topspace top'))`,
-  SMT_TAC[CARD_COUNTABLE_CONG; HOMEOMORPHIC_SPACE_IMP_CARD_EQ]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(MP_TAC o MATCH_MP HOMEOMORPHIC_SPACE_IMP_CARD_EQ) THEN
+  DISCH_THEN(ACCEPT_TAC o MATCH_MP CARD_COUNTABLE_CONG));;
 
 let HOMEOMORPHIC_EMPTY_SPACE = prove
  (`!(top:A topology) (top':B topology).
@@ -6050,7 +5728,7 @@ let PRODUCT_TOPOLOGY_HOMEOMORPHIC_COMPONENT = prove
   ASM_REWRITE_TAC[] THEN RULE_ASSUM_TAC(REWRITE_RULE
    [cartesian_product; EXTENSIONAL; IN_ELIM_THM; o_THM]) THEN
   X_GEN_TAC `j:K` THEN FIRST_X_ASSUM(MP_TAC o SPEC `j:K`) THEN
-  ASM_SMT_TAC[IN_SING]);;
+  ASM_MESON_TAC[IN_SING]);;
 
 let TOPOLOGICAL_PROPERTY_OF_PRODUCT_COMPONENT = prove
  (`!P Q (tops:K->A topology) k.
@@ -6097,7 +5775,7 @@ let HOMEOMORPHIC_SPACE_PROD_TOPOLOGY_SWAP = prove
  (`!(top:A topology) (top':B topology).
         (prod_topology top top') homeomorphic_space (prod_topology top' top)`,
   REWRITE_TAC[homeomorphic_space] THEN
-  SMT_TAC[HOMEOMORPHIC_MAPS_SWAP]);;
+  MESON_TAC[HOMEOMORPHIC_MAPS_SWAP]);;
 
 let HOMEOMORPHIC_SPACE_SINGLETON_PRODUCT = prove
  (`!(tops:K->A topology) k.
@@ -6153,7 +5831,7 @@ let SURJECTIVE_EMBEDDING_MAP = prove
       embedding_map (top,top') f /\ IMAGE f (topspace top) = topspace top' <=>
       homeomorphic_map (top,top') f`,
   REWRITE_TAC[embedding_map; HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN
-  SMT_TAC[SUBTOPOLOGY_TOPSPACE]);;
+  MESON_TAC[SUBTOPOLOGY_TOPSPACE]);;
 
 let EMBEDDING_MAP_IN_SUBTOPOLOGY = prove
  (`!top top' s f:A->B.
@@ -6164,7 +5842,7 @@ let EMBEDDING_MAP_IN_SUBTOPOLOGY = prove
   ASM_SIMP_TAC[SET_RULE `t SUBSET s ==> s INTER t = t`] THEN
   POP_ASSUM MP_TAC THEN REWRITE_TAC[CONTRAPOS_THM] THEN
   REWRITE_TAC[homeomorphic_map; quotient_map; TOPSPACE_SUBTOPOLOGY] THEN
-  SMT_TAC[]);;
+  SET_TAC[]);;
 
 let INJECTIVE_OPEN_IMP_EMBEDDING_MAP = prove
  (`!top top' (f:A->B).
@@ -6214,7 +5892,7 @@ let EMBEDDING_IMP_INJECTIVE_MAP = prove
      embedding_map(top,top') f
      ==> !x y. x IN topspace top /\ y IN topspace top
                ==> (f x = f y <=> x = y)`,
-  SMT_TAC[embedding_map; HOMEOMORPHIC_IMP_INJECTIVE_MAP;
+  MESON_TAC[embedding_map; HOMEOMORPHIC_IMP_INJECTIVE_MAP;
                 CONTINUOUS_MAP_IN_SUBTOPOLOGY]);;
 
 let EMBEDDING_IMP_CLOSED_MAP = prove
@@ -6323,7 +6001,7 @@ let RETRACTION_MAPS_EQ = prove
         ==> retraction_maps (top,top') (f',g')`,
   REPEAT GEN_TAC THEN REWRITE_TAC[retraction_maps] THEN STRIP_TAC THEN
   GEN_REWRITE_TAC I [CONJ_ASSOC] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_EQ]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_EQ]; ALL_TAC] THEN
   REPEAT(FIRST_X_ASSUM
    (MP_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE)) THEN
   ASM SET_TAC[]);;
@@ -6332,13 +6010,17 @@ let SECTION_MAP_EQ = prove
  (`!top top' f g:A->B.
         (!x. x IN topspace top ==> f x = g x) /\ section_map (top,top') f
         ==> section_map (top,top') g`,
-  SMT_TAC[RETRACTION_MAPS_EQ; section_map]);;
+  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  REWRITE_TAC[section_map] THEN MATCH_MP_TAC MONO_EXISTS THEN
+  ASM_MESON_TAC[RETRACTION_MAPS_EQ]);;
 
 let RETRACTION_MAP_EQ = prove
  (`!top top' f g:A->B.
         (!x. x IN topspace top ==> f x = g x) /\ retraction_map (top,top') f
         ==> retraction_map (top,top') g`,
-  SMT_TAC[RETRACTION_MAPS_EQ; retraction_map]);;
+  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  REWRITE_TAC[retraction_map] THEN MATCH_MP_TAC MONO_EXISTS THEN
+  ASM_MESON_TAC[RETRACTION_MAPS_EQ]);;
 
 let HOMEOMORPHIC_IMP_RETRACTION_MAPS = prove
  (`!top top' (f:A->B) g.
@@ -6357,7 +6039,7 @@ let SECTION_AND_RETRACTION_EQ_HOMEOMORPHIC_MAP = prove
    (X_CHOOSE_THEN `g:B->A` STRIP_ASSUME_TAC)
    (X_CHOOSE_THEN `h:B->A` STRIP_ASSUME_TAC)) THEN
   EXISTS_TAC `g:B->A` THEN ASM_REWRITE_TAC[] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[]);;
+  RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[]);;
 
 let HOMEOMORPHIC_IMP_RETRACTION_MAP = prove
  (`!top top' (f:A->B).
@@ -6393,14 +6075,17 @@ let RETRACTION_IMP_QUOTIENT_MAP = prove
   EQ_TAC THEN ASM_REWRITE_TAC[] THEN DISCH_TAC THEN FIRST_X_ASSUM
    (MP_TAC o SPEC `{x | x IN topspace top /\ (f:A->B) x IN v}`) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC EQ_IMP THEN
-  AP_TERM_TAC THEN ASM_SMT_TAC[]);;
+  AP_TERM_TAC THEN ASM SET_TAC[]);;
 
 let RETRACTION_MAPS_COMPOSE = prove
  (`!top1 top2 top3 (f:A->B) (g:B->C) f' g'.
         retraction_maps (top1,top2) (f,f') /\
         retraction_maps (top2,top3) (g,g')
         ==> retraction_maps (top1,top3) (g o f,f' o g')`,
-  SMT_TAC[CONTINUOUS_MAP_COMPOSE; continuous_map; o_THM; retraction_maps]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[retraction_maps; o_THM; CONJ_ASSOC] THEN
+  STRIP_TAC THEN CONJ_TAC THENL
+   [ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE];
+    RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[]]);;
 
 let RETRACTION_MAP_COMPOSE = prove
  (`!top1 top2 top3 (f:A->B) (g:B->C).
@@ -6420,7 +6105,7 @@ let SURJECTIVE_SECTION_EQ_HOMEOMORPHIC_MAP = prove
  (`!top top' (f:A->B).
         section_map(top,top') f /\ IMAGE f (topspace top) = topspace top' <=>
         homeomorphic_map (top,top') f`,
-  SMT_TAC[SURJECTIVE_EMBEDDING_MAP; SECTION_IMP_EMBEDDING_MAP;
+  MESON_TAC[SURJECTIVE_EMBEDDING_MAP; SECTION_IMP_EMBEDDING_MAP;
             SECTION_AND_RETRACTION_EQ_HOMEOMORPHIC_MAP]);;
 
 let SURJECTIVE_RETRACTION_OR_SECTION_MAP = prove
@@ -6428,7 +6113,7 @@ let SURJECTIVE_RETRACTION_OR_SECTION_MAP = prove
         IMAGE f (topspace top) = topspace top'
         ==> (retraction_map(top,top') f \/ section_map(top,top') f <=>
              retraction_map(top,top') f)`,
-  SMT_TAC[SURJECTIVE_EMBEDDING_MAP; SECTION_IMP_EMBEDDING_MAP;
+  MESON_TAC[SURJECTIVE_EMBEDDING_MAP; SECTION_IMP_EMBEDDING_MAP;
             SECTION_AND_RETRACTION_EQ_HOMEOMORPHIC_MAP]);;
 
 let RETRACTION_IMP_SURJECTIVE_MAP = prove
@@ -6606,7 +6291,10 @@ let RETRACT_OF_SPACE_IMP_SUBSET = prove
 
 let RETRACT_OF_SPACE_TOPSPACE = prove
  (`!top:A topology. topspace top retract_of_space top`,
-  SMT_TAC[CONTINUOUS_MAP_ID; SUBTOPOLOGY_TOPSPACE; retract_of_space]);;
+  GEN_TAC THEN
+  REWRITE_TAC[retract_of_space; SUBTOPOLOGY_TOPSPACE; SUBSET_REFL] THEN
+  EXISTS_TAC `\x:A. x` THEN
+  REWRITE_TAC[CONTINUOUS_MAP_ID]);;
 
 let RETRACT_OF_SPACE_EMPTY = prove
  (`!top:A topology. {} retract_of_space top <=> topspace top = {}`,
@@ -6706,7 +6394,14 @@ let HEREDITARY_IMP_RETRACTIVE_PROPERTY = prove
         (!top s. P top ==> P(subtopology top s)) /\
         (!top top'. top homeomorphic_space top' ==> (P top <=> Q top'))
         ==> !top top' r. retraction_map(top,top') r /\ P top ==> Q top'`,
-  SMT_TAC[RETRACTION_MAPS_SECTION_IMAGE; retraction_map]);;
+  REPEAT STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [retraction_map]) THEN
+  DISCH_THEN(X_CHOOSE_THEN `s:B->A` STRIP_ASSUME_TAC) THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL
+   [`subtopology top (IMAGE (s:B->A) (topspace top'))`;
+    `top':B topology`]) THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[RETRACTION_MAPS_SECTION_IMAGE]; ALL_TAC] THEN
+  ASM_SIMP_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Compact sets and compact topological spaces.                              *)
@@ -6786,7 +6481,9 @@ let COMPACT_IN_CONTRACTIVE = prove
         topspace top' = topspace top /\
         (!u. open_in top u ==> open_in top' u)
         ==> !s. compact_in top' s ==> compact_in top s`,
-  SMT_TAC[compact_in]);;
+  REPEAT GEN_TAC THEN STRIP_TAC THEN GEN_TAC THEN
+  REWRITE_TAC[compact_in] THEN MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
+   [ASM SET_TAC[]; MATCH_MP_TAC MONO_FORALL THEN ASM SET_TAC[]]);;
 
 let COMPACT_SPACE_CONTRACTIVE = prove
  (`!top top':A topology.
@@ -6823,7 +6520,7 @@ let CLOSED_COMPACT_IN = prove
  (`!top k c:A->bool. compact_in top k /\ c SUBSET k /\ closed_in top c
                      ==> compact_in top c`,
   INTRO_TAC "! *; cpt sub cl" THEN REWRITE_TAC[compact_in] THEN CONJ_TAC THENL
-  [HYP SMT_TAC "sub cpt" [compact_in]; INTRO_TAC "!U; U c"] THEN
+  [HYP SET_TAC "sub cpt" [compact_in]; INTRO_TAC "!U; U c"] THEN
   HYP_TAC "cpt: ksub cpt" (REWRITE_RULE[compact_in]) THEN
   REMOVE_THEN "cpt" (MP_TAC o
     SPEC `(topspace top DIFF c:A->bool) INSERT U`) THEN
@@ -6848,7 +6545,9 @@ let CLOSED_COMPACT_IN = prove
 let CLOSED_IN_COMPACT_SPACE = prove
  (`!top s:A->bool.
         compact_space top /\ closed_in top s ==> compact_in top s`,
-  SMT_TAC[CLOSED_COMPACT_IN; CLOSED_IN_SUBSET; compact_space]);;
+  REWRITE_TAC[compact_space] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC CLOSED_COMPACT_IN THEN EXISTS_TAC `topspace top:A->bool` THEN
+  ASM_MESON_TAC[CLOSED_IN_SUBSET]);;
 
 let COMPACT_INTER_CLOSED_IN = prove
  (`!top s t:A->bool.
@@ -7152,8 +6851,13 @@ let DISCRETE_COMPACT_IN_EQ_FINITE = prove
  (`!top s:A->bool.
         s INTER top derived_set_of s = {}
         ==> (compact_in top s <=> s SUBSET topspace top /\ FINITE s)`,
-  SMT_TAC[COMPACT_IN_IMP_BOLZANO_WEIERSTRASS; FINITE_IMP_COMPACT_IN; INFINITE;
-          compact_in]);;
+  REPEAT STRIP_TAC THEN
+  EQ_TAC THENL [ALL_TAC; MESON_TAC[FINITE_IMP_COMPACT_IN]] THEN
+  ASM_CASES_TAC `(s:A->bool) SUBSET topspace top` THENL
+   [ASM_REWRITE_TAC[]; ASM_MESON_TAC[compact_in]] THEN
+  GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM] THEN
+  REWRITE_TAC[GSYM INFINITE] THEN
+  ASM_MESON_TAC[COMPACT_IN_IMP_BOLZANO_WEIERSTRASS; SUBSET_REFL]);;
 
 let DISCRETE_COMPACT_SPACE_EQ_FINITE = prove
  (`!top:A topology.
@@ -7276,7 +6980,7 @@ let ALEXANDER_SUBBASE_THEOREM = prove
     X_GEN_TAC `c':(A->bool)->bool` THEN STRIP_TAC THEN
     MP_TAC(ISPECL [`c:((A->bool)->bool)->bool`; `c':(A->bool)->bool`]
      FINITE_SUBSET_UNIONS_CHAIN) THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `C:(A->bool)->bool` MP_TAC) THEN
   DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC (LABEL_TAC "*")) THEN
@@ -7441,7 +7145,7 @@ let COMPACT_SPACE_PROD_TOPOLOGY = prove
           REWRITE_TAC[INTERS_INSERT] THEN ONCE_REWRITE_TAC[SET_RULE
            `s INTER t INTER u = (s INTER u) INTER t`] THEN
           ASM_REWRITE_TAC[INTER_CROSS] THEN
-          ASM_SMT_TAC[OPEN_IN_INTER; OPEN_IN_TOPSPACE]];
+          ASM_MESON_TAC[OPEN_IN_INTER; OPEN_IN_TOPSPACE]];
         REWRITE_TAC[SET_RULE `s SUBSET t <=> !x. x IN s ==> t x`] THEN
         REWRITE_TAC[FORALL_IN_GSPEC] THEN
         MAP_EVERY X_GEN_TAC [`u:A->bool`; `v:B->bool`] THEN STRIP_TAC THEN
@@ -7912,7 +7616,7 @@ let SEPARATED_IN_UNIONS = prove
              (!t. t IN u ==> separated_in top s t) /\ s SUBSET topspace top))`,
   SIMP_TAC[separated_in; CLOSURE_OF_UNIONS] THEN
   REPEAT STRIP_TAC THEN REWRITE_TAC[INTER_UNIONS; UNIONS_SUBSET] THEN
-  REWRITE_TAC[EMPTY_UNIONS; FORALL_IN_GSPEC] THEN SMT_TAC[]);;
+  REWRITE_TAC[EMPTY_UNIONS; FORALL_IN_GSPEC] THEN SET_TAC[]);;
 
 let SEPARATED_IN_DIFFS = prove
  (`!top s t:A->bool.
@@ -7991,7 +7695,7 @@ let HOMEOMORPHIC_MAP_SEPARATION = prove
         ==> (IMAGE f s INTER t' = {} <=> s INTER t = {})`) THEN
   EXISTS_TAC `topspace top:A->bool` THEN
   ASM_REWRITE_TAC[CLOSURE_OF_SUBSET_TOPSPACE] THEN
-  ASM_SMT_TAC[HOMEOMORPHIC_MAP_CLOSURE_OF;
+  ASM_MESON_TAC[HOMEOMORPHIC_MAP_CLOSURE_OF;
                 HOMEOMORPHIC_IMP_INJECTIVE_MAP]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -8007,7 +7711,7 @@ let T1_SPACE_EXPANSIVE = prove
  (`!top top':A topology.
          topspace top' = topspace top /\ (!u. open_in top u ==> open_in top' u)
          ==> t1_space top ==> t1_space top'`,
-  REWRITE_TAC[t1_space] THEN SMT_TAC[]);;
+  REWRITE_TAC[t1_space] THEN METIS_TAC[]);;
 
 let T1_SPACE_ALT = prove
  (`!top:A topology.
@@ -8021,7 +7725,7 @@ let T1_SPACE_SEPARATED_IN = prove
         t1_space top <=>
         !x y. x IN topspace top /\ y IN topspace top /\ ~(x = y)
               ==> separated_in top {x} {y}`,
-  SIMP_TAC[t1_space; SEPARATED_EQ_DISTINGUISHABLE] THEN SMT_TAC[]);;
+  SIMP_TAC[t1_space; SEPARATED_EQ_DISTINGUISHABLE] THEN MESON_TAC[]);;
 
 let T1_SPACE_DERIVED_SET_OF_SING = prove
  (`!top:A topology.
@@ -8217,7 +7921,9 @@ let SUBTOPOLOGY_EQ_DISCRETE_TOPOLOGY_FINITE = prove
  (`!top s:A->bool.
         t1_space top /\ s SUBSET topspace top /\ FINITE s
         ==> subtopology top s = discrete_topology s`,
-  SMT_TAC[SUBTOPOLOGY_EQ_DISCRETE_TOPOLOGY; T1_SPACE_DERIVED_SET_OF_FINITE]);;
+  REWRITE_TAC[T1_SPACE_DERIVED_SET_OF_FINITE] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC SUBTOPOLOGY_EQ_DISCRETE_TOPOLOGY THEN
+  ASM_SIMP_TAC[INTER_EMPTY]);;
 
 let T1_SPACE_CLOSED_MAP_IMAGE = prove
  (`!f:A->B top top'.
@@ -8319,7 +8025,7 @@ let HAUSDORFF_SPACE_EXPANSIVE = prove
  (`!top top':A topology.
          topspace top' = topspace top /\ (!u. open_in top u ==> open_in top' u)
          ==> hausdorff_space top ==> hausdorff_space top'`,
-  REWRITE_TAC[hausdorff_space] THEN SMT_TAC[]);;
+  REWRITE_TAC[hausdorff_space] THEN METIS_TAC[]);;
 
 let HAUSDORFF_SPACE_TOPSPACE_EMPTY = prove
  (`!top:A topology. topspace top = {} ==> hausdorff_space top`,
@@ -8343,7 +8049,9 @@ let HAUSDORFF_SPACE_SING_INTERS_OPENS = prove
  (`!top a:A.
         hausdorff_space top /\ a IN topspace top
         ==> INTERS {u | open_in top u /\ a IN u} =  {a}`,
-  SMT_TAC[HAUSDORFF_IMP_T1_SPACE; T1_SPACE_SING_INTERS_OPEN]);;
+  REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
+  REWRITE_TAC[GSYM T1_SPACE_SING_INTERS_OPEN] THEN
+  REWRITE_TAC[HAUSDORFF_IMP_T1_SPACE]);;
 
 let HAUSDORFF_SPACE_SING_INTERS_CLOSED = prove
  (`!top:A topology.
@@ -8535,7 +8243,9 @@ let DERIVED_SET_OF_INFINITE_OPEN_IN = prove
         ==> top derived_set_of s =
             {x | x IN topspace top /\
                  !u. x IN u /\ open_in top u ==> INFINITE(s INTER u)}`,
-  SMT_TAC[HAUSDORFF_IMP_T1_SPACE; T1_SPACE_DERIVED_SET_OF_INFINITE_OPEN_IN]);;
+  REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
+  REWRITE_TAC[GSYM T1_SPACE_DERIVED_SET_OF_INFINITE_OPEN_IN] THEN
+  REWRITE_TAC[HAUSDORFF_IMP_T1_SPACE]);;
 
 let HAUSDORFF_SPACE_DISCRETE_COMPACT_IN = prove
  (`!top s:A->bool.
@@ -8562,7 +8272,7 @@ let HAUSDORFF_SPACE_FINITE_TOPSPACE = prove
     HAUSDORFF_SPACE_DISCRETE_COMPACT_IN) THEN
   REWRITE_TAC[SUBSET_REFL] THEN DISCH_THEN(SUBST1_TAC o SYM) THEN
   REWRITE_TAC[GSYM compact_space] THEN
-  REWRITE_TAC[derived_set_of] THEN SMT_TAC[]);;
+  REWRITE_TAC[derived_set_of] THEN SET_TAC[]);;
 
 let DERIVED_SET_OF_DERIVED_SET_SUBSET = prove
  (`!top s:A->bool.
@@ -8593,8 +8303,13 @@ let HOMEOMORPHIC_HAUSDORFF_SPACE = prove
  (`!(top:A topology) (top':B topology).
         top homeomorphic_space top'
         ==> (hausdorff_space top <=> hausdorff_space top')`,
-  SMT_TAC[HAUSDORFF_SPACE_INJECTIVE_PREIMAGE; HOMEOMORPHIC_EQ_EVERYTHING_MAP;
-          HOMEOMORPHIC_MAPS_MAP; homeomorphic_space]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[homeomorphic_space] THEN
+  REWRITE_TAC[HOMEOMORPHIC_MAPS_MAP; LEFT_IMP_EXISTS_THM] THEN
+  MAP_EVERY X_GEN_TAC [`f:A->B`; `g:B->A`] THEN
+  REWRITE_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN STRIP_TAC THEN
+  EQ_TAC THEN MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ]
+   (REWRITE_RULE[CONJ_ASSOC] HAUSDORFF_SPACE_INJECTIVE_PREIMAGE)) THEN
+  ASM_MESON_TAC[]);;
 
 let HAUSDORFF_SPACE_RETRACTION_MAP_IMAGE = prove
  (`!top top' (r:A->B).
@@ -8645,7 +8360,7 @@ let CONTINUOUS_IMP_HOMEOMORPHIC_MAP = prove
         (!x y. x IN topspace top /\ y IN topspace top
                ==> (f x = f y <=> x = y))
         ==> homeomorphic_map(top,top') f`,
-  SMT_TAC[CONTINUOUS_IMP_QUOTIENT_MAP; homeomorphic_map]);;
+  REWRITE_TAC[homeomorphic_map] THEN MESON_TAC[CONTINUOUS_IMP_QUOTIENT_MAP]);;
 
 let CONTINUOUS_IMP_EMBEDDING_MAP = prove
  (`!top top' f:A->B.
@@ -8764,13 +8479,6 @@ let HAUSDORFF_SPACE_PRODUCT_TOPOLOGY = prove
    [EXISTS_TAC `u:A->bool`; EXISTS_TAC `v:A->bool`] THEN
   ASM_REWRITE_TAC[]);;
 
-let HAUSDORFF_SPACE_POINTWISE_TOPOLOGY = prove
- (`!s:(A->B)->bool. hausdorff_space(pointwise_topology s)`,
-  GEN_TAC THEN REWRITE_TAC[pointwise_topology] THEN
-  MATCH_MP_TAC HAUSDORFF_SPACE_SUBTOPOLOGY THEN
-  REWRITE_TAC[HAUSDORFF_SPACE_PRODUCT_TOPOLOGY;
-              HAUSDORFF_SPACE_DISCRETE_TOPOLOGY]);;
-
 let HAUSDORFF_SPACE_CLOSED_NEIGHBOURHOOD = prove
  (`!top:A topology.
         hausdorff_space top <=>
@@ -8856,7 +8564,7 @@ let CLOSED_IN_CONTINUOUS_MAPS_EQ = prove
     {x | x IN topspace top /\ (f x,g x) IN {y,y | y IN topspace top'}}`
   SUBST1_TAC THENL
    [REWRITE_TAC[IN_ELIM_THM; PAIR_EQ] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[];
+    RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
     MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE THEN
     EXISTS_TAC `prod_topology (top':B topology) top'` THEN
     ASM_REWRITE_TAC[CONTINUOUS_MAP_PAIRED] THEN
@@ -8923,7 +8631,7 @@ let HOMEOMORPHIC_MAPS_GRAPH = prove
     REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY; SUBSET_REFL] THEN
     DISCH_TAC THEN SUBGOAL_THEN `(f:A->B) = SND o (\x. x,f x)` SUBST1_TAC THENL
      [REWRITE_TAC[o_DEF; ETA_AX];
-      ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE; CONTINUOUS_MAP_SND]];
+      ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE; CONTINUOUS_MAP_SND]];
     DISCH_TAC THEN
     ASM_REWRITE_TAC[homeomorphic_maps; CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN
     ASM_REWRITE_TAC[CONTINUOUS_MAP_PAIRED; SUBSET_REFL; CONTINUOUS_MAP_ID] THEN
@@ -8940,7 +8648,7 @@ let EMBEDDING_MAP_GRAPH = prove
     REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY; SUBSET_REFL] THEN
     DISCH_TAC THEN SUBGOAL_THEN `(f:A->B) = SND o (\x. x,f x)` SUBST1_TAC THENL
      [REWRITE_TAC[o_DEF; ETA_AX];
-      ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE; CONTINUOUS_MAP_SND]];
+      ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE; CONTINUOUS_MAP_SND]];
     REWRITE_TAC[GSYM HOMEOMORPHIC_MAPS_GRAPH] THEN
     SIMP_TAC[HOMEOMORPHIC_MAPS_MAP]]);;
 
@@ -9038,7 +8746,7 @@ let KC_SPACE_EXPANSIVE = prove
          topspace top' = topspace top /\ (!u. open_in top u ==> open_in top' u)
          ==> kc_space top ==> kc_space top'`,
   REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[kc_space] THEN
-  ASM_SMT_TAC[TOPOLOGY_FINER_CLOSED_IN; COMPACT_IN_CONTRACTIVE]);;
+  ASM_MESON_TAC[TOPOLOGY_FINER_CLOSED_IN; COMPACT_IN_CONTRACTIVE]);;
 
 let COMPACT_IN_IMP_CLOSED_IN_GEN = prove
  (`!top s:A->bool. kc_space top /\ compact_in top s ==> closed_in top s`,
@@ -9118,7 +8826,7 @@ let COMPACT_KC_EQ_MAXIMAL_COMPACT_SPACE = prove
    [X_GEN_TAC `top':A topology` THEN
     SIMP_TAC[IMP_CONJ; TOPOLOGY_FINER_CLOSED_IN] THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[TOPOLOGY_EQ_ALT] THEN
-    ASM_SMT_TAC[CLOSED_IN_COMPACT_SPACE; COMPACT_IN_CONTRACTIVE;
+    ASM_MESON_TAC[CLOSED_IN_COMPACT_SPACE; COMPACT_IN_CONTRACTIVE;
                   TOPOLOGY_FINER_CLOSED_IN];
     X_GEN_TAC `s:A->bool` THEN DISCH_TAC THEN
     FIRST_ASSUM(ASSUME_TAC o MATCH_MP COMPACT_IN_SUBSET_TOPSPACE) THEN
@@ -9322,7 +9030,7 @@ let KC_SPACE_PROD_TOPOLOGY_LEFT = prove
   REWRITE_TAC[FORALL_PAIR_THM; SUBSET; IN_IMAGE; EXISTS_PAIR_THM] THEN
   REWRITE_TAC[IN_INTER; IN_ELIM_PAIR_THM; IN_CROSS; IN_DIFF;
               TOPSPACE_PROD_TOPOLOGY; NOT_IN_EMPTY] THEN
-  SMT_TAC[]);;
+  SET_TAC[]);;
 
 let KC_SPACE_PROD_TOPOLOGY_RIGHT = prove
  (`!(top:A topology) (top':B topology).
@@ -9410,18 +9118,22 @@ let INJECTIVE_IMP_PROPER_EQ_CLOSED_MAP = prove
  (`!top top' (f:A->B).
         (!x y. x IN topspace top /\ y IN topspace top /\ f x = f y ==> x = y)
         ==> (proper_map(top,top') f <=> closed_map(top,top') f)`,
-  SMT_TAC[CLOSED_INJECTIVE_IMP_PROPER_MAP; PROPER_IMP_CLOSED_MAP]);;
+  MESON_TAC[CLOSED_INJECTIVE_IMP_PROPER_MAP; PROPER_IMP_CLOSED_MAP]);;
 
 let PROPER_MAP_DIAG_EQ = prove
  (`!top:A topology.
         proper_map (top,prod_topology top top) (\x. x,x) <=>
         hausdorff_space top`,
-  SMT_TAC[CLOSED_MAP_DIAG_EQ; INJECTIVE_IMP_PROPER_EQ_CLOSED_MAP]);;
+  GEN_TAC THEN REWRITE_TAC[GSYM CLOSED_MAP_DIAG_EQ] THEN
+  MATCH_MP_TAC INJECTIVE_IMP_PROPER_EQ_CLOSED_MAP THEN
+  REWRITE_TAC[FORALL_PAIR_THM; PAIR_EQ] THEN SIMP_TAC[]);;
 
 let HOMEOMORPHIC_IMP_PROPER_MAP = prove
  (`!top top' (f:A->B).
         homeomorphic_map(top,top') f ==> proper_map(top,top') f`,
-  SMT_TAC[CLOSED_INJECTIVE_IMP_PROPER_MAP; HOMEOMORPHIC_EQ_EVERYTHING_MAP]);;
+  REWRITE_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC CLOSED_INJECTIVE_IMP_PROPER_MAP THEN
+  ASM_REWRITE_TAC[INJECTIVE_ON_ALT]);;
 
 let COMPACT_IN_PROPER_MAP_PREIMAGE = prove
  (`!top top' (f:A->B) k.
@@ -9489,7 +9201,7 @@ let PROPER_MAP_ALT = prove
             ==> compact_in top {x | x IN topspace top /\ f x IN k}`,
   REPEAT GEN_TAC THEN EQ_TAC THENL
    [REPEAT STRIP_TAC THEN ASM_SIMP_TAC[PROPER_IMP_CLOSED_MAP] THEN
-    ASM_SMT_TAC[COMPACT_IN_PROPER_MAP_PREIMAGE];
+    ASM_MESON_TAC[COMPACT_IN_PROPER_MAP_PREIMAGE];
     STRIP_TAC THEN ASM_REWRITE_TAC[proper_map] THEN
     REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM IN_SING] THEN
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[COMPACT_IN_SING]]);;
@@ -9511,7 +9223,7 @@ let PROPER_MAP_COMPOSE = prove
         ==> proper_map(top,top'') (g o f)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[PROPER_MAP_ALT; o_THM; IMAGE_o] THEN
   STRIP_TAC THEN CONJ_TAC THENL
-   [ASM_SMT_TAC[CLOSED_MAP_COMPOSE]; ALL_TAC] THEN
+   [ASM_MESON_TAC[CLOSED_MAP_COMPOSE]; ALL_TAC] THEN
   X_GEN_TAC `k:C->bool` THEN DISCH_TAC THEN
   REPEAT(FIRST_X_ASSUM(ASSUME_TAC o
     MATCH_MP CLOSED_MAP_IMP_SUBSET_TOPSPACE)) THEN
@@ -9750,7 +9462,7 @@ let PROPER_MAP_FROM_COMPOSITION_LEFT = prove
         IMAGE f (topspace top) = topspace top'
         ==> proper_map(top',top'') g`,
   REPEAT GEN_TAC THEN REWRITE_TAC[proper_map] THEN STRIP_TAC THEN CONJ_TAC
-  THENL [ASM_SMT_TAC[CLOSED_MAP_FROM_COMPOSITION_LEFT]; ALL_TAC] THEN
+  THENL [ASM_MESON_TAC[CLOSED_MAP_FROM_COMPOSITION_LEFT]; ALL_TAC] THEN
   X_GEN_TAC `z:C` THEN DISCH_TAC THEN
   SUBGOAL_THEN
    `{y | y IN topspace top' /\ (g:B->C) y = z} =
@@ -9768,7 +9480,7 @@ let PROPER_MAP_FROM_COMPOSITION_RIGHT_INJ = prove
                ==> x = y)
         ==> proper_map(top,top') f`,
   REPEAT GEN_TAC THEN REWRITE_TAC[proper_map] THEN STRIP_TAC THEN CONJ_TAC
-  THENL [ASM_SMT_TAC[CLOSED_MAP_FROM_COMPOSITION_RIGHT]; ALL_TAC] THEN
+  THENL [ASM_METIS_TAC[CLOSED_MAP_FROM_COMPOSITION_RIGHT]; ALL_TAC] THEN
   X_GEN_TAC `y:B` THEN DISCH_TAC THEN
   SUBGOAL_THEN
    `{x | x IN topspace top /\ (f:A->B) x = y} =
@@ -9804,7 +9516,7 @@ let PROPER_MAP_PROD = prove
       SUBST1_TAC THENL
        [REWRITE_TAC[EXTENSION; IN_IMAGE; EXISTS_PAIR_THM; IN_ELIM_PAIR_THM;
                     IN_CROSS; PAIR_EQ] THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         MATCH_MP_TAC IMAGE_COMPACT_IN THEN
         EXISTS_TAC `prod_topology top1 top2:(A#B)topology` THEN
         REWRITE_TAC[CONTINUOUS_MAP_FST] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -9819,7 +9531,7 @@ let PROPER_MAP_PROD = prove
       SUBST1_TAC THENL
        [REWRITE_TAC[EXTENSION; IN_IMAGE; EXISTS_PAIR_THM; IN_ELIM_PAIR_THM;
                     IN_CROSS; PAIR_EQ] THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         MATCH_MP_TAC IMAGE_COMPACT_IN THEN
         EXISTS_TAC `prod_topology top1 top2:(A#B)topology` THEN
         REWRITE_TAC[CONTINUOUS_MAP_SND] THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
@@ -9987,7 +9699,7 @@ let HOMEOMORPHIC_EQ_INJECTIVE_PERFECT_MAP = prove
         perfect_map(top,top') f /\
         !x y. x IN topspace top /\ y IN topspace top
               ==> (f x = f y <=> x = y)`,
-  SMT_TAC[HOMEOMORPHIC_IMP_PERFECT_MAP; HOMEOMORPHIC_IMP_INJECTIVE_MAP;
+  MESON_TAC[HOMEOMORPHIC_IMP_PERFECT_MAP; HOMEOMORPHIC_IMP_INJECTIVE_MAP;
             homeomorphic_map; PERFECT_IMP_QUOTIENT_MAP]);;
 
 let PERFECT_INJECTIVE_EQ_HOMEOMORPHIC_MAP = prove
@@ -9995,8 +9707,9 @@ let PERFECT_INJECTIVE_EQ_HOMEOMORPHIC_MAP = prove
       perfect_map(top,top') f /\
       (!x y. x IN topspace top /\ y IN topspace top /\ f x = f y ==> x = y) <=>
       homeomorphic_map(top,top') f`,
-  SMT_TAC[HOMEOMORPHIC_IMP_PERFECT_MAP; PERFECT_IMP_QUOTIENT_MAP;
-          homeomorphic_map]);;
+  REPEAT GEN_TAC THEN EQ_TAC THENL
+   [REWRITE_TAC[homeomorphic_map] THEN MESON_TAC[PERFECT_IMP_QUOTIENT_MAP];
+    MESON_TAC[HOMEOMORPHIC_IMP_PERFECT_MAP; HOMEOMORPHIC_IMP_INJECTIVE_MAP]]);;
 
 let PERFECT_MAP_ID = prove
  (`!top:A topology. perfect_map(top,top) (\x. x)`,
@@ -10007,7 +9720,7 @@ let PERFECT_MAP_COMPOSE = prove
         perfect_map(top,top') f /\ perfect_map(top',top'') g
         ==> perfect_map(top,top'') (g o f)`,
   REWRITE_TAC[perfect_map] THEN
-  SMT_TAC[PROPER_MAP_COMPOSE; IMAGE_o; CONTINUOUS_MAP_COMPOSE]);;
+  MESON_TAC[PROPER_MAP_COMPOSE; IMAGE_o; CONTINUOUS_MAP_COMPOSE]);;
 
 let PERFECT_IMP_CONTINUOUS_MAP = prove
  (`!top top' (f:A->B).
@@ -10085,7 +9798,11 @@ let PERFECT_MAP_FROM_COMPOSITION_LEFT = prove
         continuous_map(top',top'') g /\
         IMAGE f (topspace top) = topspace top'
         ==> perfect_map(top',top'') g`,
-  SMT_TAC[IMAGE_o; PROPER_MAP_FROM_COMPOSITION_LEFT; perfect_map]);;
+  REWRITE_TAC[perfect_map] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
+   [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (ONCE_REWRITE_RULE[IMP_CONJ]
+        PROPER_MAP_FROM_COMPOSITION_LEFT));
+    ALL_TAC] THEN
+  RULE_ASSUM_TAC(REWRITE_RULE[IMAGE_o]) THEN ASM SET_TAC[]);;
 
 let PERFECT_MAP_FROM_COMPOSITION_RIGHT = prove
  (`!top top' top'' (f:A->B) (g:B->C).
@@ -10096,7 +9813,7 @@ let PERFECT_MAP_FROM_COMPOSITION_RIGHT = prove
         IMAGE f (topspace top) = topspace top'
         ==> perfect_map(top,top') f`,
   REWRITE_TAC[perfect_map] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_SMT_TAC[PROPER_MAP_FROM_COMPOSITION_RIGHT]);;
+  ASM_MESON_TAC[PROPER_MAP_FROM_COMPOSITION_RIGHT]);;
 
 let PERFECT_MAP_FROM_COMPOSITION_RIGHT_INJ = prove
  (`!top top' top'' (f:A->B) (g:B->C).
@@ -10107,7 +9824,9 @@ let PERFECT_MAP_FROM_COMPOSITION_RIGHT_INJ = prove
         (!x y. x IN topspace top' /\ y IN topspace top' /\ g x = g y
                ==> x = y)
         ==> perfect_map(top,top') f`,
-  SMT_TAC[PROPER_MAP_FROM_COMPOSITION_RIGHT_INJ; perfect_map]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[perfect_map] THEN STRIP_TAC THEN
+  ASM_REWRITE_TAC[] THEN
+  ASM_METIS_TAC[PROPER_MAP_FROM_COMPOSITION_RIGHT_INJ; SUBSET_REFL]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Preservation theorems for proper or perfect maps.                         *)
@@ -10117,7 +9836,8 @@ let DISCRETE_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
         discrete_space top /\ perfect_map (top,top') f
         ==> discrete_space top'`,
-  SMT_TAC[DISCRETE_SPACE_CLOSED_MAP_IMAGE; perfect_map; proper_map]);;
+  REWRITE_TAC[perfect_map; proper_map] THEN
+  MESON_TAC[DISCRETE_SPACE_CLOSED_MAP_IMAGE]);;
 
 let KC_SPACE_PROPER_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -10145,8 +9865,8 @@ let KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE = prove
         continuous_map(top,top') f /\
         IMAGE f (topspace top) = topspace top'
         ==> kc_space top'`,
-  SMT_TAC[CONTINUOUS_CLOSED_IMP_PROPER_MAP; KC_IMP_T1_SPACE;
-          KC_SPACE_PROPER_MAP_IMAGE; T1_SPACE_CLOSED_MAP_IMAGE]);;
+  MESON_TAC[KC_SPACE_PROPER_MAP_IMAGE; KC_IMP_T1_SPACE;
+           T1_SPACE_CLOSED_MAP_IMAGE; CONTINUOUS_CLOSED_IMP_PROPER_MAP]);;
 
 let KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ = prove
  (`!top top' (f:A->B).
@@ -10155,8 +9875,8 @@ let KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ = prove
         continuous_map(top,top') f /\
         IMAGE f (topspace top) = topspace top'
         ==> (closed_map(top,top') f <=> kc_space top')`,
-  SMT_TAC[CONTINUOUS_IMP_CLOSED_MAP_GEN;
-          KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE]);;
+  MESON_TAC[KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE;
+            CONTINUOUS_IMP_CLOSED_MAP_GEN]);;
 
 let HAUSDORFF_SPACE_PROPER_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -10193,16 +9913,17 @@ let HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE = prove
         closed_map(top,top') f /\ continuous_map(top,top') f /\
         IMAGE f (topspace top) = topspace top'
         ==> hausdorff_space top'`,
-  SMT_TAC[CONTINUOUS_CLOSED_IMP_PROPER_MAP; HAUSDORFF_IMP_T1_SPACE;
-          HAUSDORFF_SPACE_PROPER_MAP_IMAGE; T1_SPACE_CLOSED_MAP_IMAGE]);;
+  MESON_TAC[HAUSDORFF_SPACE_PROPER_MAP_IMAGE;
+            CONTINUOUS_CLOSED_IMP_PROPER_MAP;
+            T1_SPACE_CLOSED_MAP_IMAGE; HAUSDORFF_IMP_T1_SPACE]);;
 
 let HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ = prove
  (`!top top' (f:A->B).
         compact_space top /\ hausdorff_space top /\
         continuous_map(top,top') f /\ IMAGE f (topspace top) = topspace top'
         ==> (closed_map(top,top') f <=> hausdorff_space top')`,
-  SMT_TAC[CONTINUOUS_IMP_CLOSED_MAP;
-          HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE]);;
+  MESON_TAC[HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE;
+            CONTINUOUS_IMP_CLOSED_MAP]);;
 
 let HAUSDORFF_SPACE_CONTINUOUS_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -10221,14 +9942,15 @@ let HAUSDORFF_SPACE_CONTINUOUS_MAP_IMAGE_EQ = prove
         compact_space top /\ hausdorff_space top /\
         continuous_map(top,top') f /\ IMAGE f (topspace top) = topspace top'
         ==> (hausdorff_space top' <=> kc_space top')`,
-  SMT_TAC[HAUSDORFF_IMP_KC_SPACE;
-          HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ;
-          KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ]);;
+  MESON_TAC[HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ;
+            KC_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE_EQ;
+            HAUSDORFF_IMP_KC_SPACE]);;
 
 let T1_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
         t1_space top /\ perfect_map(top,top') f ==> t1_space top'`,
-  SMT_TAC[T1_SPACE_CLOSED_MAP_IMAGE; perfect_map; proper_map]);;
+  REWRITE_TAC[perfect_map; proper_map] THEN
+  MESON_TAC[T1_SPACE_CLOSED_MAP_IMAGE]);;
 
 let HAUSDORFF_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -10270,7 +9992,7 @@ let LINDELOF_SPACE_ALT = prove
             ==> ?V. COUNTABLE V /\ V SUBSET U /\ topspace top SUBSET UNIONS V`,
   GEN_TAC THEN REWRITE_TAC[lindelof_space] THEN
   REWRITE_TAC[GSYM SUBSET_ANTISYM_EQ; UNIONS_SUBSET] THEN
-  AP_TERM_TAC THEN ABS_TAC THEN  SMT_TAC[OPEN_IN_SUBSET; SUBSET]);;
+  AP_TERM_TAC THEN ABS_TAC THEN  MESON_TAC[OPEN_IN_SUBSET; SUBSET]);;
 
 let COMPACT_IMP_LINDELOF_SPACE = prove
  (`!top:A topology. compact_space top ==> lindelof_space top`,
@@ -10376,7 +10098,7 @@ let LINDELOF_SPACE_CLOSED_IN_SUBTOPOLOGY = prove
     UNIONS((topspace top DIFF s) INSERT g)`
   MP_TAC THENL
    [AP_TERM_TAC THEN ASM SET_TAC[];
-    ASM_REWRITE_TAC[UNIONS_INSERT] THEN ASM_SMT_TAC[]]);;
+    ASM_REWRITE_TAC[UNIONS_INSERT] THEN ASM SET_TAC[]]);;
 
 let LINDELOF_SPACE_CONTINUOUS_MAP_IMAGE = prove
  (`!top top' f:A->B.
@@ -10477,7 +10199,7 @@ let LINDELOF_SPACE_PROPER_MAP_PREIMAGE = prove
     CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC COUNTABLE_UNIONS THEN
     ASM_SIMP_TAC[SIMPLE_IMAGE; COUNTABLE_IMAGE; FORALL_IN_GSPEC] THEN
-    ASM_SMT_TAC[FINITE_IMP_COUNTABLE; SUBSET]]);;
+    ASM_MESON_TAC[FINITE_IMP_COUNTABLE; SUBSET]]);;
 
 let LINDELOF_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -10578,8 +10300,9 @@ let HOMEOMORPHIC_SPACE_SECOND_COUNTABILITY = prove
  (`!(top:A topology) (top':B topology).
         top homeomorphic_space top'
         ==> (second_countable top <=> second_countable top')`,
-  SMT_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP; HOMEOMORPHIC_MAPS_MAP;
-          SECOND_COUNTABLE_OPEN_MAP_IMAGE; homeomorphic_space]);;
+  REWRITE_TAC[homeomorphic_space; HOMEOMORPHIC_MAPS_MAP] THEN
+  REWRITE_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN
+  MESON_TAC[SECOND_COUNTABLE_OPEN_MAP_IMAGE]);;
 
 let SECOND_COUNTABLE_RETRACTION_MAP_IMAGE = prove
  (`!top top' (r:A->B).
@@ -10591,7 +10314,9 @@ let SECOND_COUNTABLE_RETRACTION_MAP_IMAGE = prove
 
 let SECOND_COUNTABLE_IMP_FIRST_COUNTABLE = prove
  (`!top:A topology. second_countable top ==> first_countable top`,
-  SMT_TAC[first_countable; second_countable]);;
+  GEN_TAC THEN REWRITE_TAC[second_countable; first_countable] THEN
+  DISCH_THEN(fun th -> REPEAT STRIP_TAC THEN MP_TAC th) THEN
+  MATCH_MP_TAC MONO_EXISTS THEN MESON_TAC[]);;
 
 let FIRST_COUNTABLE_SUBTOPOLOGY = prove
  (`!top s:A->bool. first_countable top ==> first_countable(subtopology top s)`,
@@ -10640,8 +10365,9 @@ let HOMEOMORPHIC_SPACE_FIRST_COUNTABILITY = prove
  (`!(top:A topology) (top':B topology).
         top homeomorphic_space top'
         ==> (first_countable top <=> first_countable top')`,
-  SMT_TAC[FIRST_COUNTABLE_OPEN_MAP_IMAGE; HOMEOMORPHIC_EQ_EVERYTHING_MAP;
-          HOMEOMORPHIC_MAPS_MAP; homeomorphic_space]);;
+  REWRITE_TAC[homeomorphic_space; HOMEOMORPHIC_MAPS_MAP] THEN
+  REWRITE_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP] THEN
+  MESON_TAC[FIRST_COUNTABLE_OPEN_MAP_IMAGE]);;
 
 let FIRST_COUNTABLE_RETRACTION_MAP_IMAGE = prove
  (`!top top' (r:A->B).
@@ -10917,7 +10643,9 @@ let EVENTUALLY_TRUE = prove
 let EVENTUALLY_WITHIN_SUBSET = prove
  (`!P net s t:A->bool.
     eventually P (net within s) /\ t SUBSET s ==> eventually P (net within t)`,
-  SMT_TAC[EVENTUALLY_MONO; EVENTUALLY_WITHIN_IMP]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[EVENTUALLY_WITHIN_IMP] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN ASM SET_TAC[]);;
 
 let ALWAYS_WITHIN_EVENTUALLY = prove
  (`!net P. (!x. x IN s ==> P x) ==> eventually P (net within s)`,
@@ -10948,7 +10676,9 @@ let FORALL_EVENTUALLY = prove
 
 let EVENTUALLY_TRIVIAL = prove
  (`!net P:A->bool. trivial_limit net ==> eventually P net`,
-  SMT_TAC[EVENTUALLY_MONO; trivial_limit]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[trivial_limit] THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN
+  REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Sequential limits.                                                        *)
@@ -11023,7 +10753,9 @@ let ARCH_EVENTUALLY_LT = prove
 
 let ARCH_EVENTUALLY_LE = prove
  (`!x. eventually (\n. x <= &n) sequentially`,
-  SMT_TAC[EVENTUALLY_SEQUENTIALLY; REAL_ARCH_SIMPLE]);;
+  GEN_TAC THEN MP_TAC(ISPEC `x:real` REAL_ARCH_SIMPLE) THEN
+  REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN MATCH_MP_TAC MONO_EXISTS THEN
+  REWRITE_TAC[GSYM REAL_OF_NUM_LE] THEN REAL_ARITH_TAC);;
 
 let ARCH_EVENTUALLY_ABS_INV_OFFSET = prove
  (`!a e. eventually (\n. abs(inv(&n + a)) < e) sequentially <=> &0 < e`,
@@ -11100,7 +10832,10 @@ let EVENTUALLY_IN_SEQUENTIALLY = prove
 let EVENTUALLY_NO_SUBSEQUENCE = prove
  (`!P. eventually P sequentially <=>
        ~(?r:num->num. (!m n. m < n ==> r m < r n) /\ (!n. ~P(r n)))`,
-  SMT_TAC[EVENTUALLY_IN_SEQUENTIALLY; INFINITE; INFINITE_ENUMERATE_EQ_ALT]);;
+  GEN_TAC THEN REWRITE_TAC[EVENTUALLY_IN_SEQUENTIALLY] THEN
+  ONCE_REWRITE_TAC[TAUT `(p <=> ~q) <=> (~p <=> q)`] THEN
+  REWRITE_TAC[GSYM INFINITE; INFINITE_ENUMERATE_EQ_ALT] THEN
+  REWRITE_TAC[IN_ELIM_THM]);;
 
 let EVENTUALLY_UBOUND_LE_SEQUENTIALLY = prove
  (`!f. (?b. eventually (\n. f n <= b) sequentially) <=> (?b. !n. f n <= b)`,
@@ -11248,7 +10983,9 @@ let GDELTA_IN_INTERS = prove
  (`!top t:(A->bool)->bool.
         COUNTABLE t /\ ~(t = {}) /\ (!s. s IN t ==> gdelta_in top s)
         ==> gdelta_in top (INTERS t)`,
-  SMT_TAC[COUNTABLE_INTERSECTION_OF_INTERS; GDELTA_IN_ALT; INTERS_SUBSET]);;
+  REWRITE_TAC[GDELTA_IN_ALT] THEN REPEAT STRIP_TAC THEN
+  ASM_SIMP_TAC[INTERS_SUBSET] THEN
+  ASM_SIMP_TAC[COUNTABLE_INTERSECTION_OF_INTERS]);;
 
 let GDELTA_IN_INTER = prove
  (`!top s t:A->bool.
@@ -11362,7 +11099,7 @@ let HOMEOMORPHIC_MAP_FSIGMANESS = prove
     X_GEN_TAC `v:(A->bool)->bool` THEN STRIP_TAC THEN
     EXISTS_TAC `IMAGE (IMAGE (f:A->B)) v` THEN
     ASM_SIMP_TAC[COUNTABLE_IMAGE; FORALL_IN_IMAGE; GSYM IMAGE_UNIONS]] THEN
-  ASM_SMT_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]);;
+  ASM_MESON_TAC[HOMEOMORPHIC_IMP_CLOSED_MAP; closed_map]);;
 
 let HOMEOMORPHIC_MAP_FSIGMANESS_EQ = prove
  (`!(f:A->B) top top' u.
@@ -11553,12 +11290,18 @@ let GDELTA_IMP_BOREL_IN = prove
 let OPEN_IN_SUBTOPOLOGY_BOREL_IN = prove
  (`!top t s:A->bool.
      open_in (subtopology top t) s /\ borel_in top t ==> borel_in top s`,
-  SMT_TAC[BOREL_IN_INTER; OPEN_IMP_BOREL_IN; OPEN_IN_SUBTOPOLOGY]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN
+  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC BOREL_IN_INTER THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC OPEN_IMP_BOREL_IN THEN ASM_REWRITE_TAC[]);;
 
 let CLOSED_IN_SUBTOPOLOGY_BOREL_IN = prove
  (`!top t s:A->bool.
      closed_in (subtopology top t) s /\ borel_in top t ==> borel_in top s`,
-  SMT_TAC[BOREL_IN_INTER; CLOSED_IMP_BOREL_IN; CLOSED_IN_SUBTOPOLOGY]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[CLOSED_IN_SUBTOPOLOGY] THEN
+  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC BOREL_IN_INTER THEN ASM_REWRITE_TAC[] THEN
+  MATCH_MP_TAC CLOSED_IMP_BOREL_IN THEN ASM_REWRITE_TAC[]);;
 
 let BOREL_IN_SUBTOPOLOGY = prove
  (`!top (u:A->bool) s.
@@ -11670,7 +11413,9 @@ let BOREL_IN_HOMEOMORPHIC_MAP_IMAGE_EQ = prove
  (`!top top' (f:A->B) s.
      homeomorphic_map (top,top') f /\ s SUBSET topspace top
      ==> (borel_in top' (IMAGE f s) <=> borel_in top s)`,
-  SMT_TAC[BOREL_IN_HOMEOMORPHIC_MAPS_IMAGE_EQ; HOMEOMORPHIC_MAP_MAPS]);;
+  REWRITE_TAC[HOMEOMORPHIC_MAP_MAPS; LEFT_IMP_EXISTS_THM] THEN
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC BOREL_IN_HOMEOMORPHIC_MAPS_IMAGE_EQ THEN
+  EXISTS_TAC `g:B->A` THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Borel measurable maps.                                                    *)
@@ -11714,8 +11459,8 @@ let BOREL_MEASURABLE_MAP_CLOSED_IN = prove
      (!c. closed_in top2 c
           ==> borel_in top1 {x | x IN topspace top1 /\ f x IN c})`,
   REPEAT GEN_TAC THEN EQ_TAC THEN STRIP_TAC THENL
-   [CONJ_TAC THENL [ASM_SMT_TAC[BOREL_MEASURABLE_MAP_OPEN_IN]; ALL_TAC] THEN
-    ASM_SMT_TAC[borel_measurable_map; CLOSED_IMP_BOREL_IN];
+   [CONJ_TAC THENL [ASM_MESON_TAC[BOREL_MEASURABLE_MAP_OPEN_IN]; ALL_TAC] THEN
+    ASM_MESON_TAC[borel_measurable_map; CLOSED_IMP_BOREL_IN];
     REWRITE_TAC[BOREL_MEASURABLE_MAP_OPEN_IN] THEN ASM_REWRITE_TAC[] THEN
     X_GEN_TAC `u:B->bool` THEN DISCH_TAC THEN
     SUBGOAL_THEN
@@ -11736,7 +11481,9 @@ let BOREL_MEASURABLE_MAP_IMAGE_SUBSET_TOPSPACE = prove
 let CONTINUOUS_IMP_BOREL_MEASURABLE_MAP = prove
  (`!top1 top2 (f:A->B).
      continuous_map (top1,top2) f ==> borel_measurable_map (top1,top2) f`,
-  SMT_TAC[BOREL_MEASURABLE_MAP_OPEN_IN; OPEN_IMP_BOREL_IN; continuous_map]);;
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[continuous_map; BOREL_MEASURABLE_MAP_OPEN_IN] THEN
+  ASM_MESON_TAC[OPEN_IMP_BOREL_IN]);;
 
 let BOREL_MEASURABLE_MAP_ID = prove
  (`!top:A topology. borel_measurable_map (top,top) (\x. x)`,
@@ -11770,7 +11517,7 @@ let BOREL_MEASURABLE_MAP_EQ = prove
   SUBGOAL_THEN
     `{x:A | x IN topspace top1 /\ (g:A->B) x IN u} =
      {x | x IN topspace top1 /\ f x IN u}`
-  SUBST1_TAC THENL [ASM_SMT_TAC[]; ASM_SIMP_TAC[]]);;
+  SUBST1_TAC THENL [ASM SET_TAC[]; ASM_SIMP_TAC[]]);;
 
 let BOREL_MEASURABLE_MAP_COMPOSE = prove
  (`!top1 top2 top3 (f:A->B) (g:B->C).
@@ -11783,7 +11530,7 @@ let BOREL_MEASURABLE_MAP_COMPOSE = prove
     `{x:A | x IN topspace top1 /\ ((g:B->C) o (f:A->B)) x IN t} =
      {x | x IN topspace top1 /\ f x IN {y | y IN topspace top2 /\ g y IN t}}`
   SUBST1_TAC THENL
-   [REWRITE_TAC[o_THM; EXTENSION; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+   [REWRITE_TAC[o_THM; EXTENSION; IN_ELIM_THM] THEN ASM_MESON_TAC[];
     FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC[]]);;
 
 let BOREL_MEASURABLE_MAP_FROM_SUBTOPOLOGY = prove
@@ -11845,7 +11592,7 @@ let IS_METRIC_SPACE = prove
    [ASM_MESON_TAC[];
     ONCE_REWRITE_TAC[REAL_ARITH `&0 <= x <=> &0 <= x + x`] THEN
     ASM_MESON_TAC[];
-    REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN ASM_SMT_TAC[REAL_ADD_RID]]);;
+    REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN ASM_MESON_TAC[REAL_ADD_RID]]);;
 
 let metric_tybij =
  (new_type_definition "metric" ("metric","dest_metric") o prove)
@@ -11868,7 +11615,7 @@ let METRIC = prove
  (`!s d. is_metric_space (s:A->bool,d)
          ==> mspace (metric (s,d)) = s /\
              mdist (metric (s,d)) = d`,
-  REWRITE_TAC[mspace; mdist] THEN SMT_TAC[metric_tybij; FST; SND]);;
+  REWRITE_TAC[mspace; mdist] THEN MESON_TAC[metric_tybij; FST; SND]);;
 
 let MSPACE = prove
  (`!s:A->bool d. is_metric_space (s,d) ==> mspace (metric (s,d)) = s`,
@@ -11953,7 +11700,9 @@ let CENTRE_IN_MBALL = prove
 
 let CENTRE_IN_MBALL_EQ = prove
  (`!m x:A r. x IN mball m (x,r) <=> x IN mspace m /\ &0 < r`,
-  SMT_TAC[IN_MBALL; MDIST_REFL]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[IN_MBALL] THEN
+  ASM_CASES_TAC `x:A IN mspace m` THEN ASM_REWRITE_TAC[] THEN
+  ASM_SIMP_TAC[MDIST_REFL]);;
 
 let MBALL_SUBSET_MSPACE = prove
  (`!m (x:A) r. mball m (x,r) SUBSET mspace m`,
@@ -11970,7 +11719,9 @@ let MBALL_EMPTY_ALT = prove
 
 let MBALL_EQ_EMPTY = prove
  (`!m x:A r. mball m (x,r) = {} <=> ~(x IN mspace m) \/ r <= &0`,
-  SMT_TAC[CENTRE_IN_MBALL; MBALL_EMPTY; MBALL_EMPTY_ALT]);;
+  REPEAT GEN_TAC THEN EQ_TAC THENL
+  [MP_TAC CENTRE_IN_MBALL THEN REWRITE_TAC[GSYM REAL_NOT_LE] THEN SET_TAC[];
+   STRIP_TAC THEN ASM_SIMP_TAC[MBALL_EMPTY; MBALL_EMPTY_ALT]]);;
 
 let MBALL_SUBSET = prove
  (`!m x y:A a b. y IN mspace m /\ mdist m (x,y) + a <= b
@@ -12044,7 +11795,9 @@ let SUBMETRIC_MSPACE = prove
 
 let SUBMETRIC_RESTRICT = prove
  (`!m s:A->bool. submetric m s = submetric m (mspace m INTER s)`,
-  SMT_TAC[SUBMETRIC_MSPACE; SUBMETRIC_SUBMETRIC]);;
+  REPEAT GEN_TAC THEN
+  GEN_REWRITE_TAC (LAND_CONV o LAND_CONV) [GSYM SUBMETRIC_MSPACE] THEN
+  REWRITE_TAC[SUBMETRIC_SUBMETRIC]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Metric topology                                                           *)
@@ -12215,7 +11968,9 @@ let CENTRE_IN_MCBALL_EQ = prove
 
 let MCBALL_EQ_EMPTY = prove
  (`!m x:A r. mcball m (x,r) = {} <=> ~(x IN mspace m) \/ r < &0`,
-  SMT_TAC[IN_MCBALL; MDIST_POS_LE; MDIST_REFL]);;
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[EXTENSION; IN_MCBALL; IN_ELIM_THM; NOT_IN_EMPTY] THEN
+  ASM_MESON_TAC[REAL_NOT_LT; REAL_LE_TRANS; MDIST_POS_LE; MDIST_REFL]);;
 
 let MCBALL_EMPTY = prove
  (`!m (x:A) r. r < &0 ==> mcball m (x,r) = {}`,
@@ -12264,7 +12019,11 @@ let MCBALL_SUBSET_MBALL = prove
 
 let MCBALL_SUBSET_MBALL_CONCENTRIC = prove
  (`!m x:A a b. a < b ==> mcball m (x,a) SUBSET mball m (x,b)`,
-  SMT_TAC[MCBALL_EMPTY_ALT; MCBALL_SUBSET_MBALL; MDIST_REFL]);;
+  INTRO_TAC "!m x a b; lt" THEN ASM_CASES_TAC `x:A IN mspace m` THENL
+  [POP_ASSUM (LABEL_TAC "x");
+   ASM_SIMP_TAC[MCBALL_EMPTY_ALT; EMPTY_SUBSET]] THEN
+  MATCH_MP_TAC MCBALL_SUBSET_MBALL THEN ASM_SIMP_TAC[MDIST_REFL] THEN
+  ASM_REAL_ARITH_TAC);;
 
 let CLOSED_IN_MCBALL = prove
  (`!m:A metric x r. closed_in (mtopology m) (mcball m (x,r))`,
@@ -12474,7 +12233,9 @@ let MBOUNDED_SUBSET = prove
 
 let MBOUNDED_SUBSET_MSPACE = prove
  (`!m s:A->bool. mbounded m s ==> s SUBSET mspace m`,
-  SMT_TAC[MCBALL_SUBSET_MSPACE; mbounded]);;
+  REWRITE_TAC[mbounded] THEN REPEAT STRIP_TAC THEN
+  TRANS_TAC SUBSET_TRANS `mcball m (c:A,b)` THEN
+  ASM_REWRITE_TAC[MCBALL_SUBSET_MSPACE]);;
 
 let MBOUNDED = prove
  (`!m s. mbounded m s <=>
@@ -12495,7 +12256,9 @@ let MBOUNDED_MCBALL = prove
 
 let MBOUNDED_MBALL = prove
  (`!m:A metric c b. mbounded m (mball m (c,b))`,
-  SMT_TAC[MBALL_SUBSET_MCBALL; MBOUNDED_MCBALL; MBOUNDED_SUBSET]);;
+  REPEAT GEN_TAC THEN MATCH_MP_TAC MBOUNDED_SUBSET THEN
+  EXISTS_TAC `mcball m (c:A,b)` THEN
+  REWRITE_TAC[MBALL_SUBSET_MCBALL; MBOUNDED_MCBALL]);;
 
 let MBOUNDED_INSERT = prove
  (`!m a:A s. mbounded m (a INSERT s) <=> a IN mspace m /\ mbounded m s`,
@@ -12899,11 +12662,16 @@ let DISCRETE_ULTRAMETRIC = prove
         mdist(discrete_metric s) (x,z) <=
         max (mdist(discrete_metric s) (x,y))
             (mdist(discrete_metric s) (y,z))`,
-  SMT_TAC[DISCRETE_METRIC]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[DISCRETE_METRIC] THEN
+  REPEAT(COND_CASES_TAC THEN ASM_REWRITE_TAC[]) THEN
+  CONV_TAC REAL_RAT_REDUCE_CONV THEN ASM_MESON_TAC[]);;
 
 let MBOUNDED_DISCRETE_METRIC = prove
  (`!u s:A->bool. mbounded (discrete_metric u) s <=> s SUBSET u`,
-  SMT_TAC[DISCRETE_METRIC; MBOUNDED_ALT; REAL_POS]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[MBOUNDED_ALT; DISCRETE_METRIC; mcball] THEN
+  EQ_TAC THEN SIMP_TAC[] THEN DISCH_TAC THEN EXISTS_TAC `&1:real` THEN
+  REPEAT STRIP_TAC THEN COND_CASES_TAC THEN
+  ASM_REWRITE_TAC[REAL_POS; REAL_LE_REFL]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Metrizable spaces.                                                        *)
@@ -12976,7 +12744,7 @@ let HOMEOMORPHIC_METRIZABLE_SPACE = prove
     ASM_REWRITE_TAC[IN_MBALL] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[homeomorphic_maps; continuous_map]) THEN
     MATCH_MP_TAC(TAUT `p /\ (q <=> r) ==> (p /\ q <=> r)`) THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; EQ_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; EQ_TAC] THEN
     MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `b:B` THEN
     ASM_CASES_TAC `(b:B) IN v` THEN
     ASM_REWRITE_TAC[GSYM TOPSPACE_MTOPOLOGY] THEN
@@ -13236,7 +13004,7 @@ let SECOND_COUNTABLE_CLOSED_MAP_IMAGE = prove
     SUBGOAL_THEN `fib SUBSET (preim:B->bool)` ASSUME_TAC THENL
      [EXPAND_TAC "fib" THEN EXPAND_TAC "preim" THEN
       REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_SING] THEN
-      ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM SET_TAC[]; ALL_TAC] THEN
     ABBREV_TAC
       `cov = {w:B->bool | w IN B /\ w SUBSET preim}` THEN
     SUBGOAL_THEN
@@ -13245,7 +13013,7 @@ let SECOND_COUNTABLE_CLOSED_MAP_IMAGE = prove
      [REWRITE_TAC[SUBSET; IN_UNIONS] THEN
       X_GEN_TAC `a:B` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(a:B) IN preim` ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o
         SPECL [`preim:B->bool`; `a:B`]) THEN
       ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -13257,7 +13025,7 @@ let SECOND_COUNTABLE_CLOSED_MAP_IMAGE = prove
     SUBGOAL_THEN `!w:B->bool. w IN cov ==> open_in top w`
       ASSUME_TAC THENL
      [EXPAND_TAC "cov" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM_MESON_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o
       GEN_REWRITE_RULE I [compact_in]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
@@ -13272,7 +13040,7 @@ let SECOND_COUNTABLE_CLOSED_MAP_IMAGE = prove
      [REWRITE_TAC[UNIONS_SUBSET] THEN
       X_GEN_TAC `w:B->bool` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(w:B->bool) IN cov` MP_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       EXPAND_TAC "cov" THEN REWRITE_TAC[IN_ELIM_THM] THEN
       MESON_TAC[]; ALL_TAC] THEN
     CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
@@ -13281,8 +13049,8 @@ let SECOND_COUNTABLE_CLOSED_MAP_IMAGE = prove
       ASM_REWRITE_TAC[] THEN X_GEN_TAC `a:B` THEN
       REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(a:B) IN fib` MP_TAC THENL
-       [EXPAND_TAC "fib" THEN ASM_SMT_TAC[]; ALL_TAC] THEN
-      ASM_SMT_TAC[]; ALL_TAC] THEN
+       [EXPAND_TAC "fib" THEN ASM SET_TAC[]; ALL_TAC] THEN
+      ASM SET_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[SUBSET; IN_DIFF] THEN
     X_GEN_TAC `z:C` THEN STRIP_TAC THEN
     SUBGOAL_THEN `?a:B. a IN topspace top /\ (f:B->C) a = z`
@@ -13370,7 +13138,7 @@ let CONNECTED_SPACE_CLOPEN_IN = prove
         connected_space top <=>
         !t. open_in top t /\ closed_in top t ==> t = {} \/ t = topspace top`,
   GEN_TAC THEN REWRITE_TAC[CONNECTED_SPACE_EQ] THEN SIMP_TAC[OPEN_IN_SUBSET;
-     SMT[] `(open_in top e1 ==> e1 SUBSET topspace top) /\
+     SET_RULE `(open_in top e1 ==> e1 SUBSET topspace top) /\
                (open_in top e2 ==> e2 SUBSET topspace top)
                ==> (open_in top e1 /\ open_in top e2 /\
                     e1 UNION e2 = topspace top /\ e1 INTER e2 = {} /\ P <=>
@@ -13488,7 +13256,9 @@ let CONNECTED_IN_UNION = prove
  (`!top s t:A->bool.
         connected_in top s /\ connected_in top t /\ ~(s INTER t = {})
         ==> connected_in top (s UNION t)`,
-  SMT_TAC[CONNECTED_IN_UNIONS; INTERS_2; UNIONS_2]);;
+  REWRITE_TAC[GSYM UNIONS_2; GSYM INTERS_2] THEN
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC CONNECTED_IN_UNIONS THEN
+  ASM SET_TAC[]);;
 
 let CONNECTED_SPACE_SUBCONNECTED = prove
  (`!top:A topology.
@@ -13588,7 +13358,7 @@ let CONNECTED_IN_EQ_NOT_SEPARATED = prove
                    separated_in top c1 c2)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[separated_in; CONNECTED_IN_SEPARATION] THEN
   REWRITE_TAC[NOT_EXISTS_THM; RIGHT_AND_FORALL_THM] THEN
-  REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN SMT_TAC[]);;
+  REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN SET_TAC[]);;
 
 let CONNECTED_IN_EQ_NOT_SEPARATED_SUBSET = prove
  (`!top s:A->bool.
@@ -13628,7 +13398,10 @@ let CONNECTED_IN_SUBSET_SEPARATED_UNION = prove
  (`!top s t c:A->bool.
         connected_in top c /\ separated_in top s t /\ c SUBSET s UNION t
         ==> c SUBSET s \/ c SUBSET t`,
-  SMT_TAC[CONNECTED_IN_EQ_NOT_SEPARATED_SUBSET]);;
+  REWRITE_TAC[CONNECTED_IN_EQ_NOT_SEPARATED_SUBSET; NOT_EXISTS_THM] THEN
+  REPEAT STRIP_TAC THEN
+  FIRST_X_ASSUM(MP_TAC o SPECL [`s:A->bool`; `t:A->bool`]) THEN
+  ASM SET_TAC[]);;
 
 let CONNECTED_IN_NONSEPARATED_UNION = prove
  (`!top s t:A->bool.
@@ -13690,72 +13463,6 @@ let CONNECTED_IN_UNIONS_STRONG = prove
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; INTERS_GSPEC; IN_ELIM_THM] THEN
     EXISTS_TAC `x:A` THEN X_GEN_TAC `v:A->bool` THEN
     DISCH_TAC THEN ASM_REWRITE_TAC[IN_UNION]]);;
-
-(* ------------------------------------------------------------------------- *)
-(* Irreducible sets and sober spaces. A nonempty subset s of topspace top is *)
-(* irreducible when it lies in one of any two closed sets covering it        *)
-(* (irreducible_in). Singletons are irreducible (IRREDUCIBLE_IN_SING); so    *)
-(* are closures and continuous images of irreducible sets                    *)
-(* (IRREDUCIBLE_IN_CLOSURE_OF, IRREDUCIBLE_IN_CONTINUOUS_MAP_IMAGE), and     *)
-(* irreducible sets are connected (IRREDUCIBLE_IMP_CONNECTED_IN). A space is *)
-(* sober when every irreducible closed set is the closure of exactly one     *)
-(* point (sober_space).                                                      *)
-(* ------------------------------------------------------------------------- *)
-
-let irreducible_in = new_definition
- `irreducible_in (top:A topology) s <=>
-        s SUBSET topspace top /\ ~(s = {}) /\
-        !c d. closed_in top c /\ closed_in top d /\ s SUBSET c UNION d
-              ==> s SUBSET c \/ s SUBSET d`;;
-
-let IRREDUCIBLE_IN_SING = prove
- (`!top a:A. irreducible_in top {a} <=> a IN topspace top`,
-  REWRITE_TAC[irreducible_in; SING_SUBSET; NOT_INSERT_EMPTY; IN_UNION] THEN
-  MESON_TAC[]);;
-
-let IRREDUCIBLE_IN_CLOSURE_OF = prove
- (`!top s:A->bool.
-        irreducible_in top s ==> irreducible_in top (top closure_of s)`,
-  REWRITE_TAC[irreducible_in; CLOSURE_OF_SUBSET_TOPSPACE] THEN
-  REPEAT STRIP_TAC THENL
-   [ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET_EMPTY];
-    FIRST_X_ASSUM(MP_TAC o SPECL [`c:A->bool`; `d:A->bool`]) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET_TRANS];
-      ASM_MESON_TAC[CLOSURE_OF_MINIMAL]]]);;
-
-let IRREDUCIBLE_IN_CONTINUOUS_MAP_IMAGE = prove
- (`!top top' (f:A->B) s.
-        continuous_map (top,top') f /\ irreducible_in top s
-        ==> irreducible_in top' (IMAGE f s)`,
-  REWRITE_TAC[irreducible_in; IMAGE_EQ_EMPTY] THEN REPEAT GEN_TAC THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [MATCH_MP_TAC SUBSET_TRANS THEN
-    EXISTS_TAC `IMAGE (f:A->B) (topspace top)` THEN
-    ASM_SIMP_TAC[IMAGE_SUBSET; CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE];
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPECL
-     [`{x | x IN topspace top /\ (f:A->B) x IN c}`;
-      `{x | x IN topspace top /\ (f:A->B) x IN d}`]) THEN
-    ANTS_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
-    REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE THEN
-      EXISTS_TAC `top':B topology` THEN ASM_REWRITE_TAC[];
-      MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE THEN
-      EXISTS_TAC `top':B topology` THEN ASM_REWRITE_TAC[];
-      ASM SET_TAC[]]]);;
-
-let IRREDUCIBLE_IMP_CONNECTED_IN = prove
- (`!top s:A->bool. irreducible_in top s ==> connected_in top s`,
-  REWRITE_TAC[irreducible_in; CONNECTED_IN_CLOSED_IN] THEN
-  REPEAT GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[NOT_EXISTS_THM] THEN
-  MAP_EVERY X_GEN_TAC [`c:A->bool`; `d:A->bool`] THEN STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`c:A->bool`; `d:A->bool`]) THEN
-  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
-
-let sober_space = new_definition
- `sober_space (top:A topology) <=>
-        !s. closed_in top s /\ irreducible_in top s
-            ==> ?!x. x IN topspace top /\ top closure_of {x} = s`;;
 
 (* ------------------------------------------------------------------------- *)
 (* Connectedness of the intersection of a chain of compact connected sets.   *)
@@ -13829,7 +13536,7 @@ let CONNECTED_IN_CHAIN = prove
       X_GEN_TAC `x:A` THEN DISCH_TAC THEN
       ASM_CASES_TAC `(x:A) IN c` THENL
        [DISJ1_TAC THEN
-        UNDISCH_TAC `(c:A->bool) SUBSET u UNION v` THEN ASM_SMT_TAC[];
+        UNDISCH_TAC `(c:A->bool) SUBSET u UNION v` THEN ASM SET_TAC[];
         DISJ2_TAC THEN REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM] THEN
         UNDISCH_TAC `~((x:A) IN c)` THEN EXPAND_TAC "c" THEN
         REWRITE_TAC[IN_INTERS; NOT_FORALL_THM; NOT_IMP] THEN
@@ -13860,15 +13567,15 @@ let CONNECTED_IN_CHAIN = prove
   STRIP_ASSUME_TAC THENL
    [ASM_CASES_TAC `f':(A->bool)->bool = {}` THEN
     ASM_REWRITE_TAC[IMAGE_CLAUSES; UNIONS_0; EMPTY_SUBSET] THENL
-     [ASM_SMT_TAC[]; ALL_TAC] THEN
+     [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
      `?j:A->bool. j IN f' /\
                    UNIONS(IMAGE (\s. topspace top DIFF s) f') SUBSET
                    (topspace top DIFF j)`
-    MP_TAC THENL [ALL_TAC; ASM_SMT_TAC[SUBSET]] THEN
+    MP_TAC THENL [ALL_TAC; ASM_MESON_TAC[SUBSET]] THEN
     SUBGOAL_THEN
      `!s t:A->bool. s IN f' /\ t IN f' ==> s SUBSET t \/ t SUBSET s`
-    MP_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
     UNDISCH_TAC `~(f':(A->bool)->bool = {})` THEN
     UNDISCH_TAC `FINITE(f':(A->bool)->bool)` THEN
     SPEC_TAC(`f':(A->bool)->bool`,`f':(A->bool)->bool`) THEN
@@ -13886,9 +13593,9 @@ let CONNECTED_IN_CHAIN = prove
                   (topspace top DIFF i:A->bool) SUBSET (topspace top DIFF j)`
     STRIP_ASSUME_TAC THENL
      [FIRST_X_ASSUM(MP_TAC o SPEC `j:A->bool` o CONJUNCT2) THEN
-      ASM_SMT_TAC[];
-      DISJ1_TAC THEN ASM_SMT_TAC[];
-      DISJ2_TAC THEN EXISTS_TAC `j:A->bool` THEN ASM_SMT_TAC[]];
+      ASM SET_TAC[];
+      DISJ1_TAC THEN ASM SET_TAC[];
+      DISJ2_TAC THEN EXISTS_TAC `j:A->bool` THEN ASM SET_TAC[]];
     ALL_TAC] THEN
   (* j INTER k SUBSET u UNION v *)
   SUBGOAL_THEN `(j INTER k:A->bool) SUBSET (u UNION v)` ASSUME_TAC THENL
@@ -13908,7 +13615,7 @@ let CONNECTED_IN_CHAIN = prove
   SUBGOAL_THEN `(c:A->bool) SUBSET j INTER k` ASSUME_TAC THENL
    [EXPAND_TAC "c" THEN REWRITE_TAC[SUBSET_INTER] THEN
     CONJ_TAC THEN MATCH_MP_TAC INTERS_SUBSET_STRONG THEN
-    ASM_REWRITE_TAC[SUBSET_REFL] THEN ASM_SMT_TAC[];
+    ASM_REWRITE_TAC[SUBSET_REFL] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   (* j INTER k is connected *)
   SUBGOAL_THEN `connected_in top (j INTER k:A->bool)` MP_TAC THENL
@@ -13919,7 +13626,7 @@ let CONNECTED_IN_CHAIN = prove
     UNDISCH_TAC
       `!s:A->bool. s IN f ==> compact_in top s /\ connected_in top s` THEN
     POP_ASSUM_LIST(K ALL_TAC) THEN
-    SMT_TAC[SET_RULE `(s:A->bool) SUBSET t ==> s INTER t = s`;
+    MESON_TAC[SET_RULE `(s:A->bool) SUBSET t ==> s INTER t = s`;
               SET_RULE `(t:A->bool) SUBSET s ==> s INTER t = t`];
     ALL_TAC] THEN
   (* Contradiction: connected but split by u, v *)
@@ -13982,7 +13689,13 @@ let CONNECTED_IN_NEST_GEN = prove
         (?n. compact_in top (s n)) /\
         (!m n. m <= n ==> s n SUBSET s m)
         ==> connected_in top (INTERS {s n | n IN (:num)})`,
-  SMT_TAC[CONNECTED_IN_CHAIN_GEN]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
+  MATCH_MP_TAC CONNECTED_IN_CHAIN_GEN THEN
+  ASM_SIMP_TAC[FORALL_IN_GSPEC; IN_UNIV; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
+  CONJ_TAC THENL
+   [REWRITE_TAC[EXISTS_IN_GSPEC; IN_UNIV] THEN ASM_MESON_TAC[];
+    MATCH_MP_TAC WLOG_LE THEN ASM_MESON_TAC[]]);;
 
 let CONNECTED_IN_EQ_SUBSET_SEPARATED_UNION = prove
  (`!top c:A->bool.
@@ -14073,7 +13786,7 @@ let CONNECTED_IN_CONTINUOUS_MAP_IMAGE = prove
     `{x | x IN topspace top /\ (f:A->B) x IN v}`]) THEN
   REWRITE_TAC[] THEN GEN_REWRITE_TAC I [CONJ_ASSOC] THEN CONJ_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     ASM SET_TAC[]]);;
 
 let HOMEOMORPHIC_CONNECTED_SPACE = prove
@@ -14242,7 +13955,7 @@ let CONNECTED_SPACE_PROD_TOPOLOGY = prove
        ==> ~(s SUBSET u)`)) THEN
   ASM_REWRITE_TAC[NOT_IMP] THEN
   SUBGOAL_THEN `(a:A,b:B) IN topspace top1 CROSS topspace top2` MP_TAC THENL
-   [ASM_SMT_TAC[]; REWRITE_TAC[IN_CROSS] THEN STRIP_TAC] THEN
+   [ASM SET_TAC[]; REWRITE_TAC[IN_CROSS] THEN STRIP_TAC] THEN
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_CROSS] THEN
   MAP_EVERY X_GEN_TAC [`x:A`; `y:B`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `((a:A),(y:B)) IN u` ASSUME_TAC THENL
@@ -14416,7 +14129,7 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
   SUBGOAL_THEN `(g:K->A) IN cartesian_product k (topspace o tops)`
   ASSUME_TAC THENL
    [REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET)) THEN
-    REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   MATCH_MP_TAC FINITE_INDUCT_STRONG THEN CONJ_TAC THENL
    [X_GEN_TAC `h:K->A` THEN REWRITE_TAC[SET_RULE
@@ -14444,8 +14157,8 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
     ALL_TAC] THEN
   REMOVE_THEN "*" (MP_TAC o SPEC `f:K->A`) THEN
   ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [EXPAND_TAC "f" THEN REWRITE_TAC[] THEN ASM_SMT_TAC[]; DISCH_TAC] THEN
-  ASM_CASES_TAC `(h:K->A) IN v` THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+   [EXPAND_TAC "f" THEN REWRITE_TAC[] THEN ASM SET_TAC[]; DISCH_TAC] THEN
+  ASM_CASES_TAC `(h:K->A) IN v` THENL [ALL_TAC; ASM SET_TAC[]] THEN
   ASM_CASES_TAC `(i:K) IN k` THENL
    [ALL_TAC;
     ASM_CASES_TAC `h:K->A = f` THEN ASM_REWRITE_TAC[] THEN
@@ -14455,9 +14168,9 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
       `~(h:K->A = f)`] THEN
     GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [FUN_EQ_THM] THEN
     EXPAND_TAC "f" THEN REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN
-    REWRITE_TAC[EXTENSIONAL; IN_ELIM_THM] THEN ASM_SMT_TAC[]] THEN
+    REWRITE_TAC[EXTENSIONAL; IN_ELIM_THM] THEN ASM SET_TAC[]] THEN
   SUBGOAL_THEN `connected_space ((tops:K->A topology) i)` MP_TAC THENL
-   [ASM_SMT_TAC[]; REWRITE_TAC[connected_space; NOT_EXISTS_THM]] THEN
+   [ASM_MESON_TAC[]; REWRITE_TAC[connected_space; NOT_EXISTS_THM]] THEN
   DISCH_THEN(MP_TAC o SPECL
    [`{x | x IN topspace((tops:K->A topology) i) /\
           (\j. if j = i then x else h j) IN u}`;
@@ -14474,7 +14187,7 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
        ASM_REWRITE_TAC[CONTINUOUS_MAP_ID; CONTINUOUS_MAP_CONST]] THEN
      UNDISCH_TAC `(h:K->A) IN cartesian_product k (topspace o tops)` THEN
      REWRITE_TAC[cartesian_product; IN_ELIM_THM; o_DEF; EXTENSIONAL] THEN
-     ASM_SMT_TAC[]);
+     ASM SET_TAC[]);
     ALL_TAC] THEN
   CONJ_TAC THENL
    [SIMP_TAC[SUBSET; IN_ELIM_THM; IN_UNION] THEN FIRST_X_ASSUM(MATCH_MP_TAC o
@@ -14484,7 +14197,7 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
     REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
     UNDISCH_TAC `(h:K->A) IN cartesian_product k (topspace o tops)` THEN
     REWRITE_TAC[cartesian_product; IN_ELIM_THM; o_DEF; EXTENSIONAL] THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     ALL_TAC] THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_ELIM_THM] THEN CONJ_TAC THENL
@@ -14494,7 +14207,7 @@ let CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
     REWRITE_TAC[MESON[] `(if j = i then h i else h j) = h j`] THEN
     ASM_REWRITE_TAC[ETA_AX] THEN
     UNDISCH_TAC `(h:K->A) IN cartesian_product k (topspace o tops)`] THEN
-  REWRITE_TAC[cartesian_product; IN_ELIM_THM; o_DEF] THEN ASM_SMT_TAC[]);;
+  REWRITE_TAC[cartesian_product; IN_ELIM_THM; o_DEF] THEN ASM SET_TAC[]);;
 
 let CONNECTED_IN_CARTESIAN_PRODUCT = prove
  (`!tops:K->A topology s k.
@@ -14546,7 +14259,11 @@ let SEPARATED_BETWEEN_MONO = prove
  (`!top s t s' t':A->bool.
         separated_between top s t /\ s' SUBSET s /\ t' SUBSET t
         ==> separated_between top s' t'`,
-  SMT_TAC[separated_between]);;
+  REPEAT GEN_TAC THEN
+  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
+  REWRITE_TAC[separated_between] THEN
+  REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN
+  ASM SET_TAC[]);;
 
 let SEPARATED_BETWEEN_REFL = prove
  (`!top s:A->bool. separated_between top s s <=> s = {}`,
@@ -14587,7 +14304,7 @@ let SEPARATED_BETWEEN_UNION = prove
         separated_between top s u /\
         separated_between top t u)`,
   MATCH_MP_TAC(TAUT `(p ==> q) /\ p ==> p /\ q`) THEN
-  CONJ_TAC THENL [SMT_TAC[SEPARATED_BETWEEN_SYM]; ALL_TAC] THEN
+  CONJ_TAC THENL [MESON_TAC[SEPARATED_BETWEEN_SYM]; ALL_TAC] THEN
   REPEAT GEN_TAC THEN EQ_TAC THENL
    [MESON_TAC[SEPARATED_BETWEEN_MONO; SUBSET_UNION; SUBSET_REFL];
     REWRITE_TAC[SEPARATED_BETWEEN]] THEN
@@ -14696,7 +14413,7 @@ let SEPARATED_BETWEEN_CLOSURE_OF_EQ = prove
         separated_between top s t <=>
         t SUBSET topspace top /\
         separated_between top s (top closure_of t))`,
-  SMT_TAC[SEPARATED_BETWEEN_CLOSURE_OF; SEPARATED_BETWEEN_IMP_SUBSET]);;
+  MESON_TAC[SEPARATED_BETWEEN_CLOSURE_OF; SEPARATED_BETWEEN_IMP_SUBSET]);;
 
 let SEPARATED_BETWEEN_FRONTIER_OF_EQ = prove
  (`(!top s t:A->bool.
@@ -14757,7 +14474,7 @@ let CONNECTED_SPACE_IMP_SEPARATED_BETWEEN_TRIVIAL = prove
         ==> (separated_between top s t <=>
              s = {} /\ t SUBSET topspace top \/
              s SUBSET topspace top /\ t = {})`,
-  SMT_TAC[CONNECTED_SPACE_SEPARATED_BETWEEN; SEPARATED_BETWEEN_EMPTY]);;
+  MESON_TAC[CONNECTED_SPACE_SEPARATED_BETWEEN; SEPARATED_BETWEEN_EMPTY]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Connected components.                                                     *)
@@ -14907,7 +14624,7 @@ let CONNECTED_COMPONENT_OF_EQ = prove
         ~(x IN topspace top) /\ ~(y IN topspace top) \/
         x IN topspace top /\ y IN topspace top /\
         connected_component_of top x y`,
-  SMT_TAC[CONNECTED_COMPONENT_OF_REFL; CONNECTED_COMPONENT_OF_EQUIV;
+  MESON_TAC[CONNECTED_COMPONENT_OF_REFL; CONNECTED_COMPONENT_OF_EQUIV;
             CONNECTED_COMPONENT_OF_EQ_EMPTY]);;
 
 let CONNECTED_IN_CONNECTED_COMPONENT_OF = prove
@@ -15010,7 +14727,7 @@ let CONNECTED_COMPONENTS_OF_SUBSET_SING = prove
   ASM_SIMP_TAC[CONNECTED_COMPONENTS_OF_EMPTY_SPACE; EMPTY_SUBSET] THEN
   ASM_REWRITE_TAC[CONNECTED_COMPONENTS_OF_EQ_EMPTY; SET_RULE
    `s SUBSET {a} <=> s = {} \/ s = {a}`] THEN
-  SMT_TAC[UNIONS_CONNECTED_COMPONENTS_OF; UNIONS_1]);;
+  MESON_TAC[UNIONS_CONNECTED_COMPONENTS_OF; UNIONS_1]);;
 
 let CONNECTED_SPACE_IFF_COMPONENTS_SUBSET_SING = prove
  (`!top:A topology.
@@ -15162,7 +14879,9 @@ let CARD_LE_CONNECTED_COMPONENTS_OF_TOPSPACE = prove
 let FINITE_CONNECTED_COMPONENTS_OF_FINITE = prove
  (`!top:A topology.
         FINITE(topspace top) ==> FINITE(connected_components_of top)`,
-  SMT_TAC[CARD_LE_CONNECTED_COMPONENTS_OF_TOPSPACE; CARD_LE_FINITE]);;
+  GEN_TAC THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] CARD_LE_FINITE) THEN
+  REWRITE_TAC[CARD_LE_CONNECTED_COMPONENTS_OF_TOPSPACE]);;
 
 let CONNECTED_COMPONENT_OF_UNIQUE = prove
  (`!top c x:A.
@@ -15322,7 +15041,7 @@ let CARD_LE_CONNECTED_COMPONENTS_ALT = prove
   ASSUME_TAC THENL
    [RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN REWRITE_TAC[IN_DELETE] THEN
     REPEAT STRIP_TAC THEN MATCH_MP_TAC SEPARATED_IN_MONO THEN
-    MAP_EVERY EXISTS_TAC [`c:A->bool`; `d:A->bool`] THEN ASM_SMT_TAC[];
+    MAP_EVERY EXISTS_TAC [`c:A->bool`; `d:A->bool`] THEN ASM SET_TAC[];
     ALL_TAC] THEN
   SUBGOAL_THEN `~((a:A->bool) IN u) /\ ~(b IN u)` STRIP_ASSUME_TAC THENL
    [ASM_MESON_TAC[IN_DELETE; SEPARATED_IN_REFL];
@@ -15501,7 +15220,7 @@ let MONOTONE_MAP_IN_SUBTOPOLOGY = prove
  (`!top top' s f:A->B.
         monotone_map(top,subtopology top' s) f <=>
         monotone_map(top,top') f /\ IMAGE f (topspace top) SUBSET s`,
-  REWRITE_TAC[MONOTONE_MAP; TOPSPACE_SUBTOPOLOGY] THEN SMT_TAC[]);;
+  REWRITE_TAC[MONOTONE_MAP; TOPSPACE_SUBTOPOLOGY] THEN SET_TAC[]);;
 
 let MONOTONE_MAP_FROM_SUBTOPOLOGY = prove
  (`!top top' s f:A->B.
@@ -15518,7 +15237,7 @@ let MONOTONE_MAP_FROM_SUBTOPOLOGY = prove
     {x | x IN topspace top /\ f x = y} \/
     {x | (x IN topspace top /\ x IN s) /\ (f:A->B) x = y} = {}`
   DISJ_CASES_TAC THENL
-   [ASM_SMT_TAC[]; ASM_SIMP_TAC[]; ASM_REWRITE_TAC[CONNECTED_IN_EMPTY]]);;
+   [ASM SET_TAC[]; ASM_SIMP_TAC[]; ASM_REWRITE_TAC[CONNECTED_IN_EMPTY]]);;
 
 let MONOTONE_MAP_RESTRICTION = prove
  (`!top top' (f:A->B) u v.
@@ -15550,7 +15269,7 @@ let EMBEDDING_IMP_MONOTONE_MAP = prove
         embedding_map (top,top') f ==> monotone_map (top,top') f`,
   REWRITE_TAC[embedding_map; homeomorphic_map; quotient_map] THEN
   REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC INJECTIVE_IMP_MONOTONE_MAP THEN ASM_SMT_TAC[]);;
+  MATCH_MP_TAC INJECTIVE_IMP_MONOTONE_MAP THEN ASM SET_TAC[]);;
 
 let SECTION_IMP_MONOTONE_MAP = prove
  (`!top top' f:A->B.
@@ -15679,13 +15398,15 @@ let NEIGHBOURHOOD_BASE_OF = prove
               ==> ?u v. open_in top u /\ P v /\
                         x IN u /\ u SUBSET v /\ v SUBSET w`,
   REWRITE_TAC[neighbourhood_base_at; neighbourhood_base_of] THEN
-  SMT_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]);;
+  MESON_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET]);;
 
 let NEIGHBOURHOOD_BASE_AT_MONO = prove
  (`!top P Q x:A.
         (!s. P s /\ x IN s ==> Q s) /\ neighbourhood_base_at x P top
         ==> neighbourhood_base_at x Q top`,
-  SMT_TAC[neighbourhood_base_at]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[neighbourhood_base_at] THEN
+  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
+  MATCH_MP_TAC MONO_FORALL THEN ASM SET_TAC[]);;
 
 let NEIGHBOURHOOD_BASE_OF_MONO = prove
  (`!top P Q:(A->bool)->bool.
@@ -15707,7 +15428,9 @@ let OPEN_NEIGHBOURHOOD_BASE_OF = prove
       (!s. P s ==> open_in top s)
       ==> (neighbourhood_base_of P top <=>
            !w x. open_in top w /\ x IN w ==> ?u. P u /\ x IN u /\ u SUBSET w)`,
-  SMT_TAC[OPEN_IN_SUBSET; OPEN_NEIGHBOURHOOD_BASE_AT; neighbourhood_base_of]);;
+  REWRITE_TAC[neighbourhood_base_of] THEN
+  SIMP_TAC[OPEN_NEIGHBOURHOOD_BASE_AT] THEN
+  MESON_TAC[SUBSET; OPEN_IN_SUBSET]);;
 
 let OPEN_IN_TOPOLOGY_NEIGHBOURHOOD_BASE_UNIQUE = prove
  (`!top b:(A->bool)->bool.
@@ -15792,7 +15515,13 @@ let NEIGHBOURHOOD_BASE_OF_UNLOCALIZED = prove
             !x. x IN topspace top
                 ==> ?u v. open_in top u /\ P v /\ x IN u /\
                           u SUBSET v /\ v SUBSET topspace top)`,
-  SMT_TAC[NEIGHBOURHOOD_BASE_AT_UNLOCALIZED; neighbourhood_base_of]);;
+  REPEAT STRIP_TAC THEN REWRITE_TAC[neighbourhood_base_of] THEN
+  AP_TERM_TAC THEN GEN_REWRITE_TAC I [FUN_EQ_THM] THEN X_GEN_TAC `x:A` THEN
+  ASM_CASES_TAC `(x:A) IN topspace top` THEN ASM_REWRITE_TAC[] THEN
+  W(MP_TAC o PART_MATCH (lhand o rand)
+    NEIGHBOURHOOD_BASE_AT_UNLOCALIZED o lhand o snd) THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[MEMBER_NOT_EMPTY]; DISCH_THEN SUBST1_TAC] THEN
+  ASM_REWRITE_TAC[]);;
 
 let NEIGHBOURHOOD_BASE_AT_DISCRETE_TOPOLOGY = prove
  (`!P u x:A.
@@ -15862,7 +15591,7 @@ let FIRST_COUNTABLE_NEIGHBOURHOOD_BASE_ALT = prove
   AP_TERM_TAC THEN ABS_TAC THEN
   W(MP_TAC o PART_MATCH (lhand o rand) OPEN_NEIGHBOURHOOD_BASE_AT o
     rand o rand o rand o snd) THEN
-  REWRITE_TAC[IN] THEN SMT_TAC[]);;
+  REWRITE_TAC[IN] THEN MESON_TAC[]);;
 
 let SECOND_COUNTABLE_NEIGHBOURHOOD_BASE = prove
  (`!top:A topology.
@@ -15920,7 +15649,7 @@ let T0_SPACE_EXPANSIVE = prove
  (`!top top':A topology.
          topspace top' = topspace top /\ (!u. open_in top u ==> open_in top' u)
          ==> t0_space top ==> t0_space top'`,
-  REWRITE_TAC[t0_space] THEN SMT_TAC[]);;
+  REWRITE_TAC[t0_space] THEN METIS_TAC[]);;
 
 let T1_IMP_T0_SPACE = prove
  (`!top:A topology. t1_space top ==> t0_space top`,
@@ -15937,7 +15666,7 @@ let T1_EQ_SYMMETRIC_T0_SPACE_ALT = prove
   EQ_TAC THEN DISCH_TAC THEN MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN
   ASM_CASES_TAC `(x:A) IN topspace top` THEN ASM_REWRITE_TAC[] THEN
   ASM_CASES_TAC `(y:A) IN topspace top` THEN ASM_REWRITE_TAC[] THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM_MESON_TAC[]; ALL_TAC] THEN
   FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `y:A`]) THEN
   ASM_REWRITE_TAC[] THEN MESON_TAC[]);;
 
@@ -15966,7 +15695,7 @@ let T0_SPACE = prove
         t0_space top <=>
         !x y. x IN topspace top /\ y IN topspace top /\ ~(x = y)
               ==> ?c. closed_in top c /\ ~(x IN c <=> y IN c)`,
-  SIMP_TAC[EXISTS_CLOSED_IN; IN_DIFF; t0_space] THEN SMT_TAC[]);;
+  SIMP_TAC[EXISTS_CLOSED_IN; IN_DIFF; t0_space] THEN MESON_TAC[]);;
 
 let HOMEOMORPHIC_T0_SPACE = prove
  (`!(top:A topology) (top':B topology).
@@ -15978,7 +15707,7 @@ let HOMEOMORPHIC_T0_SPACE = prove
   REWRITE_TAC[t0_space; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
   SUBGOAL_THEN `topspace top' = IMAGE (f:A->B) (topspace top)` SUBST1_TAC THENL
    [RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP]) THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     REWRITE_TAC[FORALL_IN_IMAGE]] THEN
   REWRITE_TAC[RIGHT_EXISTS_AND_THM] THEN REWRITE_TAC[MESON[]
    `(?x. P x /\ Q x) <=> ~(!x. P x ==> ~Q x)`] THEN
@@ -16002,7 +15731,7 @@ let T0_SPACE_CLOSURE_OF_SING = prove
   SIMP_TAC[GSYM SUBSET_ANTISYM_EQ; CLOSURE_OF_MINIMAL_EQ; CLOSED_IN_CLOSURE_OF;
            SING_SUBSET; IMP_CONJ] THEN
   SIMP_TAC[t0_space; IN_ELIM_THM; closure_of; IN_SING; UNWIND_THM2] THEN
-  SMT_TAC[]);;
+  MESON_TAC[]);;
 
 let T0_SPACE_DISCRETE_TOPOLOGY = prove
  (`!s:A->bool. t0_space(discrete_topology s)`,
@@ -16066,9 +15795,9 @@ let T0_SPACE_PRODUCT_TOPOLOGY = prove
    `cartesian_product k
       (\j. if j = i then c else topspace((tops:K->A topology) j))` THEN
   REWRITE_TAC[CLOSED_IN_CARTESIAN_PRODUCT] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[CLOSED_IN_TOPSPACE]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[CLOSED_IN_TOPSPACE]; ALL_TAC] THEN
   ASM_REWRITE_TAC[cartesian_product; IN_ELIM_THM; EXTENSIONAL] THEN
-  ASM_SMT_TAC[]);;
+  ASM_MESON_TAC[]);;
 
 let kolmogorov_quotient = new_definition
  `kolmogorov_quotient top =
@@ -16124,7 +15853,10 @@ let OPEN_MAP_KOLMOGOROV_QUOTIENT = prove
         open_map (top,subtopology top
                         (IMAGE (kolmogorov_quotient top) (topspace top)))
                  (kolmogorov_quotient top)`,
-  SMT_TAC[OPEN_MAP_KOLMOGOROV_QUOTIENT_GEN; SUBTOPOLOGY_TOPSPACE]);;
+  GEN_TAC THEN
+  MP_TAC(ISPECL [`top:A topology`; `topspace top:A->bool`]
+        OPEN_MAP_KOLMOGOROV_QUOTIENT_GEN) THEN
+  REWRITE_TAC[SUBTOPOLOGY_TOPSPACE]);;
 
 let CLOSED_MAP_KOLMOGOROV_QUOTIENT_EXPLICIT = prove
  (`!top u:A->bool.
@@ -16152,7 +15884,10 @@ let CLOSED_MAP_KOLMOGOROV_QUOTIENT = prove
         closed_map (top,subtopology top
                         (IMAGE (kolmogorov_quotient top) (topspace top)))
                    (kolmogorov_quotient top)`,
-  SMT_TAC[CLOSED_MAP_KOLMOGOROV_QUOTIENT_GEN; SUBTOPOLOGY_TOPSPACE]);;
+  GEN_TAC THEN
+  MP_TAC(ISPECL [`top:A topology`; `topspace top:A->bool`]
+        CLOSED_MAP_KOLMOGOROV_QUOTIENT_GEN) THEN
+  REWRITE_TAC[SUBTOPOLOGY_TOPSPACE]);;
 
 let QUOTIENT_MAP_KOLMOGOROV_QUOTIENT_GEN = prove
  (`!top s:A->bool.
@@ -16172,7 +15907,10 @@ let QUOTIENT_MAP_KOLMOGOROV_QUOTIENT = prove
         quotient_map (top,subtopology top
                          (IMAGE (kolmogorov_quotient top) (topspace top)))
                      (kolmogorov_quotient top)`,
-  SMT_TAC[QUOTIENT_MAP_KOLMOGOROV_QUOTIENT_GEN; SUBTOPOLOGY_TOPSPACE]);;
+  GEN_TAC THEN
+  MP_TAC(ISPECL [`top:A topology`; `topspace top:A->bool`]
+        QUOTIENT_MAP_KOLMOGOROV_QUOTIENT_GEN) THEN
+  REWRITE_TAC[SUBTOPOLOGY_TOPSPACE]);;
 
 let KOLMOGOROV_QUOTIENT_EQ = prove
  (`!top x y:A.
@@ -16214,7 +15952,7 @@ let KOLMOGOROV_QUOTIENT_CONTINUOUS_MAP = prove
     `{y | y IN topspace top /\ (f:A->B) y IN v}`;
     `x:A`] KOLMOGOROV_QUOTIENT_IN_OPEN) THEN
   ASM_REWRITE_TAC[IN_ELIM_THM; KOLMOGOROV_QUOTIENT_IN_TOPSPACE] THEN
-  ASM_SMT_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE]);;
+  ASM_MESON_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE]);;
 
 let T0_SPACE_KOLMOGOROV_QUOTIENT = prove
  (`!top:A topology.
@@ -16635,16 +16373,16 @@ let REGULAR_SPACE_PRODUCT_TOPOLOGY = prove
            else (c:K->A->bool) i)`] THEN
   REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
    [REWRITE_TAC[OPEN_IN_CARTESIAN_PRODUCT_GEN] THEN DISJ2_TAC THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[OPEN_IN_TOPSPACE]] THEN
+    CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[OPEN_IN_TOPSPACE]] THEN
     FIRST_ASSUM(MATCH_MP_TAC o MATCH_MP
      (REWRITE_RULE[IMP_CONJ] FINITE_SUBSET)) THEN
     SET_TAC[];
     REWRITE_TAC[CLOSED_IN_CARTESIAN_PRODUCT] THEN DISJ2_TAC THEN
-    ASM_SMT_TAC[CLOSED_IN_TOPSPACE];
+    ASM_MESON_TAC[CLOSED_IN_TOPSPACE];
     ASM_REWRITE_TAC[IN_ELIM_THM; cartesian_product] THEN
-    ASM_SMT_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET];
-    REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN ASM_SMT_TAC[];
-    REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN ASM_SMT_TAC[]]);;
+    ASM_MESON_TAC[REWRITE_RULE[SUBSET] OPEN_IN_SUBSET];
+    REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN ASM SET_TAC[];
+    REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN ASM SET_TAC[]]);;
 
 let CLOSED_MAP_PAIRED_GEN = prove
  (`!top top1 top2 (f:A->B) (g:A->C).
@@ -16703,7 +16441,7 @@ let CLOSED_MAP_PAIRED_GEN = prove
       REWRITE_TAC[NEIGHBOURHOOD_BASE_OF] THEN
       DISCH_THEN(MP_TAC o SPECL [`v:C->bool`; `y2:C`]) THEN
       ASM_REWRITE_TAC[] THEN
-      REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN ASM_SMT_TAC[];
+      REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN ASM SET_TAC[];
       ALL_TAC] THEN
     UNDISCH_TAC `closed_map (top,top1) (f:A->B)` THEN
     ASM_REWRITE_TAC[CLOSED_MAP_FIBRE_NEIGHBOURHOOD] THEN
@@ -16711,17 +16449,17 @@ let CLOSED_MAP_PAIRED_GEN = prove
      [`topspace top DIFF c INTER {x | x IN topspace top /\ (g:A->C) x IN v'}`;
       `y1:B`]) THEN
     ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+     [CONJ_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
       MATCH_MP_TAC OPEN_IN_DIFF THEN REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
       MATCH_MP_TAC CLOSED_IN_INTER THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC CLOSED_IN_CONTINUOUS_MAP_PREIMAGE THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       DISCH_THEN(X_CHOOSE_THEN `u:B->bool` STRIP_ASSUME_TAC)] THEN
     EXISTS_TAC `(u:B->bool) CROSS (v:C->bool)` THEN
     ASM_REWRITE_TAC[IN_CROSS; OPEN_IN_CROSS; SET_RULE
      `s SUBSET t DIFF IMAGE f u <=>
       s SUBSET t /\ (!x. x IN u ==> ~(f x IN s))`] THEN
-    ASM_SIMP_TAC[OPEN_IN_SUBSET; SUBSET_CROSS] THEN ASM_SMT_TAC[]) in
+    ASM_SIMP_TAC[OPEN_IN_SUBSET; SUBSET_CROSS] THEN ASM SET_TAC[]) in
   REPEAT STRIP_TAC THENL
    [ALL_TAC; MATCH_MP_TAC lemma THEN ASM SET_TAC[]] THEN
   SUBGOAL_THEN
@@ -16893,7 +16631,7 @@ let REGULAR_SPACE_PERFECT_MAP_IMAGE_EQ = prove
    [CONJ_TAC THENL
      [MATCH_MP_TAC OPEN_IN_INTER; MATCH_MP_TAC OPEN_IN_UNION] THEN
     ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN ASM_SMT_TAC[];
+    MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN ASM_MESON_TAC[];
     REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
     ASM SET_TAC[]]);;
 
@@ -16915,7 +16653,7 @@ let HOMEOMORPHIC_LOCALLY_COMPACT_SPACE = prove
   MAP_EVERY X_GEN_TAC [`f:A->B`; `g:B->A`] THEN DISCH_TAC THEN
   REWRITE_TAC[locally_compact_space] THEN
   SUBGOAL_THEN `topspace top' = IMAGE (f:A->B) (topspace top)` SUBST1_TAC THENL
-   [ASM_SMT_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP];
+   [ASM_MESON_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP];
     REWRITE_TAC[FORALL_IN_IMAGE; RIGHT_EXISTS_AND_THM]] THEN
   AP_TERM_TAC THEN GEN_REWRITE_TAC I [FUN_EQ_THM] THEN
   X_GEN_TAC `a:A` THEN ASM_CASES_TAC `(a:A) IN topspace top` THEN
@@ -16928,7 +16666,7 @@ let HOMEOMORPHIC_LOCALLY_COMPACT_SPACE = prove
   ASM_CASES_TAC `open_in top (u:A->bool)` THEN ASM_REWRITE_TAC[] THEN
   AP_TERM_TAC THEN REWRITE_TAC[COMPACT_IN_SUBSPACE] THEN
   SUBGOAL_THEN `topspace top' = IMAGE (f:A->B) (topspace top)` SUBST1_TAC THENL
-   [ASM_SMT_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP];
+   [ASM_MESON_TAC[HOMEOMORPHIC_EQ_EVERYTHING_MAP];
     REWRITE_TAC[GSYM CONJ_ASSOC; EXISTS_SUBSET_IMAGE]] THEN
   AP_TERM_TAC THEN GEN_REWRITE_TAC I [FUN_EQ_THM] THEN
   X_GEN_TAC `k:A->bool` THEN
@@ -17308,52 +17046,6 @@ let LOCALLY_COMPACT_SPACE_DISCRETE_TOPOLOGY = prove
   MAP_EVERY EXISTS_TAC [`{x:A}`; `{x:A}`] THEN
   REWRITE_TAC[FINITE_SING] THEN ASM SET_TAC[]);;
 
-let FINITE_IN_COMPACT_IMP_CLOSED_DISCRETE = prove
- (`!top s:A->bool.
-        hausdorff_space top /\ locally_compact_space top /\
-        s SUBSET topspace top /\
-        (!c. compact_in top c ==> FINITE(s INTER c))
-        ==> closed_in top s /\ subtopology top s = discrete_topology s`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  SUBGOAL_THEN
-   `!x:A. x IN topspace top
-          ==> ?u. open_in top u /\ x IN u /\ FINITE(s INTER u)`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-    FIRST_ASSUM(MP_TAC o SPEC `x:A` o REWRITE_RULE[locally_compact_space]) THEN
-    ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-    MAP_EVERY X_GEN_TAC [`u:A->bool`; `c:A->bool`] THEN STRIP_TAC THEN
-    EXISTS_TAC `u:A->bool` THEN ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `s INTER c:A->bool` THEN
-    ASM_SIMP_TAC[] THEN ASM SET_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL
-   [ASM_REWRITE_TAC[closed_in] THEN ONCE_REWRITE_TAC[OPEN_IN_SUBOPEN] THEN
-    X_GEN_TAC `x:A` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `u:A->bool` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `u DIFF (s INTER u):A->bool` THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP OPEN_IN_SUBSET) THEN
-    REPEAT CONJ_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_DIFF THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC CLOSED_IN_HAUSDORFF_FINITE THEN ASM_REWRITE_TAC[] THEN
-      ASM SET_TAC[];
-      ASM SET_TAC[];
-      ASM SET_TAC[]];
-    CONV_TAC SYM_CONV THEN
-    REWRITE_TAC[DISCRETE_TOPOLOGY_UNIQUE; TOPSPACE_SUBTOPOLOGY] THEN
-    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `x:A`) THEN
-    ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    DISCH_THEN(X_CHOOSE_THEN `u:A->bool` STRIP_ASSUME_TAC) THEN
-    REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN
-    EXISTS_TAC `u DIFF ((s INTER u) DELETE (x:A))` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC OPEN_IN_DIFF THEN ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC CLOSED_IN_HAUSDORFF_FINITE THEN
-      ASM_REWRITE_TAC[FINITE_DELETE] THEN ASM SET_TAC[];
-      ASM SET_TAC[]]]);;
-
 let LOCALLY_COMPACT_SPACE_CONTINUOUS_OPEN_MAP_IMAGE = prove
  (`!top top' f:A->B.
         continuous_map (top,top') f /\ open_map (top,top') f /\
@@ -17454,7 +17146,10 @@ let DENSE_LOCALLY_COMPACT_OPEN_IN_HAUSDORFF_SPACE = prove
         top closure_of s = topspace top /\
         locally_compact_space(subtopology top s)
         ==> open_in top s`,
-  SMT_TAC[LOCALLY_COMPACT_SUBSPACE_OPEN_IN_CLOSURE_OF; SUBTOPOLOGY_TOPSPACE]);;
+  REPEAT STRIP_TAC THEN
+  MP_TAC(ISPECL [`top:A topology`; `s:A->bool`]
+        LOCALLY_COMPACT_SUBSPACE_OPEN_IN_CLOSURE_OF) THEN
+  ASM_REWRITE_TAC[SUBTOPOLOGY_TOPSPACE]);;
 
 let LOCALLY_COMPACT_SPACE_PROD_TOPOLOGY = prove
  (`!top1:A topology top2:B topology.
@@ -17649,7 +17344,7 @@ let QUOTIENT_MAP_PROD_RIGHT = prove
     REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
   MAP_EVERY X_GEN_TAC [`u:A->bool`; `u':A->bool`] THEN
   REPEAT(DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC)) THEN
-  DISCH_THEN(MP_TAC o SPEC `y0:B` o MATCH_MP(SMT[SUBSET_CROSS; SUBSET_REFL]
+  DISCH_THEN(MP_TAC o SPEC `y0:B` o MATCH_MP(MESON[SUBSET_CROSS; SUBSET_REFL]
    `s SUBSET t ==> !a:B. s CROSS {a} SUBSET t CROSS {a}`)) THEN
   DISCH_THEN(MP_TAC o
    SPEC `{x | x IN topspace top CROSS topspace top1 /\
@@ -17812,8 +17507,8 @@ let LOCALLY_COMPACT_SPACE_PERFECT_MAP_IMAGE_EQ = prove
      perfect_map(top,top') f
      ==> (locally_compact_space top <=>
           locally_compact_space top')`,
-  SMT_TAC[LOCALLY_COMPACT_SPACE_PERFECT_MAP_IMAGE;
-          LOCALLY_COMPACT_SPACE_PERFECT_MAP_PREIMAGE]);;
+  MESON_TAC[LOCALLY_COMPACT_SPACE_PERFECT_MAP_PREIMAGE;
+            LOCALLY_COMPACT_SPACE_PERFECT_MAP_IMAGE]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The most basic facts about usual topology and metric on R.                *)
@@ -17839,7 +17534,13 @@ let REAL_OPEN_UNIV = prove
 
 let REAL_OPEN_INTER = prove
  (`!s t. real_open s /\ real_open t ==> real_open (s INTER t)`,
-  SMT_TAC[real_open]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[real_open; AND_FORALL_THM; IN_INTER] THEN
+  MATCH_MP_TAC MONO_FORALL THEN GEN_TAC THEN
+  DISCH_THEN(fun th -> STRIP_TAC THEN MP_TAC th) THEN
+  ASM_REWRITE_TAC[] THEN DISCH_THEN(CONJUNCTS_THEN2
+   (X_CHOOSE_TAC `d1:real`) (X_CHOOSE_TAC `d2:real`)) THEN
+  MP_TAC(SPECL [`d1:real`; `d2:real`] REAL_DOWN2) THEN
+  ASM_MESON_TAC[REAL_LT_TRANS]);;
 
 let REAL_OPEN_UNIONS = prove
  (`(!s. s IN f ==> real_open s) ==> real_open(UNIONS f)`,
@@ -18314,7 +18015,7 @@ let NOT_REAL_BOUNDED_UNIV = prove
 
 let CONNECTED_IN_EUCLIDEANREAL = prove
  (`!s. connected_in euclideanreal s <=> is_realinterval s`,
-  let tac = ASM_SMT_TAC[REAL_LT_IMP_LE; REAL_LE_TOTAL; REAL_LE_ANTISYM] in
+  let tac = ASM_MESON_TAC[REAL_LT_IMP_LE; REAL_LE_TOTAL; REAL_LE_ANTISYM] in
   GEN_TAC THEN
   REWRITE_TAC[CONNECTED_IN; TOPSPACE_EUCLIDEANREAL; SUBSET_UNIV] THEN
   REWRITE_TAC[GSYM REAL_OPEN_IN; is_realinterval; NOT_EXISTS_THM] THEN
@@ -18363,7 +18064,7 @@ let CONNECTED_IN_EUCLIDEANREAL = prove
       SUBGOAL_THEN `?d. &0 < d /\ !y:real. abs(y - x) < d ==> y IN e2`
       STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       MP_TAC(SPECL [`x - a:real`; `d:real`] REAL_DOWN2) THEN ANTS_TAC THENL
-       [ASM_SMT_TAC[REAL_LT_LE; REAL_SUB_LT]; ALL_TAC] THEN
+       [ASM_MESON_TAC[REAL_LT_LE; REAL_SUB_LT]; ALL_TAC] THEN
       ASM_MESON_TAC[REAL_ARITH `e < x - a ==> a <= x - e`;
         REAL_ARITH `&0 < e /\ e < d ==> x - e < x /\ abs((x - e) - x) < d`;
         REAL_ARITH `&0 < e /\ x <= b ==> x - e <= b`]]]);;
@@ -18919,7 +18620,10 @@ let LIMIT_EVENTUALLY = prove
  (`!top net f:K->A l.
         l IN topspace top /\ eventually (\x. f x = l) net
         ==> limit top f l net`,
-  SMT_TAC[EVENTUALLY_MONO; limit]);;
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[limit] THEN
+  GEN_TAC THEN STRIP_TAC THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
+   (REWRITE_RULE[IMP_CONJ_ALT] EVENTUALLY_MONO)) THEN
+  ASM_SIMP_TAC[]);;
 
 let LIMIT_WITHIN_SUBSET = prove
  (`!net top f:A->B l s t.
@@ -18965,7 +18669,10 @@ let LIMIT_SEQUENTIALLY = prove
 let LIMIT_SEQUENTIALLY_OFFSET = prove
  (`!top f l:A k. limit top f l sequentially
                  ==> limit top (\i. f (i + k)) l sequentially`,
-  SMT_TAC[LIMIT_SEQUENTIALLY]);;
+  SIMP_TAC[LIMIT_SEQUENTIALLY] THEN INTRO_TAC "! *; l lim; !u; hp" THEN
+  USE_THEN "hp" (HYP_TAC "lim: @N. N" o C MATCH_MP) THEN
+  EXISTS_TAC `N:num` THEN INTRO_TAC "!n; n" THEN
+  USE_THEN "N" MATCH_MP_TAC THEN ASM_ARITH_TAC);;
 
 let LIMIT_SEQUENTIALLY_OFFSET_REV = prove
  (`!top f l:A k. limit top (\i. f (i + k)) l sequentially
@@ -19023,7 +18730,14 @@ let CONTINUOUS_MAP_LIMIT = prove
  (`!net top top' f:A->B g:B->C l.
      continuous_map (top,top')  g /\ limit top f l net
      ==> limit top' (g o f) (g l) net`,
-  SMT_TAC[continuous_map; eventually; limit; o_THM]);;
+  REWRITE_TAC[limit; o_THM] THEN INTRO_TAC "! *; cont l lim" THEN
+  USE_THEN "cont" MP_TAC THEN REWRITE_TAC[continuous_map] THEN
+  INTRO_TAC "g cont" THEN ASM_SIMP_TAC[] THEN INTRO_TAC "!u; u gl" THEN
+  ASM_CASES_TAC `trivial_limit (net:A net)` THENL
+  [ASM_REWRITE_TAC[eventually]; POP_ASSUM (LABEL_TAC "nontriv")] THEN
+  REMOVE_THEN "lim"
+    (MP_TAC o SPEC `{x:B | x IN topspace top /\ g x:C IN u}`) THEN
+  ASM_SIMP_TAC[IN_ELIM_THM; eventually] THEN MESON_TAC[]);;
 
 let LIMIT_PAIRWISE = prove
  (`!(net:C net) top1:A topology top2:B topology f l.
@@ -19291,7 +19005,7 @@ let LIMIT_SUBMETRIC_IFF = prove
      l IN s /\ eventually (\x. f x IN s) net /\ limit (mtopology m) f l net`,
   REPEAT GEN_TAC THEN
   REWRITE_TAC[LIMIT_METRIC; SUBMETRIC; IN_INTER; EVENTUALLY_AND] THEN
-  EQ_TAC THEN SIMP_TAC[] THEN INTRO_TAC "l hp" THEN
+  EQ_TAC THEN SIMP_TAC[] THENL [INTRO_TAC "l hp"; MESON_TAC[]] THEN
   HYP_TAC "hp" (C MATCH_MP REAL_LT_01) THEN ASM_REWRITE_TAC[]);;
 
 let METRIC_CLOSED_IN_IFF_SEQUENTIALLY_CLOSED = prove
@@ -19344,7 +19058,7 @@ let LIMIT_ATPOINTOF_METRIC = prove
                               &0 < mdist m (x',x) /\ mdist m (x',x) < d
                               ==> f x' IN v)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[limit; EVENTUALLY_ATPOINTOF_METRIC] THEN
-  SMT_TAC[]);;
+  MESON_TAC[]);;
 
 let LIMIT_METRIC_DIST_NULL = prove
  (`!net m (f:K->A) l.
@@ -19466,7 +19180,7 @@ let [EVENTUALLY_ATPOINTOF_WITHIN_SEQUENTIALLY;
         ASM_REWRITE_TAC[] THEN REAL_ARITH_TAC;
         DISCH_TAC] THEN
       REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC WLOG_LT THEN ASM_SMT_TAC[REAL_LT_REFL];
+       [MATCH_MP_TAC WLOG_LT THEN ASM_MESON_TAC[REAL_LT_REFL];
         ASM_REWRITE_TAC[LIMIT_METRIC; EVENTUALLY_SEQUENTIALLY] THEN
         MATCH_MP_TAC FORALL_POS_MONO_1 THEN CONJ_TAC THENL
          [MESON_TAC[REAL_LT_TRANS]; ALL_TAC] THEN
@@ -19657,7 +19371,7 @@ let DERIVED_SET_OF_SEQUENTIALLY_INJ_ALT = prove
   REPEAT GEN_TAC THEN REWRITE_TAC[DERIVED_SET_OF_SEQUENTIALLY_INJ] THEN
   REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_INTER; IN_DELETE] THEN
   X_GEN_TAC `x:A` THEN
-  EQ_TAC THENL [SMT_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
+  EQ_TAC THENL [MESON_TAC[]; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
   X_GEN_TAC `a:num->A` THEN STRIP_TAC THEN
   FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [limit]) THEN
   REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN DISCH_THEN(CONJUNCTS_THEN2
@@ -20132,7 +19846,7 @@ let BOREL_MEASURABLE_MAP_LIMIT = prove
   MAP_EVERY X_GEN_TAC [`top1:A topology`; `m:B metric`; `f:num->A->B`] THEN
   DISCH_TAC THEN X_GEN_TAC `g:A->B` THEN DISCH_TAC THEN
   REWRITE_TAC[BOREL_MEASURABLE_MAP_CLOSED_IN] THEN CONJ_TAC THENL
-   [REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN ASM_SMT_TAC[LIMIT_METRIC];
+   [REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN ASM_MESON_TAC[LIMIT_METRIC];
     ALL_TAC] THEN
   X_GEN_TAC `C:B->bool` THEN DISCH_TAC THEN
   MP_TAC(ISPECL [`m:B metric`; `f:num->A->B`; `g:A->B`; `C:B->bool`;
@@ -20230,7 +19944,7 @@ let MCOMPLETE_ALT = prove
         !s. cauchy_in m s <=>
             (!n. s n IN mspace m) /\
             ?x. limit (mtopology m) s x sequentially`,
-  SMT_TAC[CONVERGENT_IMP_CAUCHY_IN; mcomplete; cauchy_in]);;
+  MESON_TAC[CONVERGENT_IMP_CAUCHY_IN; mcomplete; cauchy_in]);;
 
 let CAUCHY_IN_SUBSEQUENCE = prove
  (`!m (x:num->A) r.
@@ -20369,7 +20083,7 @@ let CAUCHY_IN_INTERLEAVING_GEN = prove
       (!m n. ODD m /\ ODD n ==> P m n) /\
       (!m n. EVEN m /\ ODD n ==> P m n)
       ==> (!m n. P m n)`) THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[MDIST_SYM]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[MDIST_SYM]; ALL_TAC] THEN
     REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
     REWRITE_TAC[MESON[EVEN_EXISTS; ODD_EXISTS; ADD1]
      `((!n. EVEN n ==> P n) <=> (!n. P(2 * n))) /\
@@ -20499,7 +20213,7 @@ let MCOMPLETE_NEST_SING = prove
    `l IN s /\ (!l'. ~(l' = l) ==> ~(l' IN s)) ==> s = {l}`) THEN
   ASM_REWRITE_TAC[] THEN X_GEN_TAC `l':A` THEN REPEAT DISCH_TAC THEN
   FIRST_ASSUM(MP_TAC o SPEC `mdist m (l:A,l') / &3`) THEN ANTS_TAC THENL
-   [ASM_SMT_TAC[MDIST_POS_EQ; REAL_ARITH `&0 < e / &3 <=> &0 < e`];
+   [ASM_MESON_TAC[MDIST_POS_EQ; REAL_ARITH `&0 < e / &3 <=> &0 < e`];
     REWRITE_TAC[NOT_EXISTS_THM]] THEN
   MAP_EVERY X_GEN_TAC [`n:num`; `a:A`] THEN REWRITE_TAC[SUBSET; IN_MCBALL] THEN
   DISCH_THEN(fun th -> MP_TAC(SPEC `l':A` th) THEN MP_TAC(SPEC `l:A` th)) THEN
@@ -20660,7 +20374,7 @@ let MCOMPLETE_UNION = prove
   X_GEN_TAC `l:A` THEN
   ASM_REWRITE_TAC[MTOPOLOGY_SUBMETRIC; LIMIT_SUBTOPOLOGY] THEN
   STRIP_TAC THEN ASM_REWRITE_TAC[IN_UNION; EVENTUALLY_TRUE] THEN
-  MATCH_MP_TAC CAUCHY_IN_CONVERGENT_SUBSEQUENCE THEN ASM_SMT_TAC[]);;
+  MATCH_MP_TAC CAUCHY_IN_CONVERGENT_SUBSEQUENCE THEN ASM_MESON_TAC[]);;
 
 let MCOMPLETE_UNIONS = prove
  (`!m s. FINITE s /\ (!t. t IN s ==> mcomplete(submetric m t))
@@ -20798,7 +20512,7 @@ let TOTALLY_BOUNDED_IN_SEQUENTIALLY = prove
     DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_TAC `N:num`) ASSUME_TAC) THEN
     EXISTS_TAC `MAX M N` THEN
     ASM_REWRITE_TAC[ARITH_RULE `MAX M N <= n <=> M <= n /\ N <= n`] THEN
-    ASM_SMT_TAC [LE_TRANS]] THEN
+    ASM_METIS_TAC [LE_TRANS]] THEN
   MAP_EVERY X_GEN_TAC [`d:num`; `r:num->num`] THEN
   ABBREV_TAC `y:num->A = (x:num->A) o (r:num->num)` THEN
   FIRST_X_ASSUM(MP_TAC o ISPEC `r:num->num` o MATCH_MP (MESON[]
@@ -20829,7 +20543,7 @@ let TOTALLY_BOUNDED_IN_SEQUENTIALLY = prove
   REWRITE_TAC[IN_MBALL] THEN
   SUBGOAL_THEN
    `(z:A) IN mspace m /\ x((r:num->num) p) IN mspace m /\ x(r q) IN mspace m`
-  MP_TAC THENL [ASM_SMT_TAC[]; CONV_TAC METRIC_ARITH]);;
+  MP_TAC THENL [ASM SET_TAC[]; CONV_TAC METRIC_ARITH]);;
 
 let TOTALLY_BOUNDED_IN_SUBSET = prove
  (`!m s t:A->bool.
@@ -21142,7 +20856,7 @@ let [COMPACT_IN_EQ_BOLZANO_WEIERSTRASS;
   MAP_EVERY X_GEN_TAC [`m:A metric`; `s:A->bool`] THEN
   ASM_CASES_TAC `(s:A->bool) SUBSET mspace m` THENL
    [ASM_REWRITE_TAC[];
-    ASM_SMT_TAC[COMPACT_IN_SUBSET_TOPSPACE; TOPSPACE_MTOPOLOGY]] THEN
+    ASM_MESON_TAC[COMPACT_IN_SUBSET_TOPSPACE; TOPSPACE_MTOPOLOGY]] THEN
   REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
   REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC] THEN MATCH_MP_TAC(TAUT
    `(p ==> q) /\ (q ==> r) /\ (r ==> s) /\ (r ==> t) /\ (s /\ t ==> p)
@@ -21180,7 +20894,7 @@ let [COMPACT_IN_EQ_BOLZANO_WEIERSTRASS;
      [FIRST_X_ASSUM(MP_TAC o SPEC `b:A->bool`) THEN
       ASM_REWRITE_TAC[OPEN_IN_MTOPOLOGY; SUBSET; IN_MBALL] THEN
       DISCH_THEN(CONJUNCTS_THEN (MP_TAC o SPEC `l:A`)) THEN
-      ASM_SMT_TAC[MDIST_SYM];
+      ASM_MESON_TAC[MDIST_SYM];
       ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [LIMIT_METRIC]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `e / &2`)) THEN
@@ -21239,7 +20953,7 @@ let COMPACT_SPACE_EQ_BOLZANO_WEIERSTRASS = prove
   GEN_TAC THEN REWRITE_TAC[TOPSPACE_MTOPOLOGY; SUBSET_REFL] THEN
   REWRITE_TAC[derived_set_of; TOPSPACE_MTOPOLOGY] THEN
   REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; IN_INTER; IN_ELIM_THM] THEN
-  AP_TERM_TAC THEN ABS_TAC THEN SMT_TAC[]);;
+  AP_TERM_TAC THEN ABS_TAC THEN SET_TAC[]);;
 
 let COMPACT_SPACE_NEST = prove
  (`!m:A metric.
@@ -21568,7 +21282,7 @@ let CONTINUOUS_MAP_EQ_TOPCONTINUOUS_AT = prove
    ASM_SIMP_TAC[IN_ELIM_THM];
    ALL_TAC] THEN
   SIMP_TAC[continuous_map; topcontinuous_at; SUBSET] THEN
-  INTRO_TAC "hp1" THEN
+  INTRO_TAC "hp1" THEN CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   INTRO_TAC "![v]; v" THEN ONCE_REWRITE_TAC[OPEN_IN_SUBOPEN] THEN
   REWRITE_TAC[IN_ELIM_THM] THEN INTRO_TAC "!x; x1 x2" THEN
   REMOVE_THEN "hp1" (MP_TAC o SPEC `x:A`) THEN ASM_SIMP_TAC[] THEN
@@ -21583,8 +21297,9 @@ let CONTINUOUS_MAP_ATPOINTOF = prove
  (`!top top' f:A->B.
         continuous_map (top,top') f <=>
         !x. x IN topspace top ==> limit top' f (f x) (atpointof top x)`,
-  SMT_TAC[CONTINUOUS_MAP_EQ_TOPCONTINUOUS_AT; TOPCONTINUOUS_AT_ATPOINTOF;
-          limit]);;
+  REPEAT STRIP_TAC THEN REWRITE_TAC[CONTINUOUS_MAP_EQ_TOPCONTINUOUS_AT] THEN
+  ASM_SIMP_TAC[TOPCONTINUOUS_AT_ATPOINTOF] THEN
+  REWRITE_TAC[limit] THEN SET_TAC[]);;
 
 let LIMIT_CONTINUOUS_MAP = prove
  (`!top top' (f:A->B) a b.
@@ -21789,7 +21504,7 @@ let CONTINUOUS_MAP_TO_METRIC = prove
    ASM_SIMP_TAC[OPEN_IN_MBALL; CENTRE_IN_MBALL];
    INTRO_TAC "A; !x; x" THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
    [ASM_MESON_TAC[REAL_LT_01; IN_MBALL];
-    ASM_SMT_TAC[OPEN_IN_MTOPOLOGY; SUBSET]]]);;
+    ASM_MESON_TAC[OPEN_IN_MTOPOLOGY; SUBSET]]]);;
 
 let CONTINUOUS_MAP_FROM_METRIC = prove
  (`!m top f:A->B.
@@ -22274,7 +21989,7 @@ let REAL_SUMMABLE_CAUCHY = prove
   ONCE_REWRITE_TAC[MESON[LE_CASES; REAL_ABS_SUB]
    `(!x y:num. P x /\ P y ==> abs(f y - f x):real < e) <=>
     (!x y. x <= y ==> P x /\ P y ==> abs(f y - f x) < e)`] THEN
-  SIMP_TAC[lemma; SMT[NUMSEG_EMPTY; INTER_EMPTY; SUM_CLAUSES; REAL_ABS_0]
+  SIMP_TAC[lemma; MESON[NUMSEG_EMPTY; INTER_EMPTY; SUM_CLAUSES; REAL_ABS_0]
    `!e. &0 < e ==> (P ==> abs(sum (s INTER (m..n)) f) < e <=>
                     P ==> n < m \/ abs(sum (s INTER (m..n)) f) < e)`] THEN
   REWRITE_TAC[GE; NOT_LT; IMP_IMP; TAUT `a ==> b \/ c <=> a /\ ~b ==> c`] THEN
@@ -22531,7 +22246,7 @@ let PATH_CONNECTED_IN_EUCLIDEANREAL_INTERVAL = prove
        (&0 <= t * (x - y) \/ &0 <= (&1 - t) * (y - x))
        ==> min x y <= (&1 - t) * x + t * y /\
            (&1 - t) * x + t * y <= max x y`) THEN
-  ASM_SMT_TAC[REAL_SUB_LE; REAL_LE_MUL;
+  ASM_MESON_TAC[REAL_SUB_LE; REAL_LE_MUL;
                 REAL_ARITH `&0 <= x - y \/ &0 <= y - x`]);;
 
 let PATH_CONNECTED_IN_PATH_IMAGE = prove
@@ -22762,7 +22477,10 @@ let PATH_COMPONENT_IN_TOPSPACE = prove
 
 let PATH_COMPONENT_OF_REFL = prove
  (`!top x:A. path_component_of top x x <=> x IN topspace top`,
-  SMT_TAC[PATH_COMPONENT_IN_TOPSPACE; PATH_IN_CONST; path_component_of]);;
+  REPEAT GEN_TAC THEN
+  EQ_TAC THENL [MESON_TAC[PATH_COMPONENT_IN_TOPSPACE]; DISCH_TAC] THEN
+  REWRITE_TAC[path_component_of] THEN
+  EXISTS_TAC `(\t. x):real->A` THEN ASM_REWRITE_TAC[PATH_IN_CONST]);;
 
 let PATH_COMPONENT_OF_SYM = prove
  (`!top x y:A. path_component_of top x y <=> path_component_of top y x`,
@@ -22849,7 +22567,9 @@ let PATH_COMPONENT_OF_SET_ALT = prove
  (`!top x:A.
          path_component_of top x =
          {y | ?t. path_connected_in top t /\ x IN t /\ y IN t}`,
-  SMT_TAC[IN; PATH_COMPONENT_OF]);;
+  REPEAT GEN_TAC THEN GEN_REWRITE_TAC I [EXTENSION] THEN
+  GEN_TAC THEN GEN_REWRITE_TAC LAND_CONV [IN] THEN
+  REWRITE_TAC[PATH_COMPONENT_OF; IN_ELIM_THM]);;
 
 let PATH_COMPONENT_OF_SUBTOPOLOGY_EQ = prove
  (`!top u x:A.
@@ -22922,14 +22642,16 @@ let PATH_COMPONENT_OF_DISJOINT = prove
  (`!top x y:A.
         DISJOINT (path_component_of top x) (path_component_of top y) <=>
         ~(path_component_of top x y)`,
-  SMT_TAC[DISJOINT; IN; PATH_COMPONENT_OF_SYM; PATH_COMPONENT_OF_TRANS]);;
+  REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
+  REWRITE_TAC[IN] THEN
+  MESON_TAC[PATH_COMPONENT_OF_SYM; PATH_COMPONENT_OF_TRANS]);;
 
 let PATH_COMPONENT_OF_EQ = prove
  (`!top x y:A.
         path_component_of top x = path_component_of top y <=>
         ~(x IN topspace top) /\ ~(y IN topspace top) \/
         x IN topspace top /\ y IN topspace top /\ path_component_of top x y`,
-  SMT_TAC[PATH_COMPONENT_OF_REFL; PATH_COMPONENT_OF_EQUIV;
+  MESON_TAC[PATH_COMPONENT_OF_REFL; PATH_COMPONENT_OF_EQUIV;
             PATH_COMPONENT_OF_EQ_EMPTY]);;
 
 let PATH_CONNECTED_IN_PATH_COMPONENT_OF = prove
@@ -23039,7 +22761,9 @@ let PATH_CONNECTED_IN_UNION = prove
  (`!top s t:A->bool.
         path_connected_in top s /\ path_connected_in top t /\ ~(s INTER t = {})
         ==> path_connected_in top (s UNION t)`,
-  SMT_TAC[INTERS_2; PATH_CONNECTED_IN_UNIONS; UNIONS_2]);;
+  REWRITE_TAC[GSYM UNIONS_2; GSYM INTERS_2] THEN
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC PATH_CONNECTED_IN_UNIONS THEN
+  ASM SET_TAC[]);;
 
 let PATH_CONNECTED_SPACE_IFF_COMPONENTS_EQ = prove
  (`!top:A topology.
@@ -23070,7 +22794,7 @@ let PATH_COMPONENTS_OF_SUBSET_SING = prove
   ASM_SIMP_TAC[PATH_COMPONENTS_OF_EMPTY_SPACE; EMPTY_SUBSET] THEN
   ASM_REWRITE_TAC[PATH_COMPONENTS_OF_EQ_EMPTY; SET_RULE
    `s SUBSET {a} <=> s = {} \/ s = {a}`] THEN
-  SMT_TAC[UNIONS_PATH_COMPONENTS_OF; UNIONS_1]);;
+  MESON_TAC[UNIONS_PATH_COMPONENTS_OF; UNIONS_1]);;
 
 let PATH_CONNECTED_SPACE_IFF_COMPONENTS_SUBSET_SING = prove
  (`!top:A topology.
@@ -23180,7 +22904,9 @@ let CARD_LE_PATH_COMPONENTS_OF_TOPSPACE = prove
 let FINITE_PATH_COMPONENTS_OF_FINITE = prove
  (`!top:A topology.
         FINITE(topspace top) ==> FINITE(path_components_of top)`,
-  SMT_TAC[CARD_LE_FINITE; CARD_LE_PATH_COMPONENTS_OF_TOPSPACE]);;
+  GEN_TAC THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] CARD_LE_FINITE) THEN
+  REWRITE_TAC[CARD_LE_PATH_COMPONENTS_OF_TOPSPACE]);;
 
 let PATH_COMPONENT_OF_UNIQUE = prove
  (`!top c x:A.
@@ -23727,7 +23453,7 @@ let INJECTIVE_EQ_REAL_OPEN_MAP_EUCLIDEANREAL = prove
            [ASM_REWRITE_TAC[ENDS_IN_REAL_INTERVAL] THEN
             ASM_MESON_TAC[IMAGE_EQ_EMPTY; REAL_INTERVAL_NE_EMPTY;
                           REAL_LT_LE];
-            REWRITE_TAC[IN_IMAGE] THEN MATCH_MP_TAC(SMT[]
+            REWRITE_TAC[IN_IMAGE] THEN MATCH_MP_TAC(SET_RULE
              `f a = f b /\ ~(u = v) ==>
               (?x. u = f x /\ x IN s) /\ (?x. v = f x /\ x IN s)
               ==> ?x. x IN s DIFF {a,b} /\ f x IN {u,v}`) THEN
@@ -23788,7 +23514,7 @@ let NORMAL_SPACE_RETRACTION_MAP_IMAGE = prove
     `{x | x IN topspace top' /\ (r':B->A) x IN v}`] THEN
   GEN_REWRITE_TAC I [CONJ_ASSOC] THEN CONJ_TAC THENL
    [CONJ_TAC THEN MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET)) THEN
     REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
     RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[]]);;
@@ -23846,7 +23572,7 @@ let NORMAL_SPACE_CLOSURES = prove
                         t SUBSET v /\
                         DISJOINT u v`,
   GEN_TAC THEN REWRITE_TAC[normal_space] THEN EQ_TAC THENL
-   [DISCH_TAC; SMT_TAC[CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]] THEN
+   [DISCH_TAC; METIS_TAC[CLOSURE_OF_CLOSED_IN; CLOSED_IN_SUBSET]] THEN
   MAP_EVERY X_GEN_TAC [`s:A->bool`; `t:A->bool`] THEN STRIP_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPECL
    [`top closure_of s:A->bool`; `top closure_of t:A->bool`]) THEN
@@ -24005,7 +23731,7 @@ let NORMAL_SPACE_FSIGMAS = prove
                         t SUBSET v /\
                         DISJOINT u v`,
   GEN_TAC THEN REWRITE_TAC[normal_space] THEN EQ_TAC THENL
-   [ALL_TAC; SMT_TAC[CLOSED_IMP_FSIGMA_IN; SEPARATED_IN_CLOSED_SETS]] THEN
+   [ALL_TAC; METIS_TAC[CLOSED_IMP_FSIGMA_IN; SEPARATED_IN_CLOSED_SETS]] THEN
   DISCH_TAC THEN MAP_EVERY X_GEN_TAC [`s:A->bool`; `t:A->bool`] THEN
   REWRITE_TAC[separated_in] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `t:A->bool`] FSIGMA_IN_ASCENDING) THEN
@@ -24048,7 +23774,7 @@ let NORMAL_SPACE_FSIGMAS = prove
      (fun th -> GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [SYM th]) THEN
     REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM; IN_DIFF; IN_UNIV] THEN
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+    (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
     DISCH_THEN(X_CHOOSE_THEN `m:num` (MP_TAC o CONJUNCT2)) THENL
      [MP_TAC(ISPECL
        [`top:A topology`; `(v':num->A->bool) m`; `(v:num->A->bool) m`]
@@ -24138,7 +23864,7 @@ let HOMEOMORPHIC_HEREDITARILY_NORMAL_SPACE = prove
       top homeomorphic_space top'
       ==> (hereditarily normal_space top <=> hereditarily normal_space top')`,
   REWRITE_TAC[homeomorphic_space; HOMEOMORPHIC_MAPS_MAP] THEN
-  SMT_TAC[HEREDITARILY_NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE;
+  MESON_TAC[HEREDITARILY_NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE;
             HOMEOMORPHIC_IMP_SURJECTIVE_MAP;
             HOMEOMORPHIC_IMP_CONTINUOUS_MAP;
             HOMEOMORPHIC_IMP_CLOSED_MAP]);;
@@ -24236,25 +23962,25 @@ let URYSOHN_LEMMA = prove
   SUBGOAL_THEN `!r. r IN dint ==> open_in top ((g:real->A->bool) r)`
   ASSUME_TAC THENL
    [X_GEN_TAC `r:real` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `&0 < r \/ r < &1` MP_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    SUBGOAL_THEN `&0 < r \/ r < &1` MP_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     SUBGOAL_THEN `r IN real_interval[&0,&1]` MP_TAC THENL
-     [ASM_SMT_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC];
+     [ASM SET_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC];
     ALL_TAC] THEN
   REPEAT CONJ_TAC THENL
    [ALL_TAC;
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_SMT_TAC[SUBSET; CLOSED_IN_SUBSET];
+     [ASM_MESON_TAC[SUBSET; CLOSED_IN_SUBSET];
       ASM_SIMP_TAC[GSYM REAL_LE_ANTISYM]] THEN
     EXPAND_TAC "f" THEN MATCH_MP_TAC INF_LE_ELEMENT THEN CONJ_TAC THENL
      [EXISTS_TAC `&0` THEN REWRITE_TAC[FORALL_IN_INSERT; REAL_POS] THEN
       REWRITE_TAC[FORALL_IN_GSPEC] THEN
       UNDISCH_TAC `dint SUBSET real_interval[&0,&1]` THEN
       SIMP_TAC[IN_REAL_INTERVAL; IN_ELIM_THM; SUBSET];
-      REWRITE_TAC[IN_INSERT; IN_ELIM_THM] THEN ASM_SMT_TAC[]];
+      REWRITE_TAC[IN_INSERT; IN_ELIM_THM] THEN ASM SET_TAC[]];
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-     [ASM_SMT_TAC[SUBSET; CLOSED_IN_SUBSET];
+     [ASM_MESON_TAC[SUBSET; CLOSED_IN_SUBSET];
       ASM_SIMP_TAC[GSYM REAL_LE_ANTISYM]] THEN
     EXPAND_TAC "f" THEN MATCH_MP_TAC REAL_LE_INF THEN
     REWRITE_TAC[NOT_INSERT_EMPTY; FORALL_IN_INSERT; REAL_LE_REFL] THEN
@@ -24267,7 +23993,7 @@ let URYSOHN_LEMMA = prove
     REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
     MATCH_MP_TAC(SET_RULE
      `x IN t /\ g SUBSET g' ==> g' SUBSET u DIFF t ==> ~(x IN g)`) THEN
-    ASM_SMT_TAC[OPEN_IN_SUBSET; CLOSURE_OF_SUBSET]] THEN
+    ASM_MESON_TAC[OPEN_IN_SUBSET; CLOSURE_OF_SUBSET]] THEN
   MP_TAC(GEN `z:A`
    (SPEC `&1 INSERT {r | r IN dint /\ z IN (g:real->A->bool) r}` INF)) THEN
   FIRST_ASSUM(fun th ->
@@ -24294,7 +24020,7 @@ let URYSOHN_LEMMA = prove
     REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
     MP_TAC(ISPECL [`top:A topology`; `(g:real->A->bool) s`]
       CLOSURE_OF_SUBSET) THEN
-    ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM_SMT_TAC[];
+    ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM SET_TAC[];
     REMOVE_THEN "*" (K ALL_TAC)] THEN
   REWRITE_TAC[GSYM MTOPOLOGY_REAL_EUCLIDEAN_METRIC] THEN
   REWRITE_TAC[CONTINUOUS_MAP_TO_METRIC; IN_MBALL; REAL_EUCLIDEAN_METRIC] THEN
@@ -24358,7 +24084,7 @@ let URYSOHN_LEMMA = prove
       FIRST_X_ASSUM(MP_TAC o SPECL [`r:real`; `&1 - r`] o CONJUNCT2) THEN
       ANTS_TAC THENL
        [ASM_REWRITE_TAC[REAL_SUB_LT] THEN
-        ASM_SMT_TAC[SUBSET; IN_REAL_INTERVAL];
+        ASM_MESON_TAC[SUBSET; IN_REAL_INTERVAL];
         DISCH_THEN(X_CHOOSE_THEN `r':real` STRIP_ASSUME_TAC)] THEN
       SUBGOAL_THEN `(f:A->real) x <= r'` MP_TAC THENL
        [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
@@ -24368,13 +24094,13 @@ let URYSOHN_LEMMA = prove
        [FIRST_X_ASSUM MATCH_MP_TAC THEN
         MP_TAC(ISPECL [`top:A topology`; `(g:real->A->bool) r`]
                 CLOSURE_OF_SUBSET) THEN
-        ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM_SMT_TAC[];
+        ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM SET_TAC[];
         SUBGOAL_THEN `(f:A->real) y <= &1` MP_TAC THENL
-         [ASM_SMT_TAC[SUBSET; IN_REAL_INTERVAL]; ASM_REAL_ARITH_TAC]]];
+         [ASM_MESON_TAC[SUBSET; IN_REAL_INTERVAL]; ASM_REAL_ARITH_TAC]]];
     ALL_TAC] THEN
   FIRST_ASSUM(CONJUNCTS_THEN(MP_TAC o SPECL [`(f:A->real) x`; `e / &2`])) THEN
   SUBGOAL_THEN `&0 <= (f:A->real) x /\ f x <= &1` STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[SUBSET; IN_REAL_INTERVAL]; ALL_TAC] THEN
+   [ASM_MESON_TAC[SUBSET; IN_REAL_INTERVAL]; ALL_TAC] THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
   X_GEN_TAC `r':real` THEN STRIP_TAC THEN
   ANTS_TAC THENL [ASM_REAL_ARITH_TAC; REWRITE_TAC[LEFT_IMP_EXISTS_THM]] THEN
@@ -24389,7 +24115,7 @@ let URYSOHN_LEMMA = prove
       SPECL [`r:real`; `f(x:A) - r:real`] o CONJUNCT2) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[REAL_SUB_LT] THEN CONJ_TAC THENL
-       [ASM_SMT_TAC[SUBSET; IN_REAL_INTERVAL]; ASM_REAL_ARITH_TAC];
+       [ASM_MESON_TAC[SUBSET; IN_REAL_INTERVAL]; ASM_REAL_ARITH_TAC];
       DISCH_THEN(X_CHOOSE_THEN `r'':real` STRIP_ASSUME_TAC)] THEN
     SUBGOAL_THEN `(f:A->real) x <= r''` MP_TAC THENL
      [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM SET_TAC[];
@@ -24405,7 +24131,7 @@ let URYSOHN_LEMMA = prove
     ASM_REWRITE_TAC[] THEN
     MP_TAC(ISPECL [`top:A topology`; `(g:real->A->bool) r`]
               CLOSURE_OF_SUBSET) THEN
-    ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM_SMT_TAC[]]);;
+    ASM_SIMP_TAC[OPEN_IN_SUBSET] THEN ASM SET_TAC[]]);;
 
 let URYSOHN_LEMMA_ALT = prove
  (`!(top:A topology) s t a b.
@@ -24418,7 +24144,7 @@ let URYSOHN_LEMMA_ALT = prove
   MATCH_MP_TAC REAL_WLOG_LE THEN CONJ_TAC THENL
    [REPEAT GEN_TAC THEN
     GEN_REWRITE_TAC LAND_CONV [SWAP_FORALL_THM] THEN
-    REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN SMT_TAC[DISJOINT_SYM];
+    REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN MESON_TAC[DISJOINT_SYM];
     REWRITE_TAC[RIGHT_IMP_FORALL_THM; IMP_IMP] THEN REPEAT GEN_TAC THEN
     DISCH_THEN(MP_TAC o MATCH_MP URYSOHN_LEMMA) THEN
     REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN MESON_TAC[]]);;
@@ -24723,7 +24449,7 @@ let TIETZE_EXTENSION_REALINTERVAL = prove
     SUBGOAL_THEN
      `z <= z + h x * (g x - z) /\ z + h x * ((g:A->real) x - z) <= g x \/
       g x <= z + h x * (g x - z) /\ z + h x * (g x - z) <= z`
-    MP_TAC THENL [ALL_TAC; ASM_SMT_TAC[is_realinterval]] THEN
+    MP_TAC THENL [ALL_TAC; ASM_MESON_TAC[is_realinterval]] THEN
     MATCH_MP_TAC(REAL_ARITH
      `abs(x - a) <= abs(b - a) /\ abs(x - b) <= abs(b - a)
       ==> a <= x /\ x <= b \/ b <= x /\ x <= a`) THEN
@@ -24775,7 +24501,8 @@ let NORMAL_SPACE_EQ_TIETZE = prove
 let NORMAL_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
     normal_space top /\ perfect_map(top,top') f ==> normal_space top'`,
-  SMT_TAC[NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE; perfect_map; proper_map]);;
+  REWRITE_TAC[perfect_map; proper_map] THEN
+  MESON_TAC[NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE]);;
 
 let HAUSDORFF_NORMAL_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE = prove
  (`!top top' (f:A->B).
@@ -24796,8 +24523,9 @@ let NORMAL_HAUSDORFF_SPACE_CLOSED_CONTINUOUS_MAP_IMAGE = prove
         continuous_map (top,top') f /\
         IMAGE f (topspace top) = topspace top'
         ==> normal_space top' /\ hausdorff_space top'`,
-  SMT_TAC[HAUSDORFF_IMP_T1_SPACE; NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE;
-          NORMAL_T1_IMP_HAUSDORFF_SPACE; T1_SPACE_CLOSED_MAP_IMAGE]);;
+  MESON_TAC[NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE;
+            NORMAL_T1_IMP_HAUSDORFF_SPACE;
+            T1_SPACE_CLOSED_MAP_IMAGE; HAUSDORFF_IMP_T1_SPACE]);;
 
 let REGULAR_LINDELOF_IMP_NORMAL_SPACE = prove
  (`!top:A topology.
@@ -25030,8 +24758,8 @@ let HEREDITARILY_NORMAL_SPACE_PERFECT_MAP_IMAGE = prove
  (`!top top' (f:A->B).
     hereditarily normal_space top /\ perfect_map(top,top') f
     ==> hereditarily normal_space top'`,
-  SMT_TAC[HEREDITARILY_NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE; perfect_map;
-          proper_map]);;
+  REWRITE_TAC[perfect_map; proper_map] THEN
+  MESON_TAC[HEREDITARILY_NORMAL_SPACE_CONTINUOUS_CLOSED_MAP_IMAGE]);;
 
 let REGULAR_SECOND_COUNTABLE_IMP_HEREDITARILY_NORMAL_SPACE = prove
  (`!top:A topology.
@@ -25088,7 +24816,7 @@ let HOMEOMORPHIC_COMPLETELY_REGULAR_SPACE = prove
     EXISTS_TAC `(h:B->real) o (f:A->B)`] THEN
   ASM_REWRITE_TAC[o_THM] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[HOMEOMORPHIC_EQ_EVERYTHING_MAP]) THEN
-  (CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]; ASM SET_TAC[]]));;
+  (CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]; ASM SET_TAC[]]));;
 
 let COMPLETELY_REGULAR_SPACE_ALT = prove
  (`!top:A topology.
@@ -25290,7 +25018,7 @@ let LOCALLY_COMPACT_REGULAR_IMP_COMPLETELY_REGULAR_SPACE = prove
     DISCH_THEN(X_CHOOSE_THEN `g:A->real` STRIP_ASSUME_TAC)] THEN
   EXISTS_TAC `\x. if x IN m then (g:A->real) x else &1` THEN
   ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [ALL_TAC; REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM_SMT_TAC[]] THEN
+   [ALL_TAC; REPEAT STRIP_TAC THEN COND_CASES_TAC THEN ASM SET_TAC[]] THEN
   CONJ_TAC THENL
    [ALL_TAC; ASM_MESON_TAC[ENDS_IN_UNIT_REAL_INTERVAL]] THEN
   REWRITE_TAC[CONTINUOUS_MAP_CLOSED_IN; TOPSPACE_EUCLIDEANREAL; IN_UNIV] THEN
@@ -25302,10 +25030,10 @@ let LOCALLY_COMPACT_REGULAR_IMP_COMPLETELY_REGULAR_SPACE = prove
   SUBST1_TAC THENL
    [REWRITE_TAC[EXTENSION; IN_UNION; IN_ELIM_THM; IN_DIFF] THEN
     X_GEN_TAC `y:A` THEN ASM_CASES_TAC `(y:A) IN m` THEN
-    ASM_REWRITE_TAC[] THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    ASM_REWRITE_TAC[] THENL [ALL_TAC; ASM SET_TAC[]] THEN
     COND_CASES_TAC THEN ASM_REWRITE_TAC[IN_DIFF; NOT_IN_EMPTY] THEN
     FIRST_X_ASSUM(MP_TAC o MATCH_MP COMPACT_IN_SUBSET_TOPSPACE) THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     MATCH_MP_TAC CLOSED_IN_UNION THEN CONJ_TAC THENL
      [MATCH_MP_TAC CLOSED_IN_TRANS_FULL THEN EXISTS_TAC `m:A->bool` THEN
       ASM_REWRITE_TAC[] THEN
@@ -25424,7 +25152,7 @@ let COMPLETELY_REGULAR_SPACE_PRODUCT_TOPOLOGY = prove
     REWRITE_TAC[REAL_ARITH `&1 - x = &1 <=> x = &0`] THEN
     ASM_SIMP_TAC[PRODUCT_EQ_0; REAL_ARITH `&1 - x = &0 <=> x = &1`] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `y:K->A` o GEN_REWRITE_RULE I [SUBSET]) THEN
-    ASM_REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM_SMT_TAC[]]);;
+    ASM_REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM_MESON_TAC[]]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Locally path-connected spaces.                                            *)
@@ -25516,7 +25244,7 @@ let LOCALLY_PATH_CONNECTED_SPACE_OPEN_PATH_COMPONENTS = prove
 let OPEN_IN_PATH_COMPONENT_OF_LOCALLY_PATH_CONNECTED_SPACE = prove
  (`!top x:A. locally_path_connected_space top
              ==> open_in top (path_component_of top x)`,
-  SMT_TAC[LOCALLY_PATH_CONNECTED_SPACE_EQ_OPEN_PATH_COMPONENT_OF;
+  METIS_TAC[LOCALLY_PATH_CONNECTED_SPACE_EQ_OPEN_PATH_COMPONENT_OF;
             SUBTOPOLOGY_TOPSPACE; OPEN_IN_TOPSPACE;
             OPEN_IN_EMPTY; PATH_COMPONENT_OF_EQ_EMPTY]);;
 
@@ -25650,7 +25378,7 @@ let LOCALLY_PATH_CONNECTED_SPACE_QUOTIENT_MAP_IMAGE = prove
       GEN_REWRITE_TAC I [IN] THEN REWRITE_TAC[PATH_COMPONENT_OF_REFL]]] THEN
   ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER; IN_ELIM_THM] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP PATH_COMPONENTS_OF_SUBSET) THEN
-  ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; SUBSET_INTER] THEN ASM_SMT_TAC[]);;
+  ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; SUBSET_INTER] THEN ASM SET_TAC[]);;
 
 let HOMEOMORPHIC_LOCALLY_PATH_CONNECTED_SPACE = prove
  (`!(top:A topology) (top':B topology).
@@ -25905,7 +25633,7 @@ let LOCALLY_PATH_CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
         ASM_REWRITE_TAC[PATH_CONNECTED_IN_TOPSPACE; SUBSET_REFL] THEN
         REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
         RULE_ASSUM_TAC(REWRITE_RULE[cartesian_product; IN_ELIM_THM]) THEN
-        ASM_SMT_TAC[]];
+        ASM SET_TAC[]];
       GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
       REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM]] THEN
     MAP_EVERY X_GEN_TAC [`u:K->A->bool`; `c:K->A->bool`] THEN DISCH_TAC THEN
@@ -25918,12 +25646,12 @@ let LOCALLY_PATH_CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
      [DISJ2_TAC THEN ASM_SIMP_TAC[] THEN MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `{i | i IN k /\ ~path_connected_space (tops i)} UNION
                   {i | i IN k /\ ~((w:K->A->bool) i = topspace (tops i))}` THEN
-      ASM_REWRITE_TAC[FINITE_UNION] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[FINITE_UNION] THEN ASM SET_TAC[];
       UNDISCH_TAC `(z:K->A) IN cartesian_product k w` THEN
-      REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+      REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM SET_TAC[];
       TRANS_TAC SUBSET_TRANS `cartesian_product k (w:K->A->bool)` THEN
       ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN
-      ASM_SMT_TAC[]]]);;
+      ASM SET_TAC[]]]);;
 
 let LOCALLY_PATH_CONNECTED_SPACE_SUM_TOPOLOGY = prove
  (`!k (top:K->A topology).
@@ -26056,7 +25784,7 @@ let LOCALLY_CONNECTED_SPACE_OPEN_CONNECTED_COMPONENTS = prove
 let OPEN_IN_CONNECTED_COMPONENT_OF_LOCALLY_CONNECTED_SPACE = prove
  (`!top x:A. locally_connected_space top
              ==> open_in top (connected_component_of top x)`,
-  SMT_TAC[LOCALLY_CONNECTED_SPACE_EQ_OPEN_CONNECTED_COMPONENT_OF;
+  METIS_TAC[LOCALLY_CONNECTED_SPACE_EQ_OPEN_CONNECTED_COMPONENT_OF;
             SUBTOPOLOGY_TOPSPACE; OPEN_IN_TOPSPACE;
             OPEN_IN_EMPTY; CONNECTED_COMPONENT_OF_EQ_EMPTY]);;
 
@@ -26173,7 +25901,7 @@ let LOCALLY_CONNECTED_SPACE_QUOTIENT_MAP_IMAGE = prove
       REWRITE_TAC[CONNECTED_COMPONENT_OF_REFL]]] THEN
   ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER; IN_ELIM_THM] THEN
   FIRST_ASSUM(MP_TAC o MATCH_MP CONNECTED_COMPONENTS_OF_SUBSET) THEN
-  ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; SUBSET_INTER] THEN ASM_SMT_TAC[]);;
+  ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; SUBSET_INTER] THEN ASM SET_TAC[]);;
 
 let LOCALLY_CONNECTED_SPACE_RETRACTION_MAP_IMAGE = prove
  (`!top top' (r:A->B).
@@ -26417,7 +26145,7 @@ let LOCALLY_CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
         ASM_REWRITE_TAC[CONNECTED_IN_TOPSPACE; SUBSET_REFL] THEN
         REWRITE_TAC[OPEN_IN_TOPSPACE] THEN
         RULE_ASSUM_TAC(REWRITE_RULE[cartesian_product; IN_ELIM_THM]) THEN
-        ASM_SMT_TAC[]];
+        ASM SET_TAC[]];
       GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
       REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM]] THEN
     MAP_EVERY X_GEN_TAC [`u:K->A->bool`; `c:K->A->bool`] THEN DISCH_TAC THEN
@@ -26430,12 +26158,12 @@ let LOCALLY_CONNECTED_SPACE_PRODUCT_TOPOLOGY = prove
      [DISJ2_TAC THEN ASM_SIMP_TAC[] THEN MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `{i | i IN k /\ ~connected_space (tops i)} UNION
                   {i | i IN k /\ ~((w:K->A->bool) i = topspace (tops i))}` THEN
-      ASM_REWRITE_TAC[FINITE_UNION] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[FINITE_UNION] THEN ASM SET_TAC[];
       UNDISCH_TAC `(z:K->A) IN cartesian_product k w` THEN
-      REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+      REWRITE_TAC[cartesian_product; IN_ELIM_THM] THEN ASM SET_TAC[];
       TRANS_TAC SUBSET_TRANS `cartesian_product k (w:K->A->bool)` THEN
       ASM_REWRITE_TAC[] THEN REWRITE_TAC[SUBSET_CARTESIAN_PRODUCT] THEN
-      ASM_SMT_TAC[]]]);;
+      ASM SET_TAC[]]]);;
 
 let LOCALLY_CONNECTED_SPACE_SUM_TOPOLOGY = prove
  (`!k (top:K->A topology).
@@ -26599,7 +26327,9 @@ let QUASI_COMPONENT_OF_DISJOINT = prove
         DISJOINT (quasi_component_of top x)
                  (quasi_component_of top y) <=>
         ~(quasi_component_of top x y)`,
-  SMT_TAC[DISJOINT; IN; QUASI_COMPONENT_OF_SYM; QUASI_COMPONENT_OF_TRANS]);;
+  REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
+  REWRITE_TAC[IN] THEN
+  MESON_TAC[QUASI_COMPONENT_OF_SYM; QUASI_COMPONENT_OF_TRANS]);;
 
 let QUASI_COMPONENT_OF_EQ = prove
  (`!top x y:A.
@@ -26607,7 +26337,7 @@ let QUASI_COMPONENT_OF_EQ = prove
         ~(x IN topspace top) /\ ~(y IN topspace top) \/
         x IN topspace top /\ y IN topspace top /\
         quasi_component_of top x y`,
-  SMT_TAC[QUASI_COMPONENT_OF_REFL; QUASI_COMPONENT_OF_EQUIV;
+  MESON_TAC[QUASI_COMPONENT_OF_REFL; QUASI_COMPONENT_OF_EQUIV;
             QUASI_COMPONENT_OF_EQ_EMPTY]);;
 
 let UNIONS_QUASI_COMPONENTS_OF = prove
@@ -26753,7 +26483,9 @@ let CARD_LE_QUASI_COMPONENTS_OF_TOPSPACE = prove
 let FINITE_QUASI_COMPONENTS_OF_FINITE = prove
  (`!top:A topology.
         FINITE(topspace top) ==> FINITE(quasi_components_of top)`,
-  SMT_TAC[CARD_LE_FINITE; CARD_LE_QUASI_COMPONENTS_OF_TOPSPACE]);;
+  GEN_TAC THEN
+  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] CARD_LE_FINITE) THEN
+  REWRITE_TAC[CARD_LE_QUASI_COMPONENTS_OF_TOPSPACE]);;
 
 let CONNECTED_IMP_QUASI_COMPONENT_OF = prove
  (`!top x y:A. connected_component_of top x y ==> quasi_component_of top x y`,
@@ -26850,7 +26582,7 @@ let QUASI_COMPONENTS_OF_SUBSET_SING = prove
   ASM_SIMP_TAC[QUASI_COMPONENTS_OF_EMPTY_SPACE; EMPTY_SUBSET] THEN
   ASM_REWRITE_TAC[QUASI_COMPONENTS_OF_EQ_EMPTY; SET_RULE
    `s SUBSET {a} <=> s = {} \/ s = {a}`] THEN
-  SMT_TAC[UNIONS_QUASI_COMPONENTS_OF; UNIONS_1]);;
+  MESON_TAC[UNIONS_QUASI_COMPONENTS_OF; UNIONS_1]);;
 
 let CONNECTED_SPACE_IFF_QUASI_COMPONENTS_SUBSET_SING = prove
  (`!top:A topology.
@@ -26891,7 +26623,9 @@ let QUASI_COMPONENT_NONSEPARATED = prove
         quasi_component_of top x y <=>
         x IN topspace top /\ y IN topspace top /\
         ~(separated_between top {x} {y})`,
-  SMT_TAC[QUASI_COMPONENT_IN_TOPSPACE; SEPARATED_BETWEEN_SINGS]);;
+  REPEAT GEN_TAC THEN
+  REWRITE_TAC[SEPARATED_BETWEEN_SINGS] THEN
+  MESON_TAC[QUASI_COMPONENT_IN_TOPSPACE]);;
 
 let SEPARATED_BETWEEN_QUASI_COMPONENT_POINTWISE_LEFT = prove
  (`!top c s:A->bool.
@@ -27080,7 +26814,7 @@ let QUASI_COMPONENT_OF_CONTINUOUS_IMAGE = prove
         ==> quasi_component_of top' (f x) (f y)`,
   REPEAT GEN_TAC THEN REWRITE_TAC[quasi_component_of] THEN
   STRIP_TAC THEN
-  REPEAT(CONJ_TAC THENL [ASM_SMT_TAC[continuous_map]; ALL_TAC]) THEN
+  REPEAT(CONJ_TAC THENL [ASM_MESON_TAC[continuous_map]; ALL_TAC]) THEN
   X_GEN_TAC `t:B->bool` THEN STRIP_TAC THEN FIRST_X_ASSUM
    (MP_TAC o SPEC `{x | x IN topspace top /\ (f:A->B) x IN t}`) THEN
   ASM_REWRITE_TAC[IN_ELIM_THM] THEN DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
@@ -28126,7 +27860,7 @@ let QUOTIENT_MAP_INTO_K_SPACE = prove
   REWRITE_TAC[K_SPACE] THEN REPEAT STRIP_TAC THEN
   ASM_REWRITE_TAC[QUOTIENT_MAP] THEN X_GEN_TAC `c:B->bool` THEN DISCH_TAC THEN
   EQ_TAC THENL
-   [DISCH_TAC; ASM_SMT_TAC[CLOSED_IN_CONTINUOUS_MAP_PREIMAGE]] THEN
+   [DISCH_TAC; ASM_MESON_TAC[CLOSED_IN_CONTINUOUS_MAP_PREIMAGE]] THEN
   FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
   X_GEN_TAC `k:B->bool` THEN DISCH_TAC THEN
   FIRST_X_ASSUM(MP_TAC o SPEC `k:B->bool`) THEN
@@ -28165,8 +27899,10 @@ let OPEN_MAP_INTO_K_SPACE_EQ = prove
                   ==> open_map
                        (subtopology top {x | x IN topspace top /\ f x IN k},
                         subtopology top' k) f)`,
-  SMT_TAC[OPEN_MAP_IMP_SUBSET_TOPSPACE; OPEN_MAP_INTO_K_SPACE;
-          OPEN_MAP_RESTRICTION]);;
+  REPEAT STRIP_TAC THEN EQ_TAC THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[OPEN_MAP_INTO_K_SPACE] THEN
+  ASM_SIMP_TAC[OPEN_MAP_IMP_SUBSET_TOPSPACE] THEN
+  ASM_SIMP_TAC[OPEN_MAP_RESTRICTION]);;
 
 let CLOSED_MAP_INTO_K_SPACE_EQ = prove
  (`!top top' (f:A->B).
@@ -28177,8 +27913,10 @@ let CLOSED_MAP_INTO_K_SPACE_EQ = prove
                   ==> closed_map
                        (subtopology top {x | x IN topspace top /\ f x IN k},
                         subtopology top' k) f)`,
-  SMT_TAC[CLOSED_MAP_IMP_SUBSET_TOPSPACE; CLOSED_MAP_INTO_K_SPACE;
-          CLOSED_MAP_RESTRICTION]);;
+  REPEAT STRIP_TAC THEN EQ_TAC THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[CLOSED_MAP_INTO_K_SPACE] THEN
+  ASM_SIMP_TAC[CLOSED_MAP_IMP_SUBSET_TOPSPACE] THEN
+  ASM_SIMP_TAC[CLOSED_MAP_RESTRICTION]);;
 
 let PROPER_MAP_INTO_K_SPACE = prove
  (`!top top' (f:A->B).
@@ -28206,8 +27944,10 @@ let PROPER_MAP_INTO_K_SPACE_EQ = prove
                   ==> proper_map
                        (subtopology top {x | x IN topspace top /\ f x IN k},
                         subtopology top' k) f)`,
-  SMT_TAC[PROPER_MAP_IMP_SUBSET_TOPSPACE; PROPER_MAP_INTO_K_SPACE;
-          PROPER_MAP_RESTRICTION]);;
+  REPEAT STRIP_TAC THEN EQ_TAC THEN STRIP_TAC THEN
+  ASM_SIMP_TAC[PROPER_MAP_INTO_K_SPACE] THEN
+  ASM_SIMP_TAC[PROPER_MAP_IMP_SUBSET_TOPSPACE] THEN
+  ASM_SIMP_TAC[PROPER_MAP_RESTRICTION]);;
 
 let COMPACT_IMP_PROPER_MAP = prove
  (`!top top' (f:A->B).
@@ -28251,7 +27991,9 @@ let COMPACT_IMP_PERFECT_MAP = prove
         (!k. compact_in top' k
              ==> compact_in top {x | x IN topspace top /\ f x IN k})
         ==> perfect_map(top,top') f`,
-  SMT_TAC[COMPACT_IMP_PROPER_MAP; perfect_map]);;
+  REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[perfect_map] THEN
+  FIRST_ASSUM(ASSUME_TAC o MATCH_MP CONTINUOUS_MAP_IMAGE_SUBSET_TOPSPACE) THEN
+  MATCH_MP_TAC COMPACT_IMP_PROPER_MAP THEN ASM_REWRITE_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* More generally, the k-ification functor.                                  *)
@@ -28317,7 +28059,7 @@ let CLOSED_IN_KIFICATION_FINER = prove
 let KIFICATION_EQ_SELF = prove
  (`!top:A topology. kification top = top <=> k_space top`,
   REWRITE_TAC[TOPOLOGY_EQ; OPEN_IN_KIFICATION; K_SPACE_ALT] THEN
-  SMT_TAC[OPEN_IN_SUBSET]);;
+  MESON_TAC[OPEN_IN_SUBSET]);;
 
 let COMPACT_IN_KIFICATION = prove
  (`!top (k:A->bool).
@@ -28764,7 +28506,10 @@ let TOPSPACE_ALEXANDROFF_COMPACTIFICATION_DELETE = prove
  (`!top:A topology.
         topspace(alexandroff_compactification top) DELETE (INR one) =
         IMAGE INL (topspace top)`,
-  SMT_TAC[IN_IMAGE; TOPSPACE_ALEXANDROFF_COMPACTIFICATION]);;
+  GEN_TAC THEN
+  REWRITE_TAC[TOPSPACE_ALEXANDROFF_COMPACTIFICATION] THEN
+  REWRITE_TAC[SET_RULE `(a INSERT s) DELETE a = s <=> ~(a IN s)`] THEN
+  REWRITE_TAC[IN_IMAGE; sum_DISTINCT]);;
 
 let ALEXANDROFF_COMPACTIFICATION_DENSE = prove
  (`!top:A topology.
@@ -28795,13 +28540,13 @@ let T0_SPACE_ONE_POINT_COMPACTIFICATION = prove
   REWRITE_TAC[t0_space; TOPSPACE_SUBTOPOLOGY] THEN
   REWRITE_TAC[SET_RULE `s INTER s DELETE a = s DELETE a`] THEN
   ASM_SIMP_TAC[OPEN_IN_OPEN_SUBTOPOLOGY; IN_DELETE; SUBSET_DELETE] THEN
-  DISCH_TAC THEN MATCH_MP_TAC(SMT[]
+  DISCH_TAC THEN MATCH_MP_TAC(MESON[]
    `(!x y. R x y ==> R y x) /\
     (?a. (!x y. (P x /\ ~(x = a)) /\ (P y /\ ~(y = a)) /\ ~(x = y) ==> R x y) /\
          (!x. P x /\ ~(x = a) ==> R a x))
     ==> !x y. P x /\ P y /\ ~(x = y) ==> R x y`) THEN
   CONJ_TAC THENL [MESON_TAC[]; EXISTS_TAC `a:A`] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; REPEAT STRIP_TAC] THEN
+  CONJ_TAC THENL [ASM_METIS_TAC[]; REPEAT STRIP_TAC] THEN
   EXISTS_TAC `topspace top DELETE (a:A)` THEN
   ASM_REWRITE_TAC[IN_DELETE]);;
 
@@ -29003,7 +28748,7 @@ let HAUSDORFF_SPACE_ONE_POINT_COMPACTIFICATION = prove
    [SIMP_TAC[HAUSDORFF_SPACE_SUBTOPOLOGY] THEN
     ASM_MESON_TAC[COMPACT_HAUSDORFF_IMP_REGULAR_SPACE;
                  REGULAR_SPACE_ONE_POINT_COMPACTIFICATION];
-    ASM_SMT_TAC[REGULAR_SPACE_ONE_POINT_COMPACTIFICATION;
+    ASM_METIS_TAC[REGULAR_SPACE_ONE_POINT_COMPACTIFICATION;
                   LOCALLY_COMPACT_HAUSDORFF_IMP_REGULAR_SPACE;
                   REGULAR_T1_IMP_HAUSDORFF_SPACE; HAUSDORFF_IMP_T1_SPACE;
                   T1_SPACE_ONE_POINT_COMPACTIFICATION]]);;
@@ -29267,7 +29012,7 @@ let ALEXANDROFF_COMPACTIFICATION_UNIQUE = prove
   ONCE_REWRITE_TAC[HOMEOMORPHIC_SPACE_SYM] THEN
   REWRITE_TAC[HOMEOMORPHIC_SPACE; homeomorphic_map] THEN
   EXISTS_TAC `\x:A. if x = a then INR one else INL x` THEN
-  CONJ_TAC THENL [ALL_TAC; SMT_TAC[sum_INJECTIVE; sum_DISTINCT]] THEN
+  CONJ_TAC THENL [ALL_TAC; MESON_TAC[sum_INJECTIVE; sum_DISTINCT]] THEN
   REWRITE_TAC[quotient_map; TOPSPACE_ALEXANDROFF_COMPACTIFICATION] THEN
   SIMP_TAC[TOPSPACE_SUBTOPOLOGY_SUBSET; DELETE_SUBSET] THEN
   CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -29477,7 +29222,7 @@ let HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_LEFT = prove
   X_GEN_TAC `k:real#A->B` THEN STRIP_TAC THEN
   EXISTS_TAC `(h:B->C) o (k:real#A->B)` THEN
   ASM_REWRITE_TAC[o_THM] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC] THEN
   REPEAT STRIP_TAC THEN GEN_REWRITE_TAC RAND_CONV [GSYM o_DEF] THEN
   ASM_SIMP_TAC[]);;
 
@@ -29486,7 +29231,10 @@ let HOMOTOPIC_COMPOSE_CONTINUOUS_MAP_LEFT = prove
         homotopic_with (\k. T) (top1,top2) f g /\
         continuous_map (top2,top3) h
         ==> homotopic_with (\k. T) (top1,top3) (h o f) (h o g)`,
-  SMT_TAC[HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_LEFT]);;
+  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[IMP_CONJ_ALT] THEN STRIP_TAC THEN
+  MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ_ALT]
+   HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_LEFT) THEN
+  ASM_REWRITE_TAC[]);;
 
 let HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_RIGHT = prove
  (`!p q (f:B->C) g (h:A->B) top1 top2 top3.
@@ -29513,7 +29261,10 @@ let HOMOTOPIC_COMPOSE_CONTINUOUS_MAP_RIGHT = prove
         homotopic_with (\k. T) (top2,top3) f g /\
         continuous_map (top1,top2) h
         ==> homotopic_with (\k. T) (top1,top3) (f o h) (g o h)`,
-  SMT_TAC[HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_RIGHT]);;
+  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[IMP_CONJ_ALT] THEN STRIP_TAC THEN
+  MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ_ALT]
+   HOMOTOPIC_WITH_COMPOSE_CONTINUOUS_MAP_RIGHT) THEN
+  ASM_REWRITE_TAC[]);;
 
 let HOMOTOPIC_FROM_SUBTOPOLOGY = prove
  (`!P top top' s f (g:A->B).
@@ -29668,7 +29419,7 @@ let HOMEOMORPHIC_IMP_HOMOTOPY_EQUIVALENT_SPACE = prove
   REWRITE_TAC[homeomorphic_maps] THEN REPEAT STRIP_TAC THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC HOMOTOPIC_WITH_EQUAL THEN
   ASM_REWRITE_TAC[o_THM; I_THM] THEN
-  ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]);;
+  ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]);;
 
 let HOMOTOPY_EQUIVALENT_SPACE_REFL = prove
  (`!top:A topology. top homotopy_equivalent_space top`,
@@ -29679,7 +29430,9 @@ let HOMOTOPY_EQUIVALENT_SPACE_SYM = prove
  (`!(top:A topology) (top':B topology).
         top homotopy_equivalent_space top' <=>
         top' homotopy_equivalent_space top`,
-  SMT_TAC[homotopy_equivalent_space]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[homotopy_equivalent_space] THEN
+  GEN_REWRITE_TAC RAND_CONV [SWAP_EXISTS_THM] THEN
+  REPEAT(AP_TERM_TAC THEN ABS_TAC) THEN CONV_TAC TAUT);;
 
 let HOMOTOPY_EQUIVALENT_SPACE_TRANS = prove
  (`!top1:A topology top2:B topology top3:C topology.
@@ -29697,7 +29450,7 @@ let HOMOTOPY_EQUIVALENT_SPACE_TRANS = prove
    [`(f2:B->C) o (f1:A->B)`;
     `(g1:B->A) o (g2:C->B)`] THEN
   REWRITE_TAC[IMAGE_o] THEN REPLICATE_TAC 2
-   (CONJ_TAC THENL [ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC]) THEN
+   (CONJ_TAC THENL [ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]; ALL_TAC]) THEN
   CONJ_TAC THEN MATCH_MP_TAC HOMOTOPIC_WITH_TRANS THENL
    [EXISTS_TAC `(g1:B->A) o I o (f1:A->B)`;
     EXISTS_TAC `(f2:B->C) o I o (g2:C->B)`] THEN
@@ -29720,14 +29473,17 @@ let DEFORMATION_RETRACTION_IMP_HOMOTOPY_EQUIVALENT_SPACE = prove
   REWRITE_TAC[retraction_maps] THEN STRIP_TAC THEN
   EXISTS_TAC `s:B->A` THEN ASM_REWRITE_TAC[I_DEF] THEN
   MATCH_MP_TAC HOMOTOPIC_WITH_EQUAL THEN
-  ASM_REWRITE_TAC[o_THM] THEN ASM_SMT_TAC[CONTINUOUS_MAP_COMPOSE]);;
+  ASM_REWRITE_TAC[o_THM] THEN ASM_MESON_TAC[CONTINUOUS_MAP_COMPOSE]);;
 
 let DEFORMATION_RETRACT_IMP_HOMOTOPY_EQUIVALENT_SPACE = prove
  (`!top top' (r:A->A).
         homotopic_with (\x. T) (top,top) r I /\
         retraction_maps(top,top') (r,I)
         ==> top homotopy_equivalent_space top'`,
-  SMT_TAC[DEFORMATION_RETRACTION_IMP_HOMOTOPY_EQUIVALENT_SPACE; I_O_ID]);;
+  REPEAT STRIP_TAC THEN
+  MATCH_MP_TAC DEFORMATION_RETRACTION_IMP_HOMOTOPY_EQUIVALENT_SPACE THEN
+  MAP_EVERY EXISTS_TAC [`r:A->A`; `I:A->A`] THEN
+  ASM_REWRITE_TAC[I_O_ID]);;
 
 let DEFORMATION_RETRACT_OF_SPACE = prove
  (`!top s:A->bool.
@@ -29921,7 +29677,7 @@ let HOMOTOPIC_THROUGH_CONTRACTIBLE_SPACE = prove
   FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
         HOMOTOPIC_WITH_TRANS)) THEN
   REWRITE_TAC[HOMOTOPIC_CONSTANT_MAPS] THEN
-  ASM_SMT_TAC[PATH_CONNECTED_SPACE_IFF_PATH_COMPONENT]);;
+  ASM_MESON_TAC[PATH_CONNECTED_SPACE_IFF_PATH_COMPONENT]);;
 
 let HOMOTOPIC_FROM_CONTRACTIBLE_SPACE = prove
  (`!(f:A->B) g top top'.
@@ -29974,7 +29730,10 @@ let HOMOTOPY_EQUIVALENT_SPACE_CONTRACTIBILITY = prove
  (`!(top:A topology) (top':B topology).
         top homotopy_equivalent_space top'
         ==> (contractible_space top <=> contractible_space top')`,
-  SMT_TAC[HOMOTOPY_DOMINATED_CONTRACTIBILITY; homotopy_equivalent_space]);;
+  REWRITE_TAC[homotopy_equivalent_space] THEN REPEAT STRIP_TAC THEN EQ_TAC THEN
+  MATCH_MP_TAC(ONCE_REWRITE_RULE[IMP_CONJ]
+   (REWRITE_RULE[CONJ_ASSOC] HOMOTOPY_DOMINATED_CONTRACTIBILITY)) THEN
+  ASM_MESON_TAC[]);;
 
 let HOMEOMORPHIC_SPACE_CONTRACTIBILITY = prove
  (`!(top:A topology) (top':B topology).
@@ -30138,12 +29897,16 @@ let COMPLETELY_METRIZABLE_IMP_METRIZABLE_SPACE = prove
 let FORALL_MCOMPLETE_TOPOLOGY = prove
  (`!P. (!m:A metric. mcomplete m ==> P (mtopology m) (mspace m)) <=>
        !top. completely_metrizable_space top ==> P top (topspace top)`,
-  SMT_TAC[TOPSPACE_MTOPOLOGY; completely_metrizable_space]);;
+  SIMP_TAC[completely_metrizable_space; LEFT_IMP_EXISTS_THM;
+           TOPSPACE_MTOPOLOGY] THEN
+  MESON_TAC[]);;
 
 let FORALL_COMPLETELY_METRIZABLE_SPACE = prove
  (`(!top. completely_metrizable_space top ==> P top (topspace top)) <=>
    (!m:A metric. mcomplete m ==> P (mtopology m) (mspace m))`,
-  SMT_TAC[TOPSPACE_MTOPOLOGY; completely_metrizable_space]);;
+  SIMP_TAC[completely_metrizable_space; LEFT_IMP_EXISTS_THM;
+           TOPSPACE_MTOPOLOGY] THEN
+  MESON_TAC[]);;
 
 let EXISTS_COMPLETELY_METRIZABLE_SPACE = prove
  (`!P. (?top. completely_metrizable_space top /\ P top (topspace top)) <=>
@@ -30209,13 +29972,13 @@ let HOMEOMORPHIC_COMPLETELY_METRIZABLE_SPACE = prove
       FIRST_X_ASSUM(STRIP_ASSUME_TAC o
         GEN_REWRITE_RULE I [homeomorphic_maps]) THEN
       ANTS_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[];
+       [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
         DISCH_THEN(X_CHOOSE_TAC `y:A`)] THEN
       EXISTS_TAC `(f:A->B) y` THEN
       SUBGOAL_THEN `x = f o (g:B->A) o (x:num->B)` SUBST1_TAC THENL
        [REWRITE_TAC[FUN_EQ_THM; o_THM] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[];
-        MATCH_MP_TAC CONTINUOUS_MAP_LIMIT THEN ASM_SMT_TAC[]];
+        RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
+        MATCH_MP_TAC CONTINUOUS_MAP_LIMIT THEN ASM_MESON_TAC[]];
       ALL_TAC] THEN
     REWRITE_TAC[TOPOLOGY_EQ; OPEN_IN_MTOPOLOGY] THEN
     FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [HOMEOMORPHIC_MAPS_SYM]) THEN
@@ -30230,7 +29993,7 @@ let HOMEOMORPHIC_COMPLETELY_METRIZABLE_SPACE = prove
     ASM_REWRITE_TAC[IN_MBALL] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[homeomorphic_maps; continuous_map]) THEN
     MATCH_MP_TAC(TAUT `p /\ (q <=> r) ==> (p /\ q <=> r)`) THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; EQ_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; EQ_TAC] THEN
     MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `b:B` THEN
     ASM_CASES_TAC `(b:B) IN v` THEN
     ASM_REWRITE_TAC[GSYM TOPSPACE_MTOPOLOGY] THEN
@@ -30330,7 +30093,7 @@ let MBALL_PROD_METRIC_SUBSET = prove
         mball m1 (x,r) CROSS mball m2 (y,r)`,
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_MBALL; IN_CROSS;
               CONJUNCT1 PROD_METRIC] THEN
-  SMT_TAC[COMPONENT_LE_PROD_METRIC; REAL_LET_TRANS]);;
+  MESON_TAC[COMPONENT_LE_PROD_METRIC; REAL_LET_TRANS]);;
 
 let MCBALL_PROD_METRIC_SUBSET = prove
  (`!m1 m2 x:A y:B r.
@@ -30338,7 +30101,7 @@ let MCBALL_PROD_METRIC_SUBSET = prove
         mcball m1 (x,r) CROSS mcball m2 (y,r)`,
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_MCBALL; IN_CROSS;
               CONJUNCT1 PROD_METRIC] THEN
-  SMT_TAC[COMPONENT_LE_PROD_METRIC; REAL_LE_TRANS]);;
+  MESON_TAC[COMPONENT_LE_PROD_METRIC; REAL_LE_TRANS]);;
 
 let MBALL_SUBSET_PROD_METRIC = prove
  (`!m1 m2 x:A y:B r r'.
@@ -30346,7 +30109,7 @@ let MBALL_SUBSET_PROD_METRIC = prove
         SUBSET mball (prod_metric m1 m2) ((x,y),r + r')`,
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_MBALL; IN_CROSS;
               CONJUNCT1 PROD_METRIC] THEN
-  SMT_TAC[REAL_ARITH `x <= y + z /\ y < a /\ z < b ==> x < a + b`;
+  MESON_TAC[REAL_ARITH `x <= y + z /\ y < a /\ z < b ==> x < a + b`;
             PROD_METRIC_LE_COMPONENTS]);;
 
 let MCBALL_SUBSET_PROD_METRIC = prove
@@ -30355,7 +30118,7 @@ let MCBALL_SUBSET_PROD_METRIC = prove
         SUBSET mcball (prod_metric m1 m2) ((x,y),r + r')`,
   REWRITE_TAC[SUBSET; FORALL_PAIR_THM; IN_MCBALL; IN_CROSS;
               CONJUNCT1 PROD_METRIC] THEN
-  SMT_TAC[REAL_ARITH `x <= y + z /\ y <= a /\ z <= b ==> x <= a + b`;
+  MESON_TAC[REAL_ARITH `x <= y + z /\ y <= a /\ z <= b ==> x <= a + b`;
             PROD_METRIC_LE_COMPONENTS]);;
 
 let MTOPOLOGY_PROD_METRIC = prove
@@ -30452,7 +30215,7 @@ let CAUCHY_IN_PROD_METRIC = prove
   REPEAT(FIRST_X_ASSUM(MP_TAC o SPECL [`m:num`; `n:num`])) THEN
   ASM_REWRITE_TAC[] THEN MATCH_MP_TAC(REAL_ARITH
    `z <= x + y ==> x < e / &2 ==> y < e / &2 ==> z < e`) THEN
-  ASM_SMT_TAC[PROD_METRIC_LE_COMPONENTS; REAL_ADD_SYM]);;
+  ASM_MESON_TAC[PROD_METRIC_LE_COMPONENTS; REAL_ADD_SYM]);;
 
 let MCOMPLETE_PROD_METRIC = prove
  (`!(m1:A metric) (m2:B metric).
@@ -30489,7 +30252,7 @@ let COMPLETELY_METRIZABLE_SPACE_PROD_TOPOLOGY = prove
   EQ_TAC THENL
    [ALL_TAC;
     REWRITE_TAC[completely_metrizable_space] THEN
-    SMT_TAC[MCOMPLETE_PROD_METRIC; MTOPOLOGY_PROD_METRIC]] THEN
+    METIS_TAC[MCOMPLETE_PROD_METRIC; MTOPOLOGY_PROD_METRIC]] THEN
   FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
   REWRITE_TAC[TOPSPACE_PROD_TOPOLOGY; LEFT_IMP_EXISTS_THM] THEN
   REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS] THEN
@@ -30526,10 +30289,10 @@ let MBOUNDED_CROSS = prove
    [DISCH_THEN(X_CHOOSE_TAC `r:real`) THEN
     REWRITE_TAC[LEFT_AND_EXISTS_THM; RIGHT_AND_EXISTS_THM] THEN
     REPEAT(EXISTS_TAC `r:real`) THEN
-    MATCH_MP_TAC(SMT[SUBSET_CROSS]
+    MATCH_MP_TAC(MESON[SUBSET_CROSS]
      `s CROSS t SUBSET u CROSS v /\ ~(s = {}) /\ ~(t = {})
       ==> s SUBSET u /\ t SUBSET v`) THEN
-    ASM_SMT_TAC[SUBSET_TRANS; MCBALL_PROD_METRIC_SUBSET];
+    ASM_MESON_TAC[SUBSET_TRANS; MCBALL_PROD_METRIC_SUBSET];
     DISCH_THEN(CONJUNCTS_THEN2
      (X_CHOOSE_TAC `r1:real`) (X_CHOOSE_TAC `r2:real`)) THEN
     EXISTS_TAC `r1 + r2:real` THEN
@@ -30659,7 +30422,7 @@ let LIPSCHITZ_CONTINUOUS_MAP_FROM_SUBMETRIC_MONO = prove
  (`!m1 m2 f s t.
            lipschitz_continuous_map (submetric m1 t,m2) f /\ s SUBSET t
            ==> lipschitz_continuous_map (submetric m1 s,m2) f`,
-  SMT_TAC[LIPSCHITZ_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
+  MESON_TAC[LIPSCHITZ_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
             SET_RULE `s SUBSET t ==> t INTER s = s`]);;
 
 let LIPSCHITZ_CONTINUOUS_MAP_INTO_SUBMETRIC = prove
@@ -30667,7 +30430,7 @@ let LIPSCHITZ_CONTINUOUS_MAP_INTO_SUBMETRIC = prove
         lipschitz_continuous_map (m1,submetric m2 s) f <=>
         IMAGE f (mspace m1) SUBSET s /\
         lipschitz_continuous_map (m1,m2) f`,
-  REWRITE_TAC[lipschitz_continuous_map; SUBMETRIC] THEN SMT_TAC[]);;
+  REWRITE_TAC[lipschitz_continuous_map; SUBMETRIC] THEN SET_TAC[]);;
 
 let LIPSCHITZ_CONTINUOUS_MAP_CONST = prove
  (`!m1:A metric m2:B metric c.
@@ -30785,7 +30548,7 @@ let UNIFORMLY_CONTINUOUS_MAP_FROM_SUBMETRIC_MONO = prove
  (`!m1 m2 f s t.
            uniformly_continuous_map (submetric m1 t,m2) f /\ s SUBSET t
            ==> uniformly_continuous_map (submetric m1 s,m2) f`,
-  SMT_TAC[UNIFORMLY_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
+  MESON_TAC[UNIFORMLY_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
             SET_RULE `s SUBSET t ==> t INTER s = s`]);;
 
 let UNIFORMLY_CONTINUOUS_MAP_INTO_SUBMETRIC = prove
@@ -30793,7 +30556,7 @@ let UNIFORMLY_CONTINUOUS_MAP_INTO_SUBMETRIC = prove
         uniformly_continuous_map (m1,submetric m2 s) f <=>
         IMAGE f (mspace m1) SUBSET s /\
         uniformly_continuous_map (m1,m2) f`,
-  REWRITE_TAC[uniformly_continuous_map; SUBMETRIC] THEN SMT_TAC[]);;
+  REWRITE_TAC[uniformly_continuous_map; SUBMETRIC] THEN SET_TAC[]);;
 
 let UNIFORMLY_CONTINUOUS_MAP_CONST = prove
  (`!m1:A metric m2:B metric c.
@@ -30856,7 +30619,7 @@ let CAUCHY_CONTINUOUS_MAP_FROM_SUBMETRIC_MONO = prove
  (`!m1 m2 f s t.
            cauchy_continuous_map (submetric m1 t,m2) f /\ s SUBSET t
            ==> cauchy_continuous_map (submetric m1 s,m2) f`,
-  SMT_TAC[CAUCHY_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
+  MESON_TAC[CAUCHY_CONTINUOUS_MAP_FROM_SUBMETRIC; SUBMETRIC_SUBMETRIC;
             SET_RULE `s SUBSET t ==> t INTER s = s`]);;
 
 let CAUCHY_CONTINUOUS_MAP_INTO_SUBMETRIC = prove
@@ -30878,7 +30641,15 @@ let CAUCHY_CONTINUOUS_MAP_CONST = prove
  (`!m1:A metric m2:B metric c.
         cauchy_continuous_map (m1,m2) (\x. c) <=>
         mspace m1 = {} \/ c IN mspace m2`,
-  SMT_TAC[CAUCHY_IN_CONST; cauchy_continuous_map; cauchy_in; o_DEF]);;
+  REPEAT GEN_TAC THEN REWRITE_TAC[cauchy_continuous_map] THEN
+  REWRITE_TAC[o_DEF; CAUCHY_IN_CONST] THEN
+  ASM_CASES_TAC `(c:B) IN mspace m2` THEN ASM_REWRITE_TAC[] THEN
+  EQ_TAC THENL [ALL_TAC; SIMP_TAC[cauchy_in; NOT_IN_EMPTY]] THEN
+  GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM] THEN
+  REWRITE_TAC[GSYM MEMBER_NOT_EMPTY; LEFT_IMP_EXISTS_THM] THEN
+  X_GEN_TAC `a:A` THEN DISCH_TAC THEN
+  DISCH_THEN(MP_TAC o SPEC `(\n. a):num->A`) THEN
+  ASM_REWRITE_TAC[CAUCHY_IN_CONST]);;
 
 let CAUCHY_CONTINUOUS_MAP_REAL_CONST = prove
  (`!m. cauchy_continuous_map (m,real_euclidean_metric) (\x:A. c)`,
@@ -31120,7 +30891,7 @@ let UNIFORMLY_CONTINUOUS_MAP_PAIRWISE = prove
         uniformly_continuous_map(m,m2) (SND o f)`,
   REWRITE_TAC[FORALL_AND_THM; TAUT `(p <=> q) <=> (p ==> q) /\ (q ==> p)`] THEN
   CONJ_TAC THENL
-   [SMT_TAC[UNIFORMLY_CONTINUOUS_MAP_COMPOSE;
+   [MESON_TAC[UNIFORMLY_CONTINUOUS_MAP_COMPOSE;
               LIPSCHITZ_IMP_UNIFORMLY_CONTINUOUS_MAP;
               LIPSCHITZ_CONTINUOUS_MAP_PROJECTIONS];
     REPLICATE_TAC 3 GEN_TAC THEN
@@ -31208,7 +30979,10 @@ let LIPSCHITZ_COEFFICIENT_POS = prove
             ==> mdist m' (f x,f y) <= k * mdist m (x,y)) /\
      (?x y. x IN mspace m /\ y IN mspace m /\ ~(f x = f y))
      ==> &0 < k`,
-  SMT_TAC[MDIST_POS_LT; REAL_LE_LDIV_EQ; REAL_LT_DIV]);;
+  REPEAT GEN_TAC THEN INTRO_TAC "f k (@x y. x y fneq)" THEN
+  CLAIM_TAC "neq" `~(x:A = y)` THENL [HYP MESON_TAC "fneq" []; ALL_TAC] THEN
+  TRANS_TAC REAL_LTE_TRANS `mdist m' (f x:B,f y) / mdist m (x:A,y)` THEN
+  ASM_SIMP_TAC[REAL_LT_DIV; MDIST_POS_LT; REAL_LE_LDIV_EQ]);;
 
 let LIPSCHITZ_CONTINUOUS_MAP_METRIC = prove
  (`!m:A metric.
@@ -32100,7 +31874,7 @@ let CONTINUOUS_MAP_ON_INTERMEDIATE_CLOSURE_OF = prove
   REWRITE_TAC[closure_of; IN_ELIM_THM; SUBSET] THEN
   DISCH_THEN(MP_TAC o SPEC `z:A`) THEN ASM_REWRITE_TAC[] THEN
   DISCH_THEN(MP_TAC o SPEC `u INTER u':A->bool`) THEN
-  ASM_SIMP_TAC[OPEN_IN_INTER] THEN ASM_SMT_TAC[]);;
+  ASM_SIMP_TAC[OPEN_IN_INTER] THEN ASM SET_TAC[]);;
 
 let CONTINUOUS_MAP_ON_INTERMEDIATE_CLOSURE_OF_EQ = prove
  (`!top top' f:A->B s t.
@@ -32267,8 +32041,11 @@ let CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_INTERMEDIATE_CLOSURE_OF = prove
         t SUBSET mtopology m1 closure_of s
         ==> ?g. continuous_map(subtopology (mtopology m1) t,mtopology m2) g /\
                 !x. x IN s ==> g x = f x`,
-  SMT_TAC[CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF;
-          CONTINUOUS_MAP_FROM_SUBTOPOLOGY_MONO]);;
+  REPEAT STRIP_TAC THEN
+  MP_TAC(ISPECL [`m1:A metric`; `m2:B metric`; `f:A->B`; `s:A->bool`]
+        CAUCHY_CONTINUOUS_MAP_EXTENDS_TO_CONTINUOUS_CLOSURE_OF) THEN
+  ASM_REWRITE_TAC[] THEN
+  ASM_MESON_TAC[CONTINUOUS_MAP_FROM_SUBTOPOLOGY_MONO]);;
 
 let LIPSCHITZ_CONTINUOUS_MAP_ON_INTERMEDIATE_CLOSURE = prove
  (`!m1 m2 f:A->B s t.
@@ -32679,7 +32456,7 @@ let CONVERGENT_EQ_ZERO_OSCILLATION_GEN = prove
     X_GEN_TAC `y:A` THEN STRIP_TAC THEN DISCH_TAC THEN
     MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
      [RULE_ASSUM_TAC(REWRITE_RULE[SUBSET; IN_INTER; FORALL_IN_IMAGE]) THEN
-      ASM_SMT_TAC[SUBSET; OPEN_IN_SUBSET];
+      ASM_MESON_TAC[SUBSET; OPEN_IN_SUBSET];
       FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `y:A`]) THEN
       ASM_REWRITE_TAC[IN_INTER; IN_DELETE] THEN
       MAP_EVERY UNDISCH_TAC
@@ -32744,11 +32521,11 @@ let GDELTA_IN_POINTS_OF_CONVERGENCE_WITHIN = prove
   (ANTS_TAC THENL
     [MESON_TAC[REAL_LT_TRANS]; DISCH_THEN(SUBST1_TAC o SYM)]) THEN
   REWRITE_TAC[IN_INTER; IN_DELETE; IN_ELIM_THM] THENL
-   [EQ_TAC THENL [DISCH_TAC; SMT_TAC[]] THEN
+   [EQ_TAC THENL [DISCH_TAC; MESON_TAC[]] THEN
     X_GEN_TAC `e:real` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `u:A->bool` STRIP_ASSUME_TAC) THEN
-    ASM_CASES_TAC `(a:A) IN s` THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+    ASM_CASES_TAC `(a:A) IN s` THENL [ALL_TAC; ASM_MESON_TAC[]] THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CONTINUOUS_MAP_TO_METRIC]) THEN
     DISCH_THEN(MP_TAC o SPEC `a:A`) THEN
     ASM_REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN
@@ -32761,14 +32538,14 @@ let GDELTA_IN_POINTS_OF_CONVERGENCE_WITHIN = prove
     MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
     ASM_CASES_TAC `x:A = a` THEN ASM_SIMP_TAC[] THEN
     ASM_CASES_TAC `y:A = a` THEN ASM_SIMP_TAC[] THEN
-    ASM_SMT_TAC[MDIST_SYM];
-    EQ_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
+    ASM_MESON_TAC[MDIST_SYM];
+    EQ_TAC THENL [ASM_METIS_TAC[]; DISCH_TAC] THEN
     X_GEN_TAC `e:real` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `e:real`) THEN
     ASM_REWRITE_TAC[RIGHT_AND_EXISTS_THM; LEFT_AND_EXISTS_THM;
                     LEFT_IMP_EXISTS_THM] THEN
     MAP_EVERY X_GEN_TAC [`u:A->bool`; `b:A`] THEN STRIP_TAC THEN
-    ASM_CASES_TAC `b:A = a` THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_CASES_TAC `b:A = a` THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [t1_space]) THEN
     DISCH_THEN(MP_TAC o SPECL [`a:A`; `b:A`]) THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `v:A->bool` STRIP_ASSUME_TAC) THEN
@@ -32866,7 +32643,7 @@ let MDIAMETER_POS_LE = prove
      `c IN mspace m /\ x IN mspace m /\ y IN mspace m /\
       mdist m (c:A,x) <= B /\ mdist m (c,y) <= B
       ==> mdist m (x,y) <= &2 * B`];
-    ASM_SMT_TAC[MEMBER_NOT_EMPTY; MDIST_REFL]]);;
+    ASM_MESON_TAC[MEMBER_NOT_EMPTY; MDIST_REFL]]);;
 
 let MDIAMETER_BOUNDED = prove
  (`!m s:A->bool.
@@ -32889,7 +32666,7 @@ let MDIAMETER_BOUNDED = prove
      `c IN mspace m /\ x IN mspace m /\ y IN mspace m /\
       mdist m (c:A,x) <= B /\ mdist m (c,y) <= B
       ==> mdist m (x,y) <= &2 * B`];
-    SMT_TAC[REAL_NOT_LE]]);;
+    MESON_TAC[REAL_NOT_LE]]);;
 
 let MDIAMETER_BOUNDED_BOUND = prove
  (`!m s:A->bool x y.
@@ -33298,7 +33075,7 @@ let WELLCHAINED_SETS = prove
   AP_TERM_TAC THEN ABS_TAC THEN
   SIMP_TAC[GSYM MEMBER_NOT_EMPTY; GSYM SUBSET_ANTISYM_EQ] THEN
   REWRITE_TAC[SUBSET] THEN REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  SMT_TAC[]);;
+  MESON_TAC[]);;
 
 (* Helper: epsilon-absorbing subsets are clopen in subtopology *)
 let EPSILON_ABSORBING_IMP_CLOPEN = prove
@@ -33347,7 +33124,7 @@ let EPSILON_ABSORBING_IMP_CLOPEN = prove
     CONJ_TAC THENL [SET_TAC[]; ALL_TAC] THEN
     MAP_EVERY X_GEN_TAC [`u:A`; `v:A`] THEN
     REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-    ASM_SMT_TAC[MDIST_SYM; SUBSET]])
+    ASM_MESON_TAC[MDIST_SYM; SUBSET]])
 
 let CONNECTED_IN_IMP_WELLCHAINED = prove
  (`!m:A metric s e a b.
@@ -33570,15 +33347,15 @@ let CONNECTED_COMPONENT_OF_EQ_WELLCHAINED = prove
     let delta_absorbing_tac =
       MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
       SUBGOAL_THEN `(x:A) IN K` ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       USE_THEN "lebesgue" (fun th ->
         MP_TAC(MP (SPEC `x:A` th) (ASSUME `(x:A) IN K`))) THEN
       DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `(x:A) IN mball m (x:A,delta)` ASSUME_TAC THENL
-       [MATCH_MP_TAC CENTRE_IN_MBALL THEN ASM_SMT_TAC[SUBSET];
+       [MATCH_MP_TAC CENTRE_IN_MBALL THEN ASM_MESON_TAC[SUBSET];
         ALL_TAC] THEN
       SUBGOAL_THEN `(y:A) IN mball m (x:A,delta)` ASSUME_TAC THENL
-       [REWRITE_TAC[IN_MBALL] THEN ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+       [REWRITE_TAC[IN_MBALL] THEN ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       UNDISCH_TAC `(w:A->bool) IN {u:A->bool, v}` THEN
       REWRITE_TAC[IN_INSERT; NOT_IN_EMPTY] THEN
       DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THEN ASM SET_TAC[] in
@@ -33600,7 +33377,7 @@ let CONNECTED_COMPONENT_OF_EQ_WELLCHAINED = prove
       DISCH_TAC THEN
       ASM_CASES_TAC `(a:A) IN t` THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
       USE_THEN "chain_closure" (MP_TAC o SPEC `K DIFF t:A->bool`) THEN
-      ASM_SMT_TAC[]]]);;
+      ASM SET_TAC[]]]);;
 
 (* Helper: for nested compact sets, every point of s(N) is close to k *)
 let NESTED_COMPACT_APPROX = prove
@@ -33662,7 +33439,7 @@ let NESTED_COMPACT_APPROX = prove
     DISCH_THEN(X_CHOOSE_THEN `y:A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `y:A` THEN CONJ_TAC THENL
      [EXPAND_TAC "k" THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-    ASM_SMT_TAC[MDIST_SYM];
+    ASM_MESON_TAC[MDIST_SYM];
     (* Second branch: all d(n) nonempty -> contradiction *)
     (* INTERS {d n} is nonempty by nested intersection *)
     SUBGOAL_THEN `!m' n. m' <= n ==> (d:num->A->bool) n SUBSET d m'`
@@ -33677,7 +33454,7 @@ let NESTED_COMPACT_APPROX = prove
     SUBGOAL_THEN `~(INTERS {(d:num->A->bool) n | n IN (:num)} = {})`
       MP_TAC THENL
      [MATCH_MP_TAC COMPACT_SPACE_IMP_NEST THEN
-      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
       ALL_TAC] THEN
     REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
     REWRITE_TAC[INTERS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
@@ -33698,8 +33475,8 @@ let NESTED_COMPACT_APPROX = prove
      [EXPAND_TAC "w" THEN REWRITE_TAC[UNIONS_GSPEC; IN_ELIM_THM] THEN
       EXISTS_TAC `z:A` THEN CONJ_TAC THENL
        [ASM_REWRITE_TAC[];
-        MATCH_MP_TAC CENTRE_IN_MBALL THEN ASM_SMT_TAC[SUBSET]];
-      ASM_SMT_TAC[]]]);;
+        MATCH_MP_TAC CENTRE_IN_MBALL THEN ASM_MESON_TAC[SUBSET]];
+      ASM_MESON_TAC[]]]);;
 
 (* Triangle inequality with strict bounds on both legs *)
 let MDIST_TRIANGLE_LT = prove
@@ -33790,7 +33567,7 @@ let WELLCHAINED_INTERS = prove
      [ASM_REWRITE_TAC[LT_REFL]; ALL_TAC] THEN
     SUBGOAL_THEN `0 < i /\ i < n` (fun th -> REWRITE_TAC[th]) THENL
      [ASM_ARITH_TAC; ALL_TAC] THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     (* Pre-establish symmetric distance bound q->p *)
     SUBGOAL_THEN
       `!j:num. j <= n
@@ -33808,7 +33585,7 @@ let WELLCHAINED_INTERS = prove
         CONJ_TAC THENL
          [MATCH_MP_TAC(ISPEC `m:A metric` MDIST_TRIANGLE_LT) THEN
           EXISTS_TAC `(p:num->A)(SUC 0)` THEN
-          ASM_SMT_TAC[LE_0; ARITH_RULE `SUC 0 < n ==> SUC 0 <= n`];
+          ASM_MESON_TAC[LE_0; ARITH_RULE `SUC 0 < n ==> SUC 0 <= n`];
           ASM_REAL_ARITH_TAC];
         (* ~(SUC 0 < n): mdist(p 0, p(SUC 0)) < d < e *)
         ASM_MESON_TAC[REAL_LT_TRANS]];
@@ -33829,7 +33606,7 @@ let WELLCHAINED_INTERS = prove
           ASM_MESON_TAC[LT_IMP_LE];
           MATCH_MP_TAC(ISPEC `m:A metric` MDIST_TRIANGLE_LT) THEN
           EXISTS_TAC `(p:num->A)(SUC i)` THEN
-          ASM_SMT_TAC[LT_IMP_LE;
+          ASM_MESON_TAC[LT_IMP_LE;
                         ARITH_RULE `SUC i < n ==> SUC i <= n`]];
         ASM_REAL_ARITH_TAC];
       (* ~(SUC i < n): q i -> p(SUC i), use MDIST_TRIANGLE_LT *)
@@ -33837,7 +33614,7 @@ let WELLCHAINED_INTERS = prove
       CONJ_TAC THENL
        [MATCH_MP_TAC(ISPEC `m:A metric` MDIST_TRIANGLE_LT) THEN
         EXISTS_TAC `(p:num->A) i` THEN
-        ASM_SMT_TAC[LT_IMP_LE; ARITH_RULE `i < n ==> SUC i <= n`];
+        ASM_MESON_TAC[LT_IMP_LE; ARITH_RULE `i < n ==> SUC i <= n`];
         ASM_REAL_ARITH_TAC]]]);;
 
 (* ------------------------------------------------------------------------- *)
@@ -33925,7 +33702,7 @@ let FCCOVERABLE_SPACE_IMP_LOCALLY_CONNECTED_SPACE = prove
   MAP_EVERY X_GEN_TAC [`v:A->bool`; `x:A`] THEN STRIP_TAC THEN
   SUBGOAL_THEN `(x:A) IN mspace m /\ ?e. &0 < e /\ mball m (x:A,e) SUBSET v`
     STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[OPEN_IN_MTOPOLOGY; SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[OPEN_IN_MTOPOLOGY; SUBSET]; ALL_TAC] THEN
   (* Cover mspace with connected bounded sets of diameter <= e/3 *)
   FIRST_X_ASSUM(MP_TAC o SPEC `e / &3`) THEN
   ASM_SIMP_TAC[REAL_LT_DIV; REAL_OF_NUM_LT; ARITH] THEN
@@ -34001,7 +33778,7 @@ let FCCOVERABLE_SPACE_IMP_LOCALLY_CONNECTED_SPACE = prove
   (* y IN K: y is in some t IN c; t is not bad since y is close to x *)
   EXPAND_TAC "K" THEN REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
   SUBGOAL_THEN `(y:A) IN mspace m` ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_MBALL]; ALL_TAC] THEN
+   [ASM_MESON_TAC[IN_MBALL]; ALL_TAC] THEN
   SUBGOAL_THEN `?ty:A->bool. ty IN c /\ y IN ty` STRIP_ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   EXISTS_TAC `ty:A->bool` THEN ASM_REWRITE_TAC[] THEN
@@ -34212,7 +33989,7 @@ let COMPACT_IN_LOCALLY_CONNECTED_IMP_ULC_SPACE = prove
   DISCH_THEN(X_CHOOSE_THEN `v:A->bool` STRIP_ASSUME_TAC) THEN
   EXISTS_TAC `v:A->bool` THEN
   SUBGOAL_THEN `(x:A) IN v /\ y IN v` STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[SUBSET; CENTRE_IN_MBALL; IN_MBALL]; ALL_TAC] THEN
+   [ASM_MESON_TAC[SUBSET; CENTRE_IN_MBALL; IN_MBALL]; ALL_TAC] THEN
   ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `(v:A->bool) SUBSET mspace m` ASSUME_TAC THENL
    [ASM_MESON_TAC[CONNECTED_IN_SUBSET_TOPSPACE; TOPSPACE_MTOPOLOGY];
@@ -34317,13 +34094,13 @@ let TOTALLY_BOUNDED_ULC_SPACE_IMP_FCCOVERABLE_SPACE = prove
         (CONJUNCTS_THEN2 (X_CHOOSE_THEN `p:A` STRIP_ASSUME_TAC)
           ASSUME_TAC)) THEN
       EXISTS_TAC `p:A` THEN ASM_REWRITE_TAC[] THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `p:A`) THEN ASM_SMT_TAC[]];
+      FIRST_X_ASSUM(MP_TAC o SPEC `p:A`) THEN ASM SET_TAC[]];
     ALL_TAC] THEN
   (* Now prove each M(p) is connected, bounded, and has diameter <= e *)
   REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `p:A` THEN DISCH_TAC THEN
   (* First establish p IN mspace m from p IN k and k SUBSET mspace m *)
   SUBGOAL_THEN `(p:A) IN mspace m` ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   (* M(p) SUBSET mspace m (easy from definition) *)
   SUBGOAL_THEN `(M:A->A->bool) p SUBSET mspace m` ASSUME_TAC THENL
    [EXPAND_TAC "M" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN SIMP_TAC[];
@@ -34377,9 +34154,9 @@ let TOTALLY_BOUNDED_ULC_SPACE_IMP_FCCOVERABLE_SPACE = prove
     MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
     SUBGOAL_THEN
      `(x:A) IN mcball m (p,e / &2) /\ y IN mcball m (p,e / &2)` MP_TAC THENL
-     [ASM_SMT_TAC[]; REWRITE_TAC[IN_MCBALL]] THEN STRIP_TAC THEN
+     [ASM SET_TAC[]; REWRITE_TAC[IN_MCBALL]] THEN STRIP_TAC THEN
     SUBGOAL_THEN `mdist m (x:A,y) <= mdist m (p,x) + mdist m (p,y)` MP_TAC THENL
-     [ASM_SMT_TAC[MDIST_TRIANGLE; MDIST_SYM]; ASM_REAL_ARITH_TAC]]);;
+     [ASM_MESON_TAC[MDIST_TRIANGLE; MDIST_SYM]; ASM_REAL_ARITH_TAC]]);;
 
 (* Note: For general metric spaces, mbounded does NOT imply totally bounded.
    The Euclidean version BOUNDED_ULC_SPACE_IMP_FCCOVERABLE_SPACE relies on
@@ -34615,7 +34392,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (X_CHOOSE_THEN `f':num->A->bool`
         (CONJUNCTS_THEN2 (LABEL_TAC "fc") STRIP_ASSUME_TAC))) THEN
     EXPAND_TAC "t" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
     EXISTS_TAC `\i:num. if i <= k then (f':num->A->bool) i else c` THEN
     ASM_REWRITE_TAC[LE_0; ARITH_RULE `~(SUC k <= k)`] THEN CONJ_TAC THENL
      [X_GEN_TAC `i':num` THEN
@@ -34638,7 +34415,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
    [X_GEN_TAC `k':num` THEN REWRITE_TAC[SUBSET] THEN
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(x:A) IN mspace m /\ x IN s` STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN REWRITE_TAC[GSYM SING_SUBSET] THEN
+     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN REWRITE_TAC[GSYM SING_SUBSET] THEN
     USE_THEN "extend"
       (MP_TAC o SPECL [`k':num`; `x:A`; `{x:A}`]) THEN ANTS_TAC THENL
      [ASM_REWRITE_TAC[IN_SING; SING_SUBSET] THEN
@@ -34649,7 +34426,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
   SUBGOAL_THEN `!k. connected_in (mtopology m) ((t:num->A->bool) k)`
   ASSUME_TAC THENL [X_GEN_TAC `k:num` THEN
     REWRITE_TAC[CONNECTED_IN_IFF_CONNECTED_COMPONENT_OF] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[SUBSET_TRANS; TOPSPACE_MTOPOLOGY]; ALL_TAC] THEN
+     [ASM_MESON_TAC[SUBSET_TRANS; TOPSPACE_MTOPOLOGY]; ALL_TAC] THEN
     MATCH_MP_TAC(MESON[CONNECTED_COMPONENT_OF_SYM;
       CONNECTED_COMPONENT_OF_TRANS]
      `!(a:A). (!x. x IN s ==> connected_component_of (subtopology top s) a x)
@@ -34672,14 +34449,14 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
       EXPAND_TAC "t" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
       X_GEN_TAC `c:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(c:A) IN mspace m` ASSUME_TAC THENL
-       [ASM_SMT_TAC[SUBSET; LE_REFL]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
+       [ASM_MESON_TAC[SUBSET; LE_REFL]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
       EXISTS_TAC `f:num->A->bool` THEN ASM_REWRITE_TAC[GSYM SUBSET] THEN
       CONJ_TAC THENL [ASM_MESON_TAC[LE_REFL]; ALL_TAC] THEN
       REWRITE_TAC[LT] THEN MESON_TAC[]; ALL_TAC] THEN (* Inductive case *)
     X_GEN_TAC `k':num` THEN DISCH_TAC THEN X_GEN_TAC `c:A` THEN DISCH_TAC THEN
     (* Extract chain info from c IN t(SUC k') *)
     SUBGOAL_THEN `(c:A) IN mspace m` ASSUME_TAC THENL
-     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN SUBGOAL_THEN `?f:num->A->bool.
+     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN SUBGOAL_THEN `?f:num->A->bool.
         (!i. i <= SUC k'
              ==> connected_in (mtopology m) (f i) /\ (f i) SUBSET s /\
                  mbounded m (f i) /\ mdiameter m (f i) < r / &2 pow i) /\
@@ -34722,7 +34499,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     X_GEN_TAC `k:num` THEN DISCH_THEN(K ALL_TAC) THEN
     X_GEN_TAC `x:A` THEN DISCH_TAC THEN (* x IN t(k), extract chain info *)
     SUBGOAL_THEN `(x:A) IN s /\ x IN mspace m` STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
     (* Use locally connected space to get connected open neighborhood *)
     MP_TAC(ASSUME
       `locally_connected_space (subtopology (mtopology m) (s:A->bool))`) THEN
@@ -34742,17 +34519,17 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
       ASSUME_TAC THENL [SUBGOAL_THEN
        `connected_in (mtopology m) (v:A->bool) /\ v SUBSET s`
        STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[CONNECTED_IN_SUBTOPOLOGY]; ALL_TAC] THEN
+       [ASM_MESON_TAC[CONNECTED_IN_SUBTOPOLOGY]; ALL_TAC] THEN
       SUBGOAL_THEN `(v:A->bool) SUBSET mball m (x:A, r / &2 pow (k + 3))`
         ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN USE_THEN "extend"
         (MP_TAC o SPECL [`k:num`; `x:A`; `v:A->bool`]) THEN ANTS_TAC THENL
-       [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM_REWRITE_TAC[] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
         CONJ_TAC THENL [MATCH_MP_TAC MBOUNDED_SUBSET THEN
           EXISTS_TAC `mball m (x:A, r / &2 pow (k + 3))` THEN
           ASM_REWRITE_TAC[MBOUNDED_MBALL]; ALL_TAC] THEN
         TRANS_TAC REAL_LET_TRANS `&2 * (r / &2 pow (k + 3))` THEN
         CONJ_TAC THENL [MATCH_MP_TAC MDIAMETER_SUBSET_MBALL THEN
-          ASM_SMT_TAC[REAL_LT_DIV; REAL_LT_POW2; SUBSET];
+          ASM_MESON_TAC[REAL_LT_DIV; REAL_LT_POW2; SUBSET];
           REWRITE_TAC[REAL_ARITH `&2 * x = x + x`; REAL_DOUBLE_DIV_POW2] THEN
           REWRITE_TAC[ARITH_RULE `SUC k = k + 1`] THEN
           MATCH_MP_TAC REAL_LT_DIV_POW2 THEN ASM_REWRITE_TAC[] THEN ARITH_TAC];
@@ -34760,7 +34537,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     REWRITE_TAC[SUBSET; IN_UNIONS] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     EXISTS_TAC `(t:num->A->bool)(SUC k)` THEN CONJ_TAC THENL
      [REWRITE_TAC[IN_ELIM_THM; IN_UNIV] THEN EXISTS_TAC `SUC k` THEN REFL_TAC;
-      ASM_SMT_TAC[]];
+      ASM SET_TAC[]];
     (* connected_in (subtopology top s) (UNIONS {t k | k IN UNIV}) *)
     REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
      [MATCH_MP_TAC CONNECTED_IN_UNIONS THEN CONJ_TAC THENL
@@ -34802,7 +34579,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     SUBGOAL_THEN `(t:num->A->bool) k SUBSET UNIONS ws` ASSUME_TAC THENL
      [REWRITE_TAC[SUBSET] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(y:A) IN s /\ y IN mball m (a:A, &2 * r)`
-        STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+        STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `y:A`) THEN ASM_REWRITE_TAC[] THEN
       DISCH_THEN(X_CHOOSE_THEN `w0:A->bool` STRIP_ASSUME_TAC) THEN
       REWRITE_TAC[IN_UNIONS] THEN EXISTS_TAC `w0:A->bool` THEN
@@ -34815,13 +34592,13 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             mdiameter m w <= r / &2 pow (k + 2)`
     ASSUME_TAC THENL [X_GEN_TAC `w:A->bool` THEN EXPAND_TAC "ws" THEN
       REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `!w:A->bool. w IN ws ==> w SUBSET (t:num->A->bool)(SUC k)`
     ASSUME_TAC THENL [X_GEN_TAC `w:A->bool` THEN DISCH_TAC THEN SUBGOAL_THEN
        `(w:A->bool) SUBSET s /\ ~((t:num->A->bool) k INTER w = {}) /\
         connected_in (mtopology m) w /\ mbounded m w /\
         mdiameter m w <= r / &2 pow (k + 2)`
-      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `?b:A. b IN (t:num->A->bool) k /\ b IN w`
         STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN USE_THEN "extend"
         (MP_TAC o SPECL [`k:num`; `b:A`; `w:A->bool`]) THEN ANTS_TAC THENL
@@ -34843,7 +34620,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
         X_GEN_TAC `w:A->bool` THEN DISCH_TAC THEN EXPAND_TAC "q" THEN
         REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN X_GEN_TAC `x:A` THEN
         DISCH_THEN(X_CHOOSE_THEN `c:A->bool` STRIP_ASSUME_TAC) THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
         (* SUPERSET direction: each t(n) SUBSET UNIONS(IMAGE q ws) *)
         REWRITE_TAC[IN_UNIV] THEN X_GEN_TAC `n:num` THEN
         DISJ_CASES_TAC(ARITH_RULE `n:num <= k \/ k < n`) THENL [(* n <= k *)
@@ -34863,11 +34640,11 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             REWRITE_TAC[CONNECTED_IN_SING; TOPSPACE_MTOPOLOGY;
                         MBOUNDED_INSERT; MBOUNDED_EMPTY; IN_SING] THEN
             SUBGOAL_THEN `(x:A) IN mspace m` ASSUME_TAC THENL
-             [ASM_SMT_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
+             [ASM_MESON_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
             ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
              [REWRITE_TAC[SING_SUBSET; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN
               EXISTS_TAC `(t:num->A->bool) (SUC k)` THEN
-              CONJ_TAC THENL [MESON_TAC[]; ASM_SMT_TAC[SUBSET]];
+              CONJ_TAC THENL [MESON_TAC[]; ASM_MESON_TAC[SUBSET]];
               ALL_TAC] THEN CONJ_TAC THENL
              [ASM_SIMP_TAC[MDIAMETER_SING] THEN ASM_REAL_ARITH_TAC;
               ASM SET_TAC[]]]; (* k < n *)
@@ -34886,12 +34663,12 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             ALL_TAC] THEN (* b in t(k) *)
           SUBGOAL_THEN `(b:A) IN (t:num->A->bool) k` ASSUME_TAC THENL
            [EXPAND_TAC "t" THEN REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
-             [ASM_SMT_TAC[SUBSET; SUBSET_TRANS; LT_IMP_LE]; ALL_TAC] THEN
+             [ASM_MESON_TAC[SUBSET; SUBSET_TRANS; LT_IMP_LE]; ALL_TAC] THEN
             EXISTS_TAC `f:num->A->bool` THEN
-            ASM_SMT_TAC[LT_TRANS; LE_TRANS; LT_IMP_LE]; ALL_TAC] THEN
+            ASM_MESON_TAC[LT_TRANS; LE_TRANS; LT_IMP_LE]; ALL_TAC] THEN
           (* b in UNIONS ws, get w *)
           SUBGOAL_THEN `(b:A) IN UNIONS ws` MP_TAC THENL
-           [ASM_SMT_TAC[]; REWRITE_TAC[IN_UNIONS]] THEN
+           [ASM SET_TAC[]; REWRITE_TAC[IN_UNIONS]] THEN
           MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `w:A->bool` THEN
           STRIP_TAC THEN ASM_REWRITE_TAC[] THEN (* Connecting set *)
           EXISTS_TAC `UNIONS (IMAGE (f:num->A->bool) (k+1..n))` THEN
@@ -34908,11 +34685,11 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
             ASM_CASES_TAC `j:num = k` THENL
              [ASM_REWRITE_TAC[ADD1; NUMSEG_SING; IMAGE_CLAUSES; UNIONS_1] THEN
-              ASM_SMT_TAC[ADD1; LT_SUC_LE]; REWRITE_TAC[NUMSEG_CLAUSES] THEN
+              ASM_MESON_TAC[ADD1; LT_SUC_LE]; REWRITE_TAC[NUMSEG_CLAUSES] THEN
               COND_CASES_TAC THEN REWRITE_TAC[] THEN DISCH_TAC THEN
               REWRITE_TAC[IMAGE_CLAUSES; UNIONS_INSERT] THEN
               MATCH_MP_TAC CONNECTED_IN_UNION THEN ASM_REWRITE_TAC[] THEN
-              CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+              CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
               REWRITE_TAC[INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
               REWRITE_TAC[FORALL_IN_IMAGE; IN_NUMSEG] THEN
               DISCH_THEN(MP_TAC o SPEC `j:num`) THEN
@@ -34936,7 +34713,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             MATCH_MP_TAC MBOUNDED_UNIONS THEN CONJ_TAC THENL
              [MATCH_MP_TAC FINITE_IMAGE THEN REWRITE_TAC[FINITE_NUMSEG];
               ALL_TAC] THEN REWRITE_TAC[FORALL_IN_IMAGE; IN_NUMSEG] THEN
-            ASM_SMT_TAC[]; (* diameter *)
+            ASM_MESON_TAC[]; (* diameter *)
             SUBGOAL_THEN `!d j. j + d = n ==> mdiameter m
                          (UNIONS (IMAGE (f:num->A->bool) (j..n)))
                         < &2 * r / &2 pow j`
@@ -34953,8 +34730,8 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             REWRITE_TAC[NUMSEG_SING; UNIONS_1; IMAGE_CLAUSES] THEN
             CONJ_TAC THENL [MATCH_MP_TAC(REAL_ARITH
                `&0 <= x /\ x < n ==> x < &2 * n`) THEN CONJ_TAC THENL
-               [MATCH_MP_TAC MDIAMETER_POS_LE THEN ASM_SMT_TAC[LE_REFL];
-                ASM_SMT_TAC[LE_REFL]]; ALL_TAC] THEN
+               [MATCH_MP_TAC MDIAMETER_POS_LE THEN ASM_MESON_TAC[LE_REFL];
+                ASM_MESON_TAC[LE_REFL]]; ALL_TAC] THEN
             X_GEN_TAC `d:num` THEN DISCH_THEN(LABEL_TAC "*") THEN
             X_GEN_TAC `j:num` THEN DISCH_TAC THEN
             SUBGOAL_THEN `j:num < n` ASSUME_TAC THENL [ASM_ARITH_TAC;
@@ -34963,11 +34740,11 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
              [`m:A metric`; `(f:num->A->bool) j`;
               `UNIONS(IMAGE (f:num->A->bool) ((j+1)..n))`]
              MDIAMETER_UNION_LE) THEN ANTS_TAC THENL
-             [REPEAT CONJ_TAC THENL [ASM_SMT_TAC[LT_IMP_LE];
+             [REPEAT CONJ_TAC THENL [ASM_MESON_TAC[LT_IMP_LE];
                 MATCH_MP_TAC MBOUNDED_UNIONS THEN CONJ_TAC THENL
                  [MATCH_MP_TAC FINITE_IMAGE THEN REWRITE_TAC[FINITE_NUMSEG];
                   REWRITE_TAC[FORALL_IN_IMAGE; IN_NUMSEG] THEN
-                  ASM_SMT_TAC[LE_TRANS; LT_IMP_LE]];
+                  ASM_MESON_TAC[LE_TRANS; LT_IMP_LE]];
                 REWRITE_TAC[INTER_UNIONS; EMPTY_UNIONS; FORALL_IN_GSPEC] THEN
                 REWRITE_TAC[FORALL_IN_IMAGE; IN_NUMSEG] THEN
                 DISCH_THEN(MP_TAC o SPEC `SUC j`) THEN
@@ -34978,7 +34755,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
             ANTS_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
             MATCH_MP_TAC(REAL_ARITH `d1 < rj /\ &2 * rj' = rj
               ==> d2 < &2 * rj' ==> d1 + d2 < &2 * rj`) THEN CONJ_TAC THENL
-             [ASM_SMT_TAC[LT_IMP_LE]; REWRITE_TAC[ARITH_RULE `j + 1 = SUC j`;
+             [ASM_MESON_TAC[LT_IMP_LE]; REWRITE_TAC[ARITH_RULE `j + 1 = SUC j`;
                           CONJUNCT2 real_pow] THEN
               SUBGOAL_THEN `~(&2 pow j = &0)` MP_TAC THENL
                [REWRITE_TAC[REAL_POW_EQ_0] THEN REAL_ARITH_TAC;
@@ -34995,7 +34772,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     SUBGOAL_THEN `(w:A->bool) SUBSET s /\ ~((t:num->A->bool) k INTER w = {}) /\
       connected_in (mtopology m) w /\ mbounded m w /\
       mdiameter m w <= r / &2 pow (k + 2)`
-    STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(w:A->bool) SUBSET (q:(A->bool)->(A->bool)) w`
     ASSUME_TAC THENL
      [REWRITE_TAC[SUBSET] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
@@ -35003,11 +34780,11 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
       REWRITE_TAC[CONNECTED_IN_SING; TOPSPACE_MTOPOLOGY;
                   MBOUNDED_INSERT; MBOUNDED_EMPTY; IN_SING] THEN
       SUBGOAL_THEN `(y:A) IN mspace m` ASSUME_TAC THENL
-       [ASM_SMT_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
+       [ASM_MESON_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN
       ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
        [REWRITE_TAC[SING_SUBSET; IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN
         EXISTS_TAC `(t:num->A->bool) (SUC k)` THEN
-        CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_SMT_TAC[]]; ALL_TAC] THEN
+        CONJ_TAC THENL [ASM_MESON_TAC[]; ASM SET_TAC[]]; ALL_TAC] THEN
       CONJ_TAC THENL [ASM_SIMP_TAC[MDIAMETER_SING] THEN ASM_REAL_ARITH_TAC;
         ASM SET_TAC[]]; ALL_TAC] THEN SUBGOAL_THEN
      `(q:(A->bool)->(A->bool)) w SUBSET
@@ -35015,11 +34792,11 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
     ASSUME_TAC THENL [EXPAND_TAC "q" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
       X_GEN_TAC `z:A` THEN
       DISCH_THEN(X_CHOOSE_THEN `c0:A->bool` STRIP_ASSUME_TAC) THEN
-      ASM_SMT_TAC[]; ALL_TAC] THEN
+      ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(q:(A->bool)->(A->bool)) w SUBSET mspace m` ASSUME_TAC THENL
      [TRANS_TAC SUBSET_TRANS `UNIONS {(t:num->A->bool) k | k IN (:num)}` THEN
       ASM_REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC; IN_UNIV] THEN
-      ASM_SMT_TAC[SUBSET_TRANS]; ALL_TAC] THEN
+      ASM_MESON_TAC[SUBSET_TRANS]; ALL_TAC] THEN
     CONJ_TAC THENL [REWRITE_TAC[CONNECTED_IN_IFF_CONNECTED_COMPONENT_OF] THEN
       ASM_REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN
       SUBGOAL_THEN `?b:A. b IN w` STRIP_ASSUME_TAC THENL
@@ -35040,7 +34817,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
       EXISTS_TAC `w UNION c:A->bool` THEN CONJ_TAC THENL [CONJ_TAC THENL
          [MATCH_MP_TAC CONNECTED_IN_UNION THEN ASM_REWRITE_TAC[] THEN
           ASM SET_TAC[]; REWRITE_TAC[UNION_SUBSET] THEN CONJ_TAC THENL
-           [ASM_SMT_TAC[];
+           [ASM_MESON_TAC[];
             REWRITE_TAC[SUBSET] THEN X_GEN_TAC `z:A` THEN DISCH_TAC THEN
             EXPAND_TAC "q" THEN REWRITE_TAC[IN_ELIM_THM] THEN
             EXISTS_TAC `c:A->bool` THEN ASM_REWRITE_TAC[]]];
@@ -35072,7 +34849,7 @@ let LOCALLY_FCCOVERABLE_SPACE_CHAIN = prove
       SUBGOAL_THEN
        `p1:A IN mspace m /\ p2 IN mspace m /\ z1 IN mspace m /\ z2 IN mspace m`
       STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN SUBGOAL_THEN
+       [ASM_MESON_TAC[SUBSET; SUBSET_TRANS]; ALL_TAC] THEN SUBGOAL_THEN
        `mdist m (p1:A, p2) <= mdist m (p1, z1) + mdist m (z1, p2) /\
         mdist m (z1:A, p2) <= mdist m (z1, z2) + mdist m (z2, p2)`
       STRIP_ASSUME_TAC THENL
@@ -35135,7 +34912,7 @@ let LOCALLY_FCCOVERABLE_SPACE = prove
   X_GEN_TAC `s:A->bool` THEN DISCH_TAC THEN STRIP_TAC THEN
   (* Step 1: Basic facts *)
   SUBGOAL_THEN `(a:A) IN s /\ (a:A) IN mspace m` STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[OPEN_IN_SUBSET; TOPSPACE_SUBTOPOLOGY;
+   [ASM_MESON_TAC[OPEN_IN_SUBSET; TOPSPACE_SUBTOPOLOGY;
       TOPSPACE_MTOPOLOGY; SUBSET; IN_INTER]; ALL_TAC] THEN
   (* Step 2: Get r > 0 with s INTER mcball(a,2r) compact and SUBSET u *)
   SUBGOAL_THEN `?r. &0 < r /\
@@ -35233,7 +35010,7 @@ let LOCALLY_FCCOVERABLE_SPACE = prove
   ASM_SIMP_TAC[FINITE_IMAGE] THEN CONJ_TAC THENL
    [(* Properties of each piece *)
     REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `(x:A) IN s` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(x:A) IN s` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN
       `connected_in (subtopology (mtopology m) s) ((vf:A->A->bool) x) /\
        vf x SUBSET s INTER mball m (x:A, e0 / &2)`
@@ -35254,10 +35031,10 @@ let LOCALLY_FCCOVERABLE_SPACE = prove
       ASM_MESON_TAC[MBALL_SUBSET_MCBALL; SUBSET]; ALL_TAC] THEN
     (* x is covered by UNIONS(IMAGE uf pts) *)
     SUBGOAL_THEN `(x:A) IN UNIONS(IMAGE (uf:A->A->bool) pts)` MP_TAC THENL
-     [ASM_SMT_TAC[]; REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM]] THEN
+     [ASM SET_TAC[]; REWRITE_TAC[UNIONS_IMAGE; IN_ELIM_THM]] THEN
     DISCH_THEN(X_CHOOSE_THEN `y:A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `(vf:A->A->bool) y` THEN ASM_REWRITE_TAC[FUN_IN_IMAGE] THEN
-    SUBGOAL_THEN `(y:A) IN s` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y:A) IN s` ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(uf:A->A->bool) y SUBSET (vf:A->A->bool) y`
     MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN ASM SET_TAC[]]);;
 
@@ -35303,7 +35080,7 @@ let LOCALLY_CONNECTED_CONTINUUM_SPACE = prove
     SUBGOAL_THEN
      `compact_in (mtopology m) (k:A->bool) /\ (k:A->bool) SUBSET s /\
       (w':A->bool) SUBSET mspace m` STRIP_ASSUME_TAC THENL
-     [ASM_SMT_TAC[COMPACT_IN_SUBTOPOLOGY; fccoverable_in]; ALL_TAC] THEN
+     [ASM_MESON_TAC[COMPACT_IN_SUBTOPOLOGY; fccoverable_in]; ALL_TAC] THEN
     SUBGOAL_THEN `(mtopology m closure_of w':A->bool) SUBSET k`
       ASSUME_TAC THENL [MATCH_MP_TAC CLOSURE_OF_MINIMAL THEN CONJ_TAC THENL
        [ASM SET_TAC[]; MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN
@@ -35606,45 +35383,45 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
   (* /\ (s DIFF r) SUBSET v /\ FINITE(...) *)
   (* First conjunct: open_in top (s DIFF r) *)
   CONJ_TAC THENL [MATCH_MP_TAC OPEN_IN_DIFF THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[OPEN_IN_TOPSPACE]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[OPEN_IN_TOPSPACE]; ALL_TAC] THEN
     EXPAND_TAC "r" THEN MATCH_MP_TAC CLOSED_IN_UNION THEN CONJ_TAC THENL
      [SUBGOAL_THEN `s DIFF d:A->bool = topspace top DIFF d` SUBST1_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       MATCH_MP_TAC CLOSED_IN_DIFF THEN REWRITE_TAC[CLOSED_IN_TOPSPACE] THEN
       ASM_REWRITE_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC CLOSED_IN_UNIONS THEN ASM_SIMP_TAC[FINITE_IMAGE] THEN
     REWRITE_TAC[FORALL_IN_IMAGE] THEN X_GEN_TAC `y:A` THEN DISCH_TAC THEN
     MATCH_MP_TAC CLOSED_IN_INTER THEN CONJ_TAC THENL
      [SUBGOAL_THEN `(s:A->bool) = topspace top` SUBST1_TAC THENL
-       [ASM_SMT_TAC[]; REWRITE_TAC[CLOSED_IN_TOPSPACE]];
+       [ASM_MESON_TAC[]; REWRITE_TAC[CLOSED_IN_TOPSPACE]];
       REWRITE_TAC[CLOSED_IN_CLOSURE_OF]]; ALL_TAC] THEN
   (* Second conjunct: x IN s DIFF r *)
   CONJ_TAC THENL [ASM_REWRITE_TAC[IN_DIFF] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN EXPAND_TAC "r" THEN
+     [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN EXPAND_TAC "r" THEN
     REWRITE_TAC[IN_UNION; UNIONS_IMAGE; IN_DIFF; IN_ELIM_THM; IN_INTER;
                 DE_MORGAN_THM; NOT_EXISTS_THM] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     X_GEN_TAC `y:A` THEN REWRITE_TAC[DE_MORGAN_THM] THEN
     ASM_CASES_TAC `(y:A) IN q` THEN ASM_REWRITE_TAC[] THEN
     (* Need: x NOTIN s INTER closure t(y) *)
     (* Use: t(y) SUBSET s DIFF k, and x IN u' SUBSET k *)
     SUBGOAL_THEN `top closure_of ((t:A->A->bool) y) SUBSET s DIFF u'`
-      MP_TAC THENL [ALL_TAC; ASM_SMT_TAC[]] THEN
+      MP_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     MATCH_MP_TAC CLOSURE_OF_MINIMAL THEN
     SUBGOAL_THEN `s DIFF u':A->bool = topspace top DIFF u'` SUBST1_TAC THENL
-     [ASM_SMT_TAC[]; ALL_TAC] THEN
+     [ASM SET_TAC[]; ALL_TAC] THEN
     ASM_SIMP_TAC[CLOSED_IN_DIFF; CLOSED_IN_TOPSPACE] THEN
-    SUBGOAL_THEN `(y:A) IN c DIFF d` MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    SUBGOAL_THEN `(y:A) IN c DIFF d` MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     DISCH_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `y:A`) THEN
-    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC] THEN
   (* Third conjunct: (s DIFF r) SUBSET v *)
   CONJ_TAC THENL [SUBGOAL_THEN `(s DIFF r:A->bool) SUBSET d` MP_TAC THENL
-     [EXPAND_TAC "r" THEN SET_TAC[]; ASM_SMT_TAC[]]; ALL_TAC] THEN
+     [EXPAND_TAC "r" THEN SET_TAC[]; ASM SET_TAC[]]; ALL_TAC] THEN
   (* Fourth conjunct: FINITE(connected_components_of *)
   (* (subtopology top (s DIFF (s DIFF r)))) *)
   (* Note: s DIFF (s DIFF r) = s INTER r = r when r SUBSET s *)
   SUBGOAL_THEN `s DIFF (s DIFF r):A->bool = r` SUBST1_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   (* Goal: FINITE(connected_components_of(subtopology top r)) *)
   SUBGOAL_THEN `connected_space (top:A topology)`
     ASSUME_TAC THENL
@@ -35653,7 +35430,7 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
                     TOPSPACE_MTOPOLOGY];
     ALL_TAC] THEN
   SUBGOAL_THEN `~((c:A->bool) = {})` ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   (* Pre-prove SUBSET facts while EXPAND_TAC "r" still works correctly *)
   SUBGOAL_THEN `s DIFF d SUBSET (r:A->bool)` ASSUME_TAC THENL
    [EXPAND_TAC "r" THEN SET_TAC[]; ALL_TAC] THEN SUBGOAL_THEN
@@ -35666,14 +35443,14 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
     ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; SUBSET];
     ALL_TAC] THEN
   SUBGOAL_THEN `!z:A. z IN q ==> z IN r` ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   (* Now bound components by IMAGE of q *)
   MATCH_MP_TAC FINITE_SUBSET THEN
   EXISTS_TAC
     `IMAGE (\z:A. connected_component_of (subtopology top r) z) q` THEN
   CONJ_TAC THENL [ASM_SIMP_TAC[FINITE_IMAGE]; ALL_TAC] THEN
   SUBGOAL_THEN `topspace(subtopology top (r:A->bool)) = r` ASSUME_TAC THENL
-   [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ASM SET_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[connected_components_of; SUBSET; FORALL_IN_GSPEC] THEN
   X_GEN_TAC `y:A` THEN DISCH_TAC THEN REWRITE_TAC[IN_IMAGE] THEN
   (* Case: is y in some closure(t w) for w IN q? *) ASM_CASES_TAC
@@ -35681,30 +35458,30 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
    [(* CASE 1: y IN closure(t w) for some w IN q *)
     FIRST_X_ASSUM(X_CHOOSE_THEN `w:A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `w:A` THEN ASM_REWRITE_TAC[CONNECTED_COMPONENT_OF_EQ] THEN
-    CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     (* Use closure(t w) as connecting set *) MP_TAC(ISPECL
      [`subtopology top (r:A->bool)`; `top closure_of ((t:A->A->bool) w)`;
       `y:A`] CONNECTED_COMPONENT_OF_MAXIMAL) THEN ANTS_TAC THENL
      [CONJ_TAC THENL [REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
          [MATCH_MP_TAC CONNECTED_IN_CLOSURE_OF THEN
           SUBGOAL_THEN `(w:A) IN c DIFF d` MP_TAC THENL
-           [ASM_SMT_TAC[]; ASM_SMT_TAC[]];
+           [ASM SET_TAC[]; ASM_MESON_TAC[]];
           (* closure(t w) SUBSET r: use pre-proved fact *)
-          ASM_SMT_TAC[]]; ASM_REWRITE_TAC[]]; ALL_TAC] THEN DISCH_TAC THEN
+          ASM_MESON_TAC[]]; ASM_REWRITE_TAC[]]; ALL_TAC] THEN DISCH_TAC THEN
     SUBGOAL_THEN `(w:A) IN connected_component_of (subtopology top r) y`
       MP_TAC THENL [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
       (* Goal: w IN top closure_of t w *)
       SUBGOAL_THEN `(w:A) IN c DIFF d /\ (t:A->A->bool) w SUBSET topspace top`
-       STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+       STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
       ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET]; REWRITE_TAC[IN]]; ALL_TAC] THEN
   (* CASE 2: y NOT in any closure(t w) for w IN q *)
   (* y must be in s DIFF d *)
   SUBGOAL_THEN `(y:A) IN s DIFF d` ASSUME_TAC THENL [SUBGOAL_THEN
       `(y:A) IN (s DIFF d) UNION
        UNIONS(IMAGE (\y:A. s INTER top closure_of ((t:A->A->bool) y)) q)`
-      MP_TAC THENL [ASM_SMT_TAC[SUBSET; IN]; ALL_TAC] THEN
+      MP_TAC THENL [ASM_MESON_TAC[SUBSET; IN]; ALL_TAC] THEN
     REWRITE_TAC[IN_UNION; UNIONS_IMAGE; IN_ELIM_THM; IN_INTER] THEN
-    ASM_SMT_TAC[]; ALL_TAC] THEN (* y is not in c *)
+    ASM_MESON_TAC[]; ALL_TAC] THEN (* y is not in c *)
   SUBGOAL_THEN `~((y:A) IN c)` ASSUME_TAC THENL [DISCH_TAC THEN UNDISCH_TAC
       `~(?w:A. w IN q /\ y IN top closure_of ((t:A->A->bool) w))` THEN
     REWRITE_TAC[] THEN
@@ -35713,7 +35490,7 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
     MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `w:A` THEN
     STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `(w:A) IN c DIFF d` ASSUME_TAC THENL
-     [ASM_SMT_TAC[]; ALL_TAC] THEN
+     [ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `(t:A->A->bool) w SUBSET topspace top` ASSUME_TAC THENL
      [ASM SET_TAC[]; ALL_TAC] THEN ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET];
     ALL_TAC] THEN (* Define K = connected component of y in s DIFF c *)
@@ -35721,7 +35498,7 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
     `K = connected_component_of (subtopology top (s DIFF c)) (y:A)` THEN
   SUBGOAL_THEN `open_in top (s DIFF c:A->bool)` ASSUME_TAC THENL
    [SUBGOAL_THEN `s DIFF c:A->bool = topspace top DIFF c`
-      SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      SUBST1_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     MATCH_MP_TAC OPEN_IN_DIFF THEN ASM_REWRITE_TAC[OPEN_IN_TOPSPACE];
     ALL_TAC] THEN SUBGOAL_THEN `open_in top (K:A->bool)` ASSUME_TAC THENL
    [MATCH_MP_TAC OPEN_IN_TRANS_FULL THEN
@@ -35732,12 +35509,12 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
     ALL_TAC] THEN SUBGOAL_THEN `(y:A) IN K` ASSUME_TAC THENL
    [EXPAND_TAC "K" THEN REWRITE_TAC[IN] THEN
     REWRITE_TAC[CONNECTED_COMPONENT_OF_REFL] THEN
-    REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM_SMT_TAC[];
+    REWRITE_TAC[TOPSPACE_SUBTOPOLOGY; IN_INTER] THEN ASM SET_TAC[];
     ALL_TAC] THEN SUBGOAL_THEN `(K:A->bool) SUBSET s DIFF c` ASSUME_TAC THENL
    [EXPAND_TAC "K" THEN
     MP_TAC(ISPECL [`subtopology top (s DIFF c:A->bool)`; `y:A`]
       CONNECTED_COMPONENT_OF_SUBSET_TOPSPACE) THEN
-    REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[TOPSPACE_SUBTOPOLOGY] THEN ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `connected_in top (K:A->bool)` ASSUME_TAC THENL
    [MP_TAC(ISPECL [`subtopology top (s DIFF c:A->bool)`; `y:A`]
       CONNECTED_IN_CONNECTED_COMPONENT_OF) THEN
@@ -35747,21 +35524,21 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
     ASSUME_TAC THENL [DISCH_TAC THEN
     SUBGOAL_THEN `top closure_of (K:A->bool) SUBSET s DIFF c`
       ASSUME_TAC THENL [MP_TAC(ISPECL [`top:A topology`; `K:A->bool`]
-        CLOSURE_OF_SUBSET_TOPSPACE) THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+        CLOSURE_OF_SUBSET_TOPSPACE) THEN ASM SET_TAC[]; ALL_TAC] THEN
     SUBGOAL_THEN `top closure_of (K:A->bool) = K` ASSUME_TAC THENL
      [MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL [EXPAND_TAC "K" THEN
         MATCH_MP_TAC CONNECTED_COMPONENT_OF_MAXIMAL THEN CONJ_TAC THENL
          [ASM_REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN
           MATCH_MP_TAC CONNECTED_IN_CLOSURE_OF THEN ASM_REWRITE_TAC[];
           SUBGOAL_THEN `(K:A->bool) SUBSET topspace top` ASSUME_TAC THENL
-           [ASM_SMT_TAC[]; ALL_TAC] THEN
+           [ASM SET_TAC[]; ALL_TAC] THEN
           ASM_MESON_TAC[CLOSURE_OF_SUBSET; SUBSET]];
-        MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM_SMT_TAC[]]; ALL_TAC] THEN
+        MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM SET_TAC[]]; ALL_TAC] THEN
     SUBGOAL_THEN `closed_in top (K:A->bool)` ASSUME_TAC THENL
      [ASM_REWRITE_TAC[GSYM CLOSURE_OF_EQ]; ALL_TAC] THEN
     MP_TAC(ISPEC `top:A topology` CONNECTED_SPACE_CLOPEN_IN) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPEC `K:A->bool`) THEN
-    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM SET_TAC[]; ALL_TAC] THEN
   (* Pick z IN closure(K) INTER c *) FIRST_X_ASSUM(MP_TAC o
     GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN REWRITE_TAC[IN_INTER] THEN
   DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
@@ -35776,29 +35553,29 @@ let SEMI_LOCALLY_CONNECTED_CONNECTED = prove
    [MP_TAC(ISPECL [`top:A topology`; `(t:A->A->bool) w'`; `K:A->bool`]
       OPEN_IN_INTER_CLOSURE_OF_EQ_EMPTY) THEN ANTS_TAC THENL
      [SUBGOAL_THEN `(w':A) IN c DIFF d` MP_TAC THENL
-       [ASM_SMT_TAC[]; ASM_SMT_TAC[]]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ASM_MESON_TAC[]]; ALL_TAC] THEN
     ASM SET_TAC[]; ALL_TAC] THEN (* Conclusion: w' IN q connects y to w' *)
   EXISTS_TAC `w':A` THEN ASM_REWRITE_TAC[CONNECTED_COMPONENT_OF_EQ] THEN
-  CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
   (* Use K UNION t(w') as connecting set *) MP_TAC(ISPECL
    [`subtopology top (r:A->bool)`; `K UNION (t:A->A->bool) w'`;
     `y:A`] CONNECTED_COMPONENT_OF_MAXIMAL) THEN ANTS_TAC THENL
    [CONJ_TAC THENL [REWRITE_TAC[CONNECTED_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
        [MATCH_MP_TAC CONNECTED_IN_UNION THEN ASM_REWRITE_TAC[] THEN
         SUBGOAL_THEN `(w':A) IN c DIFF d` MP_TAC THENL
-         [ASM_SMT_TAC[]; ASM_SMT_TAC[]]; (* K UNION t(w') SUBSET r *)
+         [ASM SET_TAC[]; ASM_MESON_TAC[]]; (* K UNION t(w') SUBSET r *)
         REWRITE_TAC[UNION_SUBSET] THEN CONJ_TAC THENL
          [(* K SUBSET r: K SUBSET s DIFF c SUBSET s DIFF d SUBSET r *)
           ASM SET_TAC[]; (* t(w') SUBSET r: use pre-proved closure fact *)
           TRANS_TAC SUBSET_TRANS `top closure_of ((t:A->A->bool) w')` THEN
           CONJ_TAC THENL [MATCH_MP_TAC CLOSURE_OF_SUBSET THEN ASM SET_TAC[];
-            ASM_SMT_TAC[]]]]; ASM_REWRITE_TAC[IN_UNION]];
+            ASM_MESON_TAC[]]]]; ASM_REWRITE_TAC[IN_UNION]];
     ALL_TAC] THEN DISCH_TAC THEN SUBGOAL_THEN
     `(w':A) IN connected_component_of (subtopology top r) y`
     MP_TAC THENL [FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
     REWRITE_TAC[IN_UNION] THEN DISJ2_TAC THEN
     SUBGOAL_THEN `(w':A) IN c DIFF d` MP_TAC THENL
-     [ASM_SMT_TAC[]; ASM_SMT_TAC[]]; REWRITE_TAC[IN]]);;
+     [ASM SET_TAC[]; ASM_MESON_TAC[]]; REWRITE_TAC[IN]]);;
 
 (* SEMI_LOCALLY_CONNECTED_GEN_SPACE: Use *)
 (* SEMI_LOCALLY_CONNECTED_CONNECTED on each component *)
@@ -35859,7 +35636,7 @@ let SEMI_LOCALLY_CONNECTED_GEN_SPACE = prove
     ALL_TAC] THEN SUBGOAL_THEN `u' SUBSET (C:A->bool)` ASSUME_TAC THENL
    [ASM SET_TAC[]; ALL_TAC] THEN
   SUBGOAL_THEN `s DIFF u' = topspace top DIFF u':A->bool` SUBST1_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM SET_TAC[]; ALL_TAC] THEN
   MATCH_MP_TAC FINITE_CONNECTED_COMPONENTS_CLOPEN_UNION THEN
   EXISTS_TAC `C:A->bool` THEN ASM_REWRITE_TAC[] THEN
   SUBGOAL_THEN `subtopology top (C DIFF w INTER C) =
@@ -36017,7 +35794,7 @@ let CHAIN_FROM_OPEN_COVER = prove
             `\i:num. if i <= n' then (c':num->A->bool) i else (w:A->bool)` THEN
           EXISTS_TAC `SUC n'` THEN REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
            [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
-            COND_CASES_TAC THEN ASM_SMT_TAC[]; ASM_REWRITE_TAC[LE_0];
+            COND_CASES_TAC THEN ASM_MESON_TAC[]; ASM_REWRITE_TAC[LE_0];
             ASM_REWRITE_TAC[ARITH_RULE `~(SUC n <= n)`];
             X_GEN_TAC `j:num` THEN REWRITE_TAC[LT_SUC_LE] THEN DISCH_TAC THEN
             SUBGOAL_THEN `j:num <= n'` ASSUME_TAC THENL
@@ -36025,7 +35802,7 @@ let CHAIN_FROM_OPEN_COVER = prove
             ASM_CASES_TAC `SUC j <= n'` THEN ASM_REWRITE_TAC[] THENL
              [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_ARITH_TAC;
               SUBGOAL_THEN `j:num = n'` SUBST_ALL_TAC THENL
-               [ASM_ARITH_TAC; ASM SET_TAC[]]]]; ASM_SMT_TAC[]]];
+               [ASM_ARITH_TAC; ASM SET_TAC[]]]]; ASM_MESON_TAC[]]];
       (* From X = {} \/ X = topspace, eliminate X = {} *)
       DISCH_THEN(DISJ_CASES_TAC) THENL [SUBGOAL_THEN `(a:A) IN {}` MP_TAC THENL
          [FIRST_X_ASSUM(fun th -> GEN_REWRITE_TAC RAND_CONV [SYM th]) THEN
@@ -36139,8 +35916,8 @@ let COMPACT_NESTED_INTERS = prove
     EXISTS_TAC `z:A` THEN EXISTS_TAC `inv(&(n + 1))` THEN
     REWRITE_TAC[SUBSET; IN_MCBALL] THEN X_GEN_TAC `w:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(z:A) IN mspace m /\ (w:A) IN mspace m`
-      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
-    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[];
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
+    ASM_REWRITE_TAC[] THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[];
     ALL_TAC] THEN (* Step 10: mdiameter(closure c n i) <= inv(n+1) *)
   SUBGOAL_THEN `!n i. i <= N n ==> mdiameter m (mtopology m closure_of
                               (c:num->num->A->bool) n i) <= inv(&(n + 1))`
@@ -36151,7 +35928,7 @@ let COMPACT_NESTED_INTERS = prove
     MATCH_MP_TAC MDIAMETER_LE THEN REPEAT CONJ_TAC THENL [ASM_SIMP_TAC[];
       DISJ2_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN
       MATCH_MP_TAC REAL_LT_INV THEN REWRITE_TAC[REAL_OF_NUM_LT] THEN ARITH_TAC;
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_SMT_TAC[]];
+      REPEAT STRIP_TAC THEN MATCH_MP_TAC REAL_LT_IMP_LE THEN ASM_MESON_TAC[]];
     ALL_TAC] THEN (* Step 11: totally_bounded_in m K *)
   SUBGOAL_THEN `totally_bounded_in m (K:A->bool)` ASSUME_TAC THENL
    [REWRITE_TAC[totally_bounded_in] THEN X_GEN_TAC `e:real` THEN DISCH_TAC THEN
@@ -36172,7 +35949,7 @@ let COMPACT_NESTED_INTERS = prove
      [REWRITE_TAC[GSYM SKOLEM_THM] THEN X_GEN_TAC `i:num` THEN
       ASM_CASES_TAC `(K:A->bool) INTER (mtopology m closure_of
                        (c:num->num->A->bool) nn i) = {}` THENL
-       [EXISTS_TAC `a:A` THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+       [EXISTS_TAC `a:A` THEN ASM_MESON_TAC[]; ALL_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
       REWRITE_TAC[IN_INTER] THEN
       DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
@@ -36196,7 +35973,7 @@ let COMPACT_NESTED_INTERS = prove
       REWRITE_TAC[SUBSET] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
       (* x IN K, so x IN KK nn *)
       SUBGOAL_THEN `(x:A) IN (KK:num->A->bool) nn` MP_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       EXPAND_TAC "KK" THEN REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
       DISCH_THEN(X_CHOOSE_THEN `s':A->bool`
         (CONJUNCTS_THEN2 (X_CHOOSE_THEN `i:num` STRIP_ASSUME_TAC)
@@ -36227,7 +36004,7 @@ let COMPACT_NESTED_INTERS = prove
       (* membership in mspace m *)
       SUBGOAL_THEN `(rep:num->A) i IN mspace m /\ (x:A) IN mspace m`
         STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[CLOSURE_OF_SUBSET_TOPSPACE; TOPSPACE_MTOPOLOGY; SUBSET];
+       [ASM_MESON_TAC[CLOSURE_OF_SUBSET_TOPSPACE; TOPSPACE_MTOPOLOGY; SUBSET];
         ALL_TAC] THEN ASM_REWRITE_TAC[] THEN (* mdist m (rep i, x) < e *)
       MATCH_MP_TAC REAL_LET_TRANS THEN
       EXISTS_TAC `inv(&(nn + 1))` THEN ASM_REWRITE_TAC[] THEN
@@ -36249,7 +36026,7 @@ let COMPACT_NESTED_INTERS = prove
   ASM_REWRITE_TAC[COMPACT_SPACE_EQ_MCOMPLETE_TOTALLY_BOUNDED_IN] THEN
   SUBGOAL_THEN `mspace(submetric m (K:A->bool)) = K`
     (fun th -> REWRITE_TAC[th]) THENL
-   [REWRITE_TAC[SUBMETRIC] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+   [REWRITE_TAC[SUBMETRIC] THEN ASM SET_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[TOTALLY_BOUNDED_IN_ABSOLUTE]);;
 
 (* Helper: in a locally connected metric space, each point in an open set    *)
@@ -36338,7 +36115,7 @@ let CHAIN_IN_OPEN_CONNECTED_SET = prove
       ASM_SIMP_TAC[OPEN_IN_OPEN_SUBTOPOLOGY]]; REWRITE_TAC[IN_ELIM_THM] THEN
     DISCH_THEN(X_CHOOSE_THEN `c':num->A->bool`
       (X_CHOOSE_THEN `M':num` STRIP_ASSUME_TAC)) THEN
-    MAP_EVERY EXISTS_TAC [`c':num->A->bool`; `M':num`] THEN ASM_SMT_TAC[]]);;
+    MAP_EVERY EXISTS_TAC [`c':num->A->bool`; `M':num`] THEN ASM_MESON_TAC[]]);;
 
 (* Helper: chain refinement step - refine a coarse chain to a finer one     *)
 let CHAIN_REFINEMENT_STEP = prove
@@ -36410,7 +36187,7 @@ let CHAIN_REFINEMENT_STEP = prove
         `open_in (mtopology m) ((c2:num->A->bool) k) /\
          connected_in (mtopology m) ((c2:num->A->bool) k) /\
          (mtopology m closure_of (c2:num->A->bool) k) SUBSET
-         (g:num->A->bool) (SUC M)` MP_TAC THENL [ASM_SMT_TAC[];
+         (g:num->A->bool) (SUC M)` MP_TAC THENL [ASM_MESON_TAC[];
         DISCH_THEN(ACCEPT_TAC o CONJUNCT2 o CONJUNCT2)]; ALL_TAC] THEN
     (* Concatenation: combine c1 (a to q) and c2 (q to b) *)
     MAP_EVERY EXISTS_TAC [`\i:num. if i <= M1 then (c1:num->A->bool) i
@@ -36418,8 +36195,8 @@ let CHAIN_REFINEMENT_STEP = prove
     CONV_TAC(DEPTH_CONV BETA_CONV) THEN (* 1: open_in and connected_in *)
     CONJ_TAC THENL [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
       ASM_CASES_TAC `j:num <= M1` THEN ASM_REWRITE_TAC[] THENL
-       [ASM_SMT_TAC[]; SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
-         [ASM_ARITH_TAC; ASM_SMT_TAC[]]]; ALL_TAC] THEN (* 2: a IN g' 0 *)
+       [ASM_MESON_TAC[]; SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
+         [ASM_ARITH_TAC; ASM_MESON_TAC[]]]; ALL_TAC] THEN (* 2: a IN g' 0 *)
     CONJ_TAC THENL [ASM_REWRITE_TAC[LE_0]; ALL_TAC] THEN (* 3: b IN g' M' *)
     CONJ_TAC THENL [SIMP_TAC[ARITH_RULE `~(M1 + M2 + 1 <= M1)`;
                ARITH_RULE `(M1 + M2 + 1) - (M1 + 1) = M2`] THEN
@@ -36445,39 +36222,39 @@ let CHAIN_REFINEMENT_STEP = prove
     (* 5: diameter bound *)
     CONJ_TAC THENL [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
       ASM_CASES_TAC `j:num <= M1` THEN ASM_REWRITE_TAC[] THENL
-       [ASM_SMT_TAC[]; SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
-         [ASM_ARITH_TAC; ASM_SMT_TAC[]]]; ALL_TAC] THEN
+       [ASM_MESON_TAC[]; SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
+         [ASM_ARITH_TAC; ASM_MESON_TAC[]]]; ALL_TAC] THEN
     (* 6: forward refinement *)
     CONJ_TAC THENL [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
       ASM_CASES_TAC `j:num <= M1` THENL [ASM_REWRITE_TAC[] THEN SUBGOAL_THEN
           `?i. i <= M /\ (mtopology m closure_of (c1:num->A->bool) j) SUBSET
-               (g:num->A->bool) i` MP_TAC THENL [ASM_SMT_TAC[];
+               (g:num->A->bool) i` MP_TAC THENL [ASM_MESON_TAC[];
           MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `i':num` THEN
           STRIP_TAC THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC];
         ASM_REWRITE_TAC[] THEN
         EXISTS_TAC `SUC M` THEN REWRITE_TAC[LE_REFL] THEN
         SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
-         [ASM_ARITH_TAC; ASM_SMT_TAC[]]]; ALL_TAC] THEN
+         [ASM_ARITH_TAC; ASM_MESON_TAC[]]]; ALL_TAC] THEN
     (* 6b: monotone surjective forward refinement *) CONJ_TAC THENL
      [EXISTS_TAC `\j:num. if j <= M1 then (ff:num->num) j else SUC M` THEN
       CONV_TAC(DEPTH_CONV BETA_CONV) THEN CONJ_TAC THENL
        [X_GEN_TAC `j:num` THEN DISCH_TAC THEN
         ASM_CASES_TAC `j:num <= M1` THEN ASM_REWRITE_TAC[] THENL
-         [ASM_SMT_TAC[ARITH_RULE `x <= M ==> x <= SUC M`];
+         [ASM_MESON_TAC[ARITH_RULE `x <= M ==> x <= SUC M`];
           REWRITE_TAC[LE_REFL] THEN
           SUBGOAL_THEN `j - (M1 + 1) <= M2` ASSUME_TAC THENL
-           [ASM_ARITH_TAC; ASM_SMT_TAC[]]]; ALL_TAC] THEN CONJ_TAC THENL
+           [ASM_ARITH_TAC; ASM_MESON_TAC[]]]; ALL_TAC] THEN CONJ_TAC THENL
        [MAP_EVERY X_GEN_TAC [`j1:num`; `j2:num`] THEN STRIP_TAC THEN
         ASM_CASES_TAC `j2:num <= M1` THENL [SUBGOAL_THEN `j1:num <= M1`
             (fun th -> REWRITE_TAC[th]) THENL [ASM_ARITH_TAC; ALL_TAC] THEN
-          ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+          ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
           ASM_CASES_TAC `j1:num <= M1` THENL [ASM_REWRITE_TAC[] THEN
-            ASM_SMT_TAC[ARITH_RULE `x <= M ==> x <= SUC M`];
+            ASM_MESON_TAC[ARITH_RULE `x <= M ==> x <= SUC M`];
             ASM_REWRITE_TAC[LE_REFL]]]; ALL_TAC] THEN (* Surjectivity of ff *)
       X_GEN_TAC `ii':num` THEN DISCH_TAC THEN
       ASM_CASES_TAC `ii':num <= M` THENL
        [SUBGOAL_THEN `?j0. j0 <= M1 /\ (ff:num->num) j0 = ii'`
-          STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
         EXISTS_TAC `j0:num` THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC;
         SUBGOAL_THEN `ii' = SUC M` SUBST_ALL_TAC THENL
          [ASM_ARITH_TAC; ALL_TAC] THEN EXISTS_TAC `SUC M1` THEN
@@ -36486,7 +36263,7 @@ let CHAIN_REFINEMENT_STEP = prove
     X_GEN_TAC `ii:num` THEN DISCH_TAC THEN ASM_CASES_TAC `ii:num <= M` THENL
      [SUBGOAL_THEN `?j. j <= M1 /\
              (mtopology m closure_of (c1:num->A->bool) j) SUBSET
-             (g:num->A->bool) ii` MP_TAC THENL [ASM_SMT_TAC[];
+             (g:num->A->bool) ii` MP_TAC THENL [ASM_MESON_TAC[];
         DISCH_THEN(X_CHOOSE_THEN `j0:num` STRIP_ASSUME_TAC) THEN
         EXISTS_TAC `j0:num` THEN ASM_REWRITE_TAC[] THEN ASM_ARITH_TAC];
       SUBGOAL_THEN `ii = SUC M` SUBST_ALL_TAC THENL
@@ -36573,7 +36350,7 @@ let CHAIN_HIERARCHY = prove
   CONV_TAC(TOP_DEPTH_CONV BETA_CONV) THEN
   RULE_ASSUM_TAC(REWRITE_RULE[FORALL_AND_THM]) THEN
   REPEAT(FIRST_X_ASSUM(CONJUNCTS_THEN ASSUME_TAC)) THEN REPEAT CONJ_TAC THEN
-  TRY(FIRST_ASSUM MATCH_ACCEPT_TAC) THEN ASM_SMT_TAC[]);;
+  TRY(FIRST_ASSUM MATCH_ACCEPT_TAC) THEN ASM_MESON_TAC[]);;
 
 (* Helper lemma: construct a uniformly continuous function on dyadic         *)
 (* rationals D = {k/2^n | k <= 2^n} mapping into a complete connected       *)
@@ -36928,12 +36705,12 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
              SUBGOAL_THEN `SUC(r MOD 2 EXP q) = 2 EXP q` ASSUME_TAC THENL
               [UNDISCH_TAC `~(SUC (r MOD 2 EXP q) < 2 EXP q)` THEN
                SUBGOAL_THEN `r MOD 2 EXP q < 2 EXP q` MP_TAC THENL
-                [ASM_SMT_TAC[DIVISION]; ALL_TAC] THEN
+                [ASM_MESON_TAC[DIVISION]; ALL_TAC] THEN
                ARITH_TAC; ALL_TAC] THEN SUBGOAL_THEN
                `SUC r = SUC(r DIV 2 EXP q) * 2 EXP q`
                ASSUME_TAC THENL [SUBGOAL_THEN
                  `r = r DIV 2 EXP q * 2 EXP q + r MOD 2 EXP q`
-                 MP_TAC THENL [ASM_SMT_TAC[DIVISION]; ALL_TAC] THEN
+                 MP_TAC THENL [ASM_MESON_TAC[DIVISION]; ALL_TAC] THEN
                UNDISCH_TAC `SUC(r MOD 2 EXP q) = 2 EXP q` THEN
                REWRITE_TAC[ADD1; LEFT_ADD_DISTRIB; MULT_CLAUSES] THEN
                ARITH_TAC; ALL_TAC] THEN SUBGOAL_THEN
@@ -36976,7 +36753,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
             [ASM_REWRITE_TAC[EXP_ADD] THEN ONCE_REWRITE_TAC[MULT_SYM] THEN
              ASM_SIMP_TAC[DIV_MULT]; ALL_TAC] THEN
            (* Now assumptions have h(2^p) and c(0); goal is b IN c 0 *)
-           ASM_SMT_TAC[LE_REFL]];
+           ASM_MESON_TAC[LE_REFL]];
          (* Conjunct 4: refinement g'(2^q * k) = g0(k) *)
          X_GEN_TAC `k:num` THEN DISCH_TAC THEN
          SUBGOAL_THEN `2 EXP q * k <= 2 EXP (p + q)`
@@ -37026,11 +36803,11 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
            ALL_TAC] THEN DISCH_THEN(DISJ_CASES_THEN SUBST_ALL_TAC) THENL
           [(* Case i1 = k1: g0(k1) = h k1 0 *)
            SUBGOAL_THEN `(g0:num->A) k1 = (h:num->num->A) k1 0`
-             SUBST1_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN ASM_SMT_TAC[];
+             SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN ASM_MESON_TAC[];
            (* Case i1 = SUC k1: g0(SUC k1) = h k1 (l k1) *) SUBGOAL_THEN
             `(g0:num->A) (SUC k1) = (h:num->num->A) k1 ((l:num->num) k1)`
-             SUBST1_TAC THENL [ASM_SMT_TAC[LE_REFL]; ALL_TAC] THEN
-           ASM_SMT_TAC[]]]]; ALL_TAC] THEN
+             SUBST1_TAC THENL [ASM_MESON_TAC[LE_REFL]; ALL_TAC] THEN
+           ASM_MESON_TAC[]]]]; ALL_TAC] THEN
   (* Step 2: Extract p, g; define f and derive modulus property *)
   DISCH_THEN(X_CHOOSE_THEN `t:num->num#(num->A)` STRIP_ASSUME_TAC) THEN
   POP_ASSUM(STRIP_ASSUME_TAC o REWRITE_RULE[FORALL_AND_THM]) THEN
@@ -37047,7 +36824,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
   MP_TAC(CONV_RULE(DEPTH_CONV BETA_CONV)
     (ISPECL [`\n:num. FST(t n:num#(num->A))`;
              `\n:num. SND(t n:num#(num->A))`] ITERATED_REFINEMENT)) THEN
-  ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_TAC] THEN
+  ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_TAC] THEN
   (* Well-definedness: same dyadic = same value *)
   SUBGOAL_THEN `!(n1:num) n2 m1 m2. n1 <= n2 /\
       m1 <= 2 EXP FST(t n1:num#(num->A)) /\ m2 <= 2 EXP FST(t n2) /\
@@ -37074,7 +36851,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
     ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `c:A->bool` STRIP_ASSUME_TAC) THEN
     FIRST_X_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET) THEN
-    REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[TOPSPACE_MTOPOLOGY] THEN ASM SET_TAC[]; ALL_TAC] THEN
   (* Now define f via choice *) EXISTS_TAC `\x:real.
       let s = @s:num#num. SND s <= 2 EXP FST((t:num->num#(num->A))(FST s)) /\
         &(SND s) / &2 pow FST(t(FST s)) = x in
@@ -37118,7 +36895,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
       &(m' * 2 EXP (FST(t nn:num#(num->A)) - nn)) /
       &2 pow FST(t nn) = &m' / &2 pow nn`
      (CONJUNCTS_THEN2 ASSUME_TAC (SUBST1_TAC o SYM)) THENL
-     [ASM_SMT_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
+     [ASM_MESON_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPECL
      [`nn:num`; `m' * 2 EXP (FST(t nn:num#(num->A)) - nn)`]) THEN
     ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN FIRST_ASSUM(fun th ->
@@ -37137,7 +36914,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
          [POP_ASSUM(ACCEPT_TAC o MATCH_MP DYADIC_FRACTION_CLOSE_EQ);
           ALL_TAC] THEN
         SUBGOAL_THEN `SND((t:num->num#(num->A)) k) i2 IN mspace m`
-         ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+         ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
         ASM_SIMP_TAC[MDIST_REFL; REAL_ARITH `&0 < &2 * x <=> &0 < x`;
                      REAL_LT_INV_EQ; REAL_LT_POW2]; (* Inductive d -> SUC d *)
         REPEAT GEN_TAC THEN REWRITE_TAC[ADD_CLAUSES] THEN STRIP_TAC THEN
@@ -37228,7 +37005,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
         &(mm2 * 2 EXP (FST((t:num->num#(num->A)) nn) - nn)) /
         &2 pow FST(t nn) = &mm2 / &2 pow nn` (CONJUNCTS_THEN2 ASSUME_TAC
          (fun th -> PURE_ONCE_REWRITE_TAC[SYM th])) THENL
-       [ASM_SMT_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
+       [ASM_MESON_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
       (* Use canonical choice to rewrite f_term to SND form,
          BEFORE MDIST_REFL which would beta-reduce and break matching *)
       FIRST_ASSUM(fun th ->
@@ -37248,23 +37025,23 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
         else failwith "") THEN ASM_REWRITE_TAC[];
       (* Hard case: nn > FST(t(j+3)) *) (* Step 1: Key orderings *)
       SUBGOAL_THEN `j + 3 <= nn` ASSUME_TAC THENL
-       [ASM_SMT_TAC[NOT_LE; LET_TRANS; LT_IMP_LE]; ALL_TAC] THEN
+       [ASM_MESON_TAC[NOT_LE; LET_TRANS; LT_IMP_LE]; ALL_TAC] THEN
       SUBGOAL_THEN `nn <= FST((t:num->num#(num->A)) nn)` ASSUME_TAC THENL
        [ASM_REWRITE_TAC[]; ALL_TAC] THEN SUBGOAL_THEN
        `FST((t:num->num#(num->A))(j + 3)) <= FST(t nn)`
-       ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+       ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(j + 3) + (nn - (j + 3)) = nn` ASSUME_TAC THENL
        [ASM_ARITH_TAC; ALL_TAC] THEN
       (* Step 2: Scale mm1/mm2 to canonical level *)
       SUBGOAL_THEN `mm1 * 2 EXP (FST((t:num->num#(num->A)) nn) - nn) <=
         2 EXP FST(t nn) /\
         mm2 * 2 EXP (FST(t nn) - nn) <= 2 EXP FST(t nn)` STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
+       [ASM_MESON_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
       (* Step 3: Rewrite mm1 dyadic + canonical choice *)
       SUBGOAL_THEN `&mm1 / &2 pow nn =
         &(mm1 * 2 EXP (FST((t:num->num#(num->A)) nn) - nn)) / &2 pow FST(t nn)`
        (fun th -> PURE_ONCE_REWRITE_TAC[th]) THENL
-       [ASM_SMT_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
+       [ASM_MESON_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
       FIRST_ASSUM(fun th ->
         let b = snd(dest_forall(snd(dest_forall(concl th)))) in
         if is_imp b && is_eq(rand b) then MP_TAC(SPECL
@@ -37275,7 +37052,7 @@ let MCOMPLETE_DYADIC_APPROXIMATION = prove
       SUBGOAL_THEN `&mm2 / &2 pow nn =
         &(mm2 * 2 EXP (FST((t:num->num#(num->A)) nn) - nn)) / &2 pow FST(t nn)`
        (fun th -> PURE_ONCE_REWRITE_TAC[th]) THENL
-       [ASM_SMT_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
+       [ASM_MESON_TAC[DYADIC_PRECISION_RAISE']; ALL_TAC] THEN
       FIRST_ASSUM(fun th ->
         let b = snd(dest_forall(snd(dest_forall(concl th)))) in
         if is_imp b && is_eq(rand b) then MP_TAC(SPECL
@@ -37639,7 +37416,7 @@ let MCOMPLETE_IMBEDDING_IN_LC_CONTINUUM = prove
         MATCH_MP_TAC CONTINUOUS_MAP_INTO_SUBTOPOLOGY THEN
         ASM_REWRITE_TAC[] THEN ASM_SIMP_TAC[SUBSET_REFL];
         ASM_SIMP_TAC[TOPSPACE_SUBTOPOLOGY; TOPSPACE_MTOPOLOGY] THEN
-        ASM_SMT_TAC[]]; ALL_TAC] THEN
+        ASM SET_TAC[]]; ALL_TAC] THEN
     MATCH_MP_TAC(ISPECL
      [`sub:real topology`;
       `subtopology (mtopology (m:A metric))
@@ -37838,7 +37615,7 @@ let SUP_METRIC_CARTESIAN_PRODUCT = prove
     AP_TERM_TAC THEN MATCH_MP_TAC(SET_RULE
      `(!i. i IN w ==> f i = g i) ==> {f i | i IN w} = {g i | i IN w}`) THEN
     RULE_ASSUM_TAC(REWRITE_RULE[cartesian_product; IN_ELIM_THM; o_THM]) THEN
-    ASM_SMT_TAC[MDIST_SYM];
+    ASM_MESON_TAC[MDIST_SYM];
     MAP_EVERY X_GEN_TAC [`x:K->A`; `y:K->A`; `z:K->A`] THEN
     ASM_SIMP_TAC[] THEN STRIP_TAC THEN X_GEN_TAC `i:K` THEN DISCH_TAC THEN
     TRANS_TAC REAL_LE_TRANS
@@ -37850,7 +37627,7 @@ let SUP_METRIC_CARTESIAN_PRODUCT = prove
       MATCH_MP_TAC REAL_LE_ADD2 THEN EXPAND_TAC "M" THEN
       REWRITE_TAC[] THEN CONJ_TAC THEN MATCH_MP_TAC ELEMENT_LE_SUP THEN
       RULE_ASSUM_TAC(REWRITE_RULE[cartesian_product; IN_ELIM_THM; o_THM]) THEN
-      ASM_SMT_TAC[]]]);;
+      ASM SET_TAC[]]]);;
 
 let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
      COMPLETELY_METRIZABLE_SPACE_PRODUCT_TOPOLOGY) = (CONJ_PAIR o prove)
@@ -37936,7 +37713,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
       FIRST_X_ASSUM(MATCH_MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
       EXPAND_TAC "q" THEN UNDISCH_TAC `(p:K->A) IN cartesian_product k v` THEN
       REWRITE_TAC[cartesian_product; IN_ELIM_THM; EXTENSIONAL] THEN
-      ASM_SMT_TAC[];
+      ASM SET_TAC[];
       ALL_TAC] THEN
     FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [metrizable_space]) THEN
     DISCH_THEN(X_CHOOSE_TAC `m:(K->A)metric`) THEN
@@ -37951,13 +37728,13 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
       MATCH_MP_TAC FINITE_IMP_COUNTABLE THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
       ASM_REWRITE_TAC[OPEN_IN_MBALL] THEN MATCH_MP_TAC CENTRE_IN_MBALL THEN
       REWRITE_TAC[REAL_LT_INV_EQ; REAL_ARITH `&0 < &n + &1`] THEN
-      ASM_SMT_TAC[TOPSPACE_MTOPOLOGY];
+      ASM_MESON_TAC[TOPSPACE_MTOPOLOGY];
       REWRITE_TAC[SUBSET; UNIONS_GSPEC; IN_ELIM_THM; IN_UNIV] THEN
       X_GEN_TAC `i:K` THEN DISCH_TAC THEN MP_TAC(snd(EQ_IMP_RULE(ISPEC
        `mdist (m:(K->A)metric) (p,q(i:K))` ARCH_EVENTUALLY_INV1))) THEN
       ANTS_TAC THENL
        [MATCH_MP_TAC MDIST_POS_LT THEN REPEAT
-         (CONJ_TAC THENL [ASM_SMT_TAC[TOPSPACE_MTOPOLOGY]; ALL_TAC]) THEN
+         (CONJ_TAC THENL [ASM_MESON_TAC[TOPSPACE_MTOPOLOGY]; ALL_TAC]) THEN
         DISCH_THEN(MP_TAC o C AP_THM `i:K`) THEN
         MAP_EVERY EXPAND_TAC ["q"; "p"] THEN REWRITE_TAC[] THEN
         ASM_SIMP_TAC[];
@@ -38028,7 +37805,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
         ALL_TAC] THEN
       SUBGOAL_THEN `?R. &0 < R /\ mdist M (z:K->A,x) < R /\ R < r`
       STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[REAL_LT_BETWEEN; REAL_LET_TRANS; MDIST_POS_LE];
+       [ASM_MESON_TAC[REAL_LT_BETWEEN; REAL_LET_TRANS; MDIST_POS_LE];
         ALL_TAC] THEN
       EXISTS_TAC
        `\i. if R <= inv(&(kn i) + &1) then mball (m i) (z i,R)
@@ -38056,7 +37833,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
           EXISTS_TAC `(z:K->A) i` THEN CONJ_TAC THENL
            [REWRITE_TAC[SUBSET; IN_MBALL];
             MATCH_MP_TAC CENTRE_IN_MBALL] THEN
-          ASM_SMT_TAC[TOPSPACE_MTOPOLOGY];
+          ASM_MESON_TAC[TOPSPACE_MTOPOLOGY];
           X_GEN_TAC `m:num` THEN ASM_SIMP_TAC[IN_NUMSEG; LE_0] THEN
           DISCH_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
           GEN_REWRITE_TAC I [GSYM CONTRAPOS_THM] THEN
@@ -38067,17 +37844,17 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
            `&1 < n * r ==> r * n < r * m ==> &1 < r * m`)) THEN
           ASM_SIMP_TAC[REAL_LT_LMUL_EQ; REAL_OF_NUM_ADD; REAL_OF_NUM_LT] THEN
           ASM_ARITH_TAC];
-        ASM_SMT_TAC[OPEN_IN_MBALL; OPEN_IN_TOPSPACE];
+        ASM_MESON_TAC[OPEN_IN_MBALL; OPEN_IN_TOPSPACE];
         SUBGOAL_THEN `(x:K->A) IN cartesian_product k (topspace o tops)`
-        MP_TAC THENL [ASM_SMT_TAC[TOPSPACE_PRODUCT_TOPOLOGY]; ALL_TAC] THEN
+        MP_TAC THENL [ASM_MESON_TAC[TOPSPACE_PRODUCT_TOPOLOGY]; ALL_TAC] THEN
         REWRITE_TAC[cartesian_product; o_DEF; IN_ELIM_THM] THEN
         STRIP_TAC THEN ASM_REWRITE_TAC[] THEN X_GEN_TAC `i:K` THEN
         DISCH_TAC THEN COND_CASES_TAC THEN ASM_SIMP_TAC[IN_MBALL] THEN
         REPEAT(CONJ_TAC THENL
-         [ASM_SMT_TAC[TOPSPACE_MTOPOLOGY]; ALL_TAC]) THEN
+         [ASM_MESON_TAC[TOPSPACE_MTOPOLOGY]; ALL_TAC]) THEN
         FIRST_X_ASSUM(MP_TAC o SPECL
          [`z:K->A`; `x:K->A`; `mdist M (z:K->A,x)`]) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[REAL_LE_REFL]] THEN
+        ANTS_TAC THENL [ASM_MESON_TAC[]; REWRITE_TAC[REAL_LE_REFL]] THEN
         DISCH_THEN(MP_TAC o SPEC `i:K`) THEN
         ASM_REWRITE_TAC[CAPPED_METRIC] THEN ASM_REAL_ARITH_TAC;
         REWRITE_TAC[SUBSET] THEN X_GEN_TAC `y:K->A` THEN
@@ -38098,7 +37875,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
         TRANS_TAC REAL_LET_TRANS `R:real` THEN ASM_REWRITE_TAC[] THEN
         FIRST_X_ASSUM(MP_TAC o SPECL
          [`z:K->A`; `y:K->A`; `R:real`]) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; DISCH_THEN SUBST1_TAC] THEN
+        ANTS_TAC THENL [ASM_MESON_TAC[]; DISCH_THEN SUBST1_TAC] THEN
         REWRITE_TAC[CAPPED_METRIC; REAL_ARITH `x <= &0 <=> ~(&0 < x)`] THEN
         REWRITE_TAC[REAL_LT_INV_EQ; REAL_ARITH `&0 < &n + &1`] THEN
         REWRITE_TAC[REAL_MIN_LE] THEN X_GEN_TAC `i:K` THEN DISCH_TAC THEN
@@ -38114,7 +37891,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
        [UNDISCH_TAC `(z:K->A) IN cartesian_product k u` THEN
         ASM_REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY; cartesian_product] THEN
         REWRITE_TAC[IN_ELIM_THM; o_THM] THEN
-        ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
+        ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
         EXISTS_TAC `z:K->A` THEN ASM_SIMP_TAC[MDIST_REFL; CONJ_ASSOC]] THEN
       SUBGOAL_THEN
        `!i. ?r. i IN k ==> &0 < r /\ mball (m i) ((z:K->A) i,r) SUBSET u i`
@@ -38122,14 +37899,14 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
        [X_GEN_TAC `i:K` THEN REWRITE_TAC[RIGHT_EXISTS_IMP_THM] THEN
         DISCH_TAC THEN
         SUBGOAL_THEN `open_in(mtopology(m i)) ((u:K->A->bool) i)` MP_TAC THENL
-         [ASM_SMT_TAC[]; REWRITE_TAC[OPEN_IN_MTOPOLOGY]] THEN
+         [ASM_MESON_TAC[]; REWRITE_TAC[OPEN_IN_MTOPOLOGY]] THEN
         DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MATCH_MP_TAC) THEN
         UNDISCH_TAC `(z:K->A) IN cartesian_product k u` THEN
         ASM_SIMP_TAC[cartesian_product; IN_ELIM_THM];
         REWRITE_TAC[SKOLEM_THM; LEFT_IMP_EXISTS_THM]] THEN
       X_GEN_TAC `r:K->real` THEN DISCH_TAC THEN
       SUBGOAL_THEN `?a:K. a IN k` STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       EXISTS_TAC
         `inf (IMAGE (\i. min (r i) (inv(&(kn i) + &1)))
                  (a INSERT {i | i IN k /\
@@ -38145,10 +37922,10 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
       DISCH_THEN(MP_TAC o MATCH_MP REAL_LT_IMP_LE) THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`z:K->A`; `x:K->A`]) THEN
       REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
       SUBGOAL_THEN `(x:K->A) IN topspace(product_topology k tops)` MP_TAC THENL
-       [ASM_SMT_TAC[]; REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY]] THEN
+       [ASM_MESON_TAC[]; REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY]] THEN
       REWRITE_TAC[cartesian_product; o_THM; IN_ELIM_THM] THEN
       DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
       ASM_REWRITE_TAC[IMP_IMP; AND_FORALL_THM] THEN
@@ -38172,11 +37949,11 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
       ASM_REWRITE_TAC[] THEN REPEAT STRIP_TAC THEN
       FIRST_X_ASSUM(MATCH_MP_TAC o GEN_REWRITE_RULE I [SUBSET]) THEN
       ASM_REWRITE_TAC[IN_MBALL] THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_SMT_TAC[TOPSPACE_MTOPOLOGY]] THEN
+      CONJ_TAC THENL [ALL_TAC; ASM_MESON_TAC[TOPSPACE_MTOPOLOGY]] THEN
       UNDISCH_TAC `(z:K->A) IN mspace M` THEN
       ASM_REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY; cartesian_product] THEN
       REWRITE_TAC[IN_ELIM_THM; o_DEF] THEN
-      ASM_SMT_TAC[TOPSPACE_MTOPOLOGY]];
+      ASM_MESON_TAC[TOPSPACE_MTOPOLOGY]];
     DISCH_TAC THEN REWRITE_TAC[mcomplete] THEN DISCH_THEN(LABEL_TAC "*") THEN
     X_GEN_TAC `x:num->K->A` THEN ASM_REWRITE_TAC[cauchy_in] THEN STRIP_TAC THEN
     ASM_REWRITE_TAC[LIMIT_COMPONENTWISE] THEN
@@ -38188,7 +37965,7 @@ let (METRIZABLE_SPACE_PRODUCT_TOPOLOGY,
       ASM_SIMP_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
       REWRITE_TAC[cauchy_in; GSYM TOPSPACE_MTOPOLOGY] THEN CONJ_TAC THENL
        [RULE_ASSUM_TAC(REWRITE_RULE[TOPSPACE_PRODUCT_TOPOLOGY;
-           cartesian_product; IN_ELIM_THM; o_DEF]) THEN ASM_SMT_TAC[];
+           cartesian_product; IN_ELIM_THM; o_DEF]) THEN ASM_MESON_TAC[];
         X_GEN_TAC `e:real` THEN DISCH_TAC] THEN
       FIRST_X_ASSUM(MP_TAC o SPEC `min e (inv(&(kn(i:K)) + &1)) / &2`) THEN
       REWRITE_TAC[REAL_HALF; REAL_LT_MIN; REAL_LT_INV_EQ] THEN
@@ -38444,10 +38221,10 @@ let URYSOHN_METRIZATION = prove
          IN U = b n' and g = 1 on topspace INTER b n' *)
        USE_THEN "g_one" (MP_TAC o SPEC `x0:A`) THEN
        ANTS_TAC THENL
-       [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; REAL_ARITH_TAC];
+       [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; REAL_ARITH_TAC];
        (* g(n', m') y = 0 for y IN topspace /\ y NOTIN u *)
        X_GEN_TAC `y:A` THEN STRIP_TAC THEN
-       USE_THEN "g_zero" MATCH_MP_TAC THEN ASM_SMT_TAC[]]];
+       USE_THEN "g_zero" MATCH_MP_TAC THEN ASM SET_TAC[]]];
      DISCH_THEN(X_CHOOSE_THEN `fs:num->A->real` STRIP_ASSUME_TAC) THEN
      EXISTS_TAC `fs:num->A->real` THEN ASM_REWRITE_TAC[]]) in
   GEN_TAC THEN STRIP_TAC THEN
@@ -38545,7 +38322,7 @@ let URYSOHN_METRIZATION = prove
        EXISTS_TAC `{g:num->real | g n > &0}` THEN
        ASM_REWRITE_TAC[IN_ELIM_THM] THEN
        MAP_EVERY EXISTS_TAC [`n:num`; `x:A`] THEN
-       ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET];
+       ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET];
        (* Show f IN IMAGE emb (topspace top) *)
        EXISTS_TAC `x:A` THEN CONJ_TAC THENL
        [REFL_TAC; ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]]];
@@ -38572,7 +38349,7 @@ let URYSOHN_METRIZATION = prove
       SUBGOAL_THEN `(fs:num->A->real) n x' = &0` ASSUME_TAC THENL
       [FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(fs:num->A->real) n x' > &0` MP_TAC THENL
-      [ASM_SMT_TAC[IN_ELIM_THM]; ASM_REAL_ARITH_TAC]]];
+      [ASM_MESON_TAC[IN_ELIM_THM]; ASM_REAL_ARITH_TAC]]];
     (* Surjectivity onto subtopology topspace: IMAGE = topspace INTER IMAGE *)
     REWRITE_TAC[TOPSPACE_PRODUCT_TOPOLOGY_ALT; o_DEF;
                 TOPSPACE_EUCLIDEANREAL; IN_UNIV; INTER_UNIV;
@@ -38702,7 +38479,7 @@ let CARD_GE_PERFECT_SET = prove
                   (!b n. &0 < (r:(num->bool)->num->real) b n)`
     STRIP_ASSUME_TAC THENL
      [REWRITE_TAC[AND_FORALL_THM] THEN GEN_TAC THEN
-      INDUCT_TAC THEN ASM_REWRITE_TAC[REAL_LT_01] THEN ASM_SMT_TAC[];
+      INDUCT_TAC THEN ASM_REWRITE_TAC[REAL_LT_01] THEN ASM_MESON_TAC[];
       ALL_TAC] THEN
     SUBGOAL_THEN `(!b n. (x:(num->bool)->num->A) b n IN mspace m)`
     ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
@@ -38830,7 +38607,7 @@ let CARD_GE_PERFECT_SET = prove
        `p /\ q /\ r /\ s /\ t <=> (q /\ s) /\ p /\ r /\ t`] THEN
       CONJ_TAC THENL
        [CONJ_TAC THENL [EXISTS_TAC `x:A`; EXISTS_TAC `y:A`] THEN
-        REWRITE_TAC[interior_of; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+        REWRITE_TAC[interior_of; IN_ELIM_THM] THEN ASM_MESON_TAC[];
         MP_TAC(ISPECL [`top:A topology`; `c:A->bool`] INTERIOR_OF_SUBSET) THEN
         ASM SET_TAC[]];
       ALL_TAC] THEN
@@ -38885,7 +38662,7 @@ let CARD_GE_PERFECT_SET = prove
     MP_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
     ASM_SIMP_TAC[COND_SWAP] THEN
     SUBGOAL_THEN `(d:(num->bool)->num->A->bool) b n = d c n` SUBST1_TAC THENL
-     [ALL_TAC; ASM_SMT_TAC[DISJOINT_SYM]] THEN
+     [ALL_TAC; ASM_MESON_TAC[DISJOINT_SYM]] THEN
     UNDISCH_TAC `!m:num. m < n ==> (b m <=> c m)` THEN
     SPEC_TAC(`n:num`,`p:num`) THEN
     INDUCT_TAC THEN ASM_SIMP_TAC[LT_SUC_LE; LE_REFL; LT_IMP_LE]]);;
@@ -39114,7 +38891,7 @@ let SUBTOPOLOGY_NSPHERE_EQUATOR = prove
   REWRITE_TAC[ARITH_RULE `1 <= SUC n`; NUMSEG_CLAUSES] THEN
   REWRITE_TAC[ARITH_RULE `SUC(n + 1) = n + 2`; IN_INSERT; IN_NUMSEG] THEN
   ASM_CASES_TAC `(x:num->real)(n + 2) = &0` THENL
-   [ALL_TAC; ASM_SMT_TAC[ARITH_RULE `~(n + 2 <= n + 1)`]] THEN
+   [ALL_TAC; ASM_MESON_TAC[ARITH_RULE `~(n + 2 <= n + 1)`]] THEN
   ASM_REWRITE_TAC[] THEN CONV_TAC REAL_RAT_REDUCE_CONV THEN
   REWRITE_TAC[REAL_ADD_RID] THEN ASM_MESON_TAC[]);;
 
@@ -39380,7 +39157,7 @@ let BANACH_FIXPOINT_THM = prove
   REWRITE_TAC[EXISTS_UNIQUE_THM] THEN CONJ_TAC THENL
   [ALL_TAC;
    REPEAT STRIP_TAC THEN MATCH_MP_TAC CONTRACTION_IMP_UNIQUE_FIXPOINT THEN
-   ASM_SMT_TAC[]] THEN
+   ASM_MESON_TAC[]] THEN
   ASM_CASES_TAC `!x:A. x IN mspace m ==> f x:A = f a` THENL
   [ASM_MESON_TAC[]; POP_ASSUM (LABEL_TAC "nonsing")] THEN
   CLAIM_TAC "kpos" `&0 < k` THENL
@@ -39642,7 +39419,7 @@ let FUNSPACE_MDIST_LE = prove
   MP_TAC (ISPECL [`{mdist m (f x:B,g x) | x:A IN s}`; `a:real`]
     REAL_SUP_LE_EQ) THEN
   ANTS_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[IN_ELIM_THM]] THEN
-  SMT_TAC[]);;
+  MESON_TAC[]);;
 
 let MCOMPLETE_FUNSPACE = prove
  (`!s:A->bool m:B metric. mcomplete m ==> mcomplete (funspace s m)`,
@@ -39861,7 +39638,7 @@ let MDIST_CFUNSPACE_IMP_MDIST_LE = prove
      mdist (cfunspace top m) (f,g) <= a /\
      x IN topspace top
      ==> mdist m (f x,g x) <= a`,
-  SMT_TAC[MEMBER_NOT_EMPTY; CFUNSPACE_MDIST_LE]);;
+  MESON_TAC[MEMBER_NOT_EMPTY; CFUNSPACE_MDIST_LE]);;
 
 let COMPACT_IN_MSPACE_CFUNSPACE = prove
  (`!top m.
@@ -40018,7 +39795,7 @@ let METRIZABLE_SPACE_COMPLETION = prove
   REWRITE_TAC[EXISTS_COMPLETELY_METRIZABLE_SPACE; RIGHT_AND_EXISTS_THM] THEN
   MP_TAC(ISPEC `m:A metric` METRIC_COMPLETION) THEN
   REPEAT(MATCH_MP_TAC MONO_EXISTS THEN GEN_TAC) THEN
-  SMT_TAC[ISOMETRY_IMP_EMBEDDING_MAP]);;
+  MESON_TAC[ISOMETRY_IMP_EMBEDDING_MAP]);;
 
 (* ------------------------------------------------------------------------- *)
 (* The Baire Category Theorem                                                *)
@@ -40041,7 +39818,7 @@ let METRIC_BAIRE_CATEGORY = prove
   REWRITE_TAC[GSYM MEMBER_NOT_EMPTY] THEN
   CLAIM_TAC "@x0. x0" `?x0:A. x0 IN u 0 INTER w` THENL
   [REWRITE_TAC[MEMBER_NOT_EMPTY] THEN
-   ASM_SMT_TAC[DENSE_INTERSECTS_OPEN; TOPSPACE_MTOPOLOGY];
+   ASM_MESON_TAC[DENSE_INTERSECTS_OPEN; TOPSPACE_MTOPOLOGY];
    ALL_TAC] THEN
   CLAIM_TAC "@r0. r0pos r0lt1 sub"
     `?r. &0 < r /\ r < &1 /\ mcball m (x0:A,r) SUBSET u 0 INTER w` THENL
@@ -40478,7 +40255,7 @@ let LOCALLY_CONNECTED_NOT_COUNTABLE_CLOSED_UNION = prove
   MAP_EVERY X_GEN_TAC [`w:A->bool`; `c:A->bool`] THEN STRIP_TAC THEN
   MP_TAC(ISPECL [`top:A topology`; `s:A->bool`; `w:A->bool`]
         FRONTIER_OF_OPEN_IN_STRADDLE_INTER) THEN
-  ASM_REWRITE_TAC[NOT_IMP] THEN CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+  ASM_REWRITE_TAC[NOT_IMP] THEN CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
   STRIP_TAC THEN
   SUBGOAL_THEN `?t:A->bool. t IN u /\ ~(t = s) /\ ~(w INTER t = {})`
   STRIP_ASSUME_TAC THENL
@@ -40553,7 +40330,7 @@ let CONNECTED_SPACE_IMP_CARD_GE_ALT = prove
   REWRITE_TAC[IN_IMAGE] THEN DISCH_THEN MATCH_MP_TAC THEN
   MAP_EVERY EXISTS_TAC [`&0:real`; `&1:real`] THEN
   REPEAT(FIRST_X_ASSUM(ASSUME_TAC o MATCH_MP CLOSED_IN_SUBSET)) THEN
-  ASM_SMT_TAC[]);;
+  ASM SET_TAC[]);;
 
 let CONNECTED_SPACE_IMP_CARD_GE_GEN = prove
  (`!top s t:A->bool.
@@ -40657,7 +40434,7 @@ let CONNECTED_SPACE_IMP_INFINITE_ALT = prove
     CONJ_TAC THENL [ASM_MESON_TAC[SUBSET; OPEN_IN_SUBSET]; ALL_TAC] THEN
     MATCH_MP_TAC WLOG_LT THEN
     SUBGOAL_THEN `!m n. m < n ==> ~((f:num->A) m IN u n)` MP_TAC THENL
-     [X_GEN_TAC `m:num`; ASM_SMT_TAC[]] THEN
+     [X_GEN_TAC `m:num`; ASM SET_TAC[]] THEN
     REWRITE_TAC[GSYM LE_SUC_LT] THEN
     SUBGOAL_THEN `!m n. m <= n ==> (u:num->A->bool) n SUBSET u m`
     MP_TAC THENL [ALL_TAC; ASM SET_TAC[]] THEN
@@ -40860,7 +40637,7 @@ let COMPLETELY_REGULAR_SPACE_CUBE_EMBEDDING_EXPLICIT = prove
      (MP_TAC o SPEC `RESTRICTION (topspace top) (g:A->real)`)) THEN
     REWRITE_TAC[] THEN EXPAND_TAC "e" THEN REWRITE_TAC[] THEN
     SIMP_TAC[RESTRICTION] THEN ASM_REWRITE_TAC[IN_DELETE] THEN
-    ANTS_TAC THENL [EXPAND_TAC "k"; ASM_SMT_TAC[]] THEN
+    ANTS_TAC THENL [EXPAND_TAC "k"; ASM_MESON_TAC[]] THEN
     REWRITE_TAC[SUBMETRIC; CFUNSPACE; IN_ELIM_THM; IN_INTER] THEN
     REWRITE_TAC[RESTRICTION_IN_EXTENSIONAL] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[CONTINUOUS_MAP_IN_SUBTOPOLOGY]) THEN
@@ -40881,7 +40658,9 @@ let COMPLETELY_REGULAR_SPACE_CUBE_EMBEDDING = prove
                  product_topology k
                   (\f. subtopology euclideanreal (real_interval[&0,&1])))
                 e`,
-  SMT_TAC[COMPLETELY_REGULAR_SPACE_CUBE_EMBEDDING_EXPLICIT]);;
+  REPEAT GEN_TAC THEN DISCH_THEN(MP_TAC o MATCH_MP
+    COMPLETELY_REGULAR_SPACE_CUBE_EMBEDDING_EXPLICIT) THEN
+  MESON_TAC[]);;
 
 (* ------------------------------------------------------------------------- *)
 (* Urysohn and Tietze analogs for completely regular spaces if (one) set is  *)
@@ -40986,13 +40765,13 @@ let URYSOHN_COMPLETELY_REGULAR_CLOSED_COMPACT = prove
    [MATCH_MP_TAC REAL_INF_LE THEN REWRITE_TAC[EXISTS_IN_GSPEC] THEN
     EXISTS_TAC `&0`;
     REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN CONJ_TAC THENL
-     [ASM_SMT_TAC[SUBSET; CLOSED_IN_SUBSET]; ALL_TAC] THEN
+     [ASM_MESON_TAC[SUBSET; CLOSED_IN_SUBSET]; ALL_TAC] THEN
     MATCH_MP_TAC REAL_LE_INF THEN
     ASM_REWRITE_TAC[SIMPLE_IMAGE; IMAGE_EQ_EMPTY; FORALL_IN_IMAGE]] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[CONTINUOUS_MAP_IN_SUBTOPOLOGY; SUBSET;
    FORALL_IN_IMAGE; IN_REAL_INTERVAL; UNIONS_IMAGE; IN_ELIM_THM]) THEN
   REWRITE_TAC[FORALL_IN_GSPEC] THEN
-  ASM_SMT_TAC[REAL_LT_IMP_LE; REAL_LE_REFL]);;
+  ASM_MESON_TAC[REAL_LT_IMP_LE; REAL_LE_REFL]);;
 
 let URYSOHN_COMPLETELY_REGULAR_COMPACT_CLOSED = prove
  (`!top s (t:A->bool) a b.
@@ -41029,7 +40808,7 @@ let URYSOHN_COMPLETELY_REGULAR_COMPACT_CLOSED_ALT = prove
      [`top:A topology`; `t:A->bool`; `s:A->bool`; `b:real`; `a:real`]
      URYSOHN_COMPLETELY_REGULAR_CLOSED_COMPACT)] THEN
   ASM_REWRITE_TAC[] THEN ONCE_REWRITE_TAC[DISJOINT_SYM] THEN
-  ASM_REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN SMT_TAC[]);;
+  ASM_REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN MESON_TAC[]);;
 
 let TIETZE_EXTENSION_COMPLETELY_REGULAR = prove
  (`!top (f:A->real) s t.
@@ -41055,31 +40834,31 @@ let TIETZE_EXTENSION_COMPLETELY_REGULAR = prove
     MAP_EVERY X_GEN_TAC [`k:((A->real)->bool)`; `e:A->(A->real)->real`] THEN
     REWRITE_TAC[embedding_map; HOMEOMORPHIC_MAP_MAPS; LEFT_IMP_EXISTS_THM] THEN
     X_GEN_TAC `e':((A->real)->real)->A` THEN ABBREV_TAC
-     `c:((A->real)->real)topology =
+     `cube:((A->real)->real)topology =
       product_topology k
        (\f. subtopology euclideanreal (real_interval [&0,&1]))` THEN
     REWRITE_TAC[homeomorphic_maps] THEN STRIP_TAC THEN
     MP_TAC(ISPECL
-     [`c:((A->real)->real)topology`;
+     [`cube:((A->real)->real)topology`;
       `(f:A->real) o (e':((A->real)->real)->A)`;
       `IMAGE (e:A->(A->real)->real) s`;
       `t:real->bool`] TIETZE_EXTENSION_REALINTERVAL) THEN
     ASM_SIMP_TAC[FORALL_IN_IMAGE; o_THM] THEN ANTS_TAC THENL
      [REPEAT CONJ_TAC THENL
        [MATCH_MP_TAC COMPACT_HAUSDORFF_OR_REGULAR_IMP_NORMAL_SPACE THEN
-        EXPAND_TAC "c" THEN
+        EXPAND_TAC "cube" THEN
         REWRITE_TAC[COMPACT_SPACE_PRODUCT_TOPOLOGY;
                     HAUSDORFF_SPACE_PRODUCT_TOPOLOGY] THEN
         SIMP_TAC[HAUSDORFF_SPACE_SUBTOPOLOGY;
                  HAUSDORFF_SPACE_EUCLIDEANREAL] THEN
         SIMP_TAC[COMPACT_IN_EUCLIDEANREAL_INTERVAL; COMPACT_SPACE_SUBTOPOLOGY];
         MATCH_MP_TAC COMPACT_IN_IMP_CLOSED_IN THEN CONJ_TAC THENL
-         [EXPAND_TAC "c" THEN
+         [EXPAND_TAC "cube" THEN
           SIMP_TAC[HAUSDORFF_SPACE_PRODUCT_TOPOLOGY;
                    HAUSDORFF_SPACE_SUBTOPOLOGY;
                    HAUSDORFF_SPACE_EUCLIDEANREAL];
           MATCH_MP_TAC IMAGE_COMPACT_IN THEN EXISTS_TAC `top:A topology` THEN
-          ASM_SMT_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]];
+          ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY]];
         MATCH_MP_TAC CONTINUOUS_MAP_COMPOSE THEN
         EXISTS_TAC `subtopology top (s:A->bool)` THEN
         ASM_REWRITE_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY] THEN CONJ_TAC THENL
@@ -41098,7 +40877,7 @@ let TIETZE_EXTENSION_COMPLETELY_REGULAR = prove
         STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `(g:((A->real)->real)->real) o (e:A->(A->real)->real)` THEN
       CONJ_TAC THENL
-       [ASM_SMT_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY; CONTINUOUS_MAP_COMPOSE];
+       [ASM_MESON_TAC[CONTINUOUS_MAP_IN_SUBTOPOLOGY; CONTINUOUS_MAP_COMPOSE];
         REWRITE_TAC[o_THM] THEN
         FIRST_X_ASSUM(MP_TAC o MATCH_MP COMPACT_IN_SUBSET_TOPSPACE) THEN
         REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP
@@ -41317,19 +41096,19 @@ let GDELTA_HOMEOMORPHIC_SPACE_CLOSED_IN_PRODUCT = prove
       FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_REAL_INTERVAL]) THEN
       REAL_ARITH_TAC;
       EXPAND_TAC "d" THEN REWRITE_TAC[] THEN
-      COND_CASES_TAC THENL [ASM_SMT_TAC[]; REWRITE_TAC[]] THEN
+      COND_CASES_TAC THENL [ASM SET_TAC[]; REWRITE_TAC[]] THEN
       MATCH_MP_TAC INF_LE_ELEMENT THEN CONJ_TAC THENL
        [EXISTS_TAC `&0` THEN
         ASM_SIMP_TAC[FORALL_IN_GSPEC; IN_DIFF; MDIST_POS_LE];
         REWRITE_TAC[IN_ELIM_THM] THEN EXISTS_TAC `x:A` THEN
-        ASM_REWRITE_TAC[IN_DIFF] THEN ASM_SMT_TAC[MDIST_SYM]]];
+        ASM_REWRITE_TAC[IN_DIFF] THEN ASM_MESON_TAC[MDIST_SYM]]];
     REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `x:A` THEN
     ASM_REWRITE_TAC[] THEN EXPAND_TAC "f" THEN REWRITE_TAC[PAIR_EQ] THEN
     GEN_REWRITE_TAC I [FUN_EQ_THM] THEN X_GEN_TAC `i:K` THEN
     REWRITE_TAC[RESTRICTION] THEN
     COND_CASES_TAC THENL
      [ALL_TAC;
-      RULE_ASSUM_TAC(REWRITE_RULE[EXTENSIONAL]) THEN ASM_SMT_TAC[]] THEN
+      RULE_ASSUM_TAC(REWRITE_RULE[EXTENSIONAL]) THEN ASM SET_TAC[]] THEN
     REWRITE_TAC[REAL_ARITH `x = y <=> ~(&0 < abs(x - y))`] THEN DISCH_TAC THEN
     FIRST_ASSUM(MP_TAC o
       MATCH_MP (REWRITE_RULE[IMP_CONJ] CONTINUOUS_MAP_REAL_INV) o
@@ -41600,7 +41379,7 @@ let PARACOMPACT_SPACE_RETRACTION_MAP_IMAGE = prove
    `{{x | x IN topspace top /\ (r:A->B) x IN u} | u IN U}`) THEN
   REWRITE_TAC[FORALL_IN_GSPEC; EXISTS_IN_GSPEC] THEN ANTS_TAC THENL
    [CONJ_TAC THENL
-     [ASM_SMT_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE]; ALL_TAC] THEN
+     [ASM_MESON_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE]; ALL_TAC] THEN
     REWRITE_TAC[UNIONS_GSPEC] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
     DISCH_THEN(X_CHOOSE_THEN `V:(A->bool)->bool` STRIP_ASSUME_TAC)] THEN
@@ -41608,19 +41387,19 @@ let PARACOMPACT_SPACE_RETRACTION_MAP_IMAGE = prove
    `{{y | y IN topspace top' /\ (s:B->A) y IN v} | v IN V}` THEN
   REWRITE_TAC[FORALL_IN_GSPEC; EXISTS_IN_GSPEC] THEN
   REWRITE_TAC[SUBSET_RESTRICT] THEN REPEAT CONJ_TAC THENL
-   [ASM_SMT_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE];
+   [ASM_MESON_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE];
     REWRITE_TAC[UNIONS_GSPEC] THEN
     RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     X_GEN_TAC `y:B` THEN DISCH_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `(s:B->A) y`) THEN ANTS_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM_SMT_TAC[];
+     [RULE_ASSUM_TAC(REWRITE_RULE[continuous_map]) THEN ASM SET_TAC[];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `{y | y IN topspace top' /\ (s:B->A) y IN w}` THEN
     REPEAT CONJ_TAC THENL
-     [ASM_SMT_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE];
-      ASM_SMT_TAC[];
+     [ASM_MESON_TAC[OPEN_IN_CONTINUOUS_MAP_PREIMAGE];
+      ASM SET_TAC[];
       REWRITE_TAC[SET_RULE
        `{y:B | y IN {(f:A->B) x | x IN s} /\ P y} =
         IMAGE f {x | x IN s /\ P(f x)}`] THEN
@@ -41863,7 +41642,7 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
     (first:A->(A->bool)) x IN U /\ x IN first x` ASSUME_TAC THENL
   [X_GEN_TAC `x:A` THEN DISCH_TAC THEN
    USE_THEN "first_prop" (MP_TAC o SPEC `x:A`) THEN
-   ANTS_TAC THENL [ASM_SMT_TAC[EXTENSION; IN_UNIONS]; SIMP_TAC[]];
+   ANTS_TAC THENL [ASM_MESON_TAC[EXTENSION; IN_UNIONS]; SIMP_TAC[]];
    ALL_TAC] THEN
   (* Helper: x IN E(n, first(x)) when ball fits *)
   SUBGOAL_THEN
@@ -41912,7 +41691,7 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
     REWRITE_TAC[SUBSET] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
     SUBGOAL_THEN `open_in (mtopology m) ((first:A->(A->bool)) x)` MP_TAC THENL
-    [ASM_SMT_TAC[]; REWRITE_TAC[OPEN_IN_MTOPOLOGY]] THEN
+    [ASM_MESON_TAC[]; REWRITE_TAC[OPEN_IN_MTOPOLOGY]] THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `x:A`)) THEN
     ASM_SIMP_TAC[] THEN
     DISCH_THEN(X_CHOOSE_THEN `r:real` STRIP_ASSUME_TAC) THEN
@@ -41935,7 +41714,7 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
   (* Property 3: refinement *)
   CONJ_TAC THENL
   [REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-   EXISTS_TAC `u:A->bool` THEN ASM_SMT_TAC[];
+   EXISTS_TAC `u:A->bool` THEN ASM_MESON_TAC[];
    ALL_TAC] THEN
   (* Property 4: sigma locally finite *)
   REWRITE_TAC[sigma_locally_finite_in; TOPSPACE_MTOPOLOGY] THEN
@@ -41944,7 +41723,7 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
   [X_GEN_TAC `n:num` THEN
    REWRITE_TAC[locally_finite_in; TOPSPACE_MTOPOLOGY] THEN CONJ_TAC THENL
    [REWRITE_TAC[FORALL_IN_GSPEC] THEN X_GEN_TAC `u:A->bool` THEN DISCH_TAC THEN
-    ASM_SMT_TAC[SUBSET_TRANS; OPEN_IN_SUBSET; TOPSPACE_MTOPOLOGY];
+    ASM_MESON_TAC[SUBSET_TRANS; OPEN_IN_SUBSET; TOPSPACE_MTOPOLOGY];
     ALL_TAC] THEN
    (* For each a in mspace m, B(a, inv(6(n+1))) meets at most one E(n,u) *)
    X_GEN_TAC `a:A` THEN DISCH_TAC THEN
@@ -41986,11 +41765,11 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
    SUBGOAL_THEN
      `?p:A. p IN (E:num->(A->bool)->(A->bool)) n u0 /\
             p IN mball m (a, inv(&6 * &(n + 1)))`
-     STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
    SUBGOAL_THEN
      `?q:A. q IN (E:num->(A->bool)->(A->bool)) n u1 /\
             q IN mball m (a, inv(&6 * &(n + 1)))`
-     STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+     STRIP_ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
    (* Extract x1 from E(n,u0): x1 in T(n,u0) with p near x1 *)
    SUBGOAL_THEN
      `?x1:A. x1 IN mspace m /\ mball m (x1, inv(&(n + 1))) SUBSET u0 /\
@@ -42002,7 +41781,7 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
     DISCH_THEN(X_CHOOSE_THEN `b:A->bool`
       (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)) THEN
     DISCH_THEN(X_CHOOSE_THEN `x1:A` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `x1:A` THEN ASM_SMT_TAC[];
+    EXISTS_TAC `x1:A` THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
    (* Extract x2 from E(n,u1): x2 in T(n,u1) with q near x2 *)
    SUBGOAL_THEN
@@ -42015,16 +41794,16 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
     DISCH_THEN(X_CHOOSE_THEN `b:A->bool`
       (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)) THEN
     DISCH_THEN(X_CHOOSE_THEN `x2:A` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `x2:A` THEN ASM_SMT_TAC[];
+    EXISTS_TAC `x2:A` THEN ASM_MESON_TAC[];
     ALL_TAC] THEN
    (* p, q in mspace m *)
    SUBGOAL_THEN `p:A IN mspace m /\ q:A IN mspace m` STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[IN_MBALL; MBALL_SUBSET_MSPACE; SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[IN_MBALL; MBALL_SUBSET_MSPACE; SUBSET]; ALL_TAC] THEN
    (* d(p,q) < inv(3(n+1)) via triangle inequality through a *)
    SUBGOAL_THEN `mdist m (p:A, q) < inv(&3 * &(n + 1))` ASSUME_TAC THENL
    [MATCH_MP_TAC REAL_LET_TRANS THEN
     EXISTS_TAC `mdist m (p:A, a) + mdist m (a:A, q)` THEN CONJ_TAC THENL
-    [ASM_SMT_TAC[MDIST_TRIANGLE]; ALL_TAC] THEN
+    [ASM_MESON_TAC[MDIST_TRIANGLE]; ALL_TAC] THEN
     SUBGOAL_THEN `inv(&3 * &(n + 1)) = inv(&6 * &(n + 1)) + inv(&6 * &(n + 1))`
       SUBST1_TAC THENL
     [REWRITE_TAC[REAL_ARITH `a = b + b <=> a = &2 * b`] THEN
@@ -42041,11 +41820,11 @@ let METRIC_COVER_SIGMA_LOCALLY_FINITE = prove
    (* By WELL_ORDER_CHOICE: ~(x2 IN u0) \/ ~(x1 IN u1) *)
    SUBGOAL_THEN `~(x2:A IN u0) \/ ~(x1:A IN u1)` MP_TAC THENL
    [USE_THEN "first_prop" (MP_TAC o SPEC `x1:A`) THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[EXTENSION; IN_UNIONS]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_MESON_TAC[EXTENSION; IN_UNIONS]; ALL_TAC] THEN
     DISCH_THEN(MP_TAC o CONJUNCT2 o CONJUNCT2) THEN
     DISCH_THEN(MP_TAC o SPEC `x2:A`) THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[EXTENSION; IN_UNIONS]; ALL_TAC] THEN
-    ASM_SMT_TAC[];
+    ANTS_TAC THENL [ASM_MESON_TAC[EXTENSION; IN_UNIONS]; ALL_TAC] THEN
+    ASM_MESON_TAC[];
     ALL_TAC] THEN
    (* Extract explicit distance bounds from mball membership *)
    SUBGOAL_THEN `mdist m (p:A, x1) < inv(&3 * &(n + 1))` ASSUME_TAC THENL
@@ -42195,7 +41974,7 @@ let SIGMA_LOCALLY_FINITE_IMP_LOCALLY_FINITE_COVERING = prove
     SUBGOAL_THEN
       `locally_finite_in top ((Bn:num->(A->bool)->bool) n)`
       MP_TAC THENL
-    [ASM_SMT_TAC[]; ALL_TAC] THEN REWRITE_TAC[locally_finite_in] THEN
+    [ASM_MESON_TAC[]; ALL_TAC] THEN REWRITE_TAC[locally_finite_in] THEN
     DISCH_THEN(MP_TAC o CONJUNCT1) THEN
     DISCH_THEN(MP_TAC o SPEC `b:A->bool`) THEN
     ASM_REWRITE_TAC[];
@@ -42225,7 +42004,7 @@ let SIGMA_LOCALLY_FINITE_IMP_LOCALLY_FINITE_COVERING = prove
      SUBGOAL_THEN
       `locally_finite_in top ((Bn:num->(A->bool)->bool) k)`
       MP_TAC THENL
-     [ASM_SMT_TAC[]; ALL_TAC] THEN
+     [ASM_MESON_TAC[]; ALL_TAC] THEN
      REWRITE_TAC[locally_finite_in] THEN
      DISCH_THEN(MP_TAC o SPEC `x:A` o CONJUNCT2) THEN ASM_REWRITE_TAC[] THEN
      DISCH_THEN(X_CHOOSE_THEN `v:A->bool` STRIP_ASSUME_TAC) THEN
@@ -42359,7 +42138,7 @@ let SIGMA_LOCALLY_FINITE_IMP_LOCALLY_FINITE_COVERING = prove
        ASSUME_TAC THENL
      [X_GEN_TAC `k:num` THEN DISCH_TAC THEN EXPAND_TAC "N" THEN
       REWRITE_TAC[SUBSET; IN_INTER; INTERS_GSPEC; IN_ELIM_THM] THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
       ALL_TAC] THEN
      (* Step 5b: For k <= n0, {c IN Cn k | ~(N INTER c = {})} is finite *)
      SUBGOAL_THEN
@@ -42375,7 +42154,7 @@ let SIGMA_LOCALLY_FINITE_IMP_LOCALLY_FINITE_COVERING = prove
                                      ~((Nk:num->A->bool) k INTER b = {})}` THEN
       CONJ_TAC THENL
       [(* The image is finite because the source is finite *)
-       MATCH_MP_TAC FINITE_IMAGE THEN ASM_SMT_TAC[];
+       MATCH_MP_TAC FINITE_IMAGE THEN ASM_MESON_TAC[];
        (* The subset relation *)
        REWRITE_TAC[SUBSET; IN_IMAGE; IN_ELIM_THM] THEN
        X_GEN_TAC `c:A->bool` THEN STRIP_TAC THEN
@@ -42561,7 +42340,12 @@ let EXPANSION_SET_CONTAINS = prove
  (`!(top:A topology) C b.
         UNIONS C = topspace top /\ b SUBSET topspace top
         ==> b SUBSET topspace top DIFF UNIONS {c | c IN C /\ c INTER b = {}}`,
-  SMT_TAC[IN_UNIONS]);;
+  REPEAT STRIP_TAC THEN
+  REWRITE_TAC[SUBSET; IN_DIFF; IN_UNIONS; IN_ELIM_THM] THEN
+  X_GEN_TAC `x:A` THEN DISCH_TAC THEN CONJ_TAC THENL
+  [ASM SET_TAC[];
+   REWRITE_TAC[NOT_EXISTS_THM] THEN X_GEN_TAC `c:A->bool` THEN
+   ASM SET_TAC[]]);;
 
 (* Step (3)=>(4): Expanding l.f. covering to l.f. open refinement *)
 (* Given that every open cover has l.f. refinement (including closed),
@@ -42607,7 +42391,7 @@ let LF_COVERING_IMP_LF_OPEN = prove
   [EXPAND_TAC "NB" THEN REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM] THEN
    X_GEN_TAC `x:A` THEN EQ_TAC THENL
    [STRIP_TAC THEN FIRST_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET) THEN
-    ASM_SMT_TAC[];
+    ASM SET_TAC[];
     DISCH_TAC THEN
     FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [locally_finite_in]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (MP_TAC o SPEC `x:A`)) THEN
@@ -42638,12 +42422,12 @@ let LF_COVERING_IMP_LF_OPEN = prove
    X_GEN_TAC `x:A` THEN EQ_TAC THENL
    [DISCH_THEN(X_CHOOSE_THEN `w:A->bool` MP_TAC) THEN
     DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    EXPAND_TAC "Eb" THEN ASM_SMT_TAC[];
+    EXPAND_TAC "Eb" THEN ASM SET_TAC[];
     DISCH_TAC THEN
     (* x is in topspace, so in some b in B *)
     SUBGOAL_THEN `?b:A->bool. b IN B /\ x IN b` STRIP_ASSUME_TAC THENL
     [UNDISCH_TAC `UNIONS B = topspace (top:A topology)` THEN
-     REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_SMT_TAC[];
+     REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_MESON_TAC[];
      ALL_TAC] THEN
     EXISTS_TAC
      `(Eb:(A->bool)->(A->bool)) b INTER
@@ -42656,13 +42440,13 @@ let LF_COVERING_IMP_LF_OPEN = prove
       ASM_REWRITE_TAC[] THEN
       ANTS_TAC THENL
       [UNDISCH_TAC `UNIONS B = topspace (top:A topology)` THEN
-       REWRITE_TAC[EXTENSION; SUBSET; IN_UNIONS] THEN ASM_SMT_TAC[];
+       REWRITE_TAC[EXTENSION; SUBSET; IN_UNIONS] THEN ASM_MESON_TAC[];
        (* b SUBSET Eb b, so x IN Eb b from x IN b *)
        EXPAND_TAC "Eb" THEN REWRITE_TAC[SUBSET; IN_DIFF] THEN
        DISCH_THEN(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[] THEN
        MESON_TAC[]];
       (* x IN Fb b from x IN b and b SUBSET Fb b *)
-      ASM_SMT_TAC[SUBSET]]]];
+      ASM_MESON_TAC[SUBSET]]]];
    ALL_TAC] THEN CONJ_TAC THENL
   [(* locally_finite_in top {Eb b INTER Fb b | b IN B} *)
    (* For x, use l.f. of C to get nbhd M meeting finitely
@@ -42700,7 +42484,7 @@ let LF_COVERING_IMP_LF_OPEN = prove
     REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
     (* c IN C, so c SUBSET some N in NB *)
     SUBGOAL_THEN `?N:A->bool. N IN NB /\ c SUBSET N` STRIP_ASSUME_TAC THENL
-    [ASM_SMT_TAC[]; ALL_TAC] THEN
+    [ASM_MESON_TAC[]; ALL_TAC] THEN
     (* N IN NB means FINITE {b in B | b meets N} *)
     UNDISCH_TAC `(N:A->bool) IN NB` THEN EXPAND_TAC "NB" THEN
     REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
@@ -42749,11 +42533,11 @@ let LF_COVERING_IMP_LF_OPEN = prove
     (* y IN M, y IN topspace top, y NOT IN any c with c INTER b = {} *)
     (* y IN topspace from open_in top M *)
     SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-    [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
     (* y IN some c since UNIONS C = topspace top *)
     SUBGOAL_THEN `?c:A->bool. c IN C /\ y IN c` STRIP_ASSUME_TAC THENL
     [UNDISCH_TAC `UNIONS C = topspace (top:A topology)` THEN
-     REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_SMT_TAC[];
+     REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_MESON_TAC[];
      ALL_TAC] THEN
     (* This c must have c INTER b != {} since y doesn't avoid it *)
     (* First prove c IN S' using SUBGOAL_THEN *)
@@ -42794,15 +42578,15 @@ let LF_COVERING_IMP_LF_OPEN = prove
     REWRITE_TAC[EXTENSION; IN_UNIONS] THEN
     DISCH_THEN(MP_TAC o SPEC `x:A`) THEN
     REWRITE_TAC[] THEN DISCH_THEN(fun th -> REWRITE_TAC[GSYM th]) THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     (* Fb b is open since Fb b IN U and all u in U are open *)
-    ASM_SMT_TAC[]];
+    ASM_MESON_TAC[]];
    (* Refinement: each Eb b INTER Fb b SUBSET some u in U *)
    REWRITE_TAC[FORALL_IN_GSPEC] THEN
    X_GEN_TAC `b:A->bool` THEN DISCH_TAC THEN
    (* Witness: Fb b IN U and Eb b INTER Fb b SUBSET Fb b trivially *)
    EXISTS_TAC `(Fb:(A->bool)->(A->bool)) b` THEN
-   CONJ_TAC THENL [ASM_SMT_TAC[]; SET_TAC[]]]);;
+   CONJ_TAC THENL [ASM_MESON_TAC[]; SET_TAC[]]]);;
 
 (* Michael's lemma: For regular spaces, sigma-locally-finite
    implies locally finite *)
@@ -42989,7 +42773,7 @@ let LF_CLOSED_PERFECT_MAP_IMAGE = prove
     ALL_TAC] THEN CONJ_TAC THENL
    [REWRITE_TAC[IN_DIFF; IN_IMAGE; IN_DIFF] THEN
     ASM_REWRITE_TAC[NOT_EXISTS_THM; DE_MORGAN_THM] THEN
-    X_GEN_TAC `x:A` THEN ASM_SMT_TAC[];
+    X_GEN_TAC `x:A` THEN ASM SET_TAC[];
     ALL_TAC] THEN
    MATCH_MP_TAC FINITE_SUBSET THEN
    EXISTS_TAC `IMAGE (IMAGE (f:A->B))
@@ -43004,7 +42788,7 @@ let LF_CLOSED_PERFECT_MAP_IMAGE = prove
     FIRST_X_ASSUM(SUBST_ALL_TAC) THEN
     EXISTS_TAC `w:A->bool` THEN ASM_REWRITE_TAC[] THEN
     SUBGOAL_THEN `w SUBSET topspace (top:A topology)` ASSUME_TAC THENL
-    [ASM_SMT_TAC[CLOSED_IN_SUBSET]; ALL_TAC] THEN
+    [ASM_MESON_TAC[CLOSED_IN_SUBSET]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o
       GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]) THEN
     REWRITE_TAC[IN_INTER; IN_DIFF; IN_IMAGE] THEN
@@ -43022,7 +42806,7 @@ let LF_CLOSED_PERFECT_MAP_IMAGE = prove
     REWRITE_TAC[NOT_EXISTS_THM; DE_MORGAN_THM] THEN
     DISCH_THEN(MP_TAC o SPEC `a:A`) THEN
     ASM_REWRITE_TAC[] THEN
-    ASM_SMT_TAC[]];
+    ASM SET_TAC[]];
    (* closed_in top' v for v IN IMAGE (IMAGE f) W *)
    REWRITE_TAC[FORALL_IN_IMAGE] THEN
    X_GEN_TAC `w:A->bool` THEN DISCH_TAC THEN
@@ -43082,7 +42866,7 @@ let PARACOMPACT_SPACE_PERFECT_MAP_IMAGE = prove
      [STRIP_TAC THEN ASM_REWRITE_TAC[];
       DISCH_TAC THEN
       SUBGOAL_THEN `(f:A->B) x IN UNIONS B` MP_TAC THENL
-      [ASM_SMT_TAC[continuous_map]; ALL_TAC] THEN
+      [ASM_MESON_TAC[continuous_map]; ALL_TAC] THEN
       REWRITE_TAC[IN_UNIONS] THEN
       DISCH_THEN(X_CHOOSE_THEN `b:B->bool` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `b:B->bool` THEN ASM_REWRITE_TAC[IN_ELIM_THM]]];
@@ -43114,7 +42898,7 @@ let PARACOMPACT_SPACE_PERFECT_MAP_IMAGE = prove
     X_GEN_TAC `y:B` THEN EQ_TAC THENL
     [DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
      SUBGOAL_THEN `w SUBSET topspace (top:A topology)` MP_TAC THENL
-     [ASM_SMT_TAC[CLOSED_IN_SUBSET]; ASM SET_TAC[]];
+     [ASM_MESON_TAC[CLOSED_IN_SUBSET]; ASM SET_TAC[]];
      DISCH_TAC THEN
      SUBGOAL_THEN `?x:A. x IN topspace top /\ (f:A->B) x = y`
        STRIP_ASSUME_TAC THENL
@@ -43188,7 +42972,7 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
    [ASM_MESON_TAC[]; REWRITE_TAC[IN_UNIONS]] THEN
    DISCH_THEN(X_CHOOSE_THEN `u:A->bool` STRIP_ASSUME_TAC) THEN
    EXISTS_TAC `u:A->bool` THEN ASM_REWRITE_TAC[] THEN
-   ASM_SMT_TAC[IN_INTER];
+   ASM_MESON_TAC[IN_INTER];
    ALL_TAC] THEN
   (* For each n, apply paracompactness to augmented cover *)
   SUBGOAL_THEN
@@ -43255,7 +43039,7 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
    UNDISCH_TAC `(v:A->bool) IN B` THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
    DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
    ASM_REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN EXISTS_TAC `w:A->bool` THEN
-   CONJ_TAC THENL [ASM_SMT_TAC[]; REFL_TAC];
+   CONJ_TAC THENL [ASM_MESON_TAC[]; REFL_TAC];
    (* UNIONS covers s *)
    GEN_REWRITE_TAC I [EXTENSION] THEN
    REWRITE_TAC[IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN
@@ -43268,7 +43052,7 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
         ASSUME_TAC)) THEN
     UNDISCH_TAC `(v:A->bool) IN B` THEN ASM_REWRITE_TAC[IN_ELIM_THM] THEN
     DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
-    ASM_SMT_TAC[IN_INTER];
+    ASM_MESON_TAC[IN_INTER];
     DISCH_TAC THEN
     SUBGOAL_THEN `?n:num. (x:A) IN c n` STRIP_ASSUME_TAC THENL
     [UNDISCH_TAC `UNIONS {(c:num->A->bool) n | n IN (:num)} = s` THEN
@@ -43276,13 +43060,13 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
      ASM_MESON_TAC[];
      ALL_TAC] THEN
     SUBGOAL_THEN `(x:A) IN topspace top` ASSUME_TAC THENL
-    [ASM_SMT_TAC[]; ALL_TAC] THEN
+    [ASM SET_TAC[]; ALL_TAC] THEN
     FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
       (CONJUNCTS_THEN2 (fun th ->
         ASSUME_TAC th) STRIP_ASSUME_TAC)) THEN
     SUBGOAL_THEN `(x:A) IN UNIONS((W:num->(A->bool)->bool) n)` MP_TAC THENL
-    [ASM_SMT_TAC[EXTENSION]; REWRITE_TAC[IN_UNIONS]] THEN
+    [ASM_MESON_TAC[EXTENSION]; REWRITE_TAC[IN_UNIONS]] THEN
     DISCH_THEN(X_CHOOSE_THEN `w:A->bool` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `w INTER (s:A->bool)` THEN CONJ_TAC THENL
     [EXISTS_TAC `{w' INTER (s:A->bool) |w'|
@@ -43291,7 +43075,7 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
      CONJ_TAC THENL
      [EXISTS_TAC `n:num` THEN REWRITE_TAC[];
       REWRITE_TAC[IN_ELIM_THM] THEN EXISTS_TAC `w:A->bool` THEN
-      ASM_SMT_TAC[]];
+      ASM SET_TAC[]];
      REWRITE_TAC[IN_INTER] THEN ASM_REWRITE_TAC[]]];
    (* Refines U *)
    REWRITE_TAC[IN_UNIONS; IN_ELIM_THM; IN_UNIV] THEN
@@ -43306,7 +43090,7 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
     `?v':(A->bool). v' IN IMAGE (g:(A->bool)->(A->bool)) U UNION
        {topspace top DIFF (c:num->A->bool) n} /\
        (w:A->bool) SUBSET v'`
-    MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
    DISCH_THEN(X_CHOOSE_THEN `v':A->bool`
      (CONJUNCTS_THEN2
        (fun th -> MP_TAC(REWRITE_RULE[IN_UNION; IN_IMAGE; IN_SING] th))
@@ -43317,8 +43101,8 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
    [EXISTS_TAC `u:A->bool` THEN CONJ_TAC THENL
     [ASM_REWRITE_TAC[];
      SUBGOAL_THEN `(u:A->bool) = g u INTER s` SUBST1_TAC THENL
-     [ASM_SMT_TAC[]; ASM_SMT_TAC[]]];
-    ASM_SMT_TAC[]];
+     [ASM_MESON_TAC[]; ASM SET_TAC[]]];
+    ASM_MESON_TAC[]];
    (* Sigma-locally-finite *)
    REWRITE_TAC[sigma_locally_finite_in] THEN
    EXISTS_TAC `\n:num. {w INTER (s:A->bool) |w|
@@ -43359,14 +43143,14 @@ let PARACOMPACT_SPACE_FSIGMA_SUBSET = prove
        REWRITE_TAC[SUBSET; IN_IMAGE; IN_ELIM_THM] THEN
        X_GEN_TAC `t:A->bool` THEN STRIP_TAC THEN
        EXISTS_TAC `w:A->bool` THEN ASM_REWRITE_TAC[] THEN
-       ASM_SMT_TAC[]];
+       ASM SET_TAC[]];
       REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
       X_GEN_TAC `t:A->bool` THEN STRIP_TAC THEN
       CONJ_TAC THENL [ALL_TAC; ASM_REWRITE_TAC[]] THEN
       ASM_REWRITE_TAC[IN_ELIM_THM] THEN
       EXISTS_TAC `w:A->bool` THEN ASM_REWRITE_TAC[]];
      REWRITE_TAC[IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-     ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]];
+     ASM_REWRITE_TAC[] THEN ASM SET_TAC[]];
     CONV_TAC(DEPTH_CONV BETA_CONV) THEN REFL_TAC]]
   );;
 
@@ -43403,7 +43187,7 @@ let LOCALLY_FINITE_PRODUCT_TUBES = prove
    SUBGOAL_THEN
     `(u:(A#B)->bool) SUBSET topspace (prod_topology top top')`
     ASSUME_TAC THENL
-   [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
+   [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ALL_TAC] THEN
    REWRITE_TAC[TOPSPACE_PROD_TOPOLOGY] THEN
    FIRST_X_ASSUM(MP_TAC o REWRITE_RULE[TOPSPACE_PROD_TOPOLOGY]) THEN
    ASM SET_TAC[];
@@ -43437,7 +43221,7 @@ let LOCALLY_FINITE_PRODUCT_TUBES = prove
       SUBST1_TAC THENL
     [REWRITE_TAC[EXTENSION; IN_UNIONS; IN_IMAGE;
                  EXISTS_IN_IMAGE; IN_ELIM_THM] THEN
-     SMT_TAC[];
+     SET_TAC[];
      ALL_TAC] THEN
     REWRITE_TAC[FINITE_UNIONS] THEN CONJ_TAC THENL
     [MATCH_MP_TAC FINITE_IMAGE THEN
@@ -43561,7 +43345,7 @@ let PARACOMPACT_SPACE_PRODUCT_COMPACT_LEFT = prove
    (* UNIONS covers topspace *)
    REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM] THEN
    X_GEN_TAC `x:A` THEN EQ_TAC THENL
-   [STRIP_TAC THEN ASM_SMT_TAC[locally_finite_in; OPEN_IN_SUBSET; SUBSET];
+   [STRIP_TAC THEN ASM_MESON_TAC[locally_finite_in; OPEN_IN_SUBSET; SUBSET];
     DISCH_TAC THEN EXISTS_TAC `(V:A->(A->bool)) x` THEN
     ASM_MESON_TAC[]];
    ALL_TAC] THEN
@@ -43586,7 +43370,7 @@ let PARACOMPACT_SPACE_PRODUCT_COMPACT_LEFT = prove
    MAP_EVERY X_GEN_TAC [`w:A->bool`; `u:(A#B)->bool`] THEN STRIP_TAC THEN
    MATCH_MP_TAC OPEN_IN_INTER THEN CONJ_TAC THENL
    [ASM_SIMP_TAC[OPEN_IN_CROSS; OPEN_IN_TOPSPACE];
-    ASM_SMT_TAC[SUBSET]];
+    ASM_MESON_TAC[SUBSET]];
    (* Covers the product space *)
    REWRITE_TAC[EXTENSION; IN_UNIONS; IN_ELIM_THM; FORALL_PAIR_THM; IN_CROSS] THEN
    MAP_EVERY X_GEN_TAC [`x:A`; `y:B`] THEN EQ_TAC THENL
@@ -43600,7 +43384,7 @@ let PARACOMPACT_SPACE_PRODUCT_COMPACT_LEFT = prove
     (* y IN topspace top' from (x,y) IN w CROSS topspace top' INTER u
        x IN w and W locally finite => x IN topspace *)
     RULE_ASSUM_TAC(REWRITE_RULE[locally_finite_in]) THEN
-    ASM_SMT_TAC[SUBSET];
+    ASM_MESON_TAC[SUBSET];
     STRIP_TAC THEN
     (* (x,y) IN topspace CROSS topspace, so x IN UNIONS W *)
     SUBGOAL_THEN `(x:A) IN UNIONS W` MP_TAC THENL
@@ -43618,7 +43402,7 @@ let PARACOMPACT_SPACE_PRODUCT_COMPACT_LEFT = prove
      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
      STRIP_TAC THEN
      FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
-     REWRITE_TAC[IN_CROSS] THEN ASM_SMT_TAC[SUBSET];
+     REWRITE_TAC[IN_CROSS] THEN ASM_MESON_TAC[SUBSET];
      ALL_TAC] THEN
     REWRITE_TAC[IN_UNIONS] THEN
     DISCH_THEN(X_CHOOSE_THEN `u:(A#B)->bool` STRIP_ASSUME_TAC) THEN
@@ -43651,7 +43435,7 @@ let PARACOMPACT_SPACE_PRODUCT_COMPACT_LEFT = prove
     ALL_TAC] THEN
    DISCH_THEN(MP_TAC o SELECT_RULE) THEN
    DISCH_THEN(X_CHOOSE_THEN `w':A->bool` STRIP_ASSUME_TAC) THEN
-   CONJ_TAC THENL [ASM_SMT_TAC[SUBSET]; ASM_SMT_TAC[]];
+   CONJ_TAC THENL [ASM_MESON_TAC[SUBSET]; ASM SET_TAC[]];
    (* Locally finite - use LOCALLY_FINITE_PRODUCT_TUBES *)
    MATCH_MP_TAC LOCALLY_FINITE_PRODUCT_TUBES THEN
    EXISTS_TAC `U:((A#B)->bool)->bool` THEN
@@ -43795,7 +43579,7 @@ let PARACOMPACT_HAUSDORFF_INDEXED_SHRINKING = prove
       STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
       MATCH_MP_TAC FINITE_SUBSET THEN
       EXISTS_TAC `{w:A->bool | w IN W /\ ~(w INTER N = {})}` THEN
-      ASM_SMT_TAC[]];
+      ASM SET_TAC[]];
      ASM_SIMP_TAC[CLOSURE_OF_LOCALLY_FINITE_UNIONS] THEN
      REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN ASM SET_TAC[]]];
    (* UNIONS IMAGE v U = topspace *)
@@ -43889,7 +43673,7 @@ let CONTINUOUS_MAP_SUM_LOCALLY_FINITE = prove
    FIRST_X_ASSUM(MP_TAC o SPEC `y:A`) THEN
    ANTS_TAC THENL
    [CONJ_TAC THENL
-    [ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET]; ASM_REWRITE_TAC[]];
+    [ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET]; ASM_REWRITE_TAC[]];
     DISCH_THEN(ACCEPT_TAC o SYM)];
    SUBGOAL_THEN
      `sum (U:K->bool) (\u. (f:K->A->real) u x) =
@@ -43945,7 +43729,7 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
        open_in top ((w0:(A->bool)->(A->bool)) ((v:(A->bool)->(A->bool)) u)) /\
        top closure_of (w0 (v u)) SUBSET v u`
     ASSUME_TAC THENL
-  [ASM_SMT_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
+  [ASM_MESON_TAC[FUN_IN_IMAGE]; ALL_TAC] THEN
   (* IMAGE (w0 o v) covers topspace *)
   SUBGOAL_THEN
     `UNIONS (IMAGE (\u:A->bool.
@@ -43980,7 +43764,7 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
       `top closure_of ((w0:(A->bool)->(A->bool))
         ((v:(A->bool)->(A->bool)) u)) SUBSET v u`
       MP_TAC THENL
-    [ASM_SMT_TAC[];
+    [ASM_MESON_TAC[];
      REWRITE_TAC[DISJOINT; EXTENSION; IN_INTER; NOT_IN_EMPTY;
                  IN_DIFF; SUBSET] THEN
      MESON_TAC[]]]; ALL_TAC] THEN
@@ -44039,20 +43823,20 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
     REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
     REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
     ASM_CASES_TAC `x:A IN (v:(A->bool)->(A->bool)) x'` THEN
-    ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[IN_DIFF]] THEN
+    ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[IN_DIFF]] THEN
    SUBGOAL_THEN
      `?N0:A->bool. open_in top N0 /\ x IN N0 /\
         FINITE {u:A->bool | u IN U /\
           ~((v:(A->bool)->(A->bool)) u INTER N0 = {})}`
      STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN MATCH_MP_TAC FINITE_SUBSET THEN
+   [ASM_MESON_TAC[]; ALL_TAC] THEN MATCH_MP_TAC FINITE_SUBSET THEN
    EXISTS_TAC
      `{u:A->bool | u IN U /\
        ~((v:(A->bool)->(A->bool)) u INTER N0 = {})}` THEN
    ASM_REWRITE_TAC[] THEN
    REWRITE_TAC[SUBSET; IN_ELIM_THM] THEN
    GEN_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-   ASM_SMT_TAC[];
+   ASM SET_TAC[];
    ALL_TAC] THEN
   SUBGOAL_THEN
     `!x:A. x IN topspace top
@@ -44067,18 +43851,18 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
       `x:A IN UNIONS (IMAGE (\u:A->bool.
         (w0:(A->bool)->(A->bool)) ((v:(A->bool)->(A->bool)) u)) U)`
       MP_TAC THENL
-    [ASM_SMT_TAC[]; ALL_TAC] THEN
+    [ASM_MESON_TAC[]; ALL_TAC] THEN
     REWRITE_TAC[IN_UNIONS; IN_IMAGE] THEN MESON_TAC[];
     ALL_TAC] THEN
    SUBGOAL_THEN `(psi:(A->bool)->A->real) u0 x = &1` ASSUME_TAC THENL
-   [ASM_SMT_TAC[CLOSURE_OF_SUBSET; OPEN_IN_SUBSET; SUBSET];
+   [ASM_MESON_TAC[CLOSURE_OF_SUBSET; OPEN_IN_SUBSET; SUBSET];
     ALL_TAC] THEN
    ONCE_REWRITE_TAC[GSYM SUM_SUPPORT] THEN
    REWRITE_TAC[support; NEUTRAL_REAL_ADD] THEN
    MATCH_MP_TAC SUM_POS_LT THEN
    CONJ_TAC THENL [ASM_SIMP_TAC[]; ALL_TAC] THEN
    CONJ_TAC THENL
-   [ASM_SMT_TAC[];
+   [ASM SET_TAC[];
     EXISTS_TAC `u0:A->bool` THEN
     REWRITE_TAC[IN_ELIM_THM] THEN
     ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC];
@@ -44136,9 +43920,9 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
     X_GEN_TAC `x:A` THEN ASM_REWRITE_TAC[] THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
     ASM_CASES_TAC `x:A IN (v:(A->bool)->(A->bool)) u` THENL
-    [DISCH_TAC THEN ASM_SMT_TAC[OPEN_IN_SUBSET; SUBSET; CLOSURE_OF_SUBSET];
+    [DISCH_TAC THEN ASM_MESON_TAC[OPEN_IN_SUBSET; SUBSET; CLOSURE_OF_SUBSET];
      SUBGOAL_THEN `(psi:(A->bool)->A->real) u x = &0`
-       ASSUME_TAC THENL [ASM_SMT_TAC[IN_DIFF]; ALL_TAC] THEN
+       ASSUME_TAC THENL [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
      ASM_REWRITE_TAC[real_div; REAL_MUL_LZERO]]];
    (* Condition 2: local finiteness *)
    GEN_REWRITE_TAC I [GSYM SKOLEM_THM] THEN X_GEN_TAC `x:A` THEN
@@ -44148,7 +43932,7 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
         FINITE {u:A->bool | u IN U /\
           ~((v:(A->bool)->(A->bool)) u INTER N0 = {})}`
      STRIP_ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM_MESON_TAC[]; ALL_TAC] THEN
    EXISTS_TAC `N0:A->bool` THEN ASM_REWRITE_TAC[] THEN
    MATCH_MP_TAC FINITE_SUBSET THEN
    EXISTS_TAC
@@ -44165,7 +43949,7 @@ let PARACOMPACT_PARTITION_OF_UNITY = prove
    ASM_REWRITE_TAC[] THEN
    SUBGOAL_THEN `(psi:(A->bool)->A->real) u (y:A) = &0`
      ASSUME_TAC THENL
-   [ASM_SMT_TAC[]; ALL_TAC] THEN
+   [ASM_MESON_TAC[]; ALL_TAC] THEN
    FIRST_X_ASSUM(MP_TAC o check (fun th ->
      is_neg(concl th) && free_in `psi:(A->bool)->A->real` (concl th))) THEN
    ASM_REWRITE_TAC[real_div; REAL_MUL_LZERO];
@@ -44232,14 +44016,14 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
     FIRST_X_ASSUM(MP_TAC o
       CONJUNCT2 o GEN_REWRITE_RULE I [compact_in]) THEN
     DISCH_THEN(MP_TAC o SPEC `U:(A->bool)->bool`) THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `F0:(A->bool)->bool` STRIP_ASSUME_TAC) THEN
     FIRST_ASSUM(MP_TAC o CONJUNCT2 o
       REWRITE_RULE[CLOSED_MAP_FIBRE_NEIGHBOURHOOD]) THEN
     DISCH_THEN(MP_TAC o SPECL [`UNIONS F0:A->bool`; `y:B`]) THEN
     ANTS_TAC THENL
      [ASM_REWRITE_TAC[] THEN
-      MATCH_MP_TAC OPEN_IN_UNIONS THEN ASM_SMT_TAC[SUBSET];
+      MATCH_MP_TAC OPEN_IN_UNIONS THEN ASM_MESON_TAC[SUBSET];
       ALL_TAC] THEN
     DISCH_THEN(X_CHOOSE_THEN `V0:B->bool` STRIP_ASSUME_TAC) THEN
     MAP_EVERY EXISTS_TAC [`V0:B->bool`; `F0:(A->bool)->bool`] THEN
@@ -44255,13 +44039,13 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
     SPEC `{(VV:B->(B->bool)) y | y IN topspace top'}`) THEN
   ANTS_TAC THENL
    [CONJ_TAC THENL
-     [REWRITE_TAC[FORALL_IN_GSPEC] THEN ASM_SMT_TAC[];
+     [REWRITE_TAC[FORALL_IN_GSPEC] THEN ASM_MESON_TAC[];
       MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
        [REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN
-        ASM_SMT_TAC[OPEN_IN_SUBSET];
+        ASM_MESON_TAC[OPEN_IN_SUBSET];
         REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN
         X_GEN_TAC `y:B` THEN DISCH_TAC THEN
-        EXISTS_TAC `(VV:B->(B->bool)) y` THEN ASM_SMT_TAC[]]];
+        EXISTS_TAC `(VV:B->(B->bool)) y` THEN ASM_MESON_TAC[]]];
     ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `W:(B->bool)->bool`
     (CONJUNCTS_THEN2 (LABEL_TAC "Wop")
@@ -44289,22 +44073,22 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
     MAP_EVERY X_GEN_TAC [`w:B->bool`; `u:A->bool`] THEN STRIP_TAC THEN
     MATCH_MP_TAC OPEN_IN_INTER THEN CONJ_TAC THENL
      [USE_THEN "sk" (MP_TAC o SPEC `(yw:(B->bool)->B) w`) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
-      STRIP_TAC THEN ASM_SMT_TAC[SUBSET];
+      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_TAC THEN ASM_MESON_TAC[SUBSET];
       MATCH_MP_TAC OPEN_IN_CONTINUOUS_MAP_PREIMAGE THEN
-      EXISTS_TAC `top':(B)topology` THEN ASM_SMT_TAC[]];
+      EXISTS_TAC `top':(B)topology` THEN ASM_MESON_TAC[]];
     (* Covers: UNIONS of the cover = topspace top *)
     MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
      [REWRITE_TAC[UNIONS_SUBSET; FORALL_IN_GSPEC] THEN
-      REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
+      REPEAT STRIP_TAC THEN ASM SET_TAC[];
       REWRITE_TAC[SUBSET; IN_UNIONS; IN_ELIM_THM] THEN
       X_GEN_TAC `x:A` THEN DISCH_TAC THEN
       SUBGOAL_THEN `(f:A->B) x IN topspace top'` ASSUME_TAC THENL
-       [ASM_SMT_TAC[continuous_map; SUBSET; IN_IMAGE]; ALL_TAC] THEN
+       [ASM_MESON_TAC[continuous_map; SUBSET; IN_IMAGE]; ALL_TAC] THEN
       SUBGOAL_THEN `?w:B->bool. w IN W /\ (f:A->B) x IN w`
         (X_CHOOSE_THEN `w0:B->bool` STRIP_ASSUME_TAC) THENL
        [USE_THEN "Wcov" MP_TAC THEN
-        REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_SMT_TAC[];
+        REWRITE_TAC[EXTENSION; IN_UNIONS] THEN ASM_MESON_TAC[];
         ALL_TAC] THEN
       SUBGOAL_THEN `(x:A) IN UNIONS ((FF:B->((A->bool)->bool))
         ((yw:(B->bool)->B) w0))` MP_TAC THENL
@@ -44314,7 +44098,7 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
           ANTS_TAC THENL [ASM_REWRITE_TAC[]; MESON_TAC[]];
           ALL_TAC] THEN STRIP_TAC THEN
         FIRST_X_ASSUM(MATCH_MP_TAC o REWRITE_RULE[SUBSET]) THEN
-        REWRITE_TAC[IN_ELIM_THM] THEN ASM_SMT_TAC[SUBSET];
+        REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[SUBSET];
         ALL_TAC] THEN REWRITE_TAC[IN_UNIONS] THEN
       DISCH_THEN(X_CHOOSE_THEN `u0:A->bool` STRIP_ASSUME_TAC) THEN
       EXISTS_TAC `u0 INTER {x:A | x IN topspace top /\
@@ -44329,16 +44113,16 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
     MAP_EVERY X_GEN_TAC [`w:B->bool`; `u:A->bool`] THEN STRIP_TAC THEN
     EXISTS_TAC `u:A->bool` THEN CONJ_TAC THENL
      [USE_THEN "sk" (MP_TAC o SPEC `(yw:(B->bool)->B) w`) THEN
-      ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
-      STRIP_TAC THEN ASM_SMT_TAC[];
+      ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+      STRIP_TAC THEN ASM SET_TAC[];
       SET_TAC[]];
     (* Locally finite *)
     REWRITE_TAC[locally_finite_in] THEN CONJ_TAC THENL
      [REWRITE_TAC[FORALL_IN_GSPEC] THEN
-      REPEAT STRIP_TAC THEN ASM_SMT_TAC[];
+      REPEAT STRIP_TAC THEN ASM SET_TAC[];
       ALL_TAC] THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
     SUBGOAL_THEN `(f:A->B) x IN topspace top'` ASSUME_TAC THENL
-     [ASM_SMT_TAC[continuous_map; SUBSET; IN_IMAGE]; ALL_TAC] THEN
+     [ASM_MESON_TAC[continuous_map; SUBSET; IN_IMAGE]; ALL_TAC] THEN
     USE_THEN "Wlf" (MP_TAC o REWRITE_RULE[locally_finite_in]) THEN
     DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
       (MP_TAC o SPEC `(f:A->B) x`)) THEN
@@ -44366,7 +44150,7 @@ let PARACOMPACT_SPACE_PERFECT_MAP_PREIMAGE = prove
         REWRITE_TAC[SIMPLE_IMAGE] THEN
         MATCH_MP_TAC FINITE_IMAGE THEN
         USE_THEN "sk" (MP_TAC o SPEC `(yw:(B->bool)->B) w1`) THEN
-        ANTS_TAC THENL [ASM_SMT_TAC[]; SIMP_TAC[]]];
+        ANTS_TAC THENL [ASM_MESON_TAC[]; SIMP_TAC[]]];
       (* SUBSET *)
       REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_UNIONS; IN_IMAGE] THEN
       X_GEN_TAC `s:A->bool` THEN
@@ -44495,7 +44279,7 @@ let LOCALLY_FINITE_IN_HOMEOMORPHIC_IMAGE = prove
   (* Therefore g(f a) = g(f b), i.e., a = b *)
   (* Prove a = b using injectivity: g(f a) = a, g(f b) = b, f a = z = f b *)
   (* g(f a) = g(f b) hence a = b, contradicting disjointness *)
-  ASM_SMT_TAC[IN_INTER; MEMBER_NOT_EMPTY]);;
+  ASM_MESON_TAC[IN_INTER; MEMBER_NOT_EMPTY]);;
 
 (* Paracompactness of discrete topology *)
 let PARACOMPACT_SPACE_DISCRETE_TOPOLOGY = prove
@@ -44610,11 +44394,11 @@ let PARACOMPACT_HAUSDORFF_EXPANSION_LEMMA = prove
    [(* E(b) is open -- use EXPANSION_SET_OPEN *)
     X_GEN_TAC `b:A->bool` THEN DISCH_TAC THEN
     MATCH_MP_TAC(ISPEC `top:A topology` EXPANSION_SET_OPEN) THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     (* b SUBSET E(b) -- use EXPANSION_SET_CONTAINS *)
     X_GEN_TAC `b:A->bool` THEN DISCH_TAC THEN
     MATCH_MP_TAC(ISPEC `top:A topology` EXPANSION_SET_CONTAINS) THEN
-    ASM_SMT_TAC[];
+    ASM_MESON_TAC[];
     (* locally_finite_in top {E(b) | b IN B} *)
     REWRITE_TAC[locally_finite_in] THEN CONJ_TAC THENL
      [REWRITE_TAC[FORALL_IN_GSPEC] THEN REPEAT STRIP_TAC THEN
@@ -44652,17 +44436,17 @@ let PARACOMPACT_HAUSDORFF_EXPANSION_LEMMA = prove
         (X_CHOOSE_THEN `b:A->bool` STRIP_ASSUME_TAC) ASSUME_TAC) THEN
       REWRITE_TAC[IN_IMAGE] THEN
       EXISTS_TAC `b:A->bool` THEN BETA_TAC THEN
-      CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
       REWRITE_TAC[IN_UNIONS; IN_ELIM_THM] THEN
       (* Get y IN t INTER W *)
       SUBGOAL_THEN `?y:A. y IN t /\ y IN W` STRIP_ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
       SUBGOAL_THEN `(y:A) IN topspace top` ASSUME_TAC THENL
-       [ASM_SMT_TAC[IN_DIFF]; ALL_TAC] THEN
+       [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
       SUBGOAL_THEN
         `~((y:A) IN UNIONS {c:A->bool | c IN C /\ c INTER b = {}})`
         ASSUME_TAC THENL
-       [ASM_SMT_TAC[IN_DIFF]; ALL_TAC] THEN
+       [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
       (* y is in some c0 IN C since C covers *)
       SUBGOAL_THEN `?c0:A->bool. c0 IN C /\ y IN c0`
         STRIP_ASSUME_TAC THENL
@@ -44681,7 +44465,7 @@ let PARACOMPACT_HAUSDORFF_EXPANSION_LEMMA = prove
       (* c0 IN CW *)
       SUBGOAL_THEN `(c0:A->bool) IN CW` ASSUME_TAC THENL
        [EXPAND_TAC "CW" THEN REWRITE_TAC[IN_ELIM_THM] THEN
-        ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+        ASM_REWRITE_TAC[] THEN ASM SET_TAC[];
         ALL_TAC] THEN
       EXISTS_TAC `{b':A->bool | b' IN B /\ ~(b' INTER c0 = {})}` THEN
       CONJ_TAC THENL
@@ -44959,7 +44743,7 @@ let HOMEOMORPHIC_SPACE_DIMENSION_LE = prove
     MAP_EVERY X_GEN_TAC [`v:B->bool`; `b:B`] THEN STRIP_TAC THEN
     FIRST_X_ASSUM(MP_TAC o SPECL [`IMAGE (g:B->A) v`; `(g:B->A) b`]) THEN
     ANTS_TAC THENL
-     [ASM_SMT_TAC[HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_IMP_OPEN_MAP;
+     [ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_IMP_OPEN_MAP;
                     open_map; FUN_IN_IMAGE];
       DISCH_THEN(X_CHOOSE_THEN `u:A->bool` STRIP_ASSUME_TAC)] THEN
     EXISTS_TAC `IMAGE (f:A->B) u` THEN REPEAT CONJ_TAC THENL
@@ -44969,7 +44753,7 @@ let HOMEOMORPHIC_SPACE_DIMENSION_LE = prove
       REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP OPEN_IN_SUBSET)) THEN
       RULE_ASSUM_TAC(REWRITE_RULE[homeomorphic_maps; continuous_map]) THEN
       ASM SET_TAC[];
-      ASM_SMT_TAC[HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_MAP_OPENNESS_EQ];
+      ASM_MESON_TAC[HOMEOMORPHIC_MAPS_MAP; HOMEOMORPHIC_MAP_OPENNESS_EQ];
       FIRST_X_ASSUM MATCH_MP_TAC THEN
       EXISTS_TAC `subtopology top (top frontier_of u:A->bool)` THEN
       ASM_REWRITE_TAC[homeomorphic_space] THEN
@@ -44978,7 +44762,7 @@ let HOMEOMORPHIC_SPACE_DIMENSION_LE = prove
       ASM_SIMP_TAC[FRONTIER_OF_SUBSET_TOPSPACE; SET_RULE
        `s SUBSET t ==> t INTER s = s`] THEN
       CONV_TAC SYM_CONV THEN MATCH_MP_TAC HOMEOMORPHIC_MAP_FRONTIER_OF THEN
-      ASM_SMT_TAC[OPEN_IN_SUBSET; HOMEOMORPHIC_MAPS_MAP]]) in
+      ASM_MESON_TAC[OPEN_IN_SUBSET; HOMEOMORPHIC_MAPS_MAP]]) in
   REPEAT STRIP_TAC THEN ASM_CASES_TAC `-- &1:int <= n` THENL
    [ALL_TAC; ASM_MESON_TAC[DIMENSION_LE_BOUND]] THEN
   SUBST1_TAC(INT_ARITH `n:int = (n + &1) - &1`) THEN
@@ -45130,13 +44914,17 @@ let PERFECT_CANTOR_SPACE_EQ = prove
 
 let CANTOR_TERM_POS = prove
  (`!a:num->bool k. &0 <= cantor_term a k`,
-  SMT_TAC[REAL_LE_DIV; REAL_POW_LE; cantor_term]);;
+  REWRITE_TAC[cantor_term] THEN REPEAT GEN_TAC THEN
+  MATCH_MP_TAC REAL_LE_DIV THEN CONJ_TAC THENL
+   [COND_CASES_TAC; MATCH_MP_TAC REAL_POW_LE] THEN REAL_ARITH_TAC);;
 
 (* Each term bounded by corresponding geometric term *)
 
 let CANTOR_TERM_BOUND = prove
  (`!a:num->bool k. cantor_term a k <= &2 / &3 pow (k + 1)`,
-  SMT_TAC[REAL_LE_DIV2_EQ; REAL_POW_LT; cantor_term]);;
+  REWRITE_TAC[cantor_term] THEN REPEAT GEN_TAC THEN
+  SIMP_TAC[REAL_LE_DIV2_EQ; REAL_POW_LT; REAL_ARITH `&0 < &3`] THEN
+  COND_CASES_TAC THEN REAL_ARITH_TAC);;
 
 (* Monotonicity of partial sums: more terms of non-negative series *)
 
@@ -45246,7 +45034,10 @@ let CANTOR_MAP_PARTIAL_SUM_BOUND = prove
 
 let CANTOR_MAP_POS = prove
  (`!a:num->bool. &0 <= cantor_map a`,
-  SMT_TAC[CANTOR_MAP_GE_PARTIAL_SUM; CANTOR_TERM_POS; SUM_SING_NUMSEG]);;
+  GEN_TAC THEN
+  MP_TAC(SPECL [`a:num->bool`; `0`] CANTOR_MAP_GE_PARTIAL_SUM) THEN
+  MP_TAC(SPECL [`a:num->bool`; `0`] CANTOR_TERM_POS) THEN
+  REWRITE_TAC[SUM_SING_NUMSEG] THEN REAL_ARITH_TAC);;
 
 let CANTOR_MAP_RANGE = prove
  (`!a:num->bool. cantor_map a IN real_interval[&0,&1]`,
@@ -45347,7 +45138,7 @@ let CANTOR_MAP_INJECTIVE = prove
   REWRITE_TAC[NOT_CLAUSES] THEN
   DISCH_THEN(X_CHOOSE_THEN `k:num` STRIP_ASSUME_TAC) THEN
   MATCH_MP_TAC(REAL_ARITH `a < b \/ b < a ==> ~(a = b)`) THEN
-  ASM_SMT_TAC[CANTOR_MAP_STRICT_LT]);;
+  ASM_MESON_TAC[CANTOR_MAP_STRICT_LT]);;
 
 let CANTOR_MAP_EMBEDDING = prove
  (`embedding_map (cantor_space,euclideanreal) cantor_map`,
@@ -45799,8 +45590,8 @@ let LOCALLY_CONSTANT_REFINEMENT = prove
     MATCH_MP_TAC CANTOR_SPACE_CLOPEN_PARTITION THEN ASM_SIMP_TAC[] THEN
     MATCH_MP_TAC(ARITH_RULE `~(n = 0) ==> 1 <= n`) THEN
     SUBGOAL_THEN `FINITE((cov:(A->bool)->((A->bool)->bool)) s)` MP_TAC THENL
-      [ASM_SMT_TAC[]; ALL_TAC] THEN
-    SIMP_TAC[CARD_EQ_0] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+      [ASM_MESON_TAC[]; ALL_TAC] THEN
+    SIMP_TAC[CARD_EQ_0] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
       DISCH_THEN(X_CHOOSE_THEN
     `part:(A->bool)->(((num->bool)->bool)->bool)`
     (LABEL_TAC "part_props") o
@@ -45817,8 +45608,8 @@ let LOCALLY_CONSTANT_REFINEMENT = prove
       MATCH_MP_TAC CARD_EQ_BIJECTION THEN
     SUBGOAL_THEN `(part:(A->bool)->(((num->bool)->bool)->bool)) s
        HAS_SIZE CARD((cov:(A->bool)->((A->bool)->bool)) s)`
-      MP_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[HAS_SIZE] THEN STRIP_TAC THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+      MP_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
+    REWRITE_TAC[HAS_SIZE] THEN STRIP_TAC THEN ASM_MESON_TAC[]; ALL_TAC] THEN
   DISCH_THEN(X_CHOOSE_THEN `bij:(A->bool)->((num->bool)->bool)->(A->bool)`
     (LABEL_TAC "bij_props") o
     REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM]) THEN
@@ -46044,7 +45835,7 @@ let ALEXANDROFF_HAUSDORFF = prove
   let tower_step_tac =
     MP_TAC(ISPECL [`m:A metric`; `n:num`;
       `(g:num->(num->bool)->(A->bool)) n`] TOWER_CONSTRUCTION_STEP) THEN
-    ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+    ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     DISCH_THEN(fun step_thm -> MP_TAC(SELECT_RULE step_thm)) THEN
     USE_THEN "g_step" (fun th -> REWRITE_TAC[GSYM(SPEC `n:num` th)]) in
   let TOWER_CONSTRUCTION_INDUCTION = prove
@@ -46094,7 +45885,7 @@ let ALEXANDROFF_HAUSDORFF = prove
       ASSUME_TAC THENL
      [INDUCT_TAC THENL
        [USE_THEN "g_base" (fun th -> REWRITE_TAC[th]) THEN
-        REWRITE_TAC[ARITH_RULE `SUC 0 = 1`] THEN ASM_SMT_TAC[];
+        REWRITE_TAC[ARITH_RULE `SUC 0 = 1`] THEN ASM_MESON_TAC[];
         tower_step_tac THEN STRIP_TAC THEN ASM_REWRITE_TAC[]];
       ALL_TAC] THEN
     SUBGOAL_THEN `!n. !x:num->bool.
@@ -46206,7 +45997,7 @@ let ALEXANDROFF_HAUSDORFF = prove
   SUBGOAL_THEN `!x:num->bool. (f:(num->bool)->A) x IN mspace m`
     ASSUME_TAC THENL [GEN_TAC THEN
       FIRST_X_ASSUM(MP_TAC o SPECL [`0`; `x:num->bool`]) THEN
-    ASM_SMT_TAC[SUBSET]; ALL_TAC] THEN
+    ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
       CONJ_TAC THENL [(* Step 5: f is continuous *)
     REWRITE_TAC[continuous_map; TOPSPACE_CANTOR_SPACE; IN_UNIV;
                 TOPSPACE_MTOPOLOGY] THEN CONJ_TAC THENL
@@ -46511,7 +46302,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        X_CHOOSE_THEN `n1:num`
          (X_CHOOSE_THEN `k1:num` STRIP_ASSUME_TAC) (REWRITE_RULE[] th)) THEN
            ASM_REWRITE_TAC[] THEN
-     SUBGOAL_THEN eq_tm ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+     SUBGOAL_THEN eq_tm ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
      FIRST_X_ASSUM(MP_TAC o SPECL [`n1:num`; n_tm; `k1:num`; k_tm]) THEN
      ASM_REWRITE_TAC[] THEN SIMP_TAC[]; DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
      MAP_EVERY EXISTS_TAC [n_tm; k_tm] THEN ASM_REWRITE_TAC[]] in
@@ -46526,7 +46317,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      ASM_REWRITE_TAC[] THEN ARITH_TAC;
      SUBGOAL_THEN `N(SUC n) DIV (N:num->num) n * N n = N(SUC n)`
        SUBST1_TAC THENL
-        [ASM_SMT_TAC[DIVIDES_DIV_MULT];
+        [ASM_MESON_TAC[DIVIDES_DIV_MULT];
          ASM_REWRITE_TAC[]]] in
   let divides_N_tac =
     REWRITE_TAC[GSYM DIVIDES_DIV_MULT] THEN USE_THEN "6d" MATCH_MP_TAC in
@@ -46715,7 +46506,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
         `!n:num. (dl:num->real) n = (del:real->real)((ep:num->real) n)` THEN
        DISCH_THEN(fun th -> REWRITE_TAC[SYM(SPEC `SUC n` th)]) THEN
        ASM_REWRITE_TAC[] THEN
-         ASM_SMT_TAC[]; DISCH_THEN ACCEPT_TAC]; ALL_TAC] THEN
+         ASM_MESON_TAC[]; DISCH_THEN ACCEPT_TAC]; ALL_TAC] THEN
      (* c SUBSET mspace m *)
      SUBGOAL_THEN `(c:A->bool) SUBSET mspace m` ASSUME_TAC THENL
      [REWRITE_TAC[GSYM TOPSPACE_MTOPOLOGY] THEN
@@ -46736,10 +46527,10 @@ let DENSE_FUNCTION_ON_DYADIC = prove
          ASM_CASES_TAC `Nk = 0` THENL
      [(* Nk = 0: hn k = hn(SUC k), use constant chain of length 1 *)
       SUBGOAL_THEN `(hn:num->A)(SUC k) = hn k` ASSUME_TAC THENL
-        [ASM_SMT_TAC[]; ALL_TAC] THEN
+        [ASM_MESON_TAC[]; ALL_TAC] THEN
       MAP_EVERY EXISTS_TAC [`1`; `\j:num. (hn:num->A) k`] THEN
         CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-      REPEAT CONJ_TAC THENL [ARITH_TAC; REFL_TAC; ASM_SMT_TAC[]; GEN_TAC THEN
+      REPEAT CONJ_TAC THENL [ARITH_TAC; REFL_TAC; ASM_MESON_TAC[]; GEN_TAC THEN
         DISCH_TAC THEN
        UNDISCH_TAC `(hn:num->A) k IN mspace m` THEN SIMP_TAC[]; GEN_TAC THEN
          DISCH_TAC THEN
@@ -46759,11 +46550,11 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        ASM_REWRITE_TAC[]; ASM_REWRITE_TAC[]; GEN_TAC THEN DISCH_TAC THEN
        UNDISCH_TAC `(c:A->bool) SUBSET mspace m` THEN
        REWRITE_TAC[SUBSET] THEN DISCH_THEN MATCH_MP_TAC THEN
-         ASM_SMT_TAC[]; ASM_SMT_TAC[];
+         ASM_MESON_TAC[]; ASM_MESON_TAC[];
        GEN_TAC THEN DISCH_TAC THEN MATCH_MP_TAC REAL_LET_TRANS THEN
        EXISTS_TAC `mdiameter m (c:A->bool)` THEN ASM_REWRITE_TAC[] THEN
        MATCH_MP_TAC MDIAMETER_BOUNDED_BOUND THEN
-         ASM_SMT_TAC[]]]; ALL_TAC] THEN
+         ASM_MESON_TAC[]]]; ALL_TAC] THEN
     (* 5b-B: Skolemize to get Mk and fk functions *)
     FIRST_X_ASSUM(MP_TAC o
       REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM]) THEN
@@ -46812,7 +46603,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        (fun th -> REWRITE_TAC[th]) THENL
        [ASM_ARITH_TAC; ALL_TAC] THEN REWRITE_TAC[ARITH_RULE `MIN 0 n = 0`] THEN
      SUBGOAL_THEN `(fk:num->num->A) 0 0 = (hn:num->A) 0` SUBST1_TAC THENL
-     [SUBGOAL_THEN `0 < Nn` ASSUME_TAC THENL [ASM_ARITH_TAC; ASM_SMT_TAC[]];
+     [SUBGOAL_THEN `0 < Nn` ASSUME_TAC THENL [ASM_ARITH_TAC; ASM_MESON_TAC[]];
        ASM_REWRITE_TAC[]];
      (* hn'(Nn * M) = y *)
      EXPAND_TAC "hn'" THEN CONV_TAC(DEPTH_CONV BETA_CONV) THEN
@@ -46835,7 +46626,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      (* kk MOD M < M *)
      SUBGOAL_THEN `kk MOD M < M` ASSUME_TAC THENL
      [MP_TAC(SPECL [`kk:num`; `M:num`] DIVISION) THEN
-       ASM_SMT_TAC[]; ALL_TAC] THEN
+       ASM_MESON_TAC[]; ALL_TAC] THEN
      (* Case: interior vs boundary *)
      ASM_CASES_TAC `SUC(kk MOD M) < M` THENL [(* Interior: SUC kk stays in
        same block *)
@@ -46844,7 +46635,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
            (MIN (kk MOD M) ((Mk:num->num)(kk DIV M)))`
         SUBST1_TAC THENL [EXPAND_TAC "hn'" THEN
           CONV_TAC(DEPTH_CONV BETA_CONV) THEN
-       COND_CASES_TAC THENL [REFL_TAC; ASM_SMT_TAC[]]; ALL_TAC] THEN
+       COND_CASES_TAC THENL [REFL_TAC; ASM_MESON_TAC[]]; ALL_TAC] THEN
       SUBGOAL_THEN `(hn':num->A)(SUC kk) =
          (fk:num->num->A)(kk DIV M)
            (MIN (SUC(kk MOD M)) ((Mk:num->num)(kk DIV M)))`
@@ -46857,7 +46648,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
         [MP_TAC(SPECL [`kk:num`; `M:num`] (CONJUNCT1 DIVISION_SIMP)) THEN
           ARITH_TAC;
          ASM_ARITH_TAC]; ALL_TAC] THEN
-       COND_CASES_TAC THENL [REFL_TAC; ASM_SMT_TAC[]]; ALL_TAC] THEN
+       COND_CASES_TAC THENL [REFL_TAC; ASM_MESON_TAC[]]; ALL_TAC] THEN
       ASM_CASES_TAC `kk MOD M < (Mk:num->num)(kk DIV M)` THENL
       [(* Unclamped: consecutive in sub-chain *)
        SUBGOAL_THEN `MIN (kk MOD M) ((Mk:num->num)(kk DIV M)) = kk MOD M`
@@ -46888,7 +46679,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        SUBGOAL_THEN `kk MOD M = M - 1`
          (fun th -> REWRITE_TAC[th]) THENL
          [ASM_ARITH_TAC; ALL_TAC] THEN
-       COND_CASES_TAC THENL [REFL_TAC; ASM_SMT_TAC[]]; ALL_TAC] THEN
+       COND_CASES_TAC THENL [REFL_TAC; ASM_MESON_TAC[]]; ALL_TAC] THEN
       SUBGOAL_THEN `(hn':num->A)(SUC kk) = (hn:num->A)(SUC(kk DIV M))`
         SUBST1_TAC THENL [EXPAND_TAC "hn'" THEN
           CONV_TAC(DEPTH_CONV BETA_CONV) THEN
@@ -46902,15 +46693,15 @@ let DENSE_FUNCTION_ON_DYADIC = prove
            ARITH_TAC;
          ASM_ARITH_TAC]; ALL_TAC] THEN
        REWRITE_TAC[ARITH_RULE `MIN 0 n = 0`] THEN
-         COND_CASES_TAC THENL [ASM_SMT_TAC[];
+         COND_CASES_TAC THENL [ASM_MESON_TAC[];
         SUBGOAL_THEN `SUC(kk DIV M) = Nn`
           (fun th -> REWRITE_TAC[th]) THENL
           [ASM_ARITH_TAC; ALL_TAC] THEN
-          ASM_SMT_TAC[]]; ALL_TAC] THEN
+          ASM_MESON_TAC[]]; ALL_TAC] THEN
       (* Replace hn(SUC q) by fk q (Mk q) *)
       SUBGOAL_THEN `(hn:num->A)(SUC(kk DIV M)) =
          (fk:num->num->A)(kk DIV M)((Mk:num->num)(kk DIV M))`
-        SUBST1_TAC THENL [CONV_TAC SYM_CONV THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+        SUBST1_TAC THENL [CONV_TAC SYM_CONV THEN ASM_MESON_TAC[]; ALL_TAC] THEN
       ASM_CASES_TAC `(Mk:num->num)(kk DIV M) <= M - 1` THENL
       [(* MIN(M-1)(Mk q) = Mk q: distance 0 *)
        SUBGOAL_THEN `MIN (M - 1) ((Mk:num->num)(kk DIV M)) = Mk(kk DIV M)`
@@ -46920,7 +46711,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        (* Mk q = M: chain step from M-1 to SUC(M-1) *)
        SUBGOAL_THEN `(Mk:num->num)(kk DIV M) = M` ASSUME_TAC THENL
        [SUBGOAL_THEN `(Mk:num->num)(kk DIV M) <= M` MP_TAC THENL
-         [ASM_SMT_TAC[]; ALL_TAC]
+         [ASM_MESON_TAC[]; ALL_TAC]
          THEN
         UNDISCH_TAC `~((Mk:num->num)(kk DIV M) <= M - 1)` THEN
           ARITH_TAC; ALL_TAC] THEN
@@ -46947,11 +46738,11 @@ let DENSE_FUNCTION_ON_DYADIC = prove
        MATCH_MP_TAC DIV_MULT THEN ASM_ARITH_TAC;
        ONCE_REWRITE_TAC[MULT_SYM] THEN REWRITE_TAC[MOD_MULT]]; ALL_TAC] THEN
      ASM_CASES_TAC `kk < Nn:num` THENL
-     [ASM_REWRITE_TAC[ARITH_RULE `MIN 0 n = 0`] THEN ASM_SMT_TAC[];
+     [ASM_REWRITE_TAC[ARITH_RULE `MIN 0 n = 0`] THEN ASM_MESON_TAC[];
       SUBGOAL_THEN `kk = Nn:num` SUBST_ALL_TAC THENL
         [ASM_ARITH_TAC; ALL_TAC] THEN
         REWRITE_TAC[LT_REFL] THEN
-      ASM_SMT_TAC[]];
+      ASM_MESON_TAC[]];
      (* !k. k <= Nn*M ==> mdist m (hn(k DIV M), hn' k) < ep(SUC n) *)
      X_GEN_TAC `kk:num` THEN DISCH_TAC THEN
      (* Only rewrite (Nn * M) DIV Nn to M; avoid expanding ep *)
@@ -46975,9 +46766,9 @@ let DENSE_FUNCTION_ON_DYADIC = prove
         SUBGOAL_THEN `mdist m ((hn:num->A) Nn, (y:A)) = &0`
           (fun th -> REWRITE_TAC[th]) THENL
           [SUBGOAL_THEN `(y:A) = (hn:num->A) Nn` SUBST1_TAC THENL
-            [ASM_SMT_TAC[]; ALL_TAC] THEN MATCH_MP_TAC MDIST_REFL THEN
+            [ASM_MESON_TAC[]; ALL_TAC] THEN MATCH_MP_TAC MDIST_REFL THEN
               SUBGOAL_THEN `Nn <= Nn` MP_TAC THENL
-                [ARITH_TAC; ALL_TAC] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+                [ARITH_TAC; ALL_TAC] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `!n. &0 < (ep:num->real) n` THEN
       DISCH_THEN(ACCEPT_TAC o SPEC `SUC n`)]]; ALL_TAC] THEN
    (* Step 5c: Skolemize the step function *)
@@ -47226,7 +47017,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
   SUBGOAL_THEN `!n. (h:num->num->A) n (N n) = y` ASSUME_TAC THENL
   [INDUCT_TAC THENL [ASM_REWRITE_TAC[];
     SUBGOAL_THEN `(N:num->num)(SUC n) = N n * (N(SUC n) DIV N n)`
-      SUBST1_TAC THENL [ASM_SMT_TAC[DIVIDES_DIV_MULT; MULT_SYM];
+      SUBST1_TAC THENL [ASM_MESON_TAC[DIVIDES_DIV_MULT; MULT_SYM];
         ALL_TAC] THEN
     SUBGOAL_THEN
       `(h:num->num->A) (SUC n) (N n * (N(SUC n) DIV N n)) = h n (N n)`
@@ -47243,8 +47034,8 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      SUBGOAL_THEN `(N:num->num) n1 divides N n2` ASSUME_TAC THENL
        [ASM_MESON_TAC[]; ALL_TAC] THEN
      SUBGOAL_THEN `(N:num->num) n2 divides N(SUC n2)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
-     ASM_SMT_TAC[NUMBER_RULE
+       [ASM_MESON_TAC[]; ALL_TAC] THEN
+     ASM_MESON_TAC[NUMBER_RULE
        `a divides b /\ b divides c ==> a divides c`]]]; ALL_TAC] THEN
   (* Helper: DIV distributes over mult when divisible *)
   SUBGOAL_THEN `!a b k:num. ~(a = 0) /\ a divides b
@@ -47253,7 +47044,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
   [REPEAT STRIP_TAC THEN MATCH_MP_TAC DIV_UNIQ THEN EXISTS_TAC `0` THEN
    REWRITE_TAC[ADD_CLAUSES] THEN CONJ_TAC THENL
    [ONCE_REWRITE_TAC[GSYM MULT_ASSOC] THEN AP_TERM_TAC THEN
-     ASM_SMT_TAC[DIVIDES_DIV_MULT];
+     ASM_MESON_TAC[DIVIDES_DIV_MULT];
     ASM_ARITH_TAC]; ALL_TAC] THEN
   (* 6e: iterated embedding *)
   SUBGOAL_THEN `!n1 n2 k:num. n1 <= n2 /\ k <= (N:num->num) n1
@@ -47316,7 +47107,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      ==> (h:num->num->A) n1 k1 = h n2 k2`
     ASSUME_TAC THENL [REPEAT GEN_TAC THEN STRIP_TAC THEN
    SUBGOAL_THEN `~((N:num->num) n1 = 0) /\ ~(N n2 = 0)`
-     STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[ARITH_RULE `1 <= n ==> ~(n = 0)`];
+     STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[ARITH_RULE `1 <= n ==> ~(n = 0)`];
        ALL_TAC] THEN
    DISJ_CASES_TAC
      (SPECL [`n1:num`; `n2:num`] LE_CASES) THENL [(* n1 <= n2 *)
@@ -47438,7 +47229,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
    [MATCH_MP_TAC REAL_LE_DIV THEN REWRITE_TAC[REAL_POS];
     SUBGOAL_THEN `&0 < &((N:num->num) nn)` ASSUME_TAC THENL
       [REWRITE_TAC[REAL_OF_NUM_LT] THEN
-     ASM_SMT_TAC[ARITH_RULE `1 <= n ==> 0 < n`]; ALL_TAC] THEN
+     ASM_MESON_TAC[ARITH_RULE `1 <= n ==> 0 < n`]; ALL_TAC] THEN
        ASM_SIMP_TAC[REAL_LE_LDIV_EQ] THEN
     REWRITE_TAC[REAL_MUL_LID; REAL_OF_NUM_LE] THEN ASM_REWRITE_TAC[]];
    (* 2. density: real_interval[&0,&1] SUBSET closure s *)
@@ -47452,7 +47243,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
    SUBGOAL_THEN `!nn:num. 2 EXP nn <= (N:num->num) nn`
      ASSUME_TAC THENL
    [INDUCT_TAC THENL [REWRITE_TAC[EXP] THEN
-     ASM_SMT_TAC[]; MATCH_MP_TAC LE_TRANS THEN
+     ASM_MESON_TAC[]; MATCH_MP_TAC LE_TRANS THEN
      EXISTS_TAC `2 * (N:num->num) nn` THEN ASM_REWRITE_TAC[EXP] THEN
      ASM_REWRITE_TAC[LE_MULT_LCANCEL]]; ALL_TAC] THEN
    (* Find n0 with inv(&(N n0)) < r via REAL_ARCH_POW2 *)
@@ -47467,7 +47258,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      MATCH_MP_TAC REAL_LT_LINV THEN ASM_REWRITE_TAC[]]; ALL_TAC] THEN
    (* Apply UNIT_INTERVAL_APPROX *)
    MP_TAC(SPECL [`(N:num->num) n0`; `t:real`] UNIT_INTERVAL_APPROX) THEN
-   ANTS_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+   ANTS_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
    DISCH_THEN(X_CHOOSE_THEN `kk:num` STRIP_ASSUME_TAC) THEN
    EXISTS_TAC `&kk / &((N:num->num) n0)` THEN CONJ_TAC THENL
    [MAP_EVERY EXISTS_TAC [`n0:num`; `kk:num`] THEN ASM_REWRITE_TAC[];
@@ -47492,8 +47283,8 @@ let DENSE_FUNCTION_ON_DYADIC = prove
         (REWRITE_RULE[] th)) THEN SUBGOAL_THEN `kk = 0` SUBST_ALL_TAC THENL
     [UNDISCH_TAC `&0 = &kk / &((N:num->num) nn)` THEN
       REWRITE_TAC[EQ_SYM_EQ; REAL_DIV_EQ_0;
-                 REAL_OF_NUM_EQ] THEN ASM_SMT_TAC[ARITH_RULE
-       `1 <= n ==> ~(n = 0)`]; ALL_TAC] THEN ASM_SMT_TAC[]; DISCH_TAC THEN
+                 REAL_OF_NUM_EQ] THEN ASM_MESON_TAC[ARITH_RULE
+       `1 <= n ==> ~(n = 0)`]; ALL_TAC] THEN ASM_MESON_TAC[]; DISCH_TAC THEN
          ASM_REWRITE_TAC[] THEN
     MAP_EVERY EXISTS_TAC [`0`; `0`] THEN
       ASM_REWRITE_TAC[LE_0; real_div; REAL_MUL_LZERO]];
@@ -47509,13 +47300,13 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      THENL [ASM_REWRITE_TAC[REAL_OF_NUM_EQ]; ALL_TAC] THEN
      UNDISCH_TAC `&1 = &kk / &((N:num->num) nn)` THEN
      REWRITE_TAC[GSYM REAL_OF_NUM_EQ] THEN CONV_TAC REAL_FIELD; ALL_TAC] THEN
-       ASM_SMT_TAC[];
+       ASM_MESON_TAC[];
     DISCH_TAC THEN ASM_REWRITE_TAC[] THEN
       MAP_EVERY EXISTS_TAC [`0`; `(N:num->num) 0`] THEN
     REWRITE_TAC[LE_REFL] THEN CONJ_TAC THENL
     [CONV_TAC SYM_CONV THEN MATCH_MP_TAC REAL_DIV_REFL THEN
       ASM_SIMP_TAC[REAL_OF_NUM_EQ];
-     ASM_SMT_TAC[]]];
+     ASM_MESON_TAC[]]];
    (* 7. IMAGE f s SUBSET mspace m *)
    REWRITE_TAC[SUBSET; FORALL_IN_IMAGE;
                IN_ELIM_THM] THEN X_GEN_TAC `a:real` THEN resolve_select_tac
@@ -47533,11 +47324,11 @@ let DENSE_FUNCTION_ON_DYADIC = prove
     SUBGOAL_THEN `k <= (N:num->num) n /\ SUC k <= N n`
       STRIP_ASSUME_TAC THENL [ASM_ARITH_TAC; ALL_TAC] THEN
     SUBGOAL_THEN `(h:num->num->A) n k IN mspace m /\ h n (SUC k) IN mspace m`
-      STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+      STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     (* mdist < dl(SUC n) from step-size bound *)
     SUBGOAL_THEN `mdist m ((h:num->num->A) n k, h n (SUC k))
        < (dl:num->real)(SUC
-         n)` ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+         n)` ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
     (* Get connected set c via ULC *)
     SUBGOAL_THEN `?c. connected_in(mtopology m) (c:A->bool) /\
            (h:num->num->A) n k IN c /\ h n (SUC k) IN c /\
@@ -47643,7 +47434,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
         SUBGOAL_THEN `~((N:num->num) n = 0)` ASSUME_TAC THENL
         [MATCH_MP_TAC(ARITH_RULE `1 <= n ==> ~(n = 0)`) THEN
           ASM_REWRITE_TAC[]; ALL_TAC] THEN
-        ASM_SMT_TAC[MULT_CLAUSES];
+        ASM_MESON_TAC[MULT_CLAUSES];
         SUBGOAL_THEN `(N:num->num) n DIV N n0 * N n0 = N n`
           SUBST1_TAC THENL [divides_N_tac THEN ASM_REWRITE_TAC[];
          ASM_REWRITE_TAC[]]]; ALL_TAC] THEN
@@ -47777,7 +47568,7 @@ let DENSE_FUNCTION_ON_DYADIC = prove
    [EXPAND_TAC "D" THEN divides_N_tac THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
    SUBGOAL_THEN `~(D = 0)` ASSUME_TAC THENL
    [DISCH_TAC THEN SUBGOAL_THEN `(N:num->num) M = 0` MP_TAC THENL
-    [ASM_SMT_TAC[MULT_CLAUSES]; ASM_REWRITE_TAC[]]; ALL_TAC] THEN
+    [ASM_MESON_TAC[MULT_CLAUSES]; ASM_REWRITE_TAC[]]; ALL_TAC] THEN
       (let prove_J_le_Nn0 label =
      EXPAND_TAC label THEN MATCH_MP_TAC LE_LDIV THEN ASM_REWRITE_TAC[] THEN
      SUBGOAL_THEN `D * (N:num->num) n0 = N M` (fun th -> ASM_REWRITE_TAC[th])
@@ -47883,14 +47674,14 @@ let DENSE_FUNCTION_ON_DYADIC = prove
      FIRST_X_ASSUM(DISJ_CASES_THEN2 SUBST_ALL_TAC
        (DISJ_CASES_THEN2 SUBST_ALL_TAC SUBST_ALL_TAC)) THENL
      [MATCH_MP_TAC(REAL_ARITH `a = &0 /\ &0 < b ==> a <= b`) THEN
-       ASM_SMT_TAC[MDIST_REFL];
+       ASM_MESON_TAC[MDIST_REFL];
       MATCH_MP_TAC REAL_LT_IMP_LE THEN
         USE_THEN "adj" (MP_TAC o SPECL [`n0:num`; `J':num`]) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; SIMP_TAC[]];
       SUBGOAL_THEN `mdist m ((h:num->num->A) n0 (SUC J), h n0 J) =
          mdist m (h n0 J,
            h n0 (SUC
-             J))` SUBST1_TAC THENL [ASM_SMT_TAC[MDIST_SYM]; ALL_TAC] THEN
+             J))` SUBST1_TAC THENL [ASM_MESON_TAC[MDIST_SYM]; ALL_TAC] THEN
       MATCH_MP_TAC REAL_LT_IMP_LE THEN
         USE_THEN "adj" (MP_TAC o SPECL [`n0:num`; `J:num`]) THEN
       ANTS_TAC THENL [ASM_ARITH_TAC; SIMP_TAC[]]]]; ALL_TAC] THEN
@@ -48013,7 +47804,7 @@ let COMPACT_LOCALLY_CONNECTED_NEARBY_PATH = prove
      ASM_REWRITE_TAC[]; ALL_TAC] THEN
   ASM_REWRITE_TAC[path_in] THEN
   (* g(0) = x and g(1) = y *)
-  REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+  REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
   (* IMAGE g [0,1] SUBSET mspace m *)
   SUBGOAL_THEN `IMAGE (g:real->A) (real_interval[&0,&1]) SUBSET mspace m`
     ASSUME_TAC
@@ -48051,7 +47842,7 @@ let COMPACT_LOCALLY_CONNECTED_NEARBY_PATH = prove
     [EXPAND_TAC "P" THEN REWRITE_TAC[SUBSET; IN_ELIM_THM; IN_MCBALL] THEN
      X_GEN_TAC `b:real` THEN DISCH_TAC THEN
      SUBGOAL_THEN `(g:real->A) b = (f:real->A) b` SUBST1_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC]
+       [ASM_MESON_TAC[]; ALL_TAC]
        THEN
      ASM SET_TAC[]; ALL_TAC] THEN
     (* Closure of s in subtopology = real_interval[0,1] *)
@@ -48069,7 +47860,7 @@ let COMPACT_LOCALLY_CONNECTED_NEARBY_PATH = prove
     SUBGOAL_THEN `(a:real) IN P` MP_TAC THENL [MP_TAC(ISPECL
        [`subtopology euclideanreal (real_interval[&0,&1])`;
         `s:real->bool`; `P:real->bool`] CLOSURE_OF_MINIMAL) THEN
-     ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[]; ALL_TAC] THEN
+     ASM_REWRITE_TAC[] THEN ASM SET_TAC[]; ALL_TAC] THEN
     EXPAND_TAC "P" THEN REWRITE_TAC[IN_ELIM_THM; IN_MCBALL] THEN
       MESON_TAC[]; ALL_TAC] THEN
    MATCH_MP_TAC MDIAMETER_LE THEN ASM_REWRITE_TAC[] THEN
@@ -48083,7 +47874,7 @@ let COMPACT_LOCALLY_CONNECTED_NEARBY_PATH = prove
    EXISTS_TAC `mdist m ((g:real->A) u, x:A) + mdist m (x:A, g v)` THEN
    CONJ_TAC THENL [ASM_SIMP_TAC[MDIST_TRIANGLE]; ALL_TAC] THEN
    SUBGOAL_THEN `mdist m ((g:real->A) u, x:A) = mdist m (x,g u)`
-     SUBST1_TAC THENL [ASM_SMT_TAC[MDIST_SYM]; ALL_TAC] THEN
+     SUBST1_TAC THENL [ASM_MESON_TAC[MDIST_SYM]; ALL_TAC] THEN
    MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `e / &4 + e / &4` THEN
    CONJ_TAC THENL [MATCH_MP_TAC REAL_LE_ADD2 THEN
      ASM_SIMP_TAC[]; ASM_REAL_ARITH_TAC];
@@ -48309,7 +48100,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
       EXISTS_TAC `g:real->A` THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
       [UNDISCH_TAC `path_in (mtopology (m:A metric)) (g:real->A)` THEN
        REWRITE_TAC[path_in; continuous_map; TOPSPACE_EUCLIDEANREAL_SUBTOPOLOGY;
-         TOPSPACE_MTOPOLOGY] THEN SMT_TAC[SUBSET; IN_IMAGE];
+         TOPSPACE_MTOPOLOGY] THEN MESON_TAC[SUBSET; IN_IMAGE];
        REPEAT STRIP_TAC THEN
          UNDISCH_TAC `{e:real | &0 < e /\ mdist m (x:A,y) < DELTA e} = {}` THEN
        REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
@@ -48320,7 +48111,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
      [EXISTS_TAC `&0` THEN EXPAND_TAC "S0" THEN
       REWRITE_TAC[IN_ELIM_THM] THEN REAL_ARITH_TAC; ALL_TAC] THEN
      SUBGOAL_THEN `mdist m (x:A,y) > &0` ASSUME_TAC THENL
-       [ASM_SMT_TAC[MDIST_POS_EQ; REAL_LT_LE; real_gt]; ALL_TAC] THEN
+       [ASM_MESON_TAC[MDIST_POS_EQ; REAL_LT_LE; real_gt]; ALL_TAC] THEN
      (* inf S0 + mdist > inf S0, so by INF_APPROACH get e' in S0 *)
      SUBGOAL_THEN `inf S0 < inf S0 + mdist m (x:A,y)` ASSUME_TAC THENL
        [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -48342,7 +48133,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
      (* Need: diam(g) < e + mdist(x,y) *)
      (* Have: diam(g) < e0, e0 < inf S0 + mdist, and we show inf S0 <= e *)
      SUBGOAL_THEN `inf S0 <= (e:real)` ASSUME_TAC THENL
-     [MATCH_MP_TAC INF_LE_ELEMENT THEN CONJ_TAC THENL [ASM_SMT_TAC[];
+     [MATCH_MP_TAC INF_LE_ELEMENT THEN CONJ_TAC THENL [ASM_MESON_TAC[];
        EXPAND_TAC "S0" THEN REWRITE_TAC[IN_ELIM_THM] THEN
          ASM_REWRITE_TAC[]]; ALL_TAC] THEN
      ASM_REAL_ARITH_TAC]];
@@ -48351,7 +48142,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
       REWRITE_RULE[RIGHT_IMP_EXISTS_THM; SKOLEM_THM]) THEN
     DISCH_THEN(X_CHOOSE_THEN `PP:A->A->real->A` STRIP_ASSUME_TAC) THEN
     EXISTS_TAC `PP:A->A->real->A` THEN CONJ_TAC THENL
-      [ASM_SMT_TAC[]; ALL_TAC] THEN
+      [ASM_MESON_TAC[]; ALL_TAC] THEN
     (* Diameter control: given e, use d = min(DELTA(e/2), e/2) *)
     X_GEN_TAC `e:real` THEN DISCH_TAC THEN
       SUBGOAL_THEN `&0 < e / &2` ASSUME_TAC THENL
@@ -48390,7 +48181,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN c_in_01_tac []] in
   let x_in_01_tac =
     SUBGOAL_THEN `x IN real_interval[&0,&1]` MP_TAC THENL
-    [ASM_SMT_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC] in
+    [ASM SET_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC] in
   let continuous_to_metric_tac =
     ONCE_REWRITE_TAC
       [SYM(ASSUME `mtopology (m:A metric) = (top:A topology)`)] THEN
@@ -48413,17 +48204,17 @@ let PEANO_GAP_FILLING_EXTENSION = prove
     CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] in
   let mdist_sym_subst tm =
     SUBGOAL_THEN tm SUBST1_TAC THENL [MATCH_MP_TAC MDIST_SYM THEN
-      ASM_SMT_TAC[]; ALL_TAC] in
+      ASM_MESON_TAC[]; ALL_TAC] in
   let element_le_sup_inter_tac =
     MATCH_MP_TAC ELEMENT_LE_SUP THEN CONJ_TAC THENL
     [EXISTS_TAC `&1` THEN REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
        TRY ASM_REAL_ARITH_TAC] in
   let inf_le_element_inter_tac =
     MATCH_MP_TAC INF_LE_ELEMENT THEN CONJ_TAC THENL
     [EXISTS_TAC `&0` THEN REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
-      ASM_SMT_TAC[];
+      ASM_MESON_TAC[];
      REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_REWRITE_TAC[] THEN
        TRY ASM_REAL_ARITH_TAC] in
   REPEAT GEN_TAC THEN STRIP_TAC THEN
@@ -48482,14 +48273,14 @@ let PEANO_GAP_FILLING_EXTENSION = prove
                         | s <= t})))` THEN
    BETA_TAC THEN REPEAT CONJ_TAC THENL
    [(* 1. Agreement: !t. t IN C ==> FF t = f t *) GEN_TAC THEN DISCH_TAC THEN
-    COND_CASES_TAC THENL [REFL_TAC; ASM_SMT_TAC[]];
+    COND_CASES_TAC THENL [REFL_TAC; ASM_MESON_TAC[]];
     (* 2. Maps into topspace *)
     X_GEN_TAC `t:real` THEN DISCH_TAC THEN real_closed_C_tac THEN
     COND_CASES_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN COND_CASES_TAC THENL
-    [SUBGOAL_THEN `inf C IN (C:real->bool)` (fun th -> ASM_SMT_TAC[th]) THEN
+    [SUBGOAL_THEN `inf C IN (C:real->bool)` (fun th -> ASM_MESON_TAC[th]) THEN
      MATCH_MP_TAC INF_IN_REAL_CLOSED THEN ASM_REWRITE_TAC[] THEN
      c_in_01_tac [REAL_LE_REFL]; ALL_TAC] THEN COND_CASES_TAC THENL
-    [SUBGOAL_THEN `sup C IN (C:real->bool)` (fun th -> ASM_SMT_TAC[th]) THEN
+    [SUBGOAL_THEN `sup C IN (C:real->bool)` (fun th -> ASM_MESON_TAC[th]) THEN
      MATCH_MP_TAC SUP_IN_REAL_CLOSED THEN ASM_REWRITE_TAC[] THEN
      c_in_01_tac [REAL_LE_REFL]; ALL_TAC] THEN
        ABBREV_TAC `CL = C INTER {s:real | s <= t}` THEN
@@ -48543,7 +48334,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
      [SUBGOAL_THEN `t = sup CL` ASSUME_TAC THENL
       [UNDISCH_TAC `sup CL <= t` THEN UNDISCH_TAC `t <= inf CR` THEN
        UNDISCH_TAC `sup CL = inf CR` THEN REAL_ARITH_TAC; ALL_TAC] THEN
-      UNDISCH_TAC `~(t IN (C:real->bool))` THEN ASM_SMT_TAC[];
+      UNDISCH_TAC `~(t IN (C:real->bool))` THEN ASM_MESON_TAC[];
       UNDISCH_TAC `~(sup CL = inf CR)` THEN
       UNDISCH_TAC `sup CL <= t` THEN UNDISCH_TAC `t <= inf CR` THEN
         REAL_ARITH_TAC]; ALL_TAC] THEN
@@ -48584,7 +48375,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         GEN_REWRITE_RULE I [OPEN_IN_SUBTOPOLOGY]) THEN
       DISCH_THEN(X_CHOOSE_THEN `V:real->bool` STRIP_ASSUME_TAC) THEN
       SUBGOAL_THEN `t0 IN (V:real->bool)` ASSUME_TAC THENL
-        [ASM_SMT_TAC[]; ALL_TAC] THEN
+        [ASM SET_TAC[]; ALL_TAC] THEN
       UNDISCH_TAC `open_in euclideanreal (V:real->bool)` THEN
       REWRITE_TAC[GSYM REAL_OPEN_IN; real_open] THEN
       DISCH_THEN(MP_TAC o SPEC `t0:real`) THEN ASM_REWRITE_TAC[] THEN
@@ -48599,7 +48390,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         `!y:real. y IN u
            ==> (f:real->A) y IN mball m (f t0,min (dc / &2) (r / &3))` THEN
       DISCH_THEN(MP_TAC o SPEC `t:real`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[IN_MBALL] THEN ASM_SMT_TAC[MDIST_SYM]; ALL_TAC] THEN
+      REWRITE_TAC[IN_MBALL] THEN ASM_MESON_TAC[MDIST_SYM]; ALL_TAC] THEN
      SUBGOAL_THEN `?dr:real. &0 < dr /\ dr <= df /\
         (!t'. t0 < t' /\ t' < t0 + dr /\
               t' IN real_interval[&0,&1] /\ ~(t' IN C) /\
@@ -48629,9 +48420,9 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           REPEAT STRIP_TAC THEN
          UNDISCH_TAC `C SUBSET real_interval[&0,&1]` THEN
          REWRITE_TAC[SUBSET; IN_REAL_INTERVAL] THEN
-           ASM_SMT_TAC[REAL_LE_TRANS];
+           ASM_MESON_TAC[REAL_LE_TRANS];
          REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
-         CONJ_TAC THENL [ASM_SMT_TAC[]; ASM_REAL_ARITH_TAC]];
+         CONJ_TAC THENL [ASM_MESON_TAC[]; ASM_REAL_ARITH_TAC]];
            ASM_REAL_ARITH_TAC];
        (* No C-point in (t0, t0+df) *)
        real_closed_C_tac THEN
@@ -48642,7 +48433,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN X_GEN_TAC `t':real` THEN
           STRIP_TAC THEN
         SUBGOAL_THEN `C INTER {s:real | t' <= s} = {}` (fun th ->
-          ASM_SMT_TAC[th]) THEN
+          ASM_MESON_TAC[th]) THEN
         REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; NOT_IN_EMPTY] THEN
         X_GEN_TAC `c:real` THEN REWRITE_TAC[DE_MORGAN_THM] THEN
         ASM_CASES_TAC `(c:real) IN C` THEN ASM_REWRITE_TAC[] THEN
@@ -48665,7 +48456,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN STRIP_TAC THEN
             ASM_REWRITE_TAC[]]; ALL_TAC] THEN
         SUBGOAL_THEN `(f:real->A) t0 IN topspace top /\ f b0 IN topspace top`
-          STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
             USE_THEN "PP" (MP_TAC o SPECL
            [`(f:real->A) t0`; `(f:real->A) b0`]) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
@@ -48753,7 +48544,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
              PP (f t0) (f b0)
               ((t' - t0) / (b0 - t0)))`
            SUBST1_TAC THENL [MATCH_MP_TAC MDIST_SYM THEN
-             ASM_SMT_TAC[]; ALL_TAC] THEN
+             ASM_MESON_TAC[]; ALL_TAC] THEN
          (* Apply del' continuity bound *)
          FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]]]; ALL_TAC] THEN
      SUBGOAL_THEN `?dl:real. &0 < dl /\ dl <= df /\
@@ -48792,9 +48583,9 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           REPEAT STRIP_TAC THEN
          UNDISCH_TAC `C SUBSET real_interval[&0,&1]` THEN
          REWRITE_TAC[SUBSET; IN_REAL_INTERVAL] THEN
-           ASM_SMT_TAC[REAL_LE_TRANS];
+           ASM_MESON_TAC[REAL_LE_TRANS];
          REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN
-           CONJ_TAC THENL [ASM_SMT_TAC[];
+           CONJ_TAC THENL [ASM_MESON_TAC[];
           UNDISCH_TAC `t0 - (t0 - cl) < (t':real)` THEN REAL_ARITH_TAC]];
         UNDISCH_TAC `t0 - df < (cl:real)` THEN REAL_ARITH_TAC];
        (* No C-point in (t0-df, t0) *)
@@ -48806,7 +48597,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         CONJ_TAC THENL [REAL_ARITH_TAC; ALL_TAC] THEN X_GEN_TAC `t':real` THEN
           STRIP_TAC THEN
         SUBGOAL_THEN `C INTER {s:real | s <= t'} = {}` (fun th ->
-          ASM_SMT_TAC[th]) THEN
+          ASM_MESON_TAC[th]) THEN
         REWRITE_TAC[EXTENSION; IN_INTER; IN_ELIM_THM; NOT_IN_EMPTY] THEN
         X_GEN_TAC `c:real` THEN REWRITE_TAC[DE_MORGAN_THM] THEN
         ASM_CASES_TAC `(c:real) IN C` THEN ASM_REWRITE_TAC[] THEN
@@ -48829,7 +48620,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN STRIP_TAC THEN
             ASM_REWRITE_TAC[]]; ALL_TAC] THEN
         SUBGOAL_THEN `(f:real->A) a0 IN topspace top /\ f t0 IN topspace top`
-          STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
             USE_THEN "PP" (MP_TAC o SPECL
            [`(f:real->A) a0`; `(f:real->A) t0`]) THEN
         ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN STRIP_TAC THEN
@@ -48936,7 +48727,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
            mdist m (f t0, PP (f a0) (f t0)
                ((t' - a0) / (t0 - a0)))`
           SUBST1_TAC THENL [MATCH_MP_TAC MDIST_SYM THEN
-            ASM_SMT_TAC[]; ALL_TAC] THEN
+            ASM_MESON_TAC[]; ALL_TAC] THEN
         (* Apply del' continuity bound *)
         FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]]]; ALL_TAC] THEN
      ABBREV_TAC `delta:real = min dr dl` THEN
@@ -48958,7 +48749,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
       (* t0 IN U *)
       REWRITE_TAC[IN_ELIM_THM] THEN CONJ_TAC THENL
       [UNDISCH_TAC `(C:real->bool) SUBSET real_interval[&0,&1]` THEN
-        ASM_SMT_TAC[];
+        ASM SET_TAC[];
        ASM_REAL_ARITH_TAC];
       (* Main estimate: FF(y) IN mball m (f(t0), r) for y IN U *)
       X_GEN_TAC `t':real` THEN REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
@@ -48969,7 +48760,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
       ASM_CASES_TAC `t' IN (C:real->bool)` THENL [(* Sub-case t' IN C: FF(t')
         = f(t') *)
        ASM_REWRITE_TAC[] THEN
-         REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+         REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
        mdist_sym_subst
          `mdist m ((f:real->A) t0, f t') = mdist m (f t', f t0)` THEN
        MATCH_MP_TAC REAL_LT_TRANS THEN EXISTS_TAC `min (dc / &2) (r / &3)` THEN
@@ -49013,7 +48804,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
                     ==> mdist m ((f:real->A) t,
                       f t0) < min (dc / &2) (r / &3)` THEN
          DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-        REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+        REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
           mdist_sym_subst
           `mdist m ((f:real->A) t0, f(inf C)) = mdist m (f(inf C), f t0)` THEN
         ASM_REAL_ARITH_TAC; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
@@ -49054,7 +48845,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
                     ==> mdist m ((f:real->A) t,
                       f t0) < min (dc / &2) (r / &3)` THEN
          DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-        REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+        REPLICATE_TAC 2 (CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
           mdist_sym_subst
           `mdist m ((f:real->A) t0, f(sup C)) = mdist m (f(sup C), f t0)` THEN
         ASM_REAL_ARITH_TAC; ALL_TAC] THEN
@@ -49082,7 +48873,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
          ASSUME_TAC THENL
         [REWRITE_TAC[REAL_LT_LE] THEN CONJ_TAC THENL [ASM_REWRITE_TAC[];
           DISCH_TAC THEN UNDISCH_TAC `~(t' IN (C:real->bool))` THEN
-            ASM_SMT_TAC[]]; ALL_TAC] THEN
+            ASM_MESON_TAC[]]; ALL_TAC] THEN
         ASM_REAL_ARITH_TAC; ALL_TAC] THEN
           SUBGOAL_THEN `(f:real->A) a' IN topspace top /\
           (f:real->A) b' IN topspace top`
@@ -49095,7 +48886,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         SUBGOAL_THEN `&0 < b' - a'` ASSUME_TAC THENL
           [ASM_REAL_ARITH_TAC; ALL_TAC] THEN div_bounds_tac; ALL_TAC] THEN
           REPEAT CONJ_TAC THENL
-       [(* f t0 IN topspace top *) ASM_SMT_TAC[];
+       [(* f t0 IN topspace top *) ASM_MESON_TAC[];
         (* PP-val IN topspace top *)
         USE_THEN "PP" (fun th ->
           MP_TAC(CONJUNCT2(CONJUNCT2(CONJUNCT2(MATCH_MP th
@@ -49138,14 +48929,14 @@ let PEANO_GAP_FILLING_EXTENSION = prove
              ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]]]]; ALL_TAC] THEN
                (let both_close_tac =
           SUBGOAL_THEN `(f:real->A) t0 IN topspace top` ASSUME_TAC THENL
-            [ASM_SMT_TAC[]; ALL_TAC]
+            [ASM_MESON_TAC[]; ALL_TAC]
             THEN
           SUBGOAL_THEN `abs(a':real - t0) < df /\ abs(b':real - t0) < df`
             STRIP_ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
           SUBGOAL_THEN
             `mdist m ((f:real->A) a', f t0) < min (dc / &2) (r / &3) /\
              mdist m ((f:real->A) b', f t0) < min (dc / &2) (r / &3)`
-            STRIP_ASSUME_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+            STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
           SUBGOAL_THEN `mdist m ((f:real->A) a', f b') < dc`
             ASSUME_TAC THENL [MATCH_MP_TAC REAL_LET_TRANS THEN EXISTS_TAC
              `mdist m ((f:real->A) a', f t0) + mdist m (f t0, f b')` THEN
@@ -49166,12 +48957,12 @@ let PEANO_GAP_FILLING_EXTENSION = prove
               ONCE_REWRITE_TAC
              [SYM(ASSUME `mtopology (m:A metric) = (top:A topology)`)] THEN
            MATCH_MP_TAC COMPACT_IN_PATH_IMAGE THEN
-             ASM_SMT_TAC[]; ALL_TAC] THEN
+             ASM_MESON_TAC[]; ALL_TAC] THEN
           SUBGOAL_THEN `(f:real->A) a' IN
              IMAGE ((PP:A->A->real->A) ((f:real->A) a') (f b'))
                    (real_interval[&0,&1])`
             ASSUME_TAC THENL [REWRITE_TAC[IN_IMAGE] THEN EXISTS_TAC `&0` THEN
-           CONJ_TAC THENL [CONV_TAC SYM_CONV THEN ASM_SMT_TAC[];
+           CONJ_TAC THENL [CONV_TAC SYM_CONV THEN ASM_MESON_TAC[];
             REWRITE_TAC[IN_REAL_INTERVAL] THEN REAL_ARITH_TAC]; ALL_TAC] THEN
           SUBGOAL_THEN `(PP:A->A->real->A) ((f:real->A) a') (f b')
                ((t' - a') / (b' - a'))
@@ -49209,7 +49000,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
            CONJ_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN
            REWRITE_TAC[REAL_LT_LE] THEN CONJ_TAC THENL [ASM_REWRITE_TAC[];
             DISCH_TAC THEN UNDISCH_TAC `~(t' IN (C:real->bool))` THEN
-            ASM_SMT_TAC[]]; ALL_TAC] THEN
+            ASM_MESON_TAC[]]; ALL_TAC] THEN
               SUBGOAL_THEN `t':real < t0 + dr` ASSUME_TAC THENL
                 [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
           USE_THEN "DR" (MP_TAC o SPEC `t':real`) THEN
@@ -49217,11 +49008,11 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           SUBGOAL_THEN `~(inf(C INTER {s:real | t' <= s}) < t0 + df)`
             ASSUME_TAC THENL [ONCE_ASM_REWRITE_TAC[] THEN
               ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-          DISCH_THEN(DISJ_CASES_TAC) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          DISCH_THEN(DISJ_CASES_TAC) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
           FIRST_X_ASSUM(CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC) THEN
           SUBGOAL_THEN `a':real = t0` ASSUME_TAC THENL
           [UNDISCH_TAC `sup(C INTER {s:real | s <= t'}) = a'` THEN
-           ASM_SMT_TAC[]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
+           ASM_MESON_TAC[]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
           (* Prove f t0 IN topspace top *)
           SUBGOAL_THEN `(f:real->A) t0 IN topspace top` ASSUME_TAC THENL
             [f_in_top_tac; ALL_TAC] THEN
@@ -49260,7 +49051,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           SUBGOAL_THEN `t':real < t0` ASSUME_TAC THENL
           [REWRITE_TAC[REAL_LT_LE] THEN CONJ_TAC THENL [ASM_REAL_ARITH_TAC;
             DISCH_TAC THEN UNDISCH_TAC `~(t' IN (C:real->bool))` THEN
-            ASM_SMT_TAC[]]; ALL_TAC] THEN
+            ASM_MESON_TAC[]]; ALL_TAC] THEN
               SUBGOAL_THEN `t0 - dl < t':real` ASSUME_TAC THENL
                 [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
           USE_THEN "DL" (MP_TAC o SPEC `t':real`) THEN
@@ -49268,11 +49059,11 @@ let PEANO_GAP_FILLING_EXTENSION = prove
           SUBGOAL_THEN `~(t0 - sup(C INTER {s:real | s <= t'}) < df)`
             ASSUME_TAC THENL [ONCE_ASM_REWRITE_TAC[] THEN
               ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-          DISCH_THEN(DISJ_CASES_TAC) THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          DISCH_THEN(DISJ_CASES_TAC) THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
           FIRST_X_ASSUM(CONJUNCTS_THEN2 ASSUME_TAC ASSUME_TAC) THEN
           SUBGOAL_THEN `b':real = t0` ASSUME_TAC THENL
           [UNDISCH_TAC `inf(C INTER {s:real | t' <= s}) = b'` THEN
-           ASM_SMT_TAC[]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
+           ASM_MESON_TAC[]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
           (* Prove f t0 IN topspace top *)
           SUBGOAL_THEN `(f:real->A) t0 IN topspace top` ASSUME_TAC THENL
             [f_in_top_tac; ALL_TAC] THEN
@@ -49419,10 +49210,10 @@ let PEANO_GAP_FILLING_EXTENSION = prove
          ASM_REWRITE_TAC[] THEN
       REPEAT CONJ_TAC THENL [MATCH_MP_TAC(REAL_ARITH
         `a <= t /\ ~(a = t) ==> a < t`) THEN
-       ASM_REWRITE_TAC[] THEN ASM_SMT_TAC[];
+       ASM_REWRITE_TAC[] THEN ASM_MESON_TAC[];
        MATCH_MP_TAC(REAL_ARITH `t <= b /\ ~(t = b) ==> t < b`) THEN
        ASM_REWRITE_TAC[] THEN
-         ASM_SMT_TAC[]; ASM_SMT_TAC[]; ASM_SMT_TAC[]]; ALL_TAC] THEN
+         ASM_MESON_TAC[]; ASM_MESON_TAC[]; ASM_MESON_TAC[]]; ALL_TAC] THEN
      SUBGOAL_THEN `path_in top ((PP:A->A->real->A) ((f:real->A) a0) (f b0))`
        ASSUME_TAC THENL [USE_THEN "PP" (MP_TAC o SPECL [`(f:real->A) a0`;
          `(f:real->A) b0`]) THEN
@@ -49441,7 +49232,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [OPEN_IN_SUBTOPOLOGY]) THEN
      DISCH_THEN(X_CHOOSE_THEN `W:real->bool` STRIP_ASSUME_TAC) THEN
      SUBGOAL_THEN `s0 IN (W:real->bool)` ASSUME_TAC THENL
-       [ASM_SMT_TAC[]; ALL_TAC] THEN
+       [ASM SET_TAC[]; ALL_TAC] THEN
      UNDISCH_TAC `open_in euclideanreal (W:real->bool)` THEN
      REWRITE_TAC[GSYM REAL_OPEN_IN; real_open] THEN
      DISCH_THEN(MP_TAC o SPEC `s0:real`) THEN ASM_REWRITE_TAC[] THEN
@@ -49496,7 +49287,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
       SUBGOAL_THEN `!x:real. x IN C ==> &0 <= x /\ x <= &1`
         (LABEL_TAC "C01") THENL [GEN_TAC THEN DISCH_TAC THEN
        SUBGOAL_THEN `x:real IN real_interval[&0,&1]` MP_TAC THENL
-       [ASM_SMT_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN
+       [ASM SET_TAC[]; REWRITE_TAC[IN_REAL_INTERVAL] THEN
          REAL_ARITH_TAC]; ALL_TAC] THEN
       (* Gap property: every C-point is <= a0 or >= b0 *)
       SUBGOAL_THEN `!c:real. c IN C ==> c <= a0 \/ b0 <= c`
@@ -49530,7 +49321,7 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         MP_TAC(SPEC `(C:real->bool) INTER {s:real | s <= y}` SUP) THEN
           ANTS_TAC THENL
         [ASM_REWRITE_TAC[] THEN EXISTS_TAC `&1` THEN
-         REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+         REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_MESON_TAC[];
          DISCH_THEN(MP_TAC o CONJUNCT2) THEN
            DISCH_THEN(MP_TAC o SPEC `a0:real`) THEN
          REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
@@ -49545,14 +49336,14 @@ let PEANO_GAP_FILLING_EXTENSION = prove
         MP_TAC(SPEC `(C:real->bool) INTER {s:real | y <= s}` INF) THEN
           ANTS_TAC THENL
         [ASM_REWRITE_TAC[] THEN EXISTS_TAC `&0` THEN
-         REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_SMT_TAC[];
+         REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN ASM_MESON_TAC[];
          DISCH_THEN(MP_TAC o CONJUNCT2) THEN
            DISCH_THEN(MP_TAC o SPEC `b0:real`) THEN
          REWRITE_TAC[IN_INTER; IN_ELIM_THM] THEN DISCH_THEN MATCH_MP_TAC THEN
          REPEAT STRIP_TAC THEN FIRST_X_ASSUM(MP_TAC o SPEC `x:real`) THEN
          ASM_REWRITE_TAC[] THEN ASM_REAL_ARITH_TAC]]; ALL_TAC] THEN
       (* Simplify conditionals in FF *)
-      REPLICATE_TAC 3 (COND_CASES_TAC THENL [ASM_SMT_TAC[]; ALL_TAC]) THEN
+      REPLICATE_TAC 3 (COND_CASES_TAC THENL [ASM_MESON_TAC[]; ALL_TAC]) THEN
         ASM_REWRITE_TAC[] THEN
       (* Apply V property *)
       SUBGOAL_THEN `(y - a0) / (b0 - a0) IN (V:real->bool)` ASSUME_TAC THENL
@@ -49879,7 +49670,9 @@ let MCOMPLETE_IN_LOCALLY_COMPACT_IMP_LOCALLY_COMPACT = prove
         mcomplete(submetric m s) /\
         s SUBSET mspace m
         ==> locally_compact_space(subtopology (mtopology m) s)`,
-  SMT_TAC[LOCALLY_COMPACT_SPACE_CLOSED_SUBSET; MCOMPLETE_IMP_CLOSED_IN]);;
+  REPEAT STRIP_TAC THEN MATCH_MP_TAC LOCALLY_COMPACT_SPACE_CLOSED_SUBSET THEN
+  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC MCOMPLETE_IMP_CLOSED_IN THEN
+  ASM_REWRITE_TAC[]);;
 
 (* mcomplete + locally connected ==> locally path connected.               *)
 (* Uses Alexandrov's theorem (open subsets of completely metrizable         *)
@@ -50138,16 +49931,16 @@ let SEPARATION_BY_CLOSED_INTERMEDIATES_EQ_COUNT = prove
                       (UNIONS(v DELETE (t:A->bool)))`
           MP_TAC THENL
            [MATCH_MP_TAC CLOSED_IN_UNIONS THEN CONJ_TAC THENL
-             [ASM_SMT_TAC[FINITE_DELETE; HAS_SIZE]; ALL_TAC] THEN
+             [ASM_MESON_TAC[FINITE_DELETE; HAS_SIZE]; ALL_TAC] THEN
             X_GEN_TAC `t':A->bool` THEN STRIP_TAC THEN
             MATCH_MP_TAC CLOSED_IN_CONNECTED_COMPONENTS_OF THEN
             ASM SET_TAC[];
             REWRITE_TAC[CLOSED_IN_SUBTOPOLOGY] THEN
-            MATCH_MP_TAC MONO_EXISTS THEN ASM_SMT_TAC[]];
+            MATCH_MP_TAC MONO_EXISTS THEN ASM SET_TAC[]];
           X_GEN_TAC `t':A->bool` THEN DISCH_TAC THEN
           REWRITE_TAC[OPEN_IN_SUBTOPOLOGY] THEN EXISTS_TAC `t':A->bool` THEN
           MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN
-          CONJ_TAC THENL [ASM_SMT_TAC[]; ALL_TAC] THEN
+          CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
           DISCH_THEN(MP_TAC o MATCH_MP OPEN_IN_SUBSET) THEN SET_TAC[]]];
       STRIP_TAC THEN
       FIRST_ASSUM(SUBST1_TAC o MATCH_MP (ARITH_RULE
@@ -50207,7 +50000,7 @@ let SEPARATION_BY_CLOSED_INTERMEDIATES_EQ_COUNT = prove
   RULE_ASSUM_TAC(REWRITE_RULE[HAS_SIZE]) THEN
   ASM_SIMP_TAC[SEPARATED_IN_UNIONS; FINITE_DELETE] THEN
   RULE_ASSUM_TAC(REWRITE_RULE[pairwise]) THEN
-  REWRITE_TAC[IN_DELETE] THEN ASM_SMT_TAC[separated_in]);;
+  REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[separated_in]);;
 
 let SEPARATION_BY_CLOSED_INTERMEDIATES_EQ_GEN = prove
  (`!(top:A topology) s.
@@ -50343,7 +50136,7 @@ let KURATOWSKI_COMPONENT_NUMBER_INVARIANCE = prove
     subtopology top d':A topology = subtopology (subtopology top t) d'`
   (CONJUNCTS_THEN SUBST1_TAC) THENL
    [REWRITE_TAC[SUBTOPOLOGY_SUBTOPOLOGY] THEN
-    CONJ_TAC THEN AP_TERM_TAC THEN ASM_SMT_TAC[];
+    CONJ_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[];
     MATCH_MP_TAC HOMEOMORPHIC_MAPS_SUBTOPOLOGIES] THEN
   ASM_REWRITE_TAC[HOMEOMORPHIC_MAPS_MAP] THEN
   ASM_SIMP_TAC[TOPSPACE_SUBTOPOLOGY_SUBSET] THEN

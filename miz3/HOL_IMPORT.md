@@ -1,0 +1,197 @@
+# Importing HOL Light tactic proofs into Miz3
+
+These instructions use HOL Light commit `433477862bb90b328a593e012e09390e99b2439b` and the OCaml 4.14 toplevel. The importer uses HOL Light's OCaml parser to read the theorem binding, executes its source tactics, then passes those tactics and goals to Wiedijk's `prooftree_of_script` and `step_of_prooftree`. The output is a text file that the patched Miz3 checker can read in a separate HOL session.
+
+## Convert and check a proof
+
+Copy the archive's `hol-light/miz3/` files into `miz3/` of the pinned checkout. Start the regular HOL Light toplevel after building that checkout. Load the source development before importing its theorems. The example uses a theorem from the standard core.
+
+```ocaml
+needs "miz3/make.ml";;
+needs "miz3/miz3_of_hol_input.ml";;
+let text = miz3_of_hol_text (Filename.concat !hol_dir "pair.ml") "CHOICE_PAIRED_THM";;
+let out = open_out_bin "choice.miz" in
+Fun.protect ~finally:(fun () -> close_out out) (fun () -> output_string out text);;
+```
+
+In another HOL Light session with the same development loaded, run the checker and compare its theorem with the original. `check_file` can renumber labels and annotate its input. Use a copy if you need to preserve the original bytes. For an in-memory check, use `thm_of_string text`.
+
+```ocaml
+needs "miz3/make.ml";;
+let checked = check_file "choice.miz";;
+assert (aconv (concl checked) (concl CHOICE_PAIRED_THM) &&
+        hyp checked = hyp CHOICE_PAIRED_THM);;
+```
+
+To run the regression from the HOL toplevel, use
+
+```ocaml
+needs "miz3/test_hol_import.ml";;
+test_miz3_hol_import ();;
+```
+
+It exercises schematic parameters, same-named variables at distinct types, internally generated binders, polymorphic literals, named assumptions, sibling subproofs and the file checker's label renumbering. It also checks that an undeclared variable, an unproved claim and a proof hole are rejected.
+
+## Reading the generated steps
+
+- A leading `parameter` declares a free variable of the original HOL theorem. Its name and type survive read-back. The theorem keeps its original sequent.
+- A tactic with named or ordered assumptions can cite `MIZ3_HOL_CONTEXT`. The strings are the original HOL labels and the numeric references supply the proved facts.
+- When a HOL tactic clears its assumptions inside a nested proof, the next leaf can use `from INTEGER_TAC;` or another source tactic. Miz3's `from` clause suppresses the implicit preceding fact. The two number-theory examples `DIVIDES_EXP_MINUS1` and `INDEX_DECOMPOSITION` exercise this distinction.
+- A binding ending in `top_thm()` can take its proof from earlier interactive commands. The importer follows a contiguous `g`, `e` sequence, handles `b()` by undoing the last refinement, and fills the open subgoals in HOL order. It also reads the geometry library's `interactive_goal` and `interactive_proof` wrappers through their original parser. In the source release the commands remain at their original positions so the file still demonstrates and updates the HOL goal stack. The binding itself evaluates the checked Miz3 proof.
+- A step applying `MIZ3_HOL_BRANCHES` cites the source assumptions followed by a proved lemma for each subgoal, in order. The checker reruns the source tactic, instantiates branch lemmas at the new variables and supplies their premises from the branch context. Both helpers live in the checker.
+- The reader retains local OCaml bindings used by a tactic. When an old overload would change a quoted HOL term in the checking session, it tries typed HOL syntax and verifies the spelling against the original term. Earlier values of arbitrary OCaml names still require the appropriate binding environment.
+
+## Checking a development
+
+Use the full source position and binding occurrence for shadowed names. The interactive entry point accepts one unambiguous binding and compares its result with the currently bound theorem. A definition or axiom is classified separately. Unsupported theorem-producing expressions report their source head.
+
+For historical bindings, use the binding environment at the original declaration, including the HOL overloads. `Miz3_hol_input.reader_syntax` is initialized when the extension loads. Set it to `Miz3_hol_input.syntax ()` in the intended read-back environment before switching to an older source environment. A batch driver can call `Miz3_hol_input.import` with the captured original theorem and source position. Restore the read-back environment before parsing the emitted file.
+
+Record source replay, statement read-back and complete text checking separately. Count a theorem as checked only when the file has zero Miz3 errors, its conclusion is alpha-equivalent to the captured conclusion and its kernel hypotheses agree. Save the original text for failures. Miz3 can return a provisional theorem alongside error diagnostics in `check_proof`. Use `thm_of_string` for a check that raises on errors.
+
+## Run a whole development
+
+Build the pinned HOL Light checkout in its normal OCaml environment. Run the following commands from its root. Each run takes an empty output directory.
+
+```sh
+python3 miz3/run_hol_miz3.py --out /tmp/miz3-core
+python3 miz3/run_hol_miz3.py --out /tmp/miz3-card \
+  --load Library/card.ml --select Library/wo.ml --select Library/card.ml
+python3 miz3/run_hol_miz3.py --out /tmp/miz3-card-retry \
+  --load Library/card.ml --retry /tmp/miz3-card --jobs 2 --seconds 420
+```
+
+The first command scans the original theorem bindings observed while loading the core. The second loads the cardinal library and checks the selected files. Add more `--load` and `--select` options for other developments. With no file selection, the run includes bindings in loaded dependencies. The driver also follows historical references from selected proofs. Use `--jobs` to set the number of isolated worker processes and `--seconds` to set the per-binding time budget.
+
+The third command retries source, generated-text and independent checker failures from the first cardinal run. Supply the same load options so the source and reader have the same theory. Use `--binding` with an exact selector from `proofs/results.tsv` to reproduce one result. For example, the selector for the infinite cardinal square theorem at this revision is `@binding:Library/card.ml:935:4:CARD_SQUARE_INFINITE:0`. A successful process exit means both passes finished. Read the two TSV files for the outcome of each proof.
+
+The producer loads source through a temporary view of the checkout with two observation hooks. It records the original value of each theorem before a later declaration can replace it. The input reader uses the source expression and its typed OCaml identifier paths to distinguish local variables from earlier global theorems. In the emitted text, `Miz3_import_facts.get` identifies an earlier theorem by its file, line, column, name and occurrence. A grouped declaration such as the two versions of `num_Axiom` can therefore retain its original dependencies.
+
+A second, ordinary HOL session loads the same development and the Miz3 checker. It establishes each referenced historical fact by checking the earlier proof file. For every successful file, it compares the resulting conclusion and all hypotheses with the stored structure of the source sequent, modulo bound-variable renaming. The stored sequent is used only for comparison. The proof is reconstructed by Miz3.
+
+Use `proofs/results.tsv` for the complete source inventory and `disk.tsv` for independent proof checks. The source inventory distinguishes declarations, complete proofs, unsupported sources, text-check failures and timeouts. A timeout records the actual budget. `proofs/checked.tsv` orders the files for independent rechecking. Each proof filename is the hexadecimal MD5 of the source selector followed by `.miz`. This is a path key. The command records SHA-256 source digests separately in `sources.json`.
+
+To recheck an existing output in a fresh HOL session, load the development, then run
+
+```ocaml
+needs "miz3/make.ml";;
+needs "miz3/miz3_hol_recheck.ml";;
+Miz3_hol_recheck.replay ~jobs:3 ~seconds:60 "/tmp/miz3-core/proofs" "/tmp/miz3-recheck.tsv";;
+```
+
+A proof corpus can include definitions and axioms from the loaded HOL development. Their declarations are recorded separately and are excluded from counts of checked proof files.
+
+The current importer expects an exported theorem to have an empty kernel hypothesis list. Its conclusion can contain free term and type parameters. An OCaml binding that produces a theorem with outstanding kernel hypotheses, or uses an unknown theorem-producing expression, receives a per-binding failure. Start from that binding's source and diagnostic when extending support.
+
+## Run the remaining HOL Light developments
+
+Use a stock checkout at the pinned revision for generation. Install the supplied importer under `miz3/` in that checkout. To see the development entry points and their source dependencies, run
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --plan-only
+python3 miz3/run_hol_miz3_corpus.py --out /tmp/hol-corpus \
+  --seed /path/to/hol-light-miz3-checked-corpus.zip \
+  --profiles-at-once 2 --jobs 1 --load-seconds 1800 --seconds 240
+```
+
+The driver reads the three example lists and their multi-file load recipes in the pinned `holtest.mk`. It also inventories supplemental files. Tracing tools, alternate kernels and OCaml compiler extensions have separate build procedures. A stale `Library/apery.ml` test entry at this revision points to the development in `Examples/apery.ml`. That development loads `100/pnt.ml`. Give large profiles a suitable source-load budget. For example, select a single upstream entry with `--profile Multivariate/make`; the supplemental vectors entry is `--profile source/Multivariate/vectors.ml`.
+
+Each entry gets its own observed and ordinary HOL processes, forked from separate warm cores. This matters when two developments declare incompatible constants or open different OCaml modules. Source replay uses the theorem's original OCaml and HOL environment, including its basic rewrite rules. Some older analysis proofs deliberately disable beta rewriting. Generated steps can preserve redexes used by those source tactics. The importer leaves the actual HOL tactics in Miz3 justifications.
+
+The driver saves completed attempts under `archives/`. The producer records a source selector and sequent digest for reuse. The independent reader checks the saved proof against the complete original sequent. A dependency can occur in many upstream profiles. Count distinct selectors from `proof-index.tsv`; the index retains evidence for each check. Definitions and axioms have separate observations. A successful load can export zero theorem bindings.
+
+Resume using the same output directory and seed. Completed ZIPs are validated on creation and retained. Place a file named `drain` in the output directory to let the current profile checks finish before stopping the worker. Remove that file when resuming. After changing the importer, use a fresh output directory for repairs and preserve the original attempt. Either extract a single profile and use `run_hol_miz3.py --retry`, or select the original upstream load with `--profile`. A `source load or importer failed` status has a raw `original.log`; an independently failed proof has its own `disk.tsv` row. `Boyer_Moore/make.ml` opens Unix and shadows HOL's `time`; its batch profile loads the checker's ordinary HOL_BY dependency before that open.
+
+To archive native proof files, manifests, diagnostics and the complete profile ledger together, use
+
+```sh
+python3 miz3/package_hol_miz3_corpus.py --out /tmp/checked.zip \
+  /path/to/previous-native-release.zip /tmp/hol-corpus /tmp/repair-run
+```
+
+## Place checked proofs in the original source files
+
+```sh
+python3 miz3/build_miz3_sources.py --out /tmp/rewritten /tmp/checked.zip
+python3 miz3/verify_miz3_corpus.py --tree /tmp/rewritten --host "$PWD" \
+  --runtime "$PWD" --out /tmp/source-checks --profile-archive /tmp/checked.zip
+```
+
+The builder uses locations returned by HOL Light's OCaml parser. In a direct `prove` binding it retains the original statement quotation and replaces the tactic with a quoted Miz3 proof. An OCaml theorem-producing expression has its result replaced with the checked text. Tuple and list bindings retain their original patterns. Shared expressions require successful proofs for every projected binding. `miz3-reference/unplaced.tsv` records unplaceable proofs. Every embedded body has a successful independent native disk receipt.
+
+For a sparse staging tree, the batch verifier takes the stock HOL checkout through `--host` and the patched checker through `--runtime`. It forks a fresh HOL process for each tested file, executes the rewritten development and compares every embedded theorem it encounters with the original sequent. Use repeated `--file` options for a smaller set. The optional profile archive supplies upstream entry points for source files that depend on a surrounding driver.
+
+Build the full source distribution using completed verification directories. For example, in Bash
+
+```sh
+checks=()
+for dir in /tmp/source-checks/file-*; do
+  if test -f "$dir/verified.ok"; then checks+=(--check "$dir"); fi
+done
+python3 miz3/release_miz3_sources.py --tree /tmp/rewritten --out /tmp/hol-miz3.zip "${checks[@]}"
+```
+
+The ZIP includes the pinned source tree, patched Miz3 runtime, correspondence map and source SHA-256 values. The packager compares the bytes outside every replaced expression with the Git original. In the extracted tree, build HOL Light with `make` and run
+
+```sh
+python3 miz3/verify_miz3_sources.py --load Library/card.ml \
+  --expect Library/wo.ml --expect Library/card.ml --out /tmp/released-card
+```
+
+The loader bootstraps the stock HOL core from the included originals so Miz3 can run. It then executes the revised extension files, including definitions and remaining tactic proofs, in source order. The rewritten foundational files can be compared at their original paths; their proof evidence comes from independent standalone checking. A `verified.ok` with its exact file hashes and `embedded.tsv` records a complete extension load. Earlier receipts whose files have changed do not certify those changed files.
+
+Different upstream load orders can assign different numbers to HOL's inferred type variables. Every standalone proof keeps the exact sequent from its own original load. For a closed direct `prove` binding, the source packager can use one checked proof in multiple contexts when the serialized statements agree under a bijection of those inferred types. The source map retains each observed sequent's SHA-256. HOL applies the type substitution and checks that the returned theorem has exactly the source quotation as its conclusion. Named type variables, free term variables, constants and binding structure must agree. Run `python3 miz3/test_source_sequents.py` for the encoding regressions.
+
+The observer also recognizes standalone theorem-producing calls in OCaml evaluation phrases, including direct `prove`, HOL_RULE demonstrations and selected decision procedures. These expressions have no upstream variable name. Their source selector uses `__miz3_expression_<line>_<column>`. The observer evaluates the expression once, checks that the result has HOL's theorem type, and saves it at that location. In the rewritten file the result remains an OCaml expression. The corpus summary counts these separately. Interactive tactic sessions ending in `top_thm()` need their preceding goal-stack commands for reconstruction. The source expression inventory and stored proof receipts distinguish those cases.
+
+Some source files temporarily install a parser, such as the `correct` program-assertion notation for the factorial example. The source observer captures the parser registry, reserved words, binder and infix settings and overloads at the theorem. The emitter tries to reparse quotations in the independent reader's syntax. Rule-based demonstrations sometimes reparse a quotation with fresh internal type-variable names. Their checker can instantiate a bijection of those generated names and still checks the exact source sequent.
+
+### Anonymous demonstrations and source syntax
+
+The importer observes direct and timed theorem-valued demonstrations, including partially applied rules such as `time (HOL_BY [])`. HOL's typed environment identifies which results have type `thm`. The observer evaluates the original expression once. The replacement keeps an anonymous expression at the same top-level position. A selector such as `__miz3_expression_841_0` records the line and column. The source-ledger row marks such a replacement as an expression.
+
+Some developments install a grammar while proving a theorem or change precedence later. The source observer records HOL's overloads, binders, fixities and installed parsers at each original theorem. If a previously declared infix has changed precedence by the end of the development, the importer checks candidate printed claims in both grammars. The independent proof run and the subsequent in-place source load supply separate receipts. `miz3-reference/source-load-failures.tsv` lists failed loads against a snapshot's source hashes. A proof is source-verified when the complete expected file passes.
+
+### Developments with additional proof languages or open sequents
+
+`RichterHilbertAxiomGeometry/readable.ml` supplies its own quotation expander and declarative theorem parser. The adapter uses both definitions from the original file. Its native proof retains the development's `StringToTactic` or `StepToTactic` justification. Original `NewAxiom` and `NewDefinition` calls stay in the source and are recorded as declarations. `top_thm()` needs its preceding interactive proof transcript and is tracked separately.
+
+For Freek Wiedijk's earlier Mizar Light development, build its syntax extension with `make -C Mizarlight` in the built HOL Light checkout. Use `--profile Mizarlight/make` for the upstream load. The supplemental `--profile source/Mizarlight/duality.ml` uses the exact prefix of that driver ending with `duality.ml`. The next driver file introduces concrete types whose names previously denoted type variables. Prefix archives retain `dialect-prefix.ml` for standalone replay and identify the complete upstream driver for in-place checks.
+
+Some HOL bindings have hypotheses. For `(UNDISCH o prove)`, the `.miz` text proves the original closed implication. The adjacent `.rule` file records HOL's `UNDISCH`. The independent checker applies that inference and compares the full resulting sequent, including its hypothesis, with the original. The in-place source evaluator performs the same inference. In the source map, `kernel_rule` and `proof_sha256` identify the checked replacement.
+
+### Reading the file and profile ledgers
+
+`source-coverage.tsv` contains one row for each of the 677 tracked OCaml or HOL source files at this pin. Its counts refer to observed theorem bindings. A blank load-evidence cell means that a successful load inventory for that file has yet to be recorded in the archive. `profiles.tsv` gives the upstream entry points. `outstanding-profile-sequents.tsv` identifies the observed original sequents that still need a native proof or a recorded declaration. Each archived attempt retains its original outcome after a repair succeeds.
+
+New corpus runs record successful calls through the HOL source loader in `load-trace.tsv`, with the file path and digest of its source bytes. This includes auxiliary files that define functions or run tests without exporting a theorem. The upstream CaDiCaL and MiniSat test drivers each execute 61 formulas. The resulting Boolean tables appear in the HOL logs. The corresponding theorem count comes from the source bindings that actually returned theorems. Use the proof-producing executables described in `Cadical/README`, `Minisat/README` and `Minisat/zc2mso/README`.
+
+Pass the matching native ZIP to `release_miz3_sources.py --corpus` to include these ledgers in the full source distribution. The release builder checks the revision and the selector inventories before joining them. A run that checks only selected bindings can contribute proofs while its full profile remains pending.
+
+The corpus runner refreshes its exact-sequent cache when an independent profile finishes. A concurrent HOL process reads that cache after loading its original development. Among pending entries, the scheduler prefers unrelated developments while a prerequisite is being checked. Static dependency information only affects the processing order. Reuse requires the selector and the digest from the observed original sequent. For a small reproduction, run the profiles `Library/binomial` and `100/combinations` consecutively with `--profiles-at-once 1` in an empty output directory. The first run yields 27 checked binomial proofs and the second adds two combinations proofs.
+
+A rule application can return a theorem with several hypotheses. For these bindings the importer applies HOL's `DISCH_ALL` to the original rule expression and verifies the closed implication in Miz3. The `.rule` file gives the number of `UNDISCH` inferences needed to restore the hypotheses. A one-hypothesis archive still uses `UNDISCH`. The independent reader and the embedded source evaluator restore exactly that many hypotheses and compare the entire sequent, including a conclusion which may itself be an implication. `Library/calc_real.ml` contains five successive applications of `STEP_EXP_RULE` of this kind.
+
+Some upstream developments already contain native Miz3 quotations. `thm` applied to a Miz3 quotation is recognized in both named bindings and standalone evaluation phrases. The importer keeps the quotation text after HOL's leading semicolon marker. Native text can derive its statement with `thus`. The producer checks the resulting HOL theorem and the independent reader parses and checks the written text again. `upstream-miz3.tsv` identifies these entries within the proof total. The ordinary upstream sample sessions load `miz3/make.ml` before their source files.
+
+A successful source load and completeness of its binding inventory have separate evidence. A selected-binding repair contributes its exact proofs. A file can be credited as fully covered through another development once a complete original file inventory has receipts for every sequent. `profile-evidence.tsv` points from individual implementation files and external drivers to documentation in the pinned source tree. An external build's actual result and compiler diagnostic are in the run linked by `profiles.tsv`.
+
+Miz3's upstream examples run their proof quotations while the ML file loads. The corpus driver gives those original steps the configured proof time budget in both HOL processes. A shorter timeout explicitly written in the development still applies. For `miz3/Samples/irrat2.ml`, install CSDP on the execution path. Its cited `SOS_RULE` tactic uses `Examples/sos.ml` to call CSDP and reconstruct the HOL proof.
+
+The full-source ZIP can include a separate syntax inventory of literal `prove` and `time prove` calls. Check `miz3-reference/proof-site-files.tsv` for the parser result of each original file. In `proof-sites.tsv`, a call within a replaced expression is linked to the checked enclosing selector. A retained function-local lemma can remain after every exported theorem in the same file has a receipt. A local call may also run repeatedly with different goals. Inspect its actual use in the original theory before assigning a theorem or counting it as translated.
+
+The native justification cache keys a cited theorem by its complete HOL sequent and the labeled assumptions visible to its tactic. The `TOBIAS` sample exercises this when a proof by cases ends before `r` is generalized. `stock-comparisons.tsv` links the unmodified upstream checker result to the independently read original quotation. The regression in `test_hol_import.ml` asks for the same conclusion under two different sets of hypotheses.
+
+To observe a local initializer proof, set `Miz3_binding_log.local_sites` to a list of pairs of pinned source paths and original byte offsets before loading the source under the observer. The supported form is a named proof in the first nonrecursive ML let-group of a top-level value initializer. Its original expression runs once in its lexical position. Generate the native proof, replay it from disk, and run the complete rewritten development. `local-proofs.tsv` indexes these proofs. The original ML binding names stay in the released file.
+
+The corpus CLI accepts repeated `--local-site FILE:BYTE` arguments. Specify the upstream entry for the original file. For example, `Library/isum` executes the full original `Library/isum.ml`. Its two initializer lemmas and the private theorem installed as a congruence rule start at bytes 1481, 1636 and 13144. A requested offset must actually return a theorem while this file loads. The independently started reader uses the ordinary uninstrumented development.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/isum-native \
+  --profile Library/isum --local-site Library/isum.ml:1481 \
+  --local-site Library/isum.ml:1636 --local-site Library/isum.ml:13144
+```
+
+A top-level expression of the form `let lemma = prove (...) in register lemma` keeps its registration code in the released source. The program can also execute a local proof when called later with an input term. Its executions must be studied in their runtime context.
+
+The source audit identifies proof-generating functions separately in `proof-generators.tsv` when their type was observed during an ordinary source load. For example, `VECTOR_ARITH` and `MATRIX_ARITH` in `Multivariate/vectors.ml` both accept a HOL term and compute a theorem when called. The ledger records their original call expressions, byte offsets and actual `term -> thm` signatures. Their theorem-producing callers can have independently checked Miz3 bodies.

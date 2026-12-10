@@ -1,0 +1,2 @@
+selector	file	rewritten_sha256	run_log
+@binding:miz3/Samples/wishes.ml:1:4:EXAMPLE:0	miz3/Samples/wishes.ml	239b1d85f9d1afb9df8e655d88db7e9212b4273260a043286417d939165c21ec	runs/repair-wave-39-accepted-native-prefixes/5bef4c16510e66ca09ab/prefix-load.log

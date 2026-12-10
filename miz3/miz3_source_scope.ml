@@ -1,0 +1,37 @@
+(* Miz3 compiles tactic text at the toplevel. Remember which OCaml bindings
+   and HOL overloads were visible when the source theorem was observed. *)
+module Miz3_source_scope = struct
+  let saved = Hashtbl.create 4096
+  let save_rewrites = ref (fun () -> fun () -> fun () -> ())
+  let save_syntax = ref (fun () -> fun () -> fun () -> ())
+  let track_syntax snapshot = save_syntax := snapshot
+  let track_rewrites get set =
+    save_rewrites := (fun () ->
+      let original = get () in fun () ->
+      let current = get () in
+      if original == current || original = current then (fun () -> ())
+      else (set original; fun () -> set current))
+  let snapshot () = !Toploop.toplevel_env,!the_interface,!the_overload_skeletons
+
+  let install () =
+    let previous = !Miz3_binding_log.on_theorem in
+    Miz3_binding_log.on_theorem := (fun id th ->
+      Hashtbl.replace saved id (snapshot (), !save_rewrites (), !save_syntax ()); previous id th)
+
+  let at id convert =
+    match Hashtbl.find_opt saved id with
+    | None -> convert ()
+    | Some((env,interface,overloads),enter_rewrites,enter_syntax) ->
+      let current,interface0,overloads0 = snapshot () in
+      (* The upstream exec_tactic compiles an assignment to this one
+         reference. Keep its actual binding while using the source env. *)
+      let path,desc = Env.lookup_value ~use:false ~loc:Location.none
+          (Longident.Lident "exec_tactic_out") current in
+      let env = match path with Path.Pident key -> Env.add_value key desc env
+        | _ -> failwith "unexpected Miz3 tactic reference" in
+      let restore_rewrites = enter_rewrites () and restore_syntax = enter_syntax () in
+      Toploop.toplevel_env := env;
+      the_interface := interface; the_overload_skeletons := overloads;
+      Fun.protect ~finally:(fun () -> Toploop.toplevel_env := current;
+        the_interface := interface0; the_overload_skeletons := overloads0; restore_syntax (); restore_rewrites ()) convert
+end;;

@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Collect native profiles, independent receipts, and outstanding work in one ZIP."""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import contextmanager
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+from zipfile import ZipFile, ZIP_DEFLATED
+
+from run_hol_miz3_corpus import upstream_plan, implementation_profile, inventoried_sources
+from release_miz3_sources import RUNTIME
+
+
+@contextmanager
+def scopes(path):
+    if path.is_file():
+        with ZipFile(path) as archive:
+            members = set(archive.namelist())
+            prefixes = sorted({n[:-len('proofs/results.tsv')] for n in members if n.endswith('proofs/results.tsv')})
+            if 'profile.json' in members or 'stock-comparison/result.json' in members or 'generator-evidence.tsv' in members:
+                prefixes = ['']
+            yield [(p, {n[len(p):] for n in members if n.startswith(p)},
+                    lambda n, p=p: archive.read(p+n)) for p in prefixes]
+    else:
+        members = {str(f.relative_to(path)) for f in path.rglob('*') if f.is_file()}
+        yield [('',members,lambda n: (path/n).read_bytes())]
+
+
+def included(name):
+    if name.startswith('stock-comparison/') or name=='generator-evidence.tsv':
+        return True
+    if name.startswith('proofs/'):
+        return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
+    return name in {'disk.tsv','sources.json','inventory.tsv','loaded.tsv','load-trace.tsv','profile.json','status.txt','dialect-prefix.ml','source-prefix.ml',
+                    'run.json','original.log','independent.log','producer.log','checker.log','paths.tsv','unresolved.tsv','upstream-exceptions.tsv',
+                    'prefix-positions.tsv','prefix-load.log','prefix-source.json'}
+
+def upstream_reference(name):
+    source=name.removeprefix('source/')
+    group=source.split('/',1)[0]
+    if source=='RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml':
+        return 'RichterHilbertAxiomGeometry/README','The file contains interactive templates and a printed Unicode theorem list.'
+    if group=='TacticTrace' and not source.startswith('TacticTrace/examples/'):
+        return 'TacticTrace/README.md','The trace build uses OCaml 5.4.0 and the compiled HOL module. The two example developments have separate ordinary HOL proof checks.'
+    if group=='Proofrecording':
+        return 'Proofrecording/README','The file belongs to the alternate proof-object build and its Coq export tools.'
+    if group=='ProofTrace':
+        return 'ProofTrace/README','The recording implementation uses the kernel changes in ProofTrace/fusion.ml.diff.'
+    if group=='pa_j':
+        return 'pa_j/README','The source provides the HOL quotation lexer for the indicated OCaml and Camlp5 versions.'
+    if group=='update_database':
+        return 'update_database/chooser.sh','The upstream shell script chooses a database implementation for the OCaml compiler version.'
+    if group=='mcp':
+        return 'mcp/README.md','The source provides the interactive proof-search server with HOL session helpers.'
+    if group=='miz3' and implementation_profile(name):
+        return 'miz3/README','The file implements the native Miz3 checker or its tactic script reader.'
+    return None
+
+
+def pack(root, output, inputs, spans=None, replays=()):
+    profiles, tracked = upstream_plan(root)
+    entry_names=defaultdict(list)
+    for name,roots in profiles.items():
+        entry_names[tuple(roots)].append(name)
+    work, sealed, observations = {}, defaultdict(list), []
+    for path in inputs:
+        if path.is_dir() and (path/'archives').is_dir():
+            for arch in sorted((path/'archives').glob('*.zip')):
+                work[path.name+'/'+arch.stem] = arch
+        elif path.is_file() or (path/'disk.tsv').is_file():
+            work[path.stem] = path
+    pin = subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
+    successes, declared, failed = defaultdict(list), set(), defaultdict(list)
+    upstream_proofs = []
+    upstream_errors = []
+    stock_comparisons = []
+    generators = []
+    prefix_positions = []
+    inventories, accounted = defaultdict(set), set()
+    file_inventories = defaultdict(set)
+    load_evidence = defaultdict(set)
+    tmp = output.with_suffix('.partial')
+    with ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
+        for tag,path in work.items():
+            with scopes(path) as sections:
+                for prefix,names,read in sections:
+                    run = 'runs/'+tag+('/'+prefix.rstrip('/') if prefix else '')+'/'
+                    for n in sorted(names):
+                        if included(n):
+                            z.writestr(run+n,read(n))
+                    def rows(n):
+                        return read(n).decode().splitlines() if n in names else []
+                    for row in rows('generator-evidence.tsv'):
+                        generators.append(tuple(row.split('\t')))
+                    report='stock-comparison/result.json'
+                    if report in names:
+                        result=json.loads(read(report))
+                        original=read('stock-comparison/original.sequent')
+                        if hashlib.sha256(original).hexdigest()!=result['stock_sequent_sha256']:
+                            raise ValueError('Stock checker sequent digest mismatch in '+run)
+                        stock_comparisons.append((result['selector'],result['stock_sequent_sha256'],
+                                                 result['original_miz3_quotation_sha256'],run+report))
+                    for row in rows('upstream-exceptions.tsv'):
+                        file,line,binding,reason,detail=row.split('\t')
+                        upstream_errors.append((file,line,binding,reason,detail,run+'original.log'))
+                    disk = dict(line.split('\t',1) for line in rows('disk.tsv'))
+                    if 'prefix-positions.tsv' in names:
+                        spec=json.loads(read('prefix-source.json'))
+                        for line in rows('prefix-positions.tsv'):
+                            ident,state=line.split('\t')
+                            if state!='checked' or disk.get(ident)!='checked' or 'prefix-load.log' not in names:
+                                raise ValueError(f'Incomplete prefix receipt at {ident}')
+                            file=ident.split(':')[1]
+                            prefix_positions.append((ident,file,spec['files'][file],run+'prefix-load.log'))
+                    results = [line.split('\t') for line in rows('proofs/results.tsv')]
+                    inventory = dict(line.split('\t',1) for line in rows('inventory.tsv'))
+                    if 'profile.json' in names:
+                        meta = json.loads(read('profile.json'))
+                        profile = meta['profile']
+                        # Early focused runs used source/<path> even when the
+                        # upstream test recipe already named that entry.
+                        aliases=entry_names[tuple(meta['roots'])]
+                        if profile not in profiles and len(aliases)==1:
+                            profile=aliases[0]
+                        state = read('status.txt').decode().strip()
+                        if not profiles.get(profile) and state.startswith('missing'):
+                            state = 'upstream build recipe'
+                        elif state=='missing upstream load target' and meta['roots']!=profiles.get(profile):
+                            state = 'corrected upstream target pending'
+                        if state == 'checked' and (any(s not in ('declaration','checked') for _,s,_,_ in results)
+                                                   or any(s!='checked' for s in disk.values())):
+                            state = 'partial'
+                        if (meta.get('scope')=='selected bindings' or meta.get('resumed_proof_from')) and state in ('checked','partial'):
+                            state = 'selected bindings '+state
+                        inventories[profile].update(inventory.items())
+                        sealed[profile].append((state,run))
+                    if 'disk.tsv' in names:
+                        if 'profile.json' in names and 'inventory.tsv' in names:
+                            full=inventoried_sources(meta,rows('loaded.tsv'))
+                            for file in full:
+                                file_inventories.setdefault(file,set())
+                            for ident,digest in inventory.items():
+                                file=ident.split(':')[1]
+                                if file in full:file_inventories[file].add((ident,digest))
+                        for file in rows('loaded.tsv'):
+                            load_evidence[file].add(run+'loaded.tsv')
+                        for trace in rows('load-trace.tsv'):
+                            file,digest=trace.split('\t')
+                            if file not in tracked or not re.fullmatch('[a-f0-9]{32}',digest):
+                                raise ValueError(f'Invalid source-load receipt in {run}')
+                            load_evidence[file].add(run+'load-trace.tsv')
+                    for ident,source,info,_ in results:
+                        independent = disk.get(ident,'')
+                        observations.append((ident,run,source,independent,info))
+                        if source=='declaration':
+                            declared.add(ident)
+                            if ident in inventory:
+                                accounted.add((ident,inventory[ident]))
+                        elif source=='checked' and independent=='checked':
+                            stem = 'proofs/'+hashlib.md5(ident.encode()).hexdigest()
+                            sequent = read(stem+'.sequent')
+                            accounted.add((ident,hashlib.md5(sequent).hexdigest()))
+                            seqhash = hashlib.sha256(sequent).hexdigest()
+                            if stem+'.miz' not in names:
+                                raise ValueError(f'Missing checked proof {run+stem}')
+                            successes[ident].append((run+stem+'.miz',seqhash))
+                            if 'upstream-miz3' in info.split(','):
+                                upstream_proofs.append((ident,run+stem+'.miz',seqhash))
+                        else:
+                            failed[ident].append((source,independent,run,info))
+        def table(name, header, rows):
+            z.writestr(name,'\t'.join(header)+'\n'+''.join('\t'.join(map(str,row))+'\n' for row in rows))
+        table('proof-index.tsv',['selector','proof','sequent_sha256'],
+              [(i,p,h) for i in sorted(successes) for p,h in successes[i]])
+        for file,first,last,name,digest,expr,signature,log in generators:
+            src=(root/file).read_bytes()
+            if hashlib.sha256(src).hexdigest()!=digest or src[int(first):int(last)]!=expr.encode():
+                raise ValueError('Different source for proof generator '+name)
+            if signature.encode() not in z.read(log).splitlines():
+                raise ValueError('Missing source type receipt for proof generator '+name)
+        table('proof-generators.tsv',['file','original_start','original_end','enclosing_binding','original_sha256',
+              'original_call','observed_OCaml_signature','original_HOL_run'],sorted(set(generators)))
+        local_proofs={i for i in successes if i.rsplit(':',2)[-2].startswith('__miz3_local_')}
+        table('local-proofs.tsv',['selector','proof','sequent_sha256'],
+              [(i,p,digest) for i in sorted(local_proofs) for p,digest in successes[i]])
+        table('upstream-miz3.tsv',['selector','original_quotation','sequent_sha256'],sorted(upstream_proofs))
+        for ident,digest,proof_digest,report in stock_comparisons:
+            if not any(seq==digest and hashlib.sha256(z.read(member)).hexdigest()==proof_digest
+                       for member,seq in successes[ident]):
+                raise ValueError('Stock checker comparison lacks an independent proof at '+ident)
+        table('stock-comparisons.tsv',['selector','stock_sequent_sha256','upstream_proof_sha256','report'],stock_comparisons)
+        table('source-exceptions.tsv',['file','line','binding','cause','original_checker_diagnostic','run_log'],sorted(upstream_errors))
+        table('prefix-positions.tsv',['selector','file','rewritten_sha256','run_log'],sorted(prefix_positions))
+        repeated=set()
+        for replay in replays:
+            data=replay.read_text()
+            for record in data.splitlines():
+                selector,result=record.split('\t',1)
+                if selector not in successes:
+                    raise ValueError(f'Additional replay has no archived source proof: {selector}')
+                if result=='checked':repeated.add(selector)
+            z.writestr('additional-replays/'+replay.name,data)
+        table('attempts.tsv',['selector','run','producer','independent_checker','detail'],sorted(observations))
+        unresolved = sorted(set(failed)-set(successes)-declared)
+        table('outstanding-bindings.tsv',['selector','producer','independent_checker','run','detail'],
+              [(i,*s) for i in unresolved for s in failed[i]])
+        if spans is not None:
+            candidates=[]; parse_errors=[]
+            for row in spans.read_text().splitlines():
+                fields=row.split('\t')
+                if fields[0]=='!':
+                    parse_errors.append((fields[1],' '.join(fields[2:])))
+                    continue
+                file,line,column,name,start,end=fields[:6]
+                if not name.startswith('__miz3_expression_'):continue
+                selector=f'@binding:{file}:{line}:{column}:{name}:0'
+                result=('checked' if selector in successes else
+                        'observed failure' if selector in failed else
+                        'declaration' if selector in declared else 'candidate')
+                candidates.append((file,line,column,start,end,selector,result))
+            table('anonymous-expressions.tsv',['file','line','column','byte_start','byte_end','selector','status'],sorted(candidates,key=lambda r:(r[0],int(r[1]),int(r[2]))))
+            table('syntax-scan-issues.tsv',['file','parser_report'],sorted(parse_errors))
+        reached={f for f,items in file_inventories.items() if items<=accounted}
+        listing, missing = [], []
+        for name,roots in profiles.items():
+            observed = sealed.get(name,[])
+            gaps = inventories[name] - accounted
+            missing.extend((name,ident,digest) for ident,digest in sorted(gaps))
+            if any(s=='checked' or s=='partial' and inventories[name] for s,_ in observed):
+                state = 'partial' if gaps else 'checked'
+            elif any(s=='upstream source error reproduced' for s,_ in observed):
+                state='upstream source error reproduced'
+            elif observed:
+                state = observed[-1][0]
+            else:
+                if roots and all(r in reached for r in roots):
+                    state='loaded as dependency'
+                elif roots and all(r in load_evidence for r in roots):
+                    state='source load observed; binding coverage pending'
+                else:
+                    state='pending'
+            if not observed and implementation_profile(name):
+                state=implementation_profile(name)
+            listing.append((name,state,'|'.join(roots),'|'.join(run for _,run in observed)))
+        table('profiles.tsv',['profile','status','entry_files','runs'],listing)
+        evidence=[]
+        for name,state,files,runs in listing:
+            reference=upstream_reference(name)
+            if reference:
+                document,reason=reference
+                digest=hashlib.sha256((root/document).read_bytes()).hexdigest()
+                evidence.append((name,state,document,digest,reason,runs))
+        table('profile-evidence.tsv',['profile','status','upstream_reference','reference_sha256','detail','runs'],evidence)
+        table('outstanding-profile-sequents.tsv',['profile','selector','original_sequent_md5'],missing)
+        def by_file(selectors):
+            return Counter(i.split(':')[1] for i in selectors)
+        proof_counts, decl_counts, open_counts = map(by_file,(successes,declared,unresolved))
+        entries = defaultdict(list)
+        for profile,status,roots,archives in listing:
+            for file in roots.split('|'):
+                entries[file].append(profile+'='+status)
+        table('source-coverage.tsv',['file','checked_proof_bindings','observed_declarations',
+              'observed_unresolved_bindings','successful_load_inventory','entry_profiles'],
+              [(f,proof_counts[f],decl_counts[f],open_counts[f],'|'.join(sorted(load_evidence[f])),
+                '|'.join(entries[f])) for f in tracked])
+        z.writestr('tracked-sources.txt',''.join(f+'\n' for f in tracked))
+        for filename in RUNTIME:
+            z.write(root/'miz3'/filename,'hol-light/miz3/'+filename)
+        count = dict(commit=pin,checked_selectors=len(successes),checked_local_proofs=len(local_proofs),
+                     upstream_native_proofs=len({row[0] for row in upstream_proofs}),
+                     anonymous_expression_proofs=sum(i.rsplit(':',2)[-2].startswith('__miz3_expression_') for i in successes),checked_source_files=len({i.rsplit(':',4)[0] for i in successes}),
+                     additional_replay_successes=len(repeated),declarations=len(declared),observed_unresolved_selectors=len(unresolved),
+                     upstream_and_supplemental_profiles=len(listing),profiles_with_archived_attempts=len(set(sealed)&set(profiles)),
+                     profile_statuses=dict(Counter(row[1] for row in listing)))
+        z.writestr('summary.json',json.dumps(count,indent=2)+'\n')
+        z.writestr('README.md',f"""# Checked HOL Light Miz3 proofs
+
+This snapshot has {len(successes):,} distinct proof bindings from HOL Light commit `{pin}`. Each counted proof passed the producer's Miz3 check and was read again from disk in an independent HOL process. The checker compared all hypotheses and the conclusion to the original, up to renaming bound term variables.
+
+Use `proof-index.tsv` to find the native proof and its original sequent. Repeated entries for a selector identify independent runs. In `attempts.tsv` each source result appears alongside its disk result. The {len(unresolved)} selectors in `outstanding-bindings.tsv` have a recorded failure and no successful proof or declaration in this snapshot. Context-specific failures remain visible in the attempts table even when another run succeeded.
+
+`profiles.tsv` inventories the upstream test targets and supplemental source candidates. A checked profile can reuse earlier independent proof receipts for exactly matching source selectors and sequent digests. A source load can also complete with zero new theorem bindings. An upstream build recipe may require a separate tool or non-OCaml driver. Pending profiles have no completed attempt in this snapshot.
+
+To reproduce the proofs, build the pinned upstream checkout in OCaml 4.14 and copy the supplied `hol-light/miz3/` files into it. Load the original development in HOL (see the run's `profile.json`, `run.json` or source inventory), then load `miz3/miz3_hol_recheck.ml`. Invoke `Miz3_hol_recheck.replay ~jobs:2 ~seconds:240 "/absolute/path/to/run/proofs" "/tmp/check.tsv";;`. For a prefix-specific profile, load its archived `replay_driver` in the pinned checkout. An optional `.rule` file records the HOL inference that converts a checked implication into the original open sequent. `anonymous-expressions.tsv`, when present, distinguishes known source calls from independently checked proofs. The per-run `proofs/checked.tsv` gives prerequisite order. The companion source release embeds proved text in the original OCaml files.
+""")
+    with ZipFile(tmp) as z:
+        if z.testzip() is not None or len(z.namelist())!=len(set(z.namelist())):
+            raise ValueError('invalid ZIP or duplicate member')
+    tmp.replace(output)
+    print(json.dumps(count,indent=2))
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--spans',type=Path,help='HOL source-span inventory for the anonymous-expression coverage table')
+    p.add_argument('--replay',type=Path,action='append',default=[],help='additional completed independent replay TSV')
+    p.add_argument('inputs',type=Path,nargs='+')
+    args=p.parse_args()
+    pack(args.root.resolve(),args.out.resolve(),args.inputs,args.spans,args.replay)

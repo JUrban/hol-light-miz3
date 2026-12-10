@@ -549,9 +549,11 @@ let report_time label time_var =
                 report("CPU time (user): "^(string_of_float(!time_var))^" ("^label^")");
 ;;
 
-let FORALL_SIMP2 = prove
+let FORALL_SIMP2 = Miz3_inline.prove
  (`t = (!x:bool. t)`,
-  ITAUT_TAC);;
+  ("@binding:QBF/qbf.ml:552:4:FORALL_SIMP2:0", {miz|parameter t be bool;
+(t:bool) = (!(x:bool). (t:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
 let ADD_MISSING_UNIVERSALS th quants =
         let rec add_u quants tm =
@@ -570,14 +572,36 @@ let ADD_MISSING_UNIVERSALS th quants =
         EQ_MP (add_u (rev quants) (concl th)) th
 ;;
 
-let AX_UXU = (UNDISCH o prove)
- (`(!x:bool. p x /\ q ==> r x) ==> (!) p /\ q ==> (!) r`,
-  let AX_UXU = MESON [] `(!x:bool. ((A x /\ B)==>C x))==>(((!x:bool. A x) /\ B)==> !x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_UXU) THEN REWRITE_TAC[ETA_AX])
-and AX_EXE = (UNDISCH o prove)
- (`(!x:bool. p x /\ q ==> r x) ==> (?) p /\ q ==> (?) r`,
-  let AX_EXE = MESON [] `(!x:bool. ((A x /\ B)==>C x))==>(((?x:bool. A x) /\ B)==> ?x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_EXE) THEN REWRITE_TAC[ETA_AX]);;
+let AX_UXU = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:573:4:AX_UXU:0" {miz|parameter p r be bool->bool;
+parameter q be bool;
+(!(x:bool).
+     (p:bool->bool) (x:bool) /\ (q:bool) ==> (r:bool->bool) (x:bool))
+==> ((!):(bool->bool)->bool) (p:bool->bool) /\ (q:bool)
+==> ((!):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((!(x:bool). (p:bool->bool) (x:bool)) /\ (q:bool)
+   ==> (!(x:bool). (r:bool->bool) (x:bool)))
+  ==> ((!):(bool->bool)->bool) (p:bool->bool) /\ (q:bool)
+  ==> ((!):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_UXU =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A x /\\\\ B)==>C x))==>(((!x:bool. A x) /\\\\ B)==> !x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_UXU))"),2;
+|miz})
+and AX_EXE = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:577:4:AX_EXE:0" {miz|parameter p r be bool->bool;
+parameter q be bool;
+(!(x:bool).
+     (p:bool->bool) (x:bool) /\ (q:bool) ==> (r:bool->bool) (x:bool))
+==> ((?):(bool->bool)->bool) (p:bool->bool) /\ (q:bool)
+==> ((?):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((?(x:bool). (p:bool->bool) (x:bool)) /\ (q:bool)
+   ==> (?(x:bool). (r:bool->bool) (x:bool)))
+  ==> ((?):(bool->bool)->bool) (p:bool->bool) /\ (q:bool)
+  ==> ((?):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_EXE =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A x /\\\\ B)==>C x))==>(((?x:bool. A x) /\\\\ B)==> ?x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_EXE))"),2;
+|miz});;
 
 let LIFT_LEFT ax =
   let p_tm = rand(lhand(lhand(concl ax)))
@@ -602,14 +626,36 @@ let LIFT_LEFT ax =
       let th4 = INST [pabs,p_tm; q,q_tm; rabs,r_tm] ax' in
       PROVE_HYP th3 th4;;
 
-let AX_XUU = (UNDISCH o prove)
- (`(!x:bool. p /\ q x ==> r x) ==> p /\ (!) q ==> (!) r`,
-  let AX_XUU = MESON [] `(!x:bool. ((A /\ B x)==>C x))==>((A /\ !x:bool. B x)==> !x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_XUU) THEN REWRITE_TAC[ETA_AX])
-and AX_XEE = (UNDISCH o prove)
- (`(!x:bool. p /\ q x ==> r x) ==> p /\ (?) q ==> (?) r`,
-  let AX_XEE = MESON [] `(!x:bool. ((A /\ B x)==>C x))==>((A /\ ?x:bool. B x)==> ?x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_XEE) THEN REWRITE_TAC[ETA_AX]);;
+let AX_XUU = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:605:4:AX_XUU:0" {miz|parameter p be bool;
+parameter q r be bool->bool;
+(!(x:bool).
+     (p:bool) /\ (q:bool->bool) (x:bool) ==> (r:bool->bool) (x:bool))
+==> (p:bool) /\ ((!):(bool->bool)->bool) (q:bool->bool)
+==> ((!):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((p:bool) /\ (!(x:bool). (q:bool->bool) (x:bool))
+   ==> (!(x:bool). (r:bool->bool) (x:bool)))
+  ==> (p:bool) /\ ((!):(bool->bool)->bool) (q:bool->bool)
+  ==> ((!):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_XUU =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A /\\\\ B x)==>C x))==>((A /\\\\ !x:bool. B x)==> !x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_XUU))"),2;
+|miz})
+and AX_XEE = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:609:4:AX_XEE:0" {miz|parameter p be bool;
+parameter q r be bool->bool;
+(!(x:bool).
+     (p:bool) /\ (q:bool->bool) (x:bool) ==> (r:bool->bool) (x:bool))
+==> (p:bool) /\ ((?):(bool->bool)->bool) (q:bool->bool)
+==> ((?):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((p:bool) /\ (?(x:bool). (q:bool->bool) (x:bool))
+   ==> (?(x:bool). (r:bool->bool) (x:bool)))
+  ==> (p:bool) /\ ((?):(bool->bool)->bool) (q:bool->bool)
+  ==> ((?):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_XEE =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A /\\\\ B x)==>C x))==>((A /\\\\ ?x:bool. B x)==> ?x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_XEE))"),2;
+|miz});;
 
 let LIFT_RIGHT ax =
   let p_tm = lhand(lhand(concl ax))
@@ -634,18 +680,60 @@ let LIFT_RIGHT ax =
       let th4 = INST [p,p_tm; qabs,q_tm; rabs,r_tm] ax' in
       PROVE_HYP th3 th4;;
 
-let AX_UUU = (UNDISCH o prove)
- (`(!x:bool. p x /\ q x ==> r x) ==> (!) p /\ (!) q ==> (!) r`,
-  let AX_UUU = MESON [] `(!x:bool. ((A x /\ B x)==>C x))==>(((!x:bool. A x) /\ !x:bool. B x)==> !x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_UUU) THEN REWRITE_TAC[ETA_AX])
-and AX_EUE = (UNDISCH o prove)
- (`(!x:bool. p x /\ q x ==> r x) ==> (?) p /\ (!) q ==> (?) r`,
-  let AX_EUE = MESON [] `(!x:bool. ((A x /\ B x)==>C x))==>(((?x:bool. A x) /\ !x:bool. B x)==> ?x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_EUE) THEN REWRITE_TAC[ETA_AX])
-and AX_UEE = (UNDISCH o prove)
- (`(!x:bool. p x /\ q x ==> r x) ==> (!) p /\ (?) q ==> (?) r`,
-  let AX_UEE = MESON [] `(!x:bool. ((A x /\ B x)==>C x))==>(((!x:bool. A x) /\ ?x:bool. B x)==> ?x:bool. C x)` in
-  DISCH_THEN(MP_TAC o MATCH_MP AX_UEE) THEN REWRITE_TAC[ETA_AX]);;
+let AX_UUU = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:637:4:AX_UUU:0" {miz|parameter p q r be bool->bool;
+(!(x:bool).
+     (p:bool->bool) (x:bool) /\ (q:bool->bool) (x:bool)
+     ==> (r:bool->bool) (x:bool))
+==> ((!):(bool->bool)->bool) (p:bool->bool) /\
+    ((!):(bool->bool)->bool) (q:bool->bool)
+==> ((!):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((!(x:bool). (p:bool->bool) (x:bool)) /\
+   (!(x:bool). (q:bool->bool) (x:bool))
+   ==> (!(x:bool). (r:bool->bool) (x:bool)))
+  ==> ((!):(bool->bool)->bool) (p:bool->bool) /\
+      ((!):(bool->bool)->bool) (q:bool->bool)
+  ==> ((!):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_UUU =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A x /\\\\ B x)==>C x))==>(((!x:bool. A x) /\\\\ !x:bool. B x)==> !x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_UUU))"),2;
+|miz})
+and AX_EUE = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:641:4:AX_EUE:0" {miz|parameter p q r be bool->bool;
+(!(x:bool).
+     (p:bool->bool) (x:bool) /\ (q:bool->bool) (x:bool)
+     ==> (r:bool->bool) (x:bool))
+==> ((?):(bool->bool)->bool) (p:bool->bool) /\
+    ((!):(bool->bool)->bool) (q:bool->bool)
+==> ((?):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((?(x:bool). (p:bool->bool) (x:bool)) /\
+   (!(x:bool). (q:bool->bool) (x:bool))
+   ==> (?(x:bool). (r:bool->bool) (x:bool)))
+  ==> ((?):(bool->bool)->bool) (p:bool->bool) /\
+      ((!):(bool->bool)->bool) (q:bool->bool)
+  ==> ((?):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_EUE =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A x /\\\\ B x)==>C x))==>(((?x:bool. A x) /\\\\ !x:bool. B x)==> ?x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_EUE))"),2;
+|miz})
+and AX_UEE = (Miz3_inline.undisch_theorem "@binding:QBF/qbf.ml:645:4:AX_UEE:0" {miz|parameter p q r be bool->bool;
+(!(x:bool).
+     (p:bool->bool) (x:bool) /\ (q:bool->bool) (x:bool)
+     ==> (r:bool->bool) (x:bool))
+==> ((!):(bool->bool)->bool) (p:bool->bool) /\
+    ((?):(bool->bool)->bool) (q:bool->bool)
+==> ((?):(bool->bool)->bool) (r:bool->bool) [1]
+proof
+  ((!(x:bool). (p:bool->bool) (x:bool)) /\
+   (?(x:bool). (q:bool->bool) (x:bool))
+   ==> (?(x:bool). (r:bool->bool) (x:bool)))
+  ==> ((!):(bool->bool)->bool) (p:bool->bool) /\
+      ((?):(bool->bool)->bool) (q:bool->bool)
+  ==> ((?):(bool->bool)->bool) (r:bool->bool) [2]
+    by REWRITE_TAC [ETA_AX];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let AX_UEE =\n  MESON []\n    (parse_term\n       \"(!x:bool. ((A x /\\\\ B x)==>C x))==>(((!x:bool. A x) /\\\\ ?x:bool. B x)==> ?x:bool. C x)\") in\nDISCH_THEN ((o) MP_TAC (MATCH_MP AX_UEE))"),2;
+|miz});;
 
 let LIFT_BOTH ax =
   let p_tm = rand(lhand(lhand(concl ax)))

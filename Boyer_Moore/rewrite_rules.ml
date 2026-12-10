@@ -185,24 +185,128 @@ let inst_frees_in_hyps assumps th =
 (*----------------------------------------------------------------------------*)
 
 let NOT_IMP_EQ_EQ_EQ_OR =
- prove
+ Miz3_inline.prove
   (`(~x ==> (y = y')) = ((y \/ x) = (y' \/ x))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `y':bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:187:4:NOT_IMP_EQ_EQ_EQ_OR:0", {miz|parameter y y' x be bool;
+(~(x:bool) ==> (y:bool) = (y':bool)) =
+((y:bool) \/ (x:bool)) =
+((y':bool) \/ (x:bool)) [1]
+proof
+  (~(T:bool) ==> (T:bool) = (T:bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (T:bool)) [2] by REWRITE_TAC [];
+  (~(T:bool) ==> (T:bool) = (F:bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((F:bool) \/ (T:bool)) [3] by REWRITE_TAC [];
+  (~(T:bool) ==> (T:bool) = (y':bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((y':bool) \/ (T:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),2,3;
+  (~(T:bool) ==> (F:bool) = (T:bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((T:bool) \/ (T:bool)) [5] by REWRITE_TAC [];
+  (~(T:bool) ==> (F:bool) = (F:bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (T:bool)) [6] by REWRITE_TAC [];
+  (~(T:bool) ==> (F:bool) = (y':bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((y':bool) \/ (T:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),5,6;
+  (~(T:bool) ==> (y:bool) = (y':bool)) =
+  ((y:bool) \/ (T:bool)) =
+  ((y':bool) \/ (T:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),4,7;
+  (~(F:bool) ==> (T:bool) = (T:bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (F:bool)) [9] by REWRITE_TAC [];
+  (~(F:bool) ==> (T:bool) = (F:bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((F:bool) \/ (F:bool)) [10] by REWRITE_TAC [];
+  (~(F:bool) ==> (T:bool) = (y':bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((y':bool) \/ (F:bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),9,10;
+  (~(F:bool) ==> (F:bool) = (T:bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((T:bool) \/ (F:bool)) [12] by REWRITE_TAC [];
+  (~(F:bool) ==> (F:bool) = (F:bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (F:bool)) [13] by REWRITE_TAC [];
+  (~(F:bool) ==> (F:bool) = (y':bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((y':bool) \/ (F:bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),12,13;
+  (~(F:bool) ==> (y:bool) = (y':bool)) =
+  ((y:bool) \/ (F:bool)) =
+  ((y':bool) \/ (F:bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* IMP_EQ_EQ_EQ_OR_NOT = |- (x ==> (y = y')) = ((y \/ ~x) = (y' \/ ~x))       *)
 (*----------------------------------------------------------------------------*)
 
 let IMP_EQ_EQ_EQ_OR_NOT =
- prove
+ Miz3_inline.prove
   (`(x ==> (y = y')) = ((y \/ ~x) = (y' \/ ~x))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `y':bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:199:4:IMP_EQ_EQ_EQ_OR_NOT:0", {miz|parameter y y' x be bool;
+((x:bool) ==> (y:bool) = (y':bool)) =
+((y:bool) \/ ~(x:bool)) =
+((y':bool) \/ ~(x:bool)) [1]
+proof
+  ((T:bool) ==> (T:bool) = (T:bool)) =
+  ((T:bool) \/ ~(T:bool)) =
+  ((T:bool) \/ ~(T:bool)) [2] by REWRITE_TAC [];
+  ((T:bool) ==> (T:bool) = (F:bool)) =
+  ((T:bool) \/ ~(T:bool)) =
+  ((F:bool) \/ ~(T:bool)) [3] by REWRITE_TAC [];
+  ((T:bool) ==> (T:bool) = (y':bool)) =
+  ((T:bool) \/ ~(T:bool)) =
+  ((y':bool) \/ ~(T:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),2,3;
+  ((T:bool) ==> (F:bool) = (T:bool)) =
+  ((F:bool) \/ ~(T:bool)) =
+  ((T:bool) \/ ~(T:bool)) [5] by REWRITE_TAC [];
+  ((T:bool) ==> (F:bool) = (F:bool)) =
+  ((F:bool) \/ ~(T:bool)) =
+  ((F:bool) \/ ~(T:bool)) [6] by REWRITE_TAC [];
+  ((T:bool) ==> (F:bool) = (y':bool)) =
+  ((F:bool) \/ ~(T:bool)) =
+  ((y':bool) \/ ~(T:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),5,6;
+  ((T:bool) ==> (y:bool) = (y':bool)) =
+  ((y:bool) \/ ~(T:bool)) =
+  ((y':bool) \/ ~(T:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),4,7;
+  ((F:bool) ==> (T:bool) = (T:bool)) =
+  ((T:bool) \/ ~(F:bool)) =
+  ((T:bool) \/ ~(F:bool)) [9] by REWRITE_TAC [];
+  ((F:bool) ==> (T:bool) = (F:bool)) =
+  ((T:bool) \/ ~(F:bool)) =
+  ((F:bool) \/ ~(F:bool)) [10] by REWRITE_TAC [];
+  ((F:bool) ==> (T:bool) = (y':bool)) =
+  ((T:bool) \/ ~(F:bool)) =
+  ((y':bool) \/ ~(F:bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),9,10;
+  ((F:bool) ==> (F:bool) = (T:bool)) =
+  ((F:bool) \/ ~(F:bool)) =
+  ((T:bool) \/ ~(F:bool)) [12] by REWRITE_TAC [];
+  ((F:bool) ==> (F:bool) = (F:bool)) =
+  ((F:bool) \/ ~(F:bool)) =
+  ((F:bool) \/ ~(F:bool)) [13] by REWRITE_TAC [];
+  ((F:bool) ==> (F:bool) = (y':bool)) =
+  ((F:bool) \/ ~(F:bool)) =
+  ((y':bool) \/ ~(F:bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),12,13;
+  ((F:bool) ==> (y:bool) = (y':bool)) =
+  ((y:bool) \/ ~(F:bool)) =
+  ((y':bool) \/ ~(F:bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* NOT_IMP_EQ_OR_EQ_EQ_OR_OR =                                                *)
@@ -210,13 +314,120 @@ let IMP_EQ_EQ_EQ_OR_NOT =
 (*----------------------------------------------------------------------------*)
 
 let NOT_IMP_EQ_OR_EQ_EQ_OR_OR =
- prove
+ Miz3_inline.prove
   (`(~x ==> ((y \/ t) = (y' \/ t))) = ((y \/ (x \/ t)) = (y' \/ (x \/ t)))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `y':bool` THEN
-   BOOL_CASES_TAC `t:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:212:4:NOT_IMP_EQ_OR_EQ_EQ_OR_OR:0", {miz|parameter y y' x t be bool;
+(~(x:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+((y:bool) \/ (x:bool) \/ (t:bool)) =
+((y':bool) \/ (x:bool) \/ (t:bool)) [1]
+proof
+  (~(T:bool) ==> ((T:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((T:bool) \/ (T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (T:bool) \/ (T:bool)) [2] by REWRITE_TAC [];
+  (~(T:bool) ==> ((T:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((T:bool) \/ (T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (T:bool) \/ (F:bool)) [3] by REWRITE_TAC [];
+  (~(T:bool) ==> ((T:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((T:bool) \/ (T:bool) \/ (t:bool)) =
+  ((T:bool) \/ (T:bool) \/ (t:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),2,3;
+  (~(T:bool) ==> ((T:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((T:bool) \/ (T:bool) \/ (T:bool)) =
+  ((F:bool) \/ (T:bool) \/ (T:bool)) [5] by REWRITE_TAC [];
+  (~(T:bool) ==> ((T:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((T:bool) \/ (T:bool) \/ (F:bool)) =
+  ((F:bool) \/ (T:bool) \/ (F:bool)) [6] by REWRITE_TAC [];
+  (~(T:bool) ==> ((T:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((T:bool) \/ (T:bool) \/ (t:bool)) =
+  ((F:bool) \/ (T:bool) \/ (t:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),5,6;
+  (~(T:bool) ==> ((T:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((T:bool) \/ (T:bool) \/ (t:bool)) =
+  ((y':bool) \/ (T:bool) \/ (t:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),4,7;
+  (~(T:bool) ==> ((F:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((F:bool) \/ (T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (T:bool) \/ (T:bool)) [9] by REWRITE_TAC [];
+  (~(T:bool) ==> ((F:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((F:bool) \/ (T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (T:bool) \/ (F:bool)) [10] by REWRITE_TAC [];
+  (~(T:bool) ==> ((F:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((F:bool) \/ (T:bool) \/ (t:bool)) =
+  ((T:bool) \/ (T:bool) \/ (t:bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),9,10;
+  (~(T:bool) ==> ((F:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((F:bool) \/ (T:bool) \/ (T:bool)) =
+  ((F:bool) \/ (T:bool) \/ (T:bool)) [12] by REWRITE_TAC [];
+  (~(T:bool) ==> ((F:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((F:bool) \/ (T:bool) \/ (F:bool)) =
+  ((F:bool) \/ (T:bool) \/ (F:bool)) [13] by REWRITE_TAC [];
+  (~(T:bool) ==> ((F:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((F:bool) \/ (T:bool) \/ (t:bool)) =
+  ((F:bool) \/ (T:bool) \/ (t:bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),12,13;
+  (~(T:bool) ==> ((F:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((F:bool) \/ (T:bool) \/ (t:bool)) =
+  ((y':bool) \/ (T:bool) \/ (t:bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),11,14;
+  (~(T:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((y:bool) \/ (T:bool) \/ (t:bool)) =
+  ((y':bool) \/ (T:bool) \/ (t:bool)) [16]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),8,15;
+  (~(F:bool) ==> ((T:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((T:bool) \/ (F:bool) \/ (T:bool)) =
+  ((T:bool) \/ (F:bool) \/ (T:bool)) [17] by REWRITE_TAC [];
+  (~(F:bool) ==> ((T:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((T:bool) \/ (F:bool) \/ (F:bool)) =
+  ((T:bool) \/ (F:bool) \/ (F:bool)) [18] by REWRITE_TAC [];
+  (~(F:bool) ==> ((T:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((T:bool) \/ (F:bool) \/ (t:bool)) =
+  ((T:bool) \/ (F:bool) \/ (t:bool)) [19]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),17,18;
+  (~(F:bool) ==> ((T:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((T:bool) \/ (F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (F:bool) \/ (T:bool)) [20] by REWRITE_TAC [];
+  (~(F:bool) ==> ((T:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((T:bool) \/ (F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (F:bool) \/ (F:bool)) [21] by REWRITE_TAC [];
+  (~(F:bool) ==> ((T:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((T:bool) \/ (F:bool) \/ (t:bool)) =
+  ((F:bool) \/ (F:bool) \/ (t:bool)) [22]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),20,21;
+  (~(F:bool) ==> ((T:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((T:bool) \/ (F:bool) \/ (t:bool)) =
+  ((y':bool) \/ (F:bool) \/ (t:bool)) [23]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),19,22;
+  (~(F:bool) ==> ((F:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((F:bool) \/ (F:bool) \/ (T:bool)) =
+  ((T:bool) \/ (F:bool) \/ (T:bool)) [24] by REWRITE_TAC [];
+  (~(F:bool) ==> ((F:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((F:bool) \/ (F:bool) \/ (F:bool)) =
+  ((T:bool) \/ (F:bool) \/ (F:bool)) [25] by REWRITE_TAC [];
+  (~(F:bool) ==> ((F:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((F:bool) \/ (F:bool) \/ (t:bool)) =
+  ((T:bool) \/ (F:bool) \/ (t:bool)) [26]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),24,25;
+  (~(F:bool) ==> ((F:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((F:bool) \/ (F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (F:bool) \/ (T:bool)) [27] by REWRITE_TAC [];
+  (~(F:bool) ==> ((F:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((F:bool) \/ (F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (F:bool) \/ (F:bool)) [28] by REWRITE_TAC [];
+  (~(F:bool) ==> ((F:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((F:bool) \/ (F:bool) \/ (t:bool)) =
+  ((F:bool) \/ (F:bool) \/ (t:bool)) [29]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),27,28;
+  (~(F:bool) ==> ((F:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((F:bool) \/ (F:bool) \/ (t:bool)) =
+  ((y':bool) \/ (F:bool) \/ (t:bool)) [30]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),26,29;
+  (~(F:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((y:bool) \/ (F:bool) \/ (t:bool)) =
+  ((y':bool) \/ (F:bool) \/ (t:bool)) [31]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),23,30;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),16,31;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* IMP_EQ_OR_EQ_EQ_OR_NOT_OR =                                                *)
@@ -224,37 +435,248 @@ let NOT_IMP_EQ_OR_EQ_EQ_OR_OR =
 (*----------------------------------------------------------------------------*)
 
 let IMP_EQ_OR_EQ_EQ_OR_NOT_OR =
- prove
+ Miz3_inline.prove
   (`(x ==> ((y \/ t) = (y' \/ t))) = ((y \/ (~x \/ t)) = (y' \/ (~x \/ t)))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `y':bool` THEN
-   BOOL_CASES_TAC `t:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:226:4:IMP_EQ_OR_EQ_EQ_OR_NOT_OR:0", {miz|parameter y y' x t be bool;
+((x:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+((y:bool) \/ ~(x:bool) \/ (t:bool)) =
+((y':bool) \/ ~(x:bool) \/ (t:bool)) [1]
+proof
+  ((T:bool) ==> ((T:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (T:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (T:bool)) [2] by REWRITE_TAC [];
+  ((T:bool) ==> ((T:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (F:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (F:bool)) [3] by REWRITE_TAC [];
+  ((T:bool) ==> ((T:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (t:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),2,3;
+  ((T:bool) ==> ((T:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (T:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (T:bool)) [5] by REWRITE_TAC [];
+  ((T:bool) ==> ((T:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (F:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (F:bool)) [6] by REWRITE_TAC [];
+  ((T:bool) ==> ((T:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (t:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),5,6;
+  ((T:bool) ==> ((T:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(T:bool) \/ (t:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),4,7;
+  ((T:bool) ==> ((F:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (T:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (T:bool)) [9] by REWRITE_TAC [];
+  ((T:bool) ==> ((F:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (F:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (F:bool)) [10] by REWRITE_TAC [];
+  ((T:bool) ==> ((F:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((T:bool) \/ ~(T:bool) \/ (t:bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),9,10;
+  ((T:bool) ==> ((F:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (T:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (T:bool)) [12] by REWRITE_TAC [];
+  ((T:bool) ==> ((F:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (F:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (F:bool)) [13] by REWRITE_TAC [];
+  ((T:bool) ==> ((F:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((F:bool) \/ ~(T:bool) \/ (t:bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),12,13;
+  ((T:bool) ==> ((F:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(T:bool) \/ (t:bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),11,14;
+  ((T:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((y:bool) \/ ~(T:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(T:bool) \/ (t:bool)) [16]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),8,15;
+  ((F:bool) ==> ((T:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (T:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (T:bool)) [17] by REWRITE_TAC [];
+  ((F:bool) ==> ((T:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (F:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (F:bool)) [18] by REWRITE_TAC [];
+  ((F:bool) ==> ((T:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (t:bool)) [19]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),17,18;
+  ((F:bool) ==> ((T:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (T:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (T:bool)) [20] by REWRITE_TAC [];
+  ((F:bool) ==> ((T:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (F:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (F:bool)) [21] by REWRITE_TAC [];
+  ((F:bool) ==> ((T:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (t:bool)) [22]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),20,21;
+  ((F:bool) ==> ((T:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((T:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(F:bool) \/ (t:bool)) [23]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),19,22;
+  ((F:bool) ==> ((F:bool) \/ (T:bool)) = ((T:bool) \/ (T:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (T:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (T:bool)) [24] by REWRITE_TAC [];
+  ((F:bool) ==> ((F:bool) \/ (F:bool)) = ((T:bool) \/ (F:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (F:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (F:bool)) [25] by REWRITE_TAC [];
+  ((F:bool) ==> ((F:bool) \/ (t:bool)) = ((T:bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((T:bool) \/ ~(F:bool) \/ (t:bool)) [26]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),24,25;
+  ((F:bool) ==> ((F:bool) \/ (T:bool)) = ((F:bool) \/ (T:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (T:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (T:bool)) [27] by REWRITE_TAC [];
+  ((F:bool) ==> ((F:bool) \/ (F:bool)) = ((F:bool) \/ (F:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (F:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (F:bool)) [28] by REWRITE_TAC [];
+  ((F:bool) ==> ((F:bool) \/ (t:bool)) = ((F:bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((F:bool) \/ ~(F:bool) \/ (t:bool)) [29]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),27,28;
+  ((F:bool) ==> ((F:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((F:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(F:bool) \/ (t:bool)) [30]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y':bool")),26,29;
+  ((F:bool) ==> ((y:bool) \/ (t:bool)) = ((y':bool) \/ (t:bool))) =
+  ((y:bool) \/ ~(F:bool) \/ (t:bool)) =
+  ((y':bool) \/ ~(F:bool) \/ (t:bool)) [31]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),23,30;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),16,31;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* IMP_EQ_EQ_EQ_NOT_OR = |- (x ==> (t = t')) = ((~x \/ t) = (~x \/ t'))       *)
 (*----------------------------------------------------------------------------*)
 
 let IMP_EQ_EQ_EQ_NOT_OR =
- prove
+ Miz3_inline.prove
   (`(x ==> (t = t')) = ((~x \/ t) = (~x \/ t'))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `t:bool` THEN
-   BOOL_CASES_TAC `t':bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:239:4:IMP_EQ_EQ_EQ_NOT_OR:0", {miz|parameter t x t' be bool;
+((x:bool) ==> (t:bool) = (t':bool)) =
+(~(x:bool) \/ (t:bool)) =
+(~(x:bool) \/ (t':bool)) [1]
+proof
+  ((T:bool) ==> (T:bool) = (T:bool)) =
+  (~(T:bool) \/ (T:bool)) =
+  (~(T:bool) \/ (T:bool)) [2] by REWRITE_TAC [];
+  ((T:bool) ==> (T:bool) = (F:bool)) =
+  (~(T:bool) \/ (T:bool)) =
+  (~(T:bool) \/ (F:bool)) [3] by REWRITE_TAC [];
+  ((T:bool) ==> (T:bool) = (t':bool)) =
+  (~(T:bool) \/ (T:bool)) =
+  (~(T:bool) \/ (t':bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),2,3;
+  ((T:bool) ==> (F:bool) = (T:bool)) =
+  (~(T:bool) \/ (F:bool)) =
+  (~(T:bool) \/ (T:bool)) [5] by REWRITE_TAC [];
+  ((T:bool) ==> (F:bool) = (F:bool)) =
+  (~(T:bool) \/ (F:bool)) =
+  (~(T:bool) \/ (F:bool)) [6] by REWRITE_TAC [];
+  ((T:bool) ==> (F:bool) = (t':bool)) =
+  (~(T:bool) \/ (F:bool)) =
+  (~(T:bool) \/ (t':bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),5,6;
+  ((T:bool) ==> (t:bool) = (t':bool)) =
+  (~(T:bool) \/ (t:bool)) =
+  (~(T:bool) \/ (t':bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),4,7;
+  ((F:bool) ==> (T:bool) = (T:bool)) =
+  (~(F:bool) \/ (T:bool)) =
+  (~(F:bool) \/ (T:bool)) [9] by REWRITE_TAC [];
+  ((F:bool) ==> (T:bool) = (F:bool)) =
+  (~(F:bool) \/ (T:bool)) =
+  (~(F:bool) \/ (F:bool)) [10] by REWRITE_TAC [];
+  ((F:bool) ==> (T:bool) = (t':bool)) =
+  (~(F:bool) \/ (T:bool)) =
+  (~(F:bool) \/ (t':bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),9,10;
+  ((F:bool) ==> (F:bool) = (T:bool)) =
+  (~(F:bool) \/ (F:bool)) =
+  (~(F:bool) \/ (T:bool)) [12] by REWRITE_TAC [];
+  ((F:bool) ==> (F:bool) = (F:bool)) =
+  (~(F:bool) \/ (F:bool)) =
+  (~(F:bool) \/ (F:bool)) [13] by REWRITE_TAC [];
+  ((F:bool) ==> (F:bool) = (t':bool)) =
+  (~(F:bool) \/ (F:bool)) =
+  (~(F:bool) \/ (t':bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),12,13;
+  ((F:bool) ==> (t:bool) = (t':bool)) =
+  (~(F:bool) \/ (t:bool)) =
+  (~(F:bool) \/ (t':bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* IMP_NOT_EQ_EQ_EQ_OR = |- (~x ==> (t = t')) = ((x \/ t) = (x \/ t'))        *)
 (*----------------------------------------------------------------------------*)
 
 let IMP_NOT_EQ_EQ_EQ_OR =
- prove
+ Miz3_inline.prove
   (`(~x ==> (t = t')) = ((x \/ t) = (x \/ t'))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `t:bool` THEN
-   BOOL_CASES_TAC `t':bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/rewrite_rules.ml:251:4:IMP_NOT_EQ_EQ_EQ_OR:0", {miz|parameter t x t' be bool;
+(~(x:bool) ==> (t:bool) = (t':bool)) =
+((x:bool) \/ (t:bool)) =
+((x:bool) \/ (t':bool)) [1]
+proof
+  (~(T:bool) ==> (T:bool) = (T:bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (T:bool)) [2] by REWRITE_TAC [];
+  (~(T:bool) ==> (T:bool) = (F:bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (F:bool)) [3] by REWRITE_TAC [];
+  (~(T:bool) ==> (T:bool) = (t':bool)) =
+  ((T:bool) \/ (T:bool)) =
+  ((T:bool) \/ (t':bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),2,3;
+  (~(T:bool) ==> (F:bool) = (T:bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (T:bool)) [5] by REWRITE_TAC [];
+  (~(T:bool) ==> (F:bool) = (F:bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (F:bool)) [6] by REWRITE_TAC [];
+  (~(T:bool) ==> (F:bool) = (t':bool)) =
+  ((T:bool) \/ (F:bool)) =
+  ((T:bool) \/ (t':bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),5,6;
+  (~(T:bool) ==> (t:bool) = (t':bool)) =
+  ((T:bool) \/ (t:bool)) =
+  ((T:bool) \/ (t':bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),4,7;
+  (~(F:bool) ==> (T:bool) = (T:bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (T:bool)) [9] by REWRITE_TAC [];
+  (~(F:bool) ==> (T:bool) = (F:bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (F:bool)) [10] by REWRITE_TAC [];
+  (~(F:bool) ==> (T:bool) = (t':bool)) =
+  ((F:bool) \/ (T:bool)) =
+  ((F:bool) \/ (t':bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),9,10;
+  (~(F:bool) ==> (F:bool) = (T:bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (T:bool)) [12] by REWRITE_TAC [];
+  (~(F:bool) ==> (F:bool) = (F:bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (F:bool)) [13] by REWRITE_TAC [];
+  (~(F:bool) ==> (F:bool) = (t':bool)) =
+  ((F:bool) \/ (F:bool)) =
+  ((F:bool) \/ (t':bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t':bool")),12,13;
+  (~(F:bool) ==> (t:bool) = (t':bool)) =
+  ((F:bool) \/ (t:bool)) =
+  ((F:bool) \/ (t':bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "t:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* T_OR = |- T \/ t = T                                                       *)
@@ -263,7 +685,15 @@ let IMP_NOT_EQ_EQ_EQ_OR =
 (* OR_F = |- t \/ F = t                                                       *)
 (*----------------------------------------------------------------------------*)
 
-let [T_OR;OR_T;F_OR;OR_F;_] = CONJUNCTS (SPEC_ALL OR_CLAUSES);;
+let [T_OR;OR_T;F_OR;OR_F;_] = [(Miz3_inline.theorem "@binding:Boyer_Moore/rewrite_rules.ml:266:5:T_OR:0" {miz|parameter t be bool;
+((T:bool) \/ (t:bool)) = (T:bool) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL OR_CLAUSES)) 0)";
+|miz});(Miz3_inline.theorem "@binding:Boyer_Moore/rewrite_rules.ml:266:10:OR_T:0" {miz|parameter t be bool;
+((t:bool) \/ (T:bool)) = (T:bool) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL OR_CLAUSES)) 1)";
+|miz});(Miz3_inline.theorem "@binding:Boyer_Moore/rewrite_rules.ml:266:15:F_OR:0" {miz|parameter t be bool;
+((F:bool) \/ (t:bool)) = (t:bool) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL OR_CLAUSES)) 2)";
+|miz});(Miz3_inline.theorem "@binding:Boyer_Moore/rewrite_rules.ml:266:20:OR_F:0" {miz|parameter t be bool;
+((t:bool) \/ (F:bool)) = (t:bool) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL OR_CLAUSES)) 3)";
+|miz});(List.nth (CONJUNCTS (SPEC_ALL OR_CLAUSES)) 4)];;
 
 (*----------------------------------------------------------------------------*)
 (* UNDER_DISJ_DISCH : term -> thm -> thm                                      *)

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Load rewritten developments in a fresh HOL and compare every embedded sequent."""
+import argparse
+from hashlib import md5, sha256
+import json
+from pathlib import Path
+import tempfile
+from zipfile import ZipFile
+
+from run_hol_miz3 import session, ml_string
+
+def bootstrap(tree, temporary):
+    """Supply the ordinary core while constructing the checker that uses it."""
+    host=Path(temporary)/'hol'; host.mkdir()
+    with ZipFile(tree/'miz3-reference/bootstrap.zip') as archive:
+        original=set(archive.namelist())
+        for name in original:
+            target=host/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(archive.read(name))
+    for path in tree.iterdir():
+        target=host/path.name
+        if not target.exists():
+            target.symlink_to(path,target_is_directory=path.is_dir())
+        elif target.is_dir():
+            for entry in path.iterdir():
+                if not (target/entry.name).exists():
+                    (target/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())
+    return host
+
+def verification_meta(tree, reference, work, loads, expected):
+    targets=sorted(set(expected if expected is not None else loads))
+    meta=dict(files={f:sha256((tree/f).read_bytes()).hexdigest() for f in targets},
+              loads=loads,source_commit=(reference/'revision.txt').read_text().strip())
+    (work/'verification.json').write_text(json.dumps(meta,indent=2)+'\n')
+
+def source_view(tree,stock,work):
+    """Make absolute and relative source loads see the same rewritten tree."""
+    if (tree/'hol.ml').is_file(): return tree
+    if stock is None: raise ValueError('A sparse staging tree needs a stock checkout')
+    view=work/'checkout'
+    def merge(target,original,revised):
+        if revised.is_dir() and original.is_dir():
+            target.mkdir(exist_ok=True)
+            names={p.name for p in revised.iterdir()} | {p.name for p in original.iterdir()}
+            for name in sorted(names- {'.git'}):
+                merge(target/name,original/name,revised/name)
+        else:
+            chosen=revised if revised.exists() else original
+            if not target.is_symlink(): target.symlink_to(chosen,target_is_directory=chosen.is_dir())
+    merge(view,stock,tree)
+    return view
+
+
+def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock=None, step_seconds=None):
+    rows=[json.loads(line) for line in (reference/'correspondence.jsonl').read_text().splitlines()]
+    targets=set(expected if expected is not None else loads)
+    required={r['selector'] for r in rows if r['file'] in targets}
+    if not required: raise ValueError(f'No embedded proofs in requested files {targets}')
+    # One binary file allows exact comparisons without thousands of filesystem blocks.
+    with ZipFile(reference/'original-sequents.zip') as z,(work/'expected.bin').open('wb') as stream:
+        for r in rows:
+            i=r['selector']
+            s=z.read(md5(i.encode()).hexdigest()+'.sequent')
+            stream.write((str(int(i in required))+'\t'+i+'\t'+str(len(s))+'\n').encode()+s)
+    support=runtime or (tree if (tree/'miz3/miz3_inline.ml').is_file() else stock)
+    if support is None or not (support/'miz3/miz3_inline.ml').is_file():
+        raise ValueError('The selected tree or runtime must include the Miz3 inline checker')
+    # Add only the runtime overlay first: its own dependency Examples/holby.ml
+    # must be bootstrapped before any converted proof calls Miz3_inline.
+    overlay=work/'runtime'
+    overlay.mkdir(exist_ok=True)
+    if not (overlay/'miz3').exists(): (overlay/'miz3').symlink_to(support/'miz3',target_is_directory=True)
+    runtime_files=['make.ml','miz3.ml','miz3_hol_jobs.ml','miz3_hol_recheck.ml','miz3_inline.ml']
+    runtime_paths=';'.join('('+ml_string(name)+','+ml_string(overlay/'miz3'/name)+')' for name in runtime_files)
+    text='Unix.putenv "MIZ3_BATCH" "1";;\n'
+    text+=f'let miz3_runtime () = List.map (fun (name,path) -> name,Digest.to_hex(Digest.file path)) [{runtime_paths}];;\n'
+    text+='let miz3_runtime_at_load = miz3_runtime ();;\n'
+    text+=f'load_path := {ml_string(overlay)} :: !load_path;;\nneeds "miz3/miz3_inline.ml";;\n'
+    text+='if miz3_runtime () <> miz3_runtime_at_load then failwith "Miz3 runtime changed during load";;\n'
+    text+=f'let () = let oc=open_out {ml_string(work/"runtime.tsv")} in Fun.protect ~finally:(fun () -> close_out oc) (fun () -> List.iter (fun (name,digest) -> Printf.fprintf oc "%s\\t%s\\n" name digest) miz3_runtime_at_load);;\n'
+
+    if step_seconds is not None:
+        if step_seconds<1:raise ValueError('step_seconds must be positive')
+        text+=f'timeout := {int(step_seconds)};;\n'
+    facts=reference/'prerequisites'
+    if (facts/'order.txt').is_file():
+        ids=(facts/'order.txt').read_text().splitlines()
+        text+='List.iter (Miz3_inline.prerequisite '+ml_string(facts)+') ['+';'.join(map(ml_string,ids))+'];;\n'
+    text+='let miz3_expected = Hashtbl.create 4096 and miz3_required = Hashtbl.create 1024;;\n'
+    text+=f'let miz3_oc = open_out_bin {ml_string(work/"embedded.tsv")};;\n'
+    text+='''let () = let ic=open_in_bin EXPECTED in
+  Fun.protect ~finally:(fun () -> close_in ic) (fun () ->
+    try while true do
+      let row=input_line ic in match String.split_on_char '\\t' row with
+       | [required;id;size] -> let s=really_input_string ic (int_of_string size) in
+          Hashtbl.add miz3_expected id s; if required="1" then Hashtbl.add miz3_required id ()
+       | _ -> failwith "bad sequent index"
+    done with End_of_file -> ());;
+let () = Miz3_inline.on_checked := (fun id th ->
+  if Miz3_hol_recheck.sequent th <> Hashtbl.find miz3_expected id then
+    failwith ("different original sequent at " ^ id);
+  Hashtbl.remove miz3_required id;
+  output_string miz3_oc (id ^ "\\tchecked\\n"); flush miz3_oc);;
+'''.replace('EXPECTED',ml_string(work/'expected.bin'))
+    visible=source_view(tree,stock or runtime,work)
+    text+=f'hol_dir := {ml_string(visible)};;\nSys.chdir {ml_string(visible)};;\nload_path := {ml_string(visible)} :: !load_path;;\n'
+    # Existing core declarations in the stock bootstrap have different file
+    # digests. Prevent a development's needs from redeclaring their constants.
+    foundation=sorted({r['file'] for r in rows if '/' not in r['file']})
+    for f in foundation:
+        text+=f'if List.exists (fun (n,_) -> n={ml_string(f)}) !loaded_files then loaded_files := ({ml_string(f)},Digest.file {ml_string(tree/f)}) :: !loaded_files;;\n'
+    text+=f'let () = if Hashtbl.length miz3_required <> {len(required)} || Hashtbl.length miz3_expected <> {len(rows)} then failwith "incomplete reference inventory";\n'+''.join('needs '+ml_string(f)+';\n' for f in loads)
+    text+='if Hashtbl.length miz3_required<>0 then failwith ("missing embedded source bindings: " ^ string_of_int (Hashtbl.length miz3_required)); close_out miz3_oc; print_endline "MIZ3_INLINE_COMPLETE";;\n'
+    return text
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--host',type=Path,help='alternative built, pinned stock HOL Light checkout')
+    p.add_argument('--runtime',type=Path,help='checkout providing the Miz3 importer and inline checker')
+    p.add_argument('--tree',type=Path,default=Path(__file__).resolve().parents[1])
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--load',action='append',required=True)
+    p.add_argument('--step-seconds',type=int,help='Miz3 time budget for a source justification')
+    p.add_argument('--expect',action='append',help='source files whose embedded bindings must all run')
+    args=p.parse_args()
+    args.out.mkdir(parents=True,exist_ok=True)
+    if any(args.out.iterdir()):p.error('choose an empty output directory')
+    tree=args.tree.resolve(); work=args.out.resolve()
+    code=verify_script(tree,tree/'miz3-reference',work,args.load,args.expect,
+                       stock=args.host.resolve() if args.host else None,
+                       runtime=args.runtime.resolve() if args.runtime else None,
+                       step_seconds=args.step_seconds)
+    with tempfile.TemporaryDirectory(prefix='miz3-core-') as tmp:
+        host=args.host.resolve() if args.host else bootstrap(tree,tmp)
+        if not (host/'ocaml-hol').is_file(): p.error('build the checkout with make or provide --host')
+        session(host,'use_file_raise_failure := true;;\n'+code,work/'inline.log','MIZ3_INLINE_COMPLETE')
+    verification_meta(tree,tree/'miz3-reference',work,args.load,args.expect)
+    (work/'verified.ok').touch()
+    print(f'{len((work/"embedded.tsv").read_text().splitlines())} embedded proof evaluations matched their original sequents')

@@ -1,0 +1,9 @@
+selector	producer	independent_checker	run	detail
+@binding:miz3/Samples/forster.ml:157:4:FORSTER_PUZZLE_2:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/forster.ml:315:4:FORSTER_PUZZLE_4:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/forster.ml:369:4:num_MONO_LT_SUC:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/forster.ml:376:4:FORSTER_PUZZLE_5:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/forster.ml:5:4:FORSTER_PUZZLE_1:0	checked		runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/	upstream-miz3
+@binding:miz3/Samples/robbins.ml:110:4:ROBBINS:0	checked		runs/repair-wave-37-native-samples/868b1a1961926cfc7871/	upstream-miz3
+@binding:miz3/Samples/robbins.ml:7:4:ROBBINS:0	checked		runs/repair-wave-37-native-samples/868b1a1961926cfc7871/	upstream-miz3

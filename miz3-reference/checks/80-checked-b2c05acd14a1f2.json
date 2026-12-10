@@ -1,0 +1,10 @@
+{
+  "files": {
+    "RichterHilbertAxiomGeometry/HilbertAxiom_read.ml": "b398ca2f1560b5665c045ff0701999a7efc99a87fdc21e575eaa4c0ae5e0785d",
+    "RichterHilbertAxiomGeometry/readable.ml": "ca84e4d934dfa9065cb3fcdefc403e5ce9db4c94761670448b22ad8dcebdbbf3"
+  },
+  "loads": [
+    "RichterHilbertAxiomGeometry/HilbertAxiom_read.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

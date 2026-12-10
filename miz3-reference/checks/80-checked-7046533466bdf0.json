@@ -1,0 +1,9 @@
+{
+  "files": {
+    "100/quartic.ml": "c53ebb48f29c03f99c535a11544602df3061cfbf99227bd65502b4ae6e1c6e26"
+  },
+  "loads": [
+    "100/quartic.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

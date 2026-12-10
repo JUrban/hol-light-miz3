@@ -1,0 +1,2 @@
+selector	stock_sequent_sha256	upstream_proof_sha256	report
+@binding:miz3/Samples/tobias.ml:8:4:TOBIAS:0	28eb024f07adce5c7abece1fdbd15896aa43db1aa42940907e507ef07983c134	937975d201ef3a3f5b71831b5fb3e253b5ca28f69df6cf6a742b5fc43eb4b4cd	runs/repair-wave-45-tobias-stock/stock/stock-comparison/result.json

@@ -1,0 +1,604 @@
+(* An additional HOL Light input reader for Wiedijk's miz3_of_hol.ml.
+   HOL's own parser retains quotations, string arguments and lexical bindings.
+   The proof tree, proof steps, labels and pretty-printer are upstream Miz3. *)
+
+needs "miz3/miz3_of_hol.ml";;
+needs "miz3/miz3_parse_scope.ml";;
+needs "miz3/miz3_source_expression.ml";;
+
+module Miz3_input_values = struct
+  let result : (term * script_step list) option ref = ref None
+  let exception_text : string option ref = ref None
+  let protect f = try f () with ex ->
+    exception_text := Some (Printexc.to_string ex); raise ex
+  let leaf text tactic = [Tac(text,tactic)]
+  let parallel head branches = head @ [Par branches]
+  let store goal steps = result := Some(goal,steps)
+  let readable goal name tactic script =
+    let source = Printf.sprintf "%s %S" name script in
+    store goal (leaf source (tactic script))
+  let rule text th = store (concl th) (leaf text (MIZ3_HOL_RULE th))
+end;;
+
+module Miz3_hol_input = struct
+  open Parsetree
+  open Ast_helper
+  open Asttypes
+
+  type layout = Single | Tuple | Fixed_list
+  type binding = {rhs:expression; pattern:pattern; index:int; names:string list; layout:layout;
+                  transcript:(expression * expression list) option}
+  type imported = Sketch of string * step | Native of string | Declaration of string * string
+  let files = Hashtbl.create 32
+
+  let rec list_vars p = match p.ppat_desc with
+    | Ppat_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
+    | Ppat_construct({Location.txt=Longident.Lident "::";_},
+        Some([],{ppat_desc=Ppat_tuple [h;t];_})) ->
+        let name=match h.ppat_desc with
+          | Ppat_var n -> Some n
+          | Ppat_any -> Some (Location.mkloc "_" h.ppat_loc)
+          | _ -> None in
+        Option.bind name (fun n -> Option.map (fun ns -> n::ns) (list_vars t))
+    | _ -> None
+
+  let read file =
+    let table = Hashtbl.create 128 in
+    let local name loc rhs =
+      let pos=loc.Location.loc_start in
+      let pattern=Pat.var ~loc (Location.mkloc name loc) in
+      Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
+        {rhs;pattern;index=0;names=[name];layout=Single;transcript=None};
+      rhs in
+    let unit_arg = function
+      | {pexp_desc=Pexp_construct({Location.txt=Longident.Lident "()";_},None);_} -> true
+      | _ -> false in
+    let rec scan scope active items = List.iter (fun item ->
+      let before = !active in
+      active := (match item.pstr_desc with
+        | Pstr_eval(e,_) -> (match Miz3_source_expression.call e [],before with
+            | (("g"|"interactive_goal"),[_]),_ -> Some(e,[])
+            | (("e"|"interactive_proof"),[_]),Some(goal,steps) -> Some(goal,e::steps)
+            | ("b",[u]),Some(goal,_::steps) when unit_arg u -> Some(goal,steps)
+            | ("p",[u]),state when unit_arg u -> state
+            | _ -> None)
+        | _ -> None);
+      match item.pstr_desc with
+      | Pstr_eval(e,_) when scope=[] -> ignore(Miz3_source_expression.initial_expression_proofs local e)
+      | Pstr_value (_,bindings) -> List.iter (fun b ->
+          if scope=[] then ignore(Miz3_source_expression.initial_local_proofs local b);
+          let transcript = match Miz3_source_expression.call b.pvb_expr [],before with
+            | ("top_thm",[u]),Some(goal,(_::_ as steps)) when unit_arg u ->
+                Some(goal,List.rev steps)
+            | _ -> None in
+          let rec tuple_vars p = match p.ppat_desc with
+            | Ppat_var n -> [n] | Ppat_tuple ps -> List.concat_map tuple_vars ps
+            | _ -> [] in
+          let layout,vs = match b.pvb_pat.ppat_desc with
+            | Ppat_var n -> Single,[n]
+            | Ppat_tuple _ -> Tuple,tuple_vars b.pvb_pat
+            | _ -> Fixed_list,Option.value (list_vars b.pvb_pat) ~default:[] in
+          let names = List.map (fun v -> v.Location.txt) vs in
+          List.iteri (fun index v -> if v.Location.txt <> "_" then
+            let name = String.concat "." (scope @ [v.Location.txt]) in
+            let pos = v.Location.loc.Location.loc_start in
+            Hashtbl.replace table (pos.Lexing.pos_lnum,pos.Lexing.pos_cnum-pos.Lexing.pos_bol,name)
+              {rhs=b.pvb_expr;pattern=b.pvb_pat;index;names;layout;transcript}) vs) bindings
+      | Pstr_module b -> (match b.pmb_name.Location.txt with
+          | Some name -> scan_module (scope @ [name]) b.pmb_expr | None -> ())
+      | _ -> ()) items
+    and scan_module scope m = match m.pmod_desc with
+      | Pmod_structure items -> scan scope (ref None) items
+      | Pmod_constraint (inner,_) -> scan_module scope inner
+      | _ -> () in
+    let ch = open_in_bin file in
+    Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
+      let buf = Lexing.from_channel ch in
+      Location.init buf file;
+      let active = ref None in
+      List.iter (function Ptop_def st -> scan [] active (Miz3_source_expression.rewrite st)
+                        | _ -> active := None) (!Toploop.parse_use_file buf));
+    table
+
+  (* Retain the real RHS for source offsets. Resolve historical tactic names
+     in the original interactive expressions before compiling them. *)
+  let input_expression b = match b.transcript with
+    | None -> b.rhs
+    | Some(goal,steps) -> Exp.tuple ~loc:b.rhs.pexp_loc (goal::steps)
+
+  let bindings file = match Hashtbl.find_opt files file with
+    | Some b -> b
+    | None -> let b = read file in Hashtbl.add files file b; b
+
+  (* A file can give an existing conversion a local name. Require a direct
+     source alias and the same OCaml function in the theorem's environment. *)
+  let conversion_alias file rhs = match rhs.pexp_desc with
+    | Pexp_apply(({pexp_desc=Pexp_ident {Location.txt=Longident.Lident head;_};_} as f),args) ->
+        let value name =
+          let path,_ = Env.lookup_value ~use:false ~loc:Location.none
+            (Longident.Lident name) !Toploop.toplevel_env in
+          Toploop.eval_value_path !Toploop.toplevel_env path in
+        let alias = Hashtbl.fold (fun (_,_,name) (b:binding) found ->
+          let pos = b.rhs.pexp_loc.Location.loc_end.Lexing.pos_cnum in
+          if name=head && pos<=rhs.pexp_loc.Location.loc_start.Lexing.pos_cnum &&
+             (match found with None -> true | Some(other,_) -> other<pos)
+          then Some(pos,b) else found) (bindings file) None in
+        (match alias with
+         | Some(_,{layout=Single;rhs={pexp_desc=Pexp_ident ({Location.txt=Longident.Lident target;_} as id);_};_})
+             when String.ends_with ~suffix:"_CONV" target ->
+             (try if value head == value target then
+                Some {rhs with pexp_desc=Pexp_apply({f with pexp_desc=Pexp_ident id},args)}
+              else None with Env.Error _ | Not_found -> None)
+         | _ -> None)
+    | _ -> None
+
+  let ident s = Exp.ident (Location.mknoloc (Longident.Lident s))
+  (* Read a theorem inside a module as it was written there, and make its
+     module-local references explicit for a standalone by-clause. Compiler
+     paths distinguish these references from locals introduced by let/fun. *)
+  let qualify_rhs name rhs =
+    match List.rev (String.split_on_char '.' name) with
+    | _::(_::_ as enclosing) ->
+        let env = !Toploop.toplevel_env in
+        let modules = List.rev enclosing in
+        let rec opens prefix env = function
+          | [] -> env
+          | m::rest ->
+              let prefix = prefix @ [m] in
+              let lid = Option.get (Longident.unflatten prefix) in
+              let p,_ = Env.lookup_module ~use:false ~loc:Location.none lid env in
+              match Env.open_signature Override p env with
+              | Ok env' -> opens prefix env' rest | Error _ -> failwith ("cannot open " ^ m) in
+        let typed = Typecore.type_expression (opens [] env modules) rhs in
+        let refs = Hashtbl.create 8 in
+        let visit self e =
+          (match e.Typedtree.exp_desc with
+           | Typedtree.Texp_ident((Path.Pdot _ as path),loc,_) ->
+               (match Longident.unflatten (String.split_on_char '.' (Path.name path)) with
+                | Some lid when lid <> loc.Location.txt ->
+                    (try let outer,_ = Env.lookup_value ~use:false ~loc:loc.Location.loc lid env in
+                         if Path.same outer path then Hashtbl.replace refs (e.Typedtree.exp_loc,loc.Location.txt) lid
+                     with Env.Error _ | Not_found -> ())
+                | _ -> ())
+           | _ -> ()); Tast_iterator.default_iterator.expr self e in
+        let t = {Tast_iterator.default_iterator with expr=visit} in t.expr t typed;
+        let replace self e = match e.pexp_desc with
+          | Pexp_ident loc when Hashtbl.mem refs (e.pexp_loc,loc.Location.txt) ->
+              {e with pexp_desc=Pexp_ident {loc with Location.txt=Hashtbl.find refs (e.pexp_loc,loc.Location.txt)}}
+          | _ -> Ast_mapper.default_mapper.expr self e in
+        let mapper = {Ast_mapper.default_mapper with expr=replace} in mapper.expr mapper rhs
+    | _ -> rhs
+  let call fn args = Exp.apply fn (List.map (fun x -> Nolabel,x) args)
+  let nth e i = call (Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "List","nth"))))
+                     [e;Exp.constant (Const.int i)]
+  let helper s = Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Miz3_input_values",s)))
+
+  (* An old source file may choose a different numeral or infix overload
+     from the session which will read the generated proof. Preserve the
+     original spelling when it still denotes the same term there. *)
+  let syntax = Miz3_parse_scope.snapshot
+  let reader_syntax = ref (syntax ())
+  let changed_fixity = ref false
+  let different_fixity (_,_,_,_,_,earlier,_) (_,_,_,_,_,later,_) =
+    List.exists (fun (symbol,fixity) -> match List.assoc_opt symbol later with
+      | Some other -> other<>fixity | None -> false) earlier
+  let with_syntax = Miz3_parse_scope.with_syntax
+
+  let printed_quote s =
+    if Miz3_parse_scope.same !reader_syntax (syntax ()) then s
+    else try
+      let source = syntax () in
+      let original = parse_term s in
+      with_syntax !reader_syntax (fun () ->
+        let matches q =
+          let parse () = try aconv original (parse_term q)
+                         with Failure _ | Noparse -> false in
+          parse () && (q=s || with_syntax source parse) in
+        if matches s then s else
+        let rev0 = !reverse_interface_mapping and types = !print_types_of_subterms in
+        reverse_interface_mapping := false; print_types_of_subterms := 2;
+        Fun.protect ~finally:(fun () -> reverse_interface_mapping := rev0;
+          print_types_of_subterms := types) (fun () ->
+          let t = miz3_printable_term original in
+          let q = string_of_term t in
+          if matches q then q else
+          let q = Format.asprintf "%a" miz3_explicit_term t in
+          if matches q then q else s))
+    with Failure _ | Noparse -> s
+
+  let text e =
+    (* HOL adds alphabetic infixes to OCaml. Pprintast prints their names in
+       prefix applications without parentheses, which HOL rejects on read-back.
+       Adjust only identifier expressions in this printing copy of the AST. *)
+    let base = Ast_mapper.default_mapper in
+    let expr self e = match e.pexp_desc with
+      | Pexp_apply(({pexp_desc=Pexp_ident {Location.txt=Longident.Lident "parse_term";_};_} as f),
+                   [Nolabel,({pexp_desc=Pexp_constant(Pconst_string(s,_,_));_} as arg)]) ->
+          let q = printed_quote s in
+          if q=s then e else
+          {e with pexp_desc=Pexp_apply(f,[Nolabel,{arg with pexp_desc=Pexp_constant(Const.string q)}])}
+      | Pexp_ident ({Location.txt=Longident.Lident ("o" | "upto" as op);_} as loc) ->
+          {e with pexp_desc=Pexp_ident {loc with Location.txt=Longident.Lident ("(" ^ op ^ ")")}}
+      | _ -> base.expr self e in
+    let mapper = {base with expr=expr} in
+    Format.asprintf "%a" Pprintast.expression (mapper.expr mapper e)
+  let str s = Exp.constant (Const.string s)
+  let rec arguments e args = match e.pexp_desc with
+    | Pexp_apply(f,xs) when List.for_all (fun (l,_) -> l=Nolabel) xs ->
+        arguments f (List.map snd xs @ args)
+    | Pexp_ident {Location.txt=Longident.Lident n;_} -> n,args
+    | _ -> "",args
+  let rec list_items e = match e.pexp_desc with
+    | Pexp_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
+    | Pexp_construct({Location.txt=Longident.Lident "::";_},Some {pexp_desc=Pexp_tuple [h;t];_}) ->
+        Option.map (fun rest -> h::rest) (list_items t)
+    | _ -> None
+  let list es =
+    let lid s = Location.mknoloc (Longident.Lident s) in
+    List.fold_right (fun e rest -> Exp.construct (lid "::") (Some(Exp.tuple [e;rest]))) es
+      (Exp.construct (lid "[]") None)
+
+  (* Compile the original tactic closures in one phrase. Keep local let
+     values in scope both for execution and in the rendered Miz3 justification. *)
+  let uses bs expr =
+    let names = List.filter_map (fun b -> match b.pvb_pat.ppat_desc with
+      | Ppat_var n -> Some n.Location.txt | _ -> None) bs in
+    if List.length names <> List.length bs then true else
+    let used = ref false and base = Ast_iterator.default_iterator in
+    let visit self e =
+      (match e.pexp_desc with
+       | Pexp_ident {Location.txt=Longident.Lident n;_} when List.mem n names -> used := true
+       | _ -> ());
+      if not !used then base.expr self e in
+    let iter = {base with expr=visit} in iter.expr iter expr; !used
+
+  let protected_tactic code =
+    let reserved = List.exists (function _,Ident "let",_ -> true
+      | _,Resword w,_ -> List.mem w mizar_words | _ -> false) (lex2 code) in
+    if reserved then "exec_tactic " ^ Printf.sprintf "%S" code else code
+
+  let rec script wrap e =
+    let leaf x =
+      let printed = wrap x in
+      let code = text printed in
+      (* Miz3 reserves "let" even inside parentheses in a by-clause.
+         Quote scoped OCaml tactics using Miz3's existing evaluator. *)
+      let label = protected_tactic code in
+      call (helper "leaf") [str label;x] in
+    match e.pexp_desc,arguments e [] with
+    | Pexp_let(r,bs,body),_ ->
+        let scope x = {e with pexp_desc=Pexp_let(r,bs,x)} in
+        scope (script (fun x -> wrap (if uses bs x then scope x else x)) body)
+    | _,("then_",[a;_]) when fst (arguments a [])="META_EXISTS_TAC" ->
+        (* Its witness is a HOL metavariable instantiated by the following
+           tactic. A separate Miz3 claim would freeze it as a free variable. *)
+        leaf e
+    | _,("then_",[a;b]) -> call (ident "@") [script wrap a;leaf b]
+    | _,("thenl_",[a;b]) -> (match list_items b with
+        | Some branches -> call (helper "parallel") [script wrap a;list (List.map (script wrap) branches)]
+        | None -> leaf e)
+    | _ -> leaf e
+
+  (* Replaying a theorem in an earlier OCaml environment requires only this
+     fresh module in addition to the names visible in the original source. *)
+  let with_values current f =
+    let source = !Toploop.toplevel_env in
+    let add env name =
+      let path,decl = Env.lookup_module ~use:false ~loc:Location.none
+        (Longident.Lident name) current in
+      match path with
+      | Path.Pident key -> Env.add_module_declaration ~check:false key Types.Mp_present decl env
+      | _ -> failwith "unexpected Miz3 value module" in
+    Toploop.toplevel_env := List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"];
+    Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source) f
+
+  let execute expression =
+    Miz3_input_values.result := None;
+    Miz3_input_values.exception_text := None;
+    let buf = Buffer.create 200 in
+    let fmt = Format.formatter_of_buffer buf in
+    let expression = call (helper "protect")
+      [Exp.fun_ Nolabel None (Pat.any ()) expression] in
+    let ok = Toploop.execute_phrase false fmt (Ptop_def [Str.eval expression]) in
+    Format.pp_print_flush fmt ();
+    match ok,!Miz3_input_values.result with
+    | true,Some x -> Miz3_input_values.result := None; x
+    | _ -> failwith ("Miz3 HOL input compilation: " ^
+        Option.value !Miz3_input_values.exception_text ~default:(Buffer.contents buf))
+
+  let tree goal steps =
+    let t = prooftree_of_script ([],goal) steps in
+    let rec closed = function Open_goal _ -> false | Prooftree(_,_,ts) -> List.for_all closed ts in
+    if not (closed t) then failwith "Miz3 replay left an open HOL goal";
+    t
+  let proof ?expected ?(scope=Fun.id) ?(printed=Fun.id) goal tac =
+    let tm,steps = execute (scope (call (helper "store") [goal;script printed tac])) in
+    let tm = match expected with
+      | Some original when not (aconv tm original) ->
+          (* HOL invents fresh type variable names for unconstrained types.
+             Use the source names only after checking a bijective renaming. *)
+          let _,_,tys = term_match [] tm original in
+          if List.for_all (fun (t,_) -> is_vartype t) tys &&
+             List.length (type_vars_in_term tm) = List.length (type_vars_in_term original) &&
+             aconv (inst tys tm) original then original else failwith "source quotation changed"
+      | _ -> tm in
+    tm,tree tm steps
+  let finish t =
+    (* Stable HOL names preserve the type of overloaded literals after more
+       developments have changed the default overload (e.g. INT_ABS_0). *)
+    let previous = !reverse_interface_mapping and types = !print_types_of_subterms in
+    let second = !miz3_second_parse in
+    reverse_interface_mapping := false;
+    print_types_of_subterms := 2;
+    if !changed_fixity then
+      miz3_second_parse := Some(fun f -> with_syntax !reader_syntax f);
+    Fun.protect ~finally:(fun () -> reverse_interface_mapping := previous;
+        print_types_of_subterms := types; miz3_second_parse := second)
+      (fun () -> step_of_prooftree "" 1 [] t)
+  let shared = Hashtbl.create 16
+
+  let mizarlight_theorem file expected quotation steps =
+    let start=steps.pexp_loc.Location.loc_start.Lexing.pos_cnum in
+    let stop=steps.pexp_loc.Location.loc_end.Lexing.pos_cnum in
+    let ic=open_in_bin file in
+    let source=Fun.protect ~finally:(fun () -> close_in ic) (fun () ->
+      seek_in ic start; really_input_string ic (stop-start)) in
+    (* Printing the OCaml AST would turn the development's "at", "by" and
+       "using" infixes into prefix applications rejected by its own grammar. *)
+    let code="exec_tactic " ^ Printf.sprintf "%S" ("steps (" ^ source ^ ")") in
+    let true_goal=Exp.tuple [list [];call (ident "concl") [ident "TRUTH"]] in
+    let goal=call (ident "parse_mterm") [quotation;true_goal] in
+    let tactic=call (ident "steps") [steps] in
+    let tm,script=execute (call (helper "store")
+      [goal;call (helper "leaf") [str code;tactic]]) in
+    ignore(miz3_invented_inst tm expected);
+    Sketch("Mizar Light declarative proof",finish (tree expected script))
+
+  (* Read the development's own declarative theorem parser. Replace only
+     its final prove calls, so its original statement grammar, proof/qed
+     boundaries, Unicode normalisation and tactic interpreter are retained. *)
+  let readable_definition file wanted =
+    let file = Filename.concat (Filename.dirname file) "readable.ml" in
+    let entries = Hashtbl.fold (fun (_,_,name) b acc ->
+      if name=wanted then b.rhs::acc else acc) (bindings file) [] in
+    match entries with [one] -> one | _ -> failwith ("ambiguous readable parser " ^ wanted)
+
+  let readable_argument file argument = match arguments argument [] with
+    | "parse_qproof",[raw] -> call (readable_definition file "parse_qproof") [raw]
+    | _ -> argument
+
+  let readable_theorem file expected argument =
+    let definition = readable_definition file "theorem" in
+    let argument = readable_argument file argument in
+    let replaced = ref [] in
+    let expr self e = match arguments e [] with
+      | "prove",[{pexp_desc=Pexp_tuple [goal;tactic];_}] ->
+          (match arguments tactic [] with
+           | ("StringToTactic"|"StepToTactic" as name),[script] ->
+               replaced := name :: !replaced;
+               call (helper "readable") [goal;str name;ident name;script]
+           | _ -> failwith "unrecognised readable proof interpreter")
+      | _ -> Ast_mapper.default_mapper.expr self e in
+    let mapper={Ast_mapper.default_mapper with expr=expr} in
+    let parser=mapper.expr mapper definition in
+    if List.sort compare !replaced<>["StepToTactic";"StringToTactic"] then
+      failwith "incomplete readable theorem parser";
+    let goal,steps=execute (call parser [argument]) in
+    ignore(miz3_invented_inst goal expected);
+    Sketch("readable proof",finish (tree expected steps))
+
+  let interactive_theorem file expected expression =
+    let dummy = call (ident "concl") [ident "TRUTH"] in
+    let compile command =
+      let capture name arg = match name,arguments arg [] with
+        | "g",_ -> call (helper "store") [arg;list []]
+        | "e",("StringToTactic",[s]) ->
+            call (helper "readable") [dummy;str "StringToTactic";ident "StringToTactic";s]
+        | "e",_ -> call (helper "store") [dummy;script Fun.id arg]
+        | _ -> failwith "unsupported interactive command" in
+      match arguments command [] with
+      | ("g"|"e" as name),[arg] -> execute (capture name arg)
+      | ("interactive_goal"|"interactive_proof" as wrapper),[arg]
+        when Filename.basename(Filename.dirname file)="RichterHilbertAxiomGeometry" ->
+          let action = if wrapper="interactive_goal" then "g" else "e" in
+          let count = ref 0 in
+          let expr self e = match arguments e [] with
+            | name,[a] when name=action -> incr count; capture name a
+            | _ -> Ast_mapper.default_mapper.expr self e in
+          let mapper = {Ast_mapper.default_mapper with expr=expr} in
+          let fn = mapper.expr mapper (readable_definition file wrapper) in
+          if !count<>1 then failwith ("unrecognised interactive action in " ^ wrapper);
+          execute (call fn [readable_argument file arg])
+      | _ -> failwith "unsupported interactive proof syntax" in
+    match expression.pexp_desc with
+    | Pexp_tuple (start::steps) ->
+        let tm,_ = compile start in
+        ignore(miz3_invented_inst tm expected);
+        let commands = ref (List.map (fun e -> snd(compile e)) steps) in
+        (* HOL's e refines the first pending goal. Fill the open leaves of
+           Wiedijk's tree in that same order, including within a THENL. *)
+        let rec fill = function
+          | Prooftree(g,t,children) -> Prooftree(g,t,List.map fill children)
+          | Open_goal g -> (match !commands with
+              | step::rest -> commands:=rest; fill (prooftree_of_script g step)
+              | [] -> failwith "interactive transcript left an open HOL goal") in
+        let proof = fill (Open_goal ([],expected)) in
+        if !commands<>[] then failwith "extra tactics after the interactive goal closed";
+        Sketch("interactive proof",finish proof)
+    | _ -> failwith "missing interactive HOL transcript"
+
+  (* For a literal tuple of named proofs, use the code for the selected
+     component, retaining local bindings it references in the original order. *)
+  let tuple_component b rhs =
+    let rec select e = match e.pexp_desc with
+      | Pexp_tuple xs when List.length xs=List.length b.names -> Some(List.nth xs b.index)
+      | Pexp_let(r,bs,body) -> Option.map (fun x ->
+          let selected = match r,x.pexp_desc with
+            | Nonrecursive,Pexp_ident {Location.txt=Longident.Lident name;_} ->
+                List.find_map (fun v -> match v.pvb_pat.ppat_desc with
+                  | Ppat_var n when n.Location.txt=name -> Some v.pvb_expr
+                  | _ -> (match list_vars v.pvb_pat with None -> None | Some ns ->
+                      List.mapi (fun i n -> n.Location.txt,i) ns |> List.assoc_opt name |>
+                      Option.map (nth v.pvb_expr))) bs
+            | _ -> None in
+          match selected with Some v -> v
+          | None when uses bs x -> {e with pexp_desc=Pexp_let(r,bs,x)}
+          | None -> x) (select body)
+      | _ -> None in
+    if b.layout=Tuple then Option.value (select rhs) ~default:rhs else rhs
+
+  let import_rhs ~file ~occurrence ~stock b rhs =
+    changed_fixity := different_fixity (syntax ()) !reader_syntax;
+    if Option.is_some b.transcript then interactive_theorem file (concl stock) rhs else
+    let declarations = ["define";"new_definition";"new_basic_definition";"new_recursive_definition";
+       "new_specification";"new_type_definition";"new_basic_type_definition";"new_inductive_definition";
+       "define_type";"define_type_raw";"define_record_type";"define_auto_record_type";
+       "new_axiom";"lift_function";"define_quotient_type"] in
+    let readable_file = Filename.basename (Filename.dirname file)="RichterHilbertAxiomGeometry" in
+    let declarations = if readable_file then
+      "NewAxiom"::"NewDefinition"::declarations else declarations in
+    let declares = ref None in
+    let visit self e =
+      (match e.pexp_desc with
+       | Pexp_ident {Location.txt=Longident.Lident n;_} when List.mem n declarations -> declares := Some n
+       | _ -> ()); Ast_iterator.default_iterator.expr self e in
+    let scan = {Ast_iterator.default_iterator with expr=visit} in
+    let rec result_body e = match e.pexp_desc with Pexp_let(_,_,body) -> result_body body | _ -> e in
+    let rule kind value =
+      let kind,value,goal = if hyp stock = [] then kind,value,concl stock else
+        "UNDISCH",call (ident "DISCH_ALL") [value],concl (DISCH_ALL stock) in
+      let checker = if exists miz3_invented_type (type_vars_in_term goal)
+                    then "MIZ3_HOL_RULE" else "ACCEPT_TAC" in
+      let code = checker ^ " (" ^ text value ^ ")" in
+      let label = if value == rhs && value == result_body rhs then protected_tactic code
+                  else "exec_tactic " ^ Printf.sprintf "%S" code in
+      let tm,steps = execute (call (helper "rule") [str label;value]) in
+      ignore(miz3_invented_inst tm goal);
+      Sketch(kind,finish (tree goal steps)) in
+    scan.expr scan rhs;
+    match !declares with
+    | Some head -> Declaration(head,text rhs)
+    | None ->
+      let rhs = tuple_component b rhs in
+      let rec scopes e scope printed = match e.pexp_desc with
+        | Pexp_let(r,bs,body) ->
+            let wrap x = {e with pexp_desc=Pexp_let(r,bs,x)} in
+            scopes body (fun x -> scope(wrap x)) (fun x -> printed(if uses bs x then wrap x else x))
+        | _ -> e,scope,printed in
+      let body,scope,printed = scopes rhs Fun.id Fun.id in
+      let conjuncts e i = match arguments e [] with
+        | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
+               {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+               {pexp_desc=Pexp_tuple [g;t];_}] -> Some(i,g,t)
+        | _ -> None in
+      let projected = match body.pexp_desc with
+        | Pexp_apply({pexp_desc=Pexp_ident {Location.txt=Longident.Ldot(Longident.Lident "List","nth");_};_},
+            [Nolabel,combined;Nolabel,{pexp_desc=Pexp_constant(Pconst_integer(i,None));_}]) ->
+            conjuncts combined (int_of_string i)
+        | _ when b.layout=Fixed_list -> conjuncts body b.index
+        | _ -> None in
+      match projected with
+      | Some(i,g,t) ->
+          let combined,subtree = proof ~scope ~printed g t in
+          let select th = List.nth (CONJUNCTS th) i in
+          let goal = concl(select(ASSUME combined)) in
+          let tac = SUBGOAL_THEN combined (fun th -> ACCEPT_TAC(select th)) in
+          let label = "SUBGOAL_THEN (" ^ text (printed g) ^
+            ") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ "))" in
+          Sketch("projection",finish(Prooftree(([],goal),(label,tac),[subtree])))
+      | None -> match arguments body [] with
+    | "thm",[argument] -> (match arguments argument [] with
+        | "parse_qproof",[{pexp_desc=Pexp_constant(Pconst_string(raw,_,_));_}]
+          when String.starts_with ~prefix:";" raw ->
+            Native (String.sub raw 1 (String.length raw-1))
+        | _ -> failwith "expected a native Miz3 proof quotation")
+    | "theorem",[argument] when readable_file -> readable_theorem file (concl stock) (scope argument)
+    | "theorem",[quotation;steps] when Filename.basename(Filename.dirname file)="Mizarlight" ->
+        mizarlight_theorem file (concl stock) quotation steps
+    | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
+    | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+                {pexp_desc=Pexp_tuple [g;t];_}]) ->
+        Sketch("tactic",finish (snd (proof ~expected:(concl stock) ~scope ~printed g t)))
+    | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "UNDISCH";_};_};
+           {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+           {pexp_desc=Pexp_tuple [g;t];_}] ->
+        (match hyp stock with
+         | [premise] ->
+             let expected=mk_imp(premise,concl stock) in
+             Sketch("UNDISCH",finish (snd (proof ~expected ~scope ~printed g t)))
+         | _ -> failwith "UNDISCH source has an unexpected hypothesis set")
+    | ("o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJ_PAIR";_};_};
+             {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+             {pexp_desc=Pexp_tuple [g;t];_}]) when List.length b.names = 2 ->
+        let key = file,rhs.pexp_loc.Location.loc_start.Lexing.pos_cnum,occurrence,Digest.string (text rhs) in
+        let combined,subtree = match Hashtbl.find_opt shared key with
+          | Some x -> x | None -> let x = proof g t in Hashtbl.add shared key x; x in
+        let i = b.index in
+        let select = if i=0 then CONJUNCT1 else CONJUNCT2 in
+        let claim = concl (select (ASSUME combined)) in
+        let tactic = SUBGOAL_THEN combined (fun th -> ACCEPT_TAC (select th)) in
+        let _,goals,_ = tactic ([],claim) in
+        if goals <> [[],combined] then failwith "unexpected shared proof projection";
+        let which = if i=0 then "CONJUNCT1" else "CONJUNCT2" in
+        let justification = "SUBGOAL_THEN (" ^ text g ^ ") (ACCEPT_TAC o " ^ which ^ ")" in
+        Sketch("projection",finish (Prooftree(([],claim),(justification,tactic),[subtree])))
+    | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
+        rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
+    | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
+        rule "timed rule" rhs
+    | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
+    | _ when List.mem (fst (arguments (result_body rhs) []))
+        ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
+         "EQ_MP";"SPEC";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
+         "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
+    | _,[] when b.layout=Single &&
+        (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) -> rule "alias" rhs
+    | ("map",[_;_] | "CONJUNCTS",[_]) when b.layout = Fixed_list ->
+        rule "list projection" (nth rhs b.index)
+    | "o",[mapping;{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};_]
+      when b.layout=Fixed_list && fst (arguments mapping [])="map" ->
+        rule "mapped conjunction projection" (nth rhs b.index)
+    | (head,_) -> (match conversion_alias file rhs with
+        | Some expression -> rule "conversion alias" expression
+        | None -> failwith ("unsupported HOL theorem expression: " ^ head))
+
+  let binding file line column name =
+    match Hashtbl.find_opt (bindings file) (line,column,name) with
+    | Some b -> b | None -> failwith "unrecognized HOL binding pattern"
+
+  let import ~file ~line ~column ~name ~occurrence ~stock =
+    let b = binding file line column name in
+    import_rhs ~file ~occurrence ~stock b (qualify_rhs name (input_expression b))
+end;;
+
+(* Interactive entry point. For rebound names the batch driver uses the
+   precise source position and captured OCaml environment instead. *)
+let miz3_of_hol_extended filename name =
+  let matches = Hashtbl.fold (fun (line,column,n) _ found ->
+    if n = name then (line,column)::found else found)
+      (Miz3_hol_input.bindings filename) [] in
+  match matches with
+  | [line,column] ->
+      let stock = exec_thm name in
+      let imported = Miz3_hol_input.import ~file:filename ~line ~column ~name ~occurrence:0 ~stock in
+      (match imported with
+       | Miz3_hol_input.Native text ->
+           let proved=thm_of_string text in
+           if hyp proved <> hyp stock || not (aconv (concl proved) (concl stock))
+           then failwith ("native quotation differs from the original theorem: " ^ name);
+           imported
+       | Miz3_hol_input.Sketch("UNDISCH",(_,_,Have(t,_,_))) when
+           hyp stock <> [] && aconv (concl (DISCH_ALL stock)) t -> imported
+       | Miz3_hol_input.Sketch(_,(_,_,Have(t,_,_))) when hyp stock = [] && aconv (concl stock) t -> imported
+       | Miz3_hol_input.Declaration _ -> imported
+       | _ -> failwith ("sketch differs from the currently bound theorem: " ^ name))
+  | [] -> failwith ("HOL binding not found: " ^ name)
+  | _ -> failwith ("ambiguous HOL binding; supply source position: " ^ name);;
+
+(* A .miz file is ordinary input to check_file or thm_of_string. *)
+let miz3_of_hol_text filename name =
+  match miz3_of_hol_extended filename name with
+  | Miz3_hol_input.Native text -> text
+  | Miz3_hol_input.Sketch(_,step) -> string_of_miz3_theorem step
+  | Miz3_hol_input.Declaration(head,_) ->
+      failwith (name ^ " is a " ^ head ^ " declaration");;

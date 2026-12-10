@@ -126,12 +126,49 @@ let system_rewrites = ref ([] : (thm * thm) list);;
 (*----------------------------------------------------------------------------*)
 
 let CONJ_IMP_IMP_IMP =
- prove
+ Miz3_inline.prove
   (`((x /\ y) ==> z) = (x ==> (y ==> z))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `z:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/environment.ml:128:4:CONJ_IMP_IMP_IMP:0", {miz|parameter x y z be bool;
+((x:bool) /\ (y:bool) ==> (z:bool)) =
+((x:bool) ==> (y:bool) ==> (z:bool)) [1]
+proof
+  ((T:bool) /\ (T:bool) ==> (T:bool)) =
+  ((T:bool) ==> (T:bool) ==> (T:bool)) [2] by REWRITE_TAC [];
+  ((T:bool) /\ (T:bool) ==> (F:bool)) =
+  ((T:bool) ==> (T:bool) ==> (F:bool)) [3] by REWRITE_TAC [];
+  ((T:bool) /\ (T:bool) ==> (z:bool)) =
+  ((T:bool) ==> (T:bool) ==> (z:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),2,3;
+  ((T:bool) /\ (F:bool) ==> (T:bool)) =
+  ((T:bool) ==> (F:bool) ==> (T:bool)) [5] by REWRITE_TAC [];
+  ((T:bool) /\ (F:bool) ==> (F:bool)) =
+  ((T:bool) ==> (F:bool) ==> (F:bool)) [6] by REWRITE_TAC [];
+  ((T:bool) /\ (F:bool) ==> (z:bool)) =
+  ((T:bool) ==> (F:bool) ==> (z:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),5,6;
+  ((T:bool) /\ (y:bool) ==> (z:bool)) =
+  ((T:bool) ==> (y:bool) ==> (z:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),4,7;
+  ((F:bool) /\ (T:bool) ==> (T:bool)) =
+  ((F:bool) ==> (T:bool) ==> (T:bool)) [9] by REWRITE_TAC [];
+  ((F:bool) /\ (T:bool) ==> (F:bool)) =
+  ((F:bool) ==> (T:bool) ==> (F:bool)) [10] by REWRITE_TAC [];
+  ((F:bool) /\ (T:bool) ==> (z:bool)) =
+  ((F:bool) ==> (T:bool) ==> (z:bool)) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),9,10;
+  ((F:bool) /\ (F:bool) ==> (T:bool)) =
+  ((F:bool) ==> (F:bool) ==> (T:bool)) [12] by REWRITE_TAC [];
+  ((F:bool) /\ (F:bool) ==> (F:bool)) =
+  ((F:bool) ==> (F:bool) ==> (F:bool)) [13] by REWRITE_TAC [];
+  ((F:bool) /\ (F:bool) ==> (z:bool)) =
+  ((F:bool) ==> (F:bool) ==> (z:bool)) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),12,13;
+  ((F:bool) /\ (y:bool) ==> (z:bool)) =
+  ((F:bool) ==> (y:bool) ==> (z:bool)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* CONJ_UNDISCH : thm -> thm                                                  *)

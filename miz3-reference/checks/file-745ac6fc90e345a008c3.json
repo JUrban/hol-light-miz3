@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Library/bitsize.ml": "8fd48c88f92763b24d0fb049cec16218ec04748d624652f048d499ae0a1ba3d6"
+  },
+  "loads": [
+    "Library/bitsize.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

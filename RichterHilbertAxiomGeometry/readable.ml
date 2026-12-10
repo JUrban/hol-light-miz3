@@ -636,49 +636,26 @@ let interactive_proof s =
 (* Two examples illustrating intro_TAC, eq_tac, exists_TAC MP_TAC and SPECL, *)
 (* then a port of the HOL Light tutorial proof that sqrt 2 is irrational.    *)
 
-let SKOLEM_THM_GEN = theorem `;
-  ∀P R. (∀x. P x ⇒ ∃y. R x y)  ⇔  ∃f. ∀x. P x ⇒ R x (f x)
+let SKOLEM_THM_GEN = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:563:4:SKOLEM_THM_GEN:0" {miz|!(P:?142969->bool) (R:?142969->?142967->bool).
+    (!(x:?142969).
+         (P:?142969->bool) (x:?142969)
+         ==> (?(y:?142967).
+                  (R:?142969->?142967->bool) (x:?142969) (y:?142967))) =
+    (?(f:?142969->?142967).
+         !(x:?142969).
+             (P:?142969->bool) (x:?142969)
+             ==> (R:?142969->?142967->bool) (x:?142969)
+                 ((f:?142969->?142967) (x:?142969))) [1] by StringToTactic "\n    intro_TAC !P R;\n    eq_tac     [Right] by fol;\n    intro_TAC H1;\n    exists_TAC \\ x. @y. R x y;\n    fol H1;\n ";
+|miz});;
 
-  proof
-    intro_TAC ∀P R;
-    eq_tac     [Right] by fol;
-    intro_TAC H1;
-    exists_TAC λx. @y. R x y;
-    fol H1;
-  qed;
-`;;
+let MOD_MOD_REFL' = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:575:4:MOD_MOD_REFL':0" {miz|!(m:num) (n:num).
+    ~((n:num) = 0)
+    ==> (m:num) MOD (n:num) MOD (n:num) = (m:num) MOD (n:num) [1] by StringToTactic "\n    intro_TAC !m n, H1;\n    MP_TAC SPECL [m; n; 1] MOD_MOD;\n    fol H1 MULT_CLAUSES MULT_EQ_0 ONE NOT_SUC;\n ";
+|miz});;
 
-let MOD_MOD_REFL' = theorem `;
-  ∀m n. ¬(n = 0)  ⇒  ((m MOD n) MOD n = m MOD n)
-
-  proof
-    intro_TAC !m n, H1;
-    MP_TAC SPECL [m; n; 1] MOD_MOD;
-    fol H1 MULT_CLAUSES MULT_EQ_0 ONE NOT_SUC;
-  qed;
-`;;
-
-let NSQRT_2 = theorem `;
-  ∀p q. p * p = 2 * q * q  ⇒  q = 0
-
-  proof
-    MATCH_MP_TAC num_WF;
-    intro_TAC ∀p, A, ∀q, B;
-    EVEN(p * p) ⇔ EVEN(2 * q * q)     [] by fol B;
-    EVEN(p)     [] by fol - EVEN_DOUBLE EVEN_MULT;
-    consider m such that p = 2 * m     [C] by fol - EVEN_EXISTS;
-    case_split qp | pq by arithmetic;
-    suppose q < p;
-      q * q = 2 * m * m ⇒ m = 0     [] by fol qp A;
-      num_ring - B C;
-    end;
-    suppose p <= q;
-      p * p <= q * q     [] by fol - LE_MULT2;
-      q * q = 0     [] by arithmetic - B;
-    num_ring -;
-    end;
-  qed;
-`;;
+let NSQRT_2 = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:585:4:NSQRT_2:0" {miz|!(p:num) (q:num).
+    (p:num) * (p:num) = 2 * (q:num) * (q:num) ==> (q:num) = 0 [1] by StringToTactic "\n    MATCH_MP_TAC num_WF;\n    intro_TAC !p, A, !q, B;\n    EVEN(p * p) <=> EVEN(2 * q * q)     [] by fol B;\n    EVEN(p)     [] by fol - EVEN_DOUBLE EVEN_MULT;\n    consider m such that p = 2 * m     [C] by fol - EVEN_EXISTS;\n    case_split qp | pq by arithmetic;\n    suppose q < p;\n      q * q = 2 * m * m ==> m = 0     [] by fol qp A;\n      num_ring - B C;\n    end;\n    suppose p <= q;\n      p * p <= q * q     [] by fol - LE_MULT2;\n      q * q = 0     [] by arithmetic - B;\n    num_ring -;\n    end;\n ";
+|miz});;
 
 (* The following interactive version of the above proof shows a feature of   *)
 (* proof/qed and case_split/suppose.  You can evaluate an incomplete proof   *)
@@ -717,13 +694,78 @@ interactive_proof `;
       q * q = 0     [] by arithmetic - B;
       num_ring -;
 `;;
-let NSQRT_2 = top_thm();;
+let NSQRT_2 = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:644:4:NSQRT_2:0" {miz|!(p:num) (q:num).
+    (p:num) * (p:num) = 2 * (q:num) * (q:num) ==> (q:num) = 0 [1]
+proof
+  !(p:num) (q:num).
+      (p:num) * (p:num) = 2 * (q:num) * (q:num)
+      ==> (!(m:num).
+               (m:num) < (p:num)
+               ==> (!(q:num).
+                        (m:num) * (m:num) = 2 * (q:num) * (q:num)
+                        ==> (q:num) = 0))
+      ==> (EVEN:num->bool) ((p:num) * (p:num)) =
+          (EVEN:num->bool) (2 * (q:num) * (q:num)) [2]
+  proof
+    let p q be num;
+    assume (p:num) * (p:num) = 2 * (q:num) * (q:num) [3];
+    assume !(m:num).
+               (m:num) < (p:num)
+               ==> (!(q:num).
+                        (m:num) * (m:num) = 2 * (q:num) * (q:num)
+                        ==> (q:num) = 0) [4];
+  qed
+    by MIZ3_HOL_CONTEXT ["A"; "B"] (StringToTactic "\n      fol B;\n"),4,3;
+  !(p:num) (q:num).
+      (EVEN:num->bool) ((p:num) * (p:num)) =
+      (EVEN:num->bool) (2 * (q:num) * (q:num))
+      ==> (p:num) * (p:num) = 2 * (q:num) * (q:num)
+      ==> (!(m:num).
+               (m:num) < (p:num)
+               ==> (!(q:num).
+                        (m:num) * (m:num) = 2 * (q:num) * (q:num)
+                        ==> (q:num) = 0))
+      ==> (q:num) = 0 [5]
+  proof
+    let p q be num;
+    assume (EVEN:num->bool) ((p:num) * (p:num)) =
+           (EVEN:num->bool) (2 * (q:num) * (q:num)) [6];
+    assume (p:num) * (p:num) = 2 * (q:num) * (q:num) [7];
+    assume !(m:num).
+               (m:num) < (p:num)
+               ==> (!(q:num).
+                        (m:num) * (m:num) = 2 * (q:num) * (q:num)
+                        ==> (q:num) = 0) [8];
+    !(m:num).
+        (p:num) = 2 * (m:num)
+        ==> (EVEN:num->bool) (p:num)
+        ==> (q:num) = 0 [9]
+    proof
+      let m be num;
+      assume (p:num) = 2 * (m:num) [10];
+      assume (EVEN:num->bool) (p:num) [11];
+      (q:num) < (p:num) ==> (q:num) = 0 [12]
+      proof
+        assume (q:num) < (p:num) [13];
+      qed
+        by MIZ3_HOL_CONTEXT ["A"; "B"; ""; ""; "C"; "qp"] (StringToTactic "\n      q * q = 2 * m * m ==> m = 0     [] by fol qp A;\n      num_ring - B C;\n"),8,7,6,11,10,13;
+      (p:num) <= (q:num) ==> (q:num) = 0 [14]
+      proof
+        assume (p:num) <= (q:num) [15];
+      qed
+        by MIZ3_HOL_CONTEXT ["A"; "B"; ""; ""; "C"; "pq"] (StringToTactic "\n      p * p <= q * q     [] by fol - LE_MULT2;\n      q * q = 0     [] by arithmetic - B;\n      num_ring -;\n"),8,7,6,11,10,15;
+    qed
+      by MIZ3_HOL_BRANCHES ["A"; "B"; ""; ""; "C"] 2 (StringToTactic "\n    case_split qp | pq by arithmetic;\n    suppose q < p;\n    end;\n    suppose p <= q;\n    end;\n"),8,7,6,11,10,12,14;
+  qed
+    by MIZ3_HOL_BRANCHES ["A"; "B"; ""] 1 (StringToTactic "\n    EVEN(p)     [] by fol - EVEN_DOUBLE EVEN_MULT;\n    consider m such that p = 2 * m     [C] proof fol - EVEN_EXISTS; qed;\n"),8,7,6,9;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (StringToTactic "\n    MATCH_MP_TAC num_WF;\n    intro_TAC !p, A, !q, B;\n    EVEN(p * p) <=> EVEN(2 * q * q)     [] proof  qed;\n"),2,5;
+|miz});;
 
 (* An port from arith.ml uses by instead of proof...qed; in a short proof:   *)
 
-let EXP_2 = theorem `;
-  ∀n:num. n EXP 2 = n * n
-  by rewrite BIT0_THM BIT1_THM EXP EXP_ADD MULT_CLAUSES ADD_CLAUSES`;;
+let EXP_2 = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:648:4:EXP_2:0" {miz|!(n:num). (n:num) EXP 2 = (n:num) * (n:num) [1] by StepToTactic " rewrite BIT0_THM BIT1_THM EXP EXP_ADD MULT_CLAUSES ADD_CLAUSES";
+|miz});;
 
 (* An example using GSYM, ARITH_RULE, MESON and GEN_REWRITE_TAC, reproving   *)
 (* the binomial theorem from sec 13.1--2 of the HOL Light tutorial.          *)
@@ -733,29 +775,16 @@ let binom = define
   (!k. binom(0,SUC(k)) = 0) /\
   (!n k. binom(SUC(n),SUC(k)) = binom(n,SUC(k)) + binom(n,k))`;;
 
-let BINOM_LT = theorem `;
-  ∀n k. n < k  ⇒  binom(n,k) = 0
+let BINOM_LT = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:660:4:BINOM_LT:0" {miz|!(n:num) (k:num).
+    (n:num) < (k:num) ==> (binom:num#num->num) ((n:num),(k:num)) = 0 [1] by StringToTactic "\n    INDUCT_TAC; INDUCT_TAC;\n    rewrite binom ARITH LT_SUC LT;\n    ASM_SIMP_TAC ARITH_RULE [n < k ==> n < SUC(k)] ARITH;\n ";
+|miz});;
 
-  proof
-    INDUCT_TAC; INDUCT_TAC;
-    rewrite binom ARITH LT_SUC LT;
-    ASM_SIMP_TAC ARITH_RULE [n < k ==> n < SUC(k)] ARITH;
-  qed;
-`;;
-
-let BINOMIAL_THEOREM = theorem `;
-  ∀n. (x + y) EXP n = nsum(0..n) (\k. binom(n,k) * x EXP k * y EXP (n - k))
-
-  proof
-    ∀f n. nsum (0.. SUC n) f = f(0) + nsum (0..n) (λi. f (SUC i))     [Nsum0SUC] by simplify LE_0 ADD1 NSUM_CLAUSES_LEFT NSUM_OFFSET;
-    MATCH_MP_TAC num_INDUCTION;
-    simplify EXP NSUM_SING_NUMSEG binom SUB_0 MULT_CLAUSES;
-    intro_TAC ∀n, nThm;
-    rewrite Nsum0SUC binom RIGHT_ADD_DISTRIB NSUM_ADD_NUMSEG GSYM NSUM_LMUL ADD_ASSOC;
-    rewriteR ADD_SYM;
-    rewriteRLDepth SUB_SUC EXP;
-    rewrite MULT_AC EQ_ADD_LCANCEL MESON [binom] [1 = binom(n, 0)] GSYM Nsum0SUC;
-    simplify NSUM_CLAUSES_RIGHT ARITH_RULE [0 < SUC n  ∧  0 <= SUC n] LT BINOM_LT MULT_CLAUSES ADD_CLAUSES SUC_SUB1;
-    simplify ARITH_RULE [k <= n  ⇒  SUC n - k = SUC(n - k)] EXP MULT_AC;
-  qed;
-`;;
+let BINOMIAL_THEOREM = (Miz3_inline.theorem "@binding:RichterHilbertAxiomGeometry/readable.ml:670:4:BINOMIAL_THEOREM:0" {miz|parameter x y be num;
+!(n:num).
+    ((x:num) + (y:num)) EXP (n:num) =
+    (nsum:(num->bool)->(num->num)->num) (0..(n:num))
+    (\(k:num).
+         (binom:num#num->num) ((n:num),(k:num)) *
+         (x:num) EXP (k:num) *
+         (y:num) EXP ((n:num) - (k:num))) [1] by StringToTactic "\n    !f n. nsum (0.. SUC n) f = f(0) + nsum (0..n) (\\ i. f (SUC i))     [Nsum0SUC] by simplify LE_0 ADD1 NSUM_CLAUSES_LEFT NSUM_OFFSET;\n    MATCH_MP_TAC num_INDUCTION;\n    simplify EXP NSUM_SING_NUMSEG binom SUB_0 MULT_CLAUSES;\n    intro_TAC !n, nThm;\n    rewrite Nsum0SUC binom RIGHT_ADD_DISTRIB NSUM_ADD_NUMSEG GSYM NSUM_LMUL ADD_ASSOC;\n    rewriteR ADD_SYM;\n    rewriteRLDepth SUB_SUC EXP;\n    rewrite MULT_AC EQ_ADD_LCANCEL MESON [binom] [1 = binom(n, 0)] GSYM Nsum0SUC;\n    simplify NSUM_CLAUSES_RIGHT ARITH_RULE [0 < SUC n  /\\   0 <= SUC n] LT BINOM_LT MULT_CLAUSES ADD_CLAUSES SUC_SUB1;\n    simplify ARITH_RULE [k <= n  ==>  SUC n - k = SUC(n - k)] EXP MULT_AC;\n ";
+|miz});;

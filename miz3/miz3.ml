@@ -42,7 +42,8 @@ let mizar_words = mizar_step_words @
 let mizar_skip_bracketed =
   [","; ";"; "["];;
 
-reserve_words (subtract mizar_words (reserved_words()));;
+(* Proof keywords belong to the Miz3 lexer. The HOL development can use
+   the same spelling for a constant (for example Multivariate's "from"). *)
 
 type by_item =
 | Label of string
@@ -58,6 +59,7 @@ and substep =
 | Have of term * string list * just
 | Now of string list * just
 | Let of term list
+| Parameter of term list
 | Assume of term * string list
 | Thus of term * string list * just
 | Qed of just
@@ -126,7 +128,7 @@ let rec whitespace e i =
 
 let lex1 =
   let reserve1 n =
-    if is_reserved_word n then Resword n else Ident n in
+    if mem n mizar_words || is_reserved_word n then Resword n else Ident n in
   let rec tokens i =
     try (many (whitespace false) ++ rawtoken ++ whitespace true
         ++ tokens >>
@@ -163,6 +165,20 @@ let unident' s =
     then ["",Resword "(",""; "",Ident s,""; "",Resword ")",""]
     else ["",Ident s,""];;
 
+(* The same keyword introduces a Miz3 variable or a HOL let-expression.
+   Only the former has the grammar "let <names> be <type>". Preserve the
+   HOL token until the HOL parser receives the term. *)
+let lex2 s =
+  let declaration rest =
+    try ignore ((many ident' ++ a' "be") rest); true with Noparse -> false in
+  let rec mark = function
+    | (x,Resword w,y)::((_,(Ident ":" | Resword ":"),_)::_ as rest)
+        when mem w mizar_words -> (x,Ident w,y)::mark rest
+    | (x,Resword "let",y)::rest when not (declaration rest) ->
+        (x,Ident "let",y)::mark rest
+    | tok::rest -> tok::mark rest | [] -> [] in
+  mark (lex1 (explode s));;
+
 let rec cut_to b n c l toks =
   match toks with
   | [] -> if b then [],[] else raise Noparse
@@ -171,7 +187,7 @@ let rec cut_to b n c l toks =
       | _,Resword s,_ | _,Ident s,_ ->
           let x = not (n > 0 && mem s mizar_skip_bracketed) in
           if mem s c && x then [tok],rst else
-          if b && mem s l && x then [],toks else
+          if b && mem s l && x && not (mem s mizar_words && middle tok = Ident s) then [],toks else
           let stp1,rst1 =
            (match s with
             | "(" | "[" -> cut_to true (n + 1) c l rst
@@ -359,16 +375,62 @@ let term_of_preterm1 =
     | Typing(ptm,pty) -> term_of_preterm1 ptm in
   fun ptm -> term_of_preterm1 ptm;;
 
+(* A HOL-invented type variable is named e.g. ?98960. Its printed name
+   crosses two ordinary lexer tokens, sometimes glued to a type operator.
+   The HOL type parser accepts it directly as a single identifier. *)
+let rec miz3_hol_tokens = function
+  | (_,Ident "let",_)::rest -> Resword "let"::miz3_hol_tokens rest
+  | (_,tok,"")::("",Ident digits,_)::rest
+      when digits <> "" && forall isnum (explode digits) &&
+           (match tok with Ident s | Resword s -> mem s ["?";":?";"#?";"->?";"^?";"+?";",?"]) ->
+      let s = match tok with Ident s | Resword s -> s in
+      let prefix = String.sub s 0 (String.length s - 1) in
+      (lex (explode prefix)) @ (Ident ("?" ^ digits)::miz3_hol_tokens rest)
+  | tok::rest -> middle tok::miz3_hol_tokens rest
+  | [] -> [];;
+
+(* The kernel distinguishes two free variables by name AND type. HOL's
+   text parser normally assigns one type per spelling. When a Miz3 scope
+   contains both, separate explicitly typed occurrences during inference,
+   then restore the original kernel variables by capture-free substitution. *)
+let miz3_typed_frees env ptm =
+  let table = Hashtbl.create 8 in
+  List.iter (fun v -> let n,t = dest_var v in
+    let ts = Option.value (Hashtbl.find_opt table n) ~default:[] in
+    if not (mem t ts) then Hashtbl.replace table n (t::ts)) env;
+  let ambiguous = List.filter (fun v -> match Hashtbl.find table (fst (dest_var v)) with
+    | _::_::_ -> true | _ -> false) (setify env) in
+  if ambiguous=[] then env,ptm,(fun t -> t) else
+  let rec names acc = function
+    | Varp(n,_) | Constp(n,_) -> insert n acc
+    | Combp(a,b) | Absp(a,b) -> names (names acc a) b
+    | Typing(p,_) -> names acc p in
+  let avoid = ref (names (map (fst o dest_var) env) ptm) in
+  let aliases = List.map (fun v ->
+    let rec fresh s = if mem s !avoid || can get_const_type s then fresh (s ^ "'") else s in
+    let s = fresh "miz3_free" in avoid := s::!avoid;
+    v,mk_var(s,type_of v)) ambiguous in
+  let rec rewrite scope = function
+    | Typing(Varp(n,t),ty) as p when not (mem n scope) ->
+        (match List.find_opt (fun (v,_) -> fst (dest_var v)=n && pretype_of_type (type_of v)=ty) aliases with
+         | Some(_,v) -> Typing(Varp(fst (dest_var v),t),ty) | None -> p)
+    | Combp(a,b) -> Combp(rewrite scope a,rewrite scope b)
+    | Absp(v,b) -> Absp(v,rewrite (names scope v) b)
+    | Typing(p,t) -> Typing(rewrite scope p,t)
+    | p -> p in
+  map snd aliases @ env,rewrite [] ptm,vsubst aliases;;
+
 let term_of_hol b =
   let error = mk_var("error",`:error`) in
   let term_of_hol1 env toks =
-    let env' = ("thesis",Ptycon("bool",[]))::
-      (map ((fun (s,ty) -> s,pretype_of_type ty) o dest_var) env) in
     try
-      let ptm,l = (parse_preterm o map middle) toks in
+      let ptm,l = (parse_preterm o miz3_hol_tokens) toks in
       if l <> [] then (8,error) else
+      let local,ptm,restore = miz3_typed_frees env ptm in
+      let env' = ("thesis",Ptycon("bool",[]))::
+        (map ((fun (s,ty) -> s,pretype_of_type ty) o dest_var) local) in
       try
-        let tm = (term_of_preterm1 o retypecheck env') ptm in
+        let tm = (restore o term_of_preterm1 o retypecheck env') ptm in
         if not (subset
            (filter
              (fun v -> not (mem (fst (dest_var v)) ["..."; "thesis"]))
@@ -380,7 +442,7 @@ let term_of_hol b =
         let tiw = !type_invention_warning in
         type_invention_warning := false;
         let tm =
-          try (term_of_preterm o retypecheck env') ptm
+          try (restore o term_of_preterm o retypecheck env') ptm
           with e -> type_invention_warning := tiw; raise e in
         type_invention_warning := tiw;
         if not (subset (frees tm) env) then (7,error) else (6,error)
@@ -394,7 +456,8 @@ let term_of_hol b =
 let type_of_hol =
   let error = `:error` in
   fun toks ->
-    try (0,(parse_type o middle o strings_of_toks) toks)
+    try let t,rest = parse_pretype (miz3_hol_tokens toks) in
+        if rest <> [] then failwith "type_of_hol" else 0,type_of_pretype t
     with _ -> (8,error);;
 
 let split_step toks =
@@ -657,10 +720,27 @@ and case_of_toks env q toks =
       (Proof(None,step::steps,step1)),rst1
   | _ -> raise Noparse;;
 
+(* Standalone HOL theorems can have schematic free variables. Read an
+   explicit parameter preamble using the same names and types as a Miz3 let.
+   The keyword is contextual, so an ordinary term named parameter still works. *)
 let steps_of_toks toks =
-  let proof,_,rst = steps_of_toks1 false false [] toks in
-  if rst = [] then proof else
-    proof@[9,[rst],Error (string_of_toks rst, No_steps)];;
+  let rec preamble env toks =
+    match toks with
+    | (before,Ident "parameter",after)::rest ->
+        (try let st,rst = cut_step ((before,Resword "let",after)::rest) in
+             match parse_step [] st with
+             | _,(_::front)::parts,Let vars when vars <> [] ->
+                 let tail,params,rest' = preamble (vars@env) rst in
+                 let src = ((before,Ident "parameter",after)::front)::parts in
+                 (-1,src,Parameter vars)::tail,params,rest'
+             | _ -> [],env,toks
+         with Noparse -> [],env,toks)
+    | _ -> [],env,toks in
+  let params,env,body = preamble [] toks in
+  let proof,_,rst = steps_of_toks1 false false env body in
+  let proof' = if rst=[] then proof else
+    proof@[9,[rst],Error (string_of_toks rst, No_steps)] in
+  params@proof';;
 
 let fix_semi toks =
   if toks = [] then toks else
@@ -799,7 +879,106 @@ let print_to_string1 printer =
     let s = !sbuff in sbuff := "";
     implode (map (fun x -> if x = "\n" then "\n"^prefix else x) (explode s));;
 
-let string_of_term1 = print_to_string1 pp_print_term;;
+(* HOL variables are identified by both name and type. Printed binders
+   share a lexical namespace across types when the text is read again. *)
+let miz3_printable_term tm =
+  let rec walk bound t =
+    if is_var t then (try assoc t bound with Failure _ -> t)
+    else if is_abs t then
+      let v,b = dest_abs t in
+      let n,ty = dest_var v in
+      (* A binder can only capture variables used inside its own scope.
+         Renaming it because a sibling uses the same name changes how
+         name-sensitive source tactics instantiate the printed claim. *)
+      let used = map (fun w -> fst(dest_var
+        (try assoc w bound with Failure _ -> w))) (frees t) in
+      let rec fresh s = if mem s used then fresh (s ^ "'") else s in
+      (* Appending an apostrophe to an infix name such as <<< produces
+         two HOL tokens. Use an ordinary identifier for symbolic binders. *)
+      let base = if n <> "" &&
+        (match n.[0] with 'a'..'z' | 'A'..'Z' | '_' -> true | _ -> false) &&
+        (try lex (explode n) = [Ident n] with Failure _ | Noparse -> false)
+        then n else "v" in
+      let name = fresh base in
+      let v' = if name=n then v else mk_var(name,ty) in
+      let b' = walk ((v,v')::bound) b in
+      if v' == v && b' == b then t else mk_abs(v',b')
+    else if is_comb t then
+      let f,x = dest_comb t in
+      let f' = walk bound f and x' = walk bound x in
+      if f' == f && x' == x then t else mk_comb(f',x')
+    else t in
+  walk [] tm;;
+
+(* The normal printer elides types on literals such as NIL and EMPTY, even
+   when a theorem needs them to determine the type of an equality. Use HOL
+   syntax with explicit atom types only for terms whose normal text loses
+   information. *)
+let miz3_explicit_term fmt tm =
+  let atom t =
+    let name,ty = if is_var t then dest_var t else dest_const t in
+    let name = if parses_as_binder name || can get_infix_status name || is_prefix name
+               then "(" ^ name ^ ")" else name in
+    Format.fprintf fmt "(%s :%a)" name pp_print_type ty in
+  let rec print t =
+    if is_abs t then begin
+      let v,b = dest_abs t in
+      Format.pp_open_hovbox fmt 1; Format.pp_print_string fmt "(\\";
+      atom v; Format.pp_print_string fmt "."; Format.pp_print_space fmt ();
+      print b; Format.pp_print_string fmt ")"; Format.pp_close_box fmt ()
+    end else if is_comb t then begin
+      let f,x = dest_comb t in
+      Format.pp_open_hovbox fmt 1; Format.pp_print_string fmt "("; print f;
+      Format.pp_print_space fmt (); print x; Format.pp_print_string fmt ")";
+      Format.pp_close_box fmt ()
+    end else atom t in
+  print tm;;
+
+(* An importer can require printed claims to parse both in the final reader
+   and at their original source position. Ordinary Miz3 uses one grammar. *)
+let miz3_second_parse : ((unit -> bool) -> bool) option ref = ref None;;
+let string_of_term1 =
+  let render = print_to_string1 pp_print_term
+  and explicit = print_to_string1 miz3_explicit_term in
+  (* HOL's comprehension syntax invents a new binder on every parse.
+     An ordered rewrite can compare lambda terms structurally. When the
+     source repeats the same abstraction, its two printed occurrences
+     must produce the same abstraction for such a tactic to replay. *)
+  let stable_abstractions original parsed =
+    let seen = Hashtbl.create 16 in
+    let rec walk t u =
+      if is_abs t then
+        (match Hashtbl.find_opt seen t with
+         | Some previous -> previous = u
+         | None -> Hashtbl.add seen t u;
+             walk (snd (dest_abs t)) (snd (dest_abs u)))
+      else if is_comb t then
+        let f,x = dest_comb t and g,y = dest_comb u in walk f g && walk x y
+      else true in
+    original = parsed || walk original parsed in
+  fun prefix width tm ->
+    let t = miz3_printable_term tm in
+    let text = render prefix width t in
+    let roundtrip s () = try
+      let tokens = lex2 s in
+      let err,reparsed = term_of_hol false (frees t) tokens in
+      err = 0 && aconv t reparsed && stable_abstractions t reparsed &&
+      not (exists (function _,Resword w,_ -> mem w mizar_words | _ -> false) tokens)
+      with _ -> false in
+    let matches s = roundtrip s () && match !miz3_second_parse with
+      | None -> true | Some also -> also (roundtrip s) in
+    if matches text then text else
+    let typed = "(" ^ text ^ " :" ^ string_of_type (type_of t) ^ ")" in
+    if matches typed then typed else
+    let full = explicit prefix width t in
+    if matches full then full else
+    (* An explicitly typed occurrence of a bound variable named F can
+       resolve to HOL's Boolean constant before its point type is inferred.
+       Preserve the original binder and try HOL's ordinary inference first. *)
+    let previous = !print_types_of_subterms in
+    let inferred = Fun.protect ~finally:(fun () -> print_types_of_subterms := previous)
+      (fun () -> print_types_of_subterms := 1; render prefix width t) in
+    if matches inferred then inferred else full;;
 let string_of_type1 = print_to_string1 pp_print_type;;
 
 let string_of_substep prefix substep =
@@ -824,8 +1003,9 @@ let string_of_substep prefix substep =
         (if !indent_continued then String.length !proof_indent else 0) tm^
       string_of_labs l^string_of_just just
   | Now(l,just) -> "now"^string_of_labs l
-  | Let(tl) ->
-      let s = "let"^string_of_vars tl^" be " in
+  | Let(tl) | Parameter(tl) ->
+      let keyword = match substep with Parameter _ -> "parameter" | _ -> "let" in
+      let s = keyword^string_of_vars tl^" be " in
       s^string_of_type1 prefix (String.length s) (type_of (hd tl))^";"
   | Assume(tm,l) ->
       let s = "assume " in
@@ -1143,7 +1323,113 @@ let (thenl':
     let _,gls,_ as gstate = tac1 g in
     if gls = [] then tacsequence gstate [] else tacsequence gstate tac2l;;
 
+(* Facts cited in a Miz3 justification carry the original HOL assumptions.
+   Restore their source labels and their order before running a named tactic. *)
+let MIZ3_HOL_CONTEXT labels tac ths =
+  let facts,_ = chop_list (length labels) ths in
+  POP_ASSUM_LIST (fun _ ->
+    EVERY (map2 LABEL_TAC labels facts) THEN tac);;
+
+let miz3_goal_frees (asl,w) =
+  union (flat (map (frees o concl o snd) asl)) (frees w);;
+
+let rec miz3_group_vars = function
+  | [] -> []
+  | v::rest -> let same,other = partition (fun x -> type_of x = type_of v) rest in
+               (v::same)::miz3_group_vars other;;
+
+let rec miz3_extra_assms newer older =
+  if subset newer older then []
+  else hd newer::miz3_extra_assms (tl newer) older;;
+
+(* A branch lemma quantifies its fresh variables and takes its new
+   assumptions as premises. Eliminate those binders with the actual branch
+   variables and discharge each premise using that branch's HOL assumptions. *)
+let MIZ3_HOL_BRANCHES labels count tac ths (_,w as goal) =
+  let back,rest = chop_list (length labels) ths in
+  let children,_ = chop_list count rest in
+  let context = rev (zip labels back),w in
+  let exact_child fact (asl,_ as child) =
+    let vars = flat (miz3_group_vars
+      (subtract (miz3_goal_frees child) (miz3_goal_frees context))) in
+    let extra = miz3_extra_assms (map (concl o snd) asl) (map concl back) in
+    let lemma = SPECL vars fact in
+    let closed = rev_itlist (fun a th ->
+       MP th (snd (find (fun (_,ass) -> aconv (concl ass) a) asl))) extra lemma in
+    (* Miz3 can present a negative thesis for a source goal p ==> F.
+       Substitution in the source tactic can also create a beta redex
+       which Miz3 already contracted when reading the cited lemma. *)
+    try ACCEPT_TAC closed child with Failure _ ->
+      let defs = [NOT_DEF; BETA_THM] in
+      let normalized fact = PURE_REWRITE_TAC defs THEN ACCEPT_TAC (PURE_REWRITE_RULE defs fact) in
+      try normalized closed child with Failure _ ->
+        (* ABBREV_TAC may fold a fresh variable into the read-back goal
+           even though the source child contains its expansion. Substitute
+           the actual branch equalities at just those variables. *)
+        let abbrevs = List.filter_map (fun (_,th) ->
+          if not (is_eq (concl th)) then None else
+          let l,r = dest_eq (concl th) in
+          if mem l vars && not (vfree_in l r) then Some th
+          else if mem r vars && not (vfree_in r l) then Some(SYM th) else None) asl in
+        if abbrevs=[] then failwith "Miz3 child differs from its lemma" else
+        (CONV_TAC (SUBS_CONV abbrevs) THEN normalized (SUBS abbrevs closed)) child in
+  let prove_child fact child =
+    (* A beta reduction can erase a variable in the child. The proved
+       lemma still quantifies it, so specialize by matching the conclusion. *)
+    try exact_child fact child with Failure _ ->
+    try MATCH_ACCEPT_TAC fact child with Failure _ ->
+    (* A rewrite may beta-contract an inherited assumption or eta-contract
+       the function in the goal. The recorded lemma still has its original
+       premises. Eliminate those premises in their recorded order, using
+       kernel proofs of the normalized assumptions in this actual branch. *)
+    let rules = [BETA_THM; ETA_AX; NOT_DEF] in
+    let normalized = PURE_REWRITE_RULE rules in
+    let vars = flat (miz3_group_vars
+      (subtract (miz3_goal_frees child) (miz3_goal_frees context))) in
+    let facts = map (normalized o snd) (fst child) in
+    let rec close th goal =
+      try ACCEPT_TAC th goal with Failure _ ->
+        let p,_ = dest_imp (concl th) in
+        let premise = find (fun a -> aconv (concl a) p) facts in
+        close (MP th premise) goal in
+    let lemma = normalized (SPECL vars fact) in
+    (PURE_REWRITE_TAC rules THEN close lemma) child in
+  (MIZ3_HOL_CONTEXT labels tac back THENL map prove_child children) goal;;
+
 let just_cache = ref undefined;;
+
+(* Some developments disable the default beta rewrite so that a later
+   conversion can act on the original redex. Restore that source setting
+   while constructing and running the cited tactic. *)
+let miz3_beta_rewrite = SPEC_ALL BETA_THM;;
+let miz3_has_beta () = exists (equals_thm miz3_beta_rewrite) (basic_rewrites ());;
+(* OCaml can reparse the identical quotation at a fresh internal type ?123.
+   Only a bijection of these generated type variables may change the sequent. *)
+let miz3_invented_type ty =
+  is_vartype ty && (let s = dest_vartype ty in String.length s > 1 &&
+    s.[0] = '?' && String.for_all (function '0'..'9' -> true | _ -> false)
+      (String.sub s 1 (String.length s - 1)));;
+
+let miz3_invented_inst claim goal =
+  if aconv claim goal then [] else
+  let _,_,tys = term_match [] claim goal in
+  let changes = filter (fun (t,v) -> t <> v) tys in
+  if List.for_all (fun (t,v) -> miz3_invented_type t && miz3_invented_type v) changes &&
+     length (type_vars_in_term claim) = length (type_vars_in_term goal) &&
+     aconv (inst changes claim) goal then changes
+  else failwith "different HOL statements";;
+
+let MIZ3_HOL_RULE th ((_,goal) as g) =
+  let tys = miz3_invented_inst (concl th) goal in
+  ACCEPT_TAC (if tys=[] then th else INST_TYPE tys th) g;;
+
+let MIZ3_HOL_RAW make ths goal = make () ths goal;;
+let MIZ3_HOL_UNREDUCED make ths goal =
+  let old = basic_rewrites () in
+  if not (miz3_has_beta ()) then make () ths goal else
+  Fun.protect ~finally:(fun () -> set_basic_rewrites old) (fun () ->
+    set_basic_rewrites (subtract' equals_thm old [miz3_beta_rewrite]);
+    make () ths goal);;
 
 let tactic_of_by fake l l' b =
  (fun (asl,_ as g) ->
@@ -1154,7 +1440,10 @@ let tactic_of_by fake l l' b =
     | (Tactic (name, tac))::l' -> (name,tac),false
     | (Grow (name, tac))::l' -> (name,tac),true
     | _::l' -> find_tactic l' in
-  let sets = BETA_THM::map snd (filter (fun x,_ -> x = "=") asl) in
+  let (name,tac),grow = find_tactic (l@l') in
+  let native_raw = String.starts_with ~prefix:"MIZ3_HOL_UNREDUCED " name ||
+                   String.starts_with ~prefix:"MIZ3_HOL_RAW " name in
+  let sets = (if native_raw then [] else [BETA_THM]) @ map snd (filter (fun x,_ -> x = "=") asl) in
   let asl' = filter (fun x,_ -> x <> "=") asl in
   let rec find_thms l b =
     match l with
@@ -1178,7 +1467,6 @@ let tactic_of_by fake l l' b =
     let thms = find_thms l b in
     let thms' = find_thms l' true in
     let thms'' = thms@thms' in
-    let (name,tac),grow = find_tactic (l@l') in
     if fake && (mem Hole l || mem Hole l') || not (!growth_mode) && grow then
       -2,FAKE_TAC fake thms'' g else
     let labs = find_labs l in
@@ -1191,7 +1479,11 @@ let tactic_of_by fake l l' b =
         MAP_ASSUMS (fun l,th -> l,PURE_REWRITE_RULE sets th) THEN
         MIZAR_NEXT' (PURE_REWRITE_TAC sets) THEN
        (fun (asl',w' as g') ->
-          let key = name,(map concl thms,map concl thms'),w' in
+          (* Identical conclusions can have different undischarged hypotheses.
+             A cached proof must belong to this exact branch before GEN can
+             abstract a variable or a case split can discharge an assumption. *)
+          let context = map (fun (label,th) -> label,dest_thm th) asl' in
+          let key = name,(map dest_thm thms,map dest_thm thms'),(context,w') in
           try
             if grow then failwith "apply";
             let e,th = apply (!just_cache) key in
@@ -1268,9 +1560,18 @@ let rec tactic_of_step fake step (asl,w as g) =
           tactic_of_just fake just g1 in
         let mvs'' = union mvs' mvs in
         let inst'' = compose_insts inst' inst in
+        let closed = if gls' = [] && e = 0 then Some(jst' null_inst []) else None in
+        let g2 = match closed with None -> g2 | Some fact ->
+          (* SUBGOAL_THEN passes an assumption of the lemma to its
+             continuation. Replace that temporary hypothesis with the
+             checked proof before a later source tactic generalizes. *)
+          let asl,w = g2 in
+          map (fun (l,th) -> l,PROVE_HYP fact th) asl,w in
         let gls'' = gls'@[g2] in
         let jst'' i ths =
-          jst (compose_insts inst'' i) [jst' i (butlast ths); last ths] in
+          let fact = match closed with Some th -> INSTANTIATE_ALL i th
+                     | None -> jst' i (butlast ths) in
+          jst (compose_insts inst'' i) [fact; last ths] in
         (e,just'),((mvs'',inst''),gls'',jst'')
     | _ -> failwith "justify") in
   let SUBGOAL_THEN' tm tac =
@@ -1281,10 +1582,18 @@ let rec tactic_of_step fake step (asl,w as g) =
   let e,src,substep = step in
     match substep with
     | Let tl ->
-       (try (0,src,substep),(MAP_EVERY X_GEN_TAC tl g)
+       (let introduce v goal =
+          try X_GEN_TAC v goal with Failure "X_GEN_TAC: invalid variable" ->
+            (* A nested source proof may introduce n after its enclosing
+               proof has used n. Drop only the facts tied to the outer n. *)
+            (FILTER_ASSUMS (fun (_,(_,th)) -> not (mem v (thm_frees th)))
+             THEN X_GEN_TAC v) goal in
+        try (0,src,substep),(MAP_EVERY introduce tl g)
         with x -> if fake then (3,src,substep),(ALL_TAC g) else raise x)
     | Assume (tm, l) | Suppose (tm, l) ->
-       (try (0,src,substep),(DISJ_CASES_THEN2
+       (try if is_imp w && aconv (lhand w) (fix_thesis tm) then
+            (0,src,substep),DISCH_THEN (LABELS_TAC l) g
+        else (0,src,substep),(DISJ_CASES_THEN2
          (fun th -> MIZAR_NEXT' (REWRITE_THESIS_TAC th) THEN
             LABELS_TAC l th)
          (fun th ->
@@ -1357,6 +1666,7 @@ let rec tactic_of_step fake step (asl,w as g) =
         with
         | Timeout as x -> if fake then (2,src,substep),(ALL_TAC g) else raise x
         | x -> if fake then (3,src,substep),(ALL_TAC g) else raise x)
+    | Parameter _ -> failwith "parameter declaration outside theorem preamble"
     | Error (_,_) | Error_point ->
         if fake then (e,src,substep),(ALL_TAC g) else failwith "tactic_of_step"
     | Empty_step ->
@@ -1515,6 +1825,12 @@ let ee s =
   (e o EVERY o map (fun step -> snd o tactic_of_step false step)) proof;;
 
 let check_proof steps =
+  let rec split = function
+    | ((_,_,Parameter _) as p)::rest -> let ps,tail = split rest in p::ps,tail
+    | rest -> [],rest in
+  let params,steps = split steps in
+  (match params,steps with [],_ | _,[_,_,Have _] -> ()
+    | _ -> failwith "a parameter preamble belongs to one theorem");
   let step =
     match steps with
     | [_,_,Have (_, _, _) as step] -> step
@@ -1532,6 +1848,7 @@ let check_proof steps =
   let (asl,w) = hd gl in
   if length asl <> 1 || w <> thesis_var then failwith "thm" else
   let a = (concl o snd o hd) asl in
+  let steps' = (map (fun (_,src,p) -> 0,src,p) params)@steps' in
   let src' = src_of_steps steps' in
   steps',count_errors src',j ([],[a,thesis_var],[]) [ASSUME a];;
 
@@ -1542,6 +1859,31 @@ let thm steps =
   if n1 + n2 + n3 = 0 then th else raise (Mizar_error(steps',n));;
 
 let thm_of_string = thm o parse_proof;;
+
+(* A proof can cite a version of a theorem which was shadowed later in
+   the source. Keep these citations separate from OCaml toplevel names. *)
+module Miz3_import_facts : sig
+  val get : string -> thm
+  val register : string -> thm -> unit
+  val check_file : string -> string -> thm
+  val isolate : (unit -> 'a) -> 'a
+end = struct
+  let facts = ref (Hashtbl.create 32)
+  let isolate f =
+    let old = !facts in facts := Hashtbl.create 32;
+    Fun.protect ~finally:(fun () -> facts := old) f
+  let get id = match Hashtbl.find_opt !facts id with
+    | Some th -> th | None -> failwith ("Missing Miz3 proof dependency " ^ id)
+  let register id th = match Hashtbl.find_opt !facts id with
+    | None -> Hashtbl.add !facts id th
+    | Some old when hyp old = hyp th && aconv (concl old) (concl th) -> ()
+    | _ -> failwith ("Different sequent for Miz3 proof dependency " ^ id)
+  let check_file id path =
+    let ic = open_in_bin path in
+    let text = Fun.protect ~finally:(fun () -> close_in ic)
+      (fun () -> really_input_string ic (in_channel_length ic)) in
+    let th = thm_of_string text in register id th; th
+end;;
 
 let rec labels_of_steps labels context steps =
   match steps with
@@ -1874,9 +2216,11 @@ let server_down () =
     exit 0)
   else let _ = Unix.wait() in ();;
 
-server_up();;
-exit_proc := server_down;;
-at_exit (fun _ -> !exit_proc ());;
+(* The editor uses a shared PID file. Parallel batch checkers only read
+   proof text and must leave the interactive editor's process alone. *)
+if Sys.getenv_opt "MIZ3_BATCH" <> Some "1" then begin
+  server_up(); exit_proc := server_down; at_exit (fun _ -> !exit_proc ())
+end;;
 
 let reset_miz3 h =
   horizon := h;

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/Propositional_logic.ml": "e33945b04369a0731e00a483226afbc3aa87d505994e3765ebfcbcf7d05d8641"
+  },
+  "loads": [
+    "Tutorial/Propositional_logic.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

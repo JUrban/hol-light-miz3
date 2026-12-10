@@ -1,0 +1,82 @@
+"""Fork isolated jobs from a stock or observed HOL Light core."""
+import os
+import signal
+from pathlib import Path
+import subprocess
+import tempfile
+import time
+from threading import Lock
+
+from run_hol_miz3 import ml_string, observe_source
+
+
+class WarmHOL:
+    def __init__(self, root, work, observed):
+        self.write_lock = Lock()
+        self.temp = tempfile.TemporaryDirectory(prefix="native-miz3-")
+        self.base = Path(self.temp.name)
+        self.root = root
+        if observed:
+            self.root = self.base / "hol"
+            self.root.mkdir()
+            observe_source(root, self.root)
+        env = dict(os.environ, HOLLIGHT_DIR=str(self.root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
+        args = [str(root/"ocaml-hol"), "-I", str(self.root)]
+        if env.get("OCAML_TOPLEVEL_PATH"):
+            args += ["-I", env["OCAML_TOPLEVEL_PATH"]]
+        args += ["-init", str(self.root/"hol.ml")]
+        self.log = (work/("observer.log" if observed else "reader.log")).open("wb")
+        self.process = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=self.log, stderr=subprocess.STDOUT,
+                                        cwd=self.root, env=env, text=True)
+        self.ready = self.base/"ready"
+        self.failed = self.base/"failed"
+        self.send('use_file_raise_failure := true;;\nlet () = try loadt "miz3/miz3_warm_worker.ml"; close_out (open_out '+ml_string(self.ready)+') with _ -> close_out (open_out '+ml_string(self.failed)+');;')
+        self.send('Sys.set_signal Sys.sigchld Sys.Signal_ignore;;')
+
+    def send(self, command):
+        with self.write_lock:
+            self.process.stdin.write(command+"\n")
+            self.process.stdin.flush()
+
+    def start(self, directory, source, tag):
+        while not self.ready.exists():
+            if self.failed.exists() or self.process.poll() is not None:
+                raise RuntimeError(f"HOL core initialization failed. See {self.log.name}")
+            time.sleep(.25)
+        # The completion file is written only if the entire job loads without
+        # an error. Reap workers in the HOL parent (SIGCHLD is reset in child).
+        script = directory/(tag+".ml")
+        marker = directory/(tag+".ok")
+        pidfile = directory/(tag+".pid")
+        for file in (marker, pidfile):
+            file.unlink(missing_ok=True)
+        script.write_text('Sys.set_signal Sys.sigchld Sys.Signal_default;;\n'+source+
+                          '\nlet () = close_out (open_out '+ml_string(marker)+');;\n')
+        self.send(f'miz3_launch {ml_string(script)} {ml_string(directory/(tag+".log"))} {ml_string(pidfile)};;')
+        return marker,pidfile
+
+    def wait(self, job, *, loading=None, load_seconds=None):
+        marker, pidfile = job
+        start=time.monotonic()
+        while not marker.is_file():
+            if self.process.poll() is not None:
+                raise RuntimeError("HOL worker server exited")
+            if pidfile.exists() and (pid := pidfile.read_text().strip()):
+                process=Path("/proc",pid,"stat")
+                try: alive=process.read_text().rsplit(")",1)[1].split()[0]!="Z"
+                except FileNotFoundError: alive=False
+                if not alive: return marker.is_file()
+                if loading and not loading.exists() and load_seconds and time.monotonic()-start>load_seconds:
+                    if os.getpgid(int(pid))!=int(pid): raise RuntimeError("The timed job has no private process group")
+                    os.killpg(int(pid),signal.SIGKILL)
+                    marker.with_suffix('.timeout').write_text(str(load_seconds)+'\n')
+                    return False
+            time.sleep(.25)
+        return True
+
+    def close(self):
+        if self.process.poll() is None:
+            self.send("exit 0;;")
+            self.process.wait()
+        self.log.close()
+        self.temp.cleanup()

@@ -484,94 +484,217 @@ let PROVER9 =
 (* Examples.                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let FRIEND_0 = time PROVER9
- `(!x:P. ~friend(x,x)) /\ ~(a:P = b) /\ (!x y. friend(x,y) ==> friend(y,x))
-  ==> (!x. ?y z. friend(x,y) /\ ~friend(x,z)) \/
-          (!x. ?y z. ~(y = z) /\ ~friend(x,y) /\ ~friend(x,z))`;;
+let FRIEND_0 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:487:4:FRIEND_0:0" {miz|parameter a b be P;
+parameter friend be P#P->bool;
+(!(x:P). ~(friend:P#P->bool) ((x:P),(x:P))) /\
+~((a:P) = (b:P)) /\
+(!(x:P) (y:P).
+     (friend:P#P->bool) ((x:P),(y:P))
+     ==> (friend:P#P->bool) ((y:P),(x:P)))
+==> (!(x:P).
+         ?(y:P) (z:P).
+             (friend:P#P->bool) ((x:P),(y:P)) /\
+             ~(friend:P#P->bool) ((x:P),(z:P))) \/
+    (!(x:P).
+         ?(y:P) (z:P).
+             ~((y:P) = (z:P)) /\
+             ~(friend:P#P->bool) ((x:P),(y:P)) /\
+             ~(friend:P#P->bool) ((x:P),(z:P))) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x:P. ~friend(x,x)) /\\ ~(a:P = b) /\\ (!x y. friend(x,y) ==> friend(y,x))\n  ==> (!x. ?y z. friend(x,y) /\\ ~friend(x,z)) \\/\n          (!x. ?y z. ~(y = z) /\\ ~friend(x,y) /\\ ~friend(x,z))"));
+|miz});;
 
-let FRIEND_1 = time PROVER9
- `(!x:P. ~friend(x,x)) /\ a IN s /\ b IN s /\ ~(a:P = b) /\
-  (!x y. friend(x,y) ==> friend(y,x))
-  ==> (!x. x IN s ==> ?y z. y IN s /\ z IN s /\ friend(x,y) /\ ~friend(x,z)) \/
-      (!x. x IN s ==> ?y z. y IN s /\ z IN s /\
-                      ~(y = z) /\ ~friend(x,y) /\ ~friend(x,z))`;;
+let FRIEND_1 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:492:4:FRIEND_1:0" {miz|parameter a b be P;
+parameter s be P->bool;
+parameter friend be P#P->bool;
+(!(x:P). ~(friend:P#P->bool) ((x:P),(x:P))) /\
+(a:P) IN (s:P->bool) /\
+(b:P) IN (s:P->bool) /\
+~((a:P) = (b:P)) /\
+(!(x:P) (y:P).
+     (friend:P#P->bool) ((x:P),(y:P))
+     ==> (friend:P#P->bool) ((y:P),(x:P)))
+==> (!(x:P).
+         (x:P) IN (s:P->bool)
+         ==> (?(y:P) (z:P).
+                  (y:P) IN (s:P->bool) /\
+                  (z:P) IN (s:P->bool) /\
+                  (friend:P#P->bool) ((x:P),(y:P)) /\
+                  ~(friend:P#P->bool) ((x:P),(z:P)))) \/
+    (!(x:P).
+         (x:P) IN (s:P->bool)
+         ==> (?(y:P) (z:P).
+                  (y:P) IN (s:P->bool) /\
+                  (z:P) IN (s:P->bool) /\
+                  ~((y:P) = (z:P)) /\
+                  ~(friend:P#P->bool) ((x:P),(y:P)) /\
+                  ~(friend:P#P->bool) ((x:P),(z:P)))) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x:P. ~friend(x,x)) /\\ a IN s /\\ b IN s /\\ ~(a:P = b) /\\\n  (!x y. friend(x,y) ==> friend(y,x))\n  ==> (!x. x IN s ==> ?y z. y IN s /\\ z IN s /\\ friend(x,y) /\\ ~friend(x,z)) \\/\n      (!x. x IN s ==> ?y z. y IN s /\\ z IN s /\\\n                      ~(y = z) /\\ ~friend(x,y) /\\ ~friend(x,z))"));
+|miz});;
 
-let LOS = time PROVER9
- `(!x y z. P(x,y) /\ P(y,z) ==> P(x,z)) /\
-  (!x y z. Q(x,y) /\ Q(y,z) ==> Q(x,z)) /\
-  (!x y. Q(x,y) ==> Q(y,x)) /\
-  (!x y. P(x,y) \/ Q(x,y)) /\
-  ~P(a,b) /\ ~Q(c,d)
-  ==> F`;;
+let LOS = (Miz3_inline.theorem "@binding:Examples/prover9.ml:499:4:LOS:0" {miz|parameter P Q be ?143405#?143405->bool;
+parameter a b c d be ?143405;
+(!(x:?143405) (y:?143405) (z:?143405).
+     (P:?143405#?143405->bool) ((x:?143405),(y:?143405)) /\
+     (P:?143405#?143405->bool) ((y:?143405),(z:?143405))
+     ==> (P:?143405#?143405->bool) ((x:?143405),(z:?143405))) /\
+(!(x:?143405) (y:?143405) (z:?143405).
+     (Q:?143405#?143405->bool) ((x:?143405),(y:?143405)) /\
+     (Q:?143405#?143405->bool) ((y:?143405),(z:?143405))
+     ==> (Q:?143405#?143405->bool) ((x:?143405),(z:?143405))) /\
+(!(x:?143405) (y:?143405).
+     (Q:?143405#?143405->bool) ((x:?143405),(y:?143405))
+     ==> (Q:?143405#?143405->bool) ((y:?143405),(x:?143405))) /\
+(!(x:?143405) (y:?143405).
+     (P:?143405#?143405->bool) ((x:?143405),(y:?143405)) \/
+     (Q:?143405#?143405->bool) ((x:?143405),(y:?143405))) /\
+~(P:?143405#?143405->bool) ((a:?143405),(b:?143405)) /\
+~(Q:?143405#?143405->bool) ((c:?143405),(d:?143405))
+==> (F:bool) [1] by MIZ3_HOL_RULE (time PROVER9
+  (parse_term
+     "(!x y z. P(x,y) /\\ P(y,z) ==> P(x,z)) /\\\n  (!x y z. Q(x,y) /\\ Q(y,z) ==> Q(x,z)) /\\\n  (!x y. Q(x,y) ==> Q(y,x)) /\\\n  (!x y. P(x,y) \\/ Q(x,y)) /\\\n  ~P(a,b) /\\ ~Q(c,d)\n  ==> F"));
+|miz});;
 
-let CONWAY_1 = time PROVER9
-  `(!x. 0 + x = x) /\
-   (!x y. x + y = y + x) /\
-   (!x y z. x + (y + z) = (x + y) + z) /\
-   (!x. 1 * x = x) /\ (!x. x * 1 = x) /\
-   (!x y z. x * (y * z) = (x * y) * z) /\
-   (!x. 0 * x = 0) /\ (!x. x * 0 = 0) /\
-   (!x y z. x * (y + z) = (x * y) + (x * z)) /\
-   (!x y z. (x + y) * z = (x * z) + (y * z)) /\
-   (!x y. star(x * y) = 1 + x * star(y * x) * y) /\
-   (!x y. star(x + y) = star(star(x) * y) * star(x))
-   ==> star(star(star(1))) = star(star(1))`;;
+let CONWAY_1 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:507:4:CONWAY_1:0" {miz|parameter star be num->num;
+(!(x:num). 0 + (x:num) = (x:num)) /\
+(!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) + (y:num) + (z:num) = ((x:num) + (y:num)) + (z:num)) /\
+(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * (y:num) * (z:num) = ((x:num) * (y:num)) * (z:num)) /\
+(!(x:num). 0 * (x:num) = 0) /\
+(!(x:num). (x:num) * 0 = 0) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * ((y:num) + (z:num)) =
+     (x:num) * (y:num) + (x:num) * (z:num)) /\
+(!(x:num) (y:num) (z:num).
+     ((x:num) + (y:num)) * (z:num) =
+     (x:num) * (z:num) + (y:num) * (z:num)) /\
+(!(x:num) (y:num).
+     (star:num->num) ((x:num) * (y:num)) =
+     1 + (x:num) * (star:num->num) ((y:num) * (x:num)) * (y:num)) /\
+(!(x:num) (y:num).
+     (star:num->num) ((x:num) + (y:num)) =
+     (star:num->num) ((star:num->num) (x:num) * (y:num)) *
+     (star:num->num) (x:num))
+==> (star:num->num) ((star:num->num) ((star:num->num) 1)) =
+    (star:num->num) ((star:num->num) 1) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 0 + x = x) /\\\n   (!x y. x + y = y + x) /\\\n   (!x y z. x + (y + z) = (x + y) + z) /\\\n   (!x. 1 * x = x) /\\ (!x. x * 1 = x) /\\\n   (!x y z. x * (y * z) = (x * y) * z) /\\\n   (!x. 0 * x = 0) /\\ (!x. x * 0 = 0) /\\\n   (!x y z. x * (y + z) = (x * y) + (x * z)) /\\\n   (!x y z. (x + y) * z = (x * z) + (y * z)) /\\\n   (!x y. star(x * y) = 1 + x * star(y * x) * y) /\\\n   (!x y. star(x + y) = star(star(x) * y) * star(x))\n   ==> star(star(star(1))) = star(star(1))"));
+|miz});;
 
-let CONWAY_2 = time PROVER9
-  `(!x. 0 + x = x) /\
-   (!x y. x + y = y + x) /\
-   (!x y z. x + (y + z) = (x + y) + z) /\
-   (!x. 1 * x = x) /\ (!x. x * 1 = x) /\
-   (!x y z. x * (y * z) = (x * y) * z) /\
-   (!x. 0 * x = 0) /\ (!x. x * 0 = 0) /\
-   (!x y z. x * (y + z) = (x * y) + (x * z)) /\
-   (!x y z. (x + y) * z = (x * z) + (y * z)) /\
-   (!x y. star(x * y) = 1 + x * star(y * x) * y) /\
-   (!x y. star(x + y) = star(star(x) * y) * star(x))
-   ==> !a. star(star(star(star(a)))) = star(star(star(a)))`;;
+let CONWAY_2 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:520:4:CONWAY_2:0" {miz|parameter star be num->num;
+(!(x:num). 0 + (x:num) = (x:num)) /\
+(!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) + (y:num) + (z:num) = ((x:num) + (y:num)) + (z:num)) /\
+(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * (y:num) * (z:num) = ((x:num) * (y:num)) * (z:num)) /\
+(!(x:num). 0 * (x:num) = 0) /\
+(!(x:num). (x:num) * 0 = 0) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * ((y:num) + (z:num)) =
+     (x:num) * (y:num) + (x:num) * (z:num)) /\
+(!(x:num) (y:num) (z:num).
+     ((x:num) + (y:num)) * (z:num) =
+     (x:num) * (z:num) + (y:num) * (z:num)) /\
+(!(x:num) (y:num).
+     (star:num->num) ((x:num) * (y:num)) =
+     1 + (x:num) * (star:num->num) ((y:num) * (x:num)) * (y:num)) /\
+(!(x:num) (y:num).
+     (star:num->num) ((x:num) + (y:num)) =
+     (star:num->num) ((star:num->num) (x:num) * (y:num)) *
+     (star:num->num) (x:num))
+==> (!(a:num).
+         (star:num->num)
+         ((star:num->num) ((star:num->num) ((star:num->num) (a:num)))) =
+         (star:num->num) ((star:num->num) ((star:num->num) (a:num)))) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 0 + x = x) /\\\n   (!x y. x + y = y + x) /\\\n   (!x y z. x + (y + z) = (x + y) + z) /\\\n   (!x. 1 * x = x) /\\ (!x. x * 1 = x) /\\\n   (!x y z. x * (y * z) = (x * y) * z) /\\\n   (!x. 0 * x = 0) /\\ (!x. x * 0 = 0) /\\\n   (!x y z. x * (y + z) = (x * y) + (x * z)) /\\\n   (!x y z. (x + y) * z = (x * z) + (y * z)) /\\\n   (!x y. star(x * y) = 1 + x * star(y * x) * y) /\\\n   (!x y. star(x + y) = star(star(x) * y) * star(x))\n   ==> !a. star(star(star(star(a)))) = star(star(star(a)))"));
+|miz});;
 
-let ECKMAN_HILTON_1 = time PROVER9
- `(!x. 1 * x = x) /\
-  (!x. x * 1 = x) /\
-  (!x. 1 + x = x) /\
-  (!x. x + 1 = x) /\
-  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))
-  ==> !a b. a * b = a + b`;;
+let ECKMAN_HILTON_1 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:533:4:ECKMAN_HILTON_1:0" {miz|(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num). 1 + (x:num) = (x:num)) /\
+(!(x:num). (x:num) + 1 = (x:num)) /\
+(!(w:num) (x:num) (y:num) (z:num).
+     (w:num) * (x:num) + (y:num) * (z:num) =
+     ((w:num) + (y:num)) * ((x:num) + (z:num)))
+==> (!(a:num) (b:num). (a:num) * (b:num) = (a:num) + (b:num)) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 1 * x = x) /\\\n  (!x. x * 1 = x) /\\\n  (!x. 1 + x = x) /\\\n  (!x. x + 1 = x) /\\\n  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))\n  ==> !a b. a * b = a + b"));
+|miz});;
 
-let ECKMAN_HILTON_2 = time PROVER9
- `(!x. 1 * x = x) /\
-  (!x. x * 1 = x) /\
-  (!x. 1 + x = x) /\
-  (!x. x + 1 = x) /\
-  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))
-  ==> !a b. a * b = b * a`;;
+let ECKMAN_HILTON_2 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:541:4:ECKMAN_HILTON_2:0" {miz|(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num). 1 + (x:num) = (x:num)) /\
+(!(x:num). (x:num) + 1 = (x:num)) /\
+(!(w:num) (x:num) (y:num) (z:num).
+     (w:num) * (x:num) + (y:num) * (z:num) =
+     ((w:num) + (y:num)) * ((x:num) + (z:num)))
+==> (!(a:num) (b:num). (a:num) * (b:num) = (b:num) * (a:num)) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 1 * x = x) /\\\n  (!x. x * 1 = x) /\\\n  (!x. 1 + x = x) /\\\n  (!x. x + 1 = x) /\\\n  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))\n  ==> !a b. a * b = b * a"));
+|miz});;
 
-let ECKMAN_HILTON_3 = time PROVER9
- `(!x. 1 * x = x) /\
-  (!x. x * 1 = x) /\
-  (!x. 0 + x = x) /\
-  (!x. x + 0 = x) /\
-  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))
-  ==> !a b. a * b = b * a`;;
+let ECKMAN_HILTON_3 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:549:4:ECKMAN_HILTON_3:0" {miz|(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num). 0 + (x:num) = (x:num)) /\
+(!(x:num). (x:num) + 0 = (x:num)) /\
+(!(w:num) (x:num) (y:num) (z:num).
+     (w:num) * (x:num) + (y:num) * (z:num) =
+     ((w:num) + (y:num)) * ((x:num) + (z:num)))
+==> (!(a:num) (b:num). (a:num) * (b:num) = (b:num) * (a:num)) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 1 * x = x) /\\\n  (!x. x * 1 = x) /\\\n  (!x. 0 + x = x) /\\\n  (!x. x + 0 = x) /\\\n  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))\n  ==> !a b. a * b = b * a"));
+|miz});;
 
-let ECKMAN_HILTON_4 = time PROVER9
- `(!x. 1 * x = x) /\
-  (!x. x * 1 = x) /\
-  (!x. 0 + x = x) /\
-  (!x. x + 0 = x) /\
-  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))
-  ==> !a b. a + b = a * b`;;
+let ECKMAN_HILTON_4 = (Miz3_inline.theorem "@binding:Examples/prover9.ml:557:4:ECKMAN_HILTON_4:0" {miz|(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). (x:num) * 1 = (x:num)) /\
+(!(x:num). 0 + (x:num) = (x:num)) /\
+(!(x:num). (x:num) + 0 = (x:num)) /\
+(!(w:num) (x:num) (y:num) (z:num).
+     (w:num) * (x:num) + (y:num) * (z:num) =
+     ((w:num) + (y:num)) * ((x:num) + (z:num)))
+==> (!(a:num) (b:num). (a:num) + (b:num) = (a:num) * (b:num)) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x. 1 * x = x) /\\\n  (!x. x * 1 = x) /\\\n  (!x. 0 + x = x) /\\\n  (!x. x + 0 = x) /\\\n  (!w x y z. (w * x) + (y * z) = (w + y) * (x + z))\n  ==> !a b. a + b = a * b"));
+|miz});;
 
-let DOUBLE_DISTRIB = time PROVER9
- `(!x y z. (x * y) * z = (x * z) * (y * z)) /\
-  (!x y z. z * (x * y) = (z * x) * (z * y))
-  ==> !a b c. (a * b) * (c * a) = (a * c) * (b * a)`;;
+let DOUBLE_DISTRIB = (Miz3_inline.theorem "@binding:Examples/prover9.ml:565:4:DOUBLE_DISTRIB:0" {miz|(!(x:num) (y:num) (z:num).
+     ((x:num) * (y:num)) * (z:num) =
+     ((x:num) * (z:num)) * (y:num) * (z:num)) /\
+(!(x:num) (y:num) (z:num).
+     (z:num) * (x:num) * (y:num) =
+     ((z:num) * (x:num)) * (z:num) * (y:num))
+==> (!(a:num) (b:num) (c:num).
+         ((a:num) * (b:num)) * (c:num) * (a:num) =
+         ((a:num) * (c:num)) * (b:num) * (a:num)) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "(!x y z. (x * y) * z = (x * z) * (y * z)) /\\\n  (!x y z. z * (x * y) = (z * x) * (z * y))\n  ==> !a b c. (a * b) * (c * a) = (a * c) * (b * a)"));
+|miz});;
 
-let MOORE_PENROSE_PSEUDOINVERSE_UNIQUE = time PROVER9
- `X * A * X = X /\ transpose(A * X) = A * X /\
-  A * X * A = A /\ transpose(X * A) = X * A /\
-  Y * A * Y = Y /\ transpose(A * Y) = A * Y /\
-  A * Y * A = A /\ transpose(Y * A) = Y * A /\
-  (!x y z. (x * y) * z = x * (y * z)) /\
-  (!x y. transpose(x * y) = transpose(y) * transpose(x))
-  ==> X = Y`;;
+let MOORE_PENROSE_PSEUDOINVERSE_UNIQUE = (Miz3_inline.theorem "@binding:Examples/prover9.ml:570:4:MOORE_PENROSE_PSEUDOINVERSE_UNIQUE:0" {miz|parameter A X Y be num;
+parameter transpose be num->num;
+(X:num) * (A:num) * (X:num) = (X:num) /\
+(transpose:num->num) ((A:num) * (X:num)) = (A:num) * (X:num) /\
+(A:num) * (X:num) * (A:num) = (A:num) /\
+(transpose:num->num) ((X:num) * (A:num)) = (X:num) * (A:num) /\
+(Y:num) * (A:num) * (Y:num) = (Y:num) /\
+(transpose:num->num) ((A:num) * (Y:num)) = (A:num) * (Y:num) /\
+(A:num) * (Y:num) * (A:num) = (A:num) /\
+(transpose:num->num) ((Y:num) * (A:num)) = (Y:num) * (A:num) /\
+(!(x:num) (y:num) (z:num).
+     ((x:num) * (y:num)) * (z:num) = (x:num) * (y:num) * (z:num)) /\
+(!(x:num) (y:num).
+     (transpose:num->num) ((x:num) * (y:num)) =
+     (transpose:num->num) (y:num) * (transpose:num->num) (x:num))
+==> (X:num) = (Y:num) [1] by ACCEPT_TAC (time PROVER9
+  (parse_term
+     "X * A * X = X /\\ transpose(A * X) = A * X /\\\n  A * X * A = A /\\ transpose(X * A) = X * A /\\\n  Y * A * Y = Y /\\ transpose(A * Y) = A * Y /\\\n  A * Y * A = A /\\ transpose(Y * A) = Y * A /\\\n  (!x y z. (x * y) * z = x * (y * z)) /\\\n  (!x y. transpose(x * y) = transpose(y) * transpose(x))\n  ==> X = Y"));
+|miz});;

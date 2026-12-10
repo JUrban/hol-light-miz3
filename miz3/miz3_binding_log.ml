@@ -1,0 +1,216 @@
+(* Observe completed theorem bindings. The optional compiled-section observer
+   captures typed values before later declarations shadow them. *)
+
+needs "miz3/miz3_source_expression.ml";;
+module Miz3_binding_log = struct
+  open Parsetree
+  open Ast_helper
+
+  let captured : (string * thm) list ref = ref []
+  let occurrences = Hashtbl.create 1024
+  let installed = ref false
+  let theorem_type = ref None
+  let on_binding : (string -> unit) ref = ref ignore
+  let on_theorem : (string -> thm -> unit) ref = ref (fun _ _ -> ())
+
+  let capture_value ((file,line,column,name) as key) (theorem : thm) =
+    let occurrence = Option.value (Hashtbl.find_opt occurrences key) ~default:0 in
+    Hashtbl.replace occurrences key (occurrence + 1);
+    let selector = Printf.sprintf "@binding:%s:%d:%d:%s:%d" file line column name occurrence in
+    captured := (selector,theorem) :: !captured;
+    !on_theorem selector theorem;
+    !on_binding selector
+
+  let auto_local_proofs = ref false
+  let local_sites : (string * int) list ref = ref []
+  let local_value entry theorem = capture_value entry theorem; theorem
+
+  let capture entries =
+    let env = !Toploop.toplevel_env in
+    match !theorem_type with
+    | None -> ()
+    | Some expected ->
+        List.iter (fun ((_,_,_,name) as entry) ->
+          let value =
+            match Longident.unflatten (String.split_on_char '.' name) with
+            | None -> None
+            | Some id ->
+                (try Some (Env.lookup_value ~use:false ~loc:Location.none id env)
+                 with Env.Error _ | Not_found -> None) in
+          match value with
+          | Some (path,desc) when Ctype.is_equal env false [desc.Types.val_type] [expected] ->
+              let theorem : thm = Obj.obj (Toploop.eval_value_path env path) in
+              capture_value entry theorem
+          | _ -> ()) entries
+
+  let bindings () = List.rev !captured
+
+  let require_local_sites () =
+    let actual=Hashtbl.create 32 in
+    List.iter (fun (id,_) -> match String.split_on_char ':' id with
+      | [_;file;_;_;name;_] when String.starts_with ~prefix:"__miz3_local_" name ->
+          Hashtbl.replace actual (file,name) ()
+      | _ -> ()) !captured;
+    List.iter (fun (file,offset) ->
+      let name=Printf.sprintf "__miz3_local_%d" offset in
+      if not (Hashtbl.mem actual (file,name)) then
+        failwith (Printf.sprintf "No supported local proof observed at %s byte %d" file offset))
+      !local_sites
+
+  let when_observed roots more_bindings action =
+    let pending = Hashtbl.create (List.length roots) in
+    List.iter (fun selector -> Hashtbl.add pending selector ()) roots;
+    List.iter (fun (selector,_) -> Hashtbl.remove pending selector) !captured;
+    let check () =
+      List.iter (fun (selector,_) -> Hashtbl.remove pending selector) (more_bindings ());
+      if Hashtbl.length pending = 0 then begin
+        on_binding := ignore;
+        action ()
+      end in
+    on_binding := (fun selector -> Hashtbl.remove pending selector; check ());
+    check ()
+
+  let warn_shadowed (file,line,column,name) =
+    Printf.eprintf "miz3: unresolved binding %s:%d:%d:%s (shadowed in its phrase)\n%!"
+      file line column name
+
+  let visible_entries on_shadowed entries =
+    let seen = Hashtbl.create 16 in
+    List.fold_right (fun ((_,_,_,name) as entry) visible ->
+      if Hashtbl.mem seen name then begin
+        on_shadowed entry;
+        visible
+      end else begin
+        Hashtbl.add seen name ();
+        entry :: visible
+      end) entries []
+
+  let pattern_names pattern =
+    let names = ref [] in
+    let base = Ast_iterator.default_iterator in
+    let pat iterator p =
+      (match p.ppat_desc with
+       | Ppat_var name | Ppat_alias (_,name) -> names := name :: !names
+       | _ -> ());
+      base.pat iterator p in
+    let iterator = { base with pat } in
+    iterator.pat iterator pattern;
+    List.rev !names
+
+  let rec structure_names scope items =
+    List.concat_map (fun item ->
+      match item.pstr_desc with
+      | Pstr_value (_,values) ->
+          List.concat_map (fun binding ->
+            List.map (fun name ->
+              (String.concat "." (scope @ [name.Location.txt]),name.Location.loc))
+              (pattern_names binding.pvb_pat)) values
+      | Pstr_module binding -> module_names scope binding
+      | Pstr_recmodule bindings -> List.concat_map (module_names scope) bindings
+      | _ -> []) items
+  and module_names scope binding =
+    let rec items m = match m.pmod_desc with
+      | Pmod_structure items -> items
+      | Pmod_constraint (m,_) -> items m
+      | _ -> [] in
+    match binding.pmb_name.Location.txt with
+    | None -> []
+    | Some name -> structure_names (scope @ [name]) (items binding.pmb_expr)
+
+  let lid s = Location.mknoloc (Longident.Lident s)
+
+  let entry_expression (file,line,column,name) =
+    let constant_string s = Exp.constant (Const.string s) in
+    let constant_int n = Exp.constant (Const.int n) in
+    Exp.tuple [constant_string file; constant_int line; constant_int column; constant_string name]
+
+  let capture_item fn arguments =
+    let fn = Exp.ident (Location.mknoloc (Longident.Ldot (Longident.Lident "Miz3_binding_log",fn))) in
+    let call = Exp.apply fn (List.map (fun arg -> Asttypes.Nolabel,arg) arguments) in
+    Str.value Asttypes.Nonrecursive [Vb.mk (Pat.any ()) call]
+
+  let capture_phrase entries =
+    let list = List.fold_right (fun head tail -> Exp.construct (lid "::") (Some (Exp.tuple [head;tail])))
+      (List.map entry_expression entries) (Exp.construct (lid "[]") None) in
+    Ptop_def [capture_item "capture" [list]]
+
+  let is_section_proof expression =
+    match expression.pexp_desc with
+    | Pexp_apply ({pexp_desc = Pexp_ident {Location.txt = Longident.Ldot (Longident.Lident "Sections","section_proof"); _}; _}, _) -> true
+    | _ -> false
+
+  (* The generated Taylor modules finalize and sometimes rebind section proofs
+     inside a single toplevel phrase. Capture the typed values before shadowing. *)
+  let capture_shadowed_sections entry_of hidden items =
+    let rec structure scope items = List.concat_map (fun item ->
+      match item.pstr_desc with
+      | Pstr_module binding ->
+          (match binding.pmb_name.Location.txt with
+           | Some name ->
+               let expr = module_expr (scope @ [name]) binding.pmb_expr in
+               [{item with pstr_desc = Pstr_module {binding with pmb_expr = expr}}]
+           | None -> [item])
+      | Pstr_value (_,values) ->
+          item :: List.filter_map (fun binding ->
+            match binding.pvb_pat.ppat_desc with
+            | Ppat_var name when is_section_proof binding.pvb_expr ->
+                let qualified = String.concat "." (scope @ [name.Location.txt]) in
+                (match entry_of (qualified,name.Location.loc) with
+                 | Some ((file,_,_,_) as entry) when String.ends_with ~suffix:"-compiled.hl" file && Hashtbl.mem hidden entry ->
+                     Hashtbl.remove hidden entry;
+                     Some (capture_item "capture_value" [entry_expression entry; Exp.ident (lid name.Location.txt)])
+                 | _ -> None)
+            | _ -> None) values
+      | _ -> [item]) items
+    and module_expr scope m = match m.pmod_desc with
+      | Pmod_structure items -> {m with pmod_desc = Pmod_structure (structure scope items)}
+      | Pmod_constraint (inner,signature) -> {m with pmod_desc = Pmod_constraint (module_expr scope inner,signature)}
+      | _ -> m in
+    structure [] items
+
+  let install root =
+    if !installed then invalid_arg "HOL binding observer is already installed";
+    if Filename.is_relative root then invalid_arg "HOL binding observer requires an absolute source directory";
+    let ty = Typ.constr (Location.mknoloc (Longident.Lident "thm")) [] in
+    theorem_type := Some ((Typetexp.transl_simple_type !Toploop.toplevel_env true ty).Typedtree.ctyp_type);
+    let prefix = Filename.concat root "" in
+    let original = !Toploop.parse_use_file in
+    let entry_of (name,loc) =
+        let pos = loc.Location.loc_start in
+        let file = pos.Lexing.pos_fname in
+        if String.starts_with ~prefix file then
+          let relative = String.sub file (String.length prefix) (String.length file - String.length prefix) in
+          Some (relative,pos.Lexing.pos_lnum,pos.Lexing.pos_cnum - pos.Lexing.pos_bol,name)
+        else None in
+    let sections = Sys.getenv_opt "MIZ3_OBSERVE_SECTION_PROOFS" = Some "1" in
+    Toploop.parse_use_file := (fun input ->
+      List.concat_map (fun phrase -> match phrase with
+        | Ptop_def original_items ->
+            let items=Miz3_source_expression.rewrite
+              ~in_source:(fun loc -> Option.is_some(entry_of ("",loc))) original_items in
+            let items=if !local_sites=[] && not !auto_local_proofs then items else
+              let wrap automatic name loc rhs = match entry_of(name,loc) with
+                | Some((file,_,_,_) as key) when automatic && !auto_local_proofs || List.mem (file,loc.Location.loc_start.Lexing.pos_cnum) !local_sites ->
+                    let fn=Exp.ident (Location.mknoloc (Longident.Ldot(Longident.Lident "Miz3_binding_log","local_value"))) in
+                    Exp.apply ~loc fn [Asttypes.Nolabel,entry_expression key;Asttypes.Nolabel,rhs]
+                | _ -> rhs in
+              List.map (fun item -> match item.pstr_desc with
+                | Pstr_eval(e,attrs) -> {item with pstr_desc=Pstr_eval(Miz3_source_expression.initial_expression_proofs (wrap true) e,attrs)}
+                | Pstr_value(recursion,bs) -> {item with pstr_desc=Pstr_value(recursion,
+                    List.map (fun b -> Miz3_source_expression.initial_local_proofs
+                      (wrap (Miz3_source_expression.returns_function b.pvb_expr)) b) bs)}
+                | _ -> item) items in
+            let phrase=Ptop_def items in
+            let entries = List.filter_map entry_of (structure_names [] items) in
+            let hidden = Hashtbl.create 16 in
+            let on_shadowed entry = if sections then Hashtbl.replace hidden entry () else warn_shadowed entry in
+            let visible = visible_entries on_shadowed entries in
+            let phrase = if Hashtbl.length hidden = 0 then phrase else begin
+              let instrumented = capture_shadowed_sections entry_of hidden items in
+              List.iter (fun entry -> if Hashtbl.mem hidden entry then warn_shadowed entry) entries;
+              Ptop_def instrumented
+            end in
+            (match visible with [] -> [phrase] | found -> [phrase; capture_phrase found])
+        | Ptop_dir _ -> [phrase]) (original input));
+    installed := true
+end;;

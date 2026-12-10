@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Package a pinned HOL tree with checked in-place Miz3 bodies and a change map."""
+import argparse
+from collections import Counter, defaultdict
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import stat
+import subprocess
+import tarfile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+from miz3_proof_sites import read_scan, compare_sites
+
+RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_of_hol_input.ml miz3_binding_log.ml '
+           'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
+           'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
+           'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py '
+           'run_hol_miz3.py run_hol_miz3_corpus.py hol_miz3_worker.py build_miz3_sources.py '
+           'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py HOL_IMPORT.md').split()
+
+
+def audit_preservation(old, new, records):
+    spans=sorted({(*r['original'],*r['rewritten']) for r in records})
+    old_end=new_end=0
+    for a,b,x,y in spans:
+        if a<old_end or x<new_end or old[old_end:a]!=new[new_end:x]:
+            raise ValueError(f'changed bytes outside proof at {records[0]["file"]}:{a}')
+        old_end=b;new_end=y
+    if old[old_end:]!=new[new_end:]:raise ValueError(records[0]['file'])
+
+
+def release(root,tree,output,checks,corpus=None,proof_calls=None):
+    pin=subprocess.check_output(['git','-C',root,'rev-parse','HEAD'],text=True).strip()
+    tracked={p.decode() for p in subprocess.check_output(['git','-C',root,'ls-tree','-r','--name-only','-z',pin]).split(b'\0') if p}
+    scan,sites = read_scan(proof_calls,pin) if proof_calls else ({},{})
+    site_files,site_rows = [],[]
+    if proof_calls and set(scan)!={f for f in tracked if f.endswith(('.ml','.hl'))}:
+        raise ValueError('Proof site scan must account for every tracked ML source')
+    reference=tree/'miz3-reference'
+    rows=[json.loads(line) for line in (reference/'correspondence.jsonl').read_text().splitlines()]
+    files=defaultdict(list)
+    for row in rows: files[row['file']].append(row)
+    checks_by_file=defaultdict(list)
+    receipts={}
+    failed_runs=[]
+    for path in checks:
+        # A check directory identifies the exact tree it loaded. Only transfer
+        # a whole-file result when all selected proof bindings and bytes match.
+        spec=json.loads((path/'verification.json').read_text())
+        if not (path/'verified.ok').exists():
+            log=path/'verify.log'
+            if not log.is_file():continue
+            tail=log.read_bytes()[-12000:].decode(errors='replace')
+            if 'Error in included file' not in tail:continue
+            errors=re.findall(r'^Embedded Miz3 proof failed at (.+)$',tail,re.M)
+            for f,digest in spec['files'].items():
+                if f in files and sha256((tree/f).read_bytes()).hexdigest()==digest:
+                    failed_runs.append((f,path.name,'|'.join(spec['loads']),errors[-1] if errors else ''))
+            continue
+        run=(path/'embedded.tsv').read_text().splitlines()
+        done={r.split('\t',1)[0] for r in run if r.endswith('\tchecked')}
+        relevant=False
+        for f,digest in spec['files'].items():
+            if f in files and sha256((tree/f).read_bytes()).hexdigest()==digest and all(r['selector'] in done for r in files[f]):
+                checks_by_file[f].append(path.name)
+                relevant=True
+        if relevant: receipts[path.name]=(spec,run,path)
+    bootstrap=reference/'bootstrap.zip'
+    inventory=[]
+    helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
+    tmp=output.with_suffix('.partial')
+    with ZipFile(bootstrap,'w',ZIP_DEFLATED) as boot,ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
+        def add(name,data,mode=stat.S_IFREG|0o644):
+            entry=ZipInfo('hol-light/'+name);entry.external_attr=mode<<16;entry.create_system=3
+            z.writestr(entry,data,compress_type=ZIP_DEFLATED,compresslevel=5)
+        proc=subprocess.Popen(['git','-C',root,'archive','--format=tar',pin],stdout=subprocess.PIPE)
+        with tarfile.open(fileobj=proc.stdout,mode='r|') as snapshot:
+            for f in snapshot:
+                name=f.name
+                if f.isdir():continue
+                if f.issym():
+                    add(name,f.linkname.encode(),stat.S_IFLNK|0o777);continue
+                if not f.isfile():raise ValueError(('unexpected archive member',name))
+                original=snapshot.extractfile(f).read();data=original
+                if name in files:
+                    data=(tree/name).read_bytes();audit_preservation(original,data,files[name])
+                if name in helpers:
+                    if name in files:raise ValueError(('runtime implementation also selected for conversion',name))
+                    data=helpers.pop(name).read_bytes()
+                if (name in files and '/' not in name) or name=='Examples/holby.ml':
+                    boot.writestr(name,original)
+                if name.endswith(('.ml','.hl')):
+                    inventory.append([name,len(files.get(name,[])),','.join(checks_by_file[name]),sha256(original).hexdigest(),sha256(data).hexdigest()])
+                if name in scan:
+                    result,calls=compare_sites(name,original,data,scan[name],sites.get(name,[]),files.get(name,[]))
+                    site_files.append(result)
+                    site_rows.extend(calls)
+                add(name,data,stat.S_IFREG|f.mode)
+        if proc.wait()!=0:raise RuntimeError('git archive failed')
+        boot.close()
+        for name,path in helpers.items():add(name,path.read_bytes())
+        for path in reference.rglob('*'):
+            if path.is_file(): add(str(path.relative_to(tree)),path.read_bytes())
+        if corpus is not None:
+            with ZipFile(corpus) as native:
+                selectors={line.split('\t',1)[0] for line in native.read('proof-index.tsv').decode().splitlines()[1:]}
+                unplaced={line.split('\t',1)[0] for line in (reference/'unplaced.tsv').read_text().splitlines()}
+                if json.loads(native.read('summary.json'))['commit']!=pin or selectors!={r['selector'] for r in rows}|unplaced:
+                    raise ValueError('Native corpus and source snapshot have different revisions or proof inventories')
+                for ledger in ('profiles.tsv','source-coverage.tsv','outstanding-bindings.tsv','outstanding-profile-sequents.tsv','syntax-scan-issues.tsv'):
+                    add('miz3-reference/'+ledger,native.read(ledger))
+                for ledger in ('upstream-miz3.tsv','local-proofs.tsv','stock-comparisons.tsv','proof-generators.tsv','profile-evidence.tsv','source-exceptions.tsv'):
+                    if ledger in native.NameToInfo:
+                        add('miz3-reference/'+ledger,native.read(ledger))
+                if 'prefix-positions.tsv' in native.NameToInfo:
+                    header,*records=native.read('prefix-positions.tsv').decode().splitlines()
+                    exact=[]
+                    for record in records:
+                        _,file,digest,_=record.split('\t')
+                        if file in files and sha256((tree/file).read_bytes()).hexdigest()==digest:exact.append(record)
+                    add('miz3-reference/prefix-positions.tsv','\n'.join([header,*exact])+'\n')
+        if proof_calls:
+            tables=[('proof-site-files.tsv','file\toriginal_sha256\tparser_status\tliteral_calls\tdiagnostic\tparser',site_files),
+                    ('proof-sites.tsv','file\toriginal_start\toriginal_end\tenclosing_bindings\tplacement\tselectors',site_rows)]
+            for name,header,body in tables:
+                add('miz3-reference/'+name,header+'\n'+''.join('\t'.join(row)+'\n' for row in body))
+        add('miz3-reference/sources.tsv','file\tembedded\tcomplete_inline_runs\toriginal_sha256\treleased_sha256\n'+''.join('\t'.join(map(str,x))+'\n' for x in inventory))
+        add('miz3-reference/source-load-failures.tsv','file\trun\tload_files\tfailing_selector_if_reported\n'+''.join('\t'.join(row)+'\n' for row in sorted(failed_runs)))
+        for name,(spec,lines,folder) in receipts.items():
+            add('miz3-reference/checks/'+name+'.json',json.dumps(spec,indent=2))
+            stamp=folder/'runtime.tsv'
+            if stamp.is_file():add('miz3-reference/checks/'+name+'-runtime.tsv',stamp.read_bytes())
+            add('miz3-reference/checks/'+name+'.tsv',''.join(l+'\n' for l in lines))
+        nverified=sum(len(files[f]) for f,x in checks_by_file.items() if x)
+        guide=f"""# HOL Light with embedded Miz3 proofs
+
+This release includes all {len(tracked):,} tracked files from HOL Light commit `{pin}`. It contains {len(rows):,} independently checked Miz3 proofs in {len(files):,} original source files. The audit compared every byte outside the replaced expressions with the pinned Git sources. The checker and importer changes are under `miz3/`. The rest of the tracked tree comes from the same Git archive.
+
+Open `Library/card.ml` for the cardinal square theorem. Search for `let CARD_SQUARE_INFINITE`. In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
+
+## Run a rewritten development
+
+Build this checkout with the usual HOL Light OCaml 4.14 environment and `make`. From its root run
+
+```sh
+python3 miz3/verify_miz3_sources.py --load Library/card.ml --expect Library/card.ml --expect Library/wo.ml --out /tmp/inline-card
+```
+
+You can instead supply `--host /path/to/built-stock-hol-light` at the pinned revision. The loader starts the original HOL core, builds Miz3, then executes the rewritten development in source order. The stock core files required for this bootstrap are in `miz3-reference/bootstrap.zip`. The converted foundational files are included for source comparison and independent proof checking. Booting the checker itself from those translated foundations is a separate task.
+
+For a new load, use its upstream entry file with `--load`. Use `--expect` for each changed source whose full set of embedded bindings must be reached. The command checks the exact stored original sequent of every embedded proof that runs. Its `embedded.tsv` is the run receipt. Each verification needs a fresh output directory.
+
+## Coverage in this archive
+
+Every embedded proof passed the standalone text checker. Complete in-place source-load receipts in this snapshot cover {nverified:,} of those proof bindings. `miz3-reference/sources.tsv` lists each tracked HOL/OCaml source, original and released hashes, embedded count, and any complete in-place checks. `miz3-reference/correspondence.jsonl` maps original byte ranges to replacements by binding. `miz3-reference/unplaced.tsv` records verified proof files that could not be placed safely. `miz3-reference/source-load-failures.tsv` identifies failed source verification runs on the same file bytes, including the failing proof when the checker reported it. The repository has additional developments and original tactic proofs. Their presence in the source tree does not count as a Miz3 conversion.
+
+Justifications can use external programs also required by the original development. For `Examples/prover9.ml` both `prover9` and `prooftrans` must be on PATH. The native run used the LADR 2009-11A distribution. For `Mizarlight/make.ml`, first compile the syntax extension with `make -C Mizarlight` from the built checkout. For a binding using `(UNDISCH o prove)`, the embedded Miz3 text proves the implication. The source evaluator applies the recorded HOL inference and checks the resulting hypothesis and conclusion.
+
+See `miz3/HOL_IMPORT.md` for proof generation and corpus checking.
+"""
+        if corpus is not None:
+            guide+='\nThe full file inventory is in `miz3-reference/source-coverage.tsv`. Each row gives the proof counts, observed declarations, outstanding bindings, and available load evidence. The run paths refer to the matching native corpus ZIP. `miz3-reference/profiles.tsv` lists upstream entry points and their status. `miz3-reference/outstanding-profile-sequents.tsv` identifies exact original sequents still awaiting a successful check.\n'
+        if proof_calls:
+            counts=Counter(r[4] for r in site_rows)
+            guide+=f"\nThe source parser located {len(site_rows):,} literal calls to `prove` or `time prove`, including local lemmas. Of these, {counts['checked call']:,} have directly checked Miz3 bodies, {counts['within a checked replacement']:,} lie inside a checked replacement and {counts['original call retained']:,} remain in original code. {counts['overlaps a checked replacement']:,} intersect a replacement boundary. A call inside a replaced outer expression has no separate proof count. The byte ranges, enclosing bindings and replacement selectors are in `miz3-reference/proof-sites.tsv`. File-specific parse results and diagnostics are in `miz3-reference/proof-site-files.tsv`. Higher-order calls and other proof constructors are outside this syntax scan.\n"
+        z.writestr('README.md',guide)
+    with ZipFile(tmp) as z:
+        if z.testzip() is not None:raise ValueError('release failed its ZIP integrity check')
+        if len(set(z.namelist()))!=len(z.namelist()):raise ValueError('duplicate release path')
+        missing=tracked-{n.removeprefix('hol-light/') for n in z.namelist() if n.startswith('hol-light/')}
+        if missing:raise ValueError(f'Tracked files missing from release: {sorted(missing)}')
+    tmp.replace(output)
+    print(f'{len(rows)} embedded, {len(files)} changed source files, {nverified} checked in place; {output.stat().st_size} bytes')
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--tree',type=Path,required=True)
+    p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--check',type=Path,action='append',default=[])
+    p.add_argument('--corpus',type=Path,help='matching native proof archive to include its development ledgers')
+    p.add_argument('--proof-calls',type=Path,help='pinned scan of literal prove calls in all ML sources')
+    a=p.parse_args();release(a.root.resolve(),a.tree.resolve(),a.out.resolve(),a.check,a.corpus,a.proof_calls)

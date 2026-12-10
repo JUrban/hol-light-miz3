@@ -1,0 +1,11 @@
+@binding:Examples/prover9.ml:487:4:FRIEND_0:0	checked
+@binding:Examples/prover9.ml:492:4:FRIEND_1:0	checked
+@binding:Examples/prover9.ml:499:4:LOS:0	checked
+@binding:Examples/prover9.ml:507:4:CONWAY_1:0	checked
+@binding:Examples/prover9.ml:520:4:CONWAY_2:0	checked
+@binding:Examples/prover9.ml:533:4:ECKMAN_HILTON_1:0	checked
+@binding:Examples/prover9.ml:541:4:ECKMAN_HILTON_2:0	checked
+@binding:Examples/prover9.ml:549:4:ECKMAN_HILTON_3:0	checked
+@binding:Examples/prover9.ml:557:4:ECKMAN_HILTON_4:0	checked
+@binding:Examples/prover9.ml:565:4:DOUBLE_DISTRIB:0	checked
+@binding:Examples/prover9.ml:570:4:MOORE_PENROSE_PSEUDOINVERSE_UNIQUE:0	checked

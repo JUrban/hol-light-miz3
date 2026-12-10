@@ -11,7 +11,7 @@ rule, truth.
 \DESCRIBE
 {
       A |- tm
-   ---------------  EQT_INTRO
+   ---------------  EQF_INTRO
     A |- tm <=> T
 }
 

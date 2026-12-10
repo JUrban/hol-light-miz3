@@ -209,54 +209,98 @@ let PAIRED_BETA_CONV =
 (* The slew of named tautologies.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let AND1_THM = TAUT `!t1 t2. t1 /\ t2 ==> t1`;;
+let AND1_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:212:4:AND1_THM:0" {miz|!(t1:bool) (t2:bool). (t1:bool) /\ (t2:bool) ==> (t1:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 /\\ t2 ==> t1"));
+|miz});;
 
-let AND2_THM = TAUT `!t1 t2. t1 /\ t2 ==> t2`;;
+let AND2_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:214:4:AND2_THM:0" {miz|!(t1:bool) (t2:bool). (t1:bool) /\ (t2:bool) ==> (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 /\\ t2 ==> t2"));
+|miz});;
 
-let AND_IMP_INTRO = TAUT `!t1 t2 t3. t1 ==> t2 ==> t3 <=> t1 /\ t2 ==> t3`;;
+let AND_IMP_INTRO = (Miz3_inline.theorem "@binding:Examples/hol88.ml:216:4:AND_IMP_INTRO:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) ==> (t2:bool) ==> (t3:bool)) =
+    ((t1:bool) /\ (t2:bool) ==> (t3:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. t1 ==> t2 ==> t3 <=> t1 /\\ t2 ==> t3"));
+|miz});;
 
-let AND_INTRO_THM = TAUT `!t1 t2. t1 ==> t2 ==> t1 /\ t2`;;
+let AND_INTRO_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:218:4:AND_INTRO_THM:0" {miz|!(t1:bool) (t2:bool).
+    (t1:bool) ==> (t2:bool) ==> (t1:bool) /\ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t2 ==> t1 /\\ t2"));
+|miz});;
 
-let BOOL_EQ_DISTINCT = TAUT `~(T <=> F) /\ ~(F <=> T)`;;
+let BOOL_EQ_DISTINCT = (Miz3_inline.theorem "@binding:Examples/hol88.ml:220:4:BOOL_EQ_DISTINCT:0" {miz|~((T:bool) = (F:bool)) /\ ~((F:bool) = (T:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "~(T <=> F) /\\ ~(F <=> T)"));
+|miz});;
 
-let EQ_EXPAND = TAUT `!t1 t2. (t1 <=> t2) <=> t1 /\ t2 \/ ~t1 /\ ~t2`;;
+let EQ_EXPAND = (Miz3_inline.theorem "@binding:Examples/hol88.ml:222:4:EQ_EXPAND:0" {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) = (t2:bool)) =
+    ((t1:bool) /\ (t2:bool) \/ ~(t1:bool) /\ ~(t2:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2) <=> t1 /\\ t2 \\/ ~t1 /\\ ~t2"));
+|miz});;
 
-let EQ_IMP_THM = TAUT `!t1 t2. (t1 <=> t2) <=> (t1 ==> t2) /\ (t2 ==> t1)`;;
+let EQ_IMP_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:224:4:EQ_IMP_THM:0" {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) = (t2:bool)) =
+    (((t1:bool) ==> (t2:bool)) /\ ((t2:bool) ==> (t1:bool))) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2) <=> (t1 ==> t2) /\\ (t2 ==> t1)"));
+|miz});;
 
-let FALSITY = TAUT `!t. F ==> t`;;
+let FALSITY = (Miz3_inline.theorem "@binding:Examples/hol88.ml:226:4:FALSITY:0" {miz|!(t:bool). (F:bool) ==> (t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. F ==> t"));
+|miz});;
 
-let F_IMP = TAUT `!t. ~t ==> t ==> F`;;
+let F_IMP = (Miz3_inline.theorem "@binding:Examples/hol88.ml:228:4:F_IMP:0" {miz|!(t:bool). ~(t:bool) ==> (t:bool) ==> (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. ~t ==> t ==> F"));
+|miz});;
 
-let IMP_DISJ_THM = TAUT `!t1 t2. t1 ==> t2 <=> ~t1 \/ t2`;;
+let IMP_DISJ_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:230:4:IMP_DISJ_THM:0" {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) ==> (t2:bool)) = (~(t1:bool) \/ (t2:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t2 <=> ~t1 \\/ t2"));
+|miz});;
 
-let IMP_F = TAUT `!t. (t ==> F) ==> ~t`;;
+let IMP_F = (Miz3_inline.theorem "@binding:Examples/hol88.ml:232:4:IMP_F:0" {miz|!(t:bool). ((t:bool) ==> (F:bool)) ==> ~(t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. (t ==> F) ==> ~t"));
+|miz});;
 
-let IMP_F_EQ_F = TAUT `!t. t ==> F <=> (t <=> F)`;;
+let IMP_F_EQ_F = (Miz3_inline.theorem "@binding:Examples/hol88.ml:234:4:IMP_F_EQ_F:0" {miz|!(t:bool). ((t:bool) ==> (F:bool)) = (t:bool) = (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. t ==> F <=> (t <=> F)"));
+|miz});;
 
-let LEFT_AND_OVER_OR = TAUT
-  `!t1 t2 t3. t1 /\ (t2 \/ t3) <=> t1 /\ t2 \/ t1 /\ t3`;;
+let LEFT_AND_OVER_OR = (Miz3_inline.theorem "@binding:Examples/hol88.ml:236:4:LEFT_AND_OVER_OR:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) /\ ((t2:bool) \/ (t3:bool))) =
+    ((t1:bool) /\ (t2:bool) \/ (t1:bool) /\ (t3:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. t1 /\\ (t2 \\/ t3) <=> t1 /\\ t2 \\/ t1 /\\ t3"));
+|miz});;
 
-let LEFT_OR_OVER_AND = TAUT
-  `!t1 t2 t3. t1 \/ t2 /\ t3 <=> (t1 \/ t2) /\ (t1 \/ t3)`;;
+let LEFT_OR_OVER_AND = (Miz3_inline.theorem "@binding:Examples/hol88.ml:239:4:LEFT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) \/ (t2:bool) /\ (t3:bool)) =
+    (((t1:bool) \/ (t2:bool)) /\ ((t1:bool) \/ (t3:bool))) [1] by ACCEPT_TAC (TAUT
+  (parse_term "!t1 t2 t3. t1 \\/ t2 /\\ t3 <=> (t1 \\/ t2) /\\ (t1 \\/ t3)"));
+|miz});;
 
-let NOT_AND = TAUT `~(t /\ ~t)`;;
+let NOT_AND = (Miz3_inline.theorem "@binding:Examples/hol88.ml:242:4:NOT_AND:0" {miz|parameter t be bool;
+~((t:bool) /\ ~(t:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "~(t /\\ ~t)"));
+|miz});;
 
-let NOT_F = TAUT `!t. ~t ==> (t <=> F)`;;
+let NOT_F = (Miz3_inline.theorem "@binding:Examples/hol88.ml:244:4:NOT_F:0" {miz|(((!) :(bool->bool)->bool)
+ (\(t :bool).
+  ((((==>) :bool->bool->bool) (((~) :bool->bool) (t :bool)))
+   ((((=) :bool->bool->bool) (t :bool)) (F :bool))))) [1] by ACCEPT_TAC (TAUT (parse_term "!t. ~t ==> (t <=> F)"));
+|miz});;
 
-let OR_ELIM_THM = TAUT
-  `!t t1 t2. t1 \/ t2 ==> (t1 ==> t) ==> (t2 ==> t) ==> t`;;
+let OR_ELIM_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:246:4:OR_ELIM_THM:0" {miz|!(t:bool) (t1:bool) (t2:bool).
+    (t1:bool) \/ (t2:bool)
+    ==> ((t1:bool) ==> (t:bool))
+    ==> ((t2:bool) ==> (t:bool))
+    ==> (t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t t1 t2. t1 \\/ t2 ==> (t1 ==> t) ==> (t2 ==> t) ==> t"));
+|miz});;
 
-let OR_IMP_THM = TAUT `!t1 t2. (t1 <=> t2 \/ t1) <=> t2 ==> t1`;;
+let OR_IMP_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:249:4:OR_IMP_THM:0" {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) = ((t2:bool) \/ (t1:bool))) = ((t2:bool) ==> (t1:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2 \\/ t1) <=> t2 ==> t1"));
+|miz});;
 
-let OR_INTRO_THM1 = TAUT `!t1 t2. t1 ==> t1 \/ t2`;;
+let OR_INTRO_THM1 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:251:4:OR_INTRO_THM1:0" {miz|!(t1:bool) (t2:bool). (t1:bool) ==> (t1:bool) \/ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t1 \\/ t2"));
+|miz});;
 
-let OR_INTRO_THM2 = TAUT `!t1 t2. t2 ==> t1 \/ t2`;;
+let OR_INTRO_THM2 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:253:4:OR_INTRO_THM2:0" {miz|!(t1:bool) (t2:bool). (t2:bool) ==> (t1:bool) \/ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t2 ==> t1 \\/ t2"));
+|miz});;
 
-let RIGHT_AND_OVER_OR = TAUT
-  `!t1 t2 t3. (t2 \/ t3) /\ t1 <=> t2 /\ t1 \/ t3 /\ t1`;;
+let RIGHT_AND_OVER_OR = (Miz3_inline.theorem "@binding:Examples/hol88.ml:255:4:RIGHT_AND_OVER_OR:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    (((t2:bool) \/ (t3:bool)) /\ (t1:bool)) =
+    ((t2:bool) /\ (t1:bool) \/ (t3:bool) /\ (t1:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. (t2 \\/ t3) /\\ t1 <=> t2 /\\ t1 \\/ t3 /\\ t1"));
+|miz});;
 
-let RIGHT_OR_OVER_AND = TAUT
-  `!t1 t2 t3. t2 /\ t3 \/ t1 <=> (t2 \/ t1) /\ (t3 \/ t1)`;;
+let RIGHT_OR_OVER_AND = (Miz3_inline.theorem "@binding:Examples/hol88.ml:258:4:RIGHT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t2:bool) /\ (t3:bool) \/ (t1:bool)) =
+    (((t2:bool) \/ (t1:bool)) /\ ((t3:bool) \/ (t1:bool))) [1] by ACCEPT_TAC (TAUT
+  (parse_term "!t1 t2 t3. t2 /\\ t3 \\/ t1 <=> (t2 \\/ t1) /\\ (t3 \\/ t1)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* This is an overwrite -- is there any point in what I have?                *)
@@ -921,138 +965,301 @@ let MATCH_MP_TAC th =
 (* Various theorems have different names.                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let ZERO_LESS_EQ = LE_0;;
+let ZERO_LESS_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:924:4:ZERO_LESS_EQ:0" {miz|!(n:num). 0 <= (n:num) [1] by ACCEPT_TAC (LE_0);
+|miz});;
 
-let LESS_EQ_MONO = LE_SUC;;
+let LESS_EQ_MONO = (Miz3_inline.theorem "@binding:Examples/hol88.ml:926:4:LESS_EQ_MONO:0" {miz|!(m:num) (n:num).
+    ((SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) =
+    ((m:num) <= (n:num)) [1] by ACCEPT_TAC (LE_SUC);
+|miz});;
 
-let NOT_LESS = NOT_LT;;
+let NOT_LESS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:928:4:NOT_LESS:0" {miz|!(m:num) (n:num). ~((m:num) < (n:num)) = ((n:num) <= (m:num)) [1] by ACCEPT_TAC (NOT_LT);
+|miz});;
 
-let LESS_0 = LT_0;;
+let LESS_0 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:930:4:LESS_0:0" {miz|!(n:num). 0 < (SUC:num->num) (n:num) [1] by ACCEPT_TAC (LT_0);
+|miz});;
 
-let LESS_EQ_REFL = LE_REFL;;
+let LESS_EQ_REFL = (Miz3_inline.theorem "@binding:Examples/hol88.ml:932:4:LESS_EQ_REFL:0" {miz|!(n:num). (n:num) <= (n:num) [1] by ACCEPT_TAC (LE_REFL);
+|miz});;
 
-let LESS_EQUAL_ANTISYM = GEN_ALL(fst(EQ_IMP_RULE(SPEC_ALL LE_ANTISYM)));;
+let LESS_EQUAL_ANTISYM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:934:4:LESS_EQUAL_ANTISYM:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((==>) :bool->bool->bool)
+      ((((/\) :bool->bool->bool)
+        ((((<=) :num->num->bool) (m :num)) (n :num)))
+       ((((<=) :num->num->bool) (n :num)) (m :num))))
+     ((((=) :num->num->bool) (m :num)) (n :num))))))) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_ANTISYM))));
+|miz});;
 
-let NOT_LESS_0 = GEN_ALL(EQF_ELIM(SPEC_ALL(CONJUNCT1 LT)));;
+let NOT_LESS_0 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:936:4:NOT_LESS_0:0" {miz|!(m:num). ~((m:num) < 0) [1] by ACCEPT_TAC (GEN_ALL (EQF_ELIM (SPEC_ALL (CONJUNCT1 LT))));
+|miz});;
 
-let LESS_TRANS = LT_TRANS;;
+let LESS_TRANS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:938:4:LESS_TRANS:0" {miz|!(m:num) (n:num) (p:num).
+    (m:num) < (n:num) /\ (n:num) < (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LT_TRANS);
+|miz});;
 
-let LESS_LEMMA1 = GEN_ALL(fst(EQ_IMP_RULE(SPEC_ALL(CONJUNCT2 LT))));;
+let LESS_LEMMA1 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:940:4:LESS_LEMMA1:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((==>) :bool->bool->bool)
+      ((((<) :num->num->bool) (m :num)) ((SUC :num->num) (n :num))))
+     ((((\/) :bool->bool->bool)
+       ((((=) :num->num->bool) (m :num)) (n :num)))
+      ((((<) :num->num->bool) (m :num)) (n :num)))))))) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (CONJUNCT2 LT)))));
+|miz});;
 
-let LESS_SUC_REFL = prove(`!n. n < SUC n`,REWRITE_TAC[LT]);;
+let LESS_SUC_REFL = Miz3_inline.prove(`!n. n < SUC n`,("@binding:Examples/hol88.ml:942:4:LESS_SUC_REFL:0", {miz|!(n:num). (n:num) < (SUC:num->num) (n:num) [1] by REWRITE_TAC [LT];
+|miz}));;
 
-let FACT_LESS = FACT_LT;;
+let FACT_LESS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:944:4:FACT_LESS:0" {miz|!(n:num). 0 < (FACT:num->num) (n:num) [1] by ACCEPT_TAC (FACT_LT);
+|miz});;
 
-let LESS_EQ_SUC_REFL = prove(`!n. n <= SUC n`,REWRITE_TAC[LE; LE_REFL]);;
+let LESS_EQ_SUC_REFL = Miz3_inline.prove(`!n. n <= SUC n`,("@binding:Examples/hol88.ml:946:4:LESS_EQ_SUC_REFL:0", {miz|!(n:num). (n:num) <= (SUC:num->num) (n:num) [1] by REWRITE_TAC [LE; LE_REFL];
+|miz}));;
 
-let LESS_EQ_ADD = LE_ADD;;
+let LESS_EQ_ADD = (Miz3_inline.theorem "@binding:Examples/hol88.ml:948:4:LESS_EQ_ADD:0" {miz|!(m:num) (n:num). (m:num) <= (m:num) + (n:num) [1] by ACCEPT_TAC (LE_ADD);
+|miz});;
 
-let GREATER_EQ = GE;;
+let GREATER_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:950:4:GREATER_EQ:0" {miz|!(n:num) (m:num). ((m:num) >= (n:num)) = ((n:num) <= (m:num)) [1] by ACCEPT_TAC (GE);
+|miz});;
 
-let LESS_EQUAL_ADD = GEN_ALL(fst(EQ_IMP_RULE(SPEC_ALL LE_EXISTS)));;
+let LESS_EQUAL_ADD = (Miz3_inline.theorem "@binding:Examples/hol88.ml:952:4:LESS_EQUAL_ADD:0" {miz|!(n:num) (m:num).
+    (m:num) <= (n:num) ==> (?(d:num). (n:num) = (m:num) + (d:num)) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_EXISTS))));
+|miz});;
 
-let LESS_EQ_IMP_LESS_SUC = GEN_ALL(snd(EQ_IMP_RULE(SPEC_ALL LT_SUC_LE)));;
+let LESS_EQ_IMP_LESS_SUC = (Miz3_inline.theorem "@binding:Examples/hol88.ml:954:4:LESS_EQ_IMP_LESS_SUC:0" {miz|!(m:num) (n:num).
+    (m:num) <= (n:num) ==> (m:num) < (SUC:num->num) (n:num) [1] by ACCEPT_TAC (GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_SUC_LE))));
+|miz});;
 
-let LESS_IMP_LESS_OR_EQ = LT_IMP_LE;;
+let LESS_IMP_LESS_OR_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:956:4:LESS_IMP_LESS_OR_EQ:0" {miz|!(m:num) (n:num). (m:num) < (n:num) ==> (m:num) <= (n:num) [1] by ACCEPT_TAC (LT_IMP_LE);
+|miz});;
 
-let LESS_MONO_ADD = GEN_ALL(snd(EQ_IMP_RULE(SPEC_ALL LT_ADD_RCANCEL)));;
+let LESS_MONO_ADD = (Miz3_inline.theorem "@binding:Examples/hol88.ml:958:4:LESS_MONO_ADD:0" {miz|!(m:num) (n:num) (p:num).
+    (m:num) < (n:num) ==> (m:num) + (p:num) < (n:num) + (p:num) [1] by ACCEPT_TAC (GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_ADD_RCANCEL))));
+|miz});;
 
-let LESS_SUC = prove(`!m n. m < n ==> m < (SUC n)`,MESON_TAC[LT]);;
+let LESS_SUC = Miz3_inline.prove(`!m n. m < n ==> m < (SUC n)`,("@binding:Examples/hol88.ml:960:4:LESS_SUC:0", {miz|!(m:num) (n:num).
+    (m:num) < (n:num) ==> (m:num) < (SUC:num->num) (n:num) [1] by MESON_TAC [LT];
+|miz}));;
 
-let LESS_CASES = LTE_CASES;;
+let LESS_CASES = (Miz3_inline.theorem "@binding:Examples/hol88.ml:962:4:LESS_CASES:0" {miz|!(m:num) (n:num). (m:num) < (n:num) \/ (n:num) <= (m:num) [1] by ACCEPT_TAC (LTE_CASES);
+|miz});;
 
-let LESS_EQ = GSYM LE_SUC_LT;;
+let LESS_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:964:4:LESS_EQ:0" {miz|!(m:num) (n:num).
+    ((m:num) < (n:num)) = ((SUC:num->num) (m:num) <= (n:num)) [1] by ACCEPT_TAC (GSYM LE_SUC_LT);
+|miz});;
 
-let LESS_OR_EQ = LE_LT;;
+let LESS_OR_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:966:4:LESS_OR_EQ:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((=) :bool->bool->bool)
+      ((((<=) :num->num->bool) (m :num)) (n :num)))
+     ((((\/) :bool->bool->bool)
+       ((((<) :num->num->bool) (m :num)) (n :num)))
+      ((((=) :num->num->bool) (m :num)) (n :num)))))))) [1] by ACCEPT_TAC (LE_LT);
+|miz});;
 
-let LESS_ADD_1 = GEN_ALL(fst(EQ_IMP_RULE(SPEC_ALL
-    (REWRITE_RULE[ADD1] LT_EXISTS))));;
+let LESS_ADD_1 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:968:4:LESS_ADD_1:0" {miz|!(n:num) (m:num).
+    (m:num) < (n:num) ==> (?(d:num). (n:num) = (m:num) + (d:num) + 1) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (REWRITE_RULE [ADD1] LT_EXISTS)))));
+|miz});;
 
-let SUC_SUB1 = ARITH_RULE `!m. SUC m - 1 = m`;;
+let SUC_SUB1 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:971:4:SUC_SUB1:0" {miz|!(m:num). (SUC:num->num) (m:num) - 1 = (m:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m. SUC m - 1 = m"));
+|miz});;
 
-let LESS_MONO_EQ = LT_SUC;;
+let LESS_MONO_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:973:4:LESS_MONO_EQ:0" {miz|!(m:num) (n:num).
+    ((SUC:num->num) (m:num) < (SUC:num->num) (n:num)) =
+    ((m:num) < (n:num)) [1] by ACCEPT_TAC (LT_SUC);
+|miz});;
 
-let LESS_ADD_SUC = ARITH_RULE `!m n. m < m + SUC n`;;
+let LESS_ADD_SUC = (Miz3_inline.theorem "@binding:Examples/hol88.ml:975:4:LESS_ADD_SUC:0" {miz|!(m:num) (n:num). (m:num) < (m:num) + (SUC:num->num) (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n. m < m + SUC n"));
+|miz});;
 
-let LESS_REFL = LT_REFL;;
+let LESS_REFL = (Miz3_inline.theorem "@binding:Examples/hol88.ml:977:4:LESS_REFL:0" {miz|!(n:num). ~((n:num) < (n:num)) [1] by ACCEPT_TAC (LT_REFL);
+|miz});;
 
-let INV_SUC_EQ = SUC_INJ;;
+let INV_SUC_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:979:4:INV_SUC_EQ:0" {miz|!(m:num) (n:num).
+    ((SUC:num->num) (m:num) = (SUC:num->num) (n:num)) =
+    (m:num) =
+    (n:num) [1] by ACCEPT_TAC (SUC_INJ);
+|miz});;
 
-let LESS_EQ_CASES = LE_CASES;;
+let LESS_EQ_CASES = (Miz3_inline.theorem "@binding:Examples/hol88.ml:981:4:LESS_EQ_CASES:0" {miz|!(m:num) (n:num). (m:num) <= (n:num) \/ (n:num) <= (m:num) [1] by ACCEPT_TAC (LE_CASES);
+|miz});;
 
-let LESS_EQ_TRANS = LE_TRANS;;
+let LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:983:4:LESS_EQ_TRANS:0" {miz|!(m:num) (n:num) (p:num).
+    (m:num) <= (n:num) /\ (n:num) <= (p:num) ==> (m:num) <= (p:num) [1] by ACCEPT_TAC (LE_TRANS);
+|miz});;
 
-let LESS_THM = CONJUNCT2 LT;;
+let LESS_THM = (Miz3_inline.theorem "@binding:Examples/hol88.ml:985:4:LESS_THM:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((=) :bool->bool->bool)
+      ((((<) :num->num->bool) (m :num)) ((SUC :num->num) (n :num))))
+     ((((\/) :bool->bool->bool)
+       ((((=) :num->num->bool) (m :num)) (n :num)))
+      ((((<) :num->num->bool) (m :num)) (n :num)))))))) [1] by ACCEPT_TAC (CONJUNCT2 LT);
+|miz});;
 
-let GREATER = GT;;
+let GREATER = (Miz3_inline.theorem "@binding:Examples/hol88.ml:987:4:GREATER:0" {miz|!(n:num) (m:num). ((m:num) > (n:num)) = ((n:num) < (m:num)) [1] by ACCEPT_TAC (GT);
+|miz});;
 
-let LESS_EQ_0 = CONJUNCT1 LE;;
+let LESS_EQ_0 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:989:4:LESS_EQ_0:0" {miz|!(m:num). ((m:num) <= 0) = (m:num) = 0 [1] by ACCEPT_TAC (CONJUNCT1 LE);
+|miz});;
 
-let OR_LESS = GEN_ALL(fst(EQ_IMP_RULE(SPEC_ALL LE_SUC_LT)));;
+let OR_LESS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:991:4:OR_LESS:0" {miz|!(m:num) (n:num).
+    (SUC:num->num) (m:num) <= (n:num) ==> (m:num) < (n:num) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_SUC_LT))));
+|miz});;
 
-let SUB_EQUAL_0 = SUB_REFL;;
+let SUB_EQUAL_0 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:993:4:SUB_EQUAL_0:0" {miz|!(n:num). (n:num) - (n:num) = 0 [1] by ACCEPT_TAC (SUB_REFL);
+|miz});;
 
-let SUB_MONO_EQ = SUB_SUC;;
+let SUB_MONO_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:995:4:SUB_MONO_EQ:0" {miz|!(m:num) (n:num).
+    (SUC:num->num) (m:num) - (SUC:num->num) (n:num) = (m:num) - (n:num) [1] by ACCEPT_TAC (SUB_SUC);
+|miz});;
 
-let NOT_SUC_LESS_EQ = ARITH_RULE `!n m. ~(SUC n <= m) <=> m <= n`;;
+let NOT_SUC_LESS_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:997:4:NOT_SUC_LESS_EQ:0" {miz|!(n:num) (m:num).
+    ~((SUC:num->num) (n:num) <= (m:num)) = ((m:num) <= (n:num)) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!n m. ~(SUC n <= m) <=> m <= n"));
+|miz});;
 
-let SUC_NOT = GSYM NOT_SUC;;
+let SUC_NOT = (Miz3_inline.theorem "@binding:Examples/hol88.ml:999:4:SUC_NOT:0" {miz|!(n:num). ~(0 = (SUC:num->num) (n:num)) [1] by ACCEPT_TAC (GSYM NOT_SUC);
+|miz});;
 
-let LESS_LESS_CASES = ARITH_RULE `!m n:num. (m = n) \/ m < n \/ n < m`;;
+let LESS_LESS_CASES = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1001:4:LESS_LESS_CASES:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((\/) :bool->bool->bool)
+      ((((=) :num->num->bool) (m :num)) (n :num)))
+     ((((\/) :bool->bool->bool)
+       ((((<) :num->num->bool) (m :num)) (n :num)))
+      ((((<) :num->num->bool) (n :num)) (m :num)))))))) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n:num. (m = n) \\/ m < n \\/ n < m"));
+|miz});;
 
-let NOT_LESS_EQUAL = NOT_LE;;
+let NOT_LESS_EQUAL = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1003:4:NOT_LESS_EQUAL:0" {miz|!(m:num) (n:num). ~((m:num) <= (n:num)) = ((n:num) < (m:num)) [1] by ACCEPT_TAC (NOT_LE);
+|miz});;
 
-let LESS_EQ_EXISTS = LE_EXISTS;;
+let LESS_EQ_EXISTS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1005:4:LESS_EQ_EXISTS:0" {miz|!(m:num) (n:num).
+    ((m:num) <= (n:num)) = (?(d:num). (n:num) = (m:num) + (d:num)) [1] by ACCEPT_TAC (LE_EXISTS);
+|miz});;
 
-let LESS_MONO_ADD_EQ = LT_ADD_RCANCEL;;
+let LESS_MONO_ADD_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1007:4:LESS_MONO_ADD_EQ:0" {miz|!(m:num) (n:num) (p:num).
+    ((m:num) + (p:num) < (n:num) + (p:num)) = ((m:num) < (n:num)) [1] by ACCEPT_TAC (LT_ADD_RCANCEL);
+|miz});;
 
-let LESS_LESS_EQ_TRANS = LTE_TRANS;;
+let LESS_LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1009:4:LESS_LESS_EQ_TRANS:0" {miz|!(m:num) (n:num) (p:num).
+    (m:num) < (n:num) /\ (n:num) <= (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LTE_TRANS);
+|miz});;
 
-let SUB_SUB = ARITH_RULE
-  `!b c. c <= b ==> (!a:num. a - (b - c) = (a + c) - b)`;;
+let SUB_SUB = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1011:4:SUB_SUB:0" {miz|!(b:num) (c:num).
+    (c:num) <= (b:num)
+    ==> (!(a:num).
+             (a:num) - ((b:num) - (c:num)) =
+             ((a:num) + (c:num)) - (b:num)) [1] by ACCEPT_TAC (ARITH_RULE
+  (parse_term "!b c. c <= b ==> (!a:num. a - (b - c) = (a + c) - b)"));
+|miz});;
 
-let LESS_CASES_IMP = ARITH_RULE
- `!m n:num. ~(m < n) /\ ~(m = n) ==> n < m`;;
+let LESS_CASES_IMP = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1014:4:LESS_CASES_IMP:0" {miz|!(m:num) (n:num).
+    ~((m:num) < (n:num)) /\ ~((m:num) = (n:num)) ==> (n:num) < (m:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n:num. ~(m < n) /\\ ~(m = n) ==> n < m"));
+|miz});;
 
-let SUB_LESS_EQ = ARITH_RULE `!n m:num. (n - m) <= n`;;
+let SUB_LESS_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1017:4:SUB_LESS_EQ:0" {miz|!(n:num) (m:num). (n:num) - (m:num) <= (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!n m:num. (n - m) <= n"));
+|miz});;
 
-let SUB_EQ_EQ_0 = ARITH_RULE `!m n:num. (m - n = m) = (m = 0) \/ (n = 0)`;;
+let SUB_EQ_EQ_0 = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1019:4:SUB_EQ_EQ_0:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    ((((\/) :bool->bool->bool)
+      ((((=) :bool->bool->bool)
+        ((((=) :num->num->bool)
+          ((((-) :num->num->num) (m :num)) (n :num))) (m :num)))
+       ((((=) :num->num->bool) (m :num))
+        ((NUMERAL :num->num) (_0 :num)))))
+     ((((=) :num->num->bool) (n :num)) ((NUMERAL :num->num) (_0 :num)))))))) [1] by ACCEPT_TAC (ARITH_RULE
+  (parse_term
+     "!(m:num) (n:num).\n    (((m:num) - (n:num) = (m:num)) = (m:num) = 0) \\/ ((n:num) = 0)"));
+|miz});;
 
-let SUB_LEFT_LESS_EQ = ARITH_RULE
- `!m n p:num. m <= (n - p) <=> (m + p) <= n \/ m <= 0`;;
+let SUB_LEFT_LESS_EQ = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1021:4:SUB_LEFT_LESS_EQ:0" {miz|!(m:num) (n:num) (p:num).
+    ((m:num) <= (n:num) - (p:num)) =
+    ((m:num) + (p:num) <= (n:num) \/ (m:num) <= 0) [1] by ACCEPT_TAC (ARITH_RULE
+  (parse_term "!m n p:num. m <= (n - p) <=> (m + p) <= n \\/ m <= 0"));
+|miz});;
 
 let SUB_LEFT_GREATER_EQ =
-   ARITH_RULE `!m n p:num. m >= (n - p) <=> (m + p) >= n`;;
+   (Miz3_inline.theorem "@binding:Examples/hol88.ml:1024:4:SUB_LEFT_GREATER_EQ:0" {miz|!(m:num) (n:num) (p:num).
+    ((m:num) >= (n:num) - (p:num)) = ((m:num) + (p:num) >= (n:num)) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n p:num. m >= (n - p) <=> (m + p) >= n"));
+|miz});;
 
-let LESS_EQ_LESS_TRANS = LET_TRANS;;
+let LESS_EQ_LESS_TRANS = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1027:4:LESS_EQ_LESS_TRANS:0" {miz|!(m:num) (n:num) (p:num).
+    (m:num) <= (n:num) /\ (n:num) < (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LET_TRANS);
+|miz});;
 
-let LESS_0_CASES = ARITH_RULE `!m. (0 = m) \/ 0 < m`;;
+let LESS_0_CASES = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1029:4:LESS_0_CASES:0" {miz|(((!) :(num->bool)->bool)
+ (\(m :num).
+  ((((\/) :bool->bool->bool)
+    ((((=) :num->num->bool) ((NUMERAL :num->num) (_0 :num))) (m :num)))
+   ((((<) :num->num->bool) ((NUMERAL :num->num) (_0 :num))) (m :num))))) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m. (0 = m) \\/ 0 < m"));
+|miz});;
 
-let LESS_OR = ARITH_RULE `!m n. m < n ==> (SUC m) <= n`;;
+let LESS_OR = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1031:4:LESS_OR:0" {miz|!(m:num) (n:num).
+    (m:num) < (n:num) ==> (SUC:num->num) (m:num) <= (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n. m < n ==> (SUC m) <= n"));
+|miz});;
 
-let SUB = ARITH_RULE
-   `(!m. 0 - m = 0) /\
-    (!m n. (SUC m) - n = (if m < n then 0 else SUC(m - n)))`;;
+let SUB = (Miz3_inline.theorem "@binding:Examples/hol88.ml:1033:4:SUB:0" {miz|(!(m:num). 0 - (m:num) = 0) /\
+(!(m:num) (n:num).
+     (SUC:num->num) (m:num) - (n:num) =
+     (if (m:num) < (n:num)
+      then 0
+      else (SUC:num->num) ((m:num) - (n:num)))) [1] by ACCEPT_TAC (ARITH_RULE
+  (parse_term
+     "(!m. 0 - m = 0) /\\\n    (!m n. (SUC m) - n = (if m < n then 0 else SUC(m - n)))"));
+|miz});;
 
-let LESS_MULT_MONO = prove
+let LESS_MULT_MONO = Miz3_inline.prove
  (`!m i n. ((SUC n) * m) < ((SUC n) * i) <=> m < i`,
-  REWRITE_TAC[LT_MULT_LCANCEL; NOT_SUC]);;
+  ("@binding:Examples/hol88.ml:1037:4:LESS_MULT_MONO:0", {miz|!(m:num) (i:num) (n:num).
+    ((SUC:num->num) (n:num) * (m:num) <
+     (SUC:num->num) (n:num) * (i:num)) =
+    ((m:num) < (i:num)) [1] by REWRITE_TAC [LT_MULT_LCANCEL; NOT_SUC];
+|miz}));;
 
-let LESS_MONO_MULT = prove
+let LESS_MONO_MULT = Miz3_inline.prove
  (`!m n p. m <= n ==> (m * p) <= (n * p)`,
-  SIMP_TAC[LE_MULT_RCANCEL]);;
+  ("@binding:Examples/hol88.ml:1041:4:LESS_MONO_MULT:0", {miz|!(m:num) (n:num) (p:num).
+    (m:num) <= (n:num) ==> (m:num) * (p:num) <= (n:num) * (p:num) [1] by SIMP_TAC [LE_MULT_RCANCEL];
+|miz}));;
 
-let LESS_MULT2 = prove
+let LESS_MULT2 = Miz3_inline.prove
  (`!m n. 0 < m /\ 0 < n ==> 0 < (m * n)`,
-  REWRITE_TAC[LT_MULT]);;
+  ("@binding:Examples/hol88.ml:1045:4:LESS_MULT2:0", {miz|!(m:num) (n:num). 0 < (m:num) /\ 0 < (n:num) ==> 0 < (m:num) * (n:num) [1] by REWRITE_TAC [LT_MULT];
+|miz}));;
 
-let SUBSET_FINITE = prove
+let SUBSET_FINITE = Miz3_inline.prove
  (`!s. FINITE s ==> (!t. t SUBSET s ==> FINITE t)`,
-  MESON_TAC[FINITE_SUBSET]);;
+  ("@binding:Examples/hol88.ml:1049:4:SUBSET_FINITE:0", {miz|!(s:?143817->bool).
+    (FINITE:(?143817->bool)->bool) (s:?143817->bool)
+    ==> (!(t:?143817->bool).
+             (t:?143817->bool) SUBSET (s:?143817->bool)
+             ==> (FINITE:(?143817->bool)->bool) (t:?143817->bool)) [1] by MESON_TAC [FINITE_SUBSET];
+|miz}));;
 
-let LESS_EQ_SUC = prove
+let LESS_EQ_SUC = Miz3_inline.prove
  (`!n. m <= SUC n <=> (m = SUC n) \/ m <= n`,
-  REWRITE_TAC[LE]);;
+  ("@binding:Examples/hol88.ml:1053:4:LESS_EQ_SUC:0", {miz|parameter m be num;
+(((!) :(num->bool)->bool)
+ (\(n :num).
+  ((((=) :bool->bool->bool)
+    ((((<=) :num->num->bool) (m :num)) ((SUC :num->num) (n :num))))
+   ((((\/) :bool->bool->bool)
+     ((((=) :num->num->bool) (m :num)) ((SUC :num->num) (n :num))))
+    ((((<=) :num->num->bool) (m :num)) (n :num)))))) [1] by REWRITE_TAC [LE];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Restore traditional (low) parse status of "=".                            *)

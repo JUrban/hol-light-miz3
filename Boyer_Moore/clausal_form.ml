@@ -15,9 +15,19 @@
 (* DATE          : 2008                                                       *)
 (******************************************************************************)
 
-let IMP_DISJ_THM = TAUT `!t1 t2. t1 ==> t2 <=> ~t1 \/ t2`;;
-let RIGHT_OR_OVER_AND = TAUT `!t1 t2 t3. t2 /\ t3 \/ t1 <=> (t2 \/ t1) /\ (t3 \/ t1)`;;
-let LEFT_OR_OVER_AND = TAUT `!t1 t2 t3. t1 \/ t2 /\ t3 <=> (t1 \/ t2) /\ (t1 \/ t3)`;;
+let IMP_DISJ_THM = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:18:4:IMP_DISJ_THM:0" {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) ==> (t2:bool)) = (~(t1:bool) \/ (t2:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t2 <=> ~t1 \\/ t2"));
+|miz});;
+let RIGHT_OR_OVER_AND = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:19:4:RIGHT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t2:bool) /\ (t3:bool) \/ (t1:bool)) =
+    (((t2:bool) \/ (t1:bool)) /\ ((t3:bool) \/ (t1:bool))) [1] by ACCEPT_TAC (TAUT
+  (parse_term "!t1 t2 t3. t2 /\\ t3 \\/ t1 <=> (t2 \\/ t1) /\\ (t3 \\/ t1)"));
+|miz});;
+let LEFT_OR_OVER_AND = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:20:4:LEFT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) \/ (t2:bool) /\ (t3:bool)) =
+    (((t1:bool) \/ (t2:bool)) /\ ((t1:bool) \/ (t3:bool))) [1] by ACCEPT_TAC (TAUT
+  (parse_term "!t1 t2 t3. t1 \\/ t2 /\\ t3 <=> (t1 \\/ t2) /\\ (t1 \\/ t3)"));
+|miz});;
 
 (*============================================================================*)
 (* Theorems for normalizing Boolean terms                                     *)
@@ -28,75 +38,169 @@ let LEFT_OR_OVER_AND = TAUT `!t1 t2 t3. t1 \/ t2 /\ t3 <=> (t1 \/ t2) /\ (t1 \/ 
 (*----------------------------------------------------------------------------*)
 
 let EQ_EXPAND =
- prove
+ Miz3_inline.prove
   (`(x = y) = ((~x \/ y) /\ (~y \/ x))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/clausal_form.ml:30:4:EQ_EXPAND:0", {miz|parameter y x be bool;
+((x:bool) = (y:bool)) =
+((~(x:bool) \/ (y:bool)) /\ (~(y:bool) \/ (x:bool))) [1]
+proof
+  ((T:bool) = (T:bool)) =
+  ((~(T:bool) \/ (T:bool)) /\ (~(T:bool) \/ (T:bool))) [2]
+    by REWRITE_TAC [];
+  ((T:bool) = (F:bool)) =
+  ((~(T:bool) \/ (F:bool)) /\ (~(F:bool) \/ (T:bool))) [3]
+    by REWRITE_TAC [];
+  ((T:bool) = (y:bool)) =
+  ((~(T:bool) \/ (y:bool)) /\ (~(y:bool) \/ (T:bool))) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),2,3;
+  ((F:bool) = (T:bool)) =
+  ((~(F:bool) \/ (T:bool)) /\ (~(T:bool) \/ (F:bool))) [5]
+    by REWRITE_TAC [];
+  ((F:bool) = (F:bool)) =
+  ((~(F:bool) \/ (F:bool)) /\ (~(F:bool) \/ (F:bool))) [6]
+    by REWRITE_TAC [];
+  ((F:bool) = (y:bool)) =
+  ((~(F:bool) \/ (y:bool)) /\ (~(y:bool) \/ (F:bool))) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),5,6;
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),4,7;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* IMP_EXPAND = |- (x ==> y) = (~x \/ y)                                      *)
 (*----------------------------------------------------------------------------*)
 
-let IMP_EXPAND = SPEC `y:bool` (SPEC `x:bool` IMP_DISJ_THM);;
+let IMP_EXPAND = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:41:4:IMP_EXPAND:0" {miz|parameter x y be bool;
+((x:bool) ==> (y:bool)) = (~(x:bool) \/ (y:bool)) [1] by ACCEPT_TAC (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") IMP_DISJ_THM));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* COND_EXPAND = |- (x => y | z) = ((~x \/ y) /\ (x \/ z))                    *)
 (*----------------------------------------------------------------------------*)
 
 let COND_EXPAND =
- prove
+ Miz3_inline.prove
   (`(if x then y else z) = ((~x \/ y) /\ (x \/ z))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `y:bool` THEN
-   BOOL_CASES_TAC `z:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/clausal_form.ml:47:4:COND_EXPAND:0", {miz|parameter y x z be bool;
+(if (x:bool) then (y:bool) else (z:bool)) =
+((~(x:bool) \/ (y:bool)) /\ ((x:bool) \/ (z:bool))) [1]
+proof
+  (if (T:bool) then (T:bool) else (T:bool)) =
+  ((~(T:bool) \/ (T:bool)) /\ ((T:bool) \/ (T:bool))) [2]
+    by REWRITE_TAC [];
+  (if (T:bool) then (T:bool) else (F:bool)) =
+  ((~(T:bool) \/ (T:bool)) /\ ((T:bool) \/ (F:bool))) [3]
+    by REWRITE_TAC [];
+  (if (T:bool) then (T:bool) else (z:bool)) =
+  ((~(T:bool) \/ (T:bool)) /\ ((T:bool) \/ (z:bool))) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),2,3;
+  (if (T:bool) then (F:bool) else (T:bool)) =
+  ((~(T:bool) \/ (F:bool)) /\ ((T:bool) \/ (T:bool))) [5]
+    by REWRITE_TAC [];
+  (if (T:bool) then (F:bool) else (F:bool)) =
+  ((~(T:bool) \/ (F:bool)) /\ ((T:bool) \/ (F:bool))) [6]
+    by REWRITE_TAC [];
+  (if (T:bool) then (F:bool) else (z:bool)) =
+  ((~(T:bool) \/ (F:bool)) /\ ((T:bool) \/ (z:bool))) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),5,6;
+  (if (T:bool) then (y:bool) else (z:bool)) =
+  ((~(T:bool) \/ (y:bool)) /\ ((T:bool) \/ (z:bool))) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),4,7;
+  (if (F:bool) then (T:bool) else (T:bool)) =
+  ((~(F:bool) \/ (T:bool)) /\ ((F:bool) \/ (T:bool))) [9]
+    by REWRITE_TAC [];
+  (if (F:bool) then (T:bool) else (F:bool)) =
+  ((~(F:bool) \/ (T:bool)) /\ ((F:bool) \/ (F:bool))) [10]
+    by REWRITE_TAC [];
+  (if (F:bool) then (T:bool) else (z:bool)) =
+  ((~(F:bool) \/ (T:bool)) /\ ((F:bool) \/ (z:bool))) [11]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),9,10;
+  (if (F:bool) then (F:bool) else (T:bool)) =
+  ((~(F:bool) \/ (F:bool)) /\ ((F:bool) \/ (T:bool))) [12]
+    by REWRITE_TAC [];
+  (if (F:bool) then (F:bool) else (F:bool)) =
+  ((~(F:bool) \/ (F:bool)) /\ ((F:bool) \/ (F:bool))) [13]
+    by REWRITE_TAC [];
+  (if (F:bool) then (F:bool) else (z:bool)) =
+  ((~(F:bool) \/ (F:bool)) /\ ((F:bool) \/ (z:bool))) [14]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "z:bool")),12,13;
+  (if (F:bool) then (y:bool) else (z:bool)) =
+  ((~(F:bool) \/ (y:bool)) /\ ((F:bool) \/ (z:bool))) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "y:bool")),11,14;
+qed
+  by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),8,15;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* NOT_NOT_NORM = |- ~~x = x                                                  *)
 (*----------------------------------------------------------------------------*)
 
-let NOT_NOT_NORM = SPEC `x:bool` (CONJUNCT1 NOT_CLAUSES);;
+let NOT_NOT_NORM = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:59:4:NOT_NOT_NORM:0" {miz|parameter x be bool;
+~ ~(x:bool) = (x:bool) [1] by ACCEPT_TAC (SPEC (parse_term "x:bool") (CONJUNCT1 NOT_CLAUSES));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* NOT_CONJ_NORM = |- ~(x /\ y) = (~x \/ ~y)                                  *)
 (*----------------------------------------------------------------------------*)
 
-let NOT_CONJ_NORM = CONJUNCT1 (SPEC `y:bool` (SPEC `x:bool` DE_MORGAN_THM));;
+let NOT_CONJ_NORM = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:65:4:NOT_CONJ_NORM:0" {miz|parameter x y be bool;
+~((x:bool) /\ (y:bool)) = (~(x:bool) \/ ~(y:bool)) [1] by ACCEPT_TAC (CONJUNCT1
+  (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") DE_MORGAN_THM)));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* NOT_DISJ_NORM = |- ~(x \/ y) = (~x /\ ~y)                                  *)
 (*----------------------------------------------------------------------------*)
 
-let NOT_DISJ_NORM = CONJUNCT2 (SPEC `y:bool` (SPEC `x:bool` DE_MORGAN_THM));;
+let NOT_DISJ_NORM = (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:71:4:NOT_DISJ_NORM:0" {miz|parameter x y be bool;
+~((x:bool) \/ (y:bool)) = (~(x:bool) /\ ~(y:bool)) [1] by ACCEPT_TAC (CONJUNCT2
+  (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") DE_MORGAN_THM)));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* LEFT_DIST_NORM = |- x \/ (y /\ z) = (x \/ y) /\ (x \/ z)                   *)
 (*----------------------------------------------------------------------------*)
 
 let LEFT_DIST_NORM =
- SPEC `z:bool` (SPEC `y:bool` (SPEC `x:bool` LEFT_OR_OVER_AND));;
+ (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:77:4:LEFT_DIST_NORM:0" {miz|parameter y x z be bool;
+((x:bool) \/ (y:bool) /\ (z:bool)) =
+(((x:bool) \/ (y:bool)) /\ ((x:bool) \/ (z:bool))) [1] by ACCEPT_TAC (SPEC (parse_term "z:bool")
+  (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") LEFT_OR_OVER_AND)));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* RIGHT_DIST_NORM = |- (x /\ y) \/ z = (x \/ z) /\ (y \/ z)                  *)
 (*----------------------------------------------------------------------------*)
 
 let RIGHT_DIST_NORM =
- SPEC `y:bool` (SPEC `x:bool` (SPEC `z:bool` RIGHT_OR_OVER_AND));;
+ (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:84:4:RIGHT_DIST_NORM:0" {miz|parameter x y z be bool;
+((x:bool) /\ (y:bool) \/ (z:bool)) =
+(((x:bool) \/ (z:bool)) /\ ((y:bool) \/ (z:bool))) [1] by ACCEPT_TAC (SPEC (parse_term "y:bool")
+  (SPEC (parse_term "x:bool") (SPEC (parse_term "z:bool") RIGHT_OR_OVER_AND)));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* CONJ_ASSOC_NORM = |- (x /\ y) /\ z = x /\ (y /\ z)                         *)
 (*----------------------------------------------------------------------------*)
 
 let CONJ_ASSOC_NORM =
- SYM (SPEC `z:bool` (SPEC `y:bool` (SPEC `x:bool` CONJ_ASSOC)));;
+ (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:91:4:CONJ_ASSOC_NORM:0" {miz|parameter x y z be bool;
+(((x:bool) /\ (y:bool)) /\ (z:bool)) =
+((x:bool) /\ (y:bool) /\ (z:bool)) [1] by ACCEPT_TAC (SYM
+  (SPEC (parse_term "z:bool")
+     (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") CONJ_ASSOC))));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* DISJ_ASSOC_NORM = |- (x \/ y) \/ z = x \/ (y \/ z)                         *)
 (*----------------------------------------------------------------------------*)
 
 let DISJ_ASSOC_NORM =
- SYM (SPEC `z:bool` (SPEC `y:bool` (SPEC `x:bool` DISJ_ASSOC)));;
+ (Miz3_inline.theorem "@binding:Boyer_Moore/clausal_form.ml:98:4:DISJ_ASSOC_NORM:0" {miz|parameter x y z be bool;
+(((x:bool) \/ (y:bool)) \/ (z:bool)) =
+((x:bool) \/ (y:bool) \/ (z:bool)) [1] by ACCEPT_TAC (SYM
+  (SPEC (parse_term "z:bool")
+     (SPEC (parse_term "y:bool") (SPEC (parse_term "x:bool") DISJ_ASSOC))));
+|miz});;
 
 (*============================================================================*)
 (* Conversions for rewriting Boolean terms                                    *)

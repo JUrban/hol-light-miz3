@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/mccarthy.ml": "f6c0d9788afb473d45026baae736200d0f92c9394d0dc48aca3f3befec6c430c"
+  },
+  "loads": [
+    "Examples/mccarthy.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

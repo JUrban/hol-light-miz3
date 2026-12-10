@@ -8,8 +8,9 @@ needs "Library/bdd.ml";;
 (* First a few basic tautologies with BDD_TAUT                               *)
 (* ------------------------------------------------------------------------- *)
 
-BDD_TAUT
- `((p <=> q) <=> r) <=> (p <=> (q <=> r))`;;
+(Miz3_inline.theorem "@binding:Examples/bdd_examples.ml:11:0:__miz3_expression_11_0:0" {miz|parameter p q r be bool;
+(((p:bool) = (q:bool)) = (r:bool)) = (p:bool) = (q:bool) = (r:bool) [1] by ACCEPT_TAC (BDD_TAUT (parse_term "((p <=> q) <=> r) <=> (p <=> (q <=> r))"));
+|miz});;
 
 let syn323_1 =
  `~((v0 \/ v1) /\ (~v0 \/ v1) /\ (~v1 \/ v0) /\ (~v0 \/ ~v1))` in
@@ -46,8 +47,42 @@ let rip02_be =
          cout1 /\ ~(~a2 /\ ~b2 \/ a2 /\ b2))) /\
       (cout <=> (a2 /\ cout1 \/ b2 /\ cout1 \/ a2 /\ b2))`;;
 
-BDD_TAUT rip02_be;;
-BDD_DEFTAUT [] rip02_be;;
+(Miz3_inline.theorem "@binding:Examples/bdd_examples.ml:49:0:__miz3_expression_49_0:0" {miz|parameter car1 som1 a1 b1 som2 cout cout1 a2 b2 be bool;
+(car1:bool) = ((a1:bool) /\ (b1:bool)) /\
+(cout:bool) =
+(((a2:bool) \/ (b2:bool)) /\ (car1:bool) \/ (a2:bool) /\ (b2:bool)) /\
+(som2:bool) = ~((a2:bool) = ~((b2:bool) = (car1:bool))) /\
+(som1:bool) = ~((a1:bool) = (b1:bool)) /\
+(cout1:bool) = ((b1:bool) /\ (a1:bool))
+==> (som1:bool) = ~(~(a1:bool) /\ ~(b1:bool) \/ (a1:bool) /\ (b1:bool)) /\
+    (som2:bool) =
+    ~((~(a2:bool) /\ ~(b2:bool) \/ (a2:bool) /\ (b2:bool)) /\
+      ~(cout1:bool) \/
+      (cout1:bool) /\
+      ~(~(a2:bool) /\ ~(b2:bool) \/ (a2:bool) /\ (b2:bool))) /\
+    (cout:bool) =
+    ((a2:bool) /\ (cout1:bool) \/
+     (b2:bool) /\ (cout1:bool) \/
+     (a2:bool) /\ (b2:bool)) [1] by ACCEPT_TAC (BDD_TAUT rip02_be);
+|miz});;
+(Miz3_inline.theorem "@binding:Examples/bdd_examples.ml:50:0:__miz3_expression_50_0:0" {miz|parameter car1 som1 a1 b1 som2 cout cout1 a2 b2 be bool;
+(car1:bool) = ((a1:bool) /\ (b1:bool)) /\
+(cout:bool) =
+(((a2:bool) \/ (b2:bool)) /\ (car1:bool) \/ (a2:bool) /\ (b2:bool)) /\
+(som2:bool) = ~((a2:bool) = ~((b2:bool) = (car1:bool))) /\
+(som1:bool) = ~((a1:bool) = (b1:bool)) /\
+(cout1:bool) = ((b1:bool) /\ (a1:bool))
+==> (som1:bool) = ~(~(a1:bool) /\ ~(b1:bool) \/ (a1:bool) /\ (b1:bool)) /\
+    (som2:bool) =
+    ~((~(a2:bool) /\ ~(b2:bool) \/ (a2:bool) /\ (b2:bool)) /\
+      ~(cout1:bool) \/
+      (cout1:bool) /\
+      ~(~(a2:bool) /\ ~(b2:bool) \/ (a2:bool) /\ (b2:bool))) /\
+    (cout:bool) =
+    ((a2:bool) /\ (cout1:bool) \/
+     (b2:bool) /\ (cout1:bool) \/
+     (a2:bool) /\ (b2:bool)) [1] by ACCEPT_TAC (BDD_DEFTAUT [] rip02_be);
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* With a specific variable order.                                           *)

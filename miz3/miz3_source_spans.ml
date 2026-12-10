@@ -1,0 +1,29 @@
+(* Byte offsets in the original file, from HOL Light's own OCaml parser. *)
+needs "miz3/miz3_of_hol_input.ml";;
+module Miz3_source_spans = struct
+  open Parsetree
+  open Miz3_hol_input
+  let rec shape p = match p.ppat_desc with
+    | Ppat_var n -> n.Location.txt
+    | Ppat_tuple ps -> "(" ^ String.concat "," (List.map shape ps) ^ ")"
+    | Ppat_constraint(p,_) -> shape p
+    | _ -> (match list_vars p with
+            | Some names -> "[" ^ String.concat ";" (List.map (fun x -> x.Location.txt) names) ^ "]"
+            | None -> "?")
+  let span e = e.pexp_loc.Location.loc_start.Lexing.pos_cnum,e.pexp_loc.Location.loc_end.Lexing.pos_cnum
+  let write root files output =
+    let oc = open_out_bin output in
+    Fun.protect ~finally:(fun () -> close_out oc) (fun () ->
+      List.iter (fun file ->
+        try Hashtbl.iter (fun (line,col,name) b ->
+          let start,stop = span b.rhs in
+          let a,z = match arguments b.rhs [] with
+            | "prove",[{pexp_desc=Pexp_tuple [_;t];_}]
+            | "time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
+                      {pexp_desc=Pexp_tuple [_;t];_}] -> span t
+            | _ -> -1,-1 in
+          Printf.fprintf oc "%s\t%d\t%d\t%s\t%d\t%d\t%d\t%d\t%s\n"
+            file line col name start stop a z (shape b.pattern))
+          (bindings (Filename.concat root file))
+        with ex -> Printf.fprintf oc "!\t%s\t%s\n" file (Printexc.to_string ex)) files)
+end;;

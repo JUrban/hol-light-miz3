@@ -95,7 +95,11 @@ let rec rewrite_explicit_value tm =
 (* COND_F = |- (F => t1 | t2) = t2                                            *)
 (*----------------------------------------------------------------------------*)
 
-let [COND_T;COND_F] = CONJUNCTS (SPEC_ALL COND_CLAUSES);;
+let [COND_T;COND_F] = [(Miz3_inline.theorem "@binding:Boyer_Moore/terms_and_clauses.ml:98:5:COND_T:0" {miz|parameter t2 t1 be A;
+(if (T:bool) then (t1:A) else (t2:A)) = (t1:A) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL COND_CLAUSES)) 0)";
+|miz});(Miz3_inline.theorem "@binding:Boyer_Moore/terms_and_clauses.ml:98:12:COND_F:0" {miz|parameter t1 t2 be A;
+(if (F:bool) then (t1:A) else (t2:A)) = (t2:A) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (SPEC_ALL COND_CLAUSES)) 1)";
+|miz})];;
 
 (*----------------------------------------------------------------------------*)
 (* COND_LEFT =                                                                *)
@@ -103,11 +107,30 @@ let [COND_T;COND_F] = CONJUNCTS (SPEC_ALL COND_CLAUSES);;
 (*----------------------------------------------------------------------------*)
 
 let COND_LEFT =
- prove
+ Miz3_inline.prove
   (`!b x x' (y:'a). (b ==> (x = x')) ==> ((if b then x else y) = (if b then x' else y))`,
-   REPEAT GEN_TAC THEN
-   BOOL_CASES_TAC `b:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:105:4:COND_LEFT:0", {miz|!(b:bool) (x:'a) (x':'a) (y:'a).
+    ((b:bool) ==> (x:'a) = (x':'a))
+    ==> (if (b:bool) then (x:'a) else (y:'a)) =
+        (if (b:bool) then (x':'a) else (y:'a)) [1]
+proof
+  !(x:'a) (x':'a) (y:'a) (b:bool).
+      ((b:bool) ==> (x:'a) = (x':'a))
+      ==> (if (b:bool) then (x:'a) else (y:'a)) =
+          (if (b:bool) then (x':'a) else (y:'a)) [2]
+  proof
+    let x x' y be 'a;
+    let b be bool;
+    ((T:bool) ==> (x:'a) = (x':'a))
+    ==> (if (T:bool) then (x:'a) else (y:'a)) =
+        (if (T:bool) then (x':'a) else (y:'a)) [3] by REWRITE_TAC [];
+    ((F:bool) ==> (x:'a) = (x':'a))
+    ==> (if (F:bool) then (x:'a) else (y:'a)) =
+    (if (F:bool) then (x':'a) else (y:'a)) [4] by REWRITE_TAC [];
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* COND_RIGHT =                                                               *)
@@ -115,11 +138,30 @@ let COND_LEFT =
 (*----------------------------------------------------------------------------*)
 
 let COND_RIGHT =
- prove
+ Miz3_inline.prove
   (`!b y y' (x:'a). (~b ==> (y = y')) ==> ((if b then x else y) = (if b then x else y'))`,
-   REPEAT GEN_TAC THEN
-   BOOL_CASES_TAC `b:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:117:4:COND_RIGHT:0", {miz|!(b:bool) (y:'a) (y':'a) (x:'a).
+    (~(b:bool) ==> (y:'a) = (y':'a))
+    ==> (if (b:bool) then (x:'a) else (y:'a)) =
+        (if (b:bool) then (x:'a) else (y':'a)) [1]
+proof
+  !(y:'a) (x:'a) (y':'a) (b:bool).
+      (~(b:bool) ==> (y:'a) = (y':'a))
+      ==> (if (b:bool) then (x:'a) else (y:'a)) =
+          (if (b:bool) then (x:'a) else (y':'a)) [2]
+  proof
+    let y x y' be 'a;
+    let b be bool;
+    (~(T:bool) ==> (y:'a) = (y':'a))
+    ==> (if (T:bool) then (x:'a) else (y:'a)) =
+        (if (T:bool) then (x:'a) else (y':'a)) [3] by REWRITE_TAC [];
+    (~(F:bool) ==> (y:'a) = (y':'a))
+    ==> (if (F:bool) then (x:'a) else (y:'a)) =
+    (if (F:bool) then (x:'a) else (y':'a)) [4] by REWRITE_TAC [];
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* COND_ID = |- !b t. (b => t | t) = t                                        *)
@@ -132,20 +174,34 @@ let COND_RIGHT =
 (*----------------------------------------------------------------------------*)
 
 let COND_RIGHT_F =
- prove
+ Miz3_inline.prove
   (`(if b then b else F) = b`,
-   BOOL_CASES_TAC `b:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:134:4:COND_RIGHT_F:0", {miz|parameter b be bool;
+(if (b:bool) then (b:bool) else (F:bool)) = (b:bool) [1]
+proof
+  (if (T:bool) then (T:bool) else (F:bool)) = (T:bool) [2]
+    by REWRITE_TAC [];
+  (if (F:bool) then (F:bool) else (F:bool)) = (F:bool) [3]
+    by REWRITE_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),2,3;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* COND_T_F = |- (b => T | F) = b                                             *)
 (*----------------------------------------------------------------------------*)
 
 let COND_T_F =
- prove
+ Miz3_inline.prove
   (`(if b then  T else F) = b`,
-   BOOL_CASES_TAC `b:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:144:4:COND_T_F:0", {miz|parameter b be bool;
+(if (b:bool) then (T:bool) else (F:bool)) = (b:bool) [1]
+proof
+  (if (T:bool) then (T:bool) else (F:bool)) = (T:bool) [2]
+    by REWRITE_TAC [];
+  (if (F:bool) then (T:bool) else (F:bool)) = (F:bool) [3]
+    by REWRITE_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),2,3;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* rewrite_conditional : (term list -> conv) -> term list -> conv             *)
@@ -194,31 +250,65 @@ try (let th1 = RATOR_CONV (RATOR_CONV (RAND_CONV (rewrite assumps))) tm
 (*----------------------------------------------------------------------------*)
 
 let EQ_T =
- prove
+ Miz3_inline.prove
   (`(x = T) = x`,
-   BOOL_CASES_TAC `x:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:196:4:EQ_T:0", {miz|parameter x be bool;
+((x:bool) = (T:bool)) = (x:bool) [1]
+proof
+  ((T:bool) = (T:bool)) = (T:bool) [2] by REWRITE_TAC [];
+  ((F:bool) = (T:bool)) = (F:bool) [3] by REWRITE_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),2,3;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* EQ_EQ = |- (x = (y = z)) = ((y = z) => (x = T) | (x = F))                  *)
 (*----------------------------------------------------------------------------*)
 
 let EQ_EQ =
- prove
+ Miz3_inline.prove
   (`(x = ((y:'a) = z)) = (if (y = z) then (x = T) else (x = F))`,
-   BOOL_CASES_TAC `x:bool` THEN
-   BOOL_CASES_TAC `(y:'a) = z` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:206:4:EQ_EQ:0", {miz|parameter y z be 'a;
+parameter x be bool;
+((x:bool) = (y:'a) = (z:'a)) =
+(if (y:'a) = (z:'a) then (x:bool) = (T:bool) else (x:bool) = (F:bool)) [1]
+proof
+  ((T:bool) = (T:bool)) =
+  (if (T:bool) then (T:bool) = (T:bool) else (T:bool) = (F:bool)) [2]
+    by REWRITE_TAC [];
+  ((T:bool) = (F:bool)) =
+  (if (F:bool) then (T:bool) = (T:bool) else (T:bool) = (F:bool)) [3]
+    by REWRITE_TAC [];
+  ((T:bool) = (y:'a) = (z:'a)) =
+  (if (y:'a) = (z:'a) then (T:bool) = (T:bool) else (T:bool) = (F:bool)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "(y:'a) = z")),2,3;
+  ((F:bool) = (T:bool)) =
+  (if (T:bool) then (F:bool) = (T:bool) else (F:bool) = (F:bool)) [5]
+    by REWRITE_TAC [];
+  ((F:bool) = (F:bool)) =
+  (if (F:bool) then (F:bool) = (T:bool) else (F:bool) = (F:bool)) [6]
+    by REWRITE_TAC [];
+  ((F:bool) = (y:'a) = (z:'a)) =
+  (if (y:'a) = (z:'a) then (F:bool) = (T:bool) else (F:bool) = (F:bool)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "(y:'a) = z")),5,6;
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),4,7;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* EQ_F = |- (x = F) = (x => F | T)                                           *)
 (*----------------------------------------------------------------------------*)
 
 let EQ_F =
- prove
+ Miz3_inline.prove
   (`(x = F) = (if x then F else T)`,
-   BOOL_CASES_TAC `x:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:217:4:EQ_F:0", {miz|parameter x be bool;
+((x:bool) = (F:bool)) = (if (x:bool) then (F:bool) else (T:bool)) [1]
+proof
+  ((T:bool) = (F:bool)) = (if (T:bool) then (F:bool) else (T:bool)) [2]
+    by REWRITE_TAC [];
+  ((F:bool) = (F:bool)) = (if (F:bool) then (F:bool) else (T:bool)) [3]
+    by REWRITE_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "x:bool")),2,3;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* prove_terms_not_eq : term -> term -> thm                                   *)
@@ -432,10 +522,21 @@ try(if (not (can (find_term is_cond) tm)) then ALL_CONV tm
 (*----------------------------------------------------------------------------*)
 
 let COND_OR =
- prove
+ Miz3_inline.prove
   (`(if b then x else y) \/ z <=> ((~b \/ x \/ z) /\ (b \/ y \/ z))`,
-   BOOL_CASES_TAC `b:bool` THEN
-   REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/terms_and_clauses.ml:434:4:COND_OR:0", {miz|parameter x b y z be bool;
+((if (b:bool) then (x:bool) else (y:bool)) \/ (z:bool)) =
+((~(b:bool) \/ (x:bool) \/ (z:bool)) /\
+ ((b:bool) \/ (y:bool) \/ (z:bool))) [1]
+proof
+  ((if (T:bool) then (x:bool) else (y:bool)) \/ (z:bool)) =
+  ((~(T:bool) \/ (x:bool) \/ (z:bool)) /\
+   ((T:bool) \/ (y:bool) \/ (z:bool))) [2] by REWRITE_TAC [];
+  ((if (F:bool) then (x:bool) else (y:bool)) \/ (z:bool)) =
+  ((~(F:bool) \/ (x:bool) \/ (z:bool)) /\
+   ((F:bool) \/ (y:bool) \/ (z:bool))) [3] by REWRITE_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 2 (BOOL_CASES_TAC (parse_term "b:bool")),2,3;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* COND_EXPAND = |- (x => y | z) = ((~x \/ y) /\ (x \/ z))                    *)
@@ -706,9 +807,10 @@ try (let (tms,proof) = HL_simplify_clause l tm
 (*----------------------------------------------------------------------------*)
 
 let NOT_EQ_F =
- GEN_ALL
-  (TRANS (AP_TERM `(~)` (SPEC_ALL REFL_CLAUSE))
-   (el 1 (CONJUNCTS NOT_CLAUSES)));;
+ (Miz3_inline.theorem "@binding:Boyer_Moore/terms_and_clauses.ml:708:4:NOT_EQ_F:0" {miz|!(x:A). ~((x:A) = (x:A)) = (F:bool) [1] by ACCEPT_TAC (GEN_ALL
+  (TRANS (AP_TERM (parse_term "(~)") (SPEC_ALL REFL_CLAUSE))
+     (el 1 (CONJUNCTS NOT_CLAUSES))));
+|miz});;
 
 (*----------------------------------------------------------------------------*)
 (* subst_heuristic : (term # bool) -> ((term # bool) list # proof)            *)

@@ -1,6 +1,6 @@
 horizon := 0;;
 
-thm `;
+(Miz3_inline.theorem "@binding:miz3/Samples/drinker.ml:3:0:__miz3_expression_3_0:0" {miz|
   assume ?x:A. T [1];
   let P be A->bool;
   thus ?x. P x ==> !y. P y
@@ -32,5 +32,5 @@ thm `;
         F by 3,-;               // ~E
       qed by -;                 // FE
     end;
-  end`;;
+  end|miz});;
 

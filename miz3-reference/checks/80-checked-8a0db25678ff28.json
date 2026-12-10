@@ -1,0 +1,10 @@
+{
+  "files": {
+    "IsabelleLight/make.ml": "5f92e3fc4230481efef3ad01e95e33ac34027065df8ce088881bebd38999b960",
+    "IsabelleLight/meta_rules.ml": "d074710423bd37c518a44fabfd6a1e810221d16d4c2e064906efc0cad01001cc"
+  },
+  "loads": [
+    "IsabelleLight/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

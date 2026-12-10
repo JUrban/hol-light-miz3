@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Replay HOL source through Miz3 and independently recheck the written proofs."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+
+def ml_string(value):
+    return '"' + os.fsdecode(value).replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n') + '"'
+
+
+def session(root, commands, log, marker):
+    env = dict(os.environ, HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
+    args = [str(root / "ocaml-hol"), "-I", str(root)]
+    if env.get("OCAML_TOPLEVEL_PATH"):
+        args += ["-I", env["OCAML_TOPLEVEL_PATH"]]
+    args += ["-init", str(root / "hol.ml")]
+    # HOL's ordinary interactive loader may proceed past an exception. Only
+    # print the completion marker inside the phrase that performed the work.
+    with log.open("wb") as stream:
+        subprocess.run(args, cwd=root, env=env, input=(commands + "\nexit 0;;\n").encode(),
+                       stdout=stream, stderr=subprocess.STDOUT, check=True)
+    with log.open(errors="replace") as stream:
+        if not any(line.strip().removeprefix("# ").strip() == marker for line in stream):
+            raise SystemExit(f"HOL did not complete. See {log}")
+
+
+def observe_source(root, shadow):
+    for src in root.iterdir():
+        if src.name != "hol_lib.ml":
+            (shadow / src.name).symlink_to(src, target_is_directory=src.is_dir())
+    loader = (root / "hol_lib.ml").read_text()
+    for landmark, hook in [("fusion", 'loads "miz3/miz3_binding_log.ml";;\nMiz3_binding_log.install !hol_dir;;'),
+                           ("printer", 'loads "miz3/miz3_source_scope.ml";;\nMiz3_source_scope.install ();;'),
+                           ("parser", 'loads "miz3/miz3_parse_scope.ml";;\nMiz3_source_scope.track_syntax (fun () -> let syntax=Miz3_parse_scope.snapshot () in fun () -> Miz3_parse_scope.enter syntax);;'),
+                           ("simp", 'Miz3_source_scope.track_rewrites basic_rewrites set_basic_rewrites;;')]:
+        anchor = f'loads "{landmark}.ml";;'
+        if loader.count(anchor) != 1:
+            raise ValueError(f"cannot place source observer after {landmark} in hol_lib.ml")
+        loader = loader.replace(anchor, anchor+'\n'+hook+'\n')
+    (shadow / "hol_lib.ml").write_text(loader)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--load", action="append", default=[], help="HOL file to load, relative to the checkout")
+    parser.add_argument("--select", action="append", default=[], help="emit bindings in this source file only")
+    parser.add_argument("--binding", action="append", default=[], help="emit this exact source selector")
+    parser.add_argument("--retry", type=Path, help="retry failed bindings from a previous output directory")
+    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--seconds", type=int, default=60, help="wall-clock budget per binding")
+    args = parser.parse_args()
+    root, out = args.root.resolve(), args.out.resolve()
+    if not (root / "ocaml-hol").is_file() or not (root / "hol_loader.cmo").is_file():
+        parser.error("build the stock HOL Light toplevel in --root first")
+    if args.jobs < 1 or args.seconds < 1:
+        parser.error("jobs and seconds must be positive")
+    for f in args.load + args.select:
+        if not (root / f).resolve().is_relative_to(root) or not (root / f).is_file():
+            parser.error(f"unknown HOL source file {f}")
+    out.mkdir(parents=True, exist_ok=True)
+    if any(out.iterdir()):
+        parser.error("use an empty output directory to keep results from different revisions distinct")
+    files = '[' + ';'.join(ml_string(f) for f in args.select) + ']'
+    ids = set(args.binding)
+    if args.retry:
+        for row in (args.retry / "proofs/results.tsv").read_text().splitlines():
+            name, status, _, _ = row.split('\t')
+            if status not in {"checked", "declaration"}:
+                ids.add(name)
+        disk = args.retry / "disk.tsv"
+        if disk.exists():
+            for row in disk.read_text().splitlines():
+                name, status = row.split('\t', 1)
+                if status != "checked":
+                    ids.add(name)
+        if not ids:
+            if disk.exists():
+                print("The earlier run has no recorded failures.")
+            else:
+                print("The producer recorded no failures. Its independent disk report is still missing.")
+            return
+    selectors = '[' + ';'.join(ml_string(s) for s in sorted(ids)) + ']'
+    (out/"run.json").write_text(json.dumps(dict(roots=args.load, selected_files=args.select,
+        requested_selectors=sorted(ids), jobs=args.jobs, seconds=args.seconds),indent=2)+"\n")
+    proofs = out / "proofs"
+    with tempfile.TemporaryDirectory(prefix="miz3-hol-") as tmp:
+        shadow = Path(tmp)
+        observe_source(root, shadow)
+        # One enclosing phrase makes a failed source load abort generation.
+        init = 'use_file_raise_failure := true;;\nlet miz3_ready = ref false;;\n'
+        required = ''.join('needs ' + ml_string(f) + ';\n' for f in args.load)
+        commands = init+'let () = '+required+'loadt "miz3/miz3_hol_driver.ml"; miz3_ready := true;;\n'
+        commands += (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
+                     f'run_miz3_development ~ids:{selectors} {ml_string(str(proofs))} {files} {args.jobs} {args.seconds}.;;')
+        session(shadow, commands, out / 'producer.log', 'MIZ3_BATCH_COMPLETE')
+    # A new normal HOL session has no captured historical values or importer.
+    setup = 'let () = '+required+'needs "miz3/make.ml"; needs "miz3/miz3_hol_recheck.ml"; miz3_ready := true;;\n'
+    cmd = (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
+           f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} '
+           f'{ml_string(str(proofs))} {ml_string(str(out / "disk.tsv"))}; print_endline "MIZ3_DISK_COMPLETE";;')
+    session(root, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
+    rows = (proofs / "results.tsv").read_text().splitlines()
+    disk = (out / 'disk.tsv').read_text().splitlines()
+    checked = sum(row.endswith('\tchecked') for row in disk)
+    print(f"{len(rows)} source bindings, {len(disk)} emitted proofs passed production checking, "
+          f"{checked} independently checked from disk")
+    source_hashes = {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+                     for name in sorted({r.split('\t',1)[0].rsplit(':',4)[0].removeprefix('@binding:') for r in rows})}
+    (out / 'sources.json').write_text(json.dumps(source_hashes, indent=2)+'\n')
+
+
+if __name__ == "__main__":
+    main()

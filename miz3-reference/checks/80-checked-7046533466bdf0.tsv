@@ -1,0 +1,13 @@
+@binding:100/quartic.ml:7:4:QUARTIC_1:0	checked
+@binding:100/quartic.ml:18:4:QUARTIC_2:0	checked
+@binding:100/quartic.ml:29:4:QUARTIC_3:0	checked
+@binding:100/quartic.ml:40:4:QUARTIC_4:0	checked
+@binding:100/quartic.ml:56:4:QUARTIC_1':0	checked
+@binding:100/quartic.ml:67:4:QUARTIC_2':0	checked
+@binding:100/quartic.ml:78:4:QUARTIC_3':0	checked
+@binding:100/quartic.ml:89:4:QUARTIC_4':0	checked
+@binding:100/quartic.ml:104:4:QUARTIC_1:0	checked
+@binding:100/quartic.ml:120:4:QUARTIC_1:0	checked
+@binding:100/quartic.ml:140:4:QUARTIC_CASES:0	checked
+@binding:100/quartic.ml:163:4:QUARTIC_CASES:0	checked
+@binding:100/quartic.ml:186:4:QUARTIC_CASES:0	checked

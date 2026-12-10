@@ -86,10 +86,23 @@ let use_equality_subst right cross_fert th tm =
 (*----------------------------------------------------------------------------*)
 
 let EQ_EQ_IMP_DISJ_EQ =
- prove
+ Miz3_inline.prove
   (`!x x' y y'. (x = x') /\ (y = y') ==> ((x \/ y) = (x' \/ y'))`,
-   REPEAT STRIP_TAC THEN
-   ASM_REWRITE_TAC []);;
+   ("@binding:Boyer_Moore/equalities.ml:88:4:EQ_EQ_IMP_DISJ_EQ:0", {miz|!(x:bool) (x':bool) (y:bool) (y':bool).
+    (x:bool) = (x':bool) /\ (y:bool) = (y':bool)
+    ==> ((x:bool) \/ (y:bool)) = ((x':bool) \/ (y':bool)) [1]
+proof
+  !(x:bool) (y:bool) (x':bool) (y':bool).
+      (y:bool) = (y':bool)
+      ==> (x:bool) = (x':bool)
+      ==> ((x:bool) \/ (y:bool)) = ((x':bool) \/ (y':bool)) [2]
+  proof
+    let x y x' y' be bool;
+    assume (y:bool) = (y':bool) [3];
+    assume (x:bool) = (x':bool) [4];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),4,3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (*----------------------------------------------------------------------------*)
 (* DISJ_EQ : thm -> thm -> thm                                                *)

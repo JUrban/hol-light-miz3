@@ -1,0 +1,3 @@
+@binding:Examples/safetyliveness.ml:22:4:SAFETY:0	checked
+@binding:Examples/safetyliveness.ml:29:4:LIVENESS:0	checked
+@binding:Examples/safetyliveness.ml:40:4:SAFETY_LIVENESS_DECOMPOSITION:0	checked

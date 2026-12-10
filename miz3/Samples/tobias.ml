@@ -5,7 +5,7 @@ let rational = new_definition
 
 horizon := 1;;
 
-let TOBIAS = thm `;
+let TOBIAS = (Miz3_inline.theorem "@binding:miz3/Samples/tobias.ml:8:4:TOBIAS:0" {miz|
   let f be real->real;
   assume f(&0) = &1 [1];
   assume !x y. f(x + y + &1) = f x + f y [2];
@@ -61,5 +61,5 @@ let TOBIAS = thm `;
       &m*g(r) = &n*(-- &1) by 9,14,20;
       f r = r + &1 by 16,19,REAL_FIELD;
     qed;
-  end`;;
+  end|miz});;
 

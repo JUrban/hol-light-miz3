@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Boyer_Moore/clausal_form.ml": "cb57dc0e4caf87f1163ab3666585637d5d0e0446a3748b30882e9afc7f3c66df",
+    "Boyer_Moore/environment.ml": "087d3065f6a33a2e091a4cf636c94c8ca42d698a6d68e6e8caa4c850e83f810c",
+    "Boyer_Moore/equalities.ml": "65089305c903d676e3369e7dca54d87a58cfa9df6988a73ea8d3eff94709e953",
+    "Boyer_Moore/rewrite_rules.ml": "30edd203bd316b85c0c3be612b8007d889d850f7259314a09158d91dbbb57156",
+    "Boyer_Moore/terms_and_clauses.ml": "dd7f5a0def240b6aff9e7157e657c1f91df08f5e1b16a8da444c0353222c800b"
+  },
+  "loads": [
+    "Boyer_Moore/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

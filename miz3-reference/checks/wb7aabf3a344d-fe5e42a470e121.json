@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/doomsday.ml": "2432fc39929edd3fc8429dd5c38b2221fec070db97e34e13915c5b88454b2817"
+  },
+  "loads": [
+    "Examples/doomsday.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/HOL_basics.ml": "250e6d7cc74da33f67cbc63cab380c72377d830605c689ed1893c4d079f11fe1"
+  },
+  "loads": [
+    "Tutorial/HOL_basics.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

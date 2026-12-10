@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/luxury.ml": "e0b96b65edc693c9609f2f509ab543ff71cab9459ccbffd5bd5c9c2e4d4d30c1"
+  },
+  "loads": [
+    "miz3/Samples/luxury.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

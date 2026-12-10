@@ -1,0 +1,5 @@
+@binding:Examples/mccarthy.ml:137:4:cellth:0	checked
+@binding:Examples/mccarthy.ml:139:4:S'_APPEND:0	checked
+@binding:Examples/mccarthy.ml:143:4:UPDATE_DIFFERENT:0	checked
+@binding:Examples/mccarthy.ml:147:4:UPDATE_SAME:0	checked
+@binding:Examples/mccarthy.ml:184:4:CORRECTNESS_THEOREM:0	checked

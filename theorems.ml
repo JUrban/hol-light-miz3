@@ -14,25 +14,59 @@ needs "simp.ml";;
 (* More stuff about equality.                                                *)
 (* ------------------------------------------------------------------------- *)
 
-let EQ_REFL = prove
+let EQ_REFL = Miz3_inline.prove
  (`!x:A. x = x`,
-  GEN_TAC THEN REFL_TAC);;
+  ("@binding:theorems.ml:17:4:EQ_REFL:0", {miz|!(x:A). (x:A) = (x:A) [1]
+proof
+  let x be A;
+qed by REFL_TAC;
+|miz}));;
 
-let REFL_CLAUSE = prove
+let REFL_CLAUSE = Miz3_inline.prove
  (`!x:A. (x = x) <=> T`,
-  GEN_TAC THEN MATCH_ACCEPT_TAC(EQT_INTRO(SPEC_ALL EQ_REFL)));;
+  ("@binding:theorems.ml:21:4:REFL_CLAUSE:0", {miz|!(x:A). ((x:A) = (x:A)) = (T:bool) [1]
+proof
+  let x be A;
+qed by MATCH_ACCEPT_TAC (EQT_INTRO (SPEC_ALL EQ_REFL));
+|miz}));;
 
-let EQ_SYM = prove
+let EQ_SYM = Miz3_inline.prove
  (`!(x:A) y. (x = y) ==> (y = x)`,
-  REPEAT GEN_TAC THEN DISCH_THEN(ACCEPT_TAC o SYM));;
+  ("@binding:theorems.ml:25:4:EQ_SYM:0", {miz|!(x:A) (y:A). (x:A) = (y:A) ==> (y:A) = (x:A) [1]
+proof
+  !(y:A) (x:A). (x:A) = (y:A) ==> (y:A) = (x:A) [2]
+  proof
+    let y x be A;
+  qed by DISCH_THEN ((o) ACCEPT_TAC SYM);
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let EQ_SYM_EQ = prove
+let EQ_SYM_EQ = Miz3_inline.prove
  (`!(x:A) y. (x = y) <=> (y = x)`,
-  REPEAT GEN_TAC THEN EQ_TAC THEN MATCH_ACCEPT_TAC EQ_SYM);;
+  ("@binding:theorems.ml:29:4:EQ_SYM_EQ:0", {miz|!(x:A) (y:A). ((x:A) = (y:A)) = (y:A) = (x:A) [1]
+proof
+  !(y:A) (x:A). ((x:A) = (y:A)) = (y:A) = (x:A) [2]
+  proof
+    let y x be A;
+    (x:A) = (y:A) ==> (y:A) = (x:A) [3] by MATCH_ACCEPT_TAC EQ_SYM;
+    (y:A) = (x:A) ==> (x:A) = (y:A) [4] by MATCH_ACCEPT_TAC EQ_SYM;
+  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let EQ_TRANS = prove
+let EQ_TRANS = Miz3_inline.prove
  (`!(x:A) y z. (x = y) /\ (y = z) ==> (x = z)`,
-  REPEAT STRIP_TAC THEN PURE_ASM_REWRITE_TAC[] THEN REFL_TAC);;
+  ("@binding:theorems.ml:33:4:EQ_TRANS:0", {miz|!(x:A) (y:A) (z:A). (x:A) = (y:A) /\ (y:A) = (z:A) ==> (x:A) = (z:A) [1]
+proof
+  !(y:A) (x:A) (z:A). (y:A) = (z:A) ==> (x:A) = (y:A) ==> (x:A) = (z:A) [2]
+  proof
+    let y x z be A;
+    assume (y:A) = (z:A) [3];
+    assume (x:A) = (y:A) [4];
+    (z:A) = (z:A) [5] by MIZ3_HOL_CONTEXT [""; ""] (REFL_TAC),4,3;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (PURE_ASM_REWRITE_TAC []),4,3,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* The following is a common special case of ordered rewriting.              *)
@@ -44,117 +78,198 @@ let AC acsuite = EQT_ELIM o PURE_REWRITE_CONV[acsuite; REFL_CLAUSE];;
 (* A couple of theorems about beta reduction.                                *)
 (* ------------------------------------------------------------------------- *)
 
-let BETA_THM = prove
+let BETA_THM = Miz3_inline.prove
  (`!(f:A->B) y. (\x. (f:A->B) x) y = f y`,
-  REPEAT GEN_TAC THEN BETA_TAC THEN REFL_TAC);;
+  ("@binding:theorems.ml:47:4:BETA_THM:0", {miz|!(f:A->B) (y:A). (\(x:A). (f:A->B) (x:A)) (y:A) = (f:A->B) (y:A) [1]
+proof
+  let f be A->B;
+  let y be A;
+  (f:A->B) (y:A) = (f:A->B) (y:A) [2] by REFL_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (BETA_TAC),2;
+|miz}));;
 
-let ABS_SIMP = prove
+let ABS_SIMP = Miz3_inline.prove
  (`!(t1:A) (t2:B). (\x. t1) t2 = t1`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[BETA_THM; REFL_CLAUSE]);;
+  ("@binding:theorems.ml:51:4:ABS_SIMP:0", {miz|!(t1:A) (t2:B). (\(x:B). (t1:A)) (t2:B) = (t1:A) [1]
+proof
+  !(t2:B) (t1:A). (\(x:B). (t1:A)) (t2:B) = (t1:A) [2]
+  proof
+    let t2 be B;
+    let t1 be A;
+  qed by REWRITE_TAC [BETA_THM; REFL_CLAUSE];
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A few "big name" intuitionistic tautologies.                              *)
 (* ------------------------------------------------------------------------- *)
 
-let CONJ_ASSOC = prove
+let CONJ_ASSOC = Miz3_inline.prove
  (`!t1 t2 t3. t1 /\ t2 /\ t3 <=> (t1 /\ t2) /\ t3`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:59:4:CONJ_ASSOC:0", {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) /\ (t2:bool) /\ (t3:bool)) =
+    (((t1:bool) /\ (t2:bool)) /\ (t3:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let CONJ_SYM = prove
+let CONJ_SYM = Miz3_inline.prove
  (`!t1 t2. t1 /\ t2 <=> t2 /\ t1`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:63:4:CONJ_SYM:0", {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) /\ (t2:bool)) = ((t2:bool) /\ (t1:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let CONJ_ACI = prove
+let CONJ_ACI = Miz3_inline.prove
  (`(p /\ q <=> q /\ p) /\
    ((p /\ q) /\ r <=> p /\ (q /\ r)) /\
    (p /\ (q /\ r) <=> q /\ (p /\ r)) /\
    (p /\ p <=> p) /\
    (p /\ (p /\ q) <=> p /\ q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:67:4:CONJ_ACI:0", {miz|parameter r p q be bool;
+((p:bool) /\ (q:bool)) = ((q:bool) /\ (p:bool)) /\
+(((p:bool) /\ (q:bool)) /\ (r:bool)) =
+((p:bool) /\ (q:bool) /\ (r:bool)) /\
+((p:bool) /\ (q:bool) /\ (r:bool)) = ((q:bool) /\ (p:bool) /\ (r:bool)) /\
+((p:bool) /\ (p:bool)) = (p:bool) /\
+((p:bool) /\ (p:bool) /\ (q:bool)) = ((p:bool) /\ (q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let DISJ_ASSOC = prove
+let DISJ_ASSOC = Miz3_inline.prove
  (`!t1 t2 t3. t1 \/ t2 \/ t3 <=> (t1 \/ t2) \/ t3`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:75:4:DISJ_ASSOC:0", {miz|!(t1:bool) (t2:bool) (t3:bool).
+    ((t1:bool) \/ (t2:bool) \/ (t3:bool)) =
+    (((t1:bool) \/ (t2:bool)) \/ (t3:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let DISJ_SYM = prove
+let DISJ_SYM = Miz3_inline.prove
  (`!t1 t2. t1 \/ t2 <=> t2 \/ t1`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:79:4:DISJ_SYM:0", {miz|!(t1:bool) (t2:bool).
+    ((t1:bool) \/ (t2:bool)) = ((t2:bool) \/ (t1:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let DISJ_ACI = prove
+let DISJ_ACI = Miz3_inline.prove
  (`(p \/ q <=> q \/ p) /\
    ((p \/ q) \/ r <=> p \/ (q \/ r)) /\
    (p \/ (q \/ r) <=> q \/ (p \/ r)) /\
    (p \/ p <=> p) /\
    (p \/ (p \/ q) <=> p \/ q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:83:4:DISJ_ACI:0", {miz|parameter r p q be bool;
+((p:bool) \/ (q:bool)) = ((q:bool) \/ (p:bool)) /\
+(((p:bool) \/ (q:bool)) \/ (r:bool)) =
+((p:bool) \/ (q:bool) \/ (r:bool)) /\
+((p:bool) \/ (q:bool) \/ (r:bool)) = ((q:bool) \/ (p:bool) \/ (r:bool)) /\
+((p:bool) \/ (p:bool)) = (p:bool) /\
+((p:bool) \/ (p:bool) \/ (q:bool)) = ((p:bool) \/ (q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let IMP_CONJ = prove
+let IMP_CONJ = Miz3_inline.prove
  (`p /\ q ==> r <=> p ==> q ==> r`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:91:4:IMP_CONJ:0", {miz|parameter p q r be bool;
+((p:bool) /\ (q:bool) ==> (r:bool)) =
+((p:bool) ==> (q:bool) ==> (r:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let IMP_IMP = GSYM IMP_CONJ;;
+let IMP_IMP = (Miz3_inline.theorem "@binding:theorems.ml:95:4:IMP_IMP:0" {miz|parameter p q r be bool;
+((p:bool) ==> (q:bool) ==> (r:bool)) =
+((p:bool) /\ (q:bool) ==> (r:bool)) [1] by ACCEPT_TAC (GSYM IMP_CONJ);
+|miz});;
 
-let IMP_CONJ_ALT = prove
+let IMP_CONJ_ALT = Miz3_inline.prove
  (`p /\ q ==> r <=> q ==> p ==> r`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:97:4:IMP_CONJ_ALT:0", {miz|parameter q p r be bool;
+((p:bool) /\ (q:bool) ==> (r:bool)) =
+((q:bool) ==> (p:bool) ==> (r:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A couple of "distribution" tautologies are useful.                        *)
 (* ------------------------------------------------------------------------- *)
 
-let LEFT_OR_DISTRIB = prove
+let LEFT_OR_DISTRIB = Miz3_inline.prove
  (`!p q r. p /\ (q \/ r) <=> p /\ q \/ p /\ r`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:105:4:LEFT_OR_DISTRIB:0", {miz|!(p:bool) (q:bool) (r:bool).
+    ((p:bool) /\ ((q:bool) \/ (r:bool))) =
+    ((p:bool) /\ (q:bool) \/ (p:bool) /\ (r:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_OR_DISTRIB = prove
+let RIGHT_OR_DISTRIB = Miz3_inline.prove
  (`!p q r. (p \/ q) /\ r <=> p /\ r \/ q /\ r`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:109:4:RIGHT_OR_DISTRIB:0", {miz|!(p:bool) (q:bool) (r:bool).
+    (((p:bool) \/ (q:bool)) /\ (r:bool)) =
+    ((p:bool) /\ (r:bool) \/ (q:bool) /\ (r:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Degenerate cases of quantifiers.                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let FORALL_SIMP = prove
+let FORALL_SIMP = Miz3_inline.prove
  (`!t. (!x:A. t) = t`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:117:4:FORALL_SIMP:0", {miz|!(t:bool). (!(x:A). (t:bool)) = (t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
-let EXISTS_SIMP = prove
+let EXISTS_SIMP = Miz3_inline.prove
  (`!t. (?x:A. t) = t`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:121:4:EXISTS_SIMP:0", {miz|!(t:bool). (?(x:A). (t:bool)) = (t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* I also use this a lot (as a prelude to congruence reasoning).             *)
 (* ------------------------------------------------------------------------- *)
 
-let EQ_IMP = ITAUT `(a <=> b) ==> a ==> b`;;
+let EQ_IMP = (Miz3_inline.theorem "@binding:theorems.ml:129:4:EQ_IMP:0" {miz|parameter a b be bool;
+(a:bool) = (b:bool) ==> (a:bool) ==> (b:bool) [1] by ACCEPT_TAC (ITAUT (parse_term "(a <=> b) ==> a ==> b"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Start building up the basic rewrites; we add a few more later.            *)
 (* ------------------------------------------------------------------------- *)
 
-let EQ_CLAUSES = prove
+let EQ_CLAUSES = Miz3_inline.prove
  (`!t. ((T <=> t) <=> t) /\ ((t <=> T) <=> t) /\
        ((F <=> t) <=> ~t) /\ ((t <=> F) <=> ~t)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:135:4:EQ_CLAUSES:0", {miz|!(t:bool).
+    ((T:bool) = (t:bool)) = (t:bool) /\
+    ((t:bool) = (T:bool)) = (t:bool) /\
+    ((F:bool) = (t:bool)) = ~(t:bool) /\
+    ((t:bool) = (F:bool)) = ~(t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
-let NOT_CLAUSES_WEAK = prove
+let NOT_CLAUSES_WEAK = Miz3_inline.prove
  (`(~T <=> F) /\ (~F <=> T)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:140:4:NOT_CLAUSES_WEAK:0", {miz|~(T:bool) = (F:bool) /\ ~(F:bool) = (T:bool) [1] by ITAUT_TAC;
+|miz}));;
 
-let AND_CLAUSES = prove
+let AND_CLAUSES = Miz3_inline.prove
  (`!t. (T /\ t <=> t) /\ (t /\ T <=> t) /\ (F /\ t <=> F) /\
        (t /\ F <=> F) /\ (t /\ t <=> t)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:144:4:AND_CLAUSES:0", {miz|!(t:bool).
+    ((T:bool) /\ (t:bool)) = (t:bool) /\
+    ((t:bool) /\ (T:bool)) = (t:bool) /\
+    ((F:bool) /\ (t:bool)) = (F:bool) /\
+    ((t:bool) /\ (F:bool)) = (F:bool) /\
+    ((t:bool) /\ (t:bool)) = (t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
-let OR_CLAUSES = prove
+let OR_CLAUSES = Miz3_inline.prove
  (`!t. (T \/ t <=> T) /\ (t \/ T <=> T) /\ (F \/ t <=> t) /\
        (t \/ F <=> t) /\ (t \/ t <=> t)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:149:4:OR_CLAUSES:0", {miz|!(t:bool).
+    ((T:bool) \/ (t:bool)) = (T:bool) /\
+    ((t:bool) \/ (T:bool)) = (T:bool) /\
+    ((F:bool) \/ (t:bool)) = (t:bool) /\
+    ((t:bool) \/ (F:bool)) = (t:bool) /\
+    ((t:bool) \/ (t:bool)) = (t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
-let IMP_CLAUSES = prove
+let IMP_CLAUSES = Miz3_inline.prove
  (`!t. (T ==> t <=> t) /\ (t ==> T <=> T) /\ (F ==> t <=> T) /\
        (t ==> t <=> T) /\ (t ==> F <=> ~t)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:154:4:IMP_CLAUSES:0", {miz|!(t:bool).
+    ((T:bool) ==> (t:bool)) = (t:bool) /\
+    ((t:bool) ==> (T:bool)) = (T:bool) /\
+    ((F:bool) ==> (t:bool)) = (T:bool) /\
+    ((t:bool) ==> (t:bool)) = (T:bool) /\
+    ((t:bool) ==> (F:bool)) = ~(t:bool) [1] by ITAUT_TAC;
+|miz}));;
 
 extend_basic_rewrites
   [REFL_CLAUSE;
@@ -178,236 +293,560 @@ extend_basic_congs
 (* Rewrite rule for unique existence.                                        *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_UNIQUE_THM = prove
+let EXISTS_UNIQUE_THM = Miz3_inline.prove
  (`!P. (?!x:A. P x) <=> (?x. P x) /\ (!x x'. P x /\ P x' ==> (x = x'))`,
-  GEN_TAC THEN REWRITE_TAC[EXISTS_UNIQUE_DEF]);;
+  ("@binding:theorems.ml:181:4:EXISTS_UNIQUE_THM:0", {miz|!(P:A->bool).
+    (?!(x:A). (P:A->bool) (x:A)) =
+    ((?(x:A). (P:A->bool) (x:A)) /\
+     (!(x:A) (x':A).
+          (P:A->bool) (x:A) /\ (P:A->bool) (x':A) ==> (x:A) = (x':A))) [1]
+proof
+  let P be A->bool;
+qed by REWRITE_TAC [EXISTS_UNIQUE_DEF];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Trivial instances of existence.                                           *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_REFL = prove
+let EXISTS_REFL = Miz3_inline.prove
  (`!a:A. ?x. x = a`,
-  GEN_TAC THEN EXISTS_TAC `a:A` THEN REFL_TAC);;
+  ("@binding:theorems.ml:189:4:EXISTS_REFL:0", {miz|!(a:A). ?(x:A). (x:A) = (a:A) [1]
+proof
+  let a be A;
+  (a:A) = (a:A) [2] by REFL_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "a:A")),2;
+|miz}));;
 
-let EXISTS_UNIQUE_REFL = prove
+let EXISTS_UNIQUE_REFL = Miz3_inline.prove
  (`!a:A. ?!x. x = a`,
-  GEN_TAC THEN REWRITE_TAC[EXISTS_UNIQUE_THM] THEN
-  REPEAT(EQ_TAC ORELSE STRIP_TAC) THENL
-   [EXISTS_TAC `a:A`; ASM_REWRITE_TAC[]] THEN
-  REFL_TAC);;
+  ("@binding:theorems.ml:193:4:EXISTS_UNIQUE_REFL:0", {miz|!(a:A). ?!(x:A). (x:A) = (a:A) [1]
+proof
+  let a be A;
+  (a:A) = (a:A) [2] by REFL_TAC;
+  ?(x:A). (x:A) = (a:A) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "a:A")),2;
+  !(x:A) (x':A). (x':A) = (a:A) ==> (x:A) = (a:A) ==> (x:A) = (x':A) [4]
+  proof
+    let x x' be A;
+    assume (x':A) = (a:A) [5];
+    assume (x:A) = (a:A) [6];
+  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),6,5;
+  (?(x:A). (x:A) = (a:A)) /\
+  (!(x:A) (x':A). (x:A) = (a:A) /\ (x':A) = (a:A) ==> (x:A) = (x':A)) [7]
+    by MIZ3_HOL_BRANCHES [] 2 (REPEAT (orelse_ EQ_TAC STRIP_TAC)),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),7;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Unwinding.                                                                *)
 (* ------------------------------------------------------------------------- *)
 
-let UNWIND_THM1 = prove
+let UNWIND_THM1 = Miz3_inline.prove
  (`!P (a:A). (?x. a = x /\ P x) <=> P a`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL
-   [DISCH_THEN(CHOOSE_THEN (CONJUNCTS_THEN2 SUBST1_TAC ACCEPT_TAC));
-    DISCH_TAC THEN EXISTS_TAC `a:A` THEN
-    CONJ_TAC THEN TRY(FIRST_ASSUM MATCH_ACCEPT_TAC) THEN
-    REFL_TAC]);;
+  ("@binding:theorems.ml:204:4:UNWIND_THM1:0", {miz|!(P:A->bool) (a:A).
+    (?(x:A). (a:A) = (x:A) /\ (P:A->bool) (x:A)) = (P:A->bool) (a:A) [1]
+proof
+  let P be A->bool;
+  let a be A;
+  (?(x:A). (a:A) = (x:A) /\ (P:A->bool) (x:A)) ==> (P:A->bool) (a:A) [2]
+    by DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 SUBST1_TAC ACCEPT_TAC));
+  (P:A->bool) (a:A) ==> (?(x:A). (a:A) = (x:A) /\ (P:A->bool) (x:A)) [3]
+  proof
+    assume (P:A->bool) (a:A) [4];
+    (a:A) = (a:A) [5] by MIZ3_HOL_CONTEXT [""] (REFL_TAC),4;
+    (a:A) = (a:A) /\ (P:A->bool) (a:A) [6]
+      by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),4,5,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "a:A")),4,6;
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,3;
+|miz}));;
 
-let UNWIND_THM2 = prove
+let UNWIND_THM2 = Miz3_inline.prove
  (`!P (a:A). (?x. x = a /\ P x) <=> P a`,
-  REPEAT GEN_TAC THEN CONV_TAC(LAND_CONV(ONCE_DEPTH_CONV SYM_CONV)) THEN
-  MATCH_ACCEPT_TAC UNWIND_THM1);;
+  ("@binding:theorems.ml:212:4:UNWIND_THM2:0", {miz|!(P:A->bool) (a:A).
+    (?(x:A). (x:A) = (a:A) /\ (P:A->bool) (x:A)) = (P:A->bool) (a:A) [1]
+proof
+  let P be A->bool;
+  let a be A;
+  (?(x:A). (a:A) = (x:A) /\ (P:A->bool) (x:A)) = (P:A->bool) (a:A) [2]
+    by MATCH_ACCEPT_TAC UNWIND_THM1;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV))),2;
+|miz}));;
 
-let FORALL_UNWIND_THM2 = prove
+let FORALL_UNWIND_THM2 = Miz3_inline.prove
  (`!P (a:A). (!x. x = a ==> P x) <=> P a`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL
-   [DISCH_THEN(MP_TAC o SPEC `a:A`) THEN REWRITE_TAC[];
-    DISCH_TAC THEN GEN_TAC THEN DISCH_THEN SUBST1_TAC THEN
-    ASM_REWRITE_TAC[]]);;
+  ("@binding:theorems.ml:217:4:FORALL_UNWIND_THM2:0", {miz|!(P:A->bool) (a:A).
+    (!(x:A). (x:A) = (a:A) ==> (P:A->bool) (x:A)) = (P:A->bool) (a:A) [1]
+proof
+  let P be A->bool;
+  let a be A;
+  ((a:A) = (a:A) ==> (P:A->bool) (a:A)) ==> (P:A->bool) (a:A) [2]
+    by REWRITE_TAC [];
+  (!(x:A). (x:A) = (a:A) ==> (P:A->bool) (x:A)) ==> (P:A->bool) (a:A) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "a:A")))),2;
+  (P:A->bool) (a:A) ==> (!(x:A). (x:A) = (a:A) ==> (P:A->bool) (x:A)) [4]
+  proof
+    assume (P:A->bool) (a:A) [5];
+    let x be A;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),5,5;
+qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,4;
+|miz}));;
 
-let FORALL_UNWIND_THM1 = prove
+let FORALL_UNWIND_THM1 = Miz3_inline.prove
  (`!P (a:A). (!x. a = x ==> P x) <=> P a`,
-  REPEAT GEN_TAC THEN CONV_TAC(LAND_CONV(ONCE_DEPTH_CONV SYM_CONV)) THEN
-  MATCH_ACCEPT_TAC FORALL_UNWIND_THM2);;
+  ("@binding:theorems.ml:224:4:FORALL_UNWIND_THM1:0", {miz|!(P:A->bool) (a:A).
+    (!(x:A). (a:A) = (x:A) ==> (P:A->bool) (x:A)) = (P:A->bool) (a:A) [1]
+proof
+  let P be A->bool;
+  let a be A;
+  (!(x:A). (x:A) = (a:A) ==> (P:A->bool) (x:A)) = (P:A->bool) (a:A) [2]
+    by MATCH_ACCEPT_TAC FORALL_UNWIND_THM2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (LAND_CONV (ONCE_DEPTH_CONV SYM_CONV))),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Permuting quantifiers.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let SWAP_FORALL_THM = prove
+let SWAP_FORALL_THM = Miz3_inline.prove
  (`!P:A->B->bool. (!x y. P x y) <=> (!y x. P x y)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:233:4:SWAP_FORALL_THM:0", {miz|!(P:A->B->bool).
+    (!(x:A) (y:B). (P:A->B->bool) (x:A) (y:B)) =
+    (!(y:B) (x:A). (P:A->B->bool) (x:A) (y:B)) [1] by ITAUT_TAC;
+|miz}));;
 
-let SWAP_EXISTS_THM = prove
+let SWAP_EXISTS_THM = Miz3_inline.prove
  (`!P:A->B->bool. (?x y. P x y) <=> (?y x. P x y)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:237:4:SWAP_EXISTS_THM:0", {miz|!(P:A->B->bool).
+    (?(x:A) (y:B). (P:A->B->bool) (x:A) (y:B)) =
+    (?(y:B) (x:A). (P:A->B->bool) (x:A) (y:B)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Universal quantifier and conjunction.                                     *)
 (* ------------------------------------------------------------------------- *)
 
-let FORALL_AND_THM = prove
+let FORALL_AND_THM = Miz3_inline.prove
  (`!P Q. (!x:A. P x /\ Q x) <=> (!x. P x) /\ (!x. Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:245:4:FORALL_AND_THM:0", {miz|!(P:A->bool) (Q:A->bool).
+    (!(x:A). (P:A->bool) (x:A) /\ (Q:A->bool) (x:A)) =
+    ((!(x:A). (P:A->bool) (x:A)) /\ (!(x:A). (Q:A->bool) (x:A))) [1] by ITAUT_TAC;
+|miz}));;
 
-let AND_FORALL_THM = prove
+let AND_FORALL_THM = Miz3_inline.prove
  (`!P Q. (!x. P x) /\ (!x. Q x) <=> (!x:A. P x /\ Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:249:4:AND_FORALL_THM:0", {miz|!(P:A->bool) (Q:A->bool).
+    ((!(x:A). (P:A->bool) (x:A)) /\ (!(x:A). (Q:A->bool) (x:A))) =
+    (!(x:A). (P:A->bool) (x:A) /\ (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
-let LEFT_AND_FORALL_THM = prove
+let LEFT_AND_FORALL_THM = Miz3_inline.prove
  (`!P Q. (!x:A. P x) /\ Q <=> (!x:A. P x /\ Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:253:4:LEFT_AND_FORALL_THM:0", {miz|!(P:A->bool) (Q:bool).
+    ((!(x:A). (P:A->bool) (x:A)) /\ (Q:bool)) =
+    (!(x:A). (P:A->bool) (x:A) /\ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_AND_FORALL_THM = prove
+let RIGHT_AND_FORALL_THM = Miz3_inline.prove
  (`!P Q. P /\ (!x:A. Q x) <=> (!x. P /\ Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:257:4:RIGHT_AND_FORALL_THM:0", {miz|!(P:bool) (Q:A->bool).
+    ((P:bool) /\ (!(x:A). (Q:A->bool) (x:A))) =
+    (!(x:A). (P:bool) /\ (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Existential quantifier and disjunction.                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_OR_THM = prove
+let EXISTS_OR_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P x \/ Q x) <=> (?x. P x) \/ (?x. Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:265:4:EXISTS_OR_THM:0", {miz|!(P:A->bool) (Q:A->bool).
+    (?(x:A). (P:A->bool) (x:A) \/ (Q:A->bool) (x:A)) =
+    ((?(x:A). (P:A->bool) (x:A)) \/ (?(x:A). (Q:A->bool) (x:A))) [1] by ITAUT_TAC;
+|miz}));;
 
-let OR_EXISTS_THM = prove
+let OR_EXISTS_THM = Miz3_inline.prove
  (`!P Q. (?x. P x) \/ (?x. Q x) <=> (?x:A. P x \/ Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:269:4:OR_EXISTS_THM:0", {miz|!(P:A->bool) (Q:A->bool).
+    ((?(x:A). (P:A->bool) (x:A)) \/ (?(x:A). (Q:A->bool) (x:A))) =
+    (?(x:A). (P:A->bool) (x:A) \/ (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
-let LEFT_OR_EXISTS_THM = prove
+let LEFT_OR_EXISTS_THM = Miz3_inline.prove
  (`!P Q. (?x. P x) \/ Q <=> (?x:A. P x \/ Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:273:4:LEFT_OR_EXISTS_THM:0", {miz|!(P:A->bool) (Q:bool).
+    ((?(x:A). (P:A->bool) (x:A)) \/ (Q:bool)) =
+    (?(x:A). (P:A->bool) (x:A) \/ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_OR_EXISTS_THM = prove
+let RIGHT_OR_EXISTS_THM = Miz3_inline.prove
  (`!P Q. P \/ (?x. Q x) <=> (?x:A. P \/ Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:277:4:RIGHT_OR_EXISTS_THM:0", {miz|!(P:bool) (Q:A->bool).
+    ((P:bool) \/ (?(x:A). (Q:A->bool) (x:A))) =
+    (?(x:A). (P:bool) \/ (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Existential quantifier and conjunction.                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let LEFT_EXISTS_AND_THM = prove
+let LEFT_EXISTS_AND_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P x /\ Q) <=> (?x:A. P x) /\ Q`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:285:4:LEFT_EXISTS_AND_THM:0", {miz|!(P:A->bool) (Q:bool).
+    (?(x:A). (P:A->bool) (x:A) /\ (Q:bool)) =
+    ((?(x:A). (P:A->bool) (x:A)) /\ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_EXISTS_AND_THM = prove
+let RIGHT_EXISTS_AND_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P /\ Q x) <=> P /\ (?x:A. Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:289:4:RIGHT_EXISTS_AND_THM:0", {miz|!(P:bool) (Q:A->bool).
+    (?(x:A). (P:bool) /\ (Q:A->bool) (x:A)) =
+    ((P:bool) /\ (?(x:A). (Q:A->bool) (x:A))) [1] by ITAUT_TAC;
+|miz}));;
 
-let TRIV_EXISTS_AND_THM = prove
+let TRIV_EXISTS_AND_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P /\ Q) <=> (?x:A. P) /\ (?x:A. Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:293:4:TRIV_EXISTS_AND_THM:0", {miz|!(P:bool) (Q:bool).
+    (?(x:A). (P:bool) /\ (Q:bool)) =
+    ((?(x:A). (P:bool)) /\ (?(x:A). (Q:bool))) [1] by ITAUT_TAC;
+|miz}));;
 
-let LEFT_AND_EXISTS_THM = prove
+let LEFT_AND_EXISTS_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P x) /\ Q <=> (?x:A. P x /\ Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:297:4:LEFT_AND_EXISTS_THM:0", {miz|!(P:A->bool) (Q:bool).
+    ((?(x:A). (P:A->bool) (x:A)) /\ (Q:bool)) =
+    (?(x:A). (P:A->bool) (x:A) /\ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_AND_EXISTS_THM = prove
+let RIGHT_AND_EXISTS_THM = Miz3_inline.prove
  (`!P Q. P /\ (?x:A. Q x) <=> (?x:A. P /\ Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:301:4:RIGHT_AND_EXISTS_THM:0", {miz|!(P:bool) (Q:A->bool).
+    ((P:bool) /\ (?(x:A). (Q:A->bool) (x:A))) =
+    (?(x:A). (P:bool) /\ (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
-let TRIV_AND_EXISTS_THM = prove
+let TRIV_AND_EXISTS_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P) /\ (?x:A. Q) <=> (?x:A. P /\ Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:305:4:TRIV_AND_EXISTS_THM:0", {miz|!(P:bool) (Q:bool).
+    ((?(x:A). (P:bool)) /\ (?(x:A). (Q:bool))) =
+    (?(x:A). (P:bool) /\ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Only trivial instances of universal quantifier and disjunction.           *)
 (* ------------------------------------------------------------------------- *)
 
-let TRIV_FORALL_OR_THM = prove
+let TRIV_FORALL_OR_THM = Miz3_inline.prove
  (`!P Q. (!x:A. P \/ Q) <=> (!x:A. P) \/ (!x:A. Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:313:4:TRIV_FORALL_OR_THM:0", {miz|!(P:bool) (Q:bool).
+    (!(x:A). (P:bool) \/ (Q:bool)) =
+    ((!(x:A). (P:bool)) \/ (!(x:A). (Q:bool))) [1] by ITAUT_TAC;
+|miz}));;
 
-let TRIV_OR_FORALL_THM = prove
+let TRIV_OR_FORALL_THM = Miz3_inline.prove
  (`!P Q. (!x:A. P) \/ (!x:A. Q) <=> (!x:A. P \/ Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:317:4:TRIV_OR_FORALL_THM:0", {miz|!(P:bool) (Q:bool).
+    ((!(x:A). (P:bool)) \/ (!(x:A). (Q:bool))) =
+    (!(x:A). (P:bool) \/ (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Implication and quantifiers.                                              *)
 (* ------------------------------------------------------------------------- *)
 
-let RIGHT_IMP_FORALL_THM = prove
+let RIGHT_IMP_FORALL_THM = Miz3_inline.prove
  (`!P Q. (P ==> !x:A. Q x) <=> (!x. P ==> Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:325:4:RIGHT_IMP_FORALL_THM:0", {miz|!(P:bool) (Q:A->bool).
+    ((P:bool) ==> (!(x:A). (Q:A->bool) (x:A))) =
+    (!(x:A). (P:bool) ==> (Q:A->bool) (x:A)) [1] by ITAUT_TAC;
+|miz}));;
 
-let RIGHT_FORALL_IMP_THM = prove
+let RIGHT_FORALL_IMP_THM = Miz3_inline.prove
  (`!P Q. (!x. P ==> Q x) <=> (P ==> !x:A. Q x)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:329:4:RIGHT_FORALL_IMP_THM:0", {miz|!(P:bool) (Q:A->bool).
+    (!(x:A). (P:bool) ==> (Q:A->bool) (x:A)) =
+    ((P:bool) ==> (!(x:A). (Q:A->bool) (x:A))) [1] by ITAUT_TAC;
+|miz}));;
 
-let LEFT_IMP_EXISTS_THM = prove
+let LEFT_IMP_EXISTS_THM = Miz3_inline.prove
  (`!P Q. ((?x:A. P x) ==> Q) <=> (!x. P x ==> Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:333:4:LEFT_IMP_EXISTS_THM:0", {miz|!(P:A->bool) (Q:bool).
+    ((?(x:A). (P:A->bool) (x:A)) ==> (Q:bool)) =
+    (!(x:A). (P:A->bool) (x:A) ==> (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let LEFT_FORALL_IMP_THM = prove
+let LEFT_FORALL_IMP_THM = Miz3_inline.prove
  (`!P Q. (!x. P x ==> Q) <=> ((?x:A. P x) ==> Q)`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:337:4:LEFT_FORALL_IMP_THM:0", {miz|!(P:A->bool) (Q:bool).
+    (!(x:A). (P:A->bool) (x:A) ==> (Q:bool)) =
+    ((?(x:A). (P:A->bool) (x:A)) ==> (Q:bool)) [1] by ITAUT_TAC;
+|miz}));;
 
-let TRIV_FORALL_IMP_THM = prove
+let TRIV_FORALL_IMP_THM = Miz3_inline.prove
  (`!P Q. (!x:A. P ==> Q) <=> ((?x:A. P) ==> (!x:A. Q))`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:341:4:TRIV_FORALL_IMP_THM:0", {miz|!(P:bool) (Q:bool).
+    (!(x:A). (P:bool) ==> (Q:bool)) =
+    ((?(x:A). (P:bool)) ==> (!(x:A). (Q:bool))) [1] by ITAUT_TAC;
+|miz}));;
 
-let TRIV_EXISTS_IMP_THM = prove
+let TRIV_EXISTS_IMP_THM = Miz3_inline.prove
  (`!P Q. (?x:A. P ==> Q) <=> ((!x:A. P) ==> (?x:A. Q))`,
-  ITAUT_TAC);;
+  ("@binding:theorems.ml:345:4:TRIV_EXISTS_IMP_THM:0", {miz|!(P:bool) (Q:bool).
+    (?(x:A). (P:bool) ==> (Q:bool)) =
+    ((!(x:A). (P:bool)) ==> (?(x:A). (Q:bool))) [1] by ITAUT_TAC;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Monotonicity theorems for logical operations w.r.t. implication.          *)
 (* ------------------------------------------------------------------------- *)
 
-let MONO_AND = ITAUT `(A ==> B) /\ (C ==> D) ==> (A /\ C ==> B /\ D)`;;
+let MONO_AND = (Miz3_inline.theorem "@binding:theorems.ml:353:4:MONO_AND:0" {miz|parameter A C B D be bool;
+((A:bool) ==> (B:bool)) /\ ((C:bool) ==> (D:bool))
+==> (A:bool) /\ (C:bool)
+==> (B:bool) /\ (D:bool) [1] by ACCEPT_TAC (ITAUT (parse_term "(A ==> B) /\\ (C ==> D) ==> (A /\\ C ==> B /\\ D)"));
+|miz});;
 
-let MONO_OR = ITAUT `(A ==> B) /\ (C ==> D) ==> (A \/ C ==> B \/ D)`;;
+let MONO_OR = (Miz3_inline.theorem "@binding:theorems.ml:355:4:MONO_OR:0" {miz|parameter A C B D be bool;
+((A:bool) ==> (B:bool)) /\ ((C:bool) ==> (D:bool))
+==> (A:bool) \/ (C:bool)
+==> (B:bool) \/ (D:bool) [1] by ACCEPT_TAC (ITAUT (parse_term "(A ==> B) /\\ (C ==> D) ==> (A \\/ C ==> B \\/ D)"));
+|miz});;
 
-let MONO_IMP = ITAUT `(B ==> A) /\ (C ==> D) ==> ((A ==> C) ==> (B ==> D))`;;
+let MONO_IMP = (Miz3_inline.theorem "@binding:theorems.ml:357:4:MONO_IMP:0" {miz|parameter A C B D be bool;
+((B:bool) ==> (A:bool)) /\ ((C:bool) ==> (D:bool))
+==> ((A:bool) ==> (C:bool))
+==> (B:bool)
+==> (D:bool) [1] by ACCEPT_TAC (ITAUT (parse_term "(B ==> A) /\\ (C ==> D) ==> ((A ==> C) ==> (B ==> D))"));
+|miz});;
 
-let MONO_NOT = ITAUT `(B ==> A) ==> (~A ==> ~B)`;;
+let MONO_NOT = (Miz3_inline.theorem "@binding:theorems.ml:359:4:MONO_NOT:0" {miz|parameter A B be bool;
+((B:bool) ==> (A:bool)) ==> ~(A:bool) ==> ~(B:bool) [1] by ACCEPT_TAC (ITAUT (parse_term "(B ==> A) ==> (~A ==> ~B)"));
+|miz});;
 
-let MONO_FORALL = prove
+let MONO_FORALL = Miz3_inline.prove
  (`(!x:A. P x ==> Q x) ==> ((!x. P x) ==> (!x. Q x))`,
-  REPEAT STRIP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
-  ASM_REWRITE_TAC[]);;
+  ("@binding:theorems.ml:361:4:MONO_FORALL:0", {miz|parameter P Q be A->bool;
+(!(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
+==> (!(x:A). (P:A->bool) (x:A))
+==> (!(x:A). (Q:A->bool) (x:A)) [1]
+proof
+  !(x:A).
+      (!(x':A). (P:A->bool) (x':A))
+      ==> (!(x':A). (P:A->bool) (x':A) ==> (Q:A->bool) (x':A))
+      ==> (Q:A->bool) (x:A) [2]
+  proof
+    let x be A;
+    assume !(x:A). (P:A->bool) (x:A) [3];
+    assume !(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A) [4];
+    (P:A->bool) (x:A) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC []),4,3;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let MONO_EXISTS = prove
+let MONO_EXISTS = Miz3_inline.prove
  (`(!x:A. P x ==> Q x) ==> ((?x. P x) ==> (?x. Q x))`,
-  DISCH_TAC THEN DISCH_THEN(X_CHOOSE_TAC `x:A`) THEN
-  EXISTS_TAC `x:A` THEN FIRST_ASSUM MATCH_MP_TAC THEN
-  ASM_REWRITE_TAC[]);;
+  ("@binding:theorems.ml:366:4:MONO_EXISTS:0", {miz|parameter P Q be A->bool;
+(!(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A))
+==> (?(x:A). (P:A->bool) (x:A))
+==> (?(x:A). (Q:A->bool) (x:A)) [1]
+proof
+  assume !(x:A). (P:A->bool) (x:A) ==> (Q:A->bool) (x:A) [2];
+  !(x:A). (P:A->bool) (x:A) ==> (?(x':A). (Q:A->bool) (x':A)) [3]
+  proof
+    let x be A;
+    assume (P:A->bool) (x:A) [4];
+    (Q:A->bool) (x:A) [5]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),2,4,4;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "x:A")),2,4,5;
+qed
+  by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "x:A"))),2,3;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A generic "without loss of generality" lemma for symmetry.                *)
 (* ------------------------------------------------------------------------- *)
 
-let WLOG_RELATION = prove
+let WLOG_RELATION = Miz3_inline.prove
  (`!R P. (!x y. P x y ==> P y x) /\
          (!x y. R x y \/ R y x) /\
          (!x y. R x y ==> P x y)
          ==> !x y:A. P x y`,
-  REPEAT GEN_TAC THEN DISCH_THEN
-   (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)) THEN
-  REPEAT(MATCH_MP_TAC MONO_FORALL THEN GEN_TAC) THEN
-  STRIP_TAC THEN ASM_SIMP_TAC[]);;
+  ("@binding:theorems.ml:376:4:WLOG_RELATION:0", {miz|!(R:A->A->bool) (P:A->A->bool).
+    (!(x:A) (y:A).
+         (P:A->A->bool) (x:A) (y:A) ==> (P:A->A->bool) (y:A) (x:A)) /\
+    (!(x:A) (y:A).
+         (R:A->A->bool) (x:A) (y:A) \/ (R:A->A->bool) (y:A) (x:A)) /\
+    (!(x:A) (y:A).
+         (R:A->A->bool) (x:A) (y:A) ==> (P:A->A->bool) (x:A) (y:A))
+    ==> (!(x:A) (y:A). (P:A->A->bool) (x:A) (y:A)) [1]
+proof
+  let R P be A->A->bool;
+  (!(x:A) (y:A).
+       (R:A->A->bool) (x:A) (y:A) ==> (P:A->A->bool) (x:A) (y:A))
+  ==> (!(x:A) (y:A).
+           (P:A->A->bool) (x:A) (y:A) ==> (P:A->A->bool) (y:A) (x:A))
+  ==> (!(x:A) (y:A).
+           (R:A->A->bool) (x:A) (y:A) \/ (R:A->A->bool) (y:A) (x:A))
+  ==> (!(x:A) (y:A). (P:A->A->bool) (x:A) (y:A)) [2]
+  proof
+    assume !(x:A) (y:A).
+               (R:A->A->bool) (x:A) (y:A)
+               ==> (P:A->A->bool) (x:A) (y:A) [3];
+    assume !(x:A) (y:A).
+               (P:A->A->bool) (x:A) (y:A)
+               ==> (P:A->A->bool) (y:A) (x:A) [4];
+    !(x:A) (y:A).
+        (R:A->A->bool) (x:A) (y:A) \/ (R:A->A->bool) (y:A) (x:A)
+        ==> (P:A->A->bool) (x:A) (y:A) [5]
+    proof
+      let x y be A;
+      (R:A->A->bool) (x:A) (y:A) ==> (P:A->A->bool) (x:A) (y:A) [6]
+      proof
+        assume (R:A->A->bool) (x:A) (y:A) [7];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),4,3,7;
+      (R:A->A->bool) (y:A) (x:A) ==> (P:A->A->bool) (x:A) (y:A) [8]
+      proof
+        assume (R:A->A->bool) (y:A) (x:A) [9];
+      qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC []),4,3,9;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (STRIP_TAC),4,3,6,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (then_ (MATCH_MP_TAC MONO_FORALL) GEN_TAC)),4,3,5;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC))),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Alternative versions of unique existence.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let EXISTS_UNIQUE_ALT = prove
+let EXISTS_UNIQUE_ALT = Miz3_inline.prove
  (`!P:A->bool. (?!x. P x) <=> (?x. !y. P y <=> (x = y))`,
-  GEN_TAC THEN REWRITE_TAC[EXISTS_UNIQUE_THM] THEN EQ_TAC THENL
-   [DISCH_THEN(CONJUNCTS_THEN2 (X_CHOOSE_TAC `x:A`) ASSUME_TAC) THEN
-    EXISTS_TAC `x:A` THEN GEN_TAC THEN EQ_TAC THENL
-     [DISCH_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-      DISCH_THEN(SUBST1_TAC o SYM) THEN FIRST_ASSUM MATCH_ACCEPT_TAC];
-    DISCH_THEN(X_CHOOSE_TAC `x:A`) THEN
-    ASM_REWRITE_TAC[GSYM EXISTS_REFL] THEN REPEAT GEN_TAC THEN
-    DISCH_THEN(CONJUNCTS_THEN (SUBST1_TAC o SYM)) THEN REFL_TAC]);;
+  ("@binding:theorems.ml:390:4:EXISTS_UNIQUE_ALT:0", {miz|!(P:A->bool).
+    (?!(x:A). (P:A->bool) (x:A)) =
+    (?(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) [1]
+proof
+  let P be A->bool;
+  !(x:A).
+      (!(x':A) (x'':A).
+           (P:A->bool) (x':A) /\ (P:A->bool) (x'':A)
+           ==> (x':A) = (x'':A))
+      ==> (P:A->bool) (x:A)
+      ==> (?(x':A). !(y:A). (P:A->bool) (y:A) = (x':A) = (y:A)) [2]
+  proof
+    let x be A;
+    assume !(x:A) (x':A).
+               (P:A->bool) (x:A) /\ (P:A->bool) (x':A)
+               ==> (x:A) = (x':A) [3];
+    assume (P:A->bool) (x:A) [4];
+    !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A) [5]
+    proof
+      let y be A;
+      (P:A->bool) (y:A) ==> (x:A) = (y:A) [6]
+      proof
+        assume (P:A->bool) (y:A) [7];
+        (P:A->bool) (x:A) /\ (P:A->bool) (y:A) [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),4,3,7;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,7,8;
+      (x:A) = (y:A) ==> (P:A->bool) (y:A) [9]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4,3,4;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,6,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "x:A")),4,3,5;
+  (?(x:A). (P:A->bool) (x:A)) /\
+  (!(x:A) (x':A).
+       (P:A->bool) (x:A) /\ (P:A->bool) (x':A) ==> (x:A) = (x':A))
+  ==> (?(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) [10]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 (X_CHOOSE_TAC (parse_term "x:A")) ASSUME_TAC)),2;
+  !(x:A).
+      (!(y:A). (P:A->bool) (y:A) = (x:A) = (y:A))
+      ==> (?(x':A). (P:A->bool) (x':A)) /\
+          (!(x':A) (x'':A).
+               (P:A->bool) (x':A) /\ (P:A->bool) (x'':A)
+               ==> (x':A) = (x'':A)) [11]
+  proof
+    let x be A;
+    assume !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A) [12];
+    !(x':A) (x'':A).
+        (x:A) = (x':A) /\ (x:A) = (x'':A) ==> (x':A) = (x'':A) [13]
+    proof
+      let x' x'' be A;
+      (x:A) = (x:A) [14] by MIZ3_HOL_CONTEXT [""] (REFL_TAC),12;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN ((o) SUBST1_TAC SYM))),12,14;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [GSYM EXISTS_REFL]),12,13;
+  (?(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A))
+  ==> (?(x:A). (P:A->bool) (x:A)) /\
+      (!(x:A) (x':A).
+           (P:A->bool) (x:A) /\ (P:A->bool) (x':A) ==> (x:A) = (x':A)) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "x:A"))),11;
+  ((?(x:A). (P:A->bool) (x:A)) /\
+   (!(x:A) (x':A).
+        (P:A->bool) (x:A) /\ (P:A->bool) (x':A) ==> (x:A) = (x':A))) =
+  (?(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) [16]
+    by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),10,15;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),16;
+|miz}));;
 
-let EXISTS_UNIQUE = prove
+let EXISTS_UNIQUE = Miz3_inline.prove
  (`!P:A->bool. (?!x. P x) <=> (?x. P x /\ !y. P y ==> (y = x))`,
-  GEN_TAC THEN REWRITE_TAC[EXISTS_UNIQUE_ALT] THEN
-  AP_TERM_TAC THEN ABS_TAC THEN
-  GEN_REWRITE_TAC (LAND_CONV o BINDER_CONV)
-   [ITAUT `(a <=> b) <=> (a ==> b) /\ (b ==> a)`] THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [EQ_SYM_EQ] THEN
-  REWRITE_TAC[FORALL_AND_THM] THEN SIMP_TAC[] THEN
-  REWRITE_TAC[LEFT_FORALL_IMP_THM; EXISTS_REFL] THEN
-  REWRITE_TAC[CONJ_ACI]);;
+  ("@binding:theorems.ml:401:4:EXISTS_UNIQUE:0", {miz|!(P:A->bool).
+    (?!(x:A). (P:A->bool) (x:A)) =
+    (?(x:A).
+         (P:A->bool) (x:A) /\
+         (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [1]
+proof
+  let P be A->bool;
+  !(x:A).
+      (!(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) =
+      ((P:A->bool) (x:A) /\
+       (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [2]
+  proof
+    let x be A;
+    ((!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A)) /\ (P:A->bool) (x:A)) =
+    ((P:A->bool) (x:A) /\ (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [3]
+      by REWRITE_TAC [CONJ_ACI];
+    ((!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A)) /\
+     (!(y:A). (y:A) = (x:A) ==> (P:A->bool) (x:A))) =
+    ((P:A->bool) (x:A) /\
+     (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [4]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_FORALL_IMP_THM; EXISTS_REFL]),3;
+    ((!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A)) /\
+     (!(y:A). (y:A) = (x:A) ==> (P:A->bool) (y:A))) =
+    ((P:A->bool) (x:A) /\
+     (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [5]
+      by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC []),4;
+    (!(y:A).
+         ((P:A->bool) (y:A) ==> (y:A) = (x:A)) /\
+         ((y:A) = (x:A) ==> (P:A->bool) (y:A))) =
+    ((P:A->bool) (x:A) /\
+     (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [6]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_AND_THM]),5;
+    (!(y:A).
+         ((P:A->bool) (y:A) ==> (x:A) = (y:A)) /\
+         ((x:A) = (y:A) ==> (P:A->bool) (y:A))) =
+    ((P:A->bool) (x:A) /\
+     (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [7]
+      by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [EQ_SYM_EQ]),6;
+  qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV BINDER_CONV)
+  [ITAUT (parse_term "(a <=> b) <=> (a ==> b) /\\ (b ==> a)")]),7;
+  (\(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) =
+  (\(x:A).
+       (P:A->bool) (x:A) /\
+       (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [8]
+    by MIZ3_HOL_BRANCHES [] 1 (ABS_TAC),2;
+  (?(x:A). !(y:A). (P:A->bool) (y:A) = (x:A) = (y:A)) =
+  (?(x:A).
+       (P:A->bool) (x:A) /\
+       (!(y:A). (P:A->bool) (y:A) ==> (y:A) = (x:A))) [9]
+    by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),8;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_ALT]),9;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* DESTRUCT_TAC, FIX_TAC, INTRO_TAC and HYP_TAC, giving more brief and       *)

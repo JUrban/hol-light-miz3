@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Mizarlight/duality_holby.ml": "9585fae4712064f2546478c01994764441b4bbe261854250d0915222d0c8b370"
+  },
+  "loads": [
+    "Mizarlight/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -1,0 +1,13 @@
+@binding:Ntrie/ntrie.ml:44:4:NTRIE_RELATIONS:0	checked
+@binding:Ntrie/ntrie.ml:53:4:NTRIE_IN:0	checked
+@binding:Ntrie/ntrie.ml:66:4:NTRIE_SUBSET:0	checked
+@binding:Ntrie/ntrie.ml:85:4:NTRIE_EQ:0	checked
+@binding:Ntrie/ntrie.ml:101:4:NTRIE_SING:0	checked
+@binding:Ntrie/ntrie.ml:114:4:NTRIE_INSERT:0	checked
+@binding:Ntrie/ntrie.ml:132:4:NTRIE_UNION:0	checked
+@binding:Ntrie/ntrie.ml:148:4:NTRIE_INTER:0	checked
+@binding:Ntrie/ntrie.ml:165:4:NTRIE_DELETE:0	checked
+@binding:Ntrie/ntrie.ml:180:4:NTRIE_DISJOINT:0	checked
+@binding:Ntrie/ntrie.ml:196:4:NTRIE_DIFF:0	checked
+@binding:Ntrie/ntrie.ml:214:4:NTRIE_IMAGE:0	checked
+@binding:Ntrie/ntrie.ml:222:4:IMAGE_EQ_NTRIE_IMAGE:0	checked

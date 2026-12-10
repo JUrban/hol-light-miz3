@@ -1,0 +1,9 @@
+@binding:UnitTests/basic_tests.ml:116:0:__miz3_expression_116_0:0	checked
+@binding:UnitTests/basic_tests.ml:129:0:__miz3_expression_129_0:0	checked
+@binding:UnitTests/basic_tests.ml:143:0:__miz3_expression_143_0:0	checked
+@binding:UnitTests/basic_tests.ml:159:0:__miz3_expression_159_0:0	checked
+@binding:UnitTests/basic_tests.ml:207:4:UNIFY_REFL_TAC_TEST:0	checked
+@binding:UnitTests/basic_tests.ml:208:4:UNIFY_REFL_TAC_TEST2:0	checked
+@binding:UnitTests/basic_tests.ml:210:4:UNIFY_REFL_TAC_TEST3:0	checked
+@binding:UnitTests/basic_tests.ml:259:4:XCOORD_READ_WRITE:0	checked
+@binding:UnitTests/basic_tests.ml:265:4:YCOORD_INTACT:0	checked

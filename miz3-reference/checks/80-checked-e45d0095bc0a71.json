@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Library/card.ml": "69f8d58c3075ed91167e6c79e862c37c147a3bf1331b6093fe9299d57bb3bddd",
+    "Library/floor.ml": "8b566a1961c0024399a5cc7edf4d8f8ab53f990b236fea59c26a86e235edff42",
+    "Library/matroids.ml": "04ad5c8768cf262fb0ec60e84d14dde9cc9d41f819a0af72d622968da37c67d5",
+    "Library/wo.ml": "906110cfe0d5959bce775b716961856e0b60b52a7ce0367e5b41605ab5754efb",
+    "Multivariate/misc.ml": "80eeaae327bb014aa06d8483b63584e9c75a3264e8271d0ccdd64376a9ed1e71",
+    "Multivariate/vectors.ml": "1a9382b864e30f57cd64465c8ac1da210df6a05734d461195a17b56e3d49b7a8"
+  },
+  "loads": [
+    "Multivariate/vectors.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

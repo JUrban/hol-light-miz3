@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/bug2.ml": "0939b766e85c9b9e7ec391307868dadd86479e546b7f464171df9b01a7253de1"
+  },
+  "loads": [
+    "miz3/Samples/bug2.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

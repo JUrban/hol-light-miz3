@@ -10,7 +10,7 @@ let rational = new_definition
 
 (* ======== Mizar-style version ============================================ *)
 
-let NSQRT_2_1 = thm `;
+let NSQRT_2_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:13:4:NSQRT_2_1:0" {miz|
   !p q. p*p = 2*q*q ==> q = 0
   proof
     exec MATCH_MP_TAC num_WF;
@@ -33,9 +33,9 @@ let NSQRT_2_1 = thm `;
     p > 0 by ARITH_TAC;
     p' < p by 3,ARITH_TAC;
     q' = 0 by 1,6;
-  qed by 5,7,MULT_EQ_0`;;
+  qed by 5,7,MULT_EQ_0|miz});;
 
-let SQRT_2_IRRATIONAL_1 = thm `;
+let SQRT_2_IRRATIONAL_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:38:4:SQRT_2_IRRATIONAL_1:0" {miz|
   ~rational(sqrt(&2))
   proof
     assume rational(sqrt(&2));
@@ -49,11 +49,11 @@ let SQRT_2_IRRATIONAL_1 = thm `;
     x pow 2 = &2 by REAL_ARITH_TAC;
     &p* &p = &2* &q* &q by 8,REAL_RING;
     p*p = 2*q*q by 8,REAL_INJ,REAL_OF_NUM_MUL;
-  qed by 7,NSQRT_2_1`;;
+  qed by 7,NSQRT_2_1|miz});;
 
 (* ======== "automatically" converted from John's version ================== *)
 
-let NSQRT_2_2 = thm `;
+let NSQRT_2_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:56:4:NSQRT_2_2:0" {miz|
   now
     now
       let p q be num;
@@ -87,9 +87,9 @@ let NSQRT_2_2 = thm `;
         ==> (!q. p * p = 2 * q * q ==> q = 0)
       by REWRITE_TAC[RIGHT_IMP_FORALL_THM];
     thus !p q. p * p = 2 * q * q ==> q = 0 by MATCH_MP_TAC num_WF;
-  end`;;
+  end|miz});;
 
-let SQRT_2_IRRATIONAL_2 = thm `;
+let SQRT_2_IRRATIONAL_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:92:4:SQRT_2_IRRATIONAL_2:0" {miz|
   now
     now
       let p q be num;
@@ -109,11 +109,11 @@ let SQRT_2_IRRATIONAL_2 = thm `;
     !p q. ~(~(q = 0) /\ sqrt (&2) = &p / &q) by REPEAT GEN_TAC;
     thus ~rational (sqrt (&2))
       by SIMP_TAC[rational; real_abs; SQRT_POS_LE; REAL_POS; NOT_EXISTS_THM];
-  end`;;
+  end|miz});;
 
 (* ======== humanized version of John's version ============================ *)
 
-let NSQRT_2_3 = thm `;
+let NSQRT_2_3 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:116:4:NSQRT_2_3:0" {miz|
   !p q. p*p = 2*q*q ==> q = 0
   proof
     set P = \p. !q. p*p = 2*q*q ==> q = 0;
@@ -129,9 +129,9 @@ let NSQRT_2_3 = thm `;
         from TIMED_TAC 20 (CONV_TAC SOS_RULE);
       thus q = 0 by 1,2,3;
     end;
-  qed by MATCH_MP_TAC num_WF`;;
+  qed by MATCH_MP_TAC num_WF|miz});;
 
-let SQRT_2_IRRATIONAL_3 = thm `;
+let SQRT_2_IRRATIONAL_3 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:134:4:SQRT_2_IRRATIONAL_3:0" {miz|
   ~rational(sqrt(&2))
   proof
     assume rational(sqrt(&2));
@@ -140,5 +140,5 @@ let SQRT_2_IRRATIONAL_3 = thm `;
     (&p* &p)/(&q* &q) = &2 [2] by SQRT_POW_2,REAL_POS,REAL_POW_DIV,REAL_POW_2;
     &0 < &q* &q by 1,REAL_LT_SQUARE,REAL_OF_NUM_EQ;
     &2*(&q* &q) = (&p* &p) by 2,REAL_EQ_RDIV_EQ;
-  qed by 1,NSQRT_2_3,REAL_OF_NUM_EQ,REAL_OF_NUM_MUL`;;
+  qed by 1,NSQRT_2_3,REAL_OF_NUM_EQ,REAL_OF_NUM_MUL|miz});;
 

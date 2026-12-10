@@ -1,0 +1,10 @@
+{
+  "files": {
+    "RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml": "2f69fbf7eeeda429aa8ac28e975e52718001c0ce5e4b06f5dd172280038535ce",
+    "RichterHilbertAxiomGeometry/readable.ml": "ca84e4d934dfa9065cb3fcdefc403e5ce9db4c94761670448b22ad8dcebdbbf3"
+  },
+  "loads": [
+    "RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

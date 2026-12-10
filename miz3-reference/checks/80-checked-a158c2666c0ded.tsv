@@ -1,0 +1,12 @@
+@binding:Library/iter.ml:11:4:ITER_POINTLESS:0	checked
+@binding:Library/iter.ml:16:4:ITER_ALT:0	checked
+@binding:Library/iter.ml:22:4:ITER_ALT_POINTLESS:0	checked
+@binding:Library/iter.ml:27:4:ITER_1:0	checked
+@binding:Library/iter.ml:31:4:ITER_ADD:0	checked
+@binding:Library/iter.ml:35:4:ITER_ADD_POINTLESS:0	checked
+@binding:Library/iter.ml:39:4:ITER_MUL:0	checked
+@binding:Library/iter.ml:44:4:ITER_FIXPOINT:0	checked
+@binding:Library/iter.ml:52:4:ORDER_EXISTENCE_GEN:0	checked
+@binding:Library/iter.ml:75:4:ORDER_EXISTENCE_ITER:0	checked
+@binding:Library/iter.ml:97:4:ORDER_EXISTENCE_CARD:0	checked
+@binding:Library/iter.ml:146:4:ORDER_EXISTENCE_FINITE:0	checked

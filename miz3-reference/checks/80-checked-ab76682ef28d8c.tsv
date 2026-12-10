@@ -1,0 +1,9 @@
+@binding:Tutorial/Tactics_and_tacticals.ml:10:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:19:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:25:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:27:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:33:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:38:4:trivial:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:43:4:SUM_OF_NUMBERS:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:47:4:SUM_OF_SQUARES:0	checked
+@binding:Tutorial/Tactics_and_tacticals.ml:51:4:SUM_OF_CUBES:0	checked

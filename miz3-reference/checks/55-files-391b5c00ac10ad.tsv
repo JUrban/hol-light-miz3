@@ -1,0 +1,11 @@
+@binding:Examples/ste.ml:37:4:quat_DISTINCT:0	checked
+@binding:Examples/ste.ml:53:4:QLE_REFL:0	checked
+@binding:Examples/ste.ml:57:4:QLE_TRANS:0	checked
+@binding:Examples/ste.ml:62:4:QLE_LJOIN:0	checked
+@binding:Examples/ste.ml:67:4:QLE_RJOIN:0	checked
+@binding:Examples/ste.ml:79:4:QLE_CHOICE:0	checked
+@binding:Examples/ste.ml:121:4:DEFSEQ_MINIMAL:0	checked
+@binding:Examples/ste.ml:154:4:DEFTRAJ_DEFSEQ:0	checked
+@binding:Examples/ste.ml:163:4:TRAJECTORY_DEFTRAJ:0	checked
+@binding:Examples/ste.ml:180:4:DEFTRAJ_MINIMAL:0	checked
+@binding:Examples/ste.ml:204:4:STE_THM:0	checked

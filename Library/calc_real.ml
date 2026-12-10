@@ -3,7 +3,6 @@
 (* ========================================================================= *)
 
 needs "Library/transc.ml";;
-prioritize_real();;
 
 let REAL_SUB_SUM0 = prove
  (`!x y m. sum(0,m) x - sum(0,m) y = sum(0,m) (\i. x i - y i)`,
@@ -945,16 +944,32 @@ let STEP_LN = prove
 (* ------------------------------------------------------------------------- *)
 
 let EXPAND_RANGE_CONV =
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(!k. SUC k < 0 ==> P k) <=> T`,
-    REWRITE_TAC[LT])
-  and pth1 = prove
+    ("@binding:Library/calc_real.ml:947:13:__miz3_local_46416:0", {miz|parameter P be num->bool;
+(!(k:num). (SUC:num->num) (k:num) < 0 ==> (P:num->bool) (k:num)) =
+(T:bool) [1] by REWRITE_TAC [LT];
+|miz}))
+  and pth1 = Miz3_inline.prove
    (`(!k. k < (SUC m) ==> P k) <=>
      (!k. k < m ==> P k) /\ P m`,
-    REWRITE_TAC[LT] THEN MESON_TAC[])
-  and pth2 = prove
+    ("@binding:Library/calc_real.ml:950:13:__miz3_local_46493:0", {miz|parameter P be num->bool;
+parameter m be num;
+(!(k:num). (k:num) < (SUC:num->num) (m:num) ==> (P:num->bool) (k:num)) =
+((!(k:num). (k:num) < (m:num) ==> (P:num->bool) (k:num)) /\
+ (P:num->bool) (m:num)) [1]
+proof
+  (!(k:num).
+       (k:num) = (m:num) \/ (k:num) < (m:num) ==> (P:num->bool) (k:num)) =
+  ((!(k:num). (k:num) < (m:num) ==> (P:num->bool) (k:num)) /\
+   (P:num->bool) (m:num)) [2] by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LT]),2;
+|miz}))
+  and pth2 = Miz3_inline.prove
    (`(!k. k < 0 ==> P k) <=> T`,
-    REWRITE_TAC[LT]) in
+    ("@binding:Library/calc_real.ml:954:13:__miz3_local_46619:0", {miz|parameter P be num->bool;
+(!(k:num). (k:num) < 0 ==> (P:num->bool) (k:num)) = (T:bool) [1] by REWRITE_TAC [LT];
+|miz})) in
   let triv_conv = GEN_REWRITE_CONV I [pth0]
   and trivial_conv = GEN_REWRITE_CONV I [pth2]
   and nontrivial_conv = GEN_REWRITE_CONV I [pth1] in
@@ -1013,11 +1028,356 @@ let STEP_EXP_0 = (UNDISCH o prove)
   REWRITE_TAC[real_pow; FACT; real_div; REAL_INV_1; REAL_MUL_RID] THEN
   REWRITE_TAC[REAL_SUB_REFL; REAL_ABS_0; REAL_LE_REFL]);;
 
-let STEP_EXP_1 = STEP_EXP_RULE STEP_EXP_0;;     (* e(1) = 3/2           *)
-let STEP_EXP_2 = STEP_EXP_RULE STEP_EXP_1;;     (* e(2) = 5/2           *)
-let STEP_EXP_3 = STEP_EXP_RULE STEP_EXP_2;;     (* e(3) = 7/3           *)
-let STEP_EXP_4 = STEP_EXP_RULE STEP_EXP_3;;     (* e(4) = 41/24         *)
-let STEP_EXP_5 = STEP_EXP_RULE STEP_EXP_4;;     (* e(5) = 143/120       *)
+let STEP_EXP_1 = (Miz3_inline.open_theorem 2 "@binding:Library/calc_real.ml:1015:4:STEP_EXP_1:0" {miz|parameter s x be real;
+parameter t be num->real;
+parameter n be num;
+(real_le:real->real->bool)
+((real_mul:real->real->real) ((real_of_num:num->real)2)
+((real_abs:real->real)
+((real_sub:real->real->real)
+ ((real_mul:real->real->real) ((t:num->real) 1)
+ ((real_mul:real->real->real)
+  ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+ ((real_of_num:num->real)1)))
+((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
+((real_mul:real->real->real)
+ ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+((real_of_num:num->real)1))
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (t:num->real) 0 =
+    (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) ((t:num->real) 1)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_div:real->real->real)
+     ((real_pow:real->num->real) (x:real) 1)
+    ((real_of_num:num->real)((FACT:num->num) 1))))))
+    ((real_div:real->real->real) ((real_of_num:num->real)3)
+    ((real_of_num:num->real)2)) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL (STEP_EXP_RULE STEP_EXP_0))";
+|miz});;     (* e(1) = 3/2           *)
+let STEP_EXP_2 = (Miz3_inline.open_theorem 3 "@binding:Library/calc_real.ml:1016:4:STEP_EXP_2:0" {miz|parameter s x be real;
+parameter t be num->real;
+parameter n be num;
+(real_le:real->real->bool)
+((real_mul:real->real->real) ((real_of_num:num->real)2)
+((real_abs:real->real)
+((real_sub:real->real->real)
+ ((real_mul:real->real->real) ((t:num->real) 1)
+ ((real_mul:real->real->real)
+  ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+ ((real_of_num:num->real)1)))
+((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
+((real_mul:real->real->real)
+ ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+((real_of_num:num->real)1))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 2)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)2)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)2))
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (t:num->real) 0 =
+    (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) ((t:num->real) 2)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_div:real->real->real)
+     ((real_pow:real->num->real) (x:real) 2)
+    ((real_of_num:num->real)((FACT:num->num) 2))))))
+    ((real_div:real->real->real) ((real_of_num:num->real)5)
+    ((real_of_num:num->real)2)) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL (STEP_EXP_RULE STEP_EXP_1))";
+|miz});;     (* e(2) = 5/2           *)
+let STEP_EXP_3 = (Miz3_inline.open_theorem 4 "@binding:Library/calc_real.ml:1017:4:STEP_EXP_3:0" {miz|parameter s x be real;
+parameter t be num->real;
+parameter n be num;
+(real_le:real->real->bool)
+((real_mul:real->real->real) ((real_of_num:num->real)2)
+((real_abs:real->real)
+((real_sub:real->real->real)
+ ((real_mul:real->real->real) ((t:num->real) 3)
+ ((real_mul:real->real->real)
+  ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+ ((real_of_num:num->real)3)))
+((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
+((real_mul:real->real->real)
+ ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+((real_of_num:num->real)3))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 1)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)1)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)1))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 2)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)2)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)2))
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (t:num->real) 0 =
+    (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) ((t:num->real) 3)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_div:real->real->real)
+     ((real_pow:real->num->real) (x:real) 3)
+    ((real_of_num:num->real)((FACT:num->num) 3))))))
+    ((real_div:real->real->real) ((real_of_num:num->real)7)
+    ((real_of_num:num->real)3)) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL (STEP_EXP_RULE STEP_EXP_2))";
+|miz});;     (* e(3) = 7/3           *)
+let STEP_EXP_4 = (Miz3_inline.open_theorem 5 "@binding:Library/calc_real.ml:1018:4:STEP_EXP_4:0" {miz|parameter s x be real;
+parameter t be num->real;
+parameter n be num;
+(real_le:real->real->bool)
+((real_mul:real->real->real) ((real_of_num:num->real)2)
+((real_abs:real->real)
+((real_sub:real->real->real)
+ ((real_mul:real->real->real) ((t:num->real) 3)
+ ((real_mul:real->real->real)
+  ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+ ((real_of_num:num->real)3)))
+((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
+((real_mul:real->real->real)
+ ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+((real_of_num:num->real)3))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 1)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)1)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)1))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 2)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)2)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)2))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 4)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)4)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 3)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)4))
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (t:num->real) 0 =
+    (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) ((t:num->real) 4)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_div:real->real->real)
+     ((real_pow:real->num->real) (x:real) 4)
+    ((real_of_num:num->real)((FACT:num->num) 4))))))
+    ((real_div:real->real->real) ((real_of_num:num->real)41)
+    ((real_of_num:num->real)24)) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL (STEP_EXP_RULE STEP_EXP_3))";
+|miz});;     (* e(4) = 41/24         *)
+let STEP_EXP_5 = (Miz3_inline.open_theorem 6 "@binding:Library/calc_real.ml:1019:4:STEP_EXP_5:0" {miz|parameter s x be real;
+parameter t be num->real;
+parameter n be num;
+(real_le:real->real->bool)
+((real_mul:real->real->real) ((real_of_num:num->real)2)
+((real_abs:real->real)
+((real_sub:real->real->real)
+ ((real_mul:real->real->real) ((t:num->real) 3)
+ ((real_mul:real->real->real)
+  ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+ ((real_of_num:num->real)3)))
+((real_mul:real->real->real) (s:real) ((t:num->real) 2)))))
+((real_mul:real->real->real)
+ ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+((real_of_num:num->real)3))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 5)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)5)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 4)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)5))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 1)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)1)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 0)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)1))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 2)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)2)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 1)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)2))
+==> (real_le:real->real->bool)
+    ((real_mul:real->real->real) ((real_of_num:num->real)2)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real)
+     ((real_mul:real->real->real) ((t:num->real) 4)
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+     ((real_of_num:num->real)4)))
+    ((real_mul:real->real->real) (s:real) ((t:num->real) 3)))))
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_of_num:num->real)4))
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (t:num->real) 0 =
+    (real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)
+==> (real_le:real->real->bool) ((real_abs:real->real) (x:real))
+    ((real_of_num:num->real)1) /\
+    (real_lt:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (s:real)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    (x:real))))
+    ((real_of_num:num->real)1) /\
+    (real_le:real->real->bool)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) ((t:num->real) 5)
+    ((real_mul:real->real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num))
+    ((real_div:real->real->real)
+     ((real_pow:real->num->real) (x:real) 5)
+    ((real_of_num:num->real)((FACT:num->num) 5))))))
+    ((real_div:real->real->real) ((real_of_num:num->real)143)
+    ((real_of_num:num->real)120)) [1] by exec_tactic "ACCEPT_TAC (DISCH_ALL (STEP_EXP_RULE STEP_EXP_4))";
+|miz});;     (* e(5) = 143/120       *)
 
 let STEP_EXP_4_PLUS = prove
  (`4 <= m /\

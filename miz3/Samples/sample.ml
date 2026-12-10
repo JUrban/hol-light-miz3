@@ -1,6 +1,6 @@
 horizon := 1;;
 
-thm `;
+(Miz3_inline.theorem "@binding:miz3/Samples/sample.ml:3:0:__miz3_expression_3_0:0" {miz|
 let R be num->num->bool;
 assume !x. R x x [1];
 assume !x y z. R x y /\ R y z ==> R x z [2];
@@ -15,5 +15,5 @@ proof
   thus m <= n ==> R m n by LE_EXISTS;
  end;
  !n. n <= SUC n;
-qed by 3`;;
+qed by 3|miz});;
 

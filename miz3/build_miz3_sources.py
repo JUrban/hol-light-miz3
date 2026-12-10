@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Replace checked HOL Light proof bodies at parser-reported byte offsets."""
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+from zipfile import ZipFile, ZIP_DEFLATED
+from run_hol_miz3 import session, ml_string
+
+
+def key(i):
+    return hashlib.md5(i.encode()).hexdigest()
+
+
+def invented_type_key(sequent):
+    """Canonicalize HOL's numbered type variables in its length-delimited sequent encoding."""
+    names = {}
+    out = bytearray()
+    pos = 0
+    while pos < len(sequent):
+        tag = sequent[pos:pos + 1]
+        pos += 1
+        out.extend(tag)
+        if tag in (b'a', b'l', b'[', b']', b'\n'):
+            continue
+        if tag not in (b'v', b't', b'f', b'c', b'b'):
+            raise ValueError('Unexpected tag in HOL sequent')
+        colon = sequent.index(b':', pos)
+        size = sequent[pos:colon]
+        if not size.isdigit():
+            raise ValueError('Invalid HOL atom length')
+        pos = colon + 1 + int(size)
+        if pos > len(sequent):
+            raise ValueError('Truncated HOL sequent')
+        name = sequent[colon + 1:pos]
+        if tag == b'v' and re.fullmatch(rb'\?[0-9]+', name):
+            if name not in names:
+                names[name] = b'?' + str(len(names)).encode()
+            name = names[name]
+        out.extend(str(len(name)).encode() + b':' + name)
+    return bytes(out)
+
+
+def read_corpus(path, proofs, origin=None):
+    if path.is_dir() and (path/'archives').is_dir():
+        for archive in sorted((path/'archives').glob('*.zip')):
+            read_corpus(archive,proofs,path.name+'/'+archive.name)
+        return
+    if path.is_dir():
+        if not (path/'disk.tsv').is_file(): return
+        read=lambda name: (path/name).read_bytes()
+        accept_scope(read, '', proofs, str(path.name))
+    else:
+        with ZipFile(path) as z:
+            for name in z.namelist():
+                if name.endswith('proofs/checked.tsv'):
+                    prefix=name.removesuffix('proofs/checked.tsv')
+                    if prefix+'disk.tsv' in z.namelist():
+                        accept_scope(z.read,prefix,proofs,(origin or path.name)+'/'+prefix)
+
+
+def accept_scope(read, prefix, proofs, origin):
+    disk=dict(row.split('\t',1) for row in read(prefix+'disk.tsv').decode().splitlines())
+    for line in read(prefix+'proofs/checked.tsv').decode().splitlines():
+        ident,state,detail,deps=line.split('\t')
+        if state!='checked' or disk.get(ident)!='checked': continue
+        base=prefix+'proofs/'+key(ident)
+        text,seq=read(base+'.miz'),read(base+'.sequent')
+        flags=detail.split(',')
+        rule=read(base+'.rule').decode().strip() if 'UNDISCH' in flags else ''
+        if rule:
+            count=seq.count(b'\n')
+            expected='UNDISCH' if count==1 else f'UNDISCH {count}'
+            if count==0 or rule!=expected:raise ValueError(('inconsistent source sequent rule',rule,count))
+        old=proofs.get(ident)
+        if old == ():
+            continue
+        variants = old[5] if old else frozenset()
+        if old and old[1] != seq:
+            if rule or old[4] or b'\n' in seq or b'\n' in old[1] or invented_type_key(old[1]) != invented_type_key(seq):
+                proofs[ident]=()
+                continue
+            variants = variants.union(hashlib.sha256(s).hexdigest() for s in (old[1], seq))
+        if old is None or 'source-and-reader-grammar' in flags:
+            proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants)
+        elif variants != old[5]:
+            proofs[ident]=old[:5]+(variants,)
+
+
+def literal(text):
+    tag=b'miz'
+    while b'|'+tag+b'}' in text: tag+=b'z'
+    return b'{'+tag+b'|'+text+b'|'+tag+b'}'
+
+def prove_head(source, start, stop):
+    # The HOL AST has identified a direct (optionally timed) call. Locate
+    # its identifier without disturbing intervening comments or parentheses.
+    i=start; depth=0
+    while i<stop:
+        if source[i:i+2]==b'(*': depth+=1;i+=2;continue
+        if depth:
+            if source[i:i+2]==b'*)': depth-=1;i+=2
+            else:i+=1
+        elif source[i:i+5]==b'prove':return i
+        elif source[i:i+4]==b'time':i+=4
+        elif source[i] in b' \t\r\n()':i+=1
+        else:break
+    raise ValueError(('cannot locate prove identifier',start,source[start:start+48]))
+
+
+def generate(root,out,spans,proofs):
+    byfile=defaultdict(dict)
+    for ident,proof in proofs.items():
+        path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
+        byfile[path].setdefault((int(line),int(column),name),[]).append(ident)
+    groups=defaultdict(lambda:defaultdict(list))
+    for line in spans.read_text().splitlines():
+        if line.startswith('!\t'): continue
+        path,ln,col,name,start,stop,ta,tz,shape=line.split('\t')
+        if path in byfile:
+            groups[path][(int(start),int(stop),shape)].append((int(ln),int(col),name,int(ta),int(tz)))
+    maps=[]; included=set()
+    for path,items in byfile.items():
+        pathdata=(root/path).read_bytes()
+        original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
+        if pathdata!=original: raise ValueError(f'Original source differs from the pin: {path}')
+        edits=[]
+        for (start,stop,shape),variables in groups[path].items():
+            entries={}
+            for ln,col,name,ta,tz in variables:
+                ids=items.get((ln,col,name),[])
+                if len(ids)!=1 or not proofs.get(ids[0]): break
+                ident=ids[0]; entries[name.rsplit('.',1)[-1]]=(ident,ta,tz)
+            else:
+                if '?' in shape or not entries: continue
+                names=re.findall(r"[A-Za-z_][A-Za-z_0-9']*",shape)
+                bound=[n for n in names if n!='_']
+                if len(bound)!=len(entries) or set(bound)!=set(entries): continue
+                # A wildcard is still a position in the source list. Preserve
+                # the original unused projection for this pure theorem rule.
+                ignored='_' in names
+                if ignored and (not shape.startswith('[') or
+                                not re.match(rb'\s*CONJUNCTS\b',original[start:stop])): continue
+                first=entries[bound[0]]
+                direct=len(entries)==1 and first[1]>=0 and not ignored
+                # Direct prove calls retain their HOL quotation. The inline
+                # checker instantiates the chosen proof to that exact source type.
+                if not direct and any(proofs[row[0]][5] for row in entries.values()): continue
+                a,b=(first[1],first[2]) if direct else (start,stop)
+                def body(name):
+                    ident=entries[name][0]
+                    arg=json.dumps(ident).encode()
+                    if direct:return b'('+arg+b', '+literal(proofs[ident][0])+b')'
+                    rule=proofs[ident][4]
+                    if rule.startswith('UNDISCH '):
+                        fn=b'open_theorem '+str(int(rule.split()[1])).encode()
+                    else:
+                        fn=b'undisch_theorem' if rule else b'theorem'
+                    return b'(Miz3_inline.'+fn+b' '+arg+b' '+literal(proofs[ident][0])+b')'
+                positions=iter(range(len(names)))
+                def replace_name(match):
+                    name=match[0].decode()
+                    slot=next(positions)
+                    if name=='_':
+                        return b'(List.nth ('+original[start:stop]+b') '+str(slot).encode()+b')'
+                    return body(name)
+                new=re.sub(rb"[A-Za-z_][A-Za-z_0-9']*",replace_name,shape.encode())
+                if direct:
+                    head=prove_head(original,start,a)
+                    new=b'Miz3_inline.prove'+original[head+5:a]+new
+                    a=head
+                ids=[entries[n][0] for n in bound]
+                if not 0<=start<=a<b<=stop<=len(original): raise ValueError((path,ids,a,b))
+                edits.append((a,b,new,ids))
+        if not edits: continue
+        edits.sort()
+        cursor=0; dest=bytearray()
+        for a,b,new,ids in edits:
+            if a<cursor: raise ValueError(('overlapping proof expressions',path,ids))
+            dest.extend(original[cursor:a]); new_a=len(dest); dest.extend(new)
+            for i in ids:
+                maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
+                if proofs[i][5]:
+                    maps[-1]['observed_sequent_sha256']=sorted(proofs[i][5])
+            included.update(ids); cursor=b
+        dest.extend(original[cursor:])
+        target=out/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(dest)
+    receipts=out/'miz3-reference';receipts.mkdir(exist_ok=True)
+    (receipts/'revision.txt').write_bytes(subprocess.check_output(['git','-C',root,'rev-parse','HEAD']))
+    (receipts/'correspondence.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in maps))
+    (receipts/'unplaced.tsv').write_text(''.join(i+'\t'+('context-dependent sequent' if not proofs[i] else 'shared or unsupported source pattern')+'\n' for i in sorted(set(proofs)-included)))
+    with ZipFile(receipts/'original-sequents.zip','w',ZIP_DEFLATED) as z:
+        for i in sorted(included): z.writestr(key(i)+'.sequent',proofs[i][1])
+    # A stock bootstrap can shadow early core theorems. Reconstruct just
+    # the versions an extension actually cites, from their checked texts.
+    ordered=[]; visiting=set()
+    def need(i):
+        if i in ordered:return
+        if i in visiting or not proofs.get(i):raise ValueError(('missing historical prerequisite',i))
+        visiting.add(i)
+        for d in proofs[i][3]:need(d)
+        visiting.remove(i);ordered.append(i)
+    for i in sorted(included):
+        if '/' in i.removeprefix('@binding:').split(':',1)[0]:
+            for d in proofs[i][3]:
+                if '/' not in d.removeprefix('@binding:').split(':',1)[0]:need(d)
+    directory=receipts/'prerequisites';directory.mkdir()
+    for i in ordered:
+        (directory/(key(i)+'.miz')).write_bytes(proofs[i][0])
+        (directory/(key(i)+'.sequent')).write_bytes(proofs[i][1])
+        if proofs[i][4]:(directory/(key(i)+'.rule')).write_text(proofs[i][4]+'\n')
+    (directory/'order.txt').write_text(''.join(i+'\n' for i in ordered))
+    print(f'{len(included)} embedded proofs in {len(set(r["file"] for r in maps))} files; {len(proofs)-len(included)} unplaced')
+    return maps
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1]);p.add_argument('--out',type=Path,required=True)
+    p.add_argument('--spans',type=Path,help='existing HOL parser offsets for this revision');p.add_argument('corpora',nargs='+',type=Path)
+    a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
+    if any(a.out.iterdir()):p.error('choose an empty output directory')
+    proofs={}
+    for path in a.corpora:read_corpus(path,proofs)
+    with tempfile.TemporaryDirectory(prefix='miz3-positions-') as tmp:
+        spans=a.spans
+        if spans is None:
+            spans=Path(tmp)/'spans.tsv'
+            files=sorted({i.removeprefix('@binding:').rsplit(':',4)[0] for i in proofs})
+            listing='['+';'.join(map(ml_string,files))+']'
+            code=('use_file_raise_failure := true;;\nneeds "miz3/miz3_source_spans.ml";;\n'
+                  +'let () = Miz3_source_spans.write '+ml_string(a.root.resolve())+' '+listing+' '+ml_string(spans)+'; print_endline "MIZ3_SPANS_COMPLETE";;')
+            session(a.root.resolve(),code,Path(tmp)/'spans.log','MIZ3_SPANS_COMPLETE')
+        generate(a.root.resolve(),a.out.resolve(),spans,proofs)
