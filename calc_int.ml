@@ -68,255 +68,123 @@ let REAL_ADD_AC = Miz3_inline.prove
    ((m + n) + p = m + (n + p)) /\
    (m + (n + p) = n + (m + p))`,
   ("@binding:calc_int.ml:66:4:REAL_ADD_AC:0", {miz|parameter n m p be real;
-(real_add:real->real->real) (m:real) (n:real) =
-(real_add:real->real->real) (n:real) (m:real) /\
-(real_add:real->real->real)
-((real_add:real->real->real) (m:real) (n:real))
-(p:real) =
-(real_add:real->real->real) (m:real)
-((real_add:real->real->real) (n:real) (p:real)) /\
-(real_add:real->real->real) (m:real)
-((real_add:real->real->real) (n:real) (p:real)) =
-(real_add:real->real->real) (n:real)
-((real_add:real->real->real) (m:real) (p:real)) [1] by MESON_TAC [REAL_ADD_ASSOC; REAL_ADD_SYM];
+m + n = n + m /\ (m + n) + p = m + n + p /\ m + n + p = n + m + p by MESON_TAC [REAL_ADD_ASSOC; REAL_ADD_SYM];
 |miz}));;
 
 let REAL_ADD_RINV = Miz3_inline.prove
  (`!x. x + --x = &0`,
-  ("@binding:calc_int.ml:72:4:REAL_ADD_RINV:0", {miz|!(x:real).
-    (real_add:real->real->real) (x:real)
-    ((real_neg:real->real) (x:real)) =
-    (real_of_num:num->real)0 [1] by MESON_TAC [REAL_ADD_SYM; REAL_ADD_LINV];
+  ("@binding:calc_int.ml:72:4:REAL_ADD_RINV:0", {miz|forall x. x + --x = &0 by MESON_TAC [REAL_ADD_SYM; REAL_ADD_LINV];
 |miz}));;
 
 let REAL_EQ_ADD_LCANCEL = Miz3_inline.prove
  (`!x y z. (x + y = x + z) <=> (y = z)`,
-  ("@binding:calc_int.ml:76:4:REAL_EQ_ADD_LCANCEL:0", {miz|!(x:real) (y:real) (z:real).
-    ((real_add:real->real->real) (x:real) (y:real) =
-     (real_add:real->real->real) (x:real) (z:real)) =
-    (y:real) =
-    (z:real) [1]
+  ("@binding:calc_int.ml:76:4:REAL_EQ_ADD_LCANCEL:0", {miz|!(x:real) y z. (x + y = x + z <=> y = z)
 proof
   let x y z be real;
-  (real_add:real->real->real) (x:real) (y:real) =
-  (real_add:real->real->real) (x:real) (z:real)
-  ==> (y:real) = (z:real) [2]
-  proof
-    assume (real_add:real->real->real) (x:real) (y:real) =
-           (real_add:real->real->real) (x:real) (z:real) [3];
-    (real_add:real->real->real) ((real_neg:real->real) (x:real))
-    ((real_add:real->real->real) (x:real) (y:real)) =
-    (real_add:real->real->real) ((real_neg:real->real) (x:real))
-    ((real_add:real->real->real) (x:real) (z:real))
-    ==> (y:real) = (z:real) [4]
-      by REWRITE_TAC [REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_LID];
-    (y:real) = (z:real) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (AP_TERM (parse_term "(+) (--x)")))),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,5;
-  (y:real) = (z:real)
-  ==> (real_add:real->real->real) (x:real) (y:real) =
-      (real_add:real->real->real) (x:real) (z:real) [6]
-  proof
-    assume (y:real) = (z:real) [7];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),7;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,6;
+  now [forward]
+    assume x + y = x + z [hyp];
+    thus y = z
+    proof
+      --x + x + y = --x + x + z [fact] by AP_TERM `(+) (--x)`, hyp;
+      --x + x + y = --x + x + z ==> y = z [sufficient] by REWRITE_TAC [REAL_ADD_ASSOC; REAL_ADD_LINV; REAL_ADD_LID];
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [backward]
+    assume y = z [hyp2];
+    thus x + y = x + z by ASM_REWRITE_TAC [], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let REAL_EQ_ADD_RCANCEL = Miz3_inline.prove
  (`!x y z. (x + z = y + z) <=> (x = y)`,
-  ("@binding:calc_int.ml:82:4:REAL_EQ_ADD_RCANCEL:0", {miz|!(x:real) (y:real) (z:real).
-    ((real_add:real->real->real) (x:real) (z:real) =
-     (real_add:real->real->real) (y:real) (z:real)) =
-    (x:real) =
-    (y:real) [1] by MESON_TAC [REAL_ADD_SYM; REAL_EQ_ADD_LCANCEL];
+  ("@binding:calc_int.ml:82:4:REAL_EQ_ADD_RCANCEL:0", {miz|!(x:real) y z. (x + z = y + z <=> x = y) by MESON_TAC [REAL_ADD_SYM; REAL_EQ_ADD_LCANCEL];
 |miz}));;
 
 let REAL_MUL_RZERO = Miz3_inline.prove
  (`!x. x * &0 = &0`,
-  ("@binding:calc_int.ml:86:4:REAL_MUL_RZERO:0", {miz|!(x:real).
-    (real_mul:real->real->real) (x:real) ((real_of_num:num->real)0) =
-    (real_of_num:num->real)0 [1] by MESON_TAC [REAL_EQ_ADD_RCANCEL; REAL_ADD_LDISTRIB; REAL_ADD_LID];
+  ("@binding:calc_int.ml:86:4:REAL_MUL_RZERO:0", {miz|forall x. x * &0 = &0 by MESON_TAC [REAL_EQ_ADD_RCANCEL; REAL_ADD_LDISTRIB; REAL_ADD_LID];
 |miz}));;
 
 let REAL_MUL_LZERO = Miz3_inline.prove
  (`!x. &0 * x = &0`,
-  ("@binding:calc_int.ml:90:4:REAL_MUL_LZERO:0", {miz|!(x:real).
-    (real_mul:real->real->real) ((real_of_num:num->real)0) (x:real) =
-    (real_of_num:num->real)0 [1] by MESON_TAC [REAL_MUL_SYM; REAL_MUL_RZERO];
+  ("@binding:calc_int.ml:90:4:REAL_MUL_LZERO:0", {miz|forall x. &0 * x = &0 by MESON_TAC [REAL_MUL_SYM; REAL_MUL_RZERO];
 |miz}));;
 
 let REAL_NEG_NEG = Miz3_inline.prove
  (`!x. --(--x) = x`,
-  ("@binding:calc_int.ml:94:4:REAL_NEG_NEG:0", {miz|!(x:real).
-    (real_neg:real->real) ((real_neg:real->real) (x:real)) = (x:real) [1] by MESON_TAC [REAL_EQ_ADD_RCANCEL; REAL_ADD_LINV; REAL_ADD_SYM; REAL_ADD_LINV];
+  ("@binding:calc_int.ml:94:4:REAL_NEG_NEG:0", {miz|forall x. -- --x = x by MESON_TAC [REAL_EQ_ADD_RCANCEL; REAL_ADD_LINV; REAL_ADD_SYM; REAL_ADD_LINV];
 |miz}));;
 
 let REAL_MUL_RNEG = Miz3_inline.prove
  (`!x y. x * (--y) = -- (x * y)`,
-  ("@binding:calc_int.ml:99:4:REAL_MUL_RNEG:0", {miz|!(x:real) (y:real).
-    (real_mul:real->real->real) (x:real)
-    ((real_neg:real->real) (y:real)) =
-    (real_neg:real->real)
-    ((real_mul:real->real->real) (x:real) (y:real)) [1] by MESON_TAC
+  ("@binding:calc_int.ml:99:4:REAL_MUL_RNEG:0", {miz|forall x y. x * --y = --(x * y) by MESON_TAC
   [REAL_EQ_ADD_RCANCEL; REAL_ADD_LDISTRIB; REAL_ADD_LINV; REAL_MUL_RZERO];
 |miz}));;
 
 let REAL_MUL_LNEG = Miz3_inline.prove
  (`!x y. (--x) * y = -- (x * y)`,
-  ("@binding:calc_int.ml:104:4:REAL_MUL_LNEG:0", {miz|!(x:real) (y:real).
-    (real_mul:real->real->real) ((real_neg:real->real) (x:real))
-    (y:real) =
-    (real_neg:real->real)
-    ((real_mul:real->real->real) (x:real) (y:real)) [1] by MESON_TAC [REAL_MUL_SYM; REAL_MUL_RNEG];
+  ("@binding:calc_int.ml:104:4:REAL_MUL_LNEG:0", {miz|forall x y. --x * y = --(x * y) by MESON_TAC [REAL_MUL_SYM; REAL_MUL_RNEG];
 |miz}));;
 
 let REAL_NEG_ADD = Miz3_inline.prove
  (`!x y. --(x + y) = --x + --y`,
-  ("@binding:calc_int.ml:108:4:REAL_NEG_ADD:0", {miz|!(x:real) (y:real).
-    (real_neg:real->real)
-    ((real_add:real->real->real) (x:real) (y:real)) =
-    (real_add:real->real->real) ((real_neg:real->real) (x:real))
-    ((real_neg:real->real) (y:real)) [1]
+  ("@binding:calc_int.ml:108:4:REAL_NEG_ADD:0", {miz|forall x y. --(x + y) = --x + --y
 proof
   let x y be real;
-  (real_of_num:num->real)0 =
-  (real_add:real->real->real)
-  ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-  (x:real))
-  ((real_add:real->real->real) ((real_neg:real->real) (y:real))
-  (y:real)) [2] by REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_LID];
-  (real_of_num:num->real)0 =
-  (real_add:real->real->real)
-  ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-  ((real_neg:real->real) (y:real)))
-  ((real_add:real->real->real) (x:real) (y:real)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
-  [AC REAL_ADD_AC
-     (parse_term
-        "(real_add:real->real->real) ((real_add:real->real->real) (a:real) (b:real))\n((real_add:real->real->real) (c:real) (d:real)) =\n(real_add:real->real->real) ((real_add:real->real->real) (a:real) (c:real))\n((real_add:real->real->real) (b:real) (d:real))")]),2;
-  (real_add:real->real->real)
-  ((real_neg:real->real)
-  ((real_add:real->real->real) (x:real) (y:real)))
-  ((real_add:real->real->real) (x:real) (y:real)) =
-  (real_add:real->real->real)
-  ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-  ((real_neg:real->real) (y:real)))
-  ((real_add:real->real->real) (x:real) (y:real)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ADD_LINV]),3;
-  ?(z:real).
-      (real_add:real->real->real)
-      ((real_neg:real->real)
-      ((real_add:real->real->real) (x:real) (y:real)))
-      (z:real) =
-      (real_add:real->real->real)
-      ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-      ((real_neg:real->real) (y:real)))
-      (z:real) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "(real_add:real->real->real) (x:real) (y:real)")),4;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL REAL_EQ_ADD_RCANCEL))))),5;
+  exists z. --(x + y) + z = (--x + --y) + z [sufficient]
+  proof
+    take x + y;
+    &0 = (--x + x) + --y + y [sufficient3] by REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_LID];
+    &0 = (--x + --y) + x + y [sufficient2] by ONCE_REWRITE_TAC
+      [AC REAL_ADD_AC
+         `(real_add:real->real->real) ((real_add:real->real->real) (a:real) (b:real))
+    ((real_add:real->real->real) (c:real) (d:real)) =
+    (real_add:real->real->real) ((real_add:real->real->real) (a:real) (c:real))
+    ((real_add:real->real->real) (b:real) (d:real))`], sufficient3;
+  qed by REWRITE_TAC [REAL_ADD_LINV], sufficient2;
+qed by MATCH_MP_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL REAL_EQ_ADD_RCANCEL)))), sufficient;
 |miz}));;
 
 let REAL_ADD_RID = Miz3_inline.prove
  (`!x. x + &0 = x`,
-  ("@binding:calc_int.ml:116:4:REAL_ADD_RID:0", {miz|!(x:real).
-    (real_add:real->real->real) (x:real) ((real_of_num:num->real)0) =
-    (x:real) [1] by MESON_TAC [REAL_ADD_SYM; REAL_ADD_LID];
+  ("@binding:calc_int.ml:116:4:REAL_ADD_RID:0", {miz|forall x. x + &0 = x by MESON_TAC [REAL_ADD_SYM; REAL_ADD_LID];
 |miz}));;
 
 let REAL_NEG_0 = Miz3_inline.prove
  (`--(&0) = &0`,
-  ("@binding:calc_int.ml:120:4:REAL_NEG_0:0", {miz|(real_neg:real->real) ((real_of_num:num->real)0) =
-(real_of_num:num->real)0 [1] by MESON_TAC [REAL_ADD_LINV; REAL_ADD_RID];
+  ("@binding:calc_int.ml:120:4:REAL_NEG_0:0", {miz|-- &0 = &0 by MESON_TAC [REAL_ADD_LINV; REAL_ADD_RID];
 |miz}));;
 
 let REAL_LE_LNEG = Miz3_inline.prove
  (`!x y. --x <= y <=> &0 <= x + y`,
-  ("@binding:calc_int.ml:124:4:REAL_LE_LNEG:0", {miz|!(x:real) (y:real).
-    (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-    (y:real) =
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_add:real->real->real) (x:real) (y:real)) [1]
+  ("@binding:calc_int.ml:124:4:REAL_LE_LNEG:0", {miz|forall x y. --x <= y <=> &0 <= x + y
 proof
   let x y be real;
-  (real_le:real->real->bool)
-  ((real_add:real->real->real) (x:real)
-  ((real_neg:real->real) (x:real)))
-  ((real_add:real->real->real) (x:real) (y:real))
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((real_add:real->real->real) (x:real) (y:real)) [2]
-    by REWRITE_TAC [ONCE_REWRITE_RULE [REAL_ADD_SYM] REAL_ADD_LINV];
-  (!(x':real).
-       (real_le:real->real->bool)
-       ((real_add:real->real->real) (x':real)
-       ((real_neg:real->real) (x:real)))
-       ((real_add:real->real->real) (x':real) (y:real)))
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((real_add:real->real->real) (x:real) (y:real)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:real")))),2;
-  (real_le:real->real->bool) ((real_neg:real->real) (x:real)) (y:real)
-  ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-      ((real_add:real->real->real) (x:real) (y:real)) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_LADD_IMP))),3;
-  (real_le:real->real->bool)
-  ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-  ((real_of_num:num->real)0))
-  ((real_add:real->real->real) ((real_neg:real->real) (x:real))
-  ((real_add:real->real->real) (x:real) (y:real)))
-  ==> (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-      (y:real) [5] by REWRITE_TAC
-  [REAL_ADD_LINV;
-  REAL_ADD_ASSOC;
-  REAL_ADD_LID;
-  ONCE_REWRITE_RULE [REAL_ADD_SYM] REAL_ADD_LID];
-  (!(x':real).
-       (real_le:real->real->bool)
-       ((real_add:real->real->real) (x':real)
-       ((real_of_num:num->real)0))
-       ((real_add:real->real->real) (x':real)
-       ((real_add:real->real->real) (x:real) (y:real))))
-  ==> (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-      (y:real) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "--x")))),5;
-  (real_le:real->real->bool) ((real_of_num:num->real)0)
-  ((real_add:real->real->real) (x:real) (y:real))
-  ==> (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-      (y:real) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_LADD_IMP))),6;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),4,7;
+  --x <= y ==> &0 <= x + y [forward]
+  proof
+    (forall x'. x' + --x <= x' + y) ==> &0 <= x + y [sufficient] by (DISCH_THEN ((o) MP_TAC (SPEC `x:real`)) THEN REWRITE_TAC [ONCE_REWRITE_RULE [REAL_ADD_SYM] REAL_ADD_LINV]);
+  qed by DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_LADD_IMP)), sufficient;
+  &0 <= x + y ==> --x <= y [backward]
+  proof
+    --x + &0 <= --x + x + y ==> --x <= y [sufficient3] by REWRITE_TAC
+      [REAL_ADD_LINV;
+      REAL_ADD_ASSOC;
+      REAL_ADD_LID;
+      ONCE_REWRITE_RULE [REAL_ADD_SYM] REAL_ADD_LID];
+    (forall x'. x' + &0 <= x' + x + y) ==> --x <= y [sufficient2] by DISCH_THEN ((o) MP_TAC (SPEC `--x`)), sufficient3;
+  qed by DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_LADD_IMP)), sufficient2;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let REAL_LE_NEG2 = Miz3_inline.prove
  (`!x y. --x <= --y <=> y <= x`,
-  ("@binding:calc_int.ml:134:4:REAL_LE_NEG2:0", {miz|!(x:real) (y:real).
-    (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-    ((real_neg:real->real) (y:real)) =
-    (real_le:real->real->bool) (y:real) (x:real) [1]
+  ("@binding:calc_int.ml:134:4:REAL_LE_NEG2:0", {miz|forall x y. --x <= --y <=> y <= x
 proof
-  !(y:real) (x:real).
-      (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-      ((real_neg:real->real) (y:real)) =
-      (real_le:real->real->bool) (y:real) (x:real) [2]
-  proof
-    let y x be real;
-    (real_add:real->real->real) (x:real) ((real_neg:real->real) (y:real)) =
-    (real_add:real->real->real) ((real_neg:real->real) (y:real)) (x:real) [3]
-      by MATCH_ACCEPT_TAC REAL_ADD_SYM;
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_add:real->real->real) (x:real)
-    ((real_neg:real->real) (y:real))) =
-    (real_le:real->real->bool) ((real_of_num:num->real)0)
-    ((real_add:real->real->real) ((real_neg:real->real) (y:real))
-    (x:real)) [4] by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),3;
-    (real_le:real->real->bool) ((real_neg:real->real) (x:real))
-    ((real_neg:real->real) (y:real)) =
-    (real_le:real->real->bool)
-    ((real_neg:real->real) ((real_neg:real->real) (y:real)))
-    (x:real) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_LE_LNEG]),4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [GSYM REAL_NEG_NEG]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let x y be real;
+  &0 <= x + --y <=> &0 <= --y + x [sufficient2] by (AP_TERM_TAC THEN MATCH_ACCEPT_TAC REAL_ADD_SYM);
+  --x <= --y <=> -- --y <= x [sufficient] by REWRITE_TAC [REAL_LE_LNEG], sufficient2;
+qed by GEN_REWRITE_TAC ((o) RAND_CONV LAND_CONV) [GSYM REAL_NEG_NEG], sufficient;
 |miz}));;
 
 let REAL_LE_RNEG = Miz3_inline.prove
@@ -377,142 +245,51 @@ qed
 
 let REAL_OF_NUM_POW = Miz3_inline.prove
  (`!x n. (&x) pow n = &(x EXP n)`,
-  ("@binding:calc_int.ml:152:4:REAL_OF_NUM_POW:0", {miz|!(x:num) (n:num).
-    (real_pow:real->num->real) ((real_of_num:num->real)(x:num)) (n:num) =
-    (real_of_num:num->real)((x:num) EXP (n:num)) [1]
+  ("@binding:calc_int.ml:152:4:REAL_OF_NUM_POW:0", {miz|forall x n. &x pow n = &(x EXP n)
 proof
   let x be num;
-  (real_pow:real->num->real) ((real_of_num:num->real)(x:num)) 0 =
-  (real_of_num:num->real)((x:num) EXP 0) [2]
-    by ASM_REWRITE_TAC [real_pow; EXP; REAL_OF_NUM_MUL];
-  !(n:num).
-      (real_pow:real->num->real) ((real_of_num:num->real)(x:num))
-      (n:num) =
-      (real_of_num:num->real)((x:num) EXP (n:num))
-      ==> (real_pow:real->num->real) ((real_of_num:num->real)(x:num))
-          ((SUC:num->num) (n:num)) =
-          (real_of_num:num->real)((x:num) EXP (SUC:num->num) (n:num)) [3]
-  proof
+  &x pow 0 = &(x EXP 0) [base] by ASM_REWRITE_TAC [real_pow; EXP; REAL_OF_NUM_MUL];
+  now [step]
     let n be num;
-    assume (real_pow:real->num->real) ((real_of_num:num->real)(x:num))
-           (n:num) =
-           (real_of_num:num->real)((x:num) EXP (n:num)) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [real_pow; EXP; REAL_OF_NUM_MUL]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume &x pow n = &(x EXP n) [hyp];
+    thus &x pow SUC n = &(x EXP SUC n) by ASM_REWRITE_TAC [real_pow; EXP; REAL_OF_NUM_MUL], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let REAL_POW_NEG = Miz3_inline.prove
  (`!x n. (--x) pow n = if EVEN n then x pow n else --(x pow n)`,
-  ("@binding:calc_int.ml:157:4:REAL_POW_NEG:0", {miz|!(x:real) (n:num).
-    (real_pow:real->num->real) ((real_neg:real->real) (x:real)) (n:num) =
-    (if (EVEN:num->bool) (n:num)
-     then (real_pow:real->num->real) (x:real) (n:num)
-     else (real_neg:real->real)
-          ((real_pow:real->num->real) (x:real) (n:num))) [1]
+  ("@binding:calc_int.ml:157:4:REAL_POW_NEG:0", {miz|forall x n. --x pow n = (if EVEN n then x pow n else --(x pow n))
 proof
   let x be real;
-  (real_pow:real->num->real) ((real_neg:real->real) (x:real)) 0 =
-  (if (EVEN:num->bool) 0
-   then (real_pow:real->num->real) (x:real) 0
-   else (real_neg:real->real) ((real_pow:real->num->real) (x:real) 0)) [2]
-    by ASM_REWRITE_TAC [real_pow; EVEN];
-  !(n:num).
-      (real_pow:real->num->real) ((real_neg:real->real) (x:real))
-      (n:num) =
-      (if (EVEN:num->bool) (n:num)
-       then (real_pow:real->num->real) (x:real) (n:num)
-       else (real_neg:real->real)
-            ((real_pow:real->num->real) (x:real) (n:num)))
-      ==> (real_pow:real->num->real) ((real_neg:real->real) (x:real))
-          ((SUC:num->num) (n:num)) =
-          (if (EVEN:num->bool) ((SUC:num->num) (n:num))
-           then (real_pow:real->num->real) (x:real)
-                ((SUC:num->num) (n:num))
-           else (real_neg:real->real)
-                ((real_pow:real->num->real) (x:real)
-                ((SUC:num->num) (n:num)))) [3]
-  proof
+  --x pow 0 = (if EVEN 0 then x pow 0 else --(x pow 0)) [base] by ASM_REWRITE_TAC [real_pow; EVEN];
+  now [step]
     let n be num;
-    assume (real_pow:real->num->real) ((real_neg:real->real) (x:real))
-           (n:num) =
-           (if (EVEN:num->bool) (n:num)
-            then (real_pow:real->num->real) (x:real) (n:num)
-            else (real_neg:real->real)
-                 ((real_pow:real->num->real) (x:real) (n:num))) [4];
-    (EVEN:num->bool) (n:num)
-    ==> (real_mul:real->real->real) ((real_neg:real->real) (x:real))
-        (if (EVEN:num->bool) (n:num)
-         then (real_pow:real->num->real) (x:real) (n:num)
-         else (real_neg:real->real)
-              ((real_pow:real->num->real) (x:real) (n:num))) =
-        (if ~(EVEN:num->bool) (n:num)
-         then (real_mul:real->real->real) (x:real)
-              ((real_pow:real->num->real) (x:real) (n:num))
-         else (real_neg:real->real)
-              ((real_mul:real->real->real) (x:real)
-              ((real_pow:real->num->real) (x:real) (n:num)))) [5]
+    assume --x pow n = (if EVEN n then x pow n else --(x pow n)) [hyp];
+    thus --x pow SUC n = (if EVEN (SUC n) then x pow SUC n else --(x pow SUC n))
     proof
-      assume (EVEN:num->bool) (n:num) [6];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_NEG_NEG]),4,6;
-    ~(EVEN:num->bool) (n:num)
-    ==> (real_mul:real->real->real) ((real_neg:real->real) (x:real))
-        (if (EVEN:num->bool) (n:num)
-         then (real_pow:real->num->real) (x:real) (n:num)
-         else (real_neg:real->real)
-              ((real_pow:real->num->real) (x:real) (n:num))) =
-        (if ~(EVEN:num->bool) (n:num)
-         then (real_mul:real->real->real) (x:real)
-              ((real_pow:real->num->real) (x:real) (n:num))
-         else (real_neg:real->real)
-              ((real_mul:real->real->real) (x:real)
-              ((real_pow:real->num->real) (x:real) (n:num)))) [7]
-    proof
-      assume ~(EVEN:num->bool) (n:num) [8];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_NEG_NEG]),4,8;
-    (real_mul:real->real->real) ((real_neg:real->real) (x:real))
-    (if (EVEN:num->bool) (n:num)
-     then (real_pow:real->num->real) (x:real) (n:num)
-     else (real_neg:real->real)
-          ((real_pow:real->num->real) (x:real) (n:num))) =
-    (if ~(EVEN:num->bool) (n:num)
-     then (real_mul:real->real->real) (x:real)
-          ((real_pow:real->num->real) (x:real) (n:num))
-     else (real_neg:real->real)
-          ((real_mul:real->real->real) (x:real)
-          ((real_pow:real->num->real) (x:real) (n:num)))) [9]
-      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "EVEN n")),4,5,7;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [real_pow; EVEN]),4,9;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+      --x * (if EVEN n then x pow n else --(x pow n)) =
+      (if ~EVEN n then x * x pow n else --(x * x pow n)) [sufficient]
+      proof
+        cases;
+        suppose EVEN n [case_hyp];
+        qed by ASM_REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_NEG_NEG], case_hyp;
+        suppose ~EVEN n [case_hyp2];
+        qed by ASM_REWRITE_TAC [REAL_MUL_RNEG; REAL_MUL_LNEG; REAL_NEG_NEG], case_hyp2;
+      end;
+    qed by ASM_REWRITE_TAC [real_pow; EVEN], hyp, sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let REAL_ABS_NUM = Miz3_inline.prove
  (`!n. abs(&n) = &n`,
-  ("@binding:calc_int.ml:164:4:REAL_ABS_NUM:0", {miz|!(n:num).
-    (real_abs:real->real) ((real_of_num:num->real)(n:num)) =
-    (real_of_num:num->real)(n:num) [1] by REWRITE_TAC [real_abs; REAL_OF_NUM_LE; LE_0];
+  ("@binding:calc_int.ml:164:4:REAL_ABS_NUM:0", {miz|forall n. abs (&n) = &n by REWRITE_TAC [real_abs; REAL_OF_NUM_LE; LE_0];
 |miz}));;
 
 let REAL_ABS_NEG = Miz3_inline.prove
  (`!x. abs(--x) = abs x`,
-  ("@binding:calc_int.ml:168:4:REAL_ABS_NEG:0", {miz|!(x:real).
-    (real_abs:real->real) ((real_neg:real->real) (x:real)) =
-    (real_abs:real->real) (x:real) [1]
-proof
-  !(x:real).
-      (if (real_le:real->real->bool) (x:real)
-          ((real_of_num:num->real)0)
-       then (real_neg:real->real) (x:real)
-       else (x:real)) =
-      (if (real_le:real->real->bool) ((real_of_num:num->real)0)
-          (x:real)
-       then (x:real)
-       else (real_neg:real->real) (x:real)) [2]
-    by MESON_TAC [REAL_LE_TOTAL; REAL_LE_ANTISYM; REAL_NEG_0];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_abs; REAL_LE_RNEG; REAL_NEG_NEG; REAL_ADD_LID]),2;
+  ("@binding:calc_int.ml:168:4:REAL_ABS_NEG:0", {miz|forall x. abs (--x) = abs x by (REWRITE_TAC [real_abs; REAL_LE_RNEG; REAL_NEG_NEG; REAL_ADD_LID] THEN MESON_TAC [REAL_LE_TOTAL; REAL_LE_ANTISYM; REAL_NEG_0]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

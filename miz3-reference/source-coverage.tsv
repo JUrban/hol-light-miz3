@@ -8,8 +8,8 @@ file	checked_proof_bindings	observed_declarations	observed_unresolved_bindings	s
 100/buffon.ml	0	0	0		100/buffon=pending
 100/cantor.ml	10	0	0	runs/corpus/706c4ac5f133145ba1d9/loaded.tsv	100/cantor=checked
 100/cayley_hamilton.ml	0	0	0		100/cayley_hamilton=pending
-100/ceva.ml	0	0	0		100/ceva=pending
-100/chords.ml	0	0	0		100/chords=pending
+100/ceva.ml	0	0	0		100/ceva=source load or importer failed
+100/chords.ml	0	0	0		100/chords=source load or importer failed
 100/circle.ml	0	0	0		100/circle=pending
 100/combinations.ml	2	0	0	runs/corpus-wide/f7d53c0f8b4b5ac66faa/loaded.tsv|runs/repair-wave-93-current-presentations/9ad1ff862d97beead920/load-trace.tsv|runs/repair-wave-93-current-presentations/9ad1ff862d97beead920/loaded.tsv	100/combinations=checked
 100/constructible.ml	0	0	0		100/constructible=pending
@@ -24,7 +24,7 @@ file	checked_proof_bindings	observed_declarations	observed_unresolved_bindings	s
 100/divharmonic.ml	4	0	0	runs/corpus-main/7417988b8ba925ecdc41/load-trace.tsv|runs/corpus-main/7417988b8ba925ecdc41/loaded.tsv	100/divharmonic=checked
 100/e_is_transcendental.ml	0	0	0		100/e_is_transcendental=pending
 100/euler.ml	22	5	0	runs/corpus-wide/cf4cb2fa59465270997c/loaded.tsv	100/euler=checked
-100/feuerbach.ml	0	0	0		100/feuerbach=pending
+100/feuerbach.ml	0	0	0		100/feuerbach=source load or importer failed
 100/four_squares.ml	37	4	0	runs/corpus-main/bba4977e53eb40e170bc/load-trace.tsv|runs/corpus-main/bba4977e53eb40e170bc/loaded.tsv	100/four_squares=checked
 100/fourier.ml	0	0	0		100/fourier=pending
 100/friendship.ml	20	3	0	runs/corpus-main/3c8890d53e64421d02fa/load-trace.tsv|runs/corpus-main/3c8890d53e64421d02fa/loaded.tsv	100/friendship=checked
@@ -61,7 +61,7 @@ file	checked_proof_bindings	observed_declarations	observed_unresolved_bindings	s
 100/sqrt.ml	3	0	0	runs/repair-wave-43-small-developments/b80adbcb494a22efff11/load-trace.tsv|runs/repair-wave-43-small-developments/b80adbcb494a22efff11/loaded.tsv	source/100/sqrt.ml=checked
 100/stirling.ml	33	1	0	runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/load-trace.tsv|runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/loaded.tsv	100/stirling=checked
 100/subsequence.ml	4	1	0	runs/corpus-wide/87623e4e33ecf7d3e386/loaded.tsv|runs/corpus/87623e4e33ecf7d3e386/loaded.tsv	100/subsequence=checked
-100/thales.ml	0	0	0		100/thales=pending
+100/thales.ml	0	0	0		100/thales=source load or importer failed
 100/transcendence.ml	0	0	0		100/transcendence=pending
 100/triangular.ml	0	0	0		100/triangular=pending
 100/two_squares.ml	20	4	0	runs/corpus-main/171b7c9947ce5fc13575/loaded.tsv	100/two_squares=checked
@@ -197,7 +197,7 @@ Examples/schnirelmann.ml	32	3	0	runs/corpus-main/ae00ee351ca3c7e3d48c/load-trace
 Examples/solovay.ml	0	0	0		Examples/solovay=pending
 Examples/sos.ml	0	0	0	runs/repair-wave-41-irrat2/17ff831971afec0fa653/load-trace.tsv|runs/repair-wave-41-irrat2/17ff831971afec0fa653/loaded.tsv	Examples/sos=checked
 Examples/ste.ml	11	18	0	runs/corpus-repairs/ba28fecd50323286779e/loaded.tsv|runs/corpus-wide/ba28fecd50323286779e/loaded.tsv	Examples/ste=checked
-Examples/sylvester_gallai.ml	0	0	0		Examples/sylvester_gallai=pending
+Examples/sylvester_gallai.ml	0	0	0		Examples/sylvester_gallai=source load or importer failed
 Examples/update_database.ml	0	0	0		source/Examples/update_database.ml=pending
 Examples/vitali.ml	0	0	0		Examples/vitali=pending
 Examples/zolotarev.ml	13	2	0	runs/repair-wave-129-mathematics-jacobi/159535e071d3bf574874/load-trace.tsv|runs/repair-wave-129-mathematics-jacobi/159535e071d3bf574874/loaded.tsv	Examples/zolotarev=checked
@@ -579,13 +579,13 @@ arith.ml	249	16	0	runs/repair-wave-102-conditional-branches/conditional-branches
 basics.ml	0	0	0		
 bignum_num.ml	0	0	0		
 bignum_zarith.ml	0	0	0		
-bool.ml	1	9	0		
-calc_int.ml	24	0	0		
-calc_num.ml	26	0	0		
+bool.ml	1	9	0	runs/repair-wave-124-historical-quoted-bootstrap/ae2da8ef54de456277d7/loaded.tsv	core/bool.ml=checked
+calc_int.ml	24	0	0	runs/repair-wave-124-historical-quoted-bootstrap/d1942ba262b0f9d06406/loaded.tsv	core/calc_int.ml=checked
+calc_num.ml	26	0	0	runs/repair-wave-124-historical-quoted-bootstrap/0e07da8947ff87fd0b32/loaded.tsv	core/calc_num.ml=checked
 calc_rat.ml	30	1	0		
 canon.ml	4	0	0		
 cart.ml	90	17	0	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/loaded.tsv|runs/repair-wave-126-compact-cart/cart-comprehensions/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/cart.ml=checked
-class.ml	44	3	0		
+class.ml	44	3	0	runs/repair-wave-124-historical-quoted-bootstrap/ad4ce7b6cf3353ac3d68/loaded.tsv	core/class.ml=checked
 compute.ml	0	0	0		
 database.ml	0	0	0		
 define.ml	33	4	0		
@@ -601,7 +601,7 @@ hol_lib_use_module.ml	0	0	0
 hol_loader.ml	0	0	0		
 impconv.ml	0	0	0		
 ind_defs.ml	1	0	0		
-ind_types.ml	24	26	0		
+ind_types.ml	24	26	0	runs/repair-wave-124-historical-quoted-bootstrap/3ff2f0cff5deed56ee6d/loaded.tsv	core/ind_types.ml=checked
 inline_load.ml	0	0	0		
 int.ml	494	32	0	runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/int.ml=checked
 itab.ml	0	0	0		
@@ -660,7 +660,7 @@ preterm.ml	0	0	0
 printer.ml	0	0	0		
 quot.ml	2	0	0		
 real.ml	329	2	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-124-historical-quoted-bootstrap/29ee1ffb7ae1ff614050/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-91-multiple-cases/multiple-cases/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/real.ml=checked
-realarith.ml	37	0	0		
+realarith.ml	37	0	0	runs/repair-wave-124-historical-quoted-bootstrap/666c0f8f202004ebee58/loaded.tsv	core/realarith.ml=checked
 realax.ml	186	49	0	runs/repair-wave-124-historical-quoted-bootstrap/aa1b123df759eaf7bac9/loaded.tsv	core/realax.ml=checked
 recursion.ml	0	0	0		
 sets.ml	612	53	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-103-polymorphic-binders/polymorphic-binders/loaded.tsv|runs/repair-wave-78-readable-list-proofs/readable-list-proofs/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/sets.ml=independent load failed

@@ -168,16 +168,14 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [negate]),8;
 |miz}));;
 
-let NEGATE_NEG = Miz3_inline.prove
+let NEGATE_NEG = Miz3_inline.prove_block
  (`~~(Not p) = p`,
-  ("@binding:Logic/resolution.ml:57:4:NEGATE_NEG:0", {miz|parameter p be form;
-~~ (Not p) = p by REWRITE_TAC [negate; negative; Not_DEF; form_INJ; GSYM EXISTS_REFL];
+  ("@binding:Logic/resolution.ml:57:4:NEGATE_NEG:0", {miz|by REWRITE_TAC [negate; negative; Not_DEF; form_INJ; GSYM EXISTS_REFL];
 |miz}));;
 
-let NEGATE_ATOM = Miz3_inline.prove
+let NEGATE_ATOM = Miz3_inline.prove_block
  (`!p. atom p ==> (~~p = Not p)`,
-  ("@binding:Logic/resolution.ml:61:4:NEGATE_ATOM:0", {miz|forall p. atom p ==> ~~ p = Not p
-proof
+  ("@binding:Logic/resolution.ml:61:4:NEGATE_ATOM:0", {miz|proof
   (atom False ==> ~~ False = Not False) /\
   (forall a0 a1.
        atom (Atom a0 a1) ==> ~~ (Atom a0 a1) = Not (Atom a0 a1)) /\
@@ -5968,10 +5966,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),12;
 |miz}));;
 
-let FORMSUBST_NEGATE = Miz3_inline.prove
+let FORMSUBST_NEGATE = Miz3_inline.prove_block
  (`!p i. formsubst i (~~p) = ~~(formsubst i p)`,
-  ("@binding:Logic/resolution.ml:435:4:FORMSUBST_NEGATE:0", {miz|forall p i. formsubst i (~~ p) = ~~ (formsubst i p)
-proof
+  ("@binding:Logic/resolution.ml:435:4:FORMSUBST_NEGATE:0", {miz|proof
   let p be form;
   let i be num->term;
   formsubst i (if negative p then @q. Not q = p else Not p) =
@@ -6556,10 +6553,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [literal]),2;
 |miz}));;
 
-let QFREE_NEGATE = Miz3_inline.prove
+let QFREE_NEGATE = Miz3_inline.prove_block
  (`!p. qfree(~~p) = qfree p`,
-  ("@binding:Logic/resolution.ml:479:4:QFREE_NEGATE:0", {miz|forall p. qfree (~~ p) <=> qfree p
-proof
+  ("@binding:Logic/resolution.ml:479:4:QFREE_NEGATE:0", {miz|proof
   let p be form;
   qfree (if negative p then @q. Not q = p else Not p) <=> qfree p [sufficient]
   proof

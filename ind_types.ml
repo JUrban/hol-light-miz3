@@ -17,86 +17,67 @@ let INJ_INVERSE2 = Miz3_inline.prove
  (`!P:A->B->C.
     (!x1 y1 x2 y2. (P x1 y1 = P x2 y2) <=> (x1 = x2) /\ (y1 = y2))
     ==> ?X Y. !x y. (X(P x y) = x) /\ (Y(P x y) = y)`,
-  ("@binding:ind_types.ml:16:4:INJ_INVERSE2:0", {miz|!(P:A->B->C).
-    (!(x1:A) (y1:B) (x2:A) (y2:B).
-         ((P:A->B->C) (x1:A) (y1:B) = (P:A->B->C) (x2:A) (y2:B)) =
-         ((x1:A) = (x2:A) /\ (y1:B) = (y2:B)))
-    ==> (?(X:C->A) (Y:C->B).
-             !(x:A) (y:B).
-                 (X:C->A) ((P:A->B->C) (x:A) (y:B)) = (x:A) /\
-                 (Y:C->B) ((P:A->B->C) (x:A) (y:B)) = (y:B)) [1]
+  ("@binding:ind_types.ml:16:4:INJ_INVERSE2:0", {miz|!(P:A->B->C). ((forall x1 y1 x2 y2. P x1 y1 = P x2 y2 <=> x1 = x2 /\ y1 = y2)
+==> (exists X Y. forall x y. X (P x y) = x /\ Y (P x y) = y))
 proof
   let P be A->B->C;
-  assume !(x1:A) (y1:B) (x2:A) (y2:B).
-             ((P:A->B->C) (x1:A) (y1:B) = (P:A->B->C) (x2:A) (y2:B)) =
-             ((x1:A) = (x2:A) /\ (y1:B) = (y2:B)) [2];
-  !(x:A) (y:B).
-      (\(z:C). @(x':A). ?(y':B). (P:A->B->C) (x':A) (y':B) = (z:C))
-      ((P:A->B->C) (x:A) (y:B)) =
-      (x:A) /\
-      (\(z:C). @(y':B). ?(x':A). (P:A->B->C) (x':A) (y':B) = (z:C))
-      ((P:A->B->C) (x:A) (y:B)) =
-      (y:B) [3]
+  assume forall x1 y1 x2 y2. P x1 y1 = P x2 y2 <=> x1 = x2 /\ y1 = y2 [hyp];
+  take \z. @x. exists y. P x y = z;
+  take \z. @y. exists x. P x y = z;
+  let x be A;
+  let y be B;
+  (@x'. exists y'. x' = x /\ y' = y) = x /\
+  (@y'. exists x'. x' = x /\ y' = y) = y [sufficient]
   proof
-    let x be A;
-    let y be B;
-    !(y':A).
-        (\(x':A). ?(y'':B). (x':A) = (x:A) /\ (y'':B) = (y:B)) (y':A) =
-        (y':A) =
-        (x:A) [4]
+    thus (@x'. exists y'. x' = x /\ y' = y) = x
     proof
-      let y' be A;
-      (?(y'':B). (y':A) = (x:A) /\ (y'':B) = (y:B)) ==> (y':A) = (x:A) [5]
-        by MIZ3_HOL_CONTEXT [""] (STRIP_TAC),2;
-      (y':A) = (x:A) ==> (?(y'':B). (y':A) = (x:A) /\ (y'':B) = (y:B)) [6]
+      forall y'. (\x'. exists y'. x' = x /\ y' = y) y' <=> y' = x [sufficient5]
       proof
-        assume (y':A) = (x:A) [7];
-        (y:B) = (y:B) [8] by MIZ3_HOL_CONTEXT [""; ""] (REFL_TAC),2,7;
-        ?(y':B). (y':B) = (y:B) [9]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (W ((o) ((o) ((o) ((o) EXISTS_TAC rand) snd) dest_exists) snd)),2,7,8;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),2,7,9;
-      (?(y'':B). (y':A) = (x:A) /\ (y'':B) = (y:B)) = (y':A) = (x:A) [10]
-        by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),2,5,6;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC),2,10;
-    !(y':A).
-        (\(x':A). ?(y'':B). (x':A) = (x:A) /\ (y'':B) = (y:B)) (y':A) =
-        (y':A) =
-        (x:A) [11] by MIZ3_HOL_BRANCHES [""] 1 (GEN_TAC),2,4;
-    (@(x':A). ?(y':B). (x':A) = (x:A) /\ (y':B) = (y:B)) = (x:A) [12]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SELECT_UNIQUE),2,11;
-    !(y':B).
-        (\(y'':B). ?(x':A). (x':A) = (x:A) /\ (y'':B) = (y:B)) (y':B) =
-        (y':B) =
-        (y:B) [13]
+        now [sufficient6]
+          let y' be A;
+          thus (\x'. exists y'. x' = x /\ y' = y) y' <=> y' = x
+          proof
+            (exists y''. y' = x /\ y'' = y) <=> y' = x [sufficient7]
+            proof
+              (exists y''. y' = x /\ y'' = y) ==> y' = x [forward2] by STRIP_TAC, hyp;
+              now [backward2]
+                assume y' = x [hyp3];
+                thus exists y''. y' = x /\ y'' = y
+                proof
+                  exists y'. y' = y [sufficient8]
+                  proof
+                    take y;
+                  qed by REFL_TAC, hyp, hyp3;
+                qed by ASM_REWRITE_TAC [], hyp, hyp3, sufficient8;
+              end;
+            qed by EQ_TAC, forward2, backward2;
+          qed by BETA_TAC, hyp, sufficient7;
+        end;
+      qed by GEN_TAC, hyp, sufficient6;
+    qed by MATCH_MP_TAC SELECT_UNIQUE, sufficient5;
+    thus (@y'. exists x'. x' = x /\ y' = y) = y
     proof
-      let y' be B;
-      (?(x':A). (x':A) = (x:A) /\ (y':B) = (y:B)) ==> (y':B) = (y:B) [14]
-        by MIZ3_HOL_CONTEXT [""] (STRIP_TAC),2;
-      (y':B) = (y:B) ==> (?(x':A). (x':A) = (x:A) /\ (y':B) = (y:B)) [15]
+      forall y'. (\y'. exists x'. x' = x /\ y' = y) y' <=> y' = y [sufficient2]
       proof
-        assume (y':B) = (y:B) [16];
-        (x:A) = (x:A) [17] by MIZ3_HOL_CONTEXT [""; ""] (REFL_TAC),2,16;
-        ?(x':A). (x':A) = (x:A) [18]
-          by MIZ3_HOL_BRANCHES [""; ""] 1 (W ((o) ((o) ((o) ((o) EXISTS_TAC rand) snd) dest_exists) snd)),2,16,17;
-      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),2,16,18;
-      (?(x':A). (x':A) = (x:A) /\ (y':B) = (y:B)) = (y':B) = (y:B) [19]
-        by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),2,14,15;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC),2,19;
-    (@(y':B). ?(x':A). (x':A) = (x:A) /\ (y':B) = (y:B)) = (y:B) [20]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SELECT_UNIQUE),2,13;
-    (@(x':A). ?(y':B). (x':A) = (x:A) /\ (y':B) = (y:B)) = (x:A) /\
-    (@(y':B). ?(x':A). (x':A) = (x:A) /\ (y':B) = (y:B)) = (y:B) [21]
-      by MIZ3_HOL_BRANCHES [""] 2 (CONJ_TAC),2,12,20;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [BETA_THM]),2,21;
-  ?(Y:C->B).
-      !(x:A) (y:B).
-          (\(z:C). @(x':A). ?(y':B). (P:A->B->C) (x':A) (y':B) = (z:C))
-          ((P:A->B->C) (x:A) (y:B)) =
-          (x:A) /\
-          (Y:C->B) ((P:A->B->C) (x:A) (y:B)) = (y:B) [22]
-    by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "\\z:C. @y:B. ?x:A. P x y = z")),2,3;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "\\z:C. @x:A. ?y:B. P x y = z")),2,22;
+        let y' be B;
+        (exists x'. x' = x /\ y' = y) <=> y' = y [sufficient3]
+        proof
+          (exists x'. x' = x /\ y' = y) ==> y' = y [forward] by STRIP_TAC, hyp;
+          now [backward]
+            assume y' = y [hyp2];
+            thus exists x'. x' = x /\ y' = y
+            proof
+              exists x'. x' = x [sufficient4]
+              proof
+                take x;
+              qed by REFL_TAC, hyp, hyp2;
+            qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient4;
+          end;
+        qed by EQ_TAC, forward, backward;
+      qed by BETA_TAC, hyp, sufficient3;
+    qed by MATCH_MP_TAC SELECT_UNIQUE, sufficient2;
+  end;
+qed by ASM_REWRITE_TAC [BETA_THM], hyp, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -127,9 +108,9 @@ proof
   GSYM NOT_SUC;
   SUC_INJ];
   !(y1:num) (y2:num) (x2:num).
-      (!(y2':num).
+      (!(y2:num).
            2 EXP 0 * (2 * (y1:num) + 1) =
-           2 EXP (x2:num) * (2 * (y2':num) + 1)
+           2 EXP (x2:num) * (2 * (y2:num) + 1)
            ==> 0 = (x2:num))
       ==> 2 EXP 0 * (2 * (y1:num) + 1) =
           2 EXP (SUC:num->num) (x2:num) * (2 * (y2:num) + 1)
@@ -155,9 +136,9 @@ proof
   GSYM NOT_SUC;
   SUC_INJ]),4,6;
   !(y1:num) (y2:num) (x1:num).
-      (!(y1':num) (x2:num) (y2':num).
-           2 EXP (x1:num) * (2 * (y1':num) + 1) =
-           2 EXP (x2:num) * (2 * (y2':num) + 1)
+      (!(y1:num) (x2:num) (y2:num).
+           2 EXP (x1:num) * (2 * (y1:num) + 1) =
+           2 EXP (x2:num) * (2 * (y2:num) + 1)
            ==> (x1:num) = (x2:num))
       ==> 2 EXP (SUC:num->num) (x1:num) * (2 * (y1:num) + 1) =
           2 EXP 0 * (2 * (y2:num) + 1)
@@ -183,14 +164,14 @@ proof
   GSYM NOT_SUC;
   SUC_INJ]),8,10;
   !(y1:num) (y2:num) (x1:num) (x2:num).
-      (!(y2':num).
+      (!(y2:num).
            2 EXP (SUC:num->num) (x1:num) * (2 * (y1:num) + 1) =
-           2 EXP (x2:num) * (2 * (y2':num) + 1)
+           2 EXP (x2:num) * (2 * (y2:num) + 1)
            ==> (SUC:num->num) (x1:num) = (x2:num))
-      ==> (!(y1':num) (x2':num) (y2':num).
-               2 EXP (x1:num) * (2 * (y1':num) + 1) =
-               2 EXP (x2':num) * (2 * (y2':num) + 1)
-               ==> (x1:num) = (x2':num))
+      ==> (!(y1:num) (x2:num) (y2:num).
+               2 EXP (x1:num) * (2 * (y1:num) + 1) =
+               2 EXP (x2:num) * (2 * (y2:num) + 1)
+               ==> (x1:num) = (x2:num))
       ==> 2 EXP (SUC:num->num) (x1:num) * (2 * (y1:num) + 1) =
           2 EXP (SUC:num->num) (x2:num) * (2 * (y2:num) + 1)
       ==> (SUC:num->num) (x1:num) = (SUC:num->num) (x2:num) [11]
@@ -248,7 +229,7 @@ proof
         2 EXP (x2:num) * (2 * (y1:num) + 1) =
         2 EXP (x2:num) * (2 * (y2:num) + 1)
         ==> (y1:num) = (y2:num) [7]
-          by REWRITE_TAC [EQ_MULT_LCANCEL; EQ_ADD_RCANCEL; EXP_EQ_0; ARITH];
+          from REWRITE_TAC [EQ_MULT_LCANCEL; EQ_ADD_RCANCEL; EXP_EQ_0; ARITH];
         (NUMPAIR:num->num->num) (x2:num) (y1:num) =
         (NUMPAIR:num->num->num) (x2:num) (y2:num)
         ==> (x2:num) = (x2:num) /\ (y1:num) = (y2:num) [8]
@@ -280,109 +261,47 @@ let NUMSUM = new_definition
 
 let NUMSUM_INJ = Miz3_inline.prove
  (`!b1 x1 b2 x2. (NUMSUM b1 x1 = NUMSUM b2 x2) <=> (b1 = b2) /\ (x1 = x2)`,
-  ("@binding:ind_types.ml:61:4:NUMSUM_INJ:0", {miz|!(b1:bool) (x1:num) (b2:bool) (x2:num).
-    ((NUMSUM:bool->num->num) (b1:bool) (x1:num) =
-     (NUMSUM:bool->num->num) (b2:bool) (x2:num)) =
-    ((b1:bool) = (b2:bool) /\ (x1:num) = (x2:num)) [1]
+  ("@binding:ind_types.ml:61:4:NUMSUM_INJ:0", {miz|forall b1 x1 b2 x2.
+    NUMSUM b1 x1 = NUMSUM b2 x2 <=> (b1 <=> b2) /\ x1 = x2
 proof
-  !(b1:bool) (b2:bool) (x1:num) (x2:num).
-      ((NUMSUM:bool->num->num) (b1:bool) (x1:num) =
-       (NUMSUM:bool->num->num) (b2:bool) (x2:num)) =
-      ((b1:bool) = (b2:bool) /\ (x1:num) = (x2:num)) [2]
-  proof
-    let b1 b2 be bool;
-    let x1 x2 be num;
-    (NUMSUM:bool->num->num) (b1:bool) (x1:num) =
-    (NUMSUM:bool->num->num) (b2:bool) (x2:num)
-    ==> (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num) [3]
+  let b1 be bool;
+  let x1 be num;
+  let b2 be bool;
+  let x2 be num;
+  now [forward]
+    assume NUMSUM b1 x1 = NUMSUM b2 x2 [hyp];
+    thus (b1 <=> b2) /\ x1 = x2
     proof
-      assume (NUMSUM:bool->num->num) (b1:bool) (x1:num) =
-             (NUMSUM:bool->num->num) (b2:bool) (x2:num) [4];
-      (b2:bool)
-      ==> (b1:bool)
-      ==> (EVEN:num->bool) ((SUC:num->num) (2 * (x1:num))) =
-          (EVEN:num->bool) ((SUC:num->num) (2 * (x2:num)))
-      ==> (SUC:num->num) (2 * (x1:num)) = (SUC:num->num) (2 * (x2:num))
-      ==> (T:bool) = (T:bool) /\ (x1:num) = (x2:num) [5]
-      proof
-        assume (b2:bool) [6];
-        assume (b1:bool) [7];
-        (SUC:num->num) (2 * (x1:num)) = (SUC:num->num) (2 * (x2:num))
-        ==> (x1:num) = (x2:num) [8]
-          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [SUC_INJ; EQ_MULT_LCANCEL; ARITH]),7,6;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EVEN; EVEN_DOUBLE]),7,6,8;
-      ~(b2:bool)
-      ==> (b1:bool)
-      ==> (EVEN:num->bool) ((SUC:num->num) (2 * (x1:num))) =
-          (EVEN:num->bool) (2 * (x2:num))
-      ==> (SUC:num->num) (2 * (x1:num)) = 2 * (x2:num)
-      ==> (T:bool) = (F:bool) /\ (x1:num) = (x2:num) [9]
-      proof
-        assume ~(b2:bool) [10];
-        assume (b1:bool) [11];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EVEN; EVEN_DOUBLE]),11,10;
-      (b2:bool)
-      ==> ~(b1:bool)
-      ==> (EVEN:num->bool) (2 * (x1:num)) =
-          (EVEN:num->bool) ((SUC:num->num) (2 * (x2:num)))
-      ==> 2 * (x1:num) = (SUC:num->num) (2 * (x2:num))
-      ==> (F:bool) = (T:bool) /\ (x1:num) = (x2:num) [12]
-      proof
-        assume (b2:bool) [13];
-        assume ~(b1:bool) [14];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [EVEN; EVEN_DOUBLE]),14,13;
-      ~(b2:bool)
-      ==> ~(b1:bool)
-      ==> (EVEN:num->bool) (2 * (x1:num)) =
-          (EVEN:num->bool) (2 * (x2:num))
-      ==> 2 * (x1:num) = 2 * (x2:num)
-      ==> (F:bool) = (F:bool) /\ (x1:num) = (x2:num) [15]
-      proof
-        assume ~(b2:bool) [16];
-        assume ~(b1:bool) [17];
-        2 * (x1:num) = 2 * (x2:num) ==> (x1:num) = (x2:num) [18]
-          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [SUC_INJ; EQ_MULT_LCANCEL; ARITH]),17,16;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EVEN; EVEN_DOUBLE]),17,16,18;
-      (EVEN:num->bool)
-      (if (b1:bool)
-       then (SUC:num->num) (2 * (x1:num))
-       else 2 * (x1:num)) =
-      (EVEN:num->bool)
-      (if (b2:bool)
-       then (SUC:num->num) (2 * (x2:num))
-       else 2 * (x2:num))
-      ==> (if (b1:bool)
-           then (SUC:num->num) (2 * (x1:num))
-           else 2 * (x1:num)) =
-          (if (b2:bool)
-           then (SUC:num->num) (2 * (x2:num))
-           else 2 * (x2:num))
-      ==> (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num) [19]
-        by MIZ3_HOL_BRANCHES [] 4 (REPEAT COND_CASES_TAC),5,9,12,15;
-      (if (b1:bool)
-       then (SUC:num->num) (2 * (x1:num))
-       else 2 * (x1:num)) =
-      (if (b2:bool)
-       then (SUC:num->num) (2 * (x2:num))
-       else 2 * (x2:num))
-      ==> (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num) [20]
-        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  (fun th -> then_ (MP_TAC th) (MP_TAC (AP_TERM (parse_term "EVEN") th)))),19;
-      (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num) [21]
-        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (REWRITE_RULE [NUMSUM]))),4,20;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,21;
-    (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num)
-    ==> (NUMSUM:bool->num->num) (b1:bool) (x1:num) =
-        (NUMSUM:bool->num->num) (b2:bool) (x2:num) [22]
-    proof
-      assume (b1:bool) = (b2:bool) /\ (x1:num) = (x2:num) [23];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),23;
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,22;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+      (if b1 then SUC (2 * x1) else 2 * x1) =
+      (if b2 then SUC (2 * x2) else 2 * x2) [fact] by REWRITE_RULE [NUMSUM], hyp;
+      (EVEN (SUC (2 * x1)) <=> EVEN (SUC (2 * x2)))
+      ==> SUC (2 * x1) = SUC (2 * x2)
+      ==> (true <=> true) /\ x1 = x2 [branch] by REWRITE_TAC [EVEN; EVEN_DOUBLE; SUC_INJ; EQ_MULT_LCANCEL; ARITH];
+      (EVEN (SUC (2 * x1)) <=> EVEN (2 * x2))
+      ==> SUC (2 * x1) = 2 * x2
+      ==> (true <=> false) /\ x1 = x2 [branch2] by REWRITE_TAC [EVEN; EVEN_DOUBLE];
+      (EVEN (2 * x1) <=> EVEN (SUC (2 * x2)))
+      ==> 2 * x1 = SUC (2 * x2)
+      ==> (false <=> true) /\ x1 = x2 [branch3] by REWRITE_TAC [EVEN; EVEN_DOUBLE];
+      (EVEN (2 * x1) <=> EVEN (2 * x2))
+      ==> 2 * x1 = 2 * x2
+      ==> (false <=> false) /\ x1 = x2 [branch4] by REWRITE_TAC [EVEN; EVEN_DOUBLE; SUC_INJ; EQ_MULT_LCANCEL; ARITH];
+      (EVEN (if b1 then SUC (2 * x1) else 2 * x1) <=>
+       EVEN (if b2 then SUC (2 * x2) else 2 * x2))
+      ==> (if b1 then SUC (2 * x1) else 2 * x1) =
+          (if b2 then SUC (2 * x2) else 2 * x2)
+      ==> (b1 <=> b2) /\ x1 = x2 [sufficient2] by REPEAT COND_CASES_TAC, branch, branch2, branch3, branch4;
+      (if b1 then SUC (2 * x1) else 2 * x1) =
+      (if b2 then SUC (2 * x2) else 2 * x2)
+      ==> (b1 <=> b2) /\ x1 = x2 [sufficient] by DISCH_THEN
+        (fun th -> then_ (MP_TAC th) (MP_TAC (AP_TERM `EVEN` th))), sufficient2;
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [backward]
+    assume (b1 <=> b2) /\ x1 = x2 [hyp10];
+    thus NUMSUM b1 x1 = NUMSUM b2 x2 by ASM_REWRITE_TAC [], hyp10;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let NUMSUM_DEST = new_specification
@@ -411,16 +330,17 @@ proof
     assume (INJN:num->num->A->bool) (n1:num) =
            (INJN:num->num->A->bool) (n2:num) [3];
     !(a:A).
-        (\(n:num) (a':A). (n:num) = (n1:num)) (n1:num) (a:A) =
-        (\(n:num) (a':A). (n:num) = (n2:num)) (n1:num) (a:A)
+        (\(n:num) (a:A). (n:num) = (n1:num)) (n1:num) (a:A) =
+        (\(n:num) (a:A). (n:num) = (n2:num)) (n1:num) (a:A)
         ==> (n1:num) = (n2:num) [4]
     proof
       let a be A;
-    qed by REWRITE_TAC [BETA_THM];
+    qed
+      from MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [BETA_THM])));
     (\(n:num) (a:A). (n:num) = (n1:num)) (n1:num) =
     (\(n:num) (a:A). (n:num) = (n2:num)) (n1:num)
     ==> (n1:num) = (n2:num) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (C AP_THM (parse_term "a:A")))),4;
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (C AP_THM (parse_term "a:A"))))),4;
     (n1:num) = (n2:num) [6]
       by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
   ((o) ((o) MP_TAC (C AP_THM (parse_term "n1:num"))) (REWRITE_RULE [INJN]))),3,5;
@@ -443,22 +363,18 @@ let INJA = new_definition
 
 let INJA_INJ = Miz3_inline.prove
  (`!a1 a2. (INJA a1 = INJA a2) <=> (a1:A = a2)`,
-  ("@binding:ind_types.ml:93:4:INJA_INJ:0", {miz|!(a1:A) (a2:A).
-    ((INJA:A->num->A->bool) (a1:A) = (INJA:A->num->A->bool) (a2:A)) =
-    (a1:A) =
-    (a2:A) [1]
+  ("@binding:ind_types.ml:93:4:INJA_INJ:0", {miz|!(a1:A) a2. (INJA a1 = INJA a2 <=> a1 = a2)
 proof
   let a1 a2 be A;
-  ((a1:A) = (a1:A)) = (a1:A) = (a2:A) ==> (a1:A) = (a2:A) [2]
-    by REWRITE_TAC [];
-  (!(x:A). ((x:A) = (a1:A)) = (x:A) = (a2:A)) ==> (a1:A) = (a2:A) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "a1:A")))),2;
-  !(x:A). ((x:A) = (a2:A)) = (x:A) = (a2:A) [4] by REWRITE_TAC [];
-  (a1:A) = (a2:A) ==> (!(x:A). ((x:A) = (a1:A)) = (x:A) = (a2:A)) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN SUBST1_TAC),4;
-  (!(x:A). ((x:A) = (a1:A)) = (x:A) = (a2:A)) = (a1:A) = (a2:A) [6]
-    by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INJA; FUN_EQ_THM]),6;
+  (forall x. x = a1 <=> x = a2) <=> a1 = a2 [sufficient]
+  proof
+    (forall x. x = a1 <=> x = a2) ==> a1 = a2 [forward] by (DISCH_THEN ((o) MP_TAC (SPEC `a1:A`)) THEN REWRITE_TAC []);
+    a1 = a2 ==> (forall x. x = a1 <=> x = a2) [backward]
+    proof
+      forall x. x = a2 <=> x = a2 [sufficient2] by REWRITE_TAC [];
+    qed by DISCH_THEN SUBST1_TAC, sufficient2;
+  qed by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [INJA; FUN_EQ_THM], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -470,66 +386,39 @@ let INJF = new_definition
 
 let INJF_INJ = Miz3_inline.prove
  (`!f1 f2. (INJF f1 :num->A->bool = INJF f2) <=> (f1 = f2)`,
-  ("@binding:ind_types.ml:106:4:INJF_INJ:0", {miz|!(f1:num->num->A->bool) (f2:num->num->A->bool).
-    ((INJF:(num->num->A->bool)->num->A->bool) (f1:num->num->A->bool) =
-     (INJF:(num->num->A->bool)->num->A->bool) (f2:num->num->A->bool)) =
-    (f1:num->num->A->bool) =
-    (f2:num->num->A->bool) [1]
+  ("@binding:ind_types.ml:106:4:INJF_INJ:0", {miz|!(f1:num->num->A->bool) f2. (INJF f1 = INJF f2 <=> f1 = f2)
 proof
   let f1 f2 be num->num->A->bool;
-  (INJF:(num->num->A->bool)->num->A->bool) (f1:num->num->A->bool) =
-  (INJF:(num->num->A->bool)->num->A->bool) (f2:num->num->A->bool)
-  ==> (f1:num->num->A->bool) = (f2:num->num->A->bool) [2]
-  proof
-    assume (INJF:(num->num->A->bool)->num->A->bool)
-           (f1:num->num->A->bool) =
-           (INJF:(num->num->A->bool)->num->A->bool)
-           (f2:num->num->A->bool) [3];
-    !(n:num) (m:num) (a:A).
-        (f1:num->num->A->bool) (n:num) (m:num) (a:A) =
-        (f2:num->num->A->bool) (n:num) (m:num) (a:A) [4]
+  now [forward]
+    assume INJF f1 = INJF f2 [hyp];
+    thus f1 = f2
     proof
-      let n m be num;
-      let a be A;
-      (\(n':num).
-           (f1:num->num->A->bool) ((NUMFST:num->num) (n':num))
-           ((NUMSND:num->num) (n':num)))
-      ((NUMPAIR:num->num->num) (n:num) (m:num))
-      (a:A) =
-      (\(n':num).
-           (f2:num->num->A->bool) ((NUMFST:num->num) (n':num))
-           ((NUMSND:num->num) (n':num)))
-      ((NUMPAIR:num->num->num) (n:num) (m:num))
-      (a:A)
-      ==> (f1:num->num->A->bool) (n:num) (m:num) (a:A) =
-          (f2:num->num->A->bool) (n:num) (m:num) (a:A) [5]
-        by REWRITE_TAC [NUMPAIR_DEST];
-      (\(n':num).
-           (f1:num->num->A->bool) ((NUMFST:num->num) (n':num))
-           ((NUMSND:num->num) (n':num))) =
-      (\(n':num).
-           (f2:num->num->A->bool) ((NUMFST:num->num) (n':num))
-           ((NUMSND:num->num) (n':num)))
-      ==> (f1:num->num->A->bool) (n:num) (m:num) (a:A) =
-          (f2:num->num->A->bool) (n:num) (m:num) (a:A) [6] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  ((o) ((o) MP_TAC (C AP_THM (parse_term "a:A")))
-     (C AP_THM (parse_term "NUMPAIR n m")))),5;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (REWRITE_RULE [INJF]))),3,6;
-    !(x:num) (x':num) (x'':A).
-        (f1:num->num->A->bool) (x:num) (x':num) (x'':A) =
-        (f2:num->num->A->bool) (x:num) (x':num) (x'':A) [7] by MIZ3_HOL_BRANCHES [""] 1 (MAP_EVERY X_GEN_TAC
-  [parse_term "n:num"; parse_term "m:num"; parse_term "a:A"]),3,4;
-    (f1:num->num->A->bool) = (f2:num->num->A->bool) [8]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FUN_EQ_THM]),3,7;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,8;
-  (f1:num->num->A->bool) = (f2:num->num->A->bool)
-  ==> (INJF:(num->num->A->bool)->num->A->bool) (f1:num->num->A->bool) =
-      (INJF:(num->num->A->bool)->num->A->bool) (f2:num->num->A->bool) [9]
-  proof
-    assume (f1:num->num->A->bool) = (f2:num->num->A->bool) [10];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),10;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,9;
+      forall x x' x''. f1 x x' x'' <=> f2 x x' x'' [sufficient]
+      proof
+        now [sufficient2]
+          let n m be num;
+          let a be A;
+          thus f1 n m a <=> f2 n m a
+          proof
+            (\n. f1 (NUMFST n) (NUMSND n)) = (\n. f2 (NUMFST n) (NUMSND n)) [fact] by REWRITE_RULE [INJF], hyp;
+            ((\n. f1 (NUMFST n) (NUMSND n)) (NUMPAIR n m) a <=>
+             (\n. f2 (NUMFST n) (NUMSND n)) (NUMPAIR n m) a)
+            ==> (f1 n m a <=> f2 n m a) [sufficient4] by REWRITE_TAC [NUMPAIR_DEST];
+            (\n. f1 (NUMFST n) (NUMSND n)) = (\n. f2 (NUMFST n) (NUMSND n))
+            ==> (f1 n m a <=> f2 n m a) [sufficient3] by DISCH_THEN
+              ((o) ((o) MP_TAC (C AP_THM `a:A`))
+                 (C AP_THM `NUMPAIR n m`)), sufficient4;
+          qed by MATCH_MP_TAC, sufficient3, fact;
+        end;
+      qed by MAP_EVERY X_GEN_TAC
+        [`n:num`; `m:num`; `a:A`], hyp, sufficient2;
+    qed by REWRITE_TAC [FUN_EQ_THM], sufficient;
+  end;
+  now [backward]
+    assume f1 = f2 [hyp2];
+    thus INJF f1 = INJF f2 by ASM_REWRITE_TAC [], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -543,122 +432,59 @@ let INJP = new_definition
 let INJP_INJ = Miz3_inline.prove
  (`!(f1:num->A->bool) f1' f2 f2'.
         (INJP f1 f2 = INJP f1' f2') <=> (f1 = f1') /\ (f2 = f2')`,
-  ("@binding:ind_types.ml:123:4:INJP_INJ:0", {miz|!(f1:num->A->bool) (f1':num->A->bool) (f2:num->A->bool) 
-    (f2':num->A->bool).
-    ((INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-     (f1:num->A->bool)
-     (f2:num->A->bool) =
-     (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-     (f1':num->A->bool)
-     (f2':num->A->bool)) =
-    ((f1:num->A->bool) = (f1':num->A->bool) /\
-     (f2:num->A->bool) = (f2':num->A->bool)) [1]
+  ("@binding:ind_types.ml:123:4:INJP_INJ:0", {miz|!(f1:num->A->bool) f1' f2 f2'. (INJP f1 f2 = INJP f1' f2' <=> f1 = f1' /\ f2 = f2')
 proof
   let f1 f1' f2 f2' be num->A->bool;
-  (INJP:(num->A->bool)->(num->A->bool)->num->A->bool) (f1:num->A->bool)
-  (f2:num->A->bool) =
-  (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-  (f1':num->A->bool)
-  (f2':num->A->bool)
-  ==> (f1:num->A->bool) = (f1':num->A->bool) /\
-      (f2:num->A->bool) = (f2':num->A->bool) [2]
-  proof
-    assume (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-           (f1:num->A->bool)
-           (f2:num->A->bool) =
-           (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-           (f1':num->A->bool)
-           (f2':num->A->bool) [3];
-    !(n:num).
-        (f1:num->A->bool) (n:num) = (f1':num->A->bool) (n:num) /\
-        (f2:num->A->bool) (n:num) = (f2':num->A->bool) (n:num) [4]
+  now [forward]
+    assume INJP f1 f2 = INJP f1' f2' [hyp];
+    thus f1 = f1' /\ f2 = f2'
     proof
-      let n be num;
-      (\(n':num) (a:A).
-           if (NUMLEFT:num->bool) (n':num)
-           then (f1:num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A)
-           else (f2:num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A))
-      ((NUMSUM:bool->num->num) (F:bool) (n:num)) =
-      (\(n':num) (a:A).
-           if (NUMLEFT:num->bool) (n':num)
-           then (f1':num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A)
-           else (f2':num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A))
-      ((NUMSUM:bool->num->num) (F:bool) (n:num))
-      ==> (\(n':num) (a:A).
-               if (NUMLEFT:num->bool) (n':num)
-               then (f1:num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                    (a:A)
-               else (f2:num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                    (a:A))
-          ((NUMSUM:bool->num->num) (T:bool) (n:num)) =
-          (\(n':num) (a:A).
-               if (NUMLEFT:num->bool) (n':num)
-               then (f1':num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                    (a:A)
-               else (f2':num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                    (a:A))
-          ((NUMSUM:bool->num->num) (T:bool) (n:num))
-      ==> (f1:num->A->bool) (n:num) = (f1':num->A->bool) (n:num) /\
-          (f2:num->A->bool) (n:num) = (f2':num->A->bool) (n:num) [5]
-        by ASM_SIMP_TAC [NUMSUM_DEST; ETA_AX];
-      (!(b:bool).
-           (\(n':num) (a:A).
-                if (NUMLEFT:num->bool) (n':num)
-                then (f1:num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                     (a:A)
-                else (f2:num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                     (a:A))
-           ((NUMSUM:bool->num->num) (b:bool) (n:num)) =
-           (\(n':num) (a:A).
-                if (NUMLEFT:num->bool) (n':num)
-                then (f1':num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                     (a:A)
-                else (f2':num->A->bool) ((NUMRIGHT:num->num) (n':num))
-                     (a:A))
-           ((NUMSUM:bool->num->num) (b:bool) (n:num)))
-      ==> (f1:num->A->bool) (n:num) = (f1':num->A->bool) (n:num) /\
-          (f2:num->A->bool) (n:num) = (f2':num->A->bool) (n:num) [6] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  (fun th ->
-     then_ (MP_TAC (SPEC (parse_term "T") th))
-       (MP_TAC (SPEC (parse_term "F") th)))),5;
-      (\(n':num) (a:A).
-           if (NUMLEFT:num->bool) (n':num)
-           then (f1:num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A)
-           else (f2:num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A)) =
-      (\(n':num) (a:A).
-           if (NUMLEFT:num->bool) (n':num)
-           then (f1':num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A)
-           else (f2':num->A->bool) ((NUMRIGHT:num->num) (n':num)) (a:A))
-      ==> (f1:num->A->bool) (n:num) = (f1':num->A->bool) (n:num) /\
-          (f2:num->A->bool) (n:num) = (f2':num->A->bool) (n:num) [7] by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  ((o) ((o) MP_TAC (GEN (parse_term "b:bool")))
-     (C AP_THM (parse_term "NUMSUM b n")))),6;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (REWRITE_RULE [INJP]))),3,7;
-    !(x:num).
-        (f1:num->A->bool) (x:num) = (f1':num->A->bool) (x:num) /\
-        (f2:num->A->bool) (x:num) = (f2':num->A->bool) (x:num) [8]
-      by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "n:num")),3,4;
-    (!(x:num). (f1:num->A->bool) (x:num) = (f1':num->A->bool) (x:num)) /\
-    (!(x:num). (f2:num->A->bool) (x:num) = (f2':num->A->bool) (x:num)) [9]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [AND_FORALL_THM]),3,8;
-    (f1:num->A->bool) = (f1':num->A->bool) /\
-    (f2:num->A->bool) = (f2':num->A->bool) [10]
-      by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [FUN_EQ_THM]),3,9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,10;
-  (f1:num->A->bool) = (f1':num->A->bool) /\
-  (f2:num->A->bool) = (f2':num->A->bool)
-  ==> (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-      (f1:num->A->bool)
-      (f2:num->A->bool) =
-      (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-      (f1':num->A->bool)
-      (f2':num->A->bool) [11]
-  proof
-    assume (f1:num->A->bool) = (f1':num->A->bool) /\
-           (f2:num->A->bool) = (f2':num->A->bool) [12];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),12;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,11;
+      (forall x. f1 x = f1' x) /\ (forall x. f2 x = f2' x) [sufficient]
+      proof
+        forall x. f1 x = f1' x /\ f2 x = f2' x [sufficient2]
+        proof
+          now [sufficient3]
+            let n be num;
+            thus f1 n = f1' n /\ f2 n = f2' n
+            proof
+              (\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a) =
+              (\n a. if NUMLEFT n then f1' (NUMRIGHT n) a else f2' (NUMRIGHT n) a) [fact] by REWRITE_RULE [INJP], hyp;
+              (\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a)
+              (NUMSUM false n) =
+              (\n a. if NUMLEFT n then f1' (NUMRIGHT n) a else f2' (NUMRIGHT n) a)
+              (NUMSUM false n)
+              ==> (\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a)
+                  (NUMSUM true n) =
+                  (\n a.
+                       if NUMLEFT n then f1' (NUMRIGHT n) a else f2' (NUMRIGHT n) a)
+                  (NUMSUM true n)
+              ==> f1 n = f1' n /\ f2 n = f2' n [sufficient6] by ASM_SIMP_TAC [NUMSUM_DEST; ETA_AX];
+              (forall b.
+                   (\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a)
+                   (NUMSUM b n) =
+                   (\n a.
+                        if NUMLEFT n then f1' (NUMRIGHT n) a else f2' (NUMRIGHT n) a)
+                   (NUMSUM b n))
+              ==> f1 n = f1' n /\ f2 n = f2' n [sufficient5] by DISCH_THEN
+                (fun th ->
+                   then_ (MP_TAC (SPEC `T` th))
+                     (MP_TAC (SPEC `F` th))), sufficient6;
+              (\n a. if NUMLEFT n then f1 (NUMRIGHT n) a else f2 (NUMRIGHT n) a) =
+              (\n a. if NUMLEFT n then f1' (NUMRIGHT n) a else f2' (NUMRIGHT n) a)
+              ==> f1 n = f1' n /\ f2 n = f2' n [sufficient4] by DISCH_THEN
+                ((o) ((o) MP_TAC (GEN `b:bool`))
+                   (C AP_THM `NUMSUM b n`)), sufficient5;
+            qed by MATCH_MP_TAC, sufficient4, fact;
+          end;
+        qed by X_GEN_TAC `n:num`, hyp, sufficient3;
+      qed by REWRITE_TAC [AND_FORALL_THM], sufficient2;
+    qed by ONCE_REWRITE_TAC [FUN_EQ_THM], sufficient;
+  end;
+  now [backward]
+    assume f1 = f1' /\ f2 = f2' [hyp2];
+    thus INJP f1 f2 = INJP f1' f2' by ASM_REWRITE_TAC [], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -674,10 +500,7 @@ let ZBOT = new_definition
 
 let ZCONSTR_ZBOT = Miz3_inline.prove
  (`!c i r. ~(ZCONSTR c i r :num->A->bool = ZBOT)`,
-  ("@binding:ind_types.ml:144:4:ZCONSTR_ZBOT:0", {miz|!(c:num) (i:A) (r:num->num->A->bool).
-    ~((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c:num) (i:A)
-      (r:num->num->A->bool) =
-      (ZBOT:num->A->bool)) [1] by REWRITE_TAC [ZCONSTR; ZBOT; INJP_INJ; INJN_INJ; NOT_SUC];
+  ("@binding:ind_types.ml:144:4:ZCONSTR_ZBOT:0", {miz|!c (i:A) r. (~(ZCONSTR c i r = ZBOT)) by REWRITE_TAC [ZCONSTR; ZBOT; INJP_INJ; INJN_INJ; NOT_SUC];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -711,64 +534,32 @@ let CONSTR = new_definition
 let MK_REC_INJ = Miz3_inline.prove
  (`!x y. (_mk_rec x :(A)recspace = _mk_rec y)
          ==> (ZRECSPACE x /\ ZRECSPACE y ==> (x = y))`,
-  ("@binding:ind_types.ml:176:4:MK_REC_INJ:0", {miz|!(x:num->A->bool) (y:num->A->bool).
-    (_mk_rec:(num->A->bool)->(A)recspace) (x:num->A->bool) =
-    (_mk_rec:(num->A->bool)->(A)recspace) (y:num->A->bool)
-    ==> (ZRECSPACE:(num->A->bool)->bool) (x:num->A->bool) /\
-        (ZRECSPACE:(num->A->bool)->bool) (y:num->A->bool)
-    ==> (x:num->A->bool) = (y:num->A->bool) [1]
+  ("@binding:ind_types.ml:176:4:MK_REC_INJ:0", {miz|!(x:num->A->bool) y. (_mk_rec x = _mk_rec y ==> ZRECSPACE x /\ ZRECSPACE y ==> x = y)
 proof
   let x y be num->A->bool;
-  assume (_mk_rec:(num->A->bool)->(A)recspace) (x:num->A->bool) =
-         (_mk_rec:(num->A->bool)->(A)recspace) (y:num->A->bool) [2];
-  (_dest_rec:(A)recspace->num->A->bool)
-  ((_mk_rec:(num->A->bool)->(A)recspace) (x:num->A->bool)) =
-  (_dest_rec:(A)recspace->num->A->bool)
-  ((_mk_rec:(num->A->bool)->(A)recspace) (y:num->A->bool)) [3]
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),2;
-  (_dest_rec:(A)recspace->num->A->bool)
-  ((_mk_rec:(num->A->bool)->(A)recspace) (x:num->A->bool)) =
-  (x:num->A->bool) /\
-  (_dest_rec:(A)recspace->num->A->bool)
-  ((_mk_rec:(num->A->bool)->(A)recspace) (y:num->A->bool)) =
-  (y:num->A->bool)
-  ==> (x:num->A->bool) = (y:num->A->bool) [4]
-    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [GSYM th])),2,3;
-qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [snd recspace_tydef]),2,4;
+  assume _mk_rec x = _mk_rec y [hyp];
+  _dest_rec (_mk_rec x) = x /\ _dest_rec (_mk_rec y) = y ==> x = y [sufficient] by (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [GSYM th]) THEN ASM_REWRITE_TAC []), hyp;
+qed by REWRITE_TAC [snd recspace_tydef], sufficient;
 |miz}));;
 
 let DEST_REC_INJ = Miz3_inline.prove
  (`!x y. (_dest_rec x = _dest_rec y) <=> (x:(A)recspace = y)`,
-  ("@binding:ind_types.ml:184:4:DEST_REC_INJ:0", {miz|!(x:(A)recspace) (y:(A)recspace).
-    ((_dest_rec:(A)recspace->num->A->bool) (x:(A)recspace) =
-     (_dest_rec:(A)recspace->num->A->bool) (y:(A)recspace)) =
-    (x:(A)recspace) =
-    (y:(A)recspace) [1]
+  ("@binding:ind_types.ml:184:4:DEST_REC_INJ:0", {miz|!(x:(A)recspace) y. (_dest_rec x = _dest_rec y <=> x = y)
 proof
   let x y be (A)recspace;
-  (_dest_rec:(A)recspace->num->A->bool) (x:(A)recspace) =
-  (_dest_rec:(A)recspace->num->A->bool) (y:(A)recspace)
-  ==> (x:(A)recspace) = (y:(A)recspace) [2]
-  proof
-    assume (_dest_rec:(A)recspace->num->A->bool) (x:(A)recspace) =
-           (_dest_rec:(A)recspace->num->A->bool) (y:(A)recspace) [3];
-    (_mk_rec:(num->A->bool)->(A)recspace)
-    ((_dest_rec:(A)recspace->num->A->bool) (x:(A)recspace)) =
-    (_mk_rec:(num->A->bool)->(A)recspace)
-    ((_dest_rec:(A)recspace->num->A->bool) (y:(A)recspace))
-    ==> (x:(A)recspace) = (y:(A)recspace) [4]
-      by REWRITE_TAC [fst recspace_tydef];
-    (x:(A)recspace) = (y:(A)recspace) [5]
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
-  ((o) MP_TAC (AP_TERM (parse_term "_mk_rec:(num->A->bool)->(A)recspace")))),3,4;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,5;
-  (x:(A)recspace) = (y:(A)recspace)
-  ==> (_dest_rec:(A)recspace->num->A->bool) (x:(A)recspace) =
-      (_dest_rec:(A)recspace->num->A->bool) (y:(A)recspace) [6]
-  proof
-    assume (x:(A)recspace) = (y:(A)recspace) [7];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),7;
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,6;
+  now [forward]
+    assume _dest_rec x = _dest_rec y [hyp];
+    thus x = y
+    proof
+      _mk_rec (_dest_rec x) = _mk_rec (_dest_rec y) [fact] by AP_TERM `_mk_rec:(num->A->bool)->(A)recspace`, hyp;
+      _mk_rec (_dest_rec x) = _mk_rec (_dest_rec y) ==> x = y [sufficient] by REWRITE_TAC [fst recspace_tydef];
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [backward]
+    assume x = y [hyp2];
+    thus _dest_rec x = _dest_rec y by ASM_REWRITE_TAC [], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -777,328 +568,83 @@ qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,6;
 
 let CONSTR_BOT = Miz3_inline.prove
  (`!c i r. ~(CONSTR c i r :(A)recspace = BOTTOM)`,
-  ("@binding:ind_types.ml:195:4:CONSTR_BOT:0", {miz|!(c:num) (i:A) (r:num->(A)recspace).
-    ~((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num) (i:A)
-      (r:num->(A)recspace) =
-      (BOTTOM:(A)recspace)) [1]
+  ("@binding:ind_types.ml:195:4:CONSTR_BOT:0", {miz|!c (i:A) r. (~(CONSTR c i r = BOTTOM))
 proof
   let c be num;
   let i be A;
   let r be num->(A)recspace;
-  !(n:num).
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((\(n':num).
-            (_dest_rec:(A)recspace->num->A->bool)
-            ((r:num->(A)recspace) (n':num)))
-      (n:num)) [2]
-    by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
-  (ZRECSPACE:(num->A->bool)->bool)
-  ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c:num) (i:A)
-  (\(n:num).
-       (_dest_rec:(A)recspace->num->A->bool)
-       ((r:num->(A)recspace) (n:num)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES)),2;
-  ((ZRECSPACE:(num->A->bool)->bool)
-   ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c:num) (i:A)
-   (\(n:num).
-        (_dest_rec:(A)recspace->num->A->bool)
-        ((r:num->(A)recspace) (n:num)))) /\
-   (ZRECSPACE:(num->A->bool)->bool) (ZBOT:num->A->bool)
-   ==> (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c:num)
-       (i:A)
-       (\(n:num).
-            (_dest_rec:(A)recspace->num->A->bool)
-            ((r:num->(A)recspace) (n:num))) =
-       (ZBOT:num->A->bool))
-  ==> (F:bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ZCONSTR_ZBOT; ZRECSPACE_RULES]),3;
-  ~((_mk_rec:(num->A->bool)->(A)recspace)
-    ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c:num) (i:A)
-    (\(n:num).
-         (_dest_rec:(A)recspace->num->A->bool)
-         ((r:num->(A)recspace) (n:num)))) =
-    (_mk_rec:(num->A->bool)->(A)recspace) (ZBOT:num->A->bool)) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP MK_REC_INJ))),4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONSTR; BOTTOM]),5;
+  forall n. ZRECSPACE ((\n. _dest_rec (r n)) n) [sufficient4] by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
+  ZRECSPACE (ZCONSTR c i (\n. _dest_rec (r n))) [sufficient3] by MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES), sufficient4;
+  ((ZRECSPACE :(num->A->bool)->bool) (ZCONSTR c i (\n. _dest_rec (r n))) /\
+   (ZRECSPACE :(num->A->bool)->bool) ZBOT
+   ==> ZCONSTR c i (\n. _dest_rec (r n)) = ZBOT)
+  ==> false [sufficient2] by REWRITE_TAC [ZCONSTR_ZBOT; ZRECSPACE_RULES], sufficient3;
+  ~(_mk_rec (ZCONSTR c i (\n. _dest_rec (r n))) = _mk_rec ZBOT) [sufficient] by DISCH_THEN ((o) MP_TAC (MATCH_MP MK_REC_INJ)), sufficient2;
+qed by REWRITE_TAC [CONSTR; BOTTOM], sufficient;
 |miz}));;
 
 let CONSTR_INJ = Miz3_inline.prove
  (`!c1 i1 r1 c2 i2 r2. (CONSTR c1 i1 r1 :(A)recspace = CONSTR c2 i2 r2) <=>
                        (c1 = c2) /\ (i1 = i2) /\ (r1 = r2)`,
-  ("@binding:ind_types.ml:203:4:CONSTR_INJ:0", {miz|!(c1:num) (i1:A) (r1:num->(A)recspace) (c2:num) (i2:A) 
-    (r2:num->(A)recspace).
-    ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c1:num) (i1:A)
-     (r1:num->(A)recspace) =
-     (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c2:num) (i2:A)
-     (r2:num->(A)recspace)) =
-    ((c1:num) = (c2:num) /\
-     (i1:A) = (i2:A) /\
-     (r1:num->(A)recspace) = (r2:num->(A)recspace)) [1]
+  ("@binding:ind_types.ml:203:4:CONSTR_INJ:0", {miz|!c1 (i1:A) r1 c2 i2 r2. (CONSTR c1 i1 r1 = CONSTR c2 i2 r2 <=> c1 = c2 /\ i1 = i2 /\ r1 = r2)
 proof
-  !(c1:num) (c2:num) (i1:A) (i2:A) (r1:num->(A)recspace) 
-      (r2:num->(A)recspace).
-      ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c1:num) (i1:A)
-       (r1:num->(A)recspace) =
-       (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c2:num) (i2:A)
-       (r2:num->(A)recspace)) =
-      ((c1:num) = (c2:num) /\
-       (i1:A) = (i2:A) /\
-       (r1:num->(A)recspace) = (r2:num->(A)recspace)) [2]
-  proof
-    let c1 c2 be num;
-    let i1 i2 be A;
-    let r1 r2 be num->(A)recspace;
-    (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c1:num) (i1:A)
-    (r1:num->(A)recspace) =
-    (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c2:num) (i2:A)
-    (r2:num->(A)recspace)
-    ==> (c1:num) = (c2:num) /\
-        (i1:A) = (i2:A) /\
-        (r1:num->(A)recspace) = (r2:num->(A)recspace) [3]
+  let c1 be num;
+  let i1 be A;
+  let r1 be num->(A)recspace;
+  let c2 be num;
+  let i2 be A;
+  let r2 be num->(A)recspace;
+  now [forward]
+    assume CONSTR c1 i1 r1 = CONSTR c2 i2 r2 [hyp];
+    thus c1 = c2 /\ i1 = i2 /\ r1 = r2
     proof
-      assume (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c1:num)
-             (i1:A)
-             (r1:num->(A)recspace) =
-             (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c2:num)
-             (i2:A)
-             (r2:num->(A)recspace) [4];
-      !(n:num).
-          (ZRECSPACE:(num->A->bool)->bool)
-          ((\(n':num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r1:num->(A)recspace) (n':num)))
-          (n:num)) [5]
-        by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-       (i1:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r1:num->(A)recspace) (n:num)))) [6]
-        by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES)),5;
-      !(n:num).
-          (ZRECSPACE:(num->A->bool)->bool)
-          ((\(n':num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r2:num->(A)recspace) (n':num)))
-          (n:num)) [7]
-        by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-       (i2:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r2:num->(A)recspace) (n:num)))) [8]
-        by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES)),7;
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-       (i1:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r1:num->(A)recspace) (n:num)))) /\
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-       (i2:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r2:num->(A)recspace) (n:num)))) [9]
-        by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),6,8;
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-       (i1:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r1:num->(A)recspace) (n:num)))) /\
-      (ZRECSPACE:(num->A->bool)->bool)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-       (i2:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r2:num->(A)recspace) (n:num))))
-      ==> ((ZRECSPACE:(num->A->bool)->bool)
-           ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-            (c1:num)
-            (i1:A)
-           (\(n:num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r1:num->(A)recspace) (n:num)))) /\
-           (ZRECSPACE:(num->A->bool)->bool)
-           ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-            (c2:num)
-            (i2:A)
-           (\(n:num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r2:num->(A)recspace) (n:num))))
-           ==> (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-               (c1:num)
-               (i1:A)
-               (\(n:num).
-                    (_dest_rec:(A)recspace->num->A->bool)
-                    ((r1:num->(A)recspace) (n:num))) =
-               (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-               (c2:num)
-               (i2:A)
-               (\(n:num).
-                    (_dest_rec:(A)recspace->num->A->bool)
-                    ((r2:num->(A)recspace) (n:num))))
-      ==> (c1:num) = (c2:num) /\
-          (i1:A) = (i2:A) /\
-          (r1:num->(A)recspace) = (r2:num->(A)recspace) [10]
+      _mk_rec (ZCONSTR c1 i1 (\n. _dest_rec (r1 n))) =
+      _mk_rec (ZCONSTR c2 i2 (\n. _dest_rec (r2 n))) [fact] by REWRITE_RULE [CONSTR], hyp;
+      _mk_rec (ZCONSTR c1 i1 (\n. _dest_rec (r1 n))) =
+      _mk_rec (ZCONSTR c2 i2 (\n. _dest_rec (r2 n)))
+      ==> c1 = c2 /\ i1 = i2 /\ r1 = r2 [sufficient]
       proof
-        assume (ZRECSPACE:(num->A->bool)->bool)
-               ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-                (c1:num)
-                (i1:A)
-               (\(n:num).
-                    (_dest_rec:(A)recspace->num->A->bool)
-                    ((r1:num->(A)recspace) (n:num)))) /\
-               (ZRECSPACE:(num->A->bool)->bool)
-               ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-                (c2:num)
-                (i2:A)
-               (\(n:num).
-                    (_dest_rec:(A)recspace->num->A->bool)
-                    ((r2:num->(A)recspace) (n:num)))) [11];
-        (SUC:num->num) (c1:num) = (SUC:num->num) (c2:num) /\
-        (i1:A) = (i2:A) /\
-        (!(x:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r1:num->(A)recspace) (x:num)) =
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r2:num->(A)recspace) (x:num)))
-        ==> (c1:num) = (c2:num) /\
-            (i1:A) = (i2:A) /\
-            (!(x:num).
-                 (r1:num->(A)recspace) (x:num) =
-                 (r2:num->(A)recspace) (x:num)) [12]
-          by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [SUC_INJ; DEST_REC_INJ]),11;
-        (SUC:num->num) (c1:num) = (SUC:num->num) (c2:num) /\
-        (i1:A) = (i2:A) /\
-        (!(x:num).
-             (\(n:num).
-                  (_dest_rec:(A)recspace->num->A->bool)
-                  ((r1:num->(A)recspace) (n:num)))
-             (x:num) =
-             (\(n:num).
-                  (_dest_rec:(A)recspace->num->A->bool)
-                  ((r2:num->(A)recspace) (n:num)))
-             (x:num))
-        ==> (c1:num) = (c2:num) /\
-            (i1:A) = (i2:A) /\
-            (!(x:num).
-                 (r1:num->(A)recspace) (x:num) =
-                 (r2:num->(A)recspace) (x:num)) [13]
-          by MIZ3_HOL_BRANCHES [""] 1 (BETA_TAC),11,12;
-        (SUC:num->num) (c1:num) = (SUC:num->num) (c2:num) /\
-        (i1:A) = (i2:A) /\
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r1:num->(A)recspace) (n:num))) =
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r2:num->(A)recspace) (n:num)))
-        ==> (c1:num) = (c2:num) /\
-            (i1:A) = (i2:A) /\
-            (r1:num->(A)recspace) = (r2:num->(A)recspace) [14]
-          by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [FUN_EQ_THM]),11,13;
-        (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-        ((INJN:num->num->A->bool) ((SUC:num->num) (c1:num)))
-        ((INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-         ((INJA:A->num->A->bool) (i1:A))
-        ((INJF:(num->num->A->bool)->num->A->bool)
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r1:num->(A)recspace) (n:num))))) =
-        (INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-        ((INJN:num->num->A->bool) ((SUC:num->num) (c2:num)))
-        ((INJP:(num->A->bool)->(num->A->bool)->num->A->bool)
-         ((INJA:A->num->A->bool) (i2:A))
-        ((INJF:(num->num->A->bool)->num->A->bool)
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r2:num->(A)recspace) (n:num)))))
-        ==> (c1:num) = (c2:num) /\
-            (i1:A) = (i2:A) /\
-            (r1:num->(A)recspace) = (r2:num->(A)recspace) [15]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INJP_INJ; INJN_INJ; INJF_INJ; INJA_INJ]),11,14;
-        (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-        (i1:A)
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r1:num->(A)recspace) (n:num))) =
-        (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-        (i2:A)
-        (\(n:num).
-             (_dest_rec:(A)recspace->num->A->bool)
-             ((r2:num->(A)recspace) (n:num)))
-        ==> (c1:num) = (c2:num) /\
-            (i1:A) = (i2:A) /\
-            (r1:num->(A)recspace) = (r2:num->(A)recspace) [16]
-          by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ZCONSTR]),11,15;
-      qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),11,16;
-      ((ZRECSPACE:(num->A->bool)->bool)
-       ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-        (i1:A)
-       (\(n:num).
-            (_dest_rec:(A)recspace->num->A->bool)
-            ((r1:num->(A)recspace) (n:num)))) /\
-       (ZRECSPACE:(num->A->bool)->bool)
-       ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-        (i2:A)
-       (\(n:num).
-            (_dest_rec:(A)recspace->num->A->bool)
-            ((r2:num->(A)recspace) (n:num))))
-       ==> (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-           (i1:A)
-           (\(n:num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r1:num->(A)recspace) (n:num))) =
-           (ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-           (i2:A)
-           (\(n:num).
-                (_dest_rec:(A)recspace->num->A->bool)
-                ((r2:num->(A)recspace) (n:num))))
-      ==> (c1:num) = (c2:num) /\
-          (i1:A) = (i2:A) /\
-          (r1:num->(A)recspace) = (r2:num->(A)recspace) [17]
-        by MIZ3_HOL_BRANCHES [] 2 (W ((o) ((o) (C SUBGOAL_THEN ASSUME_TAC) (funpow 2 lhand)) snd)),9,10;
-      (_mk_rec:(num->A->bool)->(A)recspace)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c1:num)
-       (i1:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r1:num->(A)recspace) (n:num)))) =
-      (_mk_rec:(num->A->bool)->(A)recspace)
-      ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool) (c2:num)
-       (i2:A)
-      (\(n:num).
-           (_dest_rec:(A)recspace->num->A->bool)
-           ((r2:num->(A)recspace) (n:num))))
-      ==> (c1:num) = (c2:num) /\
-          (i1:A) = (i2:A) /\
-          (r1:num->(A)recspace) = (r2:num->(A)recspace) [18]
-        by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP MK_REC_INJ))),17;
-      (c1:num) = (c2:num) /\
-      (i1:A) = (i2:A) /\
-      (r1:num->(A)recspace) = (r2:num->(A)recspace) [19]
-        by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (REWRITE_RULE [CONSTR]))),4,18;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),4,19;
-    (c1:num) = (c2:num) /\
-    (i1:A) = (i2:A) /\
-    (r1:num->(A)recspace) = (r2:num->(A)recspace)
-    ==> (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c1:num)
-        (i1:A)
-        (r1:num->(A)recspace) =
-        (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c2:num)
-        (i2:A)
-        (r2:num->(A)recspace) [20]
-    proof
-      assume (c1:num) = (c2:num) /\
-             (i1:A) = (i2:A) /\
-             (r1:num->(A)recspace) = (r2:num->(A)recspace) [21];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),21;
-  qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),3,20;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+        (ZRECSPACE (ZCONSTR c1 i1 (\n. _dest_rec (r1 n))) /\
+         ZRECSPACE (ZCONSTR c2 i2 (\n. _dest_rec (r2 n)))
+         ==> ZCONSTR c1 i1 (\n. _dest_rec (r1 n)) =
+             ZCONSTR c2 i2 (\n. _dest_rec (r2 n)))
+        ==> c1 = c2 /\ i1 = i2 /\ r1 = r2 [sufficient2]
+        proof
+          ZRECSPACE (ZCONSTR c1 i1 (\n. _dest_rec (r1 n))) /\
+          ZRECSPACE (ZCONSTR c2 i2 (\n. _dest_rec (r2 n))) [fact2]
+          proof
+            thus ZRECSPACE (ZCONSTR c1 i1 (\n. _dest_rec (r1 n)))
+            proof
+              forall n. ZRECSPACE ((\n. _dest_rec (r1 n)) n) [sufficient8] by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
+            qed by MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES), sufficient8;
+            thus ZRECSPACE (ZCONSTR c2 i2 (\n. _dest_rec (r2 n)))
+            proof
+              forall n. ZRECSPACE ((\n. _dest_rec (r2 n)) n) [sufficient7] by REWRITE_TAC [fst recspace_tydef; snd recspace_tydef];
+            qed by MATCH_MP_TAC (CONJUNCT2 ZRECSPACE_RULES), sufficient7;
+          end;
+          SUC c1 = SUC c2 /\
+          i1 = i2 /\
+          (forall x. (\n. _dest_rec (r1 n)) x = (\n. _dest_rec (r2 n)) x)
+          ==> c1 = c2 /\ i1 = i2 /\ (forall x. r1 x = r2 x) [sufficient6] by (BETA_TAC THEN REWRITE_TAC [SUC_INJ; DEST_REC_INJ]), fact2;
+          SUC c1 = SUC c2 /\
+          i1 = i2 /\
+          (\n. _dest_rec (r1 n)) = (\n. _dest_rec (r2 n))
+          ==> c1 = c2 /\ i1 = i2 /\ r1 = r2 [sufficient5] by ONCE_REWRITE_TAC [FUN_EQ_THM], sufficient6;
+          INJP (INJN (SUC c1)) (INJP (INJA i1) (INJF (\n. _dest_rec (r1 n)))) =
+          INJP (INJN (SUC c2)) (INJP (INJA i2) (INJF (\n. _dest_rec (r2 n))))
+          ==> c1 = c2 /\ i1 = i2 /\ r1 = r2 [sufficient4] by REWRITE_TAC [INJP_INJ; INJN_INJ; INJF_INJ; INJA_INJ], sufficient5;
+          ZCONSTR c1 i1 (\n. _dest_rec (r1 n)) =
+          ZCONSTR c2 i2 (\n. _dest_rec (r2 n))
+          ==> c1 = c2 /\ i1 = i2 /\ r1 = r2 [sufficient3] by REWRITE_TAC [ZCONSTR], sufficient4;
+        qed by ASM_REWRITE_TAC [], fact2, sufficient3;
+      qed by DISCH_THEN ((o) MP_TAC (MATCH_MP MK_REC_INJ)), sufficient2;
+    qed by MATCH_MP_TAC, sufficient, fact;
+  end;
+  now [backward]
+    assume c1 = c2 /\ i1 = i2 /\ r1 = r2 [hyp2];
+    thus CONSTR c1 i1 r1 = CONSTR c2 i2 r2 by ASM_REWRITE_TAC [], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let CONSTR_IND = Miz3_inline.prove
@@ -1212,12 +758,12 @@ proof
                  ((_mk_rec:(num->A->bool)->(A)recspace)
                  ((r:num->num->A->bool) (n:num))) =
                  (r:num->num->A->bool) (n:num))
-        ==> (!(c':num) (i':A).
+        ==> (!(c:num) (i:A).
                  (P:(A)recspace->bool)
                  ((_mk_rec:(num->A->bool)->(A)recspace)
                  ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-                  (c':num)
-                  (i':A)
+                  (c:num)
+                  (i:A)
                  (\(n:num).
                       (_dest_rec:(A)recspace->num->A->bool)
                       ((_mk_rec:(num->A->bool)->(A)recspace)
@@ -1240,12 +786,12 @@ proof
                      (r:num->num->A->bool) (n:num) [14];
         qed
           by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [ETA_AX]),4,3,14,13;
-        (!(c':num) (i':A).
+        (!(c:num) (i:A).
              (P:(A)recspace->bool)
              ((_mk_rec:(num->A->bool)->(A)recspace)
              ((ZCONSTR:num->A->(num->num->A->bool)->num->A->bool)
-              (c':num)
-              (i':A)
+              (c:num)
+              (i:A)
              (\(n:num).
                   (_dest_rec:(A)recspace->num->A->bool)
                   ((_mk_rec:(num->A->bool)->(A)recspace)
@@ -1257,10 +803,10 @@ proof
              (i:A)
             (r:num->num->A->bool))) [15]
           by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [snd recspace_tydef])),4,3,11,10,12;
-        (!(c':num) (i':A).
+        (!(c:num) (i:A).
              (P:(A)recspace->bool)
-             ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c':num)
-              (i':A)
+             ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num)
+              (i:A)
              (\(n:num).
                   (_mk_rec:(num->A->bool)->(A)recspace)
                   ((r:num->num->A->bool) (n:num)))))
@@ -1474,7 +1020,7 @@ proof
                        (z:num->A->bool)))
                   (a:num->A->bool)))
     ==> (P:(A)recspace->bool) (x:(A)recspace) [27]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (BETA_TAC),4,3,26;
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (BETA_TAC)),4,3,26;
   qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (SPEC (parse_term "\\z:num->A->bool. ZRECSPACE(z) /\\ P(_mk_rec z)")
      ZRECSPACE_INDUCT)),4,3,27;
@@ -1488,954 +1034,255 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let CONSTR_REC = Miz3_inline.prove
  (`!Fn:num->A->(num->(A)recspace)->(num->B)->B.
      ?f. (!c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n)))`,
-  ("@binding:ind_types.ml:244:4:CONSTR_REC:0", {miz|!(Fn:num->A->(num->(A)recspace)->(num->B)->B).
-    ?(f:(A)recspace->B).
-        !(c:num) (i:A) (r:num->(A)recspace).
-            (f:(A)recspace->B)
-            ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num)
-             (i:A)
-            (r:num->(A)recspace)) =
-            (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num) (i:A)
-            (r:num->(A)recspace)
-            (\(n:num).
-                 (f:(A)recspace->B) ((r:num->(A)recspace) (n:num))) [1]
+  ("@binding:ind_types.ml:244:4:CONSTR_REC:0", {miz|!(Fn:num->A->(num->(A)recspace)->(num->B)->B). (exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n)))
 proof
   let Fn be num->A->(num->(A)recspace)->(num->B)->B;
-  !(b:B).
-      (?(Z:(A)recspace->B->bool).
-           ((Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) /\
-            (!(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                 (!(n:num).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y:num->B) (n:num)))
-                 ==> (Z:(A)recspace->B->bool)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace))
-                     ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace)
-                     (y:num->B)))) /\
-           (!(Z':(A)recspace->B->bool).
-                (Z':(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) /\
-                (!(c:num) (i:A) (r:num->(A)recspace) 
-                     (y:num->B).
-                     (!(n:num).
-                          (Z':(A)recspace->B->bool)
-                          ((r:num->(A)recspace) (n:num))
-                          ((y:num->B) (n:num)))
-                     ==> (Z':(A)recspace->B->bool)
-                         ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                          (c:num)
-                          (i:A)
-                         (r:num->(A)recspace))
-                         ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                          (c:num)
-                          (i:A)
-                          (r:num->(A)recspace)
-                         (y:num->B)))
-                ==> (!(a0:(A)recspace) (a1:B).
-                         (Z:(A)recspace->B->bool) (a0:(A)recspace)
-                         (a1:B)
-                         ==> (Z':(A)recspace->B->bool) (a0:(A)recspace)
-                             (a1:B))) /\
-           (!(a0:(A)recspace) (a1:B).
-                (Z:(A)recspace->B->bool) (a0:(A)recspace) (a1:B) =
-                ((a0:(A)recspace) = (BOTTOM:(A)recspace) /\
-                 (a1:B) = (b:B) \/
-                 (?(c:num) (i:A) (r:num->(A)recspace) 
-                      (y:num->B).
-                      (a0:(A)recspace) =
-                      (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace) /\
-                      (a1:B) =
-                      (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace)
-                      (y:num->B) /\
-                      (!(n:num).
-                           (Z:(A)recspace->B->bool)
-                           ((r:num->(A)recspace) (n:num))
-                           ((y:num->B) (n:num)))))))
-      ==> (?(f:(A)recspace->B).
-               !(c:num) (i:A) (r:num->(A)recspace).
-                   (f:(A)recspace->B)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace)) =
-                   (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                   (i:A)
-                   (r:num->(A)recspace)
-                   (\(n:num).
-                        (f:(A)recspace->B)
-                        ((r:num->(A)recspace) (n:num)))) [2]
-  proof
+  now [sufficient]
     let b be B;
-    !(Z:(A)recspace->B->bool).
-        (!(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-             (!(n:num).
-                  (Z:(A)recspace->B->bool)
-                  ((r:num->(A)recspace) (n:num))
-                  ((y:num->B) (n:num)))
-             ==> (Z:(A)recspace->B->bool)
-                 ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                  (c:num)
-                  (i:A)
-                 (r:num->(A)recspace))
-                 ((Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                  (i:A)
-                  (r:num->(A)recspace)
-                 (y:num->B)))
-        ==> (Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B)
-        ==> (!(Z':(A)recspace->B->bool).
-                 (Z':(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) /\
-                 (!(c:num) (i:A) (r:num->(A)recspace) 
-                      (y:num->B).
-                      (!(n:num).
-                           (Z':(A)recspace->B->bool)
-                           ((r:num->(A)recspace) (n:num))
-                           ((y:num->B) (n:num)))
-                      ==> (Z':(A)recspace->B->bool)
-                          ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                           (c:num)
-                           (i:A)
-                          (r:num->(A)recspace))
-                          ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                           (c:num)
-                           (i:A)
-                           (r:num->(A)recspace)
-                          (y:num->B)))
-                 ==> (!(a0:(A)recspace) (a1:B).
-                          (Z:(A)recspace->B->bool) (a0:(A)recspace)
-                          (a1:B)
-                          ==> (Z':(A)recspace->B->bool)
-                              (a0:(A)recspace)
-                              (a1:B))) /\
-            (!(a0:(A)recspace) (a1:B).
-                 (Z:(A)recspace->B->bool) (a0:(A)recspace) (a1:B) =
-                 ((a0:(A)recspace) = (BOTTOM:(A)recspace) /\
-                  (a1:B) = (b:B) \/
-                  (?(c:num) (i:A) (r:num->(A)recspace) 
-                       (y:num->B).
-                       (a0:(A)recspace) =
-                       (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace) /\
-                       (a1:B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace)
-                       (y:num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r:num->(A)recspace) (n:num))
-                            ((y:num->B) (n:num))))))
-        ==> (?(f:(A)recspace->B).
-                 !(c:num) (i:A) (r:num->(A)recspace).
-                     (f:(A)recspace->B)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace)) =
-                     (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                     (c:num)
-                     (i:A)
-                     (r:num->(A)recspace)
-                     (\(n:num).
-                          (f:(A)recspace->B)
-                          ((r:num->(A)recspace) (n:num)))) [3]
+    thus (exists Z.
+         (Z BOTTOM b /\
+          (forall c i r y.
+               (forall n. Z (r n) (y n)) ==> Z (CONSTR c i r) (Fn c i r y))) /\
+         (forall Z'.
+              Z' BOTTOM b /\
+              (forall c i r y.
+                   (forall n. Z' (r n) (y n))
+                   ==> Z' (CONSTR c i r) (Fn c i r y))
+              ==> (forall a0 a1. Z a0 a1 ==> Z' a0 a1)) /\
+         (forall a0 a1.
+              Z a0 a1 <=>
+              a0 = BOTTOM /\ a1 = b \/
+              (exists c i r y.
+                   a0 = CONSTR c i r /\
+                   a1 = Fn c i r y /\
+                   (forall n. Z (r n) (y n)))))
+    ==> (exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n)))
     proof
-      let Z be (A)recspace->B->bool;
-      assume !(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                 (!(n:num).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y:num->B) (n:num)))
-                 ==> (Z:(A)recspace->B->bool)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace))
-                     ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace)
-                     (y:num->B)) [4];
-      assume (Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) [5];
-      (!(a0:(A)recspace) (a1:B).
-           ((a0:(A)recspace) = (BOTTOM:(A)recspace) /\ (a1:B) = (b:B) \/
-            (?(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                 (a0:(A)recspace) =
-                 (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                 (c:num)
-                 (i:A)
-                 (r:num->(A)recspace) /\
-                 (a1:B) =
-                 (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                 (i:A)
-                 (r:num->(A)recspace)
-                 (y:num->B) /\
-                 (!(n:num).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y:num->B) (n:num))))) =
-           (Z:(A)recspace->B->bool) (a0:(A)recspace) (a1:B))
-      ==> (!(Z':(A)recspace->B->bool).
-               (Z':(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) /\
-               (!(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                    (!(n:num).
-                         (Z':(A)recspace->B->bool)
-                         ((r:num->(A)recspace) (n:num))
-                         ((y:num->B) (n:num)))
-                    ==> (Z':(A)recspace->B->bool)
-                        ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c:num)
-                         (i:A)
-                        (r:num->(A)recspace))
-                        ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace)
-                        (y:num->B)))
-               ==> (!(a0:(A)recspace) (a1:B).
-                        (Z:(A)recspace->B->bool) (a0:(A)recspace)
-                        (a1:B)
-                        ==> (Z':(A)recspace->B->bool) (a0:(A)recspace)
-                            (a1:B)))
-      ==> (?(f:(A)recspace->B).
-               !(c:num) (i:A) (r:num->(A)recspace).
-                   (f:(A)recspace->B)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace)) =
-                   (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                   (i:A)
-                   (r:num->(A)recspace)
-                   (\(n:num).
-                        (f:(A)recspace->B)
-                        ((r:num->(A)recspace) (n:num)))) [6]
-      proof
-        assume !(a0:(A)recspace) (a1:B).
-                   ((a0:(A)recspace) = (BOTTOM:(A)recspace) /\
-                    (a1:B) = (b:B) \/
-                    (?(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                         (a0:(A)recspace) =
-                         (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace) /\
-                         (a1:B) =
-                         (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace)
-                         (y:num->B) /\
-                         (!(n:num).
-                              (Z:(A)recspace->B->bool)
-                              ((r:num->(A)recspace) (n:num))
-                              ((y:num->B) (n:num))))) =
-                   (Z:(A)recspace->B->bool) (a0:(A)recspace) (a1:B) [7];
-        assume !(Z':(A)recspace->B->bool).
-                   (Z':(A)recspace->B->bool) (BOTTOM:(A)recspace) (b:B) /\
-                   (!(c:num) (i:A) (r:num->(A)recspace) (y:num->B).
-                        (!(n:num).
-                             (Z':(A)recspace->B->bool)
-                             ((r:num->(A)recspace) (n:num))
-                             ((y:num->B) (n:num)))
-                        ==> (Z':(A)recspace->B->bool)
-                            ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                             (c:num)
-                             (i:A)
-                            (r:num->(A)recspace))
-                            ((Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                             (c:num)
-                             (i:A)
-                             (r:num->(A)recspace)
-                            (y:num->B)))
-                   ==> (!(a0:(A)recspace) (a1:B).
-                            (Z:(A)recspace->B->bool) (a0:(A)recspace)
-                            (a1:B)
-                            ==> (Z':(A)recspace->B->bool)
-                                (a0:(A)recspace)
-                                (a1:B)) [8];
-        ?!(y:B).
-            (BOTTOM:(A)recspace) = (BOTTOM:(A)recspace) /\
-            (y:B) = (b:B) \/
-            (?(c:num) (i:A) (r:num->(A)recspace) (y':num->B).
-                 (BOTTOM:(A)recspace) =
-                 (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                 (c:num)
-                 (i:A)
-                 (r:num->(A)recspace) /\
-                 (y:B) =
-                 (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                 (i:A)
-                 (r:num->(A)recspace)
-                 (y':num->B) /\
-                 (!(n:num).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y':num->B) (n:num)))) [9]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [GSYM CONSTR_BOT; EXISTS_UNIQUE_REFL]),5,4,8,7;
-        ?!(y:B). (Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (y:B) [10]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM (fun t -> GEN_REWRITE_TAC BINDER_CONV [GSYM t])),5,4,8,7,9;
-        !(c:num) (i:A) (r:num->(A)recspace).
-            (!(n:num).
-                 ?!(y:B).
-                     (Z:(A)recspace->B->bool)
-                     ((r:num->(A)recspace) (n:num))
-                     (y:B))
-            ==> (?!(y:B).
-                     (Z:(A)recspace->B->bool)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace))
-                     (y:B)) [11]
+      now [sufficient2]
+        let Z be (A)recspace->B->bool;
+        assume Z BOTTOM b [hyp];
+        assume forall c i r y.
+            (forall n. Z (r n) (y n)) ==> Z (CONSTR c i r) (Fn c i r y) [hyp2];
+        thus (forall Z'.
+             Z' BOTTOM b /\
+             (forall c i r y.
+                  (forall n. Z' (r n) (y n)) ==> Z' (CONSTR c i r) (Fn c i r y))
+             ==> (forall a0 a1. Z a0 a1 ==> Z' a0 a1)) /\
+        (forall a0 a1.
+             Z a0 a1 <=>
+             a0 = BOTTOM /\ a1 = b \/
+             (exists c i r y.
+                  a0 = CONSTR c i r /\
+                  a1 = Fn c i r y /\
+                  (forall n. Z (r n) (y n))))
+        ==> (exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n)))
         proof
-          let c be num;
-          let i be A;
-          let r be num->(A)recspace;
-          (!(n:num) (y:B) (x':B).
-               (Z:(A)recspace->B->bool) ((r:num->(A)recspace) (n:num))
-               (y:B) /\
-               (Z:(A)recspace->B->bool) ((r:num->(A)recspace) (n:num))
-               (x':B)
-               ==> (y:B) = (x':B))
-          ==> (!(n:num).
-                   ?(y:B).
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       (y:B))
-          ==> (?!(y:B).
-                   (Z:(A)recspace->B->bool)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace))
-                   (y:B)) [12]
-          proof
-            assume !(n:num) (y:B) (x':B).
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       (y:B) /\
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       (x':B)
-                       ==> (y:B) = (x':B) [13];
-            !(y:num->B).
-                (!(n:num).
-                     (Z:(A)recspace->B->bool)
-                     ((r:num->(A)recspace) (n:num))
-                     ((y:num->B) (n:num)))
-                ==> (?!(y':B).
-                         (Z:(A)recspace->B->bool)
-                         ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                          (c:num)
-                          (i:A)
-                         (r:num->(A)recspace))
-                         (y':B)) [14]
+          now [sufficient3]
+            assume forall Z'.
+                Z' BOTTOM b /\
+                (forall c i r y.
+                     (forall n. Z' (r n) (y n)) ==> Z' (CONSTR c i r) (Fn c i r y))
+                ==> (forall a0 a1. Z a0 a1 ==> Z' a0 a1) [hyp3];
+            assume forall a0 a1.
+                a0 = BOTTOM /\ a1 = b \/
+                (exists c i r y.
+                     a0 = CONSTR c i r /\
+                     a1 = Fn c i r y /\
+                     (forall n. Z (r n) (y n))) <=>
+                Z a0 a1 [hyp4];
+            thus exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n))
             proof
-              let y be num->B;
-              assume !(n:num).
-                         (Z:(A)recspace->B->bool)
-                         ((r:num->(A)recspace) (n:num))
-                         ((y:num->B) (n:num)) [15];
-              (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-              (i:A)
-              (r:num->(A)recspace)
-              (y:num->B) =
-              (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-              (i:A)
-              (r:num->(A)recspace)
-              (y:num->B) /\
-              (!(n:num).
-                   (Z:(A)recspace->B->bool)
-                   ((r:num->(A)recspace) (n:num))
-                   ((y:num->B) (n:num))) [16]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,8,7,13,15;
-              ?(y':num->B).
-                  (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                  (i:A)
-                  (r:num->(A)recspace)
-                  (y:num->B) =
-                  (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                  (i:A)
-                  (r:num->(A)recspace)
-                  (y':num->B) /\
-                  (!(n:num).
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       ((y':num->B) (n:num))) [17]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "y:num->B")),5,4,8,7,13,15,16;
-              ?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                  (c:num) = (c':num) /\
-                  (i:A) = (i':A) /\
-                  (r:num->(A)recspace) = (r':num->(A)recspace) /\
-                  (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                  (i:A)
-                  (r:num->(A)recspace)
-                  (y:num->B) =
-                  (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c':num)
-                  (i':A)
-                  (r':num->(A)recspace)
-                  (y':num->B) /\
-                  (!(n:num).
-                       (Z:(A)recspace->B->bool)
-                       ((r':num->(A)recspace) (n:num))
-                       ((y':num->B) (n:num))) [18]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; RIGHT_EXISTS_AND_THM]),5,4,8,7,13,15,17;
-              (CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num)
-              (i:A)
-              (r:num->(A)recspace) =
-              (BOTTOM:(A)recspace) /\
-              (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-              (i:A)
-              (r:num->(A)recspace)
-              (y:num->B) =
-              (b:B) \/
-              (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                   (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                   (c:num)
-                   (i:A)
-                   (r:num->(A)recspace) =
-                   (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                   (c':num)
-                   (i':A)
-                   (r':num->(A)recspace) /\
-                   (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                   (i:A)
-                   (r:num->(A)recspace)
-                   (y:num->B) =
-                   (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                   (c':num)
-                   (i':A)
-                   (r':num->(A)recspace)
-                   (y':num->B) /\
-                   (!(n:num).
-                        (Z:(A)recspace->B->bool)
-                        ((r':num->(A)recspace) (n:num))
-                        ((y':num->B) (n:num)))) [19]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONSTR_BOT; CONSTR_INJ; GSYM CONJ_ASSOC]),5,4,8,7,13,15,18;
-              ?(y:B).
-                  (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                  (c:num)
-                  (i:A)
-                  (r:num->(A)recspace) =
-                  (BOTTOM:(A)recspace) /\
-                  (y:B) = (b:B) \/
-                  (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                       (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace) =
-                       (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                       (c':num)
-                       (i':A)
-                       (r':num->(A)recspace) /\
-                       (y:B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c':num)
-                       (i':A)
-                       (r':num->(A)recspace)
-                       (y':num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r':num->(A)recspace) (n:num))
-                            ((y':num->B) (n:num)))) [20]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
-  (parse_term "(Fn:num->A->(num->(A)recspace)->(num->B)->B) c i r y")),5,4,8,7,13,15,19;
-              !(y''':num->B) (y'':num->B) (y':B) (x':B).
-                  (!(n:num).
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       ((y''':num->B) (n:num)))
-                  ==> (x':B) =
-                      (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace)
-                      (y''':num->B)
-                  ==> (!(n:num).
-                           (Z:(A)recspace->B->bool)
-                           ((r:num->(A)recspace) (n:num))
-                           ((y'':num->B) (n:num)))
-                  ==> (y':B) =
-                      (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                      (c:num)
-                      (i:A)
-                      (r:num->(A)recspace)
-                      (y'':num->B)
-                  ==> (y':B) = (x':B) [21]
+              forall x. existsunique y. Z x y [first]
               proof
-                let y''' y'' be num->B;
-                let y' x' be B;
-                assume !(n:num).
-                           (Z:(A)recspace->B->bool)
-                           ((r:num->(A)recspace) (n:num))
-                           ((y''':num->B) (n:num)) [22];
-                assume (x':B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace)
-                       (y''':num->B) [23];
-                assume !(n:num).
-                           (Z:(A)recspace->B->bool)
-                           ((r:num->(A)recspace) (n:num))
-                           ((y'':num->B) (n:num)) [24];
-                assume (y':B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                       (i:A)
-                       (r:num->(A)recspace)
-                       (y'':num->B) [25];
-                !(w:num). (y'':num->B) (w:num) = (y''':num->B) (w:num) [26]
+                ((existsunique y. Z BOTTOM y) /\
+                 (forall c i r.
+                      (forall n. existsunique y. Z (r n) y)
+                      ==> (existsunique y. Z (CONSTR c i r) y))
+                 ==> (forall x. existsunique y. Z x y))
+                ==> (forall x. existsunique y. Z x y) [sufficient4]
                 proof
-                  let w be num;
-                  (Z:(A)recspace->B->bool)
-                  ((r:num->(A)recspace) (w:num))
-                  ((y'':num->B) (w:num)) /\
-                  (Z:(A)recspace->B->bool)
-                  ((r:num->(A)recspace) (w:num))
-                  ((y''':num->B) (w:num)) [27]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,8,7,13,15,25,24,23,22;
-                  ?(n:num).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y'':num->B) (w:num)) /\
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      ((y''':num->B) (w:num)) [28]
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "w:num")),5,4,8,7,13,15,25,24,23,22,27;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),5,4,8,7,13,15,25,24,23,22,28;
-                !(x:num). (y'':num->B) (x:num) = (y''':num->B) (x:num) [29]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "w:num")),5,4,8,7,13,15,25,24,23,22,26;
-                (y'':num->B) = (y''':num->B) [30]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FUN_EQ_THM]),5,4,8,7,13,15,25,24,23,22,29;
-                (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                (i:A)
-                (r:num->(A)recspace)
-                (y'':num->B) =
-                (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-                (i:A)
-                (r:num->(A)recspace)
-                (y''':num->B) [31]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT AP_TERM_TAC),5,4,8,7,13,15,25,24,23,22,30;
-              qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,8,7,13,15,25,24,23,22,31;
-              !(y:B) (x':B).
-                  (?(y':num->B).
-                       (y:B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace)
-                       (y':num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r:num->(A)recspace) (n:num))
-                            ((y':num->B) (n:num)))) /\
-                  (?(y':num->B).
-                       (x':B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c:num)
-                       (i:A)
-                       (r:num->(A)recspace)
-                       (y':num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r:num->(A)recspace) (n:num))
-                            ((y':num->B) (n:num))))
-                  ==> (y:B) = (x':B) [32]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),5,4,8,7,13,15,21;
-              !(y:B) (x':B).
-                  (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                       (c:num) = (c':num) /\
-                       (i:A) = (i':A) /\
-                       (r:num->(A)recspace) = (r':num->(A)recspace) /\
-                       (y:B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c':num)
-                       (i':A)
-                       (r':num->(A)recspace)
-                       (y':num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r':num->(A)recspace) (n:num))
-                            ((y':num->B) (n:num)))) /\
-                  (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                       (c:num) = (c':num) /\
-                       (i:A) = (i':A) /\
-                       (r:num->(A)recspace) = (r':num->(A)recspace) /\
-                       (x':B) =
-                       (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                       (c':num)
-                       (i':A)
-                       (r':num->(A)recspace)
-                       (y':num->B) /\
-                       (!(n:num).
-                            (Z:(A)recspace->B->bool)
-                            ((r':num->(A)recspace) (n:num))
-                            ((y':num->B) (n:num))))
-                  ==> (y:B) = (x':B) [33]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1; RIGHT_EXISTS_AND_THM]),5,4,8,7,13,15,32;
-              !(y:B) (x':B).
-                  ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                   (c:num)
-                   (i:A)
-                   (r:num->(A)recspace) =
-                   (BOTTOM:(A)recspace) /\
-                   (y:B) = (b:B) \/
-                   (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c:num)
-                        (i:A)
-                        (r:num->(A)recspace) =
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace) /\
-                        (y:B) =
-                        (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace)
-                        (y':num->B) /\
-                        (!(n:num).
-                             (Z:(A)recspace->B->bool)
-                             ((r':num->(A)recspace) (n:num))
-                             ((y':num->B) (n:num))))) /\
-                  ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                   (c:num)
-                   (i:A)
-                   (r:num->(A)recspace) =
-                   (BOTTOM:(A)recspace) /\
-                   (x':B) = (b:B) \/
-                   (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c:num)
-                        (i:A)
-                        (r:num->(A)recspace) =
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace) /\
-                        (x':B) =
-                        (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace)
-                        (y':num->B) /\
-                        (!(n:num).
-                             (Z:(A)recspace->B->bool)
-                             ((r':num->(A)recspace) (n:num))
-                             ((y':num->B) (n:num)))))
-                  ==> (y:B) = (x':B) [34]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONSTR_BOT; CONSTR_INJ; GSYM CONJ_ASSOC]),5,4,8,7,13,15,33;
-              (?(y:B).
-                   (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                   (c:num)
-                   (i:A)
-                   (r:num->(A)recspace) =
-                   (BOTTOM:(A)recspace) /\
-                   (y:B) = (b:B) \/
-                   (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c:num)
-                        (i:A)
-                        (r:num->(A)recspace) =
-                        (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace) /\
-                        (y:B) =
-                        (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                        (c':num)
-                        (i':A)
-                        (r':num->(A)recspace)
-                        (y':num->B) /\
-                        (!(n:num).
-                             (Z:(A)recspace->B->bool)
-                             ((r':num->(A)recspace) (n:num))
-                             ((y':num->B) (n:num))))) /\
-              (!(y:B) (x':B).
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                    (r:num->(A)recspace) =
-                    (BOTTOM:(A)recspace) /\
-                    (y:B) = (b:B) \/
-                    (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                         (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace) =
-                         (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c':num)
-                         (i':A)
-                         (r':num->(A)recspace) /\
-                         (y:B) =
-                         (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                         (c':num)
-                         (i':A)
-                         (r':num->(A)recspace)
-                         (y':num->B) /\
-                         (!(n:num).
-                              (Z:(A)recspace->B->bool)
-                              ((r':num->(A)recspace) (n:num))
-                              ((y':num->B) (n:num))))) /\
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                    (r:num->(A)recspace) =
-                    (BOTTOM:(A)recspace) /\
-                    (x':B) = (b:B) \/
-                    (?(c':num) (i':A) (r':num->(A)recspace) (y':num->B).
-                         (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace) =
-                         (CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                         (c':num)
-                         (i':A)
-                         (r':num->(A)recspace) /\
-                         (x':B) =
-                         (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                         (c':num)
-                         (i':A)
-                         (r':num->(A)recspace)
-                         (y':num->B) /\
-                         (!(n:num).
-                              (Z:(A)recspace->B->bool)
-                              ((r':num->(A)recspace) (n:num))
-                              ((y':num->B) (n:num)))))
-                   ==> (y:B) = (x':B)) [35]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,8,7,13,15,20,34;
-              (?(y:B).
-                   (Z:(A)recspace->B->bool)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace))
-                   (y:B)) /\
-              (!(y:B) (x':B).
-                   (Z:(A)recspace->B->bool)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace))
-                   (y:B) /\
-                   (Z:(A)recspace->B->bool)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace))
-                   (x':B)
-                   ==> (y:B) = (x':B)) [36]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> CHANGED_TAC (ONCE_REWRITE_TAC [GSYM th]))),5,4,8,7,13,15,35;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),5,4,8,7,13,15,36;
-            (?(y:num->B).
-                 !(n:num).
-                     (Z:(A)recspace->B->bool)
-                     ((r:num->(A)recspace) (n:num))
-                     ((y:num->B) (n:num)))
-            ==> (?!(y:B).
-                     (Z:(A)recspace->B->bool)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace))
-                     (y:B)) [37]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:num->B") ASSUME_TAC)),5,4,8,7,13,14;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (REWRITE_RULE [SKOLEM_THM]))),5,4,8,7,13,37;
-          (!(n:num).
-               ?(y:B).
-                   (Z:(A)recspace->B->bool)
-                   ((r:num->(A)recspace) (n:num))
-                   (y:B)) /\
-          (!(n:num) (y:B) (x':B).
-               (Z:(A)recspace->B->bool) ((r:num->(A)recspace) (n:num))
-               (y:B) /\
-               (Z:(A)recspace->B->bool) ((r:num->(A)recspace) (n:num))
-               (x':B)
-               ==> (y:B) = (x':B))
-          ==> (?!(y:B).
-                   (Z:(A)recspace->B->bool)
-                   ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                    (c:num)
-                    (i:A)
-                   (r:num->(A)recspace))
-                   (y:B)) [38]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),5,4,8,7,12;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (REWRITE_RULE [EXISTS_UNIQUE_THM; FORALL_AND_THM]))),5,4,8,7,38;
-        (?!(y:B). (Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (y:B)) /\
-        (!(c:num) (i:A) (r:num->(A)recspace).
-             (!(n:num).
-                  ?!(y:B).
-                      (Z:(A)recspace->B->bool)
-                      ((r:num->(A)recspace) (n:num))
-                      (y:B))
-             ==> (?!(y:B).
-                      (Z:(A)recspace->B->bool)
-                      ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                       (c:num)
-                       (i:A)
-                      (r:num->(A)recspace))
-                      (y:B))) [39]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),5,4,8,7,10,11;
-        ((?!(y:B). (Z:(A)recspace->B->bool) (BOTTOM:(A)recspace) (y:B)) /\
-         (!(c:num) (i:A) (r:num->(A)recspace).
-              (!(n:num).
-                   ?!(y:B).
-                       (Z:(A)recspace->B->bool)
-                       ((r:num->(A)recspace) (n:num))
-                       (y:B))
-              ==> (?!(y:B).
-                       (Z:(A)recspace->B->bool)
-                       ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                        (c:num)
-                        (i:A)
-                       (r:num->(A)recspace))
-                       (y:B)))
-         ==> (!(x:(A)recspace).
-                  ?!(y:B).
-                      (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B)))
-        ==> (!(x:(A)recspace).
-                 ?!(y:B).
-                     (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B)) [40]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),5,4,8,7,39;
-        !(x:(A)recspace).
-            ?!(y:B). (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B) [41]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (W ((o) ((o) MP_TAC (PART_MATCH rand CONSTR_IND)) snd)),5,4,8,7,40;
-        !(fn:(A)recspace->B).
-            (!(x:(A)recspace) (y:B).
-                 ((fn:(A)recspace->B) (x:(A)recspace) = (y:B)) =
-                 (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B))
-            ==> (?(f:(A)recspace->B).
-                     !(c:num) (i:A) (r:num->(A)recspace).
-                         (f:(A)recspace->B)
-                         ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                          (c:num)
-                          (i:A)
-                         (r:num->(A)recspace)) =
-                         (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                         (c:num)
-                         (i:A)
-                         (r:num->(A)recspace)
-                         (\(n:num).
-                              (f:(A)recspace->B)
-                              ((r:num->(A)recspace) (n:num)))) [42]
-        proof
-          let fn be (A)recspace->B;
-          assume !(x:(A)recspace) (y:B).
-                     ((fn:(A)recspace->B) (x:(A)recspace) = (y:B)) =
-                     (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B) [43];
-          !(c:num) (i:A) (r:num->(A)recspace).
-              (Z:(A)recspace->B->bool)
-              ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num)
-               (i:A)
-              (r:num->(A)recspace))
-              ((Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-               (i:A)
-               (r:num->(A)recspace)
-              (\(n:num).
-                   (fn:(A)recspace->B) ((r:num->(A)recspace) (n:num)))) [44]
-          proof
-            let c be num;
-            let i be A;
-            let r be num->(A)recspace;
-            !(n:num).
-                (Z:(A)recspace->B->bool) ((r:num->(A)recspace) (n:num))
-                ((\(n':num).
-                      (fn:(A)recspace->B)
-                      ((r:num->(A)recspace) (n':num)))
-                (n:num)) [45]
-            proof
-              let n be num;
-              (fn:(A)recspace->B) ((r:num->(A)recspace) (n:num)) =
-              (\(n':num).
-                   (fn:(A)recspace->B) ((r:num->(A)recspace) (n':num)))
-              (n:num) [46]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (REWRITE_TAC [BETA_THM]),5,4,8,7,43;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th])),5,4,8,7,43,46;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),5,4,8,7,43,45;
-          !(c:num) (i:A) (r:num->(A)recspace).
-              (fn:(A)recspace->B)
-              ((CONSTR:num->A->(num->(A)recspace)->(A)recspace) (c:num)
-               (i:A)
-              (r:num->(A)recspace)) =
-              (Fn:num->A->(num->(A)recspace)->(num->B)->B) (c:num)
-              (i:A)
-              (r:num->(A)recspace)
-              (\(n:num).
-                   (fn:(A)recspace->B) ((r:num->(A)recspace) (n:num))) [47]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,8,7,43,44;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "fn:(A)recspace->B")),5,4,8,7,43,47;
-        (?(f:(A)recspace->B).
-             !(x:(A)recspace) (y:B).
-                 (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B) =
-                 (f:(A)recspace->B) (x:(A)recspace) =
-                 (y:B))
-        ==> (?(f:(A)recspace->B).
-                 !(c:num) (i:A) (r:num->(A)recspace).
-                     (f:(A)recspace->B)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace)) =
-                     (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                     (c:num)
-                     (i:A)
-                     (r:num->(A)recspace)
-                     (\(n:num).
-                          (f:(A)recspace->B)
-                          ((r:num->(A)recspace) (n:num)))) [48]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN
-  (X_CHOOSE_THEN (parse_term "fn:(A)recspace->B") ((o) ASSUME_TAC GSYM))),5,4,8,7,42;
-        (!(x:(A)recspace).
-             ?!(y:B). (Z:(A)recspace->B->bool) (x:(A)recspace) (y:B))
-        ==> (?(f:(A)recspace->B).
-                 !(c:num) (i:A) (r:num->(A)recspace).
-                     (f:(A)recspace->B)
-                     ((CONSTR:num->A->(num->(A)recspace)->(A)recspace)
-                      (c:num)
-                      (i:A)
-                     (r:num->(A)recspace)) =
-                     (Fn:num->A->(num->(A)recspace)->(num->B)->B)
-                     (c:num)
-                     (i:A)
-                     (r:num->(A)recspace)
-                     (\(n:num).
-                          (f:(A)recspace->B)
-                          ((r:num->(A)recspace) (n:num)))) [49]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNIQUE_SKOLEM_ALT]),5,4,8,7,48;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x. ?!y. (Z:(A)recspace->B->bool) x y") MP_TAC),5,4,8,7,41,49;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) ASSUME_TAC GSYM))),5,4,6;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC))),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 ((o) MP_TAC prove_inductive_relations_exist
-  (parse_term
-     "(Z:(A)recspace->B->bool) BOTTOM b /\\\n     (!c i r y. (!n. Z (r n) (y n)) ==> Z (CONSTR c i r) (Fn c i r y))")),2;
+                  (existsunique y. Z BOTTOM y) /\
+                  (forall c i r.
+                       (forall n. existsunique y. Z (r n) y)
+                       ==> (existsunique y. Z (CONSTR c i r) y)) [sufficient5]
+                  proof
+                    thus existsunique y. Z BOTTOM y by (FIRST_ASSUM (fun t -> GEN_REWRITE_TAC BINDER_CONV [GSYM t]) THEN REWRITE_TAC [GSYM CONSTR_BOT; EXISTS_UNIQUE_REFL]), hyp, hyp2, hyp3, hyp4;
+                    thus forall c i r.
+                        (forall n. existsunique y. Z (r n) y)
+                        ==> (existsunique y. Z (CONSTR c i r) y)
+                    proof
+                      let c be num;
+                      let i be A;
+                      let r be num->(A)recspace;
+                      (forall n. exists y. Z (r n) y) /\
+                      (forall n y x'. Z (r n) y /\ Z (r n) x' ==> y = x')
+                      ==> (existsunique y. Z (CONSTR c i r) y) [sufficient6]
+                      proof
+                        now [sufficient7]
+                          assume forall n y x'. Z (r n) y /\ Z (r n) x' ==> y = x' [hyp5];
+                          thus (forall n. exists y. Z (r n) y)
+                          ==> (existsunique y. Z (CONSTR c i r) y)
+                          proof
+                            (exists y. forall n. Z (r n) (y n))
+                            ==> (existsunique y. Z (CONSTR c i r) y) [sufficient8]
+                            proof
+                              assume exists y. forall n. Z (r n) (y n) [given2];
+                              consider y such that forall n. Z (r n) (y n) [given_fact2] by MESON_TAC, given2;
+                              (exists y. Z (CONSTR c i r) y) /\
+                              (forall y x'. Z (CONSTR c i r) y /\ Z (CONSTR c i r) x' ==> y = x') [sufficient9]
+                              proof
+                                (exists y.
+                                     CONSTR c i r = BOTTOM /\ y = b \/
+                                     (exists c' i' r' y'.
+                                          CONSTR c i r = CONSTR c' i' r' /\
+                                          y = Fn c' i' r' y' /\
+                                          (forall n. Z (r' n) (y' n)))) /\
+                                (forall y x'.
+                                     (CONSTR c i r = BOTTOM /\ y = b \/
+                                      (exists c' i' r' y'.
+                                           CONSTR c i r = CONSTR c' i' r' /\
+                                           y = Fn c' i' r' y' /\
+                                           (forall n. Z (r' n) (y' n)))) /\
+                                     (CONSTR c i r = BOTTOM /\ x' = b \/
+                                      (exists c' i' r' y.
+                                           CONSTR c i r = CONSTR c' i' r' /\
+                                           x' = Fn c' i' r' y /\
+                                           (forall n. Z (r' n) (y n))))
+                                     ==> y = x') [sufficient10]
+                                proof
+                                  thus exists y.
+                                      CONSTR c i r = BOTTOM /\ y = b \/
+                                      (exists c' i' r' y'.
+                                           CONSTR c i r = CONSTR c' i' r' /\
+                                           y = Fn c' i' r' y' /\
+                                           (forall n. Z (r' n) (y' n)))
+                                  proof
+                                    take Fn c i r y;
+                                    exists c' i' r' y'.
+                                        c = c' /\
+                                        i = i' /\
+                                        r = r' /\
+                                        Fn c i r y = Fn c' i' r' y' /\
+                                        (forall n. Z (r' n) (y' n)) [sufficient19]
+                                    proof
+                                      exists y'. Fn c i r y = Fn c i r y' /\ (forall n. Z (r n) (y' n)) [sufficient20]
+                                      proof
+                                        take y;
+                                      qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, given_fact2;
+                                    qed by REWRITE_TAC [UNWIND_THM1; RIGHT_EXISTS_AND_THM], sufficient20;
+                                  qed by REWRITE_TAC [CONSTR_BOT; CONSTR_INJ; GSYM CONJ_ASSOC], sufficient19;
+                                  thus forall y x'.
+                                      (CONSTR c i r = BOTTOM /\ y = b \/
+                                       (exists c' i' r' y'.
+                                            CONSTR c i r = CONSTR c' i' r' /\
+                                            y = Fn c' i' r' y' /\
+                                            (forall n. Z (r' n) (y' n)))) /\
+                                      (CONSTR c i r = BOTTOM /\ x' = b \/
+                                       (exists c' i' r' y.
+                                            CONSTR c i r = CONSTR c' i' r' /\
+                                            x' = Fn c' i' r' y /\
+                                            (forall n. Z (r' n) (y n))))
+                                      ==> y = x'
+                                  proof
+                                    forall y x'.
+                                        (exists c' i' r' y'.
+                                             c = c' /\
+                                             i = i' /\
+                                             r = r' /\
+                                             y = Fn c' i' r' y' /\
+                                             (forall n. Z (r' n) (y' n))) /\
+                                        (exists c' i' r' y.
+                                             c = c' /\
+                                             i = i' /\
+                                             r = r' /\
+                                             x' = Fn c' i' r' y /\
+                                             (forall n. Z (r' n) (y n)))
+                                        ==> y = x' [sufficient11]
+                                    proof
+                                      forall y x'.
+                                          (exists y'. y = Fn c i r y' /\ (forall n. Z (r n) (y' n))) /\
+                                          (exists y. x' = Fn c i r y /\ (forall n. Z (r n) (y n)))
+                                          ==> y = x' [sufficient12]
+                                      proof
+                                        now [sufficient13]
+                                          let y''' y'' be num->B;
+                                          let y' x' be B;
+                                          assume y' = Fn c i r y'' [hyp6];
+                                          assume forall n. Z (r n) (y'' n) [hyp7];
+                                          assume x' = Fn c i r y''' [hyp8];
+                                          assume forall n. Z (r n) (y''' n) [hyp9];
+                                          thus y' = x'
+                                          proof
+                                            Fn c i r y'' = Fn c i r y''' [sufficient14]
+                                            proof
+                                              y'' = y''' [sufficient15]
+                                              proof
+                                                forall x. y'' x = y''' x [sufficient16]
+                                                proof
+                                                  now [sufficient17]
+                                                    let w be num;
+                                                    thus y'' w = y''' w
+                                                    proof
+                                                      exists n. Z (r n) (y'' w) /\ Z (r n) (y''' w) [sufficient18]
+                                                      proof
+                                                        take w;
+                                                      qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, hyp6, hyp7, hyp8, hyp9;
+                                                    qed by FIRST_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, hyp6, hyp7, hyp8, hyp9, sufficient18;
+                                                  end;
+                                                qed by X_GEN_TAC `w:num`, hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, hyp6, hyp7, hyp8, hyp9, sufficient17;
+                                              qed by ONCE_REWRITE_TAC [FUN_EQ_THM], sufficient16;
+                                            qed by REPEAT AP_TERM_TAC, hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, hyp6, hyp7, hyp8, hyp9, sufficient15;
+                                          qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, hyp6, hyp7, hyp8, hyp9, sufficient14;
+                                        end;
+                                      qed by REPEAT STRIP_TAC, hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, sufficient13;
+                                    qed by REWRITE_TAC [UNWIND_THM1; RIGHT_EXISTS_AND_THM], sufficient12;
+                                  qed by REWRITE_TAC [CONSTR_BOT; CONSTR_INJ; GSYM CONJ_ASSOC], sufficient11;
+                                end;
+                              qed by FIRST_ASSUM (fun th -> CHANGED_TAC (ONCE_REWRITE_TAC [GSYM th])), hyp, hyp2, hyp3, hyp4, hyp5, given_fact2, sufficient10;
+                            qed by REWRITE_TAC [EXISTS_UNIQUE_THM], sufficient9;
+                          qed by DISCH_THEN ((o) MP_TAC (REWRITE_RULE [SKOLEM_THM])), hyp, hyp2, hyp3, hyp4, hyp5, sufficient8;
+                        end;
+                      qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC), hyp, hyp2, hyp3, hyp4, sufficient7;
+                    qed by DISCH_THEN ((o) MP_TAC (REWRITE_RULE [EXISTS_UNIQUE_THM; FORALL_AND_THM])), hyp, hyp2, hyp3, hyp4, sufficient6;
+                  end;
+                qed by DISCH_THEN MATCH_MP_TAC, hyp, hyp2, hyp3, hyp4, sufficient5;
+              qed by W ((o) ((o) MP_TAC (PART_MATCH rand CONSTR_IND)) snd), hyp, hyp2, hyp3, hyp4, sufficient4;
+              (forall x. existsunique y. Z x y)
+              ==> (exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n))) [second]
+              proof
+                (exists f. forall x y. Z x y <=> f x = y)
+                ==> (exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n))) [sufficient21]
+                proof
+                  now [sufficient22]
+                    let fn be (A)recspace->B;
+                    assume forall x y. fn x = y <=> Z x y [hyp10];
+                    thus exists f. forall c i r. f (CONSTR c i r) = Fn c i r (\n. f (r n))
+                    proof
+                      take fn;
+                      forall c i r. Z (CONSTR c i r) (Fn c i r (\n. fn (r n))) [sufficient23]
+                      proof
+                        let c be num;
+                        let i be A;
+                        let r be num->(A)recspace;
+                        forall n. Z (r n) ((\n. fn (r n)) n) [sufficient24]
+                        proof
+                          let n be num;
+                        qed by (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th]) THEN REWRITE_TAC [BETA_THM]), hyp, hyp2, hyp3, hyp4, hyp10;
+                      qed by FIRST_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, hyp4, hyp10, sufficient24;
+                    qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp10, sufficient23;
+                  end;
+                qed by DISCH_THEN
+                  (X_CHOOSE_THEN `fn:(A)recspace->B` ((o) ASSUME_TAC GSYM)), hyp, hyp2, hyp3, hyp4, sufficient22;
+              qed by REWRITE_TAC [UNIQUE_SKOLEM_ALT], sufficient21;
+            qed by SUBGOAL_THEN `!x. ?!y. (Z:(A)recspace->B->bool) x y` MP_TAC, hyp, hyp2, hyp3, hyp4, first, second;
+          end;
+        qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) ASSUME_TAC GSYM)), hyp, hyp2, sufficient3;
+      end;
+    qed by DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC)), sufficient2;
+  end;
+qed by (o) MP_TAC prove_inductive_relations_exist
+  `(Z:(A)recspace->B->bool) BOTTOM b /\
+     (!c i r y. (!n. Z (r n) (y n)) ==> Z (CONSTR c i r) (Fn c i r y))`, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3079,42 +1926,21 @@ let list_INDUCT,list_RECURSION =
 
 let FORALL_OPTION_THM = Miz3_inline.prove
  (`!P:A option->bool. (!x. P x) <=> P NONE /\ !a. P(SOME a)`,
-  ("@binding:ind_types.ml:889:4:FORALL_OPTION_THM:0", {miz|!(P:(A)option->bool).
-    (!(x:(A)option). (P:(A)option->bool) (x:(A)option)) =
-    ((P:(A)option->bool) (NONE:(A)option) /\
-     (!(a:A). (P:(A)option->bool) ((SOME:A->(A)option) (a:A)))) [1]
+  ("@binding:ind_types.ml:889:4:FORALL_OPTION_THM:0", {miz|!(P:(A)option->bool). ((forall x. P x) <=> P NONE /\ (forall a. P (SOME a)))
 proof
   let P be (A)option->bool;
-  (!(x:(A)option). (P:(A)option->bool) (x:(A)option))
-  ==> (P:(A)option->bool) (NONE:(A)option) /\
-      (!(a:A). (P:(A)option->bool) ((SOME:A->(A)option) (a:A))) [2]
-    by SIMP_TAC [];
-  (P:(A)option->bool) (NONE:(A)option) /\
-  (!(a:A). (P:(A)option->bool) ((SOME:A->(A)option) (a:A)))
-  ==> (!(x:(A)option). (P:(A)option->bool) (x:(A)option)) [3]
-    by REWRITE_TAC [option_INDUCT];
-qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,3;
+  (forall x. P x) ==> P NONE /\ (forall a. P (SOME a)) [forward] by SIMP_TAC [];
+  P NONE /\ (forall a. P (SOME a)) ==> (forall x. P x) [backward] by REWRITE_TAC [option_INDUCT];
+qed by EQ_TAC, forward, backward;
 |miz}));;
 
 let EXISTS_OPTION_THM = Miz3_inline.prove
  (`!P:A option->bool. (?x. P x) <=> P NONE \/ ?a. P(SOME a)`,
-  ("@binding:ind_types.ml:893:4:EXISTS_OPTION_THM:0", {miz|!(P:(A)option->bool).
-    (?(x:(A)option). (P:(A)option->bool) (x:(A)option)) =
-    ((P:(A)option->bool) (NONE:(A)option) \/
-     (?(a:A). (P:(A)option->bool) ((SOME:A->(A)option) (a:A)))) [1]
+  ("@binding:ind_types.ml:893:4:EXISTS_OPTION_THM:0", {miz|!(P:(A)option->bool). ((exists x. P x) <=> P NONE \/ (exists a. P (SOME a)))
 proof
   let P be (A)option->bool;
-  ~(~(P:(A)option->bool) (NONE:(A)option) /\
-    (!(a:A). ~(P:(A)option->bool) ((SOME:A->(A)option) (a:A)))) =
-  ((P:(A)option->bool) (NONE:(A)option) \/
-   ~(!(a:A). ~(P:(A)option->bool) ((SOME:A->(A)option) (a:A)))) [2]
-    by MESON_TAC [];
-  ~(!(x:(A)option). ~(P:(A)option->bool) (x:(A)option)) =
-  ((P:(A)option->bool) (NONE:(A)option) \/
-   ~(!(a:A). ~(P:(A)option->bool) ((SOME:A->(A)option) (a:A)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FORALL_OPTION_THM]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MESON [] (parse_term "(?x. P x) <=> ~(!x. ~P x)")]),3;
+  ~(forall x. ~P x) <=> P NONE \/ ~(forall a. ~P (SOME a)) [sufficient] by (REWRITE_TAC [FORALL_OPTION_THM] THEN MESON_TAC []);
+qed by REWRITE_TAC [MESON [] `(?x. P x) <=> ~(!x. ~P x)`], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3270,15 +2096,12 @@ let cases ty =
 
 let option_DISTINCT = Miz3_inline.prove
  (`!a:A. ~(SOME a = NONE)`,
-  ("@binding:ind_types.ml:1049:4:option_DISTINCT:0", {miz|!(a:A). ~((SOME:A->(A)option) (a:A) = (NONE:(A)option)) [1] by REWRITE_TAC [distinctness "option"];
+  ("@binding:ind_types.ml:1049:4:option_DISTINCT:0", {miz|!(a:A). (~(SOME a = NONE)) by REWRITE_TAC [distinctness "option"];
 |miz}));;
 
 let option_INJ = Miz3_inline.prove
  (`!a b:A. SOME a = SOME b <=> a = b`,
-  ("@binding:ind_types.ml:1053:4:option_INJ:0", {miz|!(a:A) (b:A).
-    ((SOME:A->(A)option) (a:A) = (SOME:A->(A)option) (b:A)) =
-    (a:A) =
-    (b:A) [1] by REWRITE_TAC [injectivity "option"];
+  ("@binding:ind_types.ml:1053:4:option_INJ:0", {miz|!(a:A) b. (SOME a = SOME b <=> a = b) by REWRITE_TAC [injectivity "option"];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3290,7 +2113,7 @@ let ISO = new_definition
 
 let ISO_REFL = Miz3_inline.prove
  (`ISO (\x:A. x) (\x. x)`,
-  ("@binding:ind_types.ml:1064:4:ISO_REFL:0", {miz|(ISO:(A->A)->(A->A)->bool) (\(x:A). (x:A)) (\(x:A). (x:A)) [1] by REWRITE_TAC [ISO];
+  ("@binding:ind_types.ml:1064:4:ISO_REFL:0", {miz|ISO (\(x :A). (x :A)) (\(x :A). (x :A)) by REWRITE_TAC [ISO];
 |miz}));;
 
 let ISO_FUN = Miz3_inline.prove
@@ -3300,25 +2123,8 @@ let ISO_FUN = Miz3_inline.prove
 parameter f' be A'->A;
 parameter g' be B'->B;
 parameter f be A->A';
-(ISO:(A->A')->(A'->A)->bool) (f:A->A') (f':A'->A) /\
-(ISO:(B->B')->(B'->B)->bool) (g:B->B') (g':B'->B)
-==> (ISO:((A->B)->A'->B')->((A'->B')->A->B)->bool)
-    (\(h:A->B) (a':A'). (g:B->B') ((h:A->B) ((f':A'->A) (a':A'))))
-    (\(h:A'->B') (a:A). (g':B'->B) ((h:A'->B') ((f:A->A') (a:A)))) [1]
-proof
-  ((!(x:A'). (f:A->A') ((f':A'->A) (x:A')) = (x:A')) /\
-   (!(y:A). (f':A'->A) ((f:A->A') (y:A)) = (y:A))) /\
-  (!(x:B'). (g:B->B') ((g':B'->B) (x:B')) = (x:B')) /\
-  (!(y:B). (g':B'->B) ((g:B->B') (y:B)) = (y:B))
-  ==> (!(x:A'->B') (x':A').
-           (g:B->B')
-           ((g':B'->B) ((x:A'->B') ((f:A->A') ((f':A'->A) (x':A'))))) =
-           (x:A'->B') (x':A')) /\
-      (!(y:A->B) (x:A).
-           (g':B'->B)
-           ((g:B->B') ((y:A->B) ((f':A'->A) ((f:A->A') (x:A))))) =
-           (y:A->B) (x:A)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ISO; FUN_EQ_THM]),2;
+ISO f f' /\ ISO g g'
+==> ISO (\h a'. g (h (f' a'))) (\h a. g' (h (f a))) by (REWRITE_TAC [ISO; FUN_EQ_THM] THEN MESON_TAC []);
 |miz}));;
 
 let ISO_USAGE = Miz3_inline.prove
@@ -3328,26 +2134,10 @@ let ISO_USAGE = Miz3_inline.prove
        (!(a:A) (b:B). (a = g b) <=> (f a = b))`,
   ("@binding:ind_types.ml:1073:4:ISO_USAGE:0", {miz|parameter g be B->A;
 parameter f be A->B;
-(ISO:(A->B)->(B->A)->bool) (f:A->B) (g:B->A)
-==> (!(P:A->bool).
-         (!(x:A). (P:A->bool) (x:A)) =
-         (!(x:B). (P:A->bool) ((g:B->A) (x:B)))) /\
-    (!(P:A->bool).
-         (?(x:A). (P:A->bool) (x:A)) =
-         (?(x:B). (P:A->bool) ((g:B->A) (x:B)))) /\
-    (!(a:A) (b:B). ((a:A) = (g:B->A) (b:B)) = (f:A->B) (a:A) = (b:B)) [1]
-proof
-  (!(x:B). (f:A->B) ((g:B->A) (x:B)) = (x:B)) /\
-  (!(y:A). (g:B->A) ((f:A->B) (y:A)) = (y:A))
-  ==> (!(P:A->bool).
-           (!(x:A). (P:A->bool) (x:A)) =
-           (!(x:B). (P:A->bool) ((g:B->A) (x:B)))) /\
-      (!(P:A->bool).
-           (?(x:A). (P:A->bool) (x:A)) =
-           (?(x:B). (P:A->bool) ((g:B->A) (x:B)))) /\
-      (!(a:A) (b:B). ((a:A) = (g:B->A) (b:B)) = (f:A->B) (a:A) = (b:B)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ISO; FUN_EQ_THM]),2;
+ISO f g
+==> (forall P. (forall x. P x) <=> (forall x. P (g x))) /\
+    (forall P. (exists x. P x) <=> (exists x. P (g x))) /\
+    (forall a b. a = g b <=> f a = b) by (REWRITE_TAC [ISO; FUN_EQ_THM] THEN MESON_TAC []);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3405,20 +2195,14 @@ let define_type_raw =
      (`(?) P ==> (c = (@)P) ==> P c`,
       ("@binding:ind_types.ml:1131:14:__miz3_local_52724:0", {miz|parameter P be ?33583->bool;
 parameter c be ?33583;
-((?):(?33583->bool)->bool) (P:?33583->bool)
-==> (c:?33583) = ((@):(?33583->bool)->?33583) (P:?33583->bool)
-==> (P:?33583->bool) (c:?33583) [1]
+(exists) P ==> c = (@) P ==> P c
 proof
-  (?(x:?33583). (P:?33583->bool) (x:?33583))
-  ==> (c:?33583) = ((@):(?33583->bool)->?33583) (P:?33583->bool)
-  ==> (P:?33583->bool) (c:?33583) [2]
+  (exists x. P x) ==> c = (@) P ==> P c [sufficient]
   proof
-    assume ?(x:?33583). (P:?33583->bool) (x:?33583) [3];
-    (P:?33583->bool) (((@):(?33583->bool)->?33583) (P:?33583->bool)) [4]
-      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SELECT_AX),3,3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),3,4;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX]),2;
+    assume exists x. P x [hyp];
+    P ((@) P) [sufficient2] by MATCH_MP_TAC SELECT_AX, hyp;
+  qed by DISCH_THEN SUBST1_TAC, hyp, sufficient2;
+qed by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX], sufficient;
 |miz})) in
     let USE_PTH = MATCH_MP pth in
     let rec DE_EXISTENTIALIZE_RULE th =

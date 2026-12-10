@@ -232,13 +232,11 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 (* Yet more wellfoundedness lemmas.                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let WF_FINITE_LEMMA = Miz3_inline.prove
+let WF_FINITE_LEMMA = Miz3_inline.prove_block
  (`!(<<) s. FINITE s /\
             (!x:A. ~(TC(<<) x x)) /\ (!x y. x << y ==> y IN s)
             ==> WF(<<)`,
-  ("@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0", {miz|!(v:A->A->bool) s. (FINITE s /\ (forall x. ~TC v x x) /\ (forall x y. v x y ==> y IN s)
-==> WF v)
-proof
+  ("@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0", {miz|proof
   let << be A->A->bool;
   let s be A->bool;
   assume FINITE s /\ (forall x. ~TC (<<) x x) /\ (forall x y. x << y ==> y IN s) [hyp];
@@ -4984,16 +4982,12 @@ let SOLVEC_RAW = new_specification ["SOLVEC"] SOLVE_EXISTS;;
 let SOLVE = new_definition
   `SOLVE sol uns = SOLVEC (sol,uns)`;;
 
-let SOLVE = Miz3_inline.prove
+let SOLVE = Miz3_inline.prove_block
  (`(!sol. SOLVE sol [] = sol) /\
    (!sol p oth. SOLVE sol (CONS p oth) =
                 SOLVE (CONS p (MAP (rightsubst p) sol))
                       (MAP (rightsubst p) oth))`,
-  ("@binding:Logic/unif.ml:375:4:SOLVE:0", {miz|(forall sol. SOLVE sol [] = sol) /\
-(forall sol p oth.
-     SOLVE sol (CONS p oth) =
-     SOLVE (CONS p (MAP (rightsubst p) sol)) (MAP (rightsubst p) oth))
-proof
+  ("@binding:Logic/unif.ml:375:4:SOLVE:0", {miz|proof
   now [first]
     let sol be (num#term)list;
     thus SOLVEC (sol,[]) = sol by (GEN_REWRITE_TAC LAND_CONV [SOLVEC_RAW] THEN REWRITE_TAC [NOT_CONS_NIL; HD; TL]);

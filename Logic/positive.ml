@@ -7983,10 +7983,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [literal; ATOM]),23;
 |miz}));;
 
-let PROPFLIP_INVOLUTE = Miz3_inline.prove
+let PROPFLIP_INVOLUTE = Miz3_inline.prove_block
  (`!w p. literal p ==> (propflip w (propflip w p) = p)`,
-  ("@binding:Logic/positive.ml:409:4:PROPFLIP_INVOLUTE:0", {miz|forall w p. literal p ==> propflip w (propflip w p) = p
-proof
+  ("@binding:Logic/positive.ml:409:4:PROPFLIP_INVOLUTE:0", {miz|proof
   forall w p.
       (exists q l. p = Atom q l) \/
       (exists q. (exists q' l. q = Atom q' l) /\ p = Not q)
@@ -9411,10 +9410,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
 (* Hence refutation completeness.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let PHOLDS_ATOM_PROPFLIP_DIFF = Miz3_inline.prove
+let PHOLDS_ATOM_PROPFLIP_DIFF = Miz3_inline.prove_block
  (`!p v w. atom(p) ==> (pholds v (propflip w p) <=> ~(v p = w p))`,
-  ("@binding:Logic/positive.ml:514:4:PHOLDS_ATOM_PROPFLIP_DIFF:0", {miz|forall p v w. atom p ==> (pholds v (propflip w p) <=> ~(v p <=> w p))
-proof
+  ("@binding:Logic/positive.ml:514:4:PHOLDS_ATOM_PROPFLIP_DIFF:0", {miz|proof
   forall p v w q l.
       p = Atom q l
       ==> (pholds v (propflip w (Atom q l)) <=>
