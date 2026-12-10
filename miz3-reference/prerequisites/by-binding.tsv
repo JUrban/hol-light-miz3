@@ -1,2 +1,6 @@
+@binding:100/arithmetic_geometric_mean.ml:13:4:LEMMA_1:0	@binding:realarith.ml:116:4:REAL_MUL_RID:0
+@binding:100/arithmetic_geometric_mean.ml:25:4:LEMMA_2:0	@binding:calc_int.ml:94:4:REAL_NEG_NEG:0	@binding:realax.ml:1742:51:REAL_LE_TOTAL:0	@binding:realarith.ml:106:4:REAL_LE_NEGTOTAL:0	@binding:realax.ml:1743:23:REAL_LE_MUL:0	@binding:realarith.ml:110:4:REAL_LE_SQUARE:0	@binding:realarith.ml:145:4:REAL_POS:0
+@binding:100/arithmetic_geometric_mean.ml:32:4:LEMMA_3:0	@binding:calc_int.ml:86:4:REAL_MUL_RZERO:0
+@binding:100/arithmetic_geometric_mean.ml:62:4:AGM:0	@binding:realax.ml:1742:36:REAL_LE_TRANS:0
 @binding:100/divharmonic.ml:7:4:HARMONIC_DIVERGES:0	@binding:realarith.ml:145:4:REAL_POS:0	@binding:realax.ml:1742:36:REAL_LE_TRANS:0
 @binding:Library/analysis.ml:277:4:real_le:0	@binding:realarith.ml:66:4:REAL_NOT_LT:0

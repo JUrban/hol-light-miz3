@@ -137,14 +137,18 @@ let SELECT_EXIST = prove_by_refinement(
   `!(P:A->bool) Q. (?y. P y) /\ (!t. (P t ==> Q t)) ==> Q ((@) P)`,
   (* {{{ proof *)
 
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  UNDISCH_FIND_TAC `(?)`;
-  DISCH_THEN CHOOSE_TAC;
-  ASSUME_TAC (ISPECL[`P:(A->bool)`;`y:A`] SELECT_AX);
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:135:4:SELECT_EXIST:0", {miz|!(P:A->bool) Q. ((exists y. P y) /\ (forall t. P t ==> Q t) ==> Q ((@) P))
+proof
+  let P Q be A->bool;
+  assume (exists y. P y) /\ (forall t. P t ==> Q t) [hyp];
+  (exists y. P y) ==> Q ((@) P) [sufficient]
+  proof
+    assume exists y. P y [given];
+    consider y such that P y [given_fact] by MESON_TAC, given;
+    P y ==> P ((@) P) [fact] by MATCH_ACCEPT_TAC, SELECT_AX;
+  qed by ASM_MESON_TAC [], hyp, given_fact, fact;
+qed by MATCH_MP_TAC, sufficient, hyp;
+|miz}))]);;
 
   (* }}} *)
 
@@ -242,12 +246,16 @@ let TYPEL_THEN: term list -> (term list -> tactic) -> tactic =
 (* trivial example *)
 
 let _ = prove_by_refinement(`!y. y:num = y`,
- [
-   GEN_TAC;
-   TYPE_THEN `y:A` (fun t -> ASSUME_TAC(ISPEC t (TAUT `!x:B. x=x`)));
-   UNDISCH_TAC `y:num = y`; (* evidence that `y:A` was retyped as `y:num` *)
-   MESON_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:242:8:__miz3_expression_242_8:0", {miz|!(y:num). (y = y)
+proof
+  let y be num;
+  now [sufficient]
+    assume y = y [hyp];
+    thus y = y by MESON_TAC, hyp;
+  end;
+qed by TYPE_THEN `y:A`
+  (fun t -> ASSUME_TAC (ISPEC t (TAUT `!x:B. x=x`))), sufficient;
+|miz}))]);;
 
 
 (* ------------------------------------------------------------------ *)
@@ -1234,13 +1242,16 @@ let (REDUCE_CONV,REDUCE_TAC) =
 let REAL_POW_2_LE = prove_by_refinement(
   `!x y. (&.0 <= x) /\ (&.0 <= y) /\ (x pow 2 <=. y pow 2) ==> (x <=. y)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  MP_TAC (SPECL[` (x:real) pow 2`;`(y:real)pow 2`] SQRT_MONO_LE);
-  ASM_REWRITE_TAC[];
-  ASM_SIMP_TAC[REAL_POW_LE];
-  ASM_SIMP_TAC[POW_2_SQRT];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:1177:4:REAL_POW_2_LE:0", {miz|forall x y. &0 <= x /\ &0 <= y /\ x pow 2 <= y pow 2 ==> x <= y
+proof
+  let x y be real;
+  assume &0 <= x /\ &0 <= y /\ x pow 2 <= y pow 2 [hyp];
+  sqrt (x pow 2) <= sqrt (y pow 2) ==> x <= y [sufficient2] by ASM_SIMP_TAC [POW_2_SQRT], hyp;
+  (x pow 2 <= y pow 2 ==> sqrt (x pow 2) <= sqrt (y pow 2)) ==> x <= y [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC
+  (SPECL [` (x:real) pow 2`; `(y:real)pow 2`]
+     SQRT_MONO_LE), hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* prove by squaring *)
@@ -1248,13 +1259,16 @@ let REAL_POW_2_LT = prove_by_refinement(
   `!x y. (&.0 <= x) /\ (&.0 <= y) /\ (x pow 2 <. y pow 2) ==> (x <. y)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  MP_TAC (SPECL[` (x:real) pow 2`;`(y:real)pow 2`] SQRT_MONO_LT);
-  ASM_REWRITE_TAC[];
-  ASM_SIMP_TAC[REAL_POW_LE];
-  ASM_SIMP_TAC[POW_2_SQRT];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:1190:4:REAL_POW_2_LT:0", {miz|forall x y. &0 <= x /\ &0 <= y /\ x pow 2 < y pow 2 ==> x < y
+proof
+  let x y be real;
+  assume &0 <= x /\ &0 <= y /\ x pow 2 < y pow 2 [hyp];
+  sqrt (x pow 2) < sqrt (y pow 2) ==> x < y [sufficient2] by ASM_SIMP_TAC [POW_2_SQRT], hyp;
+  (x pow 2 < y pow 2 ==> sqrt (x pow 2) < sqrt (y pow 2)) ==> x < y [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by MP_TAC
+  (SPECL [` (x:real) pow 2`; `(y:real)pow 2`]
+     SQRT_MONO_LT), hyp, sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -1503,11 +1517,16 @@ let (DROP_ALL_ANT_TAC:tactic) =
 let drop_ant_tac_example = prove_by_refinement(
   `!A B C D E. (A /\ (A ==> B) /\ (C ==>D) /\ C) ==> (E \/ C \/ B)`,
   (* {{{ proof *)
-  [
-  REP_BASIC_TAC;
-  DROP_ALL_ANT_TAC;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/tactics_ext2.ml:1446:4:drop_ant_tac_example:0", {miz|forall A B C D E. A /\ (A ==> B) /\ (C ==> D) /\ C ==> E \/ C \/ B
+proof
+  let A B C D E be bool;
+  assume A /\ (A ==> B) /\ (C ==> D) /\ C [hyp];
+  now [sufficient]
+    assume B [hyp3];
+    thus E \/ C \/ B by ASM_REWRITE_TAC [], hyp3;
+  end;
+qed by DROP_ALL_ANT_TAC, hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* ------------------------------------------------------------------ *)

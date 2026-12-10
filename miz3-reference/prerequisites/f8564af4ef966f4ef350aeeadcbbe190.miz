@@ -1,0 +1,4 @@
+forall x. &0 <= x \/ &0 <= --x by REWRITE_TAC
+  [REAL_LE_RNEG;
+  REAL_ADD_LID;
+  Miz3_import_facts.get "@binding:realax.ml:1742:51:REAL_LE_TOTAL:0"];

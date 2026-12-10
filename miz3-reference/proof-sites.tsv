@@ -1,11 +1,11 @@
 file	original_start	original_end	enclosing_bindings	placement	selectors
 100/arithmetic.ml	276	424	ARITHMETIC_PROGRESSION_LEMMA	checked call	@binding:100/arithmetic.ml:5:4:ARITHMETIC_PROGRESSION_LEMMA:0
 100/arithmetic.ml	457	642	ARITHMETIC_PROGRESSION	checked call	@binding:100/arithmetic.ml:9:4:ARITHMETIC_PROGRESSION:0
-100/arithmetic_geometric_mean.ml	626	1262	LEMMA_1	original call retained	
-100/arithmetic_geometric_mean.ml	1280	1566	LEMMA_2	original call retained	
-100/arithmetic_geometric_mean.ml	1584	3026	LEMMA_3	original call retained	
-100/arithmetic_geometric_mean.ml	3040	3818	AGM	original call retained	
-100/arithmetic_geometric_mean.ml	4107	4744	AGM_ROOT	original call retained	
+100/arithmetic_geometric_mean.ml	626	1262	LEMMA_1	checked call	@binding:100/arithmetic_geometric_mean.ml:13:4:LEMMA_1:0
+100/arithmetic_geometric_mean.ml	1280	1566	LEMMA_2	checked call	@binding:100/arithmetic_geometric_mean.ml:25:4:LEMMA_2:0
+100/arithmetic_geometric_mean.ml	1584	3026	LEMMA_3	checked call	@binding:100/arithmetic_geometric_mean.ml:32:4:LEMMA_3:0
+100/arithmetic_geometric_mean.ml	3040	3818	AGM	checked call	@binding:100/arithmetic_geometric_mean.ml:62:4:AGM:0
+100/arithmetic_geometric_mean.ml	4107	4744	AGM_ROOT	checked call	@binding:100/arithmetic_geometric_mean.ml:83:4:AGM_ROOT:0
 100/ballot.ml	738	878	FUNSPACE_EMPTY	checked call	@binding:100/ballot.ml:19:4:FUNSPACE_EMPTY:0
 100/ballot.ml	906	3034	HAS_SIZE_FUNSPACE	checked call	@binding:100/ballot.ml:24:4:HAS_SIZE_FUNSPACE:0
 100/ballot.ml	3060	3159	FINITE_FUNSPACE	checked call	@binding:100/ballot.ml:69:4:FINITE_FUNSPACE:0
@@ -10344,12 +10344,12 @@ Jordan/float.ml	58483	58628	INTERVAL_OF_TWOPOW	checked call	@binding:Jordan/floa
 Jordan/float.ml	64766	64854	INTERVAL_OF_TERM/thm2	original call retained	
 Jordan/float.ml	65084	65106	INTERVAL_OF_TERM/thm5	original call retained	
 Jordan/float.ml	65125	65147	INTERVAL_OF_TERM/thm6	original call retained	
-Jordan/jordan_curve_theorem.ml	1479	1561	SQRT_MONO_LE'	original call retained	
-Jordan/jordan_curve_theorem.ml	1585	1665	SQRT_MONO_LT'	original call retained	
-Jordan/jordan_curve_theorem.ml	1694	1793	REAL_PROP_LT_SQRT'	original call retained	
+Jordan/jordan_curve_theorem.ml	1479	1561	SQRT_MONO_LE'	checked call	@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0
+Jordan/jordan_curve_theorem.ml	1585	1665	SQRT_MONO_LT'	checked call	@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0
+Jordan/jordan_curve_theorem.ml	1694	1793	REAL_PROP_LT_SQRT'	checked call	@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0
 Jordan/jordan_curve_theorem.ml	1504039	1504132	continuous_real_const/lemma	original call retained	
-Jordan/metric_spaces.ml	41254	41281	euclid1_abs	original call retained	
-Jordan/metric_spaces.ml	41430	41458	euclid1_abs	original call retained	
+Jordan/metric_spaces.ml	41254	41281	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0
+Jordan/metric_spaces.ml	41430	41458	euclid1_abs	within a checked replacement	@binding:Jordan/metric_spaces.ml:1619:4:euclid1_abs:0
 Jordan/metric_spaces.ml	111761	111875	integer_cube_finite	original call retained	
 Jordan/metric_spaces.ml	118565	118625	totally_bounded_cube	original call retained	
 Jordan/metric_spaces.ml	118848	118908	totally_bounded_cube	original call retained	
@@ -10357,11 +10357,11 @@ Jordan/metric_spaces.ml	119301	119348	totally_bounded_cube	original call retaine
 Jordan/metric_spaces.ml	119406	119466	totally_bounded_cube	original call retained	
 Jordan/metric_spaces.ml	121279	121348	totally_bounded_cube	original call retained	
 Jordan/metric_spaces.ml	133685	133741	cauchy_subseq	original call retained	
-Jordan/misc_defs_and_lemmas.ml	5400	5456	twopow_eps	original call retained	
+Jordan/misc_defs_and_lemmas.ml	5400	5456	twopow_eps	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:185:4:twopow_eps:0
 Jordan/misc_defs_and_lemmas.ml	6463	6588	prod	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:225:4:prod:0
 Jordan/misc_defs_and_lemmas.ml	8403	8554	PROD_ABS	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:300:4:PROD_ABS:0
-Jordan/misc_defs_and_lemmas.ml	8868	8975	PROD_ZERO	original call retained	
-Jordan/misc_defs_and_lemmas.ml	9172	9279	PROD_ZERO	original call retained	
+Jordan/misc_defs_and_lemmas.ml	8868	8975	PROD_ZERO	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:306:4:PROD_ZERO:0
+Jordan/misc_defs_and_lemmas.ml	9172	9279	PROD_ZERO	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:306:4:PROD_ZERO:0
 Jordan/misc_defs_and_lemmas.ml	13792	13901	UNIONS_INTER	original call retained	
 Jordan/misc_defs_and_lemmas.ml	18546	18656	CARD_GE_REFL	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:705:4:CARD_GE_REFL:0
 Jordan/misc_defs_and_lemmas.ml	18688	19580	FINITE_HAS_SIZE_LEMMA	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:710:4:FINITE_HAS_SIZE_LEMMA:0
@@ -10378,7 +10378,7 @@ Jordan/misc_defs_and_lemmas.ml	60693	60752	PI_EST	original call retained
 Jordan/misc_defs_and_lemmas.ml	60838	60958	PI_EST	original call retained	
 Jordan/misc_defs_and_lemmas.ml	61760	61819	PI_EST2	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:2160:4:PI_EST2:0
 Jordan/misc_defs_and_lemmas.ml	61838	61927	PI_EST2	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:2160:4:PI_EST2:0
-Jordan/misc_defs_and_lemmas.ml	63550	63611	GP16a	original call retained	
+Jordan/misc_defs_and_lemmas.ml	63550	63611	GP16a	within a checked replacement	@binding:Jordan/misc_defs_and_lemmas.ml:2195:4:GP16a:0
 Jordan/misc_defs_and_lemmas.ml	64794	64943	inv_twopow	checked call	@binding:Jordan/misc_defs_and_lemmas.ml:2251:4:inv_twopow:0
 Jordan/num_ext_gcd.ml	2072	3706	gcd_certificate	checked call	@binding:Jordan/num_ext_gcd.ml:85:4:gcd_certificate:0
 Jordan/num_ext_gcd.ml	5944	6433	GCD_CONV	original call retained	

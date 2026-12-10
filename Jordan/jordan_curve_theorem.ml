@@ -38,17 +38,20 @@
 (* Weaken a few built-in theorems about sqrt for compatibility               *)
 (* ------------------------------------------------------------------------- *)
 
-let SQRT_MONO_LE' = prove
+let SQRT_MONO_LE' = Miz3_inline.prove
  (`!x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y`,
-  MESON_TAC[SQRT_MONO_LE]);;
+  ("@binding:Jordan/jordan_curve_theorem.ml:41:4:SQRT_MONO_LE':0", {miz|forall x y. &0 <= x /\ x <= y ==> sqrt x <= sqrt y by MESON_TAC [SQRT_MONO_LE];
+|miz}));;
 
-let SQRT_MONO_LT' = prove
+let SQRT_MONO_LT' = Miz3_inline.prove
  (`!x y. &0 <= x /\ x < y ==> sqrt x < sqrt y`,
-  MESON_TAC[SQRT_MONO_LT]);;
+  ("@binding:Jordan/jordan_curve_theorem.ml:45:4:SQRT_MONO_LT':0", {miz|forall x y. &0 <= x /\ x < y ==> sqrt x < sqrt y by MESON_TAC [SQRT_MONO_LT];
+|miz}));;
 
-let REAL_PROP_LT_SQRT' = prove
+let REAL_PROP_LT_SQRT' = Miz3_inline.prove
  (`!x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y)`,
-  MESON_TAC[REAL_PROP_LT_SQRT]);;
+  ("@binding:Jordan/jordan_curve_theorem.ml:49:4:REAL_PROP_LT_SQRT':0", {miz|forall x y. &0 <= x /\ &0 <= y ==> (sqrt x < sqrt y <=> x < y) by MESON_TAC [REAL_PROP_LT_SQRT];
+|miz}));;
 
 let jordan_def = local_definition "jordan";;
 mk_local_interface "jordan";;
@@ -104,27 +107,27 @@ let ISUBSET = INR SUBSET;;
 let PAIR_LEMMAv2 = prove_by_refinement(
    `!x (i:A) (j:B). (x = (i,j)) <=> ((FST x = i) /\ (SND x = j))` ,
 (* {{{ proof *)
-   [
-   MESON_TAC[FST;SND;PAIR];
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:104:4:PAIR_LEMMAv2:0", {miz|!(x:A#B) i j. (x = i,j <=> FST x = i /\ SND x = j) by MESON_TAC [FST; SND; PAIR];
+|miz}))]);;
 (* }}} *)
 
 let PAIR_SPLIT = prove_by_refinement(
    `!x (y:A#B). (x = y) <=> ((FST x = FST y) /\ (SND x = SND y))` ,
 (* {{{ proof *)
-   [
-   MESON_TAC[FST;SND;PAIR];
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:112:4:PAIR_SPLIT:0", {miz|!(x:A#B) y. (x = y <=> FST x = FST y /\ SND x = SND y) by MESON_TAC [FST; SND; PAIR];
+|miz}))]);;
 (* }}} *)
 
 let single_inter = prove_by_refinement(
   `!(a:A) U. ( ~({a} INTER U = EMPTY) <=> U a)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[INSERT;INTER;EMPTY_EXISTS ];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:120:4:single_inter:0", {miz|!(a:A) U. (~({a} INTER U = {}) <=> U a)
+proof
+  let a be A;
+  let U be A->bool;
+  (exists u. u = a /\ U u) <=> U a [sufficient] by ASM_MESON_TAC [];
+qed by REWRITE_TAC [INSERT; INTER; EMPTY_EXISTS], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let inters_inter = prove_by_refinement(
@@ -147,18 +150,26 @@ let unions_delete_choice = prove_by_refinement(
   `!(A:(A->bool)->bool). ~(A =EMPTY) ==>
      (UNIONS A = (UNIONS (A DELETE CHOICE A)) UNION (CHOICE A))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[];
-  DISCH_ALL_TAC;
-  REWRITE_TAC[UNIONS;UNION;DELETE  ];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[];
-  TYPE_THEN `A (CHOICE A)` SUBGOAL_TAC;
-  IMATCH_MP_TAC  (INR CHOICE_DEF  );
-  ASM_REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:146:4:unions_delete_choice:0", {miz|!(A:(A->bool)->bool). (~(A = {}) ==> UNIONS A = UNIONS (A DELETE CHOICE A) UNION CHOICE A)
+proof
+  let A be (A->bool)->bool;
+  assume ~(A = {}) [hyp];
+  forall x.
+      {x | exists u. A u /\ u x} x <=>
+      {x | (exists u. (A u /\ ~(u = CHOICE A)) /\ u x) \/ CHOICE A x} x [sufficient2]
+  proof
+    let x be A;
+    A (CHOICE A) [first] by IMATCH_MP_TAC (INR CHOICE_DEF), hyp, hyp;
+    A (CHOICE A)
+    ==> ((exists u. A u /\ u x) <=>
+         (exists u. (A u /\ ~(u = CHOICE A)) /\ u x) \/ CHOICE A x) [second] by ASM_MESON_TAC [], hyp;
+    (exists u. A u /\ u x) <=>
+    (exists u. (A u /\ ~(u = CHOICE A)) /\ u x) \/ CHOICE A x [sufficient3] by TYPE_THEN `A (CHOICE A)` SUBGOAL_TAC, hyp, first, second;
+  qed by REWRITE_TAC [], sufficient3;
+  {x | exists u. A u /\ u x} =
+  {x | (exists u. (A u /\ ~(u = CHOICE A)) /\ u x) \/ CHOICE A x} [sufficient] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by REWRITE_TAC [UNIONS; UNION; DELETE], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let image_delete_choice = prove_by_refinement(
@@ -166,32 +177,53 @@ let image_delete_choice = prove_by_refinement(
      (IMAGE f A =
         ((IMAGE f (A DELETE CHOICE A)) UNION {(f (CHOICE A))}))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[];
-  DISCH_ALL_TAC;
-  REWRITE_TAC[IMAGE;UNION;DELETE];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[INSERT ];
-  TYPE_THEN `A (CHOICE A)` SUBGOAL_TAC;
-  IMATCH_MP_TAC  (INR CHOICE_DEF  );
-  ASM_REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:164:4:image_delete_choice:0", {miz|!A (f:A->B). (~(A = {})
+==> IMAGE f A = IMAGE f (A DELETE CHOICE A) UNION {f (CHOICE A)})
+proof
+  let A be A->bool;
+  let f be A->B;
+  assume ~(A = {}) [hyp];
+  forall x.
+      {y | exists x. A x /\ y = f x} x <=>
+      {x | (exists x'. (A x' /\ ~(x' = CHOICE A)) /\ x = f x') \/
+           {f (CHOICE A)} x}
+      x [sufficient2]
+  proof
+    let x be B;
+    A (CHOICE A) [first] by IMATCH_MP_TAC (INR CHOICE_DEF), hyp, hyp;
+    A (CHOICE A)
+    ==> ((exists x'. A x' /\ x = f x') <=>
+         (exists x'. (A x' /\ ~(x' = CHOICE A)) /\ x = f x') \/
+         x = f (CHOICE A)) [second] by ASM_MESON_TAC [], hyp;
+    (exists x'. A x' /\ x = f x') <=>
+    (exists x'. (A x' /\ ~(x' = CHOICE A)) /\ x = f x') \/ x = f (CHOICE A) [sufficient3] by TYPE_THEN `A (CHOICE A)` SUBGOAL_TAC, hyp, first, second;
+  qed by REWRITE_TAC [INSERT], sufficient3;
+  {y | exists x. A x /\ y = f x} =
+  {x | (exists x'. (A x' /\ ~(x' = CHOICE A)) /\ x = f x') \/
+       {f (CHOICE A)} x} [sufficient] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by REWRITE_TAC [IMAGE; UNION; DELETE], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let UNIONS_UNION = prove_by_refinement(
   `!(A:(A->bool)->bool) B.
     UNIONS (A UNION B) = (UNIONS A) UNION (UNIONS B)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[UNIONS;UNION];
-  IMATCH_MP_TAC EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:183:4:UNIONS_UNION:0", {miz|!(A:(A->bool)->bool) B. (UNIONS (A UNION B) = UNIONS A UNION UNIONS B)
+proof
+  let A B be (A->bool)->bool;
+  forall x.
+      {x | exists u. (A u \/ B u) /\ u x} x <=>
+      {x | (exists u. A u /\ u x) \/ (exists u. B u /\ u x)} x [sufficient2]
+  proof
+    let x be A;
+    (exists u. (A u \/ B u) /\ u x) <=>
+    (exists u. A u /\ u x) \/ (exists u. B u /\ u x) [sufficient3] by MESON_TAC [];
+  qed by REWRITE_TAC [], sufficient3;
+  {x | exists u. (A u \/ B u) /\ u x} =
+  {x | (exists u. A u /\ u x) \/ (exists u. B u /\ u x)} [sufficient] by IMATCH_MP_TAC EQ_EXT, sufficient2;
+qed by REWRITE_TAC [UNIONS; UNION], sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* reals *)
@@ -199,9 +231,8 @@ let UNIONS_UNION = prove_by_refinement(
 let half_pos = prove_by_refinement(
   `!x. (&.0 < x) ==> (&.0 < x/(&.2)) /\ (x/(&.2)) < x`,
   (* {{{ proof *)
-  [
-  MESON_TAC[REAL_LT_HALF2;REAL_LT_HALF1];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:199:4:half_pos:0", {miz|forall x. &0 < x ==> &0 < x / &2 /\ x / &2 < x by MESON_TAC [REAL_LT_HALF2; REAL_LT_HALF1];
+|miz}))]);;
   (* }}} *)
 
 (* topology *)
@@ -225,29 +256,155 @@ let closed_inter2 = prove_by_refinement(
   `!U (A:A->bool) B. (topology_ U) /\ (closed_ U A) /\ (closed_ U B) ==>
    (closed_ U (A INTER B))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[inters_inter];
-  IMATCH_MP_TAC  closed_inter ;
-  ASM_REWRITE_TAC[INR INSERT;EMPTY_EXISTS ];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:224:4:closed_inter2:0", {miz|!(U:(A->bool)->bool) A B. (topology_ U /\ closed_ U A /\ closed_ U B ==> closed_ U (A INTER B))
+proof
+  let U be (A->bool)->bool;
+  let A B be A->bool;
+  assume topology_ U /\ closed_ U A /\ closed_ U B [hyp];
+  (forall a. a = B \/ a = A ==> closed_ U a) /\
+  (exists u. u = B \/ u = A) [sufficient3] by ASM_MESON_TAC [], hyp;
+  topology_ U /\ (forall a. {A, B} a ==> closed_ U a) /\ ~({A, B} = {}) [sufficient2] by ASM_REWRITE_TAC [INR INSERT; EMPTY_EXISTS], hyp, sufficient3;
+  closed_ U (INTERS {A, B}) [sufficient] by IMATCH_MP_TAC closed_inter, hyp, sufficient2;
+qed by REWRITE_TAC [inters_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closure_univ = prove_by_refinement(
   `!U (X:A->bool). ~(X SUBSET UNIONS U) ==> (closure U X = UNIV)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[closure;closed];
-  TYPE_THEN `{B | (B SUBSET UNIONS U /\ open_ U (UNIONS U DIFF B)) /\ X SUBSET B} = EMPTY ` SUBGOAL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 1 (REWRITE_RULE[EMPTY_EXISTS ]);
-  CHO 1;
-  ASM_MESON_TAC[SUBSET_TRANS];
-  DISCH_THEN_REWRITE;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:237:4:closure_univ:0", {miz|!(U:(A->bool)->bool) (X:A->bool).
+    ~((X:A->bool) SUBSET
+      (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+    ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (X:A->bool) =
+        (:A) [1]
+proof
+  let U be (A->bool)->bool;
+  let X be A->bool;
+  assume ~((X:A->bool) SUBSET
+           (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)) [2];
+  ~({(B:A->bool) | ((B:A->bool) SUBSET
+                    (UNIONS:((A->bool)->bool)->A->bool)
+                    (U:(A->bool)->bool) /\
+                    (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                    (U:(A->bool)->bool)
+                    ((UNIONS:((A->bool)->bool)->A->bool)
+                     (U:(A->bool)->bool) DIFF
+                     (B:A->bool))) /\
+                   (X:A->bool) SUBSET (B:A->bool)} =
+    {})
+  ==> (F:bool) [3]
+  proof
+    assume ~({(B:A->bool) | ((B:A->bool) SUBSET
+                             (UNIONS:((A->bool)->bool)->A->bool)
+                             (U:(A->bool)->bool) /\
+                             (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                             (U:(A->bool)->bool)
+                             ((UNIONS:((A->bool)->bool)->A->bool)
+                              (U:(A->bool)->bool) DIFF
+                              (B:A->bool))) /\
+                            (X:A->bool) SUBSET (B:A->bool)} =
+             {}) [4];
+    (?(u:A->bool).
+         ((u:A->bool) SUBSET
+          (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) /\
+          (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+          (U:(A->bool)->bool)
+          ((UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) DIFF
+           (u:A->bool))) /\
+         (X:A->bool) SUBSET (u:A->bool))
+    ==> (F:bool) [5]
+    proof
+      assume ?(u:A->bool).
+               ((u:A->bool) SUBSET
+                (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) /\
+                (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                (U:(A->bool)->bool)
+                ((UNIONS:((A->bool)->bool)->A->bool)
+                 (U:(A->bool)->bool) DIFF
+                 (u:A->bool))) /\
+               (X:A->bool) SUBSET (u:A->bool) [6];
+      !(u:A->bool).
+          ((u:A->bool) SUBSET
+           (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) /\
+           (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+           (U:(A->bool)->bool)
+           ((UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) DIFF
+            (u:A->bool))) /\
+          (X:A->bool) SUBSET (u:A->bool)
+          ==> (F:bool) [7]
+      proof
+        let u be A->bool;
+        assume ((u:A->bool) SUBSET
+                (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) /\
+                (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                (U:(A->bool)->bool)
+                ((UNIONS:((A->bool)->bool)->A->bool)
+                 (U:(A->bool)->bool) DIFF
+                 (u:A->bool))) /\
+               (X:A->bool) SUBSET (u:A->bool) [8];
+        (F:bool) [9]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC [SUBSET_TRANS]),2,8;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,8,9;
+      (F:bool) [10] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (CHO 1),2,6,7;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,6,10;
+    (F:bool) [11]
+      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [EMPTY_EXISTS])),2,4,5;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,4,11;
+  {(B:A->bool) | ((B:A->bool) SUBSET
+                  (UNIONS:((A->bool)->bool)->A->bool)
+                  (U:(A->bool)->bool) /\
+                  (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                  (U:(A->bool)->bool)
+                  ((UNIONS:((A->bool)->bool)->A->bool)
+                   (U:(A->bool)->bool) DIFF
+                   (B:A->bool))) /\
+                 (X:A->bool) SUBSET (B:A->bool)} =
+  {} [12] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (PROOF_BY_CONTR_TAC),2,3;
+  {(B:A->bool) | ((B:A->bool) SUBSET
+                  (UNIONS:((A->bool)->bool)->A->bool)
+                  (U:(A->bool)->bool) /\
+                  (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                  (U:(A->bool)->bool)
+                  ((UNIONS:((A->bool)->bool)->A->bool)
+                   (U:(A->bool)->bool) DIFF
+                   (B:A->bool))) /\
+                 (X:A->bool) SUBSET (B:A->bool)} =
+  {}
+  ==> (INTERS:((A->bool)->bool)->A->bool)
+      {(B:A->bool) | ((B:A->bool) SUBSET
+                      (UNIONS:((A->bool)->bool)->A->bool)
+                      (U:(A->bool)->bool) /\
+                      (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                      (U:(A->bool)->bool)
+                      ((UNIONS:((A->bool)->bool)->A->bool)
+                       (U:(A->bool)->bool) DIFF
+                       (B:A->bool))) /\
+                     (X:A->bool) SUBSET (B:A->bool)} =
+      (:A) [13] by MIZ3_HOL_CONTEXT ["Z-0"] (DISCH_THEN_REWRITE),2;
+  (INTERS:((A->bool)->bool)->A->bool)
+  {(B:A->bool) | ((B:A->bool) SUBSET
+                  (UNIONS:((A->bool)->bool)->A->bool)
+                  (U:(A->bool)->bool) /\
+                  (euclid'open_:((A->bool)->bool)->(A->bool)->bool)
+                  (U:(A->bool)->bool)
+                  ((UNIONS:((A->bool)->bool)->A->bool)
+                   (U:(A->bool)->bool) DIFF
+                   (B:A->bool))) /\
+                 (X:A->bool) SUBSET (B:A->bool)} =
+  (:A) [14] by MIZ3_HOL_BRANCHES ["Z-0"] 2 (TYPE_THEN
+  (parse_term
+     "{B | (B SUBSET UNIONS U /\\ open_ U (UNIONS U DIFF B)) /\\ X SUBSET B} = EMPTY ")
+  SUBGOAL_TAC),2,12,13;
+  (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+  (U:(A->bool)->bool)
+  (X:A->bool) =
+  (:A) [15]
+    by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [closure; closed]),2,14;
+qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),2,15;
+|miz}))]);;
 
   (* }}} *)
 
@@ -258,18 +415,48 @@ let closure_inter = prove_by_refinement(
    (closure U X) INTER closure U Y))`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `X SUBSET UNIONS  U` ASM_CASES_TAC THEN (TYPE_THEN `Y SUBSET UNIONS  U` ASM_CASES_TAC) THEN TRY(IMP_RES_THEN (fun t -> REWRITE_TAC[t]) closure_univ)  THEN (  IMATCH_MP_TAC  closure_subset );
-  ASM_REWRITE_TAC[];
-  CONJ_TAC;
-  IMATCH_MP_TAC  closed_inter2;
-  ASM_SIMP_TAC[closure_closed ];
-  REWRITE_TAC[INTER;ISUBSET ];
-  ASM_MESON_TAC[subset_closure;ISUBSET];
-  ASM_MESON_TAC[closure_closed;INTER_SUBSET; SUBSET_TRANS ;subset_closure ];
-  ASM_MESON_TAC[closure_closed;INTER_SUBSET; SUBSET_TRANS ;subset_closure ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:254:4:closure_inter:0", {miz|!(X:A->bool) Y U. (topology_ U
+==> closure U (X INTER Y) SUBSET closure U X INTER closure U Y)
+proof
+  let X Y be A->bool;
+  let U be (A->bool)->bool;
+  assume topology_ U [hyp];
+  cases;
+  suppose X SUBSET UNIONS U [case_hyp];
+    cases;
+    suppose Y SUBSET UNIONS U [case_hyp2];
+      closed_ U (closure U X INTER closure U Y) /\
+      X INTER Y SUBSET closure U X INTER closure U Y [sufficient2]
+      proof
+        thus closed_ U (closure U X INTER closure U Y)
+        proof
+          topology_ U /\ closed_ U (closure U X) /\ closed_ U (closure U Y) [sufficient4] by ASM_SIMP_TAC [closure_closed], hyp, case_hyp, case_hyp2;
+        qed by IMATCH_MP_TAC closed_inter2, hyp, case_hyp, case_hyp2, sufficient4;
+        thus X INTER Y SUBSET closure U X INTER closure U Y
+        proof
+          forall x. X x /\ Y x ==> closure U X x /\ closure U Y x [sufficient3] by ASM_MESON_TAC [subset_closure; ISUBSET], hyp, case_hyp, case_hyp2;
+        qed by REWRITE_TAC [INTER; ISUBSET], sufficient3;
+      end;
+      topology_ U /\
+      closed_ U (closure U X INTER closure U Y) /\
+      X INTER Y SUBSET closure U X INTER closure U Y [sufficient] by ASM_REWRITE_TAC [], hyp, case_hyp, case_hyp2, sufficient2;
+    qed by IMATCH_MP_TAC closure_subset, hyp, case_hyp, case_hyp2, sufficient;
+    suppose ~(Y SUBSET UNIONS U) [case_hyp3];
+      topology_ U /\ closed_ U (closure U X) /\ X INTER Y SUBSET closure U X [sufficient6] by ASM_MESON_TAC [closure_closed; INTER_SUBSET; SUBSET_TRANS; subset_closure], hyp, case_hyp, case_hyp3;
+      closure U (X INTER Y) SUBSET closure U X [sufficient5] by IMATCH_MP_TAC closure_subset, hyp, case_hyp, case_hyp3, sufficient6;
+    qed by TRY (IMP_RES_THEN (fun t -> REWRITE_TAC [t]) closure_univ), hyp, case_hyp, case_hyp3, sufficient5;
+  end;
+  suppose ~(X SUBSET UNIONS U) [case_hyp4];
+    cases;
+    suppose Y SUBSET UNIONS U [case_hyp5];
+      topology_ U /\ closed_ U (closure U Y) /\ X INTER Y SUBSET closure U Y [sufficient8] by ASM_MESON_TAC [closure_closed; INTER_SUBSET; SUBSET_TRANS; subset_closure], hyp, case_hyp4, case_hyp5;
+      closure U (X INTER Y) SUBSET closure U Y [sufficient7] by IMATCH_MP_TAC closure_subset, hyp, case_hyp4, case_hyp5, sufficient8;
+    qed by TRY (IMP_RES_THEN (fun t -> REWRITE_TAC [t]) closure_univ), hyp, case_hyp4, case_hyp5, sufficient7;
+    suppose ~(Y SUBSET UNIONS U) [case_hyp6];
+    qed by TRY (IMP_RES_THEN (fun t -> REWRITE_TAC [t]) closure_univ), hyp, case_hyp4, case_hyp6;
+  end;
+end;
+|miz}))]);;
 
   (* }}} *)
 
@@ -358,54 +545,226 @@ let closed_union = prove_by_refinement(
   `!U (A:A->bool) B. (topology_ U) /\ (closed_ U A) /\ (closed_ U B) ==>
      (closed_ U (A UNION B))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[closed;open_DEF;union_subset  ];
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[];
-  TYPE_THEN `UNIONS U DIFF (A UNION B) = (UNIONS U DIFF A) INTER  (UNIONS U DIFF B)` SUBGOAL_TAC;
-  REWRITE_TAC[DIFF;UNION;IN;INTER;IN_ELIM_THM'];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC THEN REWRITE_TAC[IN_ELIM_THM'];
-  ASM_MESON_TAC[SUBSET;IN];
-  DISCH_THEN (fun t->REWRITE_TAC[t]);
-  ASM_MESON_TAC[top_inter];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:357:4:closed_union:0", {miz|!(U:(A->bool)->bool) A B. (topology_ U /\ closed_ U A /\ closed_ U B ==> closed_ U (A UNION B))
+proof
+  forall (U :(A->bool)->bool) A B.
+      topology_ (U :(A->bool)->bool) /\
+      (A SUBSET UNIONS (U :(A->bool)->bool) /\
+       (U :(A->bool)->bool) (UNIONS (U :(A->bool)->bool) DIFF A)) /\
+      B SUBSET UNIONS (U :(A->bool)->bool) /\
+      (U :(A->bool)->bool) (UNIONS (U :(A->bool)->bool) DIFF B)
+      ==> (A SUBSET UNIONS (U :(A->bool)->bool) /\
+           B SUBSET UNIONS (U :(A->bool)->bool)) /\
+          (U :(A->bool)->bool)
+          (UNIONS (U :(A->bool)->bool) DIFF (A UNION B)) [sufficient]
+  proof
+    let U be (A->bool)->bool;
+    let A B be A->bool;
+    assume topology_ U /\
+    (A SUBSET UNIONS U /\ U (UNIONS U DIFF A)) /\
+    B SUBSET UNIONS U /\
+    U (UNIONS U DIFF B) [hyp];
+    UNIONS U DIFF (A UNION B) = (UNIONS U DIFF A) INTER (UNIONS U DIFF B) [first]
+    proof
+      forall x.
+          {x | UNIONS U x /\ ~(A x \/ B x)} x <=>
+          {x | (UNIONS U x /\ ~A x) /\ UNIONS U x /\ ~B x} x [sufficient4]
+      proof
+        let x be A;
+        UNIONS U x /\ ~(A x \/ B x) <=>
+        (UNIONS U x /\ ~A x) /\ UNIONS U x /\ ~B x [sufficient5] by ASM_MESON_TAC [SUBSET; IN], hyp;
+      qed by REWRITE_TAC [IN_ELIM_THM'], sufficient5;
+      {x | UNIONS U x /\ ~(A x \/ B x)} =
+      {x | (UNIONS U x /\ ~A x) /\ UNIONS U x /\ ~B x} [sufficient3] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient4;
+    qed by REWRITE_TAC [DIFF; UNION; IN; INTER; IN_ELIM_THM'], sufficient3;
+    UNIONS U DIFF (A UNION B) = (UNIONS U DIFF A) INTER (UNIONS U DIFF B)
+    ==> U (UNIONS U DIFF (A UNION B)) [second]
+    proof
+      U ((UNIONS U DIFF A) INTER (UNIONS U DIFF B)) [sufficient6] by ASM_MESON_TAC [top_inter], hyp;
+    qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp, sufficient6;
+    U (UNIONS U DIFF (A UNION B)) [sufficient2] by TYPE_THEN
+      `UNIONS U DIFF (A UNION B) = (UNIONS U DIFF A) INTER  (UNIONS U DIFF B)`
+      SUBGOAL_TAC, hyp, first, second;
+  qed by ASM_REWRITE_TAC [], hyp, sufficient2;
+qed by REWRITE_TAC [closed; open_DEF; union_subset], sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* euclid *)
 let euclid_scale0 = prove_by_refinement(
   `!x. (&.0 *# x) = (euclid0)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[euclid_scale;euclid0];
-  REDUCE_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:376:4:euclid_scale0:0", {miz|forall x. &0 *# x = euclid0
+proof
+  (((!) :((num->real)->bool)->bool)
+   (\(x :num->real).
+    ((((=) :(num->real)->(num->real)->bool)
+      (\(i :num).
+       (((real_mul :real->real->real)
+         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+        ((x :num->real) (i :num)))))
+     (\(i :num).
+      ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))) [sufficient] by REDUCE_TAC;
+qed by REWRITE_TAC [euclid_scale; euclid0], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let euclid_minus0 = prove_by_refinement(
   `!x. (x - euclid0) = x`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[euclid0;euclid_minus];
-  REDUCE_TAC;
-(*** Changed by JRH since MESON no longer automatically applies extensionality
-  MESON_TAC[];
- ***)
-  REWRITE_TAC[FUN_EQ_THM]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:385:4:euclid_minus0:0", {miz|forall x. euclid_minus x euclid0 = x
+proof
+  (((!) :((num->real)->bool)->bool)
+   (\(x :num->real).
+    ((((=) :(num->real)->(num->real)->bool)
+      (\(i :num). ((x :num->real) (i :num)))) (x :num->real)))) [sufficient2] by REWRITE_TAC [FUN_EQ_THM];
+  (((!) :((num->real)->bool)->bool)
+   (\(x :num->real).
+    ((((=) :(num->real)->(num->real)->bool)
+      (\(i :num).
+       (((real_sub :real->real->real) ((x :num->real) (i :num)))
+        ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
+     (x :num->real)))) [sufficient] by REDUCE_TAC, sufficient2;
+qed by REWRITE_TAC [euclid0; euclid_minus], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let norm_scale2 = prove_by_refinement(
   `!t x. (euclidean x) ==> (norm (t *# x) = abs(t) * norm x)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  USE 0 (MATCH_MP norm_scale);
-  TYPEL_THEN [`t`;`&.0`] (USE 0 o ISPECL);
-  USE 0 (REWRITE_RULE[euclid_scale0;d_euclid;euclid_minus0]);
-  UND 0;
-  REDUCE_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:398:4:norm_scale2:0", {miz|!(t:real) (x:num->real).
+    (euclid'euclidean:(num->real)->bool) (x:num->real)
+    ==> (euclid'norm:(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+        (x:num->real)) =
+        (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((euclid'norm:(num->real)->real) (x:num->real)) [1]
+proof
+  let t be real;
+  let x be num->real;
+  assume (euclid'euclidean:(num->real)->bool) (x:num->real) [2];
+  (!(t:real) (t':real).
+       (euclid'd_euclid:(num->real)->(num->real)->real)
+       ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+       (x:num->real))
+       ((euclid'euclid_scale:real->(num->real)->num->real) (t':real)
+       (x:num->real)) =
+       (real_mul:real->real->real)
+       ((real_abs:real->real)
+       ((real_sub:real->real->real) (t:real) (t':real)))
+       ((euclid'norm:(num->real)->real) (x:num->real)))
+  ==> (euclid'norm:(num->real)->real)
+      ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+      (x:num->real)) =
+      (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((euclid'norm:(num->real)->real) (x:num->real)) [3]
+  proof
+    assume !(t:real) (t':real).
+               (euclid'd_euclid:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (t:real)
+               (x:num->real))
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (t':real)
+               (x:num->real)) =
+               (real_mul:real->real->real)
+               ((real_abs:real->real)
+               ((real_sub:real->real->real) (t:real) (t':real)))
+               ((euclid'norm:(num->real)->real) (x:num->real)) [4];
+    (euclid'd_euclid:(num->real)->(num->real)->real)
+    ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+    (x:num->real))
+    ((euclid'euclid_scale:real->(num->real)->num->real)
+     ((real_of_num:num->real)0)
+    (x:num->real)) =
+    (real_mul:real->real->real)
+    ((real_abs:real->real)
+    ((real_sub:real->real->real) (t:real) ((real_of_num:num->real)0)))
+    ((euclid'norm:(num->real)->real) (x:num->real))
+    ==> (euclid'norm:(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+        (x:num->real)) =
+        (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((euclid'norm:(num->real)->real) (x:num->real)) [5]
+    proof
+      assume (euclid'd_euclid:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+             (x:num->real))
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+             ((real_of_num:num->real)0)
+             (x:num->real)) =
+             (real_mul:real->real->real)
+             ((real_abs:real->real)
+             ((real_sub:real->real->real) (t:real)
+             ((real_of_num:num->real)0)))
+             ((euclid'norm:(num->real)->real) (x:num->real)) [6];
+      (euclid'norm:(num->real)->real)
+      ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+      (x:num->real)) =
+      (real_mul:real->real->real)
+      ((real_abs:real->real)
+      ((real_sub:real->real->real) (t:real) ((real_of_num:num->real)0)))
+      ((euclid'norm:(num->real)->real) (x:num->real))
+      ==> (euclid'norm:(num->real)->real)
+          ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+          (x:num->real)) =
+          (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+          ((euclid'norm:(num->real)->real) (x:num->real)) [7]
+      proof
+        assume (euclid'norm:(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (t:real)
+               (x:num->real)) =
+               (real_mul:real->real->real)
+               ((real_abs:real->real)
+               ((real_sub:real->real->real) (t:real)
+               ((real_of_num:num->real)0)))
+               ((euclid'norm:(num->real)->real) (x:num->real)) [8];
+        (euclid'norm:(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+        (x:num->real)) =
+        (real_mul:real->real->real)
+        ((real_abs:real->real)
+        ((real_sub:real->real->real) (t:real)
+        ((real_of_num:num->real)0)))
+        ((euclid'norm:(num->real)->real) (x:num->real))
+        ==> (euclid'norm:(num->real)->real)
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             (t:real)
+            (x:num->real)) =
+            (real_mul:real->real->real)
+            ((real_abs:real->real) (t:real))
+            ((euclid'norm:(num->real)->real) (x:num->real)) [9]
+          from REDUCE_TAC;
+        (euclid'norm:(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+        (x:num->real)) =
+        (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((euclid'norm:(num->real)->real) (x:num->real)) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),8,9;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),8,10;
+      (euclid'norm:(num->real)->real)
+      ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+      (x:num->real)) =
+      (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((euclid'norm:(num->real)->real) (x:num->real)) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [euclid_scale0; d_euclid; euclid_minus0])),6,7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),6,11;
+    (euclid'norm:(num->real)->real)
+    ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+    (x:num->real)) =
+    (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+    ((euclid'norm:(num->real)->real) (x:num->real)) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPEL_THEN [parse_term "t"; parse_term "&.0"] ((o) (USE 0) ISPECL)),4,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),4,12;
+  (euclid'norm:(num->real)->real)
+  ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+  (x:num->real)) =
+  (real_mul:real->real->real) ((real_abs:real->real) (t:real))
+  ((euclid'norm:(num->real)->real) (x:num->real)) [13]
+    by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (MATCH_MP norm_scale)),2,3;
+qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),2,13;
+|miz}))]);;
   (* }}} *)
 
 
@@ -425,85 +784,660 @@ let hyperplane = jordan_def `hyperplane n v b =
 let closed_half_space_euclid = prove_by_refinement(
   `!n v b. (closed_half_space n v b SUBSET euclid n)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[closed_half_space;SUBSET;IN;IN_ELIM_THM'  ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:425:4:closed_half_space_euclid:0", {miz|forall n v b. closed_half_space n v b SUBSET euclid n
+proof
+  forall n v b x. euclid n x /\ dot v x <= b ==> euclid n x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [closed_half_space; SUBSET; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_space_euclid = prove_by_refinement(
   `!n v b. (open_half_space n v b SUBSET euclid n)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[open_half_space;SUBSET;IN;IN_ELIM_THM'  ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:434:4:open_half_space_euclid:0", {miz|forall n v b. open_half_space n v b SUBSET euclid n
+proof
+  forall n v b x. euclid n x /\ dot v x < b ==> euclid n x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [open_half_space; SUBSET; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let hyperplane_euclid = prove_by_refinement(
   `!n v b. (hyperplane n v b SUBSET euclid n)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[hyperplane;SUBSET;IN;IN_ELIM_THM'  ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:443:4:hyperplane_euclid:0", {miz|forall n v b. hyperplane n v b SUBSET euclid n
+proof
+  forall n v b x. euclid n x /\ dot v x = b ==> euclid n x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [hyperplane; SUBSET; IN; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_space_scale = prove_by_refinement(
   `!n v b r. ( &.0 < r) /\ (euclid n v) ==>
    (closed_half_space n (r *# v) (r * b) = closed_half_space n v b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[closed_half_space];
-  IMATCH_MP_TAC  EQ_EXT ;
-  GEN_TAC THEN REWRITE_TAC[IN_ELIM_THM'];
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_ALL_TAC;
-  JOIN 1 2;
-  USE 1 (MATCH_MP dot_scale);
-  ASM_REWRITE_TAC[];
-  ASM_SIMP_TAC[dot_scale];
-  IMATCH_MP_TAC  REAL_LE_LMUL_EQ;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:452:4:closed_half_space_scale:0", {miz|!(n:num) (v:num->real) (b:real) (r:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (r:real) /\
+    (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+    ==> (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+        (v:num->real))
+        ((real_mul:real->real->real) (r:real) (b:real)) =
+        (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        (v:num->real)
+        (b:real) [1]
+proof
+  !(r:real) (b:real) (n:num) (v:num->real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (r:real)
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+      ==> (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+          (v:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          (v:num->real)
+          (b:real) [2]
+  proof
+    let r b be real;
+    let n be num;
+    let v be num->real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (r:real) [3];
+    assume (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) [4];
+    !(x:num->real).
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (real_le:real->real->bool)
+                         ((euclid'dot:(num->real)->(num->real)->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (r:real)
+                          (v:num->real))
+                         (z:num->real))
+                         ((real_mul:real->real->real) (r:real)
+                         (b:real))}
+        (x:num->real) =
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (real_le:real->real->bool)
+                         ((euclid'dot:(num->real)->(num->real)->real)
+                          (v:num->real)
+                         (z:num->real))
+                         (b:real)}
+        (x:num->real) [5]
+    proof
+      let x be num->real;
+      (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+      ==> (real_le:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+          (x:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (real_le:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real))
+          (b:real) [6]
+      proof
+        assume (euclid'euclid:num->(num->real)->bool) (n:num)
+               (x:num->real) [7];
+        (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) /\
+        (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+        ==> (real_le:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+            (x:num->real))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_le:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [8]
+        proof
+          assume (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (v:num->real) /\
+                 (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (x:num->real) [9];
+          (!(s:real).
+               (euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (s:real)
+               (v:num->real))
+               (x:num->real) =
+               (real_mul:real->real->real) (s:real)
+               ((euclid'dot:(num->real)->(num->real)->real)
+                (v:num->real)
+               (x:num->real)))
+          ==> (real_le:real->real->bool)
+              ((euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (r:real)
+               (v:num->real))
+              (x:num->real))
+              ((real_mul:real->real->real) (r:real) (b:real)) =
+              (real_le:real->real->bool)
+              ((euclid'dot:(num->real)->(num->real)->real)
+               (v:num->real)
+              (x:num->real))
+              (b:real) [10]
+          proof
+            assume !(s:real).
+                     (euclid'dot:(num->real)->(num->real)->real)
+                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                      (s:real)
+                     (v:num->real))
+                     (x:num->real) =
+                     (real_mul:real->real->real) (s:real)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      (v:num->real)
+                     (x:num->real)) [11];
+            (real_le:real->real->bool)
+            ((real_mul:real->real->real) (r:real)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real)))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_le:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [12]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (IMATCH_MP_TAC REAL_LE_LMUL_EQ),3,11,3;
+            (real_le:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+            (x:num->real))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_le:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [13]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (ASM_REWRITE_TAC []),3,11,12;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,11,13;
+          (real_le:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+          (x:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (real_le:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real))
+          (b:real) [14]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (MATCH_MP dot_scale)),3,9,10;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,9,14;
+        (real_le:real->real->bool)
+        ((euclid'dot:(num->real)->(num->real)->real)
+         ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+         (v:num->real))
+        (x:num->real))
+        ((real_mul:real->real->real) (r:real) (b:real)) =
+        (real_le:real->real->bool)
+        ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+        (x:num->real))
+        (b:real) [15]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (JOIN 1 2),4,3,7,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (!EVERY_STEP_TAC),4,3,7,15;
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (real_le:real->real->bool)
+       ((euclid'dot:(num->real)->(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+        (v:num->real))
+       (x:num->real))
+       ((real_mul:real->real->real) (r:real) (b:real))) =
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (real_le:real->real->bool)
+       ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+       (x:num->real))
+       (b:real)) [16]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC
+  (TAUT (parse_term "(C ==> (a <=> b)) ==> ((C /\\ a) <=> (C /\\ b))"))),4,3,6;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [IN_ELIM_THM']),4,3,16;
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (real_le:real->real->bool)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      ((euclid'euclid_scale:real->(num->real)->num->real)
+                       (r:real)
+                      (v:num->real))
+                     (z:num->real))
+                     ((real_mul:real->real->real) (r:real) (b:real))} =
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (real_le:real->real->bool)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      (v:num->real)
+                     (z:num->real))
+                     (b:real)} [17]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC EQ_EXT),4,3,5;
+    (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+    (v:num->real))
+    ((real_mul:real->real->real) (r:real) (b:real)) =
+    (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    (v:num->real)
+    (b:real) [18]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [closed_half_space]),4,3,17;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,18;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let open_half_space_scale = prove_by_refinement(
   `!n v b r. ( &.0 < r) /\ (euclid n v) ==>
    (open_half_space n (r *# v) (r * b) = open_half_space n v b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[open_half_space];
-  IMATCH_MP_TAC  EQ_EXT ;
-  GEN_TAC THEN REWRITE_TAC[IN_ELIM_THM'];
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_ALL_TAC;
-  JOIN 1 2;
-  USE 1 (MATCH_MP dot_scale);
-  ASM_REWRITE_TAC[];
-  ASM_SIMP_TAC[dot_scale];
-  IMATCH_MP_TAC  REAL_LT_LMUL_EQ;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:472:4:open_half_space_scale:0", {miz|!(n:num) (v:num->real) (b:real) (r:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (r:real) /\
+    (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+    ==> (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+        (v:num->real))
+        ((real_mul:real->real->real) (r:real) (b:real)) =
+        (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        (v:num->real)
+        (b:real) [1]
+proof
+  !(r:real) (b:real) (n:num) (v:num->real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (r:real)
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+      ==> (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+          (v:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          (v:num->real)
+          (b:real) [2]
+  proof
+    let r b be real;
+    let n be num;
+    let v be num->real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (r:real) [3];
+    assume (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) [4];
+    !(x:num->real).
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (real_lt:real->real->bool)
+                         ((euclid'dot:(num->real)->(num->real)->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (r:real)
+                          (v:num->real))
+                         (z:num->real))
+                         ((real_mul:real->real->real) (r:real)
+                         (b:real))}
+        (x:num->real) =
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (real_lt:real->real->bool)
+                         ((euclid'dot:(num->real)->(num->real)->real)
+                          (v:num->real)
+                         (z:num->real))
+                         (b:real)}
+        (x:num->real) [5]
+    proof
+      let x be num->real;
+      (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+      ==> (real_lt:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+          (x:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (real_lt:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real))
+          (b:real) [6]
+      proof
+        assume (euclid'euclid:num->(num->real)->bool) (n:num)
+               (x:num->real) [7];
+        (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) /\
+        (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+        ==> (real_lt:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+            (x:num->real))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_lt:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [8]
+        proof
+          assume (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (v:num->real) /\
+                 (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (x:num->real) [9];
+          (!(s:real).
+               (euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (s:real)
+               (v:num->real))
+               (x:num->real) =
+               (real_mul:real->real->real) (s:real)
+               ((euclid'dot:(num->real)->(num->real)->real)
+                (v:num->real)
+               (x:num->real)))
+          ==> (real_lt:real->real->bool)
+              ((euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (r:real)
+               (v:num->real))
+              (x:num->real))
+              ((real_mul:real->real->real) (r:real) (b:real)) =
+              (real_lt:real->real->bool)
+              ((euclid'dot:(num->real)->(num->real)->real)
+               (v:num->real)
+              (x:num->real))
+              (b:real) [10]
+          proof
+            assume !(s:real).
+                     (euclid'dot:(num->real)->(num->real)->real)
+                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                      (s:real)
+                     (v:num->real))
+                     (x:num->real) =
+                     (real_mul:real->real->real) (s:real)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      (v:num->real)
+                     (x:num->real)) [11];
+            (real_lt:real->real->bool)
+            ((real_mul:real->real->real) (r:real)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real)))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_lt:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [12]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (IMATCH_MP_TAC REAL_LT_LMUL_EQ),3,11,3;
+            (real_lt:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+            (x:num->real))
+            ((real_mul:real->real->real) (r:real) (b:real)) =
+            (real_lt:real->real->bool)
+            ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real))
+            (b:real) [13]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (ASM_REWRITE_TAC []),3,11,12;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,11,13;
+          (real_lt:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+          (x:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (real_lt:real->real->bool)
+          ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real))
+          (b:real) [14]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (MATCH_MP dot_scale)),3,9,10;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,9,14;
+        (real_lt:real->real->bool)
+        ((euclid'dot:(num->real)->(num->real)->real)
+         ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+         (v:num->real))
+        (x:num->real))
+        ((real_mul:real->real->real) (r:real) (b:real)) =
+        (real_lt:real->real->bool)
+        ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+        (x:num->real))
+        (b:real) [15]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (JOIN 1 2),4,3,7,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (!EVERY_STEP_TAC),4,3,7,15;
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (real_lt:real->real->bool)
+       ((euclid'dot:(num->real)->(num->real)->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+        (v:num->real))
+       (x:num->real))
+       ((real_mul:real->real->real) (r:real) (b:real))) =
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (real_lt:real->real->bool)
+       ((euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+       (x:num->real))
+       (b:real)) [16]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC
+  (TAUT (parse_term "(C ==> (a <=> b)) ==> ((C /\\ a) <=> (C /\\ b))"))),4,3,6;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [IN_ELIM_THM']),4,3,16;
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (real_lt:real->real->bool)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      ((euclid'euclid_scale:real->(num->real)->num->real)
+                       (r:real)
+                      (v:num->real))
+                     (z:num->real))
+                     ((real_mul:real->real->real) (r:real) (b:real))} =
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (real_lt:real->real->bool)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      (v:num->real)
+                     (z:num->real))
+                     (b:real)} [17]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC EQ_EXT),4,3,5;
+    (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+    (v:num->real))
+    ((real_mul:real->real->real) (r:real) (b:real)) =
+    (jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    (v:num->real)
+    (b:real) [18]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [open_half_space]),4,3,17;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,18;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let hyperplane_scale = prove_by_refinement(
   `!n v b r. ~( r = &.0) /\ (euclid n v) ==>
    (hyperplane n (r *# v) (r * b)= hyperplane n v  b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[hyperplane];
-  IMATCH_MP_TAC  EQ_EXT ;
-  GEN_TAC THEN REWRITE_TAC[IN_ELIM_THM'];
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_ALL_TAC;
-  JOIN 1 2;
-  USE 1 (MATCH_MP dot_scale);
-  ASM_REWRITE_TAC[REAL_EQ_MUL_LCANCEL ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:492:4:hyperplane_scale:0", {miz|!(n:num) (v:num->real) (b:real) (r:real).
+    ~((r:real) = (real_of_num:num->real)0) /\
+    (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+    ==> (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+        (v:num->real))
+        ((real_mul:real->real->real) (r:real) (b:real)) =
+        (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+        (n:num)
+        (v:num->real)
+        (b:real) [1]
+proof
+  !(r:real) (b:real) (n:num) (v:num->real).
+      ~((r:real) = (real_of_num:num->real)0)
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real)
+      ==> (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+          (v:num->real))
+          ((real_mul:real->real->real) (r:real) (b:real)) =
+          (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+          (n:num)
+          (v:num->real)
+          (b:real) [2]
+  proof
+    let r b be real;
+    let n be num;
+    let v be num->real;
+    assume ~((r:real) = (real_of_num:num->real)0) [3];
+    assume (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) [4];
+    !(x:num->real).
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (euclid'dot:(num->real)->(num->real)->real)
+                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                          (r:real)
+                         (v:num->real))
+                         (z:num->real) =
+                         (real_mul:real->real->real) (r:real) (b:real)}
+        (x:num->real) =
+        {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (euclid'dot:(num->real)->(num->real)->real)
+                         (v:num->real)
+                         (z:num->real) =
+                         (b:real)}
+        (x:num->real) [5]
+    proof
+      let x be num->real;
+      (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+      ==> ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+           (x:num->real) =
+           (real_mul:real->real->real) (r:real) (b:real)) =
+          (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real) =
+          (b:real) [6]
+      proof
+        assume (euclid'euclid:num->(num->real)->bool) (n:num)
+               (x:num->real) [7];
+        (euclid'euclid:num->(num->real)->bool) (n:num) (v:num->real) /\
+        (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+        ==> ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+             (x:num->real) =
+             (real_mul:real->real->real) (r:real) (b:real)) =
+            (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real) =
+            (b:real) [8]
+        proof
+          assume (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (v:num->real) /\
+                 (euclid'euclid:num->(num->real)->bool) (n:num)
+                 (x:num->real) [9];
+          (!(s:real).
+               (euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (s:real)
+               (v:num->real))
+               (x:num->real) =
+               (real_mul:real->real->real) (s:real)
+               ((euclid'dot:(num->real)->(num->real)->real)
+                (v:num->real)
+               (x:num->real)))
+          ==> ((euclid'dot:(num->real)->(num->real)->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                (r:real)
+               (v:num->real))
+               (x:num->real) =
+               (real_mul:real->real->real) (r:real) (b:real)) =
+              (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+              (x:num->real) =
+              (b:real) [10]
+          proof
+            assume !(s:real).
+                     (euclid'dot:(num->real)->(num->real)->real)
+                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                      (s:real)
+                     (v:num->real))
+                     (x:num->real) =
+                     (real_mul:real->real->real) (s:real)
+                     ((euclid'dot:(num->real)->(num->real)->real)
+                      (v:num->real)
+                     (x:num->real)) [11];
+            ((euclid'dot:(num->real)->(num->real)->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (r:real)
+             (v:num->real))
+             (x:num->real) =
+             (real_mul:real->real->real) (r:real) (b:real)) =
+            (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+            (x:num->real) =
+            (b:real) [12]
+              by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_REWRITE_TAC [REAL_EQ_MUL_LCANCEL]),3,11;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,11,12;
+          ((euclid'dot:(num->real)->(num->real)->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+           (v:num->real))
+           (x:num->real) =
+           (real_mul:real->real->real) (r:real) (b:real)) =
+          (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+          (x:num->real) =
+          (b:real) [13]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (MATCH_MP dot_scale)),3,9,10;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,9,13;
+        ((euclid'dot:(num->real)->(num->real)->real)
+         ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+         (v:num->real))
+         (x:num->real) =
+         (real_mul:real->real->real) (r:real) (b:real)) =
+        (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+        (x:num->real) =
+        (b:real) [14]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (JOIN 1 2),4,3,7,8;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (!EVERY_STEP_TAC),4,3,7,14;
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (euclid'dot:(num->real)->(num->real)->real)
+       ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+       (v:num->real))
+       (x:num->real) =
+       (real_mul:real->real->real) (r:real) (b:real)) =
+      ((euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+       (euclid'dot:(num->real)->(num->real)->real) (v:num->real)
+       (x:num->real) =
+       (b:real)) [15]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC
+  (TAUT (parse_term "(C ==> (a <=> b)) ==> ((C /\\ a) <=> (C /\\ b))"))),4,3,6;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [IN_ELIM_THM']),4,3,15;
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (euclid'dot:(num->real)->(num->real)->real)
+                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                      (r:real)
+                     (v:num->real))
+                     (z:num->real) =
+                     (real_mul:real->real->real) (r:real) (b:real)} =
+    {(z:num->real) | (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (euclid'dot:(num->real)->(num->real)->real)
+                     (v:num->real)
+                     (z:num->real) =
+                     (b:real)} [16]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC EQ_EXT),4,3,5;
+    (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    ((euclid'euclid_scale:real->(num->real)->num->real) (r:real)
+    (v:num->real))
+    ((real_mul:real->real->real) (r:real) (b:real)) =
+    (jordan'hyperplane:num->(num->real)->real->(num->real)->bool)
+    (n:num)
+    (v:num->real)
+    (b:real) [17]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWRITE_TAC [hyperplane]),4,3,16;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,17;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let open_half_space_diff = prove_by_refinement(
@@ -511,18 +1445,34 @@ let open_half_space_diff = prove_by_refinement(
      ((euclid n) DIFF (open_half_space n v b) =
        (closed_half_space n (-- v) (--. b)))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[open_half_space;closed_half_space;DIFF ];
-  REWRITE_TAC[IN; IN_ELIM_THM'];
-  IMATCH_MP_TAC  EQ_EXT;
-  REWRITE_TAC[IN_ELIM_THM;dot_neg ];
-  GEN_TAC;
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_TAC;
-  ASM_REWRITE_TAC[];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:509:4:open_half_space_diff:0", {miz|forall n v b.
+    euclid n v
+    ==> euclid n DIFF open_half_space n v b =
+        closed_half_space n (--v) (--b)
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v [hyp];
+  forall x.
+      euclid n x /\ ~(euclid n x /\ dot v x < b) <=>
+      euclid n x /\ --dot v x <= --b [sufficient3]
+  proof
+    let x be num->real;
+    euclid n x ==> (~(euclid n x /\ dot v x < b) <=> --dot v x <= --b) [sufficient4]
+    proof
+      assume euclid n x [hyp2];
+      ~(dot v x < b) <=> --dot v x <= --b [sufficient5] by REAL_ARITH_TAC, hyp, hyp2;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+  qed by IMATCH_MP_TAC
+    (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`), hyp, sufficient4;
+  forall x.
+      {x | euclid n x /\ ~(euclid n x /\ dot v x < b)} x <=>
+      {z | euclid n z /\ dot (--v) z <= --b} x [sufficient2] by REWRITE_TAC [IN_ELIM_THM; dot_neg], sufficient3;
+  {x | euclid n x /\ ~(euclid n x /\ dot v x < b)} =
+  {z | euclid n z /\ dot (--v) z <= --b} [sufficient] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by REWRITE_TAC [open_half_space; closed_half_space; DIFF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_space_diff = prove_by_refinement(
@@ -530,18 +1480,34 @@ let closed_half_space_diff = prove_by_refinement(
      ((euclid n) DIFF (closed_half_space n v b) =
        (open_half_space n (-- v) (--. b)))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[open_half_space;closed_half_space;DIFF ];
-  REWRITE_TAC[IN; IN_ELIM_THM'];
-  IMATCH_MP_TAC  EQ_EXT;
-  REWRITE_TAC[IN_ELIM_THM;dot_neg ];
-  GEN_TAC;
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_TAC;
-  ASM_REWRITE_TAC[];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:528:4:closed_half_space_diff:0", {miz|forall n v b.
+    euclid n v
+    ==> euclid n DIFF closed_half_space n v b =
+        open_half_space n (--v) (--b)
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v [hyp];
+  forall x.
+      euclid n x /\ ~(euclid n x /\ dot v x <= b) <=>
+      euclid n x /\ --dot v x < --b [sufficient3]
+  proof
+    let x be num->real;
+    euclid n x ==> (~(euclid n x /\ dot v x <= b) <=> --dot v x < --b) [sufficient4]
+    proof
+      assume euclid n x [hyp2];
+      ~(dot v x <= b) <=> --dot v x < --b [sufficient5] by REAL_ARITH_TAC, hyp, hyp2;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+  qed by IMATCH_MP_TAC
+    (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`), hyp, sufficient4;
+  forall x.
+      {x | euclid n x /\ ~(euclid n x /\ dot v x <= b)} x <=>
+      {z | euclid n z /\ dot (--v) z < --b} x [sufficient2] by REWRITE_TAC [IN_ELIM_THM; dot_neg], sufficient3;
+  {x | euclid n x /\ ~(euclid n x /\ dot v x <= b)} =
+  {z | euclid n z /\ dot (--v) z < --b} [sufficient] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by REWRITE_TAC [open_half_space; closed_half_space; DIFF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_space_inter = prove_by_refinement(
@@ -549,18 +1515,39 @@ let closed_half_space_inter = prove_by_refinement(
     (closed_half_space n v b INTER closed_half_space n (-- v) (--b) =
     hyperplane n v b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[closed_half_space;INTER;IN;hyperplane;IN_ELIM_THM' ];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[IN_ELIM_THM'];
-  REWRITE_TAC[GSYM CONJ_ASSOC ];
-  IMATCH_MP_TAC  (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`);
-  DISCH_TAC;
-  ASM_REWRITE_TAC[dot_neg ];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:547:4:closed_half_space_inter:0", {miz|forall n v b.
+    euclid n v
+    ==> closed_half_space n v b INTER closed_half_space n (--v) (--b) =
+        hyperplane n v b
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v [hyp];
+  forall x.
+      {x | (euclid n x /\ dot v x <= b) /\
+           euclid n x /\
+           dot (--v) x <= --b}
+      x <=>
+      {z | euclid n z /\ dot v z = b} x [sufficient2]
+  proof
+    let x be num->real;
+    euclid n x
+    ==> (dot v x <= b /\ euclid n x /\ dot (--v) x <= --b <=> dot v x = b) [sufficient5]
+    proof
+      assume euclid n x [hyp2];
+      dot v x <= b /\ --dot v x <= --b <=> dot v x = b [sufficient6] by REAL_ARITH_TAC, hyp, hyp2;
+    qed by ASM_REWRITE_TAC [dot_neg], hyp, hyp2, sufficient6;
+    euclid n x /\ dot v x <= b /\ euclid n x /\ dot (--v) x <= --b <=>
+    euclid n x /\ dot v x = b [sufficient4] by IMATCH_MP_TAC
+      (TAUT `(C ==> (a <=> b)) ==> ((C /\ a) <=> (C /\ b))`), hyp, sufficient5;
+    (euclid n x /\ dot v x <= b) /\ euclid n x /\ dot (--v) x <= --b <=>
+    euclid n x /\ dot v x = b [sufficient3] by REWRITE_TAC [GSYM CONJ_ASSOC], sufficient4;
+  qed by REWRITE_TAC [IN_ELIM_THM'], sufficient3;
+  {x | (euclid n x /\ dot v x <= b) /\ euclid n x /\ dot (--v) x <= --b} =
+  {z | euclid n z /\ dot v z = b} [sufficient] by IMATCH_MP_TAC EQ_EXT, hyp, sufficient2;
+qed by REWRITE_TAC [closed_half_space; INTER; IN; hyperplane; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_space_convex = prove_by_refinement(
@@ -627,12 +1614,17 @@ let hyperplane_convex = prove_by_refinement(
   `!n v b. (euclid n v) ==> convex(hyperplane n v b)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  ASM_SIMP_TAC[GSYM closed_half_space_inter];
-  IMATCH_MP_TAC  convex_inter;
-  ASM_MESON_TAC[closed_half_space_convex;neg_dim ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:626:4:hyperplane_convex:0", {miz|forall n v b. euclid n v ==> convex (hyperplane n v b)
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v [hyp];
+  convex (closed_half_space n v b) /\
+  convex (closed_half_space n (--v) (--b)) [sufficient2] by ASM_MESON_TAC [closed_half_space_convex; neg_dim], hyp;
+  convex (closed_half_space n v b INTER closed_half_space n (--v) (--b)) [sufficient] by IMATCH_MP_TAC convex_inter, hyp, sufficient2;
+qed by ASM_SIMP_TAC [GSYM closed_half_space_inter], hyp, sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -701,13 +1693,33 @@ let closed_half_space_closed = prove_by_refinement(
      closed_ (top_of_metric(euclid n,d_euclid))
       (closed_half_space n v b)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[closed;open_DEF ];
-  DISCH_ALL_TAC;
-  ASM_SIMP_TAC[GSYM top_of_metric_unions;metric_euclid;closed_half_space_diff;open_half_space_open;euclid_neg_closure ];
-  REWRITE_TAC[closed_half_space;SUBSET;IN;IN_ELIM_THM' ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:699:4:closed_half_space_closed:0", {miz|forall n v b.
+    euclid n v
+    ==> closed_ (top_of_metric (euclid n,d_euclid))
+        (closed_half_space n v b)
+proof
+  forall n v b.
+      euclid n v
+      ==> closed_half_space n v b SUBSET
+          UNIONS (top_of_metric (euclid n,d_euclid)) /\
+          top_of_metric (euclid n,d_euclid)
+          (UNIONS (top_of_metric (euclid n,d_euclid)) DIFF
+           closed_half_space n v b) [sufficient]
+  proof
+    let n be num;
+    let v be num->real;
+    let b be real;
+    assume euclid n v [hyp];
+    forall x. euclid n x /\ dot v x <= b ==> euclid n x [sufficient3] by MESON_TAC [], hyp;
+    closed_half_space n v b SUBSET euclid n [sufficient2] by REWRITE_TAC [closed_half_space; SUBSET; IN; IN_ELIM_THM'], sufficient3;
+  qed by ASM_SIMP_TAC
+    [GSYM top_of_metric_unions;
+    metric_euclid;
+    closed_half_space_diff;
+    open_half_space_open;
+    euclid_neg_closure], hyp, sufficient2;
+qed by REWRITE_TAC [closed; open_DEF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let hyperplane_closed = prove_by_refinement(
@@ -715,12 +1727,26 @@ let hyperplane_closed = prove_by_refinement(
      closed_ (top_of_metric(euclid n,d_euclid))
      (hyperplane n v b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  ASM_SIMP_TAC[GSYM closed_half_space_inter];
-  IMATCH_MP_TAC  closed_inter2;
-  ASM_MESON_TAC[euclid_neg_closure;top_of_metric_top ;metric_euclid ;closed_half_space_closed;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:713:4:hyperplane_closed:0", {miz|forall n v b.
+    euclid n v
+    ==> closed_ (top_of_metric (euclid n,d_euclid)) (hyperplane n v b)
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v [hyp];
+  topology_ (top_of_metric (euclid n,d_euclid)) /\
+  closed_ (top_of_metric (euclid n,d_euclid)) (closed_half_space n v b) /\
+  closed_ (top_of_metric (euclid n,d_euclid))
+  (closed_half_space n (--v) (--b)) [sufficient2] by ASM_MESON_TAC
+    [euclid_neg_closure;
+    top_of_metric_top;
+    metric_euclid;
+    closed_half_space_closed], hyp;
+  closed_ (top_of_metric (euclid n,d_euclid))
+  (closed_half_space n v b INTER closed_half_space n (--v) (--b)) [sufficient] by IMATCH_MP_TAC closed_inter2, hyp, sufficient2;
+qed by ASM_SIMP_TAC [GSYM closed_half_space_inter], hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closure_half_space = prove_by_refinement(
@@ -729,67 +1755,163 @@ let closure_half_space = prove_by_refinement(
     (open_half_space n v b)) = (closed_half_space n v b))`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  SUBSET_ANTISYM;
-  CONJ_TAC;
-  IMATCH_MP_TAC  closure_subset;
-  ASM_SIMP_TAC [top_of_metric_top;metric_euclid];
-  ASM_SIMP_TAC[GSYM closure_open_ball;metric_euclid;closed_half_space_closed];
-  REWRITE_TAC[SUBSET;IN;closed_half_space;open_half_space;IN_ELIM_THM' ];
-  MESON_TAC[REAL_ARITH `a < b ==> a <=. b`];
-  ASM_SIMP_TAC[GSYM closure_open_ball;metric_euclid;open_half_space_euclid];
-  REWRITE_TAC[open_half_space;closed_half_space;SUBSET;IN;IN_ELIM_THM'];
-  DISCH_ALL_TAC;
-  DISCH_ALL_TAC;
-  TYPE_THEN `t = ((r/(&.2))/(norm v ))` ABBREV_TAC;
-  TYPE_THEN `u = x - (t)*# v` ABBREV_TAC;
-  TYPE_THEN `u` EXISTS_TAC;
-  TYPE_THEN `&.0 < (dot v v)` SUBGOAL_TAC;
-  IMATCH_MP_TAC  (REAL_ARITH `~(x = &.0) /\ (&.0 <=. x) ==> (&.0 < x)`);
-  REWRITE_TAC[dot_nonneg];
-  ASM_MESON_TAC[euclidean;dot_zero_euclidean ];
-  DISCH_TAC;
-  TYPE_THEN `&.0 < t` SUBGOAL_TAC;
-  EXPAND_TAC "t";
-  IMATCH_MP_TAC  REAL_LT_DIV;
-  ASM_REWRITE_TAC[REAL_LT_HALF1];
-  REWRITE_TAC[norm];
-  IMATCH_MP_TAC  SQRT_POS_LT;
-  ASM_REWRITE_TAC[];
-  DISCH_TAC;
-  SUBCONJ_TAC;
-  CONJ_TAC;
-  ASM_MESON_TAC[euclid_sub_closure ;euclid_scale_closure ];
-  TYPE_THEN `dot v u = (dot v x - t* (dot v v))` SUBGOAL_TAC;
-  EXPAND_TAC "u";
-  ASM_MESON_TAC[dot_minus_linear2;dot_scale2;euclid_sub_closure;euclid_scale_closure];
-  DISCH_THEN (fun t->REWRITE_TAC[t]);
-  IMATCH_MP_TAC  (REAL_ARITH `(a <= b) /\ (&.0 < C) ==> (a - C < b)`);
-  ASM_REWRITE_TAC[];
-  IMATCH_MP_TAC  REAL_LT_MUL;
-  ASM_REWRITE_TAC[];
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[open_ball;IN_ELIM_THM' ];
-  EXPAND_TAC "u";
-  REWRITE_TAC[d_euclid];
-  TYPE_THEN `euclid_minus x (euclid_minus x (t *# v)) = ( t) *# v` SUBGOAL_TAC;
-  REWRITE_TAC[euclid_minus;euclid_scale];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC THEN BETA_TAC;
-  REAL_ARITH_TAC ;
-  DISCH_THEN (fun t-> REWRITE_TAC[t]);
-  TYPE_THEN `norm (t *# v) = t * norm v` SUBGOAL_TAC;
-  ASM_MESON_TAC[euclidean;norm_scale2;ABS_REFL;REAL_ARITH `&.0 < t ==> &.0 <= t`];
-  DISCH_THEN (fun t -> REWRITE_TAC[t]);
-  EXPAND_TAC "t";
-  TYPE_THEN `((r / &2) / norm v) * norm v = r/(&.2)` SUBGOAL_TAC;
-  IMATCH_MP_TAC  REAL_DIV_RMUL;
-  REWRITE_TAC[norm];
-  ASM_MESON_TAC[SQRT_POS_LT;REAL_ARITH `&.0 < x ==> ~(x = &.0)`];
-  DISCH_THEN (fun t-> REWRITE_TAC[t]);
-  ASM_MESON_TAC[half_pos];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:726:4:closure_half_space:0", {miz|forall n v b.
+    euclid n v /\ ~(v = euclid0)
+    ==> closure (top_of_metric (euclid n,d_euclid))
+        (open_half_space n v b) =
+        closed_half_space n v b
+proof
+  let n be num;
+  let v be num->real;
+  let b be real;
+  assume euclid n v /\ ~(v = euclid0) [hyp];
+  closure (top_of_metric (euclid n,d_euclid)) (open_half_space n v b) SUBSET
+  closed_half_space n v b /\
+  closed_half_space n v b SUBSET
+  closure (top_of_metric (euclid n,d_euclid)) (open_half_space n v b) [sufficient]
+  proof
+    thus closure (top_of_metric (euclid n,d_euclid)) (open_half_space n v b) SUBSET
+    closed_half_space n v b
+    proof
+      forall x. euclid n x /\ dot v x < b ==> euclid n x /\ dot v x <= b [sufficient33] by MESON_TAC [REAL_ARITH `a < b ==> a <=. b`], hyp;
+      open_half_space n v b SUBSET closed_half_space n v b [sufficient32] by REWRITE_TAC [SUBSET; IN; closed_half_space; open_half_space; IN_ELIM_THM'], sufficient33;
+      closed_ (top_of_metric (euclid n,d_euclid)) (closed_half_space n v b) /\
+      open_half_space n v b SUBSET closed_half_space n v b [sufficient31] by ASM_SIMP_TAC
+        [GSYM closure_open_ball; metric_euclid; closed_half_space_closed], hyp, sufficient32;
+      topology_ (top_of_metric (euclid n,d_euclid)) /\
+      closed_ (top_of_metric (euclid n,d_euclid)) (closed_half_space n v b) /\
+      open_half_space n v b SUBSET closed_half_space n v b [sufficient30] by ASM_SIMP_TAC [top_of_metric_top; metric_euclid], hyp, sufficient31;
+    qed by IMATCH_MP_TAC closure_subset, hyp, sufficient30;
+    thus closed_half_space n v b SUBSET
+    closure (top_of_metric (euclid n,d_euclid)) (open_half_space n v b)
+    proof
+      forall x.
+          euclid n x /\ dot v x <= b
+          ==> (forall r.
+                   &0 < r
+                   ==> (exists z.
+                            (euclid n z /\ dot v z < b) /\
+                            open_ball (euclid n,d_euclid) x r z)) [sufficient3]
+      proof
+        let x be num->real;
+        assume euclid n x /\ dot v x <= b [hyp2];
+        let r be real;
+        assume &0 < r [hyp3];
+        now [sufficient4]
+          let t be real;
+          assume r / &2 / norm v = t [hyp4];
+          thus exists z.
+              (euclid n z /\ dot v z < b) /\ open_ball (euclid n,d_euclid) x r z
+          proof
+            now [sufficient5]
+              let u be num->real;
+              assume euclid_minus x (t *# v) = u [hyp5];
+              thus exists z.
+                  (euclid n z /\ dot v z < b) /\ open_ball (euclid n,d_euclid) x r z
+              proof
+                take u;
+                &0 < dot v v [first]
+                proof
+                  ~(dot v v = &0) [sufficient7] by ASM_MESON_TAC [euclidean; dot_zero_euclidean], hyp, hyp2, hyp3, hyp4, hyp5;
+                  ~(dot v v = &0) /\ &0 <= dot v v [sufficient6] by REWRITE_TAC [dot_nonneg], sufficient7;
+                qed by IMATCH_MP_TAC
+                  (REAL_ARITH `~(x = &.0) /\ (&.0 <=. x) ==> (&.0 < x)`), hyp, hyp2, hyp3, hyp4, hyp5, sufficient6;
+                &0 < dot v v
+                ==> (euclid n u /\ dot v u < b) /\ open_ball (euclid n,d_euclid) x r u [second]
+                proof
+                  assume &0 < dot v v [hyp6];
+                  &0 < t [first2]
+                  proof
+                    &0 < sqrt (dot v v) [sufficient11] by IMATCH_MP_TAC SQRT_POS_LT, hyp, hyp2, hyp3, hyp4, hyp5, hyp6;
+                    &0 < norm v [sufficient10] by REWRITE_TAC [norm], sufficient11;
+                    &0 < r / &2 /\ &0 < norm v [sufficient9] by ASM_REWRITE_TAC [REAL_LT_HALF1], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient10;
+                    &0 < r / &2 / norm v [sufficient8] by IMATCH_MP_TAC REAL_LT_DIV, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient9;
+                  qed by EXPAND_TAC "t", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient8;
+                  &0 < t
+                  ==> (euclid n u /\ dot v u < b) /\ open_ball (euclid n,d_euclid) x r u [second2]
+                  proof
+                    assume &0 < t [hyp7];
+                    euclid n u /\ dot v u < b [first3]
+                    proof
+                      thus euclid n u by ASM_MESON_TAC [euclid_sub_closure; euclid_scale_closure], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+                      thus dot v u < b
+                      proof
+                        dot v u = dot v x - t * dot v v [first4]
+                        proof
+                          dot v (euclid_minus x (t *# v)) = dot v x - t * dot v v [sufficient12] by ASM_MESON_TAC
+                            [dot_minus_linear2; dot_scale2; euclid_sub_closure; euclid_scale_closure], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+                        qed by EXPAND_TAC "u", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient12;
+                        dot v u = dot v x - t * dot v v ==> dot v u < b [second3]
+                        proof
+                          &0 < t /\ &0 < dot v v [sufficient16] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+                          &0 < t * dot v v [sufficient15] by IMATCH_MP_TAC REAL_LT_MUL, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient16;
+                          dot v x <= b /\ &0 < t * dot v v [sufficient14] by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient15;
+                          dot v x - t * dot v v < b [sufficient13] by IMATCH_MP_TAC
+                            (REAL_ARITH `(a <= b) /\ (&.0 < C) ==> (a - C < b)`), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient14;
+                        qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient13;
+                      qed by TYPE_THEN `dot v u = (dot v x - t* (dot v v))` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, first4, second3;
+                    end;
+                    euclid n u /\ dot v u < b ==> open_ball (euclid n,d_euclid) x r u [second4]
+                    proof
+                      assume euclid n u /\ dot v u < b [hyp8];
+                      euclid_minus x (euclid_minus x (t *# v)) = t *# v [first5]
+                      proof
+                        now [sufficient22]
+                          let x' be num;
+                          thus (\i. x i - (x i - t * v i)) x' = (\i. t * v i) x'
+                          proof
+                            x x' - (x x' - t * v x') = t * v x' [sufficient23] by REAL_ARITH_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+                          qed by BETA_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient23;
+                        end;
+                        forall x'. (\i. x i - (x i - t * v i)) x' = (\i. t * v i) x' [sufficient21] by GEN_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient22;
+                        (\i. x i - (x i - t * v i)) = (\i. t * v i) [sufficient20] by IMATCH_MP_TAC EQ_EXT, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient21;
+                      qed by REWRITE_TAC [euclid_minus; euclid_scale], sufficient20;
+                      euclid_minus x (euclid_minus x (t *# v)) = t *# v
+                      ==> norm (euclid_minus x (euclid_minus x (t *# v))) < r [second5]
+                      proof
+                        norm (t *# v) = t * norm v [first6] by ASM_MESON_TAC
+                          [euclidean;
+                          norm_scale2;
+                          ABS_REFL;
+                          REAL_ARITH `&.0 < t ==> &.0 <= t`], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+                        norm (t *# v) = t * norm v ==> norm (t *# v) < r [second6]
+                        proof
+                          r / &2 / norm v * norm v = r / &2 [first7]
+                          proof
+                            ~(sqrt (dot v v) = &0) [sufficient28] by ASM_MESON_TAC [SQRT_POS_LT; REAL_ARITH `&.0 < x ==> ~(x = &.0)`], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+                            ~(norm v = &0) [sufficient27] by REWRITE_TAC [norm], sufficient28;
+                          qed by IMATCH_MP_TAC REAL_DIV_RMUL, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient27;
+                          r / &2 / norm v * norm v = r / &2 ==> r / &2 / norm v * norm v < r [second7]
+                          proof
+                            r / &2 < r [sufficient29] by ASM_MESON_TAC [half_pos], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+                          qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient29;
+                          r / &2 / norm v * norm v < r [sufficient26] by TYPE_THEN `((r / &2) / norm v) * norm v = r/(&.2)` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, first7, second7;
+                          t * norm v < r [sufficient25] by EXPAND_TAC "t", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient26;
+                        qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient25;
+                        norm (t *# v) < r [sufficient24] by TYPE_THEN `norm (t *# v) = t * norm v` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, first6, second6;
+                      qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient24;
+                      norm (euclid_minus x (euclid_minus x (t *# v))) < r [sufficient19] by TYPE_THEN `euclid_minus x (euclid_minus x (t *# v)) = ( t) *# v`
+                        SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, first5, second5;
+                      d_euclid x (euclid_minus x (t *# v)) < r [sufficient18] by REWRITE_TAC [d_euclid], sufficient19;
+                      d_euclid x u < r [sufficient17] by EXPAND_TAC "u", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient18;
+                    qed by ASM_REWRITE_TAC [open_ball; IN_ELIM_THM'], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient17;
+                  qed by SUBCONJ_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, first3, second4;
+                qed by TYPE_THEN `&.0 < t` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, first2, second2;
+              qed by TYPE_THEN `&.0 < (dot v v)` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, first, second;
+            end;
+          qed by TYPE_THEN `u = x - (t)*# v` ABBREV_TAC, hyp, hyp2, hyp3, hyp4, sufficient5;
+        end;
+      qed by TYPE_THEN `t = ((r/(&.2))/(norm v ))` ABBREV_TAC, hyp, hyp2, hyp3, sufficient4;
+      closed_half_space n v b SUBSET
+      {a | forall r.
+               &0 < r
+               ==> (exists z.
+                        open_half_space n v b z /\
+                        open_ball (euclid n,d_euclid) a r z)} [sufficient2] by REWRITE_TAC [open_half_space; closed_half_space; SUBSET; IN; IN_ELIM_THM'], sufficient3;
+    qed by ASM_SIMP_TAC [GSYM closure_open_ball; metric_euclid; open_half_space_euclid], hyp, sufficient2;
+  end;
+qed by IMATCH_MP_TAC SUBSET_ANTISYM, hyp, sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -798,69 +1920,501 @@ let subset_of_closure = prove_by_refinement(
   `!(A:A->bool) B U. (topology_ U) /\ (A SUBSET B) ==>
     (closure U A SUBSET closure U B)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `(A SUBSET (UNIONS U))` ASM_CASES_TAC;
-  TYPE_THEN `(B SUBSET (UNIONS U))` ASM_CASES_TAC;
-  IMATCH_MP_TAC  closure_subset;
-  ASM_REWRITE_TAC[];
-  WITH 0 (MATCH_MP subset_closure);
-  USE 4 (ISPEC `B:A->bool`);
-  JOIN 1 4;
-  USE 1 (MATCH_MP SUBSET_TRANS);
-  ASM_REWRITE_TAC[];
-  ASM_MESON_TAC [closure_closed;];
-  USE 3 (MATCH_MP closure_univ);
-  ASM_REWRITE_TAC[];
-  TYPE_THEN `~(B SUBSET UNIONS U)` SUBGOAL_TAC;
-  UND 2;
-  UND 1;
-  REWRITE_TAC[ISUBSET];
-  MESON_TAC[];
-  DISCH_TAC;
-  USE 2 (MATCH_MP closure_univ);
-  USE 3 (MATCH_MP closure_univ);
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:797:4:subset_of_closure:0", {miz|!(A:A->bool) (B:A->bool) (U:(A->bool)->bool).
+    (euclid'topology_:((A->bool)->bool)->bool) (U:(A->bool)->bool) /\
+    (A:A->bool) SUBSET (B:A->bool)
+    ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [1]
+proof
+  !(A:A->bool) (B:A->bool) (U:(A->bool)->bool).
+      (euclid'topology_:((A->bool)->bool)->bool) (U:(A->bool)->bool)
+      ==> (A:A->bool) SUBSET (B:A->bool)
+      ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [2]
+  proof
+    let A B be A->bool;
+    let U be (A->bool)->bool;
+    assume (euclid'topology_:((A->bool)->bool)->bool)
+           (U:(A->bool)->bool) [3];
+    assume (A:A->bool) SUBSET (B:A->bool) [4];
+    (A:A->bool) SUBSET
+    (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)
+    ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [5]
+    proof
+      assume (A:A->bool) SUBSET
+             (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) [6];
+      (B:A->bool) SUBSET
+      (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)
+      ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [7]
+      proof
+        assume (B:A->bool) SUBSET
+               (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool) [8];
+        (!(A:A->bool).
+             (A:A->bool) SUBSET
+             (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+             (U:(A->bool)->bool)
+             (A:A->bool))
+        ==> (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+            (U:(A->bool)->bool)
+            ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+             (U:(A->bool)->bool)
+            (B:A->bool)) /\
+            (A:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool) [9]
+        proof
+          assume !(A:A->bool).
+                     (A:A->bool) SUBSET
+                     (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                     (U:(A->bool)->bool)
+                     (A:A->bool) [10];
+          (B:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool)
+          ==> (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+              (U:(A->bool)->bool)
+              ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+               (U:(A->bool)->bool)
+              (B:A->bool)) /\
+              (A:A->bool) SUBSET
+              (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+              (U:(A->bool)->bool)
+              (B:A->bool) [11]
+          proof
+            assume (B:A->bool) SUBSET
+                   (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                   (U:(A->bool)->bool)
+                   (B:A->bool) [12];
+            (A:A->bool) SUBSET (B:A->bool) /\
+            (B:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool)
+            ==> (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+                (U:(A->bool)->bool)
+                ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                 (U:(A->bool)->bool)
+                (B:A->bool)) /\
+                (A:A->bool) SUBSET
+                (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                (U:(A->bool)->bool)
+                (B:A->bool) [13]
+            proof
+              assume (A:A->bool) SUBSET (B:A->bool) /\
+                     (B:A->bool) SUBSET
+                     (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                     (U:(A->bool)->bool)
+                     (B:A->bool) [14];
+              (A:A->bool) SUBSET
+              (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+              (U:(A->bool)->bool)
+              (B:A->bool)
+              ==> (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+                  (U:(A->bool)->bool)
+                  ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                   (U:(A->bool)->bool)
+                  (B:A->bool)) /\
+                  (A:A->bool) SUBSET
+                  (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                  (U:(A->bool)->bool)
+                  (B:A->bool) [15]
+              proof
+                assume (A:A->bool) SUBSET
+                       (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                       (U:(A->bool)->bool)
+                       (B:A->bool) [16];
+                (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+                (U:(A->bool)->bool)
+                ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                 (U:(A->bool)->bool)
+                (B:A->bool)) [17]
+                  by MIZ3_HOL_CONTEXT ["Z-0"; "Z-2"; "Z-3"; "Z-1"] (ASM_MESON_TAC [closure_closed]),3,6,8,16;
+                (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+                (U:(A->bool)->bool)
+                ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                 (U:(A->bool)->bool)
+                (B:A->bool)) /\
+                (A:A->bool) SUBSET
+                (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                (U:(A->bool)->bool)
+                (B:A->bool) [18]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-3"; "Z-1"] 1 (ASM_REWRITE_TAC []),3,6,8,16,17;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),3,6,8,16,18;
+              (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+              (U:(A->bool)->bool)
+              ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+               (U:(A->bool)->bool)
+              (B:A->bool)) /\
+              (A:A->bool) SUBSET
+              (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+              (U:(A->bool)->bool)
+              (B:A->bool) [19]
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-3"; "Z-1"] 1 (USE 1 (MATCH_MP SUBSET_TRANS)),3,6,8,14,15;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),3,6,8,14,19;
+            (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+            (U:(A->bool)->bool)
+            ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+             (U:(A->bool)->bool)
+            (B:A->bool)) /\
+            (A:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool) [20]
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"; "Z-4"] 1 (JOIN 1 4),4,3,6,8,12,13;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),4,3,6,8,12,20;
+          (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+          (U:(A->bool)->bool)
+          ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+           (U:(A->bool)->bool)
+          (B:A->bool)) /\
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [21]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"; "Z-4"] 1 (USE 4 (ISPEC (parse_term "B:A->bool"))),4,3,6,8,10,11;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),4,3,6,8,10,21;
+        (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+        (U:(A->bool)->bool)
+        ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+         (U:(A->bool)->bool)
+        (B:A->bool)) /\
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [22]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (WITH 0 (MATCH_MP subset_closure)),4,3,6,8,9;
+        (euclid'topology_:((A->bool)->bool)->bool) (U:(A->bool)->bool) /\
+        (euclid'closed_:((A->bool)->bool)->(A->bool)->bool)
+        (U:(A->bool)->bool)
+        ((euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+         (U:(A->bool)->bool)
+        (B:A->bool)) /\
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [23]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (ASM_REWRITE_TAC []),4,3,6,8,22;
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [24]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (IMATCH_MP_TAC closure_subset),4,3,6,8,23;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,6,8,24;
+      ~((B:A->bool) SUBSET
+        (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+      ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [25]
+      proof
+        assume ~((B:A->bool) SUBSET
+                 (UNIONS:((A->bool)->bool)->A->bool)
+                 (U:(A->bool)->bool)) [26];
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) =
+        (:A)
+        ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (A:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool) [27]
+        proof
+          assume (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                 (U:(A->bool)->bool)
+                 (B:A->bool) =
+                 (:A) [28];
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [29]
+            by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"; "Z-3"] (ASM_REWRITE_TAC []),4,3,6,28;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,6,28,29;
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [30]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (USE 3 (MATCH_MP closure_univ)),4,3,6,26,27;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,6,26,30;
+      (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+      (U:(A->bool)->bool)
+      (A:A->bool) SUBSET
+      (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+      (U:(A->bool)->bool)
+      (B:A->bool) [31]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 2 (TYPE_THEN (parse_term "(B SUBSET (UNIONS U))") ASM_CASES_TAC),4,3,6,7,25;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),4,3,6,31;
+    ~((A:A->bool) SUBSET
+      (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+    ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [32]
+    proof
+      assume ~((A:A->bool) SUBSET
+               (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)) [33];
+      (!(x:A). (A:A->bool) (x:A) ==> (B:A->bool) (x:A))
+      ==> ~(!(x:A).
+                (A:A->bool) (x:A)
+                ==> (UNIONS:((A->bool)->bool)->A->bool)
+                    (U:(A->bool)->bool)
+                    (x:A))
+      ==> ~(!(x:A).
+                (B:A->bool) (x:A)
+                ==> (UNIONS:((A->bool)->bool)->A->bool)
+                    (U:(A->bool)->bool)
+                    (x:A)) [34]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (MESON_TAC []),3;
+      (A:A->bool) SUBSET (B:A->bool)
+      ==> ~((A:A->bool) SUBSET
+            (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+      ==> ~((B:A->bool) SUBSET
+            (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)) [35]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [ISUBSET]),3,34;
+      ~((A:A->bool) SUBSET
+        (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+      ==> ~((B:A->bool) SUBSET
+            (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)) [36]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (UND 1),4,3,35;
+      ~((B:A->bool) SUBSET
+        (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool)) [37]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (UND 2),4,3,33,36;
+      ~((B:A->bool) SUBSET
+        (UNIONS:((A->bool)->bool)->A->bool) (U:(A->bool)->bool))
+      ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [38]
+      proof
+        assume ~((B:A->bool) SUBSET
+                 (UNIONS:((A->bool)->bool)->A->bool)
+                 (U:(A->bool)->bool)) [39];
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) =
+        (:A)
+        ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (A:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool) [40]
+        proof
+          assume (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                 (U:(A->bool)->bool)
+                 (A:A->bool) =
+                 (:A) [41];
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) =
+          (:A)
+          ==> (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+              (U:(A->bool)->bool)
+              (A:A->bool) SUBSET
+              (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+              (U:(A->bool)->bool)
+              (B:A->bool) [42]
+          proof
+            assume (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+                   (U:(A->bool)->bool)
+                   (B:A->bool) =
+                   (:A) [43];
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (A:A->bool) SUBSET
+            (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+            (U:(A->bool)->bool)
+            (B:A->bool) [44]
+              by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"; "Z-3"] (ASM_REWRITE_TAC []),4,3,41,43;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,41,43,44;
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (A:A->bool) SUBSET
+          (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+          (U:(A->bool)->bool)
+          (B:A->bool) [45]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"] 1 (USE 3 (MATCH_MP closure_univ)),4,3,39,41,42;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),4,3,39,41,45;
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (A:A->bool) SUBSET
+        (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+        (U:(A->bool)->bool)
+        (B:A->bool) [46]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (USE 2 (MATCH_MP closure_univ)),4,3,33,39,40;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,33,39,46;
+      (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+      (U:(A->bool)->bool)
+      (A:A->bool) SUBSET
+      (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+      (U:(A->bool)->bool)
+      (B:A->bool) [47]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 2 (TYPE_THEN (parse_term "~(B SUBSET UNIONS U)") SUBGOAL_TAC),4,3,33,37,38;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),4,3,33,47;
+    (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+    (U:(A->bool)->bool)
+    (A:A->bool) SUBSET
+    (euclid'closure:((A->bool)->bool)->(A->bool)->A->bool)
+    (U:(A->bool)->bool)
+    (B:A->bool) [48]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 2 (TYPE_THEN (parse_term "(A SUBSET (UNIONS U))") ASM_CASES_TAC),4,3,5,32;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,48;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let closure_union = prove_by_refinement(
   `!(A:A->bool)  B U. (topology_ U) ==>
     (closure U (A UNION B) = (closure U A) UNION (closure U B))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN  `A SUBSET UNIONS U` ASM_CASES_TAC THEN (TYPE_THEN `B SUBSET UNIONS U` ASM_CASES_TAC ) THEN TRY(IMP_RES_THEN (fun t -> REWRITE_TAC[t;UNION_UNIV;SUBSET_UNIV;INTER_UNIV]) closure_univ)  THEN TRY (IMATCH_MP_TAC  closure_univ) THEN TRY (UNDISCH_FIND_TAC `(~)`);
-  IMATCH_MP_TAC  SUBSET_ANTISYM;
-  CONJ_TAC;
-  IMATCH_MP_TAC closure_subset;
-  ASM_REWRITE_TAC[];
-  CONJ_TAC;
-  ASM_MESON_TAC[closed_union; closure_closed];
-  REWRITE_TAC[union_subset];
-  TYPE_THEN `(A SUBSET closure U A) /\ (B SUBSET closure U B)` SUBGOAL_TAC;
-  ASM_SIMP_TAC[subset_closure];
-  REWRITE_TAC[UNION;ISUBSET ];
-  ASM_MESON_TAC[];
-  REWRITE_TAC[union_subset];
-  CONJ_TAC THEN IMATCH_MP_TAC  subset_of_closure THEN ASM_REWRITE_TAC[ISUBSET;UNION ] THEN (MESON_TAC []);
-  REWRITE_TAC [UNION;SUBSET; ];
-  MESON_TAC[];
-  REWRITE_TAC[UNION;SUBSET];
-  MESON_TAC[];
-  REWRITE_TAC[UNION;SUBSET];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:827:4:closure_union:0", {miz|!(A:A->bool) B U. (topology_ U ==> closure U (A UNION B) = closure U A UNION closure U B)
+proof
+  let A B be A->bool;
+  let U be (A->bool)->bool;
+  assume topology_ U [hyp];
+  cases;
+  suppose A SUBSET UNIONS U [case_hyp];
+    cases;
+    suppose B SUBSET UNIONS U [case_hyp2];
+      closure U (A UNION B) SUBSET closure U A UNION closure U B /\
+      closure U A UNION closure U B SUBSET closure U (A UNION B) [sufficient]
+      proof
+        thus closure U (A UNION B) SUBSET closure U A UNION closure U B
+        proof
+          closed_ U (closure U A UNION closure U B) /\
+          A UNION B SUBSET closure U A UNION closure U B [sufficient6]
+          proof
+            thus closed_ U (closure U A UNION closure U B) by ASM_MESON_TAC [closed_union; closure_closed], hyp, case_hyp, case_hyp2;
+            thus A UNION B SUBSET closure U A UNION closure U B
+            proof
+              A SUBSET closure U A /\ B SUBSET closure U B [first] by ASM_SIMP_TAC [subset_closure], hyp;
+              A SUBSET closure U A /\ B SUBSET closure U B
+              ==> A SUBSET closure U A UNION closure U B /\
+                  B SUBSET closure U A UNION closure U B [second]
+              proof
+                (forall x. A x ==> closure U A x) /\ (forall x. B x ==> closure U B x)
+                ==> (forall x. A x ==> closure U A x \/ closure U B x) /\
+                    (forall x. B x ==> closure U A x \/ closure U B x) [sufficient8] by ASM_MESON_TAC [], hyp, case_hyp, case_hyp2;
+              qed by REWRITE_TAC [UNION; ISUBSET], sufficient8;
+              A SUBSET closure U A UNION closure U B /\
+              B SUBSET closure U A UNION closure U B [sufficient7] by TYPE_THEN `(A SUBSET closure U A) /\ (B SUBSET closure U B)`
+                SUBGOAL_TAC, hyp, case_hyp, case_hyp2, first, second;
+            qed by REWRITE_TAC [union_subset], sufficient7;
+          end;
+          topology_ U /\
+          closed_ U (closure U A UNION closure U B) /\
+          A UNION B SUBSET closure U A UNION closure U B [sufficient5] by ASM_REWRITE_TAC [], hyp, case_hyp, case_hyp2, sufficient6;
+        qed by IMATCH_MP_TAC closure_subset, hyp, case_hyp, case_hyp2, sufficient5;
+        thus closure U A UNION closure U B SUBSET closure U (A UNION B)
+        proof
+          closure U A SUBSET closure U (A UNION B) /\
+          closure U B SUBSET closure U (A UNION B) [sufficient2]
+          proof
+            thus closure U A SUBSET closure U (A UNION B)
+            proof
+              topology_ U /\ A SUBSET A UNION B [sufficient4] by (ASM_REWRITE_TAC [ISUBSET; UNION] THEN MESON_TAC []), hyp, case_hyp, case_hyp2;
+            qed by IMATCH_MP_TAC subset_of_closure, hyp, case_hyp, case_hyp2, sufficient4;
+            thus closure U B SUBSET closure U (A UNION B)
+            proof
+              topology_ U /\ B SUBSET A UNION B [sufficient3] by (ASM_REWRITE_TAC [ISUBSET; UNION] THEN MESON_TAC []), hyp, case_hyp, case_hyp2;
+            qed by IMATCH_MP_TAC subset_of_closure, hyp, case_hyp, case_hyp2, sufficient3;
+          end;
+        qed by REWRITE_TAC [union_subset], sufficient2;
+      end;
+    qed by IMATCH_MP_TAC SUBSET_ANTISYM, hyp, case_hyp, case_hyp2, sufficient;
+    suppose ~(B SUBSET UNIONS U) [case_hyp3];
+      ~(forall x. B x ==> UNIONS U x)
+      ==> ~(forall x. A x \/ B x ==> UNIONS U x) [sufficient12] by MESON_TAC [], hyp, case_hyp;
+      ~(B SUBSET UNIONS U) ==> ~(A UNION B SUBSET UNIONS U) [sufficient11] by REWRITE_TAC [UNION; SUBSET], sufficient12;
+      ~(A UNION B SUBSET UNIONS U) [sufficient10] by MATCH_MP_TAC, sufficient11, case_hyp3;
+      closure U (A UNION B) = (:A) [sufficient9] by TRY (IMATCH_MP_TAC closure_univ), hyp, case_hyp, case_hyp3, sufficient10;
+    qed by TRY
+      (IMP_RES_THEN
+         (fun t -> REWRITE_TAC [t; UNION_UNIV; SUBSET_UNIV; INTER_UNIV])
+         closure_univ), hyp, case_hyp, case_hyp3, sufficient9;
+  end;
+  suppose ~(A SUBSET UNIONS U) [case_hyp4];
+    cases;
+    suppose B SUBSET UNIONS U [case_hyp5];
+      ~(forall x. A x ==> UNIONS U x)
+      ==> ~(forall x. A x \/ B x ==> UNIONS U x) [sufficient16] by MESON_TAC [], hyp, case_hyp5;
+      ~(A SUBSET UNIONS U) ==> ~(A UNION B SUBSET UNIONS U) [sufficient15] by REWRITE_TAC [UNION; SUBSET], sufficient16;
+      ~(A UNION B SUBSET UNIONS U) [sufficient14] by MATCH_MP_TAC, sufficient15, case_hyp4;
+      closure U (A UNION B) = (:A) [sufficient13] by TRY (IMATCH_MP_TAC closure_univ), hyp, case_hyp4, case_hyp5, sufficient14;
+    qed by TRY
+      (IMP_RES_THEN
+         (fun t -> REWRITE_TAC [t; UNION_UNIV; SUBSET_UNIV; INTER_UNIV])
+         closure_univ), hyp, case_hyp4, case_hyp5, sufficient13;
+    suppose ~(B SUBSET UNIONS U) [case_hyp6];
+      ~(forall x. B x ==> UNIONS U x)
+      ==> ~(forall x. A x \/ B x ==> UNIONS U x) [sufficient20] by MESON_TAC [], hyp, case_hyp4;
+      ~(B SUBSET UNIONS U) ==> ~(A UNION B SUBSET UNIONS U) [sufficient19] by REWRITE_TAC [UNION; SUBSET], sufficient20;
+      ~(A UNION B SUBSET UNIONS U) [sufficient18] by MATCH_MP_TAC, sufficient19, case_hyp6;
+      closure U (A UNION B) = (:A) [sufficient17] by TRY (IMATCH_MP_TAC closure_univ), hyp, case_hyp4, case_hyp6, sufficient18;
+    qed by TRY
+      (IMP_RES_THEN
+         (fun t -> REWRITE_TAC [t; UNION_UNIV; SUBSET_UNIV; INTER_UNIV])
+         closure_univ), hyp, case_hyp4, case_hyp6, sufficient17;
+  end;
+end;
+|miz}))]);;
   (* }}} *)
 
 let closure_empty = prove_by_refinement(
   `!U. (topology_ U) ==> (closure U (EMPTY:A->bool) = EMPTY)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  SUBSET_ANTISYM;
-  ASM_MESON_TAC[SUBSET_EMPTY;closure_subset;empty_closed];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:856:4:closure_empty:0", {miz|!(U:(A->bool)->bool). (topology_ U ==> closure U {} = {})
+proof
+  let U be (A->bool)->bool;
+  assume topology_ U [hyp];
+  closure U {} SUBSET {} /\ {} SUBSET closure U {} [sufficient] by ASM_MESON_TAC [SUBSET_EMPTY; closure_subset; empty_closed], hyp;
+qed by IMATCH_MP_TAC SUBSET_ANTISYM, hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closure_unions = prove_by_refinement(
@@ -913,33 +2467,153 @@ let metric_space_zero2 = prove_by_refinement(
   `!X d (x:A) y. (metric_space(X,d) /\ (X x) /\ (X y)) ==>
    ((d x y = &.0) <=> (x = y))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  USE 0 (REWRITE_RULE[metric_space]);
-  TYPEL_THEN [`x`;`y`;`x`] (USE 0 o ISPECL);
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:912:4:metric_space_zero2:0", {miz|!(X:A->bool) (d:A->A->real) (x:A) (y:A).
+    (euclid'metric_space:(A->bool)#(A->A->real)->bool)
+    ((X:A->bool),(d:A->A->real)) /\
+    (X:A->bool) (x:A) /\
+    (X:A->bool) (y:A)
+    ==> ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+        (x:A) =
+        (y:A) [1]
+proof
+  !(X:A->bool) (d:A->A->real) (x:A) (y:A).
+      (euclid'metric_space:(A->bool)#(A->A->real)->bool)
+      ((X:A->bool),(d:A->A->real))
+      ==> (X:A->bool) (x:A)
+      ==> (X:A->bool) (y:A)
+      ==> ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+          (x:A) =
+          (y:A) [2]
+  proof
+    let X be A->bool;
+    let d be A->A->real;
+    let x y be A;
+    assume (euclid'metric_space:(A->bool)#(A->A->real)->bool)
+           ((X:A->bool),(d:A->A->real)) [3];
+    assume (X:A->bool) (x:A) [4];
+    assume (X:A->bool) (y:A) [5];
+    (!(x:A) (y:A) (z:A).
+         (X:A->bool) (x:A) /\ (X:A->bool) (y:A) /\ (X:A->bool) (z:A)
+         ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+             ((d:A->A->real) (x:A) (y:A)) /\
+             ((real_of_num:num->real)0 = (d:A->A->real) (x:A) (y:A)) =
+             (x:A) =
+             (y:A) /\
+             (d:A->A->real) (x:A) (y:A) = (d:A->A->real) (y:A) (x:A) /\
+             (real_le:real->real->bool) ((d:A->A->real) (x:A) (z:A))
+             ((real_add:real->real->real) ((d:A->A->real) (x:A) (y:A))
+             ((d:A->A->real) (y:A) (z:A))))
+    ==> ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+        (x:A) =
+        (y:A) [6]
+    proof
+      assume !(x:A) (y:A) (z:A).
+               (X:A->bool) (x:A) /\
+               (X:A->bool) (y:A) /\
+               (X:A->bool) (z:A)
+               ==> (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((d:A->A->real) (x:A) (y:A)) /\
+                   ((real_of_num:num->real)0 =
+                    (d:A->A->real) (x:A) (y:A)) =
+                   (x:A) =
+                   (y:A) /\
+                   (d:A->A->real) (x:A) (y:A) =
+                   (d:A->A->real) (y:A) (x:A) /\
+                   (real_le:real->real->bool)
+                   ((d:A->A->real) (x:A) (z:A))
+                   ((real_add:real->real->real)
+                    ((d:A->A->real) (x:A) (y:A))
+                   ((d:A->A->real) (y:A) (z:A))) [7];
+      ((X:A->bool) (x:A) /\ (X:A->bool) (y:A) /\ (X:A->bool) (x:A)
+       ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+           ((d:A->A->real) (x:A) (y:A)) /\
+           ((real_of_num:num->real)0 = (d:A->A->real) (x:A) (y:A)) =
+           (x:A) =
+           (y:A) /\
+           (d:A->A->real) (x:A) (y:A) = (d:A->A->real) (y:A) (x:A) /\
+           (real_le:real->real->bool) ((d:A->A->real) (x:A) (x:A))
+           ((real_add:real->real->real) ((d:A->A->real) (x:A) (y:A))
+           ((d:A->A->real) (y:A) (x:A))))
+      ==> ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+          (x:A) =
+          (y:A) [8]
+      proof
+        assume (X:A->bool) (x:A) /\
+               (X:A->bool) (y:A) /\
+               (X:A->bool) (x:A)
+               ==> (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((d:A->A->real) (x:A) (y:A)) /\
+                   ((real_of_num:num->real)0 =
+                    (d:A->A->real) (x:A) (y:A)) =
+                   (x:A) =
+                   (y:A) /\
+                   (d:A->A->real) (x:A) (y:A) =
+                   (d:A->A->real) (y:A) (x:A) /\
+                   (real_le:real->real->bool)
+                   ((d:A->A->real) (x:A) (x:A))
+                   ((real_add:real->real->real)
+                    ((d:A->A->real) (x:A) (y:A))
+                   ((d:A->A->real) (y:A) (x:A))) [9];
+        ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+        (x:A) =
+        (y:A) [10]
+          by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"] (ASM_MESON_TAC []),5,4,9;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),5,4,9,10;
+      ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+      (x:A) =
+      (y:A) [11] by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (TYPEL_THEN [parse_term "x"; parse_term "y"; parse_term "x"]
+  ((o) (USE 0) ISPECL)),5,4,7,8;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),5,4,7,11;
+    ((d:A->A->real) (x:A) (y:A) = (real_of_num:num->real)0) =
+    (x:A) =
+    (y:A) [12]
+      by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (USE 0 (REWRITE_RULE [metric_space])),5,4,3,6;
+  qed
+    by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),5,4,3,12;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let d_euclid_zero = prove_by_refinement(
   `!n x y. (euclid n x) /\ (euclid n y)  ==>
     ((d_euclid x y = &.0) <=> (x = y))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPEL_THEN [`euclid n`;`d_euclid`;`x`;`y`] (ASSUME_TAC o (C ISPECL) metric_space_zero2);
-  ASM_MESON_TAC[metric_euclid];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:924:4:d_euclid_zero:0", {miz|forall n x y.
+    euclid n x /\ euclid n y ==> (d_euclid x y = &0 <=> x = y)
+proof
+  let n be num;
+  let x y be num->real;
+  assume euclid n x /\ euclid n y [hyp];
+  now [sufficient]
+    assume metric_space (euclid n,d_euclid) /\ euclid n x /\ euclid n y
+    ==> (d_euclid x y = &0 <=> x = y) [hyp2];
+    thus d_euclid x y = &0 <=> x = y by ASM_MESON_TAC [metric_euclid], hyp, hyp2;
+  end;
+qed by TYPEL_THEN
+  [`euclid n`;
+  `d_euclid`;
+  `x`;
+  `y`] ((o) ASSUME_TAC (C ISPECL metric_space_zero2)), hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let d_euclid_pos2 = prove_by_refinement(
   `!x y n. ~(x = y) /\ euclid n x /\ euclid n y ==> &0 <. d_euclid x y`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  (REAL_ARITH `&.0 <= x /\ ~(x = &.0) ==> (&.0 < x)`);
-  ASM_MESON_TAC[d_euclid_pos;d_euclid_zero];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:935:4:d_euclid_pos2:0", {miz|forall x y n.
+    ~(x = y) /\ euclid n x /\ euclid n y ==> &0 < d_euclid x y
+proof
+  let x y be num->real;
+  let n be num;
+  assume ~(x = y) /\ euclid n x /\ euclid n y [hyp];
+  &0 <= d_euclid x y /\ ~(d_euclid x y = &0) [sufficient] by ASM_MESON_TAC [d_euclid_pos; d_euclid_zero], hyp;
+qed by IMATCH_MP_TAC
+  (REAL_ARITH `&.0 <= x /\ ~(x = &.0) ==> (&.0 < x)`), hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let euclid_segment = prove_by_refinement(
@@ -949,33 +2623,418 @@ let euclid_segment = prove_by_refinement(
      ==>
    (euclid n y)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `t = &.1/(&.2)` ABBREV_TAC;
-  TYPE_THEN `y = ((&.2) *# ((t *# x) + (&.1 - t)*# y)) - x` SUBGOAL_TAC;
-  REWRITE_TAC[euclid_minus;euclid_scale;euclid_plus];
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC THEN BETA_TAC ;
-  REWRITE_TAC[REAL_ADD_LDISTRIB];
-  REWRITE_TAC[REAL_MUL_ASSOC;REAL_SUB_LDISTRIB ];
-  EXPAND_TAC "t";
-  SIMP_TAC[REAL_DIV_LMUL;REAL_ARITH `~(&.2 = &.0)`];
-  REAL_ARITH_TAC;
-  DISCH_THEN (fun t-> ONCE_REWRITE_TAC[t]);
-  TYPE_THEN `t` (USE 1 o SPEC);
-  TYPE_THEN `v = (euclid_plus (t *# x) ((&1 - t) *# y))` ABBREV_TAC;
-  KILL 3;
-  TYPE_THEN `&0 < t /\ t <= &1` SUBGOAL_TAC;
-  EXPAND_TAC "t";
-  CONJ_TAC ;
-  IMATCH_MP_TAC  REAL_LT_DIV;
-  REAL_ARITH_TAC;
-  IMATCH_MP_TAC  REAL_LE_LDIV;
-  REAL_ARITH_TAC;
-  DISCH_TAC;
-  REWR 1;
-  ASM_SIMP_TAC[euclid_sub_closure;euclid_scale_closure];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:945:4:euclid_segment:0", {miz|!(n:num) (x:num->real) (y:num->real).
+    (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+    (!(t:real).
+         (real_lt:real->real->bool) ((real_of_num:num->real)0) (t:real) /\
+         (real_le:real->real->bool) (t:real) ((real_of_num:num->real)1)
+         ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+             ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+              ((euclid'euclid_scale:real->(num->real)->num->real)
+               (t:real)
+              (x:num->real))
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              ((real_sub:real->real->real) ((real_of_num:num->real)1)
+              (t:real))
+             (y:num->real))))
+    ==> (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [1]
+proof
+  !(x:num->real) (y:num->real) (n:num).
+      (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+      ==> (!(t:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_le:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                     (t:real)
+                    (x:num->real))
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real)1)
+                    (t:real))
+                   (y:num->real))))
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [2]
+  proof
+    let x y be num->real;
+    let n be num;
+    assume (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) [3];
+    assume !(t:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_le:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                     (t:real)
+                    (x:num->real))
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real)1)
+                    (t:real))
+                   (y:num->real))) [4];
+    !(t:real).
+        (real_div:real->real->real) ((real_of_num:num->real)1)
+        ((real_of_num:num->real)2) =
+        (t:real)
+        ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+            (y:num->real) [5]
+    proof
+      let t be real;
+      assume (real_div:real->real->real) ((real_of_num:num->real)1)
+             ((real_of_num:num->real)2) =
+             (t:real) [6];
+      !(x':num).
+          (y:num->real) (x':num) =
+          (\(i:num).
+               (real_sub:real->real->real)
+               ((real_mul:real->real->real) ((real_of_num:num->real)2)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) (t:real)
+                ((x:num->real) (i:num)))
+               ((real_mul:real->real->real)
+                ((real_sub:real->real->real) ((real_of_num:num->real)1)
+                (t:real))
+               ((y:num->real) (i:num)))))
+               ((x:num->real) (i:num)))
+          (x':num) [7]
+      proof
+        let x' be num;
+        (y:num->real) (x':num) =
+        (real_sub:real->real->real)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         ((x:num->real) (x':num)))
+        ((real_mul:real->real->real)
+         ((real_sub:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_of_num:num->real)1))
+         ((real_of_num:num->real)1))
+        ((y:num->real) (x':num))))
+        ((x:num->real) (x':num)) [8]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-2"] (REAL_ARITH_TAC),4,3,6;
+        (y:num->real) (x':num) =
+        (real_sub:real->real->real)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2)))
+         ((x:num->real) (x':num)))
+        ((real_mul:real->real->real)
+         ((real_sub:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_of_num:num->real)1))
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_div:real->real->real) ((real_of_num:num->real)1)
+         ((real_of_num:num->real)2))))
+        ((y:num->real) (x':num))))
+        ((x:num->real) (x':num)) [9]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (SIMP_TAC [REAL_DIV_LMUL; REAL_ARITH (parse_term "~(&.2 = &.0)")]),4,3,6,8;
+        (y:num->real) (x':num) =
+        (real_sub:real->real->real)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          (t:real))
+         ((x:num->real) (x':num)))
+        ((real_mul:real->real->real)
+         ((real_sub:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)2)
+          ((real_of_num:num->real)1))
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         (t:real)))
+        ((y:num->real) (x':num))))
+        ((x:num->real) (x':num)) [10]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (EXPAND_TAC "t"),4,3,6,9;
+        (y:num->real) (x':num) =
+        (real_sub:real->real->real)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((real_mul:real->real->real) (t:real)
+         ((x:num->real) (x':num))))
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_mul:real->real->real)
+         ((real_sub:real->real->real) ((real_of_num:num->real)1)
+         (t:real))
+        ((y:num->real) (x':num)))))
+        ((x:num->real) (x':num)) [11]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (REWRITE_TAC [REAL_MUL_ASSOC; REAL_SUB_LDISTRIB]),4,3,6,10;
+        (y:num->real) (x':num) =
+        (real_sub:real->real->real)
+        ((real_mul:real->real->real) ((real_of_num:num->real)2)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) (t:real)
+         ((x:num->real) (x':num)))
+        ((real_mul:real->real->real)
+         ((real_sub:real->real->real) ((real_of_num:num->real)1)
+         (t:real))
+        ((y:num->real) (x':num)))))
+        ((x:num->real) (x':num)) [12]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (REWRITE_TAC [REAL_ADD_LDISTRIB]),4,3,6,11;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (BETA_TAC)),4,3,6,12;
+      !(x':num).
+          (y:num->real) (x':num) =
+          (\(i:num).
+               (real_sub:real->real->real)
+               ((real_mul:real->real->real) ((real_of_num:num->real)2)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) (t:real)
+                ((x:num->real) (i:num)))
+               ((real_mul:real->real->real)
+                ((real_sub:real->real->real) ((real_of_num:num->real)1)
+                (t:real))
+               ((y:num->real) (i:num)))))
+               ((x:num->real) (i:num)))
+          (x':num) [13]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (GEN_TAC)),4,3,6,7;
+      (y:num->real) =
+      (\(i:num).
+           (real_sub:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)2)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) (t:real)
+            ((x:num->real) (i:num)))
+           ((real_mul:real->real->real)
+            ((real_sub:real->real->real) ((real_of_num:num->real)1)
+            (t:real))
+           ((y:num->real) (i:num)))))
+           ((x:num->real) (i:num))) [14]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (IMATCH_MP_TAC EQ_EXT),4,3,6,13;
+      (y:num->real) =
+      (euclid'euclid_minus:(num->real)->(num->real)->num->real)
+      ((euclid'euclid_scale:real->(num->real)->num->real)
+       ((real_of_num:num->real)2)
+      ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+       ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+       (x:num->real))
+      ((euclid'euclid_scale:real->(num->real)->num->real)
+       ((real_sub:real->real->real) ((real_of_num:num->real)1)
+       (t:real))
+      (y:num->real))))
+      (x:num->real) [15]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (REWRITE_TAC [euclid_minus; euclid_scale; euclid_plus]),4,3,6,14;
+      ((real_lt:real->real->bool) ((real_of_num:num->real)0) (t:real) /\
+       (real_le:real->real->bool) (t:real) ((real_of_num:num->real)1)
+       ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+           ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             (t:real)
+            (x:num->real))
+           ((euclid'euclid_scale:real->(num->real)->num->real)
+            ((real_sub:real->real->real) ((real_of_num:num->real)1)
+            (t:real))
+           (y:num->real))))
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+          ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real)
+            ((real_of_num:num->real)2)
+           ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             (t:real)
+            (x:num->real))
+           ((euclid'euclid_scale:real->(num->real)->num->real)
+            ((real_sub:real->real->real) ((real_of_num:num->real)1)
+            (t:real))
+           (y:num->real))))
+          (x:num->real)) [16]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_le:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                     (t:real)
+                    (x:num->real))
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real)1)
+                    (t:real))
+                   (y:num->real))) [17];
+        !(v:num->real).
+            (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             (t:real)
+            (x:num->real))
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             ((real_sub:real->real->real) ((real_of_num:num->real)1)
+             (t:real))
+            (y:num->real)) =
+            (v:num->real)
+            ==> ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 (t:real) /\
+                 (real_le:real->real->bool) (t:real)
+                 ((real_of_num:num->real)1)
+                 ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (v:num->real))
+            ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                  ((real_of_num:num->real)2)
+                 (v:num->real))
+                (x:num->real)) [18]
+        proof
+          let v be num->real;
+          assume (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                  (t:real)
+                 (x:num->real))
+                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                  ((real_sub:real->real->real)
+                   ((real_of_num:num->real)1)
+                  (t:real))
+                 (y:num->real)) =
+                 (v:num->real) [19];
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 (t:real) /\
+                 (real_le:real->real->bool) (t:real)
+                 ((real_of_num:num->real)1)
+                 ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (v:num->real) [20];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1) /\
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)2) [21]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-2"; "Z-1"] (REAL_ARITH_TAC),3,6,20;
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2)) [22]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (IMATCH_MP_TAC REAL_LT_DIV),3,6,20,21;
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)2) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)1)
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2)) [23]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-2"; "Z-1"] (REAL_ARITH_TAC),3,6,20;
+          (real_le:real->real->bool)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2))
+          ((real_of_num:num->real)1) [24]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (IMATCH_MP_TAC REAL_LE_LDIV),3,6,20,23;
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2)) /\
+          (real_le:real->real->bool)
+          ((real_div:real->real->real) ((real_of_num:num->real)1)
+          ((real_of_num:num->real)2))
+          ((real_of_num:num->real)1) [25]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 2 (CONJ_TAC),3,6,20,22,24;
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (t:real) /\
+          (real_le:real->real->bool) (t:real)
+          ((real_of_num:num->real)1) [26]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (EXPAND_TAC "t"),3,6,20,25;
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (t:real) /\
+          (real_le:real->real->bool) (t:real)
+          ((real_of_num:num->real)1)
+          ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+              ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                ((real_of_num:num->real)2)
+               (v:num->real))
+              (x:num->real)) [27]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (t:real) /\
+                   (real_le:real->real->bool) (t:real)
+                   ((real_of_num:num->real)1) [28];
+            (euclid'euclid:num->(num->real)->bool) (n:num)
+            (v:num->real)
+            ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+                ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                  ((real_of_num:num->real)2)
+                 (v:num->real))
+                (x:num->real)) [29]
+            proof
+              assume (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (v:num->real) [30];
+              (euclid'euclid:num->(num->real)->bool) (n:num)
+              ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+               ((euclid'euclid_scale:real->(num->real)->num->real)
+                ((real_of_num:num->real)2)
+               (v:num->real))
+              (x:num->real)) [31]
+                by MIZ3_HOL_CONTEXT ["Z-0"; "Z-2"; "Z-3"; "Z-1"] (ASM_SIMP_TAC [euclid_sub_closure; euclid_scale_closure]),3,6,28,30;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),3,6,28,30,31;
+            (euclid'euclid:num->(num->real)->bool) (n:num)
+            ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              ((real_of_num:num->real)2)
+             (v:num->real))
+            (x:num->real)) [32]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; "Z-3"] 1 (REWR 1),3,6,20,28,29;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),3,6,20,28,32;
+          (euclid'euclid:num->(num->real)->bool) (n:num)
+          ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+           ((euclid'euclid_scale:real->(num->real)->num->real)
+            ((real_of_num:num->real)2)
+           (v:num->real))
+          (x:num->real)) [33]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 2 (TYPE_THEN (parse_term "&0 < t /\\ t <= &1") SUBGOAL_TAC),3,6,20,26,27;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),3,6,20,19,33;
+        (euclid'euclid:num->(num->real)->bool) (n:num)
+        ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+         ((euclid'euclid_scale:real->(num->real)->num->real)
+          ((real_of_num:num->real)2)
+         ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+          ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+          (x:num->real))
+         ((euclid'euclid_scale:real->(num->real)->num->real)
+          ((real_sub:real->real->real) ((real_of_num:num->real)1)
+          (t:real))
+         (y:num->real))))
+        (x:num->real)) [34] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (TYPE_THEN (parse_term "v = (euclid_plus (t *# x) ((&1 - t) *# y))")
+  ABBREV_TAC),3,6,17,18;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),3,6,17,34;
+      (euclid'euclid:num->(num->real)->bool) (n:num)
+      ((euclid'euclid_minus:(num->real)->(num->real)->num->real)
+       ((euclid'euclid_scale:real->(num->real)->num->real)
+        ((real_of_num:num->real)2)
+       ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+        ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+        (x:num->real))
+       ((euclid'euclid_scale:real->(num->real)->num->real)
+        ((real_sub:real->real->real) ((real_of_num:num->real)1)
+        (t:real))
+       (y:num->real))))
+      (x:num->real)) [35]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (TYPE_THEN (parse_term "t") ((o) (USE 1) SPEC)),4,3,6,16;
+      (y:num->real) =
+      (euclid'euclid_minus:(num->real)->(num->real)->num->real)
+      ((euclid'euclid_scale:real->(num->real)->num->real)
+       ((real_of_num:num->real)2)
+      ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+       ((euclid'euclid_scale:real->(num->real)->num->real) (t:real)
+       (x:num->real))
+      ((euclid'euclid_scale:real->(num->real)->num->real)
+       ((real_sub:real->real->real) ((real_of_num:num->real)1)
+       (t:real))
+      (y:num->real))))
+      (x:num->real)
+      ==> (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [36]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 1 (DISCH_THEN (fun t -> ONCE_REWRITE_TAC [t])),4,3,6,35;
+      (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [37] by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-2"] 2 (TYPE_THEN (parse_term "y = ((&.2) *# ((t *# x) + (&.1 - t)*# y)) - x")
+  SUBGOAL_TAC),4,3,6,15,36;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),4,3,6,37;
+    (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [38]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (TYPE_THEN (parse_term "t = &.1/(&.2)") ABBREV_TAC),4,3,5;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,38;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let euclid_xy = prove_by_refinement(
@@ -983,47 +3042,166 @@ let euclid_xy = prove_by_refinement(
     (euclid n (t *# x + (&.1-t)*# y))) ==> (euclid n x) /\ (euclid n y)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `u = (&.1/(&.3))*# x + (&.1 - (&.1/(&.3))) *# y` ABBREV_TAC;
-  TYPE_THEN `v = (&.2/(&.3))*# x + (&.1 - (&.2/(&.3))) *# y` ABBREV_TAC;
-  TYPE_THEN `euclid n u` SUBGOAL_TAC;
-  EXPAND_TAC "u";
-  UND 0;
-  DISCH_THEN IMATCH_MP_TAC ;
-  CONV_TAC REAL_RAT_REDUCE_CONV;
-  DISCH_TAC;
-  TYPE_THEN `euclid n v` SUBGOAL_TAC;
-  EXPAND_TAC "v";
-  UND 0;
-  DISCH_THEN IMATCH_MP_TAC ;
-  CONV_TAC REAL_RAT_REDUCE_CONV;
-  DISCH_TAC;
-  TYPE_THEN `x = (&.2)*# v - (&.1) *# u` SUBGOAL_TAC;
-  EXPAND_TAC "u";
-  EXPAND_TAC "v";
-  REWRITE_TAC[euclid_minus;euclid_plus;euclid_scale];
-  IMATCH_MP_TAC  EQ_EXT;
-  DISCH_ALL_TAC;
-  BETA_TAC;
-  TYPE_THEN `a = x x'`  ABBREV_TAC ;
-  TYPE_THEN `b= y x'`  ABBREV_TAC ;
-  real_poly_tac;
-  DISCH_THEN_REWRITE;
-  ASM_SIMP_TAC[euclid_scale_closure;euclid_sub_closure];
-  TYPE_THEN `y = (&.2)*# u - (&.1) *# v` SUBGOAL_TAC;
-  EXPAND_TAC "u";
-  EXPAND_TAC "v";
-  REWRITE_TAC[euclid_minus;euclid_plus;euclid_scale];
-  IMATCH_MP_TAC  EQ_EXT;
-  DISCH_ALL_TAC;
-  BETA_TAC;
-  TYPE_THEN `a = x x'`  ABBREV_TAC ;
-  TYPE_THEN `b= y x'`  ABBREV_TAC ;
-  real_poly_tac;
-  DISCH_THEN_REWRITE;
-  ASM_SIMP_TAC[euclid_scale_closure;euclid_sub_closure];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:981:4:euclid_xy:0", {miz|forall n x y.
+    (forall t.
+         &0 < t /\ t < &1
+         ==> euclid n (euclid_plus (t *# x) ((&1 - t) *# y)))
+    ==> euclid n x /\ euclid n y
+proof
+  let n be num;
+  let x y be num->real;
+  assume forall t.
+      &0 < t /\ t < &1
+      ==> euclid n (euclid_plus (t *# x) ((&1 - t) *# y)) [hyp];
+  now [sufficient]
+    let u be num->real;
+    assume euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y) = u [hyp2];
+    thus euclid n x /\ euclid n y
+    proof
+      now [sufficient2]
+        let v be num->real;
+        assume euclid_plus (&2 / &3 *# x) ((&1 - &2 / &3) *# y) = v [hyp3];
+        thus euclid n x /\ euclid n y
+        proof
+          euclid n u [first]
+          proof
+            &0 < &1 / &3 /\ &1 / &3 < &1 [sufficient5] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp2, hyp3;
+            (forall t.
+                 &0 < t /\ t < &1
+                 ==> euclid n (euclid_plus (t *# x) ((&1 - t) *# y)))
+            ==> euclid n (euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y)) [sufficient4] by DISCH_THEN IMATCH_MP_TAC, hyp2, hyp3, sufficient5;
+            euclid n (euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y)) [sufficient3] by MATCH_MP_TAC, sufficient4, hyp;
+          qed by EXPAND_TAC "u", hyp, hyp2, hyp3, sufficient3;
+          euclid n u ==> euclid n x /\ euclid n y [second]
+          proof
+            assume euclid n u [hyp4];
+            euclid n v [first2]
+            proof
+              &0 < &2 / &3 /\ &2 / &3 < &1 [sufficient8] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp2, hyp3, hyp4;
+              (forall t.
+                   &0 < t /\ t < &1
+                   ==> euclid n (euclid_plus (t *# x) ((&1 - t) *# y)))
+              ==> euclid n (euclid_plus (&2 / &3 *# x) ((&1 - &2 / &3) *# y)) [sufficient7] by DISCH_THEN IMATCH_MP_TAC, hyp2, hyp3, hyp4, sufficient8;
+              euclid n (euclid_plus (&2 / &3 *# x) ((&1 - &2 / &3) *# y)) [sufficient6] by MATCH_MP_TAC, sufficient7, hyp;
+            qed by EXPAND_TAC "v", hyp, hyp2, hyp3, hyp4, sufficient6;
+            euclid n v ==> euclid n x /\ euclid n y [second2]
+            proof
+              assume euclid n v [hyp5];
+              x = euclid_minus (&2 *# v) (&1 *# u) [first3]
+              proof
+                now [sufficient13]
+                  let x' be num;
+                  thus x x' =
+                  (\i.
+                       &2 * (&2 / &3 * x i + (&1 - &2 / &3) * y i) -
+                       &1 * (&1 / &3 * x i + (&1 - &1 / &3) * y i))
+                  x'
+                  proof
+                    now [sufficient15]
+                      let a be real;
+                      assume x x' = a [hyp6];
+                      thus a =
+                      &2 * (&2 / &3 * a + (&1 - &2 / &3) * y x') -
+                      &1 * (&1 / &3 * a + (&1 - &1 / &3) * y x')
+                      proof
+                        now [sufficient16]
+                          let b be real;
+                          assume y x' = b [hyp7];
+                          thus a =
+                          &2 * (&2 / &3 * a + (&1 - &2 / &3) * b) -
+                          &1 * (&1 / &3 * a + (&1 - &1 / &3) * b) by real_poly_tac, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+                        end;
+                      qed by TYPE_THEN `b= y x'` ABBREV_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient16;
+                    end;
+                    x x' =
+                    &2 * (&2 / &3 * x x' + (&1 - &2 / &3) * y x') -
+                    &1 * (&1 / &3 * x x' + (&1 - &1 / &3) * y x') [sufficient14] by TYPE_THEN `a = x x'` ABBREV_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient15;
+                  qed by BETA_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient14;
+                end;
+                forall x'.
+                    x x' =
+                    (\i.
+                         &2 * (&2 / &3 * x i + (&1 - &2 / &3) * y i) -
+                         &1 * (&1 / &3 * x i + (&1 - &1 / &3) * y i))
+                    x' [sufficient12] by DISCH_ALL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient13;
+                x =
+                (\i.
+                     &2 * (&2 / &3 * x i + (&1 - &2 / &3) * y i) -
+                     &1 * (&1 / &3 * x i + (&1 - &1 / &3) * y i)) [sufficient11] by IMATCH_MP_TAC EQ_EXT, hyp, hyp2, hyp3, hyp4, hyp5, sufficient12;
+                x =
+                euclid_minus (&2 *# euclid_plus (&2 / &3 *# x) ((&1 - &2 / &3) *# y))
+                (&1 *# euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y)) [sufficient10] by REWRITE_TAC [euclid_minus; euclid_plus; euclid_scale], sufficient11;
+                x =
+                euclid_minus (&2 *# v)
+                (&1 *# euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y)) [sufficient9] by EXPAND_TAC "v", hyp, hyp2, hyp3, hyp4, hyp5, sufficient10;
+              qed by EXPAND_TAC "u", hyp, hyp2, hyp3, hyp4, hyp5, sufficient9;
+              x = euclid_minus (&2 *# v) (&1 *# u) ==> euclid n x /\ euclid n y [second3]
+              proof
+                y = euclid_minus (&2 *# u) (&1 *# v) [first4]
+                proof
+                  now [sufficient23]
+                    let x' be num;
+                    thus y x' =
+                    (\i.
+                         &2 * (&1 / &3 * x i + (&1 - &1 / &3) * y i) -
+                         &1 * (&2 / &3 * x i + (&1 - &2 / &3) * y i))
+                    x'
+                    proof
+                      now [sufficient25]
+                        let a be real;
+                        assume x x' = a [hyp8];
+                        thus y x' =
+                        &2 * (&1 / &3 * a + (&1 - &1 / &3) * y x') -
+                        &1 * (&2 / &3 * a + (&1 - &2 / &3) * y x')
+                        proof
+                          now [sufficient26]
+                            let b be real;
+                            assume y x' = b [hyp9];
+                            thus b =
+                            &2 * (&1 / &3 * a + (&1 - &1 / &3) * b) -
+                            &1 * (&2 / &3 * a + (&1 - &2 / &3) * b) by real_poly_tac, hyp, hyp2, hyp3, hyp4, hyp5, hyp8, hyp9;
+                          end;
+                        qed by TYPE_THEN `b= y x'` ABBREV_TAC, hyp, hyp2, hyp3, hyp4, hyp5, hyp8, sufficient26;
+                      end;
+                      y x' =
+                      &2 * (&1 / &3 * x x' + (&1 - &1 / &3) * y x') -
+                      &1 * (&2 / &3 * x x' + (&1 - &2 / &3) * y x') [sufficient24] by TYPE_THEN `a = x x'` ABBREV_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient25;
+                    qed by BETA_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient24;
+                  end;
+                  forall x'.
+                      y x' =
+                      (\i.
+                           &2 * (&1 / &3 * x i + (&1 - &1 / &3) * y i) -
+                           &1 * (&2 / &3 * x i + (&1 - &2 / &3) * y i))
+                      x' [sufficient22] by DISCH_ALL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, sufficient23;
+                  y =
+                  (\i.
+                       &2 * (&1 / &3 * x i + (&1 - &1 / &3) * y i) -
+                       &1 * (&2 / &3 * x i + (&1 - &2 / &3) * y i)) [sufficient21] by IMATCH_MP_TAC EQ_EXT, hyp, hyp2, hyp3, hyp4, hyp5, sufficient22;
+                  y =
+                  euclid_minus (&2 *# euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y))
+                  (&1 *# euclid_plus (&2 / &3 *# x) ((&1 - &2 / &3) *# y)) [sufficient20] by REWRITE_TAC [euclid_minus; euclid_plus; euclid_scale], sufficient21;
+                  y =
+                  euclid_minus (&2 *# euclid_plus (&1 / &3 *# x) ((&1 - &1 / &3) *# y))
+                  (&1 *# v) [sufficient19] by EXPAND_TAC "v", hyp, hyp2, hyp3, hyp4, hyp5, sufficient20;
+                qed by EXPAND_TAC "u", hyp, hyp2, hyp3, hyp4, hyp5, sufficient19;
+                y = euclid_minus (&2 *# u) (&1 *# v) ==> euclid n y [second4]
+                proof
+                  euclid n (euclid_minus (&2 *# u) (&1 *# v)) [sufficient27] by ASM_SIMP_TAC [euclid_scale_closure; euclid_sub_closure], hyp4, hyp5;
+                qed by DISCH_THEN_REWRITE, hyp, hyp2, hyp3, hyp4, hyp5, sufficient27;
+                euclid n y [sufficient18] by TYPE_THEN `y = (&.2)*# u - (&.1) *# v` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, first4, second4;
+                euclid n (euclid_minus (&2 *# v) (&1 *# u)) /\ euclid n y [sufficient17] by ASM_SIMP_TAC [euclid_scale_closure; euclid_sub_closure], hyp, hyp2, hyp3, hyp4, hyp5, sufficient18;
+              qed by DISCH_THEN_REWRITE, hyp, hyp2, hyp3, hyp4, hyp5, sufficient17;
+            qed by TYPE_THEN `x = (&.2)*# v - (&.1) *# u` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, hyp5, first3, second3;
+          qed by TYPE_THEN `euclid n v` SUBGOAL_TAC, hyp, hyp2, hyp3, hyp4, first2, second2;
+        qed by TYPE_THEN `euclid n u` SUBGOAL_TAC, hyp, hyp2, hyp3, first, second;
+      end;
+    qed by TYPE_THEN `v = (&.2/(&.3))*# x + (&.1 - (&.2/(&.3))) *# y`
+      ABBREV_TAC, hyp, hyp2, sufficient2;
+  end;
+qed by TYPE_THEN `u = (&.1/(&.3))*# x + (&.1 - (&.1/(&.3))) *# y`
+  ABBREV_TAC, hyp, sufficient;
+|miz}))]);;
   (* }}} *)
 
 
@@ -1033,79 +3211,1475 @@ let closure_segment = prove_by_refinement(
       (closure (top_of_metric(euclid n,d_euclid)) C y)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `euclid n x /\ (euclid n y)` SUBGOAL_TAC;
-  IMATCH_MP_TAC  euclid_xy;
-  ASM_MESON_TAC[ISUBSET];
-  DISCH_ALL_TAC;
-  (* case x=y *)
-  TYPE_THEN `x = y` ASM_CASES_TAC ;
-  TYPE_THEN `C SUBSET (closure (top_of_metric (euclid n,d_euclid)) C)` SUBGOAL_TAC ;
-  IMATCH_MP_TAC  subset_closure;
-  ASM_SIMP_TAC [top_of_metric_top;metric_euclid];
-  REWRITE_TAC[ISUBSET];
-  TYPE_THEN `C x` SUBGOAL_TAC;
-  REWR 1;
-  USE 1 (REWRITE_RULE[trivial_lin_combo]);
-  TSPEC `&.1/(&.2)` 1;
-  USE 1 (CONV_RULE (REAL_RAT_REDUCE_CONV));
-  ASM_REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  (* now ~(x=y) *)
-  TYPE_THEN `&.0 < d_euclid x y` SUBGOAL_TAC;
-  ASM_MESON_TAC[d_euclid_pos2];
-  DISCH_TAC;
-  ASM_SIMP_TAC[GSYM closure_open_ball;metric_euclid];
-  DISCH_ALL_TAC;
-  REWRITE_TAC[open_ball];
-  (* ## *)
-  TYPE_THEN `?t. (&.0 <. t) /\ (t <. &.1) /\ (t *. (d_euclid x y) <. r)` SUBGOAL_TAC;
-  TYPE_THEN  `(&.1/(&.2))*. d_euclid x y < r` ASM_CASES_TAC;
-  TYPE_THEN `(&.1/(&.2))` EXISTS_TAC;
-  CONV_TAC (REAL_RAT_REDUCE_CONV);
-  ASM_REWRITE_TAC[];
-  TYPE_THEN `(r/(&.2))/(d_euclid x y)` EXISTS_TAC;
-  ASM_SIMP_TAC[REAL_LT_DIV;REAL_LT_HALF1];
-  CONJ_TAC;
-  ASM_SIMP_TAC[REAL_LT_LDIV_EQ];
-  REDUCE_TAC;
-  TYPE_THEN `s = d_euclid x y ` ABBREV_TAC;
-  ineq_lt_tac `r/(&.2) + ( (&1/(&2))*s - r)*(&1/(&2)) + (s)*(&3/(&4)) = s`;
-  ASM_SIMP_TAC[GSYM REAL_LT_RDIV_EQ;REAL_LT_RDIV;half_pos];
-  DISCH_TAC;
-  CHO 7;
-  TYPE_THEN `t` (USE 1 o SPEC);
-  REWR 1;
-  TYPE_THEN `z = (euclid_plus (t *# x) ((&1 - t) *# y))` ABBREV_TAC ;
-  TYPE_THEN `z` EXISTS_TAC;
-  ASM_REWRITE_TAC[];
-  SUBCONJ_TAC;
-  EXPAND_TAC "z";
-  ASM_SIMP_TAC[euclid_add_closure;euclid_scale_closure];
-  DISCH_TAC;
-  TYPE_THEN `y = (t *# y) + ((&.1 - t)*# y)` SUBGOAL_TAC;
-  ASM_MESON_TAC[trivial_lin_combo];
-  DISCH_THEN (fun t-> ONCE_REWRITE_TAC [t]);
-  EXPAND_TAC "z";
-  TYPE_THEN `euclid n (t*# y) /\  (euclid n (t *# x)) /\ (euclid n ((&.1-t)*# y))` SUBGOAL_TAC;
-  ASM_SIMP_TAC[euclid_add_closure;euclid_scale_closure];
-  DISCH_TAC;
-  USE 10 (MATCH_MP metric_translate);
-  KILL 8;
-  ASM_REWRITE_TAC[];
-  TYPE_THEN `d_euclid (t *# y) (t *# x) = d_euclid (t *# x) (t *# y)` SUBGOAL_TAC;
-  ASM_MESON_TAC [ISPEC `euclid n` metric_space_symm; euclid_scale_closure;metric_euclid];
-  DISCH_THEN (fun t-> ONCE_REWRITE_TAC [t]);
-  JOIN 2 3;
-  USE 2 (MATCH_MP norm_scale_vec);
-  TSPEC `t` 2;
-  ASM_REWRITE_TAC[];
-  AND 7;
-  USE 7 (MATCH_MP (REAL_ARITH `&.0 < t ==> (&.0 <=. t)`));
-  USE 7 (REWRITE_RULE[GSYM ABS_REFL]);
-  ASM_REWRITE_TAC [];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1030:4:closure_segment:0", {miz|!(C:(num->real)->bool) (n:num) 
+    (x:num->real) (y:num->real).
+    (C:(num->real)->bool) SUBSET
+    (euclid'euclid:num->(num->real)->bool) (n:num) /\
+    (!(t:real).
+         (real_lt:real->real->bool) ((real_of_num:num->real)0) (t:real) /\
+         (real_lt:real->real->bool) (t:real) ((real_of_num:num->real)1)
+         ==> (C:(num->real)->bool)
+             ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+              ((euclid'euclid_scale:real->(num->real)->num->real)
+               (t:real)
+              (x:num->real))
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              ((real_sub:real->real->real) ((real_of_num:num->real)1)
+              (t:real))
+             (y:num->real))))
+    ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        (y:num->real) [1]
+proof
+  !(x:num->real) (y:num->real) 
+      (n:num) (C:(num->real)->bool).
+      (C:(num->real)->bool) SUBSET
+      (euclid'euclid:num->(num->real)->bool) (n:num)
+      ==> (!(t:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_lt:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (C:(num->real)->bool)
+                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                     (t:real)
+                    (x:num->real))
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real)1)
+                    (t:real))
+                   (y:num->real))))
+      ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+          ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+          ((euclid'euclid:num->(num->real)->bool) (n:num),
+           (euclid'd_euclid:(num->real)->(num->real)->real)))
+          (C:(num->real)->bool)
+          (y:num->real) [2]
+  proof
+    let x y be num->real;
+    let n be num;
+    let C be (num->real)->bool;
+    assume (C:(num->real)->bool) SUBSET
+           (euclid'euclid:num->(num->real)->bool) (n:num) [3];
+    assume !(t:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_lt:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (C:(num->real)->bool)
+                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                     (t:real)
+                    (x:num->real))
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    ((real_sub:real->real->real)
+                     ((real_of_num:num->real)1)
+                    (t:real))
+                   (y:num->real))) [4];
+    !(t:real).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (t:real) /\
+        (real_lt:real->real->bool) (t:real) ((real_of_num:num->real)1)
+        ==> (euclid'euclid:num->(num->real)->bool) (n:num)
+            ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+             ((euclid'euclid_scale:real->(num->real)->num->real)
+              (t:real)
+             (x:num->real))
+            ((euclid'euclid_scale:real->(num->real)->num->real)
+             ((real_sub:real->real->real) ((real_of_num:num->real)1)
+             (t:real))
+            (y:num->real))) [5]
+      by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"] (ASM_MESON_TAC [ISUBSET]),4,3;
+    (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+    (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real) [6]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (IMATCH_MP_TAC euclid_xy),4,3,5;
+    (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real)
+    ==> (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real)
+    ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        (y:num->real) [7]
+    proof
+      assume (euclid'euclid:num->(num->real)->bool) (n:num)
+             (x:num->real) [8];
+      assume (euclid'euclid:num->(num->real)->bool) (n:num)
+             (y:num->real) [9];
+      (x:num->real) = (y:num->real)
+      ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+          ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+          ((euclid'euclid:num->(num->real)->bool) (n:num),
+           (euclid'd_euclid:(num->real)->(num->real)->real)))
+          (C:(num->real)->bool)
+          (y:num->real) [10]
+      proof
+        assume (x:num->real) = (y:num->real) [11];
+        (euclid'topology_:(((num->real)->bool)->bool)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real))) [12]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] (ASM_SIMP_TAC [top_of_metric_top; metric_euclid]),4,3,9,8,11;
+        (C:(num->real)->bool) SUBSET
+        (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool) [13]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 1 (IMATCH_MP_TAC subset_closure),4,3,9,8,11,12;
+        (!(t:real).
+             (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (t:real) /\
+             (real_lt:real->real->bool) (t:real)
+             ((real_of_num:num->real)1)
+             ==> (C:(num->real)->bool)
+                 ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                  ((euclid'euclid_scale:real->(num->real)->num->real)
+                   (t:real)
+                  (y:num->real))
+                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                  ((real_sub:real->real->real)
+                   ((real_of_num:num->real)1)
+                  (t:real))
+                 (y:num->real))))
+        ==> (C:(num->real)->bool) (y:num->real) [14]
+        proof
+          assume !(t:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (t:real) /\
+                     (real_lt:real->real->bool) (t:real)
+                     ((real_of_num:num->real)1)
+                     ==> (C:(num->real)->bool)
+                         ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (t:real)
+                          (y:num->real))
+                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                          ((real_sub:real->real->real)
+                           ((real_of_num:num->real)1)
+                          (t:real))
+                         (y:num->real))) [15];
+          (!(t:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (t:real) /\
+               (real_lt:real->real->bool) (t:real)
+               ((real_of_num:num->real)1)
+               ==> (C:(num->real)->bool) (y:num->real))
+          ==> (C:(num->real)->bool) (y:num->real) [16]
+          proof
+            assume !(t:real).
+                       (real_lt:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       (t:real) /\
+                       (real_lt:real->real->bool) (t:real)
+                       ((real_of_num:num->real)1)
+                       ==> (C:(num->real)->bool) (y:num->real) [17];
+            ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_div:real->real->real) ((real_of_num:num->real)1)
+             ((real_of_num:num->real)2)) /\
+             (real_lt:real->real->bool)
+             ((real_div:real->real->real) ((real_of_num:num->real)1)
+             ((real_of_num:num->real)2))
+             ((real_of_num:num->real)1)
+             ==> (C:(num->real)->bool) (y:num->real))
+            ==> (C:(num->real)->bool) (y:num->real) [18]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_div:real->real->real)
+                      ((real_of_num:num->real)1)
+                     ((real_of_num:num->real)2)) /\
+                     (real_lt:real->real->bool)
+                     ((real_div:real->real->real)
+                      ((real_of_num:num->real)1)
+                     ((real_of_num:num->real)2))
+                     ((real_of_num:num->real)1)
+                     ==> (C:(num->real)->bool) (y:num->real) [19];
+              (C:(num->real)->bool) (y:num->real)
+              ==> (C:(num->real)->bool) (y:num->real) [20]
+              proof
+                assume (C:(num->real)->bool) (y:num->real) [21];
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),3,9,8,11,21,21;
+              (C:(num->real)->bool) (y:num->real) [22]
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-1"] 1 (USE 1 (CONV_RULE REAL_RAT_REDUCE_CONV)),3,9,8,11,19,20;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),3,9,8,11,19,22;
+            (C:(num->real)->bool) (y:num->real) [23]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-1"] 1 (TSPEC (parse_term "&.1/(&.2)") 1),3,9,8,11,17,18;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),3,9,8,11,17,23;
+          (C:(num->real)->bool) (y:num->real) [24]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-1"] 1 (USE 1 (REWRITE_RULE [trivial_lin_combo])),3,9,8,11,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),3,9,8,11,15,24;
+        (C:(num->real)->bool) (x:num->real) [25]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 1 (REWR 1),4,3,9,8,11,14;
+        (C:(num->real)->bool) (x:num->real)
+        ==> (!(x:num->real).
+                 (C:(num->real)->bool) (x:num->real)
+                 ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+                     ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+                     ((euclid'euclid:num->(num->real)->bool) (n:num),
+                      (euclid'd_euclid:(num->real)->(num->real)->real)))
+                     (C:(num->real)->bool)
+                     (x:num->real))
+        ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+            ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+            ((euclid'euclid:num->(num->real)->bool) (n:num),
+             (euclid'd_euclid:(num->real)->(num->real)->real)))
+            (C:(num->real)->bool)
+            (y:num->real) [26]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] (ASM_MESON_TAC []),4,3,9,8,11;
+        (!(x:num->real).
+             (C:(num->real)->bool) (x:num->real)
+             ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+                 ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+                 ((euclid'euclid:num->(num->real)->bool) (n:num),
+                  (euclid'd_euclid:(num->real)->(num->real)->real)))
+                 (C:(num->real)->bool)
+                 (x:num->real))
+        ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+            ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+            ((euclid'euclid:num->(num->real)->bool) (n:num),
+             (euclid'd_euclid:(num->real)->(num->real)->real)))
+            (C:(num->real)->bool)
+            (y:num->real) [27]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 2 (TYPE_THEN (parse_term "C x") SUBGOAL_TAC),4,3,9,8,11,25,26;
+        (C:(num->real)->bool) SUBSET
+        (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+            ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+            ((euclid'euclid:num->(num->real)->bool) (n:num),
+             (euclid'd_euclid:(num->real)->(num->real)->real)))
+            (C:(num->real)->bool)
+            (y:num->real) [28]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 1 (REWRITE_TAC [ISUBSET]),4,3,9,8,11,27;
+        (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        (y:num->real) [29] by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 2 (TYPE_THEN
+  (parse_term "C SUBSET (closure (top_of_metric (euclid n,d_euclid)) C)")
+  SUBGOAL_TAC),4,3,9,8,11,13,28;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,11,29;
+      ~((x:num->real) = (y:num->real))
+      ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+          ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+          ((euclid'euclid:num->(num->real)->bool) (n:num),
+           (euclid'd_euclid:(num->real)->(num->real)->real)))
+          (C:(num->real)->bool)
+          (y:num->real) [30]
+      proof
+        assume ~((x:num->real) = (y:num->real)) [31];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((euclid'd_euclid:(num->real)->(num->real)->real) (x:num->real)
+        (y:num->real)) [32]
+          by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] (ASM_MESON_TAC [d_euclid_pos2]),4,3,9,8,31;
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((euclid'd_euclid:(num->real)->(num->real)->real) (x:num->real)
+        (y:num->real))
+        ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+            ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+            ((euclid'euclid:num->(num->real)->bool) (n:num),
+             (euclid'd_euclid:(num->real)->(num->real)->real)))
+            (C:(num->real)->bool)
+            (y:num->real) [33]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((euclid'd_euclid:(num->real)->(num->real)->real)
+                  (x:num->real)
+                 (y:num->real)) [34];
+          !(r:real).
+              (real_lt:real->real->bool) ((real_of_num:num->real)0)
+              (r:real)
+              ==> (?(z:num->real).
+                       (C:(num->real)->bool) (z:num->real) /\
+                       (euclid'open_ball:((num->real)->bool)#((num->real)->(num->real)->real)->(num->real)->real->(num->real)->bool)
+                       ((euclid'euclid:num->(num->real)->bool) (n:num),
+                        (euclid'd_euclid:(num->real)->(num->real)->real))
+                       (y:num->real)
+                       (r:real)
+                       (z:num->real)) [35]
+          proof
+            let r be real;
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   (r:real) [36];
+            (real_lt:real->real->bool)
+            ((real_mul:real->real->real)
+             ((real_div:real->real->real) ((real_of_num:num->real)1)
+             ((real_of_num:num->real)2))
+            ((euclid'd_euclid:(num->real)->(num->real)->real)
+             (x:num->real)
+            (y:num->real)))
+            (r:real)
+            ==> (?(t:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (t:real) /\
+                     (real_lt:real->real->bool) (t:real)
+                     ((real_of_num:num->real)1) /\
+                     (real_lt:real->real->bool)
+                     ((real_mul:real->real->real) (t:real)
+                     ((euclid'd_euclid:(num->real)->(num->real)->real)
+                      (x:num->real)
+                     (y:num->real)))
+                     (r:real)) [37]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)1)
+                      ((real_of_num:num->real)2))
+                     ((euclid'd_euclid:(num->real)->(num->real)->real)
+                      (x:num->real)
+                     (y:num->real)))
+                     (r:real) [38];
+              (real_lt:real->real->bool) ((real_of_num:num->real)0)
+              ((real_div:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)2)) /\
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)2))
+              ((real_of_num:num->real)1) /\
+              (real_lt:real->real->bool)
+              ((real_mul:real->real->real)
+               ((real_div:real->real->real) ((real_of_num:num->real)1)
+               ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              (r:real) [39]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (CONV_TAC REAL_RAT_REDUCE_CONV),4,3,9,8,31,34,36,38,38;
+              ?(t:real).
+                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                  (t:real) /\
+                  (real_lt:real->real->bool) (t:real)
+                  ((real_of_num:num->real)1) /\
+                  (real_lt:real->real->bool)
+                  ((real_mul:real->real->real) (t:real)
+                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                   (x:num->real)
+                  (y:num->real)))
+                  (r:real) [40]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (TYPE_THEN (parse_term "(&.1/(&.2))") EXISTS_TAC),4,3,9,8,31,34,36,38,39;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,36,38,40;
+            ~(real_lt:real->real->bool)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)2))
+             ((euclid'd_euclid:(num->real)->(num->real)->real)
+              (x:num->real)
+             (y:num->real)))
+             (r:real)
+            ==> (?(t:real).
+                     (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     (t:real) /\
+                     (real_lt:real->real->bool) (t:real)
+                     ((real_of_num:num->real)1) /\
+                     (real_lt:real->real->bool)
+                     ((real_mul:real->real->real) (t:real)
+                     ((euclid'd_euclid:(num->real)->(num->real)->real)
+                      (x:num->real)
+                     (y:num->real)))
+                     (r:real)) [41]
+            proof
+              assume ~(real_lt:real->real->bool)
+                      ((real_mul:real->real->real)
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)2))
+                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                       (x:num->real)
+                      (y:num->real)))
+                      (r:real) [42];
+              !(s:real).
+                  (euclid'd_euclid:(num->real)->(num->real)->real)
+                  (x:num->real)
+                  (y:num->real) =
+                  (s:real)
+                  ==> ~(real_lt:real->real->bool)
+                       ((real_mul:real->real->real)
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)1)
+                        ((real_of_num:num->real)2))
+                       (s:real))
+                       (r:real)
+                  ==> (real_lt:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      (r:real)
+                  ==> (real_lt:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      (s:real)
+                  ==> (real_lt:real->real->bool)
+                      ((real_div:real->real->real) (r:real)
+                      ((real_of_num:num->real)2))
+                      (s:real) [43]
+              proof
+                let s be real;
+                assume (euclid'd_euclid:(num->real)->(num->real)->real)
+                       (x:num->real)
+                       (y:num->real) =
+                       (s:real) [44];
+                assume ~(real_lt:real->real->bool)
+                        ((real_mul:real->real->real)
+                         ((real_div:real->real->real)
+                          ((real_of_num:num->real)1)
+                         ((real_of_num:num->real)2))
+                        (s:real))
+                        (r:real) [45];
+                assume (real_lt:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       (r:real) [46];
+                assume (real_lt:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       (s:real) [47];
+                (real_lt:real->real->bool)
+                ((real_div:real->real->real) (r:real)
+                ((real_of_num:num->real)2))
+                (s:real) [48]
+                  by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-8"] (ineq_lt_tac
+  (parse_term "r/(&.2) + ( (&1/(&2))*s - r)*(&1/(&2)) + (s)*(&3/(&4)) = s")),4,3,9,8,31,47,46,45,44;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,47,46,45,44,48;
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real) (r:real)
+              ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)) [49]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (TYPE_THEN (parse_term "s = d_euclid x y ") ABBREV_TAC),4,3,9,8,31,34,36,42,43;
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real) (r:real)
+              ((real_of_num:num->real)2))
+              ((real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real))) [50]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (REDUCE_TAC),4,3,9,8,31,34,36,42,49;
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real)
+               ((real_div:real->real->real) (r:real)
+               ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              ((real_of_num:num->real)1) [51]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (ASM_SIMP_TAC [REAL_LT_LDIV_EQ]),4,3,9,8,31,34,36,42,50;
+              (real_lt:real->real->bool)
+              ((real_mul:real->real->real)
+               ((real_div:real->real->real)
+                ((real_div:real->real->real) (r:real)
+                ((real_of_num:num->real)2))
+               ((euclid'd_euclid:(num->real)->(num->real)->real)
+                (x:num->real)
+               (y:num->real)))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              (r:real) [52]
+                by MIZ3_HOL_CONTEXT ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] (ASM_SIMP_TAC [GSYM REAL_LT_RDIV_EQ; REAL_LT_RDIV; half_pos]),4,3,9,8,31,34,36,42;
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real)
+               ((real_div:real->real->real) (r:real)
+               ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              ((real_of_num:num->real)1) /\
+              (real_lt:real->real->bool)
+              ((real_mul:real->real->real)
+               ((real_div:real->real->real)
+                ((real_div:real->real->real) (r:real)
+                ((real_of_num:num->real)2))
+               ((euclid'd_euclid:(num->real)->(num->real)->real)
+                (x:num->real)
+               (y:num->real)))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              (r:real) [53]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 2 (CONJ_TAC),4,3,9,8,31,34,36,42,51,52;
+              (real_lt:real->real->bool) ((real_of_num:num->real)0)
+              ((real_div:real->real->real)
+               ((real_div:real->real->real) (r:real)
+               ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real))) /\
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real)
+               ((real_div:real->real->real) (r:real)
+               ((real_of_num:num->real)2))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              ((real_of_num:num->real)1) /\
+              (real_lt:real->real->bool)
+              ((real_mul:real->real->real)
+               ((real_div:real->real->real)
+                ((real_div:real->real->real) (r:real)
+                ((real_of_num:num->real)2))
+               ((euclid'd_euclid:(num->real)->(num->real)->real)
+                (x:num->real)
+               (y:num->real)))
+              ((euclid'd_euclid:(num->real)->(num->real)->real)
+               (x:num->real)
+              (y:num->real)))
+              (r:real) [54]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (ASM_SIMP_TAC [REAL_LT_DIV; REAL_LT_HALF1]),4,3,9,8,31,34,36,42,53;
+              ?(t:real).
+                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                  (t:real) /\
+                  (real_lt:real->real->bool) (t:real)
+                  ((real_of_num:num->real)1) /\
+                  (real_lt:real->real->bool)
+                  ((real_mul:real->real->real) (t:real)
+                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                   (x:num->real)
+                  (y:num->real)))
+                  (r:real) [55]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (TYPE_THEN (parse_term "(r/(&.2))/(d_euclid x y)") EXISTS_TAC),4,3,9,8,31,34,36,42,54;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,36,42,55;
+            ?(t:real).
+                (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                (t:real) /\
+                (real_lt:real->real->bool) (t:real)
+                ((real_of_num:num->real)1) /\
+                (real_lt:real->real->bool)
+                ((real_mul:real->real->real) (t:real)
+                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                 (x:num->real)
+                (y:num->real)))
+                (r:real) [56]
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"] 2 (TYPE_THEN (parse_term "(&.1/(&.2))*. d_euclid x y < r") ASM_CASES_TAC),4,3,9,8,31,34,36,37,41;
+            (?(t:real).
+                 (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 (t:real) /\
+                 (real_lt:real->real->bool) (t:real)
+                 ((real_of_num:num->real)1) /\
+                 (real_lt:real->real->bool)
+                 ((real_mul:real->real->real) (t:real)
+                 ((euclid'd_euclid:(num->real)->(num->real)->real)
+                  (x:num->real)
+                 (y:num->real)))
+                 (r:real))
+            ==> (?(z:num->real).
+                     (C:(num->real)->bool) (z:num->real) /\
+                     (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (y:num->real) /\
+                     (euclid'euclid:num->(num->real)->bool) (n:num)
+                     (z:num->real) /\
+                     (real_lt:real->real->bool)
+                     ((euclid'd_euclid:(num->real)->(num->real)->real)
+                      (y:num->real)
+                     (z:num->real))
+                     (r:real)) [57]
+            proof
+              assume ?(t:real).
+                         (real_lt:real->real->bool)
+                         ((real_of_num:num->real)0)
+                         (t:real) /\
+                         (real_lt:real->real->bool) (t:real)
+                         ((real_of_num:num->real)1) /\
+                         (real_lt:real->real->bool)
+                         ((real_mul:real->real->real) (t:real)
+                         ((euclid'd_euclid:(num->real)->(num->real)->real)
+                          (x:num->real)
+                         (y:num->real)))
+                         (r:real) [58];
+              !(t:real).
+                  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                  (t:real) /\
+                  (real_lt:real->real->bool) (t:real)
+                  ((real_of_num:num->real)1) /\
+                  (real_lt:real->real->bool)
+                  ((real_mul:real->real->real) (t:real)
+                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                   (x:num->real)
+                  (y:num->real)))
+                  (r:real)
+                  ==> (?(z:num->real).
+                           (C:(num->real)->bool) (z:num->real) /\
+                           (euclid'euclid:num->(num->real)->bool)
+                           (n:num)
+                           (y:num->real) /\
+                           (euclid'euclid:num->(num->real)->bool)
+                           (n:num)
+                           (z:num->real) /\
+                           (real_lt:real->real->bool)
+                           ((euclid'd_euclid:(num->real)->(num->real)->real)
+                            (y:num->real)
+                           (z:num->real))
+                           (r:real)) [59]
+              proof
+                let t be real;
+                assume (real_lt:real->real->bool)
+                       ((real_of_num:num->real)0)
+                       (t:real) /\
+                       (real_lt:real->real->bool) (t:real)
+                       ((real_of_num:num->real)1) /\
+                       (real_lt:real->real->bool)
+                       ((real_mul:real->real->real) (t:real)
+                       ((euclid'd_euclid:(num->real)->(num->real)->real)
+                        (x:num->real)
+                       (y:num->real)))
+                       (r:real) [60];
+                ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 (t:real) /\
+                 (real_lt:real->real->bool) (t:real)
+                 ((real_of_num:num->real)1)
+                 ==> (C:(num->real)->bool)
+                     ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                      ((euclid'euclid_scale:real->(num->real)->num->real)
+                       (t:real)
+                      (x:num->real))
+                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                      ((real_sub:real->real->real)
+                       ((real_of_num:num->real)1)
+                      (t:real))
+                     (y:num->real))))
+                ==> (?(z:num->real).
+                         (C:(num->real)->bool) (z:num->real) /\
+                         (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (y:num->real) /\
+                         (euclid'euclid:num->(num->real)->bool) (n:num)
+                         (z:num->real) /\
+                         (real_lt:real->real->bool)
+                         ((euclid'd_euclid:(num->real)->(num->real)->real)
+                          (y:num->real)
+                         (z:num->real))
+                         (r:real)) [61]
+                proof
+                  assume (real_lt:real->real->bool)
+                         ((real_of_num:num->real)0)
+                         (t:real) /\
+                         (real_lt:real->real->bool) (t:real)
+                         ((real_of_num:num->real)1)
+                         ==> (C:(num->real)->bool)
+                             ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                              ((euclid'euclid_scale:real->(num->real)->num->real)
+                               (t:real)
+                              (x:num->real))
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              ((real_sub:real->real->real)
+                               ((real_of_num:num->real)1)
+                              (t:real))
+                             (y:num->real))) [62];
+                  (C:(num->real)->bool)
+                  ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                    (t:real)
+                   (x:num->real))
+                  ((euclid'euclid_scale:real->(num->real)->num->real)
+                   ((real_sub:real->real->real)
+                    ((real_of_num:num->real)1)
+                   (t:real))
+                  (y:num->real)))
+                  ==> (?(z:num->real).
+                           (C:(num->real)->bool) (z:num->real) /\
+                           (euclid'euclid:num->(num->real)->bool)
+                           (n:num)
+                           (z:num->real) /\
+                           (real_lt:real->real->bool)
+                           ((euclid'd_euclid:(num->real)->(num->real)->real)
+                            (y:num->real)
+                           (z:num->real))
+                           (r:real)) [63]
+                  proof
+                    assume (C:(num->real)->bool)
+                           ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real))
+                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                            ((real_sub:real->real->real)
+                             ((real_of_num:num->real)1)
+                            (t:real))
+                           (y:num->real))) [64];
+                    !(z:num->real).
+                        (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (x:num->real))
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real)) =
+                        (z:num->real)
+                        ==> (C:(num->real)->bool) (z:num->real)
+                        ==> (?(z:num->real).
+                                 (C:(num->real)->bool) (z:num->real) /\
+                                 (euclid'euclid:num->(num->real)->bool)
+                                 (n:num)
+                                 (z:num->real) /\
+                                 (real_lt:real->real->bool)
+                                 ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                  (y:num->real)
+                                 (z:num->real))
+                                 (r:real)) [65]
+                    proof
+                      let z be num->real;
+                      assume (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              (t:real)
+                             (x:num->real))
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              ((real_sub:real->real->real)
+                               ((real_of_num:num->real)1)
+                              (t:real))
+                             (y:num->real)) =
+                             (z:num->real) [66];
+                      assume (C:(num->real)->bool) (z:num->real) [67];
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                       ((euclid'euclid_scale:real->(num->real)->num->real)
+                        (t:real)
+                       (x:num->real))
+                      ((euclid'euclid_scale:real->(num->real)->num->real)
+                       ((real_sub:real->real->real)
+                        ((real_of_num:num->real)1)
+                       (t:real))
+                      (y:num->real))) [68]
+                        by MIZ3_HOL_CONTEXT ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"] (ASM_SIMP_TAC [euclid_add_closure; euclid_scale_closure]),3,9,8,31,34,36,60,67,66;
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (z:num->real) [69]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"] 1 (EXPAND_TAC "z"),3,9,8,31,34,36,60,67,66,68;
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (z:num->real)
+                      ==> (real_lt:real->real->bool)
+                          ((euclid'd_euclid:(num->real)->(num->real)->real)
+                           (y:num->real)
+                          (z:num->real))
+                          (r:real) [70]
+                      proof
+                        assume (euclid'euclid:num->(num->real)->bool)
+                               (n:num)
+                               (z:num->real) [71];
+                        (y:num->real) =
+                        (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (y:num->real))
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real)) [72]
+                          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] (ASM_MESON_TAC [trivial_lin_combo]),3,9,8,31,34,36,60,67,66,71;
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (y:num->real)) /\
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (x:num->real)) /\
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real)) [73]
+                          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] (ASM_SIMP_TAC [euclid_add_closure; euclid_scale_closure]),3,9,8,31,34,36,60,67,66,71;
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (y:num->real)) /\
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (x:num->real)) /\
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real))
+                        ==> (real_lt:real->real->bool)
+                            ((euclid'd_euclid:(num->real)->(num->real)->real)
+                             ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                              ((euclid'euclid_scale:real->(num->real)->num->real)
+                               (t:real)
+                              (y:num->real))
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              ((real_sub:real->real->real)
+                               ((real_of_num:num->real)1)
+                              (t:real))
+                             (y:num->real)))
+                            ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              (t:real)
+                             (x:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             ((real_sub:real->real->real)
+                              ((real_of_num:num->real)1)
+                             (t:real))
+                            (y:num->real))))
+                            (r:real) [74]
+                        proof
+                          assume (euclid'euclid:num->(num->real)->bool)
+                                 (n:num)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  (t:real)
+                                 (y:num->real)) /\
+                                 (euclid'euclid:num->(num->real)->bool)
+                                 (n:num)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  (t:real)
+                                 (x:num->real)) /\
+                                 (euclid'euclid:num->(num->real)->bool)
+                                 (n:num)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  ((real_sub:real->real->real)
+                                   ((real_of_num:num->real)1)
+                                  (t:real))
+                                 (y:num->real)) [75];
+                          (euclid'd_euclid:(num->real)->(num->real)->real)
+                          ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                            (t:real)
+                           (y:num->real))
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           ((real_sub:real->real->real)
+                            ((real_of_num:num->real)1)
+                           (t:real))
+                          (y:num->real)))
+                          ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                            (t:real)
+                           (x:num->real))
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           ((real_sub:real->real->real)
+                            ((real_of_num:num->real)1)
+                           (t:real))
+                          (y:num->real))) =
+                          (euclid'd_euclid:(num->real)->(num->real)->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (t:real)
+                          (y:num->real))
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (t:real)
+                          (x:num->real))
+                          ==> (real_lt:real->real->bool)
+                              ((euclid'd_euclid:(num->real)->(num->real)->real)
+                               ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (y:num->real))
+                               ((euclid'euclid_scale:real->(num->real)->num->real)
+                                ((real_sub:real->real->real)
+                                 ((real_of_num:num->real)1)
+                                (t:real))
+                               (y:num->real)))
+                              ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                               ((euclid'euclid_scale:real->(num->real)->num->real)
+                                (t:real)
+                               (x:num->real))
+                              ((euclid'euclid_scale:real->(num->real)->num->real)
+                               ((real_sub:real->real->real)
+                                ((real_of_num:num->real)1)
+                               (t:real))
+                              (y:num->real))))
+                              (r:real) [76]
+                          proof
+                            assume (euclid'd_euclid:(num->real)->(num->real)->real)
+                                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                                     (t:real)
+                                    (y:num->real))
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    ((real_sub:real->real->real)
+                                     ((real_of_num:num->real)1)
+                                    (t:real))
+                                   (y:num->real)))
+                                   ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                                     (t:real)
+                                    (x:num->real))
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    ((real_sub:real->real->real)
+                                     ((real_of_num:num->real)1)
+                                    (t:real))
+                                   (y:num->real))) =
+                                   (euclid'd_euclid:(num->real)->(num->real)->real)
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (y:num->real))
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (x:num->real)) [77];
+                            (euclid'd_euclid:(num->real)->(num->real)->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real)) =
+                            (euclid'd_euclid:(num->real)->(num->real)->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real)) [78] by MIZ3_HOL_CONTEXT ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"] (ASM_MESON_TAC
+  [ISPEC (parse_term "euclid n") metric_space_symm;
+  euclid_scale_closure;
+  metric_euclid]),3,9,8,31,34,36,60,67,71,77;
+                            (euclid'euclid:num->(num->real)->bool)
+                            (n:num)
+                            (x:num->real) /\
+                            (euclid'euclid:num->(num->real)->bool)
+                            (n:num)
+                            (y:num->real)
+                            ==> (real_lt:real->real->bool)
+                                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  (t:real)
+                                 (x:num->real))
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (y:num->real)))
+                                (r:real) [79]
+                            proof
+                              assume (euclid'euclid:num->(num->real)->bool)
+                                     (n:num)
+                                     (x:num->real) /\
+                                     (euclid'euclid:num->(num->real)->bool)
+                                     (n:num)
+                                     (y:num->real) [80];
+                              (!(t:real).
+                                   (euclid'd_euclid:(num->real)->(num->real)->real)
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (x:num->real))
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (y:num->real)) =
+                                   (real_mul:real->real->real)
+                                   ((real_abs:real->real) (t:real))
+                                   ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                    (x:num->real)
+                                   (y:num->real)))
+                              ==> (real_lt:real->real->bool)
+                                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (x:num->real))
+                                  ((euclid'euclid_scale:real->(num->real)->num->real)
+                                   (t:real)
+                                  (y:num->real)))
+                                  (r:real) [81]
+                              proof
+                                assume !(t:real).
+                                           (euclid'd_euclid:(num->real)->(num->real)->real)
+                                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                                            (t:real)
+                                           (x:num->real))
+                                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                                            (t:real)
+                                           (y:num->real)) =
+                                           (real_mul:real->real->real)
+                                           ((real_abs:real->real)
+                                           (t:real))
+                                           ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                            (x:num->real)
+                                           (y:num->real)) [82];
+                                (euclid'd_euclid:(num->real)->(num->real)->real)
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (x:num->real))
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (y:num->real)) =
+                                (real_mul:real->real->real)
+                                ((real_abs:real->real) (t:real))
+                                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                 (x:num->real)
+                                (y:num->real))
+                                ==> (real_lt:real->real->bool)
+                                    ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                     ((euclid'euclid_scale:real->(num->real)->num->real)
+                                      (t:real)
+                                     (x:num->real))
+                                    ((euclid'euclid_scale:real->(num->real)->num->real)
+                                     (t:real)
+                                    (y:num->real)))
+                                    (r:real) [83]
+                                proof
+                                  assume (euclid'd_euclid:(num->real)->(num->real)->real)
+                                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                                          (t:real)
+                                         (x:num->real))
+                                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                                          (t:real)
+                                         (y:num->real)) =
+                                         (real_mul:real->real->real)
+                                         ((real_abs:real->real)
+                                         (t:real))
+                                         ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                          (x:num->real)
+                                         (y:num->real)) [84];
+                                  (real_lt:real->real->bool) (t:real)
+                                  ((real_of_num:num->real)1) /\
+                                  (real_lt:real->real->bool)
+                                  ((real_mul:real->real->real) (t:real)
+                                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                   (x:num->real)
+                                  (y:num->real)))
+                                  (r:real)
+                                  ==> (real_lt:real->real->bool)
+                                      ((real_of_num:num->real)0)
+                                      (t:real)
+                                  ==> (real_lt:real->real->bool)
+                                      ((real_mul:real->real->real)
+                                       ((real_abs:real->real) (t:real))
+                                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                       (x:num->real)
+                                      (y:num->real)))
+                                      (r:real) [85]
+                                  proof
+                                    assume (real_lt:real->real->bool)
+                                           (t:real)
+                                           ((real_of_num:num->real)1) /\
+                                           (real_lt:real->real->bool)
+                                           ((real_mul:real->real->real)
+                                            (t:real)
+                                           ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                            (x:num->real)
+                                           (y:num->real)))
+                                           (r:real) [86];
+                                    assume (real_lt:real->real->bool)
+                                           ((real_of_num:num->real)0)
+                                           (t:real) [87];
+                                    (real_le:real->real->bool)
+                                    ((real_of_num:num->real)0)
+                                    (t:real)
+                                    ==> (real_lt:real->real->bool)
+                                        ((real_mul:real->real->real)
+                                         ((real_abs:real->real)
+                                         (t:real))
+                                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                         (x:num->real)
+                                        (y:num->real)))
+                                        (r:real) [88]
+                                    proof
+                                      assume (real_le:real->real->bool)
+                                             ((real_of_num:num->real)0)
+                                             (t:real) [89];
+                                      (real_abs:real->real) (t:real) =
+                                      (t:real)
+                                      ==> (real_lt:real->real->bool)
+                                          ((real_mul:real->real->real)
+                                           ((real_abs:real->real)
+                                           (t:real))
+                                          ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                           (x:num->real)
+                                          (y:num->real)))
+                                          (r:real) [90]
+                                      proof
+                                        assume (real_abs:real->real)
+                                               (t:real) =
+                                               (t:real) [91];
+                                        (real_lt:real->real->bool)
+                                        ((real_mul:real->real->real)
+                                         ((real_abs:real->real)
+                                         (t:real))
+                                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                         (x:num->real)
+                                        (y:num->real)))
+                                        (r:real) [92]
+                                          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; "Z-3"; "Z-7"] (ASM_REWRITE_TAC []),3,31,34,36,67,71,77,84,86,91;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,67,71,77,84,86,91,92;
+                                      (real_lt:real->real->bool)
+                                      ((real_mul:real->real->real)
+                                       ((real_abs:real->real) (t:real))
+                                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                       (x:num->real)
+                                      (y:num->real)))
+                                      (r:real) [93]
+                                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; "Z-3"; "Z-7"] 1 (USE 7 (REWRITE_RULE [GSYM ABS_REFL])),3,31,34,36,67,71,77,84,86,89,90;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,67,71,77,84,86,89,93;
+                                    (real_lt:real->real->bool)
+                                    ((real_mul:real->real->real)
+                                     ((real_abs:real->real) (t:real))
+                                    ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                     (x:num->real)
+                                    (y:num->real)))
+                                    (r:real) [94]
+                                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; "Z-7"; "Z-3"] 1 (USE 7 (MATCH_MP (REAL_ARITH (parse_term "&.0 < t ==> (&.0 <=. t)")))),3,31,34,36,67,71,77,84,87,86,88;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-1"; "Z-9"; "Z-10"; "Z-2"; ""; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,67,71,77,84,87,86,94;
+                                  (real_lt:real->real->bool)
+                                  ((real_mul:real->real->real)
+                                   ((real_abs:real->real) (t:real))
+                                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                   (x:num->real)
+                                  (y:num->real)))
+                                  (r:real) [95]
+                                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; "Z-2"] 1 (AND 7),3,31,34,36,60,67,71,77,84,85;
+                                  (real_lt:real->real->bool)
+                                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                   ((euclid'euclid_scale:real->(num->real)->num->real)
+                                    (t:real)
+                                   (x:num->real))
+                                  ((euclid'euclid_scale:real->(num->real)->num->real)
+                                   (t:real)
+                                  (y:num->real)))
+                                  (r:real) [96]
+                                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; "Z-2"] 1 (ASM_REWRITE_TAC []),3,31,34,36,60,67,71,77,84,95;
+                                qed
+                                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,60,67,71,77,84,96;
+                                (real_lt:real->real->bool)
+                                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  (t:real)
+                                 (x:num->real))
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (y:num->real)))
+                                (r:real) [97]
+                                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; "Z-2"] 1 (TSPEC (parse_term "t") 2),3,31,34,36,60,67,71,77,82,83;
+                              qed
+                                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,60,67,71,77,82,97;
+                              (real_lt:real->real->bool)
+                              ((euclid'd_euclid:(num->real)->(num->real)->real)
+                               ((euclid'euclid_scale:real->(num->real)->num->real)
+                                (t:real)
+                               (x:num->real))
+                              ((euclid'euclid_scale:real->(num->real)->num->real)
+                               (t:real)
+                              (y:num->real)))
+                              (r:real) [98]
+                                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; "Z-2"] 1 (USE 2 (MATCH_MP norm_scale_vec)),3,31,34,36,60,67,71,77,80,81;
+                            qed
+                              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"; ""] 1 (!EVERY_STEP_TAC),3,31,34,36,60,67,71,77,80,98;
+                            (real_lt:real->real->bool)
+                            ((euclid'd_euclid:(num->real)->(num->real)->real)
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              (t:real)
+                             (x:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real)))
+                            (r:real) [99]
+                              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"] 1 (JOIN 2 3),3,9,8,31,34,36,60,67,71,77,79;
+                            (euclid'd_euclid:(num->real)->(num->real)->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real)) =
+                            (euclid'd_euclid:(num->real)->(num->real)->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real))
+                            ==> (real_lt:real->real->bool)
+                                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                                 ((euclid'euclid_scale:real->(num->real)->num->real)
+                                  (t:real)
+                                 (y:num->real))
+                                ((euclid'euclid_scale:real->(num->real)->num->real)
+                                 (t:real)
+                                (x:num->real)))
+                                (r:real) [100]
+                              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"] 1 (DISCH_THEN (fun t -> ONCE_REWRITE_TAC [t])),3,9,8,31,34,36,60,67,71,77,99;
+                            (real_lt:real->real->bool)
+                            ((euclid'd_euclid:(num->real)->(num->real)->real)
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              (t:real)
+                             (y:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (x:num->real)))
+                            (r:real) [101] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"] 2 (TYPE_THEN
+  (parse_term "d_euclid (t *# y) (t *# x) = d_euclid (t *# x) (t *# y)")
+  SUBGOAL_TAC),3,9,8,31,34,36,60,67,71,77,78,100;
+                            (real_lt:real->real->bool)
+                            ((euclid'd_euclid:(num->real)->(num->real)->real)
+                             ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                              ((euclid'euclid_scale:real->(num->real)->num->real)
+                               (t:real)
+                              (y:num->real))
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              ((real_sub:real->real->real)
+                               ((real_of_num:num->real)1)
+                              (t:real))
+                             (y:num->real)))
+                            ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                             ((euclid'euclid_scale:real->(num->real)->num->real)
+                              (t:real)
+                             (x:num->real))
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             ((real_sub:real->real->real)
+                              ((real_of_num:num->real)1)
+                             (t:real))
+                            (y:num->real))))
+                            (r:real) [102]
+                              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-9"; "Z-10"] 1 (ASM_REWRITE_TAC []),3,9,8,31,34,36,60,67,71,77,101;
+                          qed
+                            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,67,66,71,77,102;
+                          (real_lt:real->real->bool)
+                          ((euclid'd_euclid:(num->real)->(num->real)->real)
+                           ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                            ((euclid'euclid_scale:real->(num->real)->num->real)
+                             (t:real)
+                            (y:num->real))
+                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                            ((real_sub:real->real->real)
+                             ((real_of_num:num->real)1)
+                            (t:real))
+                           (y:num->real)))
+                          ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                           ((euclid'euclid_scale:real->(num->real)->num->real)
+                            (t:real)
+                           (x:num->real))
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           ((real_sub:real->real->real)
+                            ((real_of_num:num->real)1)
+                           (t:real))
+                          (y:num->real))))
+                          (r:real) [103]
+                            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"; "Z-10"] 1 (USE 10 (MATCH_MP metric_translate)),3,9,8,31,34,36,60,67,66,71,75,76;
+                        qed
+                          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,67,66,71,75,103;
+                        (real_lt:real->real->bool)
+                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                         ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (t:real)
+                          (y:num->real))
+                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                          ((real_sub:real->real->real)
+                           ((real_of_num:num->real)1)
+                          (t:real))
+                         (y:num->real)))
+                        ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                          (t:real)
+                         (x:num->real))
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real))))
+                        (r:real) [104] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] 2 (TYPE_THEN
+  (parse_term
+     "euclid n (t*# y) /\\  (euclid n (t *# x)) /\\ (euclid n ((&.1-t)*# y))")
+  SUBGOAL_TAC),3,9,8,31,34,36,60,67,66,71,73,74;
+                        (real_lt:real->real->bool)
+                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                         ((euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                          ((euclid'euclid_scale:real->(num->real)->num->real)
+                           (t:real)
+                          (y:num->real))
+                         ((euclid'euclid_scale:real->(num->real)->num->real)
+                          ((real_sub:real->real->real)
+                           ((real_of_num:num->real)1)
+                          (t:real))
+                         (y:num->real)))
+                        (z:num->real))
+                        (r:real) [105]
+                          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] 1 (EXPAND_TAC "z"),3,9,8,31,34,36,60,67,66,71,104;
+                        (y:num->real) =
+                        (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         (t:real)
+                        (y:num->real))
+                        ((euclid'euclid_scale:real->(num->real)->num->real)
+                         ((real_sub:real->real->real)
+                          ((real_of_num:num->real)1)
+                         (t:real))
+                        (y:num->real))
+                        ==> (real_lt:real->real->bool)
+                            ((euclid'd_euclid:(num->real)->(num->real)->real)
+                             (y:num->real)
+                            (z:num->real))
+                            (r:real) [106]
+                          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] 1 (DISCH_THEN (fun t -> ONCE_REWRITE_TAC [t])),3,9,8,31,34,36,60,67,66,71,105;
+                        (real_lt:real->real->bool)
+                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                         (y:num->real)
+                        (z:num->real))
+                        (r:real) [107]
+                          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; "Z-9"] 2 (TYPE_THEN (parse_term "y = (t *# y) + ((&.1 - t)*# y)") SUBGOAL_TAC),3,9,8,31,34,36,60,67,66,71,72,106;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,67,66,71,107;
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (z:num->real) /\
+                      (real_lt:real->real->bool)
+                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                       (y:num->real)
+                      (z:num->real))
+                      (r:real) [108]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"] 2 (SUBCONJ_TAC),3,9,8,31,34,36,60,67,66,69,70;
+                      (C:(num->real)->bool) (z:num->real) /\
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (z:num->real) /\
+                      (real_lt:real->real->bool)
+                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                       (y:num->real)
+                      (z:num->real))
+                      (r:real) [109]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"] 1 (ASM_REWRITE_TAC []),3,9,8,31,34,36,60,67,66,108;
+                      ?(z:num->real).
+                          (C:(num->real)->bool) (z:num->real) /\
+                          (euclid'euclid:num->(num->real)->bool)
+                          (n:num)
+                          (z:num->real) /\
+                          (real_lt:real->real->bool)
+                          ((euclid'd_euclid:(num->real)->(num->real)->real)
+                           (y:num->real)
+                          (z:num->real))
+                          (r:real) [110]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; "Z-8"] 1 (TYPE_THEN (parse_term "z") EXISTS_TAC),3,9,8,31,34,36,60,67,66,109;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,67,66,110;
+                    ?(z:num->real).
+                        (C:(num->real)->bool) (z:num->real) /\
+                        (euclid'euclid:num->(num->real)->bool) (n:num)
+                        (z:num->real) /\
+                        (real_lt:real->real->bool)
+                        ((euclid'd_euclid:(num->real)->(num->real)->real)
+                         (y:num->real)
+                        (z:num->real))
+                        (r:real) [111] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"] 1 (TYPE_THEN (parse_term "z = (euclid_plus (t *# x) ((&1 - t) *# y))")
+  ABBREV_TAC),3,9,8,31,34,36,60,64,65;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,64,111;
+                  ?(z:num->real).
+                      (C:(num->real)->bool) (z:num->real) /\
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (y:num->real) /\
+                      (euclid'euclid:num->(num->real)->bool) (n:num)
+                      (z:num->real) /\
+                      (real_lt:real->real->bool)
+                      ((euclid'd_euclid:(num->real)->(num->real)->real)
+                       (y:num->real)
+                      (z:num->real))
+                      (r:real) [112]
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; "Z-1"] 1 (REWR 1),3,9,8,31,34,36,60,62,63;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"; ""] 1 (!EVERY_STEP_TAC),3,9,8,31,34,36,60,62,112;
+                ?(z:num->real).
+                    (C:(num->real)->bool) (z:num->real) /\
+                    (euclid'euclid:num->(num->real)->bool) (n:num)
+                    (y:num->real) /\
+                    (euclid'euclid:num->(num->real)->bool) (n:num)
+                    (z:num->real) /\
+                    (real_lt:real->real->bool)
+                    ((euclid'd_euclid:(num->real)->(num->real)->real)
+                     (y:num->real)
+                    (z:num->real))
+                    (r:real) [113]
+                  by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (TYPE_THEN (parse_term "t") ((o) (USE 1) SPEC)),4,3,9,8,31,34,36,60,61;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,36,60,113;
+              ?(z:num->real).
+                  (C:(num->real)->bool) (z:num->real) /\
+                  (euclid'euclid:num->(num->real)->bool) (n:num)
+                  (y:num->real) /\
+                  (euclid'euclid:num->(num->real)->bool) (n:num)
+                  (z:num->real) /\
+                  (real_lt:real->real->bool)
+                  ((euclid'd_euclid:(num->real)->(num->real)->real)
+                   (y:num->real)
+                  (z:num->real))
+                  (r:real) [114]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; "Z-7"] 1 (CHO 7),4,3,9,8,31,34,36,58,59;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,36,58,114;
+            ?(z:num->real).
+                (C:(num->real)->bool) (z:num->real) /\
+                (euclid'euclid:num->(num->real)->bool) (n:num)
+                (y:num->real) /\
+                (euclid'euclid:num->(num->real)->bool) (n:num)
+                (z:num->real) /\
+                (real_lt:real->real->bool)
+                ((euclid'd_euclid:(num->real)->(num->real)->real)
+                 (y:num->real)
+                (z:num->real))
+                (r:real) [115] by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"] 2 (TYPE_THEN
+  (parse_term "?t. (&.0 <. t) /\\ (t <. &.1) /\\ (t *. (d_euclid x y) <. r)")
+  SUBGOAL_TAC),4,3,9,8,31,34,36,56,57;
+            ?(z:num->real).
+                (C:(num->real)->bool) (z:num->real) /\
+                (euclid'open_ball:((num->real)->bool)#((num->real)->(num->real)->real)->(num->real)->real->(num->real)->bool)
+                ((euclid'euclid:num->(num->real)->bool) (n:num),
+                 (euclid'd_euclid:(num->real)->(num->real)->real))
+                (y:num->real)
+                (r:real)
+                (z:num->real) [116]
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"] 1 (REWRITE_TAC [open_ball]),4,3,9,8,31,34,36,115;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"; "Z-6"] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,36,116;
+          (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+          ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+          ((euclid'euclid:num->(num->real)->bool) (n:num),
+           (euclid'd_euclid:(num->real)->(num->real)->real)))
+          (C:(num->real)->bool)
+          (y:num->real) [117]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; "Z-5"] 1 (ASM_SIMP_TAC [GSYM closure_open_ball; metric_euclid]),4,3,9,8,31,34,35;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,34,117;
+        (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        (y:num->real) [118]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; "Z-4"] 2 (TYPE_THEN (parse_term "&.0 < d_euclid x y") SUBGOAL_TAC),4,3,9,8,31,32,33;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),4,3,9,8,31,118;
+      (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+      ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+      ((euclid'euclid:num->(num->real)->bool) (n:num),
+       (euclid'd_euclid:(num->real)->(num->real)->real)))
+      (C:(num->real)->bool)
+      (y:num->real) [119]
+        by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"] 2 (TYPE_THEN (parse_term "x = y") ASM_CASES_TAC),4,3,9,8,10,30;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"; "Z-3"; "Z-2"] 1 (!EVERY_STEP_TAC),4,3,9,8,119;
+    (euclid'euclid:num->(num->real)->bool) (n:num) (x:num->real) /\
+    (euclid'euclid:num->(num->real)->bool) (n:num) (y:num->real)
+    ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+        ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+        ((euclid'euclid:num->(num->real)->bool) (n:num),
+         (euclid'd_euclid:(num->real)->(num->real)->real)))
+        (C:(num->real)->bool)
+        (y:num->real) [120]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (DISCH_ALL_TAC),4,3,7;
+    (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+    ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+    ((euclid'euclid:num->(num->real)->bool) (n:num),
+     (euclid'd_euclid:(num->real)->(num->real)->real)))
+    (C:(num->real)->bool)
+    (y:num->real) [121]
+      by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 2 (TYPE_THEN (parse_term "euclid n x /\\ (euclid n y)") SUBGOAL_TAC),4,3,6,120;
+  qed by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),4,3,121;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+|miz}))]);;
 
   (* }}} *)
 
@@ -1125,123 +4699,595 @@ let dest_pt = jordan_def `dest_pt p =
 let point_xy = prove_by_refinement(
   `!x y. point(x,y) = x *# (dirac_delta 0) + y *# (dirac_delta 1)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[point;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1125:4:point_xy:0", {miz|forall x y.
+    point (x,y) = euclid_plus (x *# dirac_delta 0) (y *# dirac_delta 1) by REWRITE_TAC [point];
+|miz}))]);;
   (* }}} *)
 
 let coord01 = prove_by_refinement(
   `!p. (point p 0 = FST p) /\ (point p 1 = SND p)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[point;euclid_plus;euclid_scale ];
-  REWRITE_TAC[dirac_delta;ARITH_RULE   `~(1=0) /\ ~(0=1)`];
-  REDUCE_TAC ;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1133:4:coord01:0", {miz|forall p. point p 0 = FST p /\ point p 1 = SND p
+proof
+  forall p.
+      FST p * &1 + SND p * &0 = FST p /\ FST p * &0 + SND p * &1 = SND p [sufficient2] by REDUCE_TAC;
+  forall p.
+      FST p * dirac_delta 0 0 + SND p * dirac_delta 1 0 = FST p /\
+      FST p * dirac_delta 0 1 + SND p * dirac_delta 1 1 = SND p [sufficient] by REWRITE_TAC [dirac_delta; ARITH_RULE `~(1=0) /\ ~(0=1)`], sufficient2;
+qed by REWRITE_TAC [point; euclid_plus; euclid_scale], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let euclid_point = prove_by_refinement(
   `!p. euclid 2 (point p)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[point;euclid];
-  REWRITE_TAC[point;euclid_plus;euclid_scale;dirac_delta ];
-  DISCH_ALL_TAC;
-  USE 0 (MATCH_MP (ARITH_RULE `(2 <=| m) ==> (~(0=m) /\ (~(1=m)))`));
-  ASM_REWRITE_TAC[];
-  REDUCE_TAC ;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1143:4:euclid_point:0", {miz|!(p:real#real).
+    (euclid'euclid:num->(num->real)->bool) 2
+    ((jordan'point:real#real->num->real) (p:real#real)) [1]
+proof
+  !(p:real#real) (m:num).
+      2 <= (m:num)
+      ==> (real_add:real->real->real)
+          ((real_mul:real->real->real)
+           ((FST:real#real->real) (p:real#real))
+          (if 0 = (m:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0))
+          ((real_mul:real->real->real)
+           ((SND:real#real->real) (p:real#real))
+          (if 1 = (m:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0)) =
+          (real_of_num:num->real)0 [2]
+  proof
+    let p be real#real;
+    let m be num;
+    assume 2 <= (m:num) [3];
+    ~(0 = (m:num)) /\ ~(1 = (m:num))
+    ==> (real_add:real->real->real)
+        ((real_mul:real->real->real)
+         ((FST:real#real->real) (p:real#real))
+        (if 0 = (m:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real)
+         ((SND:real#real->real) (p:real#real))
+        (if 1 = (m:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) =
+        (real_of_num:num->real)0 [4]
+    proof
+      assume ~(0 = (m:num)) /\ ~(1 = (m:num)) [5];
+      (real_add:real->real->real)
+      ((real_mul:real->real->real)
+       ((FST:real#real->real) (p:real#real))
+      ((real_of_num:num->real)0))
+      ((real_mul:real->real->real)
+       ((SND:real#real->real) (p:real#real))
+      ((real_of_num:num->real)0)) =
+      (real_of_num:num->real)0 [6]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (REDUCE_TAC),5;
+      (real_add:real->real->real)
+      ((real_mul:real->real->real)
+       ((FST:real#real->real) (p:real#real))
+      (if 0 = (m:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0))
+      ((real_mul:real->real->real)
+       ((SND:real#real->real) (p:real#real))
+      (if 1 = (m:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0)) =
+      (real_of_num:num->real)0 [7]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC []),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,7;
+    (real_add:real->real->real)
+    ((real_mul:real->real->real) ((FST:real#real->real) (p:real#real))
+    (if 0 = (m:num)
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0))
+    ((real_mul:real->real->real) ((SND:real#real->real) (p:real#real))
+    (if 1 = (m:num)
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0)) =
+    (real_of_num:num->real)0 [8]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0
+  (MATCH_MP (ARITH_RULE (parse_term "(2 <=| m) ==> (~(0=m) /\\ (~(1=m)))")))),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,8;
+  !(p:real#real) (m:num).
+      2 <= (m:num)
+      ==> (euclid'euclid_plus:(num->real)->(num->real)->num->real)
+          ((euclid'euclid_scale:real->(num->real)->num->real)
+           ((FST:real#real->real) (p:real#real))
+          ((dirac_delta:num->num->real) 0))
+          ((euclid'euclid_scale:real->(num->real)->num->real)
+           ((SND:real#real->real) (p:real#real))
+          ((dirac_delta:num->num->real) 1))
+          (m:num) =
+          (real_of_num:num->real)0 [9]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [point; euclid_plus; euclid_scale; dirac_delta]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [point; euclid]),9;
+|miz}))]);;
   (* }}} *)
 
 let point_inj = prove_by_refinement(
   `!p q. (point p = point q) <=> (p = q)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  EQ_TAC ;
-  DISCH_TAC ;
-  WITH  0 (fun t -> AP_THM t `0`);
-  USE 0 (fun t-> AP_THM t `1`);
-  UND 0;
-  UND 1;
-  REWRITE_TAC[coord01;];
-  ASM_MESON_TAC[PAIR];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1156:4:point_inj:0", {miz|!(p:real#real) (q:real#real).
+    ((jordan'point:real#real->num->real) (p:real#real) =
+     (jordan'point:real#real->num->real) (q:real#real)) =
+    (p:real#real) =
+    (q:real#real) [1]
+proof
+  let p q be real#real;
+  (jordan'point:real#real->num->real) (p:real#real) =
+  (jordan'point:real#real->num->real) (q:real#real)
+  ==> (p:real#real) = (q:real#real) [2]
+  proof
+    assume (jordan'point:real#real->num->real) (p:real#real) =
+           (jordan'point:real#real->num->real) (q:real#real) [3];
+    (jordan'point:real#real->num->real) (p:real#real) 0 =
+    (jordan'point:real#real->num->real) (q:real#real) 0
+    ==> (p:real#real) = (q:real#real) [4]
+    proof
+      assume (jordan'point:real#real->num->real) (p:real#real) 0 =
+             (jordan'point:real#real->num->real) (q:real#real) 0 [5];
+      (jordan'point:real#real->num->real) (p:real#real) 1 =
+      (jordan'point:real#real->num->real) (q:real#real) 1
+      ==> (p:real#real) = (q:real#real) [6]
+      proof
+        assume (jordan'point:real#real->num->real) (p:real#real) 1 =
+               (jordan'point:real#real->num->real) (q:real#real) 1 [7];
+        (FST:real#real->real) (p:real#real) =
+        (FST:real#real->real) (q:real#real)
+        ==> (SND:real#real->real) (p:real#real) =
+            (SND:real#real->real) (q:real#real)
+        ==> (p:real#real) = (q:real#real) [8] from ASM_MESON_TAC [PAIR];
+        (jordan'point:real#real->num->real) (p:real#real) 0 =
+        (jordan'point:real#real->num->real) (q:real#real) 0
+        ==> (jordan'point:real#real->num->real) (p:real#real) 1 =
+            (jordan'point:real#real->num->real) (q:real#real) 1
+        ==> (p:real#real) = (q:real#real) [9]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [coord01]),8;
+        (jordan'point:real#real->num->real) (p:real#real) 1 =
+        (jordan'point:real#real->num->real) (q:real#real) 1
+        ==> (p:real#real) = (q:real#real) [10]
+          by MIZ3_HOL_BRANCHES ["Z-1"] 1 (UND 1),5,9;
+        (p:real#real) = (q:real#real) [11]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (UND 0),5,7,10;
+      qed by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),5,7,11;
+      (p:real#real) = (q:real#real) [12]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 0 (fun t -> AP_THM t (parse_term "1"))),3,5,6;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,5,12;
+    (p:real#real) = (q:real#real) [13]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (WITH 0 (fun t -> AP_THM t (parse_term "0"))),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,13;
+  (p:real#real) = (q:real#real)
+  ==> (jordan'point:real#real->num->real) (p:real#real) =
+      (jordan'point:real#real->num->real) (q:real#real) [14]
+    from ASM_MESON_TAC [];
+  ((jordan'point:real#real->num->real) (p:real#real) =
+   (jordan'point:real#real->num->real) (q:real#real)) =
+  (p:real#real) =
+  (q:real#real) [15] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,14;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),15;
+|miz}))]);;
 
   (* }}} *)
 
 let point_onto = prove_by_refinement(
   `!v. (euclid 2 v) ==> ?p. (v = point p)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `(v 0 ,v 1)` EXISTS_TAC;
-  IMATCH_MP_TAC  EQ_EXT ;
-  GEN_TAC ;
-  REWRITE_TAC[point;euclid_plus;euclid_scale;dirac_delta];
-  MP_TAC (ARITH_RULE `(0 = x) \/ ( 1 = x) \/ (2 <= x)`);
-  REP_CASES_TAC;
-  WITH 1 (MATCH_MP (ARITH_RULE  `(0=x) ==> ~(1=x)`));
-  ASM_REWRITE_TAC[];
-  EXPAND_TAC "x";
-  REDUCE_TAC;
-  WITH 1 (MATCH_MP (ARITH_RULE  `(1=x) ==> ~(0=x)`));
-  ASM_REWRITE_TAC[];
-  EXPAND_TAC "x";
-  REDUCE_TAC;
-  WITH 1 (MATCH_MP (ARITH_RULE  `(2 <=| x) ==> (~(0=x)/\ ~(1=x))`));
-  ASM_REWRITE_TAC[];
-  REDUCE_TAC;
-  ASM_MESON_TAC[euclid];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1175:4:point_onto:0", {miz|!(v:num->real).
+    (euclid'euclid:num->(num->real)->bool) 2 (v:num->real)
+    ==> (?(p:real#real).
+             (v:num->real) =
+             (jordan'point:real#real->num->real) (p:real#real)) [1]
+proof
+  let v be num->real;
+  assume (euclid'euclid:num->(num->real)->bool) 2 (v:num->real) [2];
+  !(x:num).
+      (v:num->real) (x:num) =
+      (jordan'point:real#real->num->real)
+      ((v:num->real) 0,(v:num->real) 1)
+      (x:num) [3]
+  proof
+    let x be num;
+    0 = (x:num)
+    ==> (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [4]
+    proof
+      assume 0 = (x:num) [5];
+      ~(1 = (x:num))
+      ==> (v:num->real) (x:num) =
+          (real_add:real->real->real)
+          ((real_mul:real->real->real) ((v:num->real) 0)
+          (if 0 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0))
+          ((real_mul:real->real->real) ((v:num->real) 1)
+          (if 1 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0)) [6]
+      proof
+        assume ~(1 = (x:num)) [7];
+        (v:num->real) 0 =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        ((real_of_num:num->real)1))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        ((real_of_num:num->real)0)) [8]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"; "Z-2"] (REDUCE_TAC),2,5,7;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) (x:num))
+        ((real_of_num:num->real)1))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        ((real_of_num:num->real)(x:num))) [9]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (EXPAND_TAC "x"),2,5,7,8;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (ASM_REWRITE_TAC []),2,5,7,9;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),2,5,7,10;
+      (v:num->real) (x:num) =
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) ((v:num->real) 0)
+      (if 0 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0))
+      ((real_mul:real->real->real) ((v:num->real) 1)
+      (if 1 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0)) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (WITH 1 (MATCH_MP (ARITH_RULE (parse_term "(0=x) ==> ~(1=x)")))),2,5,6;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,5,11;
+    1 = (x:num)
+    ==> (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [12]
+    proof
+      assume 1 = (x:num) [13];
+      ~(0 = (x:num))
+      ==> (v:num->real) (x:num) =
+          (real_add:real->real->real)
+          ((real_mul:real->real->real) ((v:num->real) 0)
+          (if 0 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0))
+          ((real_mul:real->real->real) ((v:num->real) 1)
+          (if 1 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0)) [14]
+      proof
+        assume ~(0 = (x:num)) [15];
+        (v:num->real) 1 =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        ((real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        ((real_of_num:num->real)1)) [16]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"; "Z-2"] (REDUCE_TAC),2,13,15;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        ((real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) (x:num))
+        ((real_of_num:num->real)(x:num))) [17]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (EXPAND_TAC "x"),2,13,15,16;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [18]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (ASM_REWRITE_TAC []),2,13,15,17;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),2,13,15,18;
+      (v:num->real) (x:num) =
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) ((v:num->real) 0)
+      (if 0 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0))
+      ((real_mul:real->real->real) ((v:num->real) 1)
+      (if 1 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0)) [19]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (WITH 1 (MATCH_MP (ARITH_RULE (parse_term "(1=x) ==> ~(0=x)")))),2,13,14;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,13,19;
+    2 <= (x:num)
+    ==> (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [20]
+    proof
+      assume 2 <= (x:num) [21];
+      ~(0 = (x:num)) /\ ~(1 = (x:num))
+      ==> (v:num->real) (x:num) =
+          (real_add:real->real->real)
+          ((real_mul:real->real->real) ((v:num->real) 0)
+          (if 0 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0))
+          ((real_mul:real->real->real) ((v:num->real) 1)
+          (if 1 = (x:num)
+           then (real_of_num:num->real)1
+           else (real_of_num:num->real)0)) [22]
+      proof
+        assume ~(0 = (x:num)) /\ ~(1 = (x:num)) [23];
+        (v:num->real) (x:num) = (real_of_num:num->real)0 [24]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"; "Z-2"] (ASM_MESON_TAC [euclid]),2,21,23;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        ((real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        ((real_of_num:num->real)0)) [25]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (REDUCE_TAC),2,21,23,24;
+        (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [26]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (ASM_REWRITE_TAC []),2,21,23,25;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),2,21,23,26;
+      (v:num->real) (x:num) =
+      (real_add:real->real->real)
+      ((real_mul:real->real->real) ((v:num->real) 0)
+      (if 0 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0))
+      ((real_mul:real->real->real) ((v:num->real) 1)
+      (if 1 = (x:num)
+       then (real_of_num:num->real)1
+       else (real_of_num:num->real)0)) [27]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (WITH 1
+  (MATCH_MP (ARITH_RULE (parse_term "(2 <=| x) ==> (~(0=x)/\\ ~(1=x))")))),2,21,22;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),2,21,27;
+    0 = (x:num) \/ 1 = (x:num) \/ 2 <= (x:num)
+    ==> (v:num->real) (x:num) =
+        (real_add:real->real->real)
+        ((real_mul:real->real->real) ((v:num->real) 0)
+        (if 0 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0))
+        ((real_mul:real->real->real) ((v:num->real) 1)
+        (if 1 = (x:num)
+         then (real_of_num:num->real)1
+         else (real_of_num:num->real)0)) [28]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 3 (REP_CASES_TAC),2,4,12,20;
+    (v:num->real) (x:num) =
+    (real_add:real->real->real)
+    ((real_mul:real->real->real) ((v:num->real) 0)
+    (if 0 = (x:num)
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0))
+    ((real_mul:real->real->real) ((v:num->real) 1)
+    (if 1 = (x:num)
+     then (real_of_num:num->real)1
+     else (real_of_num:num->real)0)) [29]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC (ARITH_RULE (parse_term "(0 = x) \\/ ( 1 = x) \\/ (2 <= x)"))),2,28;
+    (v:num->real) (x:num) =
+    (jordan'point:real#real->num->real)
+    ((v:num->real) 0,(v:num->real) 1)
+    (x:num) [30]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [point; euclid_plus; euclid_scale; dirac_delta]),2,29;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),2,30;
+  (v:num->real) =
+  (jordan'point:real#real->num->real) ((v:num->real) 0,(v:num->real) 1) [31]
+    by MIZ3_HOL_BRANCHES ["Z-0"] 1 (IMATCH_MP_TAC EQ_EXT),2,3;
+  ?(p:real#real).
+      (v:num->real) = (jordan'point:real#real->num->real) (p:real#real) [32]
+    by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "(v 0 ,v 1)") EXISTS_TAC),2,31;
+qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),2,32;
+|miz}))]);;
   (* }}} *)
 
 let dest_pt_point = prove_by_refinement(
   `!p. dest_pt(point p) = p`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[dest_pt];
-  DISCH_ALL_TAC;
-  SELECT_TAC;
-  ASM_MESON_TAC[point_inj];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1201:4:dest_pt_point:0", {miz|forall p. dest_pt (point p) = p
+proof
+  forall p. (@u. point p = point u) = p [sufficient]
+  proof
+    let p be real#real;
+    now [first]
+      let t be real#real;
+      thus point p = point t ==> t = p by ASM_MESON_TAC [point_inj];
+    end;
+    now [second]
+      let t be real#real;
+      assume ~(exists y. point p = point y) [hyp];
+      thus t = p by ASM_MESON_TAC [], hyp;
+    end;
+  qed by SELECT_TAC, first, second;
+qed by REWRITE_TAC [dest_pt], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let point_dest_pt = prove_by_refinement(
   `!v. (euclid 2 v) <=> (point (dest_pt v) = v)`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  EQ_TAC;
-  REWRITE_TAC[dest_pt];
-  DISCH_ALL_TAC;
-  SELECT_TAC;
-  ASM_MESON_TAC[];
-  ASM_MESON_TAC[point_onto];
-  ASM_MESON_TAC[euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1213:4:point_dest_pt:0", {miz|forall v. euclid 2 v <=> point (dest_pt v) = v
+proof
+  let v be num->real;
+  euclid 2 v ==> point (dest_pt v) = v [forward]
+  proof
+    euclid 2 v ==> point (@u. v = point u) = v [sufficient]
+    proof
+      assume euclid 2 v [hyp];
+      now [first]
+        let t be real#real;
+        thus v = point t ==> point t = v by ASM_MESON_TAC [], hyp;
+      end;
+      now [second]
+        let t be real#real;
+        assume ~(exists y. v = point y) [hyp2];
+        thus point t = v by ASM_MESON_TAC [point_onto], hyp, hyp2;
+      end;
+    qed by SELECT_TAC, hyp, first, second;
+  qed by REWRITE_TAC [dest_pt], sufficient;
+  point (dest_pt v) = v ==> euclid 2 v [backward] by ASM_MESON_TAC [euclid_point];
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 let Q_POINT = prove_by_refinement(
   `!Q z. (?u v. (point z = point (u,v)) /\ (Q z u v)) <=> (Q z (FST z) (SND z))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[point_inj];
-  EQ_TAC;
-  DISCH_TAC;
-  CHO 0;
-  CHO 0;
-  ASM_REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  DISCH_TAC;
-  TYPE_THEN `FST z` EXISTS_TAC;
-  TYPE_THEN `SND z` EXISTS_TAC;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1228:4:Q_POINT:0", {miz|!(Q:real#real->real->real->bool) (z:real#real).
+    (?(u:real) (v:real).
+         (jordan'point:real#real->num->real) (z:real#real) =
+         (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+         (Q:real#real->real->real->bool) (z:real#real) (u:real)
+         (v:real)) =
+    (Q:real#real->real->real->bool) (z:real#real)
+    ((FST:real#real->real) (z:real#real))
+    ((SND:real#real->real) (z:real#real)) [1]
+proof
+  let Q be real#real->real->real->bool;
+  let z be real#real;
+  (?(u:real) (v:real).
+       (z:real#real) = (u:real),(v:real) /\
+       (Q:real#real->real->real->bool) (z:real#real) (u:real) (v:real))
+  ==> (Q:real#real->real->real->bool) (z:real#real)
+      ((FST:real#real->real) (z:real#real))
+      ((SND:real#real->real) (z:real#real)) [2]
+  proof
+    assume ?(u:real) (v:real).
+               (z:real#real) = (u:real),(v:real) /\
+               (Q:real#real->real->real->bool) (z:real#real) (u:real)
+               (v:real) [3];
+    !(u:real).
+        (?(v:real).
+             (z:real#real) = (u:real),(v:real) /\
+             (Q:real#real->real->real->bool) (z:real#real) (u:real)
+             (v:real))
+        ==> (Q:real#real->real->real->bool) (z:real#real)
+            ((FST:real#real->real) (z:real#real))
+            ((SND:real#real->real) (z:real#real)) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+                 (z:real#real) = (u:real),(v:real) /\
+                 (Q:real#real->real->real->bool) (z:real#real) (u:real)
+                 (v:real) [5];
+      !(v:real).
+          (z:real#real) = (u:real),(v:real) /\
+          (Q:real#real->real->real->bool) (z:real#real) (u:real)
+          (v:real)
+          ==> (Q:real#real->real->real->bool) (z:real#real)
+              ((FST:real#real->real) (z:real#real))
+              ((SND:real#real->real) (z:real#real)) [6]
+      proof
+        let v be real;
+        assume (z:real#real) = (u:real),(v:real) /\
+               (Q:real#real->real->real->bool) (z:real#real) (u:real)
+               (v:real) [7];
+        (Q:real#real->real->real->bool) ((u:real),(v:real)) (u:real)
+        (v:real) [8] by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),7;
+        (Q:real#real->real->real->bool) (z:real#real)
+        ((FST:real#real->real) (z:real#real))
+        ((SND:real#real->real) (z:real#real)) [9]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC []),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,9;
+      (Q:real#real->real->real->bool) (z:real#real)
+      ((FST:real#real->real) (z:real#real))
+      ((SND:real#real->real) (z:real#real)) [10]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,10;
+    (Q:real#real->real->real->bool) (z:real#real)
+    ((FST:real#real->real) (z:real#real))
+    ((SND:real#real->real) (z:real#real)) [11]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,11;
+  (Q:real#real->real->real->bool) (z:real#real)
+  ((FST:real#real->real) (z:real#real))
+  ((SND:real#real->real) (z:real#real))
+  ==> (?(u:real) (v:real).
+           (z:real#real) = (u:real),(v:real) /\
+           (Q:real#real->real->real->bool) (z:real#real) (u:real)
+           (v:real)) [12]
+  proof
+    assume (Q:real#real->real->real->bool) (z:real#real)
+           ((FST:real#real->real) (z:real#real))
+           ((SND:real#real->real) (z:real#real)) [13];
+    (z:real#real) =
+    (FST:real#real->real) (z:real#real),
+    (SND:real#real->real) (z:real#real) /\
+    (Q:real#real->real->real->bool) (z:real#real)
+    ((FST:real#real->real) (z:real#real))
+    ((SND:real#real->real) (z:real#real)) [14]
+      by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_REWRITE_TAC []),13;
+    ?(v:real).
+        (z:real#real) = (FST:real#real->real) (z:real#real),(v:real) /\
+        (Q:real#real->real->real->bool) (z:real#real)
+        ((FST:real#real->real) (z:real#real))
+        (v:real) [15]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "SND z") EXISTS_TAC),13,14;
+    ?(u:real) (v:real).
+        (z:real#real) = (u:real),(v:real) /\
+        (Q:real#real->real->real->bool) (z:real#real) (u:real) (v:real) [16]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "FST z") EXISTS_TAC),13,15;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),13,16;
+  (?(u:real) (v:real).
+       (z:real#real) = (u:real),(v:real) /\
+       (Q:real#real->real->real->bool) (z:real#real) (u:real) (v:real)) =
+  (Q:real#real->real->real->bool) (z:real#real)
+  ((FST:real#real->real) (z:real#real))
+  ((SND:real#real->real) (z:real#real)) [17]
+    by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,12;
+  (?(u:real) (v:real).
+       (jordan'point:real#real->num->real) (z:real#real) =
+       (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+       (Q:real#real->real->real->bool) (z:real#real) (u:real) (v:real)) =
+  (Q:real#real->real->real->bool) (z:real#real)
+  ((FST:real#real->real) (z:real#real))
+  ((SND:real#real->real) (z:real#real)) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [point_inj]),17;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),18;
+|miz}))]);;
   (* }}} *)
 
 let pointI = jordan_def `pointI p =
@@ -1266,37 +5312,86 @@ let convex_pointI = prove_by_refinement(
 let point_closure = prove_by_refinement(
   `!p q a b. (?r. (a *# (point p) + (b *# (point q)) = (point r)))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `euclid 2 (a *# (point p) + (b *# (point q)))` SUBGOAL_TAC;
-  IMATCH_MP_TAC euclid_add_closure;
-  CONJ_TAC THEN (IMATCH_MP_TAC  euclid_scale_closure) THEN REWRITE_TAC [euclid_point];
-  MESON_TAC[point_onto];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1266:4:point_closure:0", {miz|forall p q a b.
+    exists r. euclid_plus (a *# point p) (b *# point q) = point r
+proof
+  let p q be real#real;
+  let a b be real;
+  euclid 2 (euclid_plus (a *# point p) (b *# point q)) [first]
+  proof
+    euclid 2 (a *# point p) /\ euclid 2 (b *# point q) [sufficient]
+    proof
+      thus euclid 2 (a *# point p)
+      proof
+        euclid 2 (point p) [sufficient3] by REWRITE_TAC [euclid_point];
+      qed by IMATCH_MP_TAC euclid_scale_closure, sufficient3;
+      thus euclid 2 (b *# point q)
+      proof
+        euclid 2 (point q) [sufficient2] by REWRITE_TAC [euclid_point];
+      qed by IMATCH_MP_TAC euclid_scale_closure, sufficient2;
+    end;
+  qed by IMATCH_MP_TAC euclid_add_closure, sufficient;
+  euclid 2 (euclid_plus (a *# point p) (b *# point q))
+  ==> (exists r. euclid_plus (a *# point p) (b *# point q) = point r) [second] by MESON_TAC [point_onto];
+qed by TYPE_THEN `euclid 2 (a *# (point p) + (b *# (point q)))`
+  SUBGOAL_TAC, first, second;
+|miz}))]);;
   (* }}} *)
 
 let point_scale = prove_by_refinement(
   `!a u v. a *# (point (u,v)) = point(a* u,a* v)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[point;euclid_scale;euclid_plus ];
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC THEN BETA_TAC;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1278:4:point_scale:0", {miz|forall a u v. a *# point (u,v) = point (a * u,a * v)
+proof
+  forall a u v.
+      (\i. a * (u * dirac_delta 0 i + v * dirac_delta 1 i)) =
+      (\i. (a * u) * dirac_delta 0 i + (a * v) * dirac_delta 1 i) [sufficient]
+  proof
+    let a u v be real;
+    forall x.
+        (\i. a * (u * dirac_delta 0 i + v * dirac_delta 1 i)) x =
+        (\i. (a * u) * dirac_delta 0 i + (a * v) * dirac_delta 1 i) x [sufficient2]
+    proof
+      let x be num;
+      a * (u * dirac_delta 0 x + v * dirac_delta 1 x) =
+      (a * u) * dirac_delta 0 x + (a * v) * dirac_delta 1 x [sufficient3] by REAL_ARITH_TAC;
+    qed by BETA_TAC, sufficient3;
+  qed by IMATCH_MP_TAC EQ_EXT, sufficient2;
+qed by REWRITE_TAC [point; euclid_scale; euclid_plus], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let point_add = prove_by_refinement(
   `!u v u' v'. (point(u,v))+(point(u',v')) = (point(u+u',v+v'))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[point;euclid_plus;euclid_scale];
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  EQ_EXT;
-  GEN_TAC THEN BETA_TAC;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1290:4:point_add:0", {miz|forall u v u' v'.
+    euclid_plus (point (u,v)) (point (u',v')) = point (u + u',v + v')
+proof
+  forall u v u' v'.
+      (\i.
+           (u * dirac_delta 0 i + v * dirac_delta 1 i) +
+           u' * dirac_delta 0 i +
+           v' * dirac_delta 1 i) =
+      (\i. (u + u') * dirac_delta 0 i + (v + v') * dirac_delta 1 i) [sufficient]
+  proof
+    let u v u' v' be real;
+    forall x.
+        (\i.
+             (u * dirac_delta 0 i + v * dirac_delta 1 i) +
+             u' * dirac_delta 0 i +
+             v' * dirac_delta 1 i)
+        x =
+        (\i. (u + u') * dirac_delta 0 i + (v + v') * dirac_delta 1 i) x [sufficient2]
+    proof
+      let x be num;
+      (u * dirac_delta 0 x + v * dirac_delta 1 x) +
+      u' * dirac_delta 0 x +
+      v' * dirac_delta 1 x =
+      (u + u') * dirac_delta 0 x + (v + v') * dirac_delta 1 x [sufficient3] by REAL_ARITH_TAC;
+    qed by BETA_TAC, sufficient3;
+  qed by IMATCH_MP_TAC EQ_EXT, sufficient2;
+qed by REWRITE_TAC [point; euclid_plus; euclid_scale], sufficient;
+|miz}))]);;
   (* }}} *)
 
 
@@ -1312,9 +5407,8 @@ let floor = jordan_def `floor x =
 let int_suc = prove_by_refinement(
   `!m. (real_of_int (m + &:1) = real_of_int m + &.1)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[int_add_th;INT_NUM_REAL ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1312:4:int_suc:0", {miz|!m. (real_of_int (m +: &:1) = real_of_int m + &1) by REWRITE_TAC [int_add_th; INT_NUM_REAL];
+|miz}))]);;
   (* }}} *)
 
 let floor_ineq = prove_by_refinement(
@@ -1364,90 +5458,257 @@ let floor_ineq = prove_by_refinement(
 let int_arch = prove_by_refinement(
   `!m n. (n <=: m) /\ (m <: (n +: (&:1))) <=> (n = m)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[int_lt;int_le;int_eq ;int_add_th;int_of_num_th   ];
-  DISCH_ALL_TAC;
-  EQ_TAC;
-  MP_TAC (SPEC `m:int` dest_int_rep);
-  DISCH_THEN (CHOOSE_THEN MP_TAC);
-  MP_TAC (SPEC `n:int` dest_int_rep);
-  DISCH_THEN (CHOOSE_THEN MP_TAC);
-  REPEAT (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)) THEN ((UNDISCH_FIND_TAC  `(/\)`)) THEN (  ASM_REWRITE_TAC[int_add_th;int_of_num_th ]) THEN  REDUCE_TAC THEN   TRY ARITH_TAC;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1364:4:int_arch:0", {miz|!m n. (n <=: m /\ m <: n +: &:1 <=> n = m)
+proof
+  forall m n.
+      real_of_int n <= real_of_int m /\
+      real_of_int m < real_of_int n + &1 <=>
+      real_of_int n = real_of_int m [sufficient]
+  proof
+    let m n be int;
+    real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1
+    ==> real_of_int n = real_of_int m [forward]
+    proof
+      now [sufficient3]
+        let n' be num;
+        thus real_of_int m = &n' \/ real_of_int m = -- &n'
+        ==> real_of_int n <= real_of_int m /\
+            real_of_int m < real_of_int n + &1
+        ==> real_of_int n = real_of_int m
+        proof
+          now [sufficient5]
+            let n'' be num;
+            thus real_of_int n = &n'' \/ real_of_int n = -- &n''
+            ==> real_of_int m = &n' \/ real_of_int m = -- &n'
+            ==> real_of_int n <= real_of_int m /\
+                real_of_int m < real_of_int n + &1
+            ==> real_of_int n = real_of_int m
+            proof
+              now [branch]
+                assume real_of_int n = &n'' [hyp];
+                assume real_of_int m = &n' [hyp2];
+                assume real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1 [hyp3];
+                thus real_of_int n = real_of_int m
+                proof
+                  &n'' <= &n' /\ &n' < &n'' + &1 ==> &n'' = &n' [sufficient7] by (REDUCE_TAC THEN TRY ARITH_TAC), hyp, hyp2;
+                  real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1
+                  ==> real_of_int n = real_of_int m [sufficient6] by ASM_REWRITE_TAC [int_add_th; int_of_num_th], hyp, hyp2, sufficient7;
+                qed by MATCH_MP_TAC, sufficient6, hyp3;
+              end;
+              now [branch2]
+                assume real_of_int n = &n'' [hyp4];
+                assume real_of_int m = -- &n' [hyp5];
+                assume real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1 [hyp6];
+                thus real_of_int n = real_of_int m
+                proof
+                  &n'' <= -- &n' /\ -- &n' < &n'' + &1 ==> &n'' = -- &n' [sufficient9] by (REDUCE_TAC THEN TRY ARITH_TAC), hyp4, hyp5;
+                  real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1
+                  ==> real_of_int n = real_of_int m [sufficient8] by ASM_REWRITE_TAC [int_add_th; int_of_num_th], hyp4, hyp5, sufficient9;
+                qed by MATCH_MP_TAC, sufficient8, hyp6;
+              end;
+              now [branch3]
+                assume real_of_int n = -- &n'' [hyp7];
+                assume real_of_int m = &n' [hyp8];
+                assume real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1 [hyp9];
+                thus real_of_int n = real_of_int m
+                proof
+                  -- &n'' <= &n' /\ &n' < -- &n'' + &1 ==> -- &n'' = &n' [sufficient11] by (REDUCE_TAC THEN TRY ARITH_TAC), hyp7, hyp8;
+                  real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1
+                  ==> real_of_int n = real_of_int m [sufficient10] by ASM_REWRITE_TAC [int_add_th; int_of_num_th], hyp7, hyp8, sufficient11;
+                qed by MATCH_MP_TAC, sufficient10, hyp9;
+              end;
+              now [branch4]
+                assume real_of_int n = -- &n'' [hyp10];
+                assume real_of_int m = -- &n' [hyp11];
+                assume real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1 [hyp12];
+                thus real_of_int n = real_of_int m
+                proof
+                  -- &n'' <= -- &n' /\ -- &n' < -- &n'' + &1 ==> -- &n'' = -- &n' [sufficient13] by (REDUCE_TAC THEN TRY ARITH_TAC), hyp10, hyp11;
+                  real_of_int n <= real_of_int m /\ real_of_int m < real_of_int n + &1
+                  ==> real_of_int n = real_of_int m [sufficient12] by ASM_REWRITE_TAC [int_add_th; int_of_num_th], hyp10, hyp11, sufficient13;
+                qed by MATCH_MP_TAC, sufficient12, hyp12;
+              end;
+            qed by REPEAT (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)), branch, branch2, branch3, branch4;
+          end;
+          (exists n'. real_of_int n = &n' \/ real_of_int n = -- &n')
+          ==> real_of_int m = &n' \/ real_of_int m = -- &n'
+          ==> real_of_int n <= real_of_int m /\
+              real_of_int m < real_of_int n + &1
+          ==> real_of_int n = real_of_int m [sufficient4] by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient5;
+        qed by MP_TAC (SPEC `n:int` dest_int_rep), sufficient4;
+      end;
+      (exists n. real_of_int m = &n \/ real_of_int m = -- &n)
+      ==> real_of_int n <= real_of_int m /\
+          real_of_int m < real_of_int n + &1
+      ==> real_of_int n = real_of_int m [sufficient2] by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient3;
+    qed by MP_TAC (SPEC `m:int` dest_int_rep), sufficient2;
+    real_of_int n = real_of_int m
+    ==> real_of_int n <= real_of_int m /\
+        real_of_int m < real_of_int n + &1 [backward] by REAL_ARITH_TAC;
+  qed by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [int_lt; int_le; int_eq; int_add_th; int_of_num_th], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let floor_int = prove_by_refinement(
   `!m. (floor (real_of_int m) = m)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `floor (real_of_int m) <=: m /\ (m <: (floor (real_of_int m)) + (&:1))` SUBGOAL_TAC;
-  REWRITE_TAC[int_le;int_lt;int_add_th ;int_of_num_th;floor_ineq  ];
-  REWRITE_TAC[int_arch ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1380:4:floor_int:0", {miz|forall m. floor (real_of_int m) = m
+proof
+  let m be int;
+  floor (real_of_int m) <=: m /\ m <: floor (real_of_int m) +: &:1 [first] by REWRITE_TAC [int_le; int_lt; int_add_th; int_of_num_th; floor_ineq];
+  floor (real_of_int m) <=: m /\ m <: floor (real_of_int m) +: &:1
+  ==> floor (real_of_int m) = m [second] by REWRITE_TAC [int_arch];
+qed by TYPE_THEN
+  `floor (real_of_int m) <=: m /\ (m <: (floor (real_of_int m)) + (&:1))`
+  SUBGOAL_TAC, first, second;
+|miz}))]);;
   (* }}} *)
 
 let int_lt_suc_le = prove_by_refinement(
   `!m n. m <: n + &:1 <=> m <=: n`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  EQ_TAC;
-  MP_TAC (SPEC `m:int` dest_int_rep);
-  DISCH_THEN (CHOOSE_THEN MP_TAC);
-  MP_TAC (SPEC `n:int` dest_int_rep);
-  DISCH_THEN (CHOOSE_THEN MP_TAC);
-  REPEAT (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)) THEN ((UNDISCH_FIND_TAC  `(+:)`)) THEN (  ASM_REWRITE_TAC[int_add_th;int_of_num_th ]) THEN  REDUCE_TAC THEN   TRY ARITH_TAC;
-  REWRITE_TAC[int_le;int_lt;int_add_th;int_of_num_th];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1391:4:int_lt_suc_le:0", {miz|!m n. (m <: n +: &:1 <=> m <=: n)
+proof
+  let m n be int;
+  m <: n +: &:1 ==> m <=: n [forward]
+  proof
+    now [sufficient2]
+      let n' be num;
+      thus real_of_int m = &n' \/ real_of_int m = -- &n'
+      ==> m <: n +: &:1
+      ==> m <=: n
+      proof
+        now [sufficient4]
+          let n'' be num;
+          thus real_of_int n = &n'' \/ real_of_int n = -- &n''
+          ==> real_of_int m = &n' \/ real_of_int m = -- &n'
+          ==> m <: n +: &:1
+          ==> m <=: n
+          proof
+            now [branch]
+              assume real_of_int n = &n'' [hyp];
+              assume real_of_int m = &n' [hyp2];
+              assume m <: n +: &:1 [hyp3];
+              thus m <=: n
+              proof
+                m <: n +: &:1 ==> m <=: n [sufficient5] by TRY ARITH_TAC, hyp, hyp2;
+              qed by MATCH_MP_TAC, sufficient5, hyp3;
+            end;
+            now [branch2]
+              assume real_of_int n = &n'' [hyp4];
+              assume real_of_int m = -- &n' [hyp5];
+              assume m <: n +: &:1 [hyp6];
+              thus m <=: n
+              proof
+                m <: n +: &:1 ==> m <=: n [sufficient6] by TRY ARITH_TAC, hyp4, hyp5;
+              qed by MATCH_MP_TAC, sufficient6, hyp6;
+            end;
+            now [branch3]
+              assume real_of_int n = -- &n'' [hyp7];
+              assume real_of_int m = &n' [hyp8];
+              assume m <: n +: &:1 [hyp9];
+              thus m <=: n
+              proof
+                m <: n +: &:1 ==> m <=: n [sufficient7] by TRY ARITH_TAC, hyp7, hyp8;
+              qed by MATCH_MP_TAC, sufficient7, hyp9;
+            end;
+            now [branch4]
+              assume real_of_int n = -- &n'' [hyp10];
+              assume real_of_int m = -- &n' [hyp11];
+              assume m <: n +: &:1 [hyp12];
+              thus m <=: n
+              proof
+                m <: n +: &:1 ==> m <=: n [sufficient8] by TRY ARITH_TAC, hyp10, hyp11;
+              qed by MATCH_MP_TAC, sufficient8, hyp12;
+            end;
+          qed by REPEAT (DISCH_THEN (REPEAT_TCL DISJ_CASES_THEN ASSUME_TAC)), branch, branch2, branch3, branch4;
+        end;
+        (exists n'. real_of_int n = &n' \/ real_of_int n = -- &n')
+        ==> real_of_int m = &n' \/ real_of_int m = -- &n'
+        ==> m <: n +: &:1
+        ==> m <=: n [sufficient3] by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient4;
+      qed by MP_TAC (SPEC `n:int` dest_int_rep), sufficient3;
+    end;
+    (exists n. real_of_int m = &n \/ real_of_int m = -- &n)
+    ==> m <: n +: &:1
+    ==> m <=: n [sufficient] by DISCH_THEN (CHOOSE_THEN MP_TAC), sufficient2;
+  qed by MP_TAC (SPEC `m:int` dest_int_rep), sufficient;
+  m <=: n ==> m <: n +: &:1 [backward]
+  proof
+    real_of_int m <= real_of_int n ==> real_of_int m < real_of_int n + &1 [sufficient9] by REAL_ARITH_TAC;
+  qed by REWRITE_TAC [int_le; int_lt; int_add_th; int_of_num_th], sufficient9;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 let floor_le = prove_by_refinement(
   `!m x. (real_of_int m <=. x) <=> (m <=: (floor x))`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  EQ_TAC;
-  DISCH_TAC;
-  REWRITE_TAC[int_le];
-  REWRITE_TAC[GSYM int_le ;GSYM   int_lt_suc_le;];
-  REWRITE_TAC[int_lt ;int_add_th;int_of_num_th;];
-  ASM_MESON_TAC[floor_ineq; REAL_LET_TRANS];
-  REWRITE_TAC[int_le];
-  MP_TAC (SPEC `x:real` floor_ineq);
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1407:4:floor_le:0", {miz|!m x. (real_of_int m <= x <=> m <=: floor x)
+proof
+  let m be int;
+  let x be real;
+  real_of_int m <= x ==> m <=: floor x [forward]
+  proof
+    assume real_of_int m <= x [hyp];
+    real_of_int m < real_of_int (floor x) + &1 [sufficient3] by ASM_MESON_TAC [floor_ineq; REAL_LET_TRANS], hyp;
+    m <: floor x +: &:1 [sufficient2] by REWRITE_TAC [int_lt; int_add_th; int_of_num_th], sufficient3;
+    real_of_int m <= real_of_int (floor x) [sufficient] by REWRITE_TAC [GSYM int_le; GSYM int_lt_suc_le], sufficient2;
+  qed by REWRITE_TAC [int_le], sufficient;
+  m <=: floor x ==> real_of_int m <= x [backward]
+  proof
+    real_of_int (floor x) <= x /\ x < real_of_int (floor x) + &1
+    ==> real_of_int m <= real_of_int (floor x)
+    ==> real_of_int m <= x [sufficient5] by REAL_ARITH_TAC;
+    real_of_int m <= real_of_int (floor x) ==> real_of_int m <= x [sufficient4] by MP_TAC (SPEC `x:real` floor_ineq), sufficient5;
+  qed by REWRITE_TAC [int_le], sufficient4;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 let floor_lt = prove_by_refinement(
   `!m x. (x < real_of_int m + &.1) <=> (floor x <=: m)`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  EQ_TAC;
-  DISCH_TAC;
-  REWRITE_TAC[GSYM int_lt_suc_le ;];
-  REWRITE_TAC[int_lt;int_add_th;int_of_num_th;];
-  UND 0;
-  MP_TAC (SPEC `x:real` floor_ineq);
-  REAL_ARITH_TAC;
-  REWRITE_TAC[int_le;];
-  MP_TAC (SPEC `x:real` floor_ineq);
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1424:4:floor_lt:0", {miz|!m x. (x < real_of_int m + &1 <=> floor x <=: m)
+proof
+  let m be int;
+  let x be real;
+  x < real_of_int m + &1 ==> floor x <=: m [forward]
+  proof
+    assume x < real_of_int m + &1 [hyp];
+    real_of_int (floor x) <= x /\ x < real_of_int (floor x) + &1
+    ==> x < real_of_int m + &1
+    ==> real_of_int (floor x) < real_of_int m + &1 [sufficient4] by REAL_ARITH_TAC;
+    x < real_of_int m + &1 ==> real_of_int (floor x) < real_of_int m + &1 [sufficient3] by MP_TAC (SPEC `x:real` floor_ineq), sufficient4;
+    real_of_int (floor x) < real_of_int m + &1 [sufficient2] by MATCH_MP_TAC, sufficient3, hyp;
+    floor x <: m +: &:1 [sufficient] by REWRITE_TAC [int_lt; int_add_th; int_of_num_th], sufficient2;
+  qed by REWRITE_TAC [GSYM int_lt_suc_le], sufficient;
+  floor x <=: m ==> x < real_of_int m + &1 [backward]
+  proof
+    real_of_int (floor x) <= x /\ x < real_of_int (floor x) + &1
+    ==> real_of_int (floor x) <= real_of_int m
+    ==> x < real_of_int m + &1 [sufficient6] by REAL_ARITH_TAC;
+    real_of_int (floor x) <= real_of_int m ==> x < real_of_int m + &1 [sufficient5] by MP_TAC (SPEC `x:real` floor_ineq), sufficient6;
+  qed by REWRITE_TAC [int_le], sufficient5;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 let floor_mono = prove_by_refinement(
   `!x y. (x <=. y) ==> (floor x <=: floor y)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[GSYM floor_le];
-  REP_GEN_TAC;
-  MP_TAC (SPEC `x:real` floor_ineq);
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1442:4:floor_mono:0", {miz|!x y. (x <= y ==> floor x <=: floor y)
+proof
+  forall x y. x <= y ==> real_of_int (floor x) <= y [sufficient]
+  proof
+    let x y be real;
+    real_of_int (floor x) <= x /\ x < real_of_int (floor x) + &1
+    ==> x <= y
+    ==> real_of_int (floor x) <= y [sufficient2] by REAL_ARITH_TAC;
+  qed by MP_TAC (SPEC `x:real` floor_ineq), sufficient2;
+qed by REWRITE_TAC [GSYM floor_le], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let floor_level = prove_by_refinement(
@@ -1482,13 +5743,18 @@ let floor_level = prove_by_refinement(
 let floor_range = prove_by_refinement(
   `!x m. (floor x = m) <=> (real_of_int m <=. x /\ x <. real_of_int m +. &.1)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  EQ_TAC;
-  DISCH_THEN (fun t -> REWRITE_TAC[GSYM t;floor_ineq]);
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[GSYM INT_LE_ANTISYM;GSYM floor_lt;GSYM floor_le;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1482:4:floor_range:0", {miz|forall x m.
+    floor x = m <=> real_of_int m <= x /\ x < real_of_int m + &1
+proof
+  let x be real;
+  let m be int;
+  floor x = m ==> real_of_int m <= x /\ x < real_of_int m + &1 [forward] by DISCH_THEN (fun t -> REWRITE_TAC [GSYM t; floor_ineq]);
+  real_of_int m <= x /\ x < real_of_int m + &1 ==> floor x = m [backward]
+  proof
+    assume real_of_int m <= x /\ x < real_of_int m + &1 [hyp];
+  qed by ASM_REWRITE_TAC [GSYM INT_LE_ANTISYM; GSYM floor_lt; GSYM floor_le], hyp;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 
@@ -1520,474 +5786,4792 @@ let col = jordan_def `col k = {Z | ?v . (Z = point(real_of_int k ,v))}`;;
 let pointI_inj = prove_by_refinement(
   `!p q. (pointI p = pointI q) <=> (p = q) `,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[pointI;point_inj;PAIR_EQ;GSYM int_eq ];
-  MESON_TAC[PAIR;PAIR_EQ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1520:4:pointI_inj:0", {miz|forall p q. pointI p = pointI q <=> p = q
+proof
+  forall p q.
+      (FST :int#int->int) p = (FST :int#int->int) q /\ SND p = SND q <=>
+      p = q [sufficient] by MESON_TAC [PAIR; PAIR_EQ];
+qed by REWRITE_TAC [pointI; point_inj; PAIR_EQ; GSYM int_eq], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_row = prove_by_refinement(
   `!p . h_edge p  SUBSET  row (SND p) `,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;IN;h_edge;row;IN_ELIM_THM';];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  TYPE_THEN `u` EXISTS_TAC;
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1529:4:h_edge_row:0", {miz|!(p:int#int).
+    (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+    (jordan'row:int->(num->real)->bool)
+    ((SND:int#int->int) (p:int#int)) [1]
+proof
+  !(x:num->real) (p:int#int).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (v:real) =
+           (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+      ==> (?(u:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real)
+               ((u:real),
+                (real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))) [2]
+  proof
+    let x be num->real;
+    let p be int#int;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+             (u:real) /\
+             (real_lt:real->real->bool) (u:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))) /\
+             (v:real) =
+             (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        ==> (?(u:real).
+                 (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (p:int#int)))) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (v:real) =
+          (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+          ==> (?(u:real).
+                   (x:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((u:real),
+                    (real_of_int:int->real)
+                    ((SND:int#int->int) (p:int#int)))) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real)
+        ((u:real),
+         (real_of_int:int->real) ((SND:int#int->int) (p:int#int))) [8]
+          by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),7;
+        ?(u:real).
+            (x:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u:real),
+             (real_of_int:int->real) ((SND:int#int->int) (p:int#int))) [9]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "u") EXISTS_TAC),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,9;
+      ?(u:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real)
+          ((u:real),
+           (real_of_int:int->real) ((SND:int#int->int) (p:int#int))) [10]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,10;
+    ?(u:real).
+        (x:num->real) =
+        (jordan'point:real#real->num->real)
+        ((u:real),
+         (real_of_int:int->real) ((SND:int#int->int) (p:int#int))) [11]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,11;
+  !(p:int#int) (x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (v:real) =
+           (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+      ==> (?(u:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real)
+               ((u:real),
+                (real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; h_edge; row; IN_ELIM_THM']),12;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_floor = prove_by_refinement(
   `!p. h_edge p SUBSET { z | floor (z 0)  = FST p }`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;IN;h_edge;IN_ELIM_THM';int_of_num_th;int_add_th;];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  ASM_REWRITE_TAC[coord01;floor_range];
-  UND 0;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1542:4:h_edge_floor:0", {miz|!(p:int#int).
+    (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+    {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 0) =
+                     (FST:int#int->int) (p:int#int)} [1]
+proof
+  !(x:num->real) (p:int#int).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (v:real) =
+           (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+      ==> (jordan'floor:real->int) ((x:num->real) 0) =
+          (FST:int#int->int) (p:int#int) [2]
+  proof
+    let x be num->real;
+    let p be int#int;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+             (u:real) /\
+             (real_lt:real->real->bool) (u:real)
+             ((real_add:real->real->real)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+             ((real_of_num:num->real)1)) /\
+             (v:real) =
+             (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        ==> (jordan'floor:real->int) ((x:num->real) 0) =
+            (FST:int#int->int) (p:int#int) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1)) /\
+          (v:real) =
+          (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+          ==> (jordan'floor:real->int) ((x:num->real) 0) =
+              (FST:int#int->int) (p:int#int) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        (u:real) /\
+        (real_lt:real->real->bool) (u:real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (v:real) =
+        (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+        ==> (real_le:real->real->bool)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+            (u:real) [8] from REAL_ARITH_TAC;
+        (real_le:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        (u:real) [9] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),7,8;
+        (jordan'floor:real->int) ((x:num->real) 0) =
+        (FST:int#int->int) (p:int#int) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC [coord01; floor_range]),7,9;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (jordan'floor:real->int) ((x:num->real) 0) =
+      (FST:int#int->int) (p:int#int) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (jordan'floor:real->int) ((x:num->real) 0) =
+    (FST:int#int->int) (p:int#int) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,12;
+  !(p:int#int) (x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (v:real) =
+           (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+      ==> (jordan'floor:real->int) ((x:num->real) 0) =
+          (FST:int#int->int) (p:int#int) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; h_edge; IN_ELIM_THM'; int_of_num_th; int_add_th]),13;
+|miz}))]);;
   (* }}} *)
 
 let row_disj = prove_by_refinement(
   `!a b. ~((row a) INTER (row b) = EMPTY) <=> (a = b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[EMPTY_EXISTS;IN;INTER;row;IN_ELIM_THM'  ];
-  EQ_TAC;
-  DISCH_ALL_TAC;
-  CHO 0;
-  AND 0;
-  CHO 0;
-  CHO 1;
-  REWRITE_TAC[int_eq];
-  USE 1 (GSYM);
-  REWR 1;
-  USE 1 (REWRITE_RULE [point_inj;PAIR_EQ ]);
-  ASM_REWRITE_TAC[];
-  DISCH_THEN (fun t-> REWRITE_TAC [t]);
-  MESON_TAC[];
-   ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1556:4:row_disj:0", {miz|!(a:int) (b:int).
+    ~((jordan'row:int->(num->real)->bool) (a:int) INTER
+      (jordan'row:int->(num->real)->bool) (b:int) =
+      {}) =
+    (a:int) =
+    (b:int) [1]
+proof
+  let a b be int;
+  (?(u:num->real).
+       (?(u':real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u':real),(real_of_int:int->real) (a:int))) /\
+       (?(u':real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u':real),(real_of_int:int->real) (b:int))))
+  ==> (a:int) = (b:int) [2]
+  proof
+    assume ?(u:num->real).
+               (?(u':real).
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u':real),(real_of_int:int->real) (a:int))) /\
+               (?(u':real).
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u':real),(real_of_int:int->real) (b:int))) [3];
+    !(u:num->real).
+        (?(u':real).
+             (u:num->real) =
+             (jordan'point:real#real->num->real)
+             ((u':real),(real_of_int:int->real) (a:int))) /\
+        (?(u':real).
+             (u:num->real) =
+             (jordan'point:real#real->num->real)
+             ((u':real),(real_of_int:int->real) (b:int)))
+        ==> (a:int) = (b:int) [4]
+    proof
+      let u be num->real;
+      assume (?(u':real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((u':real),(real_of_int:int->real) (a:int))) /\
+             (?(u':real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((u':real),(real_of_int:int->real) (b:int))) [5];
+      (?(u':real).
+           (u:num->real) =
+           (jordan'point:real#real->num->real)
+           ((u':real),(real_of_int:int->real) (b:int)))
+      ==> (?(u':real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real)
+               ((u':real),(real_of_int:int->real) (a:int)))
+      ==> (a:int) = (b:int) [6]
+      proof
+        assume ?(u':real).
+                   (u:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((u':real),(real_of_int:int->real) (b:int)) [7];
+        assume ?(u':real).
+                 (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u':real),(real_of_int:int->real) (a:int)) [8];
+        !(u':real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u':real),(real_of_int:int->real) (b:int))
+            ==> (a:int) = (b:int) [9]
+        proof
+          let u' be real;
+          assume (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u':real),(real_of_int:int->real) (b:int)) [10];
+          !(u'':real).
+              (u:num->real) =
+              (jordan'point:real#real->num->real)
+              ((u'':real),(real_of_int:int->real) (a:int))
+              ==> (a:int) = (b:int) [11]
+          proof
+            let u'' be real;
+            assume (u:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((u'':real),(real_of_int:int->real) (a:int)) [12];
+            (jordan'point:real#real->num->real)
+            ((u'':real),(real_of_int:int->real) (a:int)) =
+            (u:num->real)
+            ==> (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int) [13]
+            proof
+              assume (jordan'point:real#real->num->real)
+                     ((u'':real),(real_of_int:int->real) (a:int)) =
+                     (u:num->real) [14];
+              (jordan'point:real#real->num->real)
+              ((u'':real),(real_of_int:int->real) (a:int)) =
+              (jordan'point:real#real->num->real)
+              ((u':real),(real_of_int:int->real) (b:int))
+              ==> (real_of_int:int->real) (a:int) =
+                  (real_of_int:int->real) (b:int) [15]
+              proof
+                assume (jordan'point:real#real->num->real)
+                       ((u'':real),(real_of_int:int->real) (a:int)) =
+                       (jordan'point:real#real->num->real)
+                       ((u':real),(real_of_int:int->real) (b:int)) [16];
+                (u'':real) = (u':real) /\
+                (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int)
+                ==> (real_of_int:int->real) (a:int) =
+                    (real_of_int:int->real) (b:int) [17]
+                proof
+                  assume (u'':real) = (u':real) /\
+                         (real_of_int:int->real) (a:int) =
+                         (real_of_int:int->real) (b:int) [18];
+                  (real_of_int:int->real) (a:int) =
+                  (real_of_int:int->real) (b:int) [19]
+                    by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_REWRITE_TAC []),10,18;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,18,19;
+                (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int) [20]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [point_inj; PAIR_EQ])),10,16,17;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,16,20;
+              (real_of_int:int->real) (a:int) =
+              (real_of_int:int->real) (b:int) [21]
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (REWR 1),10,14,15;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,14,21;
+            (real_of_int:int->real) (a:int) =
+            (real_of_int:int->real) (b:int) [22]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 GSYM),10,12,13;
+            (a:int) = (b:int) [23]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (REWRITE_TAC [int_eq]),10,12,22;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,12,23;
+          (a:int) = (b:int) [24]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),8,10,11;
+        qed by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),8,10,24;
+        (a:int) = (b:int) [25]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 0),8,7,9;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),8,7,25;
+      (a:int) = (b:int) [26] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (AND 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,26;
+    (a:int) = (b:int) [27] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,27;
+  ?(u:num->real) (u':real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real)
+      ((u':real),(real_of_int:int->real) (b:int)) [28] from MESON_TAC [];
+  (a:int) = (b:int)
+  ==> (?(u:num->real).
+           (?(u':real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(real_of_int:int->real) (a:int))) /\
+           (?(u':real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(real_of_int:int->real) (b:int)))) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun t -> REWRITE_TAC [t])),28;
+  (?(u:num->real).
+       (?(u':real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u':real),(real_of_int:int->real) (a:int))) /\
+       (?(u':real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((u':real),(real_of_int:int->real) (b:int)))) =
+  (a:int) =
+  (b:int) [30] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,29;
+  ~((jordan'row:int->(num->real)->bool) (a:int) INTER
+    (jordan'row:int->(num->real)->bool) (b:int) =
+    {}) =
+  (a:int) =
+  (b:int) [31]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EMPTY_EXISTS; IN; INTER; row; IN_ELIM_THM']),30;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),31;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_disj = prove_by_refinement(
   `!p q. ~(h_edge p INTER h_edge q = EMPTY) <=> (p = q)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[EMPTY_EXISTS;IN;INTER;IN_ELIM_THM'];
-  EQ_TAC;
-  DISCH_TAC;
-  CHO 0;
-  ONCE_REWRITE_TAC [GSYM PAIR];
-  REWRITE_TAC[PAIR_EQ];
-  CONJ_TAC;
-  MP_TAC h_edge_floor;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM'];
-  ASM_MESON_TAC[];
-  MP_TAC h_edge_row;
-  MP_TAC row_disj;
-  REWRITE_TAC[SUBSET;INTER;IN;IN_ELIM_THM';EMPTY_EXISTS;];
-  ASM_MESON_TAC[];
-  REWRITE_TAC[h_edge;IN_ELIM_THM' ];
-  DISCH_THEN (fun t -> REWRITE_TAC[t;int_add_th ;int_of_num_th;]);
-  NAME_CONFLICT_TAC;
-  LEFT_TAC "u'";
-  TYPE_THEN `?x. (&.0 < x ) /\ (x < &.1)` SUBGOAL_TAC;
-  TYPE_THEN `&.1/(&.2)` EXISTS_TAC;
-  IMATCH_MP_TAC  half_pos;
-  ARITH_TAC;
-  DISCH_THEN CHOOSE_TAC;
-  TYPE_THEN `real_of_int (FST q) + x` EXISTS_TAC;
-  LEFT_TAC "v";
-  TYPE_THEN `real_of_int (SND q)` EXISTS_TAC ;
-  TYPE_THEN `point (real_of_int (FST q) + x,real_of_int (SND q))` EXISTS_TAC;
-  ASM_REWRITE_TAC[];
-  UND 0;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1578:4:h_edge_disj:0", {miz|!(p:int#int) (q:int#int).
+    ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+      (jordan'h_edge:int#int->(num->real)->bool) (q:int#int) =
+      {}) =
+    (p:int#int) =
+    (q:int#int) [1]
+proof
+  let p q be int#int;
+  (?(u:num->real).
+       (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+       (u:num->real) /\
+       (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+       (u:num->real))
+  ==> (p:int#int) = (q:int#int) [2]
+  proof
+    assume ?(u:num->real).
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+               (u:num->real) /\
+               (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+               (u:num->real) [3];
+    !(u:num->real).
+        (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+        (u:num->real) /\
+        (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+        (u:num->real)
+        ==> (p:int#int) = (q:int#int) [4]
+    proof
+      let u be num->real;
+      assume (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+             (u:num->real) /\
+             (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+             (u:num->real) [5];
+      (!(p:int#int) (x:num->real).
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+           (x:num->real)
+           ==> (jordan'floor:real->int) ((x:num->real) 0) =
+               (FST:int#int->int) (p:int#int))
+      ==> (FST:int#int->int) (p:int#int) =
+          (FST:int#int->int) (q:int#int) [6]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),5;
+      (!(p:int#int).
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+           {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 0) =
+                            (FST:int#int->int) (p:int#int)})
+      ==> (FST:int#int->int) (p:int#int) =
+          (FST:int#int->int) (q:int#int) [7]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [SUBSET; IN; IN_ELIM_THM']),5,6;
+      (FST:int#int->int) (p:int#int) = (FST:int#int->int) (q:int#int) [8]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC h_edge_floor),5,7;
+      (!(a:int) (b:int).
+           (?(u:num->real).
+                (jordan'row:int->(num->real)->bool) (a:int)
+                (u:num->real) /\
+                (jordan'row:int->(num->real)->bool) (b:int)
+                (u:num->real)) =
+           (a:int) =
+           (b:int))
+      ==> (!(p:int#int) (x:num->real).
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+               (x:num->real)
+               ==> (jordan'row:int->(num->real)->bool)
+                   ((SND:int#int->int) (p:int#int))
+                   (x:num->real))
+      ==> (SND:int#int->int) (p:int#int) =
+          (SND:int#int->int) (q:int#int) [9]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),5;
+      (!(a:int) (b:int).
+           ~((jordan'row:int->(num->real)->bool) (a:int) INTER
+             (jordan'row:int->(num->real)->bool) (b:int) =
+             {}) =
+           (a:int) =
+           (b:int))
+      ==> (!(p:int#int).
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+               (jordan'row:int->(num->real)->bool)
+               ((SND:int#int->int) (p:int#int)))
+      ==> (SND:int#int->int) (p:int#int) =
+          (SND:int#int->int) (q:int#int) [10]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [SUBSET; INTER; IN; IN_ELIM_THM'; EMPTY_EXISTS]),5,9;
+      (!(p:int#int).
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+           (jordan'row:int->(num->real)->bool)
+           ((SND:int#int->int) (p:int#int)))
+      ==> (SND:int#int->int) (p:int#int) =
+          (SND:int#int->int) (q:int#int) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC row_disj),5,10;
+      (SND:int#int->int) (p:int#int) = (SND:int#int->int) (q:int#int) [12]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC h_edge_row),5,11;
+      (FST:int#int->int) (p:int#int) = (FST:int#int->int) (q:int#int) /\
+      (SND:int#int->int) (p:int#int) = (SND:int#int->int) (q:int#int) [13]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 2 (CONJ_TAC),5,8,12;
+      (FST:int#int->int) (p:int#int),(SND:int#int->int) (p:int#int) =
+      (FST:int#int->int) (q:int#int),(SND:int#int->int) (q:int#int) [14]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [PAIR_EQ]),5,13;
+      (p:int#int) = (q:int#int) [15]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ONCE_REWRITE_TAC [GSYM PAIR]),5,14;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,15;
+    (p:int#int) = (q:int#int) [16]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,16;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_of_num:num->real)1) [17] from ARITH_TAC;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_div:real->real->real) ((real_of_num:num->real)1)
+  ((real_of_num:num->real)2)) /\
+  (real_lt:real->real->bool)
+  ((real_div:real->real->real) ((real_of_num:num->real)1)
+  ((real_of_num:num->real)2))
+  ((real_of_num:num->real)1) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (IMATCH_MP_TAC half_pos),17;
+  ?(x:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1) [19]
+    by MIZ3_HOL_BRANCHES [] 1 (TYPE_THEN (parse_term "&.1/(&.2)") EXISTS_TAC),18;
+  !(x:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+      ==> (?(u':real) (u:num->real) (v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (q:int#int)))
+               (u':real) /\
+               (real_lt:real->real->bool) (u':real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) [20]
+  proof
+    let x be real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)1) [21];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+    ==> (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) [22] from REAL_ARITH_TAC;
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    (x:real)) /\
+    (real_lt:real->real->bool)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    (x:real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    ((real_of_num:num->real)1)) [23]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),21,22;
+    (jordan'point:real#real->num->real)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+     (x:real),
+     (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+    (jordan'point:real#real->num->real)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+     (x:real),
+     (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) /\
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    (x:real)) /\
+    (real_lt:real->real->bool)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    (x:real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+    ((real_of_num:num->real)1)) /\
+    (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) =
+    (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [24]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC []),21,23;
+    ?(u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+         (x:real),
+         (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) =
+        (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [25] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "point (real_of_int (FST q) + x,real_of_int (SND q))")
+  EXISTS_TAC),21,24;
+    ?(v:real) (u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+         (x:real),
+         (v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (v:real) =
+        (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [26]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "real_of_int (SND q)") EXISTS_TAC),21,25;
+    ?(u:num->real) (v:real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+         (x:real),
+         (v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (v:real) =
+        (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [27]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (LEFT_TAC "v"),21,26;
+    ?(u':real) (u:num->real) (v:real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        (u':real) /\
+        (real_lt:real->real->bool) (u':real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (v:real) =
+        (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [28]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "real_of_int (FST q) + x") EXISTS_TAC),21,27;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),21,28;
+  (?(x:real).
+       (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1))
+  ==> (?(u':real) (u:num->real) (v:real).
+           (u:num->real) =
+           (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+           (u':real) /\
+           (real_lt:real->real->bool) (u':real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (v:real) =
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN CHOOSE_TAC),20;
+  ?(u':real) (u:num->real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      (u':real) /\
+      (real_lt:real->real->bool) (u':real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (v:real) =
+      (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [30]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "?x. (&.0 < x ) /\\ (x < &.1)") SUBGOAL_TAC),19,29;
+  ?(u:num->real) (u':real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      (u':real) /\
+      (real_lt:real->real->bool) (u':real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (v:real) =
+      (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [31]
+    by MIZ3_HOL_BRANCHES [] 1 (LEFT_TAC "u'"),30;
+  ?(u:num->real) (u':real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      (u':real) /\
+      (real_lt:real->real->bool) (u':real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (v:real) =
+      (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) [32]
+    by MIZ3_HOL_BRANCHES [] 1 (NAME_CONFLICT_TAC),31;
+  (p:int#int) = (q:int#int)
+  ==> (?(u:num->real).
+           (?(u':real) (v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(v:real)) /\
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)))
+                (u':real) /\
+                (real_lt:real->real->bool) (u':real)
+                ((real_of_int:int->real)
+                ((int_add:int->int->int)
+                 ((FST:int#int->int) (p:int#int))
+                ((int_of_num:num->int)1))) /\
+                (v:real) =
+                (real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int))) /\
+           (?(u':real) (v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(v:real)) /\
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)))
+                (u':real) /\
+                (real_lt:real->real->bool) (u':real)
+                ((real_of_int:int->real)
+                ((int_add:int->int->int)
+                 ((FST:int#int->int) (q:int#int))
+                ((int_of_num:num->int)1))) /\
+                (v:real) =
+                (real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int)))) [33]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun t -> REWRITE_TAC [t; int_add_th; int_of_num_th])),32;
+  (p:int#int) = (q:int#int)
+  ==> (?(u:num->real).
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+           (u:num->real) /\
+           (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+           (u:num->real)) [34]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [h_edge; IN_ELIM_THM']),33;
+  (?(u:num->real).
+       (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+       (u:num->real) /\
+       (jordan'h_edge:int#int->(num->real)->bool) (q:int#int)
+       (u:num->real)) =
+  (p:int#int) =
+  (q:int#int) [35] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,34;
+  ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'h_edge:int#int->(num->real)->bool) (q:int#int) =
+    {}) =
+  (p:int#int) =
+  (q:int#int) [36]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EMPTY_EXISTS; IN; INTER; IN_ELIM_THM']),35;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),36;
+|miz}))]);;
   (* }}} *)
 
 let h_edge_pointI = prove_by_refinement(
   `!p q. ~(h_edge p (pointI q))`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  REWRITE_TAC[pointI;h_edge;IN_ELIM_THM' ];
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[]);
-  CHO 0;
-  CHO 0;
-  UND 0;
-  DISCH_ALL_TAC;
-  USE 0 (REWRITE_RULE[point_inj;PAIR_EQ ]);
-  USE 0 GSYM ;
-  REWR 1;
-  REWR 2;
-  USE 2 (REWRITE_RULE[GSYM int_lt ;int_lt_suc_le ]);
-  USE 2 (REWRITE_RULE[int_le]);
-  UND 2;
-  UND 1;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1616:4:h_edge_pointI:0", {miz|!(p:int#int) (q:int#int).
+    ~(jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+     ((jordan'pointI:int#int->num->real) (q:int#int)) [1]
+proof
+  let p q be int#int;
+  ~ ~(?(u:real) (v:real).
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (v:real) =
+          (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~(?(u:real) (v:real).
+                   (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real)
+                    ((FST:int#int->int) (q:int#int)),
+                    (real_of_int:int->real)
+                    ((SND:int#int->int) (q:int#int))) =
+                   (jordan'point:real#real->num->real)
+                   ((u:real),(v:real)) /\
+                   (real_lt:real->real->bool)
+                   ((real_of_int:int->real)
+                   ((FST:int#int->int) (p:int#int)))
+                   (u:real) /\
+                   (real_lt:real->real->bool) (u:real)
+                   ((real_of_int:int->real)
+                   ((int_add:int->int->int)
+                    ((FST:int#int->int) (p:int#int))
+                   ((int_of_num:num->int)1))) /\
+                   (v:real) =
+                   (real_of_int:int->real)
+                   ((SND:int#int->int) (p:int#int))) [3];
+    (?(u:real) (v:real).
+         (jordan'point:real#real->num->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+          (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+         (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+         (real_lt:real->real->bool)
+         ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+         (u:real) /\
+         (real_lt:real->real->bool) (u:real)
+         ((real_of_int:int->real)
+         ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+         ((int_of_num:num->int)1))) /\
+         (v:real) =
+         (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+    ==> (F:bool) [4]
+    proof
+      assume ?(u:real) (v:real).
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) /\
+                 (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (v:real) =
+                 (real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)) [5];
+      !(u:real).
+          (?(v:real).
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)),
+                (real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int))) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (v:real) =
+               (real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          ==> (F:bool) [6]
+      proof
+        let u be real;
+        assume ?(v:real).
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) /\
+                 (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (v:real) =
+                 (real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)) [7];
+        !(v:real).
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+             (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+            (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+            (u:real) /\
+            (real_lt:real->real->bool) (u:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1))) /\
+            (v:real) =
+            (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+            ==> (F:bool) [8]
+        proof
+          let v be real;
+          assume (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) /\
+                 (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (v:real) =
+                 (real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)) [9];
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real)
+          ==> (real_lt:real->real->bool) (u:real)
+              ((real_of_int:int->real)
+              ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+              ((int_of_num:num->int)1)))
+          ==> (v:real) =
+              (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+          ==> (F:bool) [10]
+          proof
+            assume (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real)
+                    ((FST:int#int->int) (q:int#int)),
+                    (real_of_int:int->real)
+                    ((SND:int#int->int) (q:int#int))) =
+                   (jordan'point:real#real->num->real)
+                   ((u:real),(v:real)) [11];
+            assume (real_lt:real->real->bool)
+                   ((real_of_int:int->real)
+                   ((FST:int#int->int) (p:int#int)))
+                   (u:real) [12];
+            assume (real_lt:real->real->bool) (u:real)
+                   ((real_of_int:int->real)
+                   ((int_add:int->int->int)
+                    ((FST:int#int->int) (p:int#int))
+                   ((int_of_num:num->int)1))) [13];
+            assume (v:real) =
+                   (real_of_int:int->real)
+                   ((SND:int#int->int) (p:int#int)) [14];
+            (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) =
+            (u:real) /\
+            (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) =
+            (v:real)
+            ==> (F:bool) [15]
+            proof
+              assume (real_of_int:int->real)
+                     ((FST:int#int->int) (q:int#int)) =
+                     (u:real) /\
+                     (real_of_int:int->real)
+                     ((SND:int#int->int) (q:int#int)) =
+                     (v:real) [16];
+              (u:real) =
+              (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) /\
+              (v:real) =
+              (real_of_int:int->real) ((SND:int#int->int) (q:int#int))
+              ==> (F:bool) [17]
+              proof
+                assume (u:real) =
+                       (real_of_int:int->real)
+                       ((FST:int#int->int) (q:int#int)) /\
+                       (v:real) =
+                       (real_of_int:int->real)
+                       ((SND:int#int->int) (q:int#int)) [18];
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)))
+                ((real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)))
+                ==> (F:bool) [19]
+                proof
+                  assume (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (q:int#int))) [20];
+                  (real_lt:real->real->bool)
+                  ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)))
+                  ((real_of_int:int->real)
+                  ((int_add:int->int->int)
+                   ((FST:int#int->int) (p:int#int))
+                  ((int_of_num:num->int)1)))
+                  ==> (F:bool) [21]
+                  proof
+                    assume (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (q:int#int)))
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                           ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) [22];
+                    (int_le:int->int->bool)
+                    ((FST:int#int->int) (q:int#int))
+                    ((FST:int#int->int) (p:int#int))
+                    ==> (F:bool) [23]
+                    proof
+                      assume (int_le:int->int->bool)
+                             ((FST:int#int->int) (q:int#int))
+                             ((FST:int#int->int) (p:int#int)) [24];
+                      (real_le:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((FST:int#int->int) (q:int#int)))
+                      ((real_of_int:int->real)
+                      ((FST:int#int->int) (p:int#int)))
+                      ==> (F:bool) [25]
+                      proof
+                        assume (real_le:real->real->bool)
+                               ((real_of_int:int->real)
+                               ((FST:int#int->int) (q:int#int)))
+                               ((real_of_int:int->real)
+                               ((FST:int#int->int) (p:int#int))) [26];
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (q:int#int)))
+                        ==> (real_le:real->real->bool)
+                            ((real_of_int:int->real)
+                            ((FST:int#int->int) (q:int#int)))
+                            ((real_of_int:int->real)
+                            ((FST:int#int->int) (p:int#int)))
+                        ==> (F:bool) [27]
+                          by MIZ3_HOL_CONTEXT ["Z-3"; "Z-0"] (REAL_ARITH_TAC),14,18;
+                        (real_le:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (q:int#int)))
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        ==> (F:bool) [28]
+                          by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"] 1 (UND 1),14,18,20,27;
+                        (F:bool) [29]
+                          by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (UND 2),14,18,20,26,28;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,26,29;
+                      (F:bool) [30]
+                        by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (USE 2 (REWRITE_RULE [int_le])),14,18,20,24,25;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,24,30;
+                    (F:bool) [31]
+                      by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (USE 2 (REWRITE_RULE [GSYM int_lt; int_lt_suc_le])),14,18,20,22,23;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,22,31;
+                  (F:bool) [32]
+                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-0"; "Z-1"] 1 (REWR 2),14,13,18,20,21;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),14,13,18,20,32;
+                (F:bool) [33]
+                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (REWR 1),14,13,12,18,19;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,13,12,18,33;
+              (F:bool) [34]
+                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 GSYM),14,13,12,16,17;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,13,12,16,34;
+            (F:bool) [35]
+              by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 (REWRITE_RULE [point_inj; PAIR_EQ])),14,13,12,11,15;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),14,13,12,11,35;
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (v:real) =
+          (real_of_int:int->real) ((SND:int#int->int) (p:int#int))
+          ==> (F:bool) [36] by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),10;
+          (F:bool) [37] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),9,36;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,37;
+        (F:bool) [38] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,38;
+      (F:bool) [39] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,39;
+    (F:bool) [40]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,40;
+  ~(?(u:real) (v:real).
+        (jordan'point:real#real->num->real)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+         (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        (u:real) /\
+        (real_lt:real->real->bool) (u:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1))) /\
+        (v:real) =
+        (real_of_int:int->real) ((SND:int#int->int) (p:int#int))) [41]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~(jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+   ((jordan'pointI:int#int->num->real) (q:int#int)) [42]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pointI; h_edge; IN_ELIM_THM']),41;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),42;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_col = prove_by_refinement(
   `!p . v_edge p  SUBSET  col (FST p) `,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;IN;v_edge;col;IN_ELIM_THM';];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  TYPE_THEN `v` EXISTS_TAC;
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1640:4:v_edge_col:0", {miz|!(p:int#int).
+    (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+    (jordan'col:int->(num->real)->bool)
+    ((FST:int#int->int) (p:int#int)) [1]
+proof
+  !(x:num->real) (p:int#int).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (u:real) =
+           (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+      ==> (?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)),
+                (v:real))) [2]
+  proof
+    let x be num->real;
+    let p be int#int;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+             (v:real) /\
+             (real_lt:real->real->bool) (v:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))) /\
+             (u:real) =
+             (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        ==> (?(v:real).
+                 (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (p:int#int)),
+                  (v:real))) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (u:real) =
+          (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+          ==> (?(v:real).
+                   (x:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real)
+                    ((FST:int#int->int) (p:int#int)),
+                    (v:real))) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)),
+         (v:real)) [8] by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),7;
+        ?(v:real).
+            (x:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)),
+             (v:real)) [9]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "v") EXISTS_TAC),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,9;
+      ?(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)),
+           (v:real)) [10] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,10;
+    ?(v:real).
+        (x:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)),
+         (v:real)) [11] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,11;
+  !(p:int#int) (x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (u:real) =
+           (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+      ==> (?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int)),
+                (v:real))) [12]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; v_edge; col; IN_ELIM_THM']),12;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_floor = prove_by_refinement(
   `!p. v_edge p SUBSET { z | floor (z 1)  = SND  p }`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;IN;v_edge;IN_ELIM_THM';int_of_num_th;int_add_th;];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  ASM_REWRITE_TAC[coord01;floor_range];
-  UND 0;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1653:4:v_edge_floor:0", {miz|!(p:int#int).
+    (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+    {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 1) =
+                     (SND:int#int->int) (p:int#int)} [1]
+proof
+  !(x:num->real) (p:int#int).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (u:real) =
+           (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+      ==> (jordan'floor:real->int) ((x:num->real) 1) =
+          (SND:int#int->int) (p:int#int) [2]
+  proof
+    let x be num->real;
+    let p be int#int;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+             (v:real) /\
+             (real_lt:real->real->bool) (v:real)
+             ((real_add:real->real->real)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+             ((real_of_num:num->real)1)) /\
+             (u:real) =
+             (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        ==> (jordan'floor:real->int) ((x:num->real) 1) =
+            (SND:int#int->int) (p:int#int) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1)) /\
+          (u:real) =
+          (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+          ==> (jordan'floor:real->int) ((x:num->real) 1) =
+              (SND:int#int->int) (p:int#int) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (u:real) =
+        (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+        ==> (real_le:real->real->bool)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+            (v:real) [8] from REAL_ARITH_TAC;
+        (real_le:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        (v:real) [9] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),7,8;
+        (jordan'floor:real->int) ((x:num->real) 1) =
+        (SND:int#int->int) (p:int#int) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC [coord01; floor_range]),7,9;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (jordan'floor:real->int) ((x:num->real) 1) =
+      (SND:int#int->int) (p:int#int) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (jordan'floor:real->int) ((x:num->real) 1) =
+    (SND:int#int->int) (p:int#int) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,12;
+  !(p:int#int) (x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (u:real) =
+           (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+      ==> (jordan'floor:real->int) ((x:num->real) 1) =
+          (SND:int#int->int) (p:int#int) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; v_edge; IN_ELIM_THM'; int_of_num_th; int_add_th]),13;
+|miz}))]);;
   (* }}} *)
 
 let col_disj = prove_by_refinement(
   `!a b. ~((col a) INTER (col b) = EMPTY) <=> (a = b)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[EMPTY_EXISTS;IN;INTER;col;IN_ELIM_THM'  ];
-  EQ_TAC;
-  DISCH_ALL_TAC;
-  CHO 0;
-  AND 0;
-  CHO 0;
-  CHO 1;
-  REWRITE_TAC[int_eq];
-  USE 1 (GSYM);
-  REWR 1;
-  USE 1 (REWRITE_RULE [point_inj;PAIR_EQ ]);
-  ASM_REWRITE_TAC[];
-  DISCH_THEN (fun t-> REWRITE_TAC [t]);
-  MESON_TAC[];
-   ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1667:4:col_disj:0", {miz|!(a:int) (b:int).
+    ~((jordan'col:int->(num->real)->bool) (a:int) INTER
+      (jordan'col:int->(num->real)->bool) (b:int) =
+      {}) =
+    (a:int) =
+    (b:int) [1]
+proof
+  let a b be int;
+  (?(u:num->real).
+       (?(v:real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (a:int),(v:real))) /\
+       (?(v:real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (b:int),(v:real))))
+  ==> (a:int) = (b:int) [2]
+  proof
+    assume ?(u:num->real).
+               (?(v:real).
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((real_of_int:int->real) (a:int),(v:real))) /\
+               (?(v:real).
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((real_of_int:int->real) (b:int),(v:real))) [3];
+    !(u:num->real).
+        (?(v:real).
+             (u:num->real) =
+             (jordan'point:real#real->num->real)
+             ((real_of_int:int->real) (a:int),(v:real))) /\
+        (?(v:real).
+             (u:num->real) =
+             (jordan'point:real#real->num->real)
+             ((real_of_int:int->real) (b:int),(v:real)))
+        ==> (a:int) = (b:int) [4]
+    proof
+      let u be num->real;
+      assume (?(v:real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((real_of_int:int->real) (a:int),(v:real))) /\
+             (?(v:real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((real_of_int:int->real) (b:int),(v:real))) [5];
+      (?(v:real).
+           (u:num->real) =
+           (jordan'point:real#real->num->real)
+           ((real_of_int:int->real) (b:int),(v:real)))
+      ==> (?(v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real) (a:int),(v:real)))
+      ==> (a:int) = (b:int) [6]
+      proof
+        assume ?(v:real).
+                   (u:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real) (b:int),(v:real)) [7];
+        assume ?(v:real).
+                 (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real) (a:int),(v:real)) [8];
+        !(v:real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (b:int),(v:real))
+            ==> (a:int) = (b:int) [9]
+        proof
+          let v be real;
+          assume (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real) (b:int),(v:real)) [10];
+          !(v':real).
+              (u:num->real) =
+              (jordan'point:real#real->num->real)
+              ((real_of_int:int->real) (a:int),(v':real))
+              ==> (a:int) = (b:int) [11]
+          proof
+            let v' be real;
+            assume (u:num->real) =
+                   (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real) (a:int),(v':real)) [12];
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (a:int),(v':real)) =
+            (u:num->real)
+            ==> (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int) [13]
+            proof
+              assume (jordan'point:real#real->num->real)
+                     ((real_of_int:int->real) (a:int),(v':real)) =
+                     (u:num->real) [14];
+              (jordan'point:real#real->num->real)
+              ((real_of_int:int->real) (a:int),(v':real)) =
+              (jordan'point:real#real->num->real)
+              ((real_of_int:int->real) (b:int),(v:real))
+              ==> (real_of_int:int->real) (a:int) =
+                  (real_of_int:int->real) (b:int) [15]
+              proof
+                assume (jordan'point:real#real->num->real)
+                       ((real_of_int:int->real) (a:int),(v':real)) =
+                       (jordan'point:real#real->num->real)
+                       ((real_of_int:int->real) (b:int),(v:real)) [16];
+                (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int) /\
+                (v':real) = (v:real)
+                ==> (real_of_int:int->real) (a:int) =
+                    (real_of_int:int->real) (b:int) [17]
+                proof
+                  assume (real_of_int:int->real) (a:int) =
+                         (real_of_int:int->real) (b:int) /\
+                         (v':real) = (v:real) [18];
+                  (real_of_int:int->real) (a:int) =
+                  (real_of_int:int->real) (b:int) [19]
+                    by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_REWRITE_TAC []),10,18;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,18,19;
+                (real_of_int:int->real) (a:int) =
+                (real_of_int:int->real) (b:int) [20]
+                  by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [point_inj; PAIR_EQ])),10,16,17;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,16,20;
+              (real_of_int:int->real) (a:int) =
+              (real_of_int:int->real) (b:int) [21]
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (REWR 1),10,14,15;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,14,21;
+            (real_of_int:int->real) (a:int) =
+            (real_of_int:int->real) (b:int) [22]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 GSYM),10,12,13;
+            (a:int) = (b:int) [23]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (REWRITE_TAC [int_eq]),10,12,22;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),10,12,23;
+          (a:int) = (b:int) [24]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),8,10,11;
+        qed by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),8,10,24;
+        (a:int) = (b:int) [25]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 0),8,7,9;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),8,7,25;
+      (a:int) = (b:int) [26] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (AND 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,26;
+    (a:int) = (b:int) [27] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,27;
+  ?(u:num->real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real)
+      ((real_of_int:int->real) (b:int),(v:real)) [28] from MESON_TAC [];
+  (a:int) = (b:int)
+  ==> (?(u:num->real).
+           (?(v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((real_of_int:int->real) (a:int),(v:real))) /\
+           (?(v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((real_of_int:int->real) (b:int),(v:real)))) [29]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun t -> REWRITE_TAC [t])),28;
+  (?(u:num->real).
+       (?(v:real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (a:int),(v:real))) /\
+       (?(v:real).
+            (u:num->real) =
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) (b:int),(v:real)))) =
+  (a:int) =
+  (b:int) [30] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,29;
+  ~((jordan'col:int->(num->real)->bool) (a:int) INTER
+    (jordan'col:int->(num->real)->bool) (b:int) =
+    {}) =
+  (a:int) =
+  (b:int) [31]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EMPTY_EXISTS; IN; INTER; col; IN_ELIM_THM']),30;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),31;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_disj = prove_by_refinement(
   `!p q. ~(v_edge p INTER v_edge q = EMPTY) <=> (p = q)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[EMPTY_EXISTS;IN;INTER;IN_ELIM_THM'];
-  EQ_TAC;
-  DISCH_TAC;
-  CHO 0;
-  ONCE_REWRITE_TAC [GSYM PAIR];
-  REWRITE_TAC[PAIR_EQ];
-  IMATCH_MP_TAC  (TAUT `a /\ b ==> b/\ a`);
-  CONJ_TAC;
-  MP_TAC v_edge_floor;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM'];
-  ASM_MESON_TAC[];
-  MP_TAC v_edge_col;
-  MP_TAC col_disj;
-  REWRITE_TAC[SUBSET;INTER;IN;IN_ELIM_THM';EMPTY_EXISTS;];
-  ASM_MESON_TAC[];
-  REWRITE_TAC[v_edge;IN_ELIM_THM' ];
-  DISCH_THEN (fun t -> REWRITE_TAC[t;int_add_th ;int_of_num_th;]);
-  NAME_CONFLICT_TAC;
-  LEFT_TAC "u'";
-  TYPE_THEN `?x. (&.0 < x ) /\ (x < &.1)` SUBGOAL_TAC;
-  TYPE_THEN `&.1/(&.2)` EXISTS_TAC;
-  IMATCH_MP_TAC  half_pos;
-  ARITH_TAC;
-  DISCH_THEN CHOOSE_TAC;
-  LEFT_TAC "v";
-  LEFT_TAC "v";
-  TYPE_THEN `real_of_int (SND q) + x` EXISTS_TAC;
-  TYPE_THEN `real_of_int (FST  q)` EXISTS_TAC ;
-  TYPE_THEN `point (real_of_int (FST q),real_of_int (SND q) +x)` EXISTS_TAC;
-  ASM_REWRITE_TAC[];
-  UND 0;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1689:4:v_edge_disj:0", {miz|!(p:int#int) (q:int#int).
+    ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+      (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+      {}) =
+    (p:int#int) =
+    (q:int#int) [1]
+proof
+  let p q be int#int;
+  (?(u:num->real).
+       (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+       (u:num->real) /\
+       (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+       (u:num->real))
+  ==> (p:int#int) = (q:int#int) [2]
+  proof
+    assume ?(u:num->real).
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+               (u:num->real) /\
+               (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+               (u:num->real) [3];
+    !(u:num->real).
+        (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+        (u:num->real) /\
+        (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+        (u:num->real)
+        ==> (p:int#int) = (q:int#int) [4]
+    proof
+      let u be num->real;
+      assume (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+             (u:num->real) /\
+             (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+             (u:num->real) [5];
+      (!(p:int#int) (x:num->real).
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+           (x:num->real)
+           ==> (jordan'floor:real->int) ((x:num->real) 1) =
+               (SND:int#int->int) (p:int#int))
+      ==> (SND:int#int->int) (p:int#int) =
+          (SND:int#int->int) (q:int#int) [6]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),5;
+      (!(p:int#int).
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+           {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 1) =
+                            (SND:int#int->int) (p:int#int)})
+      ==> (SND:int#int->int) (p:int#int) =
+          (SND:int#int->int) (q:int#int) [7]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [SUBSET; IN; IN_ELIM_THM']),5,6;
+      (SND:int#int->int) (p:int#int) = (SND:int#int->int) (q:int#int) [8]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC v_edge_floor),5,7;
+      (!(a:int) (b:int).
+           (?(u:num->real).
+                (jordan'col:int->(num->real)->bool) (a:int)
+                (u:num->real) /\
+                (jordan'col:int->(num->real)->bool) (b:int)
+                (u:num->real)) =
+           (a:int) =
+           (b:int))
+      ==> (!(p:int#int) (x:num->real).
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+               (x:num->real)
+               ==> (jordan'col:int->(num->real)->bool)
+                   ((FST:int#int->int) (p:int#int))
+                   (x:num->real))
+      ==> (FST:int#int->int) (p:int#int) =
+          (FST:int#int->int) (q:int#int) [9]
+        by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC []),5;
+      (!(a:int) (b:int).
+           ~((jordan'col:int->(num->real)->bool) (a:int) INTER
+             (jordan'col:int->(num->real)->bool) (b:int) =
+             {}) =
+           (a:int) =
+           (b:int))
+      ==> (!(p:int#int).
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+               (jordan'col:int->(num->real)->bool)
+               ((FST:int#int->int) (p:int#int)))
+      ==> (FST:int#int->int) (p:int#int) =
+          (FST:int#int->int) (q:int#int) [10]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [SUBSET; INTER; IN; IN_ELIM_THM'; EMPTY_EXISTS]),5,9;
+      (!(p:int#int).
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) SUBSET
+           (jordan'col:int->(num->real)->bool)
+           ((FST:int#int->int) (p:int#int)))
+      ==> (FST:int#int->int) (p:int#int) =
+          (FST:int#int->int) (q:int#int) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC col_disj),5,10;
+      (FST:int#int->int) (p:int#int) = (FST:int#int->int) (q:int#int) [12]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (MP_TAC v_edge_col),5,11;
+      (SND:int#int->int) (p:int#int) = (SND:int#int->int) (q:int#int) /\
+      (FST:int#int->int) (p:int#int) = (FST:int#int->int) (q:int#int) [13]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 2 (CONJ_TAC),5,8,12;
+      (FST:int#int->int) (p:int#int) = (FST:int#int->int) (q:int#int) /\
+      (SND:int#int->int) (p:int#int) = (SND:int#int->int) (q:int#int) [14]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (IMATCH_MP_TAC (TAUT (parse_term "a /\\ b ==> b/\\ a"))),5,13;
+      (FST:int#int->int) (p:int#int),(SND:int#int->int) (p:int#int) =
+      (FST:int#int->int) (q:int#int),(SND:int#int->int) (q:int#int) [15]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (REWRITE_TAC [PAIR_EQ]),5,14;
+      (p:int#int) = (q:int#int) [16]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ONCE_REWRITE_TAC [GSYM PAIR]),5,15;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,16;
+    (p:int#int) = (q:int#int) [17]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,17;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_of_num:num->real)1) [18] from ARITH_TAC;
+  (real_lt:real->real->bool) ((real_of_num:num->real)0)
+  ((real_div:real->real->real) ((real_of_num:num->real)1)
+  ((real_of_num:num->real)2)) /\
+  (real_lt:real->real->bool)
+  ((real_div:real->real->real) ((real_of_num:num->real)1)
+  ((real_of_num:num->real)2))
+  ((real_of_num:num->real)1) [19]
+    by MIZ3_HOL_BRANCHES [] 1 (IMATCH_MP_TAC half_pos),18;
+  ?(x:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1) [20]
+    by MIZ3_HOL_BRANCHES [] 1 (TYPE_THEN (parse_term "&.1/(&.2)") EXISTS_TAC),19;
+  !(x:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+      ==> (?(u':real) (u:num->real) (v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (q:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int)))
+               ((real_of_num:num->real)1)) /\
+               (u':real) =
+               (real_of_int:int->real) ((FST:int#int->int) (q:int#int))) [21]
+  proof
+    let x be real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)1) [22];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1)
+    ==> (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) [23] from REAL_ARITH_TAC;
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    (x:real)) /\
+    (real_lt:real->real->bool)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    (x:real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    ((real_of_num:num->real)1)) [24]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),22,23;
+    (jordan'point:real#real->num->real)
+    ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+     (real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+     (x:real)) =
+    (jordan'point:real#real->num->real)
+    ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+     (real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+     (x:real)) /\
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    (x:real)) /\
+    (real_lt:real->real->bool)
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    (x:real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+    ((real_of_num:num->real)1)) /\
+    (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) =
+    (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [25]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_REWRITE_TAC []),22,24;
+    ?(u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+         (real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+         (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) =
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [26] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "point (real_of_int (FST q),real_of_int (SND q) +x)")
+  EXISTS_TAC),22,25;
+    ?(u':real) (u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real)
+        ((u':real),
+         (real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+         (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real)) /\
+        (real_lt:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (x:real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (u':real) =
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [27]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "real_of_int (FST  q)") EXISTS_TAC),22,26;
+    ?(v:real) (u':real) (u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (u':real) =
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [28]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "real_of_int (SND q) + x") EXISTS_TAC),22,27;
+    ?(u':real) (v:real) (u:num->real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (u':real) =
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [29]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (LEFT_TAC "v"),22,28;
+    ?(u':real) (u:num->real) (v:real).
+        (u:num->real) =
+        (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_add:real->real->real)
+         ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+        ((real_of_num:num->real)1)) /\
+        (u':real) =
+        (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [30]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (LEFT_TAC "v"),22,29;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),22,30;
+  (?(x:real).
+       (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)1))
+  ==> (?(u':real) (u:num->real) (v:real).
+           (u:num->real) =
+           (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_add:real->real->real)
+            ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+           ((real_of_num:num->real)1)) /\
+           (u':real) =
+           (real_of_int:int->real) ((FST:int#int->int) (q:int#int))) [31]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN CHOOSE_TAC),21;
+  ?(u':real) (u:num->real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      (v:real) /\
+      (real_lt:real->real->bool) (v:real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (u':real) =
+      (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [32]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "?x. (&.0 < x ) /\\ (x < &.1)") SUBGOAL_TAC),20,31;
+  ?(u:num->real) (u':real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      (v:real) /\
+      (real_lt:real->real->bool) (v:real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (u':real) =
+      (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [33]
+    by MIZ3_HOL_BRANCHES [] 1 (LEFT_TAC "u'"),32;
+  ?(u:num->real) (u':real) (v:real).
+      (u:num->real) =
+      (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      (v:real) /\
+      (real_lt:real->real->bool) (v:real)
+      ((real_add:real->real->real)
+       ((real_of_int:int->real) ((SND:int#int->int) (q:int#int)))
+      ((real_of_num:num->real)1)) /\
+      (u':real) =
+      (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) [34]
+    by MIZ3_HOL_BRANCHES [] 1 (NAME_CONFLICT_TAC),33;
+  (p:int#int) = (q:int#int)
+  ==> (?(u:num->real).
+           (?(u':real) (v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(v:real)) /\
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))
+                (v:real) /\
+                (real_lt:real->real->bool) (v:real)
+                ((real_of_int:int->real)
+                ((int_add:int->int->int)
+                 ((SND:int#int->int) (p:int#int))
+                ((int_of_num:num->int)1))) /\
+                (u':real) =
+                (real_of_int:int->real)
+                ((FST:int#int->int) (p:int#int))) /\
+           (?(u':real) (v:real).
+                (u:num->real) =
+                (jordan'point:real#real->num->real)
+                ((u':real),(v:real)) /\
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int)))
+                (v:real) /\
+                (real_lt:real->real->bool) (v:real)
+                ((real_of_int:int->real)
+                ((int_add:int->int->int)
+                 ((SND:int#int->int) (q:int#int))
+                ((int_of_num:num->int)1))) /\
+                (u':real) =
+                (real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)))) [35]
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun t -> REWRITE_TAC [t; int_add_th; int_of_num_th])),34;
+  (p:int#int) = (q:int#int)
+  ==> (?(u:num->real).
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+           (u:num->real) /\
+           (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+           (u:num->real)) [36]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [v_edge; IN_ELIM_THM']),35;
+  (?(u:num->real).
+       (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+       (u:num->real) /\
+       (jordan'v_edge:int#int->(num->real)->bool) (q:int#int)
+       (u:num->real)) =
+  (p:int#int) =
+  (q:int#int) [37] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,36;
+  ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+    {}) =
+  (p:int#int) =
+  (q:int#int) [38]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EMPTY_EXISTS; IN; INTER; IN_ELIM_THM']),37;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),38;
+|miz}))]);;
   (* }}} *)
 
 let v_edge_pointI = prove_by_refinement(
   `!p q. ~(v_edge p (pointI q))`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  REWRITE_TAC[pointI;v_edge;IN_ELIM_THM' ];
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[]);
-  CHO 0;
-  CHO 0;
-  UND 0;
-  DISCH_ALL_TAC;
-  USE 0 (REWRITE_RULE[point_inj;PAIR_EQ ]);
-  USE 0 GSYM ;
-  REWR 1;
-  REWR 2;
-  USE 2 (REWRITE_RULE[GSYM int_lt ;int_lt_suc_le ]);
-  USE 2 (REWRITE_RULE[int_le]);
-  UND 2;
-  UND 1;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1729:4:v_edge_pointI:0", {miz|!(p:int#int) (q:int#int).
+    ~(jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+     ((jordan'pointI:int#int->num->real) (q:int#int)) [1]
+proof
+  let p q be int#int;
+  ~ ~(?(u:real) (v:real).
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (u:real) =
+          (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~(?(u:real) (v:real).
+                   (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real)
+                    ((FST:int#int->int) (q:int#int)),
+                    (real_of_int:int->real)
+                    ((SND:int#int->int) (q:int#int))) =
+                   (jordan'point:real#real->num->real)
+                   ((u:real),(v:real)) /\
+                   (real_lt:real->real->bool)
+                   ((real_of_int:int->real)
+                   ((SND:int#int->int) (p:int#int)))
+                   (v:real) /\
+                   (real_lt:real->real->bool) (v:real)
+                   ((real_of_int:int->real)
+                   ((int_add:int->int->int)
+                    ((SND:int#int->int) (p:int#int))
+                   ((int_of_num:num->int)1))) /\
+                   (u:real) =
+                   (real_of_int:int->real)
+                   ((FST:int#int->int) (p:int#int))) [3];
+    (?(u:real) (v:real).
+         (jordan'point:real#real->num->real)
+         ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+          (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+         (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+         (real_lt:real->real->bool)
+         ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+         (v:real) /\
+         (real_lt:real->real->bool) (v:real)
+         ((real_of_int:int->real)
+         ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+         ((int_of_num:num->int)1))) /\
+         (u:real) =
+         (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+    ==> (F:bool) [4]
+    proof
+      assume ?(u:real) (v:real).
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) /\
+                 (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (u:real) =
+                 (real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)) [5];
+      !(u:real).
+          (?(v:real).
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real)
+                ((FST:int#int->int) (q:int#int)),
+                (real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int))) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (u:real) =
+               (real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          ==> (F:bool) [6]
+      proof
+        let u be real;
+        assume ?(v:real).
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) /\
+                 (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (u:real) =
+                 (real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)) [7];
+        !(v:real).
+            (jordan'point:real#real->num->real)
+            ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+             (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+            (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+            (v:real) /\
+            (real_lt:real->real->bool) (v:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1))) /\
+            (u:real) =
+            (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+            ==> (F:bool) [8]
+        proof
+          let v be real;
+          assume (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real)
+                  ((FST:int#int->int) (q:int#int)),
+                  (real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int))) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) /\
+                 (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (u:real) =
+                 (real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)) [9];
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real)
+          ==> (real_lt:real->real->bool) (v:real)
+              ((real_of_int:int->real)
+              ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+              ((int_of_num:num->int)1)))
+          ==> (u:real) =
+              (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+          ==> (F:bool) [10]
+          proof
+            assume (jordan'point:real#real->num->real)
+                   ((real_of_int:int->real)
+                    ((FST:int#int->int) (q:int#int)),
+                    (real_of_int:int->real)
+                    ((SND:int#int->int) (q:int#int))) =
+                   (jordan'point:real#real->num->real)
+                   ((u:real),(v:real)) [11];
+            assume (real_lt:real->real->bool)
+                   ((real_of_int:int->real)
+                   ((SND:int#int->int) (p:int#int)))
+                   (v:real) [12];
+            assume (real_lt:real->real->bool) (v:real)
+                   ((real_of_int:int->real)
+                   ((int_add:int->int->int)
+                    ((SND:int#int->int) (p:int#int))
+                   ((int_of_num:num->int)1))) [13];
+            assume (u:real) =
+                   (real_of_int:int->real)
+                   ((FST:int#int->int) (p:int#int)) [14];
+            (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) =
+            (u:real) /\
+            (real_of_int:int->real) ((SND:int#int->int) (q:int#int)) =
+            (v:real)
+            ==> (F:bool) [15]
+            proof
+              assume (real_of_int:int->real)
+                     ((FST:int#int->int) (q:int#int)) =
+                     (u:real) /\
+                     (real_of_int:int->real)
+                     ((SND:int#int->int) (q:int#int)) =
+                     (v:real) [16];
+              (u:real) =
+              (real_of_int:int->real) ((FST:int#int->int) (q:int#int)) /\
+              (v:real) =
+              (real_of_int:int->real) ((SND:int#int->int) (q:int#int))
+              ==> (F:bool) [17]
+              proof
+                assume (u:real) =
+                       (real_of_int:int->real)
+                       ((FST:int#int->int) (q:int#int)) /\
+                       (v:real) =
+                       (real_of_int:int->real)
+                       ((SND:int#int->int) (q:int#int)) [18];
+                (real_lt:real->real->bool)
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (p:int#int)))
+                ((real_of_int:int->real)
+                ((SND:int#int->int) (q:int#int)))
+                ==> (F:bool) [19]
+                proof
+                  assume (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (q:int#int))) [20];
+                  (real_lt:real->real->bool)
+                  ((real_of_int:int->real)
+                  ((SND:int#int->int) (q:int#int)))
+                  ((real_of_int:int->real)
+                  ((int_add:int->int->int)
+                   ((SND:int#int->int) (p:int#int))
+                  ((int_of_num:num->int)1)))
+                  ==> (F:bool) [21]
+                  proof
+                    assume (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (q:int#int)))
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                           ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) [22];
+                    (int_le:int->int->bool)
+                    ((SND:int#int->int) (q:int#int))
+                    ((SND:int#int->int) (p:int#int))
+                    ==> (F:bool) [23]
+                    proof
+                      assume (int_le:int->int->bool)
+                             ((SND:int#int->int) (q:int#int))
+                             ((SND:int#int->int) (p:int#int)) [24];
+                      (real_le:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((SND:int#int->int) (q:int#int)))
+                      ((real_of_int:int->real)
+                      ((SND:int#int->int) (p:int#int)))
+                      ==> (F:bool) [25]
+                      proof
+                        assume (real_le:real->real->bool)
+                               ((real_of_int:int->real)
+                               ((SND:int#int->int) (q:int#int)))
+                               ((real_of_int:int->real)
+                               ((SND:int#int->int) (p:int#int))) [26];
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (q:int#int)))
+                        ==> (real_le:real->real->bool)
+                            ((real_of_int:int->real)
+                            ((SND:int#int->int) (q:int#int)))
+                            ((real_of_int:int->real)
+                            ((SND:int#int->int) (p:int#int)))
+                        ==> (F:bool) [27]
+                          by MIZ3_HOL_CONTEXT ["Z-3"; "Z-0"] (REAL_ARITH_TAC),14,18;
+                        (real_le:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (q:int#int)))
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        ==> (F:bool) [28]
+                          by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"] 1 (UND 1),14,18,20,27;
+                        (F:bool) [29]
+                          by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (UND 2),14,18,20,26,28;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,26,29;
+                      (F:bool) [30]
+                        by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (USE 2 (REWRITE_RULE [int_le])),14,18,20,24,25;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,24,30;
+                    (F:bool) [31]
+                      by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; "Z-2"] 1 (USE 2 (REWRITE_RULE [GSYM int_lt; int_lt_suc_le])),14,18,20,22,23;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,18,20,22,31;
+                  (F:bool) [32]
+                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-0"; "Z-1"] 1 (REWR 2),14,13,18,20,21;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),14,13,18,20,32;
+                (F:bool) [33]
+                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (REWR 1),14,13,12,18,19;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,13,12,18,33;
+              (F:bool) [34]
+                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 GSYM),14,13,12,16,17;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),14,13,12,16,34;
+            (F:bool) [35]
+              by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 (REWRITE_RULE [point_inj; PAIR_EQ])),14,13,12,11,15;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),14,13,12,11,35;
+          (jordan'point:real#real->num->real)
+          ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+           (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (u:real) =
+          (real_of_int:int->real) ((FST:int#int->int) (p:int#int))
+          ==> (F:bool) [36] by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),10;
+          (F:bool) [37] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),9,36;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,37;
+        (F:bool) [38] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,38;
+      (F:bool) [39] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,39;
+    (F:bool) [40]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,40;
+  ~(?(u:real) (v:real).
+        (jordan'point:real#real->num->real)
+        ((real_of_int:int->real) ((FST:int#int->int) (q:int#int)),
+         (real_of_int:int->real) ((SND:int#int->int) (q:int#int))) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1))) /\
+        (u:real) =
+        (real_of_int:int->real) ((FST:int#int->int) (p:int#int))) [41]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~(jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+   ((jordan'pointI:int#int->num->real) (q:int#int)) [42]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pointI; v_edge; IN_ELIM_THM']),41;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),42;
+|miz}))]);;
   (* }}} *)
 
 let row_col = prove_by_refinement(
   `!a b. (row b INTER col a) = { (pointI(a,b)) }`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[col;row;INTER;IN;IN_ELIM_THM';pointI];
-  IMATCH_MP_TAC  EQ_EXT;
-  REWRITE_TAC[IN_ELIM_THM';INSERT;NOT_IN_EMPTY ];
-  GEN_TAC;
-  ASM_MESON_TAC[PAIR_EQ ;point_inj];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1753:4:row_col:0", {miz|forall a b. row b INTER col a = {pointI (a,b)}
+proof
+  let a b be int;
+  forall x.
+      (exists u. x = point (u,real_of_int b)) /\
+      (exists v. x = point (real_of_int a,v)) <=>
+      x = point (real_of_int a,real_of_int b) [sufficient3]
+  proof
+    let x be num->real;
+  qed by ASM_MESON_TAC [PAIR_EQ; point_inj];
+  forall x.
+      {x | (exists u. x = point (u,real_of_int b)) /\
+           (exists v. x = point (real_of_int a,v))}
+      x <=>
+      {point (real_of_int a,real_of_int b)} x [sufficient2] by REWRITE_TAC [IN_ELIM_THM'; INSERT; NOT_IN_EMPTY], sufficient3;
+  {x | (exists u. x = point (u,real_of_int b)) /\
+       (exists v. x = point (real_of_int a,v))} =
+  {point (real_of_int a,real_of_int b)} [sufficient] by IMATCH_MP_TAC EQ_EXT, sufficient2;
+qed by REWRITE_TAC [col; row; INTER; IN; IN_ELIM_THM'; pointI], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let hv_edge = prove_by_refinement(
   `!p q. h_edge p INTER v_edge q = EMPTY`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `h_edge p INTER v_edge q SUBSET (row (SND p)) INTER (col (FST q))` SUBGOAL_TAC;
-  REWRITE_TAC[SUBSET_INTER;];
-  MESON_TAC[h_edge_row;v_edge_col;SUB_IMP_INTER ];
-  REWRITE_TAC[row_col];
-  DISCH_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 1 (REWRITE_RULE[EMPTY_EXISTS;IN  ]);
-  CHO 1;
-  USE 0 (REWRITE_RULE[SUBSET;IN;IN_ELIM_THM';INSERT;EMPTY ]);
-  TSPEC `u` 0;
-  REWR 0;
-  REWR 1;
-  USE 1 (REWRITE_RULE[INTER;IN;IN_ELIM_THM';h_edge_pointI]);
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1766:4:hv_edge:0", {miz|!(p:int#int) (q:int#int).
+    (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+    {} [1]
+proof
+  let p q be int#int;
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+  (jordan'row:int->(num->real)->bool) ((SND:int#int->int) (p:int#int)) /\
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+  (jordan'col:int->(num->real)->bool) ((FST:int#int->int) (q:int#int)) [2]
+    by MESON_TAC [h_edge_row; v_edge_col; SUB_IMP_INTER];
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+  (jordan'row:int->(num->real)->bool) ((SND:int#int->int) (p:int#int)) INTER
+  (jordan'col:int->(num->real)->bool) ((FST:int#int->int) (q:int#int)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_INTER]),2;
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+  {(jordan'pointI:int#int->num->real)
+   ((FST:int#int->int) (q:int#int),(SND:int#int->int) (p:int#int))}
+  ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+      (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+      {} [4]
+  proof
+    assume (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+           (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+           {(jordan'pointI:int#int->num->real)
+            ((FST:int#int->int) (q:int#int),
+             (SND:int#int->int) (p:int#int))} [5];
+    ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+      (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+      {})
+    ==> (F:bool) [6]
+    proof
+      assume ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+             (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+             {}) [7];
+      (?(u:num->real).
+           ((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+            (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+           (u:num->real))
+      ==> (F:bool) [8]
+      proof
+        assume ?(u:num->real).
+                   ((jordan'h_edge:int#int->(num->real)->bool)
+                    (p:int#int) INTER
+                    (jordan'v_edge:int#int->(num->real)->bool)
+                    (q:int#int))
+                   (u:num->real) [9];
+        !(u:num->real).
+            ((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+             (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+            (u:num->real)
+            ==> (F:bool) [10]
+        proof
+          let u be num->real;
+          assume ((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+                 (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+                 (u:num->real) [11];
+          (!(x:num->real).
+               ((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+                (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+               (x:num->real)
+               ==> (x:num->real) =
+                   (jordan'pointI:int#int->num->real)
+                   ((FST:int#int->int) (q:int#int),
+                    (SND:int#int->int) (p:int#int)))
+          ==> (F:bool) [12]
+          proof
+            assume !(x:num->real).
+                       ((jordan'h_edge:int#int->(num->real)->bool)
+                        (p:int#int) INTER
+                        (jordan'v_edge:int#int->(num->real)->bool)
+                        (q:int#int))
+                       (x:num->real)
+                       ==> (x:num->real) =
+                           (jordan'pointI:int#int->num->real)
+                           ((FST:int#int->int) (q:int#int),
+                            (SND:int#int->int) (p:int#int)) [13];
+            (((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+              (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+             (u:num->real)
+             ==> (u:num->real) =
+                 (jordan'pointI:int#int->num->real)
+                 ((FST:int#int->int) (q:int#int),
+                  (SND:int#int->int) (p:int#int)))
+            ==> (F:bool) [14]
+            proof
+              assume ((jordan'h_edge:int#int->(num->real)->bool)
+                     (p:int#int) INTER
+                     (jordan'v_edge:int#int->(num->real)->bool)
+                     (q:int#int))
+                     (u:num->real)
+                     ==> (u:num->real) =
+                       (jordan'pointI:int#int->num->real)
+                       ((FST:int#int->int) (q:int#int),
+                        (SND:int#int->int) (p:int#int)) [15];
+              (u:num->real) =
+              (jordan'pointI:int#int->num->real)
+              ((FST:int#int->int) (q:int#int),
+               (SND:int#int->int) (p:int#int))
+              ==> (F:bool) [16]
+              proof
+                assume (u:num->real) =
+                       (jordan'pointI:int#int->num->real)
+                       ((FST:int#int->int) (q:int#int),
+                        (SND:int#int->int) (p:int#int)) [17];
+                ((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+                 (jordan'v_edge:int#int->(num->real)->bool) (q:int#int))
+                ((jordan'pointI:int#int->num->real)
+                ((FST:int#int->int) (q:int#int),
+                 (SND:int#int->int) (p:int#int)))
+                ==> (F:bool) [18]
+                proof
+                  assume ((jordan'h_edge:int#int->(num->real)->bool)
+                         (p:int#int) INTER
+                         (jordan'v_edge:int#int->(num->real)->bool)
+                         (q:int#int))
+                         ((jordan'pointI:int#int->num->real)
+                         ((FST:int#int->int) (q:int#int),
+                         (SND:int#int->int) (p:int#int))) [19];
+                  (F:bool) ==> (F:bool) [20]
+                  proof
+                    assume (F:bool) [21];
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),17,21,21;
+                  (F:bool) [22]
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [INTER; IN; IN_ELIM_THM'; h_edge_pointI])),17,19,20;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),17,19,22;
+                (F:bool) [23]
+                  by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWR 1),11,17,18;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),11,17,23;
+              (F:bool) [24]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (REWR 0),11,15,16;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),11,15,24;
+            (F:bool) [25]
+              by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (TSPEC (parse_term "u") 0),11,13,14;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),11,13,25;
+          (F:bool) [26]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 0 (REWRITE_RULE [SUBSET; IN; IN_ELIM_THM'; INSERT; EMPTY])),5,11,12;
+        qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),5,11,26;
+        (F:bool) [27]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (CHO 1),5,9,10;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),5,9,27;
+      (F:bool) [28]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 1 (REWRITE_RULE [EMPTY_EXISTS; IN])),5,7,8;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),5,7,28;
+    (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+    {} [29] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (PROOF_BY_CONTR_TAC),5,6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,29;
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) SUBSET
+  (jordan'row:int->(num->real)->bool) ((SND:int#int->int) (p:int#int)) INTER
+  (jordan'col:int->(num->real)->bool) ((FST:int#int->int) (q:int#int))
+  ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+      (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+      {} [30] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [row_col]),4;
+  (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+  (jordan'v_edge:int#int->(num->real)->bool) (q:int#int) =
+  {} [31] by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN
+  (parse_term
+     "h_edge p INTER v_edge q SUBSET (row (SND p)) INTER (col (FST q))")
+  SUBGOAL_TAC),3,30;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),31;
+|miz}))]);;
   (* }}} *)
 
 let square_col = prove_by_refinement(
   `!p a. (squ p INTER col a) = EMPTY `,
   (* {{{ proof *)
 
-  [
-  REWRITE_TAC[squ;col];
-  DISCH_ALL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[EMPTY_EXISTS;IN ]);
-  CHO 0;
-  USE 0 (REWRITE_RULE[INTER;IN;IN_ELIM_THM']);
-  AND 0;
-  CHO 0;
-  CHO 1;
-  CHO 1;
-  UND 1;
-  DISCH_ALL_TAC;
-  REWR 0;
-  USE 0 (REWRITE_RULE[point_inj;PAIR_EQ]);
-  REWR 3;
-  REWR 2;
-  USE 3 (REWRITE_RULE[GSYM int_lt; int_lt_suc_le ;]);
-  USE 3 (REWRITE_RULE[ int_le;]);
-  UND 2;
-  UND 3;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1788:4:square_col:0", {miz|!(p:int#int) (a:int).
+    (jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'col:int->(num->real)->bool) (a:int) =
+    {} [1]
+proof
+  !(p:int#int) (a:int).
+      {(Z:num->real) | ?(u:real) 
+                           (v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(v:real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u:real) /\
+                           (real_lt:real->real->bool) (u:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v:real) /\
+                           (real_lt:real->real->bool) (v:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1)))} INTER
+      {(Z:num->real) | ?(v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((real_of_int:int->real) (a:int),(v:real))} =
+      {} [2]
+  proof
+    let p be int#int;
+    let a be int;
+    ~({(Z:num->real) | ?(u:real) (v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(v:real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u:real) /\
+                           (real_lt:real->real->bool) (u:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v:real) /\
+                           (real_lt:real->real->bool) (v:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1)))} INTER
+      {(Z:num->real) | ?(v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((real_of_int:int->real) (a:int),(v:real))} =
+      {})
+    ==> (F:bool) [3]
+    proof
+      assume ~({(Z:num->real) | ?(u:real) (v:real).
+                                    (Z:num->real) =
+                                    (jordan'point:real#real->num->real)
+                                    ((u:real),(v:real)) /\
+                                    (real_lt:real->real->bool)
+                                    ((real_of_int:int->real)
+                                    ((FST:int#int->int) (p:int#int)))
+                                    (u:real) /\
+                                    (real_lt:real->real->bool) (u:real)
+                                    ((real_of_int:int->real)
+                                    ((int_add:int->int->int)
+                                     ((FST:int#int->int) (p:int#int))
+                                    ((int_of_num:num->int)1))) /\
+                                    (real_lt:real->real->bool)
+                                    ((real_of_int:int->real)
+                                    ((SND:int#int->int) (p:int#int)))
+                                    (v:real) /\
+                                    (real_lt:real->real->bool) (v:real)
+                                    ((real_of_int:int->real)
+                                    ((int_add:int->int->int)
+                                     ((SND:int#int->int) (p:int#int))
+                                    ((int_of_num:num->int)1)))} INTER
+               {(Z:num->real) | ?(v:real).
+                                    (Z:num->real) =
+                                    (jordan'point:real#real->num->real)
+                                    ((real_of_int:int->real) (a:int),
+                                     (v:real))} =
+               {}) [4];
+      (?(u:num->real).
+           ({(Z:num->real) | ?(u:real) 
+                                 (v:real).
+                                 (Z:num->real) =
+                                 (jordan'point:real#real->num->real)
+                                 ((u:real),(v:real)) /\
+                                 (real_lt:real->real->bool)
+                                 ((real_of_int:int->real)
+                                 ((FST:int#int->int) (p:int#int)))
+                                 (u:real) /\
+                                 (real_lt:real->real->bool) (u:real)
+                                 ((real_of_int:int->real)
+                                 ((int_add:int->int->int)
+                                  ((FST:int#int->int) (p:int#int))
+                                 ((int_of_num:num->int)1))) /\
+                                 (real_lt:real->real->bool)
+                                 ((real_of_int:int->real)
+                                 ((SND:int#int->int) (p:int#int)))
+                                 (v:real) /\
+                                 (real_lt:real->real->bool) (v:real)
+                                 ((real_of_int:int->real)
+                                 ((int_add:int->int->int)
+                                  ((SND:int#int->int) (p:int#int))
+                                 ((int_of_num:num->int)1)))} INTER
+            {(Z:num->real) | ?(v:real).
+                                 (Z:num->real) =
+                                 (jordan'point:real#real->num->real)
+                                 ((real_of_int:int->real) (a:int),
+                                  (v:real))})
+           (u:num->real))
+      ==> (F:bool) [5]
+      proof
+        assume ?(u:num->real).
+                   ({(Z:num->real) | ?(u:real) (v:real).
+                                         (Z:num->real) =
+                                         (jordan'point:real#real->num->real)
+                                         ((u:real),(v:real)) /\
+                                         (real_lt:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         ((FST:int#int->int)
+                                         (p:int#int)))
+                                         (u:real) /\
+                                         (real_lt:real->real->bool)
+                                         (u:real)
+                                         ((real_of_int:int->real)
+                                         ((int_add:int->int->int)
+                                          ((FST:int#int->int)
+                                          (p:int#int))
+                                         ((int_of_num:num->int)1))) /\
+                                         (real_lt:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         ((SND:int#int->int)
+                                         (p:int#int)))
+                                         (v:real) /\
+                                         (real_lt:real->real->bool)
+                                         (v:real)
+                                         ((real_of_int:int->real)
+                                         ((int_add:int->int->int)
+                                          ((SND:int#int->int)
+                                          (p:int#int))
+                                         ((int_of_num:num->int)1)))} INTER
+                    {(Z:num->real) | ?(v:real).
+                                         (Z:num->real) =
+                                         (jordan'point:real#real->num->real)
+                                         ((real_of_int:int->real)
+                                          (a:int),
+                                          (v:real))})
+                   (u:num->real) [6];
+        !(u:num->real).
+            ({(Z:num->real) | ?(u:real) 
+                                  (v:real).
+                                  (Z:num->real) =
+                                  (jordan'point:real#real->num->real)
+                                  ((u:real),(v:real)) /\
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((FST:int#int->int) (p:int#int)))
+                                  (u:real) /\
+                                  (real_lt:real->real->bool) (u:real)
+                                  ((real_of_int:int->real)
+                                  ((int_add:int->int->int)
+                                   ((FST:int#int->int) (p:int#int))
+                                  ((int_of_num:num->int)1))) /\
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((SND:int#int->int) (p:int#int)))
+                                  (v:real) /\
+                                  (real_lt:real->real->bool) (v:real)
+                                  ((real_of_int:int->real)
+                                  ((int_add:int->int->int)
+                                   ((SND:int#int->int) (p:int#int))
+                                  ((int_of_num:num->int)1)))} INTER
+             {(Z:num->real) | ?(v:real).
+                                  (Z:num->real) =
+                                  (jordan'point:real#real->num->real)
+                                  ((real_of_int:int->real) (a:int),
+                                   (v:real))})
+            (u:num->real)
+            ==> (F:bool) [7]
+        proof
+          let u be num->real;
+          assume ({(Z:num->real) | ?(u:real) (v:real).
+                                       (Z:num->real) =
+                                       (jordan'point:real#real->num->real)
+                                       ((u:real),(v:real)) /\
+                                       (real_lt:real->real->bool)
+                                       ((real_of_int:int->real)
+                                       ((FST:int#int->int) (p:int#int)))
+                                       (u:real) /\
+                                       (real_lt:real->real->bool)
+                                       (u:real)
+                                       ((real_of_int:int->real)
+                                       ((int_add:int->int->int)
+                                        ((FST:int#int->int)
+                                        (p:int#int))
+                                       ((int_of_num:num->int)1))) /\
+                                       (real_lt:real->real->bool)
+                                       ((real_of_int:int->real)
+                                       ((SND:int#int->int) (p:int#int)))
+                                       (v:real) /\
+                                       (real_lt:real->real->bool)
+                                       (v:real)
+                                       ((real_of_int:int->real)
+                                       ((int_add:int->int->int)
+                                        ((SND:int#int->int)
+                                        (p:int#int))
+                                       ((int_of_num:num->int)1)))} INTER
+                  {(Z:num->real) | ?(v:real).
+                                       (Z:num->real) =
+                                       (jordan'point:real#real->num->real)
+                                       ((real_of_int:int->real) (a:int),
+                                        (v:real))})
+                 (u:num->real) [8];
+          (?(u':real) (v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u':real) /\
+               (real_lt:real->real->bool) (u':real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1)))) /\
+          (?(v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real)
+               ((real_of_int:int->real) (a:int),(v:real)))
+          ==> (F:bool) [9]
+          proof
+            assume (?(u':real) (v:real).
+                        (u:num->real) =
+                        (jordan'point:real#real->num->real)
+                        ((u':real),(v:real)) /\
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        (u':real) /\
+                        (real_lt:real->real->bool) (u':real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((FST:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1))) /\
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        (v:real) /\
+                        (real_lt:real->real->bool) (v:real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((SND:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))) /\
+                   (?(v:real).
+                        (u:num->real) =
+                        (jordan'point:real#real->num->real)
+                        ((real_of_int:int->real) (a:int),(v:real))) [10];
+            (?(v:real).
+                 (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((real_of_int:int->real) (a:int),(v:real)))
+            ==> (?(u':real) (v:real).
+                     (u:num->real) =
+                     (jordan'point:real#real->num->real)
+                     ((u':real),(v:real)) /\
+                     (real_lt:real->real->bool)
+                     ((real_of_int:int->real)
+                     ((FST:int#int->int) (p:int#int)))
+                     (u':real) /\
+                     (real_lt:real->real->bool) (u':real)
+                     ((real_of_int:int->real)
+                     ((int_add:int->int->int)
+                      ((FST:int#int->int) (p:int#int))
+                     ((int_of_num:num->int)1))) /\
+                     (real_lt:real->real->bool)
+                     ((real_of_int:int->real)
+                     ((SND:int#int->int) (p:int#int)))
+                     (v:real) /\
+                     (real_lt:real->real->bool) (v:real)
+                     ((real_of_int:int->real)
+                     ((int_add:int->int->int)
+                      ((SND:int#int->int) (p:int#int))
+                     ((int_of_num:num->int)1))))
+            ==> (F:bool) [11]
+            proof
+              assume ?(v:real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((real_of_int:int->real) (a:int),(v:real)) [12];
+              assume ?(u':real) (v:real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u':real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u':real) /\
+                         (real_lt:real->real->bool) (u':real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) [13];
+              !(v:real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((real_of_int:int->real) (a:int),(v:real))
+                  ==> (F:bool) [14]
+              proof
+                let v be real;
+                assume (u:num->real) =
+                       (jordan'point:real#real->num->real)
+                       ((real_of_int:int->real) (a:int),(v:real)) [15];
+                !(u':real).
+                    (?(v:real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u':real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u':real) /\
+                         (real_lt:real->real->bool) (u':real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))))
+                    ==> (F:bool) [16]
+                proof
+                  let u' be real;
+                  assume ?(v:real).
+                             (u:num->real) =
+                             (jordan'point:real#real->num->real)
+                             ((u':real),(v:real)) /\
+                             (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((FST:int#int->int) (p:int#int)))
+                             (u':real) /\
+                             (real_lt:real->real->bool) (u':real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((FST:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) /\
+                             (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((SND:int#int->int) (p:int#int)))
+                             (v:real) /\
+                             (real_lt:real->real->bool) (v:real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((SND:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [17];
+                  !(v':real).
+                      (u:num->real) =
+                      (jordan'point:real#real->num->real)
+                      ((u':real),(v':real)) /\
+                      (real_lt:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((FST:int#int->int) (p:int#int)))
+                      (u':real) /\
+                      (real_lt:real->real->bool) (u':real)
+                      ((real_of_int:int->real)
+                      ((int_add:int->int->int)
+                       ((FST:int#int->int) (p:int#int))
+                      ((int_of_num:num->int)1))) /\
+                      (real_lt:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((SND:int#int->int) (p:int#int)))
+                      (v':real) /\
+                      (real_lt:real->real->bool) (v':real)
+                      ((real_of_int:int->real)
+                      ((int_add:int->int->int)
+                       ((SND:int#int->int) (p:int#int))
+                      ((int_of_num:num->int)1)))
+                      ==> (F:bool) [18]
+                  proof
+                    let v' be real;
+                    assume (u:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u':real),(v':real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u':real) /\
+                           (real_lt:real->real->bool) (u':real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v':real) /\
+                           (real_lt:real->real->bool) (v':real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) [19];
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u':real),(v':real))
+                    ==> (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        (u':real)
+                    ==> (real_lt:real->real->bool) (u':real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((FST:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))
+                    ==> (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        (v':real)
+                    ==> (real_lt:real->real->bool) (v':real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((SND:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))
+                    ==> (F:bool) [20]
+                    proof
+                      assume (u:num->real) =
+                             (jordan'point:real#real->num->real)
+                             ((u':real),(v':real)) [21];
+                      assume (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((FST:int#int->int) (p:int#int)))
+                             (u':real) [22];
+                      assume (real_lt:real->real->bool) (u':real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((FST:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [23];
+                      assume (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((SND:int#int->int) (p:int#int)))
+                             (v':real) [24];
+                      assume (real_lt:real->real->bool) (v':real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((SND:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [25];
+                      (jordan'point:real#real->num->real)
+                      ((u':real),(v':real)) =
+                      (jordan'point:real#real->num->real)
+                      ((real_of_int:int->real) (a:int),(v:real))
+                      ==> (F:bool) [26]
+                      proof
+                        assume (jordan'point:real#real->num->real)
+                               ((u':real),(v':real)) =
+                               (jordan'point:real#real->num->real)
+                               ((real_of_int:int->real) (a:int),
+                                (v:real)) [27];
+                        (u':real) = (real_of_int:int->real) (a:int) /\
+                        (v':real) = (v:real)
+                        ==> (F:bool) [28]
+                        proof
+                          assume (u':real) =
+                                 (real_of_int:int->real) (a:int) /\
+                                 (v':real) = (v:real) [29];
+                          (real_lt:real->real->bool)
+                          ((real_of_int:int->real) (a:int))
+                          ((real_of_int:int->real)
+                          ((int_add:int->int->int)
+                           ((FST:int#int->int) (p:int#int))
+                          ((int_of_num:num->int)1)))
+                          ==> (F:bool) [30]
+                          proof
+                            assume (real_lt:real->real->bool)
+                                   ((real_of_int:int->real) (a:int))
+                                   ((real_of_int:int->real)
+                                   ((int_add:int->int->int)
+                                    ((FST:int#int->int) (p:int#int))
+                                   ((int_of_num:num->int)1))) [31];
+                            (real_lt:real->real->bool)
+                            ((real_of_int:int->real)
+                            ((FST:int#int->int) (p:int#int)))
+                            ((real_of_int:int->real) (a:int))
+                            ==> (F:bool) [32]
+                            proof
+                              assume (real_lt:real->real->bool)
+                                     ((real_of_int:int->real)
+                                     ((FST:int#int->int) (p:int#int)))
+                                     ((real_of_int:int->real) (a:int)) [33];
+                              (int_le:int->int->bool) (a:int)
+                              ((FST:int#int->int) (p:int#int))
+                              ==> (F:bool) [34]
+                              proof
+                                assume (int_le:int->int->bool) (a:int)
+                                       ((FST:int#int->int) (p:int#int)) [35];
+                                (real_le:real->real->bool)
+                                ((real_of_int:int->real) (a:int))
+                                ((real_of_int:int->real)
+                                ((FST:int#int->int) (p:int#int)))
+                                ==> (F:bool) [36]
+                                proof
+                                  assume (real_le:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         (a:int))
+                                         ((real_of_int:int->real)
+                                         ((FST:int#int->int)
+                                         (p:int#int))) [37];
+                                  (real_le:real->real->bool)
+                                  ((real_of_int:int->real) (a:int))
+                                  ((real_of_int:int->real)
+                                  ((FST:int#int->int) (p:int#int)))
+                                  ==> (real_lt:real->real->bool)
+                                      ((real_of_int:int->real)
+                                      ((FST:int#int->int) (p:int#int)))
+                                      ((real_of_int:int->real) (a:int))
+                                  ==> (F:bool) [38]
+                                    by MIZ3_HOL_CONTEXT ["Z-5"; "Z-4"; "Z-1"; "Z-0"] (REAL_ARITH_TAC),25,24,21,29;
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((FST:int#int->int) (p:int#int)))
+                                  ((real_of_int:int->real) (a:int))
+                                  ==> (F:bool) [39]
+                                    by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-3"] 1 (UND 3),25,24,21,29,37,38;
+                                  (F:bool) [40]
+                                    by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (UND 2),25,24,21,29,33,37,39;
+                                qed
+                                  by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),25,24,21,29,33,37,40;
+                                (F:bool) [41]
+                                  by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-2"; "Z-3"] 1 (USE 3 (REWRITE_RULE [int_le])),25,24,21,29,33,35,36;
+                              qed
+                                by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-2"; ""] 1 (!EVERY_STEP_TAC),25,24,21,29,33,35,41;
+                              (F:bool) [42]
+                                by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-3"; "Z-2"] 1 (USE 3 (REWRITE_RULE [GSYM int_lt; int_lt_suc_le])),25,24,21,29,31,33,34;
+                            qed
+                              by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-1"; "Z-0"; "Z-3"; ""] 1 (!EVERY_STEP_TAC),25,24,21,29,31,33,42;
+                            (F:bool) [43]
+                              by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-2"; "Z-1"; "Z-0"; "Z-3"] 1 (REWR 2),25,24,22,21,29,31,32;
+                          qed
+                            by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-2"; "Z-1"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),25,24,22,21,29,31,43;
+                          (F:bool) [44]
+                            by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (REWR 3),25,24,23,22,21,29,30;
+                        qed
+                          by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),25,24,23,22,21,29,44;
+                        (F:bool) [45]
+                          by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 (REWRITE_RULE [point_inj; PAIR_EQ])),25,24,23,22,21,27,28;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),25,24,23,22,21,27,45;
+                      (F:bool) [46]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"] 1 (REWR 0),15,25,24,23,22,21,26;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"] 1 (!EVERY_STEP_TAC),15,25,24,23,22,21,46;
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u':real),(v':real)) /\
+                    (real_lt:real->real->bool)
+                    ((real_of_int:int->real)
+                    ((FST:int#int->int) (p:int#int)))
+                    (u':real) /\
+                    (real_lt:real->real->bool) (u':real)
+                    ((real_of_int:int->real)
+                    ((int_add:int->int->int)
+                     ((FST:int#int->int) (p:int#int))
+                    ((int_of_num:num->int)1))) /\
+                    (real_lt:real->real->bool)
+                    ((real_of_int:int->real)
+                    ((SND:int#int->int) (p:int#int)))
+                    (v':real) /\
+                    (real_lt:real->real->bool) (v':real)
+                    ((real_of_int:int->real)
+                    ((int_add:int->int->int)
+                     ((SND:int#int->int) (p:int#int))
+                    ((int_of_num:num->int)1)))
+                    ==> (F:bool) [47]
+                      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (DISCH_ALL_TAC),15,20;
+                    (F:bool) [48]
+                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (UND 1),15,19,47;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),15,19,48;
+                  (F:bool) [49]
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (CHO 1),15,17,18;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),15,17,49;
+                (F:bool) [50]
+                  by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),13,15,16;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),13,15,50;
+              (F:bool) [51]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 0),13,12,14;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),13,12,51;
+            (F:bool) [52] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (AND 0),10,11;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),10,52;
+          (F:bool) [53]
+            by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [INTER; IN; IN_ELIM_THM'])),8,9;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),8,53;
+        (F:bool) [54] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),6,7;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),6,54;
+      (F:bool) [55]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [EMPTY_EXISTS; IN])),4,5;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),4,55;
+    {(Z:num->real) | ?(u:real) (v:real).
+                         (Z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u:real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u:real) /\
+                         (real_lt:real->real->bool) (u:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1)))} INTER
+    {(Z:num->real) | ?(v:real).
+                         (Z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((real_of_int:int->real) (a:int),(v:real))} =
+    {} [56] by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),56;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [squ; col]),2;
+|miz}))]);;
 
   (* }}} *)
 
 let square_row = prove_by_refinement(
   `!p a. (squ p INTER row a) = EMPTY `,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[squ;row];
-  DISCH_ALL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[EMPTY_EXISTS;IN ]);
-  CHO 0;
-  USE 0 (REWRITE_RULE[INTER;IN;IN_ELIM_THM']);
-  AND 0;
-  CHO 0;
-  CHO 1;
-  CHO 1;
-  UND 1;
-  DISCH_ALL_TAC;
-  REWR 0;
-  USE 0 (REWRITE_RULE[point_inj;PAIR_EQ]);
-  REWR 5;
-  REWR 4;
-  USE 5 (REWRITE_RULE[GSYM int_lt; int_lt_suc_le ;]);
-  USE 5 (REWRITE_RULE[ int_le;]);
-  UND 5;
-  UND 4;
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1818:4:square_row:0", {miz|!(p:int#int) (a:int).
+    (jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+    (jordan'row:int->(num->real)->bool) (a:int) =
+    {} [1]
+proof
+  !(p:int#int) (a:int).
+      {(Z:num->real) | ?(u:real) 
+                           (v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(v:real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u:real) /\
+                           (real_lt:real->real->bool) (u:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v:real) /\
+                           (real_lt:real->real->bool) (v:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1)))} INTER
+      {(Z:num->real) | ?(u:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(real_of_int:int->real) (a:int))} =
+      {} [2]
+  proof
+    let p be int#int;
+    let a be int;
+    ~({(Z:num->real) | ?(u:real) (v:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(v:real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u:real) /\
+                           (real_lt:real->real->bool) (u:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v:real) /\
+                           (real_lt:real->real->bool) (v:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1)))} INTER
+      {(Z:num->real) | ?(u:real).
+                           (Z:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u:real),(real_of_int:int->real) (a:int))} =
+      {})
+    ==> (F:bool) [3]
+    proof
+      assume ~({(Z:num->real) | ?(u:real) (v:real).
+                                    (Z:num->real) =
+                                    (jordan'point:real#real->num->real)
+                                    ((u:real),(v:real)) /\
+                                    (real_lt:real->real->bool)
+                                    ((real_of_int:int->real)
+                                    ((FST:int#int->int) (p:int#int)))
+                                    (u:real) /\
+                                    (real_lt:real->real->bool) (u:real)
+                                    ((real_of_int:int->real)
+                                    ((int_add:int->int->int)
+                                     ((FST:int#int->int) (p:int#int))
+                                    ((int_of_num:num->int)1))) /\
+                                    (real_lt:real->real->bool)
+                                    ((real_of_int:int->real)
+                                    ((SND:int#int->int) (p:int#int)))
+                                    (v:real) /\
+                                    (real_lt:real->real->bool) (v:real)
+                                    ((real_of_int:int->real)
+                                    ((int_add:int->int->int)
+                                     ((SND:int#int->int) (p:int#int))
+                                    ((int_of_num:num->int)1)))} INTER
+               {(Z:num->real) | ?(u:real).
+                                    (Z:num->real) =
+                                    (jordan'point:real#real->num->real)
+                                    ((u:real),
+                                     (real_of_int:int->real) (a:int))} =
+               {}) [4];
+      (?(u:num->real).
+           ({(Z:num->real) | ?(u:real) 
+                                 (v:real).
+                                 (Z:num->real) =
+                                 (jordan'point:real#real->num->real)
+                                 ((u:real),(v:real)) /\
+                                 (real_lt:real->real->bool)
+                                 ((real_of_int:int->real)
+                                 ((FST:int#int->int) (p:int#int)))
+                                 (u:real) /\
+                                 (real_lt:real->real->bool) (u:real)
+                                 ((real_of_int:int->real)
+                                 ((int_add:int->int->int)
+                                  ((FST:int#int->int) (p:int#int))
+                                 ((int_of_num:num->int)1))) /\
+                                 (real_lt:real->real->bool)
+                                 ((real_of_int:int->real)
+                                 ((SND:int#int->int) (p:int#int)))
+                                 (v:real) /\
+                                 (real_lt:real->real->bool) (v:real)
+                                 ((real_of_int:int->real)
+                                 ((int_add:int->int->int)
+                                  ((SND:int#int->int) (p:int#int))
+                                 ((int_of_num:num->int)1)))} INTER
+            {(Z:num->real) | ?(u:real).
+                                 (Z:num->real) =
+                                 (jordan'point:real#real->num->real)
+                                 ((u:real),
+                                  (real_of_int:int->real) (a:int))})
+           (u:num->real))
+      ==> (F:bool) [5]
+      proof
+        assume ?(u:num->real).
+                   ({(Z:num->real) | ?(u:real) (v:real).
+                                         (Z:num->real) =
+                                         (jordan'point:real#real->num->real)
+                                         ((u:real),(v:real)) /\
+                                         (real_lt:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         ((FST:int#int->int)
+                                         (p:int#int)))
+                                         (u:real) /\
+                                         (real_lt:real->real->bool)
+                                         (u:real)
+                                         ((real_of_int:int->real)
+                                         ((int_add:int->int->int)
+                                          ((FST:int#int->int)
+                                          (p:int#int))
+                                         ((int_of_num:num->int)1))) /\
+                                         (real_lt:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         ((SND:int#int->int)
+                                         (p:int#int)))
+                                         (v:real) /\
+                                         (real_lt:real->real->bool)
+                                         (v:real)
+                                         ((real_of_int:int->real)
+                                         ((int_add:int->int->int)
+                                          ((SND:int#int->int)
+                                          (p:int#int))
+                                         ((int_of_num:num->int)1)))} INTER
+                    {(Z:num->real) | ?(u:real).
+                                         (Z:num->real) =
+                                         (jordan'point:real#real->num->real)
+                                         ((u:real),
+                                          (real_of_int:int->real)
+                                          (a:int))})
+                   (u:num->real) [6];
+        !(u:num->real).
+            ({(Z:num->real) | ?(u:real) 
+                                  (v:real).
+                                  (Z:num->real) =
+                                  (jordan'point:real#real->num->real)
+                                  ((u:real),(v:real)) /\
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((FST:int#int->int) (p:int#int)))
+                                  (u:real) /\
+                                  (real_lt:real->real->bool) (u:real)
+                                  ((real_of_int:int->real)
+                                  ((int_add:int->int->int)
+                                   ((FST:int#int->int) (p:int#int))
+                                  ((int_of_num:num->int)1))) /\
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((SND:int#int->int) (p:int#int)))
+                                  (v:real) /\
+                                  (real_lt:real->real->bool) (v:real)
+                                  ((real_of_int:int->real)
+                                  ((int_add:int->int->int)
+                                   ((SND:int#int->int) (p:int#int))
+                                  ((int_of_num:num->int)1)))} INTER
+             {(Z:num->real) | ?(u:real).
+                                  (Z:num->real) =
+                                  (jordan'point:real#real->num->real)
+                                  ((u:real),
+                                   (real_of_int:int->real) (a:int))})
+            (u:num->real)
+            ==> (F:bool) [7]
+        proof
+          let u be num->real;
+          assume ({(Z:num->real) | ?(u:real) (v:real).
+                                       (Z:num->real) =
+                                       (jordan'point:real#real->num->real)
+                                       ((u:real),(v:real)) /\
+                                       (real_lt:real->real->bool)
+                                       ((real_of_int:int->real)
+                                       ((FST:int#int->int) (p:int#int)))
+                                       (u:real) /\
+                                       (real_lt:real->real->bool)
+                                       (u:real)
+                                       ((real_of_int:int->real)
+                                       ((int_add:int->int->int)
+                                        ((FST:int#int->int)
+                                        (p:int#int))
+                                       ((int_of_num:num->int)1))) /\
+                                       (real_lt:real->real->bool)
+                                       ((real_of_int:int->real)
+                                       ((SND:int#int->int) (p:int#int)))
+                                       (v:real) /\
+                                       (real_lt:real->real->bool)
+                                       (v:real)
+                                       ((real_of_int:int->real)
+                                       ((int_add:int->int->int)
+                                        ((SND:int#int->int)
+                                        (p:int#int))
+                                       ((int_of_num:num->int)1)))} INTER
+                  {(Z:num->real) | ?(u:real).
+                                       (Z:num->real) =
+                                       (jordan'point:real#real->num->real)
+                                       ((u:real),
+                                        (real_of_int:int->real) (a:int))})
+                 (u:num->real) [8];
+          (?(u':real) (v:real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real) ((u':real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u':real) /\
+               (real_lt:real->real->bool) (u':real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1)))) /\
+          (?(u':real).
+               (u:num->real) =
+               (jordan'point:real#real->num->real)
+               ((u':real),(real_of_int:int->real) (a:int)))
+          ==> (F:bool) [9]
+          proof
+            assume (?(u':real) (v:real).
+                        (u:num->real) =
+                        (jordan'point:real#real->num->real)
+                        ((u':real),(v:real)) /\
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        (u':real) /\
+                        (real_lt:real->real->bool) (u':real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((FST:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1))) /\
+                        (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        (v:real) /\
+                        (real_lt:real->real->bool) (v:real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((SND:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))) /\
+                   (?(u':real).
+                        (u:num->real) =
+                        (jordan'point:real#real->num->real)
+                        ((u':real),(real_of_int:int->real) (a:int))) [10];
+            (?(u':real).
+                 (u:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u':real),(real_of_int:int->real) (a:int)))
+            ==> (?(u':real) (v:real).
+                     (u:num->real) =
+                     (jordan'point:real#real->num->real)
+                     ((u':real),(v:real)) /\
+                     (real_lt:real->real->bool)
+                     ((real_of_int:int->real)
+                     ((FST:int#int->int) (p:int#int)))
+                     (u':real) /\
+                     (real_lt:real->real->bool) (u':real)
+                     ((real_of_int:int->real)
+                     ((int_add:int->int->int)
+                      ((FST:int#int->int) (p:int#int))
+                     ((int_of_num:num->int)1))) /\
+                     (real_lt:real->real->bool)
+                     ((real_of_int:int->real)
+                     ((SND:int#int->int) (p:int#int)))
+                     (v:real) /\
+                     (real_lt:real->real->bool) (v:real)
+                     ((real_of_int:int->real)
+                     ((int_add:int->int->int)
+                      ((SND:int#int->int) (p:int#int))
+                     ((int_of_num:num->int)1))))
+            ==> (F:bool) [11]
+            proof
+              assume ?(u':real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u':real),(real_of_int:int->real) (a:int)) [12];
+              assume ?(u':real) (v:real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u':real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u':real) /\
+                         (real_lt:real->real->bool) (u':real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) [13];
+              !(u':real).
+                  (u:num->real) =
+                  (jordan'point:real#real->num->real)
+                  ((u':real),(real_of_int:int->real) (a:int))
+                  ==> (F:bool) [14]
+              proof
+                let u' be real;
+                assume (u:num->real) =
+                       (jordan'point:real#real->num->real)
+                       ((u':real),(real_of_int:int->real) (a:int)) [15];
+                !(u'':real).
+                    (?(v:real).
+                         (u:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u'':real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u'':real) /\
+                         (real_lt:real->real->bool) (u'':real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))))
+                    ==> (F:bool) [16]
+                proof
+                  let u'' be real;
+                  assume ?(v:real).
+                             (u:num->real) =
+                             (jordan'point:real#real->num->real)
+                             ((u'':real),(v:real)) /\
+                             (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((FST:int#int->int) (p:int#int)))
+                             (u'':real) /\
+                             (real_lt:real->real->bool) (u'':real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((FST:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) /\
+                             (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((SND:int#int->int) (p:int#int)))
+                             (v:real) /\
+                             (real_lt:real->real->bool) (v:real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((SND:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [17];
+                  !(v:real).
+                      (u:num->real) =
+                      (jordan'point:real#real->num->real)
+                      ((u'':real),(v:real)) /\
+                      (real_lt:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((FST:int#int->int) (p:int#int)))
+                      (u'':real) /\
+                      (real_lt:real->real->bool) (u'':real)
+                      ((real_of_int:int->real)
+                      ((int_add:int->int->int)
+                       ((FST:int#int->int) (p:int#int))
+                      ((int_of_num:num->int)1))) /\
+                      (real_lt:real->real->bool)
+                      ((real_of_int:int->real)
+                      ((SND:int#int->int) (p:int#int)))
+                      (v:real) /\
+                      (real_lt:real->real->bool) (v:real)
+                      ((real_of_int:int->real)
+                      ((int_add:int->int->int)
+                       ((SND:int#int->int) (p:int#int))
+                      ((int_of_num:num->int)1)))
+                      ==> (F:bool) [18]
+                  proof
+                    let v be real;
+                    assume (u:num->real) =
+                           (jordan'point:real#real->num->real)
+                           ((u'':real),(v:real)) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((FST:int#int->int) (p:int#int)))
+                           (u'':real) /\
+                           (real_lt:real->real->bool) (u'':real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((FST:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) /\
+                           (real_lt:real->real->bool)
+                           ((real_of_int:int->real)
+                           ((SND:int#int->int) (p:int#int)))
+                           (v:real) /\
+                           (real_lt:real->real->bool) (v:real)
+                           ((real_of_int:int->real)
+                           ((int_add:int->int->int)
+                            ((SND:int#int->int) (p:int#int))
+                           ((int_of_num:num->int)1))) [19];
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u'':real),(v:real))
+                    ==> (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((FST:int#int->int) (p:int#int)))
+                        (u'':real)
+                    ==> (real_lt:real->real->bool) (u'':real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((FST:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))
+                    ==> (real_lt:real->real->bool)
+                        ((real_of_int:int->real)
+                        ((SND:int#int->int) (p:int#int)))
+                        (v:real)
+                    ==> (real_lt:real->real->bool) (v:real)
+                        ((real_of_int:int->real)
+                        ((int_add:int->int->int)
+                         ((SND:int#int->int) (p:int#int))
+                        ((int_of_num:num->int)1)))
+                    ==> (F:bool) [20]
+                    proof
+                      assume (u:num->real) =
+                             (jordan'point:real#real->num->real)
+                             ((u'':real),(v:real)) [21];
+                      assume (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((FST:int#int->int) (p:int#int)))
+                             (u'':real) [22];
+                      assume (real_lt:real->real->bool) (u'':real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((FST:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [23];
+                      assume (real_lt:real->real->bool)
+                             ((real_of_int:int->real)
+                             ((SND:int#int->int) (p:int#int)))
+                             (v:real) [24];
+                      assume (real_lt:real->real->bool) (v:real)
+                             ((real_of_int:int->real)
+                             ((int_add:int->int->int)
+                              ((SND:int#int->int) (p:int#int))
+                             ((int_of_num:num->int)1))) [25];
+                      (jordan'point:real#real->num->real)
+                      ((u'':real),(v:real)) =
+                      (jordan'point:real#real->num->real)
+                      ((u':real),(real_of_int:int->real) (a:int))
+                      ==> (F:bool) [26]
+                      proof
+                        assume (jordan'point:real#real->num->real)
+                               ((u'':real),(v:real)) =
+                               (jordan'point:real#real->num->real)
+                               ((u':real),
+                                (real_of_int:int->real) (a:int)) [27];
+                        (u'':real) = (u':real) /\
+                        (v:real) = (real_of_int:int->real) (a:int)
+                        ==> (F:bool) [28]
+                        proof
+                          assume (u'':real) = (u':real) /\
+                                 (v:real) =
+                                 (real_of_int:int->real) (a:int) [29];
+                          (real_lt:real->real->bool)
+                          ((real_of_int:int->real) (a:int))
+                          ((real_of_int:int->real)
+                          ((int_add:int->int->int)
+                           ((SND:int#int->int) (p:int#int))
+                          ((int_of_num:num->int)1)))
+                          ==> (F:bool) [30]
+                          proof
+                            assume (real_lt:real->real->bool)
+                                   ((real_of_int:int->real) (a:int))
+                                   ((real_of_int:int->real)
+                                   ((int_add:int->int->int)
+                                    ((SND:int#int->int) (p:int#int))
+                                   ((int_of_num:num->int)1))) [31];
+                            (real_lt:real->real->bool)
+                            ((real_of_int:int->real)
+                            ((SND:int#int->int) (p:int#int)))
+                            ((real_of_int:int->real) (a:int))
+                            ==> (F:bool) [32]
+                            proof
+                              assume (real_lt:real->real->bool)
+                                     ((real_of_int:int->real)
+                                     ((SND:int#int->int) (p:int#int)))
+                                     ((real_of_int:int->real) (a:int)) [33];
+                              (int_le:int->int->bool) (a:int)
+                              ((SND:int#int->int) (p:int#int))
+                              ==> (F:bool) [34]
+                              proof
+                                assume (int_le:int->int->bool) (a:int)
+                                       ((SND:int#int->int) (p:int#int)) [35];
+                                (real_le:real->real->bool)
+                                ((real_of_int:int->real) (a:int))
+                                ((real_of_int:int->real)
+                                ((SND:int#int->int) (p:int#int)))
+                                ==> (F:bool) [36]
+                                proof
+                                  assume (real_le:real->real->bool)
+                                         ((real_of_int:int->real)
+                                         (a:int))
+                                         ((real_of_int:int->real)
+                                         ((SND:int#int->int)
+                                         (p:int#int))) [37];
+                                  (real_lt:real->real->bool)
+                                  ((real_of_int:int->real)
+                                  ((SND:int#int->int) (p:int#int)))
+                                  ((real_of_int:int->real) (a:int))
+                                  ==> (real_le:real->real->bool)
+                                      ((real_of_int:int->real) (a:int))
+                                      ((real_of_int:int->real)
+                                      ((SND:int#int->int) (p:int#int)))
+                                  ==> (F:bool) [38]
+                                    by MIZ3_HOL_CONTEXT ["Z-3"; "Z-2"; "Z-1"; "Z-0"] (REAL_ARITH_TAC),23,22,21,29;
+                                  (real_le:real->real->bool)
+                                  ((real_of_int:int->real) (a:int))
+                                  ((real_of_int:int->real)
+                                  ((SND:int#int->int) (p:int#int)))
+                                  ==> (F:bool) [39]
+                                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-4"] 1 (UND 4),23,22,21,29,33,38;
+                                  (F:bool) [40]
+                                    by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-4"; "Z-5"] 1 (UND 5),23,22,21,29,33,37,39;
+                                qed
+                                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),23,22,21,29,33,37,40;
+                                (F:bool) [41]
+                                  by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-4"; "Z-5"] 1 (USE 5 (REWRITE_RULE [int_le])),23,22,21,29,33,35,36;
+                              qed
+                                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-4"; ""] 1 (!EVERY_STEP_TAC),23,22,21,29,33,35,41;
+                              (F:bool) [42]
+                                by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-5"; "Z-4"] 1 (USE 5 (REWRITE_RULE [GSYM int_lt; int_lt_suc_le])),23,22,21,29,31,33,34;
+                            qed
+                              by MIZ3_HOL_BRANCHES ["Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-5"; ""] 1 (!EVERY_STEP_TAC),23,22,21,29,31,33,42;
+                            (F:bool) [43]
+                              by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"; "Z-5"] 1 (REWR 4),24,23,22,21,29,31,32;
+                          qed
+                            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"; ""] 1 (!EVERY_STEP_TAC),24,23,22,21,29,31,43;
+                          (F:bool) [44]
+                            by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (REWR 5),25,24,23,22,21,29,30;
+                        qed
+                          by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),25,24,23,22,21,29,44;
+                        (F:bool) [45]
+                          by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (USE 0 (REWRITE_RULE [point_inj; PAIR_EQ])),25,24,23,22,21,27,28;
+                      qed
+                        by MIZ3_HOL_BRANCHES ["Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),25,24,23,22,21,27,45;
+                      (F:bool) [46]
+                        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"] 1 (REWR 0),15,25,24,23,22,21,26;
+                    qed
+                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-5"; "Z-4"; "Z-3"; "Z-2"; "Z-1"] 1 (!EVERY_STEP_TAC),15,25,24,23,22,21,46;
+                    (u:num->real) =
+                    (jordan'point:real#real->num->real)
+                    ((u'':real),(v:real)) /\
+                    (real_lt:real->real->bool)
+                    ((real_of_int:int->real)
+                    ((FST:int#int->int) (p:int#int)))
+                    (u'':real) /\
+                    (real_lt:real->real->bool) (u'':real)
+                    ((real_of_int:int->real)
+                    ((int_add:int->int->int)
+                     ((FST:int#int->int) (p:int#int))
+                    ((int_of_num:num->int)1))) /\
+                    (real_lt:real->real->bool)
+                    ((real_of_int:int->real)
+                    ((SND:int#int->int) (p:int#int)))
+                    (v:real) /\
+                    (real_lt:real->real->bool) (v:real)
+                    ((real_of_int:int->real)
+                    ((int_add:int->int->int)
+                     ((SND:int#int->int) (p:int#int))
+                    ((int_of_num:num->int)1)))
+                    ==> (F:bool) [47]
+                      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (DISCH_ALL_TAC),15,20;
+                    (F:bool) [48]
+                      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (UND 1),15,19,47;
+                  qed
+                    by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),15,19,48;
+                  (F:bool) [49]
+                    by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (CHO 1),15,17,18;
+                qed
+                  by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),15,17,49;
+                (F:bool) [50]
+                  by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 1),13,15,16;
+              qed
+                by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),13,15,50;
+              (F:bool) [51]
+                by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (CHO 0),13,12,14;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""] 1 (!EVERY_STEP_TAC),13,12,51;
+            (F:bool) [52] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (AND 0),10,11;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),10,52;
+          (F:bool) [53]
+            by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [INTER; IN; IN_ELIM_THM'])),8,9;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),8,53;
+        (F:bool) [54] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),6,7;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),6,54;
+      (F:bool) [55]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [EMPTY_EXISTS; IN])),4,5;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),4,55;
+    {(Z:num->real) | ?(u:real) (v:real).
+                         (Z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u:real),(v:real)) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((FST:int#int->int) (p:int#int)))
+                         (u:real) /\
+                         (real_lt:real->real->bool) (u:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((FST:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1))) /\
+                         (real_lt:real->real->bool)
+                         ((real_of_int:int->real)
+                         ((SND:int#int->int) (p:int#int)))
+                         (v:real) /\
+                         (real_lt:real->real->bool) (v:real)
+                         ((real_of_int:int->real)
+                         ((int_add:int->int->int)
+                          ((SND:int#int->int) (p:int#int))
+                         ((int_of_num:num->int)1)))} INTER
+    {(Z:num->real) | ?(u:real).
+                         (Z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         ((u:real),(real_of_int:int->real) (a:int))} =
+    {} [56] by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),56;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [squ; row]),2;
+|miz}))]);;
   (* }}} *)
 
 let pointI_row = prove_by_refinement(
   `!p.   (row (SND p)) (pointI p)`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[row;pointI;IN_ELIM_THM' ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1846:4:pointI_row:0", {miz|forall p. row (SND p) (pointI p)
+proof
+  let p be int#int;
+  exists u.
+      point (real_of_int (FST p),real_of_int (SND p)) =
+      point (u,real_of_int (SND p)) [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [row; pointI; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let pointI_col = prove_by_refinement(
   `!p.   (col (FST p)) (pointI p)`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[col;pointI;IN_ELIM_THM' ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1856:4:pointI_col:0", {miz|forall p. col (FST p) (pointI p)
+proof
+  let p be int#int;
+  exists v.
+      point (real_of_int (FST p),real_of_int (SND p)) =
+      point (real_of_int (FST p),v) [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [col; pointI; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let square_v_edge = prove_by_refinement(
   `!p q. (squ p INTER v_edge q = EMPTY)`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  TYPE_THEN `squ p INTER v_edge q SUBSET squ p INTER col (FST q)` SUBGOAL_TAC;
-  REWRITE_TAC[SUBSET_INTER];
-  MESON_TAC[SUB_IMP_INTER;v_edge_col;SUBSET_REFL];
-  REWRITE_TAC[square_col;SUBSET_EMPTY ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1866:4:square_v_edge:0", {miz|forall p q. squ p INTER v_edge q = {}
+proof
+  let p q be int#int;
+  squ p INTER v_edge q SUBSET squ p INTER col (FST q) [first]
+  proof
+    squ p INTER v_edge q SUBSET squ p /\
+    squ p INTER v_edge q SUBSET col (FST q) [sufficient] by MESON_TAC [SUB_IMP_INTER; v_edge_col; SUBSET_REFL];
+  qed by REWRITE_TAC [SUBSET_INTER], sufficient;
+  squ p INTER v_edge q SUBSET squ p INTER col (FST q)
+  ==> squ p INTER v_edge q = {} [second] by REWRITE_TAC [square_col; SUBSET_EMPTY];
+qed by TYPE_THEN `squ p INTER v_edge q SUBSET squ p INTER col (FST q)`
+  SUBGOAL_TAC, first, second;
+|miz}))]);;
   (* }}} *)
 
 let square_h_edge = prove_by_refinement(
   `!p q. (squ p INTER h_edge q = EMPTY)`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  TYPE_THEN `squ p INTER h_edge q SUBSET squ p INTER row (SND  q)` SUBGOAL_TAC;
-  REWRITE_TAC[SUBSET_INTER];
-  MESON_TAC[SUB_IMP_INTER;h_edge_row;SUBSET_REFL];
-  REWRITE_TAC[square_row;SUBSET_EMPTY ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1878:4:square_h_edge:0", {miz|forall p q. squ p INTER h_edge q = {}
+proof
+  let p q be int#int;
+  squ p INTER h_edge q SUBSET squ p INTER row (SND q) [first]
+  proof
+    squ p INTER h_edge q SUBSET squ p /\
+    squ p INTER h_edge q SUBSET row (SND q) [sufficient] by MESON_TAC [SUB_IMP_INTER; h_edge_row; SUBSET_REFL];
+  qed by REWRITE_TAC [SUBSET_INTER], sufficient;
+  squ p INTER h_edge q SUBSET squ p INTER row (SND q)
+  ==> squ p INTER h_edge q = {} [second] by REWRITE_TAC [square_row; SUBSET_EMPTY];
+qed by TYPE_THEN `squ p INTER h_edge q SUBSET squ p INTER row (SND  q)`
+  SUBGOAL_TAC, first, second;
+|miz}))]);;
   (* }}} *)
 
 let square_pointI = prove_by_refinement(
   `!p q. ~(squ p (pointI q))`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  TYPE_THEN `q` (fun t -> ASSUME_TAC (SPEC t pointI_col));
-  TYPEL_THEN [`p`;`FST q`] (fun t -> MP_TAC (SPECL t square_col));
-  REWRITE_TAC[INTER;IN;];
-  IMATCH_MP_TAC  (TAUT `(a ==> ~b) ==> (b ==> ~ a)`);
-  DISCH_TAC;
-  REWRITE_TAC[EMPTY_EXISTS;IN ];
-  TYPE_THEN `pointI q` EXISTS_TAC;
-  ASM_REWRITE_TAC[IN_ELIM_THM'];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1890:4:square_pointI:0", {miz|forall p q. ~squ p (pointI q)
+proof
+  let p q be int#int;
+  now [sufficient]
+    assume col (FST q) (pointI q) [hyp];
+    thus ~squ p (pointI q)
+    proof
+      squ p (pointI q) ==> ~({x | squ p x /\ col (FST q) x} = {}) [sufficient4]
+      proof
+        assume squ p (pointI q) [hyp2];
+        exists u. squ p u /\ col (FST q) u [sufficient5]
+        proof
+          take pointI q;
+        qed by ASM_REWRITE_TAC [IN_ELIM_THM'], hyp, hyp2;
+      qed by REWRITE_TAC [EMPTY_EXISTS; IN], sufficient5;
+      {x | squ p x /\ col (FST q) x} = {} ==> ~squ p (pointI q) [sufficient3] by IMATCH_MP_TAC (TAUT `(a ==> ~b) ==> (b ==> ~ a)`), hyp, sufficient4;
+      squ p INTER col (FST q) = {} ==> ~squ p (pointI q) [sufficient2] by REWRITE_TAC [INTER; IN], sufficient3;
+    qed by TYPEL_THEN [`p`; `FST q`]
+      (fun t -> MP_TAC (SPECL t square_col)), hyp, sufficient2;
+  end;
+qed by TYPE_THEN `q` (fun t -> ASSUME_TAC (SPEC t pointI_col)), sufficient;
+|miz}))]);;
   (* }}} *)
 
 let square_floor0 = prove_by_refinement(
   `!p. (squ p SUBSET { z | (floor (z 0)) = (FST p) })`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM';squ];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  UND 0;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[coord01;floor_range];
-  UND 1;
-  UND 2;
-  REWRITE_TAC[int_add_th;int_of_num_th];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1906:4:square_floor0:0", {miz|!(p:int#int).
+    (jordan'squ:int#int->(num->real)->bool) (p:int#int) SUBSET
+    {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 0) =
+                     (FST:int#int->int) (p:int#int)} [1]
+proof
+  let p be int#int;
+  !(x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))))
+      ==> (jordan'floor:real->int) ((x:num->real) 0) =
+          (FST:int#int->int) (p:int#int) [2]
+  proof
+    let x be num->real;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+             (u:real) /\
+             (real_lt:real->real->bool) (u:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+             (v:real) /\
+             (real_lt:real->real->bool) (v:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))))
+        ==> (jordan'floor:real->int) ((x:num->real) 0) =
+            (FST:int#int->int) (p:int#int) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+                 (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) /\
+                 (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) /\
+                 (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1)))
+          ==> (jordan'floor:real->int) ((x:num->real) 0) =
+              (FST:int#int->int) (p:int#int) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real))
+        ==> (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+            (u:real)
+        ==> (real_lt:real->real->bool) (u:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1)))
+        ==> (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+            (v:real)
+        ==> (real_lt:real->real->bool) (v:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1)))
+        ==> (jordan'floor:real->int) ((x:num->real) 0) =
+            (FST:int#int->int) (p:int#int) [8]
+        proof
+          assume (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) [9];
+          assume (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) [10];
+          assume (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [11];
+          assume (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) [12];
+          assume (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [13];
+          (real_lt:real->real->bool) (u:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real) /\
+              (real_lt:real->real->bool) (u:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [14]
+            by MIZ3_HOL_CONTEXT ["Z-4"; "Z-3"; "Z-0"] (REAL_ARITH_TAC),13,12,9;
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1)))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real) /\
+              (real_lt:real->real->bool) (u:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [15]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-0"] 1 (REWRITE_TAC [int_add_th; int_of_num_th]),13,12,9,14;
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((FST:int#int->int) (p:int#int)))
+              (u:real) /\
+              (real_lt:real->real->bool) (u:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [16]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-0"] 1 (UND 2),13,12,11,9,15;
+          (real_le:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1)) [17]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (UND 1),13,12,11,10,9,16;
+          (jordan'floor:real->int) ((x:num->real) 0) =
+          (FST:int#int->int) (p:int#int) [18]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (ASM_REWRITE_TAC [coord01; floor_range]),13,12,11,10,9,17;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),13,12,11,10,9,18;
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        (u:real) /\
+        (real_lt:real->real->bool) (u:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1))) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1)))
+        ==> (jordan'floor:real->int) ((x:num->real) 0) =
+            (FST:int#int->int) (p:int#int) [19]
+          by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),8;
+        (jordan'floor:real->int) ((x:num->real) 0) =
+        (FST:int#int->int) (p:int#int) [20]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),7,19;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,20;
+      (jordan'floor:real->int) ((x:num->real) 0) =
+      (FST:int#int->int) (p:int#int) [21]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,21;
+    (jordan'floor:real->int) ((x:num->real) 0) =
+    (FST:int#int->int) (p:int#int) [22]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,22;
+  (jordan'squ:int#int->(num->real)->bool) (p:int#int) SUBSET
+  {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 0) =
+                   (FST:int#int->int) (p:int#int)} [23]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; IN_ELIM_THM'; squ]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),23;
+|miz}))]);;
   (* }}} *)
 
 let square_floor1 = prove_by_refinement(
   `!p. (squ p SUBSET { z | (floor (z 1)) = (SND p) })`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM';squ];
-  DISCH_ALL_TAC;
-  CHO 0;
-  CHO 0;
-  UND 0;
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[coord01;floor_range];
-  UND 3;
-  UND 4;
-  REWRITE_TAC[int_add_th;int_of_num_th];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1925:4:square_floor1:0", {miz|!(p:int#int).
+    (jordan'squ:int#int->(num->real)->bool) (p:int#int) SUBSET
+    {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 1) =
+                     (SND:int#int->int) (p:int#int)} [1]
+proof
+  let p be int#int;
+  !(x:num->real).
+      (?(u:real) (v:real).
+           (x:num->real) =
+           (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+           (u:real) /\
+           (real_lt:real->real->bool) (u:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))) /\
+           (real_lt:real->real->bool)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+           (v:real) /\
+           (real_lt:real->real->bool) (v:real)
+           ((real_of_int:int->real)
+           ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+           ((int_of_num:num->int)1))))
+      ==> (jordan'floor:real->int) ((x:num->real) 1) =
+          (SND:int#int->int) (p:int#int) [2]
+  proof
+    let x be num->real;
+    assume ?(u:real) (v:real).
+               (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int)
+                ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) [3];
+    !(u:real).
+        (?(v:real).
+             (x:num->real) =
+             (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+             (u:real) /\
+             (real_lt:real->real->bool) (u:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))) /\
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+             (v:real) /\
+             (real_lt:real->real->bool) (v:real)
+             ((real_of_int:int->real)
+             ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+             ((int_of_num:num->int)1))))
+        ==> (jordan'floor:real->int) ((x:num->real) 1) =
+            (SND:int#int->int) (p:int#int) [4]
+    proof
+      let u be real;
+      assume ?(v:real).
+                 (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) /\
+                 (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) /\
+                 (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) /\
+                 (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [5];
+      !(v:real).
+          (x:num->real) =
+          (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+          (u:real) /\
+          (real_lt:real->real->bool) (u:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1))) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1)))
+          ==> (jordan'floor:real->int) ((x:num->real) 1) =
+              (SND:int#int->int) (p:int#int) [6]
+      proof
+        let v be real;
+        assume (x:num->real) =
+               (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+               (u:real) /\
+               (real_lt:real->real->bool) (u:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) /\
+               (real_lt:real->real->bool)
+               ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+               (v:real) /\
+               (real_lt:real->real->bool) (v:real)
+               ((real_of_int:int->real)
+               ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+               ((int_of_num:num->int)1))) [7];
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real))
+        ==> (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+            (u:real)
+        ==> (real_lt:real->real->bool) (u:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1)))
+        ==> (real_lt:real->real->bool)
+            ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+            (v:real)
+        ==> (real_lt:real->real->bool) (v:real)
+            ((real_of_int:int->real)
+            ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+            ((int_of_num:num->int)1)))
+        ==> (jordan'floor:real->int) ((x:num->real) 1) =
+            (SND:int#int->int) (p:int#int) [8]
+        proof
+          assume (x:num->real) =
+                 (jordan'point:real#real->num->real)
+                 ((u:real),(v:real)) [9];
+          assume (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((FST:int#int->int) (p:int#int)))
+                 (u:real) [10];
+          assume (real_lt:real->real->bool) (u:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((FST:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [11];
+          assume (real_lt:real->real->bool)
+                 ((real_of_int:int->real)
+                 ((SND:int#int->int) (p:int#int)))
+                 (v:real) [12];
+          assume (real_lt:real->real->bool) (v:real)
+                 ((real_of_int:int->real)
+                 ((int_add:int->int->int)
+                  ((SND:int#int->int) (p:int#int))
+                 ((int_of_num:num->int)1))) [13];
+          (real_lt:real->real->bool) (v:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real) /\
+              (real_lt:real->real->bool) (v:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [14]
+            by MIZ3_HOL_CONTEXT ["Z-2"; "Z-1"; "Z-0"] (REAL_ARITH_TAC),11,10,9;
+          (real_lt:real->real->bool) (v:real)
+          ((real_of_int:int->real)
+          ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+          ((int_of_num:num->int)1)))
+          ==> (real_lt:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real) /\
+              (real_lt:real->real->bool) (v:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [15]
+            by MIZ3_HOL_BRANCHES ["Z-2"; "Z-1"; "Z-0"] 1 (REWRITE_TAC [int_add_th; int_of_num_th]),11,10,9,14;
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real)
+          ==> (real_le:real->real->bool)
+              ((real_of_int:int->real)
+              ((SND:int#int->int) (p:int#int)))
+              (v:real) /\
+              (real_lt:real->real->bool) (v:real)
+              ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((SND:int#int->int) (p:int#int)))
+              ((real_of_num:num->real)1)) [16]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-2"; "Z-1"; "Z-0"] 1 (UND 4),13,11,10,9,15;
+          (real_le:real->real->bool)
+          ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          (v:real) /\
+          (real_lt:real->real->bool) (v:real)
+          ((real_add:real->real->real)
+           ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+          ((real_of_num:num->real)1)) [17]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (UND 3),13,12,11,10,9,16;
+          (jordan'floor:real->int) ((x:num->real) 1) =
+          (SND:int#int->int) (p:int#int) [18]
+            by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (ASM_REWRITE_TAC [coord01; floor_range]),13,12,11,10,9,17;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-4"; "Z-3"; "Z-2"; "Z-1"; "Z-0"] 1 (!EVERY_STEP_TAC),13,12,11,10,9,18;
+        (x:num->real) =
+        (jordan'point:real#real->num->real) ((u:real),(v:real)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((FST:int#int->int) (p:int#int)))
+        (u:real) /\
+        (real_lt:real->real->bool) (u:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((FST:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1))) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real) ((SND:int#int->int) (p:int#int)))
+        (v:real) /\
+        (real_lt:real->real->bool) (v:real)
+        ((real_of_int:int->real)
+        ((int_add:int->int->int) ((SND:int#int->int) (p:int#int))
+        ((int_of_num:num->int)1)))
+        ==> (jordan'floor:real->int) ((x:num->real) 1) =
+            (SND:int#int->int) (p:int#int) [19]
+          by MIZ3_HOL_BRANCHES [] 1 (DISCH_ALL_TAC),8;
+        (jordan'floor:real->int) ((x:num->real) 1) =
+        (SND:int#int->int) (p:int#int) [20]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (UND 0),7,19;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,20;
+      (jordan'floor:real->int) ((x:num->real) 1) =
+      (SND:int#int->int) (p:int#int) [21]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,21;
+    (jordan'floor:real->int) ((x:num->real) 1) =
+    (SND:int#int->int) (p:int#int) [22]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),3,4;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,22;
+  (jordan'squ:int#int->(num->real)->bool) (p:int#int) SUBSET
+  {(z:num->real) | (jordan'floor:real->int) ((z:num->real) 1) =
+                   (SND:int#int->int) (p:int#int)} [23]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; IN; IN_ELIM_THM'; squ]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),23;
+|miz}))]);;
   (* }}} *)
 
 let square_square = prove_by_refinement(
   `!p q. ~(squ p INTER squ q = {}) ==> (squ p = squ q)`,
   (* {{{ proof *)
-  [
-  MP_TAC square_floor0;
-  MP_TAC square_floor1;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM';INTER;EMPTY_EXISTS  ];
-  DISCH_ALL_TAC;
-  REP_GEN_TAC;
-  DISCH_THEN CHOOSE_TAC;
-  TYPE_THEN `p = q` SUBGOAL_TAC;
-  ONCE_REWRITE_TAC [GSYM PAIR];
-  REWRITE_TAC[PAIR_EQ];
-  ASM_MESON_TAC[];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1944:4:square_square:0", {miz|forall p q. ~(squ p INTER squ q = {}) ==> squ p = squ q
+proof
+  (forall p x. squ p x ==> floor (x 1) = SND p)
+  ==> (forall p x. squ p x ==> floor (x 0) = FST p)
+  ==> (forall p q. (exists u. squ p u /\ squ q u) ==> squ p = squ q) [sufficient3]
+  proof
+    assume forall p x. squ p x ==> floor (x 1) = SND p [hyp];
+    assume forall p x. squ p x ==> floor (x 0) = FST p [hyp2];
+    let p q be int#int;
+    assume exists u. squ p u /\ squ q u [given];
+    consider u such that squ p u /\ squ q u [given_fact] by MESON_TAC, given;
+    p = q [first]
+    proof
+      FST p = FST q /\ SND p = SND q [sufficient5] by ASM_MESON_TAC [], hyp, hyp2, given_fact;
+      FST p,SND p = FST q,SND q [sufficient4] by REWRITE_TAC [PAIR_EQ], sufficient5;
+    qed by ONCE_REWRITE_TAC [GSYM PAIR], sufficient4;
+    p = q ==> squ p = squ q [second] by MESON_TAC [], hyp, hyp2, given_fact;
+  qed by TYPE_THEN `p = q` SUBGOAL_TAC, hyp, hyp2, given_fact, first, second;
+  (forall p. squ p SUBSET {z | floor (z 1) = SND p})
+  ==> (forall p. squ p SUBSET {z | floor (z 0) = FST p})
+  ==> (forall p q. ~(squ p INTER squ q = {}) ==> squ p = squ q) [sufficient2] by REWRITE_TAC [SUBSET; IN; IN_ELIM_THM'; INTER; EMPTY_EXISTS], sufficient3;
+  (forall p. squ p SUBSET {z | floor (z 0) = FST p})
+  ==> (forall p q. ~(squ p INTER squ q = {}) ==> squ p = squ q) [sufficient] by MP_TAC square_floor1, sufficient2;
+qed by MP_TAC square_floor0, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let square_disj = prove_by_refinement(
   `!p q. ~(squ p INTER squ q = EMPTY) <=> (p = q)`,
   (* {{{ proof *)
-  [
-  MP_TAC square_floor0;
-  MP_TAC square_floor1;
-  REWRITE_TAC[SUBSET;IN;IN_ELIM_THM';INTER;EMPTY_EXISTS  ];
-  DISCH_ALL_TAC;
-  REP_GEN_TAC;
-  EQ_TAC;
-  DISCH_THEN CHOOSE_TAC;
-  ONCE_REWRITE_TAC [GSYM PAIR];
-  REWRITE_TAC[PAIR_EQ];
-  ASM_MESON_TAC[];
-  DISCH_THEN_REWRITE;
-  REWRITE_TAC[squ];
-  NAME_CONFLICT_TAC;
-  CONV_TAC (dropq_conv "u");
-  TYPE_THEN `real_of_int (FST q) + (&.1/(&.2))` EXISTS_TAC;
-  TYPE_THEN `real_of_int (SND q) + (&.1/(&.2))` EXISTS_TAC;
-  REWRITE_TAC[int_suc];
-  TYPE_THEN `a = real_of_int(FST q)` ABBREV_TAC;
-(*** Modified by JRH since ABBREV_TAC now forbids existing variables
-  TYPE_THEN `a = real_of_int(SND  q)` ABBREV_TAC;
- ****)
-  TYPE_THEN `a' = real_of_int(SND  q)` ABBREV_TAC;
-  MP_TAC (REAL_RAT_REDUCE_CONV `&.0 < &.1/(&.2) /\ (&.1/(&.2)) < &.1`);
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:1962:4:square_disj:0", {miz|forall p q. ~(squ p INTER squ q = {}) <=> p = q
+proof
+  (forall p x. squ p x ==> floor (x 1) = SND p)
+  ==> (forall p x. squ p x ==> floor (x 0) = FST p)
+  ==> (forall p q. (exists u. squ p u /\ squ q u) <=> p = q) [sufficient3]
+  proof
+    assume forall p x. squ p x ==> floor (x 1) = SND p [hyp];
+    assume forall p x. squ p x ==> floor (x 0) = FST p [hyp2];
+    let p q be int#int;
+    (exists u. squ p u /\ squ q u) ==> p = q [forward]
+    proof
+      assume exists u. squ p u /\ squ q u [given];
+      consider u such that squ p u /\ squ q u [given_fact] by MESON_TAC, given;
+      FST p = FST q /\ SND p = SND q [sufficient5] by ASM_MESON_TAC [], hyp, hyp2, given_fact;
+      FST p,SND p = FST q,SND q [sufficient4] by REWRITE_TAC [PAIR_EQ], sufficient5;
+    qed by ONCE_REWRITE_TAC [GSYM PAIR], sufficient4;
+    p = q ==> (exists u. squ p u /\ squ q u) [backward]
+    proof
+      exists u' v.
+          real_of_int (FST q) < u' /\
+          u' < real_of_int (FST q +: &:1) /\
+          real_of_int (SND q) < v /\
+          v < real_of_int (SND q +: &:1) [sufficient8]
+      proof
+        take real_of_int (FST q) + &1 / &2;
+        take real_of_int (SND q) + &1 / &2;
+        now [sufficient10]
+          let a be real;
+          assume real_of_int (FST q) = a [hyp3];
+          thus a < a + &1 / &2 /\
+          a + &1 / &2 < a + &1 /\
+          real_of_int (SND q) < real_of_int (SND q) + &1 / &2 /\
+          real_of_int (SND q) + &1 / &2 < real_of_int (SND q) + &1
+          proof
+            now [sufficient11]
+              let a' be real;
+              assume real_of_int (SND q) = a' [hyp4];
+              thus a < a + &1 / &2 /\
+              a + &1 / &2 < a + &1 /\
+              a' < a' + &1 / &2 /\
+              a' + &1 / &2 < a' + &1
+              proof
+                (&0 < &1 / &2 /\ &1 / &2 < &1 <=> true)
+                ==> a < a + &1 / &2 /\
+                    a + &1 / &2 < a + &1 /\
+                    a' < a' + &1 / &2 /\
+                    a' + &1 / &2 < a' + &1 [sufficient12] by REAL_ARITH_TAC, hyp, hyp2, hyp3, hyp4;
+              qed by MP_TAC
+                (REAL_RAT_REDUCE_CONV `&.0 < &.1/(&.2) /\ (&.1/(&.2)) < &.1`), hyp, hyp2, hyp3, hyp4, sufficient12;
+            end;
+          qed by TYPE_THEN `a' = real_of_int(SND  q)` ABBREV_TAC, hyp, hyp2, hyp3, sufficient11;
+        end;
+        real_of_int (FST q) < real_of_int (FST q) + &1 / &2 /\
+        real_of_int (FST q) + &1 / &2 < real_of_int (FST q) + &1 /\
+        real_of_int (SND q) < real_of_int (SND q) + &1 / &2 /\
+        real_of_int (SND q) + &1 / &2 < real_of_int (SND q) + &1 [sufficient9] by TYPE_THEN `a = real_of_int(FST q)` ABBREV_TAC, hyp, hyp2, sufficient10;
+      qed by REWRITE_TAC [int_suc], sufficient9;
+      exists u u' v.
+          u = point (u',v) /\
+          real_of_int (FST q) < u' /\
+          u' < real_of_int (FST q +: &:1) /\
+          real_of_int (SND q) < v /\
+          v < real_of_int (SND q +: &:1) [sufficient7] by CONV_TAC (dropq_conv "u"), hyp, hyp2, sufficient8;
+      exists u. squ q u [sufficient6] by REWRITE_TAC [squ], sufficient7;
+    qed by DISCH_THEN_REWRITE, hyp, hyp2, sufficient6;
+  qed by EQ_TAC, forward, backward;
+  (forall p. squ p SUBSET {z | floor (z 1) = SND p})
+  ==> (forall p. squ p SUBSET {z | floor (z 0) = FST p})
+  ==> (forall p q. ~(squ p INTER squ q = {}) <=> p = q) [sufficient2] by REWRITE_TAC [SUBSET; IN; IN_ELIM_THM'; INTER; EMPTY_EXISTS], sufficient3;
+  (forall p. squ p SUBSET {z | floor (z 0) = FST p})
+  ==> (forall p q. ~(squ p INTER squ q = {}) <=> p = q) [sufficient] by MP_TAC square_floor1, sufficient2;
+qed by MP_TAC square_floor0, sufficient;
+|miz}))]);;
   (* }}} *)
 
 
@@ -2004,20 +10588,52 @@ let cell_rules = prove_by_refinement(
   `!p. cell {(pointI p)} /\ (cell (h_edge p)) /\
       (cell (v_edge p)) /\ (cell (squ p))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[cell;IN_ELIM_THM';];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2003:4:cell_rules:0", {miz|!p. (cell {pointI p} /\ cell (h_edge p) /\ cell (v_edge p) /\ cell (squ p))
+proof
+  forall p.
+      (exists p'.
+           {pointI p} = {pointI p'} \/
+           {pointI p} = h_edge p' \/
+           {pointI p} = v_edge p' \/
+           {pointI p} = squ p') /\
+      (exists p'.
+           h_edge p = {pointI p'} \/
+           h_edge p = h_edge p' \/
+           h_edge p = v_edge p' \/
+           h_edge p = squ p') /\
+      (exists p'.
+           v_edge p = {pointI p'} \/
+           v_edge p = h_edge p' \/
+           v_edge p = v_edge p' \/
+           v_edge p = squ p') /\
+      (exists p'.
+           squ p = {pointI p'} \/
+           squ p = h_edge p' \/
+           squ p = v_edge p' \/
+           squ p = squ p') [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [cell; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let cell_mem = prove_by_refinement(
   `!C. (cell C) <=> (?p. C = ({(pointI p)})) \/ (?p. C = h_edge p) \/
     (?p. C = v_edge p) \/ (?p. C = squ p)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[cell;IN_ELIM_THM'];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2013:4:cell_mem:0", {miz|!C. (cell C <=>
+(exists p. C = {pointI p}) \/
+(exists p. C = h_edge p) \/
+(exists p. C = v_edge p) \/
+(exists p. C = squ p))
+proof
+  forall C.
+      (exists p.
+           C = {pointI p} \/ C = h_edge p \/ C = v_edge p \/ C = squ p) <=>
+      (exists p. C = {pointI p}) \/
+      (exists p. C = h_edge p) \/
+      (exists p. C = v_edge p) \/
+      (exists p. C = squ p) [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [cell; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let square_domain = prove_by_refinement(
@@ -2027,20 +10643,865 @@ let square_domain = prove_by_refinement(
         (v_edge p) UNION
         (squ p) ))) (point z) `,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  LET_TAC;
-  REWRITE_TAC[UNION;IN;IN_ELIM_THM' ];
-  REWRITE_TAC[pointI;h_edge;v_edge;squ;int_add_th;int_of_num_th;IN_ELIM_THM';INSERT;EMPTY;point_inj;Q_POINT ];
-  ASSUME_TAC floor_ineq;
-  TYPE_THEN `FST z` (WITH 0 o SPEC);
-  TSPEC `SND z` 0;
-  UND 0;
-  UND 1;
-  REWRITE_TAC[PAIR_LEMMAv2];
-  REWRITE_TAC[REAL_ARITH `(a <= b) <=> ((a = b) \/ (a < b))`];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2023:4:square_domain:0", {miz|!(z:real#real).
+    (let (p:int#int) =
+         (jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+         (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)) in
+     {(jordan'pointI:int#int->num->real) (p:int#int)} UNION
+     (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) UNION
+     (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) UNION
+     (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ((jordan'point:real#real->num->real) (z:real#real)) [1]
+proof
+  let z be real#real;
+  (!(x:real).
+       (real_le:real->real->bool)
+       ((real_of_int:int->real) ((jordan'floor:real->int) (x:real)))
+       (x:real) /\
+       (real_lt:real->real->bool) (x:real)
+       ((real_add:real->real->real)
+        ((real_of_int:int->real) ((jordan'floor:real->int) (x:real)))
+       ((real_of_num:num->real)1)))
+  ==> (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))),
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((FST:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (SND:real#real->real) (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((SND:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (FST:real#real->real) (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((FST:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((SND:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) [2]
+  proof
+    assume !(x:real).
+               (real_le:real->real->bool)
+               ((real_of_int:int->real)
+               ((jordan'floor:real->int) (x:real)))
+               (x:real) /\
+               (real_lt:real->real->bool) (x:real)
+               ((real_add:real->real->real)
+                ((real_of_int:int->real)
+                ((jordan'floor:real->int) (x:real)))
+               ((real_of_num:num->real)1)) [3];
+    (real_le:real->real->bool)
+    ((real_of_int:int->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((FST:real#real->real) (z:real#real)) /\
+    (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real)
+     ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((real_of_num:num->real)1))
+    ==> (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))),
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (SND:real#real->real) (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))))
+        ((SND:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((SND:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((SND:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (FST:real#real->real) (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))))
+        ((SND:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((SND:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((SND:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) [4]
+    proof
+      assume (real_le:real->real->bool)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+             ((FST:real#real->real) (z:real#real)) /\
+             (real_lt:real->real->bool)
+             ((FST:real#real->real) (z:real#real))
+             ((real_add:real->real->real)
+              ((real_of_int:int->real)
+              ((jordan'floor:real->int)
+              ((FST:real#real->real) (z:real#real))))
+             ((real_of_num:num->real)1)) [5];
+      (real_le:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((SND:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1))
+      ==> (z:real#real) =
+          (real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((FST:real#real->real) (z:real#real))),
+          (real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((SND:real#real->real) (z:real#real))) \/
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((FST:real#real->real) (z:real#real))))
+          ((FST:real#real->real) (z:real#real)) /\
+          (real_lt:real->real->bool)
+          ((FST:real#real->real) (z:real#real))
+          ((real_add:real->real->real)
+           ((real_of_int:int->real)
+           ((jordan'floor:real->int)
+           ((FST:real#real->real) (z:real#real))))
+          ((real_of_num:num->real)1)) /\
+          (SND:real#real->real) (z:real#real) =
+          (real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((SND:real#real->real) (z:real#real))) \/
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((SND:real#real->real) (z:real#real))))
+          ((SND:real#real->real) (z:real#real)) /\
+          (real_lt:real->real->bool)
+          ((SND:real#real->real) (z:real#real))
+          ((real_add:real->real->real)
+           ((real_of_int:int->real)
+           ((jordan'floor:real->int)
+           ((SND:real#real->real) (z:real#real))))
+          ((real_of_num:num->real)1)) /\
+          (FST:real#real->real) (z:real#real) =
+          (real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((FST:real#real->real) (z:real#real))) \/
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((FST:real#real->real) (z:real#real))))
+          ((FST:real#real->real) (z:real#real)) /\
+          (real_lt:real->real->bool)
+          ((FST:real#real->real) (z:real#real))
+          ((real_add:real->real->real)
+           ((real_of_int:int->real)
+           ((jordan'floor:real->int)
+           ((FST:real#real->real) (z:real#real))))
+          ((real_of_num:num->real)1)) /\
+          (real_lt:real->real->bool)
+          ((real_of_int:int->real)
+          ((jordan'floor:real->int)
+          ((SND:real#real->real) (z:real#real))))
+          ((SND:real#real->real) (z:real#real)) /\
+          (real_lt:real->real->bool)
+          ((SND:real#real->real) (z:real#real))
+          ((real_add:real->real->real)
+           ((real_of_int:int->real)
+           ((jordan'floor:real->int)
+           ((SND:real#real->real) (z:real#real))))
+          ((real_of_num:num->real)1)) [6]
+      proof
+        assume (real_le:real->real->bool)
+               ((real_of_int:int->real)
+               ((jordan'floor:real->int)
+               ((SND:real#real->real) (z:real#real))))
+               ((SND:real#real->real) (z:real#real)) /\
+               (real_lt:real->real->bool)
+               ((SND:real#real->real) (z:real#real))
+               ((real_add:real->real->real)
+               ((real_of_int:int->real)
+               ((jordan'floor:real->int)
+               ((SND:real#real->real) (z:real#real))))
+               ((real_of_num:num->real)1)) [7];
+        ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))) =
+         (FST:real#real->real) (z:real#real) \/
+         (real_lt:real->real->bool)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+         ((FST:real#real->real) (z:real#real))) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1))
+        ==> ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))) =
+             (SND:real#real->real) (z:real#real) \/
+             (real_lt:real->real->bool)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+             ((SND:real#real->real) (z:real#real))) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1))
+        ==> (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) [8] from ASM_MESON_TAC [];
+        (real_le:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1))
+        ==> (real_le:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1))
+        ==> (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) [9]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a <= b) <=> ((a = b) \\/ (a < b))")]),8;
+        (real_le:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1))
+        ==> (real_le:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1))
+        ==> (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))),
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) [10]
+          by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [PAIR_LEMMAv2]),9;
+        (real_le:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))))
+        ((SND:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((SND:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((SND:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1))
+        ==> (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))),
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (SND:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (FST:real#real->real) (z:real#real) =
+            (real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))) \/
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((FST:real#real->real) (z:real#real))))
+            ((FST:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((FST:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((FST:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) /\
+            (real_lt:real->real->bool)
+            ((real_of_int:int->real)
+            ((jordan'floor:real->int)
+            ((SND:real#real->real) (z:real#real))))
+            ((SND:real#real->real) (z:real#real)) /\
+            (real_lt:real->real->bool)
+            ((SND:real#real->real) (z:real#real))
+            ((real_add:real->real->real)
+             ((real_of_int:int->real)
+             ((jordan'floor:real->int)
+             ((SND:real#real->real) (z:real#real))))
+            ((real_of_num:num->real)1)) [11]
+          by MIZ3_HOL_BRANCHES ["Z-1"] 1 (UND 1),5,10;
+        (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))),
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (SND:real#real->real) (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))))
+        ((SND:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((SND:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((SND:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (FST:real#real->real) (z:real#real) =
+        (real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))) \/
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((FST:real#real->real) (z:real#real))))
+        ((FST:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((FST:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((FST:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) /\
+        (real_lt:real->real->bool)
+        ((real_of_int:int->real)
+        ((jordan'floor:real->int)
+        ((SND:real#real->real) (z:real#real))))
+        ((SND:real#real->real) (z:real#real)) /\
+        (real_lt:real->real->bool)
+        ((SND:real#real->real) (z:real#real))
+        ((real_add:real->real->real)
+         ((real_of_int:int->real)
+         ((jordan'floor:real->int)
+         ((SND:real#real->real) (z:real#real))))
+        ((real_of_num:num->real)1)) [12]
+          by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (UND 0),5,7,11;
+      qed by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),5,7,12;
+      (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))),
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((FST:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (SND:real#real->real) (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((SND:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (FST:real#real->real) (z:real#real) =
+      (real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))) \/
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((FST:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) /\
+      (real_lt:real->real->bool)
+      ((real_of_int:int->real)
+      ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((SND:real#real->real) (z:real#real)) /\
+      (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+      ((real_add:real->real->real)
+       ((real_of_int:int->real)
+       ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+      ((real_of_num:num->real)1)) [13]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (TSPEC (parse_term "SND z") 0),3,5,6;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),3,5,13;
+    (z:real#real) =
+    (real_of_int:int->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))),
+    (real_of_int:int->real)
+    ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((FST:real#real->real) (z:real#real)) /\
+    (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real)
+     ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((real_of_num:num->real)1)) /\
+    (SND:real#real->real) (z:real#real) =
+    (real_of_int:int->real)
+    ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real)
+    ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+    ((SND:real#real->real) (z:real#real)) /\
+    (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real)
+     ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+    ((real_of_num:num->real)1)) /\
+    (FST:real#real->real) (z:real#real) =
+    (real_of_int:int->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))) \/
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((FST:real#real->real) (z:real#real)) /\
+    (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real)
+     ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+    ((real_of_num:num->real)1)) /\
+    (real_lt:real->real->bool)
+    ((real_of_int:int->real)
+    ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+    ((SND:real#real->real) (z:real#real)) /\
+    (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+    ((real_add:real->real->real)
+     ((real_of_int:int->real)
+     ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+    ((real_of_num:num->real)1)) [14]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (TYPE_THEN (parse_term "FST z") ((o) (WITH 0) SPEC)),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,14;
+  (z:real#real) =
+  (real_of_int:int->real)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))),
+  (real_of_int:int->real)
+  ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+  (real_lt:real->real->bool)
+  ((real_of_int:int->real)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+  ((FST:real#real->real) (z:real#real)) /\
+  (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+  ((real_add:real->real->real)
+   ((real_of_int:int->real)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+  ((real_of_num:num->real)1)) /\
+  (SND:real#real->real) (z:real#real) =
+  (real_of_int:int->real)
+  ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) \/
+  (real_lt:real->real->bool)
+  ((real_of_int:int->real)
+  ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+  ((SND:real#real->real) (z:real#real)) /\
+  (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+  ((real_add:real->real->real)
+   ((real_of_int:int->real)
+   ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+  ((real_of_num:num->real)1)) /\
+  (FST:real#real->real) (z:real#real) =
+  (real_of_int:int->real)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))) \/
+  (real_lt:real->real->bool)
+  ((real_of_int:int->real)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+  ((FST:real#real->real) (z:real#real)) /\
+  (real_lt:real->real->bool) ((FST:real#real->real) (z:real#real))
+  ((real_add:real->real->real)
+   ((real_of_int:int->real)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real))))
+  ((real_of_num:num->real)1)) /\
+  (real_lt:real->real->bool)
+  ((real_of_int:int->real)
+  ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+  ((SND:real#real->real) (z:real#real)) /\
+  (real_lt:real->real->bool) ((SND:real#real->real) (z:real#real))
+  ((real_add:real->real->real)
+   ((real_of_int:int->real)
+   ((jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+  ((real_of_num:num->real)1)) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (ASSUME_TAC floor_ineq),2;
+  {(jordan'pointI:int#int->num->real)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+    (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)))}
+  ((jordan'point:real#real->num->real) (z:real#real)) \/
+  (jordan'h_edge:int#int->(num->real)->bool)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+   (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)))
+  ((jordan'point:real#real->num->real) (z:real#real)) \/
+  (jordan'v_edge:int#int->(num->real)->bool)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+   (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)))
+  ((jordan'point:real#real->num->real) (z:real#real)) \/
+  (jordan'squ:int#int->(num->real)->bool)
+  ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+   (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)))
+  ((jordan'point:real#real->num->real) (z:real#real)) [16] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [pointI;
+  h_edge;
+  v_edge;
+  squ;
+  int_add_th;
+  int_of_num_th;
+  IN_ELIM_THM';
+  INSERT;
+  EMPTY;
+  point_inj;
+  Q_POINT]),15;
+  ({(jordan'pointI:int#int->num->real)
+    ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+     (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)))} UNION
+   (jordan'h_edge:int#int->(num->real)->bool)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+    (jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) UNION
+   (jordan'v_edge:int#int->(num->real)->bool)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+    (jordan'floor:real->int) ((SND:real#real->real) (z:real#real))) UNION
+   (jordan'squ:int#int->(num->real)->bool)
+   ((jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+    (jordan'floor:real->int) ((SND:real#real->real) (z:real#real))))
+  ((jordan'point:real#real->num->real) (z:real#real)) [17]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNION; IN; IN_ELIM_THM']),16;
+  (let (p:int#int) =
+       (jordan'floor:real->int) ((FST:real#real->real) (z:real#real)),
+       (jordan'floor:real->int) ((SND:real#real->real) (z:real#real)) in
+   {(jordan'pointI:int#int->num->real) (p:int#int)} UNION
+   (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) UNION
+   (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) UNION
+   (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+  ((jordan'point:real#real->num->real) (z:real#real)) [18]
+    by MIZ3_HOL_BRANCHES [] 1 (LET_TAC),17;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),18;
+|miz}))]);;
   (* }}} *)
 
 let square_cell = prove_by_refinement(
@@ -2050,35 +11511,1108 @@ let square_cell = prove_by_refinement(
         (v_edge p) UNION
         (squ p) ))) SUBSET (UNIONS cell) `,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  LET_TAC;
-  REWRITE_TAC[union_subset];
-  REPEAT CONJ_TAC THEN (IMATCH_MP_TAC  sub_union) THEN (REWRITE_TAC[cell_rules]);
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2046:4:square_cell:0", {miz|!z. ((let p = floor (FST z),floor (SND z) in
+ {pointI p} UNION h_edge p UNION v_edge p UNION squ p) SUBSET
+UNIONS cell)
+proof
+  let z be real#real;
+  {pointI (floor (FST z),floor (SND z))} SUBSET UNIONS cell [branch] by (IMATCH_MP_TAC sub_union THEN REWRITE_TAC [cell_rules]);
+  h_edge (floor (FST z),floor (SND z)) SUBSET UNIONS cell [branch2] by (IMATCH_MP_TAC sub_union THEN REWRITE_TAC [cell_rules]);
+  v_edge (floor (FST z),floor (SND z)) SUBSET UNIONS cell [branch3] by (IMATCH_MP_TAC sub_union THEN REWRITE_TAC [cell_rules]);
+  squ (floor (FST z),floor (SND z)) SUBSET UNIONS cell [branch4] by (IMATCH_MP_TAC sub_union THEN REWRITE_TAC [cell_rules]);
+  {pointI (floor (FST z),floor (SND z))} SUBSET UNIONS cell /\
+  h_edge (floor (FST z),floor (SND z)) SUBSET UNIONS cell /\
+  v_edge (floor (FST z),floor (SND z)) SUBSET UNIONS cell /\
+  squ (floor (FST z),floor (SND z)) SUBSET UNIONS cell [sufficient2] by REPEAT CONJ_TAC, branch, branch2, branch3, branch4;
+  {pointI (floor (FST z),floor (SND z))} UNION
+  h_edge (floor (FST z),floor (SND z)) UNION
+  v_edge (floor (FST z),floor (SND z)) UNION
+  squ (floor (FST z),floor (SND z)) SUBSET
+  UNIONS cell [sufficient] by REWRITE_TAC [union_subset], sufficient2;
+qed by LET_TAC, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let cell_unions = prove_by_refinement(
   `!z. (UNIONS cell (point z))`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  ASM_MESON_TAC[square_cell;square_domain;SUBSET;IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2061:4:cell_unions:0", {miz|forall z. UNIONS cell (point z)
+proof
+  let z be real#real;
+qed by ASM_MESON_TAC [square_cell; square_domain; SUBSET; IN];
+|miz}))]);;
   (* }}} *)
 
 let cell_partition = prove_by_refinement(
   `!C D. (cell C) /\ (cell D) /\ ~(C INTER D = EMPTY) ==> (C = D)`,
   (* {{{ proof *)
-  let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in
-  [
-  PARTIAL_REWRITE_TAC[cell_mem;];
-  PARTIAL_REWRITE_TAC[RIGHT_AND_OVER_OR;LEFT_AND_OVER_OR ];
-  REP_GEN_TAC;
-  PARTIAL_REWRITE_TAC[TAUT `((a \/ b ==> C)) <=> ((a ==> C) /\ (b ==> C))`];
-  PARTIAL_REWRITE_TAC[TAUT `((a /\ b) ==> C) <=> (a ==> b ==> C)`];
-  REPEAT CONJ_TAC THEN (REPEAT (DISCH_THEN CHOOSE_TAC)) THEN (TRY (UNDISCH_FIND_TAC `(INTER)`))  THEN (ASM PARTIAL_REWRITE_TAC[])  THEN ASM PARTIAL_REWRITE_TAC[square_h_edge;square_v_edge;revr square_h_edge;revr square_v_edge;v_edge_disj;h_edge_disj;hv_edge;revr hv_edge;revr single_inter; single_inter;square_pointI;v_edge_pointI;h_edge_pointI; square_square;INR NOT_IN_EMPTY;INR IN_SING ] THEN (DISCH_THEN (fun t-> REWRITE_TAC[t]));
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2070:4:cell_partition:0", {miz|!(C:(num->real)->bool) (D:(num->real)->bool).
+    (jordan'cell:((num->real)->bool)->bool) (C:(num->real)->bool) /\
+    (jordan'cell:((num->real)->bool)->bool) (D:(num->real)->bool) /\
+    ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [1]
+proof
+  !(C:(num->real)->bool) (D:(num->real)->bool).
+      ((?(p:int#int).
+            (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+      ((?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+      ((?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+       ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+      (?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+      (?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+      (?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+      (?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [2]
+  proof
+    let C D be (num->real)->bool;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        {(jordan'pointI:int#int->num->real) (p':int#int)}
+        ==> (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [3]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p':int#int)} [4];
+      assume (C:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)} [5];
+      (jordan'pointI:int#int->num->real) (p:int#int) =
+      (jordan'pointI:int#int->num->real) (p':int#int)
+      ==> {(jordan'pointI:int#int->num->real) (p:int#int)} =
+          {(jordan'pointI:int#int->num->real) (p':int#int)} [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (DISCH_THEN (fun t -> REWRITE_TAC [t])),5,4;
+      ~({(jordan'pointI:int#int->num->real) (p:int#int)} INTER
+        {(jordan'pointI:int#int->num->real) (p':int#int)} =
+        {})
+      ==> {(jordan'pointI:int#int->num->real) (p:int#int)} =
+          {(jordan'pointI:int#int->num->real) (p':int#int)} [7]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),5,4,6;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [8]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),5,4,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),5,4,8;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [9]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),3;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [10]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [11];
+      assume (C:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)} [12];
+      ~({(jordan'pointI:int#int->num->real) (p:int#int)} INTER
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> {(jordan'pointI:int#int->num->real) (p:int#int)} =
+          (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [13]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),12,11;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [14]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),12,11,13;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),12,11,14;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [15]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),10;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [16]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [17];
+      assume (C:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)} [18];
+      ~({(jordan'pointI:int#int->num->real) (p:int#int)} INTER
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> {(jordan'pointI:int#int->num->real) (p:int#int)} =
+          (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [19]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),18,17;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [20]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),18,17,19;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),18,17,20;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [21]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),16;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [22]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p':int#int) [23];
+      assume (C:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)} [24];
+      ~({(jordan'pointI:int#int->num->real) (p:int#int)} INTER
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> {(jordan'pointI:int#int->num->real) (p:int#int)} =
+          (jordan'squ:int#int->(num->real)->bool) (p':int#int) [25]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),24,23;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [26]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),24,23,25;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),24,23,26;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [27]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),22;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        {(jordan'pointI:int#int->num->real) (p':int#int)}
+        ==> (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [28]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p':int#int)} [29];
+      assume (C:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [30];
+      ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        {(jordan'pointI:int#int->num->real) (p':int#int)} =
+        {})
+      ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) =
+          {(jordan'pointI:int#int->num->real) (p':int#int)} [31]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),30,29;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [32]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),30,29,31;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),30,29,32;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [33]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),28;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [34]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [35];
+      assume (C:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [36];
+      (p:int#int) = (p':int#int)
+      ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [37]
+        by MIZ3_HOL_CONTEXT [""; ""] (DISCH_THEN (fun t -> REWRITE_TAC [t])),36,35;
+      ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [38]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),36,35,37;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [39]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),36,35,38;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),36,35,39;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [40]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),34;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [41]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [42];
+      assume (C:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [43];
+      ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [44]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),43,42;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [45]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),43,42,44;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),43,42,45;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [46]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),41;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [47]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p':int#int) [48];
+      assume (C:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) [49];
+      ~((jordan'h_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'h_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'squ:int#int->(num->real)->bool) (p':int#int) [50]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),49,48;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [51]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),49,48,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),49,48,51;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [52]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),47;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        {(jordan'pointI:int#int->num->real) (p':int#int)}
+        ==> (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [53]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p':int#int)} [54];
+      assume (C:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [55];
+      ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        {(jordan'pointI:int#int->num->real) (p':int#int)} =
+        {})
+      ==> (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) =
+          {(jordan'pointI:int#int->num->real) (p':int#int)} [56]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),55,54;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [57]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),55,54,56;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),55,54,57;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [58]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),53;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [59]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [60];
+      assume (C:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [61];
+      ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [62]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),61,60;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [63]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),61,60,62;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),61,60,63;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [64]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),59;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [65]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [66];
+      assume (C:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [67];
+      (p:int#int) = (p':int#int)
+      ==> (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [68]
+        by MIZ3_HOL_CONTEXT [""; ""] (DISCH_THEN (fun t -> REWRITE_TAC [t])),67,66;
+      ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [69]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),67,66,68;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [70]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),67,66,69;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),67,66,70;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [71]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),65;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [72]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p':int#int) [73];
+      assume (C:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) [74];
+      ~((jordan'v_edge:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'v_edge:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'squ:int#int->(num->real)->bool) (p':int#int) [75]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),74,73;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [76]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),74,73,75;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),74,73,76;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [77]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),72;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        {(jordan'pointI:int#int->num->real) (p':int#int)}
+        ==> (C:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [78]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p':int#int)} [79];
+      assume (C:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int) [80];
+      ~((jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+        {(jordan'pointI:int#int->num->real) (p':int#int)} =
+        {})
+      ==> (jordan'squ:int#int->(num->real)->bool) (p:int#int) =
+          {(jordan'pointI:int#int->num->real) (p':int#int)} [81]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),80,79;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [82]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),80,79,81;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),80,79,82;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             {(jordan'pointI:int#int->num->real) (p:int#int)})
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [83]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),78;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [84]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [85];
+      assume (C:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int) [86];
+      ~((jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'squ:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p':int#int) [87]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),86,85;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [88]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),86,85,87;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),86,85,88;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [89]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),84;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [90]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [91];
+      assume (C:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int) [92];
+      ~((jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'squ:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p':int#int) [93]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),92,91;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [94]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),92,91,93;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),92,91,94;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [95]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),90;
+    !(p':int#int) (p:int#int).
+        (D:(num->real)->bool) =
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int)
+        ==> (C:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int)
+        ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+        ==> (C:(num->real)->bool) = (D:(num->real)->bool) [96]
+    proof
+      let p' p be int#int;
+      assume (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p':int#int) [97];
+      assume (C:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int) [98];
+      ~((jordan'squ:int#int->(num->real)->bool) (p:int#int) INTER
+        (jordan'squ:int#int->(num->real)->bool) (p':int#int) =
+        {})
+      ==> (jordan'squ:int#int->(num->real)->bool) (p:int#int) =
+          (jordan'squ:int#int->(num->real)->bool) (p':int#int) [99]
+        by MIZ3_HOL_CONTEXT [""; ""] (exec_tactic "let revr = PURE_ONCE_REWRITE_RULE [INTER_COMM] in\nASM PARTIAL_REWRITE_TAC\n  [square_h_edge;\n  square_v_edge;\n  revr square_h_edge;\n  revr square_v_edge;\n  v_edge_disj;\n  h_edge_disj;\n  hv_edge;\n  revr hv_edge;\n  revr single_inter;\n  single_inter;\n  square_pointI;\n  v_edge_pointI;\n  h_edge_pointI;\n  square_square;\n  INR NOT_IN_EMPTY;\n  INR IN_SING]"),98,97;
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [100]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM PARTIAL_REWRITE_TAC []),98,97,99;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (TRY (UNDISCH_FIND_TAC (parse_term "(INTER)"))),98,97,100;
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> (?(p:int#int).
+             (D:(num->real)->bool) =
+             (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+    ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [101]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN CHOOSE_TAC)),96;
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               {(jordan'pointI:int#int->num->real) (p:int#int)})
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+      ==> (?(p:int#int).
+               (D:(num->real)->bool) =
+               (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+      ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+     ==> (?(p:int#int).
+              (D:(num->real)->bool) =
+              {(jordan'pointI:int#int->num->real) (p:int#int)})
+     ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+     ==> (?(p:int#int).
+              (D:(num->real)->bool) =
+              (jordan'h_edge:int#int->(num->real)->bool) (p:int#int))
+     ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+     ==> (?(p:int#int).
+              (D:(num->real)->bool) =
+              (jordan'v_edge:int#int->(num->real)->bool) (p:int#int))
+     ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+     ==> (?(p:int#int).
+              (D:(num->real)->bool) =
+              (jordan'squ:int#int->(num->real)->bool) (p:int#int))
+     ==> ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) [102]
+      by MIZ3_HOL_BRANCHES [] 16 (REPEAT CONJ_TAC),9,15,21,27,33,40,46,52,58,64,71,77,83,89,95,101;
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    (((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+     ((?(p:int#int).
+           (C:(num->real)->bool) =
+           (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+      (?(p:int#int).
+           (D:(num->real)->bool) =
+           (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool))) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) /\
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+     ==> (C:(num->real)->bool) = (D:(num->real)->bool)) [103] by MIZ3_HOL_BRANCHES [] 1 (PARTIAL_REWRITE_TAC
+  [TAUT (parse_term "((a /\\ b) ==> C) <=> (a ==> b ==> C)")]),102;
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+    ((?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+     (?(p:int#int).
+          (C:(num->real)->bool) =
+          (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+     (?(p:int#int).
+          (D:(num->real)->bool) =
+          (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+     ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})) \/
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+    (?(p:int#int).
+         (D:(num->real)->bool) =
+         {(jordan'pointI:int#int->num->real) (p:int#int)}) /\
+    ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+    (?(p:int#int).
+         (D:(num->real)->bool) =
+         (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) /\
+    ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+    (?(p:int#int).
+         (D:(num->real)->bool) =
+         (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) /\
+    ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {}) \/
+    (?(p:int#int).
+         (C:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+    (?(p:int#int).
+         (D:(num->real)->bool) =
+         (jordan'squ:int#int->(num->real)->bool) (p:int#int)) /\
+    ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+    ==> (C:(num->real)->bool) = (D:(num->real)->bool) [104]
+      by MIZ3_HOL_BRANCHES [] 1 (PARTIAL_REWRITE_TAC
+  [TAUT (parse_term "((a \\/ b ==> C)) <=> ((a ==> C) /\\ (b ==> C))")]),103;
+  qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),104;
+  !(C:(num->real)->bool) (D:(num->real)->bool).
+      ((?(p:int#int).
+            (C:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) \/
+       (?(p:int#int).
+            (C:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int))) /\
+      ((?(p:int#int).
+            (D:(num->real)->bool) =
+            {(jordan'pointI:int#int->num->real) (p:int#int)}) \/
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'h_edge:int#int->(num->real)->bool) (p:int#int)) \/
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'v_edge:int#int->(num->real)->bool) (p:int#int)) \/
+       (?(p:int#int).
+            (D:(num->real)->bool) =
+            (jordan'squ:int#int->(num->real)->bool) (p:int#int))) /\
+      ~((C:(num->real)->bool) INTER (D:(num->real)->bool) = {})
+      ==> (C:(num->real)->bool) = (D:(num->real)->bool) [105]
+    by MIZ3_HOL_BRANCHES [] 1 (PARTIAL_REWRITE_TAC [RIGHT_AND_OVER_OR; LEFT_AND_OVER_OR]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (PARTIAL_REWRITE_TAC [cell_mem]),105;
+|miz}))]);;
   (* }}} *)
 
 (* ------------------------------------------------------------------ *)
@@ -2097,55 +12631,78 @@ let strict_dom = jordan_def `strict_dom X Y <=> (cell X) /\ (cell Y) /\
 let adj_symm = prove_by_refinement(
   `!X Y. (adj X Y) <=> (adj Y X)`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  REWRITE_TAC[adj];
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [INTER_COMM];
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2097:4:adj_symm:0", {miz|forall X Y. adj X Y <=> adj Y X
+proof
+  let X Y be (num->real)->bool;
+  ~(X = Y) /\ ~(closure top2 Y INTER closure top2 X = {}) <=>
+  ~(Y = X) /\ ~(closure top2 Y INTER closure top2 X = {}) [sufficient2] by ASM_MESON_TAC [];
+  ~(X = Y) /\ ~(closure top2 X INTER closure top2 Y = {}) <=>
+  ~(Y = X) /\ ~(closure top2 Y INTER closure top2 X = {}) [sufficient] by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [INTER_COMM], sufficient2;
+qed by REWRITE_TAC [adj], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let adj_irrefl = prove_by_refinement(
   `!X. (~(adj X X))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[adj;];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2108:4:adj_irrefl:0", {miz|forall X. ~adj X X by REWRITE_TAC [adj];
+|miz}))]);;
   (* }}} *)
 
 let strict_dom_trans = prove_by_refinement(
   `!X Y Z. (strict_dom X Y) /\ (strict_dom Y Z) ==> (strict_dom X Z)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[strict_dom];
-  MESON_TAC[PSUBSET_TRANS];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2116:4:strict_dom_trans:0", {miz|forall X Y Z. strict_dom X Y /\ strict_dom Y Z ==> strict_dom X Z
+proof
+  forall X Y Z.
+      (cell X /\ cell Y /\ closure top2 Y PSUBSET closure top2 X) /\
+      cell Y /\
+      cell Z /\
+      closure top2 Z PSUBSET closure top2 Y
+      ==> cell X /\ cell Z /\ closure top2 Z PSUBSET closure top2 X [sufficient] by MESON_TAC [PSUBSET_TRANS];
+qed by REWRITE_TAC [strict_dom], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let strict_dom_irrefl = prove_by_refinement(
   `!X. ~(strict_dom X X)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[strict_dom;PSUBSET_IRREFL ];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2125:4:strict_dom_irrefl:0", {miz|forall X. ~strict_dom X X by REWRITE_TAC [strict_dom; PSUBSET_IRREFL];
+|miz}))]);;
   (* }}} *)
 
 let dot_point = prove_by_refinement(
   `!p q . (dot (point p) (point q)) = (FST p)*(FST q) + (SND p)*(SND q)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  TYPE_THEN `dot (point p) (point q) = sum (0,2) (\i. (point p i)*(point q i))` SUBGOAL_TAC;
-  IMATCH_MP_TAC dot_euclid;
-  ASM_SIMP_TAC[euclid_point];
-  DISCH_THEN_REWRITE;
-  REWRITE_TAC[ARITH_RULE `2 = SUC 1`];
-  REWRITE_TAC[sum];
-  REWRITE_TAC[ARITH_RULE `1 = SUC 0`];
-  REWRITE_TAC[sum];
-  REDUCE_TAC;
-  REWRITE_TAC[ARITH_RULE `SUC 0 = 1`;coord01];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2133:4:dot_point:0", {miz|forall p q. dot (point p) (point q) = FST p * FST q + SND p * SND q
+proof
+  let p q be real#real;
+  dot (point p) (point q) = sum (0,2) (\i. point p i * point q i) [first]
+  proof
+    euclid 2 (point p) /\ euclid 2 (point q) [sufficient] by ASM_SIMP_TAC [euclid_point];
+  qed by IMATCH_MP_TAC dot_euclid, sufficient;
+  dot (point p) (point q) = sum (0,2) (\i. point p i * point q i)
+  ==> dot (point p) (point q) = FST p * FST q + SND p * SND q [second]
+  proof
+    point p 0 * point q 0 + point p (SUC 0) * point q (SUC 0) =
+    FST p * FST q + SND p * SND q [sufficient7] by REWRITE_TAC [ARITH_RULE `SUC 0 = 1`; coord01];
+    (&0 + point p (0 +| 0) * point q (0 +| 0)) +
+    point p (0 +| SUC 0) * point q (0 +| SUC 0) =
+    FST p * FST q + SND p * SND q [sufficient6] by REDUCE_TAC, sufficient7;
+    sum (0,SUC 0) (\i. point p i * point q i) +
+    point p (0 +| SUC 0) * point q (0 +| SUC 0) =
+    FST p * FST q + SND p * SND q [sufficient5] by REWRITE_TAC [sum], sufficient6;
+    sum (0,1) (\i. point p i * point q i) +
+    point p (0 +| 1) * point q (0 +| 1) =
+    FST p * FST q + SND p * SND q [sufficient4] by REWRITE_TAC [ARITH_RULE `1 = SUC 0`], sufficient5;
+    sum (0,SUC 1) (\i. point p i * point q i) =
+    FST p * FST q + SND p * SND q [sufficient3] by REWRITE_TAC [sum], sufficient4;
+    sum (0,2) (\i. point p i * point q i) = FST p * FST q + SND p * SND q [sufficient2] by REWRITE_TAC [ARITH_RULE `2 = SUC 1`], sufficient3;
+  qed by DISCH_THEN_REWRITE, sufficient2;
+qed by TYPE_THEN
+  `dot (point p) (point q) = sum (0,2) (\i. (point p i)*(point q i))`
+  SUBGOAL_TAC, first, second;
+|miz}))]);;
   (* }}} *)
 
 
@@ -2405,201 +12962,229 @@ let line2D_S = prove_by_refinement(
 let open_half_plane2D_FLT_open = prove_by_refinement(
   `!r. top2 { z | ?p. ((z = point p) /\ (FST p <. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_FLT;top2];
-  SIMP_TAC[open_half_space_open;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2405:4:open_half_plane2D_FLT_open:0", {miz|forall r. top2 {z | exists p. z = point p /\ FST p < r}
+proof
+  let r be real;
+  top_of_metric (euclid 2,d_euclid) (open_half_space 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [open_half_space_open; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_FLT; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_LTF_open = prove_by_refinement(
   `!r. top2 { z | ?p. ((z = point p) /\ (r <. FST p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTF;top2];
-  SIMP_TAC[open_half_space_open;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2415:4:open_half_plane2D_LTF_open:0", {miz|forall r. top2 {z | exists p. z = point p /\ r < FST p}
+proof
+  let r be real;
+  top_of_metric (euclid 2,d_euclid)
+  (open_half_space 2 (point (-- &1,&0)) (--r)) [sufficient] by SIMP_TAC [open_half_space_open; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_LTF; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_SLT_open = prove_by_refinement(
   `!r. top2 { z | ?p. ((z = point p) /\ (SND p <. r  ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_SLT;top2];
-  SIMP_TAC[open_half_space_open;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2425:4:open_half_plane2D_SLT_open:0", {miz|forall r. top2 {z | exists p. z = point p /\ SND p < r}
+proof
+  let r be real;
+  top_of_metric (euclid 2,d_euclid) (open_half_space 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [open_half_space_open; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_SLT; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_LTS_open = prove_by_refinement(
   `!r. top2 { z | ?p. ((z = point p) /\ (r <. SND p   ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTS;top2];
-  SIMP_TAC[open_half_space_open;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2435:4:open_half_plane2D_LTS_open:0", {miz|forall r. top2 {z | exists p. z = point p /\ r < SND p}
+proof
+  let r be real;
+  top_of_metric (euclid 2,d_euclid)
+  (open_half_space 2 (point (&0,-- &1)) (--r)) [sufficient] by SIMP_TAC [open_half_space_open; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_LTS; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_FLT_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (FST p <=. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_FLE;top2];
-  SIMP_TAC[closed_half_space_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2445:4:closed_half_plane2D_FLT_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ FST p <= r}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (closed_half_space 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [closed_half_space_closed; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_FLE; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_LTF_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (r <=. FST p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_LEF;top2];
-  SIMP_TAC[closed_half_space_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2455:4:closed_half_plane2D_LTF_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ r <= FST p}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (closed_half_space 2 (point (-- &1,&0)) (--r)) [sufficient] by SIMP_TAC [closed_half_space_closed; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_LEF; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_SLT_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (SND p <=. r  ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_SLE;top2];
-  SIMP_TAC[closed_half_space_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2465:4:closed_half_plane2D_SLT_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ SND p <= r}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (closed_half_space 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [closed_half_space_closed; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_SLE; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_LTS_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (r <=. SND p   ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_LES;top2];
-  SIMP_TAC[closed_half_space_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2475:4:closed_half_plane2D_LTS_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ r <= SND p}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (closed_half_space 2 (point (&0,-- &1)) (--r)) [sufficient] by SIMP_TAC [closed_half_space_closed; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_LES; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let line2D_F_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (FST p = r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[line2D_F;top2];
-  SIMP_TAC[hyperplane_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2485:4:line2D_F_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ FST p = r}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (hyperplane 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [hyperplane_closed; euclid_point];
+qed by REWRITE_TAC [line2D_F; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let line2D_S_closed = prove_by_refinement(
   `!r. closed_ top2 { z | ?p. ((z = point p) /\ (SND p = r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[line2D_S;top2];
-  SIMP_TAC[hyperplane_closed;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2495:4:line2D_S_closed:0", {miz|forall r. closed_ top2 {z | exists p. z = point p /\ SND p = r}
+proof
+  let r be real;
+  closed_ (top_of_metric (euclid 2,d_euclid))
+  (hyperplane 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [hyperplane_closed; euclid_point];
+qed by REWRITE_TAC [line2D_S; top2], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_FLT_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (FST p <. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_FLT;];
-  SIMP_TAC[open_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2505:4:open_half_plane2D_FLT_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ FST p < r}
+proof
+  let r be real;
+  convex (open_half_space 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [open_half_space_convex; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_FLT], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_LTF_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (r <. FST p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTF;];
-  SIMP_TAC[open_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2515:4:open_half_plane2D_LTF_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ r < FST p}
+proof
+  let r be real;
+  convex (open_half_space 2 (point (-- &1,&0)) (--r)) [sufficient] by SIMP_TAC [open_half_space_convex; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_LTF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_SLT_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (SND p <. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_SLT;];
-  SIMP_TAC[open_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2525:4:open_half_plane2D_SLT_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ SND p < r}
+proof
+  let r be real;
+  convex (open_half_space 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [open_half_space_convex; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_SLT], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_half_plane2D_LTS_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (r <. SND p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTS;];
-  SIMP_TAC[open_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2535:4:open_half_plane2D_LTS_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ r < SND p}
+proof
+  let r be real;
+  convex (open_half_space 2 (point (&0,-- &1)) (--r)) [sufficient] by SIMP_TAC [open_half_space_convex; euclid_point];
+qed by REWRITE_TAC [open_half_plane2D_LTS], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_FLT_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (FST p <=. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_FLE;];
-  SIMP_TAC[closed_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2545:4:closed_half_plane2D_FLT_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ FST p <= r}
+proof
+  let r be real;
+  convex (closed_half_space 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [closed_half_space_convex; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_FLE], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_LTF_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (r <=. FST p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_LEF;];
-  SIMP_TAC[closed_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2555:4:closed_half_plane2D_LTF_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ r <= FST p}
+proof
+  let r be real;
+  convex (closed_half_space 2 (point (-- &1,&0)) (--r)) [sufficient] by SIMP_TAC [closed_half_space_convex; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_LEF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_SLT_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (SND p <=. r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_SLE;];
-  SIMP_TAC[closed_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2565:4:closed_half_plane2D_SLT_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ SND p <= r}
+proof
+  let r be real;
+  convex (closed_half_space 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [closed_half_space_convex; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_SLE], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closed_half_plane2D_LTS_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (r <=. SND p ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[closed_half_plane2D_LES;];
-  SIMP_TAC[closed_half_space_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2575:4:closed_half_plane2D_LTS_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ r <= SND p}
+proof
+  let r be real;
+  convex (closed_half_space 2 (point (&0,-- &1)) (--r)) [sufficient] by SIMP_TAC [closed_half_space_convex; euclid_point];
+qed by REWRITE_TAC [closed_half_plane2D_LES], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let line2D_F_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ ( FST p = r ))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[line2D_F;];
-  SIMP_TAC[hyperplane_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2585:4:line2D_F_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ FST p = r}
+proof
+  let r be real;
+  convex (hyperplane 2 (point (&1,&0)) r) [sufficient] by SIMP_TAC [hyperplane_convex; euclid_point];
+qed by REWRITE_TAC [line2D_F], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let line2D_S_convex = prove_by_refinement(
   `!r. convex { z | ?p. ((z = point p) /\ (SND p = r))  }`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[line2D_S;];
-  SIMP_TAC[hyperplane_convex;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2595:4:line2D_S_convex:0", {miz|forall r. convex {z | exists p. z = point p /\ SND p = r}
+proof
+  let r be real;
+  convex (hyperplane 2 (point (&0,&1)) r) [sufficient] by SIMP_TAC [hyperplane_convex; euclid_point];
+qed by REWRITE_TAC [line2D_S], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let closure_FLT = prove_by_refinement(
@@ -2607,17 +13192,119 @@ let closure_FLT = prove_by_refinement(
        { z | ?p. ((z = point p) /\ (FST p <=. r))  })`,
   (* {{{ proof *)
 
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_FLT;closed_half_plane2D_FLE;top2];
-  TYPE_THEN `~(point(&.1,&.0) = euclid0)` SUBGOAL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0(REWRITE_RULE[]);
-  USE 0  (fun t -> AP_THM t `0`);
-  USE 0 (REWRITE_RULE[coord01;euclid0;REAL_ARITH `~(&.1= &.0)`]);
-  ASM_REWRITE_TAC[];
-  SIMP_TAC[closure_half_space;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2605:4:closure_FLT:0", {miz|!(r:real).
+    (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+    (jordan'top2:((num->real)->bool)->bool)
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_lt:real->real->bool)
+                         ((FST:real#real->real) (p:real#real))
+                         (r:real)} =
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_le:real->real->bool)
+                         ((FST:real#real->real) (p:real#real))
+                         (r:real)} [1]
+proof
+  let r be real;
+  ~ ~((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+      (euclid'euclid0:num->real))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~((jordan'point:real#real->num->real)
+               ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+               (euclid'euclid0:num->real)) [3];
+    (jordan'point:real#real->num->real)
+    ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+    (euclid'euclid0:num->real)
+    ==> (F:bool) [4]
+    proof
+      assume (jordan'point:real#real->num->real)
+             ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+             (euclid'euclid0:num->real) [5];
+      (jordan'point:real#real->num->real)
+      ((real_of_num:num->real)1,(real_of_num:num->real)0)
+      0 =
+      (euclid'euclid0:num->real) 0
+      ==> (F:bool) [6]
+      proof
+        assume (jordan'point:real#real->num->real)
+               ((real_of_num:num->real)1,(real_of_num:num->real)0)
+               0 =
+               (euclid'euclid0:num->real) 0 [7];
+        (F:bool) ==> (F:bool) [8]
+        proof
+          assume (F:bool) [9];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,9;
+        (F:bool) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0
+  (REWRITE_RULE [coord01; euclid0; REAL_ARITH (parse_term "~(&.1= &.0)")])),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (F:bool) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (fun t -> AP_THM t (parse_term "0"))),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (F:bool) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,12;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+    (euclid'euclid0:num->real)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)1,(real_of_num:num->real)0) =
+    (euclid'euclid0:num->real))
+  ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+      ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+      ((euclid'euclid:num->(num->real)->bool) 2,
+       (euclid'd_euclid:(num->real)->(num->real)->real)))
+      ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+       2
+       ((jordan'point:real#real->num->real)
+       ((real_of_num:num->real)1,(real_of_num:num->real)0))
+      (r:real)) =
+      (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+      2
+      ((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)1,(real_of_num:num->real)0))
+      (r:real) [14] from SIMP_TAC [closure_half_space; euclid_point];
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+  ((euclid'euclid:num->(num->real)->bool) 2,
+   (euclid'd_euclid:(num->real)->(num->real)->real)))
+  ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool) 2
+   ((jordan'point:real#real->num->real)
+   ((real_of_num:num->real)1,(real_of_num:num->real)0))
+  (r:real)) =
+  (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+  2
+  ((jordan'point:real#real->num->real)
+  ((real_of_num:num->real)1,(real_of_num:num->real)0))
+  (r:real) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "~(point(&.1,&.0) = euclid0)") SUBGOAL_TAC),13,14;
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  (jordan'top2:((num->real)->bool)->bool)
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_lt:real->real->bool)
+                       ((FST:real#real->real) (p:real#real))
+                       (r:real)} =
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_le:real->real->bool)
+                       ((FST:real#real->real) (p:real#real))
+                       (r:real)} [16]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_half_plane2D_FLT; closed_half_plane2D_FLE; top2]),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -2626,17 +13313,129 @@ let closure_LTF = prove_by_refinement(
        { z | ?p. ((z = point p) /\ (r <=. FST p ))  })`,
   (* {{{ proof *)
 
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTF;closed_half_plane2D_LEF;top2];
-  TYPE_THEN `~(point(--. (&.1),&.0) = euclid0)` SUBGOAL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0(REWRITE_RULE[]);
-  USE 0  (fun t -> AP_THM t `0`);
-  USE 0 (REWRITE_RULE[coord01;euclid0;REAL_ARITH `~(--. (&.1)= &.0)`]);
-  ASM_REWRITE_TAC[];
-  SIMP_TAC[closure_half_space;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2624:4:closure_LTF:0", {miz|!(r:real).
+    (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+    (jordan'top2:((num->real)->bool)->bool)
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_lt:real->real->bool) (r:real)
+                         ((FST:real#real->real) (p:real#real))} =
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_le:real->real->bool) (r:real)
+                         ((FST:real#real->real) (p:real#real))} [1]
+proof
+  let r be real;
+  ~ ~((jordan'point:real#real->num->real)
+      ((real_neg:real->real) ((real_of_num:num->real)1),
+       (real_of_num:num->real)0) =
+      (euclid'euclid0:num->real))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~((jordan'point:real#real->num->real)
+               ((real_neg:real->real) ((real_of_num:num->real)1),
+                (real_of_num:num->real)0) =
+               (euclid'euclid0:num->real)) [3];
+    (jordan'point:real#real->num->real)
+    ((real_neg:real->real) ((real_of_num:num->real)1),
+     (real_of_num:num->real)0) =
+    (euclid'euclid0:num->real)
+    ==> (F:bool) [4]
+    proof
+      assume (jordan'point:real#real->num->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1),
+              (real_of_num:num->real)0) =
+             (euclid'euclid0:num->real) [5];
+      (jordan'point:real#real->num->real)
+      ((real_neg:real->real) ((real_of_num:num->real)1),
+       (real_of_num:num->real)0)
+      0 =
+      (euclid'euclid0:num->real) 0
+      ==> (F:bool) [6]
+      proof
+        assume (jordan'point:real#real->num->real)
+               ((real_neg:real->real) ((real_of_num:num->real)1),
+               (real_of_num:num->real)0)
+               0 =
+               (euclid'euclid0:num->real) 0 [7];
+        (F:bool) ==> (F:bool) [8]
+        proof
+          assume (F:bool) [9];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,9;
+        (F:bool) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0
+  (REWRITE_RULE
+     [coord01; euclid0; REAL_ARITH (parse_term "~(--. (&.1)= &.0)")])),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (F:bool) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (fun t -> AP_THM t (parse_term "0"))),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (F:bool) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,12;
+  ~((jordan'point:real#real->num->real)
+    ((real_neg:real->real) ((real_of_num:num->real)1),
+     (real_of_num:num->real)0) =
+    (euclid'euclid0:num->real)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~((jordan'point:real#real->num->real)
+    ((real_neg:real->real) ((real_of_num:num->real)1),
+     (real_of_num:num->real)0) =
+    (euclid'euclid0:num->real))
+  ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+      ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+      ((euclid'euclid:num->(num->real)->bool) 2,
+       (euclid'd_euclid:(num->real)->(num->real)->real)))
+      ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+       2
+       ((jordan'point:real#real->num->real)
+       ((real_neg:real->real) ((real_of_num:num->real)1),
+        (real_of_num:num->real)0))
+      ((real_neg:real->real) (r:real))) =
+      (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+      2
+      ((jordan'point:real#real->num->real)
+      ((real_neg:real->real) ((real_of_num:num->real)1),
+       (real_of_num:num->real)0))
+      ((real_neg:real->real) (r:real)) [14]
+    from SIMP_TAC [closure_half_space; euclid_point];
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+  ((euclid'euclid:num->(num->real)->bool) 2,
+   (euclid'd_euclid:(num->real)->(num->real)->real)))
+  ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool) 2
+   ((jordan'point:real#real->num->real)
+   ((real_neg:real->real) ((real_of_num:num->real)1),
+    (real_of_num:num->real)0))
+  ((real_neg:real->real) (r:real))) =
+  (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+  2
+  ((jordan'point:real#real->num->real)
+  ((real_neg:real->real) ((real_of_num:num->real)1),
+   (real_of_num:num->real)0))
+  ((real_neg:real->real) (r:real)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "~(point(--. (&.1),&.0) = euclid0)") SUBGOAL_TAC),13,14;
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  (jordan'top2:((num->real)->bool)->bool)
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_lt:real->real->bool) (r:real)
+                       ((FST:real#real->real) (p:real#real))} =
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_le:real->real->bool) (r:real)
+                       ((FST:real#real->real) (p:real#real))} [16]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_half_plane2D_LTF; closed_half_plane2D_LEF; top2]),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -2645,17 +13444,119 @@ let closure_SLT = prove_by_refinement(
        { z | ?p. ((z = point p) /\ (SND  p <=. r))  })`,
   (* {{{ proof *)
 
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_SLT;closed_half_plane2D_SLE;top2];
-  TYPE_THEN `~(point(&.0,&.1) = euclid0)` SUBGOAL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0(REWRITE_RULE[]);
-  USE 0  (fun t -> AP_THM t `1`);
-  USE 0 (REWRITE_RULE[coord01;euclid0;REAL_ARITH `~(&.1= &.0)`]);
-  ASM_REWRITE_TAC[];
-  SIMP_TAC[closure_half_space;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2643:4:closure_SLT:0", {miz|!(r:real).
+    (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+    (jordan'top2:((num->real)->bool)->bool)
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_lt:real->real->bool)
+                         ((SND:real#real->real) (p:real#real))
+                         (r:real)} =
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_le:real->real->bool)
+                         ((SND:real#real->real) (p:real#real))
+                         (r:real)} [1]
+proof
+  let r be real;
+  ~ ~((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+      (euclid'euclid0:num->real))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~((jordan'point:real#real->num->real)
+               ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+               (euclid'euclid0:num->real)) [3];
+    (jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+    (euclid'euclid0:num->real)
+    ==> (F:bool) [4]
+    proof
+      assume (jordan'point:real#real->num->real)
+             ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+             (euclid'euclid0:num->real) [5];
+      (jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,(real_of_num:num->real)1)
+      1 =
+      (euclid'euclid0:num->real) 1
+      ==> (F:bool) [6]
+      proof
+        assume (jordan'point:real#real->num->real)
+               ((real_of_num:num->real)0,(real_of_num:num->real)1)
+               1 =
+               (euclid'euclid0:num->real) 1 [7];
+        (F:bool) ==> (F:bool) [8]
+        proof
+          assume (F:bool) [9];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,9;
+        (F:bool) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0
+  (REWRITE_RULE [coord01; euclid0; REAL_ARITH (parse_term "~(&.1= &.0)")])),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (F:bool) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (fun t -> AP_THM t (parse_term "1"))),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (F:bool) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,12;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+    (euclid'euclid0:num->real)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,(real_of_num:num->real)1) =
+    (euclid'euclid0:num->real))
+  ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+      ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+      ((euclid'euclid:num->(num->real)->bool) 2,
+       (euclid'd_euclid:(num->real)->(num->real)->real)))
+      ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+       2
+       ((jordan'point:real#real->num->real)
+       ((real_of_num:num->real)0,(real_of_num:num->real)1))
+      (r:real)) =
+      (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+      2
+      ((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,(real_of_num:num->real)1))
+      (r:real) [14] from SIMP_TAC [closure_half_space; euclid_point];
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+  ((euclid'euclid:num->(num->real)->bool) 2,
+   (euclid'd_euclid:(num->real)->(num->real)->real)))
+  ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool) 2
+   ((jordan'point:real#real->num->real)
+   ((real_of_num:num->real)0,(real_of_num:num->real)1))
+  (r:real)) =
+  (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+  2
+  ((jordan'point:real#real->num->real)
+  ((real_of_num:num->real)0,(real_of_num:num->real)1))
+  (r:real) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "~(point(&.0,&.1) = euclid0)") SUBGOAL_TAC),13,14;
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  (jordan'top2:((num->real)->bool)->bool)
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_lt:real->real->bool)
+                       ((SND:real#real->real) (p:real#real))
+                       (r:real)} =
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_le:real->real->bool)
+                       ((SND:real#real->real) (p:real#real))
+                       (r:real)} [16]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_half_plane2D_SLT; closed_half_plane2D_SLE; top2]),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -2664,17 +13565,129 @@ let closure_LTS = prove_by_refinement(
        { z | ?p. ((z = point p) /\ (r <=. SND  p ))  })`,
   (* {{{ proof *)
 
-  [
-  GEN_TAC;
-  REWRITE_TAC[open_half_plane2D_LTS;closed_half_plane2D_LES;top2];
-  TYPE_THEN `~(point(&.0, --. (&.1)) = euclid0)` SUBGOAL_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0(REWRITE_RULE[]);
-  USE 0  (fun t -> AP_THM t `1`);
-  USE 0 (REWRITE_RULE[coord01;euclid0;REAL_ARITH `~(--. (&.1)= &.0)`]);
-  ASM_REWRITE_TAC[];
-  SIMP_TAC[closure_half_space;euclid_point];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2662:4:closure_LTS:0", {miz|!(r:real).
+    (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+    (jordan'top2:((num->real)->bool)->bool)
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_lt:real->real->bool) (r:real)
+                         ((SND:real#real->real) (p:real#real))} =
+    {(z:num->real) | ?(p:real#real).
+                         (z:num->real) =
+                         (jordan'point:real#real->num->real)
+                         (p:real#real) /\
+                         (real_le:real->real->bool) (r:real)
+                         ((SND:real#real->real) (p:real#real))} [1]
+proof
+  let r be real;
+  ~ ~((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,
+       (real_neg:real->real) ((real_of_num:num->real)1)) =
+      (euclid'euclid0:num->real))
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~((jordan'point:real#real->num->real)
+               ((real_of_num:num->real)0,
+                (real_neg:real->real) ((real_of_num:num->real)1)) =
+               (euclid'euclid0:num->real)) [3];
+    (jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,
+     (real_neg:real->real) ((real_of_num:num->real)1)) =
+    (euclid'euclid0:num->real)
+    ==> (F:bool) [4]
+    proof
+      assume (jordan'point:real#real->num->real)
+             ((real_of_num:num->real)0,
+              (real_neg:real->real) ((real_of_num:num->real)1)) =
+             (euclid'euclid0:num->real) [5];
+      (jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,
+       (real_neg:real->real) ((real_of_num:num->real)1))
+      1 =
+      (euclid'euclid0:num->real) 1
+      ==> (F:bool) [6]
+      proof
+        assume (jordan'point:real#real->num->real)
+               ((real_of_num:num->real)0,
+               (real_neg:real->real) ((real_of_num:num->real)1))
+               1 =
+               (euclid'euclid0:num->real) 1 [7];
+        (F:bool) ==> (F:bool) [8]
+        proof
+          assume (F:bool) [9];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,9;
+        (F:bool) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0
+  (REWRITE_RULE
+     [coord01; euclid0; REAL_ARITH (parse_term "~(--. (&.1)= &.0)")])),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (F:bool) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (fun t -> AP_THM t (parse_term "1"))),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (F:bool) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,12;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,
+     (real_neg:real->real) ((real_of_num:num->real)1)) =
+    (euclid'euclid0:num->real)) [13]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+  ~((jordan'point:real#real->num->real)
+    ((real_of_num:num->real)0,
+     (real_neg:real->real) ((real_of_num:num->real)1)) =
+    (euclid'euclid0:num->real))
+  ==> (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+      ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+      ((euclid'euclid:num->(num->real)->bool) 2,
+       (euclid'd_euclid:(num->real)->(num->real)->real)))
+      ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool)
+       2
+       ((jordan'point:real#real->num->real)
+       ((real_of_num:num->real)0,
+        (real_neg:real->real) ((real_of_num:num->real)1)))
+      ((real_neg:real->real) (r:real))) =
+      (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+      2
+      ((jordan'point:real#real->num->real)
+      ((real_of_num:num->real)0,
+       (real_neg:real->real) ((real_of_num:num->real)1)))
+      ((real_neg:real->real) (r:real)) [14]
+    from SIMP_TAC [closure_half_space; euclid_point];
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  ((euclid'top_of_metric:((num->real)->bool)#((num->real)->(num->real)->real)->((num->real)->bool)->bool)
+  ((euclid'euclid:num->(num->real)->bool) 2,
+   (euclid'd_euclid:(num->real)->(num->real)->real)))
+  ((jordan'open_half_space:num->(num->real)->real->(num->real)->bool) 2
+   ((jordan'point:real#real->num->real)
+   ((real_of_num:num->real)0,
+    (real_neg:real->real) ((real_of_num:num->real)1)))
+  ((real_neg:real->real) (r:real))) =
+  (jordan'closed_half_space:num->(num->real)->real->(num->real)->bool)
+  2
+  ((jordan'point:real#real->num->real)
+  ((real_of_num:num->real)0,
+   (real_neg:real->real) ((real_of_num:num->real)1)))
+  ((real_neg:real->real) (r:real)) [15]
+    by MIZ3_HOL_BRANCHES [] 2 (TYPE_THEN (parse_term "~(point(&.0, --. (&.1)) = euclid0)") SUBGOAL_TAC),13,14;
+  (euclid'closure:(((num->real)->bool)->bool)->((num->real)->bool)->(num->real)->bool)
+  (jordan'top2:((num->real)->bool)->bool)
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_lt:real->real->bool) (r:real)
+                       ((SND:real#real->real) (p:real#real))} =
+  {(z:num->real) | ?(p:real#real).
+                       (z:num->real) =
+                       (jordan'point:real#real->num->real)
+                       (p:real#real) /\
+                       (real_le:real->real->bool) (r:real)
+                       ((SND:real#real->real) (p:real#real))} [16]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [open_half_plane2D_LTS; closed_half_plane2D_LES; top2]),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -2688,18 +13701,18 @@ let closure_LTS = prove_by_refinement(
 let single_subset = prove_by_refinement(
   `!(x:A) A. ({x} SUBSET A) <=> (A x)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;INSERT];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2688:4:single_subset:0", {miz|!(x:A) A. ({x} SUBSET A <=> A x)
+proof
+  forall x A. (forall (x' :A). (x' :A) = x ==> A (x' :A)) <=> A x [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [SUBSET; INSERT], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let top2_top = prove_by_refinement(
   `topology_ top2  `,
   (* {{{ proof *)
-  [
-  ASM_SIMP_TAC [top2;top_of_metric_top;metric_euclid];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2697:4:top2_top:0", {miz|topology_ top2 by ASM_SIMP_TAC [top2; top_of_metric_top; metric_euclid];
+|miz}))]);;
   (* }}} *)
 
 
@@ -2759,15 +13772,30 @@ let h_edge_inter = prove_by_refinement(
 let h_edge_convex = prove_by_refinement(
   `!m. (convex (h_edge m))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[h_edge_inter;];
-  IMATCH_MP_TAC convex_inter;
-  CONJ_TAC;
-  REWRITE_TAC [open_half_plane2D_LTF_convex;];
-  IMATCH_MP_TAC  convex_inter;
-  REWRITE_TAC[open_half_plane2D_FLT_convex;line2D_S_convex];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/jordan_curve_theorem.ml:2759:4:h_edge_convex:0", {miz|forall m. convex (h_edge m)
+proof
+  let m be int#int;
+  convex {z | exists p. z = point p /\ real_of_int (FST m) < FST p} /\
+  convex
+  ({z | exists p. z = point p /\ FST p < real_of_int (FST m +: &:1)} INTER
+   {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient2]
+  proof
+    thus convex {z | exists p. z = point p /\ real_of_int (FST m) < FST p} by REWRITE_TAC [open_half_plane2D_LTF_convex];
+    thus convex
+    ({z | exists p. z = point p /\ FST p < real_of_int (FST m +: &:1)} INTER
+     {z | exists p. z = point p /\ SND p = real_of_int (SND m)})
+    proof
+      convex
+      {z | exists p. z = point p /\ FST p < real_of_int (FST m +: &:1)} /\
+      convex {z | exists p. z = point p /\ SND p = real_of_int (SND m)} [sufficient3] by REWRITE_TAC [open_half_plane2D_FLT_convex; line2D_S_convex];
+    qed by IMATCH_MP_TAC convex_inter, sufficient3;
+  end;
+  convex
+  ({z | exists p. z = point p /\ real_of_int (FST m) < FST p} INTER
+   {z | exists p. z = point p /\ FST p < real_of_int (FST m +: &:1)} INTER
+   {z | exists p. z = point p /\ SND p = real_of_int (SND m)}) [sufficient] by IMATCH_MP_TAC convex_inter, sufficient2;
+qed by REWRITE_TAC [h_edge_inter], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let hc_edge_inter = prove_by_refinement(

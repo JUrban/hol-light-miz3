@@ -51,17 +51,48 @@ qed
 
 let DIVIDE_EQ = prove_by_refinement(
    `! a b. (((a || b) /\ (b || a)) ==> (a = b))`,
-  [
-  DIV_TAC `1`;
-  FIRST_X_ASSUM (fun th -> (POP_ASSUM MP_TAC) THEN REWRITE_TAC[th]);
-  ASM_CASES_TAC `b=0`;
-  ASM_REWRITE_TAC[];
-  ARITH_TAC;
-  REWRITE_TAC[ARITH_RULE `(b = m*m'*b) = (1*b = m*m'*b)`];
-  ASM_REWRITE_TAC[MULT_ASSOC;EQ_MULT_RCANCEL];
-  DISCH_THEN (fun th -> MP_TAC (REWRITE_RULE[MULT_EQ_1] (GSYM th)) );
-  DISCH_THEN (fun th -> REWRITE_TAC[CONJUNCT2 th] THEN ARITH_TAC);
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/num_ext_gcd.ml:37:4:DIVIDE_EQ:0", {miz|!(a:num) (b:num).
+    (DIVIDE:num->num->bool) (a:num) (b:num) /\
+    (DIVIDE:num->num->bool) (b:num) (a:num)
+    ==> (a:num) = (b:num) [1]
+proof
+  !(m':num) (m:num) (a:num) (b:num).
+      (a:num) = (m':num) * (b:num)
+      ==> (b:num) = (m:num) * (a:num)
+      ==> (a:num) = (b:num) [2]
+  proof
+    let m' m a b be num;
+    assume (a:num) = (m':num) * (b:num) [3];
+    assume (b:num) = (m:num) * (a:num) [4];
+    (b:num) = 0
+    ==> (b:num) = (m:num) * (m':num) * (b:num)
+    ==> (m':num) * (b:num) = (b:num) [5]
+    proof
+      assume (b:num) = 0 [6];
+      0 = (m:num) * (m':num) * 0 ==> (m':num) * 0 = 0 [7]
+        by MIZ3_HOL_CONTEXT [""] (ARITH_TAC),6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,7;
+    ~((b:num) = 0)
+    ==> (b:num) = (m:num) * (m':num) * (b:num)
+    ==> (m':num) * (b:num) = (b:num) [8]
+    proof
+      assume ~((b:num) = 0) [9];
+      (m:num) = 1 /\ (m':num) = 1 ==> (m':num) * (b:num) = (b:num) [10]
+        by MIZ3_HOL_CONTEXT [""] (DISCH_THEN (fun th -> then_ (REWRITE_TAC [CONJUNCT2 th]) ARITH_TAC)),9;
+      1 = (m:num) * (m':num) ==> (m':num) * (b:num) = (b:num) [11]
+        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (fun th -> MP_TAC (REWRITE_RULE [MULT_EQ_1] (GSYM th)))),9,10;
+      1 * (b:num) = (m:num) * (m':num) * (b:num)
+      ==> (m':num) * (b:num) = (b:num) [12]
+        by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [MULT_ASSOC; EQ_MULT_RCANCEL]),9,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "(b = m*m'*b) = (1*b = m*m'*b)")]),9,12;
+    (b:num) = (m:num) * (m':num) * (b:num)
+    ==> (m':num) * (b:num) = (b:num) [13]
+      by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "b=0")),5,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM (fun th -> then_ (POP_ASSUM MP_TAC) (REWRITE_TAC [th]))),4,3,13;
+qed by MIZ3_HOL_BRANCHES [] 1 (DIV_TAC (parse_term "1")),2;
+|miz}))]);;
 
 let DIVIDE_SUM = prove_by_refinement(
   `!a b h. (((h || a) /\ (h||b)) ==> (h || (a+b)))`,

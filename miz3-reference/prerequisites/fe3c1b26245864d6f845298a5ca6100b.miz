@@ -1,0 +1,5 @@
+!(x:real) (y:real).
+    (real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+    (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) [1] by exec_tactic "ACCEPT_TAC (List.nth\n  (map\n     (lift_theorem real_tybij (TREAL_EQ_REFL, TREAL_EQ_SYM, TREAL_EQ_TRANS)\n        [real_of_num_th;\n        real_neg_th;\n        real_add_th;\n        real_mul_th;\n        real_le_th;\n        real_inv_th])\n     [TREAL_ADD_SYM;\n     TREAL_ADD_ASSOC;\n     TREAL_ADD_LID;\n     TREAL_ADD_LINV;\n     TREAL_MUL_SYM;\n     TREAL_MUL_ASSOC;\n     TREAL_MUL_LID;\n     TREAL_ADD_LDISTRIB;\n     TREAL_LE_REFL;\n     TREAL_LE_ANTISYM;\n     TREAL_LE_TRANS;\n     TREAL_LE_TOTAL;\n     TREAL_LE_LADD_IMP;\n     TREAL_LE_MUL;\n     TREAL_INV_0;\n     TREAL_MUL_LINV;\n     TREAL_OF_NUM_EQ;\n     TREAL_OF_NUM_LE;\n     TREAL_OF_NUM_ADD;\n     TREAL_OF_NUM_MUL]) 13)";

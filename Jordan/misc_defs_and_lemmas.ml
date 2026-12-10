@@ -11,18 +11,57 @@ let min_least = prove_by_refinement (
   `!(X:num->bool) c. (X c) ==> (X (min_num X) /\ (min_num X <=| c))`,
   (* {{{ proof *)
 
-  [
-  REWRITE_TAC[min_num;IN];
-  REPEAT GEN_TAC;
-  DISCH_TAC;
-  SUBGOAL_THEN `?n. (X:num->bool) n /\ (!m. m <| n ==> ~X m)` MP_TAC;
-    REWRITE_TAC[(GSYM (ISPEC `X:num->bool` num_WOP))];
-    ASM_MESON_TAC[];
-  DISCH_THEN CHOOSE_TAC;
-  ASSUME_TAC (select_thm `\m. (X:num->bool) m /\ (!n. X n ==> m <=| n)` `n:num`);
-  ABBREV_TAC `r = @m. (X:num->bool) m /\ (!n. X n ==> m <=| n)`;
-  ASM_MESON_TAC[ ARITH_RULE `~(n' < n) ==> (n <=| n') `]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:10:4:min_least:0", {miz|forall X c. X c ==> X (min_num X) /\ min_num X <= c
+proof
+  (((!) :((num->bool)->bool)->bool)
+   (\(X :num->bool).
+    (((!) :(num->bool)->bool)
+     (\(c :num).
+      ((((==>) :bool->bool->bool) ((X :num->bool) (c :num)))
+       ((((/\) :bool->bool->bool)
+         ((X :num->bool)
+          (((@) :(num->bool)->num)
+           (\(m :num).
+            ((((/\) :bool->bool->bool) ((X :num->bool) (m :num)))
+             (((!) :(num->bool)->bool)
+              (\(n :num).
+               ((((==>) :bool->bool->bool) ((X :num->bool) (n :num)))
+                ((((<=) :num->num->bool) (m :num)) (n :num))))))))))
+        ((((<=) :num->num->bool)
+          (((@) :(num->bool)->num)
+           (\(m :num).
+            ((((/\) :bool->bool->bool) ((X :num->bool) (m :num)))
+             (((!) :(num->bool)->bool)
+              (\(n :num).
+               ((((==>) :bool->bool->bool) ((X :num->bool) (n :num)))
+                ((((<=) :num->num->bool) (m :num)) (n :num)))))))))
+         (c :num)))))))) [sufficient]
+  proof
+    let X be num->bool;
+    let c be num;
+    assume X c [hyp];
+    exists n. X n /\ (forall m. m < n ==> ~X m) [first]
+    proof
+      exists n. X n [sufficient2] by ASM_MESON_TAC [], hyp;
+    qed by REWRITE_TAC [GSYM (ISPEC `X:num->bool` num_WOP)], sufficient2;
+    (exists n. X n /\ (forall m. m < n ==> ~X m))
+    ==> X (@m. X m /\ (forall n. X n ==> m <= n)) /\
+        (@m. X m /\ (forall n. X n ==> m <= n)) <= c [second]
+    proof
+      assume exists n. X n /\ (forall m. m < n ==> ~X m) [given];
+      consider n such that X n /\ (forall m. m < n ==> ~X m) [given_fact] by MESON_TAC, given;
+      X n /\ (forall n'. X n' ==> n <= n')
+      ==> X (@m. X m /\ (forall n. X n ==> m <= n)) /\
+          (forall n. X n ==> (@m. X m /\ (forall n. X n ==> m <= n)) <= n) [fact] by MATCH_ACCEPT_TAC (select_thm `\m. (X:num->bool) m /\ (!n. X n ==> m <=| n)`
+           `n:num`);
+      set r = @m. X m /\ (forall n. X n ==> m <= n);
+      (@m. X m /\ (forall n. X n ==> m <= n)) = r [fold] by REFL_TAC;
+      X r /\ r <= c [result] by ASM_MESON_TAC [ARITH_RULE `~(n' < n) ==> (n <=| n') `], hyp, given_fact, fact, fold;
+    qed by result;
+  qed by SUBGOAL_THEN `?n. (X:num->bool) n /\ (!m. m <| n ==> ~X m)`
+    MP_TAC, hyp, first, second;
+qed by REWRITE_TAC [min_num; IN], sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -39,18 +78,37 @@ let square_le = prove_by_refinement(
   `!x y. (&.0 <=. x) /\ (&.0 <=. y) /\ (x*.x <=. y*.y) ==> (x <=. y)`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  UNDISCH_FIND_TAC `( *. )` ;
-  ONCE_REWRITE_TAC[REAL_ARITH `(a <=. b) <=> (&.0 <= (b - a))`];
-  REWRITE_TAC[GSYM REAL_DIFFSQ];
-  DISCH_TAC;
-  DISJ_CASES_TAC (REAL_ARITH `&.0 < (y+x) \/ (y+x <=. (&.0))`);
-  MATCH_MP_TAC (SPEC `(y+x):real` REAL_LE_LCANCEL_IMP);
-  ASM_REWRITE_TAC [REAL_ARITH `x * (&.0) = (&.0)`];
-  CLEAN_ASSUME_TAC (REAL_ARITH `(&.0 <= y) /\ (&.0 <=. x) /\ (y+x <= (&.0)) ==> ((x= &.0) /\ (y= &.0))`);
-  ASM_REWRITE_TAC[REAL_ARITH `&.0 <=. (&.0 -. (&.0))`];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:38:4:square_le:0", {miz|forall x y. &0 <= x /\ &0 <= y /\ x * x <= y * y ==> x <= y
+proof
+  let x y be real;
+  assume &0 <= x /\ &0 <= y /\ x * x <= y * y [hyp];
+  &0 <= (y + x) * (y - x) ==> &0 <= y - x [sufficient3]
+  proof
+    assume &0 <= (y + x) * (y - x) [hyp2];
+    now [first]
+      assume &0 < y + x [hyp3];
+      thus &0 <= y - x
+      proof
+        &0 < y + x /\ (y + x) * &0 <= (y + x) * (y - x) [sufficient4] by ASM_REWRITE_TAC [REAL_ARITH `x * (&.0) = (&.0)`], hyp2, hyp3;
+      qed by MATCH_MP_TAC (SPEC `(y+x):real` REAL_LE_LCANCEL_IMP), sufficient4;
+    end;
+    now [second]
+      assume y + x <= &0 [hyp4];
+      thus &0 <= y - x
+      proof
+        now [sufficient5]
+          assume x = &0 /\ y = &0 [hyp5];
+          thus &0 <= y - x by ASM_REWRITE_TAC [REAL_ARITH `&.0 <=. (&.0 -. (&.0))`], hyp5;
+        end;
+      qed by CLEAN_ASSUME_TAC
+        (REAL_ARITH
+           `(&.0 <= y) /\ (&.0 <=. x) /\ (y+x <= (&.0)) ==> ((x= &.0) /\ (y= &.0))`), hyp, hyp2, hyp4, sufficient5;
+    end;
+  qed by DISJ_CASES_TAC (REAL_ARITH `&.0 < (y+x) \/ (y+x <=. (&.0))`), hyp, hyp2, first, second;
+  &0 <= y * y - x * x ==> &0 <= y - x [sufficient2] by REWRITE_TAC [GSYM REAL_DIFFSQ], sufficient3;
+  x * x <= y * y ==> x <= y [sufficient] by ONCE_REWRITE_TAC [REAL_ARITH `(a <=. b) <=> (&.0 <= (b - a))`], sufficient2;
+qed by MATCH_MP_TAC, sufficient, hyp;
+|miz}))]);;
 
   (* }}} *)
 
@@ -58,109 +116,570 @@ let max_num_sequence = prove_by_refinement(
   `!(t:num->num). (?n. !m. (n <=| m) ==> (t m = 0)) ==>
       (?M. !i. (t i <=| M))`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[GSYM LEFT_FORALL_IMP_THM];
-  GEN_TAC;
-  SPEC_TAC (`t:num->num`,`t:num->num`);
-  SPEC_TAC (`n:num`,`n:num`);
-  INDUCT_TAC;
-  GEN_TAC;
-  REWRITE_TAC[ARITH_RULE `0<=|m`];
-  DISCH_TAC;
-  EXISTS_TAC `0`;
-  ASM_MESON_TAC[ARITH_RULE`(a=0) ==> (a <=|0)`];
-  DISCH_ALL_TAC;
-  ABBREV_TAC `b = \m. (if (m=n) then 0 else (t (m:num)) )`;
-  FIRST_ASSUM (fun t-> ASSUME_TAC (SPEC `b:num->num` t));
-  SUBGOAL_TAC `((b:num->num) (n) = 0) /\ (!m. ~(m=n) ==> (b m = t m))`;
-  EXPAND_TAC "b";
-  CONJ_TAC;
-  COND_CASES_TAC;
-  REWRITE_TAC[];
-  ASM_MESON_TAC[];
-  GEN_TAC;
-  COND_CASES_TAC;
-  REWRITE_TAC[];
-  REWRITE_TAC[];
-  DISCH_ALL_TAC;
-  FIRST_ASSUM (fun t-> MP_TAC(SPEC `b:num->num` t));
-  SUBGOAL_TAC `!m. (n<=|m) ==> (b m =0)`;
-  GEN_TAC;
-  ASM_CASES_TAC `m = (n:num)`;
-  ASM_REWRITE_TAC[];
-  SUBGOAL_TAC ( `(n <=| m) /\ (~(m = n)) ==> (SUC n <=| m)`);
-  ARITH_TAC;
-  ASM_REWRITE_TAC[];
-  DISCH_ALL_TAC;
-  ASM_MESON_TAC[]; (* good *)
-  DISCH_THEN (fun t-> REWRITE_TAC[t]);
-  DISCH_THEN CHOOSE_TAC;
-  EXISTS_TAC `(M:num) + (t:num->num) n`;
-  GEN_TAC;
-  ASM_CASES_TAC `(i:num) = n`;
-  ASM_REWRITE_TAC[];
-  ARITH_TAC;
-  MATCH_MP_TAC (ARITH_RULE `x <=| M ==> (x <=| M+ u)`);
-  ASM_MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:57:4:max_num_sequence:0", {miz|!(t:num->num). ((exists n. forall m. n <= m ==> t m = 0)
+==> (exists M. forall i. t i <= M))
+proof
+  let t be num->num;
+  forall n.
+      (forall m. n <= m ==> t m = 0) ==> (exists M. forall i. t i <= M) [sufficient]
+  proof
+    let n be num;
+    forall t.
+        (forall m. 0 <= m ==> t m = 0) ==> (exists M. forall i. t i <= M) [base]
+    proof
+      let t be num->num;
+      (forall m. t m = 0) ==> (exists M. forall i. t i <= M) [sufficient4]
+      proof
+        assume forall m. t m = 0 [hyp];
+        take 0;
+      qed by ASM_MESON_TAC [ARITH_RULE `(a=0) ==> (a <=|0)`], hyp;
+    qed by REWRITE_TAC [ARITH_RULE `0<=|m`], sufficient4;
+    now [step]
+      let n be num;
+      assume forall t.
+          (forall m. n <= m ==> t m = 0) ==> (exists M. forall i. t i <= M) [hyp2];
+      thus forall t.
+          (forall m. SUC n <= m ==> t m = 0)
+          ==> (exists M. forall i. t i <= M)
+      proof
+        let t be num->num;
+        assume forall m. SUC n <= m ==> t m = 0 [hyp3];
+        set b = \m. if m = n then 0 else t m [definition];
+        (\m. if m = n then 0 else t m) = b [fold] by SYM, definition;
+        now [sufficient5]
+          assume (forall m. n <= m ==> b m = 0) ==> (exists M. forall i. b i <= M) [hyp4];
+          thus exists M. forall i. t i <= M
+          proof
+            b n = 0 /\ (forall m. ~(m = n) ==> b m = t m) [first]
+            proof
+              (if n = n then 0 else t n) = 0 /\
+              (forall m. ~(m = n) ==> (if m = n then 0 else t m) = t m) [sufficient6]
+              proof
+                thus (if n = n then 0 else t n) = 0
+                proof
+                  cases;
+                  suppose n = n [case_hyp3];
+                    0 = 0 [reduced3] by REWRITE_TAC [];
+                  qed by REWRITE_TAC, case_hyp3, reduced3;
+                  suppose ~(n = n) [case_hyp4];
+                    t n = 0 [reduced4] by ASM_MESON_TAC [], hyp2, hyp3, fold, hyp4, case_hyp4;
+                  qed by REWRITE_TAC, case_hyp4, reduced4;
+                end;
+                thus forall m. ~(m = n) ==> (if m = n then 0 else t m) = t m
+                proof
+                  let m be num;
+                  cases;
+                  suppose m = n [case_hyp];
+                    ~true ==> 0 = t m [reduced] by REWRITE_TAC [];
+                  qed by REWRITE_TAC, case_hyp, reduced;
+                  suppose ~(m = n) [case_hyp2];
+                    ~false ==> t m = t m [reduced2] by REWRITE_TAC [];
+                  qed by REWRITE_TAC, case_hyp2, reduced2;
+                end;
+              end;
+            qed by EXPAND_TAC "b", hyp2, hyp3, fold, hyp4, sufficient6;
+            b n = 0 /\ (forall m. ~(m = n) ==> b m = t m)
+            ==> (exists M. forall i. t i <= M) [second]
+            proof
+              assume b n = 0 /\ (forall m. ~(m = n) ==> b m = t m) [hyp5];
+              forall m. n <= m ==> b m = 0 [first2]
+              proof
+                let m be num;
+                cases;
+                suppose m = n [case_hyp5];
+                qed by ASM_REWRITE_TAC [], hyp2, hyp3, fold, hyp4, hyp5, case_hyp5;
+                suppose ~(m = n) [case_hyp6];
+                  n <= m /\ ~(m = n) ==> SUC n <= m [first3] by ARITH_TAC, hyp2, hyp3, fold, hyp4, hyp5, case_hyp6;
+                  (n <= m /\ ~(m = n) ==> SUC n <= m) ==> n <= m ==> b m = 0 [second2]
+                  proof
+                    (n <= m ==> SUC n <= m) ==> n <= m ==> b m = 0 [sufficient8]
+                    proof
+                      assume n <= m ==> SUC n <= m [hyp6];
+                      assume n <= m [hyp7];
+                    qed by ASM_MESON_TAC [], hyp2, hyp3, fold, hyp4, hyp5, case_hyp6, hyp6, hyp7;
+                  qed by ASM_REWRITE_TAC [], hyp2, hyp3, fold, hyp4, hyp5, case_hyp6, sufficient8;
+                qed by SUBGOAL_TAC `(n <=| m) /\ (~(m = n)) ==> (SUC n <=| m)`, hyp2, hyp3, fold, hyp4, hyp5, case_hyp6, first3, second2;
+              end;
+              (forall m. n <= m ==> b m = 0)
+              ==> ((forall m. n <= m ==> b m = 0) ==> (exists M. forall i. b i <= M))
+              ==> (exists M. forall i. t i <= M) [second3]
+              proof
+                (exists M. forall i. b i <= M) ==> (exists M. forall i. t i <= M) [sufficient9]
+                proof
+                  assume exists M. forall i. b i <= M [given];
+                  consider M such that forall i. b i <= M [given_fact] by MESON_TAC, given;
+                  take M + t n;
+                  let i be num;
+                  cases;
+                  suppose i = n [case_hyp7];
+                    t n <= M + t n [sufficient10] by ARITH_TAC, hyp2, hyp3, fold, hyp4, hyp5, given_fact, case_hyp7;
+                  qed by ASM_REWRITE_TAC [], hyp2, hyp3, fold, hyp4, hyp5, given_fact, case_hyp7, sufficient10;
+                  suppose ~(i = n) [case_hyp8];
+                    t i <= M [sufficient11] by ASM_MESON_TAC [], hyp2, hyp3, fold, hyp4, hyp5, given_fact, case_hyp8;
+                  qed by MATCH_MP_TAC (ARITH_RULE `x <=| M ==> (x <=| M+ u)`), sufficient11;
+                end;
+              qed by DISCH_THEN (fun t -> REWRITE_TAC [t]), hyp2, hyp3, fold, hyp4, hyp5, sufficient9;
+              ((forall m. n <= m ==> b m = 0) ==> (exists M. forall i. b i <= M))
+              ==> (exists M. forall i. t i <= M) [sufficient7] by SUBGOAL_TAC `!m. (n<=|m) ==> (b m =0)`, hyp2, hyp3, fold, hyp4, hyp5, first2, second3;
+            qed by FIRST_ASSUM (fun t -> MP_TAC (SPEC `b:num->num` t)), hyp2, hyp3, fold, hyp4, hyp5, sufficient7;
+          qed by SUBGOAL_TAC
+            `((b:num->num) (n) = 0) /\ (!m. ~(m=n) ==> (b m = t m))`, hyp2, hyp3, fold, hyp4, first, second;
+        end;
+      qed by FIRST_ASSUM (fun t -> ASSUME_TAC (SPEC `b:num->num` t)), hyp2, hyp3, fold, sufficient5;
+    end;
+    (((!) :(num->bool)->bool)
+     (\(n :num).
+      (((!) :((num->num)->bool)->bool)
+       (\(t :num->num).
+        ((((==>) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(m :num).
+            ((((==>) :bool->bool->bool)
+              ((((<=) :num->num->bool) (n :num)) (m :num)))
+             ((((=) :num->num->bool) ((t :num->num) (m :num)))
+              ((NUMERAL :num->num) (_0 :num)))))))
+         (((?) :(num->bool)->bool)
+          (\(M :num).
+           (((!) :(num->bool)->bool)
+            (\(i :num).
+             ((((<=) :num->num->bool) ((t :num->num) (i :num))) (M :num))))))))))) [sufficient3] by INDUCT_TAC, base, step;
+    forall t.
+        (forall m. n <= m ==> t m = 0) ==> (exists M. forall i. t i <= M) [sufficient2] by SPEC_TAC (`n:num`, `n:num`), sufficient3;
+  qed by SPEC_TAC (`t:num->num`, `t:num->num`), sufficient2;
+qed by REWRITE_TAC [GSYM LEFT_FORALL_IMP_THM], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let REAL_INV_LT = prove_by_refinement(
   `!x y z. (&.0 <. x) ==> ((inv(x)*y < z) <=> (y <. x*z))`,
   (* {{{ proof *)
-  [
-  REPEAT GEN_TAC;
-  DISCH_TAC;
-  REWRITE_TAC[REAL_ARITH `inv x * y = y* inv x`];
-  REWRITE_TAC[GSYM real_div];
-  ASM_SIMP_TAC[REAL_LT_LDIV_EQ];
-  REAL_ARITH_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:109:4:REAL_INV_LT:0", {miz|forall x y z. &0 < x ==> (inv x * y < z <=> y < x * z)
+proof
+  let x y z be real;
+  assume &0 < x [hyp];
+  y < z * x <=> y < x * z [sufficient3] by REAL_ARITH_TAC, hyp;
+  y / x < z <=> y < x * z [sufficient2] by ASM_SIMP_TAC [REAL_LT_LDIV_EQ], hyp, sufficient3;
+  y * inv x < z <=> y < x * z [sufficient] by REWRITE_TAC [GSYM real_div], sufficient2;
+qed by REWRITE_TAC [REAL_ARITH `inv x * y = y* inv x`], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let REAL_MUL_NN = prove_by_refinement(
   `!x y. (&.0 <= x*y) <=>
     ((&.0 <= x /\ (&.0 <=. y)) \/ ((x <= &.0) /\ (y <= &.0) ))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  SUBGOAL_TAC `! x y. ((&.0 < x) ==> ((&.0 <= x*y) <=> ((&.0 <= x /\ (&.0 <=. y)) \/ ((x <= &.0) /\ (y <= &.0) ))))`;
-  DISCH_ALL_TAC;
-  ASM_SIMP_TAC[REAL_ARITH `((&.0 <. x) ==> (&.0 <=. x))`;REAL_ARITH `(&.0 <. x) ==> ~(x <=. &.0)`];
-  EQ_TAC;
-  ASM_MESON_TAC[REAL_PROP_NN_LCANCEL];
-  ASM_MESON_TAC[REAL_LE_MUL;REAL_LT_IMP_LE];
-  DISCH_TAC;
-  DISJ_CASES_TAC (REAL_ARITH `(&.0 < x) \/ (x = &.0) \/ (x < &.0)`);
-  ASM_MESON_TAC[];
-  UND 1 THEN DISCH_THEN  DISJ_CASES_TAC;
-  ASM_REWRITE_TAC[];
-  REAL_ARITH_TAC;
-  ASM_SIMP_TAC[REAL_ARITH `((x <. &.0) ==> ~(&.0 <=. x))`;REAL_ARITH `(x <. &.0) ==> (x <=. &.0)`];
-  USE 0 (SPECL [`--. (x:real)`;`--. (y:real)`]);
-  UND 0;
-  REDUCE_TAC;
-  ASM_REWRITE_TAC[];
-  ASM_SIMP_TAC[REAL_ARITH `((x <. &.0) ==> ~(&.0 <=. x))`;REAL_ARITH `(x <. &.0) ==> (x <=. &.0)`];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:122:4:REAL_MUL_NN:0", {miz|!(x:real) (y:real).
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (x:real) (y:real)) =
+    ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+     (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+     (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+     (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [1]
+proof
+  let x y be real;
+  !(x:real) (y:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          ((real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (y:real) \/
+           (real_le:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) /\
+           (real_le:real->real->bool) (y:real)
+           ((real_of_num:num->real)0)) [2]
+  proof
+    let x y be real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) [3];
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (x:real) (y:real))
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) [4]
+      by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC [REAL_PROP_NN_LCANCEL]),3;
+    (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) [5]
+      by MIZ3_HOL_CONTEXT ["Z-0"] (ASM_MESON_TAC [REAL_LE_MUL; REAL_LT_IMP_LE]),3;
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (x:real) (y:real)) =
+    (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) [6]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 2 (EQ_TAC),3,4,5;
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (x:real) (y:real)) =
+    ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+     (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+     (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+     (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [7] by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_SIMP_TAC
+  [REAL_ARITH (parse_term "((&.0 <. x) ==> (&.0 <=. x))");
+  REAL_ARITH (parse_term "(&.0 <. x) ==> ~(x <=. &.0)")]),3,6;
+  qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),3,7;
+  (!(x:real) (y:real).
+       (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+       ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+           ((real_mul:real->real->real) (x:real) (y:real)) =
+           ((real_le:real->real->bool) ((real_of_num:num->real)0)
+            (x:real) /\
+            (real_le:real->real->bool) ((real_of_num:num->real)0)
+            (y:real) \/
+            (real_le:real->real->bool) (x:real)
+            ((real_of_num:num->real)0) /\
+            (real_le:real->real->bool) (y:real)
+            ((real_of_num:num->real)0)))
+  ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((real_mul:real->real->real) (x:real) (y:real)) =
+      ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+       (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+       (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [8]
+  proof
+    assume !(x:real) (y:real).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               (x:real)
+               ==> (real_le:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_mul:real->real->real) (x:real) (y:real)) =
+                   ((real_le:real->real->bool)
+                    ((real_of_num:num->real)0)
+                    (x:real) /\
+                    (real_le:real->real->bool)
+                    ((real_of_num:num->real)0)
+                    (y:real) \/
+                    (real_le:real->real->bool) (x:real)
+                    ((real_of_num:num->real)0) /\
+                    (real_le:real->real->bool) (y:real)
+                    ((real_of_num:num->real)0)) [9];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (x:real)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) =
+        ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+         (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+         (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [10]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (x:real) [11];
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((real_mul:real->real->real) (x:real) (y:real)) =
+      ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+       (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+       (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [12]
+        by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_MESON_TAC []),9,11;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),9,11,12;
+    (x:real) = (real_of_num:num->real)0 \/
+    (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) =
+        ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+         (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+         (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [13]
+    proof
+      assume (x:real) = (real_of_num:num->real)0 \/
+             (real_lt:real->real->bool) (x:real)
+             ((real_of_num:num->real)0) [14];
+      (x:real) = (real_of_num:num->real)0
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          ((real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (y:real) \/
+           (real_le:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) /\
+           (real_le:real->real->bool) (y:real)
+           ((real_of_num:num->real)0)) [15]
+      proof
+        assume (x:real) = (real_of_num:num->real)0 [16];
+        (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)) =
+        ((real_le:real->real->bool) ((real_of_num:num->real)0)
+         ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+         (real_le:real->real->bool) ((real_of_num:num->real)0)
+         ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [17]
+          by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (REAL_ARITH_TAC),9,16;
+        (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) =
+        ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+         (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+         (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [18]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (ASM_REWRITE_TAC []),9,16,17;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),9,16,18;
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          ((real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (y:real) \/
+           (real_le:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) /\
+           (real_le:real->real->bool) (y:real)
+           ((real_of_num:num->real)0)) [19]
+      proof
+        assume (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0) [20];
+        ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+         ((real_neg:real->real) (x:real))
+         ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+             ((real_mul:real->real->real)
+              ((real_neg:real->real) (x:real))
+             ((real_neg:real->real) (y:real))) =
+             ((real_le:real->real->bool) ((real_of_num:num->real)0)
+              ((real_neg:real->real) (x:real)) /\
+              (real_le:real->real->bool) ((real_of_num:num->real)0)
+              ((real_neg:real->real) (y:real)) \/
+              (real_le:real->real->bool)
+              ((real_neg:real->real) (x:real))
+              ((real_of_num:num->real)0) /\
+              (real_le:real->real->bool)
+              ((real_neg:real->real) (y:real))
+              ((real_of_num:num->real)0)))
+        ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+            ((real_mul:real->real->real) (x:real) (y:real)) =
+            (real_le:real->real->bool) (y:real)
+            ((real_of_num:num->real)0) [21]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_neg:real->real) (x:real))
+                 ==> (real_le:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_mul:real->real->real)
+                      ((real_neg:real->real) (x:real))
+                     ((real_neg:real->real) (y:real))) =
+                     ((real_le:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      ((real_neg:real->real) (x:real)) /\
+                      (real_le:real->real->bool)
+                      ((real_of_num:num->real)0)
+                      ((real_neg:real->real) (y:real)) \/
+                      (real_le:real->real->bool)
+                      ((real_neg:real->real) (x:real))
+                      ((real_of_num:num->real)0) /\
+                      (real_le:real->real->bool)
+                      ((real_neg:real->real) (y:real))
+                      ((real_of_num:num->real)0)) [22];
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          ((real_le:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) /\
+           (real_le:real->real->bool) (y:real)
+           ((real_of_num:num->real)0) \/
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (y:real))
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              ((real_mul:real->real->real) (x:real) (y:real)) =
+              (real_le:real->real->bool) (y:real)
+              ((real_of_num:num->real)0) [23] by MIZ3_HOL_CONTEXT ["Z-1"] (ASM_SIMP_TAC
+  [REAL_ARITH (parse_term "((x <. &.0) ==> ~(&.0 <=. x))");
+  REAL_ARITH (parse_term "(x <. &.0) ==> (x <=. &.0)")]),20;
+          ((real_lt:real->real->bool) (x:real)
+           ((real_of_num:num->real)0)
+           ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+               ((real_mul:real->real->real) (x:real) (y:real)) =
+               ((real_le:real->real->bool) (x:real)
+                ((real_of_num:num->real)0) /\
+                (real_le:real->real->bool) (y:real)
+                ((real_of_num:num->real)0) \/
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                (x:real) /\
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                (y:real)))
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              ((real_mul:real->real->real) (x:real) (y:real)) =
+              (real_le:real->real->bool) (y:real)
+              ((real_of_num:num->real)0) [24]
+            by MIZ3_HOL_BRANCHES ["Z-1"] 1 (ASM_REWRITE_TAC []),20,23;
+          ((real_lt:real->real->bool) ((real_of_num:num->real)0)
+           ((real_neg:real->real) (x:real))
+           ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real) (x:real))
+               ((real_neg:real->real) (y:real))) =
+               ((real_le:real->real->bool) ((real_of_num:num->real)0)
+                ((real_neg:real->real) (x:real)) /\
+                (real_le:real->real->bool) ((real_of_num:num->real)0)
+                ((real_neg:real->real) (y:real)) \/
+                (real_le:real->real->bool)
+                ((real_neg:real->real) (x:real))
+                ((real_of_num:num->real)0) /\
+                (real_le:real->real->bool)
+                ((real_neg:real->real) (y:real))
+                ((real_of_num:num->real)0)))
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              ((real_mul:real->real->real) (x:real) (y:real)) =
+              (real_le:real->real->bool) (y:real)
+              ((real_of_num:num->real)0) [25]
+            by MIZ3_HOL_BRANCHES ["Z-1"] 1 (REDUCE_TAC),20,24;
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          (real_le:real->real->bool) (y:real)
+          ((real_of_num:num->real)0) [26]
+            by MIZ3_HOL_BRANCHES ["Z-1"; "Z-0"] 1 (UND 0),20,22,25;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-1"; ""] 1 (!EVERY_STEP_TAC),20,22,26;
+        (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) =
+        (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0) [27]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (USE 0 (SPECL [parse_term "--. (x:real)"; parse_term "--. (y:real)"])),9,20,21;
+        (real_le:real->real->bool) ((real_of_num:num->real)0)
+        ((real_mul:real->real->real) (x:real) (y:real)) =
+        ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+         (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+         (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+         (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [28] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (ASM_SIMP_TAC
+  [REAL_ARITH (parse_term "((x <. &.0) ==> ~(&.0 <=. x))");
+  REAL_ARITH (parse_term "(x <. &.0) ==> (x <=. &.0)")]),9,20,27;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),9,20,28;
+      (x:real) = (real_of_num:num->real)0 \/
+      (real_lt:real->real->bool) (x:real) ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+          ((real_mul:real->real->real) (x:real) (y:real)) =
+          ((real_le:real->real->bool) ((real_of_num:num->real)0)
+           (x:real) /\
+           (real_le:real->real->bool) ((real_of_num:num->real)0)
+           (y:real) \/
+           (real_le:real->real->bool) (x:real)
+           ((real_of_num:num->real)0) /\
+           (real_le:real->real->bool) (y:real)
+           ((real_of_num:num->real)0)) [29]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 2 (DISCH_THEN DISJ_CASES_TAC),9,15,19;
+      (real_le:real->real->bool) ((real_of_num:num->real)0)
+      ((real_mul:real->real->real) (x:real) (y:real)) =
+      ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+       (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+       (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+       (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [30]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (UND 1),9,14,29;
+    qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),9,14,30;
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_mul:real->real->real) (x:real) (y:real)) =
+    ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+     (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+     (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+     (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [31]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 2 (DISJ_CASES_TAC
+  (REAL_ARITH (parse_term "(&.0 < x) \\/ (x = &.0) \\/ (x < &.0)"))),9,10,13;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,31;
+  (real_le:real->real->bool) ((real_of_num:num->real)0)
+  ((real_mul:real->real->real) (x:real) (y:real)) =
+  ((real_le:real->real->bool) ((real_of_num:num->real)0) (x:real) /\
+   (real_le:real->real->bool) ((real_of_num:num->real)0) (y:real) \/
+   (real_le:real->real->bool) (x:real) ((real_of_num:num->real)0) /\
+   (real_le:real->real->bool) (y:real) ((real_of_num:num->real)0)) [32]
+    by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_TAC
+  (parse_term
+     "! x y. ((&.0 < x) ==> ((&.0 <= x*y) <=> ((&.0 <= x /\\ (&.0 <=. y)) \\/ ((x <= &.0) /\\ (y <= &.0) ))))")),2,8;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),32;
+|miz}))]);;
   (* }}} *)
 
 let ABS_SQUARE = prove_by_refinement(
   `!t u. abs(t) <. u ==> t*t <. u*u`,
   (* {{{ proof *)
 
-  [
-  REP_GEN_TAC;
-  CONV_TAC (SUBS_CONV[SPEC `t:real` (REWRITE_RULE[POW_2] (GSYM REAL_POW2_ABS))]);
-  ASSUME_TAC REAL_ABS_POS;
-  USE 0 (SPEC `t:real`);
-  ABBREV_TAC `(b:real) = (abs t)`;
-  KILL 1;
-  DISCH_ALL_TAC;
-  MATCH_MP_TAC REAL_PROP_LT_LRMUL;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:149:4:ABS_SQUARE:0", {miz|!(t:real) (u:real).
+    (real_lt:real->real->bool) ((real_abs:real->real) (t:real))
+    (u:real)
+    ==> (real_lt:real->real->bool)
+        ((real_mul:real->real->real) (t:real) (t:real))
+        ((real_mul:real->real->real) (u:real) (u:real)) [1]
+proof
+  let t u be real;
+  (!(x:real).
+       (real_le:real->real->bool) ((real_of_num:num->real)0)
+       ((real_abs:real->real) (x:real)))
+  ==> (real_lt:real->real->bool) ((real_abs:real->real) (t:real))
+      (u:real)
+  ==> (real_lt:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((real_abs:real->real) (t:real)))
+      ((real_mul:real->real->real) (u:real) (u:real)) [2]
+  proof
+    assume !(x:real).
+               (real_le:real->real->bool) ((real_of_num:num->real)0)
+               ((real_abs:real->real) (x:real)) [3];
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_abs:real->real) (t:real))
+    ==> (real_lt:real->real->bool) ((real_abs:real->real) (t:real))
+        (u:real)
+    ==> (real_lt:real->real->bool)
+        ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((real_abs:real->real) (t:real)))
+        ((real_mul:real->real->real) (u:real) (u:real)) [4]
+    proof
+      assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+             ((real_abs:real->real) (t:real)) [5];
+      !(b:real).
+          (real_abs:real->real) (t:real) = (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_lt:real->real->bool) (b:real) (u:real)
+          ==> (real_lt:real->real->bool)
+              ((real_mul:real->real->real) (b:real) (b:real))
+              ((real_mul:real->real->real) (u:real) (u:real)) [6]
+      proof
+        let b be real;
+        assume (real_abs:real->real) (t:real) = (b:real) [7];
+        assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+               (b:real) [8];
+        (real_lt:real->real->bool) (b:real) (u:real)
+        ==> (real_lt:real->real->bool)
+            ((real_mul:real->real->real) (b:real) (b:real))
+            ((real_mul:real->real->real) (u:real) (u:real)) [9]
+        proof
+          assume (real_lt:real->real->bool) (b:real) (u:real) [10];
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (b:real) /\
+          (real_lt:real->real->bool) (b:real) (u:real) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (b:real) /\
+          (real_lt:real->real->bool) (b:real) (u:real) [11]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_REWRITE_TAC []),8,10;
+          (real_lt:real->real->bool)
+          ((real_mul:real->real->real) (b:real) (b:real))
+          ((real_mul:real->real->real) (u:real) (u:real)) [12]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (MATCH_MP_TAC REAL_PROP_LT_LRMUL),8,10,11;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (!EVERY_STEP_TAC),8,10,12;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),8,7,9;
+      (real_lt:real->real->bool) ((real_abs:real->real) (t:real))
+      (u:real)
+      ==> (real_lt:real->real->bool)
+          ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+          ((real_abs:real->real) (t:real)))
+          ((real_mul:real->real->real) (u:real) (u:real)) [13]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ABBREV_TAC (parse_term "(b:real) = (abs t)")),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,13;
+    (real_lt:real->real->bool) ((real_abs:real->real) (t:real))
+    (u:real)
+    ==> (real_lt:real->real->bool)
+        ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((real_abs:real->real) (t:real)))
+        ((real_mul:real->real->real) (u:real) (u:real)) [14]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (SPEC (parse_term "t:real"))),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,14;
+  (real_lt:real->real->bool) ((real_abs:real->real) (t:real)) (u:real)
+  ==> (real_lt:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((real_abs:real->real) (t:real)))
+      ((real_mul:real->real->real) (u:real) (u:real)) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (ASSUME_TAC REAL_ABS_POS),2;
+  (real_lt:real->real->bool) ((real_abs:real->real) (t:real)) (u:real)
+  ==> (real_lt:real->real->bool)
+      ((real_mul:real->real->real) (t:real) (t:real))
+      ((real_mul:real->real->real) (u:real) (u:real)) [16]
+    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC
+  (SUBS_CONV
+     [SPEC (parse_term "t:real") (REWRITE_RULE [POW_2] (GSYM REAL_POW2_ABS))])),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -168,17 +687,102 @@ let ABS_SQUARE_LE = prove_by_refinement(
   `!t u. abs(t) <=. u ==> t*t <=. u*u`,
   (* {{{ proof *)
 
-  [
-  REP_GEN_TAC;
-  CONV_TAC (SUBS_CONV[SPEC `t:real` (REWRITE_RULE[POW_2] (GSYM REAL_POW2_ABS))]);
-  ASSUME_TAC REAL_ABS_POS;
-  USE 0 (SPEC `t:real`);
-  ABBREV_TAC `(b:real) = (abs t)`;
-  KILL 1;
-  DISCH_ALL_TAC;
-  MATCH_MP_TAC REAL_PROP_LE_LRMUL;
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:167:4:ABS_SQUARE_LE:0", {miz|!(t:real) (u:real).
+    (real_le:real->real->bool) ((real_abs:real->real) (t:real))
+    (u:real)
+    ==> (real_le:real->real->bool)
+        ((real_mul:real->real->real) (t:real) (t:real))
+        ((real_mul:real->real->real) (u:real) (u:real)) [1]
+proof
+  let t u be real;
+  (!(x:real).
+       (real_le:real->real->bool) ((real_of_num:num->real)0)
+       ((real_abs:real->real) (x:real)))
+  ==> (real_le:real->real->bool) ((real_abs:real->real) (t:real))
+      (u:real)
+  ==> (real_le:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((real_abs:real->real) (t:real)))
+      ((real_mul:real->real->real) (u:real) (u:real)) [2]
+  proof
+    assume !(x:real).
+               (real_le:real->real->bool) ((real_of_num:num->real)0)
+               ((real_abs:real->real) (x:real)) [3];
+    (real_le:real->real->bool) ((real_of_num:num->real)0)
+    ((real_abs:real->real) (t:real))
+    ==> (real_le:real->real->bool) ((real_abs:real->real) (t:real))
+        (u:real)
+    ==> (real_le:real->real->bool)
+        ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((real_abs:real->real) (t:real)))
+        ((real_mul:real->real->real) (u:real) (u:real)) [4]
+    proof
+      assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+             ((real_abs:real->real) (t:real)) [5];
+      !(b:real).
+          (real_abs:real->real) (t:real) = (b:real)
+          ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
+              (b:real)
+          ==> (real_le:real->real->bool) (b:real) (u:real)
+          ==> (real_le:real->real->bool)
+              ((real_mul:real->real->real) (b:real) (b:real))
+              ((real_mul:real->real->real) (u:real) (u:real)) [6]
+      proof
+        let b be real;
+        assume (real_abs:real->real) (t:real) = (b:real) [7];
+        assume (real_le:real->real->bool) ((real_of_num:num->real)0)
+               (b:real) [8];
+        (real_le:real->real->bool) (b:real) (u:real)
+        ==> (real_le:real->real->bool)
+            ((real_mul:real->real->real) (b:real) (b:real))
+            ((real_mul:real->real->real) (u:real) (u:real)) [9]
+        proof
+          assume (real_le:real->real->bool) (b:real) (u:real) [10];
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (b:real) /\
+          (real_le:real->real->bool) (b:real) (u:real) /\
+          (real_le:real->real->bool) ((real_of_num:num->real)0)
+          (b:real) /\
+          (real_le:real->real->bool) (b:real) (u:real) [11]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"] (ASM_REWRITE_TAC []),8,10;
+          (real_le:real->real->bool)
+          ((real_mul:real->real->real) (b:real) (b:real))
+          ((real_mul:real->real->real) (u:real) (u:real)) [12]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (MATCH_MP_TAC REAL_PROP_LE_LRMUL),8,10,11;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (!EVERY_STEP_TAC),8,10,12;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),8,7,9;
+      (real_le:real->real->bool) ((real_abs:real->real) (t:real))
+      (u:real)
+      ==> (real_le:real->real->bool)
+          ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+          ((real_abs:real->real) (t:real)))
+          ((real_mul:real->real->real) (u:real) (u:real)) [13]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ABBREV_TAC (parse_term "(b:real) = (abs t)")),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,13;
+    (real_le:real->real->bool) ((real_abs:real->real) (t:real))
+    (u:real)
+    ==> (real_le:real->real->bool)
+        ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+        ((real_abs:real->real) (t:real)))
+        ((real_mul:real->real->real) (u:real) (u:real)) [14]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (SPEC (parse_term "t:real"))),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,14;
+  (real_le:real->real->bool) ((real_abs:real->real) (t:real)) (u:real)
+  ==> (real_le:real->real->bool)
+      ((real_mul:real->real->real) ((real_abs:real->real) (t:real))
+      ((real_abs:real->real) (t:real)))
+      ((real_mul:real->real->real) (u:real) (u:real)) [15]
+    by MIZ3_HOL_BRANCHES [] 1 (ASSUME_TAC REAL_ABS_POS),2;
+  (real_le:real->real->bool) ((real_abs:real->real) (t:real)) (u:real)
+  ==> (real_le:real->real->bool)
+      ((real_mul:real->real->real) (t:real) (t:real))
+      ((real_mul:real->real->real) (u:real) (u:real)) [16]
+    by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC
+  (SUBS_CONV
+     [SPEC (parse_term "t:real") (REWRITE_RULE [POW_2] (GSYM REAL_POW2_ABS))])),15;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),16;
+|miz}))]);;
 
   (* }}} *)
 
@@ -186,21 +790,183 @@ let twopow_eps = prove_by_refinement(
   `!R e. ?n. (&.0 <. R)/\ (&.0 <. e) ==> R*(twopow(--: (&:n))) <. e`,
   (* {{{ proof *)
 
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[TWOPOW_NEG]; (* cs6b *)
-  ASSUME_TAC (prove(`!n. &.0 < &.2 pow n`,REDUCE_TAC THEN ARITH_TAC));
-  ONCE_REWRITE_TAC[REAL_MUL_AC];
-  ASM_SIMP_TAC[REAL_INV_LT];
-  ASM_SIMP_TAC[GSYM REAL_LT_LDIV_EQ];
-  CONV_TAC (quant_right_CONV "n");
-  DISCH_ALL_TAC;
-  ASSUME_TAC (SPEC `R/e` REAL_ARCH_SIMPLE);
-  CHO 3;
-  EXISTS_TAC `n:num`;
-  UND 3;
-  MESON_TAC[POW_2_LT;REAL_LET_TRANS];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:185:4:twopow_eps:0", {miz|!(R:real) (e:real).
+    ?(n:num).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+        ==> (real_lt:real->real->bool)
+            ((real_mul:real->real->real) (R:real)
+            ((twopow:int->real)
+            ((int_neg:int->int) ((int_of_num:num->int)(n:num)))))
+            (e:real) [1]
+proof
+  let R e be real;
+  (!(n:num).
+       (real_lt:real->real->bool) ((real_of_num:num->real)0)
+       ((real_pow:real->num->real) ((real_of_num:num->real)2) (n:num)))
+  ==> (?(n:num).
+           (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (R:real) /\
+           (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (e:real)
+           ==> (real_lt:real->real->bool)
+               ((real_mul:real->real->real) (R:real)
+               ((real_inv:real->real)
+               ((real_pow:real->num->real) ((real_of_num:num->real)2)
+               (n:num))))
+               (e:real)) [2]
+  proof
+    assume !(n:num).
+               (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_pow:real->num->real) ((real_of_num:num->real)2)
+               (n:num)) [3];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+    ==> (?(n:num).
+             (real_lt:real->real->bool)
+             ((real_div:real->real->real) (R:real) (e:real))
+             ((real_pow:real->num->real) ((real_of_num:num->real)2)
+             (n:num))) [4]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (R:real) [5];
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             (e:real) [6];
+      (?(n:num).
+           (real_le:real->real->bool)
+           ((real_div:real->real->real) (R:real) (e:real))
+           ((real_of_num:num->real)(n:num)))
+      ==> (?(n:num).
+               (real_lt:real->real->bool)
+               ((real_div:real->real->real) (R:real) (e:real))
+               ((real_pow:real->num->real) ((real_of_num:num->real)2)
+               (n:num))) [7]
+      proof
+        assume ?(n:num).
+                 (real_le:real->real->bool)
+                 ((real_div:real->real->real) (R:real) (e:real))
+                 ((real_of_num:num->real)(n:num)) [8];
+        !(n:num).
+            (real_le:real->real->bool)
+            ((real_div:real->real->real) (R:real) (e:real))
+            ((real_of_num:num->real)(n:num))
+            ==> (?(n:num).
+                     (real_lt:real->real->bool)
+                     ((real_div:real->real->real) (R:real) (e:real))
+                     ((real_pow:real->num->real)
+                      ((real_of_num:num->real)2)
+                     (n:num))) [9]
+        proof
+          let n be num;
+          assume (real_le:real->real->bool)
+                 ((real_div:real->real->real) (R:real) (e:real))
+                 ((real_of_num:num->real)(n:num)) [10];
+          (real_le:real->real->bool)
+          ((real_div:real->real->real) (R:real) (e:real))
+          ((real_of_num:num->real)(n:num))
+          ==> (real_lt:real->real->bool)
+              ((real_div:real->real->real) (R:real) (e:real))
+              ((real_pow:real->num->real) ((real_of_num:num->real)2)
+              (n:num)) [11]
+            by MIZ3_HOL_CONTEXT ["Z-0"; "Z-2"; "Z-1"] (MESON_TAC [POW_2_LT; REAL_LET_TRANS]),3,6,5;
+          (real_lt:real->real->bool)
+          ((real_div:real->real->real) (R:real) (e:real))
+          ((real_pow:real->num->real) ((real_of_num:num->real)2)
+          (n:num)) [12]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; "Z-3"] 1 (UND 3),3,6,5,10,11;
+          ?(n:num).
+              (real_lt:real->real->bool)
+              ((real_div:real->real->real) (R:real) (e:real))
+              ((real_pow:real->num->real) ((real_of_num:num->real)2)
+              (n:num)) [13]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; "Z-3"] 1 (EXISTS_TAC (parse_term "n:num")),3,6,5,10,12;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),3,6,5,10,13;
+        ?(n:num).
+            (real_lt:real->real->bool)
+            ((real_div:real->real->real) (R:real) (e:real))
+            ((real_pow:real->num->real) ((real_of_num:num->real)2)
+            (n:num)) [14]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; "Z-3"] 1 (CHO 3),3,6,5,8,9;
+      qed
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),3,6,5,8,14;
+      ?(n:num).
+          (real_lt:real->real->bool)
+          ((real_div:real->real->real) (R:real) (e:real))
+          ((real_pow:real->num->real) ((real_of_num:num->real)2)
+          (n:num)) [15]
+        by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (ASSUME_TAC (SPEC (parse_term "R/e") REAL_ARCH_SIMPLE)),3,6,5,7;
+    qed
+      by MIZ3_HOL_BRANCHES ["Z-0"; "Z-2"; "Z-1"] 1 (!EVERY_STEP_TAC),3,6,5,15;
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+    ==> (?(n:num).
+             (real_lt:real->real->bool)
+             ((real_div:real->real->real) (R:real) (e:real))
+             ((real_pow:real->num->real) ((real_of_num:num->real)2)
+             (n:num))) [16]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (DISCH_ALL_TAC),3,4;
+    ?(n:num).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+        ==> (real_lt:real->real->bool)
+            ((real_div:real->real->real) (R:real) (e:real))
+            ((real_pow:real->num->real) ((real_of_num:num->real)2)
+            (n:num)) [17]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CONV_TAC (quant_right_CONV "n")),3,16;
+    ?(n:num).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+        ==> (real_lt:real->real->bool) (R:real)
+            ((real_mul:real->real->real)
+             ((real_pow:real->num->real) ((real_of_num:num->real)2)
+             (n:num))
+            (e:real)) [18]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_SIMP_TAC [GSYM REAL_LT_LDIV_EQ]),3,17;
+    ?(n:num).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+        ==> (real_lt:real->real->bool)
+            ((real_mul:real->real->real)
+             ((real_inv:real->real)
+             ((real_pow:real->num->real) ((real_of_num:num->real)2)
+             (n:num)))
+            (R:real))
+            (e:real) [19]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASM_SIMP_TAC [REAL_INV_LT]),3,18;
+    ?(n:num).
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+        (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+        ==> (real_lt:real->real->bool)
+            ((real_mul:real->real->real) (R:real)
+            ((real_inv:real->real)
+            ((real_pow:real->num->real) ((real_of_num:num->real)2)
+            (n:num))))
+            (e:real) [20]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ONCE_REWRITE_TAC [REAL_MUL_AC]),3,19;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,20;
+  ?(n:num).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+      ==> (real_lt:real->real->bool)
+          ((real_mul:real->real->real) (R:real)
+          ((real_inv:real->real)
+          ((real_pow:real->num->real) ((real_of_num:num->real)2)
+          (n:num))))
+          (e:real) [21]
+    by MIZ3_HOL_BRANCHES [] 1 (ASSUME_TAC
+  (prove ((parse_term "!n. &.0 < &.2 pow n"), (then_ REDUCE_TAC ARITH_TAC)))),2;
+  ?(n:num).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (R:real) /\
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (e:real)
+      ==> (real_lt:real->real->bool)
+          ((real_mul:real->real->real) (R:real)
+          ((twopow:int->real)
+          ((int_neg:int->int) ((int_of_num:num->int)(n:num)))))
+          (e:real) [22]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [TWOPOW_NEG]),21;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),22;
+|miz}))]);;
 
   (* }}} *)
 
@@ -213,11 +979,27 @@ let prod_EXISTS = prove_by_refinement(
   `?prod. (!f n.  prod(n,0) f = &1) /\
          (!f m n. prod(n,SUC m) f = prod(n,m) f * f(n + m))`,
 (* {{{ proof *)
-  [
-  (CHOOSE_TAC o prove_recursive_functions_exist num_RECURSION) `(!f n. sm n 0 f = &1) /\ (!f m n. sm  n (SUC m) f = sm n m f * f(n + m))` ;
-  EXISTS_TAC `\(n,m) f. (sm:num->num->(num->real)->real) n m f`;
-  CONV_TAC(DEPTH_CONV GEN_BETA_CONV) THEN ASM_REWRITE_TAC[]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:212:4:prod_EXISTS:0", {miz|exists prod.
+    (forall f n. prod (n,0) f = &1) /\
+    (forall f m n. prod (n,SUC m) f = prod (n,m) f * f (n + m))
+proof
+  now [sufficient]
+    let sm be num->num->(num->real)->real;
+    assume (forall f n. sm n 0 f = &1) /\
+    (forall f m n. sm n (SUC m) f = sm n m f * f (n + m)) [hyp];
+    thus exists prod.
+        (forall f n. prod (n,0) f = &1) /\
+        (forall f m n. prod (n,SUC m) f = prod (n,m) f * f (n + m))
+    proof
+      (forall f n. (\(n,m) f. sm n m f) (n,0) f = &1) /\
+      (forall f m n.
+           (\(n,m) f. sm n m f) (n,SUC m) f =
+           (\(n,m) f. sm n m f) (n,m) f * f (n + m)) [sufficient2] by (CONV_TAC (DEPTH_CONV GEN_BETA_CONV) THEN ASM_REWRITE_TAC []), hyp;
+    qed by EXISTS_TAC `\(n,m) f. (sm:num->num->(num->real)->real) n m f`, hyp, sufficient2;
+  end;
+qed by (o) CHOOSE_TAC (prove_recursive_functions_exist num_RECURSION)
+  `(!f n. sm n 0 f = &1) /\ (!f m n. sm  n (SUC m) f = sm n m f * f(n + m))`, sufficient;
+|miz}))]);;
 (* }}} *)
 
 let prod_DEF = new_specification ["prod"] prod_EXISTS;;
@@ -284,19 +1066,50 @@ let PROD_EQ = prove_by_refinement
         ==> (prod(m,n) f = prod(m,n) g)`,
 (* {{{ proof *)
 
-  [
-  GEN_TAC THEN GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN REWRITE_TAC[prod];
-  REWRITE_TAC[prod];
-  DISCH_THEN (fun th -> MP_TAC th THEN (MP_TAC (SPEC `m+|n` th)));
-  REWRITE_TAC[ARITH_RULE `(m<=| (m+|n))/\ (m +| n <| (SUC n +| m))`];
-  DISCH_ALL_TAC;
-  ASM_REWRITE_TAC[];
-  AP_THM_TAC THEN AP_TERM_TAC;
-  FIRST_X_ASSUM MATCH_MP_TAC;
-  GEN_TAC THEN DISCH_TAC;
-  FIRST_X_ASSUM MATCH_MP_TAC;
-  ASM_MESON_TAC[ARITH_RULE `r <| (n+| m) ==> (r <| (SUC n +| m))`]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:254:4:PROD_EQ:0", {miz|forall f g m n.
+    (forall r. m <= r /\ r < n + m ==> f r = g r)
+    ==> prod (m,n) f = prod (m,n) g
+proof
+  let f be num->real;
+  let g be num->real;
+  let m be num;
+  (forall r. m <= r /\ r < 0 + m ==> f r = g r)
+  ==> prod (m,0) f = prod (m,0) g [base] by REWRITE_TAC [prod];
+  now [step]
+    let n be num;
+    assume (forall r. m <= r /\ r < n + m ==> f r = g r)
+    ==> prod (m,n) f = prod (m,n) g [hyp];
+    thus (forall r. m <= r /\ r < SUC n + m ==> f r = g r)
+    ==> prod (m,SUC n) f = prod (m,SUC n) g
+    proof
+      f (m + n) = g (m + n)
+      ==> (forall r. m <= r /\ r < SUC n + m ==> f r = g r)
+      ==> prod (m,n) f * f (m + n) = prod (m,n) g * g (m + n) [sufficient3]
+      proof
+        assume f (m + n) = g (m + n) [hyp2];
+        assume forall r. m <= r /\ r < SUC n + m ==> f r = g r [hyp3];
+        forall r. m <= r /\ r < n + m ==> f r = g r [sufficient7]
+        proof
+          let r be num;
+          assume m <= r /\ r < n + m [hyp4];
+          m <= r /\ r < SUC n + m [sufficient8] by ASM_MESON_TAC
+            [ARITH_RULE `r <| (n+| m) ==> (r <| (SUC n +| m))`], hyp2, hyp4;
+        qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp2, hyp3, hyp4, sufficient8;
+        prod (m,n) f = prod (m,n) g [sufficient6] by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, hyp3, sufficient7;
+        (*) (prod (m,n) f) = (*) (prod (m,n) g) [sufficient5] by AP_TERM_TAC, sufficient6;
+        prod (m,n) f * g (m + n) = prod (m,n) g * g (m + n) [sufficient4] by AP_THM_TAC, hyp, hyp2, hyp3, sufficient5;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, sufficient4;
+      (m <= m + n /\ m + n < SUC n + m ==> f (m + n) = g (m + n))
+      ==> (forall r. m <= r /\ r < SUC n + m ==> f r = g r)
+      ==> prod (m,n) f * f (m + n) = prod (m,n) g * g (m + n) [sufficient2] by REWRITE_TAC
+        [ARITH_RULE `(m<=| (m+|n))/\ (m +| n <| (SUC n +| m))`], sufficient3;
+      (forall r. m <= r /\ r < SUC n + m ==> f r = g r)
+      ==> prod (m,n) f * f (m + n) = prod (m,n) g * g (m + n) [sufficient] by DISCH_THEN
+        (fun th -> then_ (MP_TAC th) (MP_TAC (SPEC `m+|n` th))), hyp, sufficient2;
+    qed by REWRITE_TAC [prod], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}))]);;
 
 (* }}} *)
 
@@ -368,18 +1181,173 @@ let PROD_ZERO = prove_by_refinement
  (`!f m n. (?p. (m <= p /\ (p < (n+| m)) /\ (f p = (&.0)))) ==>
          (prod(m,n) f = &0)`,
 (* {{{ proof *)
-  [
-  GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN (REWRITE_TAC[prod]);
-  ARITH_TAC;
-  DISCH_THEN CHOOSE_TAC;
-  ASM_CASES_TAC `p <| (n+| m)`;
-  MATCH_MP_TAC (prove (`(x = (&.0)) ==> (x *. y = (&.0))`,(DISCH_THEN (fun th -> (REWRITE_TAC[th]))) THEN REAL_ARITH_TAC));
-  FIRST_X_ASSUM MATCH_MP_TAC;
-  ASM_MESON_TAC[];
-  POP_ASSUM (fun th -> ASSUME_TAC (MATCH_MP (ARITH_RULE `(~(p <| (n+|m)) ==> ((p <| ((SUC n) +| m)) ==> (p = ((m +| n)))))`) th));
-  MATCH_MP_TAC (prove (`(x = (&.0)) ==> (y *. x = (&.0))`,(DISCH_THEN (fun th -> (REWRITE_TAC[th]))) THEN REAL_ARITH_TAC));
-  ASM_MESON_TAC[]
- ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:306:4:PROD_ZERO:0", {miz|!(f:num->real) (m:num) (n:num).
+    (?(p:num).
+         (m:num) <= (p:num) /\
+         (p:num) < (n:num) + (m:num) /\
+         (f:num->real) (p:num) = (real_of_num:num->real)0)
+    ==> (prod:num#num->(num->real)->real) ((m:num),(n:num))
+        (f:num->real) =
+        (real_of_num:num->real)0 [1]
+proof
+  let f be num->real;
+  !(m:num) (n:num).
+      (?(p:num).
+           (m:num) <= (p:num) /\
+           (p:num) < (n:num) + (m:num) /\
+           (f:num->real) (p:num) = (real_of_num:num->real)0)
+      ==> (prod:num#num->(num->real)->real) ((m:num),(n:num))
+          (f:num->real) =
+          (real_of_num:num->real)0 [2]
+  proof
+    let m be num;
+    (?(p:num).
+     (m:num) <= (p:num) /\
+     (p:num) < 0 + (m:num) /\
+     (f:num->real) (p:num) = (real_of_num:num->real)0)
+    ==> (real_of_num:num->real)1 = (real_of_num:num->real)0 [3]
+      by ARITH_TAC;
+    (?(p:num).
+         (m:num) <= (p:num) /\
+         (p:num) < 0 + (m:num) /\
+         (f:num->real) (p:num) = (real_of_num:num->real)0)
+    ==> (prod:num#num->(num->real)->real) ((m:num),0) (f:num->real) =
+        (real_of_num:num->real)0 [4]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [prod]),3;
+    !(n:num).
+        ((?(p:num).
+              (m:num) <= (p:num) /\
+              (p:num) < (n:num) + (m:num) /\
+              (f:num->real) (p:num) = (real_of_num:num->real)0)
+         ==> (prod:num#num->(num->real)->real) ((m:num),(n:num))
+             (f:num->real) =
+             (real_of_num:num->real)0)
+        ==> (?(p:num).
+                 (m:num) <= (p:num) /\
+                 (p:num) < (SUC:num->num) (n:num) + (m:num) /\
+                 (f:num->real) (p:num) = (real_of_num:num->real)0)
+        ==> (prod:num#num->(num->real)->real)
+            ((m:num),(SUC:num->num) (n:num))
+            (f:num->real) =
+            (real_of_num:num->real)0 [5]
+    proof
+      let n be num;
+      assume (?(p:num).
+                  (m:num) <= (p:num) /\
+                  (p:num) < (n:num) + (m:num) /\
+                  (f:num->real) (p:num) = (real_of_num:num->real)0)
+             ==> (prod:num#num->(num->real)->real) ((m:num),(n:num))
+                 (f:num->real) =
+                 (real_of_num:num->real)0 [6];
+      !(p:num).
+          (m:num) <= (p:num) /\
+          (p:num) < (SUC:num->num) (n:num) + (m:num) /\
+          (f:num->real) (p:num) = (real_of_num:num->real)0
+          ==> (real_mul:real->real->real)
+              ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+              (f:num->real))
+              ((f:num->real) ((m:num) + (n:num))) =
+              (real_of_num:num->real)0 [7]
+      proof
+        let p be num;
+        assume (m:num) <= (p:num) /\
+               (p:num) < (SUC:num->num) (n:num) + (m:num) /\
+               (f:num->real) (p:num) = (real_of_num:num->real)0 [8];
+        (p:num) < (n:num) + (m:num)
+        ==> (real_mul:real->real->real)
+            ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+            (f:num->real))
+            ((f:num->real) ((m:num) + (n:num))) =
+            (real_of_num:num->real)0 [9]
+        proof
+          assume (p:num) < (n:num) + (m:num) [10];
+          ?(p:num).
+              (m:num) <= (p:num) /\
+              (p:num) < (n:num) + (m:num) /\
+              (f:num->real) (p:num) = (real_of_num:num->real)0 [11]
+            by MIZ3_HOL_CONTEXT ["Z-1"; "Z-2"] (ASM_MESON_TAC []),8,10;
+          (prod:num#num->(num->real)->real) ((m:num),(n:num))
+          (f:num->real) =
+          (real_of_num:num->real)0 [12]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (FIRST_X_ASSUM MATCH_MP_TAC),6,8,10,11;
+          (real_mul:real->real->real)
+          ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+          (f:num->real))
+          ((f:num->real) ((m:num) + (n:num))) =
+          (real_of_num:num->real)0 [13]
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (MATCH_MP_TAC
+  (prove
+     ((parse_term "(x = (&.0)) ==> (x *. y = (&.0))"),
+       (then_ (DISCH_THEN (fun th -> REWRITE_TAC [th])) REAL_ARITH_TAC)))),6,8,10,12;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),6,8,10,13;
+        ~((p:num) < (n:num) + (m:num))
+        ==> (real_mul:real->real->real)
+            ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+            (f:num->real))
+            ((f:num->real) ((m:num) + (n:num))) =
+            (real_of_num:num->real)0 [14]
+        proof
+          assume ~((p:num) < (n:num) + (m:num)) [15];
+          ((p:num) < (SUC:num->num) (n:num) + (m:num)
+           ==> (p:num) = (m:num) + (n:num))
+          ==> (real_mul:real->real->real)
+              ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+              (f:num->real))
+              ((f:num->real) ((m:num) + (n:num))) =
+              (real_of_num:num->real)0 [16]
+          proof
+            assume (p:num) < (SUC:num->num) (n:num) + (m:num)
+                   ==> (p:num) = (m:num) + (n:num) [17];
+            (f:num->real) ((m:num) + (n:num)) =
+            (real_of_num:num->real)0 [18]
+              by MIZ3_HOL_CONTEXT ["Z-0"; "Z-1"; "Z-2"] (ASM_MESON_TAC []),6,8,17;
+            (real_mul:real->real->real)
+            ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+            (f:num->real))
+            ((f:num->real) ((m:num) + (n:num))) =
+            (real_of_num:num->real)0 [19]
+              by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (MATCH_MP_TAC
+  (prove
+     ((parse_term "(x = (&.0)) ==> (y *. x = (&.0))"),
+       (then_ (DISCH_THEN (fun th -> REWRITE_TAC [th])) REAL_ARITH_TAC)))),6,8,17,18;
+          qed
+            by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),6,8,17,19;
+          (real_mul:real->real->real)
+          ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+          (f:num->real))
+          ((f:num->real) ((m:num) + (n:num))) =
+          (real_of_num:num->real)0 [20] by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; "Z-2"] 1 (POP_ASSUM
+  (fun th ->
+     ASSUME_TAC
+       (MATCH_MP
+          (ARITH_RULE
+             (parse_term
+                "(~(p <| (n+|m)) ==> ((p <| ((SUC n) +| m)) ==> (p = ((m +| n)))))"))
+          th))),6,8,15,16;
+        qed
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"; ""] 1 (!EVERY_STEP_TAC),6,8,15,20;
+        (real_mul:real->real->real)
+        ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+        (f:num->real))
+        ((f:num->real) ((m:num) + (n:num))) =
+        (real_of_num:num->real)0 [21]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 2 (ASM_CASES_TAC (parse_term "p <| (n+| m)")),6,8,9,14;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),6,8,21;
+      (?(p:num).
+           (m:num) <= (p:num) /\
+           (p:num) < (SUC:num->num) (n:num) + (m:num) /\
+           (f:num->real) (p:num) = (real_of_num:num->real)0)
+      ==> (real_mul:real->real->real)
+          ((prod:num#num->(num->real)->real) ((m:num),(n:num))
+          (f:num->real))
+          ((f:num->real) ((m:num) + (n:num))) =
+          (real_of_num:num->real)0 [22]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (DISCH_THEN CHOOSE_TAC),6,7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [prod]),6,22;
+  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),4,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+|miz}))]);;
 (* }}} *)
 
 let PROD_MUL = prove_by_refinement(
@@ -745,10 +1713,12 @@ let UNIONS_INTER = prove_by_refinement(
 let UNIONS_SUBSET = prove_by_refinement(
  `!U (X:A->bool). (!A. (A IN U) ==> (A SUBSET X))  ==> (UNIONS U SUBSET X)`,
 (* {{{ *)
- [
- REPEAT GEN_TAC;
- SET_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:534:4:UNIONS_SUBSET:0", {miz|!(U:(A->bool)->bool) X. ((forall A. A IN U ==> A SUBSET X) ==> UNIONS U SUBSET X)
+proof
+  let U be (A->bool)->bool;
+  let X be A->bool;
+qed by SET_TAC [];
+|miz}))]);;
 (* }}} *)
 
 let SUBSET_INTER = prove_by_refinement(
@@ -886,10 +1856,13 @@ let preimage = new_definition `preimage dom (f:A->B)
 let in_preimage = prove_by_refinement(
   `!f x Z dom. x IN (preimage dom (f:A->B) Z) <=> (x IN dom) /\ (f x IN Z)`,
 (* {{{ *)
-  [
-  REWRITE_TAC[preimage];
-  REWRITE_TAC[IN_ELIM_THM']
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:646:4:in_preimage:0", {miz|!(f:A->B) x Z dom. (x IN preimage dom f Z <=> x IN dom /\ f x IN Z)
+proof
+  forall (f :A->B) x Z dom.
+      x IN {x | x IN dom /\ (f :A->B) x IN Z} <=>
+      x IN dom /\ (f :A->B) x IN Z [sufficient] by REWRITE_TAC [IN_ELIM_THM'];
+qed by REWRITE_TAC [preimage], sufficient;
+|miz}))]);;
 (* }}} *)
 
 (* Partial functions, which we identify with functions that
@@ -1438,93 +2411,234 @@ qed by REWRITE_TAC [COUNTABLE; GE_C; IN_UNIV], sufficient;
 let FINITE_COUNTABLE = prove_by_refinement(
   `!(A:A->bool). (FINITE A) ==> (COUNTABLE A)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  USE 0 (MATCH_MP FINITE_HAS_SIZE_LEMMA);
-  CHO 0;
-  ASSUME_TAC(SPEC `n:num` COUNTABLE_NUMSEG);
-  JOIN 1 0;
-  USE 0 (MATCH_MP COUNTABLE_CARD);
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:914:4:FINITE_COUNTABLE:0", {miz|!(A:A->bool).
+    (FINITE:(A->bool)->bool) (A:A->bool)
+    ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [1]
+proof
+  let A be A->bool;
+  assume (FINITE:(A->bool)->bool) (A:A->bool) [2];
+  (?(n:num). {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool))
+  ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [3]
+  proof
+    assume ?(n:num). {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool) [4];
+    !(n:num).
+        {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool)
+        ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [5]
+    proof
+      let n be num;
+      assume {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool) [6];
+      (COUNTABLE:(num->bool)->bool) {(x:num) | (x:num) < (n:num)}
+      ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [7]
+      proof
+        assume (COUNTABLE:(num->bool)->bool)
+               {(x:num) | (x:num) < (n:num)} [8];
+        (COUNTABLE:(num->bool)->bool) {(x:num) | (x:num) < (n:num)} /\
+        {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool)
+        ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [9]
+        proof
+          assume (COUNTABLE:(num->bool)->bool)
+                 {(x:num) | (x:num) < (n:num)} /\
+                 {(x:num) | (x:num) < (n:num)} >=_c (A:A->bool) [10];
+          (COUNTABLE:(A->bool)->bool) (A:A->bool)
+          ==> (COUNTABLE:(A->bool)->bool) (A:A->bool) [11]
+          proof
+            assume (COUNTABLE:(A->bool)->bool) (A:A->bool) [12];
+          qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),12,12;
+          (COUNTABLE:(A->bool)->bool) (A:A->bool) [13]
+            by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (MATCH_MP COUNTABLE_CARD)),10,11;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),10,13;
+        (COUNTABLE:(A->bool)->bool) (A:A->bool) [14]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (JOIN 1 0),6,8,9;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),6,8,14;
+      (COUNTABLE:(A->bool)->bool) (A:A->bool) [15]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASSUME_TAC (SPEC (parse_term "n:num") COUNTABLE_NUMSEG)),6,7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),6,15;
+    (COUNTABLE:(A->bool)->bool) (A:A->bool) [16]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (CHO 0),4,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),4,16;
+  (COUNTABLE:(A->bool)->bool) (A:A->bool) [17]
+    by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (MATCH_MP FINITE_HAS_SIZE_LEMMA)),2,3;
+qed by MIZ3_HOL_BRANCHES ["Z-0"] 1 (!EVERY_STEP_TAC),2,17;
+|miz}))]);;
   (* }}} *)
 
 let num_infinite = prove_by_refinement(
   `~ (FINITE (UNIV:num->bool))`,
   (* {{{ proof *)
-  [
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[]);
-  USE 0 (MATCH_MP num_FINITE_AVOID);
-  USE 0 (REWRITE_RULE[IN_UNIV]);
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:928:4:num_infinite:0", {miz|~(FINITE:(num->bool)->bool) (:num) [1]
+proof
+  ~ ~(FINITE:(num->bool)->bool) (:num) ==> (F:bool) [2]
+  proof
+    assume ~ ~(FINITE:(num->bool)->bool) (:num) [3];
+    (FINITE:(num->bool)->bool) (:num) ==> (F:bool) [4]
+    proof
+      assume (FINITE:(num->bool)->bool) (:num) [5];
+      (?(a:num). ~((a:num) IN (:num))) ==> (F:bool) [6]
+      proof
+        assume ?(a:num). ~((a:num) IN (:num)) [7];
+        (F:bool) ==> (F:bool) [8]
+        proof
+          assume (F:bool) [9];
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,9;
+        (F:bool) [10]
+          by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [IN_UNIV])),7,8;
+      qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),7,10;
+      (F:bool) [11]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (MATCH_MP num_FINITE_AVOID)),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,11;
+    (F:bool) [12]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,12;
+qed by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+|miz}))]);;
   (* }}} *)
 
 let num_SEG_UNION = prove_by_refinement(
   `!i. ({u | i <| u} UNION {m | m <=| i}) = UNIV`,
   (* {{{ proof *)
-  [
-  REP_BASIC_TAC;
-  SUBGOAL_TAC `({u | i <| u} UNION {m | m <=| i}) = UNIV`;
-  MATCH_MP_TAC EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[UNIV;UNION;IN_ELIM_THM'];
-  ARITH_TAC;
-  REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:940:4:num_SEG_UNION:0", {miz|!i. ({u | i < u} UNION {m | m <= i} = (:num))
+proof
+  let i be num;
+  {u | i < u} UNION {m | m <= i} = (:num) [first]
+  proof
+    forall x. ({u | i < u} UNION {m | m <= i}) x <=> (:num) x [sufficient]
+    proof
+      let x be num;
+      i < x \/ x <= i [sufficient2] by ARITH_TAC;
+    qed by REWRITE_TAC [UNIV; UNION; IN_ELIM_THM'], sufficient2;
+  qed by MATCH_MP_TAC EQ_EXT, sufficient;
+  {u | i < u} UNION {m | m <= i} = (:num)
+  ==> {u | i < u} UNION {m | m <= i} = (:num) [second] by REWRITE_TAC [];
+qed by SUBGOAL_TAC `({u | i <| u} UNION {m | m <=| i}) = UNIV`, first, second;
+|miz}))]);;
   (* }}} *)
 
 let num_above_infinite = prove_by_refinement(
   `!i. ~ (FINITE {u | i <| u})`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  PROOF_BY_CONTR_TAC;
-  USE 0 (REWRITE_RULE[]);
-  ASSUME_TAC(SPEC `i:num` FINITE_NUMSEG_LE);
-  JOIN 0 1;
-  USE 0 (MATCH_MP FINITE_UNION_IMP);
-  SUBGOAL_TAC `({u | i <| u} UNION {m | m <=| i}) = UNIV`;
-  REWRITE_TAC[num_SEG_UNION];
-  DISCH_TAC;
-  UND 0;
-  ASM_REWRITE_TAC[];
-  REWRITE_TAC[num_infinite];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:954:4:num_above_infinite:0", {miz|!(i:num). ~(FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)} [1]
+proof
+  let i be num;
+  ~ ~(FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)}
+  ==> (F:bool) [2]
+  proof
+    assume ~ ~(FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)} [3];
+    (FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)}
+    ==> (F:bool) [4]
+    proof
+      assume (FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)} [5];
+      (FINITE:(num->bool)->bool) {(m:num) | (m:num) <= (i:num)}
+      ==> (F:bool) [6]
+      proof
+        assume (FINITE:(num->bool)->bool) {(m:num) | (m:num) <= (i:num)} [7];
+        (FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)} /\
+        (FINITE:(num->bool)->bool) {(m:num) | (m:num) <= (i:num)}
+        ==> (F:bool) [8]
+        proof
+          assume (FINITE:(num->bool)->bool)
+                 {(u:num) | (i:num) < (u:num)} /\
+                 (FINITE:(num->bool)->bool)
+                 {(m:num) | (m:num) <= (i:num)} [9];
+          (FINITE:(num->bool)->bool)
+          ({(u:num) | (i:num) < (u:num)} UNION
+           {(m:num) | (m:num) <= (i:num)})
+          ==> (F:bool) [10]
+          proof
+            assume (FINITE:(num->bool)->bool)
+                   ({(u:num) | (i:num) < (u:num)} UNION
+                   {(m:num) | (m:num) <= (i:num)}) [11];
+            {(u:num) | (i:num) < (u:num)} UNION
+            {(m:num) | (m:num) <= (i:num)} =
+            (:num) [12]
+              by MIZ3_HOL_CONTEXT ["Z-0"] (REWRITE_TAC [num_SEG_UNION]),11;
+            {(u:num) | (i:num) < (u:num)} UNION
+            {(m:num) | (m:num) <= (i:num)} =
+            (:num)
+            ==> (F:bool) [13]
+            proof
+              assume {(u:num) | (i:num) < (u:num)} UNION
+                     {(m:num) | (m:num) <= (i:num)} =
+                     (:num) [14];
+              ~(FINITE:(num->bool)->bool) (:num) [15]
+                by MIZ3_HOL_CONTEXT ["Z-1"] (REWRITE_TAC [num_infinite]),14;
+              (FINITE:(num->bool)->bool)
+              ({(u:num) | (i:num) < (u:num)} UNION
+               {(m:num) | (m:num) <= (i:num)})
+              ==> (F:bool) [16]
+                by MIZ3_HOL_BRANCHES ["Z-1"] 1 (ASM_REWRITE_TAC []),14,15;
+              (F:bool) [17]
+                by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (UND 0),11,14,16;
+            qed
+              by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),11,14,17;
+            (F:bool) [18]
+              by MIZ3_HOL_BRANCHES ["Z-0"] 2 (SUBGOAL_TAC (parse_term "({u | i <| u} UNION {m | m <=| i}) = UNIV")),11,12,13;
+          qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),11,18;
+          (F:bool) [19]
+            by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (MATCH_MP FINITE_UNION_IMP)),9,10;
+        qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),9,19;
+        (F:bool) [20]
+          by MIZ3_HOL_BRANCHES ["Z-0"; "Z-1"] 1 (JOIN 0 1),5,7,8;
+      qed by MIZ3_HOL_BRANCHES ["Z-0"; ""] 1 (!EVERY_STEP_TAC),5,7,20;
+      (F:bool) [21]
+        by MIZ3_HOL_BRANCHES ["Z-0"] 1 (ASSUME_TAC (SPEC (parse_term "i:num") FINITE_NUMSEG_LE)),5,6;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),5,21;
+    (F:bool) [22]
+      by MIZ3_HOL_BRANCHES ["Z-0"] 1 (USE 0 (REWRITE_RULE [])),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (!EVERY_STEP_TAC),3,22;
+  ~(FINITE:(num->bool)->bool) {(u:num) | (i:num) < (u:num)} [23]
+    by MIZ3_HOL_BRANCHES [] 1 (PROOF_BY_CONTR_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (!EVERY_STEP_TAC),23;
+|miz}))]);;
   (* }}} *)
 
 let INTER_FINITE = prove_by_refinement(
   `!s (t:A->bool). (FINITE s ==> FINITE(s INTER t)) /\ (FINITE t ==> FINITE (s INTER t))`,
   (* {{{ proof *)
 
-  [
-  CONV_TAC (quant_right_CONV "t");
-  CONV_TAC (quant_right_CONV "s");
-  SUBCONJ_TAC;
-  DISCH_ALL_TAC;
-  SUBGOAL_TAC `s INTER t SUBSET (s:A->bool)`;
-  SET_TAC[];
-  ASM_MESON_TAC[FINITE_SUBSET];
-  MESON_TAC[INTER_COMM];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:973:4:INTER_FINITE:0", {miz|!(s:A->bool) t. ((FINITE s ==> FINITE (s INTER t)) /\ (FINITE t ==> FINITE (s INTER t)))
+proof
+  forall (s :A->bool) t.
+      FINITE (s :A->bool) ==> FINITE ((s :A->bool) INTER t) [first]
+  proof
+    let s t be A->bool;
+    assume FINITE s [hyp];
+    s INTER t SUBSET s [first2] by SET_TAC [], hyp;
+    s INTER t SUBSET s ==> FINITE (s INTER t) [second] by ASM_MESON_TAC [FINITE_SUBSET], hyp;
+  qed by SUBGOAL_TAC `s INTER t SUBSET (s:A->bool)`, hyp, first2, second;
+  (forall (s :A->bool) t.
+       FINITE (s :A->bool) ==> FINITE ((s :A->bool) INTER t))
+  ==> (forall (s :A->bool) t. FINITE t ==> FINITE ((s :A->bool) INTER t)) [second2] by MESON_TAC [INTER_COMM];
+  (forall (s :A->bool) t.
+       FINITE (s :A->bool) ==> FINITE ((s :A->bool) INTER t)) /\
+  (forall (s :A->bool) t. FINITE t ==> FINITE ((s :A->bool) INTER t)) [sufficient2] by SUBCONJ_TAC, first, second2;
+  forall (s :A->bool).
+      (forall t. FINITE (s :A->bool) ==> FINITE ((s :A->bool) INTER t)) /\
+      (forall t. FINITE t ==> FINITE ((s :A->bool) INTER t)) [sufficient] by CONV_TAC (quant_right_CONV "s"), sufficient2;
+qed by CONV_TAC (quant_right_CONV "t"), sufficient;
+|miz}))]);;
 
   (* }}} *)
 
 let num_above_finite = prove_by_refinement(
   `!i J. (FINITE (J INTER {u | (i <| u)})) ==> (FINITE J)`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  SUBGOAL_TAC `J = (J INTER {u | (i <| u)}) UNION (J INTER {m | m <=| i})`;
-  REWRITE_TAC[GSYM UNION_OVER_INTER;num_SEG_UNION;INTER_UNIV];
-  DISCH_TAC;
-  ASM (ONCE_REWRITE_TAC)[];
-  REWRITE_TAC[FINITE_UNION];
-  ASM_REWRITE_TAC[];
-  MP_TAC (SPEC `i:num` FINITE_NUMSEG_LE);
-  REWRITE_TAC[INTER_FINITE];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:990:4:num_above_finite:0", {miz|!(i:num) J. (FINITE (J INTER {u | i < u}) ==> FINITE J)
+proof
+  let i be num;
+  let J be num->bool;
+  assume FINITE (J INTER {u | i < u}) [hyp];
+  J = J INTER {u | i < u} UNION J INTER {m | m <= i} [first] by REWRITE_TAC [GSYM UNION_OVER_INTER; num_SEG_UNION; INTER_UNIV];
+  J = J INTER {u | i < u} UNION J INTER {m | m <= i} ==> FINITE J [second]
+  proof
+    assume J = J INTER {u | i < u} UNION J INTER {m | m <= i} [hyp2];
+    FINITE {m | m <= i} ==> FINITE (J INTER {m | m <= i}) [sufficient4] by REWRITE_TAC [INTER_FINITE];
+    FINITE (J INTER {m | m <= i}) [sufficient3] by MP_TAC (SPEC `i:num` FINITE_NUMSEG_LE), hyp, hyp2, sufficient4;
+    FINITE (J INTER {u | i < u}) /\ FINITE (J INTER {m | m <= i}) [sufficient2] by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+    FINITE (J INTER {u | i < u} UNION J INTER {m | m <= i}) [sufficient] by REWRITE_TAC [FINITE_UNION], sufficient2;
+  qed by ASM ONCE_REWRITE_TAC [], hyp, hyp2, sufficient;
+qed by SUBGOAL_TAC
+  `J = (J INTER {u | (i <| u)}) UNION (J INTER {m | m <=| i})`, hyp, first, second;
+|miz}))]);;
   (* }}} *)
 
 let SUBSET_SUC = prove_by_refinement(
@@ -1996,15 +3110,23 @@ let PAIR_LEMMA = prove_by_refinement(
 let CARD_SING = prove_by_refinement(
       `!(u:A->bool). (SING u ) ==> (CARD u = 1)`,
 (* {{{ proof *)
-   [
-   REWRITE_TAC[SING];
-   GEN_TAC;
-   DISCH_THEN (CHOOSE_TAC);
-   ASM_REWRITE_TAC[];
-   ASSUME_TAC FINITE_RULES;
-   ASM_SIMP_TAC[CARD_CLAUSES;NOT_IN_EMPTY];
-   ACCEPT_TAC (NUM_RED_CONV `SUC 0`)
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1431:4:CARD_SING:0", {miz|!(u:A->bool). (SING u ==> CARD u = 1)
+proof
+  forall (u :A->bool).
+      (exists x. (u :A->bool) = {x}) ==> CARD (u :A->bool) = 1 [sufficient]
+  proof
+    let u be A->bool;
+    assume exists x. u = {x} [given];
+    consider x such that u = {x} [given_fact] by MESON_TAC, given;
+    (FINITE :(A->bool)->bool) {} /\
+    (forall x s.
+         (FINITE :(A->bool)->bool) s
+         ==> (FINITE :(A->bool)->bool) (x INSERT s)) [fact] by MATCH_ACCEPT_TAC, FINITE_RULES;
+    SUC 0 = 1 [sufficient3] by ACCEPT_TAC (NUM_RED_CONV `SUC 0`), given_fact, fact;
+    CARD {x} = 1 [sufficient2] by ASM_SIMP_TAC [CARD_CLAUSES; NOT_IN_EMPTY], given_fact, fact, sufficient3;
+  qed by ASM_REWRITE_TAC [], given_fact, sufficient2;
+qed by REWRITE_TAC [SING], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let FINITE_SING = prove_by_refinement(
@@ -2371,12 +3493,32 @@ let sum_vector_EXISTS = prove_by_refinement(
   `?sum_vector. (!f n. sum_vector(n,0) f = (\n. &.0)) /\
     (!f m n. sum_vector(n,SUC m) f = sum_vector(n,m) f + f(n + m))`,
   (* {{{ proof *)
-  [
-  (CHOOSE_TAC o prove_recursive_functions_exist num_RECURSION) `(!f n. sm n 0 f = (\n. &0)) /\ (!f m n. sm  n (SUC m) f = sm n m f + f(n + m))`;
-  EXISTS_TAC `\(n,m) f. (sm:num->num->(num->(num->real))->(num->real)) n m f`;
-  CONV_TAC(DEPTH_CONV GEN_BETA_CONV);
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1789:4:sum_vector_EXISTS:0", {miz|exists sum_vector.
+    (forall f n. sum_vector (n,0) f = (\n. &0)) /\
+    (forall f m n.
+         sum_vector (n,SUC m) f =
+         euclid_plus (sum_vector (n,m) f) (f (n + m)))
+proof
+  now [sufficient]
+    let sm be num->num->(num->num->real)->num->real;
+    assume (forall f n. sm n 0 f = (\n. &0)) /\
+    (forall f m n. sm n (SUC m) f = euclid_plus (sm n m f) (f (n + m))) [hyp];
+    thus exists sum_vector.
+        (forall f n. sum_vector (n,0) f = (\n. &0)) /\
+        (forall f m n.
+             sum_vector (n,SUC m) f =
+             euclid_plus (sum_vector (n,m) f) (f (n + m)))
+    proof
+      (forall f n. (\(n,m) f. sm n m f) (n,0) f = (\n. &0)) /\
+      (forall f m n.
+           (\(n,m) f. sm n m f) (n,SUC m) f =
+           euclid_plus ((\(n,m) f. sm n m f) (n,m) f) (f (n + m))) [sufficient2] by CONV_TAC (DEPTH_CONV GEN_BETA_CONV), hyp, hyp;
+    qed by EXISTS_TAC
+      `\(n,m) f. (sm:num->num->(num->(num->real))->(num->real)) n m f`, hyp, sufficient2;
+  end;
+qed by (o) CHOOSE_TAC (prove_recursive_functions_exist num_RECURSION)
+  `(!f n. sm n 0 f = (\n. &0)) /\ (!f m n. sm  n (SUC m) f = sm n m f + f(n + m))`, sufficient;
+|miz}))]);;
   (* }}} *)
 
 let sum_vector = new_specification ["sum_vector"] sum_vector_EXISTS;;
@@ -3197,48 +4339,142 @@ qed by ASSUME_TAC
 let GP16a = prove_by_refinement(
    `!k. (0<|k) ==> (\n. (pi_bound_fun (n+k))) sums (inv(&.16 **. k))`,
   (* {{{ proof *)
-   [
-   GEN_TAC;
-   DISCH_TAC;
-   SUBGOAL_THEN `(\n. pi_bound_fun (n+k)) = (\n. ((&.15/(&.16))* (inv(&.16)**. k) *. inv(&.16 **. n)))` (fun th-> REWRITE_TAC[th]);
-   MATCH_MP_TAC EQ_EXT;
-   X_GEN_TAC `n:num` THEN BETA_TAC;
-   REWRITE_TAC[pi_bound_fun];
-   COND_CASES_TAC;
-   ASM_MESON_TAC[ARITH_RULE `0<| k ==> (~(n+k = 0))`];
-   REWRITE_TAC[GSYM REAL_MUL_ASSOC];
-   AP_TERM_TAC;
-   REWRITE_TAC[REAL_INV_MUL;REAL_POW_ADD;REAL_POW_INV;REAL_MUL_AC];
-   SUBGOAL_THEN `(\n. (&.15/(&.16)) *. ((inv(&.16)**. k)*. inv(&.16 **. n))) sums ((&.15/(&.16)) *.(inv(&.16**. k)*. ((&.16)/(&.15))))` ASSUME_TAC;
-   MATCH_MP_TAC SER_CMUL;
-   REWRITE_TAC[REAL_POW_INV];
-   ACCEPT_TAC (SPEC `k:num` GP16);
-   FIRST_X_ASSUM MP_TAC;
-   REWRITE_TAC[REAL_MUL_ASSOC];
-   MATCH_MP_TAC (prove (`(x=y) ==> ((a sums x) ==> (a sums y))`,MESON_TAC[]));
-   MATCH_MP_TAC (REAL_ARITH `(b*(a*c) = (b*(&.1))) ==> ((a*b)*c = b)`);
-   AP_TERM_TAC;
-   CONV_TAC (REAL_RAT_REDUCE_CONV);
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:2195:4:GP16a:0", {miz|!k. (0 <| k ==> (\n. trig'pi_bound_fun (n +| k)) sums inv (&16 pow k))
+proof
+  let k be num;
+  assume 0 <| k [hyp];
+  (\n. trig'pi_bound_fun (n +| k)) =
+  (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) [first]
+  proof
+    now [sufficient2]
+      let n be num;
+      thus (\n. trig'pi_bound_fun (n +| k)) n =
+      (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) n
+      proof
+        (if n +| k = 0 then &8 else &15 / &16 * inv (&16 pow (n +| k))) =
+        &15 / &16 * inv (&16) pow k * inv (&16 pow n) [sufficient4]
+        proof
+          cases;
+          suppose n +| k = 0 [case_hyp];
+            &8 = &15 / &16 * inv (&16) pow k * inv (&16 pow n) [reduced] by ASM_MESON_TAC [ARITH_RULE `0<| k ==> (~(n+k = 0))`], hyp, case_hyp;
+          qed by REWRITE_TAC, case_hyp, reduced;
+          suppose ~(n +| k = 0) [case_hyp2];
+            inv (&16 pow (n +| k)) = inv (&16) pow k * inv (&16 pow n) [sufficient5] by REWRITE_TAC [REAL_INV_MUL; REAL_POW_ADD; REAL_POW_INV; REAL_MUL_AC];
+            &15 / &16 * inv (&16 pow (n +| k)) =
+            &15 / &16 * inv (&16) pow k * inv (&16 pow n) [reduced2] by AP_TERM_TAC, sufficient5;
+          qed by REWRITE_TAC, case_hyp2, reduced2;
+        end;
+        trig'pi_bound_fun (n +| k) =
+        &15 / &16 * inv (&16) pow k * inv (&16 pow n) [sufficient3] by REWRITE_TAC [pi_bound_fun], sufficient4;
+      qed by BETA_TAC, hyp, sufficient3;
+    end;
+    forall x.
+        (\n. trig'pi_bound_fun (n +| k)) x =
+        (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) x [sufficient] by X_GEN_TAC `n:num`, hyp, sufficient2;
+  qed by MATCH_MP_TAC EQ_EXT, sufficient;
+  (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) sums
+  inv (&16 pow k) [second]
+  proof
+    (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) sums
+    &15 / &16 * inv (&16 pow k) * &16 / &15 [fact]
+    proof
+      (\n. inv (&16 pow k) * inv (&16 pow n)) sums
+      inv (&16 pow k) * &16 / &15 [sufficient12] by ACCEPT_TAC (SPEC `k:num` GP16), hyp;
+      (\n. inv (&16) pow k * inv (&16 pow n)) sums
+      inv (&16 pow k) * &16 / &15 [sufficient11] by REWRITE_TAC [REAL_POW_INV], sufficient12;
+    qed by MATCH_MP_TAC SER_CMUL, sufficient11;
+    &15 / &16 * &16 / &15 = &1 [sufficient10] by CONV_TAC REAL_RAT_REDUCE_CONV, hyp;
+    inv (&16 pow k) * &15 / &16 * &16 / &15 = inv (&16 pow k) * &1 [sufficient9] by AP_TERM_TAC, sufficient10;
+    (&15 / &16 * inv (&16 pow k)) * &16 / &15 = inv (&16 pow k) [sufficient8] by MATCH_MP_TAC
+      (REAL_ARITH `(b*(a*c) = (b*(&.1))) ==> ((a*b)*c = b)`), sufficient9;
+    (\n. (&15 / &16 * inv (&16) pow k) * inv (&16 pow n)) sums
+    (&15 / &16 * inv (&16 pow k)) * &16 / &15
+    ==> (\n. (&15 / &16 * inv (&16) pow k) * inv (&16 pow n)) sums
+        inv (&16 pow k) [sufficient7] by MATCH_MP_TAC
+      (prove
+         (`(x=y) ==> ((a sums x) ==> (a sums y))`, (MESON_TAC []))), sufficient8;
+    (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) sums
+    &15 / &16 * inv (&16 pow k) * &16 / &15
+    ==> (\n. &15 / &16 * inv (&16) pow k * inv (&16 pow n)) sums
+        inv (&16 pow k) [sufficient6] by REWRITE_TAC [REAL_MUL_ASSOC], sufficient7;
+  qed by MATCH_MP_TAC, sufficient6, fact;
+qed by SUBGOAL_THEN
+  `(\(n:num). (trig'pi_bound_fun:num->real) ((n:num) + (k:num))) =
+(\(n:num).
+     (real_mul:real->real->real)
+     ((real_div:real->real->real) ((real_of_num:num->real)15)
+     ((real_of_num:num->real)16))
+     ((real_mul:real->real->real)
+      ((real_pow:real->num->real)
+       ((real_inv:real->real) ((real_of_num:num->real)16))
+      (k:num))
+     ((real_inv:real->real)
+     ((real_pow:real->num->real) ((real_of_num:num->real)16) (n:num)))))`
+  (fun th -> REWRITE_TAC [th]), hyp, first, second;
+|miz}))]);;
   (* }}} *)
 
 let PI_SER = prove_by_refinement(
   `!k. (0<|k) ==> (abs(pi - (sum(0,k) pi_fun)) <=. (inv(&.16 **. (k))))`,
   (* {{{ proof *)
-   [
-   GEN_TAC THEN DISCH_TAC;
-   ASSUME_TAC (ONCE_REWRITE_RULE[ETA_AX] (REWRITE_RULE[GSYM pi_fun] POLYLOG_THM));
-   ASSUME_TAC PI_EST2;
-   IMP_RES_THEN (ASSUME_TAC) GP16a;
-   IMP_RES_THEN (ASSUME_TAC) SUM_SUMMABLE;
-   IMP_RES_THEN (ASSUME_TAC) SER_OFFSET_REV;
-   IMP_RES_THEN (ASSUME_TAC) SUM_SUMMABLE;
-   MP_TAC (SPECL [`pi`;`pi_fun`;`pi_bound_fun` ] SER_APPROX);
-   ASM_REWRITE_TAC[];
-   DISCH_THEN (fun th -> MP_TAC (SPEC `k:num` th));
-   SUBGOAL_THEN `suminf (\n. pi_bound_fun (n + k)) = inv (&.16 **. k)` (fun th -> (MESON_TAC[th]));
-   ASM_MESON_TAC[SUM_UNIQ];
-   ]);;
+   [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:2223:4:PI_SER:0", {miz|!k. (0 <| k ==> abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k))
+proof
+  let k be num;
+  assume 0 <| k [hyp];
+  trig'pi_fun sums pi [fact] by MATCH_ACCEPT_TAC (ONCE_REWRITE_RULE [ETA_AX] (REWRITE_RULE [GSYM pi_fun] POLYLOG_THM));
+  forall k. abs (trig'pi_fun k) <= trig'pi_bound_fun k [fact2] by MATCH_ACCEPT_TAC, PI_EST2;
+  now [sufficient]
+    assume (\n. trig'pi_bound_fun (n +| k)) sums inv (&16 pow k) [hyp2];
+    thus abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k)
+    proof
+      now [sufficient2]
+        assume summable (\n. trig'pi_bound_fun (n +| k)) [hyp3];
+        assume summable trig'pi_fun [hyp4];
+        thus abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k)
+        proof
+          now [sufficient3]
+            assume trig'pi_bound_fun sums
+            sum (0,k) trig'pi_bound_fun + suminf (\n. trig'pi_bound_fun (n +| k)) [hyp5];
+            thus abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k)
+            proof
+              now [sufficient4]
+                assume summable trig'pi_bound_fun [hyp6];
+                thus abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k)
+                proof
+                  suminf (\n. trig'pi_bound_fun (n +| k)) = inv (&16 pow k) [sufficient8] by ASM_MESON_TAC [SUM_UNIQ], hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp3, hyp4;
+                  abs (pi - sum (0,k) trig'pi_fun) <=
+                  suminf (\n. trig'pi_bound_fun (n +| k))
+                  ==> abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k) [sufficient7] by SUBGOAL_THEN
+                    `(suminf:(num->real)->real)
+                  (\(n:num). (trig'pi_bound_fun:num->real) ((n:num) + (k:num))) =
+                  (real_inv:real->real)
+                  ((real_pow:real->num->real) ((real_of_num:num->real)16) (k:num))`
+                    (fun th -> MESON_TAC [th]), hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp3, hyp4, sufficient8;
+                  (forall k.
+                       abs (pi - sum (0,k) trig'pi_fun) <=
+                       suminf (\n. trig'pi_bound_fun (n +| k)))
+                  ==> abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k) [sufficient6] by DISCH_THEN (fun th -> MP_TAC (SPEC `k:num` th)), hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp3, hyp4, sufficient7;
+                  (trig'pi_fun sums pi /\
+                   (forall n. abs (trig'pi_fun n) <= trig'pi_bound_fun n) /\
+                   summable trig'pi_bound_fun
+                   ==> (forall k.
+                            abs (pi - sum (0,k) trig'pi_fun) <=
+                            suminf (\n. trig'pi_bound_fun (n +| k))))
+                  ==> abs (pi - sum (0,k) trig'pi_fun) <= inv (&16 pow k) [sufficient5] by ASM_REWRITE_TAC [], hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp3, hyp4, sufficient6;
+                qed by MP_TAC
+                  (SPECL
+                     [`pi`;
+                     `(trig'pi_fun:num->real)`;
+                     `(trig'pi_bound_fun:num->real)`] SER_APPROX), hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp3, hyp4, sufficient5;
+              end;
+            qed by IMP_RES_THEN ASSUME_TAC SUM_SUMMABLE, hyp, fact, fact2, hyp2, hyp3, hyp4, hyp5, sufficient4;
+          end;
+        qed by IMP_RES_THEN ASSUME_TAC SER_OFFSET_REV, hyp, fact, fact2, hyp2, hyp3, hyp4, sufficient3;
+      end;
+    qed by IMP_RES_THEN ASSUME_TAC SUM_SUMMABLE, hyp, fact, fact2, hyp2, sufficient2;
+  end;
+qed by IMP_RES_THEN ASSUME_TAC GP16a, hyp, fact, fact2, sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* replace 3 by SUC (SUC (SUC 0)) *)

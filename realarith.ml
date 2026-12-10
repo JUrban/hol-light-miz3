@@ -152,7 +152,10 @@ qed by EQ_TAC, forward, backward;
 
 let REAL_LE_NEGTOTAL = Miz3_inline.prove
  (`!x. &0 <= x \/ &0 <= --x`,
-  ("@binding:realarith.ml:106:4:REAL_LE_NEGTOTAL:0", {miz|forall x. &0 <= x \/ &0 <= --x by REWRITE_TAC [REAL_LE_RNEG; REAL_ADD_LID; REAL_LE_TOTAL];
+  ("@binding:realarith.ml:106:4:REAL_LE_NEGTOTAL:0", {miz|forall x. &0 <= x \/ &0 <= --x by REWRITE_TAC
+  [REAL_LE_RNEG;
+  REAL_ADD_LID;
+  Miz3_import_facts.get "@binding:realax.ml:1742:51:REAL_LE_TOTAL:0"];
 |miz}));;
 
 let REAL_LE_SQUARE = Miz3_inline.prove
@@ -171,10 +174,16 @@ proof
     (real_le:real->real->bool) ((real_of_num:num->real)0)
     ((real_mul:real->real->real) (x:real) (x:real))
     ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((real_mul:real->real->real) (x:real) (x:real)) [4]
-      from REWRITE_TAC [REAL_MUL_LNEG; REAL_MUL_RNEG; REAL_NEG_NEG];
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (fun th -> MP_TAC (MATCH_MP REAL_LE_MUL (CONJ th th)))),3,4;
+    ((real_mul:real->real->real) (x:real) (x:real)) [4] from REWRITE_TAC
+  [REAL_MUL_LNEG;
+  REAL_MUL_RNEG;
+  Miz3_import_facts.get "@binding:calc_int.ml:94:4:REAL_NEG_NEG:0"];
+  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  (fun th ->
+     MP_TAC
+       (MATCH_MP
+          (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")
+          (CONJ th th)))),3,4;
   (real_le:real->real->bool) ((real_of_num:num->real)0)
   ((real_neg:real->real) (x:real))
   ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
@@ -186,12 +195,20 @@ proof
     ((real_mul:real->real->real) ((real_neg:real->real) (x:real))
     ((real_neg:real->real) (x:real)))
     ==> (real_le:real->real->bool) ((real_of_num:num->real)0)
-        ((real_mul:real->real->real) (x:real) (x:real)) [7]
-      from REWRITE_TAC [REAL_MUL_LNEG; REAL_MUL_RNEG; REAL_NEG_NEG];
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM (fun th -> MP_TAC (MATCH_MP REAL_LE_MUL (CONJ th th)))),6,7;
+    ((real_mul:real->real->real) (x:real) (x:real)) [7] from REWRITE_TAC
+  [REAL_MUL_LNEG;
+  REAL_MUL_RNEG;
+  Miz3_import_facts.get "@binding:calc_int.ml:94:4:REAL_NEG_NEG:0"];
+  qed by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM
+  (fun th ->
+     MP_TAC
+       (MATCH_MP
+          (Miz3_import_facts.get "@binding:realax.ml:1743:23:REAL_LE_MUL:0")
+          (CONJ th th)))),6,7;
 qed
-  by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC (SPEC (parse_term "x:real") REAL_LE_NEGTOTAL)),2,5;
+  by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC
+  (SPEC (parse_term "x:real")
+     (Miz3_import_facts.get "@binding:realarith.ml:106:4:REAL_LE_NEGTOTAL:0"))),2,5;
 |miz}));;
 
 let REAL_MUL_RID = Miz3_inline.prove
