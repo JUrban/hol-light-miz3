@@ -106,13 +106,16 @@ def stage_checkout(root, shadow, files, *, observed, local_sites=(), core_files=
     stage_runtime(root,shadow,files)
 
 
-def phrase_prefixes(root, driver, selector, spans):
+def phrase_prefixes(root, driver, selector, spans, *, via=()):
     """Recover the source context immediately after a top-level theorem."""
     parts = selector.split(':')
     if len(parts) != 6 or parts[0] != '@binding':
         raise ValueError(f'Invalid source selector {selector}')
     _, file, line, column, name, _ = parts
-    for path in (file, driver):
+    chain=[driver,*via,file] if driver!=file or via else [file]
+    if len(set(chain))!=len(chain):
+        raise ValueError('A source prefix cannot visit the same file twice')
+    for path in chain:
         if Path(path).is_absolute() or '..' in Path(path).parts or not (root / path).is_file():
             raise ValueError(f'Unknown source path {path}')
     matches = [fields for row in spans.read_text().splitlines()
@@ -130,13 +133,13 @@ def phrase_prefixes(root, driver, selector, spans):
     if not closing:
         raise ValueError(f'Expected a complete HOL phrase after {selector}')
     prefixes = {file: data[:end + closing.end()]}
-    if driver != file:
-        source = (root / driver).read_bytes()
-        pattern = rb'(?m)^(?:loadt|loads|needs)[ \t]+"' + re.escape(file.encode()) + rb'"[ \t]*;;'
+    for parent, child in zip(chain,chain[1:]):
+        source = (root / parent).read_bytes()
+        pattern = rb'(?m)^(?:loadt|loads|needs)[ \t]+"' + re.escape(child.encode()) + rb'"[ \t]*;;'
         loads = list(re.finditer(pattern, source))
         if len(loads) != 1:
-            raise ValueError(f'Expected one direct load of {file} in {driver}')
-        prefixes[driver] = source[:loads[0].end()]
+            raise ValueError(f'Expected one direct load of {child} in {parent}')
+        prefixes[parent] = source[:loads[0].end()]
     return prefixes
 
 
@@ -168,6 +171,7 @@ def main():
     parser.add_argument("--binding", action="append", default=[], help="emit this exact source selector")
     parser.add_argument("--retry", type=Path, help="retry failed bindings from a previous output directory")
     parser.add_argument("--through-binding", help="stop the last original load at this top-level theorem")
+    parser.add_argument("--via",action="append",default=[],help="intermediate original loader on the path to --through-binding, in execution order")
     parser.add_argument("--spans", type=Path, help="byte spans from Miz3_source_spans.write on the original files")
     parser.add_argument("--reference-sequent", type=Path, help="original sequent from a full driver run")
     parser.add_argument("--jobs", type=int, default=3)
@@ -185,11 +189,11 @@ def main():
     if args.through_binding:
         if not (args.spans and args.reference_sequent and args.load) or args.retry or args.binding or args.select:
             parser.error("--through-binding takes --load, --spans and --reference-sequent and selects one theorem")
-        prefixes = phrase_prefixes(root, args.load[-1], args.through_binding, args.spans)
+        prefixes = phrase_prefixes(root, args.load[-1], args.through_binding, args.spans, via=args.via)
         args.binding = [args.through_binding]
         args.select = [args.through_binding.split(':')[1]]
-    elif args.spans or args.reference_sequent:
-        parser.error("--spans and --reference-sequent require --through-binding")
+    elif args.spans or args.reference_sequent or args.via:
+        parser.error("--spans, --reference-sequent and --via require --through-binding")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         parser.error("use an empty output directory to keep results from different revisions distinct")

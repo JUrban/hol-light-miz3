@@ -462,6 +462,11 @@ def run(args, *, workers=None):
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if shared:cache_name+='\0shared-first-need\0'+shared
+        # These entries bind names used to compile the core checker (for example
+        # length in 100/chords.ml). The article can use its mathematical binding
+        # after the checker has captured the original OCaml one.
+        early_checker = any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml','100/chords.ml') for f in roots)
+        if early_checker:cache_name+='\0checker-before-source' 
         if refresh:cache_name+='\0presentation-renderer\0'+renderer
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
         archive=archives/(key+'.zip')
@@ -471,6 +476,7 @@ def run(args, *, workers=None):
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
+        if early_checker:meta['checker_before_source']=True
         if bootstrap:meta['source_mode']='original hol_lib.ml bootstrap' 
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
@@ -523,7 +529,6 @@ def run(args, *, workers=None):
             # examples rebind the OCaml list function length to a HOL theorem.
             # Compile the checker while its core tactic and alpha-conversion
             # bindings are still visible. Observe the actual theories afterward.
-            early_checker=any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml') for f in roots)
             if early_checker:
                 preload='needs "miz3/miz3_corpus_profile.ml";;\n'
                 reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'

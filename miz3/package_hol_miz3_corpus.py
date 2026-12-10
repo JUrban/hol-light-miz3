@@ -56,11 +56,14 @@ def scopes(path):
 
 
 def included(name, interrupted=False):
+    if re.fullmatch(r'native-replay-[01]-[^/]+\.ml',name):
+        return True
     if name.startswith(('ordinary-declarations/', 'prior-originals/')) and name.endswith('.sequent'):
         return True
     if name.startswith('stock-comparison/') or name in {
             'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','reader-interruption.json','original-loaded.ok','independent-loaded.ok',
-            'candidate-inventory.tsv','candidate-results.tsv','matched-originals.tsv','recovery.json'}:
+            'candidate-inventory.tsv','candidate-results.tsv','previous-bodies.tsv','first-reader.tsv',
+            'matched-originals.tsv','recovery.json'}:
         return True
     if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
         return True

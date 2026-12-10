@@ -735,7 +735,8 @@ module Miz3_hol_input = struct
          rule on that goal before evaluating its OCaml expression again. A
          direct citation must still pass the historical and reader checks. *)
       let candidate = Prooftree(([],goal),(label,(fun g -> exec_tactic code g)),[]) in
-      match (if kind="UNDISCH" then None else direct_rule value goal candidate) with
+      match direct_rule value goal candidate with
+      | Some(Sketch(_,step)) when kind="UNDISCH" -> Sketch(kind,step)
       | Some compact -> compact
       | None ->
           let tm,steps = execute (call (helper "rule") [str label;value]) in
@@ -755,14 +756,25 @@ module Miz3_hol_input = struct
          let package=match name with "euclid_def" -> "euclid"
            | "jordan_def" -> "jordan" | _ -> "trig" in
          (match arguments quotation [] with
-          | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] ->
+          | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string(text,_,_));_}] ->
               (try
+                (* ML may call the theorem open_DEF while the quoted HOL
+                   constant is open_. Read the head before overload resolution. *)
+                let rec head = function
+                  | Typing(t,_) | Combp(t,_) -> head t
+                  | Varp(n,_) | Constp(n,_) -> n
+                  | _ -> failwith "expected a local definition head" in
+                let rec lhs = function
+                  | Combp(Varp("!",_),Absp(_,body)) -> lhs body
+                  | Combp(Combp(Varp(("="|"<=>"),_),left),_) -> head left
+                  | _ -> failwith "expected a local defining equation" in
+                let parsed,rest=parse_preterm (lex (explode text)) in
                 let l,_=dest_eq (snd(strip_forall(concl stock))) in
                 let defined,_=dest_const(fst(strip_comb l)) in
-                if defined=package ^ "'" ^ List.hd b.names &&
+                if rest=[] && defined=package ^ "'" ^ lhs parsed &&
                    List.exists (fun th -> th==stock) !the_definitions then
                   declares:=Some "local_definition/new_definition"
-               with Failure _ -> ())
+               with Failure _ | Noparse -> ())
           | _ -> ())
      | "new_nested_recursive_definition",[_;_] when b.layout=Single &&
            Filename.basename(Filename.dirname file)="Logic" ->
@@ -817,6 +829,19 @@ module Miz3_hol_input = struct
     | "theorem",[argument] when readable_file -> readable_theorem file (concl stock) (scope argument)
     | "theorem",[quotation;steps] when Filename.basename(Filename.dirname file)="Mizarlight" ->
         mizarlight_theorem file (concl stock) quotation steps
+    | "PROVE_HYP",[premise;theorem] ->
+        (match rhs.pexp_desc with
+         | Pexp_let(Nonrecursive,[binding],_) when hyp stock=[] && not(uses [binding] theorem) ->
+             (match binding.pvb_pat.ppat_desc,arguments premise [],arguments binding.pvb_expr [] with
+              | Ppat_var v,(name,[]),("prove",[{pexp_desc=Pexp_tuple [claim;tactic];_}])
+                  when v.txt=name ->
+                  let introduce=call (ident "SUBGOAL_THEN") [claim;ident "ASSUME_TAC"] in
+                  let close=call (ident "ACCEPT_TAC") [theorem] in
+                  let steps=call (ident "thenl_") [introduce;list [tactic;close]] in
+                  proved_sketch ~expected:(concl stock) ~scope:Fun.id ~printed:Fun.id
+                    (call (ident "concl") [theorem]) steps
+              | _ -> rule "rule" rhs)
+         | _ -> rule "rule" rhs)
     | "prove_by_refinement",[{pexp_desc=Pexp_tuple [g;ts];_}]
       when List.mem (Filename.basename(Filename.dirname file)) ["Rqe";"Jordan"] ->
         refinement_theorem (Filename.basename(Filename.dirname file)) (concl stock) scope printed g ts
@@ -887,6 +912,8 @@ module Miz3_hol_input = struct
     | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
       when Filename.check_suffix file "100/piseries.ml" ->
         rule "harmonic sum conversion" rhs
+    | "prove_general_recursive_function_exists",[goal] when fst(arguments goal [])="parse_term" ->
+        rule "recursive existence" rhs
     | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
         rule "timed rule" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs

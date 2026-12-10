@@ -4,12 +4,47 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import tempfile
+import shutil
 from zipfile import ZipFile
 
-from hol_miz3_worker import WarmHOL
+from hol_miz3_worker import DeferredHOL, WarmHOL
 from verify_miz3_sources import bootstrap, verification_meta, verify_script
+
+
+def verification_context(tree, host, runtime, output, *, built_from_tree):
+    """Fingerprint the mathematical sources, original sequents and checker for resumed runs."""
+    digests = {}
+    def record(key, path):
+        stat = path.stat()
+        identity = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+        if identity not in digests:
+            digests[identity] = sha256(path.read_bytes()).hexdigest()
+        entries.append((key, digests[identity]))
+
+    entries = []
+    roots = [('tree', tree), ('checker', runtime/'miz3')]
+    if not built_from_tree:
+        roots.append(('stock', host))
+    for scope, root in roots:
+        for directory, dirs, files in os.walk(root):
+            at = Path(directory)
+            dirs[:] = [d for d in dirs if d not in ('.git', '__pycache__', '.corpus-inputs')
+                       and at/d != output and (at/d != tree/'miz3-reference' or scope != 'tree')]
+            for name in files:
+                path = at/name
+                if path.suffix in ('.ml', '.mli', '.hl', '.cmo', '.cma') or name == 'ocaml-hol':
+                    record(scope+'/'+str(path.relative_to(root)), path)
+    ref = tree/'miz3-reference'
+    required = [ref/name for name in ('revision.txt', 'correspondence.jsonl', 'original-sequents.zip')]
+    if built_from_tree:
+        required.append(ref/'bootstrap.zip')
+    required.extend(p for p in (ref/'prerequisites').rglob('*') if p.is_file())
+    for p in required:
+        record('reference/'+str(p.relative_to(ref)), p)
+    return sha256(json.dumps(sorted(entries)).encode()).hexdigest()
 
 
 def verify_files(args):
@@ -42,28 +77,80 @@ def verify_files(args):
     with tempfile.TemporaryDirectory(prefix='inline-bootstrap-') as temporary:
         host=args.host.resolve() if args.host else bootstrap(tree,temporary)
         if not (host/'ocaml-hol').is_file():raise ValueError('Provide a built HOL Light host or build the release')
-        helper=WarmHOL(host,output,False)
-        def run(f):
-            entries=roots[f][1] if f in roots else [f]
-            work=output/('file-'+sha256(f.encode()).hexdigest()[:20])
+        runtime = args.runtime.resolve() if args.runtime else tree
+        context = verification_context(tree,host,runtime,output,built_from_tree=args.host is None)
+        helper=DeferredHOL(lambda: WarmHOL(host,output,False))
+        def file_work(f):
+            return output/('file-'+sha256(f.encode()).hexdigest()[:20])
+
+        def execute(work,entries,files):
             work.mkdir(exist_ok=True)
-            spec=work/'verification.json'
-            if (work/'verified.ok').is_file():
-                if json.loads(spec.read_text())['files'].get(f)==sha256((tree/f).read_bytes()).hexdigest():
-                    return f,'checked'
-                raise ValueError(f'Source changed since successful check of {f}. Choose a new output directory.')
-            verification_meta(tree,reference,work,entries,[f])
-            runtime=args.runtime.resolve() if args.runtime else tree
-            script=verify_script(tree,reference,work,entries,[f],runtime=runtime,stock=host)
-            job=helper.start(work,script,'verified')
-            ok=helper.wait(job,loading=work/'verified.ok',load_seconds=args.seconds)
+            (work/'verified.ok').unlink(missing_ok=True)
+            (work/'verified.timeout').unlink(missing_ok=True)
+            verification_meta(tree,reference,work,entries,files)
+            with tempfile.TemporaryDirectory(prefix='source-view-',dir=work) as view:
+                script=verify_script(tree,reference,work,entries,files,runtime=runtime,stock=host,view_root=Path(view))
+                job=helper.start(work,script,'verified')
+                ok=helper.wait(job,loading=work/'verified.ok',load_seconds=args.seconds)
+            if ok:
+                (work/'context.sha256').write_text(context+'\n')
             (work/'expected.bin').unlink(missing_ok=True)
-            status='checked' if ok else ('timeout' if (work/'verified.timeout').exists() else 'failed')
-            print(f'{f} {status}',flush=True)
-            return f,status
+            return 'checked' if ok else ('timeout' if (work/'verified.timeout').exists() else 'failed')
+
+        def run_group(item):
+            loads,files=item
+            entries=list(loads)
+            if len(files)>1:
+                # The ordered original loader and all obligations are identical
+                # to separate invocations. Check them in one fresh HOL fork.
+                group=output/('driver-'+sha256(json.dumps([entries,files]).encode()).hexdigest()[:20])
+                if execute(group,entries,files)=='checked':
+                    seen=dict(r.split('\t',1) for r in (group/'embedded.tsv').read_text().splitlines())
+                    hashes=json.loads((group/'verification.json').read_text())['files']
+                    for f in files:
+                        work=file_work(f);work.mkdir(exist_ok=True)
+                        if sha256((tree/f).read_bytes()).hexdigest()!=hashes[f]:
+                            raise ValueError('Source changed during grouped check: '+f)
+                        ids=expected[f]
+                        if any(seen.get(i)!='checked' for i in ids):
+                            raise ValueError('Missing grouped source proof in '+f)
+                        verification_meta(tree,reference,work,entries,[f])
+                        (work/'embedded.tsv').write_text(''.join(i+'\tchecked\n' for i in ids))
+                        shutil.copyfile(group/'runtime.tsv',work/'runtime.tsv')
+                        (work/'shared-load.txt').write_text(group.name+'\n')
+                        (work/'context.sha256').write_text(context+'\n')
+                        (work/'verified.ok').touch()
+                    return {f:'checked' for f in files}
+            # A driver may omit a file in a different load context. Preserve
+            # the individual outcome of each requested file in that case.
+            statuses={}
+            for f in files:
+                work=file_work(f);(work/'shared-load.txt').unlink(missing_ok=True)
+                statuses[f]=execute(work,entries,[f])
+            return statuses
+
+        expected={f:[] for f in targets}
+        for row in rows:
+            if row['file'] in expected:expected[row['file']].append(row['selector'])
+        groups={};results={}
+        for f in sorted(targets):
+            work=file_work(f);loads=roots[f][1] if f in roots else [f]
+            if (work/'verified.ok').exists():
+                spec=json.loads((work/'verification.json').read_text())
+                stamp=work/'context.sha256'
+                checked=work/'embedded.tsv'
+                if (stamp.is_file() and stamp.read_text().strip()==context and
+                        spec['loads']==loads and spec['files'].get(f)==sha256((tree/f).read_bytes()).hexdigest() and
+                        checked.is_file() and {i+'\tchecked' for i in expected[f]} <= set(checked.read_text().splitlines())):
+                    results[f]='checked'
+                    continue
+                (work/'verified.ok').unlink()
+            groups.setdefault(tuple(loads),[]).append(f)
         try:
             with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                results=dict(pool.map(run,sorted(targets)))
+                for statuses in pool.map(run_group,groups.items()):
+                    results.update(statuses)
+                    for f,status in statuses.items():print(f'{f} {status}',flush=True)
         finally:
             helper.close()
     (output/'summary.json').write_text(json.dumps(results,indent=2)+'\n')

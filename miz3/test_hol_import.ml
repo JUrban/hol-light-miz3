@@ -2,11 +2,16 @@ let miz3_test_source_env = !Toploop.toplevel_env;;
 needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
+let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
 let miz3_counted_calls = ref 0;;
 let MIZ3_COUNTED_RULE tm = incr miz3_counted_calls; TAUT tm;;
 let miz3_counted_source = MIZ3_COUNTED_RULE `!p:bool. p ==> p`;;
 let MIZ3_COUNTED_TAC g = incr miz3_counted_calls; REFL_TAC g;;
 let miz3_counted_tactic_source = prove (`0 = 0`, MIZ3_COUNTED_TAC);;
+let miz3_open_conjunction = CONJ (ASSUME `?n:num. n = 0`) TRUTH;;
+let miz3_discharged_conjunction =
+  let witness = prove (`?n:num. n = 0`, EXISTS_TAC `0` THEN REFL_TAC) in
+  PROVE_HYP witness miz3_open_conjunction;;
 
 let test_miz3_hol_import () =
   let exact name a b =
@@ -26,7 +31,8 @@ let test_miz3_hol_import () =
         exact name (exec_thm name) (thm_of_string text)
     | _ -> failwith ("expected a generated declarative proof for " ^ name) in
   List.iter (fun (file,name,markers) -> check_presentation file name markers)
-    ["arith.ml","ADD_SYM",["[base]";"[step]";"assume "];
+    ["miz3/test_hol_import.ml","miz3_discharged_conjunction",["take 0";"miz3_open_conjunction"];
+     "arith.ml","ADD_SYM",["[base]";"[step]";"assume "];
      "real.ml","REAL_INV_INV",["cases;";"suppose "];
      "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
      "arith.ml","LE_ADD2",["consider ";"take "];
@@ -492,6 +498,10 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
            contains written "parse_term" then failwith ("direct rule wording: " ^ written);
         exact "source rule" original (thm_of_string written)
     | _ -> failwith ("direct rule was unavailable: " ^ source) in
+  let ring=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml")
+                "miz3_numeric_ring_source" in
+  if not(contains ring "by NUM_RING;") then failwith "missing ring procedure citation";
+  exact "quoted ring rule" miz3_numeric_ring_source (thm_of_string ring);
   check_direct "TAUT `!p q. p /\\ q ==> p`" "by TAUT;";
   check_direct "time ARITH_RULE `!n. n+0=n`" "by ARITH_RULE;";
   check_direct "CONJUNCT1 ADD_CLAUSES" "by CONJUNCT1 ADD_CLAUSES;";

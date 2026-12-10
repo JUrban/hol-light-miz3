@@ -55,7 +55,7 @@ def source_view(tree,stock,work):
     return view
 
 
-def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock=None, step_seconds=None):
+def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock=None, step_seconds=None, view_root=None):
     rows=[json.loads(line) for line in (reference/'correspondence.jsonl').read_text().splitlines()]
     targets=set(expected if expected is not None else loads)
     required={r['selector'] for r in rows if r['file'] in targets}
@@ -84,7 +84,7 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
         raise ValueError('The selected tree or runtime must include the Miz3 inline checker')
     # Add only the runtime overlay first: its own dependency Examples/holby.ml
     # must be bootstrapped before any converted proof calls Miz3_inline.
-    overlay=work/'runtime'
+    overlay=(view_root or work)/'runtime'
     overlay.mkdir(exist_ok=True)
     if not (overlay/'miz3').exists(): (overlay/'miz3').symlink_to(support/'miz3',target_is_directory=True)
     runtime_files=['make.ml','miz3.ml','miz3_hol_jobs.ml','miz3_hol_recheck.ml','miz3_inline.ml']
@@ -100,7 +100,9 @@ def verify_script(tree, reference, work, loads, expected, *, runtime=None, stock
         if step_seconds<1:raise ValueError('step_seconds must be positive')
         text+=f'timeout := {int(step_seconds)};;\n'
     facts=reference/'prerequisites'
-    if (facts/'order.txt').is_file():
+    if (facts/'by-binding.tsv').is_file():
+        text+='Miz3_inline.use_prerequisites '+ml_string(facts)+';;\n'
+    elif (facts/'order.txt').is_file():
         ids=(facts/'order.txt').read_text().splitlines()
         text+='List.iter (Miz3_inline.prerequisite '+ml_string(facts)+') ['+';'.join(map(ml_string,ids))+'];;\n'
     text+='let miz3_expected = Hashtbl.create 4096 and miz3_required = Hashtbl.create 1024;;\n'
@@ -121,7 +123,7 @@ let () = Miz3_inline.on_checked := (fun id th ->
   Hashtbl.remove miz3_required id;
   output_string miz3_oc (id ^ "\\tchecked\\n"); flush miz3_oc);;
 '''.replace('OPEN_EXPECTED',open_expected).replace('CLOSE_EXPECTED',close_expected)
-    visible=source_view(tree,stock or runtime,work)
+    visible=source_view(tree,stock or runtime,view_root or work)
     text+=f'hol_dir := {ml_string(visible)};;\nSys.chdir {ml_string(visible)};;\nload_path := {ml_string(visible)} :: !load_path;;\n'
     # Existing core declarations in the stock bootstrap have different file
     # digests. Prevent a development's needs from redeclaring their constants.

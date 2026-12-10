@@ -8,7 +8,20 @@ module Miz3_inline = struct
     Fun.protect ~finally:(fun () -> timeout := old) (fun () ->
       timeout := max 180 old; f ())
   let prerequisite dir id = with_parser (fun () -> Miz3_hol_recheck.check dir id)
+  let before_proof = ref (fun (_:string) -> ())
+  let use_prerequisites dir =
+    let entries=Hashtbl.create 16 and checked=Hashtbl.create 16 in
+    let manifest=Miz3_hol_recheck.read (Filename.concat dir "by-binding.tsv") in
+    List.iter (fun row -> if row<>"" then
+      match String.split_on_char '\t' row with
+      | id::(_::_ as deps) when not(Hashtbl.mem entries id) -> Hashtbl.add entries id deps
+      | _ -> failwith "Invalid Miz3 prerequisite manifest") (String.split_on_char '\n' manifest);
+    before_proof := (fun id -> match Hashtbl.find_opt entries id with
+      | None -> ()
+      | Some deps -> List.iter (fun dep -> if not(Hashtbl.mem checked dep) then
+          (prerequisite dir dep; Hashtbl.add checked dep ())) deps)
   let check ?(native=false) id text = with_parser (fun () ->
+      !before_proof id;
       by_item_cache := undefined; just_cache := undefined;
       try (if native then miz3_native_thm_of_string else thm_of_string) text with ex ->
         Printf.eprintf "Embedded Miz3 proof failed at %s\n%!" id; raise ex)
@@ -35,6 +48,7 @@ module Miz3_inline = struct
   (* The ordinary HOL quotation supplies the thesis and all its free
      parameters. Parse only the written proof block in that environment. *)
   let prove_block (goal,(id,text)) = with_parser (fun () ->
+    !before_proof id;
     by_item_cache:=undefined; just_cache:=undefined;
     try
       let toks=lex2 text in

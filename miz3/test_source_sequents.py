@@ -5,9 +5,33 @@ from tempfile import TemporaryDirectory
 
 from build_miz3_sources import conjunct_statement, invented_type_key, statement_prefix
 from run_hol_miz3 import phrase_prefixes, stage_prefixes
+from verify_miz3_corpus import verification_context
 
 
 class SourceSequentTests(unittest.TestCase):
+    def test_reusing_a_source_receipt_requires_the_same_proof_inputs(self):
+        with TemporaryDirectory() as directory:
+            base = Path(directory)
+            tree, stock, output = base/'tree', base/'stock', base/'output'
+            ref = tree/'miz3-reference'
+            facts = ref/'prerequisites'
+            for folder in (facts,stock,tree/'miz3'):
+                folder.mkdir(parents=True)
+            for name in ('original-sequents.zip','revision.txt','correspondence.jsonl'):
+                (ref/name).write_bytes(b'original')
+            inputs = [stock/'dependency.ml',tree/'main.ml',tree/'miz3/check.ml',facts/'lemma.miz',ref/'original-sequents.zip']
+            for path in inputs:
+                path.write_bytes(b'original')
+            def fingerprint():
+                return verification_context(tree,stock,tree,output,built_from_tree=False)
+            expected = fingerprint()
+            for path in inputs:
+                with self.subTest(path=path):
+                    path.write_bytes(b'changed')
+                    self.assertNotEqual(fingerprint(),expected)
+                    path.write_bytes(b'original')
+                    self.assertEqual(fingerprint(),expected)
+
     def test_original_phrase_context_preserves_the_upstream_tree(self):
         with TemporaryDirectory() as directory:
             base = Path(directory)
@@ -30,9 +54,18 @@ class SourceSequentTests(unittest.TestCase):
             self.assertEqual((shadow / driver).read_bytes(), command)
             self.assertEqual((root / file).read_bytes(), full)
             self.assertEqual(phrase_prefixes(root, file, selector, spans), {file: prefixes[file]})
+            outer='suite.ml'
+            before=b'needs "Logic/prerequisite.ml";;\nneeds "Logic/make.ml";;'
+            (root/outer).write_bytes(before+b'\nneeds "Logic/after.ml";;\n')
+            self.assertEqual(phrase_prefixes(root,outer,selector,spans,via=[driver]),
+                             {**prefixes,outer:before})
+            with self.assertRaises(ValueError):
+                phrase_prefixes(root,outer,selector,spans,via=[driver,driver])
             (root / driver).write_bytes(command + b'\n' + command)
             with self.assertRaises(ValueError):
                 phrase_prefixes(root, driver, selector, spans)
+            with self.assertRaises(ValueError):
+                phrase_prefixes(root,outer,selector,spans,via=[driver])
 
     def test_only_a_bijection_of_fresh_types_is_allowed(self):
         source = b't3:fun[v2:?3t3:fun[v2:?4v2:?3]]'

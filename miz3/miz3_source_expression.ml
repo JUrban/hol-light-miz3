@@ -15,7 +15,8 @@ module Miz3_source_expression = struct
     String.ends_with ~suffix:"_ARITH" name ||
     List.mem name ["EQT_ELIM";"REAL_ARITH";"INT_ARITH";"HOL_BY";"PROVER9";"BITBLAST";
       "GEOM_ARITH";"COMPLEX_ARITH";"LP_ARITH";"PROVE_PRIMEFACT";"PRIME_TEST";
-      "INT_COOPER";"MESON";"REAL_RING";"REAL_FIELD";"TAUT";"BDD_TAUT";"BDD_DEFTAUT"]
+      "INT_COOPER";"MESON";"NUM_RING";"INT_RING";"REAL_RING";"REAL_FIELD";
+      "COMPLEX_RING";"COMPLEX_FIELD";"TAUT";"BDD_TAUT";"BDD_DEFTAUT"]
 
   let rec call e args = match e.pexp_desc with
     | Pexp_apply(f,more) -> call f (List.map snd more @ args)

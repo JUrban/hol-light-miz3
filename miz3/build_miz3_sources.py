@@ -325,17 +325,24 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
         for i in sorted(included): z.writestr(key(i)+'.sequent',proofs[i][1])
     # A stock bootstrap can shadow early core theorems. Reconstruct just
     # the versions an extension actually cites, from their checked texts.
-    ordered=[]; visiting=set()
+    ordered=[]; visiting=set(); closures={}
     def need(i):
-        if i in ordered:return
+        if i in closures:return closures[i]
         if i in visiting or not proofs.get(i):raise ValueError(('missing historical prerequisite',i))
         visiting.add(i)
-        for d in proofs[i][3]:need(d)
+        group={}
+        for d in proofs[i][3]:group.update(need(d))
         visiting.remove(i);ordered.append(i)
+        group[i]=None
+        closures[i]=group
+        return group
+    dependencies=[]
     for i in sorted(included):
         if '/' in i.removeprefix('@binding:').split(':',1)[0]:
+            group={}
             for d in proofs[i][3]:
-                if '/' not in d.removeprefix('@binding:').split(':',1)[0]:need(d)
+                if '/' not in d.removeprefix('@binding:').split(':',1)[0]:group.update(need(d))
+            if group:dependencies.append('\t'.join([i,*group])+'\n')
     directory=receipts/'prerequisites';directory.mkdir()
     for i in ordered:
         (directory/(key(i)+'.miz')).write_bytes(proofs[i][0])
@@ -343,7 +350,10 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
         if proofs[i][6]:(directory/(key(i)+'.native')).touch()
         if proofs[i][4]:(directory/(key(i)+'.rule')).write_text(proofs[i][4]+'\n')
     (directory/'order.txt').write_text(''.join(i+'\n' for i in ordered))
-    print(f'{len(included)} embedded proofs in {len(set(r["file"] for r in maps))} files; {len(proofs)-len(included)} unplaced')
+    (directory/'by-binding.tsv').write_text(''.join(dependencies))
+    unmatched=len(proofs)-len(included)-len(repeats)
+    print(f'{len(included)} embedded proofs in {len(set(r["file"] for r in maps))} files, '
+          f'{len(repeats)} repeat visits and {unmatched} unmatched selectors')
     return maps
 
 
