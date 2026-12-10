@@ -108,7 +108,7 @@ Complex/make	checked	Complex/make.ml	runs/repair-wave-69-frozen-shared-analysis/
 100/piseries	checked	100/piseries.ml	runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
 100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/|runs/repair-wave-93-current-presentations/4641328a8a3bfdc1e2c6/
 Multivariate/msum	pending	Multivariate/msum.ml	
-miz3/make-test	pending	miz3/make.ml|miz3/test.ml|miz3/test.ml	
+miz3/make-test	source load or importer failed	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/
 100/e_is_transcendental	pending	100/e_is_transcendental.ml	
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/
 100/bertrand-primerecip	pending	100/bertrand.ml|100/primerecip.ml	
@@ -611,5 +611,8 @@ core/pair.ml	checked	pair.ml	runs/repair-wave-110-bootstrap-presentations/6b2e33
 core/nums.ml	checked	nums.ml	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/
 core/real.ml	checked	real.ml	runs/repair-wave-124-historical-quoted-bootstrap/29ee1ffb7ae1ff614050/
 core/iterate.ml	checked	iterate.ml	runs/repair-wave-124-historical-quoted-bootstrap/3eeacbdaee3cbb2fe466/
+core/trivia.ml	checked	trivia.ml	runs/repair-wave-124-historical-quoted-bootstrap/5031d92fa9011a7f31f7/
 core/sets.ml	independent load failed	sets.ml	runs/repair-wave-124-historical-quoted-bootstrap/84b153d2219419257fac/
+core/realax.ml	checked	realax.ml	runs/repair-wave-124-historical-quoted-bootstrap/aa1b123df759eaf7bac9/
+core/int.ml	checked	int.ml	runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/
 core/lists.ml	partial	lists.ml	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/

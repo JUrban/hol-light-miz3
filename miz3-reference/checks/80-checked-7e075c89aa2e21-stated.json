@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Logic/fol.ml": "991170976022ec3947609a9186d4ae8c141b73d0a20bd8e68ddc1113fd1c3520",
+    "Logic/lpo.ml": "ffda6c65f9fdee3dfcc2668e8b20054403e4994d929aef377a6784be4bd23003",
+    "Logic/positive.ml": "867024bbcd68378097059f2cb0ecbdb10baf8d101fc6109c3e3198159d6f4fa5",
+    "Logic/prenex.ml": "1fd601ccdc0a0c85378922e79d3953332ad7e2cc2f59293324f1a1f90c299175",
+    "Logic/prolog.ml": "04acad35c21c46056ad218be080321e9721660e6d1b97be8285821a892d30bb1",
+    "Logic/resolution.ml": "a7b85999ef5e5431ec31a414cdd147e111c546710de54431bf4b6e08d90995a0",
+    "Logic/unif.ml": "447bdceadee5ae4348734948d82b9f643a93bf211bd0d8e065a27223f92014c3"
+  },
+  "loads": [
+    "Logic/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
