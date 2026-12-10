@@ -527,7 +527,15 @@ def run(args, *, workers=None):
             if early_checker:
                 preload='needs "miz3/miz3_corpus_profile.ml";;\n'
                 reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
-            load=''.join('loadt '+ml_string(f)+';;\n' for f in roots)
+            load_commands = ['loadt '+ml_string(f)+';;\n' for f in roots]
+            if roots[:2] == ['miz3/make.ml', 'miz3/test.ml']:
+                # The suite loads the checker itself, which creates a fresh
+                # one-second timeout. Set the normal batch allowance only
+                # after that load, and execute both original test entries.
+                load_commands.insert(1, f'timeout := {int(args.seconds)};;\n')
+                meta['native_inference_seconds'] = int(args.seconds)
+                (directory/'profile.json').write_text(json.dumps(meta))
+            load = ''.join(load_commands)
             get_files="""let miz3_original_files = List.map fst miz3_load_receipts @
         (Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1))
         |> List.filter (fun f -> String.contains f '/') |> List.sort_uniq compare;;\n"""

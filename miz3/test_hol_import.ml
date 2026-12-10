@@ -220,6 +220,17 @@ let test_miz3_hol_import () =
         exact "ordered mixed-type binders" (run_script(mixed,mixed_script)) (thm_of_string text)
     | _ -> failwith "missing ordered mixed-type introductions");
   let first_goal=Miz3_hol_input.first_goal_tree in
+  let cut_goal=`!n:num. 5 <= n ==> 3 <= n` in
+  let cut=Tac("SUBGOAL_THEN `4 <= n` MP_TAC",SUBGOAL_THEN `4 <= n` MP_TAC) in
+  let arith=Tac("ASM_ARITH_TAC",ASM_ARITH_TAC) and intro=Tac("DISCH_TAC",DISCH_TAC) in
+  let cut_tree=first_goal cut_goal [[Tac("GEN_TAC",GEN_TAC)];[intro];[cut];[arith];[intro];[arith]] in
+  (match Miz3_hol_input.tactic_sketch cut_tree with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "4 <= n [fact]") || contains text "SUBGOAL_THEN" ||
+          contains text "4 <= n ==> 3 <= n" then failwith ("nested cut continuation: " ^ text);
+       exact "local fact from an implication cut" (prove(cut_goal,ARITH_TAC)) (thm_of_string text)
+   | _ -> failwith "missing declarative proof of a cut");
   let goal=`T /\ (1=1)` in
   let commands=[[Tac("CONJ_TAC",CONJ_TAC)];[Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH)];
     [Tac("REFL_TAC",REFL_TAC)]] in
@@ -234,6 +245,11 @@ let test_miz3_hol_import () =
   let set = mk_var("set",`:real->bool`) in
   exact "schematic predicate named set" (REFL set)
     (thm_of_string "parameter set be real->bool; (set:real->bool) = (set:real->bool) by REFL_TAC;");
+  let op = mk_var("**",`:A->A->A`) in
+  exact "parenthesized operator in a Miz3 declaration" (GEN op (REFL op))
+    (thm_of_string "let (**) be A->A->A; thus (**) = (**) by REFL_TAC;");
+  exact "parenthesized operator in a Miz3 parameter" (REFL op)
+    (thm_of_string "parameter (**) be A->A->A; (**) = (**) by REFL_TAC;");
   let ty=mk_vartype "?92037" in
   let reserved=mk_var("set",ty) in
   let both=mk_forall(reserved,mk_eq(reserved,reserved)) in

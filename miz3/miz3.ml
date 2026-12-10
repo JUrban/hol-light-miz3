@@ -172,6 +172,8 @@ let lex2 s =
   let rec declaration names = function
     | ((_,Resword "be",_) as be)::rest when names<>[] -> Some(List.rev names,be,rest)
     | ((_,Ident _,_) as tok)::rest -> declaration (tok::names) rest
+    | ((_,Resword "(",_) as left)::((_,Ident _,_) as op)::
+      ((_,Resword ")",_) as right)::rest -> declaration (right::op::left::names) rest
     | (x,Resword w,y)::rest when mem w mizar_words ->
         declaration ((x,Ident w,y)::names) rest
     | _ -> None in

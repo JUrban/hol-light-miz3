@@ -564,12 +564,23 @@ module Miz3_readable = struct
               same asm (assumptions ga) && same asm (assumptions gb) then
             assertion ("thus " ^ claim wa) (body context a) @
             assertion ("thus " ^ claim wb) (body context b),End
-          else if aconv wb w && aa=[] && List.exists (aconv wa) ab &&
-              same (wa::asm) (assumptions gb) then
-            let l=label "fact" in
-            let rest,last=body ((wa,l)::context) b in
-            assertion (claim wa ^ " [" ^ l ^ "]") (body context a) @ rest,last
-          else (match aa,ab with
+          else
+          (* A HOL cut can add the proved fact to the assumptions directly,
+             or put it in front of the thesis for the next tactic to introduce.
+             Both traces have the same continuation once the fact is in scope. *)
+          let continuation = match b with
+            | _ when aconv wb w && aa=[] && List.exists (aconv wa) ab &&
+                     same (wa::asm) (assumptions gb) -> Some b
+            | Prooftree(_,_,[rest]) when is_imp wb && aconv (lhand wb) wa &&
+                aconv (rand wb) w && same asm (assumptions ga) && same asm (assumptions gb) &&
+                aconv (snd(goal rest)) w && same (wa::asm) (assumptions(goal rest)) -> Some rest
+            | _ -> None in
+          (match continuation with
+          | Some next ->
+              let l=label "fact" in
+              let rest,last=body ((wa,l)::context) next in
+              assertion (claim wa ^ " [" ^ l ^ "]") (body context a) @ rest,last
+          | None -> (match aa,ab with
             | [u],[v] when aconv w wa && aconv w wb &&
                 (aconv (mk_neg u) v || aconv (mk_neg v) u) ->
                 cases context [u,(fun inner -> body inner a);v,(fun inner -> body inner b)]
@@ -603,7 +614,7 @@ module Miz3_readable = struct
                 join ["forward";"backward"] children
             | _ when String.ends_with ~suffix:"INDUCT_TAC" s || String.ends_with ~suffix:"_INDUCT" s ->
                 join ["base";"step"] children
-            | _ -> join ["first";"second"] children)
+            | _ -> join ["first";"second"] children))
         | _ -> (try multiple_cases () with Failure _ | Not_found ->
                  join (List.map (fun _ -> "branch") children) children) in
     let g=goal tree in
