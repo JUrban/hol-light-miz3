@@ -110,6 +110,8 @@ When a mathematical formula prints as nested applications of `(==>)`, inspect it
 
 A direct three-result `new_inductive_set` binding is a HOL declaration. The native importer checks its rule, induction and cases results against the corresponding projections in HOL's inductive-definition registry after expanding membership. Keep the defining call in the source file. A derived proof that uses an inductive set inside a larger expression still needs its own proof. Archive the canonical original sequent of each declaration alongside its receipt. The proof count includes only written and independently checked proofs.
 
+A proof consisting of one HOL theorem rule can fit on one line. When the rule takes the statement itself as its argument, the exporter lets the Miz3 justification apply the rule to the current goal. For example, the infinite Ramsey development now gives `forall t1 t2. t1 /\ t2 ==> t1 by TAUT;`. If a transformation takes a previous theorem as input, keep the theorem name in the justification, as in `by CONJUNCT1 ADD_CLAUSES;`. A conversion that calculates a value may need its original argument, as in ``2 + 2 = 4 by NUM_REDUCE_CONV `2+2`;``. Check the compact spelling in the source environment and again with the ordinary reader. In the first sweep of 68 rule applications in `100/ramsey.ml`, 67 accepted the compact spelling and one retained its earlier checked proof.
+
 ### Refresh original bootstrap files
 
 The mathematical core runs inside `hol_lib.ml` before an extension loads. Select its files with `--core-file`. Both HOL processes start once and serve isolated jobs for successive files. The producer observes the original definitions, tactic environments and eager local proofs as each selected file runs. The reader starts with ordinary stock HOL. Each finished file has a source inventory, written proof texts and an independent `disk.tsv` in its archive.
@@ -410,4 +412,16 @@ In the paired checked-corpus ZIP, look up a theorem in `source-proofs.tsv`. The 
 
 For a direct `prove` call with a generated Miz3 proof block, the original HOL quotation can supply the thesis. To generate this form for a file, pass `--stated-goals 100/combinations.ml` to `build_miz3_sources.py`. The option is repeatable and accepts `'*'` for the whole input. `Miz3_inline.prove_block` parses the block with the free variables of the original HOL term and checks its proof against that term. The ordinary reader still checks the standalone text with its own theorem header. The correspondence table stores the omitted prefix so the publisher can recover the exact standalone bytes and verify their digest.
 
-Load the rewritten file through its original entry before publishing this edition. A complete source receipt identifies the exact file bytes tested. Proofs with automatically invented type variables, native upstream proof texts and non-block justifications retain their standalone form.
+The same option works for a single direct justification. For example, the original quotation for a Ramsey arithmetic fact can be followed by `{miz|by ARITH_RULE;|miz}`. The reader checks the justification against the original typed term. The standalone proof still states the theorem in full. If the split between the statement and its justification is ambiguous, the builder keeps both together. Load the rewritten file through its original entry before publishing this edition. A complete source receipt identifies the exact file bytes tested. Proofs with automatically invented type variables and upstream native Miz3 quotations retain their standalone form.
+
+### Rechecking at the original source position
+
+In `Logic/unif.ml`, the proof of `WF_FINITE_LEMMA` quantifies over an arbitrary relation written `<<`. Later in the same development, `Logic/lpo.ml` gives that spelling to a constant on terms. Replaying the earlier proof after loading the entire development can change the interpretation of a tactic quotation. Use the original source through the theorem's closing `;;` in both HOL processes. The original full-driver run supplies the expected sequent.
+
+```sh
+python3 miz3/run_hol_miz3.py --root . --out wf-at-source \
+  --load Logic/make.ml --through-binding '@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0' \
+  --spans spans.tsv --reference-sequent "$original_sequent" --seconds 500
+```
+
+Supply the byte spans from `Miz3_source_spans.write` on the original checkout and the archived `.sequent` for this selector. The final load may name the theorem's file itself or a driver that loads it directly. The runner records the full-source and prefix hashes, compares the producer's original sequent with the full driver's, and checks the written proof in a fresh ordinary HOL session at the same position. This establishes the individual binding. A complete rewritten-file receipt still requires loading the whole file.

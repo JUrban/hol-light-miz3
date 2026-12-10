@@ -159,7 +159,14 @@ def statement_prefix(proof):
     # Preserve the standalone header used to recover their original identities.
     if re.search(rb'v[0-9]+:\?[0-9]+',sequent):return b''
     start=text.find(b'\nproof\n')
-    return text[:start+1] if start>=0 else b''
+    if start>=0:return text[:start+1]
+    if presentation=='readable-direct':
+        # The complete canonical text stays in the companion corpus. Keep
+        # only an unambiguous by-clause at the original HOL quotation.
+        # The native reader checks the actual clause against that quotation.
+        delimiters=list(re.finditer(rb'\s+(?=by\s)',text))
+        if len(delimiters)==1:return text[:delimiters[0].end()]
+    return b''
 
 
 def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):

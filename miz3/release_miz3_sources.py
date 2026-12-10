@@ -43,7 +43,7 @@ def proof_text(source, row):
     stop=expression.index(b'|'+match[1]+b'}',match.end())
     body=expression[match.end():stop]
     if 'standalone_prefix' in row:
-        if b'Miz3_inline.prove_block' not in expression or not body.startswith(b'proof\n'):
+        if b'Miz3_inline.prove_block' not in expression or not re.match(rb'(?:proof\n|by\s)',body):
             raise ValueError(f"Different source proof format for {row['selector']}")
         body=row['standalone_prefix'].encode()+body
     if sha256(body).hexdigest()!=row['proof_sha256']:

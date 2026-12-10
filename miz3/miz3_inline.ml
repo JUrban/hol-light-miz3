@@ -37,10 +37,21 @@ module Miz3_inline = struct
   let prove_block (goal,(id,text)) = with_parser (fun () ->
     by_item_cache:=undefined; just_cache:=undefined;
     try
-      let just,rest=just_of_toks (frees goal) (fix_semi(lex2 text)) in
-      (match just,rest with Proof(Some _,_,_),[] -> ()
-       | _ -> failwith "expected a complete Miz3 proof block");
-      let status,src,_=parse_step [] (lex2 "T;") in
+      let toks=lex2 text in
+      let status,src,just=match toks with
+        | (_,Resword "by",_)::_ ->
+            (* Use the native parser for the entire citation, including its
+               nested HOL tactic arguments. Only a single closed step fits. *)
+            (match parse_proof ("T " ^ text) with
+             | [status,src,Have(_,[],(By(items,[],false) as just))]
+               when not(List.exists (function Hole | Grow _ -> true | _ -> false) items) ->
+                 status,src,just
+             | _ -> failwith "expected a complete Miz3 by-clause")
+        | _ ->
+            let just,rest=just_of_toks (frees goal) (fix_semi toks) in
+            (match just,rest with Proof(Some _,_,_),[] -> ()
+             | _ -> failwith "expected a complete Miz3 proof block");
+            let status,src,_=parse_step [] (lex2 "T;") in status,src,just in
       (* The source fields supply positions for diagnostics. Have carries
          the original HOL term, which the proof must establish exactly. *)
       let _,errors,th=miz3_check_proof false [status,src,Have(goal,[],just)] in

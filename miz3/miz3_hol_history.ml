@@ -46,6 +46,19 @@ module Miz3_hol_history = struct
       Some(call find [matches;apply "definitions" unit_value])
     with Failure _ | Not_found -> None
 
+  let original_definition theorem =
+    (* A user-level definition may quantify its arguments or have an applied
+       constant on the left. Reuse the exact theorem from HOL's definition
+       package, including its quantifiers, if its OCaml name was rebound. *)
+    try
+      let head,_=strip_comb(lhs(snd(strip_forall(concl theorem)))) in
+      let name=fst(dest_const head) in
+      let original=Miz3_import_facts.definition name in
+      if not(equals_thm original theorem) then primitive_definition theorem else
+      let lookup=Longident.Ldot(Longident.Lident "Miz3_import_facts","definition") in
+      Some(call (Ast_helper.Exp.ident(Location.mknoloc lookup)) [str name])
+    with Failure _ -> primitive_definition theorem
+
   let prepare h entry filename b =
     (* Initializers of a simultaneous list or tuple binding see the preceding
        versions of all its components, even when a sibling is recorded first. *)
@@ -91,7 +104,7 @@ module Miz3_hol_history = struct
     let replace self expr = match expr.pexp_desc with
       | Pexp_ident loc when Hashtbl.mem refs (expr.pexp_loc,loc.Location.txt) ->
           let e = Hashtbl.find refs (expr.pexp_loc,loc.Location.txt) in
-          (match primitive_definition e.theorem with
+          (match original_definition e.theorem with
            | Some lookup -> lookup
            | None ->
               if not (List.mem e.id !used) then used := e.id::!used;

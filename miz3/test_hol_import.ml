@@ -437,4 +437,21 @@ let test_miz3_hol_import () =
   roundtrip_with "ordered rewrite on repeated comprehensions"
     "REWRITE_TAC[EQ_SYM_EQ]" (REWRITE_TAC[EQ_SYM_EQ])
     (mk_eq(mk_neg(mk_eq(s,t)),mk_neg(mk_eq(t,s))));
+  let check_direct source expected =
+    let expr=Miz3_hol_input.source_ast source in
+    let original=exec_thm source in
+    let goal=concl original in
+    let tree=Miz3_hol_input.tree goal [Tac("original rule",ACCEPT_TAC original)] in
+    match Miz3_hol_input.direct_rule expr goal tree with
+    | Some(Miz3_hol_input.Sketch("readable-direct",step)) ->
+        let written=string_of_miz3_theorem step in
+        if not(contains written expected) || contains written "ACCEPT_TAC" ||
+           contains written "parse_term" then failwith ("direct rule wording: " ^ written);
+        exact "source rule" original (thm_of_string written)
+    | _ -> failwith ("direct rule was unavailable: " ^ source) in
+  check_direct "TAUT `!p q. p /\\ q ==> p`" "by TAUT;";
+  check_direct "time ARITH_RULE `!n. n+0=n`" "by ARITH_RULE;";
+  check_direct "CONJUNCT1 ADD_CLAUSES" "by CONJUNCT1 ADD_CLAUSES;";
+  check_direct "INT_OF_REAL_THM REAL_ADD_SYM" "by INT_OF_REAL_THM REAL_ADD_SYM;";
+  check_direct "NUM_REDUCE_CONV `2+2`" "by NUM_REDUCE_CONV `2+2`;";
   print_endline "Miz3 HOL import regression passed";;

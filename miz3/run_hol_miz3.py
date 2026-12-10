@@ -106,6 +106,59 @@ def stage_checkout(root, shadow, files, *, observed, local_sites=(), core_files=
     stage_runtime(root,shadow,files)
 
 
+def phrase_prefixes(root, driver, selector, spans):
+    """Recover the source context immediately after a top-level theorem."""
+    parts = selector.split(':')
+    if len(parts) != 6 or parts[0] != '@binding':
+        raise ValueError(f'Invalid source selector {selector}')
+    _, file, line, column, name, _ = parts
+    for path in (file, driver):
+        if Path(path).is_absolute() or '..' in Path(path).parts or not (root / path).is_file():
+            raise ValueError(f'Unknown source path {path}')
+    matches = [fields for row in spans.read_text().splitlines()
+               if (fields := row.split('\t'))[:4] == [file, line, column, name]]
+    if len(matches) != 1 or len(matches[0]) != 9 or matches[0][-1] != name:
+        raise ValueError(f'Expected one complete, named binding for {selector}')
+    data = (root / file).read_bytes()
+    start, end = map(int, matches[0][4:6])
+    if not 0 <= start < end <= len(data):
+        raise ValueError(f'Invalid expression span for {selector}')
+    lines = data.splitlines(keepends=True)
+    if not 0 < int(line) <= len(lines) or not lines[int(line)-1][int(column):].startswith(name.encode()):
+        raise ValueError(f'Source position does not match {selector}')
+    closing = re.match(rb'\s*;;', data[end:])
+    if not closing:
+        raise ValueError(f'Expected a complete HOL phrase after {selector}')
+    prefixes = {file: data[:end + closing.end()]}
+    if driver != file:
+        source = (root / driver).read_bytes()
+        pattern = rb'(?m)^(?:loadt|loads|needs)[ \t]+"' + re.escape(file.encode()) + rb'"[ \t]*;;'
+        loads = list(re.finditer(pattern, source))
+        if len(loads) != 1:
+            raise ValueError(f'Expected one direct load of {file} in {driver}')
+        prefixes[driver] = source[:loads[0].end()]
+    return prefixes
+
+
+def stage_prefixes(shadow, prefixes):
+    """Copy on write only along the paths that differ from the stock checkout."""
+    for name, data in prefixes.items():
+        dest = shadow
+        for component in Path(name).parts[:-1]:
+            dest = dest / component
+            if dest.is_symlink():
+                original = dest.resolve()
+                dest.unlink()
+                dest.mkdir()
+                for entry in original.iterdir():
+                    (dest / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
+        entry = shadow / name
+        if not entry.is_symlink():
+            raise ValueError(f'Expected a staged upstream source link at {name}')
+        entry.unlink()
+        entry.write_bytes(data)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -114,6 +167,9 @@ def main():
     parser.add_argument("--select", action="append", default=[], help="emit bindings in this source file only")
     parser.add_argument("--binding", action="append", default=[], help="emit this exact source selector")
     parser.add_argument("--retry", type=Path, help="retry failed bindings from a previous output directory")
+    parser.add_argument("--through-binding", help="stop the last original load at this top-level theorem")
+    parser.add_argument("--spans", type=Path, help="byte spans from Miz3_source_spans.write on the original files")
+    parser.add_argument("--reference-sequent", type=Path, help="original sequent from a full driver run")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--seconds", type=int, default=60, help="wall-clock budget per binding")
     args = parser.parse_args()
@@ -125,6 +181,15 @@ def main():
     for f in args.load + args.select:
         if not (root / f).resolve().is_relative_to(root) or not (root / f).is_file():
             parser.error(f"unknown HOL source file {f}")
+    prefixes = {}
+    if args.through_binding:
+        if not (args.spans and args.reference_sequent and args.load) or args.retry or args.binding or args.select:
+            parser.error("--through-binding takes --load, --spans and --reference-sequent and selects one theorem")
+        prefixes = phrase_prefixes(root, args.load[-1], args.through_binding, args.spans)
+        args.binding = [args.through_binding]
+        args.select = [args.through_binding.split(':')[1]]
+    elif args.spans or args.reference_sequent:
+        parser.error("--spans and --reference-sequent require --through-binding")
     out.mkdir(parents=True, exist_ok=True)
     if any(out.iterdir()):
         parser.error("use an empty output directory to keep results from different revisions distinct")
@@ -161,9 +226,15 @@ def main():
         requested_selectors=sorted(ids), captured_local_sites=sorted(local_sites),
         runtime_sha256={f:hashlib.sha256(data).hexdigest() for f,data in runtime.items()}, jobs=args.jobs, seconds=args.seconds),indent=2)+"\n")
     proofs = out / "proofs"
+    if prefixes:
+        receipt = {file: dict(bytes=len(data), prefix_sha256=hashlib.sha256(data).hexdigest(),
+                              source_sha256=hashlib.sha256((root/file).read_bytes()).hexdigest())
+                   for file, data in prefixes.items()}
+        (out / 'source-prefixes.json').write_text(json.dumps(receipt, indent=2) + '\n')
     with tempfile.TemporaryDirectory(prefix="miz3-hol-") as tmp:
         shadow = Path(tmp)
         stage_checkout(root,shadow,runtime,observed=True,local_sites=local_sites)
+        stage_prefixes(shadow, prefixes)
         # One enclosing phrase makes a failed source load abort generation.
         init = 'use_file_raise_failure := true;;\nlet miz3_ready = ref false;;\n'
         required = ''.join('needs ' + ml_string(f) + ';\n' for f in args.load)
@@ -172,6 +243,14 @@ def main():
         commands += (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
                      f'run_miz3_development ~ids:{selectors} {ml_string(str(proofs))} {files} {args.jobs} {args.seconds}.;;')
         session(shadow, commands, out / 'producer.log', 'MIZ3_BATCH_COMPLETE')
+    if prefixes:
+        from build_miz3_sources import invented_type_key, key
+        current = (proofs / (key(args.through_binding) + '.sequent')).read_bytes()
+        reference = args.reference_sequent.read_bytes()
+        if current != reference and (b'\n' in current or b'\n' in reference or
+                                     invented_type_key(current) != invented_type_key(reference)):
+            raise ValueError('The source prefix produced a different sequent from the full driver')
+        (out / 'full-driver.sequent').write_bytes(reference)
     # A new normal HOL session has no captured historical values or importer.
     setup = 'let () = '+required+'needs "miz3/make.ml"; needs "miz3/miz3_hol_recheck.ml"; miz3_ready := true;;\n'
     cmd = (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
@@ -181,6 +260,7 @@ def main():
         with tempfile.TemporaryDirectory(prefix="miz3-reader-") as tmp:
             ordinary=Path(tmp)
             stage_checkout(root,ordinary,runtime,observed=False)
+            stage_prefixes(ordinary, prefixes)
             session(ordinary, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
     rows = (proofs / "results.tsv").read_text().splitlines()
     disk = (out / 'disk.tsv').read_text().splitlines()

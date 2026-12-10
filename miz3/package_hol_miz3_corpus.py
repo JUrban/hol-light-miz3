@@ -13,6 +13,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from run_hol_miz3_corpus import upstream_plan, implementation_profile, inventoried_sources
 from release_miz3_sources import RUNTIME
 from run_hol_miz3 import core_loads
+from build_miz3_sources import invented_type_key
 
 
 @contextmanager
@@ -31,10 +32,10 @@ def scopes(path):
 
 
 def included(name, interrupted=False):
-    if name.startswith('ordinary-declarations/') and name.endswith('.sequent'):
+    if name.startswith(('ordinary-declarations/', 'prior-originals/')) and name.endswith('.sequent'):
         return True
     if name.startswith('stock-comparison/') or name in {
-            'generator-evidence.tsv','comparison.tsv','declaration-comparison.tsv','interruption.json','original-loaded.ok',
+            'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','original-loaded.ok',
             'candidate-inventory.tsv','candidate-results.tsv','matched-originals.tsv','recovery.json'}:
         return True
     if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
@@ -109,6 +110,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     prefix_positions = []
     inventories, accounted = defaultdict(set), set()
     file_inventories = defaultdict(set)
+    full_driver_inventories = set()
     load_evidence = defaultdict(set)
     tmp = output.with_suffix('.partial')
     with ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
@@ -202,6 +204,13 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             state = 'partial'
                         if (meta.get('scope')=='selected bindings' or meta.get('resumed_proof_from')) and state in ('checked','partial'):
                             state = 'selected bindings '+state
+                        # A full source run can finish loading and enumerating its
+                        # bindings before a proof worker or the independent reader
+                        # stops. Its inventory remains evidence of outstanding work.
+                        if (inventory and not meta.get('scope') and not meta.get('resumed_proof_from')
+                                and meta.get('roots') and set(meta['roots']) <=
+                                {line.split('\t')[0] for line in rows('load-trace.tsv')}):
+                            full_driver_inventories.add(profile)
                         inventories[profile].update(inventory.items())
                         sealed[profile].append((state,run))
                     if 'disk.tsv' in names:
@@ -219,6 +228,20 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             if file not in tracked or not re.fullmatch('[a-f0-9]{32}',digest):
                                 raise ValueError(f'Invalid source-load receipt in {run}')
                             load_evidence[file].add(run+'load-trace.tsv')
+                    for row in rows('source-comparisons.tsv')[1:]:
+                        ident,comparison,old_hash,new_hash=row.split('\t')
+                        filename=hashlib.md5(ident.encode()).hexdigest()+'.sequent'
+                        current=read('proofs/'+filename)
+                        if (hashlib.sha256(current).hexdigest()!=new_hash or
+                                inventory.get(ident)!=hashlib.md5(current).hexdigest()):
+                            raise ValueError(f'Original source comparison differs at {ident} in {run}')
+                        if comparison=='identical' and old_hash==new_hash:continue
+                        if comparison!='bijective invented type renaming':
+                            raise ValueError(f'Unknown source comparison at {ident} in {run}')
+                        prior=read('prior-originals/'+filename)
+                        if (hashlib.sha256(prior).hexdigest()!=old_hash or b'\n' in prior or
+                                b'\n' in current or invented_type_key(prior)!=invented_type_key(current)):
+                            raise ValueError(f'Different referenced original at {ident} in {run}')
                     compared={}
                     for row in rows('declaration-comparison.tsv')[1:]:
                         ident,observed,digest,entry,registry=row.split('\t')
@@ -359,6 +382,8 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                 state='checked equivalent source edition'
             elif any(s=='upstream source error reproduced' for s,_ in observed):
                 state='upstream source error reproduced'
+            elif name in full_driver_inventories and gaps and inventories[name] & accounted:
+                state='partial'
             elif observed:
                 state = observed[-1][0]
             else:

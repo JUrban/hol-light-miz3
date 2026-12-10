@@ -647,6 +647,39 @@ module Miz3_hol_input = struct
       | _ -> None in
     if b.layout=Tuple then Option.value (select rhs) ~default:rhs else rhs
 
+  (* A theorem-producing HOL rule applied to the stated goal can be the
+     entire Miz3 justification. A transformation of an earlier theorem
+     should name that theorem. The native reader checks either spelling. *)
+  let direct_rule value goal proof =
+    let plain = match arguments value [] with
+      | "time",fn::args when args<>[] -> call fn args
+      | _ -> value in
+    let rec simple e = match e.pexp_desc with
+      | Pexp_ident _ -> true
+      | Pexp_apply(f,args) -> simple f && List.for_all (fun (l,x) ->
+          l=Nolabel && simple x) args
+      | Pexp_constant(Pconst_string _) -> true
+      | _ -> false in
+    if not(simple plain) then None else
+    let last_quote e = match arguments e [] with
+      | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string(s,_,_));_}] ->
+          (try ignore(miz3_invented_inst (parse_term s) goal);true with Failure _ -> false)
+      | _ -> false in
+    let expression=match plain.pexp_desc with
+      | Pexp_apply(f,args) when args<>[] && last_quote(snd(List.hd(List.rev args))) ->
+          (match List.rev args with _::[] -> f
+           | _::rest -> {plain with pexp_desc=Pexp_apply(f,List.rev rest)}
+           | [] -> plain)
+      | _ -> plain in
+    let label=quoted_tactic(text expression) in
+    match proof with
+    | Prooftree(g,(_,tac),[]) ->
+        let proposed=Prooftree(g,(label,tac),[]) in
+        (match Miz3_readable.checked !check_reader (Miz3_readable.render None) proposed with
+         | Ok step -> Some(Sketch("readable-direct",step))
+         | Result.Error _ -> None)
+    | _ -> None
+
   let import_rhs ~file ~occurrence ~stock b rhs =
     changed_fixity := different_fixity (syntax ()) !reader_syntax;
     if Option.is_some b.transcript then interactive_theorem file (concl stock) rhs else
@@ -677,7 +710,10 @@ module Miz3_hol_input = struct
                   else "exec_tactic " ^ Printf.sprintf "%S" code in
       let tm,steps = execute (call (helper "rule") [str label;value]) in
       ignore(miz3_invented_inst tm goal);
-      Sketch(kind,finish (tree goal steps)) in
+      let proof=tree goal steps in
+      match (if kind="UNDISCH" then None else direct_rule value goal proof) with
+      | Some compact -> compact
+      | None -> Sketch(kind,finish proof) in
     scan.expr scan rhs;
     (* new_inductive_set wraps an inductive relation definition in membership
        notation. Check the rules, induction principle or cases against the
