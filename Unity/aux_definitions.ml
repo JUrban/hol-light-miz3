@@ -30,7 +30,14 @@ let UNDISCH_ONE_TAC =
         FIRST_ASSUM u_asm
     ;;
 
-let LIST_INDUCT = list_INDUCT;;
+let LIST_INDUCT = (Miz3_inline.theorem "@binding:Unity/aux_definitions.ml:33:4:LIST_INDUCT:0" {miz|!(P:(A)list->bool).
+    (P:(A)list->bool) [] /\
+    (!(a0:A) (a1:(A)list).
+         (P:(A)list->bool) (a1:(A)list)
+         ==> (P:(A)list->bool)
+             ((CONS:A->(A)list->(A)list) (a0:A) (a1:(A)list)))
+    ==> (!(x:(A)list). (P:(A)list->bool) (x:(A)list)) [1] by ACCEPT_TAC (list_INDUCT);
+|miz});;
 
 let CONTRAPOS =
   let a = `a:bool` and b = `b:bool` in

@@ -265,9 +265,23 @@ let LEADSTO_thm4_lemma1a = TAC_PROOF
   |- !p1 p2. p1 \/* p2 = LUB(\p. (p = p1) \/ (p = p2))
 *)
 let LEADSTO_thm4_lemma1 =
-    (GEN_ALL (REWRITE_RULE [ETA_AX]
-                    (MK_ABS (GEN (`s:'a`)
-                             (SPEC_ALL LEADSTO_thm4_lemma1a)))));;
+    (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:267:4:LEADSTO_thm4_lemma1:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p1 :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p2 :'a->bool).
+    ((((=) :('a->bool)->('a->bool)->bool)
+      ((((\/*) :('a->bool)->('a->bool)->'a->bool) (p1 :'a->bool))
+       (p2 :'a->bool)))
+     ((LUB :(('a->bool)->bool)->'a->bool)
+      (\(p :'a->bool).
+       ((((\/) :bool->bool->bool)
+         ((((=) :('a->bool)->('a->bool)->bool) (p :'a->bool))
+          (p1 :'a->bool)))
+        ((((=) :('a->bool)->('a->bool)->bool) (p :'a->bool))
+         (p2 :'a->bool)))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [ETA_AX]
+     (MK_ABS (GEN (parse_term "s:'a") (SPEC_ALL LEADSTO_thm4_lemma1a)))));
+|miz});;
 
 (*
   |- !R p1 p2 q Pr.
@@ -354,9 +368,17 @@ let LEADSTO_thm5_lemma1 = TAC_PROOF
 (*
    |- !p. p = (\s. ?p'. ((p = p') => T | F) /\ p' s)
 *)
-let LEADSTO_thm5_lemma2 = (GEN_ALL
-     (REWRITE_RULE [ETA_AX]
-      (MK_ABS (SPEC (`p:'a->bool`) LEADSTO_thm5_lemma1))));;
+let LEADSTO_thm5_lemma2 = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:357:4:LEADSTO_thm5_lemma2:0" {miz|!(p:'a->bool).
+    (p:'a->bool) =
+    (\(s:'a).
+         ?(p':'a->bool).
+             (if (p:'a->bool) = (p':'a->bool)
+              then (T:bool)
+              else (F:bool)) /\
+             (p':'a->bool) (s:'a)) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [ETA_AX]
+     (MK_ABS (SPEC (parse_term "p:'a->bool") LEADSTO_thm5_lemma1))));
+|miz});;
 
 let LEADSTO_thm5_lemma3 = TAC_PROOF
   (([],
@@ -1307,10 +1329,184 @@ let LEADSTO_thm28 = prove_thm
           ==> ((p  /\*  r) LEADSTO ((q  /\*  r) \/* b))Pr
 *)
 let LEADSTO_thm29_lemma00 =
-  (SPEC (`CONS (st:'a->'a) Pr`) (GEN (`Pr:('a->'a)list`) (BETA_RULE (SPEC_ALL (SPEC
-   (`\(p:'a->bool) q Pr.
-        (r UNLESS b) Pr ==> ((p  /\*  r) LEADSTO ((q  /\*  r) \/* b)) Pr`)
-   LEADSTO_thm17)))));;
+  (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:1309:4:LEADSTO_thm29_lemma00:0" {miz|parameter p q r b be 'a->bool;
+parameter st be 'a->'a;
+parameter Pr be ('a->'a)list;
+((((==>) :bool->bool->bool)
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(q :'a->bool).
+      ((((/\) :bool->bool->bool)
+        ((((==>) :bool->bool->bool)
+          (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+            (Pr :('a->'a)list))))
+         ((((==>) :bool->bool->bool)
+           (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              (r :'a->bool)) (b :'a->bool))
+            (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+              (st :'a->'a)) (Pr :('a->'a)list))))
+          (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+              (r :'a->bool)))
+            ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+              ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+           (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+            (Pr :('a->'a)list))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(('a->bool)->bool)->bool)
+          (\(r' :'a->bool).
+           ((((==>) :bool->bool->bool)
+             ((((/\) :bool->bool->bool)
+               (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (p :'a->bool)) (r' :'a->bool))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))))
+              ((((/\) :bool->bool->bool)
+                ((((==>) :bool->bool->bool)
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     (p :'a->bool)) (r' :'a->bool))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list))))
+                 ((((==>) :bool->bool->bool)
+                   (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      (r :'a->bool)) (b :'a->bool))
+                    (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                      (st :'a->'a)) (Pr :('a->'a)list))))
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                       (p :'a->bool)) (r :'a->bool)))
+                    ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                      ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                        (r' :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list))))))
+               ((((/\) :bool->bool->bool)
+                 (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                    (r' :'a->bool)) (q :'a->bool))
+                  (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                    (st :'a->'a)) (Pr :('a->'a)list))))
+                ((((==>) :bool->bool->bool)
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     (r' :'a->bool)) (q :'a->bool))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list))))
+                 ((((==>) :bool->bool->bool)
+                   (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      (r :'a->bool)) (b :'a->bool))
+                    (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                      (st :'a->'a)) (Pr :('a->'a)list))))
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                       (r' :'a->bool)) (r :'a->bool)))
+                    ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                      ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                        (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list)))))))))
+            ((((==>) :bool->bool->bool)
+              (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 (p :'a->bool)) (q :'a->bool))
+               (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                 (st :'a->'a)) (Pr :('a->'a)list))))
+             ((((==>) :bool->bool->bool)
+               (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (r :'a->bool)) (b :'a->bool))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))))
+              (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (p :'a->bool)) (r :'a->bool)))
+                ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+               (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                 (st :'a->'a)) (Pr :('a->'a)list)))))))))
+        (((!) :((('a->bool)->bool)->bool)->bool)
+         (\(P :('a->bool)->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              (((!) :(('a->bool)->bool)->bool)
+               (\(p :'a->bool).
+                ((((==>) :bool->bool->bool)
+                  ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                    (p :'a->bool)) (P :('a->bool)->bool)))
+                 (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                    (p :'a->bool)) (q :'a->bool))
+                  (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                    (st :'a->'a)) (Pr :('a->'a)list)))))))
+             (((!) :(('a->bool)->bool)->bool)
+              (\(p :'a->bool).
+               ((((==>) :bool->bool->bool)
+                 ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                   (p :'a->bool)) (P :('a->bool)->bool)))
+                ((((==>) :bool->bool->bool)
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     (p :'a->bool)) (q :'a->bool))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list))))
+                 ((((==>) :bool->bool->bool)
+                   (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      (r :'a->bool)) (b :'a->bool))
+                    (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                      (st :'a->'a)) (Pr :('a->'a)list))))
+                  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                       (p :'a->bool)) (r :'a->bool)))
+                    ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                      ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                        (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+                   (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                     (st :'a->'a)) (Pr :('a->'a)list))))))))))
+           ((((==>) :bool->bool->bool)
+             (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((LUB :(('a->bool)->bool)->'a->bool)
+                 (P :('a->bool)->bool))) (q :'a->bool))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))))
+            ((((==>) :bool->bool->bool)
+              (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 (r :'a->bool)) (b :'a->bool))
+               (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                 (st :'a->'a)) (Pr :('a->'a)list))))
+             (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                  ((LUB :(('a->bool)->bool)->'a->bool)
+                   (P :('a->bool)->bool))) (r :'a->bool)))
+               ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list)))))))))))))))
+ ((((==>) :bool->bool->bool)
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      (p :'a->bool)) (q :'a->bool))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list))))
+  ((((==>) :bool->bool->bool)
+    (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+       (r :'a->bool)) (b :'a->bool))
+     (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+      (Pr :('a->'a)list))))
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+       (r :'a->bool)))
+     ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+       ((((/\*) :('a->bool)->('a->bool)->'a->bool) (q :'a->bool))
+        (r :'a->bool))) (b :'a->bool)))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list)))))) [1] by ACCEPT_TAC (SPEC (parse_term "CONS (st:'a->'a) Pr")
+  (GEN (parse_term "Pr:('a->'a)list")
+     (BETA_RULE
+        (SPEC_ALL
+           (SPEC
+              (parse_term
+                 "\\(p:'a->bool) q Pr.\n        (r UNLESS b) Pr ==> ((p  /\\*  r) LEADSTO ((q  /\\*  r) \\/* b)) Pr")
+              LEADSTO_thm17)))));
+|miz});;
 
 let LEADSTO_thm29_lemma05_1 = TAC_PROOF
   (([],
@@ -1484,8 +1680,40 @@ let LEADSTO_thm29_lemma05 = TAC_PROOF
      ]);;
 
 let LEADSTO_thm29_lemma06 =
-   GEN_ALL (MP (SPEC_ALL LEADSTO_thm29_lemma00)
-      (GEN (`p':'a->bool`) (GEN (`q':'a->bool`) (SPEC_ALL LEADSTO_thm29_lemma05))));;
+   (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:1486:4:LEADSTO_thm29_lemma06:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(r :'a->bool).
+      (((!) :(('a->bool)->bool)->bool)
+       (\(b :'a->bool).
+        (((!) :(('a->'a)->bool)->bool)
+         (\(st :'a->'a).
+          (((!) :(('a->'a)list->bool)->bool)
+           (\(Pr :('a->'a)list).
+            ((((==>) :bool->bool->bool)
+              (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 (p :'a->bool)) (q :'a->bool))
+               (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                 (st :'a->'a)) (Pr :('a->'a)list))))
+             ((((==>) :bool->bool->bool)
+               (((((UNLESS) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (r :'a->bool)) (b :'a->bool))
+                (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                  (st :'a->'a)) (Pr :('a->'a)list))))
+              (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                   (p :'a->bool)) (r :'a->bool)))
+                ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (q :'a->bool)) (r :'a->bool))) (b :'a->bool)))
+               (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                 (st :'a->'a)) (Pr :('a->'a)list))))))))))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (MP (SPEC_ALL LEADSTO_thm29_lemma00)
+     (GEN (parse_term "p':'a->bool")
+        (GEN (parse_term "q':'a->bool") (SPEC_ALL LEADSTO_thm29_lemma05)))));
+|miz});;
 
 let LEADSTO_thm29 = prove_thm
   ("LEADSTO_thm29",
@@ -1498,10 +1726,93 @@ let LEADSTO_thm29 = prove_thm
 (* Prove:
       !p st Pr. (p LEADSTO False)(CONS st Pr) ==> (!s. Not p s)
 *)
-let LEADSTO_thm30_lemma00 = BETA_RULE
-  (SPEC (`CONS (st:'a->'a) Pr`) (GEN (`Pr:('a->'a)list`) (BETA_RULE (SPEC_ALL (SPEC
-   (`\(p:'a->bool) (q:'a->bool) (Pr:('a->'a)list). (q = False) ==> (!s. Not p s)`)
-   LEADSTO_thm21)))));;
+let LEADSTO_thm30_lemma00 = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:1501:4:LEADSTO_thm30_lemma00:0" {miz|parameter st be 'a->'a;
+parameter Pr be ('a->'a)list;
+parameter q p be 'a->bool;
+((((==>) :bool->bool->bool)
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(q :'a->bool).
+      ((((/\) :bool->bool->bool)
+        ((((==>) :bool->bool->bool)
+          (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+            (Pr :('a->'a)list))))
+         ((((==>) :bool->bool->bool)
+           ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+            (False :'a->bool)))
+          (((!) :('a->bool)->bool)
+           (\(s :'a).
+            (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a)))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(('a->bool)->bool)->bool)
+          (\(r :'a->bool).
+           ((((==>) :bool->bool->bool)
+             ((((/\) :bool->bool->bool)
+               ((((==>) :bool->bool->bool)
+                 ((((=) :('a->bool)->('a->bool)->bool) (r :'a->bool))
+                  (False :'a->bool)))
+                (((!) :('a->bool)->bool)
+                 (\(s :'a).
+                  (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a))))))
+              ((((==>) :bool->bool->bool)
+                ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+                 (False :'a->bool)))
+               (((!) :('a->bool)->bool)
+                (\(s :'a).
+                 (((Not :('a->bool)->'a->bool) (r :'a->bool)) (s :'a)))))))
+            ((((==>) :bool->bool->bool)
+              ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+               (False :'a->bool)))
+             (((!) :('a->bool)->bool)
+              (\(s :'a).
+               (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a)))))))))
+        (((!) :((('a->bool)->bool)->bool)->bool)
+         (\(P :('a->bool)->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((=) :('a->bool)->('a->bool)->bool) (p :'a->bool))
+               ((LUB :(('a->bool)->bool)->'a->bool)
+                (P :('a->bool)->bool))))
+             (((!) :(('a->bool)->bool)->bool)
+              (\(p :'a->bool).
+               ((((==>) :bool->bool->bool)
+                 ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                   (p :'a->bool)) (P :('a->bool)->bool)))
+                ((((==>) :bool->bool->bool)
+                  ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+                   (False :'a->bool)))
+                 (((!) :('a->bool)->bool)
+                  (\(s :'a).
+                   (((Not :('a->bool)->'a->bool) (p :'a->bool))
+                    (s :'a))))))))))
+           ((((==>) :bool->bool->bool)
+             ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+              (False :'a->bool)))
+            (((!) :('a->bool)->bool)
+             (\(s :'a).
+              (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a)))))))))))))))
+ ((((==>) :bool->bool->bool)
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      (p :'a->bool)) (q :'a->bool))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list))))
+  ((((==>) :bool->bool->bool)
+    ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+     (False :'a->bool)))
+   (((!) :('a->bool)->bool)
+    (\(s :'a). (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a))))))) [1] by ACCEPT_TAC (BETA_RULE
+  (SPEC (parse_term "CONS (st:'a->'a) Pr")
+     (GEN (parse_term "Pr:('a->'a)list")
+        (BETA_RULE
+           (SPEC_ALL
+              (SPEC
+                 (parse_term
+                    "\\(p:'a->bool) (q:'a->bool) (Pr:('a->'a)list). (q = False) ==> (!s. Not p s)")
+                 LEADSTO_thm21))))));
+|miz});;
 
 let LEADSTO_thm30_lemma01 = TAC_PROOF
   (([],
@@ -1573,7 +1884,26 @@ let LEADSTO_thm30_lemma04 = TAC_PROOF
   |- !p q st Pr. (p LEADSTO q)(CONS st Pr) ==> (q = False) ==> (!s. Not p s)
 *)
 let LEADSTO_thm30_lemma05 =
-   GEN_ALL (MP (SPEC_ALL LEADSTO_thm30_lemma00) LEADSTO_thm30_lemma04);;
+   (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:1575:4:LEADSTO_thm30_lemma05:0" {miz|(((!) :(('a->'a)->bool)->bool)
+ (\(st :'a->'a).
+  (((!) :(('a->'a)list->bool)->bool)
+   (\(Pr :('a->'a)list).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(q :'a->bool).
+      (((!) :(('a->bool)->bool)->bool)
+       (\(p :'a->bool).
+        ((((==>) :bool->bool->bool)
+          (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+            (Pr :('a->'a)list))))
+         ((((==>) :bool->bool->bool)
+           ((((=) :('a->bool)->('a->bool)->bool) (q :'a->bool))
+            (False :'a->bool)))
+          (((!) :('a->bool)->bool)
+           (\(s :'a).
+            (((Not :('a->bool)->'a->bool) (p :'a->bool)) (s :'a)))))))))))))) [1] by ACCEPT_TAC (GEN_ALL (MP (SPEC_ALL LEADSTO_thm30_lemma00) LEADSTO_thm30_lemma04));
+|miz});;
 
 let LEADSTO_thm30_lemma06 = TAC_PROOF
   (([],
@@ -1960,8 +2290,30 @@ LEADSTO2th =
    (\p q Pr.
      !R. (!p' q'. LEADSTO2Fn R p' q' Pr ==> R p' q' Pr) ==> R p q Pr)
 *)
-let LEADSTO2th = (REWRITE_RULE [ETA_AX] (MK_ABS (GEN (`p:'a->bool`)  (MK_ABS
-  (GEN (`q:'a->bool`) (MK_ABS (GEN (`Pr:('a->'a)list`) (SPEC_ALL LEADSTO2))))))));;
+let LEADSTO2th = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:1963:4:LEADSTO2th:0" {miz|(LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool) =
+(\(p:'a->bool) (q:'a->bool) (Pr:('a->'a)list).
+     !(R:('a->bool)->('a->bool)->('a->'a)list->bool).
+         (!(p:'a->bool) (q:'a->bool).
+              (LEADSTO2Fn:(('a->bool)->('a->bool)->('a->'a)list->bool)->('a->bool)->('a->bool)->('a->'a)list->bool)
+              (R:('a->bool)->('a->bool)->('a->'a)list->bool)
+              (p:'a->bool)
+              (q:'a->bool)
+              (Pr:('a->'a)list)
+              ==> (R:('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (p:'a->bool)
+                  (q:'a->bool)
+                  (Pr:('a->'a)list))
+         ==> (R:('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p:'a->bool)
+             (q:'a->bool)
+             (Pr:('a->'a)list)) [1] by ACCEPT_TAC (REWRITE_RULE [ETA_AX]
+  (MK_ABS
+     (GEN (parse_term "p:'a->bool")
+        (MK_ABS
+           (GEN (parse_term "q:'a->bool")
+              (MK_ABS
+                 (GEN (parse_term "Pr:('a->'a)list") (SPEC_ALL LEADSTO2))))))));
+|miz});;
 
 (*
   |- !p q Pr. LEADSTO2Fn LEADSTO2 p q Pr ==> LEADSTO2 p q Pr
@@ -2023,10 +2375,16 @@ let LEADSTO2EQs = TAC_PROOF
   |- LEADSTO2 = LEADSTO2Fn LEADSTO2
 *)
 let LEADSTO2EQ =
-  (REWRITE_RULE [ETA_AX]
-    (MK_ABS (GEN (`p:'a->bool`)
-      (MK_ABS (GEN (`q:'a->bool`) (MK_ABS (GEN (`Pr:('a->'a)list`)
-         (SPEC_ALL LEADSTO2EQs))))))));;
+  (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:2025:4:LEADSTO2EQ:0" {miz|(LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool) =
+(LEADSTO2Fn:(('a->bool)->('a->bool)->('a->'a)list->bool)->('a->bool)->('a->bool)->('a->'a)list->bool)
+(LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool) [1] by ACCEPT_TAC (REWRITE_RULE [ETA_AX]
+  (MK_ABS
+     (GEN (parse_term "p:'a->bool")
+        (MK_ABS
+           (GEN (parse_term "q:'a->bool")
+              (MK_ABS
+                 (GEN (parse_term "Pr:('a->'a)list") (SPEC_ALL LEADSTO2EQs))))))));
+|miz});;
 
 (*
   |- !R. (R = LEADSTO2Fn R) ==> (!p q Pr. LEADSTO2Fn R p q Pr ==> R p q Pr)
@@ -2227,8 +2585,23 @@ let LEADSTO2_thm4_lemma1a = TAC_PROOF
 (*
   |- !p1 p2. p1 \/* p2 = LUB(\p. (p = p1) \/ (p = p2))
 *)
-let LEADSTO2_thm4_lemma1 =  (GEN_ALL (REWRITE_RULE [ETA_AX] (MK_ABS (GEN (`s:'a`)
-  (SPEC_ALL LEADSTO2_thm4_lemma1a)))));;
+let LEADSTO2_thm4_lemma1 =  (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:2230:4:LEADSTO2_thm4_lemma1:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p1 :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p2 :'a->bool).
+    ((((=) :('a->bool)->('a->bool)->bool)
+      ((((\/*) :('a->bool)->('a->bool)->'a->bool) (p1 :'a->bool))
+       (p2 :'a->bool)))
+     ((LUB :(('a->bool)->bool)->'a->bool)
+      (\(p :'a->bool).
+       ((((\/) :bool->bool->bool)
+         ((((=) :('a->bool)->('a->bool)->bool) (p :'a->bool))
+          (p1 :'a->bool)))
+        ((((=) :('a->bool)->('a->bool)->bool) (p :'a->bool))
+         (p2 :'a->bool)))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [ETA_AX]
+     (MK_ABS (GEN (parse_term "s:'a") (SPEC_ALL LEADSTO2_thm4_lemma1a)))));
+|miz});;
 
 (*
   |- !R Pr.
@@ -2368,9 +2741,85 @@ let LEADSTO2_thm8 = prove_thm
 
 *)
 
-let LEADSTO2_thm2a = (BETA_RULE (SPECL
-  [(`\p q Pr. !r:'a->bool. LEADSTO2 q r Pr ==> LEADSTO2 p r Pr`);
-   (`p:'a->bool`); (`q:'a->bool`); (`Pr:('a->'a)list`)] LEADSTO2_thm8));;
+let LEADSTO2_thm2a = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:2371:4:LEADSTO2_thm2a:0" {miz|parameter q p be 'a->bool;
+parameter Pr be ('a->'a)list;
+((((==>) :bool->bool->bool)
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(q :'a->bool).
+      ((((/\) :bool->bool->bool)
+        ((((==>) :bool->bool->bool)
+          (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool)) (Pr :('a->'a)list)))
+         (((!) :(('a->bool)->bool)->bool)
+          (\(r :'a->bool).
+           ((((==>) :bool->bool->bool)
+             ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                (q :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+            ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+               (p :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(('a->bool)->bool)->bool)
+          (\(r :'a->bool).
+           ((((==>) :bool->bool->bool)
+             ((((/\) :bool->bool->bool)
+               (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (p :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+              (((!) :(('a->bool)->bool)->bool)
+               (\(r' :'a->bool).
+                ((((==>) :bool->bool->bool)
+                  ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     (q :'a->bool)) (r' :'a->bool)) (Pr :('a->'a)list)))
+                 ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                    (r :'a->bool)) (r' :'a->bool)) (Pr :('a->'a)list)))))))
+            (((!) :(('a->bool)->bool)->bool)
+             (\(r :'a->bool).
+              ((((==>) :bool->bool->bool)
+                ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                   (q :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+               ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (p :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))))))))
+        (((!) :((('a->bool)->bool)->bool)->bool)
+         (\(P :('a->bool)->bool).
+          ((((==>) :bool->bool->bool)
+            (((!) :(('a->bool)->bool)->bool)
+             (\(p :'a->bool).
+              ((((==>) :bool->bool->bool)
+                ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                  (p :'a->bool)) (P :('a->bool)->bool)))
+               (((!) :(('a->bool)->bool)->bool)
+                (\(r :'a->bool).
+                 ((((==>) :bool->bool->bool)
+                   ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      (q :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+                  ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                     (p :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))))))))
+           (((!) :(('a->bool)->bool)->bool)
+            (\(r :'a->bool).
+             ((((==>) :bool->bool->bool)
+               ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (q :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+              ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+                 ((LUB :(('a->bool)->bool)->'a->bool)
+                  (P :('a->bool)->bool))) (r :'a->bool))
+               (Pr :('a->'a)list)))))))))))))))
+ ((((==>) :bool->bool->bool)
+   ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+      (p :'a->bool)) (q :'a->bool)) (Pr :('a->'a)list)))
+  (((!) :(('a->bool)->bool)->bool)
+   (\(r :'a->bool).
+    ((((==>) :bool->bool->bool)
+      ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+         (q :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list)))
+     ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+        (p :'a->bool)) (r :'a->bool)) (Pr :('a->'a)list))))))) [1] by ACCEPT_TAC (BETA_RULE
+  (SPECL
+     [parse_term "\\p q Pr. !r:'a->bool. LEADSTO2 q r Pr ==> LEADSTO2 p r Pr";
+     parse_term "p:'a->bool";
+     parse_term "q:'a->bool";
+     parse_term "Pr:('a->'a)list"] LEADSTO2_thm8));
+|miz});;
 
 (*
   We prove the implications of Rel_thm2a:
@@ -2432,7 +2881,21 @@ let LEADSTO2_thm2d = TAC_PROOF
 
 *)
 let LEADSTO2_thm2e =
-(REWRITE_RULE [LEADSTO2_thm2b; LEADSTO2_thm2c; LEADSTO2_thm2d] LEADSTO2_thm2a);;
+(Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:2434:4:LEADSTO2_thm2e:0" {miz|parameter q p be 'a->bool;
+parameter Pr be ('a->'a)list;
+(LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool) (p:'a->bool)
+(q:'a->bool)
+(Pr:('a->'a)list)
+==> (!(r:'a->bool).
+         (LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool)
+         (q:'a->bool)
+         (r:'a->bool)
+         (Pr:('a->'a)list)
+         ==> (LEADSTO2:('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p:'a->bool)
+             (r:'a->bool)
+             (Pr:('a->'a)list)) [1] by ACCEPT_TAC (REWRITE_RULE [LEADSTO2_thm2b; LEADSTO2_thm2c; LEADSTO2_thm2d] LEADSTO2_thm2a);
+|miz});;
 
 (* Now we may Prove:
 
@@ -2742,8 +3205,20 @@ let LEADSTO_EQ_LEADSTO2c = (SPECL
   |- !p q Pr. (p LEADSTO q)Pr ==> LEADSTO2 p q Pr
 *)
 let LEADSTO_EQ_LEADSTO2d =
-   (GEN_ALL (REWRITE_RULE [LEADSTO2_thm0; LEADSTO2_thm2; LEADSTO2_thm3a]
-                           LEADSTO_EQ_LEADSTO2c));;
+   (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:2744:4:LEADSTO_EQ_LEADSTO2d:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->'a)list->bool)->bool)
+     (\(Pr :('a->'a)list).
+      ((((==>) :bool->bool->bool)
+        (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+           (p :'a->bool)) (q :'a->bool)) (Pr :('a->'a)list)))
+       ((((LEADSTO2 :('a->bool)->('a->bool)->('a->'a)list->bool)
+          (p :'a->bool)) (q :'a->bool)) (Pr :('a->'a)list))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [LEADSTO2_thm0; LEADSTO2_thm2; LEADSTO2_thm3a]
+     LEADSTO_EQ_LEADSTO2c));
+|miz});;
 
 (*
   The equivalence proof:
@@ -3077,11 +3552,107 @@ let LEADSTO_thm34a_lemma00 = TAC_PROOF
    REPEAT STRIP_TAC THEN
    IMP_RES_TAC (SPEC_ALL LEADSTO_thm34a));;
 
-let LEADSTO_thm34a_lemma01 = GENL
-  [`p:'a->bool`;`q:'a->bool`;`st:'a->'a`;`Pr:('a->'a)list`;
-   `X:('a->bool)->('a->bool)->('a->'a)list->bool`]
-  (SPECL [`p:'a->bool`;`q:'a->bool`;`(CONS st Pr):('a->'a)list`;
-     `X:('a->bool)->('a->bool)->('a->'a)list->bool`] LEADSTO_thm34a_lemma00);;
+let LEADSTO_thm34a_lemma01 = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:3080:4:LEADSTO_thm34a_lemma01:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->'a)->bool)->bool)
+     (\(st :'a->'a).
+      (((!) :(('a->'a)list->bool)->bool)
+       (\(Pr :('a->'a)list).
+        (((!) :((('a->bool)->('a->bool)->('a->'a)list->bool)->bool)->bool)
+         (\(X :('a->bool)->('a->bool)->('a->'a)list->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              (((!) :(('a->bool)->bool)->bool)
+               (\(p :'a->bool).
+                (((!) :(('a->bool)->bool)->bool)
+                 (\(q :'a->bool).
+                  ((((==>) :bool->bool->bool)
+                    (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                       (p :'a->bool)) (q :'a->bool))
+                     (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                       (st :'a->'a)) (Pr :('a->'a)list))))
+                   ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      (p :'a->bool)) (q :'a->bool))
+                    (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                      (st :'a->'a)) (Pr :('a->'a)list)))))))))
+             ((((/\) :bool->bool->bool)
+               (((!) :(('a->bool)->bool)->bool)
+                (\(p :'a->bool).
+                 (((!) :(('a->bool)->bool)->bool)
+                  (\(r :'a->bool).
+                   (((!) :(('a->bool)->bool)->bool)
+                    (\(q :'a->bool).
+                     ((((==>) :bool->bool->bool)
+                       ((((/\) :bool->bool->bool)
+                         (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                            (p :'a->bool)) (r :'a->bool))
+                          (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                            (st :'a->'a)) (Pr :('a->'a)list))))
+                        ((((/\) :bool->bool->bool)
+                          (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                             (r :'a->bool)) (q :'a->bool))
+                           (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                             (st :'a->'a)) (Pr :('a->'a)list))))
+                         ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+                            (r :'a->bool)) (q :'a->bool))
+                          (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                            (st :'a->'a)) (Pr :('a->'a)list))))))
+                      ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+                         (p :'a->bool)) (q :'a->bool))
+                       (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                         (st :'a->'a)) (Pr :('a->'a)list)))))))))))
+              (((!) :((('a->bool)->bool)->bool)->bool)
+               (\(P :('a->bool)->bool).
+                (((!) :(('a->bool)->bool)->bool)
+                 (\(q :'a->bool).
+                  ((((==>) :bool->bool->bool)
+                    ((((/\) :bool->bool->bool)
+                      (((!) :(('a->bool)->bool)->bool)
+                       (\(p :'a->bool).
+                        ((((==>) :bool->bool->bool)
+                          ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                            (p :'a->bool)) (P :('a->bool)->bool)))
+                         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                            (p :'a->bool)) (q :'a->bool))
+                          (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                            (st :'a->'a)) (Pr :('a->'a)list)))))))
+                     (((!) :(('a->bool)->bool)->bool)
+                      (\(p :'a->bool).
+                       ((((==>) :bool->bool->bool)
+                         ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                           (p :'a->bool)) (P :('a->bool)->bool)))
+                        ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+                           (p :'a->bool)) (q :'a->bool))
+                         (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                           (st :'a->'a)) (Pr :('a->'a)list))))))))
+                   ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+                      ((LUB :(('a->bool)->bool)->'a->bool)
+                       (P :('a->bool)->bool))) (q :'a->bool))
+                    (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                      (st :'a->'a)) (Pr :('a->'a)list)))))))))))
+           ((((==>) :bool->bool->bool)
+             (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                (p :'a->bool)) (q :'a->bool))
+              (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+                (st :'a->'a)) (Pr :('a->'a)list))))
+            ((((X :('a->bool)->('a->bool)->('a->'a)list->bool)
+               (p :'a->bool)) (q :'a->bool))
+             (((CONS :('a->'a)->('a->'a)list->('a->'a)list)
+               (st :'a->'a)) (Pr :('a->'a)list))))))))))))))) [1] by ACCEPT_TAC (GENL
+  [parse_term "p:'a->bool";
+  parse_term "q:'a->bool";
+  parse_term "st:'a->'a";
+  parse_term "Pr:('a->'a)list";
+  parse_term "X:('a->bool)->('a->bool)->('a->'a)list->bool"]
+  (SPECL
+     [parse_term "p:'a->bool";
+     parse_term "q:'a->bool";
+     parse_term "(CONS st Pr):('a->'a)list";
+     parse_term "X:('a->bool)->('a->bool)->('a->'a)list->bool"]
+     LEADSTO_thm34a_lemma00));
+|miz});;
 
 (*
  Prove:
@@ -3182,8 +3753,36 @@ let LEADSTO_thm35_lemma01_1 = TAC_PROOF
    EQ_TAC THEN REPEAT STRIP_TAC THEN ASM_REWRITE_TAC []);;
 
 let LEADSTO_thm35_lemma01_2 =
-    GEN_ALL (REWRITE_RULE [ETA_AX] (MK_ABS (GEN (`s:'a`) (SPEC_ALL
-      LEADSTO_thm35_lemma01_1))));;
+    (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:3184:4:LEADSTO_thm35_lemma01_2:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(q :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q' :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(r'' :'a->bool).
+      (((!) :(('a->bool)->bool)->bool)
+       (\(p :'a->bool).
+        (((!) :(('a->bool)->bool)->bool)
+         (\(r :'a->bool).
+          ((((=) :('a->bool)->('a->bool)->bool)
+            ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+              ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+                  ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                    (q :'a->bool)) (q' :'a->bool))) (r'' :'a->bool)))
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (p :'a->bool)) (r :'a->bool))))
+             ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (q' :'a->bool)) (q :'a->bool))) (r'' :'a->bool))))
+           ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+             ((((\/*) :('a->bool)->('a->bool)->'a->bool)
+               ((((/\*) :('a->bool)->('a->bool)->'a->bool)
+                 (q :'a->bool)) (q' :'a->bool))) (r'' :'a->bool)))
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+             (r :'a->bool)))))))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE [ETA_AX]
+     (MK_ABS (GEN (parse_term "s:'a") (SPEC_ALL LEADSTO_thm35_lemma01_1)))));
+|miz});;
 
 let LEADSTO_thm35_lemma01_3 = TAC_PROOF
   (([],
@@ -3530,9 +4129,43 @@ let LESSmetric = new_infix_definition
 *)
 (*---------------------------------------------------------------------------*)
 
-let LEADSTO_thm36_lemma00 = BETA_RULE
-   (SPEC (`\n. (((p:'a->bool) /\* (M EQmetric n)) LEADSTO q)(CONS st Pr)`)
-         GEN_INDUCT_thm);;
+let LEADSTO_thm36_lemma00 = (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:3533:4:LEADSTO_thm36_lemma00:0" {miz|parameter p q be 'a->bool;
+parameter M be 'a->num;
+parameter st be 'a->'a;
+parameter Pr be ('a->'a)list;
+((((==>) :bool->bool->bool)
+  (((!) :(num->bool)->bool)
+   (\(m :num).
+    ((((==>) :bool->bool->bool)
+      (((!) :(num->bool)->bool)
+       (\(n :num).
+        ((((==>) :bool->bool->bool)
+          ((((<) :num->num->bool) (n :num)) (m :num)))
+         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+             ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num))
+              (n :num)))) (q :'a->bool))
+          (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+           (Pr :('a->'a)list)))))))
+     (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+        ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+         ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num))
+          (m :num)))) (q :'a->bool))
+      (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+       (Pr :('a->'a)list)))))))
+ (((!) :(num->bool)->bool)
+  (\(m :num).
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+       ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num)) (m :num))))
+     (q :'a->bool))
+    (((CONS :('a->'a)->('a->'a)list->('a->'a)list) (st :'a->'a))
+     (Pr :('a->'a)list)))))) [1] by ACCEPT_TAC (BETA_RULE
+  (SPEC
+     (parse_term
+        "\\n. (((p:'a->bool) /\\* (M EQmetric n)) LEADSTO q)(CONS st Pr)")
+     GEN_INDUCT_thm));
+|miz});;
 
 let LEADSTO_thm36_lemma01 = TAC_PROOF
   (([],
@@ -3708,8 +4341,26 @@ let LEADSTO_thm36_lemma10s = TAC_PROOF
    |- !p M. p /\* ( ?* ) ((EQmetric) M) = (?*i. p /\* (M EQmetric i))
 *)
 let LEADSTO_thm36_lemma10 =
-  (GENL [`p:'a->bool`;`M:'a->num`] (ONCE_REWRITE_RULE [ETA_AX]
-    (MK_ABS (SPECL [`p:'a->bool`;`M:'a->num`] LEADSTO_thm36_lemma10s))));;
+  (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:3710:4:LEADSTO_thm36_lemma10:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->num)->bool)->bool)
+   (\(M :'a->num).
+    ((((=) :('a->bool)->('a->bool)->bool)
+      ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+       (((?*) :(num->'a->bool)->'a->bool)
+        (\(n :num).
+         ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num))
+          (n :num))))))
+     (((?*) :(num->'a->bool)->'a->bool)
+      (\(i :num).
+       ((((/\*) :('a->bool)->('a->bool)->'a->bool) (p :'a->bool))
+        ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num))
+         (i :num)))))))))) [1] by ACCEPT_TAC (GENL [parse_term "p:'a->bool"; parse_term "M:'a->num"]
+  (ONCE_REWRITE_RULE [ETA_AX]
+     (MK_ABS
+        (SPECL [parse_term "p:'a->bool"; parse_term "M:'a->num"]
+           LEADSTO_thm36_lemma10s))));
+|miz});;
 
 let LEADSTO_thm36_lemma11s = TAC_PROOF
   (([],
@@ -3724,8 +4375,16 @@ let LEADSTO_thm36_lemma11s = TAC_PROOF
    |- !M. ( ?* ) ((EQmetric) M) = True
 *)
 let LEADSTO_thm36_lemma11 =
-  (GENL [`M:'a->num`] (ONCE_REWRITE_RULE [ETA_AX]
-    (MK_ABS (SPECL [`M:'a->num`] LEADSTO_thm36_lemma11s))));;
+  (Miz3_inline.theorem "@binding:Unity/mk_leadsto.ml:3726:4:LEADSTO_thm36_lemma11:0" {miz|(((!) :(('a->num)->bool)->bool)
+ (\(M :'a->num).
+  ((((=) :('a->bool)->('a->bool)->bool)
+    (((?*) :(num->'a->bool)->'a->bool)
+     (\(n :num).
+      ((((EQmetric) :('a->num)->num->'a->bool) (M :'a->num)) (n :num)))))
+   (True :'a->bool)))) [1] by ACCEPT_TAC (GENL [parse_term "M:'a->num"]
+  (ONCE_REWRITE_RULE [ETA_AX]
+     (MK_ABS (SPECL [parse_term "M:'a->num"] LEADSTO_thm36_lemma11s))));
+|miz});;
 
 let LEADSTO_thm36_lemma12 = TAC_PROOF
   (([],

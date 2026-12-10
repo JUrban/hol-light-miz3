@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Examples/cooper.ml": "cb9268aa8bab06aa3c94faf9178d6f9023df6972b6e247d5b14ef872fe37bcd0"
-  },
-  "loads": [
-    "Examples/cooper.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

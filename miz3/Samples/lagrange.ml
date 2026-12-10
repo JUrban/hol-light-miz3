@@ -115,7 +115,7 @@ LAGRANGE_SKETCH := Some `;
 
 horizon := 3;;
 
-let UNIONS_FINITE = thm `;
+let UNIONS_FINITE = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange.ml:118:4:UNIONS_FINITE:0" {miz|
   !s. FINITE (UNIONS s) <=>
       FINITE s /\ !t:A->bool. t IN s ==> FINITE t
 proof
@@ -132,9 +132,9 @@ proof
     FINITE {t | t SUBSET UNIONS s} by 1,FINITE_POWERSET;
     thus FINITE s by FINITE_SUBSET;
   end;
-qed by FINITE_UNIONS`;;
+qed by FINITE_UNIONS|miz});;
 
-let CARD_UNIONS_EQUAL = thm `;
+let CARD_UNIONS_EQUAL = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange.ml:137:4:CARD_UNIONS_EQUAL:0" {miz|
   !X s n. FINITE s /\ X PARTITIONS s /\ (!t:A->bool. t IN X ==> CARD t = n)
           ==> CARD s = (CARD X)*n
 proof
@@ -152,9 +152,9 @@ proof
   CARD s = CARD (UNIONS X) by 1,PARTITIONS;
     .= nsum X CARD by 2,3,4,CARD_UNIONS;
     .= nsum X (\t. n) by 5,NSUM_EQ;
-qed by 4,NSUM_CONST`;;
+qed by 4,NSUM_CONST|miz});;
 
-let BIJECTION_CARD_EQ = thm `;
+let BIJECTION_CARD_EQ = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange.ml:157:4:BIJECTION_CARD_EQ:0" {miz|
   let f be A->B;
   let s be A->bool;
   let t be B->bool;
@@ -162,11 +162,11 @@ let BIJECTION_CARD_EQ = thm `;
   ?g. (!x. x IN s ==> f x IN t /\ g (f x) = x) /\
       (!y. y IN t ==> g y IN s /\ f (g y) = y)
     by REWRITE_TAC,-,GSYM bijection;
-  thus CARD s = CARD t by -,1,BIJECTIONS_CARD_EQ`;;
+  thus CARD s = CARD t by -,1,BIJECTIONS_CARD_EQ|miz});;
 
 horizon := 0;;
 
-let LAGRANGE = thm `;
+let LAGRANGE = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange.ml:169:4:LAGRANGE:0" {miz|
   let H G be A->bool;
   let (**) be A->A->A;
   let i be A->A;
@@ -348,6 +348,6 @@ let LAGRANGE = thm `;
     .= j*n by -;
   thus CARD G divides CARD H by -,divides,MULT_SYM;
 //
-`;;
+|miz});;
 
 parse_as_infix("**",(20,"right"));;

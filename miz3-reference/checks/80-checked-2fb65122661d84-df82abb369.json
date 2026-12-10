@@ -1,0 +1,19 @@
+{
+  "files": {
+    "Examples/machin.ml": "3e644fda898c1782e4d6da8d4f59c801e789423da33ebfdd83a986a68c8761ce",
+    "Examples/polylog.ml": "e3c7c38e099a48a7e5d725fa18e208f51d542f1700553f054a073bc2c100019c",
+    "Library/analysis.ml": "6656cbd8829bc6ac9932756686ba48540ce234b953f582df6c75c0dea2081d1c",
+    "Library/calc_real.ml": "0960b21ff523d339812d4d61a6609e59b751525b914cc327ab229d4bf679c0ec",
+    "Library/poly.ml": "122b63b65a9c1846121a8599c2aee2210430005f9c530510e194991c3d2df538",
+    "Library/transc.ml": "eb69e6968b54858c346658bd9f535ebde7da36c56163ecbaa63ef06b5e7e0a9a"
+  },
+  "loads": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Library/calc_real.ml",
+    "Examples/machin.ml",
+    "Examples/polylog.ml",
+    "Library/poly.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

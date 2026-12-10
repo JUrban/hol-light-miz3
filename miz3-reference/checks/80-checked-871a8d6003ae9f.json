@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Examples/hol88.ml": "be51be6b1e2c4ee6359112a6430458dbd8b09acd4162590ea30072a865d17adb"
-  },
-  "loads": [
-    "Examples/hol88.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

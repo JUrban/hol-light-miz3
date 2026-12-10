@@ -56,7 +56,8 @@ let add_component_orthogonality_thms l =
 (* ------------------------------------------------------------------------- *)
 
 let component_tybij =
-  let th = prove(`?rw:(S->V)#(V->S->S). T`,REWRITE_TAC[]) in
+  let th = Miz3_inline.prove(`?rw:(S->V)#(V->S->S). T`,("@binding:Library/components.ml:59:11:__miz3_local_2633:0", {miz|?(rw:(S->V)#(V->S->S)). (T:bool) [1] by REWRITE_TAC [];
+|miz})) in
   REWRITE_RULE[]
    (new_type_definition "component" ("component","dest_component") th);;
 

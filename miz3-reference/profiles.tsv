@@ -3,7 +3,7 @@ TacticTrace/make-test	external toolchain required		runs/corpus/9976ce3f0877ea14e
 100/arithmetic	checked	100/arithmetic.ml	runs/corpus/b2241e4f43d763f05eea/
 Examples/safetyliveness	checked	Examples/safetyliveness.ml	runs/corpus/d9dddce928c5f6e9f91f/
 Examples/dickson	checked	Examples/dickson.ml	runs/corpus/6336f93f0ef95d11f39b/
-IsabelleLight/make	checked	IsabelleLight/make.ml	runs/corpus-repairs/f25f66f66fa1180aea6b/|runs/corpus/f25f66f66fa1180aea6b/|runs/repair-wave-09-IsabelleLight-make/f25f66f66fa1180aea6b/
+IsabelleLight/make	checked	IsabelleLight/make.ml	runs/corpus-repairs/f25f66f66fa1180aea6b/|runs/corpus/f25f66f66fa1180aea6b/|runs/repair-wave-04b-expression-pilots/f25f66f66fa1180aea6b/|runs/repair-wave-09-IsabelleLight-make/f25f66f66fa1180aea6b/
 Examples/bondy	checked	Examples/bondy.ml	runs/corpus/60a4d136f7bd18c031a0/
 100/cantor	checked	100/cantor.ml	runs/corpus/706c4ac5f133145ba1d9/
 Examples/forster	checked	Examples/forster.ml	runs/corpus/a516aeda5dfb60f3a090/
@@ -22,23 +22,23 @@ Examples/kb	checked	Examples/kb.ml	runs/corpus-wide/aaaa7d19681ce3ed12f2/
 Library/isum	checked	Library/isum.ml	runs/corpus-wide/74d978c6ebd0370968b8/|runs/repair-wave-42-source-Library-isum.ml/aa1a728984f645ccc933/|runs/repair-wave-46-source-Library-isum.ml/aa1a728984f645ccc933/|runs/repair-wave-48-automatic-initializers/74d978c6ebd0370968b8/
 Examples/multiwf	checked	Examples/multiwf.ml	runs/corpus-wide/57a2a0302d56817c9a58/
 Boyer_Moore/make	checked	Boyer_Moore/make.ml	runs/corpus-wide/82e61a8a36bcef483fd2/|runs/corpus-long/82e61a8a36bcef483fd2/|runs/repair-wave-01-boyer-permutation/82e61a8a36bcef483fd2/
-Examples/rectypes	source load timeout	Examples/rectypes.ml	runs/corpus-wide/8835f10f96c1c91dae9c/
-Examples/dlo	checked	Examples/dlo.ml	runs/corpus-wide/7febc3a54e939e20f807/
+Examples/rectypes	checked	Examples/rectypes.ml	runs/corpus-wide/8835f10f96c1c91dae9c/|runs/repair-wave-07-rectypes-quartic/8835f10f96c1c91dae9c/|runs/repair-wave-52-rectypes-original/8835f10f96c1c91dae9c/
+Examples/dlo	checked	Examples/dlo.ml	runs/corpus-wide/7febc3a54e939e20f807/|runs/repair-wave-53-static-local-backfill/c3e2bbf85139790dd2bb/
 Library/bdd	checked	Library/bdd.ml	runs/corpus-wide/9197ed649f0a8b7d6c3e/
-Library/binomial	checked	Library/binomial.ml	runs/corpus-wide/1e804d96e6591e76d2e4/
+Library/binomial	checked	Library/binomial.ml	runs/corpus-wide/1e804d96e6591e76d2e4/|runs/repair-wave-53-static-local-backfill/6bde6601e9117f68ef7c/
 100/combinations	checked	100/combinations.ml	runs/corpus-wide/f7d53c0f8b4b5ac66faa/
 Examples/prover9	checked	Examples/prover9.ml	runs/corpus-wide/621f15f681dd1f1cf094/|runs/corpus-prover9/621f15f681dd1f1cf094/|runs/repair-wave-05-prover9/621f15f681dd1f1cf094/
 100/euler	checked	100/euler.ml	runs/corpus-wide/cf4cb2fa59465270997c/
 Examples/mizar	checked	Examples/mizar.ml	runs/corpus-wide/f6698f0ba6850838c440/|runs/corpus-main/f6698f0ba6850838c440/
 Permutation/make	checked	Permutation/make.ml	runs/corpus-wide/77065218b0b586051c82/|runs/repair-wave-01-boyer-permutation/77065218b0b586051c82/
 Examples/prog	checked	Examples/prog.ml	runs/corpus-main/7bb4488dfeebe79f482e/|runs/repair-wave-02-prog/7bb4488dfeebe79f482e/
-Examples/bdd_examples	checked	Examples/bdd_examples.ml	runs/corpus-main/a3dc127c678091a6f875/|runs/repair-wave-09-Examples-bdd_examples/a3dc127c678091a6f875/
+Examples/bdd_examples	checked	Examples/bdd_examples.ml	runs/corpus-main/a3dc127c678091a6f875/|runs/repair-wave-04b-expression-pilots/a3dc127c678091a6f875/|runs/repair-wave-09-Examples-bdd_examples/a3dc127c678091a6f875/
 Examples/doomsday	checked	Examples/doomsday.ml	runs/corpus-main/3fc363881db684ae1b87/|runs/repair-wave-03-doomsday/3fc363881db684ae1b87/
 100/ballot	checked	100/ballot.ml	runs/corpus-main/3d59832934c6a0ece937/|runs/repair-wave-04-ballot-hol88/3d59832934c6a0ece937/|runs/repair-wave-12-100-ballot/3d59832934c6a0ece937/
-Examples/holby	checked	Examples/holby.ml	runs/corpus-main/e8f8dcd85aa21bfba752/|runs/repair-wave-06-anonymous/e8f8dcd85aa21bfba752/|runs/repair-wave-09-Examples-holby/e8f8dcd85aa21bfba752/
+Examples/holby	checked	Examples/holby.ml	runs/corpus-main/e8f8dcd85aa21bfba752/|runs/repair-wave-04b-expression-pilots/e8f8dcd85aa21bfba752/|runs/repair-wave-06-anonymous/e8f8dcd85aa21bfba752/|runs/repair-wave-09-Examples-holby/e8f8dcd85aa21bfba752/
 Library/floor	checked	Library/floor.ml	runs/corpus-main/27dc14d59d570667fdef/
-Examples/hol88	checked	Examples/hol88.ml	runs/corpus-main/4e99e47b970c4aa8f80a/|runs/repair-wave-04-ballot-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-09-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-10-Examples-hol88/4e99e47b970c4aa8f80a/
-Library/products	checked	Library/products.ml	runs/corpus-main/a24eb0657e0c112c7f85/
+Examples/hol88	checked	Examples/hol88.ml	runs/corpus-main/4e99e47b970c4aa8f80a/|runs/repair-wave-04-ballot-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-09-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-10-Examples-hol88/4e99e47b970c4aa8f80a/|runs/repair-wave-68-source-Examples-hol88.ml/6b47bdab4e7b377e9d3e/
+Library/products	checked	Library/products.ml	runs/corpus-main/a24eb0657e0c112c7f85/|runs/repair-wave-53-static-local-backfill/f91ffde08904955b04a9/
 Library/rstc-reduct	checked	Library/rstc.ml|Examples/reduct.ml	runs/corpus-main/9e3a084111e5188db069/
 Library/agm	checked	Library/agm.ml	runs/corpus-main/306b86dd2b440314069e/
 Library/integer	checked	Library/integer.ml	runs/corpus-main/5a260789206a0221003e/
@@ -47,9 +47,9 @@ Examples/combin	checked	Examples/combin.ml	runs/corpus-main/eda4b8fcd5b1a22670ab
 Ntrie/ntrie	checked	Ntrie/ntrie.ml	runs/corpus-main/fb0a96349e976a743b24/
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read	checked	RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	runs/corpus-main/53bfcbc174c0431f0edc/|runs/repair-wave-12-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/|runs/repair-wave-13-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/|runs/repair-wave-20-RichterHilbertAxiomGeometry-TarskiAxiomGeometry_read/53bfcbc174c0431f0edc/
 100/inclusion_exclusion	checked	100/inclusion_exclusion.ml	runs/corpus-main/b0a23253bef45910dfa9/
-Examples/cooper	checked	Examples/cooper.ml	runs/corpus-main/af52a617926c91731d44/
+Examples/cooper	checked	Examples/cooper.ml	runs/corpus-main/af52a617926c91731d44/|runs/repair-wave-08-anonymous/af52a617926c91731d44/|runs/repair-wave-53-static-local-backfill/99279ee3b3bf4c80631a/
 Mizarlight/make	checked	Mizarlight/make.ml	runs/corpus-main/4b1c52408ea731853684/|runs/repair-wave-14-mizarlight/4b1c52408ea731853684/
-Library/permutations	checked	Library/permutations.ml	runs/corpus-main/e6e9435cba4d274219b0/
+Library/permutations	checked	Library/permutations.ml	runs/corpus-main/e6e9435cba4d274219b0/|runs/repair-wave-53-static-local-backfill/8cc9f22eaf24d5e9c422/
 Examples/sos	checked	Examples/sos.ml	runs/corpus-main/5893ee6587c5f8fc349a/
 Library/wo	checked	Library/wo.ml	runs/corpus-main/24f8a39e30b540e03dd0/
 QBF/make	checked	QBF/make.ml	runs/corpus-main/385f7560b3307769e3b1/|runs/repair-wave-17-QBF-make/385f7560b3307769e3b1/|runs/repair-wave-18-QBF-make/385f7560b3307769e3b1/
@@ -58,29 +58,29 @@ QBF/make	checked	QBF/make.ml	runs/corpus-main/385f7560b3307769e3b1/|runs/repair-
 100/two_squares	checked	100/two_squares.ml	runs/corpus-main/171b7c9947ce5fc13575/
 100/lagrange	checked	100/lagrange.ml	runs/corpus-main/1a46bec2947f40b671f7/
 100/perfect	checked	100/perfect.ml	runs/corpus-main/bb7ca735b7f17dd9c761/
-Library/prime-pratt	checked	Library/prime.ml|Library/pratt.ml	runs/corpus-main/6ee9b8c141c9d8f1f598/
+Library/prime-pratt	checked	Library/prime.ml|Library/pratt.ml	runs/corpus-main/6ee9b8c141c9d8f1f598/|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/
 Examples/gcdrecurrence	checked	Examples/gcdrecurrence.ml	runs/corpus-main/e8e04ddd0a82dba5a9ec/
 Examples/harmonicsum	checked	Examples/harmonicsum.ml	runs/corpus-main/14052f33b6db9a24e0a9/
 RichterHilbertAxiomGeometry/HilbertAxiom_read	checked	RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	runs/corpus-main/9022acd3a390b6400f42/|runs/repair-wave-28-RichterHilbertAxiomGeometry-HilbertAxiom_read/9022acd3a390b6400f42/
-Library/prime-pocklington	checked	Library/prime.ml|Library/pocklington.ml	runs/corpus-main/7fe7e82f6a88ba2e9b5f/
+Library/prime-pocklington	checked	Library/prime.ml|Library/pocklington.ml	runs/corpus-main/7fe7e82f6a88ba2e9b5f/|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/
 100/div3	checked	100/div3.ml	runs/corpus-main/b0fabb4f3d4efa704c5f/
 100/wilson	checked	100/wilson.ml	runs/corpus-main/c75dbf163c5b64e52e63/|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/
 Library/card	checked	Library/card.ml	runs/corpus-main/5896c0de00fae63c9dc2/
 100/ratcountable	checked	100/ratcountable.ml	runs/corpus-main/5f5730bea79e7b5d09ea/
 Cadical/make-test	checked	Cadical/make.ml|Minisat/taut.ml|Cadical/test.ml	runs/corpus-main/d7a40834fc0f1225b199/|runs/repair-wave-23-Cadical/d7a40834fc0f1225b199/
-100/friendship	pending	100/friendship.ml	
+100/friendship	checked	100/friendship.ml	runs/corpus-main/3c8890d53e64421d02fa/
 Minisat/make-test	checked	Minisat/make.ml|Minisat/taut.ml|Minisat/test.ml	runs/corpus-main/059201f49c3c8ee6b20f/|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/
-Library/multiplicative	pending	Library/multiplicative.ml	
-RichterHilbertAxiomGeometry/miz3/make	pending	RichterHilbertAxiomGeometry/miz3/make.ml	
-100/reciprocity	pending	100/reciprocity.ml	
+Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c18b06b41b66ad82/
+RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
+100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 Library/matroids	loaded as dependency	Library/matroids.ml	
-Arithmetic/make	pending	Arithmetic/make.ml	
-100/lhopital	pending	100/lhopital.ml	
-Unity/make	pending	Unity/make.ml	
-Model/make	pending	Model/make.ml	
-Library/words	pending	Library/words.ml	
-GL/make	pending	GL/make.ml	
-100/liouville	pending	100/liouville.ml	
+Arithmetic/make	source load or importer failed	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/
+100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
+Unity/make	partial	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/
+Model/make	source load or importer failed	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/
+Library/words	source load or importer failed	Library/words.ml	runs/corpus-main/16d6d56e9687b090bca4/
+GL/make	source load or importer failed	GL/make.ml	runs/corpus-main/63852ef5d1180f787139/
+100/liouville	checked	100/liouville.ml	runs/corpus-main/c313a673ec656a34b10d/
 Library/primitive	pending	Library/primitive.ml	
 Library/word_automata	pending	Library/word_automata.ml	
 100/four_squares	pending	100/four_squares.ml	
@@ -96,17 +96,17 @@ Examples/zolotarev	pending	Examples/zolotarev.ml
 Examples/pseudoprime	pending	Examples/pseudoprime.ml	
 100/divharmonic	pending	100/divharmonic.ml	
 100/leibniz	pending	100/leibniz.ml	
-100/stirling	pending	100/stirling.ml	
+100/stirling	checked	100/stirling.ml	runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/
 100/bernoulli	pending	100/bernoulli.ml	
 100/arithmetic_geometric_mean	pending	100/arithmetic_geometric_mean.ml	
 100/cubic	pending	100/cubic.ml	
 100/triangular	pending	100/triangular.ml	
 100/derangements	pending	100/derangements.ml	
-Examples/pell	pending	Examples/pell.ml	
-Library/analysis-transc	pending	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	
+Examples/pell	checked	Examples/pell.ml	runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/
+Library/analysis-transc	checked	Library/analysis.ml|Library/transc.ml|Library/calc_real.ml|Examples/machin.ml|Examples/polylog.ml|Library/poly.ml	runs/repair-wave-27-analytic/01f80553f17c9449bbad/
 Complex/make	pending	Complex/make.ml	
-100/piseries	pending	100/piseries.ml	
-100/pythagoras	pending	100/pythagoras.ml	
+100/piseries	source load or importer failed	100/piseries.ml	runs/repair-wave-58-shared-analysis/f83379527f140227141e/
+100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/
 Multivariate/msum	pending	Multivariate/msum.ml	
 miz3/make-test	pending	miz3/make.ml|miz3/test.ml|miz3/test.ml	
 100/e_is_transcendental	pending	100/e_is_transcendental.ml	
@@ -211,12 +211,12 @@ source/Tutorial/Embedding_of_logics_shallow.ml	pending	Tutorial/Embedding_of_log
 source/Rqe/rqe_num.ml	pending	Rqe/rqe_num.ml	
 source/Mizarlight/pa_f.ml	pending	Mizarlight/pa_f.ml	
 source/Minisat/sat_script.ml	loaded as dependency	Minisat/sat_script.ml	
-source/Unity/mk_gen_induct.ml	pending	Unity/mk_gen_induct.ml	
-source/miz3/Samples/drinker.ml	checked	miz3/Samples/drinker.ml	runs/repair-wave-31-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7c4d0/
+source/Unity/mk_gen_induct.ml	source load observed; binding coverage pending	Unity/mk_gen_induct.ml	
+source/miz3/Samples/drinker.ml	checked	miz3/Samples/drinker.ml	runs/repair-wave-31-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7c4d0/|runs/repair-wave-51-canonical-native-reader/423fcf0cbb72b8d7c4d0/
 source/Rqe/basic.ml	pending	Rqe/basic.ml	
 source/Formal_ineqs/verifier_options.hl	pending	Formal_ineqs/verifier_options.hl	
 source/TacticTrace/types_test.ml	separate upstream test or trace driver	TacticTrace/types_test.ml	
-source/IsabelleLight/isalight.ml	pending	IsabelleLight/isalight.ml	
+source/IsabelleLight/isalight.ml	loaded as dependency	IsabelleLight/isalight.ml	
 source/Rqe/pdivides_thms.ml	pending	Rqe/pdivides_thms.ml	
 source/miz3/Samples/samples.ml	checked	miz3/Samples/samples.ml	runs/repair-wave-37-native-samples/6d4a92d089211a06d1bb/
 source/Rqe/condense_thms.ml	pending	Rqe/condense_thms.ml	
@@ -227,7 +227,7 @@ source/Formal_ineqs/tests/log.hl	pending	Formal_ineqs/tests/log.hl
 source/Rqe/num_calc_simp.ml	pending	Rqe/num_calc_simp.ml	
 source/Tutorial/Tactics_and_tacticals.ml	checked	Tutorial/Tactics_and_tacticals.ml	runs/repair-wave-20-source-Tutorial-Tactics_and_tacticals.ml/890fd7d30f60009df671/
 source/Tutorial/Changing_proof_style.ml	pending	Tutorial/Changing_proof_style.ml	
-source/Unity/aux_definitions.ml	pending	Unity/aux_definitions.ml	
+source/Unity/aux_definitions.ml	loaded as dependency	Unity/aux_definitions.ml	
 source/miz3/Samples/tobias.ml	checked	miz3/Samples/tobias.ml	runs/repair-wave-37-native-samples/930cd561a8656ffa6e84/|runs/repair-wave-40-tobias/930cd561a8656ffa6e84/
 source/miz3/Samples/bug1.ml	upstream source error reproduced	miz3/Samples/bug1.ml	runs/repair-wave-37-native-samples/69f9bdb6cd2f5d73871f/|runs/repair-wave-38-original-sample-errors/69f9bdb6cd2f5d73871f/
 source/Formal_ineqs/misc/report.hl	pending	Formal_ineqs/misc/report.hl	
@@ -269,7 +269,7 @@ source/Cadical/dimacs.ml	source load observed; binding coverage pending	Cadical/
 source/Minisat/sat_tools.ml	loaded as dependency	Minisat/sat_tools.ml	
 source/LP_arith/lp_arith.ml	pending	LP_arith/lp_arith.ml	
 source/TacticTrace/ocamlTypes.ml	separate upstream test or trace driver	TacticTrace/ocamlTypes.ml	
-source/miz3/Samples/robbins.ml	independent load failed	miz3/Samples/robbins.ml	runs/repair-wave-37-native-samples/868b1a1961926cfc7871/
+source/miz3/Samples/robbins.ml	checked	miz3/Samples/robbins.ml	runs/repair-wave-37-native-samples/868b1a1961926cfc7871/|runs/repair-wave-50-native-position-reader/868b1a1961926cfc7871/
 source/Formal_ineqs/list/more_list.hl	pending	Formal_ineqs/list/more_list.hl	
 source/update_database/update_database_4.14.ml	HOL implementation or alternate kernel	update_database/update_database_4.14.ml	
 source/update_database/update_database_5.ml	HOL implementation or alternate kernel	update_database/update_database_5.ml	
@@ -289,7 +289,7 @@ source/miz3/Samples/luxury.ml	checked	miz3/Samples/luxury.ml	runs/repair-wave-37
 source/Cadical/ldrup.ml	source load observed; binding coverage pending	Cadical/ldrup.ml	
 source/Cadical/cnf.ml	source load observed; binding coverage pending	Cadical/cnf.ml	
 source/Quaternions/qcalc.hl	pending	Quaternions/qcalc.hl	
-source/IsabelleLight/support.ml	pending	IsabelleLight/support.ml	
+source/IsabelleLight/support.ml	loaded as dependency	IsabelleLight/support.ml	
 source/Examples/update_database.ml	pending	Examples/update_database.ml	
 source/Jordan/num_ext_gcd.ml	pending	Jordan/num_ext_gcd.ml	
 source/LP_arith/make.ml	pending	LP_arith/make.ml	
@@ -323,9 +323,9 @@ source/Boyer_Moore/equalities.ml	loaded as dependency	Boyer_Moore/equalities.ml
 source/TacticTrace/exportTrace.ml	separate upstream test or trace driver	TacticTrace/exportTrace.ml	
 source/Formal_ineqs/arith/interval_arith.hl	pending	Formal_ineqs/arith/interval_arith.hl	
 source/Rqe/signs.ml	pending	Rqe/signs.ml	
-source/Library/components.ml	checked	Library/components.ml	runs/repair-wave-26-source-Library-components.ml/fdbd97ff9bfcba70e025/
+source/Library/components.ml	checked	Library/components.ml	runs/repair-wave-26-source-Library-components.ml/fdbd97ff9bfcba70e025/|runs/repair-wave-53-static-local-backfill/1be7420b9e428add466d/
 source/Proofrecording/diffs/equal.ml	HOL implementation or alternate kernel	Proofrecording/diffs/equal.ml	
-source/miz3/Samples/forster.ml	independent load failed	miz3/Samples/forster.ml	runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/
+source/miz3/Samples/forster.ml	checked	miz3/Samples/forster.ml	runs/repair-wave-37-native-samples/64697e1aac86f11fe27f/|runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/
 source/Minisat/minisat_prove.ml	loaded as dependency	Minisat/minisat_prove.ml	
 source/Rqe/inferpsign_thms.ml	pending	Rqe/inferpsign_thms.ml	
 source/Functionspaces/utils.ml	pending	Functionspaces/utils.ml	
@@ -337,7 +337,7 @@ source/IEEE/float.hl	pending	IEEE/float.hl
 source/Rqe/inferpsign.ml	pending	Rqe/inferpsign.ml	
 source/Formal_ineqs/trig/sin_cos.hl	pending	Formal_ineqs/trig/sin_cos.hl	
 source/Quaternions/qnormalizer.hl	pending	Quaternions/qnormalizer.hl	
-source/miz3/Samples/other_mizs.ml	pending	miz3/Samples/other_mizs.ml	
+source/miz3/Samples/other_mizs.ml	checked	miz3/Samples/other_mizs.ml	runs/repair-wave-37-native-samples/91698f8bfcf13706f880/|runs/repair-wave-67-native-samples-retest/91698f8bfcf13706f880/|runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/
 source/GL/modal.ml	pending	GL/modal.ml	
 source/UnitTests/printer_tests.ml	checked	UnitTests/printer_tests.ml	runs/repair-wave-24-source-UnitTests-printer_tests.ml/4dc88371ab271f793328/
 source/Proofrecording/diffs/thm.ml	HOL implementation or alternate kernel	Proofrecording/diffs/thm.ml	
@@ -348,15 +348,15 @@ source/GL/decid.ml	pending	GL/decid.ml
 source/Boyer_Moore/irrelevance.ml	pending	Boyer_Moore/irrelevance.ml	
 source/Logic/fol_prop.ml	pending	Logic/fol_prop.ml	
 source/Proofrecording/diffs/basics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/basics.ml	
-source/IsabelleLight/new_tactics.ml	pending	IsabelleLight/new_tactics.ml	
+source/IsabelleLight/new_tactics.ml	loaded as dependency	IsabelleLight/new_tactics.ml	
 source/Rqe/rol.ml	pending	Rqe/rol.ml	
 source/Boyer_Moore/shells.ml	pending	Boyer_Moore/shells.ml	
-source/Unity/mk_comp_unity.ml	pending	Unity/mk_comp_unity.ml	
+source/Unity/mk_comp_unity.ml	source load observed; binding coverage pending	Unity/mk_comp_unity.ml	
 source/Proofrecording/diffs/bool.ml	HOL implementation or alternate kernel	Proofrecording/diffs/bool.ml	
 source/WZ/nonexamples.ml	pending	WZ/nonexamples.ml	
 source/Formal_ineqs/informal/informal_nat.hl	pending	Formal_ineqs/informal/informal_nat.hl	
 source/Boyer_Moore/clausal_form.ml	loaded as dependency	Boyer_Moore/clausal_form.ml	
-source/Library/frag.ml	checked	Library/frag.ml	runs/repair-wave-26-source-Library-frag.ml/3b78313266a7fc84a024/
+source/Library/frag.ml	checked	Library/frag.ml	runs/repair-wave-26-source-Library-frag.ml/3b78313266a7fc84a024/|runs/repair-wave-53-static-local-backfill/c660b8ce4459ccf4e7ed/
 source/Library/records.ml	checked	Library/records.ml	runs/repair-wave-43-small-developments/c4f0f80deb5341be2b1f/
 source/Permutation/permuted.ml	loaded as dependency	Permutation/permuted.ml	
 source/Boyer_Moore/rewrite_rules.ml	loaded as dependency	Boyer_Moore/rewrite_rules.ml	
@@ -369,7 +369,7 @@ source/Arithmetic/fol.ml	pending	Arithmetic/fol.ml
 source/Permutation/qsort.ml	loaded as dependency	Permutation/qsort.ml	
 source/Permutation/permutation.ml	loaded as dependency	Permutation/permutation.ml	
 source/Rqe/rqe_main.ml	pending	Rqe/rqe_main.ml	
-source/Unity/mk_ensures.ml	pending	Unity/mk_ensures.ml	
+source/Unity/mk_ensures.ml	source load observed; binding coverage pending	Unity/mk_ensures.ml	
 source/Arithmetic/arithprov.ml	pending	Arithmetic/arithprov.ml	
 source/Complex/grobner_examples.ml	pending	Complex/grobner_examples.ml	
 source/Arithmetic/godel.ml	pending	Arithmetic/godel.ml	
@@ -388,20 +388,20 @@ source/Proofrecording/diffs/proofobjects_trt.ml	HOL implementation or alternate 
 source/Arithmetic/sigmacomplete.ml	pending	Arithmetic/sigmacomplete.ml	
 source/Model/modelset.ml	pending	Model/modelset.ml	
 source/Proofrecording/diffs/tactics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/tactics.ml	
-source/Unity/mk_state_logic.ml	pending	Unity/mk_state_logic.ml	
+source/Unity/mk_state_logic.ml	source load observed; binding coverage pending	Unity/mk_state_logic.ml	
 source/Formal_ineqs/lib/ssreflect/ssreflect.hl	pending	Formal_ineqs/lib/ssreflect/ssreflect.hl	
 source/GL/k4lr.ml	pending	GL/k4lr.ml	
 source/RichterHilbertAxiomGeometry/readable.ml	loaded as dependency	RichterHilbertAxiomGeometry/readable.ml	
 source/IEEE/common.hl	pending	IEEE/common.hl	
 source/Logic/linear.ml	pending	Logic/linear.ml	
-source/Unity/mk_unless.ml	pending	Unity/mk_unless.ml	
+source/Unity/mk_unless.ml	source load observed; binding coverage pending	Unity/mk_unless.ml	
 source/Logic/resolution.ml	pending	Logic/resolution.ml	
 source/Library/tactician_light.ml	pending	Library/tactician_light.ml	
 source/Formal_ineqs/informal/informal_interval.hl	pending	Formal_ineqs/informal/informal_interval.hl	
 source/QBF/qbf.ml	loaded as dependency	QBF/qbf.ml	
 source/Boyer_Moore/waterfall.ml	pending	Boyer_Moore/waterfall.ml	
 source/Logic/prolog.ml	pending	Logic/prolog.ml	
-source/Unity/mk_unity_prog.ml	pending	Unity/mk_unity_prog.ml	
+source/Unity/mk_unity_prog.ml	loaded as dependency	Unity/mk_unity_prog.ml	
 source/Arithmetic/derived.ml	pending	Arithmetic/derived.ml	
 source/Logic/lpo.ml	pending	Logic/lpo.ml	
 source/GL/gl.ml	pending	GL/gl.ml	
@@ -451,9 +451,9 @@ source/pa_j/pa_j_3.1x_6.11.ml	HOL implementation or alternate kernel	pa_j/pa_j_3
 source/pa_j/pa_j_4.xx_7.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.06.ml	
 source/pa_j/pa_j_4.xx_7.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.xx.ml	
 source/Tutorial/Semantics_of_programming_languages_shallow.ml	pending	Tutorial/Semantics_of_programming_languages_shallow.ml	
-source/miz3/Samples/lagrange.ml	pending	miz3/Samples/lagrange.ml	
+source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	pending	IEEE/fixed_thms.hl	
-source/miz3/Samples/lagrange1.ml	pending	miz3/Samples/lagrange1.ml	
+source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
 source/miz3/miz3.ml	Miz3 implementation or test driver	miz3/miz3.ml	
 source/Functionspaces/cfunspace.ml	pending	Functionspaces/cfunspace.ml	
 source/miz3/miz3_of_hol.ml	Miz3 implementation or test driver	miz3/miz3_of_hol.ml	
@@ -464,10 +464,10 @@ source/pa_j/pa_j_4.xx_8.03.ml	HOL implementation or alternate kernel	pa_j/pa_j_4
 source/pa_j/pa_j_4.xx_8.03.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_8.03.06.ml	
 source/Functionspaces/L2.ml	pending	Functionspaces/L2.ml	
 source/pa_j/pa_j_5.4_8.04.00.ml	HOL implementation or alternate kernel	pa_j/pa_j_5.4_8.04.00.ml	
-source/Unity/mk_leadsto.ml	pending	Unity/mk_leadsto.ml	
+source/Unity/mk_leadsto.ml	source load observed; binding coverage pending	Unity/mk_leadsto.ml	
 source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listing	RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	runs/repair-wave-33-hilbert-listing/507cbcf85f44c25152b8/
-source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	pending	RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	
-source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	pending	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
+source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	checked equivalent source edition	RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	runs/repair-wave-61-geometry-font-edition/ae4999bae9180f870d29/
+source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
 source/EC/excluderoots.ml	pending	EC/excluderoots.ml	
 source/Formal_ineqs/lib/ssrnat.hl	pending	Formal_ineqs/lib/ssrnat.hl	
 source/Jordan/metric_spaces.ml	pending	Jordan/metric_spaces.ml	
@@ -493,7 +493,7 @@ source/Complex/fundamental.ml	pending	Complex/fundamental.ml
 source/Complex/quelim.ml	pending	Complex/quelim.ml	
 source/Complex/complex_grobner.ml	pending	Complex/complex_grobner.ml	
 source/Multivariate/multivariate_database.ml	pending	Multivariate/multivariate_database.ml	
-source/Multivariate/vectors.ml	checked	Multivariate/vectors.ml	runs/corpus-long/3dcda34cf92249c1132c/|runs/repair-wave-22-vector-bindings/3dcda34cf92249c1132c/|runs/repair-wave-29-file-Library-matroids.ml/657b27d64502f479b994/
+source/Multivariate/vectors.ml	checked	Multivariate/vectors.ml	runs/corpus-long/3dcda34cf92249c1132c/|runs/repair-wave-22-vector-bindings/3dcda34cf92249c1132c/|runs/repair-wave-29-file-Library-matroids.ml/657b27d64502f479b994/|runs/repair-wave-47-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-54-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-55-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/
 source/Multivariate/clifford.ml	pending	Multivariate/clifford.ml	
 source/Multivariate/complex_database.ml	pending	Multivariate/complex_database.ml	
 source/Rqe/examples.ml	pending	Rqe/make.ml|Rqe/examples.ml	

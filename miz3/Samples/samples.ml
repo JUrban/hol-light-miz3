@@ -1,6 +1,6 @@
 horizon := 1;;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/samples.ml:3:0:__miz3_expression_3_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/samples.ml:3:0:__miz3_expression_3_0:0" {miz|
   !R. (!x. R x x) /\ (!x y z. R x y /\ R y z ==> R x z)
        ==> ((!m n. m <= n ==> R m n) <=> (!n. R n (SUC n)))
   proof
@@ -30,7 +30,7 @@ horizon := 1;;
    end;
   qed by EQ_TAC,3|miz});;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/samples.ml:33:0:__miz3_expression_33_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/samples.ml:33:0:__miz3_expression_33_0:0" {miz|
   !s. INFINITE s ==> ?x:A. x IN s
   proof
     let s be A->bool;
@@ -42,7 +42,7 @@ horizon := 1;;
     ~(x IN {}) by NOT_IN_EMPTY;
   qed by 1|miz});;
 
-let NOT_EVEN = (Miz3_inline.theorem "@binding:miz3/Samples/samples.ml:45:4:NOT_EVEN:0" {miz|
+let NOT_EVEN = (Miz3_inline.native_theorem "@binding:miz3/Samples/samples.ml:45:4:NOT_EVEN:0" {miz|
   !n. ~EVEN n <=> ODD n
   proof
     ~EVEN 0 <=> ODD 0 [1] by EVEN,ODD;

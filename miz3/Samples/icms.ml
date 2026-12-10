@@ -269,7 +269,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let ABS_CASES = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:29:4:ABS_CASES:0" {miz|
+let ABS_CASES = (Miz3_inline.native_theorem "@binding:miz3/Samples/icms.ml:29:4:ABS_CASES:0" {miz|
   !x. x = &0 \/ &0 < abs(x)|miz});;
 
 let LL =  (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:32:4:LL:0" {miz|parameter k be real;
@@ -283,7 +283,7 @@ let LL =  (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:32:4:LL:0" {miz|pa
 
 horizon := 0;;
 
-let IMO_1 = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:40:4:IMO_1:0" {miz|
+let IMO_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/icms.ml:40:4:IMO_1:0" {miz|
   !k. &1 < k ==> &0 < k [LL] by REAL_ARITH;
   now
     let f g be real->real;
@@ -351,7 +351,7 @@ let IMO_1 = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:40:4:IMO_1:0" {m
 
 horizon := 1;;
 
-let IMO_2 = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:108:4:IMO_2:0" {miz|
+let IMO_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/icms.ml:108:4:IMO_2:0" {miz|
   let f g be real->real;
   assume !x y. f (x + y) + f (x - y) = &2 * f x * g y [1];
   assume ~(!x. f x = &0) [2];
@@ -376,7 +376,7 @@ let IMO_2 = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:108:4:IMO_2:0" {
     k / abs (g y) < k by 6,7,REAL_LT_LMUL,REAL_MUL_RID,REAL_LT_LDIV_EQ;
   qed by 5,8,REAL_NOT_LE|miz});;
 
-let IMO_3 = (Miz3_inline.theorem "@binding:miz3/Samples/icms.ml:133:4:IMO_3:0" {miz|
+let IMO_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/icms.ml:133:4:IMO_3:0" {miz|
   let f g be real->real;
   assume !x y. f (x + y) + f (x - y) = &2 * f x * g y [1];
   assume ~(!x. f x = &0) [2];

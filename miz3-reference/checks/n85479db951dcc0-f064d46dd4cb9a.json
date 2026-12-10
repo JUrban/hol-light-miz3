@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/sample.ml": "3e949c7407fef87298f972c2710c1a963a97b4288f251f1236760878b673988a"
+  },
+  "loads": [
+    "miz3/Samples/sample.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

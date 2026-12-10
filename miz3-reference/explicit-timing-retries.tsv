@@ -1,0 +1,3 @@
+file	phase	original_seconds	retry_seconds	goal_digest	run_log
+miz3/Samples/other_mizs.ml	original	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/original.log
+miz3/Samples/other_mizs.ml	original	2	60	ddc132244ce22e7e4e38481afd8a27ca	runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/original.log

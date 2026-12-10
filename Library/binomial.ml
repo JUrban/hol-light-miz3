@@ -4879,22 +4879,46 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* ------------------------------------------------------------------------- *)
 
 let NUM_BINOM_CONV =
-  let pth_step = prove
+  let pth_step = Miz3_inline.prove
    (`binom(n,k) = y
      ==> k <= n
          ==> (SUC n) * y = ((n + 1) - k) * x ==> binom(SUC n,k) = x`,
-    DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[ADD1; GSYM BINOM_TOP_STEP; EQ_MULT_LCANCEL; SUB_EQ_0] THEN
-    ARITH_TAC)
-  and pth_0 = prove
+    ("@binding:Library/binomial.ml:344:17:__miz3_local_16659:0", {miz|parameter y n k x be num;
+(binom:num#num->num) ((n:num),(k:num)) = (y:num)
+==> (k:num) <= (n:num)
+==> (SUC:num->num) (n:num) * (y:num) =
+    (((n:num) + 1) - (k:num)) * (x:num)
+==> (binom:num#num->num) ((SUC:num->num) (n:num),(k:num)) = (x:num) [1]
+proof
+  (k:num) <= (n:num)
+  ==> (n:num) + 1 <= (k:num) \/
+      (binom:num#num->num) ((n:num) + 1,(k:num)) = (x:num)
+  ==> (binom:num#num->num) ((n:num) + 1,(k:num)) = (x:num) [2]
+    by ARITH_TAC;
+  (k:num) <= (n:num)
+  ==> (SUC:num->num) (n:num) * (binom:num#num->num) ((n:num),(k:num)) =
+      (((n:num) + 1) - (k:num)) * (x:num)
+  ==> (binom:num#num->num) ((SUC:num->num) (n:num),(k:num)) = (x:num) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ADD1; GSYM BINOM_TOP_STEP; EQ_MULT_LCANCEL; SUB_EQ_0]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),3;
+|miz}))
+  and pth_0 = Miz3_inline.prove
    (`n < k ==> binom(n,k) = 0`,
-    REWRITE_TAC[BINOM_LT])
-  and pth_1 = prove
+    ("@binding:Library/binomial.ml:351:14:__miz3_local_16913:0", {miz|parameter n k be num;
+(n:num) < (k:num) ==> (binom:num#num->num) ((n:num),(k:num)) = 0 [1] by REWRITE_TAC [BINOM_LT];
+|miz}))
+  and pth_1 = Miz3_inline.prove
    (`binom(n,n) = 1`,
-    REWRITE_TAC[BINOM_REFL])
-  and pth_swap = prove
+    ("@binding:Library/binomial.ml:354:14:__miz3_local_16992:0", {miz|parameter n be num;
+(binom:num#num->num) ((n:num),(n:num)) = 1 [1] by REWRITE_TAC [BINOM_REFL];
+|miz}))
+  and pth_swap = Miz3_inline.prove
    (`k <= n ==> binom(n,k) = binom(n,n - k)`,
-    MESON_TAC[BINOM_SYM])
+    ("@binding:Library/binomial.ml:357:17:__miz3_local_17066:0", {miz|parameter n k be num;
+(k:num) <= (n:num)
+==> (binom:num#num->num) ((n:num),(k:num)) =
+    (binom:num#num->num) ((n:num),(n:num) - (k:num)) [1] by MESON_TAC [BINOM_SYM];
+|miz}))
   and k_tm = `k:num` and n_tm = `n:num`
   and x_tm = `x:num` and y_tm = `y:num`
   and binom_tm = `binom` in

@@ -21560,9 +21560,14 @@ let PROVE_PRIMEFACT =
 (* ------------------------------------------------------------------------- *)
 
 let PRIME_TEST =
-  let NOT_PRIME_THM = prove
+  let NOT_PRIME_THM = Miz3_inline.prove
    (`((m = 1) <=> F) ==> ((m = p) <=> F) ==> (m * n = p) ==> (prime(p) <=> F)`,
-    MESON_TAC[prime; divides])
+    ("@binding:Library/pocklington.ml:2542:22:__miz3_local_113412:0", {miz|parameter m n p be num;
+((m:num) = 1) = (F:bool)
+==> ((m:num) = (p:num)) = (F:bool)
+==> (m:num) * (n:num) = (p:num)
+==> (prime:num->bool) (p:num) = (F:bool) [1] by MESON_TAC [prime; divides];
+|miz}))
   and m_tm = `m:num` and n_tm = `n:num` and p_tm = `p:num` in
   fun tm ->
     let p = dest_numeral tm in

@@ -4525,19 +4525,37 @@ let INT_LE_CONV,INT_LT_CONV,
   INT_GE_CONV,INT_GT_CONV,INT_EQ_CONV;;
 
 let INT_NEG_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(--(&0) = &0) /\
      (--(--(&x)) = &x)`,
-    REWRITE_TAC[INT_NEG_NEG; INT_NEG_0]) in
+    ("@binding:Examples/cooper.ml:542:12:__miz3_local_22631:0", {miz|parameter x be num;
+(int_neg:int->int) ((int_of_num:num->int)0) = (int_of_num:num->int)0 /\
+(int_neg:int->int) ((int_neg:int->int) ((int_of_num:num->int)(x:num))) =
+(int_of_num:num->int)(x:num) [1] by REWRITE_TAC [INT_NEG_NEG; INT_NEG_0];
+|miz})) in
   GEN_REWRITE_CONV I [pth];;
 
 let INT_MUL_CONV =
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(&0 * &x = &0) /\
      (&0 * --(&x) = &0) /\
      (&x * &0 = &0) /\
      (--(&x) * &0 = &0)`,
-    REWRITE_TAC[INT_MUL_LZERO; INT_MUL_RZERO])
+    ("@binding:Examples/cooper.ml:549:13:__miz3_local_22790:0", {miz|parameter x be num;
+(int_mul:int->int->int) ((int_of_num:num->int)0)
+((int_of_num:num->int)(x:num)) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int) ((int_of_num:num->int)0)
+((int_neg:int->int) ((int_of_num:num->int)(x:num))) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int) ((int_of_num:num->int)(x:num))
+((int_of_num:num->int)0) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int)
+((int_neg:int->int) ((int_of_num:num->int)(x:num)))
+((int_of_num:num->int)0) =
+(int_of_num:num->int)0 [1] by REWRITE_TAC [INT_MUL_LZERO; INT_MUL_RZERO];
+|miz}))
   and pth1,pth2 = (CONJ_PAIR o prove)
    (`((&m * &n = &(m * n)) /\
       (--(&m) * --(&n) = &(m * n))) /\
@@ -4664,7 +4682,7 @@ let is_sub = is_binop `(-)`;;
 (* ------------------------------------------------------------------------- *)
 
 let POLYNOMIAL_NORMALIZERS =
-  let sth = prove
+  let sth = Miz3_inline.prove
    (`(!x y z. x + (y + z) = (x + y) + z) /\
      (!x y. x + y = y + x) /\
      (!x. &0 + x = x) /\
@@ -4675,11 +4693,90 @@ let POLYNOMIAL_NORMALIZERS =
      (!x y z. x * (y + z) = x * y + x * z) /\
      (!x. x pow 0 = &1) /\
      (!x n. x pow (SUC n) = x * x pow n)`,
-    REWRITE_TAC[INT_POW] THEN INT_ARITH_TAC)
-  and rth = prove
+    ("@binding:Examples/cooper.ml:681:12:__miz3_local_28153:0", {miz|(!(x:int) (y:int) (z:int).
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_add:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
+     (z:int)) /\
+(!(x:int) (y:int).
+     (int_add:int->int->int) (x:int) (y:int) =
+     (int_add:int->int->int) (y:int) (x:int)) /\
+(!(x:int).
+     (int_add:int->int->int) ((int_of_num:num->int)0) (x:int) = (x:int)) /\
+(!(x:int) (y:int) (z:int).
+     (int_mul:int->int->int) (x:int)
+     ((int_mul:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
+     (z:int)) /\
+(!(x:int) (y:int).
+     (int_mul:int->int->int) (x:int) (y:int) =
+     (int_mul:int->int->int) (y:int) (x:int)) /\
+(!(x:int).
+     (int_mul:int->int->int) ((int_of_num:num->int)1) (x:int) = (x:int)) /\
+(!(x:int).
+     (int_mul:int->int->int) ((int_of_num:num->int)0) (x:int) =
+     (int_of_num:num->int)0) /\
+(!(x:int) (y:int) (z:int).
+     (int_mul:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_add:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
+     ((int_mul:int->int->int) (x:int) (z:int))) /\
+(!(x:int). (int_pow:int->num->int) (x:int) 0 = (int_of_num:num->int)1) /\
+(!(x:int) (n:num).
+     (int_pow:int->num->int) (x:int) ((SUC:num->num) (n:num)) =
+     (int_mul:int->int->int) (x:int)
+     ((int_pow:int->num->int) (x:int) (n:num))) [1]
+proof
+  (!(x:int) (y:int) (z:int).
+       (int_add:int->int->int) (x:int)
+       ((int_add:int->int->int) (y:int) (z:int)) =
+       (int_add:int->int->int)
+       ((int_add:int->int->int) (x:int) (y:int))
+       (z:int)) /\
+  (!(x:int) (y:int).
+       (int_add:int->int->int) (x:int) (y:int) =
+       (int_add:int->int->int) (y:int) (x:int)) /\
+  (!(x:int).
+       (int_add:int->int->int) ((int_of_num:num->int)0) (x:int) =
+       (x:int)) /\
+  (!(x:int) (y:int) (z:int).
+       (int_mul:int->int->int) (x:int)
+       ((int_mul:int->int->int) (y:int) (z:int)) =
+       (int_mul:int->int->int)
+       ((int_mul:int->int->int) (x:int) (y:int))
+       (z:int)) /\
+  (!(x:int) (y:int).
+       (int_mul:int->int->int) (x:int) (y:int) =
+       (int_mul:int->int->int) (y:int) (x:int)) /\
+  (!(x:int).
+       (int_mul:int->int->int) ((int_of_num:num->int)1) (x:int) =
+       (x:int)) /\
+  (!(x:int).
+       (int_mul:int->int->int) ((int_of_num:num->int)0) (x:int) =
+       (int_of_num:num->int)0) /\
+  (!(x:int) (y:int) (z:int).
+       (int_mul:int->int->int) (x:int)
+       ((int_add:int->int->int) (y:int) (z:int)) =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int) (x:int) (y:int))
+       ((int_mul:int->int->int) (x:int) (z:int))) [2] by INT_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_POW]),2;
+|miz}))
+  and rth = Miz3_inline.prove
    (`(!x. --x = --(&1) * x) /\
      (!x y. x - y = x + --(&1) * y)`,
-    INT_ARITH_TAC)
+    ("@binding:Examples/cooper.ml:693:12:__miz3_local_28556:0", {miz|(!(x:int).
+     (int_neg:int->int) (x:int) =
+     (int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+     (x:int)) /\
+(!(x:int) (y:int).
+     (int_sub:int->int->int) (x:int) (y:int) =
+     (int_add:int->int->int) (x:int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)1))
+     (y:int))) [1] by INT_ARITH_TAC;
+|miz}))
   and is_semiring_constant = is_int_const
   and SEMIRING_ADD_CONV = INT_ADD_CONV
   and SEMIRING_MUL_CONV = INT_MUL_CONV
@@ -4802,31 +4899,94 @@ let ADJUSTCOEFF_CONV =
   and c_tm = `c:int`
   and d_tm = `d:int`
   and e_tm = `e:int` in
-  let pth_divides = prove
+  let pth_divides = Miz3_inline.prove
    (`~(d = &0) ==> (c divides e <=> (d * c) divides (d * e))`,
-    SIMP_TAC[divides; GSYM INT_MUL_ASSOC; INT_EQ_MUL_LCANCEL])
-  and pth_eq = prove
+    ("@binding:Examples/cooper.ml:819:20:__miz3_local_33459:0", {miz|parameter c d e be int;
+~((d:int) = (int_of_num:num->int)0)
+==> (int_divides:int->int->bool) (c:int) (e:int) =
+    (int_divides:int->int->bool)
+    ((int_mul:int->int->int) (d:int) (c:int))
+    ((int_mul:int->int->int) (d:int) (e:int)) [1] by SIMP_TAC [divides; GSYM INT_MUL_ASSOC; INT_EQ_MUL_LCANCEL];
+|miz}))
+  and pth_eq = Miz3_inline.prove
    (`~(d = &0) ==> ((&0 = e) <=> (&0 = d * e))`,
-    DISCH_TAC THEN CONV_TAC(BINOP_CONV SYM_CONV) THEN
-    ASM_REWRITE_TAC[INT_ENTIRE])
-  and pth_lt_pos = prove
+    ("@binding:Examples/cooper.ml:822:15:__miz3_local_33606:0", {miz|parameter d e be int;
+~((d:int) = (int_of_num:num->int)0)
+==> ((int_of_num:num->int)0 = (e:int)) =
+    (int_of_num:num->int)0 =
+    (int_mul:int->int->int) (d:int) (e:int) [1]
+proof
+  assume ~((d:int) = (int_of_num:num->int)0) [2];
+  ((e:int) = (int_of_num:num->int)0) =
+  (int_mul:int->int->int) (d:int) (e:int) =
+  (int_of_num:num->int)0 [3]
+    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_ENTIRE]),2;
+qed by MIZ3_HOL_BRANCHES [""] 1 (CONV_TAC (BINOP_CONV SYM_CONV)),2,3;
+|miz}))
+  and pth_lt_pos = Miz3_inline.prove
    (`&0 < d ==> (&0 < e <=> &0 < d * e)`,
-    DISCH_TAC THEN SUBGOAL_THEN `&0 < e <=> d * &0 < d * e` SUBST1_TAC THENL
-     [ASM_SIMP_TAC[INT_LT_LMUL_EQ]; REWRITE_TAC[INT_MUL_RZERO]])
-  and pth_gt_pos = prove
+    ("@binding:Examples/cooper.ml:826:19:__miz3_local_33767:0", {miz|parameter d e be int;
+(int_lt:int->int->bool) ((int_of_num:num->int)0) (d:int)
+==> (int_lt:int->int->bool) ((int_of_num:num->int)0) (e:int) =
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_mul:int->int->int) (d:int) (e:int)) [1]
+proof
+  assume (int_lt:int->int->bool) ((int_of_num:num->int)0) (d:int) [2];
+  (int_lt:int->int->bool) ((int_of_num:num->int)0) (e:int) =
+  (int_lt:int->int->bool)
+  ((int_mul:int->int->int) (d:int) ((int_of_num:num->int)0))
+  ((int_mul:int->int->int) (d:int) (e:int)) [3]
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [INT_LT_LMUL_EQ]),2;
+  (int_lt:int->int->bool)
+  ((int_mul:int->int->int) (d:int) ((int_of_num:num->int)0))
+  ((int_mul:int->int->int) (d:int) (e:int)) =
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_mul:int->int->int) (d:int) (e:int)) [4]
+    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [INT_MUL_RZERO]),2;
+qed
+  by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "&0 < e <=> d * &0 < d * e") SUBST1_TAC),2,3,4;
+|miz}))
+  and pth_gt_pos = Miz3_inline.prove
    (`&0 < d ==> (&0 > e <=> &0 > d * e)`,
-    DISCH_TAC THEN REWRITE_TAC[INT_GT] THEN
-    SUBGOAL_THEN `e < &0 <=> d * e < d * &0` SUBST1_TAC THENL
-     [ASM_SIMP_TAC[INT_LT_LMUL_EQ]; REWRITE_TAC[INT_MUL_RZERO]])
+    ("@binding:Examples/cooper.ml:830:19:__miz3_local_33976:0", {miz|parameter d e be int;
+(int_lt:int->int->bool) ((int_of_num:num->int)0) (d:int)
+==> (int_gt:int->int->bool) ((int_of_num:num->int)0) (e:int) =
+    (int_gt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_mul:int->int->int) (d:int) (e:int)) [1]
+proof
+  assume (int_lt:int->int->bool) ((int_of_num:num->int)0) (d:int) [2];
+  (int_lt:int->int->bool) (e:int) ((int_of_num:num->int)0) =
+  (int_lt:int->int->bool) ((int_mul:int->int->int) (d:int) (e:int))
+  ((int_mul:int->int->int) (d:int) ((int_of_num:num->int)0)) [3]
+    by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [INT_LT_LMUL_EQ]),2;
+  (int_lt:int->int->bool) ((int_mul:int->int->int) (d:int) (e:int))
+  ((int_mul:int->int->int) (d:int) ((int_of_num:num->int)0)) =
+  (int_lt:int->int->bool) ((int_mul:int->int->int) (d:int) (e:int))
+  ((int_of_num:num->int)0) [4]
+    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [INT_MUL_RZERO]),2;
+  (int_lt:int->int->bool) (e:int) ((int_of_num:num->int)0) =
+  (int_lt:int->int->bool) ((int_mul:int->int->int) (d:int) (e:int))
+  ((int_of_num:num->int)0) [5]
+    by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN (parse_term "e < &0 <=> d * e < d * &0") SUBST1_TAC),2,3,4;
+qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INT_GT]),2,5;
+|miz}))
   and true_tm = `T` and false_tm = `F` in
-  let pth_lt_neg = prove
+  let pth_lt_neg = Miz3_inline.prove
    (`d < &0 ==> (&0 < e <=> &0 > d * e)`,
-    REWRITE_TAC[INT_ARITH `&0 > d * e <=> &0 < --d * e`;
-                INT_ARITH `d < &0 <=> &0 < --d`; pth_lt_pos])
-  and pth_gt_neg = prove
+    ("@binding:Examples/cooper.ml:836:19:__miz3_local_34256:0", {miz|parameter d e be int;
+(int_lt:int->int->bool) (d:int) ((int_of_num:num->int)0)
+==> (int_lt:int->int->bool) ((int_of_num:num->int)0) (e:int) =
+    (int_gt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_mul:int->int->int) (d:int) (e:int)) [1] by exec_tactic "let pth_lt_pos =\n  Miz3_import_facts.get\n    \"@binding:Examples/cooper.ml:826:19:__miz3_local_33767:0\" in\nREWRITE_TAC\n  [INT_ARITH (parse_term \"&0 > d * e <=> &0 < --d * e\");\n  INT_ARITH (parse_term \"d < &0 <=> &0 < --d\");\n  pth_lt_pos]";
+|miz}))
+  and pth_gt_neg = Miz3_inline.prove
    (`d < &0 ==> (&0 > e <=> &0 < d * e)`,
-    REWRITE_TAC[INT_ARITH `&0 < d * e <=> &0 > --d * e`;
-                INT_ARITH `d < &0 <=> &0 < --d`; pth_gt_pos]) in
+    ("@binding:Examples/cooper.ml:840:19:__miz3_local_34442:0", {miz|parameter d e be int;
+(int_lt:int->int->bool) (d:int) ((int_of_num:num->int)0)
+==> (int_gt:int->int->bool) ((int_of_num:num->int)0) (e:int) =
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_mul:int->int->int) (d:int) (e:int)) [1] by exec_tactic "let pth_gt_pos =\n  Miz3_import_facts.get\n    \"@binding:Examples/cooper.ml:830:19:__miz3_local_33976:0\" in\nREWRITE_TAC\n  [INT_ARITH (parse_term \"&0 < d * e <=> &0 > --d * e\");\n  INT_ARITH (parse_term \"d < &0 <=> &0 < --d\");\n  pth_gt_pos]";
+|miz})) in
   let rec ADJUSTCOEFF_CONV vars l tm =
     if tm = true_tm || tm = false_tm then REFL tm
     else if is_exists tm || is_forall tm then
@@ -4878,9 +5038,15 @@ let ADJUSTCOEFF_CONV =
 
 let NORMALIZE_COEFF_CONV =
   let c_tm = `c:int`
-  and pth = prove
+  and pth = Miz3_inline.prove
    (`(?x. P(c * x)) <=> (?x. c divides x /\ P x)`,
-    REWRITE_TAC[GSYM EXISTS_MULTIPLE_THM]) in
+    ("@binding:Examples/cooper.ml:895:12:__miz3_local_36798:0", {miz|parameter c be int;
+parameter P be int->bool;
+(?(x:int). (P:int->bool) ((int_mul:int->int->int) (c:int) (x:int))) =
+(?(x:int).
+     (int_divides:int->int->bool) (c:int) (x:int) /\
+     (P:int->bool) (x:int)) [1] by REWRITE_TAC [GSYM EXISTS_MULTIPLE_THM];
+|miz})) in
   let NORMALIZE_COEFF_CONV vars tm =
     let x,bod = dest_exists tm in
     let l = formlcm x tm in
@@ -4895,29 +5061,106 @@ let NORMALIZE_COEFF_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let SHADOW_CONV =
-  let pth_trivial = prove
+  let pth_trivial = Miz3_inline.prove
    (`P = interp x (Nox P)`,
-    REWRITE_TAC[interp])
-  and pth_composite = prove
+    ("@binding:Examples/cooper.ml:912:20:__miz3_local_37513:0", {miz|parameter x be int;
+parameter P be bool;
+(P:bool) =
+(interp:int->cform->bool) (x:int) ((Nox:bool->cform) (P:bool)) [1] by REWRITE_TAC [interp];
+|miz}))
+  and pth_composite = Miz3_inline.prove
    (`(interp x p /\ interp x q <=> interp x (And p q)) /\
      (interp x p \/ interp x q <=> interp x (Or p q))`,
-    REWRITE_TAC[interp])
-  and pth_literal_nontrivial = prove
+    ("@binding:Examples/cooper.ml:915:22:__miz3_local_37594:0", {miz|parameter x be int;
+parameter p q be cform;
+((interp:int->cform->bool) (x:int) (p:cform) /\
+ (interp:int->cform->bool) (x:int) (q:cform)) =
+(interp:int->cform->bool) (x:int)
+((And:cform->cform->cform) (p:cform) (q:cform)) /\
+((interp:int->cform->bool) (x:int) (p:cform) \/
+ (interp:int->cform->bool) (x:int) (q:cform)) =
+(interp:int->cform->bool) (x:int)
+((Or:cform->cform->cform) (p:cform) (q:cform)) [1] by REWRITE_TAC [interp];
+|miz}))
+  and pth_literal_nontrivial = Miz3_inline.prove
    (`(&0 > x + e <=> interp x (Lt e)) /\
      (&0 < x + e <=> interp x (Gt e)) /\
      ((&0 = x + e) <=> interp x (Eq e)) /\
      (~(&0 = x + e) <=> interp x (Ne e)) /\
      (c divides (x + e) <=> interp x (Divides c e)) /\
      (~(c divides (x + e)) <=> interp x (Ndivides c e))`,
-    REWRITE_TAC[interp; INT_ADD_RID] THEN INT_ARITH_TAC)
-  and  pth_literal_trivial = prove
+    ("@binding:Examples/cooper.ml:919:31:__miz3_local_37770:0", {miz|parameter x c e be int;
+(int_gt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int) ((Lt:int->cform) (e:int)) /\
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int) ((Gt:int->cform) (e:int)) /\
+((int_of_num:num->int)0 = (int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int) ((Eq:int->cform) (e:int)) /\
+~((int_of_num:num->int)0 = (int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int) ((Ne:int->cform) (e:int)) /\
+(int_divides:int->int->bool) (c:int)
+((int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int)
+((Divides:int->int->cform) (c:int) (e:int)) /\
+~(int_divides:int->int->bool) (c:int)
+ ((int_add:int->int->int) (x:int) (e:int)) =
+(interp:int->cform->bool) (x:int)
+((Ndivides:int->int->cform) (c:int) (e:int)) [1]
+proof
+  (int_gt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int) (x:int) (e:int)) =
+  (int_lt:int->int->bool) ((int_add:int->int->int) (x:int) (e:int))
+  ((int_of_num:num->int)0) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int) (x:int) (e:int)) =
+  (int_gt:int->int->bool) ((int_add:int->int->int) (x:int) (e:int))
+  ((int_of_num:num->int)0) /\
+  ((int_of_num:num->int)0 = (int_add:int->int->int) (x:int) (e:int)) =
+  (int_add:int->int->int) (x:int) (e:int) =
+  (int_of_num:num->int)0 /\
+  ~((int_of_num:num->int)0 = (int_add:int->int->int) (x:int) (e:int)) =
+  ~((int_add:int->int->int) (x:int) (e:int) = (int_of_num:num->int)0) [2]
+    by INT_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interp; INT_ADD_RID]),2;
+|miz}))
+  and  pth_literal_trivial = Miz3_inline.prove
    (`(&0 > x <=> interp x (Lt(&0))) /\
      (&0 < x <=> interp x (Gt(&0))) /\
      ((&0 = x) <=> interp x (Eq(&0))) /\
      (~(&0 = x) <=> interp x (Ne(&0))) /\
      (c divides x <=> interp x (Divides c (&0))) /\
      (~(c divides x) <=> interp x (Ndivides c (&0)))`,
-    REWRITE_TAC[interp; INT_ADD_RID] THEN INT_ARITH_TAC) in
+    ("@binding:Examples/cooper.ml:927:29:__miz3_local_38144:0", {miz|parameter x c be int;
+(int_gt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+(interp:int->cform->bool) (x:int)
+((Lt:int->cform) ((int_of_num:num->int)0)) /\
+(int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+(interp:int->cform->bool) (x:int)
+((Gt:int->cform) ((int_of_num:num->int)0)) /\
+((int_of_num:num->int)0 = (x:int)) =
+(interp:int->cform->bool) (x:int)
+((Eq:int->cform) ((int_of_num:num->int)0)) /\
+~((int_of_num:num->int)0 = (x:int)) =
+(interp:int->cform->bool) (x:int)
+((Ne:int->cform) ((int_of_num:num->int)0)) /\
+(int_divides:int->int->bool) (c:int) (x:int) =
+(interp:int->cform->bool) (x:int)
+((Divides:int->int->cform) (c:int) ((int_of_num:num->int)0)) /\
+~(int_divides:int->int->bool) (c:int) (x:int) =
+(interp:int->cform->bool) (x:int)
+((Ndivides:int->int->cform) (c:int) ((int_of_num:num->int)0)) [1]
+proof
+  (int_gt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+  (int_lt:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+  (int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+  ((int_of_num:num->int)0 = (x:int)) = (x:int) = (int_of_num:num->int)0 /\
+  ~((int_of_num:num->int)0 = (x:int)) =
+  ~((x:int) = (int_of_num:num->int)0) [2] by INT_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [interp; INT_ADD_RID]),2;
+|miz})) in
   let rewr_composite = GEN_REWRITE_CONV I [pth_composite]
   and rewr_literal = GEN_REWRITE_CONV I [pth_literal_nontrivial] ORELSEC
                      GEN_REWRITE_CONV I [pth_literal_trivial]
@@ -4957,11 +5200,25 @@ let dplcm =
 (* ------------------------------------------------------------------------- *)
 
 let PROVE_DIVIDES_CONV_POS =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(p * m = n) ==> &p divides &n`,
-    DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[divides] THEN EXISTS_TAC `&m` THEN
-    REWRITE_TAC[INT_OF_NUM_MUL])
+    ("@binding:Examples/cooper.ml:974:12:__miz3_local_40100:0", {miz|parameter m p n be num;
+(p:num) * (m:num) = (n:num)
+==> (int_divides:int->int->bool) ((int_of_num:num->int)(p:num))
+    ((int_of_num:num->int)(n:num)) [1]
+proof
+  (int_of_num:num->int)((p:num) * (m:num)) =
+  (int_mul:int->int->int) ((int_of_num:num->int)(p:num))
+  ((int_of_num:num->int)(m:num)) [2] by REWRITE_TAC [INT_OF_NUM_MUL];
+  ?(x:int).
+      (int_of_num:num->int)((p:num) * (m:num)) =
+      (int_mul:int->int->int) ((int_of_num:num->int)(p:num)) (x:int) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "&m")),2;
+  (int_divides:int->int->bool) ((int_of_num:num->int)(p:num))
+  ((int_of_num:num->int)((p:num) * (m:num))) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [divides]),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),4;
+|miz}))
   and m_tm = `m:num` and n_tm = `n:num` and p_tm = `p:num` in
   fun tm ->
     let n = rand(rand tm)
@@ -5056,14 +5313,51 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [divides]),13;
 |miz}));;
 
 let INT_DIVIDES_POS_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(&p divides &n) <=> (p = 0) /\ (n = 0) \/ ~(p = 0) /\ (n MOD p = 0)`,
-    REWRITE_TAC[INT_DIVIDES_NUM] THEN
-    ASM_CASES_TAC `p = 0` THEN ASM_REWRITE_TAC[MULT_CLAUSES] THEN EQ_TAC THENL
-     [ASM_MESON_TAC[MOD_MULT];
-      DISCH_TAC THEN
-      FIRST_ASSUM(MP_TAC o SPEC `n:num` o MATCH_MP DIVISION) THEN
-      ASM_REWRITE_TAC[ADD_CLAUSES] THEN MESON_TAC[MULT_SYM]]) in
+    ("@binding:Examples/cooper.ml:1007:12:__miz3_local_41428:0", {miz|parameter n p be num;
+(int_divides:int->int->bool) ((int_of_num:num->int)(p:num))
+((int_of_num:num->int)(n:num)) =
+((p:num) = 0 /\ (n:num) = 0 \/
+ ~((p:num) = 0) /\ (n:num) MOD (p:num) = 0) [1]
+proof
+  (p:num) = 0
+  ==> (?(m:num). (n:num) = (p:num) * (m:num)) =
+      ((p:num) = 0 /\ (n:num) = 0 \/
+       ~((p:num) = 0) /\ (n:num) MOD (p:num) = 0) [2]
+  proof
+    assume (p:num) = 0 [3];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [MULT_CLAUSES]),3;
+  ~((p:num) = 0)
+  ==> (?(m:num). (n:num) = (p:num) * (m:num)) =
+      ((p:num) = 0 /\ (n:num) = 0 \/
+       ~((p:num) = 0) /\ (n:num) MOD (p:num) = 0) [4]
+  proof
+    assume ~((p:num) = 0) [5];
+    (?(m:num). (n:num) = (p:num) * (m:num)) ==> (n:num) MOD (p:num) = 0 [6]
+      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [MOD_MULT]),5;
+    (n:num) MOD (p:num) = 0 ==> (?(m:num). (n:num) = (p:num) * (m:num)) [7]
+    proof
+      assume (n:num) MOD (p:num) = 0 [8];
+      (n:num) = (n:num) DIV (p:num) * (p:num) /\ 0 < (p:num)
+      ==> (?(m:num). (n:num) = (p:num) * (m:num)) [9]
+        by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [MULT_SYM]),5,8;
+      (n:num) = (n:num) DIV (p:num) * (p:num) + (n:num) MOD (p:num) /\
+      (n:num) MOD (p:num) < (p:num)
+      ==> (?(m:num). (n:num) = (p:num) * (m:num)) [10]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [ADD_CLAUSES]),5,8,9;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "n:num"))) (MATCH_MP DIVISION))),5,8,10;
+    (?(m:num). (n:num) = (p:num) * (m:num)) = (n:num) MOD (p:num) = 0 [11]
+      by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),5,6,7;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [MULT_CLAUSES]),5,11;
+  (?(m:num). (n:num) = (p:num) * (m:num)) =
+  ((p:num) = 0 /\ (n:num) = 0 \/
+   ~((p:num) = 0) /\ (n:num) MOD (p:num) = 0) [12]
+    by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "p = 0")),2,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_DIVIDES_NUM]),12;
+|miz})) in
   GEN_REWRITE_CONV I [pth] THENC NUM_REDUCE_CONV;;
 
 let INT_DIVIDES_CONV =
@@ -5075,21 +5369,50 @@ let INT_DIVIDES_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let ALLDIVIDE_CONV =
-  let pth_atom = prove
+  let pth_atom = Miz3_inline.prove
    (`(alldivide d (Lt e) <=> T) /\
      (alldivide d (Gt e) <=> T) /\
      (alldivide d (Eq e) <=> T) /\
      (alldivide d (Ne e) <=> T) /\
      (alldivide d (Nox P) <=> T)`,
-    REWRITE_TAC[alldivide])
-  and pth_div = prove
+    ("@binding:Examples/cooper.ml:1026:17:__miz3_local_42251:0", {miz|parameter e d be int;
+parameter P be bool;
+(alldivide:int->cform->bool) (d:int) ((Lt:int->cform) (e:int)) =
+(T:bool) /\
+(alldivide:int->cform->bool) (d:int) ((Gt:int->cform) (e:int)) =
+(T:bool) /\
+(alldivide:int->cform->bool) (d:int) ((Eq:int->cform) (e:int)) =
+(T:bool) /\
+(alldivide:int->cform->bool) (d:int) ((Ne:int->cform) (e:int)) =
+(T:bool) /\
+(alldivide:int->cform->bool) (d:int) ((Nox:bool->cform) (P:bool)) =
+(T:bool) [1] by REWRITE_TAC [alldivide];
+|miz}))
+  and pth_div = Miz3_inline.prove
     (`(alldivide d (Divides c e) <=> c divides d) /\
       (alldivide d (Ndivides c e) <=> c divides d)`,
-     REWRITE_TAC[alldivide])
-  and pth_comp = prove
+     ("@binding:Examples/cooper.ml:1033:16:__miz3_local_42476:0", {miz|parameter e c d be int;
+(alldivide:int->cform->bool) (d:int)
+((Divides:int->int->cform) (c:int) (e:int)) =
+(int_divides:int->int->bool) (c:int) (d:int) /\
+(alldivide:int->cform->bool) (d:int)
+((Ndivides:int->int->cform) (c:int) (e:int)) =
+(int_divides:int->int->bool) (c:int) (d:int) [1] by REWRITE_TAC [alldivide];
+|miz}))
+  and pth_comp = Miz3_inline.prove
    (`(alldivide d (And p q) <=> alldivide d p /\ alldivide d q) /\
      (alldivide d (Or p q) <=> alldivide d p /\ alldivide d q)`,
-    REWRITE_TAC[alldivide])
+    ("@binding:Examples/cooper.ml:1037:17:__miz3_local_42634:0", {miz|parameter p q be cform;
+parameter d be int;
+(alldivide:int->cform->bool) (d:int)
+((And:cform->cform->cform) (p:cform) (q:cform)) =
+((alldivide:int->cform->bool) (d:int) (p:cform) /\
+ (alldivide:int->cform->bool) (d:int) (q:cform)) /\
+(alldivide:int->cform->bool) (d:int)
+((Or:cform->cform->cform) (p:cform) (q:cform)) =
+((alldivide:int->cform->bool) (d:int) (p:cform) /\
+ (alldivide:int->cform->bool) (d:int) (q:cform)) [1] by REWRITE_TAC [alldivide];
+|miz}))
   and pth_taut = TAUT `(T /\ T <=> T)` in
   let basnet =
     itlist (fun th -> enter [] (lhand(concl th),REWR_CONV th))
@@ -5109,27 +5432,104 @@ let ALLDIVIDE_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_IN_BSET_CONV =
-  let pth_false = prove
+  let pth_false = Miz3_inline.prove
    (`((?b. b IN bset (Lt e) /\ P b) <=> F) /\
      ((?b. b IN bset (Divides c e) /\ P b) <=> F) /\
      ((?b. b IN bset (Ndivides c e) /\ P b) <=> F) /\
      ((?b. b IN bset(Nox Q) /\ P b) <=> F)`,
-    REWRITE_TAC[bset; NOT_IN_EMPTY])
-  and pth_neg = prove
+    ("@binding:Examples/cooper.ml:1060:18:__miz3_local_43682:0", {miz|parameter c e be int;
+parameter Q be bool;
+parameter P be int->bool;
+(?(b:int).
+     (b:int) IN (bset:cform->int->bool) ((Lt:int->cform) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(F:bool) /\
+(?(b:int).
+     (b:int) IN
+     (bset:cform->int->bool)
+     ((Divides:int->int->cform) (c:int) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(F:bool) /\
+(?(b:int).
+     (b:int) IN
+     (bset:cform->int->bool)
+     ((Ndivides:int->int->cform) (c:int) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(F:bool) /\
+(?(b:int).
+     (b:int) IN (bset:cform->int->bool) ((Nox:bool->cform) (Q:bool)) /\
+     (P:int->bool) (b:int)) =
+(F:bool) [1] by REWRITE_TAC [bset; NOT_IN_EMPTY];
+|miz}))
+  and pth_neg = Miz3_inline.prove
    (`((?b. b IN bset (Gt e) /\ P b) <=> P(--e)) /\
      ((?b. b IN bset (Ne e) /\ P b) <=> P(--e))`,
-    REWRITE_TAC[bset; IN_SING; INT_MUL_LID; UNWIND_THM2])
-  and pth_add = prove
+    ("@binding:Examples/cooper.ml:1066:16:__miz3_local_43939:0", {miz|parameter P be int->bool;
+parameter e be int;
+(?(b:int).
+     (b:int) IN (bset:cform->int->bool) ((Gt:int->cform) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(P:int->bool) ((int_neg:int->int) (e:int)) /\
+(?(b:int).
+     (b:int) IN (bset:cform->int->bool) ((Ne:int->cform) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(P:int->bool) ((int_neg:int->int) (e:int)) [1] by REWRITE_TAC [bset; IN_SING; INT_MUL_LID; UNWIND_THM2];
+|miz}))
+  and pth_add = Miz3_inline.prove
    (`(?b. b IN bset (Eq e) /\ P b) <=> P(--(e + &1))`,
-    REWRITE_TAC[bset; IN_SING; INT_MUL_LID; UNWIND_THM2])
-  and pth_comp = prove
+    ("@binding:Examples/cooper.ml:1070:16:__miz3_local_44120:0", {miz|parameter P be int->bool;
+parameter e be int;
+(?(b:int).
+     (b:int) IN (bset:cform->int->bool) ((Eq:int->cform) (e:int)) /\
+     (P:int->bool) (b:int)) =
+(P:int->bool)
+((int_neg:int->int)
+((int_add:int->int->int) (e:int) ((int_of_num:num->int)1))) [1] by REWRITE_TAC [bset; IN_SING; INT_MUL_LID; UNWIND_THM2];
+|miz}))
+  and pth_comp = Miz3_inline.prove
    (`((?b. b IN bset (And p q) /\ P b) <=>
               (?b. b IN bset p /\ P b) \/
               (?b. b IN bset q /\ P b)) /\
      ((?b. b IN bset (Or p q) /\ P b) <=>
               (?b. b IN bset p /\ P b) \/
                    (?b. b IN bset q /\ P b))`,
-    REWRITE_TAC[bset; IN_UNION] THEN MESON_TAC[])
+    ("@binding:Examples/cooper.ml:1073:17:__miz3_local_44256:0", {miz|parameter p q be cform;
+parameter P be int->bool;
+(?(b:int).
+     (b:int) IN
+     (bset:cform->int->bool)
+     ((And:cform->cform->cform) (p:cform) (q:cform)) /\
+     (P:int->bool) (b:int)) =
+((?(b:int).
+      (b:int) IN (bset:cform->int->bool) (p:cform) /\
+      (P:int->bool) (b:int)) \/
+ (?(b:int).
+      (b:int) IN (bset:cform->int->bool) (q:cform) /\
+      (P:int->bool) (b:int))) /\
+(?(b:int).
+     (b:int) IN
+     (bset:cform->int->bool)
+     ((Or:cform->cform->cform) (p:cform) (q:cform)) /\
+     (P:int->bool) (b:int)) =
+((?(b:int).
+      (b:int) IN (bset:cform->int->bool) (p:cform) /\
+      (P:int->bool) (b:int)) \/
+ (?(b:int).
+      (b:int) IN (bset:cform->int->bool) (q:cform) /\
+      (P:int->bool) (b:int))) [1]
+proof
+  (?(b:int).
+       ((b:int) IN (bset:cform->int->bool) (p:cform) \/
+        (b:int) IN (bset:cform->int->bool) (q:cform)) /\
+       (P:int->bool) (b:int)) =
+  ((?(b:int).
+        (b:int) IN (bset:cform->int->bool) (p:cform) /\
+        (P:int->bool) (b:int)) \/
+   (?(b:int).
+        (b:int) IN (bset:cform->int->bool) (q:cform) /\
+        (P:int->bool) (b:int))) [2] by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [bset; IN_UNION]),2;
+|miz}))
   and taut = TAUT `(F \/ P <=> P) /\ (P \/ F <=> P)` in
   let conv_neg vars =
     LAND_CONV(LAND_CONV(POLYNOMIAL_NEG_CONV vars))
@@ -5167,13 +5567,27 @@ let MINUSINF_CONV = GEN_REWRITE_CONV TOP_SWEEP_CONV [minusinf];;
 (* ------------------------------------------------------------------------- *)
 
 let INTERP_CONV =
-  let pth_trivial = prove
+  let pth_trivial = Miz3_inline.prove
    (`interp x (Nox P) <=> P`,
-    REWRITE_TAC[interp])
-  and pth_comp = prove
+    ("@binding:Examples/cooper.ml:1118:20:__miz3_local_46230:0", {miz|parameter x be int;
+parameter P be bool;
+(interp:int->cform->bool) (x:int) ((Nox:bool->cform) (P:bool)) =
+(P:bool) [1] by REWRITE_TAC [interp];
+|miz}))
+  and pth_comp = Miz3_inline.prove
    (`(interp x (And p q) <=> interp x p /\ interp x q) /\
      (interp x (Or p q) <=> interp x p \/ interp x q)`,
-    REWRITE_TAC[interp])
+    ("@binding:Examples/cooper.ml:1121:17:__miz3_local_46308:0", {miz|parameter p q be cform;
+parameter x be int;
+(interp:int->cform->bool) (x:int)
+((And:cform->cform->cform) (p:cform) (q:cform)) =
+((interp:int->cform->bool) (x:int) (p:cform) /\
+ (interp:int->cform->bool) (x:int) (q:cform)) /\
+(interp:int->cform->bool) (x:int)
+((Or:cform->cform->cform) (p:cform) (q:cform)) =
+((interp:int->cform->bool) (x:int) (p:cform) \/
+ (interp:int->cform->bool) (x:int) (q:cform)) [1] by REWRITE_TAC [interp];
+|miz}))
   and pth_pos,pth_neg = (CONJ_PAIR o prove)
    (`((interp x (Lt e)         <=> &0 > x + e) /\
       (interp x (Gt e)         <=> &0 < x + e) /\
@@ -5206,16 +5620,82 @@ let INTERP_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let EXPAND_INT_CASES_CONV =
-  let pth_base = prove
+  let pth_base = Miz3_inline.prove
    (`(?j. n <= j /\ j <= n /\ P(j)) <=> P(n)`,
-    MESON_TAC[INT_LE_ANTISYM])
-  and pth_step = prove
+    ("@binding:Examples/cooper.ml:1157:17:__miz3_local_47979:0", {miz|parameter P be int->bool;
+parameter n be int;
+(?(j:int).
+     (int_le:int->int->bool) (n:int) (j:int) /\
+     (int_le:int->int->bool) (j:int) (n:int) /\
+     (P:int->bool) (j:int)) =
+(P:int->bool) (n:int) [1] by MESON_TAC [INT_LE_ANTISYM];
+|miz}))
+  and pth_step = Miz3_inline.prove
    (`(?j. &1 <= j /\ j <= &(SUC n) /\ P(j)) <=>
      (?j. &1 <= j /\ j <= &n /\ P(j)) \/ P(&(SUC n))`,
-    REWRITE_TAC[GSYM INT_OF_NUM_SUC] THEN
-    REWRITE_TAC[INT_ARITH `x <= y + &1 <=> (x = y + &1) \/ x < y + &1`] THEN
-    REWRITE_TAC[INT_LT_DISCRETE; INT_LE_RADD] THEN
-    MESON_TAC[INT_ARITH `&0 <= x ==> &1 <= x + &1`; INT_POS; INT_LE_REFL]) in
+    ("@binding:Examples/cooper.ml:1160:17:__miz3_local_48080:0", {miz|parameter P be int->bool;
+parameter n be num;
+(?(j:int).
+     (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+     (int_le:int->int->bool) (j:int)
+     ((int_of_num:num->int)((SUC:num->num) (n:num))) /\
+     (P:int->bool) (j:int)) =
+((?(j:int).
+      (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+      (int_le:int->int->bool) (j:int) ((int_of_num:num->int)(n:num)) /\
+      (P:int->bool) (j:int)) \/
+ (P:int->bool) ((int_of_num:num->int)((SUC:num->num) (n:num)))) [1]
+proof
+  (?(j:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+       ((j:int) =
+        (int_add:int->int->int) ((int_of_num:num->int)(n:num))
+        ((int_of_num:num->int)1) \/
+        (int_le:int->int->bool) (j:int) ((int_of_num:num->int)(n:num))) /\
+       (P:int->bool) (j:int)) =
+  ((?(j:int).
+        (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+        (int_le:int->int->bool) (j:int) ((int_of_num:num->int)(n:num)) /\
+        (P:int->bool) (j:int)) \/
+   (P:int->bool)
+   ((int_add:int->int->int) ((int_of_num:num->int)(n:num))
+   ((int_of_num:num->int)1))) [2]
+    by MESON_TAC
+  [INT_ARITH (parse_term "&0 <= x ==> &1 <= x + &1"); INT_POS; INT_LE_REFL];
+  (?(j:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+       ((j:int) =
+        (int_add:int->int->int) ((int_of_num:num->int)(n:num))
+        ((int_of_num:num->int)1) \/
+        (int_lt:int->int->bool) (j:int)
+        ((int_add:int->int->int) ((int_of_num:num->int)(n:num))
+        ((int_of_num:num->int)1))) /\
+       (P:int->bool) (j:int)) =
+  ((?(j:int).
+        (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+        (int_le:int->int->bool) (j:int) ((int_of_num:num->int)(n:num)) /\
+        (P:int->bool) (j:int)) \/
+   (P:int->bool)
+   ((int_add:int->int->int) ((int_of_num:num->int)(n:num))
+   ((int_of_num:num->int)1))) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_LT_DISCRETE; INT_LE_RADD]),2;
+  (?(j:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+       (int_le:int->int->bool) (j:int)
+       ((int_add:int->int->int) ((int_of_num:num->int)(n:num))
+       ((int_of_num:num->int)1)) /\
+       (P:int->bool) (j:int)) =
+  ((?(j:int).
+        (int_le:int->int->bool) ((int_of_num:num->int)1) (j:int) /\
+        (int_le:int->int->bool) (j:int) ((int_of_num:num->int)(n:num)) /\
+        (P:int->bool) (j:int)) \/
+   (P:int->bool)
+   ((int_add:int->int->int) ((int_of_num:num->int)(n:num))
+   ((int_of_num:num->int)1))) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [INT_ARITH (parse_term "x <= y + &1 <=> (x = y + &1) \\/ x < y + &1")]),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM INT_OF_NUM_SUC]),4;
+|miz})) in
   let base_conv = REWR_CONV pth_base
   and step_conv =
    BINDER_CONV(RAND_CONV(LAND_CONV(funpow 2 RAND_CONV num_CONV))) THENC
@@ -5285,12 +5765,37 @@ let BASIC_COOPER_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let NNF_POSINEQ_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(~(&0 < x) <=> &0 < &1 - x) /\
      (~(&0 > x) <=> &0 < &1 + x)`,
-    REWRITE_TAC[INT_NOT_LT; INT_GT] THEN
-    REWRITE_TAC[INT_LT_DISCRETE; INT_GT_DISCRETE] THEN
-    INT_ARITH_TAC) in
+    ("@binding:Examples/cooper.ml:1236:12:__miz3_local_51435:0", {miz|parameter x be int;
+~(int_lt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_sub:int->int->int) ((int_of_num:num->int)1) (x:int)) /\
+~(int_gt:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) ((int_of_num:num->int)1) (x:int)) [1]
+proof
+  (int_le:int->int->bool) (x:int) ((int_of_num:num->int)0) =
+  (int_le:int->int->bool)
+  ((int_add:int->int->int) ((int_of_num:num->int)0)
+  ((int_of_num:num->int)1))
+  ((int_sub:int->int->int) ((int_of_num:num->int)1) (x:int)) /\
+  (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+  (int_le:int->int->bool)
+  ((int_add:int->int->int) ((int_of_num:num->int)0)
+  ((int_of_num:num->int)1))
+  ((int_add:int->int->int) ((int_of_num:num->int)1) (x:int)) [2]
+    by INT_ARITH_TAC;
+  (int_le:int->int->bool) (x:int) ((int_of_num:num->int)0) =
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_sub:int->int->int) ((int_of_num:num->int)1) (x:int)) /\
+  (int_le:int->int->bool) ((int_of_num:num->int)0) (x:int) =
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int) ((int_of_num:num->int)1) (x:int)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_LT_DISCRETE; INT_GT_DISCRETE]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_NOT_LT; INT_GT]),3;
+|miz})) in
   let conv1 vars = REWR_CONV(CONJUNCT1 pth) THENC
                    RAND_CONV (POLYNOMIAL_SUB_CONV vars)
   and conv2 vars = REWR_CONV(CONJUNCT2 pth) THENC
@@ -5351,146 +5856,1312 @@ let COOPER_CONV =
 (* Examples from the book.                                                   *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV `!x y. x < y ==> &2 * x + &1 < &2 * y`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1302:0:__miz3_expression_1302_0:0" {miz|(!(x:int) (y:int).
+     (int_lt:int->int->bool) (x:int) (y:int)
+     ==> (int_lt:int->int->bool)
+         ((int_add:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)2) (x:int))
+         ((int_of_num:num->int)1))
+         ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. x < y ==> &2 * x + &1 < &2 * y"));
+|miz});;
 
-time COOPER_CONV `!x y. ~(&2 * x + &1 = &2 * y)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1304:0:__miz3_expression_1304_0:0" {miz|(!(x:int) (y:int).
+     ~((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)2) (x:int))
+       ((int_of_num:num->int)1) =
+       (int_mul:int->int->int) ((int_of_num:num->int)2) (y:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. ~(&2 * x + &1 = &2 * y)"));
+|miz});;
 
-time COOPER_CONV
-   `?x y. x > &0 /\ y >= &0 /\ (&3 * x - &5 * y = &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1306:0:__miz3_expression_1306_0:0" {miz|(?(x:int) (y:int).
+     (int_gt:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (y:int)) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?x y. x > &0 /\\ y >= &0 /\\ (&3 * x - &5 * y = &1)"));
+|miz});;
 
-time COOPER_CONV `?x y z. &4 * x - &6 * y = &1`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1309:0:__miz3_expression_1309_0:0" {miz|(?(x:int) (y:int) (z:?147966).
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)6) (y:int)) =
+     (int_of_num:num->int)1) =
+(F:bool) [1] by MIZ3_HOL_RULE (time COOPER_CONV (parse_term "?x y z. &4 * x - &6 * y = &1"));
+|miz});;
 
-time COOPER_CONV `!x. b < x ==> a <= x`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1311:0:__miz3_expression_1311_0:0" {miz|parameter b a be int;
+(!(x:int).
+     (int_lt:int->int->bool) (b:int) (x:int)
+     ==> (int_le:int->int->bool) (a:int) (x:int)) =
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) (b:int)
+((int_add:int->int->int)
+ ((int_mul:int->int->int) ((int_neg:int->int) ((int_of_num:num->int)1))
+ (a:int))
+((int_of_num:num->int)2))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x. b < x ==> a <= x"));
+|miz});;
 
-time COOPER_CONV `!x. a < &3 * x ==> b < &3 * x`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1313:0:__miz3_expression_1313_0:0" {miz|parameter a b be int;
+(!(x:int).
+     (int_lt:int->int->bool) (a:int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (x:int))
+     ==> (int_lt:int->int->bool) (b:int)
+         ((int_mul:int->int->int) ((int_of_num:num->int)3) (x:int))) =
+(((~(int_divides:int->int->bool) ((int_of_num:num->int)3)
+    ((int_add:int->int->int) (a:int) ((int_of_num:num->int)1)) \/
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int) (a:int)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+    (b:int))
+   ((int_of_num:num->int)1)))) /\
+  (~(int_divides:int->int->bool) ((int_of_num:num->int)3)
+    ((int_add:int->int->int) (a:int) ((int_of_num:num->int)2)) \/
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int) (a:int)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+    (b:int))
+   ((int_of_num:num->int)2))))) /\
+ (~(int_divides:int->int->bool) ((int_of_num:num->int)3)
+   ((int_add:int->int->int) (a:int) ((int_of_num:num->int)3)) \/
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int) (a:int)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)1))
+   (b:int))
+  ((int_of_num:num->int)3))))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x. a < &3 * x ==> b < &3 * x"));
+|miz});;
 
-time COOPER_CONV `!x y. x <= y ==> &2 * x + &1 < &2 * y`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1315:0:__miz3_expression_1315_0:0" {miz|(!(x:int) (y:int).
+     (int_le:int->int->bool) (x:int) (y:int)
+     ==> (int_lt:int->int->bool)
+         ((int_add:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)2) (x:int))
+         ((int_of_num:num->int)1))
+         ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. x <= y ==> &2 * x + &1 < &2 * y"));
+|miz});;
 
-time COOPER_CONV `(?d. y = &65 * d) ==> (?d. y = &5 * d)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1317:0:__miz3_expression_1317_0:0" {miz|parameter y be int;
+((?(d:int).
+      (y:int) =
+      (int_mul:int->int->int) ((int_of_num:num->int)65) (d:int))
+ ==> (?(d:int).
+          (y:int) =
+          (int_mul:int->int->int) ((int_of_num:num->int)5) (d:int))) =
+(~(int_divides:int->int->bool)
+  ((int_neg:int->int) ((int_of_num:num->int)65))
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)1))
+  (y:int)) \/
+ (int_divides:int->int->bool)
+ ((int_neg:int->int) ((int_of_num:num->int)5))
+ ((int_mul:int->int->int) ((int_neg:int->int) ((int_of_num:num->int)1))
+ (y:int))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "(?d. y = &65 * d) ==> (?d. y = &5 * d)"));
+|miz});;
 
-time COOPER_CONV `!y. (?d. y = &65 * d) ==> (?d. y = &5 * d)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1319:0:__miz3_expression_1319_0:0" {miz|(!(y:int).
+     (?(d:int).
+          (y:int) =
+          (int_mul:int->int->int) ((int_of_num:num->int)65) (d:int))
+     ==> (?(d:int).
+              (y:int) =
+              (int_mul:int->int->int) ((int_of_num:num->int)5) (d:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!y. (?d. y = &65 * d) ==> (?d. y = &5 * d)"));
+|miz});;
 
-time COOPER_CONV `!x y. ~(&2 * x + &1 = &2 * y)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1321:0:__miz3_expression_1321_0:0" {miz|(!(x:int) (y:int).
+     ~((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)2) (x:int))
+       ((int_of_num:num->int)1) =
+       (int_mul:int->int->int) ((int_of_num:num->int)2) (y:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. ~(&2 * x + &1 = &2 * y)"));
+|miz});;
 
-time COOPER_CONV `!x y z. (&2 * x + &1 = &2 * y) ==> x + y + z > &129`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1323:0:__miz3_expression_1323_0:0" {miz|(!(x:int) (y:int) (z:int).
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (x:int))
+     ((int_of_num:num->int)1) =
+     (int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)
+     ==> (int_gt:int->int->bool)
+         ((int_add:int->int->int) (x:int)
+         ((int_add:int->int->int) (y:int) (z:int)))
+         ((int_of_num:num->int)129)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "!x y z. (&2 * x + &1 = &2 * y) ==> x + y + z > &129"));
+|miz});;
 
-time COOPER_CONV `!x. a < x ==> b < x`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1325:0:__miz3_expression_1325_0:0" {miz|parameter a b be int;
+(!(x:int).
+     (int_lt:int->int->bool) (a:int) (x:int)
+     ==> (int_lt:int->int->bool) (b:int) (x:int)) =
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) (a:int)
+((int_add:int->int->int)
+ ((int_mul:int->int->int) ((int_neg:int->int) ((int_of_num:num->int)1))
+ (b:int))
+((int_of_num:num->int)1))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x. a < x ==> b < x"));
+|miz});;
 
-time COOPER_CONV `!x. a <= x ==> b < x`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1327:0:__miz3_expression_1327_0:0" {miz|parameter a b be int;
+(!(x:int).
+     (int_le:int->int->bool) (a:int) (x:int)
+     ==> (int_lt:int->int->bool) (b:int) (x:int)) =
+(int_lt:int->int->bool) ((int_of_num:num->int)0)
+((int_add:int->int->int) (a:int)
+((int_mul:int->int->int) ((int_neg:int->int) ((int_of_num:num->int)1))
+(b:int))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x. a <= x ==> b < x"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Formula examples from Cooper's paper.                                     *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV `!a b. ?x. a < &20 * x /\ &20 * x < b`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1333:0:__miz3_expression_1333_0:0" {miz|(!(a:int) (b:int).
+     ?(x:int).
+         (int_lt:int->int->bool) (a:int)
+         ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int)) /\
+         (int_lt:int->int->bool)
+         ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int))
+         (b:int)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!a b. ?x. a < &20 * x /\\ &20 * x < b"));
+|miz});;
 
-time COOPER_CONV `?x. a < &20 * x /\ &20 * x < b`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1335:0:__miz3_expression_1335_0:0" {miz|parameter a b be int;
+(?(x:int).
+     (int_lt:int->int->bool) (a:int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int)) /\
+     (int_lt:int->int->bool)
+     ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int))
+     (b:int)) =
+((((((((((((((((((((int_divides:int->int->bool)
+                   ((int_of_num:num->int)20)
+                   ((int_add:int->int->int) (a:int)
+                   ((int_of_num:num->int)1)) /\
+                   (int_gt:int->int->bool) ((int_of_num:num->int)0)
+                   ((int_add:int->int->int) (a:int)
+                   ((int_add:int->int->int)
+                    ((int_mul:int->int->int)
+                     ((int_neg:int->int) ((int_of_num:num->int)1))
+                    (b:int))
+                   ((int_of_num:num->int)1))) \/
+                   (int_divides:int->int->bool)
+                   ((int_of_num:num->int)20)
+                   ((int_add:int->int->int) (a:int)
+                   ((int_of_num:num->int)2)) /\
+                   (int_gt:int->int->bool) ((int_of_num:num->int)0)
+                   ((int_add:int->int->int) (a:int)
+                   ((int_add:int->int->int)
+                    ((int_mul:int->int->int)
+                     ((int_neg:int->int) ((int_of_num:num->int)1))
+                    (b:int))
+                   ((int_of_num:num->int)2)))) \/
+                  (int_divides:int->int->bool)
+                  ((int_of_num:num->int)20)
+                  ((int_add:int->int->int) (a:int)
+                  ((int_of_num:num->int)3)) /\
+                  (int_gt:int->int->bool) ((int_of_num:num->int)0)
+                  ((int_add:int->int->int) (a:int)
+                  ((int_add:int->int->int)
+                   ((int_mul:int->int->int)
+                    ((int_neg:int->int) ((int_of_num:num->int)1))
+                   (b:int))
+                  ((int_of_num:num->int)3)))) \/
+                 (int_divides:int->int->bool) ((int_of_num:num->int)20)
+                 ((int_add:int->int->int) (a:int)
+                 ((int_of_num:num->int)4)) /\
+                 (int_gt:int->int->bool) ((int_of_num:num->int)0)
+                 ((int_add:int->int->int) (a:int)
+                 ((int_add:int->int->int)
+                  ((int_mul:int->int->int)
+                   ((int_neg:int->int) ((int_of_num:num->int)1))
+                  (b:int))
+                 ((int_of_num:num->int)4)))) \/
+                (int_divides:int->int->bool) ((int_of_num:num->int)20)
+                ((int_add:int->int->int) (a:int)
+                ((int_of_num:num->int)5)) /\
+                (int_gt:int->int->bool) ((int_of_num:num->int)0)
+                ((int_add:int->int->int) (a:int)
+                ((int_add:int->int->int)
+                 ((int_mul:int->int->int)
+                  ((int_neg:int->int) ((int_of_num:num->int)1))
+                 (b:int))
+                ((int_of_num:num->int)5)))) \/
+               (int_divides:int->int->bool) ((int_of_num:num->int)20)
+               ((int_add:int->int->int) (a:int)
+               ((int_of_num:num->int)6)) /\
+               (int_gt:int->int->bool) ((int_of_num:num->int)0)
+               ((int_add:int->int->int) (a:int)
+               ((int_add:int->int->int)
+                ((int_mul:int->int->int)
+                 ((int_neg:int->int) ((int_of_num:num->int)1))
+                (b:int))
+               ((int_of_num:num->int)6)))) \/
+              (int_divides:int->int->bool) ((int_of_num:num->int)20)
+              ((int_add:int->int->int) (a:int)
+              ((int_of_num:num->int)7)) /\
+              (int_gt:int->int->bool) ((int_of_num:num->int)0)
+              ((int_add:int->int->int) (a:int)
+              ((int_add:int->int->int)
+               ((int_mul:int->int->int)
+                ((int_neg:int->int) ((int_of_num:num->int)1))
+               (b:int))
+              ((int_of_num:num->int)7)))) \/
+             (int_divides:int->int->bool) ((int_of_num:num->int)20)
+             ((int_add:int->int->int) (a:int) ((int_of_num:num->int)8)) /\
+             (int_gt:int->int->bool) ((int_of_num:num->int)0)
+             ((int_add:int->int->int) (a:int)
+             ((int_add:int->int->int)
+              ((int_mul:int->int->int)
+               ((int_neg:int->int) ((int_of_num:num->int)1))
+              (b:int))
+             ((int_of_num:num->int)8)))) \/
+            (int_divides:int->int->bool) ((int_of_num:num->int)20)
+            ((int_add:int->int->int) (a:int) ((int_of_num:num->int)9)) /\
+            (int_gt:int->int->bool) ((int_of_num:num->int)0)
+            ((int_add:int->int->int) (a:int)
+            ((int_add:int->int->int)
+             ((int_mul:int->int->int)
+              ((int_neg:int->int) ((int_of_num:num->int)1))
+             (b:int))
+            ((int_of_num:num->int)9)))) \/
+           (int_divides:int->int->bool) ((int_of_num:num->int)20)
+           ((int_add:int->int->int) (a:int) ((int_of_num:num->int)10)) /\
+           (int_gt:int->int->bool) ((int_of_num:num->int)0)
+           ((int_add:int->int->int) (a:int)
+           ((int_add:int->int->int)
+            ((int_mul:int->int->int)
+             ((int_neg:int->int) ((int_of_num:num->int)1))
+            (b:int))
+           ((int_of_num:num->int)10)))) \/
+          (int_divides:int->int->bool) ((int_of_num:num->int)20)
+          ((int_add:int->int->int) (a:int) ((int_of_num:num->int)11)) /\
+          (int_gt:int->int->bool) ((int_of_num:num->int)0)
+          ((int_add:int->int->int) (a:int)
+          ((int_add:int->int->int)
+           ((int_mul:int->int->int)
+            ((int_neg:int->int) ((int_of_num:num->int)1))
+           (b:int))
+          ((int_of_num:num->int)11)))) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)20)
+         ((int_add:int->int->int) (a:int) ((int_of_num:num->int)12)) /\
+         (int_gt:int->int->bool) ((int_of_num:num->int)0)
+         ((int_add:int->int->int) (a:int)
+         ((int_add:int->int->int)
+          ((int_mul:int->int->int)
+           ((int_neg:int->int) ((int_of_num:num->int)1))
+          (b:int))
+         ((int_of_num:num->int)12)))) \/
+        (int_divides:int->int->bool) ((int_of_num:num->int)20)
+        ((int_add:int->int->int) (a:int) ((int_of_num:num->int)13)) /\
+        (int_gt:int->int->bool) ((int_of_num:num->int)0)
+        ((int_add:int->int->int) (a:int)
+        ((int_add:int->int->int)
+         ((int_mul:int->int->int)
+          ((int_neg:int->int) ((int_of_num:num->int)1))
+         (b:int))
+        ((int_of_num:num->int)13)))) \/
+       (int_divides:int->int->bool) ((int_of_num:num->int)20)
+       ((int_add:int->int->int) (a:int) ((int_of_num:num->int)14)) /\
+       (int_gt:int->int->bool) ((int_of_num:num->int)0)
+       ((int_add:int->int->int) (a:int)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int)
+         ((int_neg:int->int) ((int_of_num:num->int)1))
+        (b:int))
+       ((int_of_num:num->int)14)))) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)20)
+      ((int_add:int->int->int) (a:int) ((int_of_num:num->int)15)) /\
+      (int_gt:int->int->bool) ((int_of_num:num->int)0)
+      ((int_add:int->int->int) (a:int)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)1))
+       (b:int))
+      ((int_of_num:num->int)15)))) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)20)
+     ((int_add:int->int->int) (a:int) ((int_of_num:num->int)16)) /\
+     (int_gt:int->int->bool) ((int_of_num:num->int)0)
+     ((int_add:int->int->int) (a:int)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)1))
+      (b:int))
+     ((int_of_num:num->int)16)))) \/
+    (int_divides:int->int->bool) ((int_of_num:num->int)20)
+    ((int_add:int->int->int) (a:int) ((int_of_num:num->int)17)) /\
+    (int_gt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_add:int->int->int) (a:int)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)1))
+     (b:int))
+    ((int_of_num:num->int)17)))) \/
+   (int_divides:int->int->bool) ((int_of_num:num->int)20)
+   ((int_add:int->int->int) (a:int) ((int_of_num:num->int)18)) /\
+   (int_gt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int) (a:int)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+    (b:int))
+   ((int_of_num:num->int)18)))) \/
+  (int_divides:int->int->bool) ((int_of_num:num->int)20)
+  ((int_add:int->int->int) (a:int) ((int_of_num:num->int)19)) /\
+  (int_gt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int) (a:int)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)1))
+   (b:int))
+  ((int_of_num:num->int)19)))) \/
+ (int_divides:int->int->bool) ((int_of_num:num->int)20)
+ ((int_add:int->int->int) (a:int) ((int_of_num:num->int)20)) /\
+ (int_gt:int->int->bool) ((int_of_num:num->int)0)
+ ((int_add:int->int->int) (a:int)
+ ((int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)1))
+  (b:int))
+ ((int_of_num:num->int)20)))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "?x. a < &20 * x /\\ &20 * x < b"));
+|miz});;
 
-time COOPER_CONV `!b. ?x. a < &20 * x /\ &20 * x < b`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1337:0:__miz3_expression_1337_0:0" {miz|parameter a be int;
+(!(b:int).
+     ?(x:int).
+         (int_lt:int->int->bool) (a:int)
+         ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int)) /\
+         (int_lt:int->int->bool)
+         ((int_mul:int->int->int) ((int_of_num:num->int)20) (x:int))
+         (b:int)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!b. ?x. a < &20 * x /\\ &20 * x < b"));
+|miz});;
 
-time COOPER_CONV `!a. ?b. a < &4 * b + &3 * a \/ (~(a < b) /\ a > b + &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1339:0:__miz3_expression_1339_0:0" {miz|(!(a:int).
+     ?(b:int).
+         (int_lt:int->int->bool) (a:int)
+         ((int_add:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)4) (b:int))
+         ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))) \/
+         ~(int_lt:int->int->bool) (a:int) (b:int) /\
+         (int_gt:int->int->bool) (a:int)
+         ((int_add:int->int->int) (b:int) ((int_of_num:num->int)1))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "!a. ?b. a < &4 * b + &3 * a \\/ (~(a < b) /\\ a > b + &1)"));
+|miz});;
 
-time COOPER_CONV `?y. !x. x + &5 * y > &1 /\ &13 * x - y > &1 /\ x + &2 < &0`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1341:0:__miz3_expression_1341_0:0" {miz|(?(y:int).
+     !(x:int).
+         (int_gt:int->int->bool)
+         ((int_add:int->int->int) (x:int)
+         ((int_mul:int->int->int) ((int_of_num:num->int)5) (y:int)))
+         ((int_of_num:num->int)1) /\
+         (int_gt:int->int->bool)
+         ((int_sub:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)13) (x:int))
+         (y:int))
+         ((int_of_num:num->int)1) /\
+         (int_lt:int->int->bool)
+         ((int_add:int->int->int) (x:int) ((int_of_num:num->int)2))
+         ((int_of_num:num->int)0)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?y. !x. x + &5 * y > &1 /\\ &13 * x - y > &1 /\\ x + &2 < &0"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* More of my own.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV `!x y. x >= &0 /\ y >= &0
-                  ==> &12 * x - &8 * y < &0 \/ &12 * x - &8 * y > &2`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1347:0:__miz3_expression_1347_0:0" {miz|(!(x:int) (y:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0)
+     ==> (int_lt:int->int->bool)
+         ((int_sub:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)12) (x:int))
+         ((int_mul:int->int->int) ((int_of_num:num->int)8) (y:int)))
+         ((int_of_num:num->int)0) \/
+         (int_gt:int->int->bool)
+         ((int_sub:int->int->int)
+          ((int_mul:int->int->int) ((int_of_num:num->int)12) (x:int))
+         ((int_mul:int->int->int) ((int_of_num:num->int)8) (y:int)))
+         ((int_of_num:num->int)2)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x y. x >= &0 /\\ y >= &0\n                  ==> &12 * x - &8 * y < &0 \\/ &12 * x - &8 * y > &2"));
+|miz});;
 
-time COOPER_CONV `?x y. &5 * x + &3 * y = &1`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1350:0:__miz3_expression_1350_0:0" {miz|(?(x:int) (y:int).
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (y:int)) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "?x y. &5 * x + &3 * y = &1"));
+|miz});;
 
-time COOPER_CONV `?x y. &5 * x + &10 * y = &1`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1352:0:__miz3_expression_1352_0:0" {miz|(?(x:int) (y:int).
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)10) (y:int)) =
+     (int_of_num:num->int)1) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "?x y. &5 * x + &10 * y = &1"));
+|miz});;
 
-time COOPER_CONV `?x y. x >= &0 /\ y >= &0 /\ (&5 * x - &6 * y = &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1354:0:__miz3_expression_1354_0:0" {miz|(?(x:int) (y:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)6) (y:int)) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?x y. x >= &0 /\\ y >= &0 /\\ (&5 * x - &6 * y = &1)"));
+|miz});;
 
-time COOPER_CONV `?w x y z. &2 * w + &3 * x + &4 * y + &5 * z = &1`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1356:0:__miz3_expression_1356_0:0" {miz|(?(w:int) (x:int) (y:int) (z:int).
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (w:int))
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (x:int))
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (y:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (z:int)))) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?w x y z. &2 * w + &3 * x + &4 * y + &5 * z = &1"));
+|miz});;
 
-time COOPER_CONV `?x y. x >= &0 /\ y >= &0 /\ (&5 * x - &3 * y = &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1358:0:__miz3_expression_1358_0:0" {miz|(?(x:int) (y:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (y:int)) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?x y. x >= &0 /\\ y >= &0 /\\ (&5 * x - &3 * y = &1)"));
+|miz});;
 
-time COOPER_CONV `?x y. x >= &0 /\ y >= &0 /\ (&3 * x - &5 * y = &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1360:0:__miz3_expression_1360_0:0" {miz|(?(x:int) (y:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (y:int)) =
+     (int_of_num:num->int)1) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?x y. x >= &0 /\\ y >= &0 /\\ (&3 * x - &5 * y = &1)"));
+|miz});;
 
-time COOPER_CONV `?x y. x >= &0 /\ y >= &0 /\ (&6 * x - &3 * y = &1)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1362:0:__miz3_expression_1362_0:0" {miz|(?(x:int) (y:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+     (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+     (int_sub:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int))
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (y:int)) =
+     (int_of_num:num->int)1) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "?x y. x >= &0 /\\ y >= &0 /\\ (&6 * x - &3 * y = &1)"));
+|miz});;
 
-time COOPER_CONV `!x y. ~(x = &0) ==> &5 * y < &6 * x \/ &5 * y > &6 * x`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1364:0:__miz3_expression_1364_0:0" {miz|(!(x:int) (y:int).
+     ~((x:int) = (int_of_num:num->int)0)
+     ==> (int_lt:int->int->bool)
+         ((int_mul:int->int->int) ((int_of_num:num->int)5) (y:int))
+         ((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int)) \/
+         (int_gt:int->int->bool)
+         ((int_mul:int->int->int) ((int_of_num:num->int)5) (y:int))
+         ((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term "!x y. ~(x = &0) ==> &5 * y < &6 * x \\/ &5 * y > &6 * x"));
+|miz});;
 
-time COOPER_CONV
-  `!x y. ~(&5 divides x) /\ ~(&6 divides y) ==> ~(&6 * x = &5 * y)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1366:0:__miz3_expression_1366_0:0" {miz|(!(x:int) (y:int).
+     ~(int_divides:int->int->bool) ((int_of_num:num->int)5) (x:int) /\
+     ~(int_divides:int->int->bool) ((int_of_num:num->int)6) (y:int)
+     ==> ~((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int) =
+           (int_mul:int->int->int) ((int_of_num:num->int)5) (y:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x y. ~(&5 divides x) /\\ ~(&6 divides y) ==> ~(&6 * x = &5 * y)"));
+|miz});;
 
-time COOPER_CONV `!x y. ~(&5 divides x) ==> ~(&6 * x = &5 * y)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1369:0:__miz3_expression_1369_0:0" {miz|(!(x:int) (y:int).
+     ~(int_divides:int->int->bool) ((int_of_num:num->int)5) (x:int)
+     ==> ~((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int) =
+           (int_mul:int->int->int) ((int_of_num:num->int)5) (y:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. ~(&5 divides x) ==> ~(&6 * x = &5 * y)"));
+|miz});;
 
-time COOPER_CONV `!x y. ~(&6 * x = &5 * y)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1371:0:__miz3_expression_1371_0:0" {miz|(!(x:int) (y:int).
+     ~((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int) =
+       (int_mul:int->int->int) ((int_of_num:num->int)5) (y:int))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. ~(&6 * x = &5 * y)"));
+|miz});;
 
-time COOPER_CONV `!x y. (&6 * x = &5 * y) ==> (?d. y = &3 * d)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1373:0:__miz3_expression_1373_0:0" {miz|(!(x:int) (y:int).
+     (int_mul:int->int->int) ((int_of_num:num->int)6) (x:int) =
+     (int_mul:int->int->int) ((int_of_num:num->int)5) (y:int)
+     ==> (?(d:int).
+              (y:int) =
+              (int_mul:int->int->int) ((int_of_num:num->int)3) (d:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "!x y. (&6 * x = &5 * y) ==> (?d. y = &3 * d)"));
+|miz});;
 
-time COOPER_CONV `(&6 * x = &5 * y) ==> (?d. y = &3 * d)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1375:0:__miz3_expression_1375_0:0" {miz|parameter x y be int;
+((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int) =
+ (int_mul:int->int->int) ((int_of_num:num->int)5) (y:int)
+ ==> (?(d:int).
+          (y:int) =
+          (int_mul:int->int->int) ((int_of_num:num->int)3) (d:int))) =
+(~((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int))
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)5))
+   (y:int))) \/
+ (int_divides:int->int->bool)
+ ((int_neg:int->int) ((int_of_num:num->int)3))
+ ((int_mul:int->int->int) ((int_neg:int->int) ((int_of_num:num->int)1))
+ (y:int))) [1] by ACCEPT_TAC (time COOPER_CONV (parse_term "(&6 * x = &5 * y) ==> (?d. y = &3 * d)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Positive variant of the Bezout theorem (see the exercise).                *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV
-  `!z. z > &7 ==> ?x y. x >= &0 /\ y >= &0 /\ (&3 * x + &5 * y = z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1381:0:__miz3_expression_1381_0:0" {miz|(!(z:int).
+     (int_gt:int->int->bool) (z:int) ((int_of_num:num->int)7)
+     ==> (?(x:int) (y:int).
+              (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (x:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)5)
+              (y:int)) =
+              (z:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!z. z > &7 ==> ?x y. x >= &0 /\\ y >= &0 /\\ (&3 * x + &5 * y = z)"));
+|miz});;
 
-time COOPER_CONV
-  `!z. z > &2 ==> ?x y. x >= &0 /\ y >= &0 /\ (&3 * x + &5 * y = z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1384:0:__miz3_expression_1384_0:0" {miz|(!(z:int).
+     (int_gt:int->int->bool) (z:int) ((int_of_num:num->int)2)
+     ==> (?(x:int) (y:int).
+              (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (x:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)5)
+              (y:int)) =
+              (z:int))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!z. z > &2 ==> ?x y. x >= &0 /\\ y >= &0 /\\ (&3 * x + &5 * y = z)"));
+|miz});;
 
-time COOPER_CONV `!z. z <= &7 ==>
-         ((?x y. x >= &0 /\ y >= &0 /\ (&3 * x + &5 * y = z)) <=>
-          ~(?x y. x >= &0 /\ y >= &0 /\ (&3 * x + &5 * y = &7 - z)))`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1387:0:__miz3_expression_1387_0:0" {miz|(!(z:int).
+     (int_le:int->int->bool) (z:int) ((int_of_num:num->int)7)
+     ==> (?(x:int) (y:int).
+              (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (x:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)5)
+              (y:int)) =
+              (z:int)) =
+         ~(?(x:int) (y:int).
+               (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)0) /\
+               (int_ge:int->int->bool) (y:int) ((int_of_num:num->int)0) /\
+               (int_add:int->int->int)
+               ((int_mul:int->int->int) ((int_of_num:num->int)3)
+               (x:int))
+               ((int_mul:int->int->int) ((int_of_num:num->int)5)
+               (y:int)) =
+               (int_sub:int->int->int) ((int_of_num:num->int)7) (z:int))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!z. z <= &7 ==>\n         ((?x y. x >= &0 /\\ y >= &0 /\\ (&3 * x + &5 * y = z)) <=>\n          ~(?x y. x >= &0 /\\ y >= &0 /\\ (&3 * x + &5 * y = &7 - z)))"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Basic result about congruences.                                           *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV `!x. ~(&2 divides x) /\ &3 divides (x - &1) <=>
-                      &12 divides (x - &1) \/ &12 divides (x - &7)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1395:0:__miz3_expression_1395_0:0" {miz|(!(x:int).
+     (~(int_divides:int->int->bool) ((int_of_num:num->int)2) (x:int) /\
+      (int_divides:int->int->bool) ((int_of_num:num->int)3)
+      ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1))) =
+     ((int_divides:int->int->bool) ((int_of_num:num->int)12)
+      ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1)) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)12)
+      ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)7)))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. ~(&2 divides x) /\\ &3 divides (x - &1) <=>\n                      &12 divides (x - &1) \\/ &12 divides (x - &7)"));
+|miz});;
 
-time COOPER_CONV `!x. ~(?m. x = &2 * m) /\ (?m. x = &3 * m + &1) <=>
-                     (?m. x = &12 * m + &1) \/ (?m. x = &12 * m + &7)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1398:0:__miz3_expression_1398_0:0" {miz|(!(x:int).
+     (~(?(m:int).
+            (x:int) =
+            (int_mul:int->int->int) ((int_of_num:num->int)2) (m:int)) /\
+      (?(m:int).
+           (x:int) =
+           (int_add:int->int->int)
+           ((int_mul:int->int->int) ((int_of_num:num->int)3) (m:int))
+           ((int_of_num:num->int)1))) =
+     ((?(m:int).
+           (x:int) =
+           (int_add:int->int->int)
+           ((int_mul:int->int->int) ((int_of_num:num->int)12) (m:int))
+           ((int_of_num:num->int)1)) \/
+      (?(m:int).
+           (x:int) =
+           (int_add:int->int->int)
+           ((int_mul:int->int->int) ((int_of_num:num->int)12) (m:int))
+           ((int_of_num:num->int)7)))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. ~(?m. x = &2 * m) /\\ (?m. x = &3 * m + &1) <=>\n                     (?m. x = &12 * m + &1) \\/ (?m. x = &12 * m + &7)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Something else.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV
- `!x. ~(&2 divides x)
-      ==> &4 divides (x - &1) \/
-          &8 divides (x - &1) \/
-          &8 divides (x - &3) \/
-          &6 divides (x - &1) \/
-          &14 divides (x - &1) \/
-          &14 divides (x - &9) \/
-          &14 divides (x - &11) \/
-          &24 divides (x - &5) \/
-          &24 divides (x - &11)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1405:0:__miz3_expression_1405_0:0" {miz|(!(x:int).
+     ~(int_divides:int->int->bool) ((int_of_num:num->int)2) (x:int)
+     ==> (int_divides:int->int->bool) ((int_of_num:num->int)4)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)8)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)8)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)3)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)6)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)14)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)1)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)14)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)9)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)14)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)11)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)24)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)5)) \/
+         (int_divides:int->int->bool) ((int_of_num:num->int)24)
+         ((int_sub:int->int->int) (x:int) ((int_of_num:num->int)11))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. ~(&2 divides x)\n      ==> &4 divides (x - &1) \\/\n          &8 divides (x - &1) \\/\n          &8 divides (x - &3) \\/\n          &6 divides (x - &1) \\/\n          &14 divides (x - &1) \\/\n          &14 divides (x - &9) \\/\n          &14 divides (x - &11) \\/\n          &24 divides (x - &5) \\/\n          &24 divides (x - &11)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Testing fix for an earlier version with negative result from formlcm.     *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV
- `!a b v_1 v_2 v_3.
-    (a + &2 = b) /\ (v_3 = b - a + &1) /\ (v_2 = b - &2) /\ (v_1 = &3) ==> F`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1421:0:__miz3_expression_1421_0:0" {miz|(!(a:int) (b:int) (v_1:int) (v_2:int) (v_3:int).
+     (int_add:int->int->int) (a:int) ((int_of_num:num->int)2) = (b:int) /\
+     (v_3:int) =
+     (int_add:int->int->int) ((int_sub:int->int->int) (b:int) (a:int))
+     ((int_of_num:num->int)1) /\
+     (v_2:int) =
+     (int_sub:int->int->int) (b:int) ((int_of_num:num->int)2) /\
+     (v_1:int) = (int_of_num:num->int)3
+     ==> (F:bool)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!a b v_1 v_2 v_3.\n    (a + &2 = b) /\\ (v_3 = b - a + &1) /\\ (v_2 = b - &2) /\\ (v_1 = &3) ==> F"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Inspired by the Collatz conjecture.                                       *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV
- `?a b. ~(a = &1) /\ ((&2 * b = a) \/ (&2 * b = &3 * a + &1)) /\
-              (a = b)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1429:0:__miz3_expression_1429_0:0" {miz|(?(a:int) (b:int).
+     ~((a:int) = (int_of_num:num->int)1) /\
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (a:int) \/
+      (int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_of_num:num->int)1)) /\
+     (a:int) = (b:int)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?a b. ~(a = &1) /\\ ((&2 * b = a) \\/ (&2 * b = &3 * a + &1)) /\\\n              (a = b)"));
+|miz});;
 
-time COOPER_CONV
- `?a b. a > &1 /\ b > &1 /\
-             ((&2 * b = a) \/ (&2 * b = &3 * a + &1)) /\
-             (a = b)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1433:0:__miz3_expression_1433_0:0" {miz|(?(a:int) (b:int).
+     (int_gt:int->int->bool) (a:int) ((int_of_num:num->int)1) /\
+     (int_gt:int->int->bool) (b:int) ((int_of_num:num->int)1) /\
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (a:int) \/
+      (int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_of_num:num->int)1)) /\
+     (a:int) = (b:int)) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?a b. a > &1 /\\ b > &1 /\\\n             ((&2 * b = a) \\/ (&2 * b = &3 * a + &1)) /\\\n             (a = b)"));
+|miz});;
 
-time COOPER_CONV
- `?b. a > &1 /\ b > &1 /\
-      ((&2 * b = a) \/ (&2 * b = &3 * a + &1)) /\
-      ((&2 * a = b) \/ (&2 * a = &3 * b + &1))`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1438:0:__miz3_expression_1438_0:0" {miz|parameter a be int;
+(?(b:int).
+     (int_gt:int->int->bool) (a:int) ((int_of_num:num->int)1) /\
+     (int_gt:int->int->bool) (b:int) ((int_of_num:num->int)1) /\
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (a:int) \/
+      (int_mul:int->int->int) ((int_of_num:num->int)2) (b:int) =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_of_num:num->int)1)) /\
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (a:int) =
+      (b:int) \/
+      (int_mul:int->int->int) ((int_of_num:num->int)2) (a:int) =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (b:int))
+      ((int_of_num:num->int)1))) =
+((int_lt:int->int->bool) ((int_of_num:num->int)0)
+ ((int_add:int->int->int) (a:int)
+ ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+ (((((((int_divides:int->int->bool) ((int_of_num:num->int)6)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+       (int_lt:int->int->bool) ((int_of_num:num->int)0)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)8))) /\
+       ((int_of_num:num->int)0 =
+        (int_add:int->int->int) (a:int)
+        ((int_neg:int->int) ((int_of_num:num->int)2)) \/
+        (int_of_num:num->int)0 =
+        (int_add:int->int->int)
+        ((int_mul:int->int->int)
+         ((int_neg:int->int) ((int_of_num:num->int)5))
+        (a:int))
+        ((int_neg:int->int) ((int_of_num:num->int)5))) \/
+       (int_divides:int->int->bool) ((int_of_num:num->int)6)
+       ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int)) /\
+       (int_lt:int->int->bool) ((int_of_num:num->int)0)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)6))) /\
+       ((int_of_num:num->int)0 =
+        (int_mul:int->int->int) ((int_of_num:num->int)9) (a:int) \/
+        (int_of_num:num->int)0 =
+        (int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+        ((int_neg:int->int) ((int_of_num:num->int)3))) \/
+       (int_divides:int->int->bool) ((int_of_num:num->int)6)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+       ((int_of_num:num->int)3)) /\
+       (int_lt:int->int->bool) ((int_of_num:num->int)0)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)3))) /\
+       ((int_of_num:num->int)0 =
+        (int_add:int->int->int)
+        ((int_mul:int->int->int)
+         ((int_neg:int->int) ((int_of_num:num->int)3))
+        (a:int))
+        ((int_of_num:num->int)3) \/
+        (int_of_num:num->int)0 =
+        (int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+        ((int_of_num:num->int)5)) \/
+       (int_divides:int->int->bool) ((int_of_num:num->int)6)
+       ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int)) /\
+       (int_lt:int->int->bool) ((int_of_num:num->int)0)
+       ((int_add:int->int->int)
+        ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)6))) /\
+       ((int_of_num:num->int)0 =
+        (int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)9))
+        (a:int) \/
+        (int_of_num:num->int)0 =
+        (int_add:int->int->int)
+        ((int_mul:int->int->int)
+         ((int_neg:int->int) ((int_of_num:num->int)1))
+        (a:int))
+        ((int_of_num:num->int)2))) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)6)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+      (int_lt:int->int->bool) ((int_of_num:num->int)0)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)7))) /\
+      ((int_of_num:num->int)0 =
+       (int_add:int->int->int) (a:int)
+       ((int_neg:int->int) ((int_of_num:num->int)1)) \/
+       (int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)5))
+       (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)4))) /\
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)8))
+      (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)1)) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)6)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+      ((int_of_num:num->int)1)) /\
+      (int_lt:int->int->bool) ((int_of_num:num->int)0)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)5))) /\
+      ((int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+       ((int_of_num:num->int)1) \/
+       (int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+       ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)8) (a:int))
+      ((int_of_num:num->int)3) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)6)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+      ((int_of_num:num->int)4)) /\
+      (int_lt:int->int->bool) ((int_of_num:num->int)0)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)6) (a:int))
+      ((int_of_num:num->int)4) /\
+      ((int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)3))
+       (a:int))
+       ((int_of_num:num->int)4) \/
+       (int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+       ((int_of_num:num->int)6)) \/
+      (int_divides:int->int->bool) ((int_of_num:num->int)6)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_of_num:num->int)1)) /\
+      (int_lt:int->int->bool) ((int_of_num:num->int)0)
+      ((int_add:int->int->int)
+       ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)5))) /\
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)6))
+      (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)2)) /\
+      ((int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)9))
+       (a:int))
+       ((int_of_num:num->int)1) \/
+       (int_of_num:num->int)0 =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int)
+        ((int_neg:int->int) ((int_of_num:num->int)1))
+       (a:int))
+       ((int_of_num:num->int)3))) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)6)
+     ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int)) /\
+     (int_lt:int->int->bool) ((int_of_num:num->int)0)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)6))) /\
+     ((int_of_num:num->int)0 = (a:int) \/
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)5))
+      (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)3))) /\
+     (int_of_num:num->int)0 =
+     (int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)8))
+     (a:int) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)6)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+     ((int_of_num:num->int)2)) /\
+     (int_lt:int->int->bool) ((int_of_num:num->int)0)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)4))) /\
+     ((int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+      ((int_of_num:num->int)2) \/
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+      ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)8) (a:int))
+     ((int_of_num:num->int)4) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)6)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+     ((int_of_num:num->int)5)) /\
+     (int_lt:int->int->bool) ((int_of_num:num->int)0)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)6) (a:int))
+     ((int_of_num:num->int)5) /\
+     ((int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)3))
+      (a:int))
+      ((int_of_num:num->int)5) \/
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+      ((int_of_num:num->int)7)) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)6)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+     ((int_of_num:num->int)2)) /\
+     (int_lt:int->int->bool) ((int_of_num:num->int)0)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)4))) /\
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)6))
+     (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)1)) /\
+     ((int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)9))
+      (a:int))
+      ((int_of_num:num->int)2) \/
+      (int_of_num:num->int)0 =
+      (int_add:int->int->int)
+      ((int_mul:int->int->int)
+       ((int_neg:int->int) ((int_of_num:num->int)1))
+      (a:int))
+      ((int_of_num:num->int)4))) \/
+    (int_divides:int->int->bool) ((int_of_num:num->int)6)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+    ((int_of_num:num->int)1)) /\
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+    ((int_neg:int->int) ((int_of_num:num->int)5))) /\
+    ((int_of_num:num->int)0 =
+     (int_add:int->int->int) (a:int) ((int_of_num:num->int)1) \/
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)5))
+     (a:int))
+     ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)8))
+    (a:int))
+    ((int_of_num:num->int)1) \/
+    (int_divides:int->int->bool) ((int_of_num:num->int)6)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+    ((int_of_num:num->int)3)) /\
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+    ((int_neg:int->int) ((int_of_num:num->int)3))) /\
+    ((int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+     ((int_of_num:num->int)3) \/
+     (int_of_num:num->int)0 =
+     (int_mul:int->int->int) ((int_of_num:num->int)3) (a:int)) /\
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)8) (a:int))
+    ((int_of_num:num->int)5) \/
+    (int_divides:int->int->bool) ((int_of_num:num->int)6)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+    ((int_of_num:num->int)6)) /\
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int)) /\
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)6) (a:int))
+    ((int_of_num:num->int)6) /\
+    ((int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)3))
+     (a:int))
+     ((int_of_num:num->int)6) \/
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+     ((int_of_num:num->int)8)) \/
+    (int_divides:int->int->bool) ((int_of_num:num->int)6)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+    ((int_of_num:num->int)3)) /\
+    (int_lt:int->int->bool) ((int_of_num:num->int)0)
+    ((int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+    ((int_neg:int->int) ((int_of_num:num->int)3))) /\
+    (int_of_num:num->int)0 =
+    (int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)6))
+    (a:int) /\
+    ((int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)9))
+     (a:int))
+     ((int_of_num:num->int)3) \/
+     (int_of_num:num->int)0 =
+     (int_add:int->int->int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)1))
+     (a:int))
+     ((int_of_num:num->int)5))) \/
+   (int_divides:int->int->bool) ((int_of_num:num->int)6)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+   ((int_of_num:num->int)2)) /\
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+   ((int_neg:int->int) ((int_of_num:num->int)4))) /\
+   ((int_of_num:num->int)0 =
+    (int_add:int->int->int) (a:int) ((int_of_num:num->int)2) \/
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)5))
+    (a:int))
+    ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)8))
+   (a:int))
+   ((int_of_num:num->int)2) \/
+   (int_divides:int->int->bool) ((int_of_num:num->int)6)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+   ((int_of_num:num->int)4)) /\
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+   ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+   ((int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+    ((int_of_num:num->int)4) \/
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+    ((int_of_num:num->int)1)) /\
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)8) (a:int))
+   ((int_of_num:num->int)6) \/
+   (int_divides:int->int->bool) ((int_of_num:num->int)6)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+   ((int_of_num:num->int)7)) /\
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+   ((int_of_num:num->int)1)) /\
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)6) (a:int))
+   ((int_of_num:num->int)7) /\
+   ((int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)3))
+    (a:int))
+    ((int_of_num:num->int)7) \/
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+    ((int_of_num:num->int)9)) \/
+   (int_divides:int->int->bool) ((int_of_num:num->int)6)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+   ((int_of_num:num->int)4)) /\
+   (int_lt:int->int->bool) ((int_of_num:num->int)0)
+   ((int_add:int->int->int)
+    ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+   ((int_neg:int->int) ((int_of_num:num->int)2))) /\
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)6))
+   (a:int))
+   ((int_of_num:num->int)1) /\
+   ((int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)9))
+    (a:int))
+    ((int_of_num:num->int)4) \/
+    (int_of_num:num->int)0 =
+    (int_add:int->int->int)
+    ((int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+    (a:int))
+    ((int_of_num:num->int)6))) \/
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)3))
+   (a:int))
+   ((int_of_num:num->int)12) \/
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)9))
+   (a:int))
+   ((int_of_num:num->int)9)) /\
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)12))
+   (a:int))
+   ((int_of_num:num->int)12) \/
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)4))
+   (a:int))
+   ((int_of_num:num->int)14)) \/
+  (int_divides:int->int->bool) ((int_of_num:num->int)6)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+  ((int_of_num:num->int)3)) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)4) (a:int))
+  ((int_neg:int->int) ((int_of_num:num->int)3))) /\
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int) (a:int) ((int_of_num:num->int)3) \/
+   (int_of_num:num->int)0 =
+   (int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)5))
+   (a:int)) /\
+  (int_of_num:num->int)0 =
+  (int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)8))
+  (a:int))
+  ((int_of_num:num->int)3) \/
+  (int_divides:int->int->bool) ((int_of_num:num->int)6)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+  ((int_of_num:num->int)5)) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)12) (a:int))
+  ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+   ((int_of_num:num->int)5) \/
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+   ((int_of_num:num->int)2)) /\
+  (int_of_num:num->int)0 =
+  (int_add:int->int->int)
+  ((int_mul:int->int->int) ((int_of_num:num->int)8) (a:int))
+  ((int_of_num:num->int)7) \/
+  (int_divides:int->int->bool) ((int_of_num:num->int)6)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+  ((int_of_num:num->int)8)) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)9) (a:int))
+  ((int_of_num:num->int)2)) /\
+  (int_of_num:num->int)0 =
+  (int_add:int->int->int)
+  ((int_mul:int->int->int) ((int_of_num:num->int)6) (a:int))
+  ((int_of_num:num->int)8) /\
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)3))
+   (a:int))
+   ((int_of_num:num->int)8) \/
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)5) (a:int))
+   ((int_of_num:num->int)10)) \/
+  (int_divides:int->int->bool) ((int_of_num:num->int)6)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+  ((int_of_num:num->int)5)) /\
+  (int_lt:int->int->bool) ((int_of_num:num->int)0)
+  ((int_add:int->int->int)
+   ((int_mul:int->int->int) ((int_of_num:num->int)3) (a:int))
+  ((int_neg:int->int) ((int_of_num:num->int)1))) /\
+  (int_of_num:num->int)0 =
+  (int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)6))
+  (a:int))
+  ((int_of_num:num->int)2) /\
+  ((int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)9))
+   (a:int))
+   ((int_of_num:num->int)5) \/
+   (int_of_num:num->int)0 =
+   (int_add:int->int->int)
+   ((int_mul:int->int->int)
+    ((int_neg:int->int) ((int_of_num:num->int)1))
+   (a:int))
+   ((int_of_num:num->int)7)))) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?b. a > &1 /\\ b > &1 /\\\n      ((&2 * b = a) \\/ (&2 * b = &3 * a + &1)) /\\\n      ((&2 * a = b) \\/ (&2 * a = &3 * b + &1))"));
+|miz});;
 
 (*************** These seem to take a long time
 
@@ -5521,26 +7192,83 @@ integer_qelim fm;;
 (* More old examples.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV
- `?x. &5 * x + x + x < x \/
-      (y = &7 - x) /\ &33 + z < x /\ x + &1 <= &2 * y \/
-      &3 divides &4 * x + z /\ (x + y + z = &7 * z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1472:0:__miz3_expression_1472_0:0" {miz|parameter y z be int;
+(?(x:int).
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_add:int->int->int) (x:int) (x:int)))
+     (x:int) \/
+     (y:int) = (int_sub:int->int->int) ((int_of_num:num->int)7) (x:int) /\
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) ((int_of_num:num->int)33) (z:int))
+     (x:int) /\
+     (int_le:int->int->bool)
+     ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)3)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     (z:int)) /\
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_of_num:num->int)7) (z:int)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?x. &5 * x + x + x < x \\/\n      (y = &7 - x) /\\ &33 + z < x /\\ x + &1 <= &2 * y \\/\n      &3 divides &4 * x + z /\\ (x + y + z = &7 * z)"));
+|miz});;
 
-time COOPER_CONV
- `?x. &5 * x + x + x < x \/
-      (y = &7 - x) /\
-      &33 + z < x /\
-      x + &1 <= &2 * y \/
-      &3 divides (&4 * x + z) /\
-      (x + y + z = &7 * z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1477:0:__miz3_expression_1477_0:0" {miz|parameter y z be int;
+(?(x:int).
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_add:int->int->int) (x:int) (x:int)))
+     (x:int) \/
+     (y:int) = (int_sub:int->int->int) ((int_of_num:num->int)7) (x:int) /\
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) ((int_of_num:num->int)33) (z:int))
+     (x:int) /\
+     (int_le:int->int->bool)
+     ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)3)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     (z:int)) /\
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_of_num:num->int)7) (z:int)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?x. &5 * x + x + x < x \\/\n      (y = &7 - x) /\\\n      &33 + z < x /\\\n      x + &1 <= &2 * y \\/\n      &3 divides (&4 * x + z) /\\\n      (x + y + z = &7 * z)"));
+|miz});;
 
-time COOPER_CONV
- `?x. &5 * x + x + x < x \/
-      (y = &7 - x) /\
-      &33 + z < x /\
-      x + &1 <= &2 * y \/
-      &3 divides (&4 * x + z) /\
-      (x + y + z = &7 * z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1485:0:__miz3_expression_1485_0:0" {miz|parameter y z be int;
+(?(x:int).
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_add:int->int->int) (x:int) (x:int)))
+     (x:int) \/
+     (y:int) = (int_sub:int->int->int) ((int_of_num:num->int)7) (x:int) /\
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) ((int_of_num:num->int)33) (z:int))
+     (x:int) /\
+     (int_le:int->int->bool)
+     ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)3)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     (z:int)) /\
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_of_num:num->int)7) (z:int)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?x. &5 * x + x + x < x \\/\n      (y = &7 - x) /\\\n      &33 + z < x /\\\n      x + &1 <= &2 * y \\/\n      &3 divides (&4 * x + z) /\\\n      (x + y + z = &7 * z)"));
+|miz});;
 
 (**** This also seems very slow; one quantifier less maybe?
 
@@ -5562,31 +7290,120 @@ time COOPER_CONV
 
 *****)
 
-time COOPER_CONV
-     `?x. x + &1 < &2 * y /\
-          &3 divides (&4 * x + z) /\
-          (&6 * x + y + z = &7 * z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1513:0:__miz3_expression_1513_0:0" {miz|parameter y z be int;
+(?(x:int).
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)) /\
+     (int_divides:int->int->bool) ((int_of_num:num->int)3)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     (z:int)) /\
+     (int_add:int->int->int)
+     ((int_mul:int->int->int) ((int_of_num:num->int)6) (x:int))
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_of_num:num->int)7) (z:int)) =
+((int_divides:int->int->bool) ((int_of_num:num->int)12)
+ ((int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)2))
+  (y:int))
+ ((int_mul:int->int->int) ((int_of_num:num->int)12) (z:int))) /\
+ (int_gt:int->int->bool) ((int_of_num:num->int)0)
+ ((int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)26))
+  (y:int))
+ ((int_add:int->int->int)
+  ((int_mul:int->int->int) ((int_of_num:num->int)12) (z:int))
+ ((int_of_num:num->int)12))) /\
+ (int_divides:int->int->bool) ((int_of_num:num->int)9)
+ ((int_add:int->int->int)
+  ((int_mul:int->int->int)
+   ((int_neg:int->int) ((int_of_num:num->int)2))
+  (y:int))
+ ((int_mul:int->int->int) ((int_of_num:num->int)15) (z:int)))) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?x. x + &1 < &2 * y /\\\n          &3 divides (&4 * x + z) /\\\n          (&6 * x + y + z = &7 * z)"));
+|miz});;
 
-time COOPER_CONV
-     `?x. &5 * x + x + x < x \/
-          (y = &7 - x) /\
-          &33 + z < x /\
-          x + &1 < &2 * y \/
-          &3 divides (&4 * x + z) /\
-          (x + y + z = &7 * z)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1518:0:__miz3_expression_1518_0:0" {miz|parameter y z be int;
+(?(x:int).
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)5) (x:int))
+     ((int_add:int->int->int) (x:int) (x:int)))
+     (x:int) \/
+     (y:int) = (int_sub:int->int->int) ((int_of_num:num->int)7) (x:int) /\
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) ((int_of_num:num->int)33) (z:int))
+     (x:int) /\
+     (int_lt:int->int->bool)
+     ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+     ((int_mul:int->int->int) ((int_of_num:num->int)2) (y:int)) \/
+     (int_divides:int->int->bool) ((int_of_num:num->int)3)
+     ((int_add:int->int->int)
+      ((int_mul:int->int->int) ((int_of_num:num->int)4) (x:int))
+     (z:int)) /\
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_of_num:num->int)7) (z:int)) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "?x. &5 * x + x + x < x \\/\n          (y = &7 - x) /\\\n          &33 + z < x /\\\n          x + &1 < &2 * y \\/\n          &3 divides (&4 * x + z) /\\\n          (x + y + z = &7 * z)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Stamp problem.                                                            *)
 (* ------------------------------------------------------------------------- *)
 
-time COOPER_CONV `!x. x >= &8 ==> ?u v. u >= &0 /\ v >= &0 /\
-                                         (x = &3 * u + &5 * v)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1530:0:__miz3_expression_1530_0:0" {miz|(!(x:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)8)
+     ==> (?(u:int) (v:int).
+              (int_ge:int->int->bool) (u:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (v:int) ((int_of_num:num->int)0) /\
+              (x:int) =
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (u:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)5)
+              (v:int)))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. x >= &8 ==> ?u v. u >= &0 /\\ v >= &0 /\\\n                                         (x = &3 * u + &5 * v)"));
+|miz});;
 
-time COOPER_CONV `!x. x >= &10 ==> ?u v. u >= &0 /\ v >= &0 /\
-                                         (x = &3 * u + &7 * v)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1533:0:__miz3_expression_1533_0:0" {miz|(!(x:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)10)
+     ==> (?(u:int) (v:int).
+              (int_ge:int->int->bool) (u:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (v:int) ((int_of_num:num->int)0) /\
+              (x:int) =
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (u:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)7)
+              (v:int)))) =
+(F:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. x >= &10 ==> ?u v. u >= &0 /\\ v >= &0 /\\\n                                         (x = &3 * u + &7 * v)"));
+|miz});;
 
-time COOPER_CONV `!x. x >= &30 ==> ?u v. u >= &0 /\ v >= &0 /\
-                                         (x = &3 * u + &7 * v)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1536:0:__miz3_expression_1536_0:0" {miz|(!(x:int).
+     (int_ge:int->int->bool) (x:int) ((int_of_num:num->int)30)
+     ==> (?(u:int) (v:int).
+              (int_ge:int->int->bool) (u:int) ((int_of_num:num->int)0) /\
+              (int_ge:int->int->bool) (v:int) ((int_of_num:num->int)0) /\
+              (x:int) =
+              (int_add:int->int->int)
+              ((int_mul:int->int->int) ((int_of_num:num->int)3)
+              (u:int))
+              ((int_mul:int->int->int) ((int_of_num:num->int)7)
+              (v:int)))) =
+(T:bool) [1] by ACCEPT_TAC (time COOPER_CONV
+  (parse_term
+     "!x. x >= &30 ==> ?u v. u >= &0 /\\ v >= &0 /\\\n                                         (x = &3 * u + &7 * v)"));
+|miz});;
 
 (* ------------------------------------------------------------------------- *)
 (* Decision procedures in the style of INT_ARITH and ARITH_RULE.             *)
@@ -5609,13 +7426,21 @@ let COOPER_RULE tm =
 (* Examples.                                                                 *)
 (* ------------------------------------------------------------------------- *)
 
-time INT_COOPER `abs(x) < &1 ==> (x = &0)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1560:0:__miz3_expression_1560_0:0" {miz|parameter x be int;
+(int_lt:int->int->bool) ((int_abs:int->int) (x:int))
+((int_of_num:num->int)1)
+==> (x:int) = (int_of_num:num->int)0 [1] by ACCEPT_TAC (time INT_COOPER (parse_term "abs(x) < &1 ==> (x = &0)"));
+|miz});;
 
-time COOPER_RULE `ODD n ==> 2 * n DIV 2 < n`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1562:0:__miz3_expression_1562_0:0" {miz|parameter n be num;
+(ODD:num->bool) (n:num) ==> 2 * (n:num) DIV 2 < (n:num) [1] by ACCEPT_TAC (time COOPER_RULE (parse_term "ODD n ==> 2 * n DIV 2 < n"));
+|miz});;
 
-time COOPER_RULE `!n. EVEN(n) ==> (2 * n DIV 2 = n)`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1564:0:__miz3_expression_1564_0:0" {miz|!(n:num). (EVEN:num->bool) (n:num) ==> 2 * (n:num) DIV 2 = (n:num) [1] by ACCEPT_TAC (time COOPER_RULE (parse_term "!n. EVEN(n) ==> (2 * n DIV 2 = n)"));
+|miz});;
 
-time COOPER_RULE `!n. ODD n <=> 2 * n DIV 2 < n`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1566:0:__miz3_expression_1566_0:0" {miz|!(n:num). (ODD:num->bool) (n:num) = (2 * (n:num) DIV 2 < (n:num)) [1] by ACCEPT_TAC (time COOPER_RULE (parse_term "!n. ODD n <=> 2 * n DIV 2 < n"));
+|miz});;
 
 (**** This seems quite slow (maybe not very) as well
 time COOPER_RULE `n DIV 3 <= n DIV 2`;;
@@ -5625,4 +7450,7 @@ time COOPER_RULE `n DIV 3 <= n DIV 2`;;
 time COOPER_RULE `!x. ?y. if EVEN x then x = 2 * y else x = 2 * (y - 1) + 1`;;
  ***)
 
-time COOPER_RULE `!n. n >= 8 ==> ?a b. n = 3 * a + 5 * b`;;
+(Miz3_inline.theorem "@binding:Examples/cooper.ml:1576:0:__miz3_expression_1576_0:0" {miz|!(n:num).
+    (n:num) >= 8
+    ==> (?(a:num) (b:num). (n:num) = 3 * (a:num) + 5 * (b:num)) [1] by ACCEPT_TAC (time COOPER_RULE (parse_term "!n. n >= 8 ==> ?a b. n = 3 * a + 5 * b"));
+|miz});;

@@ -23085,9 +23085,15 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* ------------------------------------------------------------------------- *)
 
 let PERMSET_CONV =
-  let pth_empty = prove
+  let pth_empty = Miz3_inline.prove
    (`{p | p permutes {}} = {I}`,
-    REWRITE_TAC[PERMUTES_EMPTY] THEN SET_TAC[])
+    ("@binding:Library/permutations.ml:1509:18:__miz3_local_65403:0", {miz|{(p:?172604->?172604) | (p:?172604->?172604) permutes {}} =
+{(I:?172604->?172604)} [1]
+proof
+  {(p:?172604->?172604) | (p:?172604->?172604) = (I:?172604->?172604)} =
+  {(I:?172604->?172604)} [2] by SET_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [PERMUTES_EMPTY]),2;
+|miz}))
   and pth_cross = SET_RULE
     `IMAGE f {x,y | x IN {} /\ y IN t} = {} /\
      IMAGE f {x,y | x IN (a INSERT s) /\ y IN t} =

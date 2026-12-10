@@ -4,7 +4,7 @@ hide_constant "+";;
 horizon := 0;;
 timeout := 2;; (* John apparently has a faster computer :-) *)
 
-let ROBBINS = thm `;
+let ROBBINS = (Miz3_inline.native_theorem "@binding:miz3/Samples/robbins.ml:7:4:ROBBINS:0" {miz|
 
   let (+) be A->A->A;
   let n be A->A;
@@ -98,7 +98,7 @@ let ROBBINS = thm `;
      .= n(c) by ROB,COM;
   qed by -;
 
-  thus ?c d. n(c+d) = n(c) by -`;;
+  thus ?c d. n(c+d) = n(c) by -|miz});;
 
 timeout := 1;;
 
@@ -107,7 +107,7 @@ timeout := 1;;
 let old_default_prover = !default_prover;;
 default_prover := "REWRITE_TAC",REWRITE_TAC;;
 
-let ROBBINS = thm `;
+let ROBBINS = (Miz3_inline.native_theorem "@binding:miz3/Samples/robbins.ml:110:4:ROBBINS:0" {miz|
 
   let (+) be A->A->A;
   let n be A->A;
@@ -189,7 +189,7 @@ let ROBBINS = thm `;
      .= n(c) by ROB;
   qed by -;
 
-  thus ?c d. n(c+d) = n(c) by MESON_TAC,-`;;
+  thus ?c d. n(c+d) = n(c) by MESON_TAC,-|miz});;
 
 unhide_constant "+";;
 default_prover := old_default_prover;;

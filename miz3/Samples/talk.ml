@@ -34,7 +34,7 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
 
 horizon := 1;;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:8:0:__miz3_expression_8_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/talk.ml:8:0:__miz3_expression_8_0:0" {miz|
 !n. nsum(0..n) (\i. i) = (n*(n + 1)) DIV 2
 proof
   nsum(0..0) (\i. i) = 0 by NSUM_CLAUSES_NUMSEG;
@@ -47,7 +47,7 @@ proof
   end;
 qed by INDUCT_TAC,A1|miz});;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:21:0:__miz3_expression_21_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/talk.ml:21:0:__miz3_expression_21_0:0" {miz|
 now
   (if 1 = 0 then 0 else 0) = (0 * (0 + 1)) DIV 2 [A1] by ARITH_TAC;
   nsum (1..0) (\i. i) = (0 * (0 + 1)) DIV 2 [A2]
@@ -75,7 +75,7 @@ proof
   end;
 qed`;;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:49:0:__miz3_expression_49_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/talk.ml:49:0:__miz3_expression_49_0:0" {miz|
 !n. nsum (1..n) (\i. i) = (n * (n + 1)) DIV 2
 proof
   (if 1 = 0 then 0 else 0) = (0 * (0 + 1)) DIV 2 by ARITH_TAC;
@@ -91,7 +91,7 @@ proof
   qed by ASM_REWRITE_TAC[NSUM_CLAUSES_NUMSEG],A2;
 qed by INDUCT_TAC,A1|miz});;
 
-let NSUM_CLAUSES_NUMSEG' = (Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:65:4:NSUM_CLAUSES_NUMSEG':0" {miz|
+let NSUM_CLAUSES_NUMSEG' = (Miz3_inline.native_theorem "@binding:miz3/Samples/talk.ml:65:4:NSUM_CLAUSES_NUMSEG':0" {miz|
 !s. nsum(0..0) s = s 0 /\ !n. nsum(0..n + 1) s = nsum(0..n) s + s (n + 1)
 proof
   !n. 0 <= SUC n by ARITH_TAC;
@@ -103,7 +103,7 @@ let num_INDUCTION' = (Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:71:4:nu
     ==> (!(n:num). (P:num->bool) (n:num)) [1] by ACCEPT_TAC (REWRITE_RULE [ADD1] num_INDUCTION);
 |miz});;
 
-(Miz3_inline.theorem "@binding:miz3/Samples/talk.ml:73:0:__miz3_expression_73_0:0" {miz|
+(Miz3_inline.native_theorem "@binding:miz3/Samples/talk.ml:73:0:__miz3_expression_73_0:0" {miz|
 !s. (!i. s i = i) ==> !n. nsum(0..n) s = (n*(n + 1)) DIV 2
 proof
   let s be num->num;

@@ -3,10 +3,19 @@
 (* ========================================================================= *)
 
 let frag_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?f:A->int. FINITE {x | ~(f x = &0)}`,
-    EXISTS_TAC `(\x. &0):A->int` THEN
-    REWRITE_TAC[EMPTY_GSPEC; FINITE_EMPTY]) in
+    ("@binding:Library/frag.ml:6:11:__miz3_local_269:0", {miz|?(f:A->int).
+    (FINITE:(A->bool)->bool)
+    {(x:A) | ~((f:A->int) (x:A) = (int_of_num:num->int)0)} [1]
+proof
+  (FINITE:(A->bool)->bool)
+  {(x:A) | ~((\(x:A). (int_of_num:num->int)0) (x:A) =
+             (int_of_num:num->int)0)} [2]
+    by MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [EMPTY_GSPEC; FINITE_EMPTY])));
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "(\\x. &0):A->int")),2;
+|miz})) in
   new_type_definition "frag" ("mk_frag","dest_frag") th;;
 
 let frag_support = new_definition

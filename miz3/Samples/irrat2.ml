@@ -10,7 +10,7 @@ let rational = new_definition
 
 (* ======== Mizar-style version ============================================ *)
 
-let NSQRT_2_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:13:4:NSQRT_2_1:0" {miz|
+let NSQRT_2_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:13:4:NSQRT_2_1:0" {miz|
   !p q. p*p = 2*q*q ==> q = 0
   proof
     exec MATCH_MP_TAC num_WF;
@@ -35,7 +35,7 @@ let NSQRT_2_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:13:4:NSQRT
     q' = 0 by 1,6;
   qed by 5,7,MULT_EQ_0|miz});;
 
-let SQRT_2_IRRATIONAL_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:38:4:SQRT_2_IRRATIONAL_1:0" {miz|
+let SQRT_2_IRRATIONAL_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:38:4:SQRT_2_IRRATIONAL_1:0" {miz|
   ~rational(sqrt(&2))
   proof
     assume rational(sqrt(&2));
@@ -53,7 +53,7 @@ let SQRT_2_IRRATIONAL_1 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:
 
 (* ======== "automatically" converted from John's version ================== *)
 
-let NSQRT_2_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:56:4:NSQRT_2_2:0" {miz|
+let NSQRT_2_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:56:4:NSQRT_2_2:0" {miz|
   now
     now
       let p q be num;
@@ -89,7 +89,7 @@ let NSQRT_2_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:56:4:NSQRT
     thus !p q. p * p = 2 * q * q ==> q = 0 by MATCH_MP_TAC num_WF;
   end|miz});;
 
-let SQRT_2_IRRATIONAL_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:92:4:SQRT_2_IRRATIONAL_2:0" {miz|
+let SQRT_2_IRRATIONAL_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:92:4:SQRT_2_IRRATIONAL_2:0" {miz|
   now
     now
       let p q be num;
@@ -113,7 +113,7 @@ let SQRT_2_IRRATIONAL_2 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:
 
 (* ======== humanized version of John's version ============================ *)
 
-let NSQRT_2_3 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:116:4:NSQRT_2_3:0" {miz|
+let NSQRT_2_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:116:4:NSQRT_2_3:0" {miz|
   !p q. p*p = 2*q*q ==> q = 0
   proof
     set P = \p. !q. p*p = 2*q*q ==> q = 0;
@@ -131,7 +131,7 @@ let NSQRT_2_3 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:116:4:NSQR
     end;
   qed by MATCH_MP_TAC num_WF|miz});;
 
-let SQRT_2_IRRATIONAL_3 = (Miz3_inline.theorem "@binding:miz3/Samples/irrat2.ml:134:4:SQRT_2_IRRATIONAL_3:0" {miz|
+let SQRT_2_IRRATIONAL_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/irrat2.ml:134:4:SQRT_2_IRRATIONAL_3:0" {miz|
   ~rational(sqrt(&2))
   proof
     assume rational(sqrt(&2));

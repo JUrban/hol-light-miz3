@@ -4,7 +4,7 @@ hide_constant "<=";;
 
 horizon := 0;;
 
-let KNASTER_TARSKI = thm `;
+let KNASTER_TARSKI = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:7:4:KNASTER_TARSKI:0" {miz|
   let (<=) be A->A->bool;
   thus !f. (!x y. x <= y /\ y <= x ==> (x = y)) /\
       (!x y z. x <= y /\ y <= z ==> x <= z) /\
@@ -40,7 +40,7 @@ let KNASTER_TARSKI = thm `;
     f(f(a)) <= f(a) by -,monotonicity;
     f(a) IN Y by -,Y_thm;
     a <= f(a) by -,lub;
-  qed by -,Part1,antisymmetry`;;
+  qed by -,Part1,antisymmetry|miz});;
 
 unhide_constant "<=";;
 
@@ -61,7 +61,7 @@ let projective = new_definition
 
 horizon := 1;;
 
-let LEMMA_1 = thm `;
+let LEMMA_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:64:4:LEMMA_1:0" {miz|
   !(ON):Point->Line->bool. projective(ON) ==> !p. ?l. p ON l
 proof
   let (ON) be Point->Line->bool;
@@ -74,9 +74,9 @@ proof
   ~(p = q) \/ ~(p = q');
   consider l such that p ON l by 1;
   take l;
-qed`;;
+qed|miz});;
 
-let LEMMA_2 = thm `;
+let LEMMA_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:79:4:LEMMA_2:0" {miz|
   !(ON):Point->Line->bool. projective(ON)
    ==> !p1 p2 q l l1 l2.
      p1 ON l /\ p2 ON l /\ p1 ON l1 /\ p2 ON l2 /\ q ON l2 /\
@@ -99,9 +99,9 @@ proof
   p1 ON l2 by 7;
   l = l2 by 1,5,6,9,12;
   thus F by 10,11;
-end`;;
+end|miz});;
 
-let PROJECTIVE_DUALITY = thm `;
+let PROJECTIVE_DUALITY = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:104:4:PROJECTIVE_DUALITY:0" {miz|
   !(ON):Point->Line->bool. projective(ON) ==> projective (\l p. p ON l)
 proof
   let (ON) be Point->Line->bool;
@@ -195,7 +195,7 @@ proof
     thus ~(l0 = L2) by 18,24;
     thus p0 ON l0 /\ p0 ON L2 /\ p0 ON L1 by 16,24,23;
   end;
-qed by REWRITE_TAC,5,9,10,projective`;;
+qed by REWRITE_TAC,5,9,10,projective|miz});;
 
 unhide_constant "ON";;
 
@@ -211,9 +211,51 @@ let Point_INDUCT,Point_RECURSION = define_type
  "fano_Point = Point_1 | Point_2 | Point_3 | Point_4 |
                Point_5 | Point_6 | Point_7";;
 
-let Point_DISTINCT = distinctness "fano_Point";;
+let Point_DISTINCT = (Miz3_inline.theorem "@binding:miz3/Samples/other_mizs.ml:214:4:Point_DISTINCT:0" {miz|~((Point_1:fano_Point) = (Point_2:fano_Point)) /\
+~((Point_1:fano_Point) = (Point_3:fano_Point)) /\
+~((Point_1:fano_Point) = (Point_4:fano_Point)) /\
+~((Point_1:fano_Point) = (Point_5:fano_Point)) /\
+~((Point_1:fano_Point) = (Point_6:fano_Point)) /\
+~((Point_1:fano_Point) = (Point_7:fano_Point)) /\
+~((Point_2:fano_Point) = (Point_3:fano_Point)) /\
+~((Point_2:fano_Point) = (Point_4:fano_Point)) /\
+~((Point_2:fano_Point) = (Point_5:fano_Point)) /\
+~((Point_2:fano_Point) = (Point_6:fano_Point)) /\
+~((Point_2:fano_Point) = (Point_7:fano_Point)) /\
+~((Point_3:fano_Point) = (Point_4:fano_Point)) /\
+~((Point_3:fano_Point) = (Point_5:fano_Point)) /\
+~((Point_3:fano_Point) = (Point_6:fano_Point)) /\
+~((Point_3:fano_Point) = (Point_7:fano_Point)) /\
+~((Point_4:fano_Point) = (Point_5:fano_Point)) /\
+~((Point_4:fano_Point) = (Point_6:fano_Point)) /\
+~((Point_4:fano_Point) = (Point_7:fano_Point)) /\
+~((Point_5:fano_Point) = (Point_6:fano_Point)) /\
+~((Point_5:fano_Point) = (Point_7:fano_Point)) /\
+~((Point_6:fano_Point) = (Point_7:fano_Point)) [1] by ACCEPT_TAC (distinctness "fano_Point");
+|miz});;
 
-let Line_DISTINCT = distinctness "fano_Line";;
+let Line_DISTINCT = (Miz3_inline.theorem "@binding:miz3/Samples/other_mizs.ml:216:4:Line_DISTINCT:0" {miz|~((Line_1:fano_Line) = (Line_2:fano_Line)) /\
+~((Line_1:fano_Line) = (Line_3:fano_Line)) /\
+~((Line_1:fano_Line) = (Line_4:fano_Line)) /\
+~((Line_1:fano_Line) = (Line_5:fano_Line)) /\
+~((Line_1:fano_Line) = (Line_6:fano_Line)) /\
+~((Line_1:fano_Line) = (Line_7:fano_Line)) /\
+~((Line_2:fano_Line) = (Line_3:fano_Line)) /\
+~((Line_2:fano_Line) = (Line_4:fano_Line)) /\
+~((Line_2:fano_Line) = (Line_5:fano_Line)) /\
+~((Line_2:fano_Line) = (Line_6:fano_Line)) /\
+~((Line_2:fano_Line) = (Line_7:fano_Line)) /\
+~((Line_3:fano_Line) = (Line_4:fano_Line)) /\
+~((Line_3:fano_Line) = (Line_5:fano_Line)) /\
+~((Line_3:fano_Line) = (Line_6:fano_Line)) /\
+~((Line_3:fano_Line) = (Line_7:fano_Line)) /\
+~((Line_4:fano_Line) = (Line_5:fano_Line)) /\
+~((Line_4:fano_Line) = (Line_6:fano_Line)) /\
+~((Line_4:fano_Line) = (Line_7:fano_Line)) /\
+~((Line_5:fano_Line) = (Line_6:fano_Line)) /\
+~((Line_5:fano_Line) = (Line_7:fano_Line)) /\
+~((Line_6:fano_Line) = (Line_7:fano_Line)) [1] by ACCEPT_TAC (distinctness "fano_Line");
+|miz});;
 
 let fano_incidence =
   [1,1; 1,2; 1,3; 2,1; 2,4; 2,5; 3,1; 3,6; 3,7; 4,2; 4,4;
@@ -230,19 +272,68 @@ let ON = new_definition
  (mk_eq(`((ON):fano_Point->fano_Line->bool) p l`,
         list_mk_disj(map fano_clause fano_incidence)));;
 
-let ON_CLAUSES = prove
+let ON_CLAUSES = Miz3_inline.prove
  (list_mk_conj(allpairs
     (fun i j -> mk_eq(list_mk_comb(`(ON)`,[fano_point i; fano_line j]),
                       if mem (i,j) fano_incidence then `T` else `F`))
     (1--7) (1--7)),
-  REWRITE_TAC[ON; Line_DISTINCT; Point_DISTINCT]);;
+  ("@binding:miz3/Samples/other_mizs.ml:233:4:ON_CLAUSES:0", {miz|((Point_1:fano_Point) ON (Line_1:fano_Line)) = (T:bool) /\
+((Point_1:fano_Point) ON (Line_2:fano_Line)) = (T:bool) /\
+((Point_1:fano_Point) ON (Line_3:fano_Line)) = (T:bool) /\
+((Point_1:fano_Point) ON (Line_4:fano_Line)) = (F:bool) /\
+((Point_1:fano_Point) ON (Line_5:fano_Line)) = (F:bool) /\
+((Point_1:fano_Point) ON (Line_6:fano_Line)) = (F:bool) /\
+((Point_1:fano_Point) ON (Line_7:fano_Line)) = (F:bool) /\
+((Point_2:fano_Point) ON (Line_1:fano_Line)) = (T:bool) /\
+((Point_2:fano_Point) ON (Line_2:fano_Line)) = (F:bool) /\
+((Point_2:fano_Point) ON (Line_3:fano_Line)) = (F:bool) /\
+((Point_2:fano_Point) ON (Line_4:fano_Line)) = (T:bool) /\
+((Point_2:fano_Point) ON (Line_5:fano_Line)) = (T:bool) /\
+((Point_2:fano_Point) ON (Line_6:fano_Line)) = (F:bool) /\
+((Point_2:fano_Point) ON (Line_7:fano_Line)) = (F:bool) /\
+((Point_3:fano_Point) ON (Line_1:fano_Line)) = (T:bool) /\
+((Point_3:fano_Point) ON (Line_2:fano_Line)) = (F:bool) /\
+((Point_3:fano_Point) ON (Line_3:fano_Line)) = (F:bool) /\
+((Point_3:fano_Point) ON (Line_4:fano_Line)) = (F:bool) /\
+((Point_3:fano_Point) ON (Line_5:fano_Line)) = (F:bool) /\
+((Point_3:fano_Point) ON (Line_6:fano_Line)) = (T:bool) /\
+((Point_3:fano_Point) ON (Line_7:fano_Line)) = (T:bool) /\
+((Point_4:fano_Point) ON (Line_1:fano_Line)) = (F:bool) /\
+((Point_4:fano_Point) ON (Line_2:fano_Line)) = (T:bool) /\
+((Point_4:fano_Point) ON (Line_3:fano_Line)) = (F:bool) /\
+((Point_4:fano_Point) ON (Line_4:fano_Line)) = (T:bool) /\
+((Point_4:fano_Point) ON (Line_5:fano_Line)) = (F:bool) /\
+((Point_4:fano_Point) ON (Line_6:fano_Line)) = (T:bool) /\
+((Point_4:fano_Point) ON (Line_7:fano_Line)) = (F:bool) /\
+((Point_5:fano_Point) ON (Line_1:fano_Line)) = (F:bool) /\
+((Point_5:fano_Point) ON (Line_2:fano_Line)) = (T:bool) /\
+((Point_5:fano_Point) ON (Line_3:fano_Line)) = (F:bool) /\
+((Point_5:fano_Point) ON (Line_4:fano_Line)) = (F:bool) /\
+((Point_5:fano_Point) ON (Line_5:fano_Line)) = (T:bool) /\
+((Point_5:fano_Point) ON (Line_6:fano_Line)) = (F:bool) /\
+((Point_5:fano_Point) ON (Line_7:fano_Line)) = (T:bool) /\
+((Point_6:fano_Point) ON (Line_1:fano_Line)) = (F:bool) /\
+((Point_6:fano_Point) ON (Line_2:fano_Line)) = (F:bool) /\
+((Point_6:fano_Point) ON (Line_3:fano_Line)) = (T:bool) /\
+((Point_6:fano_Point) ON (Line_4:fano_Line)) = (T:bool) /\
+((Point_6:fano_Point) ON (Line_5:fano_Line)) = (F:bool) /\
+((Point_6:fano_Point) ON (Line_6:fano_Line)) = (F:bool) /\
+((Point_6:fano_Point) ON (Line_7:fano_Line)) = (T:bool) /\
+((Point_7:fano_Point) ON (Line_1:fano_Line)) = (F:bool) /\
+((Point_7:fano_Point) ON (Line_2:fano_Line)) = (F:bool) /\
+((Point_7:fano_Point) ON (Line_3:fano_Line)) = (T:bool) /\
+((Point_7:fano_Point) ON (Line_4:fano_Line)) = (F:bool) /\
+((Point_7:fano_Point) ON (Line_5:fano_Line)) = (T:bool) /\
+((Point_7:fano_Point) ON (Line_6:fano_Line)) = (T:bool) /\
+((Point_7:fano_Point) ON (Line_7:fano_Line)) = (F:bool) [1] by REWRITE_TAC [ON; Line_DISTINCT; Point_DISTINCT];
+|miz}));;
 
-let FORALL_POINT = thm `;
+let FORALL_POINT = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:240:4:FORALL_POINT:0" {miz|
   !P. (!p. P p) <=> P Point_1 /\ P Point_2 /\ P Point_3 /\ P Point_4 /\
                     P Point_5 /\ P Point_6 /\ P Point_7
-    by Point_INDUCT`;;
+    by Point_INDUCT|miz});;
 
-let EXISTS_POINT = thm `;
+let EXISTS_POINT = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:245:4:EXISTS_POINT:0" {miz|
   !P. (?p. P p) <=> P Point_1 \/ P Point_2 \/ P Point_3 \/ P Point_4 \/
                     P Point_5 \/ P Point_6 \/ P Point_7
 proof
@@ -250,14 +341,14 @@ proof
   ~(?p. P p) <=> ~(P Point_1 \/ P Point_2 \/ P Point_3 \/ P Point_4 \/
                    P Point_5 \/ P Point_6 \/ P Point_7)
     by REWRITE_TAC,DE_MORGAN_THM,NOT_EXISTS_THM,FORALL_POINT;
-qed`;;
+qed|miz});;
 
-let FORALL_LINE = thm `;
+let FORALL_LINE = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:255:4:FORALL_LINE:0" {miz|
   !P. (!p. P p) <=> P Line_1 /\ P Line_2 /\ P Line_3 /\ P Line_4 /\
                     P Line_5 /\ P Line_6 /\ P Line_7
-    by Line_INDUCT`;;
+    by Line_INDUCT|miz});;
 
-let EXISTS_LINE = thm `;
+let EXISTS_LINE = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:260:4:EXISTS_LINE:0" {miz|
   !P. (?p. P p) <=> P Line_1 \/ P Line_2 \/ P Line_3 \/ P Line_4 \/
                     P Line_5 \/ P Line_6 \/ P Line_7
 proof
@@ -265,7 +356,7 @@ proof
   ~(?p. P p) <=> ~(P Line_1 \/ P Line_2 \/ P Line_3 \/ P Line_4 \/
                    P Line_5 \/ P Line_6 \/ P Line_7)
     by REWRITE_TAC,DE_MORGAN_THM,NOT_EXISTS_THM,FORALL_LINE;
-qed;`;;
+qed;|miz});;
 
 let FANO_TAC =
   GEN_REWRITE_TAC DEPTH_CONV
@@ -273,25 +364,25 @@ let FANO_TAC =
   GEN_REWRITE_TAC DEPTH_CONV
    (basic_rewrites() @ [ON_CLAUSES; Point_DISTINCT; Line_DISTINCT]);;
 
-let AXIOM_1 = thm `;
+let AXIOM_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:276:4:AXIOM_1:0" {miz|
   !p p'. ~(p = p') ==> ?l. p ON l /\ p' ON l /\
                            !l'. p ON l' /\ p' ON l' ==> (l' = l)
-    by TIMED_TAC 3 FANO_TAC`;;
+    by TIMED_TAC 3 FANO_TAC|miz});;
 
-let AXIOM_2 = thm `;
-  !l l'. ?p. p ON l /\ p ON l' by FANO_TAC`;;
+let AXIOM_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:281:4:AXIOM_2:0" {miz|
+  !l l'. ?p. p ON l /\ p ON l' by FANO_TAC|miz});;
 
-let AXIOM_3 = thm `;
+let AXIOM_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:284:4:AXIOM_3:0" {miz|
   ?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
              ~(?l. p ON l /\ p' ON l /\ p'' ON l)
-    by TIMED_TAC 2 FANO_TAC`;;
+    by TIMED_TAC 2 FANO_TAC|miz});;
 
-let AXIOM_4 = thm `;
+let AXIOM_4 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:289:4:AXIOM_4:0" {miz|
   !l. ?p p' p''. ~(p = p') /\ ~(p' = p'') /\ ~(p = p'') /\
                  p ON l /\ p' ON l /\ p'' ON l
-    by TIMED_TAC 3 FANO_TAC`;;
+    by TIMED_TAC 3 FANO_TAC|miz});;
 
-let AXIOM_1' = thm `;
+let AXIOM_1' = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:294:4:AXIOM_1':0" {miz|
   !p p' l l'. ~(p = p') /\ p ON l /\ p' ON l /\ p ON l' /\ p' ON l'
               ==> (l' = l)
 proof
@@ -303,9 +394,9 @@ proof
     by 1,AXIOM_1;
   l = l1 by 1,2;
     .= l' by 1,2;
-qed`;;
+qed|miz});;
 
-let LEMMA_1' = thm `;
+let LEMMA_1' = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:308:4:LEMMA_1':0" {miz|
   !O. ?l. O ON l
 proof
   consider p p' p'' such that
@@ -317,9 +408,9 @@ proof
   consider l such that O ON l /\ P ON l /\
     !l'. O ON l' /\ P ON l' ==> (l' = l) [3] by 2,AXIOM_1;
   thus ?l. O ON l by 3;
-end`;;
+end|miz});;
 
-let DUAL_1 = thm `;
+let DUAL_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:322:4:DUAL_1:0" {miz|
   !l l'. ~(l = l') ==> ?p. p ON l /\ p ON l' /\
          !p'. p' ON l /\ p' ON l' ==> (p' = p)
 proof
@@ -329,9 +420,9 @@ proof
   consider p such that p ON l /\ p ON l' [2] by AXIOM_2;
   consider p' such that p' ON l /\ p' ON l' /\ ~(p' = p) [3] by 1,2;
   thus F by 1,2,AXIOM_1';
-end`;;
+end|miz});;
 
-let DUAL_2 = thm `;
+let DUAL_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:334:4:DUAL_2:0" {miz|
   !p p'. ?l. p ON l /\ p' ON l
 proof
   let p p' be fano_Point;
@@ -339,9 +430,9 @@ proof
   (p = p') \/
     ?l. p ON l /\ p' ON l /\
         !l'. p ON l' /\ p' ON l' ==> (l' = l) by AXIOM_1;
-qed by 1`;;
+qed by 1|miz});;
 
-let DUAL_3 = thm `;
+let DUAL_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:344:4:DUAL_3:0" {miz|
   ?l1 l2 l3. ~(l1 = l2) /\ ~(l2 = l3) /\ ~(l1 = l3) /\
              ~(?p. p ON l1 /\ p ON l2 /\ p ON l3)
 proof
@@ -360,9 +451,9 @@ proof
   q = q' by 6,7;
     .= p1 by 2,4,7;
   thus F by 1,3,6;
-end`;;
+end|miz});;
 
-let DUAL_4 = thm `;
+let DUAL_4 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:365:4:DUAL_4:0" {miz|
   !O. ?OP OQ OR. ~(OP = OQ) /\ ~(OQ = OR) /\ ~(OP = OR) /\
                  O ON OP /\ O ON OQ /\ O ON OR
 proof
@@ -391,13 +482,13 @@ proof
   ~(O ON l) by 1,3,5,6,AXIOM_1';
   thus ~(OP = OQ) /\ ~(OQ = OR) /\ ~(OP = OR) /\
        O ON OP /\ O ON OQ /\ O ON OR by 1,3,5,6,8,9,10,AXIOM_1';
-end`;;
+end|miz});;
 
 (* ======== Tutorial/Changing_proof_style.ml =============================== *)
 
 horizon := 1;;
 
-let NSQRT_2_4 = thm `;
+let NSQRT_2_4 = (Miz3_inline.native_theorem "@binding:miz3/Samples/other_mizs.ml:400:4:NSQRT_2_4:0" {miz|
   !p q. p * p = 2 * q * q ==> q = 0
 proof
   !p. (!m. m < p ==> (!q. m * m = 2 * q * q ==> q = 0))
@@ -420,5 +511,5 @@ proof
       q * q = 0 by ARITH_TAC,B;
     qed by NUM_RING;
   end;
-qed by MATCH_MP_TAC,num_WF`;;
+qed by MATCH_MP_TAC,num_WF|miz});;
 

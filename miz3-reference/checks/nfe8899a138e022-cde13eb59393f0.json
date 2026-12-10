@@ -1,9 +1,0 @@
-{
-  "files": {
-    "miz3/Samples/icms.ml": "4360869821713808dd0ff54a6fe92b46cb0c0e5e60806f99be2afe3cee2b006a"
-  },
-  "loads": [
-    "miz3/Samples/icms.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

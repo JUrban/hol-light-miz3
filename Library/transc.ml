@@ -20004,8 +20004,12 @@ let DIFF_TAC =
 (* ------------------------------------------------------------------------- *)
 
 let DIFFERENTIABLE_RULE =
-  let pth = prove
-   (`(f diffl l) x ==> f differentiable x`, MESON_TAC[differentiable]) in
+  let pth = Miz3_inline.prove
+   (`(f diffl l) x ==> f differentiable x`, ("@binding:Library/transc.ml:1241:12:__miz3_local_61867:0", {miz|parameter l x be real;
+parameter f be real->real;
+((f:real->real) diffl (l:real)) (x:real)
+==> (f:real->real) differentiable (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (MESON_TAC [differentiable])));
+|miz})) in
   let match_pth = MATCH_MP pth in
   fun tm ->
     let tb,y = dest_comb tm in
@@ -20019,9 +20023,12 @@ let DIFFERENTIABLE_CONV = EQT_INTRO o DIFFERENTIABLE_RULE;;
 (* ------------------------------------------------------------------------- *)
 
 let CONTINUOUS_RULE =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!f x. f differentiable x ==> f contl x`,
-    MESON_TAC[differentiable; DIFF_CONT]) in
+    ("@binding:Library/transc.ml:1256:12:__miz3_local_62427:0", {miz|!(f:real->real) (x:real).
+    (f:real->real) differentiable (x:real)
+    ==> (f:real->real) contl (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (MESON_TAC [differentiable; DIFF_CONT])));
+|miz})) in
   let match_pth = PART_MATCH rand pth in
   fun tm ->
    let th1 = match_pth tm in
@@ -23606,10 +23613,21 @@ qed by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC
      parse_term "sqrt(x)"] DIFF_INVERSE_LT)),2,12;
 |miz}));;
 
-let DIFF_SQRT_COMPOSITE = prove
+let DIFF_SQRT_COMPOSITE = Miz3_inline.prove
  (`!g m x. (g diffl m)(x) /\ &0 < g x
            ==> ((\x. sqrt(g x)) diffl (inv(&2 * sqrt(g x)) * m))(x)`,
-  SIMP_TAC[DIFF_CHAIN; DIFF_SQRT]) in
+  ("@binding:Library/transc.ml:1802:26:__miz3_local_86336:0", {miz|!(g:real->real) (m:real) (x:real).
+    ((g:real->real) diffl (m:real)) (x:real) /\
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((g:real->real) (x:real))
+    ==> ((\(x:real). (sqrt:real->real) ((g:real->real) (x:real))) diffl
+         (real_mul:real->real->real)
+         ((real_inv:real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)2)
+         ((sqrt:real->real) ((g:real->real) (x:real)))))
+         (m:real))
+        (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (SIMP_TAC [DIFF_CHAIN; DIFF_SQRT])));
+|miz})) in
 add_to_diff_net (SPEC_ALL DIFF_SQRT_COMPOSITE);;
 
 (* ------------------------------------------------------------------------ *)
@@ -36214,10 +36232,23 @@ qed
   by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (DIFF_CONV (parse_term "\\x. sin(x) / cos(x)"))),2,8;
 |miz}));;
 
-let DIFF_TAN_COMPOSITE = prove
+let DIFF_TAN_COMPOSITE = Miz3_inline.prove
  (`(g diffl m)(x) /\ ~(cos(g x) = &0)
    ==> ((\x. tan(g x)) diffl (inv(cos(g x) pow 2) * m))(x)`,
-  ASM_SIMP_TAC[DIFF_CHAIN; DIFF_TAN]) in
+  ("@binding:Library/transc.ml:2660:25:__miz3_local_126493:0", {miz|parameter g be real->real;
+parameter m x be real;
+((g:real->real) diffl (m:real)) (x:real) /\
+~((cos:real->real) ((g:real->real) (x:real)) =
+  (real_of_num:num->real)0)
+==> ((\(x:real). (tan:real->real) ((g:real->real) (x:real))) diffl
+     (real_mul:real->real->real)
+     ((real_inv:real->real)
+     ((real_pow:real->num->real)
+      ((cos:real->real) ((g:real->real) (x:real)))
+     2))
+     (m:real))
+    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_TAN])));
+|miz})) in
 add_to_diff_net DIFF_TAN_COMPOSITE;;
 
 let TAN_TOTAL_LEMMA = Miz3_inline.prove(
@@ -41107,9 +41138,19 @@ qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "(atn diffl (inv(&1 + (x
   MP_TAC),35,36;
 |miz}));;
 
-let DIFF_ATN_COMPOSITE = prove
+let DIFF_ATN_COMPOSITE = Miz3_inline.prove
  (`(g diffl m)(x) ==> ((\x. atn(g x)) diffl (inv(&1 + (g x) pow 2) * m))(x)`,
-  ASM_SIMP_TAC[DIFF_CHAIN; DIFF_ATN]) in
+  ("@binding:Library/transc.ml:3077:25:__miz3_local_146043:0", {miz|parameter g be real->real;
+parameter m x be real;
+((g:real->real) diffl (m:real)) (x:real)
+==> ((\(x:real). (atn:real->real) ((g:real->real) (x:real))) diffl
+     (real_mul:real->real->real)
+     ((real_inv:real->real)
+     ((real_add:real->real->real) ((real_of_num:num->real)1)
+     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2)))
+     (m:real))
+    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ATN])));
+|miz})) in
 add_to_diff_net DIFF_ATN_COMPOSITE;;
 
 (* ------------------------------------------------------------------------- *)
@@ -42454,10 +42495,26 @@ qed
   by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP DIFF_ASN_COS))),2,19;
 |miz}));;
 
-let DIFF_ASN_COMPOSITE = prove
+let DIFF_ASN_COMPOSITE = Miz3_inline.prove
  (`(g diffl m)(x) /\ -- &1 < g(x) /\ g(x) < &1
    ==> ((\x. asn(g x)) diffl (inv(sqrt (&1 - g(x) pow 2)) * m))(x)`,
-  ASM_SIMP_TAC[DIFF_CHAIN; DIFF_ASN]) in
+  ("@binding:Library/transc.ml:3223:25:__miz3_local_151989:0", {miz|parameter g be real->real;
+parameter m x be real;
+((g:real->real) diffl (m:real)) (x:real) /\
+(real_lt:real->real->bool)
+((real_neg:real->real) ((real_of_num:num->real)1))
+((g:real->real) (x:real)) /\
+(real_lt:real->real->bool) ((g:real->real) (x:real))
+((real_of_num:num->real)1)
+==> ((\(x:real). (asn:real->real) ((g:real->real) (x:real))) diffl
+     (real_mul:real->real->real)
+     ((real_inv:real->real)
+     ((sqrt:real->real)
+     ((real_sub:real->real->real) ((real_of_num:num->real)1)
+     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2))))
+     (m:real))
+    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ASN])));
+|miz})) in
 add_to_diff_net DIFF_ASN_COMPOSITE;;
 
 (* ------------------------------------------------------------------------- *)
@@ -43476,10 +43533,27 @@ qed
   by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP DIFF_ACS_SIN))),2,22;
 |miz}));;
 
-let DIFF_ACS_COMPOSITE = prove
+let DIFF_ACS_COMPOSITE = Miz3_inline.prove
  (`(g diffl m)(x) /\ -- &1 < g(x) /\ g(x) < &1
    ==> ((\x. acs(g x)) diffl (--inv(sqrt(&1 - g(x) pow 2)) * m))(x)`,
-  ASM_SIMP_TAC[DIFF_CHAIN; DIFF_ACS]) in
+  ("@binding:Library/transc.ml:3317:25:__miz3_local_156220:0", {miz|parameter g be real->real;
+parameter m x be real;
+((g:real->real) diffl (m:real)) (x:real) /\
+(real_lt:real->real->bool)
+((real_neg:real->real) ((real_of_num:num->real)1))
+((g:real->real) (x:real)) /\
+(real_lt:real->real->bool) ((g:real->real) (x:real))
+((real_of_num:num->real)1)
+==> ((\(x:real). (acs:real->real) ((g:real->real) (x:real))) diffl
+     (real_mul:real->real->real)
+     ((real_neg:real->real)
+     ((real_inv:real->real)
+     ((sqrt:real->real)
+     ((real_sub:real->real->real) ((real_of_num:num->real)1)
+     ((real_pow:real->num->real) ((g:real->real) (x:real)) 2)))))
+     (m:real))
+    (x:real) [1] by MIZ3_HOL_UNREDUCED (fun () -> (fun _ -> (ASM_SIMP_TAC [DIFF_CHAIN; DIFF_ACS])));
+|miz})) in
 add_to_diff_net DIFF_ACS_COMPOSITE;;
 
 (* ------------------------------------------------------------------------- *)
@@ -81925,9 +81999,14 @@ let INTEGRABLE_SUBINTERVAL = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let INTEGRABLE_RULE =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(!x. f contl x) ==> integrable(a,b) f`,
-    MESON_TAC[INTEGRABLE_CONTINUOUS]) in
+    ("@binding:Library/transc.ml:5380:12:__miz3_local_256542:0", {miz|parameter a b be real;
+parameter f be real->real;
+(!(x:real). (f:real->real) contl (x:real))
+==> (integrable:real#real->(real->real)->bool) ((a:real),(b:real))
+    (f:real->real) [1] by MESON_TAC [INTEGRABLE_CONTINUOUS];
+|miz})) in
   let match_pth = PART_MATCH rand pth
   and forsimp = GEN_REWRITE_RULE LAND_CONV [FORALL_SIMP] in
   fun tm ->
@@ -91959,12 +92038,46 @@ qed
 (* Version for ln(1 +/- x).                                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let DIFF_LN_COMPOSITE = prove
+let DIFF_LN_COMPOSITE = Miz3_inline.prove
  (`!g m x. (g diffl m)(x) /\ &0 < g x
            ==> ((\x. ln(g x)) diffl (inv(g x) * m))(x)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC DIFF_CHAIN THEN
-  ASM_REWRITE_TAC[] THEN MATCH_MP_TAC DIFF_LN THEN
-  ASM_REWRITE_TAC[]) in
+  ("@binding:Library/transc.ml:5860:24:__miz3_local_280699:0", {miz|!(g:real->real) (m:real) (x:real).
+    ((g:real->real) diffl (m:real)) (x:real) /\
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((g:real->real) (x:real))
+    ==> ((\(x:real). (ln:real->real) ((g:real->real) (x:real))) diffl
+         (real_mul:real->real->real)
+         ((real_inv:real->real) ((g:real->real) (x:real)))
+         (m:real))
+        (x:real) [1]
+proof
+  !(g:real->real) (m:real) (x:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((g:real->real) (x:real))
+      ==> ((g:real->real) diffl (m:real)) (x:real)
+      ==> ((\(x:real). (ln:real->real) ((g:real->real) (x:real))) diffl
+           (real_mul:real->real->real)
+           ((real_inv:real->real) ((g:real->real) (x:real)))
+           (m:real))
+          (x:real) [2]
+  proof
+    let g be real->real;
+    let m x be real;
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           ((g:real->real) (x:real)) [3];
+    assume ((g:real->real) diffl (m:real)) (x:real) [4];
+    ((ln:real->real) diffl
+     (real_inv:real->real) ((g:real->real) (x:real)))
+    ((g:real->real) (x:real)) [5]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIFF_LN),4,3,3;
+    ((ln:real->real) diffl
+     (real_inv:real->real) ((g:real->real) (x:real)))
+    ((g:real->real) (x:real)) /\
+    ((g:real->real) diffl (m:real)) (x:real) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,3,5;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIFF_CHAIN),4,3,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
 add_to_diff_net (SPEC_ALL DIFF_LN_COMPOSITE);;
 
 let MCLAURIN_LN_POS = Miz3_inline.prove

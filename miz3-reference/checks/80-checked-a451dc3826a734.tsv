@@ -1,0 +1,4 @@
+@binding:miz3/Samples/lagrange.ml:118:4:UNIONS_FINITE:0	checked
+@binding:miz3/Samples/lagrange.ml:137:4:CARD_UNIONS_EQUAL:0	checked
+@binding:miz3/Samples/lagrange.ml:157:4:BIJECTION_CARD_EQ:0	checked
+@binding:miz3/Samples/lagrange.ml:169:4:LAGRANGE:0	checked

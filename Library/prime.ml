@@ -20059,9 +20059,14 @@ qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
 
 let DIVIDES_CONV =
   let pth_0 = SPEC `b:num` DIVIDES_ZERO
-  and pth_1 = prove
+  and pth_1 = Miz3_inline.prove
    (`~(a = 0) ==> (a divides b <=> (b MOD a = 0))`,
-    REWRITE_TAC[DIVIDES_MOD])
+    ("@binding:Library/prime.ml:2363:14:__miz3_local_98403:0", {miz|parameter b a be num;
+~((a:num) = 0)
+==> (num_divides:num->num->bool) (a:num) (b:num) =
+    (b:num) MOD (a:num) =
+    0 [1] by REWRITE_TAC [DIVIDES_MOD];
+|miz}))
   and a_tm = `a:num` and b_tm = `b:num` and zero_tm = `0`
   and dest_divides = dest_binop `(divides)` in
   fun tm ->
@@ -20078,18 +20083,39 @@ let DIVIDES_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let COPRIME_CONV =
-  let pth_yes_l = prove
+  let pth_yes_l = Miz3_inline.prove
    (`(m * x = n * y + 1) ==> (coprime(m,n) <=> T)`,
-    MESON_TAC[coprime; DIVIDES_RMUL; DIVIDES_ADD_REVR; DIVIDES_ONE])
-  and pth_yes_r = prove
+    ("@binding:Library/prime.ml:2382:18:__miz3_local_99220:0", {miz|parameter x y m n be num;
+(m:num) * (x:num) = (n:num) * (y:num) + 1
+==> (num_coprime:num#num->bool) ((m:num),(n:num)) = (T:bool) [1] by MESON_TAC [coprime; DIVIDES_RMUL; DIVIDES_ADD_REVR; DIVIDES_ONE];
+|miz}))
+  and pth_yes_r = Miz3_inline.prove
    (`(m * x = n * y + 1) ==> (coprime(n,m) <=> T)`,
-    MESON_TAC[coprime; DIVIDES_RMUL; DIVIDES_ADD_REVR; DIVIDES_ONE])
-  and pth_no = prove
+    ("@binding:Library/prime.ml:2385:18:__miz3_local_99365:0", {miz|parameter x y n m be num;
+(m:num) * (x:num) = (n:num) * (y:num) + 1
+==> (num_coprime:num#num->bool) ((n:num),(m:num)) = (T:bool) [1] by MESON_TAC [coprime; DIVIDES_RMUL; DIVIDES_ADD_REVR; DIVIDES_ONE];
+|miz}))
+  and pth_no = Miz3_inline.prove
    (`(m = x * d) /\ (n = y * d) /\ ~(d = 1) ==> (coprime(m,n) <=> F)`,
-    REWRITE_TAC[coprime; divides] THEN MESON_TAC[MULT_AC])
-  and pth_oo = prove
+    ("@binding:Library/prime.ml:2388:15:__miz3_local_99507:0", {miz|parameter x y d m n be num;
+(m:num) = (x:num) * (d:num) /\
+(n:num) = (y:num) * (d:num) /\
+~((d:num) = 1)
+==> (num_coprime:num#num->bool) ((m:num),(n:num)) = (F:bool) [1]
+proof
+  (m:num) = (x:num) * (d:num) /\
+  (n:num) = (y:num) * (d:num) /\
+  ~((d:num) = 1)
+  ==> ~(!(d:num).
+            (?(x:num). (m:num) = (d:num) * (x:num)) /\
+            (?(x:num). (n:num) = (d:num) * (x:num))
+            ==> (d:num) = 1) [2] by MESON_TAC [MULT_AC];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [coprime; divides]),2;
+|miz}))
+  and pth_oo = Miz3_inline.prove
    (`coprime(0,0) <=> F`,
-    MESON_TAC[coprime; DIVIDES_REFL; NUM_REDUCE_CONV `1 = 0`])
+    ("@binding:Library/prime.ml:2391:15:__miz3_local_99658:0", {miz|(num_coprime:num#num->bool) (0,0) = (F:bool) [1] by MESON_TAC [coprime; DIVIDES_REFL; NUM_REDUCE_CONV (parse_term "1 = 0")];
+|miz}))
   and m_tm = `m:num` and n_tm = `n:num`
   and x_tm = `x:num` and y_tm = `y:num`
   and d_tm = `d:num` and coprime_tm = `coprime` in
@@ -20126,19 +20152,60 @@ let COPRIME_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let GCD_CONV =
-  let pth0 = prove(`gcd(0,0) = 0`,REWRITE_TAC[GCD_0]) in
-  let pth1 = prove
+  let pth0 = Miz3_inline.prove(`gcd(0,0) = 0`,("@binding:Library/prime.ml:2430:13:__miz3_local_101201:0", {miz|(num_gcd:num#num->num) (0,0) = 0 [1] by REWRITE_TAC [GCD_0];
+|miz})) in
+  let pth1 = Miz3_inline.prove
    (`!m n x y d m' n'.
       (m * x = n * y + d) /\ (m = m' * d) /\ (n = n' * d) ==> (gcd(m,n) = d)`,
-    REPEAT GEN_TAC THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-    CONV_TAC(RAND_CONV SYM_CONV) THEN ASM_REWRITE_TAC[GSYM GCD_UNIQUE] THEN
-    ASM_MESON_TAC[DIVIDES_LMUL; DIVIDES_RMUL;
-                  DIVIDES_ADD_REVR; DIVIDES_REFL]) in
-  let pth2 = prove
+    ("@binding:Library/prime.ml:2431:13:__miz3_local_101258:0", {miz|!(m:num) (n:num) (x:num) (y:num) (d:num) (m':num) (n':num).
+    (m:num) * (x:num) = (n:num) * (y:num) + (d:num) /\
+    (m:num) = (m':num) * (d:num) /\
+    (n:num) = (n':num) * (d:num)
+    ==> (num_gcd:num#num->num) ((m:num),(n:num)) = (d:num) [1]
+proof
+  !(x:num) (y:num) (m':num) (n':num) (m:num) (n:num) (d:num).
+      (m:num) * (x:num) = (n:num) * (y:num) + (d:num) /\
+      (m:num) = (m':num) * (d:num) /\
+      (n:num) = (n':num) * (d:num)
+      ==> (num_gcd:num#num->num) ((m:num),(n:num)) = (d:num) [2]
+  proof
+    let x y m' n' m n d be num;
+    (n:num) = (n':num) * (d:num)
+    ==> (m:num) = (m':num) * (d:num)
+    ==> (m:num) * (x:num) = (n:num) * (y:num) + (d:num)
+    ==> (num_gcd:num#num->num) ((m:num),(n:num)) = (d:num) [3]
+    proof
+      assume (n:num) = (n':num) * (d:num) [4];
+      assume (m:num) = (m':num) * (d:num) [5];
+      ((m':num) * (d:num)) * (x:num) =
+      ((n':num) * (d:num)) * (y:num) + (d:num)
+      ==> ((num_divides:num->num->bool) (d:num) ((m':num) * (d:num)) /\
+           (num_divides:num->num->bool) (d:num) ((n':num) * (d:num))) /\
+          (!(e:num).
+               (num_divides:num->num->bool) (e:num)
+               ((m':num) * (d:num)) /\
+               (num_divides:num->num->bool) (e:num)
+               ((n':num) * (d:num))
+               ==> (num_divides:num->num->bool) (e:num) (d:num)) [6]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [DIVIDES_LMUL; DIVIDES_RMUL; DIVIDES_ADD_REVR; DIVIDES_REFL]),5,4;
+      (m:num) * (x:num) = (n:num) * (y:num) + (d:num)
+      ==> (d:num) = (num_gcd:num#num->num) ((m:num),(n:num)) [7]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM GCD_UNIQUE]),5,4,6;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (CONV_TAC (RAND_CONV SYM_CONV)),5,4,7;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC)),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz})) in
+  let pth2 = Miz3_inline.prove
    (`!m n x y d m' n'.
        (n * y = m * x + d) /\ (m = m' * d) /\ (n = n' * d) ==> (gcd(m,n) = d)`,
-    MESON_TAC[pth1; GCD_SYM]) in
+    ("@binding:Library/prime.ml:2439:13:__miz3_local_101640:0", {miz|!(m:num) (n:num) (x:num) (y:num) (d:num) (m':num) (n':num).
+    (n:num) * (y:num) = (m:num) * (x:num) + (d:num) /\
+    (m:num) = (m':num) * (d:num) /\
+    (n:num) = (n':num) * (d:num)
+    ==> (num_gcd:num#num->num) ((m:num),(n:num)) = (d:num) [1] by exec_tactic "let pth1 =\n  Miz3_import_facts.get\n    \"@binding:Library/prime.ml:2431:13:__miz3_local_101258:0\" in\nMESON_TAC [pth1; GCD_SYM]";
+|miz})) in
   let gcd_tm = `gcd` in
   let rec bezout (m,n) =
     if m =/ num 0 then (num 0,num 1) else if n =/ num 0 then (num 1,num 0)

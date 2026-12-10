@@ -96,10 +96,30 @@ let CASES_CONV =
     cc;;
 
 let QE_SIMPLIFY_CONV =
-  let NOT_EXISTS_UNIQUE_THM = prove
+  let NOT_EXISTS_UNIQUE_THM = Miz3_inline.prove
    (`~(?!x. P x) <=> (!x. ~P x) \/ ?x x'. P x /\ P x' /\ ~(x = x')`,
-    REWRITE_TAC[EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM] THEN
-    REWRITE_TAC[NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC]) in
+    ("@binding:Examples/dlo.ml:99:30:__miz3_local_2783:0", {miz|parameter P be ?143122->bool;
+~(?!(x:?143122). (P:?143122->bool) (x:?143122)) =
+((!(x:?143122). ~(P:?143122->bool) (x:?143122)) \/
+ (?(x:?143122) (x':?143122).
+      (P:?143122->bool) (x:?143122) /\
+      (P:?143122->bool) (x':?143122) /\
+      ~((x:?143122) = (x':?143122)))) [1]
+proof
+  ((!(x:?143122). ~(P:?143122->bool) (x:?143122)) \/
+   ~(!(x:?143122) (x':?143122).
+         (P:?143122->bool) (x:?143122) /\
+         (P:?143122->bool) (x':?143122)
+         ==> (x:?143122) = (x':?143122))) =
+  ((!(x:?143122). ~(P:?143122->bool) (x:?143122)) \/
+   (?(x:?143122) (x':?143122).
+        (P:?143122->bool) (x:?143122) /\
+        (P:?143122->bool) (x':?143122) /\
+        ~((x:?143122) = (x':?143122)))) [2]
+    by REWRITE_TAC [NOT_FORALL_THM; NOT_IMP; CONJ_ASSOC];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM; DE_MORGAN_THM; NOT_EXISTS_THM]),2;
+|miz})) in
   let tauts =
     [TAUT `~(~p) <=> p`;
      TAUT `~(p /\ q) <=> ~p \/ ~q`;
@@ -713,19 +733,34 @@ let DLO_EQ_CONV fm =
 (* ------------------------------------------------------------------------- *)
 
 let eq_triv_conv =
-  let pth_triv = prove
+  let pth_triv = Miz3_inline.prove
    (`((?x. x = x) <=> T) /\
      ((?x. x = t) <=> T) /\
      ((?x. t = x) <=> T) /\
      ((?x. (x = t) /\ P x) <=> P t) /\
      ((?x. (t = x) /\ P x) <=> P t)`,
-    MESON_TAC[]) in
+    ("@binding:Examples/dlo.ml:311:17:__miz3_local_11111:0", {miz|parameter P be ?143669->bool;
+parameter t be ?143669;
+(?(x:?143617). (x:?143617) = (x:?143617)) = (T:bool) /\
+(?(x:?143669). (x:?143669) = (t:?143669)) = (T:bool) /\
+(?(x:?143669). (t:?143669) = (x:?143669)) = (T:bool) /\
+(?(x:?143669).
+     (x:?143669) = (t:?143669) /\ (P:?143669->bool) (x:?143669)) =
+(P:?143669->bool) (t:?143669) /\
+(?(x:?143669).
+     (t:?143669) = (x:?143669) /\ (P:?143669->bool) (x:?143669)) =
+(P:?143669->bool) (t:?143669) [1] by MESON_TAC [];
+|miz})) in
   GEN_REWRITE_CONV I [pth_triv]
 
 and eq_refl_conv =
-  let pth_refl = prove
+  let pth_refl = Miz3_inline.prove
    (`(?x. (x = x) /\ P x) <=> (?x. P x)`,
-    MESON_TAC[]) in
+    ("@binding:Examples/dlo.ml:321:17:__miz3_local_11367:0", {miz|parameter P be ?143687->bool;
+(?(x:?143687).
+     (x:?143687) = (x:?143687) /\ (P:?143687->bool) (x:?143687)) =
+(?(x:?143687). (P:?143687->bool) (x:?143687)) [1] by MESON_TAC [];
+|miz})) in
   GEN_REWRITE_CONV I [pth_refl]
 
 and lt_refl_conv =

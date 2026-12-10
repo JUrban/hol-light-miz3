@@ -2,7 +2,7 @@
 
 horizon := 0;;
 
-let FORSTER_PUZZLE_1 = thm `;
+let FORSTER_PUZZLE_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:5:4:FORSTER_PUZZLE_1:0" {miz|
   let f be num->num;
   thus (!n. f(n + 1) > f(f(n))) ==> !n. f(n) = n
   proof
@@ -27,7 +27,7 @@ let FORSTER_PUZZLE_1 = thm `;
           by -,4,LT_LE,LE_0,LTE_TRANS,LE_SUC_LT;
       end;
     qed by INDUCT_TAC,-,5;
-  qed by -,1,2,LE_ANTISYM,ADD_CLAUSES,LT_SUC_LE`;;
+  qed by -,1,2,LE_ANTISYM,ADD_CLAUSES,LT_SUC_LE|miz});;
 
 (* ======== long-winded informal proof ===================================== *)
 
@@ -154,7 +154,7 @@ sketch_mode := false;;
 
 horizon := 1;;
 
-let FORSTER_PUZZLE_2 = thm `;
+let FORSTER_PUZZLE_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:157:4:FORSTER_PUZZLE_2:0" {miz|
   let f be num->num;
   assume !n. f(f(n)) < f(n + 1) [1];
   thus !n. f(n) = n
@@ -201,13 +201,13 @@ let FORSTER_PUZZLE_2 = thm `;
     f(f(n)) < f(n + 1) by 1;
     f(n) < n + 1 by 9;
     thus f(n) = n by ARITH_TAC,8;
-  end`;;
+  end|miz});;
 
 (* ======== ... and a slightly compressed version ========================== *)
 
 horizon := 1;;
 
-let FORSTER_PUZZLE_3 = thm `;
+let FORSTER_PUZZLE_3 = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:0" {miz|
   let f be num->num;
   assume !n. f(f(n)) < f(n + 1) [1];
   !n. n <= f(n) [2]
@@ -232,7 +232,7 @@ let FORSTER_PUZZLE_3 = thm `;
   !m n. m < n ==> f(m) < f(n) by LT_TRANS,
     SPEC (parse_term "\\m n. (f:num->num)(m) < f(n)") TRANSITIVE_STEPWISE_LT;
   !m n. f(m) < f(n) ==> m < n by LE_LT,NOT_LE;
-  thus !n. f(n) = n by 1,2,ADD1,LE_ANTISYM,LT_SUC_LE`;;
+  thus !n. f(n) = n by 1,2,ADD1,LE_ANTISYM,LT_SUC_LE|miz});;
 
 (* ======== Mizar formalization from the formal proof sketch =============== *)
 
@@ -312,7 +312,7 @@ end;
 
 horizon := 0;;
 
-let FORSTER_PUZZLE_4 = thm `;
+let FORSTER_PUZZLE_4 = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:315:4:FORSTER_PUZZLE_4:0" {miz|
   !f. (!n. f(f(n)) < f(n + 1)) ==> !n. f(n) = n
 proof
   let f be num->num;
@@ -360,20 +360,20 @@ proof
   f(n) < n + 1 by -,10;
   n <= f(n) /\ f(n) <= n by -,2,ADD1,LT_SUC_LE;
   thus thesis by ARITH_TAC,-;
-end`;;
+end|miz});;
 
 (* ======== formalization following Tobias & Sean's version ================ *)
 
 horizon := 3;;
 
-let num_MONO_LT_SUC = thm `;
+let num_MONO_LT_SUC = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:369:4:num_MONO_LT_SUC:0" {miz|
   let f be num->num;
   assume !n. f(n) < f(SUC n);
   !n m. m < n ==> f(m) < f(n) by LT_TRANS,
     SPEC (parse_term "\\m n. (f:num->num)(m) < f(n)") TRANSITIVE_STEPWISE_LT;
-  thus !n m. m < n <=> f(m) < f(n) by LE_LT,NOT_LE`;;
+  thus !n m. m < n <=> f(m) < f(n) by LE_LT,NOT_LE|miz});;
 
-let FORSTER_PUZZLE_5 = thm `;
+let FORSTER_PUZZLE_5 = (Miz3_inline.native_theorem "@binding:miz3/Samples/forster.ml:376:4:FORSTER_PUZZLE_5:0" {miz|
   let f be num->num;
   assume !n. f(f(n)) < f(SUC(n));
   !n m. n <= m ==> n <= f(m)
@@ -385,5 +385,5 @@ let FORSTER_PUZZLE_5 = thm `;
     !m. 0 <= m ==> 0 <= f(m);
   qed by INDUCT_TAC;
   !n. f(n) < f(SUC n) by LE_REFL,LET_TRANS;
-  thus !n. f(n) = n by num_MONO_LT_SUC,LT_SUC_LE,LE_ANTISYM`;;
+  thus !n. f(n) = n by num_MONO_LT_SUC,LT_SUC_LE,LE_ANTISYM|miz});;
 

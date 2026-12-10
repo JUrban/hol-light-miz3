@@ -17,7 +17,7 @@ let subgroup = new_definition
 
 horizon := 1;;
 
-let GROUP_LAGRANGE_COSETS = thm `;
+let GROUP_LAGRANGE_COSETS = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange1.ml:20:4:GROUP_LAGRANGE_COSETS:0" {miz|
   !g h (**) i e.
        group(g,(**),i,e:A) /\ subgroup h (g,(**),i,e) /\ FINITE g
        ==> ?q. CARD g = CARD q * CARD h /\
@@ -214,13 +214,13 @@ proof exec REWRITE_TAC[group; subgroup; SUBSET];
     FINITE {(a,x) | a IN q /\ x IN h} by FINITE_PRODUCT;
   qed by MATCH_MP_TAC CARD_IMAGE_INJ,47;
     .= CARD q * CARD h by 6,12,40,46,CARD_PRODUCT,FINITE_SUBSET,SUBSET;
-qed by 29`;;
+qed by 29|miz});;
 
-let GROUP_LAGRANGE = thm `;
+let GROUP_LAGRANGE = (Miz3_inline.native_theorem "@binding:miz3/Samples/lagrange1.ml:219:4:GROUP_LAGRANGE:0" {miz|
   !g h (**) i e.
        group (g,( ** ),i,e:A) /\ subgroup h (g,(**),i,e) /\ FINITE g
        ==> CARD h divides CARD g
-  by GROUP_LAGRANGE_COSETS,DIVIDES_LMUL,DIVIDES_REFL`;;
+  by GROUP_LAGRANGE_COSETS,DIVIDES_LMUL,DIVIDES_REFL|miz});;
 
 (* ======== and formal proof sketch derived from this translation ========== *)
 

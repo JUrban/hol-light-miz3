@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Examples/dlo.ml": "c9af62f7291aabb329bc657eb741dedf94f4ce7cdf0b0c8557e7555800bf3728"
-  },
-  "loads": [
-    "Examples/dlo.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

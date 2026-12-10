@@ -58,9 +58,15 @@ let SELECT_INTRO =
 
 let EXT =
   let f = `f:A->B` and g = `g:A->B` in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(!x. (f:A->B) x = g x) ==> (f = g)`,
-    MATCH_ACCEPT_TAC EQ_EXT) in
+    ("@binding:Examples/hol88.ml:61:12:__miz3_local_2335:0", {miz|parameter f g be A->B;
+((((==>) :bool->bool->bool)
+  (((!) :(A->bool)->bool)
+   (\(x :A).
+    ((((=) :B->B->bool) ((f :A->B) (x :A))) ((g :A->B) (x :A))))))
+ ((((=) :(A->B)->(A->B)->bool) (f :A->B)) (g :A->B))) [1] by MATCH_ACCEPT_TAC EQ_EXT;
+|miz})) in
   fun th ->
     try let x,bod = dest_forall(concl th) in
         let l,r = dest_eq bod in

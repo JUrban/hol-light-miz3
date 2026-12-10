@@ -1,6 +1,6 @@
 horizon := 0;;
 
-let SUC_INJ_1 = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:3:4:SUC_INJ_1:0" {miz|
+let SUC_INJ_1 = (Miz3_inline.native_theorem "@binding:miz3/Samples/luxury.ml:3:4:SUC_INJ_1:0" {miz|
   now
     now [1]
       let m n be num;
@@ -61,7 +61,7 @@ let SUC_INJ_1 = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:3:4:SUC_IN
   end;
 |miz});;
 
-let SUC_INJ_2 = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:64:4:SUC_INJ_2:0" {miz|
+let SUC_INJ_2 = (Miz3_inline.native_theorem "@binding:miz3/Samples/luxury.ml:64:4:SUC_INJ_2:0" {miz|
   !m n. SUC m = SUC n <=> m = n [1]
   proof
     let m n be num;
@@ -109,7 +109,7 @@ let SUC_INJ_2 = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:64:4:SUC_I
     m = n [14] by EQ_TAC from 2,12;
   qed by REWRITE_TAC[SUC_DEF] from 14;|miz});;
 
-let num_INDUCTION_ = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:112:4:num_INDUCTION_:0" {miz|
+let num_INDUCTION_ = (Miz3_inline.native_theorem "@binding:miz3/Samples/luxury.ml:112:4:num_INDUCTION_:0" {miz|
   now [1]
     let P be num->bool;
     let n be num;
@@ -166,7 +166,7 @@ let num_INDUCTION_ = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:112:4
     by REPEAT STRIP_TAC from 1;
 |miz});;
 
-let num_RECURSION_STD = (Miz3_inline.theorem "@binding:miz3/Samples/luxury.ml:169:4:num_RECURSION_STD:0" {miz|
+let num_RECURSION_STD = (Miz3_inline.native_theorem "@binding:miz3/Samples/luxury.ml:169:4:num_RECURSION_STD:0" {miz|
   !e:Z f. ?fn. (fn 0 = e) /\ (!n. fn (SUC n) = f n (fn n))
   proof
     !e:Z f. ?fn. fn 0 = e /\ (!n. fn (SUC n) = f n (fn n)) [1]

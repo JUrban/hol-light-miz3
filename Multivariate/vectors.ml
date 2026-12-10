@@ -3341,7 +3341,9 @@ let NORM_ARITH =
        Comb(Const("vector_norm",_),e) -> RAND_CONV VECTOR_CANON_CONV tm
       | _ -> failwith "NORM_CANON_CONV" in
   let REAL_VECTOR_COMBO_PROVER =
-    let pth_zero = prove(`norm(vec 0:real^N) = &0`,REWRITE_TAC[NORM_0])
+    let pth_zero = Miz3_inline.prove(`norm(vec 0:real^N) = &0`,("@binding:Multivariate/vectors.ml:907:19:__miz3_local_36749:0", {miz|(vector_norm:real^N->real) ((vec:num->real^N) 0) =
+(real_of_num:num->real)0 [1] by REWRITE_TAC [NORM_0];
+|miz}))
     and tv_n = mk_vartype "N" in
     fun translator (nubs,ges,gts) ->
       let sources = map (rand o rand o concl) nubs
@@ -3391,10 +3393,30 @@ let NORM_ARITH =
         map (CONV_RULE(ONCE_DEPTH_CONV NORM_CANON_CONV THENC
                        LAND_CONV REAL_POLY_CONV)) gts) in
   let REAL_VECTOR_INEQ_PROVER =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`norm(x) = n ==> norm(x) >= &0 /\ n >= norm(x)`,
-      DISCH_THEN(SUBST_ALL_TAC o SYM) THEN
-      REWRITE_TAC[real_ge; NORM_POS_LE] THEN REAL_ARITH_TAC) in
+      ("@binding:Multivariate/vectors.ml:957:14:__miz3_local_39380:0", {miz|parameter n be real;
+parameter x be real^?215223;
+(vector_norm:real^?215223->real) (x:real^?215223) = (n:real)
+==> (real_ge:real->real->bool)
+    ((vector_norm:real^?215223->real) (x:real^?215223))
+    ((real_of_num:num->real)0) /\
+    (real_ge:real->real->bool) (n:real)
+    ((vector_norm:real^?215223->real) (x:real^?215223)) [1]
+proof
+  (real_le:real->real->bool)
+  ((vector_norm:real^?215223->real) (x:real^?215223))
+  ((vector_norm:real^?215223->real) (x:real^?215223)) [2]
+    by REAL_ARITH_TAC;
+  (real_ge:real->real->bool)
+  ((vector_norm:real^?215223->real) (x:real^?215223))
+  ((real_of_num:num->real)0) /\
+  (real_ge:real->real->bool)
+  ((vector_norm:real^?215223->real) (x:real^?215223))
+  ((vector_norm:real^?215223->real) (x:real^?215223)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_ge; NORM_POS_LE]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST_ALL_TAC SYM)),3;
+|miz})) in
     let NORM_MP = MATCH_MP pth in
     fun translator (ges,gts) ->
     let ntms = itlist find_normedterms (map (lhand o concl) (ges @ gts)) [] in
@@ -3422,10 +3444,22 @@ let NORM_ARITH =
     fun translator (eqs,ges,gts) ->
       REAL_VECTOR_INEQ_PROVER translator
          (itlist splitequation eqs ges,gts) in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(!x y:real^N. x = y <=> norm(x - y) <= &0) /\
      (!x y:real^N. ~(x = y) <=> ~(norm(x - y) <= &0))`,
-    REWRITE_TAC[NORM_LE_0; VECTOR_SUB_EQ]) in
+    ("@binding:Multivariate/vectors.ml:988:12:__miz3_local_40851:0", {miz|(!(x:real^N) (y:real^N).
+     ((x:real^N) = (y:real^N)) =
+     (real_le:real->real->bool)
+     ((vector_norm:real^N->real)
+     ((vector_sub:real^N->real^N->real^N) (x:real^N) (y:real^N)))
+     ((real_of_num:num->real)0)) /\
+(!(x:real^N) (y:real^N).
+     ~((x:real^N) = (y:real^N)) =
+     ~(real_le:real->real->bool)
+      ((vector_norm:real^N->real)
+      ((vector_sub:real^N->real^N->real^N) (x:real^N) (y:real^N)))
+      ((real_of_num:num->real)0)) [1] by REWRITE_TAC [NORM_LE_0; VECTOR_SUB_EQ];
+|miz})) in
   let conv1 = GEN_REWRITE_CONV TRY_CONV [pth] in
   let conv2 tm = (conv1 tm,conv1(mk_neg tm)) in
   let init = GEN_REWRITE_CONV ONCE_DEPTH_CONV [DECIMAL] THENC
@@ -11069,15 +11103,191 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 (* Add useful congruences to the simplifier.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let th = prove
+let th = Miz3_inline.prove
  (`(!f g s.   (!x. x IN s ==> f(x) = g(x))
               ==> vsum s (\i. f(i)) = vsum s g) /\
    (!f g a b. (!i. a <= i /\ i <= b ==> f(i) = g(i))
               ==> vsum(a..b) (\i. f(i)) = vsum(a..b) g) /\
    (!f g p.   (!x. p x ==> f x = g x)
               ==> vsum {y | p y} (\i. f(i)) = vsum {y | p y} g)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC VSUM_EQ THEN
-  ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+  ("@binding:Multivariate/vectors.ml:1787:9:__miz3_local_73509:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((?221625->real^?221629)->bool)->bool)
+   (\(f :?221625->real^?221629).
+    (((!) :((?221625->real^?221629)->bool)->bool)
+     (\(g :?221625->real^?221629).
+      (((!) :((?221625->bool)->bool)->bool)
+       (\(s :?221625->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?221625->bool)->bool)
+           (\(x :?221625).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :?221625->(?221625->bool)->bool) (x :?221625))
+               (s :?221625->bool)))
+             ((((=) :real^?221629->real^?221629->bool)
+               ((f :?221625->real^?221629) (x :?221625)))
+              ((g :?221625->real^?221629) (x :?221625)))))))
+         ((((=) :real^?221629->real^?221629->bool)
+           (((vsum :(?221625->bool)->(?221625->real^?221629)->real^?221629)
+             (s :?221625->bool))
+            (\(i :?221625). ((f :?221625->real^?221629) (i :?221625)))))
+          (((vsum :(?221625->bool)->(?221625->real^?221629)->real^?221629)
+            (s :?221625->bool)) (g :?221625->real^?221629)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->real^?221684)->bool)->bool)
+    (\(f :num->real^?221684).
+     (((!) :((num->real^?221684)->bool)->bool)
+      (\(g :num->real^?221684).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :real^?221684->real^?221684->bool)
+                  ((f :num->real^?221684) (i :num)))
+                 ((g :num->real^?221684) (i :num)))))))
+            ((((=) :real^?221684->real^?221684->bool)
+              (((vsum :(num->bool)->(num->real^?221684)->real^?221684)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->real^?221684) (i :num)))))
+             (((vsum :(num->bool)->(num->real^?221684)->real^?221684)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->real^?221684)))))))))))))
+  (((!) :((?221748->real^?221739)->bool)->bool)
+   (\(f :?221748->real^?221739).
+    (((!) :((?221748->real^?221739)->bool)->bool)
+     (\(g :?221748->real^?221739).
+      (((!) :((?221748->bool)->bool)->bool)
+       (\(p :?221748->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?221748->bool)->bool)
+           (\(x :?221748).
+            ((((==>) :bool->bool->bool)
+              ((p :?221748->bool) (x :?221748)))
+             ((((=) :real^?221739->real^?221739->bool)
+               ((f :?221748->real^?221739) (x :?221748)))
+              ((g :?221748->real^?221739) (x :?221748)))))))
+         ((((=) :real^?221739->real^?221739->bool)
+           (((vsum :(?221748->bool)->(?221748->real^?221739)->real^?221739)
+             ((GSPEC :(?221748->bool)->?221748->bool)
+              (\(v :?221748).
+               (((?) :(?221748->bool)->bool)
+                (\(y :?221748).
+                 ((((SETSPEC :?221748->bool->?221748->bool)
+                    (v :?221748)) ((p :?221748->bool) (y :?221748)))
+                  (y :?221748)))))))
+            (\(i :?221748). ((f :?221748->real^?221739) (i :?221748)))))
+          (((vsum :(?221748->bool)->(?221748->real^?221739)->real^?221739)
+            ((GSPEC :(?221748->bool)->?221748->bool)
+             (\(v :?221748).
+              (((?) :(?221748->bool)->bool)
+               (\(y :?221748).
+                ((((SETSPEC :?221748->bool->?221748->bool)
+                   (v :?221748)) ((p :?221748->bool) (y :?221748)))
+                 (y :?221748))))))) (g :?221748->real^?221739)))))))))))) [1]
+proof
+  !(f:?221625->real^?221629) (g:?221625->real^?221629) (s:?221625->bool).
+      (!(x:?221625).
+           (x:?221625) IN (s:?221625->bool)
+           ==> (f:?221625->real^?221629) (x:?221625) =
+               (g:?221625->real^?221629) (x:?221625))
+      ==> (vsum:(?221625->bool)->(?221625->real^?221629)->real^?221629)
+          (s:?221625->bool)
+          (\(i:?221625). (f:?221625->real^?221629) (i:?221625)) =
+          (vsum:(?221625->bool)->(?221625->real^?221629)->real^?221629)
+          (s:?221625->bool)
+          (g:?221625->real^?221629) [2]
+  proof
+    let f g be ?221625->real^?221629;
+    let s be ?221625->bool;
+    assume !(x:?221625).
+               (x:?221625) IN (s:?221625->bool)
+               ==> (f:?221625->real^?221629) (x:?221625) =
+                   (g:?221625->real^?221629) (x:?221625) [3];
+    !(x:?221625).
+        (x:?221625) IN (s:?221625->bool)
+        ==> (\(i:?221625). (f:?221625->real^?221629) (i:?221625))
+            (x:?221625) =
+            (g:?221625->real^?221629) (x:?221625) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC VSUM_EQ),3,4;
+  !(f:num->real^?221684) (g:num->real^?221684) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->real^?221684) (i:num) =
+               (g:num->real^?221684) (i:num))
+      ==> (vsum:(num->bool)->(num->real^?221684)->real^?221684)
+          ((a:num)..(b:num))
+          (\(i:num). (f:num->real^?221684) (i:num)) =
+          (vsum:(num->bool)->(num->real^?221684)->real^?221684)
+          ((a:num)..(b:num))
+          (g:num->real^?221684) [5]
+  proof
+    let f g be num->real^?221684;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->real^?221684) (i:num) =
+                   (g:num->real^?221684) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->real^?221684) (i:num)) (x:num) =
+            (g:num->real^?221684) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC VSUM_EQ),6,7;
+  (((!) :((?221748->real^?221739)->bool)->bool)
+   (\(f :?221748->real^?221739).
+    (((!) :((?221748->real^?221739)->bool)->bool)
+     (\(g :?221748->real^?221739).
+      (((!) :((?221748->bool)->bool)->bool)
+       (\(p :?221748->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?221748->bool)->bool)
+           (\(x :?221748).
+            ((((==>) :bool->bool->bool)
+              ((p :?221748->bool) (x :?221748)))
+             ((((=) :real^?221739->real^?221739->bool)
+               ((f :?221748->real^?221739) (x :?221748)))
+              ((g :?221748->real^?221739) (x :?221748)))))))
+         ((((=) :real^?221739->real^?221739->bool)
+           (((vsum :(?221748->bool)->(?221748->real^?221739)->real^?221739)
+             ((GSPEC :(?221748->bool)->?221748->bool)
+              (\(v :?221748).
+               (((?) :(?221748->bool)->bool)
+                (\(y :?221748).
+                 ((((SETSPEC :?221748->bool->?221748->bool)
+                    (v :?221748)) ((p :?221748->bool) (y :?221748)))
+                  (y :?221748)))))))
+            (\(i :?221748). ((f :?221748->real^?221739) (i :?221748)))))
+          (((vsum :(?221748->bool)->(?221748->real^?221739)->real^?221739)
+            ((GSPEC :(?221748->bool)->?221748->bool)
+             (\(v :?221748).
+              (((?) :(?221748->bool)->bool)
+               (\(y :?221748).
+                ((((SETSPEC :?221748->bool->?221748->bool)
+                   (v :?221748)) ((p :?221748->bool) (y :?221748)))
+                 (y :?221748))))))) (g :?221748->real^?221739)))))))))) [8]
+  proof
+    let f g be ?221748->real^?221739;
+    let p be ?221748->bool;
+    assume !(x:?221748).
+               (p:?221748->bool) (x:?221748)
+               ==> (f:?221748->real^?221739) (x:?221748) =
+                   (g:?221748->real^?221739) (x:?221748) [9];
+    !(x:?221748).
+        (x:?221748) IN {(y:?221748) | (p:?221748->bool) (y:?221748)}
+        ==> (\(i:?221748). (f:?221748->real^?221739) (i:?221748))
+            (x:?221748) =
+            (g:?221748->real^?221739) (x:?221748) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC VSUM_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
   extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
 (* ------------------------------------------------------------------------- *)
@@ -21141,9 +21351,13 @@ let SYMMETRIC_IMP_NORMAL_MATRIX = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let MATRIX_ARITH_TAC =
-  let CART2_EQ_FULL = prove
+  let CART2_EQ_FULL = Miz3_inline.prove
    (`!x y:A^M^N. x = y <=> (!i j. x$i$j = y$i$j)`,
-    REWRITE_TAC[CART_EQ_FULL]) in
+    ("@binding:Multivariate/vectors.ml:2801:22:__miz3_local_115361:0", {miz|!(x:A^M^N) (y:A^M^N).
+    ((x:A^M^N) = (y:A^M^N)) =
+    (!(i:num) (j:num).
+         (x:A^M^N)$(i:num)$(j:num) = (y:A^M^N)$(i:num)$(j:num)) [1] by REWRITE_TAC [CART_EQ_FULL];
+|miz})) in
   POP_ASSUM_LIST(K ALL_TAC) THEN
   REPEAT(GEN_TAC ORELSE CONJ_TAC ORELSE DISCH_TAC ORELSE EQ_TAC) THEN
   REPEAT(POP_ASSUM MP_TAC) THEN REWRITE_TAC[IMP_IMP; GSYM CONJ_ASSOC] THEN
@@ -97014,7 +97228,7 @@ let add_translation_invariants thl =
 (* than assuming that the set isn't empty).                                  *)
 (* ------------------------------------------------------------------------- *)
 
-let th_sets = prove
+let th_sets = Miz3_inline.prove
  (`!f. (!x y. f x = f y ==> x = y)
        ==> (if p then f x else f y) = f(if p then x else y) /\
            (if p then IMAGE f s else IMAGE f t) =
@@ -97038,15 +97252,808 @@ let th_sets = prove
            (FINITE(IMAGE f s) <=> FINITE s) /\
            (INFINITE(IMAGE f s) <=> INFINITE s) /\
            (COUNTABLE(IMAGE f s) <=> COUNTABLE s)`,
-  REPEAT GEN_TAC THEN DISCH_TAC THEN
-  REWRITE_TAC[IMAGE_UNIONS; IMAGE_o] THEN
-  REWRITE_TAC[o_THM; MESON[IN] `IMAGE f s y <=> y IN IMAGE f s`] THEN
-  REPLICATE_TAC 2 (CONJ_TAC THENL [MESON_TAC[]; ALL_TAC]) THEN
-  REWRITE_TAC[INFINITE; TAUT `(~p <=> ~q) <=> (p <=> q)`] THEN
-  REPLICATE_TAC 11 (CONJ_TAC THENL [ASM SET_TAC[]; ALL_TAC]) THEN
-  REWRITE_TAC[HAS_SIZE] THEN
-  ASM_MESON_TAC[COUNTABLE_IMAGE_INJ_EQ;
-                FINITE_IMAGE_INJ_EQ; CARD_IMAGE_INJ]) in
+  ("@binding:Multivariate/vectors.ml:10440:14:__miz3_local_451877:0", {miz|parameter y x be ?280469;
+parameter p be bool;
+parameter u be (?280469->bool)->bool;
+parameter xs be num->?280469;
+parameter pt be real^1->?280469;
+parameter tt be real^1;
+parameter g be ?280460->?280469;
+parameter k be ?280460->bool;
+parameter t s be ?280469->bool;
+parameter n be num;
+!(f:?280469->?280538).
+    (!(x:?280469) (y:?280469).
+         (f:?280469->?280538) (x:?280469) =
+         (f:?280469->?280538) (y:?280469)
+         ==> (x:?280469) = (y:?280469))
+    ==> (if (p:bool)
+         then (f:?280469->?280538) (x:?280469)
+         else (f:?280469->?280538) (y:?280469)) =
+        (f:?280469->?280538)
+        (if (p:bool) then (x:?280469) else (y:?280469)) /\
+        (if (p:bool)
+         then (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+              (f:?280469->?280538)
+              (s:?280469->bool)
+         else (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+              (f:?280469->?280538)
+              (t:?280469->bool)) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (if (p:bool) then (s:?280469->bool) else (t:?280469->bool)) /\
+        (f:?280469->?280538) (x:?280469) INSERT
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((x:?280469) INSERT (s:?280469->bool)) /\
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool) DELETE
+        (f:?280469->?280538) (x:?280469) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((s:?280469->bool) DELETE (x:?280469)) /\
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool) INTER
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (t:?280469->bool) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((s:?280469->bool) INTER (t:?280469->bool)) /\
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool) UNION
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (t:?280469->bool) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((s:?280469->bool) UNION (t:?280469->bool)) /\
+        (UNIONS:((?280538->bool)->bool)->?280538->bool)
+        ((IMAGE:((?280469->bool)->?280538->bool)->((?280469->bool)->bool)->(?280538->bool)->bool)
+         ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538))
+        (u:(?280469->bool)->bool)) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((UNIONS:((?280469->bool)->bool)->?280469->bool)
+        (u:(?280469->bool)->bool)) /\
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool) DIFF
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (t:?280469->bool) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        (s:?280469->bool)
+        ((f:?280469->?280538) (x:?280469)) =
+        (s:?280469->bool) (x:?280469) /\
+        ((f:?280469->?280538) (x:?280469) IN
+         (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (s:?280469->bool)) =
+        ((x:?280469) IN (s:?280469->bool)) /\
+        ((f:?280469->?280538) o (xs:num->?280469)) (n:num) =
+        (f:?280469->?280538) ((xs:num->?280469) (n:num)) /\
+        ((f:?280469->?280538) o (pt:real^1->?280469)) (tt:real^1) =
+        (f:?280469->?280538) ((pt:real^1->?280469) (tt:real^1)) /\
+        (IMAGE:(?280460->?280538)->(?280460->bool)->?280538->bool)
+        ((f:?280469->?280538) o (g:?280460->?280469))
+        (k:?280460->bool) =
+        (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+        (f:?280469->?280538)
+        ((IMAGE:(?280460->?280469)->(?280460->bool)->?280469->bool)
+         (g:?280460->?280469)
+        (k:?280460->bool)) /\
+        (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+        (s:?280469->bool))
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+        (t:?280469->bool)) =
+        (DISJOINT:(?280469->bool)->(?280469->bool)->bool)
+        (s:?280469->bool)
+        (t:?280469->bool) /\
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (s:?280469->bool) SUBSET
+         (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (t:?280469->bool)) =
+        ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (s:?280469->bool) PSUBSET
+         (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (t:?280469->bool)) =
+        ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (s:?280469->bool) =
+         (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (t:?280469->bool)) =
+        (s:?280469->bool) =
+        (t:?280469->bool) /\
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+         (s:?280469->bool) HAS_SIZE
+         (n:num)) =
+        ((s:?280469->bool) HAS_SIZE (n:num)) /\
+        (FINITE:(?280538->bool)->bool)
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+        (s:?280469->bool)) =
+        (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+        (INFINITE:(?280538->bool)->bool)
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+        (s:?280469->bool)) =
+        (INFINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+        (COUNTABLE:(?280538->bool)->bool)
+        ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+         (f:?280469->?280538)
+        (s:?280469->bool)) =
+        (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [1]
+proof
+  let f be ?280469->?280538;
+  (!(x:?280469) (y:?280469).
+       (f:?280469->?280538) (x:?280469) =
+       (f:?280469->?280538) (y:?280469)
+       ==> (x:?280469) = (y:?280469))
+  ==> (if (p:bool)
+       then (f:?280469->?280538) (x:?280469)
+       else (f:?280469->?280538) (y:?280469)) =
+      (f:?280469->?280538)
+      (if (p:bool) then (x:?280469) else (y:?280469)) /\
+      (if (p:bool)
+       then (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+            (f:?280469->?280538)
+            (s:?280469->bool)
+       else (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+            (f:?280469->?280538)
+            (t:?280469->bool)) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (if (p:bool) then (s:?280469->bool) else (t:?280469->bool)) /\
+      (f:?280469->?280538) (x:?280469) INSERT
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((x:?280469) INSERT (s:?280469->bool)) /\
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool) DELETE
+      (f:?280469->?280538) (x:?280469) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((s:?280469->bool) DELETE (x:?280469)) /\
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool) INTER
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (t:?280469->bool) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((s:?280469->bool) INTER (t:?280469->bool)) /\
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool) UNION
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (t:?280469->bool) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((s:?280469->bool) UNION (t:?280469->bool)) /\
+      (UNIONS:((?280538->bool)->bool)->?280538->bool)
+      ((IMAGE:((?280469->bool)->?280538->bool)->((?280469->bool)->bool)->(?280538->bool)->bool)
+       ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538))
+      (u:(?280469->bool)->bool)) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((UNIONS:((?280469->bool)->bool)->?280469->bool)
+      (u:(?280469->bool)->bool)) /\
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool) DIFF
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (t:?280469->bool) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      (s:?280469->bool)
+      ((f:?280469->?280538) (x:?280469)) =
+      (s:?280469->bool) (x:?280469) /\
+      ((f:?280469->?280538) (x:?280469) IN
+       (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (s:?280469->bool)) =
+      ((x:?280469) IN (s:?280469->bool)) /\
+      ((f:?280469->?280538) o (xs:num->?280469)) (n:num) =
+      (f:?280469->?280538) ((xs:num->?280469) (n:num)) /\
+      ((f:?280469->?280538) o (pt:real^1->?280469)) (tt:real^1) =
+      (f:?280469->?280538) ((pt:real^1->?280469) (tt:real^1)) /\
+      (IMAGE:(?280460->?280538)->(?280460->bool)->?280538->bool)
+      ((f:?280469->?280538) o (g:?280460->?280469))
+      (k:?280460->bool) =
+      (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+      ((IMAGE:(?280460->?280469)->(?280460->bool)->?280469->bool)
+       (g:?280460->?280469)
+      (k:?280460->bool)) /\
+      (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+      (s:?280469->bool))
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+      (t:?280469->bool)) =
+      (DISJOINT:(?280469->bool)->(?280469->bool)->bool)
+      (s:?280469->bool)
+      (t:?280469->bool) /\
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (s:?280469->bool) SUBSET
+       (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (t:?280469->bool)) =
+      ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (s:?280469->bool) PSUBSET
+       (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (t:?280469->bool)) =
+      ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (s:?280469->bool) =
+       (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (t:?280469->bool)) =
+      (s:?280469->bool) =
+      (t:?280469->bool) /\
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+       (s:?280469->bool) HAS_SIZE
+       (n:num)) =
+      ((s:?280469->bool) HAS_SIZE (n:num)) /\
+      (FINITE:(?280538->bool)->bool)
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+      (s:?280469->bool)) =
+      (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+      (INFINITE:(?280538->bool)->bool)
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+      (s:?280469->bool)) =
+      (INFINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+      (COUNTABLE:(?280538->bool)->bool)
+      ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+       (f:?280469->?280538)
+      (s:?280469->bool)) =
+      (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [2]
+  proof
+    assume !(x:?280469) (y:?280469).
+               (f:?280469->?280538) (x:?280469) =
+               (f:?280469->?280538) (y:?280469)
+               ==> (x:?280469) = (y:?280469) [3];
+    ((FINITE:(?280538->bool)->bool)
+     ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+     (s:?280469->bool)) /\
+     (CARD:(?280538->bool)->num)
+     ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+      (f:?280469->?280538)
+     (s:?280469->bool)) =
+     (n:num)) =
+    ((FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+     (CARD:(?280469->bool)->num) (s:?280469->bool) = (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [4]
+      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [COUNTABLE_IMAGE_INJ_EQ; FINITE_IMAGE_INJ_EQ; CARD_IMAGE_INJ]),3;
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) HAS_SIZE
+     (n:num)) =
+    ((s:?280469->bool) HAS_SIZE (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [HAS_SIZE]),3,4;
+    (f:?280469->?280538) (x:?280469) INSERT
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((x:?280469) INSERT (s:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DELETE
+    (f:?280469->?280538) (x:?280469) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DELETE (x:?280469)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) INTER
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) INTER (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) UNION
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) UNION (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DIFF
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    (s:?280469->bool) (x:?280469) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    ((x:?280469) IN (s:?280469->bool)) /\
+    (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool))
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (t:?280469->bool)) =
+    (DISJOINT:(?280469->bool)->(?280469->bool)->bool) (s:?280469->bool)
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) SUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) PSUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) =
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    (s:?280469->bool) =
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) HAS_SIZE
+     (n:num)) =
+    ((s:?280469->bool) HAS_SIZE (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (REPLICATE_TAC 11 (thenl_ CONJ_TAC [ASM SET_TAC []; ALL_TAC])),3,5;
+    (f:?280469->?280538) (x:?280469) INSERT
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((x:?280469) INSERT (s:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DELETE
+    (f:?280469->?280538) (x:?280469) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DELETE (x:?280469)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) INTER
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) INTER (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) UNION
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) UNION (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DIFF
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    (s:?280469->bool) (x:?280469) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    ((x:?280469) IN (s:?280469->bool)) /\
+    (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool))
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (t:?280469->bool)) =
+    (DISJOINT:(?280469->bool)->(?280469->bool)->bool) (s:?280469->bool)
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) SUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) PSUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) =
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    (s:?280469->bool) =
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) HAS_SIZE
+     (n:num)) =
+    ((s:?280469->bool) HAS_SIZE (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (INFINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (INFINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [7]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [INFINITE; TAUT (parse_term "(~p <=> ~q) <=> (p <=> q)")]),3,6;
+    (if (p:bool)
+     then (f:?280469->?280538) (x:?280469)
+     else (f:?280469->?280538) (y:?280469)) =
+    (f:?280469->?280538)
+    (if (p:bool) then (x:?280469) else (y:?280469)) /\
+    (if (p:bool)
+     then (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+          (f:?280469->?280538)
+          (s:?280469->bool)
+     else (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+          (f:?280469->?280538)
+          (t:?280469->bool)) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (if (p:bool) then (s:?280469->bool) else (t:?280469->bool)) /\
+    (f:?280469->?280538) (x:?280469) INSERT
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((x:?280469) INSERT (s:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DELETE
+    (f:?280469->?280538) (x:?280469) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DELETE (x:?280469)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) INTER
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) INTER (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) UNION
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) UNION (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DIFF
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    (s:?280469->bool) (x:?280469) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    ((x:?280469) IN (s:?280469->bool)) /\
+    (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool))
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (t:?280469->bool)) =
+    (DISJOINT:(?280469->bool)->(?280469->bool)->bool) (s:?280469->bool)
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) SUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) PSUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) =
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    (s:?280469->bool) =
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) HAS_SIZE
+     (n:num)) =
+    ((s:?280469->bool) HAS_SIZE (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (INFINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (INFINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [8]
+      by MIZ3_HOL_BRANCHES [""] 1 (REPLICATE_TAC 2 (thenl_ CONJ_TAC [MESON_TAC []; ALL_TAC])),3,7;
+    (if (p:bool)
+     then (f:?280469->?280538) (x:?280469)
+     else (f:?280469->?280538) (y:?280469)) =
+    (f:?280469->?280538)
+    (if (p:bool) then (x:?280469) else (y:?280469)) /\
+    (if (p:bool)
+     then (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+          (f:?280469->?280538)
+          (s:?280469->bool)
+     else (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+          (f:?280469->?280538)
+          (t:?280469->bool)) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (if (p:bool) then (s:?280469->bool) else (t:?280469->bool)) /\
+    (f:?280469->?280538) (x:?280469) INSERT
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((x:?280469) INSERT (s:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DELETE
+    (f:?280469->?280538) (x:?280469) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DELETE (x:?280469)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) INTER
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) INTER (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) UNION
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) UNION (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool) DIFF
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (t:?280469->bool) =
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    ((s:?280469->bool) DIFF (t:?280469->bool)) /\
+    (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+    (f:?280469->?280538)
+    (s:?280469->bool)
+    ((f:?280469->?280538) (x:?280469)) =
+    (s:?280469->bool) (x:?280469) /\
+    ((f:?280469->?280538) (x:?280469) IN
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool)) =
+    ((x:?280469) IN (s:?280469->bool)) /\
+    ((f:?280469->?280538) o (xs:num->?280469)) (n:num) =
+    (f:?280469->?280538) ((xs:num->?280469) (n:num)) /\
+    ((f:?280469->?280538) o (pt:real^1->?280469)) (tt:real^1) =
+    (f:?280469->?280538) ((pt:real^1->?280469) (tt:real^1)) /\
+    (DISJOINT:(?280538->bool)->(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool))
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (t:?280469->bool)) =
+    (DISJOINT:(?280469->bool)->(?280469->bool)->bool) (s:?280469->bool)
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) SUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) SUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) PSUBSET
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    ((s:?280469->bool) PSUBSET (t:?280469->bool)) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) =
+     (IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (t:?280469->bool)) =
+    (s:?280469->bool) =
+    (t:?280469->bool) /\
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+     (s:?280469->bool) HAS_SIZE
+     (n:num)) =
+    ((s:?280469->bool) HAS_SIZE (n:num)) /\
+    (FINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (FINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (INFINITE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (INFINITE:(?280469->bool)->bool) (s:?280469->bool) /\
+    (COUNTABLE:(?280538->bool)->bool)
+    ((IMAGE:(?280469->?280538)->(?280469->bool)->?280538->bool)
+     (f:?280469->?280538)
+    (s:?280469->bool)) =
+    (COUNTABLE:(?280469->bool)->bool) (s:?280469->bool) [9]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [o_THM; MESON [IN] (parse_term "IMAGE f s y <=> y IN IMAGE f s")]),3,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [IMAGE_UNIONS; IMAGE_o]),3,9;
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_TAC),2;
+|miz})) in
 let f = `f:real^M->real^N`
 and imf = `IMAGE (f:real^M->real^N)`
 and a = `a:real^N`
@@ -97063,16 +98070,75 @@ let fn a th = GENL (a::subtract (frees(concl th)) [a]) th in
 add_linear_invariants(map (fn f o DISCH_ALL) (CONJUNCTS th1 @ CONJUNCTS th1')),
 add_translation_invariants(map (fn a) (CONJUNCTS th2 @ CONJUNCTS th2'));;
 
-let th_set = prove
+let th_set = Miz3_inline.prove
  (`!f:A->B s. (!x y. f x = f y ==> x = y) /\ (!y. ?x. f x = y)
               ==> INTERS (IMAGE (IMAGE f) s) = IMAGE f (INTERS s)`,
-  REWRITE_TAC[INTERS_IMAGE] THEN SET_TAC[]) in
-let th_vec = prove
+  ("@binding:Multivariate/vectors.ml:10489:13:__miz3_local_454277:0", {miz|!(f:A->B) (s:(A->bool)->bool).
+    (!(x:A) (y:A). (f:A->B) (x:A) = (f:A->B) (y:A) ==> (x:A) = (y:A)) /\
+    (!(y:B). ?(x:A). (f:A->B) (x:A) = (y:B))
+    ==> (INTERS:((B->bool)->bool)->B->bool)
+        ((IMAGE:((A->bool)->B->bool)->((A->bool)->bool)->(B->bool)->bool)
+         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B))
+        (s:(A->bool)->bool)) =
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        ((INTERS:((A->bool)->bool)->A->bool) (s:(A->bool)->bool)) [1]
+proof
+  !(f:A->B) (s:(A->bool)->bool).
+      (!(x:A) (y:A). (f:A->B) (x:A) = (f:A->B) (y:A) ==> (x:A) = (y:A)) /\
+      (!(y:B). ?(x:A). (f:A->B) (x:A) = (y:B))
+      ==> {(y:B) | !(x:A->bool).
+                       (x:A->bool) IN (s:(A->bool)->bool)
+                       ==> (y:B) IN
+                           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           (x:A->bool)} =
+          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+          ((INTERS:((A->bool)->bool)->A->bool) (s:(A->bool)->bool)) [2]
+    by SET_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INTERS_IMAGE]),2;
+|miz})) in
+let th_vec = Miz3_inline.prove
  (`!a:real^N s.
     INTERS (IMAGE (IMAGE (\x. a + x)) s) = IMAGE (\x. a + x) (INTERS s)`,
-  REPEAT GEN_TAC THEN MATCH_MP_TAC th_set THEN
-  REWRITE_TAC[VECTOR_ARITH `a + x:real^N = a + y <=> x = y`] THEN
-  REWRITE_TAC[VECTOR_ARITH `a + x:real^N = y <=> x = y - a`; EXISTS_REFL]) in
+  ("@binding:Multivariate/vectors.ml:10493:13:__miz3_local_454474:0", {miz|!(a:real^N) (s:(real^N->bool)->bool).
+    (INTERS:((real^N->bool)->bool)->real^N->bool)
+    ((IMAGE:((real^N->bool)->real^N->bool)->((real^N->bool)->bool)->(real^N->bool)->bool)
+     ((IMAGE:(real^N->real^N)->(real^N->bool)->real^N->bool)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N)))
+    (s:(real^N->bool)->bool)) =
+    (IMAGE:(real^N->real^N)->(real^N->bool)->real^N->bool)
+    (\(x:real^N).
+         (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    ((INTERS:((real^N->bool)->bool)->real^N->bool)
+    (s:(real^N->bool)->bool)) [1]
+proof
+  let a be real^N;
+  let s be (real^N->bool)->bool;
+  !(y:real^N).
+      ?(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N) =
+          (y:real^N) [2]
+    by REWRITE_TAC
+  [VECTOR_ARITH (parse_term "a + x:real^N = y <=> x = y - a"); EXISTS_REFL];
+  (!(x:real^N) (y:real^N).
+       (\(x:real^N).
+            (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+       (x:real^N) =
+       (\(x:real^N).
+            (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+       (y:real^N)
+       ==> (x:real^N) = (y:real^N)) /\
+  (!(y:real^N).
+       ?(x:real^N).
+           (\(x:real^N).
+                (vector_add:real^N->real^N->real^N) (a:real^N)
+                (x:real^N))
+           (x:real^N) =
+           (y:real^N)) [3]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [VECTOR_ARITH (parse_term "a + x:real^N = a + y <=> x = y")])),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let th_set =\n  Miz3_import_facts.get\n    \"@binding:Multivariate/vectors.ml:10489:13:__miz3_local_454277:0\" in\nMATCH_MP_TAC th_set"),3;
+|miz})) in
 add_linear_invariants [th_set],add_translation_invariants[th_vec];;
 
 (* ------------------------------------------------------------------------- *)
@@ -98083,11 +99149,31 @@ add_translation_invariants
   (EQT_ELIM o (REWRITE_CONV[between] THENC(EQT_INTRO o NORM_ARITH)))
                `!a x y z. between (a + x) (a + y,a + z) <=> between x (y,z)`];;
 
-let th = prove
+let th = Miz3_inline.prove
  (`!a s b c:real^N. (a + b) + c IN IMAGE (\x. a + x) s <=> (b + c) IN s`,
-  REWRITE_TAC[IN_IMAGE; VECTOR_ARITH
-    `(a + b) + c:real^N = a + x <=> x = b + c`] THEN
-  MESON_TAC[]) in
+  ("@binding:Multivariate/vectors.ml:10612:9:__miz3_local_459348:0", {miz|!(a:real^N) (s:real^N->bool) (b:real^N) (c:real^N).
+    ((vector_add:real^N->real^N->real^N)
+     ((vector_add:real^N->real^N->real^N) (a:real^N) (b:real^N))
+     (c:real^N) IN
+     (IMAGE:(real^N->real^N)->(real^N->bool)->real^N->bool)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+     (s:real^N->bool)) =
+    ((vector_add:real^N->real^N->real^N) (b:real^N) (c:real^N) IN
+     (s:real^N->bool)) [1]
+proof
+  !(s:real^N->bool) (b:real^N) (c:real^N).
+      (?(x:real^N).
+           (x:real^N) =
+           (vector_add:real^N->real^N->real^N) (b:real^N) (c:real^N) /\
+           (x:real^N) IN (s:real^N->bool)) =
+      ((vector_add:real^N->real^N->real^N) (b:real^N) (c:real^N) IN
+       (s:real^N->bool)) [2] by MESON_TAC [];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [IN_IMAGE;
+  VECTOR_ARITH (parse_term "(a + b) + c:real^N = a + x <=> x = b + c")]),2;
+|miz})) in
 add_translation_invariants [th];;
 
 (* ------------------------------------------------------------------------- *)
@@ -98153,49 +99239,137 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MEM_MAP]),2;
 
 add_linear_invariants [MEM_LINEAR_IMAGE];;
 
-let LENGTH_TRANSLATION = prove
+let LENGTH_TRANSLATION = Miz3_inline.prove
  (`!a:real^N l. LENGTH(MAP (\x. a + x) l) = LENGTH l`,
-  REWRITE_TAC[LENGTH_MAP]) in
+  ("@binding:Multivariate/vectors.ml:10638:25:__miz3_local_460309:0", {miz|!(a:real^N) (l:(real^N)list).
+    (LENGTH:(real^N)list->num)
+    ((MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (l:(real^N)list)) =
+    (LENGTH:(real^N)list->num) (l:(real^N)list) [1] by REWRITE_TAC [LENGTH_MAP];
+|miz})) in
 add_translation_invariants [LENGTH_TRANSLATION];;
 
-let LENGTH_LINEAR_IMAGE = prove
+let LENGTH_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N l. linear f ==> LENGTH(MAP f l) = LENGTH l`,
-  REWRITE_TAC[LENGTH_MAP]) in
+  ("@binding:Multivariate/vectors.ml:10643:26:__miz3_local_460477:0", {miz|!(f:real^M->real^N) (l:(real^M)list).
+    (linear:(real^M->real^N)->bool) (f:real^M->real^N)
+    ==> (LENGTH:(real^N)list->num)
+        ((MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+         (f:real^M->real^N)
+        (l:(real^M)list)) =
+        (LENGTH:(real^M)list->num) (l:(real^M)list) [1] by REWRITE_TAC [LENGTH_MAP];
+|miz})) in
 add_linear_invariants [LENGTH_LINEAR_IMAGE];;
 
-let CONS_TRANSLATION = prove
+let CONS_TRANSLATION = Miz3_inline.prove
  (`!a:real^N h t.
      CONS ((\x. a + x) h) (MAP (\x. a + x) t) = MAP (\x. a + x) (CONS h t)`,
-  REWRITE_TAC[MAP]) in
+  ("@binding:Multivariate/vectors.ml:10648:23:__miz3_local_460649:0", {miz|!(a:real^N) (h:real^N) (t:(real^N)list).
+    (CONS:real^N->(real^N)list->(real^N)list)
+    ((\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (h:real^N))
+    ((MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (t:(real^N)list)) =
+    (MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+    (\(x:real^N).
+         (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    ((CONS:real^N->(real^N)list->(real^N)list) (h:real^N)
+    (t:(real^N)list)) [1] by MIZ3_HOL_RAW (fun () -> (fun _ -> (REWRITE_TAC [MAP])));
+|miz})) in
 add_translation_invariants [CONS_TRANSLATION];;
 
-let CONS_LINEAR_IMAGE = prove
+let CONS_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N h t.
      linear f ==> CONS (f h) (MAP f t) = MAP f (CONS h t)`,
-  REWRITE_TAC[MAP]) in
+  ("@binding:Multivariate/vectors.ml:10654:24:__miz3_local_460846:0", {miz|!(f:real^M->real^N) (h:real^M) (t:(real^M)list).
+    (linear:(real^M->real^N)->bool) (f:real^M->real^N)
+    ==> (CONS:real^N->(real^N)list->(real^N)list)
+        ((f:real^M->real^N) (h:real^M))
+        ((MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+         (f:real^M->real^N)
+        (t:(real^M)list)) =
+        (MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+        (f:real^M->real^N)
+        ((CONS:real^M->(real^M)list->(real^M)list) (h:real^M)
+        (t:(real^M)list)) [1] by REWRITE_TAC [MAP];
+|miz})) in
 add_linear_invariants [CONS_LINEAR_IMAGE];;
 
-let APPEND_TRANSLATION = prove
+let APPEND_TRANSLATION = Miz3_inline.prove
  (`!a:real^N l1 l2.
      APPEND (MAP (\x. a + x) l1) (MAP (\x. a + x) l2) =
      MAP (\x. a + x) (APPEND l1 l2)`,
-  REWRITE_TAC[MAP_APPEND]) in
+  ("@binding:Multivariate/vectors.ml:10660:25:__miz3_local_461031:0", {miz|!(a:real^N) (l1:(real^N)list) (l2:(real^N)list).
+    (APPEND:(real^N)list->(real^N)list->(real^N)list)
+    ((MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (l1:(real^N)list))
+    ((MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (l2:(real^N)list)) =
+    (MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+    (\(x:real^N).
+         (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    ((APPEND:(real^N)list->(real^N)list->(real^N)list)
+     (l1:(real^N)list)
+    (l2:(real^N)list)) [1] by REWRITE_TAC [MAP_APPEND];
+|miz})) in
 add_translation_invariants [APPEND_TRANSLATION];;
 
-let APPEND_LINEAR_IMAGE = prove
+let APPEND_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N l1 l2.
      linear f ==> APPEND (MAP f l1) (MAP f l2) = MAP f (APPEND l1 l2)`,
-  REWRITE_TAC[MAP_APPEND]) in
+  ("@binding:Multivariate/vectors.ml:10667:26:__miz3_local_461258:0", {miz|!(f:real^M->real^N) (l1:(real^M)list) (l2:(real^M)list).
+    (linear:(real^M->real^N)->bool) (f:real^M->real^N)
+    ==> (APPEND:(real^N)list->(real^N)list->(real^N)list)
+        ((MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+         (f:real^M->real^N)
+        (l1:(real^M)list))
+        ((MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+         (f:real^M->real^N)
+        (l2:(real^M)list)) =
+        (MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+        (f:real^M->real^N)
+        ((APPEND:(real^M)list->(real^M)list->(real^M)list)
+         (l1:(real^M)list)
+        (l2:(real^M)list)) [1] by REWRITE_TAC [MAP_APPEND];
+|miz})) in
 add_linear_invariants [APPEND_LINEAR_IMAGE];;
 
-let REVERSE_TRANSLATION = prove
+let REVERSE_TRANSLATION = Miz3_inline.prove
  (`!a:real^N l. REVERSE(MAP (\x. a + x) l) = MAP (\x. a + x) (REVERSE l)`,
-  REWRITE_TAC[MAP_REVERSE]) in
+  ("@binding:Multivariate/vectors.ml:10673:26:__miz3_local_461467:0", {miz|!(a:real^N) (l:(real^N)list).
+    (REVERSE:(real^N)list->(real^N)list)
+    ((MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+     (\(x:real^N).
+          (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    (l:(real^N)list)) =
+    (MAP:(real^N->real^N)->(real^N)list->(real^N)list)
+    (\(x:real^N).
+         (vector_add:real^N->real^N->real^N) (a:real^N) (x:real^N))
+    ((REVERSE:(real^N)list->(real^N)list) (l:(real^N)list)) [1] by REWRITE_TAC [MAP_REVERSE];
+|miz})) in
 add_translation_invariants [REVERSE_TRANSLATION];;
 
-let REVERSE_LINEAR_IMAGE = prove
+let REVERSE_LINEAR_IMAGE = Miz3_inline.prove
  (`!f:real^M->real^N l. linear f ==> REVERSE(MAP f l) = MAP f (REVERSE l)`,
-  REWRITE_TAC[MAP_REVERSE]) in
+  ("@binding:Multivariate/vectors.ml:10678:27:__miz3_local_461658:0", {miz|!(f:real^M->real^N) (l:(real^M)list).
+    (linear:(real^M->real^N)->bool) (f:real^M->real^N)
+    ==> (REVERSE:(real^N)list->(real^N)list)
+        ((MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+         (f:real^M->real^N)
+        (l:(real^M)list)) =
+        (MAP:(real^M->real^N)->(real^M)list->(real^N)list)
+        (f:real^M->real^N)
+        ((REVERSE:(real^M)list->(real^M)list) (l:(real^M)list)) [1] by REWRITE_TAC [MAP_REVERSE];
+|miz})) in
 add_linear_invariants [REVERSE_LINEAR_IMAGE];;
 
 (* ------------------------------------------------------------------------- *)
@@ -98203,24 +99377,80 @@ add_linear_invariants [REVERSE_LINEAR_IMAGE];;
 (* artificially weak with 0 < c hypotheses, so we don't bind them to names.  *)
 (* ------------------------------------------------------------------------- *)
 
-let DOT_SCALING = prove
+let DOT_SCALING = Miz3_inline.prove
  (`!c. &0 < c ==> !x y. (c % x) dot (c % y) = c pow 2 * (x dot y)`,
-  REWRITE_TAC[DOT_LMUL; DOT_RMUL] THEN REAL_ARITH_TAC) in
+  ("@binding:Multivariate/vectors.ml:10688:18:__miz3_local_462158:0", {miz|!(c:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+    ==> (!(x:real^?282469) (y:real^?282469).
+             (c:real) % (x:real^?282469) dot
+             (c:real) % (y:real^?282469) =
+             (real_mul:real->real->real)
+             ((real_pow:real->num->real) (c:real) 2)
+             ((x:real^?282469) dot (y:real^?282469))) [1]
+proof
+  !(c:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+      ==> (!(x:real^?282469) (y:real^?282469).
+               (real_mul:real->real->real) (c:real)
+               ((real_mul:real->real->real) (c:real)
+               ((x:real^?282469) dot (y:real^?282469))) =
+               (real_mul:real->real->real)
+               ((real_pow:real->num->real) (c:real) 2)
+               ((x:real^?282469) dot (y:real^?282469))) [2]
+    by REAL_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [DOT_LMUL; DOT_RMUL]),2;
+|miz})) in
 add_scaling_theorems [DOT_SCALING];;
 
-let DIST_SCALING = prove
+let DIST_SCALING = Miz3_inline.prove
  (`!c. &0 < c ==> !x y. dist(c % x,c % y) = c * dist(x,y)`,
-  SIMP_TAC[DIST_MUL; REAL_ARITH `&0 < c ==> abs c = c`]) in
+  ("@binding:Multivariate/vectors.ml:10693:19:__miz3_local_462347:0", {miz|!(c:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+    ==> (!(x:real^?282526) (y:real^?282526).
+             (distance:real^?282526#real^?282526->real)
+             ((c:real) % (x:real^?282526),(c:real) % (y:real^?282526)) =
+             (real_mul:real->real->real) (c:real)
+             ((distance:real^?282526#real^?282526->real)
+             ((x:real^?282526),(y:real^?282526)))) [1] by SIMP_TAC [DIST_MUL; REAL_ARITH (parse_term "&0 < c ==> abs c = c")];
+|miz})) in
 add_scaling_theorems [DIST_SCALING];;
 
-let ORTHOGONAL_SCALING = prove
+let ORTHOGONAL_SCALING = Miz3_inline.prove
  (`!c. &0 < c ==> !x y. orthogonal (c % x) (c % y) <=> orthogonal x y`,
-  REWRITE_TAC[orthogonal; DOT_LMUL; DOT_RMUL] THEN CONV_TAC REAL_FIELD) in
+  ("@binding:Multivariate/vectors.ml:10698:25:__miz3_local_462537:0", {miz|!(c:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+    ==> (!(x:real^?282570) (y:real^?282570).
+             (orthogonal:real^?282570->real^?282570->bool)
+             ((c:real) % (x:real^?282570))
+             ((c:real) % (y:real^?282570)) =
+             (orthogonal:real^?282570->real^?282570->bool)
+             (x:real^?282570)
+             (y:real^?282570)) [1]
+proof
+  !(c:real).
+      (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+      ==> (!(x:real^?282570) (y:real^?282570).
+               ((real_mul:real->real->real) (c:real)
+                ((real_mul:real->real->real) (c:real)
+                ((x:real^?282570) dot (y:real^?282570))) =
+                (real_of_num:num->real)0) =
+               (x:real^?282570) dot (y:real^?282570) =
+               (real_of_num:num->real)0) [2] by CONV_TAC REAL_FIELD;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [orthogonal; DOT_LMUL; DOT_RMUL]),2;
+|miz})) in
 add_scaling_theorems [ORTHOGONAL_SCALING];;
 
-let NORM_SCALING = prove
+let NORM_SCALING = Miz3_inline.prove
  (`!c. &0 < c ==> !x. norm(c % x) = c * norm x`,
-  SIMP_TAC[NORM_MUL; REAL_ARITH `&0 < c ==> abs c = c`]) in
+  ("@binding:Multivariate/vectors.ml:10703:19:__miz3_local_462754:0", {miz|!(c:real).
+    (real_lt:real->real->bool) ((real_of_num:num->real)0) (c:real)
+    ==> (!(x:real^?282610).
+             (vector_norm:real^?282610->real)
+             ((c:real) % (x:real^?282610)) =
+             (real_mul:real->real->real) (c:real)
+             ((vector_norm:real^?282610->real) (x:real^?282610))) [1] by SIMP_TAC [NORM_MUL; REAL_ARITH (parse_term "&0 < c ==> abs c = c")];
+|miz})) in
 add_scaling_theorems [NORM_SCALING];;
 
 add_scaling_theorems

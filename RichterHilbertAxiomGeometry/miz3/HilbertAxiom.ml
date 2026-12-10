@@ -239,88 +239,88 @@ let C6 = new_axiom
 (* ----------------------------------------------------------------- *)
 
 
-let IN_Interval = thm `;
+let IN_Interval = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:242:4:IN_Interval:0" {miz|
  ! A B X. X IN open (A,B)  <=>  Between A X B
  by Interval_DEF, SET_RULE;
-`;;
+|miz});;
 
-let IN_Ray = thm `;
+let IN_Ray = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:247:4:IN_Ray:0" {miz|
  ! A B X. X IN ray A B  <=>  ~(A = B) /\ Collinear A B X /\ A NOTIN open (X,B)
  by Ray_DEF, SET_RULE;
-`;;
+|miz});;
 
-let IN_InteriorAngle = thm `;
+let IN_InteriorAngle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:252:4:IN_InteriorAngle:0" {miz|
  ! A O B P. P IN int_angle A O B  <=>
      ~Collinear A O B /\ ? a b.
      Line a /\ O IN a /\ A IN a /\ Line b /\ O IN b /\ B IN b /\
      P NOTIN a /\ P NOTIN b /\ P,B same_side a /\ P,A same_side b
  by InteriorAngle_DEF, SET_RULE;
-`;;
+|miz});;
 
-let IN_InteriorTriangle = thm `;
+let IN_InteriorTriangle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:260:4:IN_InteriorTriangle:0" {miz|
  ! A B C P. P IN int_triangle A B C  <=>
      P IN int_angle A B C  /\  P IN int_angle B C A  /\  P IN int_angle C A B
  by InteriorTriangle_DEF, SET_RULE;
-`;;
+|miz});;
 
-let IN_PlaneComplement = thm `;
+let IN_PlaneComplement = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:266:4:IN_PlaneComplement:0" {miz|
   ! alpha:point_set. ! P. P IN complement alpha  <=>  P NOTIN alpha
   by PlaneComplement_DEF, SET_RULE;
-`;;
+|miz});;
 
-let IN_InteriorCircle = thm `;
+let IN_InteriorCircle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:271:4:IN_InteriorCircle:0" {miz|
  ! O R P. P IN int_circle O R  <=>
      ~(O = R) /\ (P = O  \/  seg O P <__ seg O R)
  by InteriorCircle_DEF, SET_RULE;
-`;;
+|miz});;
 
-let B1' = thm `;
+let B1' = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:277:4:B1':0" {miz|
   ! A B C.  B IN open (A,C) ==> ~(A = B) /\ ~(A = C) /\ ~(B = C) /\
              B IN open (C,A) /\ Collinear A B C
   by IN_Interval, B1;
-`;;
+|miz});;
 
-let B2' = thm `;
+let B2' = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:283:4:B2':0" {miz|
   ! A B. ~(A = B) ==> ? C.  B IN open (A,C)
   by IN_Interval, B2;
-`;;
+|miz});;
 
-let B3' = thm `;
+let B3' = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:288:4:B3':0" {miz|
   ! A B C. ~(A = B) /\ ~(A = C) /\ ~(B = C) /\ Collinear A B C
     ==> (B IN open (A,C) \/ C IN open (B,A) \/ A IN open (C,B)) /\
         ~(B IN open (A,C) /\ C IN open (B,A)) /\
         ~(B IN open (A,C) /\ A IN open (C,B)) /\
         ~(C IN open (B,A) /\ A IN open (C,B))
   by IN_Interval, B3;
-`;;
+|miz});;
 
-let B4' = thm `;
+let B4' = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:297:4:B4':0" {miz|
   ! l A B C. Line l /\ ~Collinear A B C /\
    A NOTIN l /\ B NOTIN l /\ C NOTIN l /\
    (? X. X IN l /\  X IN open (A,C)) ==>
    (? Y. Y IN l /\  Y IN open (A,B)) \/ (? Y. Y IN l /\  Y IN open (B,C))
    by IN_Interval, B4;
-`;;
+|miz});;
 
-let B4'' = thm `;
+let B4'' = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:305:4:B4'':0" {miz|
   ! l:point_set. ! A B C:point.
   Line l /\ ~Collinear A B C /\ A NOTIN l /\ B NOTIN l /\ C NOTIN l  /\
   A,B same_side l  /\  B,C same_side l  ==>  A,C same_side l
   by B4', SameSide_DEF;
-`;;
+|miz});;
 
-let DisjointOneNotOther = thm `;
+let DisjointOneNotOther = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:312:4:DisjointOneNotOther:0" {miz|
   ! l m:A->bool. (! x:A. x IN m  ==> x NOTIN l)  <=>  l INTER m = {}
   by SET_RULE, NOTIN;
-`;;
+|miz});;
 
-let EquivIntersectionHelp = thm `;
+let EquivIntersectionHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:317:4:EquivIntersectionHelp:0" {miz|
   ! e x:A. ! l m:A->bool.
   (l INTER m = {x}  \/  m INTER l = {x})  /\  e IN m DELETE x   ==>  e NOTIN l
   by SET_RULE, NOTIN;
-`;;
+|miz});;
 
-let CollinearSymmetry = thm `;
+let CollinearSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:323:4:CollinearSymmetry:0" {miz|
   let A B C be point;
   assume Collinear A B C     [H1];
   thus Collinear A C B /\ Collinear B A C /\ Collinear B C A /\
@@ -330,9 +330,9 @@ let CollinearSymmetry = thm `;
     consider l such that
     Line l /\ A IN l /\ B IN l /\ C IN l     by H1, Collinear_DEF;
   qed     by -, Collinear_DEF;
-`;;
+|miz});;
 
-let ExistsNewPointOnLine = thm `;
+let ExistsNewPointOnLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:335:4:ExistsNewPointOnLine:0" {miz|
   let P be point;
   let l be point_set;
   assume Line l /\ P IN l [H1];
@@ -347,9 +347,9 @@ let ExistsNewPointOnLine = thm `;
     suppose ~(P = A);
     qed by -, l_line;
   end;
-`;;
+|miz});;
 
-let ExistsPointOffLine = thm `;
+let ExistsPointOffLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:352:4:ExistsPointOffLine:0" {miz|
   let l be point_set;
   assume Line l     [H1];
   thus ? Q:point. Q NOTIN l
@@ -365,9 +365,9 @@ let ExistsPointOffLine = thm `;
       Collinear A B C     by H1, -, Collinear_DEF;
     qed     by -, Distinct;
   end;
-`;;
+|miz});;
 
-let BetweenLinear = thm `;
+let BetweenLinear = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:370:4:BetweenLinear:0" {miz|
   let A B C be point;
   let m be point_set;
   assume Line m /\ A IN m /\ C IN m     [H1];
@@ -381,9 +381,9 @@ let BetweenLinear = thm `;
     Line l /\ A IN l /\ B IN l /\ C IN l     [X2] by -, Collinear_DEF;
     l = m     by X1, -, H2, H1, I1;
   qed     by -, X2;
-`;;
+|miz});;
 
-let CollinearLinear = thm `;
+let CollinearLinear = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:386:4:CollinearLinear:0" {miz|
   let A B C be point;
   let m be point_set;
   assume Line m /\ A IN m /\ C IN m     [H1];
@@ -396,9 +396,9 @@ let CollinearLinear = thm `;
     Line l /\ A IN l /\ B IN l /\ C IN l     [X1] by H2, Collinear_DEF;
     l = m     by H3, -, H1, I1;
   qed     by -, X1;
-`;;
+|miz});;
 
-let NonCollinearImpliesDistinct = thm `;
+let NonCollinearImpliesDistinct = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:401:4:NonCollinearImpliesDistinct:0" {miz|
   let A B C be point;
   assume ~Collinear A B C     [H1];
   thus ~(A = B) /\ ~(A = C) /\ ~(B = C)
@@ -414,14 +414,14 @@ let NonCollinearImpliesDistinct = thm `;
     suppose ~(A = B) /\ ~(A = C) /\ ~(B = C);
     qed by -;
   end;
-`;;
+|miz});;
 
-let Reverse4Order = thm `;
+let Reverse4Order = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:419:4:Reverse4Order:0" {miz|
   ! A B C D:point. ordered A B C D  ==>  ordered D C B A
   by Ordered_DEF, B1';
-`;;
+|miz});;
 
-let OriginInRay = thm `;
+let OriginInRay = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:424:4:OriginInRay:0" {miz|
   let O Q be point;
   assume ~(Q = O)     [H1];
   thus O IN ray O Q
@@ -430,9 +430,9 @@ let OriginInRay = thm `;
     O NOTIN open (O,Q)     [OOQ] by B1', NOTIN;
     Collinear O Q O     by H1, I1, Collinear_DEF;
   qed     by H1, -, OOQ, IN_Ray;
-`;;
+|miz});;
 
-let EndpointInRay = thm `;
+let EndpointInRay = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:435:4:EndpointInRay:0" {miz|
   let O Q be point;
   assume ~(Q = O)     [H1];
   thus Q IN ray O Q
@@ -441,9 +441,9 @@ let EndpointInRay = thm `;
     O NOTIN open (Q,Q)     [notOQQ] by B1', NOTIN;
     Collinear O Q Q     by H1, I1, Collinear_DEF;
   qed     by H1, -, notOQQ, IN_Ray;
-`;;
+|miz});;
 
-let I1Uniqueness = thm `;
+let I1Uniqueness = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:446:4:I1Uniqueness:0" {miz|
   let X be point;
   let l m be point_set;
   assume Line l /\ Line m        [H0];
@@ -459,9 +459,9 @@ let I1Uniqueness = thm `;
     A IN l /\ X IN l /\ A IN m /\ X IN m     by H0, -, H2, IN_INTER;
     l = m     by H0, -, X1, I1;
   qed     by -, H1;
-`;;
+|miz});;
 
-let EquivIntersection = thm `;
+let EquivIntersection = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:464:4:EquivIntersection:0" {miz|
   let A B X be point;
   let l m be point_set;
   assume Line l /\ Line m                [H0];
@@ -478,15 +478,15 @@ let EquivIntersection = thm `;
     open (A,B) INTER l  SUBSET  {X}     by -, SET_RULE, H1;
     X IN open (A,B) INTER l     by nonempty, -, SET_RULE;
   qed     by -, IN_INTER, H3, NOTIN;
-`;;
+|miz});;
 
-let RayLine = thm `;
+let RayLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:483:4:RayLine:0" {miz|
   ! O P:point. ! l: point_set.
   Line l /\ O IN l /\ P IN l  ==>  ray O P  SUBSET l
   by IN_Ray, CollinearLinear, SUBSET;
-`;;
+|miz});;
 
-let RaySameSide = thm `;
+let RaySameSide = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:489:4:RaySameSide:0" {miz|
   let l be point_set;
   let O A P be point;
   assume Line l /\ O IN l         [l_line];
@@ -507,9 +507,9 @@ let RaySameSide = thm `;
     O NOTIN open (P,A)     by PrOA, IN_DELETE, IN_Ray;
     P,A same_side l     by l_line, d_line, ldO, Ad_O, Pd_O, -, EquivIntersection;
   qed     by notPl, -;
-`;;
+|miz});;
 
-let IntervalRayEZ = thm `;
+let IntervalRayEZ = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:512:4:IntervalRayEZ:0" {miz|
   let A B C be point;
   assume B IN open (A,C)                         [H1];
   thus B IN ray A C DELETE A  /\  C IN ray A B DELETE A
@@ -518,9 +518,9 @@ let IntervalRayEZ = thm `;
     ~(A = B) /\ ~(A = C) /\ ~(B = C) /\ Collinear A B C     [ABC] by H1, B1';
     A NOTIN open (B,C)  /\  A NOTIN open (C,B)     by -, H1, B3', B1', NOTIN;
   qed     by ABC, CollinearSymmetry, -, IN_Ray, IN_DELETE, NOTIN;
-`;;
+|miz});;
 
-let NoncollinearityExtendsToLine = thm `;
+let NoncollinearityExtendsToLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:523:4:NoncollinearityExtendsToLine:0" {miz|
   let A O B X be point;
   assume ~Collinear A O B                       [H1];
   assume Collinear O B X  /\ ~(X = O)            [H2];
@@ -533,20 +533,20 @@ let NoncollinearityExtendsToLine = thm `;
     A NOTIN b     [notAb] by b_line, Collinear_DEF, H1, NOTIN;
     X IN b     by H2, b_line, Distinct, I1, Collinear_DEF;
   qed     by b_line, -, H2, I1, Collinear_DEF, notAb, NOTIN;
-`;;
+|miz});;
 
-let SameSideReflexive = thm `;
+let SameSideReflexive = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:538:4:SameSideReflexive:0" {miz|
   ! l A. Line l /\  A NOTIN l ==> A,A same_side l
   by B1', SameSide_DEF;
-`;;
+|miz});;
 
-let SameSideSymmetric = thm `;
+let SameSideSymmetric = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:543:4:SameSideSymmetric:0" {miz|
   ! l A B. Line l /\  A NOTIN l /\ B NOTIN l ==>
   A,B same_side l ==> B,A same_side l
   by SameSide_DEF, B1';
-`;;
+|miz});;
 
-let SameSideTransitive = thm `;
+let SameSideTransitive = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:549:4:SameSideTransitive:0" {miz|
   let l be point_set;
   let A B C be point;
   assume Line l                         [l_line];
@@ -584,9 +584,9 @@ let SameSideTransitive = thm `;
       qed     by l_line, AB'Cncol, notABCl, notB'l, -, B4'';
     end;
   end;
-`;;
+|miz});;
 
-let ConverseCrossbar = thm `;
+let ConverseCrossbar = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:589:4:ConverseCrossbar:0" {miz|
   let O A B G be point;
   assume ~Collinear A O B     [H1];
   assume G IN open (A,B)     [H2];
@@ -610,9 +610,9 @@ let ConverseCrossbar = thm `;
     G IN l DELETE A /\ B IN l DELETE A /\ G IN l DELETE B /\ A IN l DELETE B      by Gl, l_line, AGB, IN_DELETE;
     G,B same_side a  /\  G,A same_side b     by a_line, l_line, alA, -, notGAB, EquivIntersection, b_line;
   qed     by H1, a_line, b_line, notGa, -, IN_InteriorAngle;
-`;;
+|miz});;
 
-let InteriorUse = thm `;
+let InteriorUse = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:615:4:InteriorUse:0" {miz|
   let A O B P be point;
   let a b be point_set;
   assume Line a /\ O IN a /\ A IN a /\ Line b /\ O IN b /\ B IN b     [aOAbOB];
@@ -628,9 +628,9 @@ let InteriorUse = thm `;
     ~(A = O) /\ ~(A = B) /\ ~(O = B)     [Distinct] by -, NonCollinearImpliesDistinct;
     alpha = a /\ beta = b     by -, aOAbOB, exists, I1;
   qed     by -, exists;
-`;;
+|miz});;
 
-let InteriorEZHelp = thm `;
+let InteriorEZHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:633:4:InteriorEZHelp:0" {miz|
   let A O B P be point;
   assume  P IN int_angle A O B     [P_AOB];
   thus ~(P = A) /\ ~(P = O) /\ ~(P = B) /\ ~Collinear A O P
@@ -645,14 +645,14 @@ let InteriorEZHelp = thm `;
     ~(A = O)     [notAO] by def_int, NonCollinearImpliesDistinct;
     ~Collinear A O P by def_int, notAO, -, I1, Collinear_DEF, NOTIN;
   qed     by PnotAOB, -;
-`;;
+|miz});;
 
-let InteriorAngleSymmetry = thm `;
+let InteriorAngleSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:650:4:InteriorAngleSymmetry:0" {miz|
   ! A O B P: point. P IN int_angle A O B  ==>  P IN int_angle B O A
   by IN_InteriorAngle, CollinearSymmetry;
-`;;
+|miz});;
 
-let InteriorWellDefined = thm `;
+let InteriorWellDefined = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:655:4:InteriorWellDefined:0" {miz|
   let A O B X P be point;
   assume P IN int_angle A O B            [H1];
   assume X IN ray O B DELETE O                [H2];
@@ -670,9 +670,9 @@ let InteriorWellDefined = thm `;
     X NOTIN a  /\  B,X same_side a     by def_int, notBa, H2, RaySameSide, SameSideSymmetric;
     P,X same_side a     by def_int, -, notBa, SameSideTransitive;
   qed     by AOXnoncol, def_int, Xb, -, IN_InteriorAngle;
-`;;
+|miz});;
 
-let WholeRayInterior = thm `;
+let WholeRayInterior = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:675:4:WholeRayInterior:0" {miz|
   let A O B X P be point;
   assume X IN int_angle A O B            [XintAOB];
   assume P IN ray O X DELETE O                [PrOX];
@@ -686,9 +686,9 @@ let WholeRayInterior = thm `;
     P NOTIN a /\ P,X same_side a /\ P NOTIN b /\ P,X same_side b     [Psim_abX] by def_int, PrOX, RaySameSide;
     P,B same_side a  /\ P,A same_side b     by -, def_int, Collinear_DEF, SameSideTransitive, NOTIN;
   qed     by def_int, Psim_abX, -, IN_InteriorAngle;
-`;;
+|miz});;
 
-let AngleOrdering = thm `;
+let AngleOrdering = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:691:4:AngleOrdering:0" {miz|
   let O A P Q be point;
   let a be point_set;
   assume ~(O = A)     [H1];
@@ -715,9 +715,9 @@ let AngleOrdering = thm `;
     Collinear O G Q     by q_line, existG, Collinear_DEF;
     Q IN ray O G DELETE O     by Gsim_aP, -, notQOG, IN_Ray, Distinct, IN_DELETE;
   qed     by G_POA, -, WholeRayInterior;
-`;;
+|miz});;
 
-let InteriorsDisjointSupplement = thm `;
+let InteriorsDisjointSupplement = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:720:4:InteriorsDisjointSupplement:0" {miz|
   let A O B A' be point;
   assume ~Collinear A O B                               [H1];
   assume O IN open (A,A')                                [H2];
@@ -738,9 +738,9 @@ let InteriorsDisjointSupplement = thm `;
       ~(D,A' same_side b)     by ab_line, notAb, DintAOB, A'nsim_bA, SameSideSymmetric, SameSideTransitive;
       qed     by ab_line, -, InteriorUse, NOTIN;
   qed by -, DisjointOneNotOther;
-`;;
+|miz});;
 
-let InteriorReflectionInterior = thm `;
+let InteriorReflectionInterior = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:743:4:InteriorReflectionInterior:0" {miz|
   let A O B D A' be point;
   assume O IN open (A,A')                [H1];
   assume D IN int_angle A O B            [H2];
@@ -755,9 +755,9 @@ let InteriorReflectionInterior = thm `;
     A' IN a     [A'a] by H1, DintAOB, BetweenLinear;
     D NOTIN int_angle B O A'     by DintAOB, H1, InteriorsDisjointSupplement, H2, DisjointOneNotOther;
   qed     by Distinct, DintAOB, A'a, DOB_ncol, -, AngleOrdering, NOTIN;
-`;;
+|miz});;
 
-let Crossbar_THM = thm `;
+let Crossbar_THM = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:760:4:Crossbar_THM:0" {miz|
   let O A B D be point;
   assume D IN int_angle A O B     [H1];
   thus ? G. G IN open (A,B)  /\  G IN ray O D DELETE O
@@ -792,9 +792,9 @@ let Crossbar_THM = thm `;
     O NOTIN open (G,D)     by DintAOB, -, SameSide_DEF, NOTIN;
     G IN ray O D DELETE O     by Distinct, ODGcol, -, IN_Ray, Gsim_aB, IN_DELETE;
   qed     by AGB, -;
-`;;
+|miz});;
 
-let AlternateConverseCrossbar = thm `;
+let AlternateConverseCrossbar = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:797:4:AlternateConverseCrossbar:0" {miz|
   let O A B G be point;
   assume Collinear A G B  /\  G IN int_angle A O B                [H1];
   thus G IN open (A,B)
@@ -805,9 +805,9 @@ let AlternateConverseCrossbar = thm `;
     G,B same_side a  /\  G,A same_side b     [GintAOB] by H1, IN_InteriorAngle;
     ~(A = B) /\ ~(G = A) /\ ~(G = B)  /\  A NOTIN open (G,B)  /\  B NOTIN open (G,A)     by -, NonCollinearImpliesDistinct, H1, InteriorEZHelp, SameSide_DEF, NOTIN;
   qed     by -, H1, B1', B3', NOTIN;
-`;;
+|miz});;
 
-let InteriorOpposite = thm `;
+let InteriorOpposite = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:810:4:InteriorOpposite:0" {miz|
   let A O B P be point;
   let p be point_set;
   assume P IN int_angle A O B            [PintAOB];
@@ -819,9 +819,9 @@ let InteriorOpposite = thm `;
     G IN open (A,B) /\ G IN ray O P     [Gexists] by PintAOB, Crossbar_THM, IN_DELETE;
     G IN p     by p_line, RayLine, -, SUBSET;
   qed     by p_line, -, Gexists, SameSide_DEF;
-`;;
+|miz});;
 
-let IntervalTransitivity = thm `;
+let IntervalTransitivity = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:824:4:IntervalTransitivity:0" {miz|
   let O P Q R be point;
   let m be point_set;
   assume Line m  /\ O IN m                                [H0];
@@ -840,9 +840,9 @@ let IntervalTransitivity = thm `;
     P,Q same_side l  /\  Q,R same_side l     by l_line, H0, lmO, H2, H3, EquivIntersection;
     P,R same_side l     [Psim_lR] by l_line, notPQRl, -, SameSideTransitive;
   qed     by l_line, -, SameSide_DEF, NOTIN;
-`;;
+|miz});;
 
-let RayWellDefinedHalfway = thm `;
+let RayWellDefinedHalfway = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:845:4:RayWellDefinedHalfway:0" {miz|
   let O P Q be point;
   assume ~(Q = O)               [H1];
   assume P IN ray O Q DELETE O        [H2];
@@ -869,9 +869,9 @@ let RayWellDefinedHalfway = thm `;
       qed     by H1, OQXcol, -, IN_Ray;
     end;
   qed     by -, SUBSET;
-`;;
+|miz});;
 
-let RayWellDefined = thm `;
+let RayWellDefined = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:874:4:RayWellDefined:0" {miz|
   let O P Q be point;
   assume ~(Q = O)                       [H1];
   assume P IN ray O Q DELETE O                [H2];
@@ -883,9 +883,9 @@ let RayWellDefined = thm `;
     Q IN ray O P DELETE O     by H2', B1', NOTIN, CollinearSymmetry, IN_Ray, H1, IN_DELETE;
     ray O Q SUBSET ray O P     [QsubsetP] by H2', -, RayWellDefinedHalfway;
   qed     by PsubsetQ, QsubsetP, SUBSET_ANTISYM;
-`;;
+|miz});;
 
-let OppositeRaysIntersect1pointHelp = thm `;
+let OppositeRaysIntersect1pointHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:888:4:OppositeRaysIntersect1pointHelp:0" {miz|
   let A O B X be point;
   assume O IN open (A,B)                 [H1];
   assume X IN ray O B DELETE O                        [H2];
@@ -900,9 +900,9 @@ let OppositeRaysIntersect1pointHelp = thm `;
     A IN m DELETE O  /\  X IN m DELETE O  /\  B IN m DELETE O     by m_line, -, H2', AOB, IN_DELETE;
     O IN open (X,A)     by H1, m_line, Om, -, H2', IntervalTransitivity, NOTIN, B1';
   qed     by -, IN_Ray, NOTIN;
-`;;
+|miz});;
 
-let OppositeRaysIntersect1point = thm `;
+let OppositeRaysIntersect1point = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:905:4:OppositeRaysIntersect1point:0" {miz|
   let A O B be point;
   assume O IN open (A,B)                 [H1];
   thus ray O A INTER ray O B  =  {O}
@@ -914,14 +914,14 @@ let OppositeRaysIntersect1point = thm `;
     by IN_DELETE, H1, OppositeRaysIntersect1pointHelp;
     ray O A INTER ray O B  SUBSET  {O}     by -, IN_INTER, IN_SING, SUBSET, NOTIN;
   qed     by -, Osubset_rOA, SUBSET_ANTISYM;
-`;;
+|miz});;
 
-let IntervalRay = thm `;
+let IntervalRay = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:919:4:IntervalRay:0" {miz|
   ! A B C:point. B IN open (A,C)  ==>  ray A B = ray A C
   by B1', IntervalRayEZ, RayWellDefined;
-`;;
+|miz});;
 
-let TransitivityBetweennessHelp = thm `;
+let TransitivityBetweennessHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:924:4:TransitivityBetweennessHelp:0" {miz|
   let A B C D be point;
   assume B IN open (A,C)  /\  C IN open (B,D)     [H1];
   thus B IN open (A,D)
@@ -929,9 +929,9 @@ let TransitivityBetweennessHelp = thm `;
   proof
     D IN ray B C DELETE B     by H1, IntervalRayEZ;
   qed     by H1, -, OppositeRaysIntersect1pointHelp, B1';
-`;;
+|miz});;
 
-let TransitivityBetweenness = thm `;
+let TransitivityBetweenness = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:934:4:TransitivityBetweenness:0" {miz|
   let A B C D be point;
   assume B IN open (A,C)  /\  C IN open (B,D)     [H1];
   thus ordered A B C D
@@ -941,9 +941,9 @@ let TransitivityBetweenness = thm `;
     C IN open (D,B)  /\  B IN open (C,A)     by H1, B1';
     C IN open (D,A)     by -, TransitivityBetweennessHelp;
   qed     by H1, ABD, -, B1', Ordered_DEF;
-`;;
+|miz});;
 
-let IntervalsAreConvex = thm `;
+let IntervalsAreConvex = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:946:4:IntervalsAreConvex:0" {miz|
  let A B C be point;
   assume B IN open (A,C)         [H1];
   thus open (A,B)  SUBSET  open (A,C)
@@ -957,9 +957,9 @@ let IntervalsAreConvex = thm `;
       B IN open (X,C)     by H1, B1', -, OppositeRaysIntersect1pointHelp;
     qed     by AXB, -, TransitivityBetweennessHelp;
   qed     by -, SUBSET;
-`;;
+|miz});;
 
-let TransitivityBetweennessVariant = thm `;
+let TransitivityBetweennessVariant = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:962:4:TransitivityBetweennessVariant:0" {miz|
   let A X B C be point;
   assume X IN open (A,B)  /\  B IN open (A,C)     [H1];
   thus ordered A X B C
@@ -968,9 +968,9 @@ let TransitivityBetweennessVariant = thm `;
     X IN ray B A DELETE B     by H1, B1', IntervalRayEZ;
     B IN open (X,C)     by H1, B1', -, OppositeRaysIntersect1pointHelp;
   qed     by H1, -, TransitivityBetweenness;
-`;;
+|miz});;
 
-let Interval2sides2aLineHelp = thm `;
+let Interval2sides2aLineHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:973:4:Interval2sides2aLineHelp:0" {miz|
   let A B C X be point;
   assume B IN open (A,C)                 [H1];
   thus X NOTIN open (A,B) \/ X NOTIN open (B,C)
@@ -981,9 +981,9 @@ let Interval2sides2aLineHelp = thm `;
     B IN open (X,C)     by -, Ordered_DEF;
     X NOTIN open (C,B)     by -, B1', B3', NOTIN;
   qed     by -, B1', NOTIN;
-`;;
+|miz});;
 
-let Interval2sides2aLine = thm `;
+let Interval2sides2aLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:986:4:Interval2sides2aLine:0" {miz|
   let A B C X be point;
   assume Collinear A B C     [H1];
   thus X NOTIN open (A,B)  \/  X NOTIN open (A,C)  \/  X NOTIN open (B,C)
@@ -996,9 +996,9 @@ let Interval2sides2aLine = thm `;
       B IN open (A,C)  \/  C IN open (B,A)  \/  A IN open (C,B)     by -, H1, B3';
     qed     by -, Interval2sides2aLineHelp, B1', NOTIN;
   end;
-`;;
+|miz});;
 
-let TwosidesTriangle2aLine = thm `;
+let TwosidesTriangle2aLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1001:4:TwosidesTriangle2aLine:0" {miz|
   let A B C Y be point;
   let l m be point_set;
   assume Line l /\ ~Collinear A B C                              [H1];
@@ -1039,9 +1039,9 @@ let TwosidesTriangle2aLine = thm `;
       C IN open (Y,A)     by q_line, m_line, pmA, Distinct, -, EquivIntersection, NOTIN, B1';
     qed     by H1, Ylm, off_l, -, IntervalRayEZ, RaySameSide;
   end;
-`;;
+|miz});;
 
-let LineUnionOf2Rays = thm `;
+let LineUnionOf2Rays = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1044:4:LineUnionOf2Rays:0" {miz|
   let A O B be point;
   let l be point_set;
   assume Line l /\ A IN l /\ B IN l         [H1];
@@ -1062,9 +1062,9 @@ let LineUnionOf2Rays = thm `;
     qed     by Distinct, XABcol, -, IN_Ray;
     l SUBSET ray O A UNION ray O B     by -, IN_UNION, SUBSET;
   qed     by -, AOBsub_l, SUBSET_ANTISYM;
-`;;
+|miz});;
 
-let AtMost2Sides = thm `;
+let AtMost2Sides = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1067:4:AtMost2Sides:0" {miz|
   let A B C be point;
   let l be point_set;
   assume Line l                                                         [H1];
@@ -1097,9 +1097,9 @@ let AtMost2Sides = thm `;
       end;
     end;
   end;
-`;;
+|miz});;
 
-let FourPointsOrder = thm `;
+let FourPointsOrder = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1102:4:FourPointsOrder:0" {miz|
   let A B C X be point;
   let l be point_set;
   assume Line l /\ A IN l /\ B IN l /\ C IN l /\ X IN l         [H1];
@@ -1122,9 +1122,9 @@ let FourPointsOrder = thm `;
       qed     by H2, ABCdistinct, ACXcol, -, B3', B1', NOTIN;
     end;
     qed by -, H3, B1', TransitivityBetweenness, TransitivityBetweennessVariant, Reverse4Order;
-`;;
+|miz});;
 
-let HilbertAxiomRedundantByMoore = thm `;
+let HilbertAxiomRedundantByMoore = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1127:4:HilbertAxiomRedundantByMoore:0" {miz|
   let A B C D be point;
   let l be point_set;
   assume Line l /\ A IN l /\ B IN l /\ C IN l /\ D IN l                         [H1];
@@ -1137,9 +1137,9 @@ let HilbertAxiomRedundantByMoore = thm `;
     Collinear A B C     by H1, Collinear_DEF;
     B IN open (A,C)  \/  C IN open (A,B)  \/  A IN open (C,B)     by H2, -, B3', B1';
   qed     by -, H1, H2, FourPointsOrder;
-`;;
+|miz});;
 
-let InteriorTransitivity = thm `;
+let InteriorTransitivity = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1142:4:InteriorTransitivity:0" {miz|
   let A O B F G be point;
   assume G IN int_angle A O B     [GintAOB];
   assume F IN int_angle A O G     [FintAOG];
@@ -1157,9 +1157,9 @@ let InteriorTransitivity = thm `;
     open (A,G') SUBSET open (A,B)  /\  F' IN open (A,B)     by CrossG, IntervalsAreConvex, CrossF, SUBSET;
     F' IN int_angle A O B     by AOBncol, -, ConverseCrossbar;
   qed     by -, FrOF', WholeRayInterior;
-`;;
+|miz});;
 
-let HalfPlaneConvexNonempty = thm `;
+let HalfPlaneConvexNonempty = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1162:4:HalfPlaneConvexNonempty:0" {miz|
   let l H be point_set;
   let A be point;
   assume Line l /\ A NOTIN l                         [l_line];
@@ -1184,9 +1184,9 @@ let HalfPlaneConvexNonempty = thm `;
     qed     by -, notXl, Hdef;
     Convex H     by -, SUBSET, CONVEX;
   qed     by Hnonempty, Hsub, -;
-`;;
+|miz});;
 
-let PlaneSeparation = thm `;
+let PlaneSeparation = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1189:4:PlaneSeparation:0" {miz|
   let l be point_set;
   assume Line l                                                 [l_line];
   thus ? H1 H2:point_set. H1 INTER H2 = {}  /\  ~(H1 = {})  /\  ~(H2 = {})  /\
@@ -1234,9 +1234,9 @@ let PlaneSeparation = thm `;
       P NOTIN l  /\  P,A same_side l  /\   Q NOTIN l  /\  Q,B same_side l     [PH1_QH2] by -, H12def, IN;
     qed     by l_line, -, notAl, SameSideSymmetric, notBl, Ansim_lB, SameSideTransitive;
   qed     by H12disjoint, H12convex_nonempty, compl_H1unionH2, opp_sides;
-`;;
+|miz});;
 
-let TetralateralSymmetry = thm `;
+let TetralateralSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1239:4:TetralateralSymmetry:0" {miz|
   let A B C D be point;
   assume Tetralateral A B C D     [H1];
   thus Tetralateral B C D A /\ Tetralateral A B D C
@@ -1244,9 +1244,9 @@ let TetralateralSymmetry = thm `;
   proof
      ~Collinear A B D /\ ~Collinear B D C /\ ~Collinear D C A /\ ~Collinear C A B      [TetraABCD] by H1, Tetralateral_DEF, CollinearSymmetry;
   qed     by H1, -, Tetralateral_DEF;
-`;;
+|miz});;
 
-let EasyEmptyIntersectionsTetralateralHelp = thm `;
+let EasyEmptyIntersectionsTetralateralHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1249:4:EasyEmptyIntersectionsTetralateralHelp:0" {miz|
   let A B C D be point;
   assume Tetralateral A B C D                   [H1];
   thus open (A,B) INTER open (B,C) = {}
@@ -1260,9 +1260,9 @@ let EasyEmptyIntersectionsTetralateralHelp = thm `;
       ~Collinear A X B     by -, CollinearSymmetry, B1', NoncollinearityExtendsToLine;
     qed by -, B1', NOTIN;
   qed by -, DisjointOneNotOther;
-`;;
+|miz});;
 
-let EasyEmptyIntersectionsTetralateral = thm `;
+let EasyEmptyIntersectionsTetralateral = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1265:4:EasyEmptyIntersectionsTetralateral:0" {miz|
   let A B C D be point;
   assume Tetralateral A B C D                                           [H1];
   thus open (A,B) INTER open (B,C) = {}  /\  open (B,C) INTER open (C,D) = {}  /\
@@ -1271,9 +1271,9 @@ let EasyEmptyIntersectionsTetralateral = thm `;
   proof
     Tetralateral B C D A  /\ Tetralateral C D A B  /\ Tetralateral D A B C by H1, TetralateralSymmetry;
   qed by H1, -, EasyEmptyIntersectionsTetralateralHelp;
-`;;
+|miz});;
 
-let SegmentSameSideOppositeLine = thm `;
+let SegmentSameSideOppositeLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1276:4:SegmentSameSideOppositeLine:0" {miz|
   let A B C D be point;
   let a c be point_set;
   assume Quadrilateral A B C D          [H1];
@@ -1291,9 +1291,9 @@ let SegmentSameSideOppositeLine = thm `;
     G NOTIN open (A,B)     by quadABCD, CGD, DisjointOneNotOther;
     A IN ray G B DELETE G      by Distinct, Gc, -, IN_Ray, IN_DELETE;
   qed     by c_line, Gc, Distinct, -, RaySameSide;
-`;;
+|miz});;
 
-let ConvexImpliesQuad = thm `;
+let ConvexImpliesQuad = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1296:4:ConvexImpliesQuad:0" {miz|
   let A B C D be point;
   assume Tetralateral A B C D                                   [H1];
   assume C IN int_angle D A B  /\  D IN int_angle A B C            [H2];
@@ -1312,9 +1312,9 @@ let ConvexImpliesQuad = thm `;
     b INTER open (D,A) = {}  /\  a INTER open (C,D) = {}     by -, b_line, SameSide_DEF,  SET_RULE;
     open (B,C) INTER open (D,A) = {}  /\  open (A,B) INTER open (C,D) = {}     by BCbABa, -, SET_RULE;
   qed     by H1, -, Quadrilateral_DEF;
-`;;
+|miz});;
 
-let DiagonalsIntersectImpliesConvexQuad = thm `;
+let DiagonalsIntersectImpliesConvexQuad = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1317:4:DiagonalsIntersectImpliesConvexQuad:0" {miz|
   let A B C D G be point;
   assume ~Collinear B C D               [BCDncol];
   assume G IN open (A,C)  /\  G IN open (B,D)              [DiagInt];
@@ -1332,9 +1332,9 @@ let DiagonalsIntersectImpliesConvexQuad = thm `;
     G IN int_angle B C D /\ G IN int_angle C D A /\ G IN int_angle D A B /\ G IN int_angle A B C     by BCDncol, CDAncol, DABncol, ABCncol, DiagInt, B1', ConverseCrossbar;
     A IN int_angle B C D /\ B IN int_angle C D A /\ C IN int_angle D A B /\ D IN int_angle A B C     by -, ArCG, WholeRayInterior;
   qed         by TetraABCD, -, ConvexImpliesQuad, ConvexQuad_DEF;
-`;;
+|miz});;
 
-let DoubleNotSimImpliesDiagonalsIntersect = thm `;
+let DoubleNotSimImpliesDiagonalsIntersect = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1337:4:DoubleNotSimImpliesDiagonalsIntersect:0" {miz|
   let A B C D be point;
   let l m be point_set;
   assume Line l /\ A IN l /\ C IN l         [l_line];
@@ -1354,9 +1354,9 @@ let DoubleNotSimImpliesDiagonalsIntersect = thm `;
     l INTER m = {G}     by l_line, m_line, -, Gl, AGC, I1Uniqueness;
     G IN open (B,D)     by l_line, m_line, -, BDm_G, H2, EquivIntersection, NOTIN;
   qed     by AGC, -, IN_INTER, TetraABCD, DiagonalsIntersectImpliesConvexQuad;
-`;;
+|miz});;
 
-let ConvexQuadImpliesDiagonalsIntersect = thm `;
+let ConvexQuadImpliesDiagonalsIntersect = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1359:4:ConvexQuadImpliesDiagonalsIntersect:0" {miz|
   let A B C D be point;
   let l m be point_set;
   assume Line l /\ A IN l /\ C IN l                                 [l_line];
@@ -1373,9 +1373,9 @@ let ConvexQuadImpliesDiagonalsIntersect = thm `;
     ~(open (B,D) INTER open (C,A) = {})     by -, IN_INTER, B1', MEMBER_NOT_EMPTY;
     ~Quadrilateral A B D C     by -, Quadrilateral_DEF;
   qed     by opp_sides, Gexists, -;
-`;;
+|miz});;
 
-let FourChoicesTetralateralHelp = thm `;
+let FourChoicesTetralateralHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1378:4:FourChoicesTetralateralHelp:0" {miz|
   let A B C D be point;
   assume Tetralateral A B C D                                   [H1];
   assume C IN int_angle D A B                                    [CintDAB];
@@ -1401,14 +1401,14 @@ let FourChoicesTetralateralHelp = thm `;
       C IN int_triangle D A B     by CintDAB, -, IN_InteriorTriangle;
     qed     by -;
   end;
-`;;
+|miz});;
 
-let InteriorTriangleSymmetry = thm `;
+let InteriorTriangleSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1406:4:InteriorTriangleSymmetry:0" {miz|
   ! A B C P. P IN int_triangle A B C  ==> P IN int_triangle B C A
   by IN_InteriorTriangle;
-`;;
+|miz});;
 
-let FourChoicesTetralateral = thm `;
+let FourChoicesTetralateral = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1411:4:FourChoicesTetralateral:0" {miz|
   let A B C D be point;
   let a be point_set;
   assume Tetralateral A B C D                   [H1];
@@ -1429,15 +1429,15 @@ let FourChoicesTetralateral = thm `;
       ConvexQuadrilateral A B D C  \/  D IN int_triangle C A B     by TetraABCD, -, FourChoicesTetralateralHelp;
     qed     by -, InteriorTriangleSymmetry;
   end;
-`;;
+|miz});;
 
-let QuadrilateralSymmetry = thm `;
+let QuadrilateralSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1434:4:QuadrilateralSymmetry:0" {miz|
   ! A B C D:point. Quadrilateral A B C D  ==>
   Quadrilateral B C D A  /\  Quadrilateral C D A B  /\  Quadrilateral D A B C
   by Quadrilateral_DEF, INTER_COMM, TetralateralSymmetry, Quadrilateral_DEF;
-`;;
+|miz});;
 
-let FiveChoicesQuadrilateral = thm `;
+let FiveChoicesQuadrilateral = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1440:4:FiveChoicesQuadrilateral:0" {miz|
   let A B C D be point;
   let l m be point_set;
   assume Quadrilateral A B C D                                                  [H1];
@@ -1467,19 +1467,19 @@ let FiveChoicesQuadrilateral = thm `;
     end;
     ~(B,D same_side l) \/ ~(A,C same_side m)     by -, lm_line, ConvexQuadImpliesDiagonalsIntersect, IN_InteriorTriangle, InteriorAngleSymmetry, InteriorOpposite;
   qed     by 5choices, -;
-`;;
+|miz});;
 
-let IntervalSymmetry = thm `;
+let IntervalSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1472:4:IntervalSymmetry:0" {miz|
   ! A B: point. open (A,B) = open (B,A)
   by B1', EXTENSION;
-`;;
+|miz});;
 
-let SegmentSymmetry = thm `;
+let SegmentSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1477:4:SegmentSymmetry:0" {miz|
   ! A B: point. seg A B = seg B A
   by Segment_DEF, IntervalSymmetry, SET_RULE;
-`;;
+|miz});;
 
-let C1OppositeRay = thm `;
+let C1OppositeRay = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1482:4:C1OppositeRay:0" {miz|
   let O P be point;
   let s be point_set;
   assume Segment s /\ ~(O = P)                   [H1];
@@ -1492,9 +1492,9 @@ let C1OppositeRay = thm `;
     Q IN ray P Z DELETE P /\ seg P Q === s     [PQeq] by H1, -, C1;
     P IN open (Q,O)     by OPZ, -, OppositeRaysIntersect1pointHelp;
   qed     by -, B1', PQeq;
-`;;
+|miz});;
 
-let OrderedCongruentSegments = thm `;
+let OrderedCongruentSegments = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1497:4:OrderedCongruentSegments:0" {miz|
   let A B C D F be point;
   assume ~(A = C) /\ ~(D = F)                            [H1];
   assume seg A C === seg D F                              [H2];
@@ -1515,9 +1515,9 @@ let OrderedCongruentSegments = thm `;
     F' IN ray D E DELETE D  /\  F IN ray D E DELETE D     by DEF', IntervalRayEZ, ErDF, IN_Ray, H1, IN_DELETE;
     F' = F     by ErDF, segs, -, DF'eqAC, DFeqAC, C1;
   qed     by -, DEF', ABeqDE;
-`;;
+|miz});;
 
-let SegmentSubtraction = thm `;
+let SegmentSubtraction = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1520:4:SegmentSubtraction:0" {miz|
   let A B C A' B' C' be point;
   assume B IN open (A,C)  /\  B' IN open (A',C')           [H1];
   assume seg A B === seg A' B'                            [H2];
@@ -1533,9 +1533,9 @@ let SegmentSubtraction = thm `;
     C IN ray A B DELETE A  /\  Q IN ray A B DELETE A     by Distinct, -, IN_Ray, IN_DELETE;
     C = Q     by Distinct, -, AQ_A'C', H3, C1;
   qed     by defQ, -;
-`;;
+|miz});;
 
-let SegmentOrderingUse = thm `;
+let SegmentOrderingUse = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1538:4:SegmentOrderingUse:0" {miz|
   let A B be point;
   let s be point_set;
   assume Segment s  /\  ~(A = B)                 [H1];
@@ -1550,9 +1550,9 @@ let SegmentOrderingUse = thm `;
     G IN open (A,B)  /\  seg A' G' === seg A G     [AGB] by A'notB'G', H1, H2', -,  OrderedCongruentSegments;
     s === seg A G     by H1, A'notB'G', -, B1', SEGMENT, H2', C2Transitive;
   qed     by AGB, -;
-`;;
+|miz});;
 
-let SegmentTrichotomy1 = thm `;
+let SegmentTrichotomy1 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1555:4:SegmentTrichotomy1:0" {miz|
   let s t be point_set;
   assume s <__ t                        [H1];
   thus ~(s === t)
@@ -1565,9 +1565,9 @@ let SegmentTrichotomy1 = thm `;
     G IN ray A B DELETE A  /\  B IN ray A B DELETE A     by H1', IntervalRay, EndpointInRay, Distinct, IN_DELETE;
     ~(seg A G === seg A B)  /\ seg A G === s     by Distinct, SEGMENT, -, ABrefl, C1, H1', C2Symmetric;
   qed     by Distinct, H1', SEGMENT, -, C2Transitive;
-`;;
+|miz});;
 
-let SegmentTrichotomy2 = thm `;
+let SegmentTrichotomy2 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1570:4:SegmentTrichotomy2:0" {miz|
   let s t u be point_set;
   assume s <__ t                                [H1];
   assume Segment u  /\  t === u                    [H2];
@@ -1583,9 +1583,9 @@ let SegmentTrichotomy2 = thm `;
     Q IN open (X,Y)  /\  seg A P === seg X Q     [XQY] by Distinct, -, H1', H2, OrderedCongruentSegments;
     ~(X = Q)  /\  s === seg X Q     by -, B1', H1', Distinct, SEGMENT, XQY, C2Transitive;
   qed     by H1', uXY, XQY, -, SegmentOrdering_DEF;
-`;;
+|miz});;
 
-let SegmentOrderTransitivity = thm `;
+let SegmentOrderTransitivity = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1588:4:SegmentOrderTransitivity:0" {miz|
   let s t u be point_set;
   assume s <__ t  /\  t <__ u            [H1];
   thus s <__ u
@@ -1599,9 +1599,9 @@ let SegmentOrderTransitivity = thm `;
     F IN open (A,G) /\ s === seg A F     [AFG] by Distinct, -, SegmentOrderingUse;
     F IN open (A,B)     by H1', IntervalsAreConvex, -, SUBSET;
   qed     by Distinct, H1', -, AFG, SegmentOrdering_DEF;
-`;;
+|miz});;
 
-let SegmentTrichotomy = thm `;
+let SegmentTrichotomy = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1604:4:SegmentTrichotomy:0" {miz|
   let s t be point_set;
   assume Segment s /\ Segment t                          [H1];
   thus (s === t  \/  s <__ t  \/  t <__ s)  /\  ~(s === t /\ s <__ t)  /\
@@ -1638,9 +1638,9 @@ let SegmentTrichotomy = thm `;
       s <__ t  \/  t <__ s     by -, H1, stOPQ, SegmentTrichotomy2;
     qed     by -, Not12, Not13, Not23;
   end;
-`;;
+|miz});;
 
-let C4Uniqueness = thm `;
+let C4Uniqueness = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1643:4:C4Uniqueness:0" {miz|
   let O A B P be point;
   let l be point_set;
   assume Line l /\ O IN l /\ A IN l /\ ~(O = A)     [H1];
@@ -1653,14 +1653,14 @@ let C4Uniqueness = thm `;
     ~Collinear A O B  /\  B,B same_side l     [Bsim_lB] by H1, H2, I1, Collinear_DEF, NOTIN, SameSideReflexive;
     Angle (angle A O B)  /\  angle A O B === angle A O B     by -, ANGLE, C5Reflexive;
   qed     by -, H1, H2, Distinct, Bsim_lB, H3, C4;
-`;;
+|miz});;
 
-let AngleSymmetry = thm `;
+let AngleSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1658:4:AngleSymmetry:0" {miz|
   ! A O B. angle A O B = angle B O A
   by Angle_DEF, UNION_COMM;
-`;;
+|miz});;
 
-let TriangleCongSymmetry = thm `;
+let TriangleCongSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1663:4:TriangleCongSymmetry:0" {miz|
   let A B C A' B' C' be point;
   assume A,B,C cong A',B',C'                                       [H1];
   thus A,C,B cong A',C',B' /\ B,A,C cong B',A',C' /\
@@ -1673,9 +1673,9 @@ let TriangleCongSymmetry = thm `;
     seg B A === seg B' A' /\ seg C A === seg C' A' /\ seg C B === seg C' B'     [segments] by H1', SegmentSymmetry;
     angle C B A === angle C' B' A' /\ angle A C B === angle A' C' B' /\ angle B A C === angle B' A' C'     by H1', AngleSymmetry;
   qed by CollinearSymmetry, H1', segments, -, TriangleCong_DEF;
-`;;
+|miz});;
 
-let SAS = thm `;
+let SAS = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1678:4:SAS:0" {miz|
   let A B C A' B' C' be point;
   assume ~Collinear A B C /\ ~Collinear A' B' C'         [H1];
   assume seg B A === seg B' A'  /\  seg B C === seg B' C'            [H2];
@@ -1703,9 +1703,9 @@ let SAS = thm `;
     C = Y     by -, I1, Collinear_DEF, H1;
     seg A C === seg A' C'     by -, YrAC;
   qed     by H1, H2, SegmentSymmetry, -, H3, BCAeq, BACeq, AngleSymmetry, TriangleCong_DEF;
-`;;
+|miz});;
 
-let ASA = thm `;
+let ASA = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1708:4:ASA:0" {miz|
   let A B C A' B' C' be point;
   assume ~Collinear A B C /\ ~Collinear A' B' C'         [H1];
   assume seg A C === seg A' C'                                    [H2];
@@ -1733,9 +1733,9 @@ let ASA = thm `;
     seg C B === seg C' B'     by -, DrCB;
     B,C,A cong B',C',A'     by H1, CollinearSymmetry, -, H2, SegmentSymmetry, H3, SAS;
   qed     by -, TriangleCongSymmetry;
-`;;
+|miz});;
 
-let AngleSubtraction = thm `;
+let AngleSubtraction = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1738:4:AngleSubtraction:0" {miz|
   let A O B A' O' B' G G' be point;
   assume G IN int_angle A O B  /\  G' IN int_angle A' O' B'        [H1];
   assume angle A O B === angle A' O' B'  /\  angle A O G === angle A' O' G'  [H2];
@@ -1767,9 +1767,9 @@ let AngleSubtraction = thm `;
     O,Y,H cong O',B',H'     by OHXncol, YHeq, -, SAS;
   angle H O Y === angle H' O' B'     by -, TriangleCong_DEF;
   qed     by -, Orays, Angle_DEF;
-`;;
+|miz});;
 
-let OrderedCongruentAngles = thm `;
+let OrderedCongruentAngles = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1772:4:OrderedCongruentAngles:0" {miz|
   let A O B A' O' B' G be point;
   assume ~Collinear A' O' B'                                    [H1];
   assume angle A O B === angle A' O' B'                           [H2];
@@ -1800,9 +1800,9 @@ let OrderedCongruentAngles = thm `;
     angle X O H === angle A' O' G'     by -, TriangleCong_DEF, AngleSymmetry;
     angle A O G === angle A' O' G'     by -, Orays, Angle_DEF;
   qed     by G'intA'O'B', -;
-`;;
+|miz});;
 
-let AngleAddition = thm `;
+let AngleAddition = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1805:4:AngleAddition:0" {miz|
   let A O B A' O' B' G G' be point;
   assume G IN int_angle A O B  /\  G' IN int_angle A' O' B'                [H1];
   assume angle A O G === angle A' O' G'  /\  angle G O B === angle G' O' B'          [H2];
@@ -1844,9 +1844,9 @@ let AngleAddition = thm `;
     X,B same_side g     by g_line, -, Ansim_aXB, AtMost2Sides;
     ray O X = ray O B     by g_line, Distinct, notABXg, -, G'O'Xeq, C4Uniqueness;
   qed     by -, Xexists, Angle_DEF;
-`;;
+|miz});;
 
-let AngleOrderingUse = thm `;
+let AngleOrderingUse = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1849:4:AngleOrderingUse:0" {miz|
   let A O B be point;
   let alpha be point_set;
   assume Angle alpha  /\  ~Collinear A O B                   [H1];
@@ -1862,9 +1862,9 @@ let AngleOrderingUse = thm `;
     G IN int_angle A O B  /\  angle A' O' G' === angle A O G     [GintAOB] by H1, H3', -,  OrderedCongruentAngles;
     alpha === angle A O G     by H1, angles, -, InteriorEZHelp, ANGLE, H3', GintAOB, C5Transitive;
   qed     by -, GintAOB;
-`;;
+|miz});;
 
-let AngleTrichotomy1 = thm `;
+let AngleTrichotomy1 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1867:4:AngleTrichotomy1:0" {miz|
   let alpha beta be point_set;
   assume alpha <_ang beta              [H1];
   thus ~(alpha === beta)
@@ -1885,9 +1885,9 @@ let AngleTrichotomy1 = thm `;
     ray O B = ray O G     by a_line, Distinct, notBa, GintAOB, -, C4Uniqueness;
     G IN b     by Distinct, -, EndpointInRay, b_line, RayLine, SUBSET;
   qed     by -, GintAOB, NOTIN;
-`;;
+|miz});;
 
-let AngleTrichotomy2 = thm `;
+let AngleTrichotomy2 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1890:4:AngleTrichotomy2:0" {miz|
   let alpha beta gamma be point_set;
   assume alpha <_ang beta              [H1];
   assume Angle gamma                [H2];
@@ -1904,9 +1904,9 @@ let AngleTrichotomy2 = thm `;
     ~Collinear A O G /\ ~Collinear A' O' G'     [ncol] by H1', -, InteriorEZHelp;
     alpha === angle A' O' G'     by H1', ANGLE, -, G'intA'O'B', C5Transitive;
   qed     by H1', -, ncol, gammaA'O'B', G'intA'O'B', -, AngleOrdering_DEF;
-`;;
+|miz});;
 
-let AngleOrderTransitivity = thm `;
+let AngleOrderTransitivity = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1909:4:AngleOrderTransitivity:0" {miz|
   let alpha beta gamma be point_set;
     assume alpha <_ang beta [H0];
     assume beta <_ang gamma [H2];
@@ -1922,9 +1922,9 @@ let AngleOrderTransitivity = thm `;
     F IN int_angle A O G /\ alpha === angle A O F     [FintAOG] by angles, AOGncol, -, AngleOrderingUse;
     F IN int_angle A O B     by H2', -, InteriorTransitivity;
   qed     by angles, H2', -, FintAOG, AngleOrdering_DEF;
-`;;
+|miz});;
 
-let AngleTrichotomy = thm `;
+let AngleTrichotomy = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1927:4:AngleTrichotomy:0" {miz|
   let alpha beta be point_set;
   assume Angle alpha /\ Angle beta                              [H1];
   thus (alpha === beta  \/  alpha <_ang beta  \/  beta <_ang alpha)  /\
@@ -1965,9 +1965,9 @@ let AngleTrichotomy = thm `;
       alpha <_ang beta  \/  beta <_ang alpha     by H1, -, Qexists, flip, AngleTrichotomy2;
     qed     by -, Not12, Not13, Not23;
   end;
-`;;
+|miz});;
 
-let SupplementExists = thm `;
+let SupplementExists = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1970:4:SupplementExists:0" {miz|
   let alpha be point_set;
   assume Angle alpha                [H1];
   thus ? alpha'. alpha suppl alpha'
@@ -1979,9 +1979,9 @@ let SupplementExists = thm `;
     O IN open (A,A')     by -, B2';
     angle A O B  suppl  angle A' O B     [AOBsup] by def_alpha, -, SupplementaryAngles_DEF, AngleSymmetry;
   qed     by -, def_alpha;
-`;;
+|miz});;
 
-let SupplementImpliesAngle = thm `;
+let SupplementImpliesAngle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1984:4:SupplementImpliesAngle:0" {miz|
   let alpha beta be point_set;
   assume alpha suppl beta              [H1];
   thus Angle alpha /\ Angle beta
@@ -1992,14 +1992,14 @@ let SupplementImpliesAngle = thm `;
     ~(O = A') /\ Collinear A O A'     [Distinct] by -, NonCollinearImpliesDistinct, B1';
     ~Collinear B O A'     by H1', CollinearSymmetry, -, NoncollinearityExtendsToLine;
   qed     by H1', -, ANGLE;
-`;;
+|miz});;
 
-let RightImpliesAngle = thm `;
+let RightImpliesAngle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:1997:4:RightImpliesAngle:0" {miz|
   ! alpha: point_set. Right alpha  ==>  Angle alpha
   by RightAngle_DEF, SupplementImpliesAngle;
-`;;
+|miz});;
 
-let SupplementSymmetry = thm `;
+let SupplementSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2002:4:SupplementSymmetry:0" {miz|
   let alpha beta be point_set;
   assume alpha suppl beta [H1];
   thus beta suppl alpha
@@ -2011,9 +2011,9 @@ let SupplementSymmetry = thm `;
   ~Collinear A' O B     [A'OBncol] by H1', CollinearSymmetry, -, NoncollinearityExtendsToLine;
   O IN open (A',A)  /\  beta = angle A' O B  /\  alpha = angle B O A by H1', B1',  AngleSymmetry;
   qed     by A'OBncol, -, SupplementaryAngles_DEF;
-`;;
+|miz});;
 
-let SupplementsCongAnglesCong = thm `;
+let SupplementsCongAnglesCong = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2016:4:SupplementsCongAnglesCong:0" {miz|
   let alpha beta alpha' beta' be point_set;
   assume alpha suppl alpha'  /\  beta suppl beta'      [H1];
   assume alpha === beta                  [H2];
@@ -2051,14 +2051,14 @@ let SupplementsCongAnglesCong = thm `;
     O,A',B cong P,X',Y     by BAA'ncol, YXX'ncol, OAeq, -, XPX'line, Angle_DEF, SAS;
     angle B O A' === angle Y P X'     by -, TriangleCong_DEF;
   qed     by -, equalPrays, def_beta, Angle_DEF, def_alpha;
-`;;
+|miz});;
 
-let SupplementUnique = thm `;
+let SupplementUnique = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2056:4:SupplementUnique:0" {miz|
   ! alpha beta beta': point_set. alpha suppl beta  /\   alpha suppl beta'  ==>  beta === beta'
   by SupplementaryAngles_DEF, ANGLE, C5Reflexive, SupplementsCongAnglesCong;
-`;;
+|miz});;
 
-let CongRightImpliesRight = thm `;
+let CongRightImpliesRight = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2061:4:CongRightImpliesRight:0" {miz|
   let alpha beta be point_set;
   assume Angle alpha  /\  Right beta            [H1];
   assume alpha === beta                          [H2];
@@ -2071,9 +2071,9 @@ let CongRightImpliesRight = thm `;
     Angle beta /\ Angle alpha' /\ Angle beta'     by suppl, SupplementImpliesAngle;
     alpha === alpha' by     H1, -, H2, suppl, alpha'eqbeta', C5Symmetric, C5Transitive;
   qed     by suppl, -, RightAngle_DEF;
-`;;
+|miz});;
 
-let RightAnglesCongruentHelp = thm `;
+let RightAnglesCongruentHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2076:4:RightAnglesCongruentHelp:0" {miz|
   let A O B A' P be point;
   let a be point_set;
   assume ~Collinear A O B  /\  O IN open (A,A')                   [H1];
@@ -2096,9 +2096,9 @@ let RightAnglesCongruentHelp = thm `;
     angle A O P <_ang angle B O A'     by -, angles, H2', AngleTrichotomy2;
     angle A O P <_ang angle P O A'     by -, BOA'lessPOA', AngleOrderTransitivity;
   qed     by -, H2', AngleTrichotomy1;
-`;;
+|miz});;
 
-let RightAnglesCongruent = thm `;
+let RightAnglesCongruent = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2101:4:RightAnglesCongruent:0" {miz|
   let alpha beta be point_set;
   assume Right alpha /\ Right beta [H1];
    thus alpha === beta
@@ -2124,9 +2124,9 @@ let RightAnglesCongruent = thm `;
     P IN ray O B DELETE O     by Distinct, -, CollinearSymmetry, notPOB, IN_Ray, defP, IN_DELETE;
     ray O P = ray O B  /\  angle A O P = angle A O B     by Distinct, -, RayWellDefined, Angle_DEF;
   qed     by -, defP, def_alpha;
-`;;
+|miz});;
 
-let OppositeRightAnglesLinear = thm `;
+let OppositeRightAnglesLinear = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2129:4:OppositeRightAnglesLinear:0" {miz|
   let A B O H be point;
   let h be point_set;
   assume ~Collinear A O H /\ ~Collinear H O B                    [H0];
@@ -2151,9 +2151,9 @@ let OppositeRightAnglesLinear = thm `;
     ray O B = ray O E     by H2, Distinct, notABh, notEh, Bsim_hE, -, C4Uniqueness;
     B IN ray O E DELETE O     by Distinct, EndpointInRay, -, IN_DELETE;
   qed     by AOE, -, OppositeRaysIntersect1pointHelp, B1';
-`;;
+|miz});;
 
-let RightImpliesSupplRight = thm `;
+let RightImpliesSupplRight = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2156:4:RightImpliesSupplRight:0" {miz|
   let A O B A' be point;
   assume ~Collinear A O B                       [H1];
   assume O IN open (A,A')                        [H2];
@@ -2168,9 +2168,9 @@ let RightImpliesSupplRight = thm `;
     angle B O A' === beta     by AOBsuppl, betasuppl, SupplementUnique;
     angle B O A' === angle A O B     by AOBsuppl, angbeta, -, betasuppl, C5Transitive;
   qed     by AOBsuppl, H3, -, CongRightImpliesRight;
-`;;
+|miz});;
 
-let IsoscelesCongBaseAngles = thm `;
+let IsoscelesCongBaseAngles = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2173:4:IsoscelesCongBaseAngles:0" {miz|
   let A B C be point;
   assume ~Collinear A B C       [H1];
   assume seg B A === seg B C      [H2];
@@ -2181,9 +2181,9 @@ let IsoscelesCongBaseAngles = thm `;
     seg B C === seg B A  /\  angle A B C === angle C B A     by -, SEGMENT, H2, C2Symmetric, H1, ANGLE, AngleSymmetry, C5Reflexive;
     A,B,C cong C,B,A     by H1, CBAncol, H2, -, SAS;
   qed     by -, TriangleCong_DEF;
-`;;
+|miz});;
 
-let C4withC1 = thm `;
+let C4withC1 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2186:4:C4withC1:0" {miz|
   let alpha l be point_set;
   let O A Y P Q be point;
   assume Angle alpha /\ ~(O = A) /\ ~(P = Q)                  [H1];
@@ -2201,9 +2201,9 @@ let C4withC1 = thm `;
     N,Y same_side l     [Nsim_lY] by l_line, -, Bexists, SameSideTransitive;
     ray O N = ray O B  /\  angle A O N === alpha     by Bexists, Nexists, RayWellDefined, Angle_DEF;
   qed     by notON, notNl, Nsim_lY, Nexists, -;
-`;;
+|miz});;
 
-let C4OppositeSide = thm `;
+let C4OppositeSide = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2206:4:C4OppositeSide:0" {miz|
   let alpha l be point_set;
   let O A Z P Q be point;
   assume Angle alpha /\ ~(O = A) /\ ~(P = Q)                  [H1];
@@ -2221,9 +2221,9 @@ let C4OppositeSide = thm `;
     ~(Z,Y same_side l)     by l_line, ZOY, SameSide_DEF;
     ~(Z,N same_side l)     by l_line, Nexists, notYl, -, SameSideTransitive;
   qed by -, Nexists;
-`;;
+|miz});;
 
-let SSS = thm `;
+let SSS = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2226:4:SSS:0" {miz|
   let A B C A' B' C' be point;
   assume ~Collinear A B C /\ ~Collinear A' B' C'                                 [H1];
   assume seg A B === seg A' B'  /\  seg A C === seg A' C'  /\  seg B C === seg B' C'            [H2];
@@ -2297,9 +2297,9 @@ let SSS = thm `;
     end;
     angle A B C === angle A' B' C'     by angles, -, ANCeq, C5Transitive;
   qed     by H1, H2, SegmentSymmetry, -, SAS;
-`;;
+|miz});;
 
-let AngleBisector = thm `;
+let AngleBisector = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2302:4:AngleBisector:0" {miz|
   let A B C be point;
   assume ~Collinear B A C                                       [H1];
   thus ? F. F IN int_angle B A C  /\  angle B A F === angle F A C
@@ -2379,9 +2379,9 @@ let AngleBisector = thm `;
     B IN ray A D DELETE A   /\   C IN ray A E DELETE A     by equalrays, Distinct, EndpointInRay, IN_DELETE;
     F IN int_angle B A C     by FintEAD, -, InteriorWellDefined, InteriorAngleSymmetry;
   qed     by -, BAFeqFAC;
-`;;
+|miz});;
 
-let EuclidPropositionI_6 = thm `;
+let EuclidPropositionI_6 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2384:4:EuclidPropositionI_6:0" {miz|
   let A B C be point;
   assume ~Collinear A B C                       [H1];
   assume angle B A C === angle B C A                      [H2];
@@ -2394,9 +2394,9 @@ let EuclidPropositionI_6 = thm `;
     angle A C B === angle C A B     by -, ANGLE, H2, C5Symmetric, AngleSymmetry;
     C,B,A cong A,B,C     by H1, BCAncol, CAeqAC, H2, -, ASA;
   qed by -, TriangleCong_DEF;
-`;;
+|miz});;
 
-let IsoscelesExists = thm `;
+let IsoscelesExists = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2399:4:IsoscelesExists:0" {miz|
   let A B be point;
   assume ~(A = B)                                       [H1];
   thus ? D. ~Collinear A D B  /\  seg D A === seg D B
@@ -2438,9 +2438,9 @@ let IsoscelesExists = thm `;
       angle D A B === angle D B A     by AngleSymmetry,  ADBncol, ANGLE, -, C5Symmetric;
     qed     by ADBncol, -, EuclidPropositionI_6;
   end;
-`;;
+|miz});;
 
-let MidpointExists = thm `;
+let MidpointExists = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2443:4:MidpointExists:0" {miz|
   let A B be point;
   assume ~(A = B)                                       [H1];
   thus ? M. M IN open (A,B)  /\  seg A M === seg M B
@@ -2460,9 +2460,9 @@ let MidpointExists = thm `;
     seg D M === seg D M     by -, SEGMENT, C2Reflexive;
     A,D,M cong B,D,M     by ADMncol, Dexists, -, ADMeqMDB, AngleSymmetry, SAS;
   qed     by Mexists, -, TriangleCong_DEF, SegmentSymmetry;
-`;;
+|miz});;
 
-let EuclidPropositionI_7short = thm `;
+let EuclidPropositionI_7short = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2465:4:EuclidPropositionI_7short:0" {miz|
   let A B C D be point;
   let a be point_set;
   assume ~(A = B) /\ Line a /\ A IN a /\ B IN a                      [a_line];
@@ -2481,9 +2481,9 @@ let EuclidPropositionI_7short = thm `;
     C IN ray A D DELETE A  /\  D IN ray A D DELETE A     by AnotCD, -, EndpointInRay, IN_DELETE;
     C = D     by AnotCD, SEGMENT, -, ACeqAD, segeqs, C1;
   qed     by -, Csim_aD;
-`;;
+|miz});;
 
-let EuclidPropositionI_7Help = thm `;
+let EuclidPropositionI_7Help = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2486:4:EuclidPropositionI_7Help:0" {miz|
   let A B C D be point;
   let a be point_set;
   assume ~(A = B)                                                       [notAB];
@@ -2530,9 +2530,9 @@ let EuclidPropositionI_7Help = thm `;
       ~(angle D C B === angle C D B)     by -, AngleTrichotomy1, angCDB, CollinearSymmetry, ANGLE, C5Symmetric;
     qed     by Distinct, ADCncol, CollinearSymmetry, -, IsoscelesCongBaseAngles;
   end;
-`;;
+|miz});;
 
-let EuclidPropositionI_7 = thm `;
+let EuclidPropositionI_7 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2535:4:EuclidPropositionI_7:0" {miz|
   let A B C D be point;
   let a be point_set;
   assume ~(A = B)                                               [notAB];
@@ -2563,9 +2563,9 @@ let EuclidPropositionI_7 = thm `;
       ConvexQuadrilateral A B D C  \/  D IN int_triangle C A B     by -, a_line, Csim_aD,  FourChoicesTetralateral, InteriorTriangleSymmetry;
     qed     by notAB, a_line, Csim_aD, Dsim_aC, ACeqAD, ADeqAC, -, EuclidPropositionI_7Help, BswitchDC;
   end;
-`;;
+|miz});;
 
-let EuclidPropositionI_11 = thm `;
+let EuclidPropositionI_11 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2568:4:EuclidPropositionI_11:0" {miz|
   let A B be point;
   assume ~(A = B)                       [notAB];
   thus ? F. Right (angle A B F)
@@ -2584,9 +2584,9 @@ let EuclidPropositionI_11 = thm `;
     B,F,A cong B,F,C     by BFAncol, -, BAeqBC, Fexists, SSS;
     angle A B F === angle F B C     by -, TriangleCong_DEF, AngleSymmetry;
   qed     by angABF, ABFsuppl, -, RightAngle_DEF;
-`;;
+|miz});;
 
-let DropPerpendicularToLine = thm `;
+let DropPerpendicularToLine = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2589:4:DropPerpendicularToLine:0" {miz|
   let P be point;
   let l be point_set;
   assume Line l  /\  P NOTIN l                       [l_line];
@@ -2628,9 +2628,9 @@ let DropPerpendicularToLine = thm `;
     E IN l /\ ~Collinear P Q E /\ angle P Q E === angle E Q P'     [Eexists] by -;
     angle P Q E suppl angle E Q P'  /\  Right (angle P Q E)     by -, Qexists, SupplementaryAngles_DEF, RightAngle_DEF;
   qed     by Eexists, Qexists, -;
-`;;
+|miz});;
 
-let EuclidPropositionI_14 = thm `;
+let EuclidPropositionI_14 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2633:4:EuclidPropositionI_14:0" {miz|
   let A B C D be point;
   let l be point_set;
   assume Line l /\ A IN l /\ B IN l /\ ~(A = B)              [l_line];
@@ -2649,9 +2649,9 @@ let EuclidPropositionI_14 = thm `;
     ray B E = ray B D     by l_line, Csim_lE, Cnsim_lD, Dsim_lE, -, C4Uniqueness;
     D IN ray B E DELETE B     by Distinct, -, EndpointInRay, IN_DELETE;
   qed     by CBE, -, OppositeRaysIntersect1pointHelp, B1';
-`;;
+|miz});;
 
-let VerticalAnglesCong = thm `;     :: Euclid's Proposition I.15
+let VerticalAnglesCong = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2654:4:VerticalAnglesCong:0" {miz|     :: Euclid's Proposition I.15
   let A B O A' B' be point;
   assume ~Collinear A O B                               [H1];
   assume O IN open (A,A')  /\  O IN open (B,B')            [H2];
@@ -2661,9 +2661,9 @@ let VerticalAnglesCong = thm `;     :: Euclid's Proposition I.15
     angle A O B suppl angle B O A'     [AOBsupplBOA'] by H1, H2, SupplementaryAngles_DEF;
     angle B O A suppl angle A O B'     by H1, CollinearSymmetry, H2, SupplementaryAngles_DEF;
   qed     by AOBsupplBOA', -, AngleSymmetry, SupplementUnique;
-`;;
+|miz});;
 
-let EuclidPropositionI_16 = thm `;
+let EuclidPropositionI_16 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2666:4:EuclidPropositionI_16:0" {miz|
   let A B C D be point;
   assume ~Collinear A B C                               [H1];
   assume C IN open (B,D)                                 [H2];
@@ -2702,9 +2702,9 @@ let EuclidPropositionI_16 = thm `;
     ray A E = ray A C  /\  ray C E = ray C A     by AEC, B1', IntervalRay;
     angle B A C <_ang angle A C D     by BAElessECD, -, Angle_DEF;
   qed     by -, AngleSymmetry;
-`;;
+|miz});;
 
-let ExteriorAngle = thm `;
+let ExteriorAngle = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2707:4:ExteriorAngle:0" {miz|
   let A B C D be point;
   assume ~Collinear A B C                               [H1];
   assume C IN open (B,D)                                 [H2];
@@ -2720,9 +2720,9 @@ let ExteriorAngle = thm `;
     angle A B C <_ang angle E C B     [ABClessECB] by BACncol, ACE, EuclidPropositionI_16;
     angle E C B === angle A C D     by DCEncol, ACE', H2', VerticalAnglesCong;
   qed     by ABClessECB, DCEncol, ANGLE, -, AngleTrichotomy2;
-`;;
+|miz});;
 
-let EuclidPropositionI_17 = thm `;
+let EuclidPropositionI_17 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2725:4:EuclidPropositionI_17:0" {miz|
   let A B C be point;
   let alpha beta gamma be point_set;
   assume ~Collinear A B C  /\  alpha = angle A B C  /\  beta = angle B C A               [H1];
@@ -2739,9 +2739,9 @@ let EuclidPropositionI_17 = thm `;
     beta suppl angle B C D     by -, H1, AngleSymmetry, BACncol, ACD, SupplementaryAngles_DEF;
     angle B C D === gamma     by H2, -, SupplementUnique;
   qed     by ABClessDCB, H1, AngleSymmetry, anggamma, -, AngleTrichotomy2;
-`;;
+|miz});;
 
-let EuclidPropositionI_18 = thm `;
+let EuclidPropositionI_18 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2744:4:EuclidPropositionI_18:0" {miz|
   let A B C be point;
   assume ~Collinear A B C                       [H1];
   assume seg A C <__ seg A B                    [H2];
@@ -2761,9 +2761,9 @@ let EuclidPropositionI_18 = thm `;
     angle C B D <_ang angle C D A     by DACncol, -, EuclidPropositionI_17;
     angle C B D <_ang angle A C B     by -, CDAlessACB, AngleOrderTransitivity;
   qed     by -, ADB', Angle_DEF, AngleSymmetry;
-`;;
+|miz});;
 
-let EuclidPropositionI_19 = thm `;
+let EuclidPropositionI_19 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2766:4:EuclidPropositionI_19:0" {miz|
   let A B C be point;
   assume ~Collinear A B C                       [H1];
   assume angle A B C <_ang angle B C A                 [H2];
@@ -2782,9 +2782,9 @@ let EuclidPropositionI_19 = thm `;
       angle A C B <_ang angle C B A     by BACncol, -, EuclidPropositionI_18;
     qed     by H1, BACncol, ANGLE, -, AngleSymmetry, H2, AngleTrichotomy;
   end;
-`;;
+|miz});;
 
-let EuclidPropositionI_20 = thm `;
+let EuclidPropositionI_20 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2787:4:EuclidPropositionI_20:0" {miz|
   let A B C D be point;
   assume ~Collinear A B C                               [H1];
   assume A IN open (B,D)  /\  seg A D === seg A C           [H2];
@@ -2800,9 +2800,9 @@ let EuclidPropositionI_20 = thm `;
     angle C D A <_ang angle D C B     by angCDA, DCBncol, -, CDAeqDCA, AngleOrdering_DEF;
     angle B D C <_ang angle D C B     by -, BAD', Angle_DEF, AngleSymmetry;
   qed     by DCBncol, -, EuclidPropositionI_19;
-`;;
+|miz});;
 
-let EuclidPropositionI_21 = thm `;
+let EuclidPropositionI_21 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2805:4:EuclidPropositionI_21:0" {miz|
   let A B C D be point;
   assume ~Collinear A B C                       [H1];
   assume D IN int_triangle A B C                 [H2];
@@ -2824,9 +2824,9 @@ let EuclidPropositionI_21 = thm `;
     angle A B C <_ang angle C E D     [ABClessAEC] by -, rBErBC, rEDrEA, Angle_DEF, AngleSymmetry;
     angle C E D  <_ang  angle C D A     by EDCncol, ADE, B1', ExteriorAngle;
   qed     by ABClessAEC, -, AngleOrderTransitivity;
-`;;
+|miz});;
 
-let AngleTrichotomy3 = thm `;
+let AngleTrichotomy3 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2829:4:AngleTrichotomy3:0" {miz|
   let alpha beta gamma be point_set;
   assume alpha <_ang beta  /\  Angle gamma  /\  gamma === alpha                  [H1];
   thus gamma <_ang beta
@@ -2837,9 +2837,9 @@ let AngleTrichotomy3 = thm `;
     ~Collinear A O G     by -, InteriorEZHelp;
     gamma === angle A O G     by H1, H1', -, ANGLE, C5Transitive;
   qed     by H1, H1', -, AngleOrdering_DEF;
-`;;
+|miz});;
 
-let InteriorCircleConvexHelp = thm `;
+let InteriorCircleConvexHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2842:4:InteriorCircleConvexHelp:0" {miz|
   let O A B C be point;
   assume ~Collinear A O C                               [H1];
   assume B IN open (A,C)                                 [H2];
@@ -2864,9 +2864,9 @@ let InteriorCircleConvexHelp = thm `;
     angle O A B <_ang angle O B C     by -, H2, ExteriorAngle;
     angle B C O <_ang angle O B C by BCOlessOAB, -, AngleOrderTransitivity, OABncol, ANGLE, -, AngleTrichotomy3;
   qed     by OABncol, -, AngleSymmetry, EuclidPropositionI_19;
-`;;
+|miz});;
 
-let InteriorCircleConvex = thm `;
+let InteriorCircleConvex = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2869:4:InteriorCircleConvex:0" {miz|
   let O R A B C be point;
   assume  ~(O = R)                                      [H1];
   assume B IN open (A,C)                                 [H2];
@@ -2903,9 +2903,9 @@ let InteriorCircleConvex = thm `;
       qed     by -, H1, IN_InteriorCircle;
     end;
   end;
-`;;
+|miz});;
 
-let SegmentTrichotomy3 = thm `;
+let SegmentTrichotomy3 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2908:4:SegmentTrichotomy3:0" {miz|
   let s t u be point_set;
   assume s <__ t  /\  Segment u  /\  u === s                [H1];
   thus u <__ t
@@ -2915,9 +2915,9 @@ let SegmentTrichotomy3 = thm `;
     Segment s /\ t = seg C D /\ X IN open (C,D) /\ s === seg C X /\ ~(C = X)     [H1'] by H1, SegmentOrdering_DEF, B1';
     u === seg C X     by H1, -, SEGMENT, C2Transitive;
   qed     by H1, H1', -, SegmentOrdering_DEF;
-`;;
+|miz});;
 
-let EuclidPropositionI_24Help = thm `;
+let EuclidPropositionI_24Help = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2920:4:EuclidPropositionI_24Help:0" {miz|
   let O A C O' D F be point;
   assume ~Collinear A O C /\ ~Collinear D O' F                   [H1];
   assume seg O' D === seg O A  /\  seg O' F === seg O C              [H2];
@@ -2963,9 +2963,9 @@ let EuclidPropositionI_24Help = thm `;
     angle A C B <_ang angle C B A     by BCAlessCBO, -, AngleOrderTransitivity, AngleSymmetry;
     seg A B <__ seg A C     by ACBncol, -, EuclidPropositionI_19;
  qed     by -, Distinct, SEGMENT, DFeqAB, SegmentTrichotomy3;
-`;;
+|miz});;
 
-let EuclidPropositionI_24 = thm `;
+let EuclidPropositionI_24 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2968:4:EuclidPropositionI_24:0" {miz|
   let O A C O' D F be point;
   assume ~Collinear A O C /\ ~Collinear D O' F                   [H1];
   assume seg O' D === seg O A /\ seg O' F === seg O C                [H2];
@@ -2982,9 +2982,9 @@ let EuclidPropositionI_24 = thm `;
         angle F O' D <_ang angle C O A     by H3, AngleSymmetry;
      qed     by Distinct, H3, AngleSymmetry, H2, H4, EuclidPropositionI_24Help, SegmentSymmetry;
   end;
-`;;
+|miz});;
 
-let EuclidPropositionI_25 = thm `;
+let EuclidPropositionI_25 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:2987:4:EuclidPropositionI_25:0" {miz|
   let O A C O' D F be point;
   assume ~Collinear A O C /\ ~Collinear D O' F                   [H1];
   assume seg O' D === seg O A /\ seg O' F === seg O C                [H2];
@@ -3005,9 +3005,9 @@ let EuclidPropositionI_25 = thm `;
       seg A C <__ seg D F     by H1, -, Con, EuclidPropositionI_24;
     qed      by Distinct, SEGMENT, -, H3, SegmentTrichotomy;
   end;
-`;;
+|miz});;
 
-let AAS = thm `;
+let AAS = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3010:4:AAS:0" {miz|
   let A B C A' B' C' be point;
   assume ~Collinear A B C /\ ~Collinear A' B' C'                 [H1];
   assume angle A B C === angle A' B' C'  /\  angle B C A === angle B' C' A'          [H2];
@@ -3046,14 +3046,14 @@ let AAS = thm `;
       qed     by -, BCArefl, AngleTrichotomy1;
     end;
   end;
-`;;
+|miz});;
 
-let ParallelSymmetry = thm `;
+let ParallelSymmetry = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3051:4:ParallelSymmetry:0" {miz|
   ! l k: point_set. l parallel k  ==>  k parallel l
   by PARALLEL, INTER_COMM;
-`;;
+|miz});;
 
-let AlternateInteriorAngles = thm `;
+let AlternateInteriorAngles = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3056:4:AlternateInteriorAngles:0" {miz|
   let A B C E be point;
   let l m t be point_set;
   assume Line l /\ A IN l /\ E IN l                                   [l_line];
@@ -3098,9 +3098,9 @@ let AlternateInteriorAngles = thm `;
     angle G B A <_ang angle E A B     by AGBncol, -, B1', EuclidPropositionI_16;
     angle C B A <_ang angle E A B     by -, rBGrBC, Angle_DEF;
   qed     by EABncol, ANGLE, flipAltIntAngCong, -, AngleTrichotomy1;
-`;;
+|miz});;
 
-let EuclidPropositionI_28 = thm `;
+let EuclidPropositionI_28 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3103:4:EuclidPropositionI_28:0" {miz|
   let A B C D E F G H be point;
   let l m t be point_set;
   assume Line l /\ A IN l /\ B IN l /\ G IN l                 [l_line];
@@ -3130,9 +3130,9 @@ let EuclidPropositionI_28 = thm `;
       qed     by -, BGHeqGHD, AngleSymmetry, SupplementUnique, AngleSymmetry;
     end;
   qed     by l_line, m_line, t_line, Distinct, HGAncol, H3, -,  AlternateInteriorAngles;
-`;;
+|miz});;
 
-let OppositeSidesCongImpliesParallelogram = thm `;
+let OppositeSidesCongImpliesParallelogram = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3135:4:OppositeSidesCongImpliesParallelogram:0" {miz|
   let A B C D be point;
   assume Quadrilateral A B C D                          [H1];
   assume seg A B === seg C D  /\  seg B C === seg D A        [H2];
@@ -3168,9 +3168,9 @@ let OppositeSidesCongImpliesParallelogram = thm `;
       b parallel d  /\  c parallel a     by bd_line, m_line, TetraABCD, notBDlACm, -, CDBeqABD, AngleSymmetry, AlternateInteriorAngles, ac_line, CDBeqABD;
     qed     by H1, ac_line, bd_line, -, ParallelSymmetry, Parallelogram_DEF;
   end;
-`;;
+|miz});;
 
-let OppositeAnglesCongImpliesParallelogramHelp = thm `;
+let OppositeAnglesCongImpliesParallelogramHelp = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3173:4:OppositeAnglesCongImpliesParallelogramHelp:0" {miz|
   let A B C D be point;
   let a c be point_set;
   assume Quadrilateral A B C D                          [H1];
@@ -3248,9 +3248,9 @@ let OppositeAnglesCongImpliesParallelogramHelp = thm `;
       angle A B C <_ang angle C D A     by -, rBArBG, Angle_DEF;
     qed     by -, H2, AngleTrichotomy1;
   qed     by TetraABCD, GnotABCD, ABGcol, notABG, notBGA, -, B3', NOTIN;
-`;;
+|miz});;
 
-let OppositeAnglesCongImpliesParallelogram = thm `;
+let OppositeAnglesCongImpliesParallelogram = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3253:4:OppositeAnglesCongImpliesParallelogram:0" {miz|
   let A B C D be point;
   assume Quadrilateral A B C D                          [H1];
   assume angle A B C === angle C D A  /\  angle D A B === angle B C D        [H2];
@@ -3269,7 +3269,7 @@ let OppositeAnglesCongImpliesParallelogram = thm `;
     consider d such that
     Line d /\ D IN d /\ A IN d     [d_line] by TetraABCD, I1;
   qed     by H1, QuadBCDA, H2, H2', a_line, b_line, c_line, d_line, OppositeAnglesCongImpliesParallelogramHelp, Parallelogram_DEF;
-`;;
+|miz});;
 
 
 let P = new_axiom
@@ -3290,7 +3290,7 @@ let AMd = new_axiom
  `! A O B P. P IN int_angle A O B  ==>  mu (angle A O B) = mu (angle A O P) + mu (angle P O B)`;;
 
 
-let ConverseAlternateInteriorAngles = thm `;
+let ConverseAlternateInteriorAngles = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3293:4:ConverseAlternateInteriorAngles:0" {miz|
   let A B C E be point;
   let l m t be point_set;
   assume Line l /\ A IN l /\ E IN l                                   [l_line];
@@ -3313,9 +3313,9 @@ let ConverseAlternateInteriorAngles = thm `;
     D,E same_side t  /\  A NOTIN open (D,E)  /\  Collinear A E D     by t_line, Distinct, Dexists, Cnsim_tE, AtMost2Sides, SameSide_DEF, NOTIN, -, k_line, l_line, Collinear_DEF;
     ray A D = ray A E     by Distinct, -, IN_Ray, Dexists, IN_DELETE, RayWellDefined;
   qed     by -, Dexists, AngleSymmetry, Angle_DEF;
-`;;
+|miz});;
 
-let HilbertTriangleSum = thm `;
+let HilbertTriangleSum = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3318:4:HilbertTriangleSum:0" {miz|
   let A B C be point;
   assume ~Collinear A B C                               [ABCncol];
   thus ? E F. B IN open (E,F)  /\  C IN int_angle A B F  /\
@@ -3355,9 +3355,9 @@ let HilbertTriangleSum = thm `;
     ~(A,F same_side y)     [Ansim_yF] by y_line, notEFy, Asim_yE, -, Ensim_yF, SameSideTransitive;
     angle F B C === angle A C B     by m_line, EBF', l_line, y_line, EBF', Distinct, notEFy, Asim_yE, Ansim_yF, para_lm, ConverseAlternateInteriorAngles;
   qed     by EBF, CintABF, EBAeqCAB, -, AngleSymmetry;
-`;;
+|miz});;
 
-let EuclidPropositionI_13 = thm `;
+let EuclidPropositionI_13 = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3360:4:EuclidPropositionI_13:0" {miz|
   let A O B A' be point;
   assume ~Collinear A O B                       [H1];
   assume O IN open (A,A')                        [H2];
@@ -3400,9 +3400,9 @@ let EuclidPropositionI_13 = thm `;
       qed     by -, RightEOA', REAL_ARITH;
     end;
   end;
-`;;
+|miz});;
 
-let TriangleSum = thm `;
+let TriangleSum = (Miz3_inline.native_theorem "@binding:RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml:3405:4:TriangleSum:0" {miz|
   let A B C be point;
   assume ~Collinear A B C                               [ABCncol];
   thus mu (angle A B C) + mu (angle B C A) + mu (angle C A B) = &180
@@ -3417,5 +3417,5 @@ let TriangleSum = thm `;
     mu (angle E B A) + mu (angle A B F) = &180     [suppl180] by EBAncol, EBF, EuclidPropositionI_13;
     mu (angle C A B) = mu (angle E B A)  /\  mu (angle B C A) = mu (angle C B F)     by CABncol, EBAncol, CBFncol, ANGLE, EBF, AMc;
   qed     by suppl180, muCintABF, -, REAL_ARITH;
-`;;
+|miz});;
 

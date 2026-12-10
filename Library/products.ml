@@ -4574,15 +4574,181 @@ qed
   by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC (MESON [HAS_SIZE] (parse_term "s HAS_SIZE n ==> CARD s = n"))),2,4;
 |miz}));;
 
-let th = prove
+let th = Miz3_inline.prove
    (`(!f g s.   (!x. x IN s ==> f(x) = g(x))
                 ==> nproduct s (\i. f(i)) = nproduct s g) /\
      (!f g a b. (!i. a <= i /\ i <= b ==> f(i) = g(i))
                 ==> nproduct(a..b) (\i. f(i)) = nproduct(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> nproduct {y | p y} (\i. f(i)) = nproduct {y | p y} g)`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC NPRODUCT_EQ THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+    ("@binding:Library/products.ml:342:9:__miz3_local_14312:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((?172809->num)->bool)->bool)
+   (\(f :?172809->num).
+    (((!) :((?172809->num)->bool)->bool)
+     (\(g :?172809->num).
+      (((!) :((?172809->bool)->bool)->bool)
+       (\(s :?172809->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?172809->bool)->bool)
+           (\(x :?172809).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :?172809->(?172809->bool)->bool) (x :?172809))
+               (s :?172809->bool)))
+             ((((=) :num->num->bool) ((f :?172809->num) (x :?172809)))
+              ((g :?172809->num) (x :?172809)))))))
+         ((((=) :num->num->bool)
+           (((nproduct :(?172809->bool)->(?172809->num)->num)
+             (s :?172809->bool))
+            (\(i :?172809). ((f :?172809->num) (i :?172809)))))
+          (((nproduct :(?172809->bool)->(?172809->num)->num)
+            (s :?172809->bool)) (g :?172809->num)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->num)->bool)->bool)
+    (\(f :num->num).
+     (((!) :((num->num)->bool)->bool)
+      (\(g :num->num).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :num->num->bool) ((f :num->num) (i :num)))
+                 ((g :num->num) (i :num)))))))
+            ((((=) :num->num->bool)
+              (((nproduct :(num->bool)->(num->num)->num)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->num) (i :num)))))
+             (((nproduct :(num->bool)->(num->num)->num)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->num)))))))))))))
+  (((!) :((?172927->num)->bool)->bool)
+   (\(f :?172927->num).
+    (((!) :((?172927->num)->bool)->bool)
+     (\(g :?172927->num).
+      (((!) :((?172927->bool)->bool)->bool)
+       (\(p :?172927->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?172927->bool)->bool)
+           (\(x :?172927).
+            ((((==>) :bool->bool->bool)
+              ((p :?172927->bool) (x :?172927)))
+             ((((=) :num->num->bool) ((f :?172927->num) (x :?172927)))
+              ((g :?172927->num) (x :?172927)))))))
+         ((((=) :num->num->bool)
+           (((nproduct :(?172927->bool)->(?172927->num)->num)
+             ((GSPEC :(?172927->bool)->?172927->bool)
+              (\(v :?172927).
+               (((?) :(?172927->bool)->bool)
+                (\(y :?172927).
+                 ((((SETSPEC :?172927->bool->?172927->bool)
+                    (v :?172927)) ((p :?172927->bool) (y :?172927)))
+                  (y :?172927)))))))
+            (\(i :?172927). ((f :?172927->num) (i :?172927)))))
+          (((nproduct :(?172927->bool)->(?172927->num)->num)
+            ((GSPEC :(?172927->bool)->?172927->bool)
+             (\(v :?172927).
+              (((?) :(?172927->bool)->bool)
+               (\(y :?172927).
+                ((((SETSPEC :?172927->bool->?172927->bool)
+                   (v :?172927)) ((p :?172927->bool) (y :?172927)))
+                 (y :?172927))))))) (g :?172927->num)))))))))))) [1]
+proof
+  !(f:?172809->num) (g:?172809->num) (s:?172809->bool).
+      (!(x:?172809).
+           (x:?172809) IN (s:?172809->bool)
+           ==> (f:?172809->num) (x:?172809) =
+               (g:?172809->num) (x:?172809))
+      ==> (nproduct:(?172809->bool)->(?172809->num)->num)
+          (s:?172809->bool)
+          (\(i:?172809). (f:?172809->num) (i:?172809)) =
+          (nproduct:(?172809->bool)->(?172809->num)->num)
+          (s:?172809->bool)
+          (g:?172809->num) [2]
+  proof
+    let f g be ?172809->num;
+    let s be ?172809->bool;
+    assume !(x:?172809).
+               (x:?172809) IN (s:?172809->bool)
+               ==> (f:?172809->num) (x:?172809) =
+                   (g:?172809->num) (x:?172809) [3];
+    !(x:?172809).
+        (x:?172809) IN (s:?172809->bool)
+        ==> (\(i:?172809). (f:?172809->num) (i:?172809)) (x:?172809) =
+            (g:?172809->num) (x:?172809) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),3,4;
+  !(f:num->num) (g:num->num) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->num) (i:num) = (g:num->num) (i:num))
+      ==> (nproduct:(num->bool)->(num->num)->num) ((a:num)..(b:num))
+          (\(i:num). (f:num->num) (i:num)) =
+          (nproduct:(num->bool)->(num->num)->num) ((a:num)..(b:num))
+          (g:num->num) [5]
+  proof
+    let f g be num->num;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->num) (i:num) = (g:num->num) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->num) (i:num)) (x:num) =
+            (g:num->num) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),6,7;
+  (((!) :((?172927->num)->bool)->bool)
+   (\(f :?172927->num).
+    (((!) :((?172927->num)->bool)->bool)
+     (\(g :?172927->num).
+      (((!) :((?172927->bool)->bool)->bool)
+       (\(p :?172927->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?172927->bool)->bool)
+           (\(x :?172927).
+            ((((==>) :bool->bool->bool)
+              ((p :?172927->bool) (x :?172927)))
+             ((((=) :num->num->bool) ((f :?172927->num) (x :?172927)))
+              ((g :?172927->num) (x :?172927)))))))
+         ((((=) :num->num->bool)
+           (((nproduct :(?172927->bool)->(?172927->num)->num)
+             ((GSPEC :(?172927->bool)->?172927->bool)
+              (\(v :?172927).
+               (((?) :(?172927->bool)->bool)
+                (\(y :?172927).
+                 ((((SETSPEC :?172927->bool->?172927->bool)
+                    (v :?172927)) ((p :?172927->bool) (y :?172927)))
+                  (y :?172927)))))))
+            (\(i :?172927). ((f :?172927->num) (i :?172927)))))
+          (((nproduct :(?172927->bool)->(?172927->num)->num)
+            ((GSPEC :(?172927->bool)->?172927->bool)
+             (\(v :?172927).
+              (((?) :(?172927->bool)->bool)
+               (\(y :?172927).
+                ((((SETSPEC :?172927->bool->?172927->bool)
+                   (v :?172927)) ((p :?172927->bool) (y :?172927)))
+                 (y :?172927))))))) (g :?172927->num)))))))))) [8]
+  proof
+    let f g be ?172927->num;
+    let p be ?172927->bool;
+    assume !(x:?172927).
+               (p:?172927->bool) (x:?172927)
+               ==> (f:?172927->num) (x:?172927) =
+                   (g:?172927->num) (x:?172927) [9];
+    !(x:?172927).
+        (x:?172927) IN {(y:?172927) | (p:?172927->bool) (y:?172927)}
+        ==> (\(i:?172927). (f:?172927->num) (i:?172927)) (x:?172927) =
+            (g:?172927->num) (x:?172927) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
 (* ------------------------------------------------------------------------- *)
@@ -6672,15 +6838,181 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
 |miz}));;
 
-let th = prove
+let th = Miz3_inline.prove
    (`(!f g s.   (!x. x IN s ==> f(x) = g(x))
                 ==> iproduct s (\i. f(i)) = iproduct s g) /\
      (!f g a b. (!i. a <= i /\ i <= b ==> f(i) = g(i))
                 ==> iproduct(a..b) (\i. f(i)) = iproduct(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> iproduct {y | p y} (\i. f(i)) = iproduct {y | p y} g)`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC IPRODUCT_EQ THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+    ("@binding:Library/products.ml:647:9:__miz3_local_26575:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((?175142->int)->bool)->bool)
+   (\(f :?175142->int).
+    (((!) :((?175142->int)->bool)->bool)
+     (\(g :?175142->int).
+      (((!) :((?175142->bool)->bool)->bool)
+       (\(s :?175142->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?175142->bool)->bool)
+           (\(x :?175142).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :?175142->(?175142->bool)->bool) (x :?175142))
+               (s :?175142->bool)))
+             ((((=) :int->int->bool) ((f :?175142->int) (x :?175142)))
+              ((g :?175142->int) (x :?175142)))))))
+         ((((=) :int->int->bool)
+           (((iproduct :(?175142->bool)->(?175142->int)->int)
+             (s :?175142->bool))
+            (\(i :?175142). ((f :?175142->int) (i :?175142)))))
+          (((iproduct :(?175142->bool)->(?175142->int)->int)
+            (s :?175142->bool)) (g :?175142->int)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->int)->bool)->bool)
+    (\(f :num->int).
+     (((!) :((num->int)->bool)->bool)
+      (\(g :num->int).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :int->int->bool) ((f :num->int) (i :num)))
+                 ((g :num->int) (i :num)))))))
+            ((((=) :int->int->bool)
+              (((iproduct :(num->bool)->(num->int)->int)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->int) (i :num)))))
+             (((iproduct :(num->bool)->(num->int)->int)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->int)))))))))))))
+  (((!) :((?175260->int)->bool)->bool)
+   (\(f :?175260->int).
+    (((!) :((?175260->int)->bool)->bool)
+     (\(g :?175260->int).
+      (((!) :((?175260->bool)->bool)->bool)
+       (\(p :?175260->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?175260->bool)->bool)
+           (\(x :?175260).
+            ((((==>) :bool->bool->bool)
+              ((p :?175260->bool) (x :?175260)))
+             ((((=) :int->int->bool) ((f :?175260->int) (x :?175260)))
+              ((g :?175260->int) (x :?175260)))))))
+         ((((=) :int->int->bool)
+           (((iproduct :(?175260->bool)->(?175260->int)->int)
+             ((GSPEC :(?175260->bool)->?175260->bool)
+              (\(v :?175260).
+               (((?) :(?175260->bool)->bool)
+                (\(y :?175260).
+                 ((((SETSPEC :?175260->bool->?175260->bool)
+                    (v :?175260)) ((p :?175260->bool) (y :?175260)))
+                  (y :?175260)))))))
+            (\(i :?175260). ((f :?175260->int) (i :?175260)))))
+          (((iproduct :(?175260->bool)->(?175260->int)->int)
+            ((GSPEC :(?175260->bool)->?175260->bool)
+             (\(v :?175260).
+              (((?) :(?175260->bool)->bool)
+               (\(y :?175260).
+                ((((SETSPEC :?175260->bool->?175260->bool)
+                   (v :?175260)) ((p :?175260->bool) (y :?175260)))
+                 (y :?175260))))))) (g :?175260->int)))))))))))) [1]
+proof
+  !(f:?175142->int) (g:?175142->int) (s:?175142->bool).
+      (!(x:?175142).
+           (x:?175142) IN (s:?175142->bool)
+           ==> (f:?175142->int) (x:?175142) =
+               (g:?175142->int) (x:?175142))
+      ==> (iproduct:(?175142->bool)->(?175142->int)->int)
+          (s:?175142->bool)
+          (\(i:?175142). (f:?175142->int) (i:?175142)) =
+          (iproduct:(?175142->bool)->(?175142->int)->int)
+          (s:?175142->bool)
+          (g:?175142->int) [2]
+  proof
+    let f g be ?175142->int;
+    let s be ?175142->bool;
+    assume !(x:?175142).
+               (x:?175142) IN (s:?175142->bool)
+               ==> (f:?175142->int) (x:?175142) =
+                   (g:?175142->int) (x:?175142) [3];
+    !(x:?175142).
+        (x:?175142) IN (s:?175142->bool)
+        ==> (\(i:?175142). (f:?175142->int) (i:?175142)) (x:?175142) =
+            (g:?175142->int) (x:?175142) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),3,4;
+  !(f:num->int) (g:num->int) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->int) (i:num) = (g:num->int) (i:num))
+      ==> (iproduct:(num->bool)->(num->int)->int) ((a:num)..(b:num))
+          (\(i:num). (f:num->int) (i:num)) =
+          (iproduct:(num->bool)->(num->int)->int) ((a:num)..(b:num))
+          (g:num->int) [5]
+  proof
+    let f g be num->int;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->int) (i:num) = (g:num->int) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->int) (i:num)) (x:num) =
+            (g:num->int) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),6,7;
+  (((!) :((?175260->int)->bool)->bool)
+   (\(f :?175260->int).
+    (((!) :((?175260->int)->bool)->bool)
+     (\(g :?175260->int).
+      (((!) :((?175260->bool)->bool)->bool)
+       (\(p :?175260->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?175260->bool)->bool)
+           (\(x :?175260).
+            ((((==>) :bool->bool->bool)
+              ((p :?175260->bool) (x :?175260)))
+             ((((=) :int->int->bool) ((f :?175260->int) (x :?175260)))
+              ((g :?175260->int) (x :?175260)))))))
+         ((((=) :int->int->bool)
+           (((iproduct :(?175260->bool)->(?175260->int)->int)
+             ((GSPEC :(?175260->bool)->?175260->bool)
+              (\(v :?175260).
+               (((?) :(?175260->bool)->bool)
+                (\(y :?175260).
+                 ((((SETSPEC :?175260->bool->?175260->bool)
+                    (v :?175260)) ((p :?175260->bool) (y :?175260)))
+                  (y :?175260)))))))
+            (\(i :?175260). ((f :?175260->int) (i :?175260)))))
+          (((iproduct :(?175260->bool)->(?175260->int)->int)
+            ((GSPEC :(?175260->bool)->?175260->bool)
+             (\(v :?175260).
+              (((?) :(?175260->bool)->bool)
+               (\(y :?175260).
+                ((((SETSPEC :?175260->bool->?175260->bool)
+                   (v :?175260)) ((p :?175260->bool) (y :?175260)))
+                 (y :?175260))))))) (g :?175260->int)))))))))) [8]
+  proof
+    let f g be ?175260->int;
+    let p be ?175260->bool;
+    assume !(x:?175260).
+               (p:?175260->bool) (x:?175260)
+               ==> (f:?175260->int) (x:?175260) =
+                   (g:?175260->int) (x:?175260) [9];
+    !(x:?175260).
+        (x:?175260) IN {(y:?175260) | (p:?175260->bool) (y:?175260)}
+        ==> (\(i:?175260). (f:?175260->int) (i:?175260)) (x:?175260) =
+            (g:?175260->int) (x:?175260) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
 (* ------------------------------------------------------------------------- *)
@@ -8996,13 +9328,182 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),4;
 |miz}));;
 
-let th = prove
+let th = Miz3_inline.prove
    (`(!f g s.   (!x. x IN s ==> f(x) = g(x))
                 ==> product s (\i. f(i)) = product s g) /\
      (!f g a b. (!i. a <= i /\ i <= b ==> f(i) = g(i))
                 ==> product(a..b) (\i. f(i)) = product(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> product {y | p y} (\i. f(i)) = product {y | p y} g)`,
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC PRODUCT_EQ THEN
-    ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+    ("@binding:Library/products.ml:974:9:__miz3_local_39634:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((?177618->real)->bool)->bool)
+   (\(f :?177618->real).
+    (((!) :((?177618->real)->bool)->bool)
+     (\(g :?177618->real).
+      (((!) :((?177618->bool)->bool)->bool)
+       (\(s :?177618->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?177618->bool)->bool)
+           (\(x :?177618).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :?177618->(?177618->bool)->bool) (x :?177618))
+               (s :?177618->bool)))
+             ((((=) :real->real->bool)
+               ((f :?177618->real) (x :?177618)))
+              ((g :?177618->real) (x :?177618)))))))
+         ((((=) :real->real->bool)
+           (((product :(?177618->bool)->(?177618->real)->real)
+             (s :?177618->bool))
+            (\(i :?177618). ((f :?177618->real) (i :?177618)))))
+          (((product :(?177618->bool)->(?177618->real)->real)
+            (s :?177618->bool)) (g :?177618->real)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->real)->bool)->bool)
+    (\(f :num->real).
+     (((!) :((num->real)->bool)->bool)
+      (\(g :num->real).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :real->real->bool) ((f :num->real) (i :num)))
+                 ((g :num->real) (i :num)))))))
+            ((((=) :real->real->bool)
+              (((product :(num->bool)->(num->real)->real)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->real) (i :num)))))
+             (((product :(num->bool)->(num->real)->real)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->real)))))))))))))
+  (((!) :((?177736->real)->bool)->bool)
+   (\(f :?177736->real).
+    (((!) :((?177736->real)->bool)->bool)
+     (\(g :?177736->real).
+      (((!) :((?177736->bool)->bool)->bool)
+       (\(p :?177736->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?177736->bool)->bool)
+           (\(x :?177736).
+            ((((==>) :bool->bool->bool)
+              ((p :?177736->bool) (x :?177736)))
+             ((((=) :real->real->bool)
+               ((f :?177736->real) (x :?177736)))
+              ((g :?177736->real) (x :?177736)))))))
+         ((((=) :real->real->bool)
+           (((product :(?177736->bool)->(?177736->real)->real)
+             ((GSPEC :(?177736->bool)->?177736->bool)
+              (\(v :?177736).
+               (((?) :(?177736->bool)->bool)
+                (\(y :?177736).
+                 ((((SETSPEC :?177736->bool->?177736->bool)
+                    (v :?177736)) ((p :?177736->bool) (y :?177736)))
+                  (y :?177736)))))))
+            (\(i :?177736). ((f :?177736->real) (i :?177736)))))
+          (((product :(?177736->bool)->(?177736->real)->real)
+            ((GSPEC :(?177736->bool)->?177736->bool)
+             (\(v :?177736).
+              (((?) :(?177736->bool)->bool)
+               (\(y :?177736).
+                ((((SETSPEC :?177736->bool->?177736->bool)
+                   (v :?177736)) ((p :?177736->bool) (y :?177736)))
+                 (y :?177736))))))) (g :?177736->real)))))))))))) [1]
+proof
+  !(f:?177618->real) (g:?177618->real) (s:?177618->bool).
+      (!(x:?177618).
+           (x:?177618) IN (s:?177618->bool)
+           ==> (f:?177618->real) (x:?177618) =
+               (g:?177618->real) (x:?177618))
+      ==> (product:(?177618->bool)->(?177618->real)->real)
+          (s:?177618->bool)
+          (\(i:?177618). (f:?177618->real) (i:?177618)) =
+          (product:(?177618->bool)->(?177618->real)->real)
+          (s:?177618->bool)
+          (g:?177618->real) [2]
+  proof
+    let f g be ?177618->real;
+    let s be ?177618->bool;
+    assume !(x:?177618).
+               (x:?177618) IN (s:?177618->bool)
+               ==> (f:?177618->real) (x:?177618) =
+                   (g:?177618->real) (x:?177618) [3];
+    !(x:?177618).
+        (x:?177618) IN (s:?177618->bool)
+        ==> (\(i:?177618). (f:?177618->real) (i:?177618)) (x:?177618) =
+            (g:?177618->real) (x:?177618) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),3,4;
+  !(f:num->real) (g:num->real) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->real) (i:num) = (g:num->real) (i:num))
+      ==> (product:(num->bool)->(num->real)->real) ((a:num)..(b:num))
+          (\(i:num). (f:num->real) (i:num)) =
+          (product:(num->bool)->(num->real)->real) ((a:num)..(b:num))
+          (g:num->real) [5]
+  proof
+    let f g be num->real;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->real) (i:num) = (g:num->real) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->real) (i:num)) (x:num) =
+            (g:num->real) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),6,7;
+  (((!) :((?177736->real)->bool)->bool)
+   (\(f :?177736->real).
+    (((!) :((?177736->real)->bool)->bool)
+     (\(g :?177736->real).
+      (((!) :((?177736->bool)->bool)->bool)
+       (\(p :?177736->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?177736->bool)->bool)
+           (\(x :?177736).
+            ((((==>) :bool->bool->bool)
+              ((p :?177736->bool) (x :?177736)))
+             ((((=) :real->real->bool)
+               ((f :?177736->real) (x :?177736)))
+              ((g :?177736->real) (x :?177736)))))))
+         ((((=) :real->real->bool)
+           (((product :(?177736->bool)->(?177736->real)->real)
+             ((GSPEC :(?177736->bool)->?177736->bool)
+              (\(v :?177736).
+               (((?) :(?177736->bool)->bool)
+                (\(y :?177736).
+                 ((((SETSPEC :?177736->bool->?177736->bool)
+                    (v :?177736)) ((p :?177736->bool) (y :?177736)))
+                  (y :?177736)))))))
+            (\(i :?177736). ((f :?177736->real) (i :?177736)))))
+          (((product :(?177736->bool)->(?177736->real)->real)
+            ((GSPEC :(?177736->bool)->?177736->bool)
+             (\(v :?177736).
+              (((?) :(?177736->bool)->bool)
+               (\(y :?177736).
+                ((((SETSPEC :?177736->bool->?177736->bool)
+                   (v :?177736)) ((p :?177736->bool) (y :?177736)))
+                 (y :?177736))))))) (g :?177736->real)))))))))) [8]
+  proof
+    let f g be ?177736->real;
+    let p be ?177736->bool;
+    assume !(x:?177736).
+               (p:?177736->bool) (x:?177736)
+               ==> (f:?177736->real) (x:?177736) =
+                   (g:?177736->real) (x:?177736) [9];
+    !(x:?177736).
+        (x:?177736) IN {(y:?177736) | (p:?177736->bool) (y:?177736)}
+        ==> (\(i:?177736). (f:?177736->real) (i:?177736)) (x:?177736) =
+            (g:?177736->real) (x:?177736) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;

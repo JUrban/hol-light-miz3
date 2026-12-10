@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/drinker.ml": "66eed02f59dfb87f627460c0159640a2e8816b29114e3343b3b11d339cfca56d"
+  },
+  "loads": [
+    "miz3/Samples/drinker.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

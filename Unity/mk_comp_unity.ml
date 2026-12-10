@@ -467,9 +467,92 @@ let COMP_UNITY_cor11 = prove_thm
      ==>
        (p LEADSTO q)(APPEND Pr1 Pr2) ==> (p LEADSTO q)(APPEND Pr2 Pr1)
 *)
-let COMP_UNITY_cor12_lemma00 = (BETA_RULE (SPECL
-  [(`\(p:'a->bool) q. (p LEADSTO q)(APPEND Pr2 Pr1)`);
-   (`p:'a->bool`);(`q:'a->bool`);(`APPEND (Pr1:('a->'a)list) Pr2`)] LEADSTO_thm37));;
+let COMP_UNITY_cor12_lemma00 = (Miz3_inline.theorem "@binding:Unity/mk_comp_unity.ml:470:4:COMP_UNITY_cor12_lemma00:0" {miz|parameter p q be 'a->bool;
+parameter Pr2 Pr1 be ('a->'a)list;
+((((==>) :bool->bool->bool)
+  (((!) :(('a->bool)->bool)->bool)
+   (\(p :'a->bool).
+    (((!) :(('a->bool)->bool)->bool)
+     (\(q :'a->bool).
+      ((((/\) :bool->bool->bool)
+        ((((==>) :bool->bool->bool)
+          (((((ENSURES) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+             (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list))))
+         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            (p :'a->bool)) (q :'a->bool))
+          (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+            (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list)))))
+       ((((/\) :bool->bool->bool)
+         (((!) :(('a->bool)->bool)->bool)
+          (\(r :'a->bool).
+           ((((==>) :bool->bool->bool)
+             ((((/\) :bool->bool->bool)
+               (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                  (p :'a->bool)) (r :'a->bool))
+                (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                  (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list))))
+              ((((/\) :bool->bool->bool)
+                (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                   (p :'a->bool)) (r :'a->bool))
+                 (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                   (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list))))
+               ((((/\) :bool->bool->bool)
+                 (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                    (r :'a->bool)) (q :'a->bool))
+                  (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                    (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list))))
+                (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                   (r :'a->bool)) (q :'a->bool))
+                 (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                   (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list)))))))
+            (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+               (p :'a->bool)) (q :'a->bool))
+             (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+               (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list)))))))
+        (((!) :((('a->bool)->bool)->bool)->bool)
+         (\(P :('a->bool)->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              (((!) :(('a->bool)->bool)->bool)
+               (\(p :'a->bool).
+                ((((==>) :bool->bool->bool)
+                  ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                    (p :'a->bool)) (P :('a->bool)->bool)))
+                 (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                    (p :'a->bool)) (q :'a->bool))
+                  (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                    (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list)))))))
+             (((!) :(('a->bool)->bool)->bool)
+              (\(p :'a->bool).
+               ((((==>) :bool->bool->bool)
+                 ((((In) :('a->bool)->(('a->bool)->bool)->bool)
+                   (p :'a->bool)) (P :('a->bool)->bool)))
+                (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+                   (p :'a->bool)) (q :'a->bool))
+                 (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+                   (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list))))))))
+           (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+              ((LUB :(('a->bool)->bool)->'a->bool)
+               (P :('a->bool)->bool))) (q :'a->bool))
+            (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+              (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list)))))))))))))
+ ((((==>) :bool->bool->bool)
+   (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+      (p :'a->bool)) (q :'a->bool))
+    (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+      (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list))))
+  (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+     (p :'a->bool)) (q :'a->bool))
+   (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+     (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list))))) [1] by ACCEPT_TAC (BETA_RULE
+  (SPECL
+     [parse_term "\\(p:'a->bool) q. (p LEADSTO q)(APPEND Pr2 Pr1)";
+     parse_term "p:'a->bool";
+     parse_term "q:'a->bool";
+     parse_term "APPEND (Pr1:('a->'a)list) Pr2"] LEADSTO_thm37));
+|miz});;
 
 let COMP_UNITY_cor12_lemma01 = TAC_PROOF
   (([],
@@ -504,9 +587,28 @@ let COMP_UNITY_cor12_lemma03 = TAC_PROOF
   |- !p q Pr1 Pr2.
        (p LEADSTO q)(APPEND Pr1 Pr2) ==> (p LEADSTO q)(APPEND Pr2 Pr1)
 *)
-let COMP_UNITY_cor12_lemma04 = (GEN_ALL (REWRITE_RULE
-   [COMP_UNITY_cor12_lemma01;COMP_UNITY_cor12_lemma02;COMP_UNITY_cor12_lemma03]
-    (SPEC_ALL COMP_UNITY_cor12_lemma00)));;
+let COMP_UNITY_cor12_lemma04 = (Miz3_inline.theorem "@binding:Unity/mk_comp_unity.ml:507:4:COMP_UNITY_cor12_lemma04:0" {miz|(((!) :(('a->bool)->bool)->bool)
+ (\(p :'a->bool).
+  (((!) :(('a->bool)->bool)->bool)
+   (\(q :'a->bool).
+    (((!) :(('a->'a)list->bool)->bool)
+     (\(Pr2 :('a->'a)list).
+      (((!) :(('a->'a)list->bool)->bool)
+       (\(Pr1 :('a->'a)list).
+        ((((==>) :bool->bool->bool)
+          (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+             (p :'a->bool)) (q :'a->bool))
+           (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+             (Pr1 :('a->'a)list)) (Pr2 :('a->'a)list))))
+         (((((LEADSTO) :('a->bool)->('a->bool)->('a->'a)list->bool)
+            (p :'a->bool)) (q :'a->bool))
+          (((APPEND :('a->'a)list->('a->'a)list->('a->'a)list)
+            (Pr2 :('a->'a)list)) (Pr1 :('a->'a)list)))))))))))) [1] by ACCEPT_TAC (GEN_ALL
+  (REWRITE_RULE
+     [COMP_UNITY_cor12_lemma01;
+     COMP_UNITY_cor12_lemma02;
+     COMP_UNITY_cor12_lemma03] (SPEC_ALL COMP_UNITY_cor12_lemma00)));
+|miz});;
 
 (*
  |- !p q Pr1 Pr2. (p LEADSTO q)(APPEND Pr1 Pr2) = (p LEADSTO q)(APPEND Pr2 Pr1)
