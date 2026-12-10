@@ -29,8 +29,12 @@ def scopes(path):
         yield [('',members,lambda n: (path/n).read_bytes())]
 
 
-def included(name):
-    if name.startswith('stock-comparison/') or name in {'generator-evidence.tsv','comparison.tsv'}:
+def included(name, interrupted=False):
+    if name.startswith('stock-comparison/') or name in {
+            'generator-evidence.tsv','comparison.tsv','interruption.json','original-loaded.ok',
+            'candidate-inventory.tsv','candidate-results.tsv','matched-originals.tsv','recovery.json'}:
+        return True
+    if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
         return True
     if name.startswith('proofs/'):
         return not re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name) and not name.endswith('.tmp')
@@ -64,7 +68,10 @@ def pack(root, output, inputs, spans=None, replays=()):
     profiles, tracked = upstream_plan(root)
     entry_names=defaultdict(list)
     for name,roots in profiles.items():
-        entry_names[tuple(roots)].append(name)
+        # Empty roots identify no source file. Core samples must never be
+        # credited to an unrelated shell/build recipe with no HOL entry.
+        if roots:
+            entry_names[tuple(roots)].append(name)
     work, sealed, observations = {}, defaultdict(list), []
     for path in inputs:
         if path.is_dir() and (path/'archives').is_dir():
@@ -91,7 +98,7 @@ def pack(root, output, inputs, spans=None, replays=()):
                 for prefix,names,read in sections:
                     run = 'runs/'+tag+('/'+prefix.rstrip('/') if prefix else '')+'/'
                     for n in sorted(names):
-                        if included(n):
+                        if included(n, interrupted=('interruption.json' in names or 'proofs/results.tsv' not in names)):
                             z.writestr(run+n,read(n))
                     def rows(n):
                         return read(n).decode().splitlines() if n in names else []

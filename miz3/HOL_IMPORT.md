@@ -26,6 +26,45 @@ proof
 qed by MATCH_MP_TAC LTE_ADD2, sufficient;
 ```
 
+The original proof of `INSERT_UNION` splits on membership, moves the case assumption into the goal, and invokes `SET_TAC`. The exporter can give that assumption directly to the same solver. Each `suppose` below has a justification that the independent Miz3 reader checked. The proof takes 263 bytes, down from 1,047 in the earlier export.
+
+```text
+!(x:A) s t. (x INSERT s UNION t =
+(if x IN t then s UNION t else x INSERT (s UNION t)))
+proof
+  let x be A;
+  let s t be A->bool;
+  cases;
+  suppose x IN t [case_hyp];
+  qed by SET_TAC, case_hyp;
+  suppose ~(x IN t) [case_hyp2];
+  qed by SET_TAC, case_hyp2;
+end;
+```
+
+For a corpus-wide review, start with `miz3-reference/proof-presentation-by-source.tsv` in the source release. It counts the literal branch and context replay helpers in the embedded proof bodies. Each body is identified by its selector and verified against its correspondence SHA-256 before counting. The two columns can overlap. A zero count says only that those helper names are absent. Review proofs from several mathematical files and compare the actual cases, chosen witnesses and facts a reader must follow. Use `proof-presentations.tsv` to see which renderer produced the chosen bodies.
+
+For conditional statements, recover the two complementary assumptions from the executed HOL goals. Reduce the same Boolean choice in the parent and each child and compare the resulting HOL terms. Keep the case split and cite its assumption where the original solver needs it. Try the branch's original rewrite on the unreduced thesis before adding a preliminary simplification. Check the same rule on arithmetic and real algebra. The independently read bodies of `EXP_ZERO` and `REAL_POW2_ABS` take 256 and 352 bytes respectively.
+
+A forward source tactic can add several facts while leaving the thesis unchanged. Use the subsequent proof to determine which facts it cites. For each of those, first try a known implication and premise and let HOL check the application. An example obtained by running the original HOL88 `RES_TAC` and independently reading the result is
+
+```text
+forall p q. p ==> (p ==> q) ==> q /\ p
+proof
+  let p q be bool;
+  assume p [hyp];
+  assume p ==> q [hyp2];
+  q [fact] by MATCH_MP_TAC, hyp2, hyp;
+qed by ASM_REWRITE_TAC [], hyp, fact;
+```
+
+In the UNITY progress theorem `LEADSTO_cor14`, the source resolver adds several consequences. The later proof needs one of these. In the verified structured version its justification cites the specialized progress rule, the two leadsto assumptions and the two derived unless facts. Four independent rewrites cite only the preceding claim. This replaced a 41,624-byte candidate that failed at the resolution step with a 3,973-byte proof that passed a separate ordinary HOL read.
+
+Check the enclosing proof again when combining premises under a label. Some HOL tactics depend on the exact hypotheses of the theorem being resolved, including variables they may generalize. Record any failure under the original selector and keep its last checked text.
+
+
+For polymorphic headers, remove a binder's type annotation only when the shortened text still parses to the original typed HOL term. Try the source and reader grammars if the development has changed notation. In `INSERT_UNION` typing the element `x` also fixes the element type of both sets. In sequence and series proofs keep the original order of quantifiers even when several nonadjacent variables have the same type. All thirteen diagnosed mixed-binder examples reread from disk. Eleven received a structured body, including `NET_DIV`, `SEQ_MUL`, `SER_SUB`, and `FLOAT_ADD`. The checked exports of `NET_LE` and `SEQ_SUBSEQ` still use the detailed presentation.
+
 For a renderer change, compare written proofs on the same original sequents across developments. Include a proof that needs the distinction the renderer normally removes. The conjunction comparison covered 18 proofs in arithmetic, real arithmetic, sets, iteration, binomial coefficients and closure relations. Seventeen lost all standalone conjunct projections. `APPELL_SEQUENCE` retained four. Across this set the projection count fell from 49 to four. In `Library/prime.ml`, `MULT_LCM_GCD` went from three case splits to two and `LE_LCM` from six to four. Both shorter proofs also passed in a complete original file with just these two replacements.
 
 Read the statement as well as the steps. A structured proof can still have an unnecessarily long header. If a later theory removes a notation, try the later HOL printer's spelling and check it in both grammars. In the pinned analysis development, `LIM_ADD`, `LIM_MUL`, `LIM_NEG`, `LIM_INV` and `LIM_SUB` together lost 112 explicit header annotations. All five limits, together with the controls `CONT_SUB` and `CONT_DIV`, passed the independent reader. The `LIM_ADD` header shrank from 584 to 141 bytes by spelling the limit relation `tends_real_real` and retaining ordinary arithmetic notation. Inspect an overloaded formula, a proof with alternating binder types, and an example where a case is genuinely needed. Use the independent reader's full-sequent comparison for every published change.
@@ -303,3 +342,10 @@ For the explicit two- and three-second `TIMED_TAC` calls in `miz3/Samples/other_
 The batch launchers copy the Miz3 ML files once at startup and use those exact bytes in both ordinary and observed HOL sessions. Mathematical source files come from the pinned development. A long-running job can therefore finish while the working importer is edited. Canonical run archives include `toolchain-runtime.tsv` with the observed file hashes. For a private core lemma, give the ordinary two-session command `run_hol_miz3.py --binding` its full source selector. The observer starts collecting that byte position during the original core bootstrap.
 
 For a resumed profile, `toolchain-runtime.tsv` records the frozen producer sources. A different frozen reader writes its hashes in `reader-toolchain-runtime.tsv`. An injected resident worker may have no frozen-source receipt. The per-binding original and disk checks still run.
+
+
+## Recovering an interrupted development
+
+After HOL finishes loading the original sources, the runner records `original-loaded.ok` and the inventory of observed bindings. Each completed proof now commits its original kernel sequent before its result row. If production stops before the profile index is written, read the finished rows against that inventory, check each dependency before its consumers, and send the resulting manifest through the ordinary independent reader. The runner records omissions in `interruption.json` and keeps the profile partial. A written proof first enters published coverage when its independent row says `checked`. For an older archive containing proof text alone, repeat the original observation with the same driver, load order and local-proof instrumentation. Compare the newly observed sequent to the earlier inventory before replaying the recovered text. Keep a row for every mismatch.
+
+Some developments modify tactic settings while they load. Jordan changes `labels_flag` and `EVERY_STEP_TAC` after earlier refinements have already run. The observer captures their values when it sees the original theorem binding. Restore those values during source replay and restore the caller's settings on return or exception. In a fresh ordinary HOL core, load `miz3/test_source_settings.ml` and run `test_miz3_source_settings ();;` to exercise both transitions with the upstream refinement wrapper. Track the outcome of each affected proof separately.

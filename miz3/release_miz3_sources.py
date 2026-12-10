@@ -16,7 +16,7 @@ from miz3_proof_sites import read_scan, compare_sites
 RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml '
            'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
-           'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py '
+           'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py test_partial_producer.py test_source_settings.ml '
            'run_hol_miz3.py run_hol_miz3_corpus.py hol_miz3_worker.py build_miz3_sources.py '
            'verify_miz3_sources.py verify_miz3_corpus.py release_miz3_sources.py package_hol_miz3_corpus.py HOL_IMPORT.md').split()
 
@@ -29,6 +29,36 @@ def audit_preservation(old, new, records):
             raise ValueError(f'changed bytes outside proof at {records[0]["file"]}:{a}')
         old_end=b;new_end=y
     if old[old_end:]!=new[new_end:]:raise ValueError(records[0]['file'])
+
+
+def proof_text(source, row):
+    start,end=row['rewritten']
+    expression=source[start:end]
+    selector=json.dumps(row['selector']).encode()
+    pattern=re.escape(selector)+rb'[,\s]+\{(mizz*)\|'
+    match=re.search(pattern,expression)
+    if not match:
+        raise ValueError(f"Missing quoted proof for {row['selector']}")
+    stop=expression.index(b'|'+match[1]+b'}',match.end())
+    body=expression[match.end():stop]
+    if sha256(body).hexdigest()!=row['proof_sha256']:
+        raise ValueError(f"Different quoted proof for {row['selector']}")
+    return body
+
+
+def presentation_inventory(source, rows):
+    """Count observable features in the exact proof bodies chosen for this file."""
+    branch_bodies=context_bodies=branch_calls=0
+    lengths=[]
+    for row in rows:
+        body=proof_text(source,row)
+        branches=body.count(b'MIZ3_HOL_BRANCHES')
+        branch_bodies+=bool(branches)
+        branch_calls+=branches
+        context_bodies+=b'MIZ3_HOL_CONTEXT' in body
+        lengths.append(len(body))
+    ordered=sorted(lengths)
+    return [len(rows),branch_bodies,context_bodies,branch_calls,ordered[(len(rows)-1)//2],ordered[-1]]
 
 
 def release(root,tree,output,checks,corpus=None,proof_calls=None):
@@ -69,6 +99,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         if relevant: receipts[path.name]=(spec,run,path)
     bootstrap=reference/'bootstrap.zip'
     inventory=[]
+    presentation_rows=[]
     helpers={'miz3/'+n:root/'miz3'/n for n in RUNTIME}
     tmp=output.with_suffix('.partial')
     with ZipFile(bootstrap,'w',ZIP_DEFLATED) as boot,ZipFile(tmp,'w',ZIP_DEFLATED,compresslevel=5) as z:
@@ -90,6 +121,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                 original=snapshot.extractfile(f).read();data=original
                 if name in files:
                     data=(tree/name).read_bytes();audit_preservation(original,data,files[name])
+                    presentation_rows.append([name,*presentation_inventory(data,files[name])])
                 if name in helpers:
                     if name in files:raise ValueError(('runtime implementation also selected for conversion',name))
                     data=helpers.pop(name).read_bytes()
@@ -104,6 +136,9 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
                 add(name,data,stat.S_IFREG|f.mode)
         if proc.wait()!=0:raise RuntimeError('git archive failed')
         boot.close()
+        table=['file\tproofs\twith_branch_helper\twith_context_helper\tbranch_helper_occurrences\tmedian_bytes_lower\tmax_bytes']
+        table.extend('\t'.join(map(str,row)) for row in sorted(presentation_rows))
+        add('miz3-reference/proof-presentation-by-source.tsv', ('\n'.join(table)+'\n').encode())
         for name,path in helpers.items():add(name,path.read_bytes())
         for path in reference.rglob('*'):
             if path.is_file(): add(str(path.relative_to(tree)),path.read_bytes())
@@ -163,7 +198,7 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
 
 This release includes all {len(tracked):,} tracked files from HOL Light commit `{pin}`. It contains {len(rows):,} independently checked Miz3 proofs in {len(files):,} original source files. The audit compared every byte outside the replaced expressions with the pinned Git sources. The checker and importer changes are under `miz3/`. The rest of the tracked tree comes from the same Git archive.
 
-{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition.
+{methods} The table in `miz3-reference/proof-presentations.tsv` records the method counts for this edition. The per-file table in `miz3-reference/proof-presentation-by-source.tsv` counts proofs that still contain the branch or context replay helper and gives their median and maximum body sizes across the file.
 
 In a direct proof the original HOL statement quotation remains, followed by its declarative proof between OCaml quoted-string delimiters. `Miz3_inline.prove` checks the text, compares its result with the original statement, and returns the checked theorem. Matching permits a bijective renaming of automatically invented type variables across parser runs. Original free term parameters and explicitly named types must agree. Grouped theorem bindings retain their OCaml tuple or list shape. Checked top-level theorem expressions without a name stay in their original positions as expressions. Their location-based names appear only in proof provenance.
 

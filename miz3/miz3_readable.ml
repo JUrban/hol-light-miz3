@@ -14,10 +14,28 @@ module Miz3_readable = struct
     let tm=miz3_printable_term tm in
     let vs,body=strip_forall tm in
     if vs=[] then claim body else
-    let typed="!" ^ String.concat " " (List.map (fun v -> "("^binder v^")") vs) ^
-      ". (" ^ print body ^ ")" in
-    let inferred=claim tm in
-    if String.length inferred<String.length typed then inferred else typed
+    let body_text=print body in
+    let with_types kept =
+      let variable v=if mem v kept then "(" ^ binder v ^ ")" else name v in
+      "!" ^ String.concat " " (List.map variable vs) ^ ". (" ^ body_text ^ ")" in
+    let typed=with_types vs and inferred=claim tm in
+    let shorter a b=if String.length a<String.length b then a else b in
+    let ordinary=shorter inferred typed in
+    if not(String.contains ordinary ':') || List.length vs>12 then ordinary else
+    (* One typed binder often fixes the types of several sets, functions or
+       elements. Remove a binder annotation only when both grammars still
+       recover the full original statement, including its type variables. *)
+    let accepts text =
+      let parse () = try let err,t=term_of_hol false (frees tm) (lex2 text) in
+        err=0 && aconv tm t with Failure _ | Noparse -> false in
+      parse () && (match !miz3_second_parse with None -> true | Some also -> also parse) in
+    let plain=with_types [] in
+    if accepts plain then shorter plain ordinary else
+    let _,best=List.fold_left (fun (kept,best) v ->
+      let rest=List.filter ((<>) v) kept in
+      let candidate=with_types rest in
+      if accepts candidate then rest,shorter candidate best else kept,best)
+      (vs,ordinary) (List.rev vs) in best
   let let_groups groups = List.map (fun vs ->
     "let " ^ String.concat " " (List.map name vs) ^ " be " ^
     string_of_type(type_of(List.hd vs)) ^ ";") groups
@@ -36,14 +54,27 @@ module Miz3_readable = struct
   let labels context ts = List.map (fun t ->
     snd(List.find (fun (u,_) -> aconv u t) context)) ts
   let cite tac labs = String.concat ", " (tac::labs)
+  let tactic_named name source =
+    let n=String.length name in
+    String.starts_with ~prefix:name source &&
+    (String.length source=n || List.mem source.[n] [' ';'\n';'\t';'\r'])
   let cites_context s =
-    not(List.exists (fun prefix -> String.starts_with ~prefix s)
-      ["MATCH_MP_TAC ";"EQ_TAC";"CONJ_TAC";"AP_TERM_TAC";"INDUCT_TAC";"LIST_INDUCT_TAC";"REWRITE_TAC ["])
-  let routine_rewrite s = List.exists (fun prefix -> String.starts_with ~prefix s)
-    ["ASM_REWRITE_TAC ";"REWRITE_TAC ";"ASM_SIMP_TAC ";"SIMP_TAC "]
+    not(List.exists (fun name -> tactic_named name s)
+      ["MATCH_MP_TAC";"EQ_TAC";"CONJ_TAC";"AP_TERM_TAC";"INDUCT_TAC";"LIST_INDUCT_TAC";
+       "REWRITE_TAC";"ONCE_REWRITE_TAC";"PURE_REWRITE_TAC";"PURE_ONCE_REWRITE_TAC"])
+  let routine_rewrite s = List.exists (fun name -> tactic_named name s)
+    ["ASM_REWRITE_TAC";"REWRITE_TAC";"ONCE_REWRITE_TAC";"PURE_REWRITE_TAC";
+     "PURE_ONCE_REWRITE_TAC";"ASM_SIMP_TAC";"SIMP_TAC"]
   let closes_by tac goal =
     try let _,gs,_=(TIMED_TAC 1 (tac THEN NO_TAC)) goal in gs=[]
     with Failure _ | Timeout -> false
+  let conditional_arm parent decision child =
+    let yes=if is_neg decision then EQF_INTRO(ASSUME decision) else EQT_INTRO(ASSUME decision) in
+    (* Reduce the same Boolean choice on both terms. Using an arbitrary
+       child equality as a rewrite rule can expand its own left side. *)
+    let reduce=PURE_REWRITE_CONV [yes;COND_CLAUSES] in
+    try aconv (rand(concl(reduce parent))) (rand(concl(reduce child)))
+    with Failure _ -> false
   let leaf_labels s tac (asl,w) context =
     let original=List.rev asl in
     let closes rows=closes_by tac (List.rev rows,w) in
@@ -109,7 +140,7 @@ module Miz3_readable = struct
     let t=rev_assoc v inst in
     if not(aconv (vsubst [t,v] b) (snd child)) then unsupported (); t
 
-  let render share_premise tree =
+  let render ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None)) share_premise tree =
     let cite tactic labs = match share_premise with
       | None -> cite tactic labs
       | Some used when not !used -> cite tactic labs
@@ -171,6 +202,22 @@ module Miz3_readable = struct
       let lines,c,used,facts=List.fold_left choose ([premise],c,[],[]) (conjuncts given) in
       if used=[] || not(same extra_vars used && same new_facts facts) then unsupported ();
       lines,c in
+    (* A source script often moves a known premise back into the goal just
+       to pass it to a solver. Cite that premise at the claim it proves. *)
+    let cited_discharge context tree target =
+      match tree with
+      | Prooftree(g,_,[Prooftree(cg,(solver,_),[])]) when is_imp(snd cg) ->
+          let p,q=dest_imp(snd cg) in
+          if not(aconv q (snd g) && same (p::assumptions cg) (assumptions g)) then None else
+          let routine=match solver with
+            | "SET_TAC []" -> Some("SET_TAC",SET_TAC)
+            | "MESON_TAC []" | "ASM_MESON_TAC []" -> Some("MESON_TAC",MESON_TAC)
+            | _ -> None in
+          (match routine,List.find_opt (fun (t,_) -> aconv t p) context with
+           | Some(name,run),Some(_,lab) when closes_by (run [ASSUME p]) ([],target) ->
+               Some(cite name [lab])
+           | _ -> None)
+      | _ -> None in
     let steps=ref 0 in
     let rec body context t =
       incr steps; if !steps>180 then unsupported ();
@@ -247,8 +294,71 @@ module Miz3_readable = struct
           split context (fst g) (List.map row children) in
         match children with
         | [] -> [],By(cite s (leaf_labels s tactic g context))
+        | [child] when forward_facts<>None && (s="RES_TAC" || tactic_named "ASSUME_TAC" s) &&
+            aconv w (snd(goal child)) && difference asm (assumptions(goal child))=[] &&
+            difference (miz3_goal_frees(goal child)) (miz3_goal_frees g)=[] ->
+            (* The source adds local consequences while leaving its thesis
+               unchanged. Present the consequences actually cited below. *)
+            Option.iter (fun used -> used:=true) forward_facts;
+            let added=difference (assumptions(goal child)) asm in
+            let facts=List.map (fun p -> p,label "fact") added in
+            let rest,last=body (facts@context) child in
+            let tokens=lex2(String.concat "\n" (finish last::rest)) in
+            let needed l=List.exists (function _,Ident n,_ -> n=l | _ -> false) tokens in
+            let justification fact =
+              let by_implication (major,major_lab) =
+                let _,subgoals,_=MATCH_MP_TAC (ASSUME major) ([],fact) in
+                match subgoals with
+                | [[],premise] ->
+                    let matching goal=tryfind (fun (t,l) ->
+                      let _,remaining,_=MATCH_ACCEPT_TAC (ASSUME t) ([],goal) in
+                      if remaining=[] then (t,l) else unsupported ()) context in
+                    (try cite "MATCH_MP_TAC" [major_lab;snd(matching premise)] with Failure _ ->
+                      let parts=conjuncts premise in
+                      if List.length parts<2 then unsupported ();
+                      let facts=List.map matching parts in
+                      let cited=ASSUME major::List.map (ASSUME o fst) facts in
+                      if not(closes_by (MESON_TAC cited) ([],fact)) then unsupported ();
+                      cite "MESON_TAC" (major_lab::List.map snd facts))
+                | _ -> unsupported () in
+              let conjunction () =
+                if not(is_conj fact) then unsupported ();
+                let parts=conjuncts fact in
+                let labs=labels context parts in
+                if not(closes_by (MESON_TAC (List.map ASSUME parts)) ([],fact)) then unsupported ();
+                cite "MESON_TAC" labs in
+              let instance ()=match named_instance s with
+                | Some name ->
+                    let th=exec_thm name in
+                    if hyp th<>[] || not(closes_by (MATCH_ACCEPT_TAC th) ([],fact))
+                    then unsupported ();
+                    cite "MATCH_ACCEPT_TAC" [name]
+                | None -> unsupported () in
+              try conjunction () with Failure _ | Not_found ->
+              try instance () with Failure _ | Noparse ->
+              try tryfind by_implication context with Failure _ ->
+              if s="RES_TAC" then cite "(RES_TAC THEN FIRST_ASSUM ACCEPT_TAC)" refs else
+              let th=snd(List.find (fun (_,th) -> aconv (concl th) fact) (fst(goal child))) in
+              let required=if difference (hyp th) asm=[] then labels context (hyp th) else refs in
+              cite ("MATCH_ACCEPT_TAC " ^ String.trim(String.sub s 10 (String.length s-10))) required in
+            let assertions=List.filter_map (fun (fact,l) ->
+              if not(needed l) then None else
+              Some(claim fact ^ " [" ^ l ^ "] by " ^ justification fact ^ ";")) facts in
+            assertions@rest,last
         | [child] ->
+          (match cited_discharge context t w with
+           | Some just -> [],By just
+           | None ->
           let cg=goal child in
+          (* A discharged assumption becomes precisely the premise of the
+             child implication. Cite it once at modus ponens. *)
+          if is_imp(snd cg) && aconv (rand(snd cg)) w &&
+             same (lhand(snd cg)::assumptions cg) asm &&
+             difference asm (assumptions cg)<>[] then
+            let premise=snd(List.find (fun (t,_) -> aconv t (lhand(snd cg))) context) in
+            let steps,implication=sub "sufficient" child in
+            steps,By(cite "MATCH_MP_TAC" [implication;premise])
+          else
           let introduction=try Some(introduced g cg) with Failure _ -> None in
           (match introduction with
            | Some(_::_ as sequence) ->
@@ -298,7 +408,7 @@ module Miz3_readable = struct
                     not(String.starts_with ~prefix:"MATCH_MP_TAC " s) ->
                     [],By(cite ("(" ^ s ^ " THEN " ^ next ^ ")") refs)
                 | _ -> join ["sufficient"] children)
-             else join ["sufficient"] children)
+             else join ["sufficient"] children))
         | [a;b] ->
           let ga=goal a and gb=goal b in
           let wa=snd ga and wb=snd gb in
@@ -316,6 +426,30 @@ module Miz3_readable = struct
             | [u],[v] when aconv w wa && aconv w wb &&
                 (aconv (mk_neg u) v || aconv (mk_neg v) u) ->
                 cases context [u,(fun inner -> body inner a);v,(fun inner -> body inner b)]
+            | [u],[v] when (aconv (mk_neg u) v || aconv (mk_neg v) u) &&
+                  same (u::asm) (assumptions ga) && same (v::asm) (assumptions gb) &&
+                  conditional_arm w u wa && conditional_arm w v wb ->
+                (* COND_CASES_TAC can both split the condition and simplify
+                   the two conclusions. Show the decision once and prove its
+                   reduced thesis within each suppose block. *)
+                let arm p child inner =
+                  if aconv (snd(goal child)) w then body inner child else
+                  let fact=snd(goal child) and case_lab=snd(List.hd inner) in
+                  let branch_goal=("",ASSUME p)::fst g,w in
+                  match child,cited_discharge inner child w with
+                  | _,Some just -> [],By just
+                  | Prooftree(_,_,[]),_ when closes_by (REWRITE_TAC [ASSUME p]) ([],w) ->
+                      [],By(cite "REWRITE_TAC" [case_lab])
+                  | Prooftree(_,(next,tac),[]),_ when routine_rewrite next && closes_by tac branch_goal ->
+                      [],By(cite next (leaf_labels next tac branch_goal inner))
+                  | Prooftree(_, (next,tac),[]),_ when routine_rewrite next &&
+                      closes_by (ASM_REWRITE_TAC [] THEN tac) branch_goal ->
+                      [],By(cite ("(ASM_REWRITE_TAC [] THEN " ^ next ^ ")") (refs@[case_lab]))
+                  | _ ->
+                      let result=label "reduced" in
+                      intermediate (claim fact ^ " [" ^ result ^ "]") (body inner child),
+                      By(cite "REWRITE_TAC" [case_lab;result]) in
+                cases context [u,arm u a;v,arm v b]
             | _ when is_iff w && is_imp wa && is_imp wb &&
                      aconv (lhand w) (lhand wa) && aconv (rand w) (rand wa) &&
                      aconv (lhand wa) (rand wb) && aconv (rand wa) (lhand wb) ->

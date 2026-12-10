@@ -5,16 +5,16 @@ let test_miz3_hol_import () =
   let exact name a b =
     if not (aconv (concl a) (concl b) && hyp a = hyp b) then
       failwith ("different HOL sequent: " ^ name) in
+  let contains text part =
+    let n=String.length part in
+    let rec scan i=i+n<=String.length text &&
+      (String.sub text i n=part || scan(i+1)) in scan 0 in
   let check_presentation file name markers =
     match miz3_of_hol_extended (Filename.concat !hol_dir file) name with
     | Miz3_hol_input.Sketch(method_name,step)
         when String.starts_with ~prefix:"readable-" method_name ->
         let text=string_of_miz3_theorem step in
-        let contains part =
-          let n=String.length part in
-          let rec scan i=i+n<=String.length text &&
-            (String.sub text i n=part || scan(i+1)) in scan 0 in
-        if not(List.for_all contains markers) || contains "MIZ3_HOL_BRANCHES"
+        if not(List.for_all (contains text) markers) || contains text "MIZ3_HOL_BRANCHES"
         then failwith ("unexpected proof structure for " ^ name);
         exact name (exec_thm name) (thm_of_string text)
     | _ -> failwith ("expected a generated declarative proof for " ^ name) in
@@ -80,6 +80,52 @@ let test_miz3_hol_import () =
           let check ()=exact "removed source alias" (REFL(lhand goal)) (thm_of_string text) in
           check (); Miz3_parse_scope.with_syntax reader check
       | _ -> failwith "missing two-grammar notation"));
+  let instance_goal=`!n:num. n+0=n /\ 0+n=n` in
+  let source="ASSUME_TAC (SPEC (parse_term \"n:num\") ADD_0)" in
+  let steps=[Tac("GEN_TAC",GEN_TAC);Tac(source,exec_tactic source);Tac("CONJ_TAC",CONJ_TAC);
+    Par [[Tac("FIRST_ASSUM ACCEPT_TAC",FIRST_ASSUM ACCEPT_TAC)];
+         [Tac("REWRITE_TAC [ADD_CLAUSES]",REWRITE_TAC [ADD_CLAUSES])]]] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],instance_goal) steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "by MATCH_ACCEPT_TAC, ADD_0;") || contains text "parse_term"
+       then failwith ("explicit parameters of the uniquely matched theorem: " ^ text);
+       exact "named specialization" (run_script(instance_goal,steps)) (thm_of_string text)
+   | _ -> failwith "missing proof of the named specialization");
+  let resolution_goal=`!(p:bool) q. p ==> (p ==> q) ==> q /\ p` in
+  let derive="ASSUME_TAC\n  (MP (ASSUME (parse_term \"p ==> q\")) (ASSUME (parse_term \"p:bool\")))" in
+  let resolution_steps=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);
+    Tac("DISCH_TAC",DISCH_TAC);Tac(derive,exec_tactic derive);
+    Tac("ASM_REWRITE_TAC []",ASM_REWRITE_TAC [])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],resolution_goal) resolution_steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "q [fact] by MATCH_MP_TAC, hyp2, hyp;")
+       then failwith ("missing forward use of the local implication: " ^ text);
+       exact "local implication as a forward fact" (run_script(resolution_goal,resolution_steps)) (thm_of_string text)
+   | _ -> failwith "missing forward inference");
+  let recursion_var=mk_var("SUC",`:bool->bool`) and x=mk_var("x",bool_ty) in
+  let collision=mk_forall(recursion_var,mk_forall(x,mk_imp(x,mk_comb(recursion_var,x)))) in
+  let check_collision text = let result,tm=term_of_hol true [] (lex2 text) in
+    if result<>0 || not(aconv tm collision) then failwith ("typed recursion binder: " ^ text) in
+  let renamed=miz3_printable_term ~avoid_constants:true collision in
+  check_collision (Format.asprintf "%a" miz3_explicit_term renamed);
+  check_collision (String.trim(string_of_term1 "" 0 collision));
+  let union_goal=`!x:A. !s t:A->bool. x IN s UNION t <=> x IN s \/ x IN t` in
+  let union_header=Miz3_readable.header union_goal in
+  let annotations=List.filter (function _,Resword ":",_ -> true | _ -> false) (lex2 union_header) in
+  if List.length annotations<>1 || not(aconv union_goal (parse_term union_header))
+  then failwith ("polymorphic binder annotations: " ^ union_header);
+  check_presentation "sets.ml" "INSERT_UNION" ["suppose ";"by SET_TAC, case_hyp"];
+  let conditional=`(if p then SUC n else SUC m) = SUC (if p then n else m)` in
+  let conditional_steps=[Tac("COND_CASES_TAC",COND_CASES_TAC);Tac("ASM_REWRITE_TAC []",ASM_REWRITE_TAC [])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],conditional) conditional_steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(List.exists (function _,Resword "suppose",_ -> true | _ -> false) (lex2 text))
+       then failwith ("missing the two conditional arms: " ^ text);
+       exact "conditional simplified in each arm" (run_script(conditional,conditional_steps)) (thm_of_string text)
+   | _ -> failwith "missing declarative conditional branches");
   let four_cases=`(p:bool) /\ q <=> q /\ p` in
   let split_text="MAP_EVERY ASM_CASES_TAC [`p:bool`; `q:bool`]" in
   let check_decisions code expected =

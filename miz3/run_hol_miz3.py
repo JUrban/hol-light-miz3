@@ -50,6 +50,22 @@ def observe_source(root, shadow, *, local_sites=()):
     (shadow / "hol_lib.ml").write_text(loader)
 
 
+def has_proofs_to_check(directory):
+    results=[row.split('\t') for row in (directory/'proofs/results.tsv').read_text().splitlines()]
+    manifest=[row.split('\t') for row in (directory/'proofs/checked.tsv').read_text().splitlines()]
+    successful=[row for row in results if row[1]=='checked']
+    if manifest!=successful or len(successful)!=len({row[0] for row in successful}):
+        raise ValueError(f'Producer manifest does not match the successful proofs in {directory}')
+    if successful:return True
+    # Original HOL has already evaluated all declarations and observed the
+    # exact sequents used for cache hits. There is no new proof text to read.
+    (directory/'disk.tsv').write_text('')
+    receipt={'proofs_written':0,'observed_result_rows':len(results),
+             'reason':'No new proof text in the indexed producer receipts'}
+    (directory/'disk-plan.json').write_text(json.dumps(receipt)+'\n')
+    return False
+
+
 def runtime_snapshot(root):
     # The observer's saved OCaml modules have to agree with the code its
     # children load later, possibly hours into the development sweep.
@@ -148,10 +164,11 @@ def main():
     cmd = (f'let () = if not !miz3_ready then failwith "incomplete HOL initialization"; '
            f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} '
            f'{ml_string(str(proofs))} {ml_string(str(out / "disk.tsv"))}; print_endline "MIZ3_DISK_COMPLETE";;')
-    with tempfile.TemporaryDirectory(prefix="miz3-reader-") as tmp:
-        ordinary=Path(tmp)
-        stage_checkout(root,ordinary,runtime,observed=False)
-        session(ordinary, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
+    if has_proofs_to_check(out):
+        with tempfile.TemporaryDirectory(prefix="miz3-reader-") as tmp:
+            ordinary=Path(tmp)
+            stage_checkout(root,ordinary,runtime,observed=False)
+            session(ordinary, init+setup+cmd, out / 'checker.log', 'MIZ3_DISK_COMPLETE')
     rows = (proofs / "results.tsv").read_text().splitlines()
     disk = (out / 'disk.tsv').read_text().splitlines()
     checked = sum(row.endswith('\tchecked') for row in disk)

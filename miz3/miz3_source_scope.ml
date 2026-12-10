@@ -49,7 +49,8 @@ module Miz3_source_scope = struct
       Toploop.toplevel_env := env;
       the_interface := interface; the_overload_skeletons := overloads;
       Fun.protect ~finally:(fun () -> Toploop.toplevel_env := current;
-        the_interface := interface0; the_overload_skeletons := overloads0; restore_syntax (); restore_rewrites ()) convert
+        the_interface := interface0; the_overload_skeletons := overloads0; restore_syntax (); restore_rewrites ())
+        (fun () -> Miz3_binding_log.with_source_references id convert)
   let at_native id f =
     match Hashtbl.find_opt native_settings id with
     | None -> f ()

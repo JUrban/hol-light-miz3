@@ -891,7 +891,7 @@ let print_to_string1 printer =
 
 (* HOL variables are identified by both name and type. Printed binders
    share a lexical namespace across types when the text is read again. *)
-let miz3_printable_term tm =
+let miz3_printable_term ?(avoid_constants=false) tm =
   let rec walk bound t =
     if is_var t then (try assoc t bound with Failure _ -> t)
     else if is_abs t then
@@ -902,7 +902,9 @@ let miz3_printable_term tm =
          name-sensitive source tactics instantiate the printed claim. *)
       let used = map (fun w -> fst(dest_var
         (try assoc w bound with Failure _ -> w))) (frees t) in
-      let rec fresh s = if mem s used then fresh (s ^ "'") else s in
+      let conflicts s=avoid_constants && (can get_const_type s ||
+        List.exists (fun (symbol,_) -> symbol=s) !the_interface) in
+      let rec fresh s = if mem s used || conflicts s then fresh (s ^ "'") else s in
       (* Appending an apostrophe to an infix name such as <<< produces
          two HOL tokens. Use an ordinary identifier for symbolic binders. *)
       let base = if n <> "" &&
@@ -967,8 +969,7 @@ let string_of_term1,miz3_compact_term1 =
         let f,x = dest_comb t and g,y = dest_comb u in walk f g && walk x y
       else true in
     original = parsed || walk original parsed in
-  let format compact prefix width tm =
-    let t = miz3_printable_term tm in
+  let render_term compact prefix width t =
     let roundtrip s () = try
       let tokens = lex2 s in
       let err,reparsed = term_of_hol false (frees t) tokens in
@@ -979,18 +980,18 @@ let string_of_term1,miz3_compact_term1 =
       | None -> true | Some also -> also (roundtrip s) in
     let conventional () =
       let text = render prefix width t in
-      if matches text then text else
+      if matches text then Result.Ok text else
       let typed = "(" ^ text ^ " :" ^ string_of_type (type_of t) ^ ")" in
-      if matches typed then typed else
+      if matches typed then Result.Ok typed else
       let full = explicit prefix width t in
-      if matches full then full else
+      if matches full then Result.Ok full else
       (* An explicitly typed occurrence of a bound variable named F can
          resolve to HOL's Boolean constant before its point type is inferred.
          Preserve the original binder and try HOL's ordinary inference first. *)
       let previous = !print_types_of_subterms in
       let inferred = Fun.protect ~finally:(fun () -> print_types_of_subterms := previous)
         (fun () -> print_types_of_subterms := 1; render prefix width t) in
-      if matches inferred then inferred else full in
+      if matches inferred then Result.Ok inferred else Result.Error full in
     if not compact then conventional () else
     (* Use ordinary notation with binding types supplied by the Miz3 scope.
        Some closed subterms (e.g. the empty list or empty set) still need a
@@ -1042,7 +1043,18 @@ let string_of_term1,miz3_compact_term1 =
         match choose data with Some text -> Some text
         | None when List.length data<List.length atoms -> choose atoms
         | None -> None) in
-    match short with Some text -> text | None -> conventional () in
+    match short with Some text -> Result.Ok text | None -> conventional () in
+  let format compact prefix width tm =
+    let original=miz3_printable_term tm in
+    match render_term compact prefix width original with
+    | Result.Ok text -> text
+    | Result.Error raw ->
+        (* A later specification can give a constant the name of an earlier
+           bound recursion variable, sometimes at a different type. Rename
+           only binders, and retry only if all original spellings failed. *)
+        let renamed=miz3_printable_term ~avoid_constants:true tm in
+        if original=renamed then raw else match render_term compact prefix width renamed with
+        | Result.Ok text -> text | Result.Error _ -> raw in
   format false,format true;;
 let string_of_type1 = print_to_string1 pp_print_type;;
 

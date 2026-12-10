@@ -61,6 +61,30 @@ module Miz3_binding_log = struct
               capture_value entry theorem
           | _ -> ()) entries
 
+  (* The Jordan refinement wrapper changes both its labelling flag and the
+     tactic applied after each command. A historical OCaml environment still
+     points at the same mutable cells, so remember their values as well. *)
+  let source_references = Hashtbl.create 32
+  let track_source_reference prefix cell =
+    let previous = !on_theorem in
+    on_theorem := (fun id th ->
+      if String.starts_with ~prefix id then begin
+        let value = !cell in
+        let enter () =
+          let current = !cell in cell := value;
+          fun () -> cell := current in
+        Hashtbl.add source_references id enter
+      end;
+      previous id th)
+
+  let with_source_references id convert =
+    let rec run = function
+      | [] -> convert ()
+      | enter::rest ->
+          let restore = enter () in
+          Fun.protect ~finally:restore (fun () -> run rest) in
+    run (Hashtbl.find_all source_references id)
+
   let bindings () = List.rev !captured
 
   let require_local_sites () =
@@ -150,7 +174,14 @@ module Miz3_binding_log = struct
   let capture_phrase entries =
     let list = List.fold_right (fun head tail -> Exp.construct (lid "::") (Some (Exp.tuple [head;tail])))
       (List.map entry_expression entries) (Exp.construct (lid "[]") None) in
-    Ptop_def [capture_item "capture" [list]]
+    let setting (file,_,_,name) =
+      let prefix = match file,name with
+        | "Jordan/tactics_refine.ml",("labels_flag" | "EVERY_STEP_TAC") -> Some "@binding:Jordan/"
+        | "Rqe/rqe_tactics_ext.ml","labels_flag" -> Some "@binding:Rqe/"
+        | _ -> None in
+      Option.map (fun path -> capture_item "track_source_reference"
+        [Exp.constant (Const.string path); Exp.ident (lid name)]) prefix in
+    Ptop_def (capture_item "capture" [list] :: List.filter_map setting entries)
 
   let is_section_proof expression =
     match expression.pexp_desc with

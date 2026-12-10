@@ -368,6 +368,22 @@ module Miz3_hol_input = struct
         print_types_of_subterms := types; miz3_second_parse := second)
       (fun () -> step_of_prooftree "" 1 [] t)
   let on_structured_fallback = ref (fun (_:string) -> ())
+  (* Retain the source theorem's name when the claim itself determines
+     the specialization. Parse the source expression without executing it. *)
+  let named_instance source =
+    let rec theorem expr = match arguments expr [] with
+      | ("SPECL"|"SPEC"|"ISPECL"|"ISPEC"|"INST"|"INST_TYPE"),[_;th]
+      | "SPEC_ALL",[th] -> theorem th
+      | name,[] when name<>"" -> Some name
+      | _ -> None in
+    try match !Toploop.parse_toplevel_phrase (Lexing.from_string (source ^ ";;")) with
+      | Ptop_def [{pstr_desc=Pstr_eval(expr,_);_}]
+      | Ptop_def [{pstr_desc=Pstr_value(_,[{pvb_pat={ppat_desc=Ppat_var {txt="it";_};_};
+                                             pvb_expr=expr;_}]);_}] ->
+          (match arguments expr [] with "ASSUME_TAC",[th] -> theorem th | _ -> None)
+      | _ -> None
+    with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> None
+
   let tactic_sketch ?(fallback="tactic") tree =
     let checked render =
       let attempt ()=Miz3_readable.checked !check_reader render tree in
@@ -391,11 +407,16 @@ module Miz3_hol_input = struct
            whole. Others depend on HOL having split it into assumptions.
            Check the shorter form first, then retain explicit projections
            when the original tactic needs them. *)
-        let shared=ref false in
-        let first=checked (Miz3_readable.render (Some shared)) in
-        let result=match first with
-          | Result.Error _ when !shared -> checked Miz3_readable.generate
-          | _ -> first in
+        let attempt forward_facts =
+          let shared=ref false in
+          let render=Miz3_readable.render ~forward_facts ~named_instance in
+          match checked (render (Some shared)) with
+          | Result.Error _ when !shared -> checked (render None)
+          | result -> result in
+        let lifted=ref false in
+        let result=match attempt (Some lifted) with
+          | Result.Error _ when !lifted -> attempt None
+          | result -> result in
         match result with
         | Ok step -> Sketch(Miz3_readable.presentation tree,step)
         | Result.Error reason -> !on_structured_fallback reason; Sketch(fallback,finish tree)

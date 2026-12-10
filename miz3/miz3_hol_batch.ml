@@ -9,8 +9,18 @@ module Miz3_hol_batch = struct
   include Miz3_hol_jobs
   let original_native = ref (fun (_:string) (_:thm) -> false)
   let at_native = ref (fun (_:string) f -> f ())
+  (* Commit the original sequent before publishing its result. An interrupted
+     batch can then replay each completed proof without reproducing it. *)
+  let record_sequent base e =
+    let path=base ^ ".sequent" and expected=Miz3_hol_recheck.sequent e.theorem in
+    if not(Sys.file_exists path) then write path expected
+    else if Miz3_hol_recheck.read path<>expected then
+      failwith ("mismatched original sequent for " ^ e.id)
+
   let receipt dir e status info deps =
-    write (Filename.concat dir (key e.id ^ ".tsv"))
+    let base=Filename.concat dir (key e.id) in
+    if status<>"declaration" then record_sequent base e;
+    write (base ^ ".tsv")
       (String.concat "\t" [e.id;status;cell info;String.concat "|" deps] ^ "\n")
 
   let index dir entries =
@@ -22,8 +32,7 @@ module Miz3_hol_batch = struct
       Buffer.add_string rows row;
       match String.split_on_char '\t' row with
       | id::status::_ when id=e.id ->
-          if status<>"declaration" then
-            write (base ^ ".sequent") (Miz3_hol_recheck.sequent e.theorem);
+          if status<>"declaration" then record_sequent base e;
           if status="checked" then Buffer.add_string checked row
       | _ -> failwith ("mismatched receipt for " ^ e.id)) ordered;
     write (Filename.concat dir "results.tsv") (Buffer.contents rows);

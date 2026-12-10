@@ -13,7 +13,7 @@ import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import ml_string
+from run_hol_miz3 import has_proofs_to_check, ml_string
 
 
 def ml_list(items):
@@ -100,10 +100,18 @@ def upstream_plan(root, *, closures=None):
 
 
 def archive_profile(directory, archive):
+    complete = (directory/'original.ok').is_file() or (
+        (directory/'proofs/results.tsv').is_file() and not (directory/'interruption.json').is_file())
     with ZipFile(archive.with_suffix('.partial'),'w',ZIP_DEFLATED,compresslevel=5) as z:
         for f in directory.rglob('*'):
-            if not f.is_file() or f.name in ('known.tsv','original.ml','independent.ml') or f.name.endswith(('.ok','.pid','.tmp')): continue
-            if 'disk.tsv.parts' in f.parts or (f.parent.name=='proofs' and re.fullmatch('[a-f0-9]{32}\\.tsv',f.name)): continue
+            if not f.is_file() or f.name in ('known.tsv','original.ml','independent.ml'):
+                continue
+            if f.name.endswith(('.pid','.tmp')) or (f.name.endswith('.ok') and f.name!='original-loaded.ok'):
+                continue
+            if 'disk.tsv.parts' in f.parts and (directory/'disk.tsv').is_file():
+                continue
+            if complete and f.parent.name=='proofs' and re.fullmatch(r'[a-f0-9]{32}\.tsv',f.name):
+                continue
             z.write(f,f.relative_to(directory))
     with ZipFile(archive.with_suffix('.partial')) as z:
         if z.testzip() is not None: raise ValueError(f'Corrupt archive for {directory}')
@@ -124,7 +132,7 @@ def inventoried_sources(meta, loaded):
 PRESENTATION_SOURCES = (
     'miz3_readable.ml', 'miz3_readable_list.ml', 'miz3_of_hol_input.ml',
     'miz3_of_hol.ml', 'miz3.ml', 'miz3_hol_driver.ml', 'miz3_hol_history.ml',
-    'miz3_parse_scope.ml', 'miz3_source_scope.ml',
+    'miz3_parse_scope.ml', 'miz3_source_scope.ml', 'miz3_binding_log.ml',
 )
 
 
@@ -158,20 +166,59 @@ def learn(z,known,reached):
     reached.update(complete-missing)
 
 
-def has_proofs_to_check(directory):
-    results=[row.split('\t') for row in (directory/'proofs/results.tsv').read_text().splitlines()]
-    manifest=[row.split('\t') for row in (directory/'proofs/checked.tsv').read_text().splitlines()]
-    successful=[row[0] for row in results if row[1]=='checked']
-    if [row[0] for row in manifest]!=successful or len(successful)!=len(set(successful)):
-        raise ValueError(f'Producer manifest does not match the successful proofs in {directory}')
-    if successful:return True
-    # Original HOL has already evaluated all declarations and observed the
-    # exact sequents used for cache hits. There is no new proof text to read.
-    (directory/'disk.tsv').write_text('')
-    receipt={'proofs_written':0,'observed_result_rows':len(results),
-             'reason':'No new proof text in the completed producer manifest'}
-    (directory/'disk-plan.json').write_text(json.dumps(receipt)+'\n')
-    return False
+def recover_partial_producer(directory):
+    """Index atomic receipts from an interrupted, fully observed original load."""
+    proofs = directory/'proofs'
+    inventory = directory/'inventory.tsv'
+    if not ((directory/'original-loaded.ok').is_file() and inventory.is_file() and proofs.is_dir()):
+        return False
+    observed = dict(line.split('\t',1) for line in inventory.read_text().splitlines())
+    rows, skipped = {}, {}
+    for path in proofs.glob('*.tsv'):
+        if not re.fullmatch(r'[a-f0-9]{32}',path.stem):
+            continue
+        fields = path.read_text().removesuffix('\n').split('\t')
+        if len(fields)!=4 or hashlib.md5(fields[0].encode()).hexdigest()!=path.stem:
+            skipped[path.name]='malformed receipt'
+            continue
+        ident, status, _, deps = fields
+        if status!='declaration':
+            sequent = path.with_suffix('.sequent')
+            if not sequent.is_file() or (ident in observed and
+                    hashlib.md5(sequent.read_bytes()).hexdigest()!=observed[ident]):
+                skipped[ident]='missing or mismatched original sequent'
+                continue
+        if status=='checked' and not path.with_suffix('.miz').is_file():
+            skipped[ident]='missing written proof'
+            continue
+        rows[ident]=fields
+    # Original receipts may include dependencies outside this profile's selected
+    # inventory. Keep each of those before its consumers, as in the full index.
+    ordered, accepted, visiting = [], set(), set()
+    def append(ident):
+        if ident in accepted: return True
+        if ident in visiting or ident not in rows or ident in skipped: return False
+        fields = rows[ident]
+        visiting.add(ident)
+        if fields[1]=='checked' and any(rows.get(dep,[None,None])[1]!='checked' or not append(dep)
+                                       for dep in filter(None,fields[3].split('|'))):
+            skipped[ident]='incomplete historical proof prerequisite'
+        visiting.remove(ident)
+        if ident in skipped: return False
+        accepted.add(ident)
+        ordered.append(fields)
+        return True
+    for ident in observed:
+        append(ident)
+    evidence = {'observed':len(observed),'receipts':len(rows),'indexed':len(ordered),
+                'skipped':skipped,'reason':'producer interrupted after original HOL source load'}
+    (directory/'interruption.json').write_text(json.dumps(evidence,sort_keys=True)+'\n')
+    if not ordered: return False
+    for name, entries in [('results.tsv',ordered),('checked.tsv',[r for r in ordered if r[1]=='checked'])]:
+        tmp=proofs/(name+'.tmp')
+        tmp.write_text(''.join('\t'.join(r)+'\n' for r in entries))
+        tmp.replace(proofs/name)
+    return True
 
 
 def run(args, *, workers=None):
@@ -377,8 +424,11 @@ def run(args, *, workers=None):
             print('Importing',name,flush=True)
             produced=directory/'original.ok'
             if not produced.is_file(): loaded.unlink(missing_ok=True)
-            if not produced.is_file() and not producer.wait(producer.start(directory,source,'original'),loading=loaded,load_seconds=args.load_seconds):
-                status='source load timeout' if (directory/'original.timeout').exists() else 'source load or importer failed'
+            interrupted = not produced.is_file() and not producer.wait(
+                producer.start(directory,source,'original'),loading=loaded,load_seconds=args.load_seconds)
+            if interrupted and not recover_partial_producer(directory):
+                status=('source load timeout' if (directory/'original.timeout').exists() else
+                        'import interrupted after source load' if loaded.is_file() else 'source load or importer failed')
             else:
                 if not has_proofs_to_check(directory):
                     status='checked'
@@ -395,7 +445,7 @@ def run(args, *, workers=None):
                     disk=(directory/'disk.tsv').read_text().splitlines()
                     expected={r.split('\t',1)[0] for r in (directory/'proofs/checked.tsv').read_text().splitlines()}
                     witnessed={r.split('\t',1)[0] for r in disk if r.endswith('\tchecked')}
-                    if len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
+                    if interrupted or len(disk)!=len(expected) or witnessed!=expected or any(r.split('\t')[1] not in ('declaration','checked') for r in produced):
                         status='partial'
             (directory/'status.txt').write_text(status+'\n')
         if shared:
