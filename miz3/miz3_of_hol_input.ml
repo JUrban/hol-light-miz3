@@ -343,7 +343,7 @@ module Miz3_hol_input = struct
     let rec closed = function Open_goal _ -> false | Prooftree(_,_,ts) -> List.for_all closed ts in
     if not (closed t) then failwith "Miz3 replay left an open HOL goal";
     t
-  let proof ?expected ?(scope=Fun.id) ?(printed=Fun.id) goal tac =
+  let proof_steps ?expected ?(scope=Fun.id) ?(printed=Fun.id) goal tac =
     let tm,steps = execute (scope (call (helper "store") [goal;script printed tac])) in
     let tm = match expected with
       | Some original when not (aconv tm original) ->
@@ -354,7 +354,12 @@ module Miz3_hol_input = struct
              List.length (type_vars_in_term tm) = List.length (type_vars_in_term original) &&
              aconv (inst tys tm) original then original else failwith "source quotation changed"
       | _ -> tm in
+    tm,steps
+
+  let proof ?expected ?scope ?printed goal tac =
+    let tm,steps=proof_steps ?expected ?scope ?printed goal tac in
     tm,tree tm steps
+
   let finish t =
     (* Stable HOL names preserve the type of overloaded literals after more
        developments have changed the default overload (e.g. INT_ABS_0). *)
@@ -451,7 +456,7 @@ module Miz3_hol_input = struct
          | _ -> None)
     | _ -> None
 
-  let tactic_sketch ?(fallback="tactic") tree =
+  let tactic_sketch ?(fallback="tactic") ?replay tree =
     let checked render =
       let attempt ()=Miz3_readable.checked !check_reader render tree in
       match attempt () with
@@ -507,7 +512,21 @@ module Miz3_hol_input = struct
           | result -> result in
         match result with
         | Ok step -> Sketch(Miz3_readable.presentation tree,step)
-        | Result.Error reason -> !on_structured_fallback reason; Sketch(fallback,finish tree)
+        | Result.Error reason ->
+            !on_structured_fallback reason;
+            let traced = match replay with Some run -> run () | None -> tree in
+            Sketch(fallback,finish traced)
+
+  let proved_sketch ~expected ~scope ~printed goal tactic =
+    let tm,steps=proof_steps ~expected ~scope ~printed goal tactic in
+    match steps with
+    | [Tac(label,apply)] ->
+        (* A successful source prove with one tactic has no intermediate
+           goals to discover. Validate its printed citation first. If that
+           fails, run the source tactic before constructing the fallback. *)
+        let candidate=Prooftree(([],tm),(label,apply),[]) in
+        tactic_sketch ~replay:(fun () -> tree tm steps) candidate
+    | _ -> tactic_sketch (tree tm steps)
 
   let shared = Hashtbl.create 16
 
@@ -708,12 +727,16 @@ module Miz3_hol_input = struct
       let code = checker ^ " (" ^ text value ^ ")" in
       let label = if value == rhs && value == result_body rhs then protected_tactic code
                   else "exec_tactic " ^ Printf.sprintf "%S" code in
-      let tm,steps = execute (call (helper "rule") [str label;value]) in
-      ignore(miz3_invented_inst tm goal);
-      let proof=tree goal steps in
-      match (if kind="UNDISCH" then None else direct_rule value goal proof) with
+      (* The original binding already supplied the sequent. Try the printed
+         rule on that goal before evaluating its OCaml expression again. A
+         direct citation must still pass the historical and reader checks. *)
+      let candidate = Prooftree(([],goal),(label,(fun g -> exec_tactic code g)),[]) in
+      match (if kind="UNDISCH" then None else direct_rule value goal candidate) with
       | Some compact -> compact
-      | None -> Sketch(kind,finish proof) in
+      | None ->
+          let tm,steps = execute (call (helper "rule") [str label;value]) in
+          ignore(miz3_invented_inst tm goal);
+          Sketch(kind,finish (tree goal steps)) in
     scan.expr scan rhs;
     (* new_inductive_set wraps an inductive relation definition in membership
        notation. Check the rules, induction principle or cases against the
@@ -778,12 +801,12 @@ module Miz3_hol_input = struct
         refinement_theorem (Filename.basename(Filename.dirname file)) (concl stock) scope printed g ts
     | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;g];_};t];_}]
         when list_items asl=Some [] ->
-        tactic_sketch (snd(proof ~expected:(concl stock) ~scope ~printed g t))
+        proved_sketch ~expected:(concl stock) ~scope ~printed g t
     | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};g;t];_}]
     | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                 {pexp_desc=Pexp_tuple [g;t];_}]) ->
-        tactic_sketch (snd(proof ~expected:(concl stock) ~scope ~printed g t))
+        proved_sketch ~expected:(concl stock) ~scope ~printed g t
     | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "UNDISCH";_};_};
            {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
            {pexp_desc=Pexp_tuple [g;t];_}] ->

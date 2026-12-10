@@ -108,9 +108,9 @@ def archive_profile(directory, archive):
         for f in directory.rglob('*'):
             if not f.is_file() or f.name in ('known.tsv','original.ml','independent.ml'):
                 continue
-            if f.name.endswith(('.pid','.tmp')) or (f.name.endswith('.ok') and f.name!='original-loaded.ok'):
+            if f.name.endswith(('.pid','.tmp')) or (f.name.endswith('.ok') and f.name not in ('original-loaded.ok','independent-loaded.ok')):
                 continue
-            if 'disk.tsv.parts' in f.parts and (directory/'disk.tsv').is_file():
+            if 'disk.tsv.parts' in f.parts and (directory/'disk.tsv').is_file() and not (directory/'reader-interruption.json').is_file():
                 continue
             if complete and f.parent.name=='proofs' and re.fullmatch(r'[a-f0-9]{32}\.tsv',f.name):
                 continue
@@ -118,6 +118,69 @@ def archive_profile(directory, archive):
     with ZipFile(archive.with_suffix('.partial')) as z:
         if z.testzip() is not None: raise ValueError(f'Corrupt archive for {directory}')
     archive.with_suffix('.partial').replace(archive)
+
+
+def start_reader_receipts(directory):
+    """Keep receipts from previous attempts out of a newly launched reader."""
+    names = ('disk.tsv', 'disk.tsv.parts', 'independent-loaded.ok', 'reader-interruption.json')
+    previous = [directory/name for name in names if (directory/name).exists()]
+    if previous:
+        history = Path(tempfile.mkdtemp(prefix='previous-reader-', dir=directory))
+        for path in previous:
+            path.rename(history/path.name)
+
+
+def recovered_reader_rows(proofs, parts, inventory):
+    rows = (proofs/'checked.tsv').read_text().splitlines()
+    report, checked = {}, set()
+    for row in rows:
+        ident, produced, _, dependencies = row.split('\t')
+        if produced != 'checked' or ident in report:
+            raise ValueError(f'Invalid producer manifest at {ident}')
+        key = hashlib.md5(ident.encode()).hexdigest()
+        part = parts/key
+        status = 'interrupted before independent receipt'
+        if part.is_file():
+            fields = part.read_bytes().split(b'\t')
+            if len(fields) == 2 and fields[0] == ident.encode() and re.fullmatch(rb'[^\r\n\t]+\n', fields[1]):
+                try:
+                    status = fields[1][:-1].decode()
+                except UnicodeDecodeError:
+                    status = 'invalid independent receipt'
+            else:
+                status = 'invalid independent receipt'
+        if status == 'checked':
+            seq = proofs/(key+'.sequent')
+            if ident not in inventory or not seq.is_file() or not (proofs/(key+'.miz')).is_file():
+                status = 'missing original inventory or proof'
+            elif hashlib.md5(seq.read_bytes()).hexdigest() != inventory[ident]:
+                raise ValueError(f'Original sequent differs at {ident}')
+            elif any(dep not in checked for dep in filter(None,dependencies.split('|'))):
+                status = 'missing independently checked prerequisite'
+            else:
+                checked.add(ident)
+        report[ident] = status
+    return report
+
+
+def recover_reader(directory):
+    """Finish an interrupted ordinary disk report from its atomic proof receipts."""
+    if not (directory/'independent-loaded.ok').is_file():
+        return False
+    if not (directory/'original.ok').is_file():
+        if not ((directory/'original-loaded.ok').is_file() and (directory/'interruption.json').is_file()
+                and (directory/'proofs/results.tsv').is_file() and has_proofs_to_check(directory)):
+            return False
+    proofs = directory/'proofs'
+    inventory = dict(row.split('\t') for row in (directory/'inventory.tsv').read_text().splitlines())
+    report = recovered_reader_rows(proofs, directory/'disk.tsv.parts', inventory)
+    details = dict(producer_rows=len(report), statuses=dict(Counter(report.values())),
+                   producer_manifest_sha256=hashlib.sha256((proofs/'checked.tsv').read_bytes()).hexdigest())
+    (directory/'reader-interruption.json').write_text(json.dumps(details,indent=2)+'\n')
+    temp = directory/'disk.tsv.tmp'
+    temp.write_text(''.join(i+'\t'+status+'\n' for i,status in report.items()))
+    temp.replace(directory/'disk.tsv')
+    return True
 
 
 def checkpoint_reader(directory, out):
@@ -531,13 +594,19 @@ def run(args, *, workers=None):
                 if not has_proofs_to_check(directory):
                     status='checked'
                 else:
-                    cold_loaded=directory/'independent-loaded.ok'; cold_loaded.unlink(missing_ok=True)
+                    cold_loaded=directory/'independent-loaded.ok'
                     check=reader_preload+load+'close_out (open_out '+ml_string(cold_loaded)+');;\nneeds "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
                     if dialect:check='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'+check
                     check+=f'Miz3_hol_recheck.replay ~jobs:{args.jobs} ~seconds:{args.seconds} {ml_string(directory/"proofs")} {ml_string(directory/"disk.tsv")};;'
                     positioned=native_reader(root,directory,roots,args.seconds,cold_loaded,jobs=args.jobs)
                     if positioned is not None:check=positioned
-                    status='checked' if reader.wait(reader.start(directory,check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds) else 'independent load failed'
+                    start_reader_receipts(directory)
+                    (directory/'independent.ok').unlink(missing_ok=True)
+                    finished=reader.wait(reader.start(directory,check,'independent'),loading=cold_loaded,load_seconds=args.load_seconds)
+                    if finished:status='checked'
+                    elif positioned is None and recover_reader(directory):status='partial'
+                    elif cold_loaded.is_file():status='independent read interrupted after source load'
+                    else:status='independent load failed'
                 if status=='checked':
                     produced=(directory/'proofs/results.tsv').read_text().splitlines()
                     disk=(directory/'disk.tsv').read_text().splitlines()

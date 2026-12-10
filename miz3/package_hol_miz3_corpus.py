@@ -35,7 +35,7 @@ def included(name, interrupted=False):
     if name.startswith(('ordinary-declarations/', 'prior-originals/')) and name.endswith('.sequent'):
         return True
     if name.startswith('stock-comparison/') or name in {
-            'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','original-loaded.ok',
+            'generator-evidence.tsv','comparison.tsv','source-comparisons.tsv','declaration-comparison.tsv','interruption.json','reader-interruption.json','original-loaded.ok','independent-loaded.ok',
             'candidate-inventory.tsv','candidate-results.tsv','matched-originals.tsv','recovery.json'}:
         return True
     if interrupted and (name.startswith('disk.tsv.parts/') or re.fullmatch(r'proofs/[0-9a-f]{32}\.tsv',name)):
@@ -119,7 +119,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                 for prefix,names,read in sections:
                     run = 'runs/'+tag+('/'+prefix.rstrip('/') if prefix else '')+'/'
                     for n in sorted(names):
-                        if included(n, interrupted=('interruption.json' in names or 'proofs/results.tsv' not in names)):
+                        if included(n, interrupted=('interruption.json' in names or 'reader-interruption.json' in names or 'proofs/results.tsv' not in names)):
                             z.writestr(run+n,read(n))
                     def rows(n):
                         return read(n).decode().splitlines() if n in names else []

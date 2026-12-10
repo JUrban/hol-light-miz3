@@ -61,8 +61,6 @@ class WarmHOL:
         marker, pidfile = job
         start=time.monotonic()
         while not marker.is_file():
-            if self.process.poll() is not None:
-                raise RuntimeError("HOL worker server exited")
             if pidfile.exists() and (pid := pidfile.read_text().strip()):
                 process=Path("/proc",pid,"stat")
                 try: alive=process.read_text().rsplit(")",1)[1].split()[0]!="Z"
@@ -73,6 +71,10 @@ class WarmHOL:
                     os.killpg(int(pid),signal.SIGKILL)
                     marker.with_suffix('.timeout').write_text(str(load_seconds)+'\n')
                     return False
+            elif self.process.poll() is not None:
+                # The server exited before handing off this job. Once the fork
+                # has a PID it can finish and commit receipts on its own.
+                return marker.is_file()
             time.sleep(.25)
         return True
 

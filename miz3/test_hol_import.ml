@@ -2,6 +2,12 @@ let miz3_test_source_env = !Toploop.toplevel_env;;
 needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
+let miz3_counted_calls = ref 0;;
+let MIZ3_COUNTED_RULE tm = incr miz3_counted_calls; TAUT tm;;
+let miz3_counted_source = MIZ3_COUNTED_RULE `!p:bool. p ==> p`;;
+let MIZ3_COUNTED_TAC g = incr miz3_counted_calls; REFL_TAC g;;
+let miz3_counted_tactic_source = prove (`0 = 0`, MIZ3_COUNTED_TAC);;
+
 let test_miz3_hol_import () =
   let exact name a b =
     if not (aconv (concl a) (concl b) && hyp a = hyp b) then
@@ -454,4 +460,26 @@ let test_miz3_hol_import () =
   check_direct "CONJUNCT1 ADD_CLAUSES" "by CONJUNCT1 ADD_CLAUSES;";
   check_direct "INT_OF_REAL_THM REAL_ADD_SYM" "by INT_OF_REAL_THM REAL_ADD_SYM;";
   check_direct "NUM_REDUCE_CONV `2+2`" "by NUM_REDUCE_CONV `2+2`;";
+  (match by_item_of_toks (lex2 "sufficient_unknown_42") with
+   | Label "sufficient_unknown_42" -> () | _ -> failwith "unbound local label");
+  (match by_item_of_toks (lex2 "miz3_counted_source") with
+   | Thm(_,th) -> exact "OCaml theorem with a lowercase name" th miz3_counted_source
+   | _ -> failwith "hid a bound OCaml value behind a label");
+  miz3_counted_calls := 0;
+  let counted=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml")
+              "miz3_counted_source" in
+  if !miz3_counted_calls<>1 || not(contains counted "by MIZ3_COUNTED_RULE;") then
+    failwith (Printf.sprintf "direct citation ran the source rule %d times" !miz3_counted_calls);
+  exact "counted citation" miz3_counted_source (thm_of_string counted);
+  miz3_counted_calls := 0;
+  let counted=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml")
+              "miz3_counted_tactic_source" in
+  if !miz3_counted_calls<>1 || not(contains counted "by MIZ3_COUNTED_TAC;") then
+    failwith (Printf.sprintf "single tactic ran %d times" !miz3_counted_calls);
+  exact "single tactic citation" miz3_counted_tactic_source (thm_of_string counted);
+  let open_goal_rejected =
+    try ignore(Miz3_hol_input.proved_sketch ~expected:`p:bool` ~scope:Fun.id ~printed:Fun.id
+      (Miz3_hol_input.source_ast "`p:bool`") (Miz3_hol_input.source_ast "ALL_TAC")); false
+    with Failure _ -> true in
+  if not open_goal_rejected then failwith "returned an unproved single-tactic fallback";
   print_endline "Miz3 HOL import regression passed";;

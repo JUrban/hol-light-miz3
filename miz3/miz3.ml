@@ -313,6 +313,26 @@ let miz3_forward_rule rule th =
 
 let by_item_cache = ref undefined;;
 
+(* A local Miz3 label often has the spelling of an unbound OCaml variable.
+   Check its parsed shape in the current grammar and scope before asking the
+   toplevel to compile it as each kind of mathematical justification. *)
+unset_jrh_lexer;;
+let miz3_unbound_label s =
+  let open Parsetree in
+  let plain e = match e.pexp_desc with
+    | Pexp_ident {Location.txt=Longident.Lident n;_} -> n=s
+    | _ -> false in
+  String.length s>0 && s.[0]>='a' && s.[0]<='z' &&
+  String.for_all (function 'a'..'z' | 'A'..'Z' | '0'..'9' | '_' | '\'' -> true | _ -> false) s &&
+  (try ignore(Env.find_value_by_name (Longident.Lident s) !Toploop.toplevel_env); false
+   with Not_found ->
+     try match !Toploop.parse_toplevel_phrase (Lexing.from_string ("(" ^ s ^ ");;")) with
+       | Ptop_def [{pstr_desc=Pstr_eval(e,_);_}]
+       | Ptop_def [{pstr_desc=Pstr_value(_,[{pvb_pat={ppat_desc=Ppat_var {txt="it";_};_};pvb_expr=e;_}]);_}] -> plain e
+       | _ -> false
+     with _ -> false);;
+set_jrh_lexer;;
+
 let rec by_item_of_toks toks =
   match toks with
   | [_,Ident "#",_] -> Hole
@@ -324,7 +344,9 @@ let rec by_item_of_toks toks =
   | _ ->
   let s = string_of_toks toks in
   try apply (!by_item_cache) s with _ ->
-  let i =
+  let i = match toks with
+    | [_,Ident name,_] when miz3_unbound_label name -> Label name
+    | _ ->
     try Thm (s, exec_thm s) with _ ->
     try Tactic (s, exec_thmlist_tactic s) with _ ->
     try Tactic (s, (exec_thmtactic s) o hd) with _ ->
