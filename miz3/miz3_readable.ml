@@ -267,15 +267,20 @@ module Miz3_readable = struct
     let phase=ref "render" in
     let goal=snd(goal_of_prooftree tree) in
     let inspect text =
-      let old_by= !by_item_cache and old_just= !just_cache and old_horizon= !horizon in
+      let old_by= !by_item_cache and old_just= !just_cache and old_horizon= !horizon
+      and old_timeout= !timeout in
       Fun.protect ~finally:(fun () -> by_item_cache:=old_by; just_cache:=old_just;
-        horizon:=old_horizon) (fun () ->
+        horizon:=old_horizon; timeout:=old_timeout) (fun () ->
         by_item_cache:=undefined; just_cache:=undefined; horizon:=0;
+        (* A speculative presentation must leave time for the original replay.
+           Quit at the first unproved step. The ordinary editor and disk reader
+           retain their normal timeout and error reporting. *)
+        timeout:=max 1 (min 4 old_timeout);
         let parsed=parse_proof text in
         match List.rev parsed with
         | ((_,_,Have (header,_,_)) as step)::params when aconv header goal &&
             List.for_all (function _,_,Parameter _ -> true | _ -> false) params ->
-            let _,errors,th=check_proof parsed in
+            let _,errors,th=miz3_check_proof false parsed in
             let a,b,c=errors in
             if errors<>(0,0,0) then failwith (Printf.sprintf "Miz3 errors %d,%d,%d" a b c);
             if hyp th<>[] || not(aconv (concl th) goal) then failwith "different sequent";

@@ -1833,7 +1833,7 @@ let ee s =
   if rst <> [] || step1 <> None then failwith "ee" else
   (e o EVERY o map (fun step -> snd o tactic_of_step false step)) proof;;
 
-let check_proof steps =
+let miz3_check_proof recover steps =
   let rec split = function
     | ((_,_,Parameter _) as p)::rest -> let ps,tail = split rest in p::ps,tail
     | rest -> [],rest in
@@ -1847,7 +1847,7 @@ let check_proof steps =
     | _ ->
         -1,[],Now([], Proof(None,steps,
             Some(-1,[],Bracket_end))) in
-  let step',gs = tactic_of_step true step ([],thesis_var) in
+  let step',gs = tactic_of_step recover step ([],thesis_var) in
   let steps' =
     match step' with
     | _,[],Now(_, Proof(_,steps',_)) -> steps'
@@ -1860,6 +1860,8 @@ let check_proof steps =
   let steps' = (map (fun (_,src,p) -> 0,src,p) params)@steps' in
   let src' = src_of_steps steps' in
   steps',count_errors src',j ([],[a,thesis_var],[]) [ASSUME a];;
+
+let check_proof steps = miz3_check_proof true steps;;
 
 exception Mizar_error of step list * (int * int * int);;
 

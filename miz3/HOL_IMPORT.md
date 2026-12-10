@@ -8,6 +8,14 @@ For example, compare `ADD_SYM` in `arith.ml`, `REAL_INV_INV` in `real.ml`, and `
 
 A proposed presentation must reparse and prove the original statement in the source environment. The importer checks it again with the reader's grammar and names. The batch independently reads the written proof and compares the complete sequent. The detailed tactic-tree rendering remains available when the structured renderer cannot pass its checks. In a source release, `miz3-reference/proof-presentations.tsv` counts the selected presentations and `correspondence.jsonl` identifies each selected body by hash and source position. When a new tactic proof falls back, its .presentation.txt in the checked corpus records the phase and reason. Older checked exports have no presentation tag.
 
+To revisit older checked proofs, pass `--refresh-presentations` with the previous native corpus as `--seed`. This reuses independently checked structured and upstream proofs and declarations. The detailed tactic traces are reconsidered in the ordinary source runs. Fresh archives record the renderer fingerprint, so an interrupted sweep can resume with the same renderer.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/structured-developments \
+  --seed /path/to/hol-light-miz3-checked-corpus.zip --refresh-presentations \
+  --profile Library/floor --profile 100/ramsey --defer-reader
+```
+
 
 These instructions use HOL Light commit `433477862bb90b328a593e012e09390e99b2439b` and the OCaml 4.14 toplevel. The importer uses HOL Light's OCaml parser to read the theorem binding, executes its source tactics, then passes those tactics and goals to Wiedijk's `prooftree_of_script` and `step_of_prooftree`. The output is a text file that the patched Miz3 checker can read in a separate HOL session.
 

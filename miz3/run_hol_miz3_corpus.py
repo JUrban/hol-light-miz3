@@ -121,6 +121,11 @@ def inventoried_sources(meta, loaded):
         return {full} if full in loaded else set()
     return set(loaded)
 
+def rendered_presentation(info):
+    return any(flag == 'upstream-miz3' or flag.startswith('readable-')
+               for flag in info.split(','))
+
+
 def learn(z,known,reached):
     if 'disk.tsv' not in z.namelist(): return
     results={r.split('\t',1)[0]:r.split('\t')[1] for r in read_rows(z,'proofs/results.tsv')}
@@ -169,6 +174,13 @@ def run(args, *, workers=None):
     (out/'tracked-sources.txt').write_text(''.join(f+'\n' for f in tracked))
     archives=out/'archives'; archives.mkdir(exist_ok=True)
     known=set(); reached=set()
+    refresh=getattr(args,'refresh_presentations',False)
+    renderer=''
+    if refresh:
+        fingerprint=hashlib.sha256()
+        for filename in ('miz3_readable.ml','miz3_readable_list.ml','miz3_of_hol_input.ml','miz3_of_hol.ml','miz3.ml'):
+            fingerprint.update((root/'miz3'/filename).read_bytes())
+        renderer=fingerprint.hexdigest()
     for seed in args.seed:
         with ZipFile(seed) as z:
             members=set(z.namelist())
@@ -178,7 +190,10 @@ def run(args, *, workers=None):
                 if prefix+'disk.tsv' not in members: continue
                 disk=dict(r.split('\t',1) for r in read_rows(z,prefix+'disk.tsv'))
                 for row in read_rows(z,item):
-                    i=row.split('\t',1)[0]; key=hashlib.md5(i.encode()).hexdigest()
+                    fields=row.split('\t',3)
+                    i=fields[0]; info=fields[2] if len(fields)>2 else ''
+                    if refresh and not rendered_presentation(info):continue
+                    key=hashlib.md5(i.encode()).hexdigest()
                     if disk.get(i)=='checked':
                         seq=z.read(prefix+'proofs/'+key+'.sequent')
                         known.add(i+'\t'+hashlib.md5(seq).hexdigest())
@@ -188,7 +203,10 @@ def run(args, *, workers=None):
                     known.update(row for row in read_rows(z,prefix+'inventory.tsv')
                                  if row.split('\t',1)[0] in declarations)
     for archive in sorted(archives.glob('*.zip')):
-        with ZipFile(archive) as z: learn(z,known,reached)
+        with ZipFile(archive) as z:
+            if refresh and json.loads(z.read('profile.json')).get('presentation_renderer')!=renderer:
+                continue
+            learn(z,known,reached)
     # Each HOL child reads this file after its original sources finish loading.
     # A newly sealed independent result can be reused by an in-flight load.
     knownfile=out/'known-bindings.tsv'
@@ -226,6 +244,7 @@ def run(args, *, workers=None):
         sites=sorted((file,n) for file in roots for n in local_sites.get(file,()))
         cache_name=name+'\0'+json.dumps(sites) if sites else name
         if shared:cache_name+='\0shared-first-need\0'+shared
+        if refresh:cache_name+='\0presentation-renderer\0'+renderer
         key=hashlib.sha256(cache_name.encode()).hexdigest()[:20]
         archive=archives/(key+'.zip')
         if archive.exists(): return
@@ -233,6 +252,7 @@ def run(args, *, workers=None):
             if not sites and name.startswith('source/') and all(f in reached for f in roots): return
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
         meta=dict(profile=name,roots=roots)
+        if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
         (directory/'profile.json').write_text(json.dumps(meta))
@@ -414,6 +434,8 @@ if __name__=='__main__':
     p.add_argument('--profile',action='append',default=[])
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
                    help='also capture a named local proof at its original byte offset in an entry file')
+    p.add_argument('--refresh-presentations',action='store_true',
+                   help='re-export earlier tactic traces in the seed; reuse checked readable and native proofs')
     p.add_argument('--profiles-at-once',type=int,default=2)
     p.add_argument('--load-seconds',type=int,default=1800,help='wall-clock budget for each ordinary source load')
     p.add_argument('--defer-reader',action='store_true',help='start the ordinary HOL server when the first written proof needs checking')
