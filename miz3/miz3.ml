@@ -1634,11 +1634,16 @@ let tactic_of_by fake l l' b =
                     let gs' = TIMED_TAC (!timeout) (tac thms) g'' in
                     if grow then raise (Grown (steps_of_goals g gs'))
                             else gs') THEN
+                  (* A cited case may quantify the eigenvariables introduced
+                     by the tactic. Match it while the branch hypotheses are
+                     still available. Using such an equality as a rewrite
+                     rule can expand the branch indefinitely. *)
+                  TRY (FIRST (map MATCH_ACCEPT_TAC thms'')) THEN
                   REPEAT (fun (asl'',_ as g'') ->
                     if subset asl'' asl' then NO_TAC g''
                     else FIRST_ASSUM (UNDISCH_TAC o concl) g'') THEN
                   TRY (FIRST (map ACCEPT_TAC thms'')) THEN
-                  REWRITE_TAC thms'' THEN NO_TAC) g' in
+                  TIMED_TAC (!timeout) (REWRITE_TAC thms'' THEN NO_TAC)) g' in
                 let th = just null_inst [] in
                 just_cache := (key |-> (0,th)) !just_cache;
                 gs

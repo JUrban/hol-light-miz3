@@ -429,6 +429,13 @@ let test_miz3_hol_import () =
           List.iter (fun h -> horizon:=h; by_item_cache:=undefined; just_cache:=undefined;
             exact issue (run_script(goal,script)) (thm_of_string text)) [0;1])
     | _ -> failwith issue in
+  check_set_step "match the quantified induction case before rewriting"
+    `!h i (l1:A list) l2.
+       HD (APPEND l1 (CONS h l2)) = HD (APPEND l1 (CONS h (CONS i l2)))`
+    [Tac("STRIP_TAC",STRIP_TAC);Tac("STRIP_TAC",STRIP_TAC);
+     Tac("LIST_INDUCT_TAC",LIST_INDUCT_TAC);
+     Tac("ASM_REWRITE_TAC [HD; APPEND]",ASM_REWRITE_TAC [HD; APPEND])]
+    ["[base]";"now [step]";"qed by LIST_INDUCT_TAC, base, step;"];
   let k=Tac("ABBREV_TAC `k=m+1`",ABBREV_TAC `k=m+1`) in
   check_set_step "implicit abbreviation under a changed hypothesis"
     `!m:num. m+1 < 3 ==> m+1 <= 4`
