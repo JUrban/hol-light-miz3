@@ -3664,7 +3664,7 @@ let hypotheses = new_definition
 let conclusion = new_definition
   `conclusion cl = SND(breakhorn cl)`;;
 
-let HOLDS_HORN = prove
+let HOLDS_HORN = Miz3_inline.prove
  (`!cl. horn(cl)
         ==> ALL atom (hypotheses cl) /\
             (if definite(cl) then atom(conclusion cl)
@@ -3672,81 +3672,1649 @@ let HOLDS_HORN = prove
             !M (v:num->A).
                 holds M v (interp cl) <=>
                 holds M v (ITLIST (-->) (hypotheses cl) (conclusion cl))`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[horn] THEN STRIP_TAC THEN
-  FIRST_X_ASSUM(DISJ_CASES_TAC o MATCH_MP (ARITH_RULE
-   `x <= 1 ==> (x = 0) \/ (x = 1)`)) THEN
-  ASM_REWRITE_TAC[definite; ARITH; conclusion; hypotheses; breakhorn] THENL
-   [CONJ_TAC THENL
-     [SUBGOAL_THEN `ALL (\p. literal p /\ negative p) (list_of_set cl)`
-      MP_TAC THENL
-       [RULE_ASSUM_TAC(REWRITE_RULE[clause]) THEN
-        ASM_SIMP_TAC[GSYM ALL_MEM; MEM_LIST_OF_SET] THEN
-        SUBGOAL_THEN `{p | p IN cl /\ positive p} = {}` MP_TAC THENL
-         [ONCE_REWRITE_TAC[GSYM HAS_SIZE_0] THEN
-          ASM_REWRITE_TAC[HAS_SIZE] THEN MATCH_MP_TAC FINITE_SUBSET THEN
-          EXISTS_TAC `cl:form->bool` THEN ASM_REWRITE_TAC[] THEN
-          SIMP_TAC[SUBSET; IN_ELIM_THM];
-          REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-          MESON_TAC[positive]];
-        REWRITE_TAC[ALL_MAP] THEN MATCH_MP_TAC(ONCE_REWRITE_RULE
-         [IMP_CONJ] ALL_IMP) THEN
-        SIMP_TAC[o_THM; negate] THEN X_GEN_TAC `p:form` THEN STRIP_TAC THEN
-        FIRST_X_ASSUM(X_CHOOSE_THEN `q:form` SUBST_ALL_TAC o
-                      GEN_REWRITE_RULE I [negative]) THEN
-        REWRITE_TAC[Not_DEF; form_INJ] THEN
-        UNDISCH_TAC `literal (Not q)` THEN
-        SIMP_TAC[literal; ATOM; Not_DEF; form_DISTINCT; form_INJ] THEN
-        MESON_TAC[]];
-      REPEAT GEN_TAC THEN REWRITE_TAC[interp] THEN
-      SPEC_TAC(`list_of_set(cl:form->bool)`,`l:form list`) THEN
-      LIST_INDUCT_TAC THEN
-      ASM_REWRITE_TAC[ITLIST; HOLDS; MAP; HOLDS_NEGATE] THEN
-      CONV_TAC TAUT]; ALL_TAC] THEN
-  SUBGOAL_THEN `FINITE {p | p IN cl /\ positive p}` ASSUME_TAC THENL
-   [MATCH_MP_TAC FINITE_SUBSET THEN EXISTS_TAC `cl:form->bool` THEN
-    SIMP_TAC[SUBSET; IN_ELIM_THM] THEN ASM_MESON_TAC[clause]; ALL_TAC] THEN
-  SUBGOAL_THEN `{p | p IN cl /\ positive p} HAS_SIZE (SUC 0)` MP_TAC THENL
-   [ASM_REWRITE_TAC[ARITH; HAS_SIZE]; ALL_TAC] THEN
-  REWRITE_TAC[HAS_SIZE_SUC] THEN STRIP_TAC THEN LET_TAC THEN
-  CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN
-  SUBGOAL_THEN `p IN cl /\ positive p` STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "p" THEN CONV_TAC SELECT_CONV THEN
-    UNDISCH_TAC `~({p | p IN cl /\ positive p} = {})` THEN
-    REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY] THEN MESON_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[] THEN FIRST_X_ASSUM(MP_TAC o SPEC `p:form`) THEN ANTS_TAC THENL
-   [ASM_REWRITE_TAC[IN_ELIM_THM]; ALL_TAC] THEN
-  REWRITE_TAC[HAS_SIZE_0] THEN
-  REWRITE_TAC[EXTENSION; IN_DELETE; IN_ELIM_THM; NOT_IN_EMPTY] THEN
-  DISCH_TAC THEN CONJ_TAC THENL
-   [SUBGOAL_THEN `ALL (\p. literal p /\ negative p)
-                      (list_of_set(cl DELETE p))`
-    MP_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[clause]) THEN
-      ASM_SIMP_TAC[GSYM ALL_MEM; MEM_LIST_OF_SET; FINITE_DELETE] THEN
-      SUBGOAL_THEN `!q. q IN (cl DELETE p) ==> literal q /\ ~(positive q)`
-       (fun th -> MESON_TAC[th; positive]) THEN
-      REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[ALL_MAP] THEN MATCH_MP_TAC(ONCE_REWRITE_RULE
-     [IMP_CONJ] ALL_IMP) THEN
-    SIMP_TAC[o_THM; negate] THEN X_GEN_TAC `r:form` THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(X_CHOOSE_THEN `q:form` SUBST_ALL_TAC o
-                  GEN_REWRITE_RULE I [negative]) THEN
-    REWRITE_TAC[Not_DEF; form_INJ] THEN
-    UNDISCH_TAC `literal (Not q)` THEN
-    SIMP_TAC[literal; ATOM; Not_DEF; form_DISTINCT; form_INJ] THEN
-    MESON_TAC[]; ALL_TAC] THEN
-  CONJ_TAC THENL
-   [SUBGOAL_THEN `literal p` MP_TAC THENL
-     [ASM_MESON_TAC[clause]; ALL_TAC] THEN
-    REWRITE_TAC[literal] THEN STRIP_TAC THEN
-    UNDISCH_TAC `positive p` THEN ASM_REWRITE_TAC[positive; negative] THEN
-    REWRITE_TAC[Not_DEF; form_INJ; GSYM EXISTS_REFL]; ALL_TAC] THEN
-  REPEAT GEN_TAC THEN RULE_ASSUM_TAC(REWRITE_RULE[clause]) THEN
-  ASM_SIMP_TAC[HOLDS_INTERP] THEN
-  REWRITE_TAC[HOLDS_ITLIST_IMP; MEM_MAP] THEN
-  ASM_SIMP_TAC[MEM_LIST_OF_SET; FINITE_DELETE] THEN
-  REWRITE_TAC[IN_DELETE] THEN ASM_MESON_TAC[HOLDS_NEGATE]);;
+  ("@binding:Logic/prolog.ml:229:4:HOLDS_HORN:0", {miz|!(cl:form->bool).
+    (horn:(form->bool)->bool) (cl:form->bool)
+    ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+        ((hypotheses:(form->bool)->(form)list) (cl:form->bool)) /\
+        (if (definite:(form->bool)->bool) (cl:form->bool)
+         then (atom:form->bool)
+              ((conclusion:(form->bool)->form) (cl:form->bool))
+         else (conclusion:(form->bool)->form) (cl:form->bool) =
+              (False:form)) /\
+        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+             (v:num->A).
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((interp:(form->bool)->form) (cl:form->bool)) =
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((ITLIST:(form->form->form)->(form)list->form->form)
+              ((-->):form->form->form)
+              ((hypotheses:(form->bool)->(form)list) (cl:form->bool))
+             ((conclusion:(form->bool)->form) (cl:form->bool)))) [1]
+proof
+  let cl be form->bool;
+  (CARD:(form->bool)->num)
+  {(p:form) | (p:form) IN (cl:form->bool) /\
+              (positive:form->bool) (p:form)} <=
+  1
+  ==> (clause:(form->bool)->bool) (cl:form->bool)
+  ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+      ((hypotheses:(form->bool)->(form)list) (cl:form->bool)) /\
+      (if (definite:(form->bool)->bool) (cl:form->bool)
+       then (atom:form->bool)
+            ((conclusion:(form->bool)->form) (cl:form->bool))
+       else (conclusion:(form->bool)->form) (cl:form->bool) =
+            (False:form)) /\
+      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+           (v:num->A).
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((interp:(form->bool)->form) (cl:form->bool)) =
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((ITLIST:(form->form->form)->(form)list->form->form)
+            ((-->):form->form->form)
+            ((hypotheses:(form->bool)->(form)list) (cl:form->bool))
+           ((conclusion:(form->bool)->form) (cl:form->bool)))) [2]
+  proof
+    assume (CARD:(form->bool)->num)
+           {(p:form) | (p:form) IN (cl:form->bool) /\
+                       (positive:form->bool) (p:form)} <=
+           1 [3];
+    assume (clause:(form->bool)->bool) (cl:form->bool) [4];
+    (CARD:(form->bool)->num)
+    {(p:form) | (p:form) IN (cl:form->bool) /\
+                (positive:form->bool) (p:form)} =
+    0
+    ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+        ((hypotheses:(form->bool)->(form)list) (cl:form->bool)) /\
+        (if (definite:(form->bool)->bool) (cl:form->bool)
+         then (atom:form->bool)
+              ((conclusion:(form->bool)->form) (cl:form->bool))
+         else (conclusion:(form->bool)->form) (cl:form->bool) =
+              (False:form)) /\
+        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+             (v:num->A).
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((interp:(form->bool)->form) (cl:form->bool)) =
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((ITLIST:(form->form->form)->(form)list->form->form)
+              ((-->):form->form->form)
+              ((hypotheses:(form->bool)->(form)list) (cl:form->bool))
+             ((conclusion:(form->bool)->form) (cl:form->bool)))) [5]
+    proof
+      assume (CARD:(form->bool)->num)
+             {(p:form) | (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)} =
+             0 [6];
+      (CARD:(form->bool)->num)
+      {(p:form) | (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)} =
+      0
+      ==> (FINITE:(form->bool)->bool) (cl:form->bool) /\
+          (!(p:form).
+               (p:form) IN (cl:form->bool)
+               ==> (literal:form->bool) (p:form))
+      ==> (ALL:(form->bool)->(form)list->bool)
+          (\(p:form).
+               (literal:form->bool) (p:form) /\
+               (negative:form->bool) (p:form))
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) [7]
+      proof
+        assume (CARD:(form->bool)->num)
+               {(p:form) | (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)} =
+               0 [8];
+        assume (FINITE:(form->bool)->bool) (cl:form->bool) /\
+               (!(p:form).
+                  (p:form) IN (cl:form->bool)
+                  ==> (literal:form->bool) (p:form)) [9];
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} SUBSET
+        (cl:form->bool) [10]
+          by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [SUBSET; IN_ELIM_THM]),9,8;
+        (FINITE:(form->bool)->bool) (cl:form->bool) /\
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} SUBSET
+        (cl:form->bool) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),9,8,10;
+        ?(t:form->bool).
+            (FINITE:(form->bool)->bool) (t:form->bool) /\
+            {(p:form) | (p:form) IN (cl:form->bool) /\
+                        (positive:form->bool) (p:form)} SUBSET
+            (t:form->bool) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "cl:form->bool")),9,8,11;
+        (FINITE:(form->bool)->bool)
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} [13]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),9,8,12;
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} HAS_SIZE
+        0 [14]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE]),9,8,13;
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} =
+        {} [15]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [GSYM HAS_SIZE_0]),9,8,14;
+        (!(x:form).
+             ~((x:form) IN (cl:form->bool) /\
+               (positive:form->bool) (x:form)))
+        ==> (!(x:form).
+                 (x:form) IN (cl:form->bool)
+                 ==> (negative:form->bool) (x:form)) [16]
+          by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [positive]),9,8;
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} =
+        {}
+        ==> (!(x:form).
+                 (x:form) IN (cl:form->bool)
+                 ==> (negative:form->bool) (x:form)) [17]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]),9,8,16;
+        !(x:form).
+            (x:form) IN (cl:form->bool)
+            ==> (negative:form->bool) (x:form) [18]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "{p | p IN cl /\\ positive p} = {}") MP_TAC),9,8,15,17;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [GSYM ALL_MEM; MEM_LIST_OF_SET]),9,8,18;
+      (ALL:(form->bool)->(form)list->bool)
+      (\(p:form).
+           (literal:form->bool) (p:form) /\
+           (negative:form->bool) (p:form))
+      ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) [19]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [clause])),4,6,7;
+      !(p:form).
+          (MEM:form->(form)list->bool) (p:form)
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) /\
+          (literal:form->bool) (p:form) /\
+          (negative:form->bool) (p:form)
+          ==> (atom:form->bool)
+              (@(q:form). (Not:form->form) (q:form) = (p:form)) [20]
+      proof
+        let p be form;
+        (negative:form->bool) (p:form)
+        ==> (literal:form->bool) (p:form)
+        ==> (MEM:form->(form)list->bool) (p:form)
+            ((list_of_set:(form->bool)->(form)list) (cl:form->bool))
+        ==> (atom:form->bool)
+            (@(q:form). (Not:form->form) (q:form) = (p:form)) [21]
+        proof
+          assume (negative:form->bool) (p:form) [22];
+          assume (literal:form->bool) (p:form) [23];
+          assume (MEM:form->(form)list->bool) (p:form)
+                 ((list_of_set:(form->bool)->(form)list)
+                 (cl:form->bool)) [24];
+          !(q:form).
+              (literal:form->bool) ((Not:form->form) (q:form))
+              ==> (MEM:form->(form)list->bool)
+                  ((Not:form->form) (q:form))
+                  ((list_of_set:(form->bool)->(form)list)
+                  (cl:form->bool))
+              ==> (atom:form->bool)
+                  (@(q':form).
+                       (Not:form->form) (q':form) =
+                       (Not:form->form) (q:form)) [25]
+          proof
+            let q be form;
+            assume (literal:form->bool) ((Not:form->form) (q:form)) [26];
+            assume (MEM:form->(form)list->bool)
+                   ((Not:form->form) (q:form))
+                   ((list_of_set:(form->bool)->(form)list)
+                   (cl:form->bool)) [27];
+            (?(q':form).
+                 (?(q:num) (l:(term)list).
+                      (q':form) =
+                      (Atom:num->(term)list->form) (q:num)
+                      (l:(term)list)) /\
+                 (q:form) = (q':form))
+            ==> (?(q':num) (l:(term)list).
+                     (q:form) =
+                     (Atom:num->(term)list->form) (q':num)
+                     (l:(term)list)) [28]
+              by MIZ3_HOL_CONTEXT [""; ""; ""] (MESON_TAC []),4,6,27;
+            (literal:form->bool) ((Not:form->form) (q:form))
+            ==> (atom:form->bool) (q:form) [29]
+              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (SIMP_TAC [literal; ATOM; Not_DEF; form_DISTINCT; form_INJ]),4,6,27,28;
+            (atom:form->bool) (q:form) [30]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "literal (Not q)")),4,6,27,26,29;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [Not_DEF; form_INJ]),4,6,27,26,30;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) (X_CHOOSE_THEN (parse_term "q:form") SUBST_ALL_TAC)
+     (GEN_REWRITE_RULE I [negative]))),4,6,24,23,22,25;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,6,21;
+      !(x:form).
+          (MEM:form->(form)list->bool) (x:form)
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) /\
+          (literal:form->bool) (x:form) /\
+          (negative:form->bool) (x:form)
+          ==> (atom:form->bool)
+              (@(q:form). (Not:form->form) (q:form) = (x:form)) [31]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "p:form")),4,6,20;
+      !(x:form).
+          (MEM:form->(form)list->bool) (x:form)
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) /\
+          (\(p:form).
+               (literal:form->bool) (p:form) /\
+               (negative:form->bool) (p:form))
+          (x:form)
+          ==> ((atom:form->bool) o (~~ :form->form)) (x:form) [32]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [o_THM; negate])),4,6,31;
+      (ALL:(form->bool)->(form)list->bool)
+      (\(p:form).
+           (literal:form->bool) (p:form) /\
+           (negative:form->bool) (p:form))
+      ((list_of_set:(form->bool)->(form)list) (cl:form->bool))
+      ==> (ALL:(form->bool)->(form)list->bool)
+          ((atom:form->bool) o (~~ :form->form))
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool)) [33]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC (ONCE_REWRITE_RULE [IMP_CONJ] ALL_IMP)),4,6,32;
+      (ALL:(form->bool)->(form)list->bool)
+      (\(p:form).
+           (literal:form->bool) (p:form) /\
+           (negative:form->bool) (p:form))
+      ((list_of_set:(form->bool)->(form)list) (cl:form->bool))
+      ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+          ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+          ((list_of_set:(form->bool)->(form)list) (cl:form->bool))) [34]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL_MAP]),4,6,33;
+      (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+      ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+      ((list_of_set:(form->bool)->(form)list) (cl:form->bool))) [35]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term "ALL (\\p. literal p /\\ negative p) (list_of_set cl)") MP_TAC),4,6,19,34;
+      !(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+          (v:num->A).
+          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+          (v:num->A)
+          ((interp:(form->bool)->form) (cl:form->bool)) =
+          (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+          (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+          (v:num->A)
+          ((ITLIST:(form->form->form)->(form)list->form->form)
+           ((-->):form->form->form)
+           ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+           ((list_of_set:(form->bool)->(form)list) (cl:form->bool)))
+          (False:form)) [36]
+      proof
+        let M be (A->bool)#(num->(A)list->A)#(num->(A)list->bool);
+        let v be num->A;
+        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (v:num->A)
+        ((ITLIST:(form->form->form)->(form)list->form->form)
+         ((||):form->form->form)
+         []
+        (False:form)) =
+        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (v:num->A)
+        ((ITLIST:(form->form->form)->(form)list->form->form)
+         ((-->):form->form->form)
+         ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+         [])
+        (False:form)) [37]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [ITLIST; HOLDS; MAP; HOLDS_NEGATE]),4,6;
+        !(h:form) (t:(form)list).
+            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (v:num->A)
+            ((ITLIST:(form->form->form)->(form)list->form->form)
+             ((||):form->form->form)
+             (t:(form)list)
+            (False:form)) =
+            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (v:num->A)
+            ((ITLIST:(form->form->form)->(form)list->form->form)
+             ((-->):form->form->form)
+             ((MAP:(form->form)->(form)list->(form)list)
+              (~~ :form->form)
+             (t:(form)list))
+            (False:form))
+            ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                (v:num->A)
+                ((ITLIST:(form->form->form)->(form)list->form->form)
+                 ((||):form->form->form)
+                 ((CONS:form->(form)list->(form)list) (h:form)
+                 (t:(form)list))
+                (False:form)) =
+                (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                (v:num->A)
+                ((ITLIST:(form->form->form)->(form)list->form->form)
+                 ((-->):form->form->form)
+                 ((MAP:(form->form)->(form)list->(form)list)
+                  (~~ :form->form)
+                 ((CONS:form->(form)list->(form)list) (h:form)
+                 (t:(form)list)))
+                (False:form)) [38]
+        proof
+          let h be form;
+          let t be (form)list;
+          assume (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((||):form->form->form)
+                  (t:(form)list)
+                 (False:form)) =
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((-->):form->form->form)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                  (t:(form)list))
+                 (False:form)) [39];
+          ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           (h:form) \/
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((ITLIST:(form->form->form)->(form)list->form->form)
+            ((-->):form->form->form)
+            ((MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+            (t:(form)list))
+           (False:form))) =
+          (~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (v:num->A)
+            (h:form)
+           ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+               (v:num->A)
+               ((ITLIST:(form->form->form)->(form)list->form->form)
+                ((-->):form->form->form)
+                ((MAP:(form->form)->(form)list->(form)list)
+                 (~~ :form->form)
+                (t:(form)list))
+               (False:form))) [40]
+            by MIZ3_HOL_CONTEXT [""; ""; ""] (CONV_TAC TAUT),4,6,39;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [ITLIST; HOLDS; MAP; HOLDS_NEGATE]),4,6,39,40;
+        !(l:(form)list).
+            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (v:num->A)
+            ((ITLIST:(form->form->form)->(form)list->form->form)
+             ((||):form->form->form)
+             (l:(form)list)
+            (False:form)) =
+            (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (v:num->A)
+            ((ITLIST:(form->form->form)->(form)list->form->form)
+             ((-->):form->form->form)
+             ((MAP:(form->form)->(form)list->(form)list)
+              (~~ :form->form)
+             (l:(form)list))
+            (False:form)) [41]
+          by MIZ3_HOL_BRANCHES [""; ""] 2 (LIST_INDUCT_TAC),4,6,37,38;
+        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (v:num->A)
+        ((ITLIST:(form->form->form)->(form)list->form->form)
+         ((||):form->form->form)
+         ((list_of_set:(form->bool)->(form)list) (cl:form->bool))
+        (False:form)) =
+        (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+        (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (v:num->A)
+        ((ITLIST:(form->form->form)->(form)list->form->form)
+         ((-->):form->form->form)
+         ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+         ((list_of_set:(form->bool)->(form)list) (cl:form->bool)))
+        (False:form)) [42]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (SPEC_TAC
+  ((parse_term "list_of_set(cl:form->bool)"), (parse_term "l:form list"))),4,6,41;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [interp]),4,6,42;
+      (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+      ((MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+      ((list_of_set:(form->bool)->(form)list) (cl:form->bool))) /\
+      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+           (v:num->A).
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((interp:(form->bool)->form) (cl:form->bool)) =
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((ITLIST:(form->form->form)->(form)list->form->form)
+            ((-->):form->form->form)
+            ((MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+            ((list_of_set:(form->bool)->(form)list) (cl:form->bool)))
+           (False:form))) [43]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),4,6,35,36;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [definite; ARITH; conclusion; hypotheses; breakhorn]),4,6,43;
+    (CARD:(form->bool)->num)
+    {(p:form) | (p:form) IN (cl:form->bool) /\
+                (positive:form->bool) (p:form)} =
+    1
+    ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+        ((hypotheses:(form->bool)->(form)list) (cl:form->bool)) /\
+        (if (definite:(form->bool)->bool) (cl:form->bool)
+         then (atom:form->bool)
+              ((conclusion:(form->bool)->form) (cl:form->bool))
+         else (conclusion:(form->bool)->form) (cl:form->bool) =
+              (False:form)) /\
+        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+             (v:num->A).
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((interp:(form->bool)->form) (cl:form->bool)) =
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((ITLIST:(form->form->form)->(form)list->form->form)
+              ((-->):form->form->form)
+              ((hypotheses:(form->bool)->(form)list) (cl:form->bool))
+             ((conclusion:(form->bool)->form) (cl:form->bool)))) [44]
+    proof
+      assume (CARD:(form->bool)->num)
+             {(p:form) | (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)} =
+             1 [45];
+      (FINITE:(form->bool)->bool) (cl:form->bool) [46]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [clause]),4,45;
+      (FINITE:(form->bool)->bool) (cl:form->bool) /\
+      {(p:form) | (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)} SUBSET
+      (cl:form->bool) [47]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [SUBSET; IN_ELIM_THM]),4,45,46;
+      ?(t:form->bool).
+          (FINITE:(form->bool)->bool) (t:form->bool) /\
+          {(p:form) | (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)} SUBSET
+          (t:form->bool) [48]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "cl:form->bool")),4,45,47;
+      (FINITE:(form->bool)->bool)
+      {(p:form) | (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)} [49]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC FINITE_SUBSET),4,45,48;
+      (FINITE:(form->bool)->bool)
+      {(p:form) | (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)}
+      ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+          ((FST:(form)list#form->(form)list)
+          (let (p:form) =
+               (@(p:form).
+                    (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)) in
+           (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+           ((list_of_set:(form->bool)->(form)list)
+           ((cl:form->bool) DELETE (p:form))),
+           (p:form))) /\
+          (atom:form->bool)
+          ((SND:(form)list#form->form)
+          (let (p:form) =
+               (@(p:form).
+                    (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)) in
+           (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+           ((list_of_set:(form->bool)->(form)list)
+           ((cl:form->bool) DELETE (p:form))),
+           (p:form))) /\
+          (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+               (v:num->A).
+               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+               (v:num->A)
+               ((interp:(form->bool)->form) (cl:form->bool)) =
+               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+               (v:num->A)
+               ((ITLIST:(form->form->form)->(form)list->form->form)
+                ((-->):form->form->form)
+                ((FST:(form)list#form->(form)list)
+                (let (p:form) =
+                     (@(p:form).
+                          (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)) in
+                 (MAP:(form->form)->(form)list->(form)list)
+                 (~~ :form->form)
+                 ((list_of_set:(form->bool)->(form)list)
+                 ((cl:form->bool) DELETE (p:form))),
+                 (p:form)))
+               ((SND:(form)list#form->form)
+               (let (p:form) =
+                    (@(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)) in
+                (MAP:(form->form)->(form)list->(form)list)
+                (~~ :form->form)
+                ((list_of_set:(form->bool)->(form)list)
+                ((cl:form->bool) DELETE (p:form))),
+                (p:form))))) [50]
+      proof
+        assume (FINITE:(form->bool)->bool)
+               {(p:form) | (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)} [51];
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} HAS_SIZE
+        (SUC:num->num) 0 [52]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC [ARITH; HAS_SIZE]),4,45,51;
+        (!(a:form).
+             (a:form) IN
+             {(p:form) | (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)}
+             ==> {(p:form) | (p:form) IN (cl:form->bool) /\
+                             (positive:form->bool) (p:form)} DELETE
+                 (a:form) HAS_SIZE
+                 0)
+        ==> ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)} =
+              {})
+        ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+            ((FST:(form)list#form->(form)list)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (atom:form->bool)
+            ((SND:(form)list#form->form)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                 (v:num->A).
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((interp:(form->bool)->form) (cl:form->bool)) =
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((-->):form->form->form)
+                  ((FST:(form)list#form->(form)list)
+                  (let (p:form) =
+                       (@(p:form).
+                            (p:form) IN (cl:form->bool) /\
+                            (positive:form->bool) (p:form)) in
+                   (MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form)))
+                 ((SND:(form)list#form->form)
+                 (let (p:form) =
+                      (@(p:form).
+                           (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)) in
+                  (MAP:(form->form)->(form)list->(form)list)
+                  (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form))),
+                  (p:form))))) [53]
+        proof
+          assume !(a:form).
+                     (a:form) IN
+                     {(p:form) | (p:form) IN (cl:form->bool) /\
+                                 (positive:form->bool) (p:form)}
+                     ==> {(p:form) | (p:form) IN (cl:form->bool) /\
+                                     (positive:form->bool) (p:form)} DELETE
+                         (a:form) HAS_SIZE
+                         0 [54];
+          assume ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                               (positive:form->bool) (p:form)} =
+                   {}) [55];
+          !(p:form).
+              (@(p:form).
+                   (p:form) IN (cl:form->bool) /\
+                   (positive:form->bool) (p:form)) =
+              (p:form)
+              ==> (ALL:(form->bool)->(form)list->bool)
+                  (atom:form->bool)
+                  ((FST:(form)list#form->(form)list)
+                  (let (p:form) = (p:form) in
+                   (MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form))) /\
+                  (atom:form->bool)
+                  ((SND:(form)list#form->form)
+                  (let (p:form) = (p:form) in
+                   (MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form))) /\
+                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                       (v:num->A).
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((interp:(form->bool)->form) (cl:form->bool)) =
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((ITLIST:(form->form->form)->(form)list->form->form)
+                        ((-->):form->form->form)
+                        ((FST:(form)list#form->(form)list)
+                        (let (p:form) = (p:form) in
+                         (MAP:(form->form)->(form)list->(form)list)
+                         (~~ :form->form)
+                         ((list_of_set:(form->bool)->(form)list)
+                         ((cl:form->bool) DELETE (p:form))),
+                         (p:form)))
+                       ((SND:(form)list#form->form)
+                       ((MAP:(form->form)->(form)list->(form)list)
+                        (~~ :form->form)
+                        ((list_of_set:(form->bool)->(form)list)
+                        ((cl:form->bool) DELETE (p:form))),
+                        (p:form))))) [56]
+          proof
+            let p be form;
+            assume (@(p:form).
+                        (p:form) IN (cl:form->bool) /\
+                        (positive:form->bool) (p:form)) =
+                   (p:form) [57];
+            ~(!(x:form).
+                  ~((x:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (x:form)))
+            ==> (?(p:form).
+                     (p:form) IN (cl:form->bool) /\
+                     (positive:form->bool) (p:form)) [58]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (MESON_TAC []),4,45,51,54,57;
+            ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)} =
+              {})
+            ==> (?(p:form).
+                     (p:form) IN (cl:form->bool) /\
+                     (positive:form->bool) (p:form)) [59]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]),4,45,51,54,57,58;
+            ?(p:form).
+                (p:form) IN (cl:form->bool) /\
+                (positive:form->bool) (p:form) [60]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~({p | p IN cl /\\ positive p} = {})")),4,45,51,55,54,57,59;
+            (@(p:form).
+                 (p:form) IN (cl:form->bool) /\
+                 (positive:form->bool) (p:form)) IN
+            (cl:form->bool) /\
+            (positive:form->bool)
+            (@(p:form).
+                 (p:form) IN (cl:form->bool) /\
+                 (positive:form->bool) (p:form)) [61]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC SELECT_CONV),4,45,51,55,54,57,60;
+            (p:form) IN (cl:form->bool) /\
+            (positive:form->bool) (p:form) [62]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p"),4,45,51,55,54,57,61;
+            (positive:form->bool) (p:form)
+            ==> (p:form) IN (cl:form->bool)
+            ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+                ((FST:(form)list#form->(form)list)
+                ((MAP:(form->form)->(form)list->(form)list)
+                 (~~ :form->form)
+                 ((list_of_set:(form->bool)->(form)list)
+                 ((cl:form->bool) DELETE (p:form))),
+                 (p:form))) /\
+                (atom:form->bool)
+                ((SND:(form)list#form->form)
+                ((MAP:(form->form)->(form)list->(form)list)
+                 (~~ :form->form)
+                 ((list_of_set:(form->bool)->(form)list)
+                 ((cl:form->bool) DELETE (p:form))),
+                 (p:form))) /\
+                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                     (v:num->A).
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     ((interp:(form->bool)->form) (cl:form->bool)) =
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     ((ITLIST:(form->form->form)->(form)list->form->form)
+                      ((-->):form->form->form)
+                      ((FST:(form)list#form->(form)list)
+                      ((MAP:(form->form)->(form)list->(form)list)
+                       (~~ :form->form)
+                       ((list_of_set:(form->bool)->(form)list)
+                       ((cl:form->bool) DELETE (p:form))),
+                       (p:form)))
+                     ((SND:(form)list#form->form)
+                     ((MAP:(form->form)->(form)list->(form)list)
+                      (~~ :form->form)
+                      ((list_of_set:(form->bool)->(form)list)
+                      ((cl:form->bool) DELETE (p:form))),
+                      (p:form))))) [63]
+            proof
+              assume (positive:form->bool) (p:form) [64];
+              assume (p:form) IN (cl:form->bool) [65];
+              (p:form) IN
+              {(p:form) | (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)} [66]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [IN_ELIM_THM]),4,45,51,55,57,65,64;
+              (!(x:form).
+                   ~(((x:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (x:form)) /\
+                     ~((x:form) = (p:form))))
+              ==> (ALL:(form->bool)->(form)list->bool)
+                  (atom:form->bool)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form)))) /\
+                  (atom:form->bool) (p:form) /\
+                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                       (v:num->A).
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((interp:(form->bool)->form) (cl:form->bool)) =
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((ITLIST:(form->form->form)->(form)list->form->form)
+                        ((-->):form->form->form)
+                        ((MAP:(form->form)->(form)list->(form)list)
+                         (~~ :form->form)
+                        ((list_of_set:(form->bool)->(form)list)
+                        ((cl:form->bool) DELETE (p:form))))
+                       (p:form))) [67]
+              proof
+                assume !(x:form).
+                           ~(((x:form) IN (cl:form->bool) /\
+                              (positive:form->bool) (x:form)) /\
+                             ~((x:form) = (p:form))) [68];
+                (!(x:form).
+                     ~(((x:form) IN (cl:form->bool) /\
+                        (positive:form->bool) (x:form)) /\
+                       ~((x:form) = (p:form))))
+                ==> (positive:form->bool) (p:form)
+                ==> (p:form) IN (cl:form->bool)
+                ==> (@(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)) =
+                    (p:form)
+                ==> ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                                  (positive:form->bool) (p:form)} =
+                      {})
+                ==> (FINITE:(form->bool)->bool)
+                    {(p:form) | (p:form) IN (cl:form->bool) /\
+                                (positive:form->bool) (p:form)}
+                ==> (CARD:(form->bool)->num)
+                    {(p:form) | (p:form) IN (cl:form->bool) /\
+                                (positive:form->bool) (p:form)} =
+                    1
+                ==> (FINITE:(form->bool)->bool) (cl:form->bool) /\
+                    (!(p:form).
+                         (p:form) IN (cl:form->bool)
+                         ==> (literal:form->bool) (p:form))
+                ==> (ALL:(form->bool)->(form)list->bool)
+                    (\(p:form).
+                         (literal:form->bool) (p:form) /\
+                         (negative:form->bool) (p:form))
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))) [69]
+                proof
+                  assume !(x:form).
+                             ~(((x:form) IN (cl:form->bool) /\
+                                (positive:form->bool) (x:form)) /\
+                               ~((x:form) = (p:form))) [70];
+                  assume (positive:form->bool) (p:form) [71];
+                  assume (p:form) IN (cl:form->bool) [72];
+                  assume (@(p:form).
+                              (p:form) IN (cl:form->bool) /\
+                              (positive:form->bool) (p:form)) =
+                         (p:form) [73];
+                  assume ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                                       (positive:form->bool) (p:form)} =
+                           {}) [74];
+                  assume (FINITE:(form->bool)->bool)
+                         {(p:form) | (p:form) IN (cl:form->bool) /\
+                                     (positive:form->bool) (p:form)} [75];
+                  assume (CARD:(form->bool)->num)
+                         {(p:form) | (p:form) IN (cl:form->bool) /\
+                                     (positive:form->bool) (p:form)} =
+                         1 [76];
+                  assume (FINITE:(form->bool)->bool) (cl:form->bool) /\
+                         (!(p:form).
+                              (p:form) IN (cl:form->bool)
+                              ==> (literal:form->bool) (p:form)) [77];
+                  !(q:form).
+                      (q:form) IN (cl:form->bool) /\
+                      ~((q:form) = (p:form))
+                      ==> (literal:form->bool) (q:form) /\
+                          ~(positive:form->bool) (q:form) [78]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),77,76,75,74,73,72,71,70;
+                  !(q:form).
+                      (q:form) IN (cl:form->bool) DELETE (p:form)
+                      ==> (literal:form->bool) (q:form) /\
+                          ~(positive:form->bool) (q:form) [79]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE]),77,76,75,74,73,72,71,70,78;
+                  !(x:form).
+                      (x:form) IN (cl:form->bool) DELETE (p:form)
+                      ==> (literal:form->bool) (x:form) /\
+                          (negative:form->bool) (x:form) [80] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term "!q. q IN (cl DELETE p) ==> literal q /\\ ~(positive q)")
+  (fun th -> MESON_TAC [th; positive])),77,76,75,74,73,72,71,70,79;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [GSYM ALL_MEM; MEM_LIST_OF_SET; FINITE_DELETE]),77,76,75,74,73,72,71,70,80;
+                (ALL:(form->bool)->(form)list->bool)
+                (\(p:form).
+                     (literal:form->bool) (p:form) /\
+                     (negative:form->bool) (p:form))
+                ((list_of_set:(form->bool)->(form)list)
+                ((cl:form->bool) DELETE (p:form))) [81]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [clause])),4,45,51,55,57,65,64,68,69;
+                !(r:form).
+                    (MEM:form->(form)list->bool) (r:form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))) /\
+                    (literal:form->bool) (r:form) /\
+                    (negative:form->bool) (r:form)
+                    ==> (atom:form->bool)
+                        (@(q:form).
+                             (Not:form->form) (q:form) = (r:form)) [82]
+                proof
+                  let r be form;
+                  (negative:form->bool) (r:form)
+                  ==> (literal:form->bool) (r:form)
+                  ==> (MEM:form->(form)list->bool) (r:form)
+                      ((list_of_set:(form->bool)->(form)list)
+                      ((cl:form->bool) DELETE (p:form)))
+                  ==> (atom:form->bool)
+                      (@(q:form). (Not:form->form) (q:form) = (r:form)) [83]
+                  proof
+                    assume (negative:form->bool) (r:form) [84];
+                    assume (literal:form->bool) (r:form) [85];
+                    assume (MEM:form->(form)list->bool) (r:form)
+                           ((list_of_set:(form->bool)->(form)list)
+                           ((cl:form->bool) DELETE (p:form))) [86];
+                    !(q:form).
+                        (literal:form->bool)
+                        ((Not:form->form) (q:form))
+                        ==> (MEM:form->(form)list->bool)
+                            ((Not:form->form) (q:form))
+                            ((list_of_set:(form->bool)->(form)list)
+                            ((cl:form->bool) DELETE (p:form)))
+                        ==> (atom:form->bool)
+                            (@(q':form).
+                                 (Not:form->form) (q':form) =
+                                 (Not:form->form) (q:form)) [87]
+                    proof
+                      let q be form;
+                      assume (literal:form->bool)
+                             ((Not:form->form) (q:form)) [88];
+                      assume (MEM:form->(form)list->bool)
+                             ((Not:form->form) (q:form))
+                             ((list_of_set:(form->bool)->(form)list)
+                             ((cl:form->bool) DELETE (p:form))) [89];
+                      (?(q':form).
+                           (?(q:num) (l:(term)list).
+                                (q':form) =
+                                (Atom:num->(term)list->form) (q:num)
+                                (l:(term)list)) /\
+                           (q:form) = (q':form))
+                      ==> (?(q':num) (l:(term)list).
+                               (q:form) =
+                               (Atom:num->(term)list->form) (q':num)
+                               (l:(term)list)) [90]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),4,45,51,55,57,65,64,68,89;
+                      (literal:form->bool) ((Not:form->form) (q:form))
+                      ==> (atom:form->bool) (q:form) [91]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [literal; ATOM; Not_DEF; form_DISTINCT; form_INJ]),4,45,51,55,57,65,64,68,89,90;
+                      (atom:form->bool) (q:form) [92]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "literal (Not q)")),4,45,51,55,57,65,64,68,89,88,91;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [Not_DEF; form_INJ]),4,45,51,55,57,65,64,68,89,88,92;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) (X_CHOOSE_THEN (parse_term "q:form") SUBST_ALL_TAC)
+     (GEN_REWRITE_RULE I [negative]))),4,45,51,55,57,65,64,68,86,85,84,87;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,45,51,55,57,65,64,68,83;
+                !(x:form).
+                    (MEM:form->(form)list->bool) (x:form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))) /\
+                    (literal:form->bool) (x:form) /\
+                    (negative:form->bool) (x:form)
+                    ==> (atom:form->bool)
+                        (@(q:form).
+                             (Not:form->form) (q:form) = (x:form)) [93]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "r:form")),4,45,51,55,57,65,64,68,82;
+                !(x:form).
+                    (MEM:form->(form)list->bool) (x:form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))) /\
+                    (\(p:form).
+                         (literal:form->bool) (p:form) /\
+                         (negative:form->bool) (p:form))
+                    (x:form)
+                    ==> ((atom:form->bool) o (~~ :form->form)) (x:form) [94]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [o_THM; negate])),4,45,51,55,57,65,64,68,93;
+                (ALL:(form->bool)->(form)list->bool)
+                (\(p:form).
+                     (literal:form->bool) (p:form) /\
+                     (negative:form->bool) (p:form))
+                ((list_of_set:(form->bool)->(form)list)
+                ((cl:form->bool) DELETE (p:form)))
+                ==> (ALL:(form->bool)->(form)list->bool)
+                    ((atom:form->bool) o (~~ :form->form))
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))) [95]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ONCE_REWRITE_RULE [IMP_CONJ] ALL_IMP)),4,45,51,55,57,65,64,68,94;
+                (ALL:(form->bool)->(form)list->bool)
+                (\(p:form).
+                     (literal:form->bool) (p:form) /\
+                     (negative:form->bool) (p:form))
+                ((list_of_set:(form->bool)->(form)list)
+                ((cl:form->bool) DELETE (p:form)))
+                ==> (ALL:(form->bool)->(form)list->bool)
+                    (atom:form->bool)
+                    ((MAP:(form->form)->(form)list->(form)list)
+                     (~~ :form->form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form)))) [96]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ALL_MAP]),4,45,51,55,57,65,64,68,95;
+                (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+                ((MAP:(form->form)->(form)list->(form)list)
+                 (~~ :form->form)
+                ((list_of_set:(form->bool)->(form)list)
+                ((cl:form->bool) DELETE (p:form)))) [97] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "ALL (\\p. literal p /\\ negative p)\n                      (list_of_set(cl DELETE p))")
+  MP_TAC),4,45,51,55,57,65,64,68,81,96;
+                (literal:form->bool) (p:form) [98]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause]),4,45,51,55,57,65,64,68;
+                !(q:form).
+                    (p:form) = (Not:form->form) (q:form)
+                    ==> (atom:form->bool) (q:form)
+                    ==> (atom:form->bool) (p:form) [99]
+                proof
+                  let q be form;
+                  assume (p:form) = (Not:form->form) (q:form) [100];
+                  assume (atom:form->bool) (q:form) [101];
+                  ~(?(q':form).
+                        (Not:form->form) (q:form) =
+                        (Not:form->form) (q':form))
+                  ==> (atom:form->bool) ((Not:form->form) (q:form)) [102]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [Not_DEF; form_INJ; GSYM EXISTS_REFL]),4,45,51,55,57,65,68,101,100;
+                  (positive:form->bool) (p:form)
+                  ==> (atom:form->bool) (p:form) [103]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [positive; negative]),4,45,51,55,57,65,68,101,100,102;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "positive p")),4,45,51,55,57,65,64,68,101,100,103;
+                (atom:form->bool) (p:form) \/
+                (?(q:form).
+                     (atom:form->bool) (q:form) /\
+                     (p:form) = (Not:form->form) (q:form))
+                ==> (atom:form->bool) (p:form) [104]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),4,45,51,55,57,65,64,68,99;
+                (literal:form->bool) (p:form)
+                ==> (atom:form->bool) (p:form) [105]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [literal]),4,45,51,55,57,65,64,68,104;
+                (atom:form->bool) (p:form) [106]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "literal p") MP_TAC),4,45,51,55,57,65,64,68,98,105;
+                !(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                    (v:num->A).
+                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                    (v:num->A)
+                    ((interp:(form->bool)->form) (cl:form->bool)) =
+                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                    (v:num->A)
+                    ((ITLIST:(form->form->form)->(form)list->form->form)
+                     ((-->):form->form->form)
+                     ((MAP:(form->form)->(form)list->(form)list)
+                      (~~ :form->form)
+                     ((list_of_set:(form->bool)->(form)list)
+                     ((cl:form->bool) DELETE (p:form))))
+                    (p:form)) [107]
+                proof
+                  let M be (A->bool)#(num->(A)list->A)#(num->(A)list->bool);
+                  let v be num->A;
+                  (!(x:form).
+                       ~(((x:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (x:form)) /\
+                         ~((x:form) = (p:form))))
+                  ==> (positive:form->bool) (p:form)
+                  ==> (p:form) IN (cl:form->bool)
+                  ==> (@(p:form).
+                           (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)) =
+                      (p:form)
+                  ==> ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                                    (positive:form->bool) (p:form)} =
+                        {})
+                  ==> (FINITE:(form->bool)->bool)
+                      {(p:form) | (p:form) IN (cl:form->bool) /\
+                                  (positive:form->bool) (p:form)}
+                  ==> (CARD:(form->bool)->num)
+                      {(p:form) | (p:form) IN (cl:form->bool) /\
+                                  (positive:form->bool) (p:form)} =
+                      1
+                  ==> (FINITE:(form->bool)->bool) (cl:form->bool) /\
+                      (!(p:form).
+                           (p:form) IN (cl:form->bool)
+                           ==> (literal:form->bool) (p:form))
+                  ==> (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                      (v:num->A)
+                      ((interp:(form->bool)->form) (cl:form->bool)) =
+                      (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                      (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                      (v:num->A)
+                      ((ITLIST:(form->form->form)->(form)list->form->form)
+                       ((-->):form->form->form)
+                       ((MAP:(form->form)->(form)list->(form)list)
+                        (~~ :form->form)
+                       ((list_of_set:(form->bool)->(form)list)
+                       ((cl:form->bool) DELETE (p:form))))
+                      (p:form)) [108]
+                  proof
+                    assume !(x:form).
+                               ~(((x:form) IN (cl:form->bool) /\
+                                  (positive:form->bool) (x:form)) /\
+                                 ~((x:form) = (p:form))) [109];
+                    assume (positive:form->bool) (p:form) [110];
+                    assume (p:form) IN (cl:form->bool) [111];
+                    assume (@(p:form).
+                                (p:form) IN (cl:form->bool) /\
+                                (positive:form->bool) (p:form)) =
+                           (p:form) [112];
+                    assume ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                                         (positive:form->bool) (p:form)} =
+                             {}) [113];
+                    assume (FINITE:(form->bool)->bool)
+                           {(p:form) | (p:form) IN (cl:form->bool) /\
+                                       (positive:form->bool) (p:form)} [114];
+                    assume (CARD:(form->bool)->num)
+                           {(p:form) | (p:form) IN (cl:form->bool) /\
+                                       (positive:form->bool) (p:form)} =
+                           1 [115];
+                    assume (FINITE:(form->bool)->bool) (cl:form->bool) /\
+                           (!(p:form).
+                                (p:form) IN (cl:form->bool)
+                                ==> (literal:form->bool) (p:form)) [116];
+                    (?(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                         (v:num->A)
+                         (p:form)) =
+                    ((?(p':form).
+                          (?(x:form).
+                               ((x:form) IN (cl:form->bool) /\
+                                ~((x:form) = (p:form))) /\
+                               (p':form) = (~~ :form->form) (x:form)) /\
+                          ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                           (v:num->A)
+                           (p':form)) \/
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     (p:form)) [117]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [HOLDS_NEGATE]),116,115,114,113,112,111,110,109;
+                    (?(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                         (v:num->A)
+                         (p:form)) =
+                    ((?(p':form).
+                          (?(x:form).
+                               (x:form) IN
+                               (cl:form->bool) DELETE (p:form) /\
+                               (p':form) = (~~ :form->form) (x:form)) /\
+                          ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                           (v:num->A)
+                           (p':form)) \/
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     (p:form)) [118]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DELETE]),116,115,114,113,112,111,110,109,117;
+                    (?(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                         (v:num->A)
+                         (p:form)) =
+                    ((?(p':form).
+                          (?(x:form).
+                               (MEM:form->(form)list->bool) (x:form)
+                               ((list_of_set:(form->bool)->(form)list)
+                               ((cl:form->bool) DELETE (p:form))) /\
+                               (p':form) = (~~ :form->form) (x:form)) /\
+                          ~(holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                           (v:num->A)
+                           (p':form)) \/
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     (p:form)) [119]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MEM_LIST_OF_SET; FINITE_DELETE]),116,115,114,113,112,111,110,109,118;
+                    (?(p:form).
+                         (p:form) IN (cl:form->bool) /\
+                         (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                         (v:num->A)
+                         (p:form)) =
+                    (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                    (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                    (v:num->A)
+                    ((ITLIST:(form->form->form)->(form)list->form->form)
+                     ((-->):form->form->form)
+                     ((MAP:(form->form)->(form)list->(form)list)
+                      (~~ :form->form)
+                     ((list_of_set:(form->bool)->(form)list)
+                     ((cl:form->bool) DELETE (p:form))))
+                    (p:form)) [120]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HOLDS_ITLIST_IMP; MEM_MAP]),116,115,114,113,112,111,110,109,119;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [HOLDS_INTERP]),116,115,114,113,112,111,110,109,120;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [clause])),4,45,51,55,57,65,64,68,108;
+                (atom:form->bool) (p:form) /\
+                (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                     (v:num->A).
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     ((interp:(form->bool)->form) (cl:form->bool)) =
+                     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                     (v:num->A)
+                     ((ITLIST:(form->form->form)->(form)list->form->form)
+                      ((-->):form->form->form)
+                      ((MAP:(form->form)->(form)list->(form)list)
+                       (~~ :form->form)
+                      ((list_of_set:(form->bool)->(form)list)
+                      ((cl:form->bool) DELETE (p:form))))
+                     (p:form))) [121]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,45,51,55,57,65,64,68,106,107;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,45,51,55,57,65,64,68,97,121;
+              {(p:form) | (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)} DELETE
+              (p:form) =
+              {}
+              ==> (ALL:(form->bool)->(form)list->bool)
+                  (atom:form->bool)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form)))) /\
+                  (atom:form->bool) (p:form) /\
+                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                       (v:num->A).
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((interp:(form->bool)->form) (cl:form->bool)) =
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((ITLIST:(form->form->form)->(form)list->form->form)
+                        ((-->):form->form->form)
+                        ((MAP:(form->form)->(form)list->(form)list)
+                         (~~ :form->form)
+                        ((list_of_set:(form->bool)->(form)list)
+                        ((cl:form->bool) DELETE (p:form))))
+                       (p:form))) [122]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_DELETE; IN_ELIM_THM; NOT_IN_EMPTY]),4,45,51,55,57,65,64,67;
+              {(p:form) | (p:form) IN (cl:form->bool) /\
+                          (positive:form->bool) (p:form)} DELETE
+              (p:form) HAS_SIZE
+              0
+              ==> (ALL:(form->bool)->(form)list->bool)
+                  (atom:form->bool)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form)))) /\
+                  (atom:form->bool) (p:form) /\
+                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                       (v:num->A).
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((interp:(form->bool)->form) (cl:form->bool)) =
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((ITLIST:(form->form->form)->(form)list->form->form)
+                        ((-->):form->form->form)
+                        ((MAP:(form->form)->(form)list->(form)list)
+                         (~~ :form->form)
+                        ((list_of_set:(form->bool)->(form)list)
+                        ((cl:form->bool) DELETE (p:form))))
+                       (p:form))) [123]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [HAS_SIZE_0]),4,45,51,55,57,65,64,122;
+              ((p:form) IN
+               {(p:form) | (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)}
+               ==> {(p:form) | (p:form) IN (cl:form->bool) /\
+                               (positive:form->bool) (p:form)} DELETE
+                   (p:form) HAS_SIZE
+                   0)
+              ==> (ALL:(form->bool)->(form)list->bool)
+                  (atom:form->bool)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form)))) /\
+                  (atom:form->bool) (p:form) /\
+                  (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                       (v:num->A).
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((interp:(form->bool)->form) (cl:form->bool)) =
+                       (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                       (v:num->A)
+                       ((ITLIST:(form->form->form)->(form)list->form->form)
+                        ((-->):form->form->form)
+                        ((MAP:(form->form)->(form)list->(form)list)
+                         (~~ :form->form)
+                        ((list_of_set:(form->bool)->(form)list)
+                        ((cl:form->bool) DELETE (p:form))))
+                       (p:form))) [124]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),4,45,51,55,57,65,64,66,123;
+              (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+              ((MAP:(form->form)->(form)list->(form)list)
+               (~~ :form->form)
+              ((list_of_set:(form->bool)->(form)list)
+              ((cl:form->bool) DELETE (p:form)))) /\
+              (atom:form->bool) (p:form) /\
+              (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                   (v:num->A).
+                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                   (v:num->A)
+                   ((interp:(form->bool)->form) (cl:form->bool)) =
+                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                   (v:num->A)
+                   ((ITLIST:(form->form->form)->(form)list->form->form)
+                    ((-->):form->form->form)
+                    ((MAP:(form->form)->(form)list->(form)list)
+                     (~~ :form->form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))))
+                   (p:form))) [125]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "p:form")))),4,45,51,55,54,57,65,64,124;
+              (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+              ((FST:(form)list#form->(form)list)
+              ((MAP:(form->form)->(form)list->(form)list)
+               (~~ :form->form)
+               ((list_of_set:(form->bool)->(form)list)
+               ((cl:form->bool) DELETE (p:form))),
+               (p:form))) /\
+              (atom:form->bool)
+              ((SND:(form)list#form->form)
+              ((MAP:(form->form)->(form)list->(form)list)
+               (~~ :form->form)
+               ((list_of_set:(form->bool)->(form)list)
+               ((cl:form->bool) DELETE (p:form))),
+               (p:form))) /\
+              (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                   (v:num->A).
+                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                   (v:num->A)
+                   ((interp:(form->bool)->form) (cl:form->bool)) =
+                   (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                   (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                   (v:num->A)
+                   ((ITLIST:(form->form->form)->(form)list->form->form)
+                    ((-->):form->form->form)
+                    ((FST:(form)list#form->(form)list)
+                    ((MAP:(form->form)->(form)list->(form)list)
+                     (~~ :form->form)
+                     ((list_of_set:(form->bool)->(form)list)
+                     ((cl:form->bool) DELETE (p:form))),
+                     (p:form)))
+                   ((SND:(form)list#form->form)
+                   ((MAP:(form->form)->(form)list->(form)list)
+                    (~~ :form->form)
+                    ((list_of_set:(form->bool)->(form)list)
+                    ((cl:form->bool) DELETE (p:form))),
+                    (p:form))))) [126]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),4,45,51,55,54,57,65,64,125;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),4,45,51,55,54,57,65,64,126;
+            (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+            ((FST:(form)list#form->(form)list)
+            ((MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (atom:form->bool)
+            ((SND:(form)list#form->form)
+            ((MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                 (v:num->A).
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((interp:(form->bool)->form) (cl:form->bool)) =
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((-->):form->form->form)
+                  ((FST:(form)list#form->(form)list)
+                  ((MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form)))
+                 ((SND:(form)list#form->form)
+                 ((MAP:(form->form)->(form)list->(form)list)
+                  (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form))),
+                  (p:form))))) [127]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "p IN cl /\\ positive p") STRIP_ASSUME_TAC),4,45,51,55,54,57,62,63;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),4,45,51,55,54,57,127;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (LET_TAC),4,45,51,55,54,56;
+        ~({(p:form) | (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)} =
+          {}) /\
+        (!(a:form).
+             (a:form) IN
+             {(p:form) | (p:form) IN (cl:form->bool) /\
+                         (positive:form->bool) (p:form)}
+             ==> {(p:form) | (p:form) IN (cl:form->bool) /\
+                             (positive:form->bool) (p:form)} DELETE
+                 (a:form) HAS_SIZE
+                 0)
+        ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+            ((FST:(form)list#form->(form)list)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (atom:form->bool)
+            ((SND:(form)list#form->form)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                 (v:num->A).
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((interp:(form->bool)->form) (cl:form->bool)) =
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((-->):form->form->form)
+                  ((FST:(form)list#form->(form)list)
+                  (let (p:form) =
+                       (@(p:form).
+                            (p:form) IN (cl:form->bool) /\
+                            (positive:form->bool) (p:form)) in
+                   (MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form)))
+                 ((SND:(form)list#form->form)
+                 (let (p:form) =
+                      (@(p:form).
+                           (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)) in
+                  (MAP:(form->form)->(form)list->(form)list)
+                  (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form))),
+                  (p:form))))) [128]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,45,51,53;
+        {(p:form) | (p:form) IN (cl:form->bool) /\
+                    (positive:form->bool) (p:form)} HAS_SIZE
+        (SUC:num->num) 0
+        ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+            ((FST:(form)list#form->(form)list)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (atom:form->bool)
+            ((SND:(form)list#form->form)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form))) /\
+            (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+                 (v:num->A).
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((interp:(form->bool)->form) (cl:form->bool)) =
+                 (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                 (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+                 (v:num->A)
+                 ((ITLIST:(form->form->form)->(form)list->form->form)
+                  ((-->):form->form->form)
+                  ((FST:(form)list#form->(form)list)
+                  (let (p:form) =
+                       (@(p:form).
+                            (p:form) IN (cl:form->bool) /\
+                            (positive:form->bool) (p:form)) in
+                   (MAP:(form->form)->(form)list->(form)list)
+                   (~~ :form->form)
+                   ((list_of_set:(form->bool)->(form)list)
+                   ((cl:form->bool) DELETE (p:form))),
+                   (p:form)))
+                 ((SND:(form)list#form->form)
+                 (let (p:form) =
+                      (@(p:form).
+                           (p:form) IN (cl:form->bool) /\
+                           (positive:form->bool) (p:form)) in
+                  (MAP:(form->form)->(form)list->(form)list)
+                  (~~ :form->form)
+                  ((list_of_set:(form->bool)->(form)list)
+                  ((cl:form->bool) DELETE (p:form))),
+                  (p:form))))) [129]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [HAS_SIZE_SUC]),4,45,51,128;
+        (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+        ((FST:(form)list#form->(form)list)
+        (let (p:form) =
+             (@(p:form).
+                  (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)) in
+         (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+         ((list_of_set:(form->bool)->(form)list)
+         ((cl:form->bool) DELETE (p:form))),
+         (p:form))) /\
+        (atom:form->bool)
+        ((SND:(form)list#form->form)
+        (let (p:form) =
+             (@(p:form).
+                  (p:form) IN (cl:form->bool) /\
+                  (positive:form->bool) (p:form)) in
+         (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+         ((list_of_set:(form->bool)->(form)list)
+         ((cl:form->bool) DELETE (p:form))),
+         (p:form))) /\
+        (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+             (v:num->A).
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((interp:(form->bool)->form) (cl:form->bool)) =
+             (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+             (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+             (v:num->A)
+             ((ITLIST:(form->form->form)->(form)list->form->form)
+              ((-->):form->form->form)
+              ((FST:(form)list#form->(form)list)
+              (let (p:form) =
+                   (@(p:form).
+                        (p:form) IN (cl:form->bool) /\
+                        (positive:form->bool) (p:form)) in
+               (MAP:(form->form)->(form)list->(form)list)
+               (~~ :form->form)
+               ((list_of_set:(form->bool)->(form)list)
+               ((cl:form->bool) DELETE (p:form))),
+               (p:form)))
+             ((SND:(form)list#form->form)
+             (let (p:form) =
+                  (@(p:form).
+                       (p:form) IN (cl:form->bool) /\
+                       (positive:form->bool) (p:form)) in
+              (MAP:(form->form)->(form)list->(form)list)
+              (~~ :form->form)
+              ((list_of_set:(form->bool)->(form)list)
+              ((cl:form->bool) DELETE (p:form))),
+              (p:form))))) [130] by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "{p | p IN cl /\\ positive p} HAS_SIZE (SUC 0)")
+  MP_TAC),4,45,51,52,129;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),4,45,51,130;
+      (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+      ((FST:(form)list#form->(form)list)
+      (let (p:form) =
+           (@(p:form).
+                (p:form) IN (cl:form->bool) /\
+                (positive:form->bool) (p:form)) in
+       (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+       ((list_of_set:(form->bool)->(form)list)
+       ((cl:form->bool) DELETE (p:form))),
+       (p:form))) /\
+      (atom:form->bool)
+      ((SND:(form)list#form->form)
+      (let (p:form) =
+           (@(p:form).
+                (p:form) IN (cl:form->bool) /\
+                (positive:form->bool) (p:form)) in
+       (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+       ((list_of_set:(form->bool)->(form)list)
+       ((cl:form->bool) DELETE (p:form))),
+       (p:form))) /\
+      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+           (v:num->A).
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((interp:(form->bool)->form) (cl:form->bool)) =
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((ITLIST:(form->form->form)->(form)list->form->form)
+            ((-->):form->form->form)
+            ((FST:(form)list#form->(form)list)
+            (let (p:form) =
+                 (@(p:form).
+                      (p:form) IN (cl:form->bool) /\
+                      (positive:form->bool) (p:form)) in
+             (MAP:(form->form)->(form)list->(form)list)
+             (~~ :form->form)
+             ((list_of_set:(form->bool)->(form)list)
+             ((cl:form->bool) DELETE (p:form))),
+             (p:form)))
+           ((SND:(form)list#form->form)
+           (let (p:form) =
+                (@(p:form).
+                     (p:form) IN (cl:form->bool) /\
+                     (positive:form->bool) (p:form)) in
+            (MAP:(form->form)->(form)list->(form)list) (~~ :form->form)
+            ((list_of_set:(form->bool)->(form)list)
+            ((cl:form->bool) DELETE (p:form))),
+            (p:form))))) [131]
+        by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN (parse_term "FINITE {p | p IN cl /\\ positive p}") ASSUME_TAC),4,45,49,50;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [definite; ARITH; conclusion; hypotheses; breakhorn]),4,45,131;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 2 (FIRST_X_ASSUM
+  ((o) DISJ_CASES_TAC
+     (MATCH_MP (ARITH_RULE (parse_term "x <= 1 ==> (x = 0) \\/ (x = 1)"))))),4,3,5,44;
+  (clause:(form->bool)->bool) (cl:form->bool) /\
+  (CARD:(form->bool)->num)
+  {(p:form) | (p:form) IN (cl:form->bool) /\
+              (positive:form->bool) (p:form)} <=
+  1
+  ==> (ALL:(form->bool)->(form)list->bool) (atom:form->bool)
+      ((hypotheses:(form->bool)->(form)list) (cl:form->bool)) /\
+      (if (definite:(form->bool)->bool) (cl:form->bool)
+       then (atom:form->bool)
+            ((conclusion:(form->bool)->form) (cl:form->bool))
+       else (conclusion:(form->bool)->form) (cl:form->bool) =
+            (False:form)) /\
+      (!(M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)) 
+           (v:num->A).
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((interp:(form->bool)->form) (cl:form->bool)) =
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((ITLIST:(form->form->form)->(form)list->form->form)
+            ((-->):form->form->form)
+            ((hypotheses:(form->bool)->(form)list) (cl:form->bool))
+           ((conclusion:(form->bool)->form) (cl:form->bool)))) [132]
+    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [horn]),132;
+|miz}));;
 
 let MINMODEL_MODEL = Miz3_inline.prove
  (`(!cl. cl IN s ==> definite(cl))

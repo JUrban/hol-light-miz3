@@ -1,0 +1,13 @@
+@binding:Examples/zolotarev.ml:16:4:PERMUTES_ZOLOTAREV:0	checked
+@binding:Examples/zolotarev.ml:26:4:PERMUTES_ZOLOTAREV_ALT:0	checked
+@binding:Examples/zolotarev.ml:34:4:PERMUTATION_ZOLOTAREV:0	checked
+@binding:Examples/zolotarev.ml:40:4:ZOLATAREV_MOD:0	checked
+@binding:Examples/zolotarev.ml:45:4:ZOLOTAREV_CONG:0	checked
+@binding:Examples/zolotarev.ml:59:4:PERMUTES_ZOLOTAREVU:0	checked
+@binding:Examples/zolotarev.ml:73:4:PERMUTATION_ZOLOTAREVU:0	checked
+@binding:Examples/zolotarev.ml:81:4:ZOLATAREVU_MOD:0	checked
+@binding:Examples/zolotarev.ml:86:4:ZOLOTAREVU_PRIMITIVE:0	checked
+@binding:Examples/zolotarev.ml:130:4:ZOLATAREV_EQ_ZOLATAREVU:0	checked
+@binding:Examples/zolotarev.ml:140:4:ZOLOTAREV_1:0	checked
+@binding:Examples/zolotarev.ml:146:4:JACOBI_EQ_ZOLOTAREV_PRIMEPOW:0	checked
+@binding:Examples/zolotarev.ml:220:4:JACOBI_EQ_ZOLOTAREV:0	checked

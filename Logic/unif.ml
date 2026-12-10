@@ -232,28 +232,65 @@ qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
 (* Yet more wellfoundedness lemmas.                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let WF_FINITE_LEMMA = prove
+let WF_FINITE_LEMMA = Miz3_inline.prove
  (`!(<<) s. FINITE s /\
             (!x:A. ~(TC(<<) x x)) /\ (!x y. x << y ==> y IN s)
             ==> WF(<<)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[WF_DCHAIN] THEN
-  DISCH_THEN(X_CHOOSE_TAC `u:num->A`) THEN
-  SUBGOAL_THEN `!n. (u:num->A)(n) IN s` ASSUME_TAC THENL
-   [ASM_MESON_TAC[]; ALL_TAC] THEN
-  MP_TAC(ISPECL [`u:num->A`; `s:A->bool`] FINITE_IMAGE_INJ) THEN
-  REWRITE_TAC[ASSUME `FINITE(s:A->bool)`; NOT_IMP] THEN
-  SUBGOAL_THEN `{n | (u:num->A)(n) IN s} = UNIV:num->bool` SUBST1_TAC THENL
-   [ASM_REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_UNIV]; ALL_TAC] THEN
-  REWRITE_TAC[num_INFINITE; GSYM INFINITE] THEN
-  SUBGOAL_THEN `!m n. m < n ==> TC(<<) ((u:num->A) n) (u m)`
-   (fun th -> ASM_MESON_TAC[th; LT_CASES]) THEN
-  SIMP_TAC[LT_EXISTS; LEFT_IMP_EXISTS_THM] THEN
-  X_GEN_TAC `n:num` THEN GEN_TAC THEN X_GEN_TAC `d:num` THEN
-  DISCH_THEN(K ALL_TAC) THEN REWRITE_TAC[ADD_CLAUSES] THEN
-  SUBGOAL_THEN `!d. RTC(<<) ((u:num->A)(n + d))(u n) ` MP_TAC THENL
-   [INDUCT_TAC THEN REWRITE_TAC[ADD_CLAUSES; RTC_REFL] THEN
-    ASM_MESON_TAC[RTC_TRANS; RTC_INC];
-    REWRITE_TAC[RTC; RC_CASES] THEN ASM_MESON_TAC[TC_INC; TC_CASES_R]]);;
+  ("@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0", {miz|!(v:A->A->bool) s. (FINITE s /\ (forall x. ~TC v x x) /\ (forall x y. v x y ==> y IN s)
+==> WF v)
+proof
+  let << be A->A->bool;
+  let s be A->bool;
+  assume FINITE s /\ (forall x. ~TC (<<) x x) /\ (forall x y. x << y ==> y IN s) [hyp];
+  FINITE s [part] by MESON_TAC, hyp;
+  forall x. ~TC (<<) x x [part2] by MESON_TAC, hyp;
+  forall x y. x << y ==> y IN s [part3] by MESON_TAC, hyp;
+  now [sufficient2]
+    let u be num->A;
+    assume forall n. u (SUC n) << u n [hyp2];
+    thus false
+    proof
+      forall n. u n IN s [fact] by ASM_MESON_TAC [], part, part2, part3, hyp2;
+      {n | u n IN s} = (:num) [first] by ASM_REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_UNIV], fact;
+      (forall x y. u x = u y ==> x = y) /\ ~FINITE (:num) [second]
+      proof
+        now [sufficient8]
+          let n be num;
+          thus forall n' d. n' = n + SUC d ==> TC (<<) (u (n + SUC d)) (u n)
+          proof
+            let n' be num;
+            let d be num;
+            forall d. RTC (<<) (u (n + d)) (u n) [first2]
+            proof
+              RTC (<<) (u (n + 0)) (u n) [base] by REWRITE_TAC [ADD_CLAUSES; RTC_REFL];
+              now [step]
+                let d be num;
+                assume RTC (<<) (u (n + d)) (u n) [hyp3];
+                thus RTC (<<) (u (n + SUC d)) (u n) by (REWRITE_TAC [ADD_CLAUSES; RTC_REFL] THEN ASM_MESON_TAC [RTC_TRANS; RTC_INC]), part, part2, part3, hyp2, fact, hyp3;
+              end;
+            qed by INDUCT_TAC, base, step;
+            (forall d. RTC (<<) (u (n + d)) (u n))
+            ==> TC (<<) (u (SUC (n + d))) (u n) [second2] by (REWRITE_TAC [RTC; RC_CASES] THEN ASM_MESON_TAC [TC_INC; TC_CASES_R]), part, part2, part3, hyp2, fact;
+            TC (<<) (u (SUC (n + d))) (u n) [sufficient10] by SUBGOAL_THEN `!d. RTC(<<) ((u:num->A)(n + d))(u n) ` MP_TAC, part, part2, part3, hyp2, fact, first2, second2;
+            TC (<<) (u (n + SUC d)) (u n) [sufficient9] by REWRITE_TAC [ADD_CLAUSES], sufficient10;
+          qed by DISCH_THEN (K ALL_TAC), part, part2, part3, hyp2, fact, sufficient9;
+        end;
+        forall m n d. n = m + SUC d ==> TC (<<) (u (m + SUC d)) (u m) [sufficient7] by X_GEN_TAC `n:num`, part, part2, part3, hyp2, fact, sufficient8;
+        forall m n. m < n ==> TC (<<) (u n) (u m) [sufficient6] by SIMP_TAC [LT_EXISTS; LEFT_IMP_EXISTS_THM], part, part2, part3, hyp2, fact, sufficient7;
+        forall x y. u x = u y ==> x = y [sufficient5] by SUBGOAL_THEN `!m n. m < n ==> TC(<<) ((u:num->A) n) (u m)`
+          (fun th -> ASM_MESON_TAC [th; LT_CASES]), part, part2, part3, hyp2, fact, sufficient6;
+      qed by REWRITE_TAC [num_INFINITE; GSYM INFINITE], sufficient5;
+      (forall x y. u x = u y ==> x = y) /\ ~FINITE {x | u x IN s} [sufficient4] by SUBGOAL_THEN `{n | (u:num->A)(n) IN s} = UNIV:num->bool`
+        SUBST1_TAC, part, part2, part3, hyp2, fact, first, second;
+      ((forall x y. u x = u y ==> x = y) /\ FINITE s
+       ==> FINITE {x | u x IN s})
+      ==> false [sufficient3] by REWRITE_TAC [ASSUME `FINITE(s:A->bool)`; NOT_IMP], sufficient4;
+    qed by MP_TAC
+      (ISPECL [`u:num->A`; `s:A->bool`] FINITE_IMAGE_INJ), part, part2, part3, hyp2, fact, sufficient3;
+  end;
+  ~(exists s. forall n. s (SUC n) << s n) [sufficient] by DISCH_THEN (X_CHOOSE_TAC `u:num->A`), part, part2, part3, sufficient2;
+qed by REWRITE_TAC [WF_DCHAIN], sufficient;
+|miz}));;
 
 let TC_REV = Miz3_inline.prove
  (`!x:A y. TC (\u v. R v u) x y <=> TC R y x`,
@@ -28130,7 +28167,11 @@ let unifies = new_definition
 let OPTION_DISTINCT = (Miz3_inline.theorem "@binding:Logic/unif.ml:1192:4:OPTION_DISTINCT:0" {miz|!(a':A). ~((NONE:(A)option) = (SOME:A->(A)option) (a':A)) [1] by ACCEPT_TAC (prove_constructors_distinct option_RECURSION);
 |miz});;
 
-let OPTION_INJ = prove_constructors_injective option_RECURSION;;
+let OPTION_INJ = (Miz3_inline.theorem "@binding:Logic/unif.ml:1194:4:OPTION_INJ:0" {miz|!(a:A) (a':A).
+    ((SOME:A->(A)option) (a:A) = (SOME:A->(A)option) (a':A)) =
+    (a:A) =
+    (a':A) [1] by ACCEPT_TAC (prove_constructors_injective option_RECURSION);
+|miz});;
 
 let TC_SUB1_IRREFL = Miz3_inline.prove
  (`!s t. TC SUB1 s t ==> ~(s = t)`,

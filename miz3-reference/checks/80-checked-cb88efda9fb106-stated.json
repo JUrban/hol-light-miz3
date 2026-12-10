@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/zolotarev.ml": "627f058d18e5a6841bf2fab73243990b686e2e72d1cac548533084bdd9fb0cc2",
+    "Library/permutations.ml": "2b8c032f0c20f722bc79f88a710cfd35712da21bebda521afb0eeeaad8e6de4b"
+  },
+  "loads": [
+    "Examples/zolotarev.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

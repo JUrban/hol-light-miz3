@@ -13,10 +13,9 @@ needs "Library/permutations.ml";;
 let zolotarev = new_definition
  `zolotarev(a,n) = \m. if m < n then (a * m) MOD n else m`;;
 
-let PERMUTES_ZOLOTAREV = Miz3_inline.prove
+let PERMUTES_ZOLOTAREV = Miz3_inline.prove_block
  (`!a n. coprime(a,n) ==> (zolotarev(a,n)) permutes {m | m < n}`,
-  ("@binding:Examples/zolotarev.ml:16:4:PERMUTES_ZOLOTAREV:0", {miz|forall a n. coprime (a,n) ==> zolotarev (a,n) permutes {m | m < n}
-proof
+  ("@binding:Examples/zolotarev.ml:16:4:PERMUTES_ZOLOTAREV:0", {miz|proof
   forall a n.
       coprime (a,n)
       ==> (forall x. ~(x IN {m | m < n}) ==> zolotarev (a,n) x = x) /\
@@ -74,11 +73,9 @@ proof
 qed by SIMP_TAC [PERMUTES_FINITE_INJECTIVE; FINITE_NUMSEG_LT], sufficient;
 |miz}));;
 
-let PERMUTES_ZOLOTAREV_ALT = Miz3_inline.prove
+let PERMUTES_ZOLOTAREV_ALT = Miz3_inline.prove_block
  (`!a n. coprime(a,n) ==> (zolotarev(a,n)) permutes {m | 0 < m /\ m < n}`,
-  ("@binding:Examples/zolotarev.ml:26:4:PERMUTES_ZOLOTAREV_ALT:0", {miz|forall a n.
-    coprime (a,n) ==> zolotarev (a,n) permutes {m | 0 < m /\ m < n}
-proof
+  ("@binding:Examples/zolotarev.ml:26:4:PERMUTES_ZOLOTAREV_ALT:0", {miz|proof
   let a n be num;
   assume coprime (a,n) [hyp];
   exists s.
@@ -104,10 +101,9 @@ proof
 qed by MATCH_MP_TAC PERMUTES_SUPERSET, sufficient;
 |miz}));;
 
-let PERMUTATION_ZOLOTAREV = Miz3_inline.prove
+let PERMUTATION_ZOLOTAREV = Miz3_inline.prove_block
  (`!a n. coprime(a,n) ==> permutation (zolotarev(a,n))`,
-  ("@binding:Examples/zolotarev.ml:34:4:PERMUTATION_ZOLOTAREV:0", {miz|forall a n. coprime (a,n) ==> permutation (zolotarev (a,n))
-proof
+  ("@binding:Examples/zolotarev.ml:34:4:PERMUTATION_ZOLOTAREV:0", {miz|proof
   let a n be num;
   assume coprime (a,n) [hyp];
   exists s. FINITE s /\ zolotarev (a,n) permutes s [sufficient]
@@ -137,12 +133,10 @@ let ZOLOTAREV_CONG = Miz3_inline.prove
 let zolotarevu = new_definition
  `zolotarevu(a,n) = \m. if coprime(m,n) /\ m < n then (a * m) MOD n else m`;;
 
-let PERMUTES_ZOLOTAREVU = Miz3_inline.prove
+let PERMUTES_ZOLOTAREVU = Miz3_inline.prove_block
  (`!a n. coprime(a,n)
          ==> (zolotarevu(a,n)) permutes {m | coprime(m,n) /\ m < n}`,
-  ("@binding:Examples/zolotarev.ml:59:4:PERMUTES_ZOLOTAREVU:0", {miz|!a n. (coprime (a,n)
-==> zolotarevu (a,n) permutes {m | coprime (m,n) /\ m < n})
-proof
+  ("@binding:Examples/zolotarev.ml:59:4:PERMUTES_ZOLOTAREVU:0", {miz|proof
   forall a n.
       coprime (a,n)
       ==> zolotarevu (a,n) permutes
@@ -256,10 +250,9 @@ qed by ONCE_REWRITE_TAC
   [SET_RULE `{x | P x /\ Q x} = {x | x IN {y | Q y} /\ P x}`], sufficient;
 |miz}));;
 
-let PERMUTATION_ZOLOTAREVU = Miz3_inline.prove
+let PERMUTATION_ZOLOTAREVU = Miz3_inline.prove_block
  (`!a n. coprime(a,n) ==> permutation (zolotarevu(a,n))`,
-  ("@binding:Examples/zolotarev.ml:73:4:PERMUTATION_ZOLOTAREVU:0", {miz|forall a n. coprime (a,n) ==> permutation (zolotarevu (a,n))
-proof
+  ("@binding:Examples/zolotarev.ml:73:4:PERMUTATION_ZOLOTAREVU:0", {miz|proof
   let a n be num;
   assume coprime (a,n) [hyp];
   exists s. FINITE s /\ zolotarevu (a,n) permutes s [sufficient]
@@ -811,10 +804,9 @@ qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,4;
 (* and the non-units, which are just the p^k cases multiplied by p.          *)
 (* ------------------------------------------------------------------------- *)
 
-let ZOLATAREV_EQ_ZOLATAREVU = Miz3_inline.prove
+let ZOLATAREV_EQ_ZOLATAREVU = Miz3_inline.prove_block
  (`!a p. prime p ==> zolotarev(a,p) = zolotarevu(a,p)`,
-  ("@binding:Examples/zolotarev.ml:130:4:ZOLATAREV_EQ_ZOLATAREVU:0", {miz|forall a p. prime p ==> zolotarev (a,p) = zolotarevu (a,p)
-proof
+  ("@binding:Examples/zolotarev.ml:130:4:ZOLATAREV_EQ_ZOLATAREVU:0", {miz|proof
   let a p be num;
   assume prime p [hyp];
   forall x.
@@ -870,10 +862,9 @@ proof
 qed by REWRITE_TAC [zolotarev; zolotarevu; FUN_EQ_THM], sufficient;
 |miz}));;
 
-let ZOLOTAREV_1 = Miz3_inline.prove
+let ZOLOTAREV_1 = Miz3_inline.prove_block
  (`!a. zolotarev(a,1) = I`,
-  ("@binding:Examples/zolotarev.ml:140:4:ZOLOTAREV_1:0", {miz|forall a. zolotarev (a,1) = I
-proof
+  ("@binding:Examples/zolotarev.ml:140:4:ZOLOTAREV_1:0", {miz|proof
   forall a x. zolotarev (a,1) x = x [sufficient]
   proof
     let a x be num;

@@ -12,10 +12,9 @@ prioritize_real();;
 (* A couple of basic lemmas about new-style sums.                            *)
 (* ------------------------------------------------------------------------- *)
 
-let SUM_DIFFS = Miz3_inline.prove
+let SUM_DIFFS = Miz3_inline.prove_block
  (`!a m n. m <= n + 1 ==> sum(m..n) (\i. a(i + 1) - a(i)) = a(n + 1) - a(m)`,
-  ("@binding:100/bernoulli.ml:15:4:SUM_DIFFS:0", {miz|!(a:num->real) (m:num) (n:num). (m <= n + 1 ==> sum (m..n) (\i. a (i + 1) - a i) = a (n + 1) - a m)
-proof
+  ("@binding:100/bernoulli.ml:15:4:SUM_DIFFS:0", {miz|proof
   let a be num->real;
   let m be num;
   m <= 0 + 1 ==> sum (m..0) (\i. a (i + 1) - a i) = a (0 + 1) - a m [base]
@@ -90,14 +89,11 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let DIFF_SUM = Miz3_inline.prove
+let DIFF_SUM = Miz3_inline.prove_block
  (`!f f' a b.
         (!k. a <= k /\ k <= b ==> ((\x. f x k) diffl f'(k)) x)
         ==> ((\x. sum(a..b) (f x)) diffl (sum(a..b) f')) x`,
-  ("@binding:100/bernoulli.ml:26:4:DIFF_SUM:0", {miz|parameter x be real;
-!(f:real->num->real) (f':num->real) (a:num) (b:num). ((forall k. a <= k /\ k <= b ==> ((\x. f x k) diffl f' k) x)
-==> ((\x. sum (a..b) (f x)) diffl sum (a..b) f') x)
-proof
+  ("@binding:100/bernoulli.ml:26:4:DIFF_SUM:0", {miz|proof
   let f be real->num->real;
   let f' be num->real;
   let a be num;
@@ -202,12 +198,10 @@ let bernoulli = define
 (* A slightly tidier-looking form of the recurrence.                         *)
 (* ------------------------------------------------------------------------- *)
 
-let BERNOULLI = Miz3_inline.prove
+let BERNOULLI = Miz3_inline.prove_block
  (`!n. sum(0..n) (\j. &(binom(n + 1,j)) * bernoulli j) =
        if n = 0 then &1 else &0`,
-  ("@binding:100/bernoulli.ml:50:4:BERNOULLI:0", {miz|!(n:num). (sum (0..n) (\j. &(binom (n + 1,j)) * bernoulli j) =
-(if n = 0 then &1 else &0))
-proof
+  ("@binding:100/bernoulli.ml:50:4:BERNOULLI:0", {miz|proof
   sum (0..0) (\j. &(binom (0 + 1,j)) * bernoulli j) =
   (if 0 = 0 then &1 else &0) [base] by REWRITE_TAC
     [bernoulli;
@@ -286,10 +280,9 @@ let bernpoly = new_definition
 (* The key derivative recurrence.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let DIFF_BERNPOLY = Miz3_inline.prove
+let DIFF_BERNPOLY = Miz3_inline.prove_block
  (`!n x. ((bernpoly (SUC n)) diffl (&(SUC n) * bernpoly n x)) x`,
-  ("@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0", {miz|forall n x. (bernpoly (SUC n) diffl &(SUC n) * bernpoly n x) x
-proof
+  ("@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0", {miz|proof
   let n be num;
   let x be real;
   forall k.
@@ -962,13 +955,10 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 (* Hence we get the main result.                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let SUM_OF_POWERS = Miz3_inline.prove
+let SUM_OF_POWERS = Miz3_inline.prove_block
  (`!n. sum(0..n) (\k. &k pow m) =
         (bernpoly(SUC m) (&n + &1) - bernpoly(SUC m) (&0)) / (&m + &1)`,
-  ("@binding:100/bernoulli.ml:135:4:SUM_OF_POWERS:0", {miz|parameter m be num;
-!(n:num). (sum (0..n) (\k. &k pow m) =
-(bernpoly (SUC m) (&n + &1) - bernpoly (SUC m) (&0)) / (&m + &1))
-proof
+  ("@binding:100/bernoulli.ml:135:4:SUM_OF_POWERS:0", {miz|proof
   let n be num;
   sum (0..n) (\k. &k pow m) * (&m + &1) =
   bernpoly (SUC m) (&n + &1) - bernpoly (SUC m) (&0) [sufficient]

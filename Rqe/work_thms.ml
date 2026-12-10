@@ -4379,16 +4379,38 @@ let INFERISIGN_ZERO_ZERO_NEG = prove_by_refinement(
 let BUTLAST_ID = prove_by_refinement(
   `!l. ~(l = []) ==> (APPEND (BUTLAST l) [LAST l] = l)`,
 (* {{{ Proof *)
-[
-  LIST_INDUCT_TAC;
-  REWRITE_TAC[];
-  DISCH_THEN (fun x -> ALL_TAC);
-  REWRITE_TAC[BUTLAST;APPEND;LAST;];
-  COND_CASES_TAC;
-  ASM_REWRITE_TAC[BUTLAST;APPEND;LAST;];
-  ASM_REWRITE_TAC[APPEND;];
-  ASM_MESON_TAC[];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:4360:4:BUTLAST_ID:0", {miz|!(l:(?208746)list). (~(l = []) ==> APPEND (BUTLAST l) [LAST l] = l)
+proof
+  ~(([] :(?208746)list) = ([] :(?208746)list))
+  ==> APPEND (BUTLAST ([] :(?208746)list)) [LAST ([] :(?208746)list)] =
+      ([] :(?208746)list) [base] by REWRITE_TAC [];
+  now [step]
+    let h be ?208746;
+    let t be (?208746)list;
+    assume ~(t = []) ==> APPEND (BUTLAST t) [LAST t] = t [hyp];
+    thus ~(CONS h t = [])
+    ==> APPEND (BUTLAST (CONS h t)) [LAST (CONS h t)] = CONS h t
+    proof
+      APPEND (BUTLAST (CONS h t)) [LAST (CONS h t)] = CONS h t [sufficient]
+      proof
+        APPEND (if t = [] then [] else CONS h (BUTLAST t))
+        [if t = [] then h else LAST t] =
+        CONS h t [sufficient2]
+        proof
+          now [first]
+            assume (t = []) [hyp2];
+            thus APPEND [] [if true then h else LAST t] = CONS h t by ASM_REWRITE_TAC [BUTLAST; APPEND; LAST], hyp2;
+          end;
+          now [second]
+            assume ~(t = []) [hyp3];
+            thus APPEND (CONS h (BUTLAST t)) [if false then h else LAST t] = CONS h t by (ASM_REWRITE_TAC [APPEND] THEN ASM_MESON_TAC []), hyp, hyp3;
+          end;
+        qed by COND_CASES_TAC, hyp, first, second;
+      qed by REWRITE_TAC [BUTLAST; APPEND; LAST], sufficient2;
+    qed by DISCH_THEN (fun x -> ALL_TAC), hyp, sufficient;
+  end;
+qed by LIST_INDUCT_TAC, base, step;
+|miz}))]);;
 (* }}} *)
 
 let BUTLAST_ID = prove_by_refinement(

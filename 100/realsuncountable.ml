@@ -104,24 +104,19 @@ let BINARY_DIV_POW2 = Miz3_inline.prove
 !(n:num). (nsum (0..n) (\i. if b i then 2 EXP i else 0) DIV 2 EXP SUC n = 0) by SIMP_TAC [ADD1; DIV_LT; BINARY_BOUND];
 |miz}));;
 
-let PLUS_MOD_REFL = Miz3_inline.prove
+let PLUS_MOD_REFL = Miz3_inline.prove_block
  (`!a b. ~(b = 0) ==> (a + b) MOD b = a MOD b`,
-  ("@binding:100/realsuncountable.ml:34:4:PLUS_MOD_REFL:0", {miz|forall a b. ~(b = 0) ==> (a + b) MOD b = a MOD b
-proof
+  ("@binding:100/realsuncountable.ml:34:4:PLUS_MOD_REFL:0", {miz|proof
   let a b be num;
   assume ~(b = 0) [hyp];
   exists q. a + b = a + q * b [sufficient] by MESON_TAC [MULT_CLAUSES], hyp;
 qed by MATCH_MP_TAC MOD_EQ, sufficient;
 |miz}));;
 
-let BINARY_PLUS_DIV_POW2 = Miz3_inline.prove
+let BINARY_PLUS_DIV_POW2 = Miz3_inline.prove_block
  (`!n. (nsum(0..n) (\i. if b(i) then 2 EXP i else 0) + 2 EXP (SUC n))
        DIV (2 EXP (SUC n)) = 1`,
-  ("@binding:100/realsuncountable.ml:38:4:BINARY_PLUS_DIV_POW2:0", {miz|parameter b be num->bool;
-!(n:num). ((nsum (0..n) (\i. if b i then 2 EXP i else 0) + 2 EXP SUC n) DIV
-2 EXP SUC n =
-1)
-proof
+  ("@binding:100/realsuncountable.ml:38:4:BINARY_PLUS_DIV_POW2:0", {miz|proof
   let n be num;
   exists r.
       nsum (0..n) (\i. if b i then 2 EXP i else 0) + 2 EXP SUC n =
@@ -526,10 +521,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),4,5;
 |miz}));;
 
-let COUNTABLE_REPEATING = Miz3_inline.prove
+let COUNTABLE_REPEATING = Miz3_inline.prove_block
  (`countable repeating`,
-  ("@binding:100/realsuncountable.ml:65:4:COUNTABLE_REPEATING:0", {miz|countable repeating
-proof
+  ("@binding:100/realsuncountable.ml:65:4:COUNTABLE_REPEATING:0", {miz|proof
   repeating <=_c (:num) [sufficient]
   proof
     repeating <=_c (:num) *_c (:num) /\ (:num) *_c (:num) <=_c (:num) [sufficient2]
@@ -719,10 +713,9 @@ qed by REWRITE_TAC [countable], sufficient;
 let canonical = new_definition
  `canonical = {s:num->bool | !n. ?m. m >= n /\ ~(s m)}`;;
 
-let UNCOUNTABLE_CANONICAL = Miz3_inline.prove
+let UNCOUNTABLE_CANONICAL = Miz3_inline.prove_block
  (`~countable canonical`,
-  ("@binding:100/realsuncountable.ml:97:4:UNCOUNTABLE_CANONICAL:0", {miz|~countable canonical
-proof
+  ("@binding:100/realsuncountable.ml:97:4:UNCOUNTABLE_CANONICAL:0", {miz|proof
   ~(canonical <=_c (:num)) [sufficient]
   proof
     now [sufficient2]
@@ -784,11 +777,9 @@ needs "Library/analysis.ml";;
 
 prioritize_real();;
 
-let SUM_BINSEQUENCE_LBOUND = Miz3_inline.prove
+let SUM_BINSEQUENCE_LBOUND = Miz3_inline.prove_block
  (`!m n. &0 <= sum(m,n) (\i. if s(i) then inv(&2 pow i) else &0)`,
-  ("@binding:100/realsuncountable.ml:129:4:SUM_BINSEQUENCE_LBOUND:0", {miz|parameter s be num->bool;
-forall m n. &0 <= sum (m,n) (\i. if s i then inv (&2 pow i) else &0)
-proof
+  ("@binding:100/realsuncountable.ml:129:4:SUM_BINSEQUENCE_LBOUND:0", {miz|proof
   forall n. &0 <= (\i. if s i then inv (&2 pow i) else &0) n [sufficient]
   proof
     let n be num;
@@ -804,13 +795,10 @@ proof
 qed by MATCH_MP_TAC SUM_POS, sufficient;
 |miz}));;
 
-let SUM_BINSEQUENCE_UBOUND_SHARP = Miz3_inline.prove
+let SUM_BINSEQUENCE_UBOUND_SHARP = Miz3_inline.prove_block
  (`!s m n. sum(m,n) (\i. if s(i) then inv(&2 pow i) else &0)
              <= &2 / &2 pow m - &2 / &2 pow (m + n)`,
-  ("@binding:100/realsuncountable.ml:135:4:SUM_BINSEQUENCE_UBOUND_SHARP:0", {miz|forall s m n.
-    sum (m,n) (\i. if s i then inv (&2 pow i) else &0) <=
-    &2 / &2 pow m - &2 / &2 pow (m + n)
-proof
+  ("@binding:100/realsuncountable.ml:135:4:SUM_BINSEQUENCE_UBOUND_SHARP:0", {miz|proof
   let s be num->bool;
   let m be num;
   sum (m,0) (\i. if s i then inv (&2 pow i) else &0) <=
@@ -850,10 +838,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUMMABLE_BINSEQUENCE = Miz3_inline.prove
+let SUMMABLE_BINSEQUENCE = Miz3_inline.prove_block
  (`!s. summable (\i. if s(i) then inv(&2 pow i) else &0)`,
-  ("@binding:100/realsuncountable.ml:147:4:SUMMABLE_BINSEQUENCE:0", {miz|forall s. summable (\i. if s i then inv (&2 pow i) else &0)
-proof
+  ("@binding:100/realsuncountable.ml:147:4:SUMMABLE_BINSEQUENCE:0", {miz|proof
   let s be num->bool;
   convergent (\n. sum (0,n) (\i. if s i then inv (&2 pow i) else &0)) [sufficient]
   proof
@@ -939,11 +926,9 @@ let SUMS_BINSEQUENCE = Miz3_inline.prove
 suminf (\i. if s i then inv (&2 pow i) else &0)) by SIMP_TAC [SUMMABLE_SUM; SUMMABLE_BINSEQUENCE];
 |miz}));;
 
-let SUM_BINSEQUENCE_UBOUND_LE = Miz3_inline.prove
+let SUM_BINSEQUENCE_UBOUND_LE = Miz3_inline.prove_block
  (`!s m n. sum(m,n) (\i. if s(i) then inv(&2 pow i) else &0) <= &2 / &2 pow m`,
-  ("@binding:100/realsuncountable.ml:169:4:SUM_BINSEQUENCE_UBOUND_LE:0", {miz|forall s m n.
-    sum (m,n) (\i. if s i then inv (&2 pow i) else &0) <= &2 / &2 pow m
-proof
+  ("@binding:100/realsuncountable.ml:169:4:SUM_BINSEQUENCE_UBOUND_LE:0", {miz|proof
   (forall s m n.
        sum (m,n) (\i. if s i then inv (&2 pow i) else &0) <=
        &2 / &2 pow m - &2 / &2 pow (m + n))
@@ -969,20 +954,13 @@ qed by MP_TAC SUM_BINSEQUENCE_UBOUND_SHARP, sufficient;
 (* The main injection and hence main theorem.                                *)
 (* ------------------------------------------------------------------------- *)
 
-let SUMINF_INJ_LEMMA = Miz3_inline.prove
+let SUMINF_INJ_LEMMA = Miz3_inline.prove_block
  (`!s t n. ~(s n) /\ t n /\
            (!m. m < n ==> (s(m) <=> t(m))) /\
            (!n. ?m. m >= n /\ ~(s m))
            ==> suminf(\n. if s n then inv (&2 pow n) else &0)
                 < suminf(\n. if t n then inv (&2 pow n) else &0)`,
-  ("@binding:100/realsuncountable.ml:180:4:SUMINF_INJ_LEMMA:0", {miz|forall s t n.
-    ~s n /\
-    t n /\
-    (forall m. m < n ==> (s m <=> t m)) /\
-    (forall n. exists m. m >= n /\ ~s m)
-    ==> suminf (\n. if s n then inv (&2 pow n) else &0) <
-        suminf (\n. if t n then inv (&2 pow n) else &0)
-proof
+  ("@binding:100/realsuncountable.ml:180:4:SUMINF_INJ_LEMMA:0", {miz|proof
   let s t be num->bool;
   let n be num;
   assume ~s n /\
@@ -1251,10 +1229,9 @@ proof
 qed by MATCH_MP_TAC REAL_LTE_TRANS, sufficient;
 |miz}));;
 
-let UNCOUNTABLE_REALS = Miz3_inline.prove
+let UNCOUNTABLE_REALS = Miz3_inline.prove_block
  (`~countable(UNIV:real->bool)`,
-  ("@binding:100/realsuncountable.ml:237:4:UNCOUNTABLE_REALS:0", {miz|~countable (:real)
-proof
+  ("@binding:100/realsuncountable.ml:237:4:UNCOUNTABLE_REALS:0", {miz|proof
   ~countable canonical ==> ~countable (:real) [sufficient]
   proof
     countable (:real) ==> countable canonical [sufficient2]

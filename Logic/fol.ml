@@ -459,7 +459,15 @@ let new_nested_recursive_definition ax tm =
 (* Standard consequences.                                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let term_INJ = prove_constructors_injective term_RECURSION;;
+let term_INJ = (Miz3_inline.theorem "@binding:Logic/fol.ml:82:4:term_INJ:0" {miz|(!(v:num) (v':num).
+     ((V:num->term) (v:num) = (V:num->term) (v':num)) =
+     (v:num) =
+     (v':num)) /\
+(!(s:num) (l:(term)list) (s':num) (l':(term)list).
+     ((Fn:num->(term)list->term) (s:num) (l:(term)list) =
+      (Fn:num->(term)list->term) (s':num) (l':(term)list)) =
+     ((s:num) = (s':num) /\ (l:(term)list) = (l':(term)list))) [1] by ACCEPT_TAC (prove_constructors_injective term_RECURSION);
+|miz});;
 
 let term_DISTINCT = (Miz3_inline.theorem "@binding:Logic/fol.ml:84:4:term_DISTINCT:0" {miz|!(v:num) (s':num) (l':(term)list).
     ~((V:num->term) (v:num) =
@@ -484,7 +492,18 @@ let form_INDUCTION,form_RECURSION =
                     | --> form form
                     | !! num form";;
 
-let form_INJ = prove_constructors_injective form_RECURSION;;
+let form_INJ = (Miz3_inline.theorem "@binding:Logic/fol.ml:100:4:form_INJ:0" {miz|(!(a0:num) (a1:(term)list) (a0':num) (a1':(term)list).
+     ((Atom:num->(term)list->form) (a0:num) (a1:(term)list) =
+      (Atom:num->(term)list->form) (a0':num) (a1':(term)list)) =
+     ((a0:num) = (a0':num) /\ (a1:(term)list) = (a1':(term)list))) /\
+(!(a0:form) (a1:form) (a0':form) (a1':form).
+     ((a0:form) --> (a1:form) = (a0':form) --> (a1':form)) =
+     ((a0:form) = (a0':form) /\ (a1:form) = (a1':form))) /\
+(!(a0:num) (a1:form) (a0':num) (a1':form).
+     ((!! :num->form->form) (a0:num) (a1:form) =
+      (!! :num->form->form) (a0':num) (a1':form)) =
+     ((a0:num) = (a0':num) /\ (a1:form) = (a1':form))) [1] by ACCEPT_TAC (prove_constructors_injective form_RECURSION);
+|miz});;
 
 let form_DISTINCT = (Miz3_inline.theorem "@binding:Logic/fol.ml:102:4:form_DISTINCT:0" {miz|(!(a0':num) (a1':(term)list).
      ~((False:form) =

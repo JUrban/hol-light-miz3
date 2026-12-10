@@ -51,28 +51,146 @@ let positive = new_definition
 let negate = new_definition
   `~~p = if negative p then @q. (Not q = p) else Not p`;;
 
-let PHOLDS_NEGATE = prove
+let PHOLDS_NEGATE = Miz3_inline.prove
  (`pholds d (~~p) <=> ~(pholds d p)`,
-  REWRITE_TAC[negate] THEN
-  COND_CASES_TAC THEN REWRITE_TAC[PHOLDS] THEN
-  POP_ASSUM(CHOOSE_THEN SUBST1_TAC o REWRITE_RULE[negative]) THEN
-  REWRITE_TAC[Not_DEF; form_INJ; SELECT_REFL; PHOLDS]);;
+  ("@binding:Logic/resolution.ml:43:4:PHOLDS_NEGATE:0", {miz|parameter d be form->bool;
+parameter p be form;
+(pholds:(form->bool)->form->bool) (d:form->bool)
+((~~ :form->form) (p:form)) =
+~(pholds:(form->bool)->form->bool) (d:form->bool) (p:form) [1]
+proof
+  (negative:form->bool) (p:form)
+  ==> (pholds:(form->bool)->form->bool) (d:form->bool)
+      (@(q:form). (Not:form->form) (q:form) = (p:form)) =
+      ~(pholds:(form->bool)->form->bool) (d:form->bool) (p:form) [2]
+  proof
+    assume (negative:form->bool) (p:form) [3];
+    !(q:form).
+        (pholds:(form->bool)->form->bool) (d:form->bool)
+        (@(q':form).
+             (Not:form->form) (q':form) = (Not:form->form) (q:form)) =
+        ~(pholds:(form->bool)->form->bool) (d:form->bool)
+         ((Not:form->form) (q:form)) [4]
+    proof
+      let q be form;
+    qed from REWRITE_TAC [Not_DEF; form_INJ; SELECT_REFL; PHOLDS];
+    (pholds:(form->bool)->form->bool) (d:form->bool)
+    (@(q:form). (Not:form->form) (q:form) = (p:form)) =
+    ~(pholds:(form->bool)->form->bool) (d:form->bool) (p:form) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [negative]))),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [PHOLDS]),3,5;
+  ~(negative:form->bool) (p:form)
+  ==> (pholds:(form->bool)->form->bool) (d:form->bool)
+      ((Not:form->form) (p:form)) =
+      ~(pholds:(form->bool)->form->bool) (d:form->bool) (p:form) [6]
+  proof
+    assume ~(negative:form->bool) (p:form) [7];
+  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [PHOLDS]),7;
+  (pholds:(form->bool)->form->bool) (d:form->bool)
+  (if (negative:form->bool) (p:form)
+   then @(q:form). (Not:form->form) (q:form) = (p:form)
+   else (Not:form->form) (p:form)) =
+  ~(pholds:(form->bool)->form->bool) (d:form->bool) (p:form) [8]
+    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [negate]),8;
+|miz}));;
 
-let HOLDS_NEGATE = prove
+let HOLDS_NEGATE = Miz3_inline.prove
  (`holds M v (~~p) <=> ~(holds M v p)`,
-  REWRITE_TAC[negate] THEN
-  COND_CASES_TAC THEN REWRITE_TAC[HOLDS] THEN
-  POP_ASSUM(CHOOSE_THEN SUBST1_TAC o REWRITE_RULE[negative]) THEN
-  REWRITE_TAC[Not_DEF; form_INJ; SELECT_REFL; HOLDS]);;
+  ("@binding:Logic/resolution.ml:50:4:HOLDS_NEGATE:0", {miz|parameter M be (?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool);
+parameter v be num->?215461;
+parameter p be form;
+(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+(M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+(v:num->?215461)
+((~~ :form->form) (p:form)) =
+~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+ (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+ (v:num->?215461)
+ (p:form) [1]
+proof
+  (negative:form->bool) (p:form)
+  ==> (holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+      (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+      (v:num->?215461)
+      (@(q:form). (Not:form->form) (q:form) = (p:form)) =
+      ~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+       (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+       (v:num->?215461)
+       (p:form) [2]
+  proof
+    assume (negative:form->bool) (p:form) [3];
+    !(q:form).
+        (holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+        (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+        (v:num->?215461)
+        (@(q':form).
+             (Not:form->form) (q':form) = (Not:form->form) (q:form)) =
+        ~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+         (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+         (v:num->?215461)
+         ((Not:form->form) (q:form)) [4]
+    proof
+      let q be form;
+    qed from REWRITE_TAC [Not_DEF; form_INJ; SELECT_REFL; HOLDS];
+    (holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+    (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+    (v:num->?215461)
+    (@(q:form). (Not:form->form) (q:form) = (p:form)) =
+    ~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+     (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+     (v:num->?215461)
+     (p:form) [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [negative]))),3,4;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [HOLDS]),3,5;
+  ~(negative:form->bool) (p:form)
+  ==> (holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+      (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+      (v:num->?215461)
+      ((Not:form->form) (p:form)) =
+      ~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+       (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+       (v:num->?215461)
+       (p:form) [6]
+  proof
+    assume ~(negative:form->bool) (p:form) [7];
+  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [HOLDS]),7;
+  (holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+  (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+  (v:num->?215461)
+  (if (negative:form->bool) (p:form)
+   then @(q:form). (Not:form->form) (q:form) = (p:form)
+   else (Not:form->form) (p:form)) =
+  ~(holds:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool)->(num->?215461)->form->bool)
+   (M:(?215461->bool)#(num->(?215461)list->?215461)#(num->(?215461)list->bool))
+   (v:num->?215461)
+   (p:form) [8] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [negate]),8;
+|miz}));;
 
-let NEGATE_NEG = prove
+let NEGATE_NEG = Miz3_inline.prove
  (`~~(Not p) = p`,
-  REWRITE_TAC[negate; negative; Not_DEF; form_INJ; GSYM EXISTS_REFL]);;
+  ("@binding:Logic/resolution.ml:57:4:NEGATE_NEG:0", {miz|parameter p be form;
+~~ (Not p) = p by REWRITE_TAC [negate; negative; Not_DEF; form_INJ; GSYM EXISTS_REFL];
+|miz}));;
 
-let NEGATE_ATOM = prove
+let NEGATE_ATOM = Miz3_inline.prove
  (`!p. atom p ==> (~~p = Not p)`,
-  MATCH_MP_TAC form_INDUCTION THEN REWRITE_TAC[atom] THEN
-  REWRITE_TAC[negate; negative; Not_DEF; form_DISTINCT]);;
+  ("@binding:Logic/resolution.ml:61:4:NEGATE_ATOM:0", {miz|forall p. atom p ==> ~~ p = Not p
+proof
+  (atom False ==> ~~ False = Not False) /\
+  (forall a0 a1.
+       atom (Atom a0 a1) ==> ~~ (Atom a0 a1) = Not (Atom a0 a1)) /\
+  (forall a0 a1.
+       (atom a0 ==> ~~ a0 = Not a0) /\ (atom a1 ==> ~~ a1 = Not a1)
+       ==> atom (a0 --> a1)
+       ==> ~~ (a0 --> a1) = Not (a0 --> a1)) /\
+  (forall a0 a1.
+       (atom a1 ==> ~~ a1 = Not a1)
+       ==> atom (!! a0 a1)
+       ==> ~~ (!! a0 a1) = Not (!! a0 a1)) [sufficient] by REWRITE_TAC [atom; negate; negative; Not_DEF; form_DISTINCT];
+qed by MATCH_MP_TAC form_INDUCTION, sufficient;
+|miz}));;
 
 let NEGATE_REFL = Miz3_inline.prove
  (`!p. ~(~~p = p)`,
@@ -5850,13 +5968,37 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),12;
 |miz}));;
 
-let FORMSUBST_NEGATE = prove
+let FORMSUBST_NEGATE = Miz3_inline.prove
  (`!p i. formsubst i (~~p) = ~~(formsubst i p)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[negate; NEGATIVE_FORMSUBST] THEN
-  COND_CASES_TAC THEN REWRITE_TAC[Not_DEF; formsubst] THEN
-  FIRST_ASSUM(X_CHOOSE_THEN `q:form` SUBST1_TAC o
-    GEN_REWRITE_RULE I [negative]) THEN
-  REWRITE_TAC[Not_DEF; form_INJ; formsubst]);;
+  ("@binding:Logic/resolution.ml:435:4:FORMSUBST_NEGATE:0", {miz|forall p i. formsubst i (~~ p) = ~~ (formsubst i p)
+proof
+  let p be form;
+  let i be num->term;
+  formsubst i (if negative p then @q. Not q = p else Not p) =
+  (if negative p then @q. Not q = formsubst i p else Not (formsubst i p)) [sufficient]
+  proof
+    cases;
+    suppose negative p [case_hyp];
+      formsubst i (@q. Not q = p) =
+      (if true then @q. Not q = formsubst i p else Not (formsubst i p)) [reduced]
+      proof
+        formsubst i (@q. q --> False = p) = (@q. q --> False = formsubst i p) [sufficient2]
+        proof
+          now [sufficient3]
+            let q be form;
+            thus formsubst i (@q'. q' --> False = Not q) =
+            (@q'. q' --> False = formsubst i (Not q)) by REWRITE_TAC [Not_DEF; form_INJ; formsubst];
+          end;
+        qed by FIRST_ASSUM
+          ((o) (X_CHOOSE_THEN `q:form` SUBST1_TAC)
+             (GEN_REWRITE_RULE I [negative])), case_hyp, sufficient3;
+      qed by REWRITE_TAC [Not_DEF; formsubst], sufficient2;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~negative p [case_hyp2];
+    qed by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [Not_DEF; formsubst]), case_hyp2;
+  end;
+qed by REWRITE_TAC [negate; NEGATIVE_FORMSUBST], sufficient;
+|miz}));;
 
 let FORMSUBST_ATOM = Miz3_inline.prove
  (`!p i. atom (formsubst i p) = atom p`,
@@ -6414,12 +6556,28 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [literal]),2;
 |miz}));;
 
-let QFREE_NEGATE = prove
+let QFREE_NEGATE = Miz3_inline.prove
  (`!p. qfree(~~p) = qfree p`,
-  GEN_TAC THEN REWRITE_TAC[negate] THEN
-  COND_CASES_TAC THEN REWRITE_TAC[QFREE_NOT] THEN
-  FIRST_ASSUM(CHOOSE_THEN SUBST1_TAC o GEN_REWRITE_RULE I [negative]) THEN
-  REWRITE_TAC[QFREE_NOT; Not_DEF; form_INJ]);;
+  ("@binding:Logic/resolution.ml:479:4:QFREE_NEGATE:0", {miz|forall p. qfree (~~ p) <=> qfree p
+proof
+  let p be form;
+  qfree (if negative p then @q. Not q = p else Not p) <=> qfree p [sufficient]
+  proof
+    cases;
+    suppose negative p [case_hyp];
+      qfree (@q. Not q = p) <=> qfree p [reduced]
+      proof
+        now [sufficient2]
+          let q be form;
+          thus qfree (@q'. Not q' = Not q) <=> qfree (Not q) by REWRITE_TAC [QFREE_NOT; Not_DEF; form_INJ];
+        end;
+      qed by FIRST_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (GEN_REWRITE_RULE I [negative])), case_hyp, sufficient2;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~negative p [case_hyp2];
+    qed by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [QFREE_NOT]), case_hyp2;
+  end;
+qed by REWRITE_TAC [negate], sufficient;
+|miz}));;
 
 let LIFTING_LEMMA = Miz3_inline.prove
  (`!A B A' B' C' p.

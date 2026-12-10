@@ -113,96 +113,71 @@ let AND_FORALL_CONV = CONV_OF_THM AND_FORALL_THM;;
 (* The slew of named tautologies.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let AND1_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:116:4:AND1_THM:0" {miz|!(t1:bool) (t2:bool). (t1:bool) /\ (t2:bool) ==> (t1:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 /\\ t2 ==> t1"));
+let AND1_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:116:4:AND1_THM:0" {miz|forall t1 t2. t1 /\ t2 ==> t1 by TAUT;
 |miz});;
 
-let AND2_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:118:4:AND2_THM:0" {miz|!(t1:bool) (t2:bool). (t1:bool) /\ (t2:bool) ==> (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 /\\ t2 ==> t2"));
+let AND2_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:118:4:AND2_THM:0" {miz|forall t1 t2. t1 /\ t2 ==> t2 by TAUT;
 |miz});;
 
-let AND_IMP_INTRO = (Miz3_inline.theorem "@binding:100/ramsey.ml:120:4:AND_IMP_INTRO:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
-    (t1:bool)
-    ==> (t2:bool)
-    ==> (t3:bool) = (t1:bool) /\ (t2:bool)
-    ==> (t3:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. t1 ==> t2 ==> t3 = t1 /\\ t2 ==> t3"));
+let AND_IMP_INTRO = (Miz3_inline.theorem "@binding:100/ramsey.ml:120:4:AND_IMP_INTRO:0" {miz|forall t1 t2 t3. t1 ==> t2 ==> (t3 <=> t1) /\ t2 ==> t3 by TAUT;
 |miz});;
 
-let AND_INTRO_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:122:4:AND_INTRO_THM:0" {miz|!(t1:bool) (t2:bool).
-    (t1:bool) ==> (t2:bool) ==> (t1:bool) /\ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t2 ==> t1 /\\ t2"));
+let AND_INTRO_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:122:4:AND_INTRO_THM:0" {miz|forall t1 t2. t1 ==> t2 ==> t1 /\ t2 by TAUT;
 |miz});;
 
-let BOOL_EQ_DISTINCT = (Miz3_inline.theorem "@binding:100/ramsey.ml:124:4:BOOL_EQ_DISTINCT:0" {miz|~((T:bool) = (F:bool)) /\ ~((F:bool) = (T:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "~(T <=> F) /\\ ~(F <=> T)"));
+let BOOL_EQ_DISTINCT = (Miz3_inline.theorem "@binding:100/ramsey.ml:124:4:BOOL_EQ_DISTINCT:0" {miz|~(true <=> false) /\ ~(false <=> true) by TAUT;
 |miz});;
 
-let EQ_EXPAND = (Miz3_inline.theorem "@binding:100/ramsey.ml:126:4:EQ_EXPAND:0" {miz|!(t1:bool) (t2:bool).
-    ((t1:bool) = (t2:bool)) =
-    ((t1:bool) /\ (t2:bool) \/ ~(t1:bool) /\ ~(t2:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2) <=> t1 /\\ t2 \\/ ~t1 /\\ ~t2"));
+let EQ_EXPAND = (Miz3_inline.theorem "@binding:100/ramsey.ml:126:4:EQ_EXPAND:0" {miz|forall t1 t2. (t1 <=> t2) <=> t1 /\ t2 \/ ~t1 /\ ~t2 by TAUT;
 |miz});;
 
-let EQ_IMP_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:128:4:EQ_IMP_THM:0" {miz|!(t1:bool) (t2:bool).
-    ((t1:bool) = (t2:bool)) =
-    (((t1:bool) ==> (t2:bool)) /\ ((t2:bool) ==> (t1:bool))) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2) <=> (t1 ==> t2) /\\ (t2 ==> t1)"));
+let EQ_IMP_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:128:4:EQ_IMP_THM:0" {miz|forall t1 t2. (t1 <=> t2) <=> (t1 ==> t2) /\ (t2 ==> t1) by TAUT;
 |miz});;
 
-let FALSITY = (Miz3_inline.theorem "@binding:100/ramsey.ml:130:4:FALSITY:0" {miz|!(t:bool). (F:bool) ==> (t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. F ==> t"));
+let FALSITY = (Miz3_inline.theorem "@binding:100/ramsey.ml:130:4:FALSITY:0" {miz|forall t. false ==> t by TAUT;
 |miz});;
 
-let F_IMP = (Miz3_inline.theorem "@binding:100/ramsey.ml:132:4:F_IMP:0" {miz|!(t:bool). ~(t:bool) ==> (t:bool) ==> (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. ~t ==> t ==> F"));
+let F_IMP = (Miz3_inline.theorem "@binding:100/ramsey.ml:132:4:F_IMP:0" {miz|forall t. ~t ==> t ==> false by TAUT;
 |miz});;
 
-let IMP_DISJ_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:134:4:IMP_DISJ_THM:0" {miz|!(t1:bool) (t2:bool).
-    ((t1:bool) ==> (t2:bool)) = (~(t1:bool) \/ (t2:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t2 <=> ~t1 \\/ t2"));
+let IMP_DISJ_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:134:4:IMP_DISJ_THM:0" {miz|forall t1 t2. t1 ==> t2 <=> ~t1 \/ t2 by TAUT;
 |miz});;
 
-let IMP_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:136:4:IMP_F:0" {miz|!(t:bool). ((t:bool) ==> (F:bool)) ==> ~(t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. (t ==> F) ==> ~t"));
+let IMP_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:136:4:IMP_F:0" {miz|forall t. (t ==> false) ==> ~t by TAUT;
 |miz});;
 
-let IMP_F_EQ_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:138:4:IMP_F_EQ_F:0" {miz|!(t:bool). ((t:bool) ==> (F:bool)) = (t:bool) = (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. t ==> F <=> (t <=> F)"));
+let IMP_F_EQ_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:138:4:IMP_F_EQ_F:0" {miz|forall t. t ==> false <=> t <=> false by TAUT;
 |miz});;
 
-let LEFT_AND_OVER_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:140:4:LEFT_AND_OVER_OR:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
-    ((t1:bool) /\ ((t2:bool) \/ (t3:bool))) =
-    ((t1:bool) /\ (t2:bool) \/ (t1:bool) /\ (t3:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. t1 /\\ (t2 \\/ t3) <=> t1 /\\ t2 \\/ t1 /\\ t3"));
+let LEFT_AND_OVER_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:140:4:LEFT_AND_OVER_OR:0" {miz|forall t1 t2 t3. t1 /\ (t2 \/ t3) <=> t1 /\ t2 \/ t1 /\ t3 by TAUT;
 |miz});;
 
-let LEFT_OR_OVER_AND = (Miz3_inline.theorem "@binding:100/ramsey.ml:143:4:LEFT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
-    ((t1:bool) \/ (t2:bool) /\ (t3:bool)) =
-    (((t1:bool) \/ (t2:bool)) /\ ((t1:bool) \/ (t3:bool))) [1] by ACCEPT_TAC (TAUT
-  (parse_term "!t1 t2 t3. t1 \\/ t2 /\\ t3 <=> (t1 \\/ t2) /\\ (t1 \\/ t3)"));
+let LEFT_OR_OVER_AND = (Miz3_inline.theorem "@binding:100/ramsey.ml:143:4:LEFT_OR_OVER_AND:0" {miz|forall t1 t2 t3. t1 \/ t2 /\ t3 <=> (t1 \/ t2) /\ (t1 \/ t3) by TAUT;
 |miz});;
 
 let NOT_AND = (Miz3_inline.theorem "@binding:100/ramsey.ml:146:4:NOT_AND:0" {miz|parameter t be bool;
-~((t:bool) /\ ~(t:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "~(t /\\ ~t)"));
+~(t /\ ~t) by TAUT;
 |miz});;
 
-let NOT_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:148:4:NOT_F:0" {miz|!(t:bool). ~(t:bool) ==> (t:bool) = (F:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t. ~t ==> (t <=> F)"));
+let NOT_F = (Miz3_inline.theorem "@binding:100/ramsey.ml:148:4:NOT_F:0" {miz|forall t. ~t ==> (t <=> false) by TAUT;
 |miz});;
 
-let OR_ELIM_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:150:4:OR_ELIM_THM:0" {miz|!(t:bool) (t1:bool) (t2:bool).
-    (t1:bool) \/ (t2:bool)
-    ==> ((t1:bool) ==> (t:bool))
-    ==> ((t2:bool) ==> (t:bool))
-    ==> (t:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t t1 t2. t1 \\/ t2 ==> (t1 ==> t) ==> (t2 ==> t) ==> t"));
+let OR_ELIM_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:150:4:OR_ELIM_THM:0" {miz|forall t t1 t2. t1 \/ t2 ==> (t1 ==> t) ==> (t2 ==> t) ==> t by TAUT;
 |miz});;
 
-let OR_IMP_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:153:4:OR_IMP_THM:0" {miz|!(t1:bool) (t2:bool).
-    ((t1:bool) = ((t2:bool) \/ (t1:bool))) = ((t2:bool) ==> (t1:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. (t1 <=> t2 \\/ t1) <=> t2 ==> t1"));
+let OR_IMP_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:153:4:OR_IMP_THM:0" {miz|forall t1 t2. (t1 <=> t2 \/ t1) <=> t2 ==> t1 by TAUT;
 |miz});;
 
-let OR_INTRO_THM1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:155:4:OR_INTRO_THM1:0" {miz|!(t1:bool) (t2:bool). (t1:bool) ==> (t1:bool) \/ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t1 ==> t1 \\/ t2"));
+let OR_INTRO_THM1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:155:4:OR_INTRO_THM1:0" {miz|forall t1 t2. t1 ==> t1 \/ t2 by TAUT;
 |miz});;
 
-let OR_INTRO_THM2 = (Miz3_inline.theorem "@binding:100/ramsey.ml:157:4:OR_INTRO_THM2:0" {miz|!(t1:bool) (t2:bool). (t2:bool) ==> (t1:bool) \/ (t2:bool) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2. t2 ==> t1 \\/ t2"));
+let OR_INTRO_THM2 = (Miz3_inline.theorem "@binding:100/ramsey.ml:157:4:OR_INTRO_THM2:0" {miz|forall t1 t2. t2 ==> t1 \/ t2 by TAUT;
 |miz});;
 
-let RIGHT_AND_OVER_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:159:4:RIGHT_AND_OVER_OR:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
-    (((t2:bool) \/ (t3:bool)) /\ (t1:bool)) =
-    ((t2:bool) /\ (t1:bool) \/ (t3:bool) /\ (t1:bool)) [1] by ACCEPT_TAC (TAUT (parse_term "!t1 t2 t3. (t2 \\/ t3) /\\ t1 <=> t2 /\\ t1 \\/ t3 /\\ t1"));
+let RIGHT_AND_OVER_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:159:4:RIGHT_AND_OVER_OR:0" {miz|forall t1 t2 t3. (t2 \/ t3) /\ t1 <=> t2 /\ t1 \/ t3 /\ t1 by TAUT;
 |miz});;
 
-let RIGHT_OR_OVER_AND = (Miz3_inline.theorem "@binding:100/ramsey.ml:162:4:RIGHT_OR_OVER_AND:0" {miz|!(t1:bool) (t2:bool) (t3:bool).
-    ((t2:bool) /\ (t3:bool) \/ (t1:bool)) =
-    (((t2:bool) \/ (t1:bool)) /\ ((t3:bool) \/ (t1:bool))) [1] by ACCEPT_TAC (TAUT
-  (parse_term "!t1 t2 t3. t2 /\\ t3 \\/ t1 <=> (t2 \\/ t1) /\\ (t3 \\/ t1)"));
+let RIGHT_OR_OVER_AND = (Miz3_inline.theorem "@binding:100/ramsey.ml:162:4:RIGHT_OR_OVER_AND:0" {miz|forall t1 t2 t3. t2 /\ t3 \/ t1 <=> (t2 \/ t1) /\ (t3 \/ t1) by TAUT;
 |miz});;
 
 (* ------------------------------------------------------------------------- *)
@@ -813,228 +788,185 @@ let MATCH_MP_TAC th =
 (* Various theorems have different names.                                    *)
 (* ------------------------------------------------------------------------- *)
 
-let ZERO_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:773:4:ZERO_LESS_EQ:0" {miz|!(n:num). 0 <= (n:num) [1] by ACCEPT_TAC (LE_0);
+let ZERO_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:773:4:ZERO_LESS_EQ:0" {miz|forall n. 0 <= n by LE_0;
 |miz});;
 
-let LESS_EQ_MONO = (Miz3_inline.theorem "@binding:100/ramsey.ml:775:4:LESS_EQ_MONO:0" {miz|!(m:num) (n:num).
-    ((SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) =
-    ((m:num) <= (n:num)) [1] by ACCEPT_TAC (LE_SUC);
+let LESS_EQ_MONO = (Miz3_inline.theorem "@binding:100/ramsey.ml:775:4:LESS_EQ_MONO:0" {miz|forall m n. SUC m <= SUC n <=> m <= n by LE_SUC;
 |miz});;
 
-let NOT_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:777:4:NOT_LESS:0" {miz|!(m:num) (n:num). ~((m:num) < (n:num)) = ((n:num) <= (m:num)) [1] by ACCEPT_TAC (NOT_LT);
+let NOT_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:777:4:NOT_LESS:0" {miz|forall m n. ~(m < n) <=> n <= m by NOT_LT;
 |miz});;
 
-let LESS_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:779:4:LESS_0:0" {miz|!(n:num). 0 < (SUC:num->num) (n:num) [1] by ACCEPT_TAC (LT_0);
+let LESS_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:779:4:LESS_0:0" {miz|forall n. 0 < SUC n by LT_0;
 |miz});;
 
-let LESS_EQ_REFL = (Miz3_inline.theorem "@binding:100/ramsey.ml:781:4:LESS_EQ_REFL:0" {miz|!(n:num). (n:num) <= (n:num) [1] by ACCEPT_TAC (LE_REFL);
+let LESS_EQ_REFL = (Miz3_inline.theorem "@binding:100/ramsey.ml:781:4:LESS_EQ_REFL:0" {miz|forall n. n <= n by LE_REFL;
 |miz});;
 
-let LESS_EQUAL_ANTISYM = (Miz3_inline.theorem "@binding:100/ramsey.ml:783:4:LESS_EQUAL_ANTISYM:0" {miz|!(m:num) (n:num).
-    (m:num) <= (n:num) /\ (n:num) <= (m:num) ==> (m:num) = (n:num) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_ANTISYM))));
+let LESS_EQUAL_ANTISYM = (Miz3_inline.theorem "@binding:100/ramsey.ml:783:4:LESS_EQUAL_ANTISYM:0" {miz|forall m n. m <= n /\ n <= m ==> m = n by GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_ANTISYM)));
 |miz});;
 
-let NOT_LESS_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:785:4:NOT_LESS_0:0" {miz|!(m:num). ~((m:num) < 0) [1] by ACCEPT_TAC (GEN_ALL (EQF_ELIM (SPEC_ALL (CONJUNCT1 LT))));
+let NOT_LESS_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:785:4:NOT_LESS_0:0" {miz|forall m. ~(m < 0) by GEN_ALL (EQF_ELIM (SPEC_ALL (CONJUNCT1 LT)));
 |miz});;
 
-let LESS_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:787:4:LESS_TRANS:0" {miz|!(m:num) (n:num) (p:num).
-    (m:num) < (n:num) /\ (n:num) < (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LT_TRANS);
+let LESS_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:787:4:LESS_TRANS:0" {miz|forall m n p. m < n /\ n < p ==> m < p by LT_TRANS;
 |miz});;
 
-let LESS_LEMMA1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:789:4:LESS_LEMMA1:0" {miz|!(m:num) (n:num).
-    (m:num) < (SUC:num->num) (n:num)
-    ==> (m:num) = (n:num) \/ (m:num) < (n:num) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (CONJUNCT2 LT)))));
+let LESS_LEMMA1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:789:4:LESS_LEMMA1:0" {miz|forall m n. m < SUC n ==> m = n \/ m < n by GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (CONJUNCT2 LT))));
 |miz});;
 
-let LESS_SUC_REFL = Miz3_inline.prove(`!n. n < SUC n`,("@binding:100/ramsey.ml:791:4:LESS_SUC_REFL:0", {miz|!(n:num). (n < SUC n) by REWRITE_TAC [LT];
+let LESS_SUC_REFL = Miz3_inline.prove_block(`!n. n < SUC n`,("@binding:100/ramsey.ml:791:4:LESS_SUC_REFL:0", {miz|by REWRITE_TAC [LT];
 |miz}));;
 
-let FACT_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:793:4:FACT_LESS:0" {miz|!(n:num). 0 < (FACT:num->num) (n:num) [1] by ACCEPT_TAC (FACT_LT);
+let FACT_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:793:4:FACT_LESS:0" {miz|forall n. 0 < FACT n by FACT_LT;
 |miz});;
 
-let LESS_EQ_SUC_REFL = Miz3_inline.prove(`!n. n <= SUC n`,("@binding:100/ramsey.ml:795:4:LESS_EQ_SUC_REFL:0", {miz|!(n:num). (n <= SUC n) by REWRITE_TAC [LE; LE_REFL];
+let LESS_EQ_SUC_REFL = Miz3_inline.prove_block(`!n. n <= SUC n`,("@binding:100/ramsey.ml:795:4:LESS_EQ_SUC_REFL:0", {miz|by REWRITE_TAC [LE; LE_REFL];
 |miz}));;
 
-let LESS_EQ_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:797:4:LESS_EQ_ADD:0" {miz|!(m:num) (n:num). (m:num) <= (m:num) + (n:num) [1] by ACCEPT_TAC (LE_ADD);
+let LESS_EQ_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:797:4:LESS_EQ_ADD:0" {miz|forall m n. m <= m + n by LE_ADD;
 |miz});;
 
-let GREATER_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:799:4:GREATER_EQ:0" {miz|!(n:num) (m:num). ((m:num) >= (n:num)) = ((n:num) <= (m:num)) [1] by ACCEPT_TAC (GE);
+let GREATER_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:799:4:GREATER_EQ:0" {miz|forall n m. m >= n <=> n <= m by GE;
 |miz});;
 
-let LESS_EQUAL_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:801:4:LESS_EQUAL_ADD:0" {miz|!(n:num) (m:num).
-    (m:num) <= (n:num) ==> (?(d:num). (n:num) = (m:num) + (d:num)) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_EXISTS))));
+let LESS_EQUAL_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:801:4:LESS_EQUAL_ADD:0" {miz|forall n m. m <= n ==> (exists d. n = m + d) by GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_EXISTS)));
 |miz});;
 
-let LESS_EQ_IMP_LESS_SUC = (Miz3_inline.theorem "@binding:100/ramsey.ml:803:4:LESS_EQ_IMP_LESS_SUC:0" {miz|!(m:num) (n:num).
-    (m:num) <= (n:num) ==> (m:num) < (SUC:num->num) (n:num) [1] by ACCEPT_TAC (GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_SUC_LE))));
+let LESS_EQ_IMP_LESS_SUC = (Miz3_inline.theorem "@binding:100/ramsey.ml:803:4:LESS_EQ_IMP_LESS_SUC:0" {miz|forall m n. m <= n ==> m < SUC n by GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_SUC_LE)));
 |miz});;
 
-let LESS_IMP_LESS_OR_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:805:4:LESS_IMP_LESS_OR_EQ:0" {miz|!(m:num) (n:num). (m:num) < (n:num) ==> (m:num) <= (n:num) [1] by ACCEPT_TAC (LT_IMP_LE);
+let LESS_IMP_LESS_OR_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:805:4:LESS_IMP_LESS_OR_EQ:0" {miz|forall m n. m < n ==> m <= n by LT_IMP_LE;
 |miz});;
 
-let LESS_MONO_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:807:4:LESS_MONO_ADD:0" {miz|!(m:num) (n:num) (p:num).
-    (m:num) < (n:num) ==> (m:num) + (p:num) < (n:num) + (p:num) [1] by ACCEPT_TAC (GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_ADD_RCANCEL))));
+let LESS_MONO_ADD = (Miz3_inline.theorem "@binding:100/ramsey.ml:807:4:LESS_MONO_ADD:0" {miz|forall m n p. m < n ==> m + p < n + p by GEN_ALL (snd (EQ_IMP_RULE (SPEC_ALL LT_ADD_RCANCEL)));
 |miz});;
 
-let LESS_SUC = Miz3_inline.prove(`!m n. m < n ==> m < (SUC n)`,("@binding:100/ramsey.ml:809:4:LESS_SUC:0", {miz|!(m:num) (n:num). (m < n ==> m < SUC n) by MESON_TAC [LT];
+let LESS_SUC = Miz3_inline.prove_block(`!m n. m < n ==> m < (SUC n)`,("@binding:100/ramsey.ml:809:4:LESS_SUC:0", {miz|by MESON_TAC [LT];
 |miz}));;
 
-let LESS_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:811:4:LESS_CASES:0" {miz|!(m:num) (n:num). (m:num) < (n:num) \/ (n:num) <= (m:num) [1] by ACCEPT_TAC (LTE_CASES);
+let LESS_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:811:4:LESS_CASES:0" {miz|forall m n. m < n \/ n <= m by LTE_CASES;
 |miz});;
 
-let LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:813:4:LESS_EQ:0" {miz|!(m:num) (n:num).
-    ((m:num) < (n:num)) = ((SUC:num->num) (m:num) <= (n:num)) [1] by ACCEPT_TAC (GSYM LE_SUC_LT);
+let LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:813:4:LESS_EQ:0" {miz|forall m n. m < n <=> SUC m <= n by GSYM LE_SUC_LT;
 |miz});;
 
-let LESS_OR_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:815:4:LESS_OR_EQ:0" {miz|!(m:num) (n:num).
-    ((m:num) <= (n:num)) = ((m:num) < (n:num) \/ (m:num) = (n:num)) [1] by ACCEPT_TAC (LE_LT);
+let LESS_OR_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:815:4:LESS_OR_EQ:0" {miz|forall m n. m <= n <=> m < n \/ m = n by LE_LT;
 |miz});;
 
 let LESS_ADD_1 = (Miz3_inline.theorem "@binding:100/ramsey.ml:817:4:LESS_ADD_1:0" {miz|!(n:num) (m:num).
     (m:num) < (n:num) ==> (?(d:num). (n:num) = (m:num) + (d:num) + 1) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL (REWRITE_RULE [ADD1] LT_EXISTS)))));
 |miz});;
 
-let SUC_SUB1 = Miz3_inline.prove(`!m. SUC m - 1 = m`,
-                     ("@binding:100/ramsey.ml:820:4:SUC_SUB1:0", {miz|!(m:num). (SUC m - 1 = m) by REWRITE_TAC [num_CONV (parse_term "1"); SUB_SUC; SUB_0];
+let SUC_SUB1 = Miz3_inline.prove_block(`!m. SUC m - 1 = m`,
+                     ("@binding:100/ramsey.ml:820:4:SUC_SUB1:0", {miz|by REWRITE_TAC [num_CONV (parse_term "1"); SUB_SUC; SUB_0];
 |miz}));;
 
-let LESS_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:823:4:LESS_MONO_EQ:0" {miz|!(m:num) (n:num).
-    ((SUC:num->num) (m:num) < (SUC:num->num) (n:num)) =
-    ((m:num) < (n:num)) [1] by ACCEPT_TAC (LT_SUC);
+let LESS_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:823:4:LESS_MONO_EQ:0" {miz|forall m n. SUC m < SUC n <=> m < n by LT_SUC;
 |miz});;
 
-let LESS_ADD_SUC = Miz3_inline.prove (`!m n. m < m + SUC n`,
-                          ("@binding:100/ramsey.ml:825:4:LESS_ADD_SUC:0", {miz|!(m:num) (n:num). (m < m + SUC n) by REWRITE_TAC [ADD_CLAUSES; LT_SUC_LE; LE_ADD];
+let LESS_ADD_SUC = Miz3_inline.prove_block (`!m n. m < m + SUC n`,
+                          ("@binding:100/ramsey.ml:825:4:LESS_ADD_SUC:0", {miz|by REWRITE_TAC [ADD_CLAUSES; LT_SUC_LE; LE_ADD];
 |miz}));;
 
-let LESS_REFL = (Miz3_inline.theorem "@binding:100/ramsey.ml:828:4:LESS_REFL:0" {miz|!(n:num). ~((n:num) < (n:num)) [1] by ACCEPT_TAC (LT_REFL);
+let LESS_REFL = (Miz3_inline.theorem "@binding:100/ramsey.ml:828:4:LESS_REFL:0" {miz|forall n. ~(n < n) by LT_REFL;
 |miz});;
 
-let INV_SUC_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:830:4:INV_SUC_EQ:0" {miz|!(m:num) (n:num).
-    ((SUC:num->num) (m:num) = (SUC:num->num) (n:num)) =
-    (m:num) =
-    (n:num) [1] by ACCEPT_TAC (SUC_INJ);
+let INV_SUC_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:830:4:INV_SUC_EQ:0" {miz|forall m n. SUC m = SUC n <=> m = n by SUC_INJ;
 |miz});;
 
-let LESS_EQ_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:832:4:LESS_EQ_CASES:0" {miz|!(m:num) (n:num). (m:num) <= (n:num) \/ (n:num) <= (m:num) [1] by ACCEPT_TAC (LE_CASES);
+let LESS_EQ_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:832:4:LESS_EQ_CASES:0" {miz|forall m n. m <= n \/ n <= m by LE_CASES;
 |miz});;
 
-let LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:834:4:LESS_EQ_TRANS:0" {miz|!(m:num) (n:num) (p:num).
-    (m:num) <= (n:num) /\ (n:num) <= (p:num) ==> (m:num) <= (p:num) [1] by ACCEPT_TAC (LE_TRANS);
+let LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:834:4:LESS_EQ_TRANS:0" {miz|forall m n p. m <= n /\ n <= p ==> m <= p by LE_TRANS;
 |miz});;
 
-let LESS_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:836:4:LESS_THM:0" {miz|!(m:num) (n:num).
-    ((m:num) < (SUC:num->num) (n:num)) =
-    ((m:num) = (n:num) \/ (m:num) < (n:num)) [1] by ACCEPT_TAC (CONJUNCT2 LT);
+let LESS_THM = (Miz3_inline.theorem "@binding:100/ramsey.ml:836:4:LESS_THM:0" {miz|forall m n. m < SUC n <=> m = n \/ m < n by CONJUNCT2 LT;
 |miz});;
 
-let GREATER = (Miz3_inline.theorem "@binding:100/ramsey.ml:838:4:GREATER:0" {miz|!(n:num) (m:num). ((m:num) > (n:num)) = ((n:num) < (m:num)) [1] by ACCEPT_TAC (GT);
+let GREATER = (Miz3_inline.theorem "@binding:100/ramsey.ml:838:4:GREATER:0" {miz|forall n m. m > n <=> n < m by GT;
 |miz});;
 
-let LESS_EQ_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:840:4:LESS_EQ_0:0" {miz|!(m:num). ((m:num) <= 0) = (m:num) = 0 [1] by ACCEPT_TAC (CONJUNCT1 LE);
+let LESS_EQ_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:840:4:LESS_EQ_0:0" {miz|forall m. m <= 0 <=> m = 0 by CONJUNCT1 LE;
 |miz});;
 
-let OR_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:842:4:OR_LESS:0" {miz|!(m:num) (n:num).
-    (SUC:num->num) (m:num) <= (n:num) ==> (m:num) < (n:num) [1] by ACCEPT_TAC (GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_SUC_LT))));
+let OR_LESS = (Miz3_inline.theorem "@binding:100/ramsey.ml:842:4:OR_LESS:0" {miz|forall m n. SUC m <= n ==> m < n by GEN_ALL (fst (EQ_IMP_RULE (SPEC_ALL LE_SUC_LT)));
 |miz});;
 
-let SUB_EQUAL_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:844:4:SUB_EQUAL_0:0" {miz|!(n:num). (n:num) - (n:num) = 0 [1] by ACCEPT_TAC (SUB_REFL);
+let SUB_EQUAL_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:844:4:SUB_EQUAL_0:0" {miz|forall n. n - n = 0 by SUB_REFL;
 |miz});;
 
-let SUB_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:846:4:SUB_MONO_EQ:0" {miz|!(m:num) (n:num).
-    (SUC:num->num) (m:num) - (SUC:num->num) (n:num) = (m:num) - (n:num) [1] by ACCEPT_TAC (SUB_SUC);
+let SUB_MONO_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:846:4:SUB_MONO_EQ:0" {miz|forall m n. SUC m - SUC n = m - n by SUB_SUC;
 |miz});;
 
 let NOT_SUC_LESS_EQ = Miz3_inline.prove (`!n m. ~(SUC n <= m) <=> m <= n`,
                              ("@binding:100/ramsey.ml:848:4:NOT_SUC_LESS_EQ:0", {miz|!(n:num) (m:num). (~(SUC n <= m) <=> m <= n) by (REWRITE_TAC [NOT_LE; LT] THEN MESON_TAC [LE_LT]);
 |miz}));;
 
-let SUC_NOT = (Miz3_inline.theorem "@binding:100/ramsey.ml:852:4:SUC_NOT:0" {miz|!(n:num). ~(0 = (SUC:num->num) (n:num)) [1] by ACCEPT_TAC (GSYM NOT_SUC);
+let SUC_NOT = (Miz3_inline.theorem "@binding:100/ramsey.ml:852:4:SUC_NOT:0" {miz|forall n. ~(0 = SUC n) by GSYM NOT_SUC;
 |miz});;
 
-let LESS_LESS_CASES = Miz3_inline.prove(`!m n:num. (m = n) \/ m < n \/ n < m`,
-                            ("@binding:100/ramsey.ml:854:4:LESS_LESS_CASES:0", {miz|!(m:num) (n:num). (m = n \/ m < n \/ n < m) by MESON_TAC [LT_CASES];
+let LESS_LESS_CASES = Miz3_inline.prove_block(`!m n:num. (m = n) \/ m < n \/ n < m`,
+                            ("@binding:100/ramsey.ml:854:4:LESS_LESS_CASES:0", {miz|by MESON_TAC [LT_CASES];
 |miz}));;
 
-let NOT_LESS_EQUAL = (Miz3_inline.theorem "@binding:100/ramsey.ml:857:4:NOT_LESS_EQUAL:0" {miz|!(m:num) (n:num). ~((m:num) <= (n:num)) = ((n:num) < (m:num)) [1] by ACCEPT_TAC (NOT_LE);
+let NOT_LESS_EQUAL = (Miz3_inline.theorem "@binding:100/ramsey.ml:857:4:NOT_LESS_EQUAL:0" {miz|forall m n. ~(m <= n) <=> n < m by NOT_LE;
 |miz});;
 
-let LESS_EQ_EXISTS = (Miz3_inline.theorem "@binding:100/ramsey.ml:859:4:LESS_EQ_EXISTS:0" {miz|!(m:num) (n:num).
-    ((m:num) <= (n:num)) = (?(d:num). (n:num) = (m:num) + (d:num)) [1] by ACCEPT_TAC (LE_EXISTS);
+let LESS_EQ_EXISTS = (Miz3_inline.theorem "@binding:100/ramsey.ml:859:4:LESS_EQ_EXISTS:0" {miz|forall m n. m <= n <=> (exists d. n = m + d) by LE_EXISTS;
 |miz});;
 
-let LESS_MONO_ADD_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:861:4:LESS_MONO_ADD_EQ:0" {miz|!(m:num) (n:num) (p:num).
-    ((m:num) + (p:num) < (n:num) + (p:num)) = ((m:num) < (n:num)) [1] by ACCEPT_TAC (LT_ADD_RCANCEL);
+let LESS_MONO_ADD_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:861:4:LESS_MONO_ADD_EQ:0" {miz|forall m n p. m + p < n + p <=> m < n by LT_ADD_RCANCEL;
 |miz});;
 
-let LESS_LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:863:4:LESS_LESS_EQ_TRANS:0" {miz|!(m:num) (n:num) (p:num).
-    (m:num) < (n:num) /\ (n:num) <= (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LTE_TRANS);
+let LESS_LESS_EQ_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:863:4:LESS_LESS_EQ_TRANS:0" {miz|forall m n p. m < n /\ n <= p ==> m < p by LTE_TRANS;
 |miz});;
 
-let SUB_SUB = (Miz3_inline.theorem "@binding:100/ramsey.ml:865:4:SUB_SUB:0" {miz|!(b:num) (c:num).
-    (c:num) <= (b:num)
-    ==> (!(a:num).
-             (a:num) - ((b:num) - (c:num)) =
-             ((a:num) + (c:num)) - (b:num)) [1] by ACCEPT_TAC (ARITH_RULE
-  (parse_term "!b c. c <= b ==> (!a:num. a - (b - c) = (a + c) - b)"));
+let SUB_SUB = (Miz3_inline.theorem "@binding:100/ramsey.ml:865:4:SUB_SUB:0" {miz|forall b c. c <= b ==> (forall a. a - (b - c) = (a + c) - b) by ARITH_RULE;
 |miz});;
 
-let LESS_CASES_IMP = (Miz3_inline.theorem "@binding:100/ramsey.ml:868:4:LESS_CASES_IMP:0" {miz|!(m:num) (n:num).
-    ~((m:num) < (n:num)) /\ ~((m:num) = (n:num)) ==> (n:num) < (m:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n:num. ~(m < n) /\\ ~(m = n) ==> n < m"));
+let LESS_CASES_IMP = (Miz3_inline.theorem "@binding:100/ramsey.ml:868:4:LESS_CASES_IMP:0" {miz|forall m n. ~(m < n) /\ ~(m = n) ==> n < m by ARITH_RULE;
 |miz});;
 
-let SUB_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:871:4:SUB_LESS_EQ:0" {miz|!(n:num) (m:num). (n:num) - (m:num) <= (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!n m:num. (n - m) <= n"));
+let SUB_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:871:4:SUB_LESS_EQ:0" {miz|forall n m. n - m <= n by ARITH_RULE;
 |miz});;
 
-let SUB_EQ_EQ_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:874:4:SUB_EQ_EQ_0:0" {miz|!(m:num) (n:num).
-    ((m:num) - (n:num) = (m:num)) = ((m:num) = 0 \/ (n:num) = 0) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n:num. (m - n = m) <=> (m = 0) \\/ (n = 0)"));
+let SUB_EQ_EQ_0 = (Miz3_inline.theorem "@binding:100/ramsey.ml:874:4:SUB_EQ_EQ_0:0" {miz|forall m n. m - n = m <=> m = 0 \/ n = 0 by ARITH_RULE;
 |miz});;
 
-let SUB_LEFT_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:877:4:SUB_LEFT_LESS_EQ:0" {miz|!(m:num) (n:num) (p:num).
-    ((m:num) <= (n:num) - (p:num)) =
-    ((m:num) + (p:num) <= (n:num) \/ (m:num) <= 0) [1] by ACCEPT_TAC (ARITH_RULE
-  (parse_term "!m n p:num. m <= (n - p) <=> (m + p) <= n \\/ m <= 0"));
+let SUB_LEFT_LESS_EQ = (Miz3_inline.theorem "@binding:100/ramsey.ml:877:4:SUB_LEFT_LESS_EQ:0" {miz|forall m n p. m <= n - p <=> m + p <= n \/ m <= 0 by ARITH_RULE;
 |miz});;
 
 let SUB_LEFT_GREATER_EQ =
-  (Miz3_inline.theorem "@binding:100/ramsey.ml:880:4:SUB_LEFT_GREATER_EQ:0" {miz|!(m:num) (n:num) (p:num).
-    ((m:num) >= (n:num) - (p:num)) = ((m:num) + (p:num) >= (n:num)) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n p:num. m >= (n - p) <=> (m + p) >= n"));
+  (Miz3_inline.theorem "@binding:100/ramsey.ml:880:4:SUB_LEFT_GREATER_EQ:0" {miz|forall m n p. m >= n - p <=> m + p >= n by ARITH_RULE;
 |miz});;
 
-let LESS_EQ_LESS_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:883:4:LESS_EQ_LESS_TRANS:0" {miz|!(m:num) (n:num) (p:num).
-    (m:num) <= (n:num) /\ (n:num) < (p:num) ==> (m:num) < (p:num) [1] by ACCEPT_TAC (LET_TRANS);
+let LESS_EQ_LESS_TRANS = (Miz3_inline.theorem "@binding:100/ramsey.ml:883:4:LESS_EQ_LESS_TRANS:0" {miz|forall m n p. m <= n /\ n < p ==> m < p by LET_TRANS;
 |miz});;
 
-let LESS_0_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:885:4:LESS_0_CASES:0" {miz|!(m:num). 0 = (m:num) \/ 0 < (m:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m. (0 = m) \\/ 0 < m"));
+let LESS_0_CASES = (Miz3_inline.theorem "@binding:100/ramsey.ml:885:4:LESS_0_CASES:0" {miz|forall m. 0 = m \/ 0 < m by ARITH_RULE;
 |miz});;
 
-let LESS_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:887:4:LESS_OR:0" {miz|!(m:num) (n:num).
-    (m:num) < (n:num) ==> (SUC:num->num) (m:num) <= (n:num) [1] by ACCEPT_TAC (ARITH_RULE (parse_term "!m n. m < n ==> (SUC m) <= n"));
+let LESS_OR = (Miz3_inline.theorem "@binding:100/ramsey.ml:887:4:LESS_OR:0" {miz|forall m n. m < n ==> SUC m <= n by ARITH_RULE;
 |miz});;
 
-let SUB = (Miz3_inline.theorem "@binding:100/ramsey.ml:889:4:SUB:0" {miz|(!(m:num). 0 - (m:num) = 0) /\
-(!(m:num) (n:num).
-     (SUC:num->num) (m:num) - (n:num) =
-     (if (m:num) < (n:num)
-      then 0
-      else (SUC:num->num) ((m:num) - (n:num)))) [1] by ACCEPT_TAC (ARITH_RULE
-  (parse_term
-     "(!m. 0 - m = 0) /\\\n   (!m n. (SUC m) - n = (if m < n then 0 else SUC(m - n)))"));
+let SUB = (Miz3_inline.theorem "@binding:100/ramsey.ml:889:4:SUB:0" {miz|(forall m. 0 - m = 0) /\
+(forall m n. SUC m - n = (if m < n then 0 else SUC (m - n))) by ARITH_RULE;
 |miz});;
 
-let LESS_MULT_MONO = Miz3_inline.prove
+let LESS_MULT_MONO = Miz3_inline.prove_block
  (`!m i n. ((SUC n) * m) < ((SUC n) * i) <=> m < i`,
-  ("@binding:100/ramsey.ml:893:4:LESS_MULT_MONO:0", {miz|!(m:num) (i:num) (n:num). (SUC n * m < SUC n * i <=> m < i) by REWRITE_TAC [LT_MULT_LCANCEL; NOT_SUC];
+  ("@binding:100/ramsey.ml:893:4:LESS_MULT_MONO:0", {miz|by REWRITE_TAC [LT_MULT_LCANCEL; NOT_SUC];
 |miz}));;
 
-let LESS_MONO_MULT = Miz3_inline.prove
+let LESS_MONO_MULT = Miz3_inline.prove_block
  (`!m n p. m <= n ==> (m * p) <= (n * p)`,
-  ("@binding:100/ramsey.ml:897:4:LESS_MONO_MULT:0", {miz|!(m:num) (n:num) (p:num). (m <= n ==> m * p <= n * p) by SIMP_TAC [LE_MULT_RCANCEL];
+  ("@binding:100/ramsey.ml:897:4:LESS_MONO_MULT:0", {miz|by SIMP_TAC [LE_MULT_RCANCEL];
 |miz}));;
 
-let LESS_MULT2 = Miz3_inline.prove
+let LESS_MULT2 = Miz3_inline.prove_block
  (`!m n. 0 < m /\ 0 < n ==> 0 < (m * n)`,
-  ("@binding:100/ramsey.ml:901:4:LESS_MULT2:0", {miz|!(m:num) (n:num). (0 < m /\ 0 < n ==> 0 < m * n) by REWRITE_TAC [LT_MULT];
+  ("@binding:100/ramsey.ml:901:4:LESS_MULT2:0", {miz|by REWRITE_TAC [LT_MULT];
 |miz}));;
 
 let SUBSET_FINITE = Miz3_inline.prove
@@ -1045,10 +977,9 @@ let SUBSET_FINITE = Miz3_inline.prove
          ==> (FINITE:(?143774->bool)->bool) (t:?143774->bool))) by MESON_TAC [FINITE_SUBSET];
 |miz}));;
 
-let LESS_EQ_SUC = Miz3_inline.prove
+let LESS_EQ_SUC = Miz3_inline.prove_block
  (`!n. m <= SUC n <=> (m = SUC n) \/ m <= n`,
-  ("@binding:100/ramsey.ml:909:4:LESS_EQ_SUC:0", {miz|parameter m be num;
-!(n:num). (m <= SUC n <=> m = SUC n \/ m <= n) by REWRITE_TAC [LE];
+  ("@binding:100/ramsey.ml:909:4:LESS_EQ_SUC:0", {miz|by REWRITE_TAC [LE];
 |miz}));;
 
 let ANTE_RES_THEN ttac th = FIRST_ASSUM(fun t -> ttac (MATCH_MP t th));;
@@ -1059,10 +990,9 @@ let IMP_RES_THEN ttac th = FIRST_ASSUM(fun t -> ttac (MATCH_MP th t));;
 (* Set theory lemmas.                                                       *)
 (* ------------------------------------------------------------------------ *)
 
-let INFINITE_MEMBER = Miz3_inline.prove(
+let INFINITE_MEMBER = Miz3_inline.prove_block(
   `!s. INFINITE(s:A->bool) ==> ?x. x IN s`,
-  ("@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0", {miz|!(s:A->bool). (INFINITE s ==> (exists x. x IN s))
-proof
+  ("@binding:100/ramsey.ml:921:4:INFINITE_MEMBER:0", {miz|proof
   let s be A->bool;
   assume INFINITE s [hyp];
   ~(s = {}) [first]
@@ -1085,10 +1015,9 @@ proof
 qed by SUBGOAL_THEN (parse_term "~(s:A->bool = {})") MP_TAC, hyp, first, second;
 |miz}));;
 
-let INFINITE_CHOOSE = Miz3_inline.prove(
+let INFINITE_CHOOSE = Miz3_inline.prove_block(
   `!s:A->bool. INFINITE(s) ==> ((@) s) IN s`,
-  ("@binding:100/ramsey.ml:932:4:INFINITE_CHOOSE:0", {miz|!(s:A->bool). (INFINITE s ==> (@) s IN s)
-proof
+  ("@binding:100/ramsey.ml:932:4:INFINITE_CHOOSE:0", {miz|proof
   let s be A->bool;
   (exists x. x IN s) ==> (@) s IN s [sufficient]
   proof
@@ -1100,37 +1029,34 @@ proof
 qed by DISCH_THEN ((o) MP_TAC (MATCH_MP INFINITE_MEMBER)), sufficient;
 |miz}));;
 
-let INFINITE_DELETE = Miz3_inline.prove(
+let INFINITE_DELETE = Miz3_inline.prove_block(
   `!(t:A->bool) x. INFINITE (t DELETE x) = INFINITE(t)`,
-  ("@binding:100/ramsey.ml:938:4:INFINITE_DELETE:0", {miz|!(t:A->bool) (x:A). (INFINITE (t DELETE x) <=> INFINITE t) by REWRITE_TAC [INFINITE; FINITE_DELETE];
+  ("@binding:100/ramsey.ml:938:4:INFINITE_DELETE:0", {miz|by REWRITE_TAC [INFINITE; FINITE_DELETE];
 |miz}));;
 
-let INFINITE_INSERT = Miz3_inline.prove(
+let INFINITE_INSERT = Miz3_inline.prove_block(
   `!(x:A) t. INFINITE(x INSERT t) = INFINITE(t)`,
-  ("@binding:100/ramsey.ml:942:4:INFINITE_INSERT:0", {miz|!(x:A) (t:A->bool). (INFINITE (x INSERT t) <=> INFINITE t) by REWRITE_TAC [INFINITE; FINITE_INSERT];
+  ("@binding:100/ramsey.ml:942:4:INFINITE_INSERT:0", {miz|by REWRITE_TAC [INFINITE; FINITE_INSERT];
 |miz}));;
 
-let SIZE_INSERT = Miz3_inline.prove(
+let SIZE_INSERT = Miz3_inline.prove_block(
   `!(x:A) t. ~(x IN t) /\ t HAS_SIZE n ==> (x INSERT t) HAS_SIZE (SUC n)`,
-  ("@binding:100/ramsey.ml:946:4:SIZE_INSERT:0", {miz|parameter n be num;
-!(x:A) (t:A->bool). (~(x IN t) /\ t HAS_SIZE n ==> x INSERT t HAS_SIZE SUC n) by SIMP_TAC [HAS_SIZE; CARD_CLAUSES; FINITE_RULES];
+  ("@binding:100/ramsey.ml:946:4:SIZE_INSERT:0", {miz|by SIMP_TAC [HAS_SIZE; CARD_CLAUSES; FINITE_RULES];
 |miz}));;
 
-let SIZE_DELETE = Miz3_inline.prove(
+let SIZE_DELETE = Miz3_inline.prove_block(
   `!(x:A) t. x IN t /\ t HAS_SIZE (SUC n) ==> (t DELETE x) HAS_SIZE n`,
-  ("@binding:100/ramsey.ml:950:4:SIZE_DELETE:0", {miz|parameter n be num;
-!(x:A) (t:A->bool). (x IN t /\ t HAS_SIZE SUC n ==> t DELETE x HAS_SIZE n) by SIMP_TAC [HAS_SIZE_SUC];
+  ("@binding:100/ramsey.ml:950:4:SIZE_DELETE:0", {miz|by SIMP_TAC [HAS_SIZE_SUC];
 |miz}));;
 
-let SIZE_EXISTS = Miz3_inline.prove(
+let SIZE_EXISTS = Miz3_inline.prove_block(
   `!s N. s HAS_SIZE (SUC N) ==> ?x:A. x IN s`,
-  ("@binding:100/ramsey.ml:954:4:SIZE_EXISTS:0", {miz|!(s:A->bool) (N:num). (s HAS_SIZE SUC N ==> (exists x. x IN s)) by SIMP_TAC [HAS_SIZE_SUC; GSYM MEMBER_NOT_EMPTY];
+  ("@binding:100/ramsey.ml:954:4:SIZE_EXISTS:0", {miz|by SIMP_TAC [HAS_SIZE_SUC; GSYM MEMBER_NOT_EMPTY];
 |miz}));;
 
-let SUBSET_DELETE = Miz3_inline.prove(
+let SUBSET_DELETE = Miz3_inline.prove_block(
   `!s t (x:A). s SUBSET t ==> (s DELETE x) SUBSET t`,
-  ("@binding:100/ramsey.ml:958:4:SUBSET_DELETE:0", {miz|!(s:A->bool) (t:A->bool) (x:A). (s SUBSET t ==> s DELETE x SUBSET t)
-proof
+  ("@binding:100/ramsey.ml:958:4:SUBSET_DELETE:0", {miz|proof
   let s t be A->bool;
   let x be A;
   assume s SUBSET t [hyp];
@@ -1141,10 +1067,9 @@ proof
 qed by MATCH_MP_TAC SUBSET_TRANS, sufficient;
 |miz}));;
 
-let INFINITE_FINITE_CHOICE = Miz3_inline.prove(
+let INFINITE_FINITE_CHOICE = Miz3_inline.prove_block(
   `!n (s:A->bool). INFINITE(s) ==> ?t. t SUBSET s /\ t HAS_SIZE n`,
-  ("@binding:100/ramsey.ml:963:4:INFINITE_FINITE_CHOICE:0", {miz|!(n:num) (s:A->bool). (INFINITE s ==> (exists t. t SUBSET s /\ t HAS_SIZE n))
-proof
+  ("@binding:100/ramsey.ml:963:4:INFINITE_FINITE_CHOICE:0", {miz|proof
   (((!) :((A->bool)->bool)->bool)
    (\(s :A->bool).
     ((((==>) :bool->bool->bool)
@@ -2217,12 +2142,10 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),7,8;
 |miz}));;
 
-let COLOURING_THM = Miz3_inline.prove(
+let COLOURING_THM = Miz3_inline.prove_block(
   `!M col. (!n. col n <= M) ==>
            ?c s. INFINITE(s) /\ !n:num. n IN s ==> (col(n) = c)`,
-  ("@binding:100/ramsey.ml:1058:4:COLOURING_THM:0", {miz|!(M:num) (col:num->num). ((forall n. col n <= M)
-==> (exists c s. INFINITE s /\ (forall n. n IN s ==> col n = c)))
-proof
+  ("@binding:100/ramsey.ml:1058:4:COLOURING_THM:0", {miz|proof
   let M be num;
   let col be num->num;
   assume forall n. col n <= M [hyp];
@@ -4800,18 +4723,13 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) (then_ (REPEAT STRIP_TAC)) MP_TAC)),2;
 |miz}));;
 
-let RAMSEY = Miz3_inline.prove(
+let RAMSEY = Miz3_inline.prove_block(
   `!M N C s.
         INFINITE(s:A->bool) /\
         (!t. t SUBSET s /\ t HAS_SIZE N ==> C(t) <= M)
         ==> ?t c. INFINITE(t) /\ t SUBSET s /\
                   (!u. u SUBSET t /\ u HAS_SIZE N ==> (C(u) = c))`,
-  ("@binding:100/ramsey.ml:1266:4:RAMSEY:0", {miz|!(M:num) (N:num) (C:(A->bool)->num) (s:A->bool). (INFINITE s /\ (forall t. t SUBSET s /\ t HAS_SIZE N ==> C t <= M)
-==> (exists t c.
-         INFINITE t /\
-         t SUBSET s /\
-         (forall u. u SUBSET t /\ u HAS_SIZE N ==> C u = c)))
-proof
+  ("@binding:100/ramsey.ml:1266:4:RAMSEY:0", {miz|proof
   let M be num;
   (((!) :(((A->bool)->num)->bool)->bool)
    (\(C :(A->bool)->num).

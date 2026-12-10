@@ -22,7 +22,7 @@ let SUC_1 = Miz3_inline.prove(
   `1 + x = SUC x`,
 (* {{{ Proof *)
   ("@binding:Rqe/rqe_num.ml:21:4:SUC_1:0", {miz|parameter x be num;
-1 + (x:num) = (SUC:num->num) (x:num) [1] by ARITH_TAC;
+1 + x = SUC x by ARITH_TAC;
 |miz}));;
 (* }}} *)
 

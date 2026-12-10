@@ -965,11 +965,9 @@ let derangements = define
   (derangements 1 = 0) /\
   (derangements(n + 2) = (n + 1) * (derangements n + derangements(n + 1)))`;;
 
-let DERANGEMENT_INDUCT = Miz3_inline.prove
+let DERANGEMENT_INDUCT = Miz3_inline.prove_block
  (`!P. P 0 /\ P 1 /\ (!n. P n /\ P(n + 1) ==> P(n + 2)) ==> !n. P n`,
-  ("@binding:100/derangements.ml:261:4:DERANGEMENT_INDUCT:0", {miz|!P. (P 0 /\ P 1 /\ (forall n. P n /\ P (n + 1) ==> P (n + 2))
-==> (forall n. P n))
-proof
+  ("@binding:100/derangements.ml:261:4:DERANGEMENT_INDUCT:0", {miz|proof
   let P be num->bool;
   assume P 0 /\ P 1 /\ (forall n. P n /\ P (n + 1) ==> P (n + 2)) [hyp];
   forall n. P n /\ P (n + 1) [sufficient]
@@ -4424,14 +4422,11 @@ sum (0..2) f = f 0 + f 1 + f 2 by SIMP_TAC
 (* The key result.                                                           *)
 (* ------------------------------------------------------------------------- *)
 
-let DERANGEMENTS = Miz3_inline.prove
+let DERANGEMENTS = Miz3_inline.prove_block
  (`!n. ~(n = 0)
        ==> &(derangements n) =
            &(FACT n) * sum(0..n) (\k. --(&1) pow k / &(FACT k))`,
-  ("@binding:100/derangements.ml:500:4:DERANGEMENTS:0", {miz|!n. (~(n = 0)
-==> &(derangements n) =
-    &(FACT n) * sum (0..n) (\k. -- &1 pow k / &(FACT k)))
-proof
+  ("@binding:100/derangements.ml:500:4:DERANGEMENTS:0", {miz|proof
   (~(0 = 0)
    ==> &(derangements 0) =
        &(FACT 0) * sum (0..0) (\k. -- &1 pow k / &(FACT k))) /\
@@ -4608,14 +4603,11 @@ qed by MATCH_MP_TAC DERANGEMENT_INDUCT, sufficient;
 (* A more "explicit" formula. We could sharpen 1/2 to 0.3678794+epsilon      *)
 (* ------------------------------------------------------------------------- *)
 
-let DERANGEMENTS_EXP = Miz3_inline.prove
+let DERANGEMENTS_EXP = Miz3_inline.prove_block
  (`!n. ~(n = 0)
        ==> let e = exp(&1) in
            abs(&(derangements n) - &(FACT n) / e) < &1 / &2`,
-  ("@binding:100/derangements.ml:526:4:DERANGEMENTS_EXP:0", {miz|!n. (~(n = 0)
-==> (let e = exp (&1) in
-     abs (&(derangements n) - &(FACT n) / e) < &1 / &2))
-proof
+  ("@binding:100/derangements.ml:526:4:DERANGEMENTS_EXP:0", {miz|proof
   let n be num;
   assume ~(n = 0) [hyp];
   abs
@@ -5075,10 +5067,9 @@ qed by ASM_SIMP_TAC [DERANGEMENTS; LET_DEF; LET_END_DEF], hyp, sufficient;
 let round = new_definition
  `round x = @n. integer(n) /\ n - &1 / &2 <= x /\ x < n + &1 / &2`;;
 
-let ROUND_WORKS = Miz3_inline.prove
+let ROUND_WORKS = Miz3_inline.prove_block
  (`!x. integer(round x) /\ round x - &1 / &2 <= x /\ x < round x + &1 / &2`,
-  ("@binding:100/derangements.ml:570:4:ROUND_WORKS:0", {miz|!x. (integer (round x) /\ round x - &1 / &2 <= x /\ x < round x + &1 / &2)
-proof
+  ("@binding:100/derangements.ml:570:4:ROUND_WORKS:0", {miz|proof
   let x be real;
   integer (@n. integer n /\ n - &1 / &2 <= x /\ x < n + &1 / &2) /\
   (@n. integer n /\ n - &1 / &2 <= x /\ x < n + &1 / &2) - &1 / &2 <= x /\
@@ -5098,12 +5089,10 @@ proof
 qed by REWRITE_TAC [round], sufficient;
 |miz}));;
 
-let DERANGEMENTS_EXP = Miz3_inline.prove
+let DERANGEMENTS_EXP = Miz3_inline.prove_block
  (`!n. ~(n = 0)
        ==> let e = exp(&1) in &(derangements n) = round(&(FACT n) / e)`,
-  ("@binding:100/derangements.ml:576:4:DERANGEMENTS_EXP:0", {miz|!n. (~(n = 0)
-==> (let e = exp (&1) in &(derangements n) = round (&(FACT n) / e)))
-proof
+  ("@binding:100/derangements.ml:576:4:DERANGEMENTS_EXP:0", {miz|proof
   let n be num;
   assume ~(n = 0) [hyp];
   now [sufficient]

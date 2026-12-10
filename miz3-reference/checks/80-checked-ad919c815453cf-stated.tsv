@@ -1,0 +1,14 @@
+@binding:100/realsuncountable.ml:23:4:BINARY_BOUND:0	checked
+@binding:100/realsuncountable.ml:30:4:BINARY_DIV_POW2:0	checked
+@binding:100/realsuncountable.ml:34:4:PLUS_MOD_REFL:0	checked
+@binding:100/realsuncountable.ml:38:4:BINARY_PLUS_DIV_POW2:0	checked
+@binding:100/realsuncountable.ml:46:4:BINARY_UNIQUE_LEMMA:0	checked
+@binding:100/realsuncountable.ml:65:4:COUNTABLE_REPEATING:0	checked
+@binding:100/realsuncountable.ml:97:4:UNCOUNTABLE_CANONICAL:0	checked
+@binding:100/realsuncountable.ml:129:4:SUM_BINSEQUENCE_LBOUND:0	checked
+@binding:100/realsuncountable.ml:135:4:SUM_BINSEQUENCE_UBOUND_SHARP:0	checked
+@binding:100/realsuncountable.ml:147:4:SUMMABLE_BINSEQUENCE:0	checked
+@binding:100/realsuncountable.ml:164:4:SUMS_BINSEQUENCE:0	checked
+@binding:100/realsuncountable.ml:169:4:SUM_BINSEQUENCE_UBOUND_LE:0	checked
+@binding:100/realsuncountable.ml:180:4:SUMINF_INJ_LEMMA:0	checked
+@binding:100/realsuncountable.ml:237:4:UNCOUNTABLE_REALS:0	checked

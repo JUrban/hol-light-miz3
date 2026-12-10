@@ -10,147 +10,67 @@ prioritize_int();;
 (* Basic properties of divisibility.                                         *)
 (* ------------------------------------------------------------------------- *)
 
-let INT_DIVIDES_REFL = (Miz3_inline.theorem "@binding:Library/integer.ml:13:4:INT_DIVIDES_REFL:0" {miz|!(d:int). (int_divides:int->int->bool) (d:int) (d:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d. d divides d"));
+let INT_DIVIDES_REFL = (Miz3_inline.theorem "@binding:Library/integer.ml:13:4:INT_DIVIDES_REFL:0" {miz|forall d. d divides d by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_TRANS = (Miz3_inline.theorem "@binding:Library/integer.ml:16:4:INT_DIVIDES_TRANS:0" {miz|!(x:int) (y:int) (z:int).
-    (int_divides:int->int->bool) (x:int) (y:int) /\
-    (int_divides:int->int->bool) (y:int) (z:int)
-    ==> (int_divides:int->int->bool) (x:int) (z:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!x y z. x divides y /\\ y divides z ==> x divides z"));
+let INT_DIVIDES_TRANS = (Miz3_inline.theorem "@binding:Library/integer.ml:16:4:INT_DIVIDES_TRANS:0" {miz|forall x y z. x divides y /\ y divides z ==> x divides z by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_ADD = (Miz3_inline.theorem "@binding:Library/integer.ml:19:4:INT_DIVIDES_ADD:0" {miz|!(d:int) (a:int) (b:int).
-    (int_divides:int->int->bool) (d:int) (a:int) /\
-    (int_divides:int->int->bool) (d:int) (b:int)
-    ==> (int_divides:int->int->bool) (d:int)
-        ((int_add:int->int->int) (a:int) (b:int)) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!d a b. d divides a /\\ d divides b ==> d divides (a + b)"));
+let INT_DIVIDES_ADD = (Miz3_inline.theorem "@binding:Library/integer.ml:19:4:INT_DIVIDES_ADD:0" {miz|forall d a b. d divides a /\ d divides b ==> d divides a + b by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_SUB = (Miz3_inline.theorem "@binding:Library/integer.ml:22:4:INT_DIVIDES_SUB:0" {miz|!(d:int) (a:int) (b:int).
-    (int_divides:int->int->bool) (d:int) (a:int) /\
-    (int_divides:int->int->bool) (d:int) (b:int)
-    ==> (int_divides:int->int->bool) (d:int)
-        ((int_sub:int->int->int) (a:int) (b:int)) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!d a b. d divides a /\\ d divides b ==> d divides (a - b)"));
+let INT_DIVIDES_SUB = (Miz3_inline.theorem "@binding:Library/integer.ml:22:4:INT_DIVIDES_SUB:0" {miz|forall d a b. d divides a /\ d divides b ==> d divides a - b by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_0 = (Miz3_inline.theorem "@binding:Library/integer.ml:25:4:INT_DIVIDES_0:0" {miz|!(d:int). (int_divides:int->int->bool) (d:int) ((int_of_num:num->int)0) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d. d divides &0"));
+let INT_DIVIDES_0 = (Miz3_inline.theorem "@binding:Library/integer.ml:25:4:INT_DIVIDES_0:0" {miz|forall d. d divides &0 by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_ZERO = (Miz3_inline.theorem "@binding:Library/integer.ml:28:4:INT_DIVIDES_ZERO:0" {miz|!(x:int).
-    (int_divides:int->int->bool) ((int_of_num:num->int)0) (x:int) =
-    (x:int) =
-    (int_of_num:num->int)0 [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!x. &0 divides x <=> x = &0"));
+let INT_DIVIDES_ZERO = (Miz3_inline.theorem "@binding:Library/integer.ml:28:4:INT_DIVIDES_ZERO:0" {miz|forall x. &0 divides x <=> x = &0 by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_LNEG = (Miz3_inline.theorem "@binding:Library/integer.ml:31:4:INT_DIVIDES_LNEG:0" {miz|!(d:int) (x:int).
-    (int_divides:int->int->bool) ((int_neg:int->int) (d:int)) (x:int) =
-    (int_divides:int->int->bool) (d:int) (x:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d x. (--d) divides x <=> d divides x"));
+let INT_DIVIDES_LNEG = (Miz3_inline.theorem "@binding:Library/integer.ml:31:4:INT_DIVIDES_LNEG:0" {miz|forall d x. --d divides x <=> d divides x by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_RNEG = (Miz3_inline.theorem "@binding:Library/integer.ml:34:4:INT_DIVIDES_RNEG:0" {miz|!(d:int) (x:int).
-    (int_divides:int->int->bool) (d:int) ((int_neg:int->int) (x:int)) =
-    (int_divides:int->int->bool) (d:int) (x:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d x. d divides (--x) <=> d divides x"));
+let INT_DIVIDES_RNEG = (Miz3_inline.theorem "@binding:Library/integer.ml:34:4:INT_DIVIDES_RNEG:0" {miz|forall d x. d divides --x <=> d divides x by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_RMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:37:4:INT_DIVIDES_RMUL:0" {miz|!(d:int) (x:int) (y:int).
-    (int_divides:int->int->bool) (d:int) (x:int)
-    ==> (int_divides:int->int->bool) (d:int)
-        ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d x y. d divides x ==> d divides (x * y)"));
+let INT_DIVIDES_RMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:37:4:INT_DIVIDES_RMUL:0" {miz|forall d x y. d divides x ==> d divides x * y by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_LMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:40:4:INT_DIVIDES_LMUL:0" {miz|!(d:int) (x:int) (y:int).
-    (int_divides:int->int->bool) (d:int) (y:int)
-    ==> (int_divides:int->int->bool) (d:int)
-        ((int_mul:int->int->int) (x:int) (y:int)) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d x y. d divides y ==> d divides (x * y)"));
+let INT_DIVIDES_LMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:40:4:INT_DIVIDES_LMUL:0" {miz|forall d x y. d divides y ==> d divides x * y by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_1 = (Miz3_inline.theorem "@binding:Library/integer.ml:43:4:INT_DIVIDES_1:0" {miz|!(x:int). (int_divides:int->int->bool) ((int_of_num:num->int)1) (x:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!x. &1 divides x"));
+let INT_DIVIDES_1 = (Miz3_inline.theorem "@binding:Library/integer.ml:43:4:INT_DIVIDES_1:0" {miz|forall x. &1 divides x by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_ADD_REVR = (Miz3_inline.theorem "@binding:Library/integer.ml:46:4:INT_DIVIDES_ADD_REVR:0" {miz|!(d:int) (a:int) (b:int).
-    (int_divides:int->int->bool) (d:int) (a:int) /\
-    (int_divides:int->int->bool) (d:int)
-    ((int_add:int->int->int) (a:int) (b:int))
-    ==> (int_divides:int->int->bool) (d:int) (b:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!d a b. d divides a /\\ d divides (a + b) ==> d divides b"));
+let INT_DIVIDES_ADD_REVR = (Miz3_inline.theorem "@binding:Library/integer.ml:46:4:INT_DIVIDES_ADD_REVR:0" {miz|forall d a b. d divides a /\ d divides a + b ==> d divides b by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_ADD_REVL = (Miz3_inline.theorem "@binding:Library/integer.ml:49:4:INT_DIVIDES_ADD_REVL:0" {miz|!(d:int) (a:int) (b:int).
-    (int_divides:int->int->bool) (d:int) (b:int) /\
-    (int_divides:int->int->bool) (d:int)
-    ((int_add:int->int->int) (a:int) (b:int))
-    ==> (int_divides:int->int->bool) (d:int) (a:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!d a b. d divides b /\\ d divides (a + b) ==> d divides a"));
+let INT_DIVIDES_ADD_REVL = (Miz3_inline.theorem "@binding:Library/integer.ml:49:4:INT_DIVIDES_ADD_REVL:0" {miz|forall d a b. d divides b /\ d divides a + b ==> d divides a by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_MUL_L = (Miz3_inline.theorem "@binding:Library/integer.ml:52:4:INT_DIVIDES_MUL_L:0" {miz|!(a:int) (b:int) (c:int).
-    (int_divides:int->int->bool) (a:int) (b:int)
-    ==> (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (c:int) (a:int))
-        ((int_mul:int->int->int) (c:int) (b:int)) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!a b c. a divides b ==> (c * a) divides (c * b)"));
+let INT_DIVIDES_MUL_L = (Miz3_inline.theorem "@binding:Library/integer.ml:52:4:INT_DIVIDES_MUL_L:0" {miz|forall a b c. a divides b ==> c * a divides c * b by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_MUL_R = (Miz3_inline.theorem "@binding:Library/integer.ml:55:4:INT_DIVIDES_MUL_R:0" {miz|!(a:int) (b:int) (c:int).
-    (int_divides:int->int->bool) (a:int) (b:int)
-    ==> (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (a:int) (c:int))
-        ((int_mul:int->int->int) (b:int) (c:int)) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!a b c. a divides b ==> (a * c) divides (b * c)"));
+let INT_DIVIDES_MUL_R = (Miz3_inline.theorem "@binding:Library/integer.ml:55:4:INT_DIVIDES_MUL_R:0" {miz|forall a b c. a divides b ==> a * c divides b * c by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_LMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:58:4:INT_DIVIDES_LMUL2:0" {miz|!(d:int) (a:int) (x:int).
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (x:int) (d:int))
-    (a:int)
-    ==> (int_divides:int->int->bool) (d:int) (a:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d a x. (x * d) divides a ==> d divides a"));
+let INT_DIVIDES_LMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:58:4:INT_DIVIDES_LMUL2:0" {miz|forall d a x. x * d divides a ==> d divides a by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_RMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:61:4:INT_DIVIDES_RMUL2:0" {miz|!(d:int) (a:int) (x:int).
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (d:int) (x:int))
-    (a:int)
-    ==> (int_divides:int->int->bool) (d:int) (a:int) [1] by ACCEPT_TAC (INTEGER_RULE (parse_term "!d a x. (d * x) divides a ==> d divides a"));
+let INT_DIVIDES_RMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:61:4:INT_DIVIDES_RMUL2:0" {miz|forall d a x. d * x divides a ==> d divides a by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_CMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:64:4:INT_DIVIDES_CMUL2:0" {miz|!(a:int) (b:int) (c:int).
-    (int_divides:int->int->bool)
-    ((int_mul:int->int->int) (c:int) (a:int))
-    ((int_mul:int->int->int) (c:int) (b:int)) /\
-    ~((c:int) = (int_of_num:num->int)0)
-    ==> (int_divides:int->int->bool) (a:int) (b:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!a b c. (c * a) divides (c * b) /\\ ~(c = &0) ==> a divides b"));
+let INT_DIVIDES_CMUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:64:4:INT_DIVIDES_CMUL2:0" {miz|forall a b c. c * a divides c * b /\ ~(c = &0) ==> a divides b by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_LMUL2_EQ = (Miz3_inline.theorem "@binding:Library/integer.ml:67:4:INT_DIVIDES_LMUL2_EQ:0" {miz|!(a:int) (b:int) (c:int).
-    ~((c:int) = (int_of_num:num->int)0)
-    ==> (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (c:int) (a:int))
-        ((int_mul:int->int->int) (c:int) (b:int)) =
-        (int_divides:int->int->bool) (a:int) (b:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term
-     "!a b c. ~(c = &0) ==> ((c * a) divides (c * b) <=> a divides b)"));
+let INT_DIVIDES_LMUL2_EQ = (Miz3_inline.theorem "@binding:Library/integer.ml:67:4:INT_DIVIDES_LMUL2_EQ:0" {miz|forall a b c. ~(c = &0) ==> (c * a divides c * b <=> a divides b) by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_RMUL2_EQ = (Miz3_inline.theorem "@binding:Library/integer.ml:70:4:INT_DIVIDES_RMUL2_EQ:0" {miz|!(a:int) (b:int) (c:int).
-    ~((c:int) = (int_of_num:num->int)0)
-    ==> (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (a:int) (c:int))
-        ((int_mul:int->int->int) (b:int) (c:int)) =
-        (int_divides:int->int->bool) (a:int) (b:int) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term
-     "!a b c. ~(c = &0) ==> ((a * c) divides (b * c) <=> a divides b)"));
+let INT_DIVIDES_RMUL2_EQ = (Miz3_inline.theorem "@binding:Library/integer.ml:70:4:INT_DIVIDES_RMUL2_EQ:0" {miz|forall a b c. ~(c = &0) ==> (a * c divides b * c <=> a divides b) by INTEGER_RULE;
 |miz});;
 
-let INT_DIVIDES_MUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:73:4:INT_DIVIDES_MUL2:0" {miz|!(a:int) (b:int) (c:int) (d:int).
-    (int_divides:int->int->bool) (a:int) (b:int) /\
-    (int_divides:int->int->bool) (c:int) (d:int)
-    ==> (int_divides:int->int->bool)
-        ((int_mul:int->int->int) (a:int) (c:int))
-        ((int_mul:int->int->int) (b:int) (d:int)) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term
-     "!a b c d. a divides b /\\ c divides d ==> (a * c) divides (b * d)"));
+let INT_DIVIDES_MUL2 = (Miz3_inline.theorem "@binding:Library/integer.ml:73:4:INT_DIVIDES_MUL2:0" {miz|forall a b c d. a divides b /\ c divides d ==> a * c divides b * d by INTEGER_RULE;
 |miz});;
 
 let INT_DIVIDES_POW = Miz3_inline.prove
@@ -560,20 +480,8 @@ let INT_DIVIDES_GCD = Miz3_inline.prove
      (int_divides:int->int->bool) (d:int) (b:int)) [1] by INTEGER_TAC;
 |miz}));;
 
-let INT_GCD = (Miz3_inline.theorem "@binding:Library/integer.ml:174:4:INT_GCD:0" {miz|!(a:int) (b:int).
-    ((int_divides:int->int->bool)
-     ((int_gcd:int#int->int) ((a:int),(b:int)))
-     (a:int) /\
-     (int_divides:int->int->bool)
-     ((int_gcd:int#int->int) ((a:int),(b:int)))
-     (b:int)) /\
-    (!(e:int).
-         (int_divides:int->int->bool) (e:int) (a:int) /\
-         (int_divides:int->int->bool) (e:int) (b:int)
-         ==> (int_divides:int->int->bool) (e:int)
-             ((int_gcd:int#int->int) ((a:int),(b:int)))) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term
-     "!a b. (gcd(a,b) divides a /\\ gcd(a,b) divides b) /\\\n         (!e. e divides a /\\ e divides b ==> e divides gcd(a,b))"));
+let INT_GCD = (Miz3_inline.theorem "@binding:Library/integer.ml:174:4:INT_GCD:0" {miz|!a b. ((gcd (a,b) divides a /\ gcd (a,b) divides b) /\
+(forall e. e divides a /\ e divides b ==> e divides gcd (a,b))) by INTEGER_RULE;
 |miz});;
 
 let INT_GCD_UNIQUE = Miz3_inline.prove
@@ -2710,31 +2618,14 @@ let INT_CONG_MUL_RCANCEL = Miz3_inline.prove
     ==> ((x:int) == (y:int)) ((int_mod:int->int->int->bool) (n:int)) [1] by INTEGER_TAC;
 |miz}));;
 
-let INT_CONG_MULT_LCANCEL_ALL = (Miz3_inline.theorem "@binding:Library/integer.ml:627:4:INT_CONG_MULT_LCANCEL_ALL:0" {miz|!(a:int) (x:int) (y:int) (n:int).
-    ((int_mul:int->int->int) (a:int) (x:int) ==
-     (int_mul:int->int->int) (a:int) (y:int))
-    ((int_mod:int->int->int->bool)
-    ((int_mul:int->int->int) (a:int) (n:int))) =
-    ((a:int) = (int_of_num:num->int)0 \/
-     ((x:int) == (y:int)) ((int_mod:int->int->int->bool) (n:int))) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term
-     "!a x y n:int.\n      (a * x == a * y) (mod (a * n)) <=> a = &0 \\/ (x == y) (mod n)"));
+let INT_CONG_MULT_LCANCEL_ALL = (Miz3_inline.theorem "@binding:Library/integer.ml:627:4:INT_CONG_MULT_LCANCEL_ALL:0" {miz|forall a x y n.
+    (a * x == a * y) (mod (a * n)) <=> a = &0 \/ (x == y) (mod n) by INTEGER_RULE;
 |miz});;
 
-let INT_CONG_LMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:631:4:INT_CONG_LMUL:0" {miz|!(a:int) (x:int) (y:int) (n:int).
-    ((x:int) == (y:int)) ((int_mod:int->int->int->bool) (n:int))
-    ==> ((int_mul:int->int->int) (a:int) (x:int) ==
-         (int_mul:int->int->int) (a:int) (y:int))
-        ((int_mod:int->int->int->bool) (n:int)) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!a x y n:int. (x == y) (mod n) ==> (a * x == a * y) (mod n)"));
+let INT_CONG_LMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:631:4:INT_CONG_LMUL:0" {miz|forall a x y n. (x == y) (mod n) ==> (a * x == a * y) (mod n) by INTEGER_RULE;
 |miz});;
 
-let INT_CONG_RMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:634:4:INT_CONG_RMUL:0" {miz|!(x:int) (y:int) (a:int) (n:int).
-    ((x:int) == (y:int)) ((int_mod:int->int->int->bool) (n:int))
-    ==> ((int_mul:int->int->int) (x:int) (a:int) ==
-         (int_mul:int->int->int) (y:int) (a:int))
-        ((int_mod:int->int->int->bool) (n:int)) [1] by ACCEPT_TAC (INTEGER_RULE
-  (parse_term "!x y a n:int. (x == y) (mod n) ==> (x * a == y * a) (mod n)"));
+let INT_CONG_RMUL = (Miz3_inline.theorem "@binding:Library/integer.ml:634:4:INT_CONG_RMUL:0" {miz|forall x y a n. (x == y) (mod n) ==> (x * a == y * a) (mod n) by INTEGER_RULE;
 |miz});;
 
 let INT_CONG_REFL = Miz3_inline.prove
