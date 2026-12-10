@@ -13,7 +13,7 @@ import subprocess
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from hol_miz3_worker import DeferredHOL, WarmHOL, runtime_snapshot
-from run_hol_miz3 import has_proofs_to_check, ml_string
+from run_hol_miz3 import core_loads, has_proofs_to_check, ml_string
 
 
 def ml_list(items):
@@ -226,9 +226,20 @@ def run(args, *, workers=None):
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
     profiles,tracked=upstream_plan(root,closures=closures)
+    core_files=list(dict.fromkeys(getattr(args,'core_file',[])))
+    if core_files:
+        allowed=core_loads(root)
+        for file in core_files:
+            if file not in allowed:raise ValueError(f'Not an observed HOL bootstrap source: {file}')
+        if workers is not None or getattr(args,'shared_first_need',None):
+            raise ValueError('Core source capture uses its own observed HOL bootstrap')
+    if args.profile or core_files:
+        profiles={n:profiles[n] for n in args.profile}
+    for file in core_files:
+        profiles['core/'+file]=[file]
+        closures['core/'+file]={file}
     if args.plan_only:
         print(json.dumps(profiles,indent=2)); return
-    if args.profile: profiles={n:profiles[n] for n in args.profile}
     local_sites={}
     root_files={f for paths in profiles.values() for f in paths}
     for spec in getattr(args,'local_site',[]):
@@ -302,7 +313,9 @@ def run(args, *, workers=None):
     if workers is not None:
         producer,reader=workers
     else:
-        producer=WarmHOL(root,out,True,preparation=preparation(True),runtime=fixed_runtime)
+        bootstrap_sites=[(f,offset) for f in core_files for offset in local_sites.get(f,())]
+        producer=WarmHOL(root,out,True,preparation=preparation(True),runtime=fixed_runtime,
+                         core_files=core_files,local_sites=bootstrap_sites)
         def ordinary_server():
             return WarmHOL(root,out,False,preparation=preparation(False),runtime=fixed_runtime)
         reader=DeferredHOL(ordinary_server) if getattr(args,'defer_reader',False) else ordinary_server()
@@ -319,7 +332,9 @@ def run(args, *, workers=None):
         with state_lock:
             if not sites and name.startswith('source/') and all(f in reached for f in roots): return
         directory=out/('work-'+key); directory.mkdir(exist_ok=True)
+        bootstrap=name.startswith('core/') and roots[0] in core_files
         meta=dict(profile=name,roots=roots)
+        if bootstrap:meta['source_mode']='original hol_lib.ml bootstrap' 
         if refresh:meta['presentation_renderer']=renderer
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
@@ -405,6 +420,15 @@ def run(args, *, workers=None):
                 get_files+='let miz3_original_files = List.filter (String.starts_with ~prefix:"Mizarlight/") miz3_original_files;;\n'
                 get_files+='Miz3_hol_input.reader_syntax := Miz3_parse_scope.snapshot ();;\n'
                 capture=' ~captured:(Miz3_binding_log.bindings ())'
+            if bootstrap:
+                # The producer observed these original phrases as HOL loaded.
+                # A second load here could redefine constants or capture later grammar.
+                load=''
+                file=ml_string(roots[0])
+                get_files=('let miz3_original_files = if List.exists (fun (id,_) -> '+
+                           "List.nth (String.split_on_char ':' id) 1 = "+file+
+                           ') (Miz3_binding_log.bindings ()) then ['+file+
+                           '] else failwith "No original bootstrap bindings observed";;\n')
             loaded=directory/'original-loaded.ok' 
             traced=trace_source_loads(load,root,out/'tracked-sources.txt',directory/'load-trace.tsv')
             preloaded=(preload+"let miz3_preload_files = Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1) |> List.sort_uniq compare;;\n") if preload else ''
@@ -503,6 +527,8 @@ if __name__=='__main__':
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--seed',type=Path,action='append',default=[])
     p.add_argument('--profile',action='append',default=[])
+    p.add_argument('--core-file',action='append',default=[],metavar='FILE',
+                   help='import bindings at their original hol_lib.ml bootstrap positions')
     p.add_argument('--local-site',action='append',default=[],metavar='FILE:BYTE',
                    help='also capture a named local proof at its original byte offset in an entry file')
     p.add_argument('--refresh-presentations',action='store_true',

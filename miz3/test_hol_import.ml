@@ -92,6 +92,42 @@ let test_miz3_hol_import () =
        then failwith ("explicit parameters of the uniquely matched theorem: " ^ text);
        exact "named specialization" (run_script(instance_goal,steps)) (thm_of_string text)
    | _ -> failwith "missing proof of the named specialization");
+  let rewrite_goal=`!n:num. n+0=n` in
+  let code="REWRITE_TAC [SPEC (parse_term \"n:num\") ADD_0]" in
+  let steps=[Tac("GEN_TAC",GEN_TAC);Tac(code,exec_tactic code)] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],rewrite_goal) steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "by REWRITE_TAC [ADD_0];") then failwith ("explicit rewrite: "^text);
+       exact "named rewrite" (run_script(rewrite_goal,steps)) (thm_of_string text)
+   | _ -> failwith "missing proof of the named rewrite");
+  let directed="ONCE_REWRITE_TAC [SPECL [parse_term \"y:num\";parse_term \"z:num\"] ADD_SYM]" in
+  let original=exec_tactic directed and g=[],`x+(y+z)=k` in
+  let _,remaining,_=original g in
+  let selected,_=Miz3_readable.checked_rewrite Miz3_hol_input.rewrite_names g
+     (List.map (fun child->Open_goal child) remaining) (directed,original) in
+  if selected<>directed then failwith "an undirected commutative rewrite changed the occurrence";
+  let calc_goal=`!(P:num->bool) n. P ((n+0)+0) ==> P n` in
+  let src="UNDISCH_TAC (parse_term \"(P:num->bool) ((n+0)+0)\")" in
+  let steps=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);
+    Tac(src,exec_tactic src);Tac("ONCE_REWRITE_TAC [ADD_0]",ONCE_REWRITE_TAC [ADD_0]);
+    Tac("REWRITE_TAC [ADD_0]",REWRITE_TAC [ADD_0])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],calc_goal) steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "by ONCE_REWRITE_RULE [ADD_0], hyp;" &&
+              contains text "qed by REWRITE_RULE [ADD_0], step;") then failwith ("backward rewrite chain: "^text);
+       exact "forward rewrite chain" (run_script(calc_goal,steps)) (thm_of_string text)
+   | _ -> failwith "missing forward rewrite chain");
+  let combined_goal=`!n:num. 0+(n+0)=n` in
+  let steps=[Tac("GEN_TAC",GEN_TAC);Tac("REWRITE_TAC [ADD_0]",REWRITE_TAC [ADD_0]);
+    Tac("REWRITE_TAC [ADD]",REWRITE_TAC [ADD])] in
+  (match Miz3_hol_input.tactic_sketch (prooftree_of_script ([],combined_goal) steps) with
+   | Miz3_hol_input.Sketch("readable-structured",step) ->
+       let text=string_of_miz3_theorem step in
+       if not(contains text "qed by REWRITE_TAC [ADD_0; ADD];") then failwith ("repeated rewrites: "^text);
+       exact "one rewrite justification" (run_script(combined_goal,steps)) (thm_of_string text)
+   | _ -> failwith "missing combined rewrite justification");
   let resolution_goal=`!(p:bool) q. p ==> (p ==> q) ==> q /\ p` in
   let derive="ASSUME_TAC\n  (MP (ASSUME (parse_term \"p ==> q\")) (ASSUME (parse_term \"p:bool\")))" in
   let resolution_steps=[Tac("REPEAT GEN_TAC",REPEAT GEN_TAC);Tac("DISCH_TAC",DISCH_TAC);

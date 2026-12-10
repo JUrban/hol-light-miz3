@@ -30,7 +30,14 @@ def session(root, commands, log, marker):
             raise SystemExit(f"HOL did not complete. See {log}")
 
 
-def observe_source(root, shadow, *, local_sites=()):
+def core_loads(root):
+    """Core files evaluated after the binding observer becomes available."""
+    loader=(root/'hol_lib.ml').read_text()
+    _,tail=loader.split('loads "fusion.ml";;',1)
+    return re.findall(r'^loads "([^"/]+\.ml)";;',tail,re.M)
+
+
+def observe_source(root, shadow, *, local_sites=(), core_files=()):
     for src in root.iterdir():
         if src.name != "hol_lib.ml":
             (shadow / src.name).symlink_to(src, target_is_directory=src.is_dir())
@@ -47,6 +54,12 @@ def observe_source(root, shadow, *, local_sites=()):
         if loader.count(anchor) != 1:
             raise ValueError(f"cannot place source observer after {landmark} in hol_lib.ml")
         loader = loader.replace(anchor, anchor+'\n'+hook+'\n')
+    for file in core_files:
+        anchor=f'loads "{file}";;'
+        if file not in core_loads(root) or loader.count(anchor)!=1:
+            raise ValueError(f'No unique observed bootstrap entry for {file}')
+        loader=loader.replace(anchor, 'Miz3_binding_log.auto_local_proofs := true;;\n'+
+                              anchor+'\nMiz3_binding_log.auto_local_proofs := false;;')
     (shadow / "hol_lib.ml").write_text(loader)
 
 
@@ -84,9 +97,9 @@ def stage_runtime(root, shadow, files):
         (library / name).write_bytes(data)
 
 
-def stage_checkout(root, shadow, files, *, observed, local_sites=()):
+def stage_checkout(root, shadow, files, *, observed, local_sites=(), core_files=()):
     if observed:
-        observe_source(root,shadow,local_sites=local_sites)
+        observe_source(root,shadow,local_sites=local_sites,core_files=core_files)
     else:
         for entry in root.iterdir():
             (shadow/entry.name).symlink_to(entry,target_is_directory=entry.is_dir())

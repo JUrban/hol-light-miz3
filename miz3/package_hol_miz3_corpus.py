@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 from run_hol_miz3_corpus import upstream_plan, implementation_profile, inventoried_sources
 from release_miz3_sources import RUNTIME
+from run_hol_miz3 import core_loads
 
 
 @contextmanager
@@ -148,6 +149,11 @@ def pack(root, output, inputs, spans=None, replays=()):
                     if 'profile.json' in names:
                         meta = json.loads(read('profile.json'))
                         profile = meta['profile']
+                        if meta.get('source_mode')=='original hol_lib.ml bootstrap':
+                            file,=meta['roots']
+                            if profile!='core/'+file or file not in core_loads(root):
+                                raise ValueError('Unrecognized bootstrap source in '+run)
+                            profiles.setdefault(profile,[file])
                         budget=meta.get('explicit_timeouts')
                         if budget:
                             file,=meta['roots']

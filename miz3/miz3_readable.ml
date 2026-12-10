@@ -140,7 +140,24 @@ module Miz3_readable = struct
     let t=rev_assoc v inst in
     if not(aconv (vsubst [t,v] b) (snd child)) then unsupported (); t
 
-  let render ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None)) share_premise tree =
+  (* A general rewrite can hit a different occurrence from the source
+     specialization. Keep its shorter spelling only for identical HOL goals
+     and identical labelled assumptions on every branch. *)
+  let checked_rewrite rewrite_names g children ((source,_) as original) =
+    if not(routine_rewrite source && String.contains source '(') then original else
+    match rewrite_names source with
+    | Some code when String.length code<String.length source ->
+        (try let tac=exec_tactic code in
+             let _,goals,_=TIMED_TAC 1 tac g in
+             let equal_goal (asl,w) (asl',w')=aconv w w' && asl=asl' in
+             if List.length goals=List.length children &&
+                List.for_all2 equal_goal goals (List.map goal_of_prooftree children)
+             then code,tac else original
+         with Failure _ | Noparse | Timeout -> original)
+    | _ -> original
+
+  let render ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
+      ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None)) share_premise tree =
     let cite tactic labs = match share_premise with
       | None -> cite tactic labs
       | Some used when not !used -> cite tactic labs
@@ -218,12 +235,49 @@ module Miz3_readable = struct
                Some(cite name [lab])
            | _ -> None)
       | _ -> None in
+    (* Once a known premise has been moved into the thesis, a sequence of
+       rewrites often changes just that premise. Write the resulting facts
+       in reading order. Test each rule on the actual preceding fact. *)
+    let forward_rewrites initial first_label thesis tree =
+      let rule_for source=tryfind (fun (tactic,rule) ->
+          if not(tactic_named tactic source) then unsupported ();
+          rule ^ String.sub source (String.length tactic) (String.length source-String.length tactic))
+        ["REWRITE_TAC","REWRITE_RULE";"ONCE_REWRITE_TAC","ONCE_REWRITE_RULE";
+         "PURE_REWRITE_TAC","PURE_REWRITE_RULE";"PURE_ONCE_REWRITE_TAC","PURE_ONCE_REWRITE_RULE";
+         "SIMP_TAC","SIMP_RULE";"PURE_SIMP_TAC","PURE_SIMP_RULE"] in
+      let rec walk count previous lab = function
+        | Prooftree(g,source,children) when count<32 ->
+            let p,w=dest_imp(snd g) in
+            if not(aconv p previous && aconv w thesis) then unsupported ();
+            let target=match children with
+              | [child] -> let cg=goal child in
+                  let q,w'=dest_imp(snd cg) in
+                  if not(aconv w' thesis && same (assumptions cg) (assumptions g))
+                  then unsupported (); q
+              | [] when count>0 -> thesis
+              | _ -> unsupported () in
+            let code,_=checked_rewrite rewrite_names g children source in
+            let rule=rule_for code in
+            let tac=exec_thmtactic ("(ACCEPT_TAC o (" ^ rule ^ "))") in
+            if aconv previous target || not(closes_by (tac (ASSUME previous)) ([],target))
+            then unsupported ();
+            let just=cite rule [lab] in
+            (match children with
+             | [] -> [],By just
+             | [child] ->
+                 let next=label "step" in
+                 let tail,last=walk (count+1) target next child in
+                 (claim target ^ " [" ^ next ^ "] by " ^ just ^ ";")::tail,last
+             | _ -> unsupported ())
+        | _ -> unsupported () in
+      walk 0 initial first_label tree in
     let steps=ref 0 in
     let rec body context t =
       incr steps; if !steps>180 then unsupported ();
       match t with
       | Open_goal _ -> unsupported ()
-      | Prooftree(g,(s,tactic),children) ->
+      | Prooftree(g,source,children) ->
+        let s,tactic=checked_rewrite rewrite_names g children source in
         let w=snd g and asm=assumptions g in
         let refs=labels context asm in
         let sub role child =
@@ -356,8 +410,10 @@ module Miz3_readable = struct
              same (lhand(snd cg)::assumptions cg) asm &&
              difference asm (assumptions cg)<>[] then
             let premise=snd(List.find (fun (t,_) -> aconv t (lhand(snd cg))) context) in
-            let steps,implication=sub "sufficient" child in
-            steps,By(cite "MATCH_MP_TAC" [implication;premise])
+            (try forward_rewrites (lhand(snd cg)) premise w child with
+             | Failure _ | Noparse | Not_found | Timeout ->
+                 let steps,implication=sub "sufficient" child in
+                 steps,By(cite "MATCH_MP_TAC" [implication;premise]))
           else
           let introduction=try Some(introduced g cg) with Failure _ -> None in
           (match introduction with
@@ -404,9 +460,20 @@ module Miz3_readable = struct
              else if aconv w (snd cg) && same asm (assumptions cg) then body context child
              else if same asm (assumptions cg) && same (miz3_goal_frees g) (miz3_goal_frees cg) then
                (match child with
-                | Prooftree(_, (next,_),[]) when String.length s+String.length next<130 &&
-                    not(String.starts_with ~prefix:"MATCH_MP_TAC " s) ->
-                    [],By(cite ("(" ^ s ^ " THEN " ^ next ^ ")") refs)
+                | Prooftree(cg,next,[]) when not(tactic_named "MATCH_MP_TAC" s) ->
+                    let next,_=checked_rewrite rewrite_names cg [] next in
+                    let combined=if routine_rewrite s && routine_rewrite next
+                      then combined_rewrite s next else None in
+                    let verified=match combined with
+                      | Some code -> (try let combined_tac=exec_tactic code in
+                          if closes_by combined_tac g then Some(cite code (leaf_labels code combined_tac g context))
+                          else None with Noparse | Failure _ -> None)
+                      | None -> None in
+                    (match verified with
+                     | Some just -> [],By just
+                     | None when String.length s+String.length next<130 ->
+                         [],By(cite ("(" ^ s ^ " THEN " ^ next ^ ")") refs)
+                     | None -> join ["sufficient"] children)
                 | _ -> join ["sufficient"] children)
              else join ["sufficient"] children))
         | [a;b] ->

@@ -326,6 +326,14 @@ let rec by_item_of_toks toks =
     try Tactic (s, use_thms (exec_tactic s)) with _ ->
     try Tactic (s, use_thms (CONV_TAC (exec_conv s))) with _ ->
     match toks with
+    | _ when List.exists (fun rule ->
+          let text=String.trim s and n=String.length rule in
+          String.starts_with ~prefix:rule text && String.length text>n &&
+          List.mem text.[n] [' ';'\n';'\t';'(';'['])
+          ["REWRITE_RULE";"ONCE_REWRITE_RULE";"PURE_REWRITE_RULE";
+           "PURE_ONCE_REWRITE_RULE";"SIMP_RULE";"PURE_SIMP_RULE"] ->
+        (* The cited fact is rewritten forward and must prove this exact claim. *)
+        Tactic(s,(exec_thmtactic ("(ACCEPT_TAC o (" ^ s ^ "))")) o hd)
     | [_,Ident s,_] -> Label s
     | _ -> failwith "by_item_of_toks" in
   by_item_cache := (s |-> i) !by_item_cache;

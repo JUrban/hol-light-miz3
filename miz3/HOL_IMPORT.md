@@ -102,6 +102,30 @@ python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/structured-developments 
 
 These instructions use HOL Light commit `433477862bb90b328a593e012e09390e99b2439b` and the OCaml 4.14 toplevel. The importer uses HOL Light's OCaml parser to read the theorem binding, executes its source tactics, then passes those tactics and goals to Wiedijk's `prooftree_of_script` and `step_of_prooftree`. The output is a text file that the patched Miz3 checker can read in a separate HOL session.
 
+### Refresh original bootstrap files
+
+The mathematical core runs inside `hol_lib.ml` before an extension loads. Select its files with `--core-file`. Both HOL processes start once and serve isolated jobs for successive files. The producer observes the original definitions, tactic environments and eager local proofs as each selected file runs. The reader starts with ordinary stock HOL. Each finished file has a source inventory, written proof texts and an independent `disk.tsv` in its archive.
+
+```sh
+python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/miz3-core-refresh \
+  --core-file nums.ml --core-file pair.ml --core-file arith.ml --core-file real.ml \
+  --core-file sets.ml --refresh-presentations --seed /path/to/hol-light-miz3-checked-corpus.zip \
+  --profiles-at-once 1 --jobs 1 --defer-reader
+```
+
+For each shortened rewrite citation, try the named source theorem on the original goal. Drop a specialization only when the shorter tactic produces the same goals and labelled assumptions. For commutative rewrites, a specialization can select a particular occurrence. Keep it when the general rule changes a different occurrence. The native regression checks both an addition identity and such a directed commutative rewrite.
+
+When two consecutive rewrites close a goal, try their named rules in one justification. Re-run that justification on the original HOL goal and assumptions. For example, the independent IEEE fixed-point read produced
+
+```text
+forall fmt. &0 <= fulp fmt
+proof
+  let fmt be fformat;
+qed by REWRITE_TAC [fulp; FFORMAT_RADIX_IPOW_LE_0];
+```
+
+A different pattern starts with an assumption and rewrites it into the thesis. Miz3 now accepts `by REWRITE_RULE [...], label` and `by ONCE_REWRITE_RULE [...], label`. These apply the HOL rule to the cited theorem and check the conclusion. Emit a sequence of forward claims when each original HOL rewrite changes the antecedent of the same implication. In the 2,402-byte version of UNITY's `LEADSTO_cor14`, four such claims replace four implications with identical consequents. The independently checked 3,973-byte version described above preserves the earlier stage for comparison.
+
 ## Convert and check a proof
 
 Copy the archive's `hol-light/miz3/` files into `miz3/` of the pinned checkout. Start the regular HOL Light toplevel after building that checkout. Load the source development before importing its theorems. The example uses a theorem from the standard core.

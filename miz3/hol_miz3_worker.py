@@ -11,13 +11,14 @@ from run_hol_miz3 import ml_string, runtime_snapshot, stage_checkout, stage_runt
 
 
 class WarmHOL:
-    def __init__(self, root, work, observed, *, preparation="", runtime=None):
+    def __init__(self, root, work, observed, *, preparation="", runtime=None, core_files=(), local_sites=()):
         self.write_lock = Lock()
         self.temp = tempfile.TemporaryDirectory(prefix="native-miz3-")
         self.base = Path(self.temp.name)
         self.root = self.base / "hol"
         self.root.mkdir()
-        stage_checkout(root,self.root,runtime if runtime is not None else runtime_snapshot(root),observed=observed)
+        stage_checkout(root,self.root,runtime if runtime is not None else runtime_snapshot(root),
+                       observed=observed,core_files=core_files,local_sites=local_sites)
         env = dict(os.environ, HOLLIGHT_DIR=str(self.root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
         args = [str(root/"ocaml-hol"), "-I", str(self.root)]
         if env.get("OCAML_TOPLEVEL_PATH"):

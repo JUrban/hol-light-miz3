@@ -370,19 +370,48 @@ module Miz3_hol_input = struct
   let on_structured_fallback = ref (fun (_:string) -> ())
   (* Retain the source theorem's name when the claim itself determines
      the specialization. Parse the source expression without executing it. *)
-  let named_instance source =
-    let rec theorem expr = match arguments expr [] with
-      | ("SPECL"|"SPEC"|"ISPECL"|"ISPEC"|"INST"|"INST_TYPE"),[_;th]
-      | "SPEC_ALL",[th] -> theorem th
-      | name,[] when name<>"" -> Some name
-      | _ -> None in
+  let source_application source =
     try match !Toploop.parse_toplevel_phrase (Lexing.from_string (source ^ ";;")) with
       | Ptop_def [{pstr_desc=Pstr_eval(expr,_);_}]
       | Ptop_def [{pstr_desc=Pstr_value(_,[{pvb_pat={ppat_desc=Ppat_var {txt="it";_};_};
-                                             pvb_expr=expr;_}]);_}] ->
-          (match arguments expr [] with "ASSUME_TAC",[th] -> theorem th | _ -> None)
-      | _ -> None
-    with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> None
+                                             pvb_expr=expr;_}]);_}] -> arguments expr []
+      | _ -> "",[]
+    with Syntaxerr.Error _ | Stream.Error _ | Failure _ -> "",[]
+
+  let rec instance_name expr = match arguments expr [] with
+    | ("SPECL"|"SPEC"|"ISPECL"|"ISPEC"|"INST"|"INST_TYPE"),[_;th]
+    | "SPEC_ALL",[th] -> instance_name th
+    | name,[] when name<>"" -> Some name
+    | _ -> None
+
+  let named_instance source = match source_application source with
+    | "ASSUME_TAC",[th] -> instance_name th
+    | _ -> None
+
+  let rewrite_names source =
+    match source_application source with
+    | name,[rules] when List.mem name ["REWRITE_TAC";"ONCE_REWRITE_TAC";"PURE_REWRITE_TAC";
+         "PURE_ONCE_REWRITE_TAC";"ASM_REWRITE_TAC";"SIMP_TAC";"ASM_SIMP_TAC"] ->
+        (match list_items rules with None -> None | Some rules ->
+          let changed=ref false in
+          let simplify expr=match arguments expr [],instance_name expr with
+            | (_,(_::_)),Some th -> changed:=true;th
+            | _ -> text expr in
+          let names=List.map simplify rules in
+          if !changed then Some(name ^ " [" ^ String.concat "; " names ^ "]") else None)
+    | _ -> None
+
+  let combined_rewrite first second =
+    match source_application first,source_application second with
+    | (f,[xs]),(g,[ys]) when f=g && List.mem f ["REWRITE_TAC";"PURE_REWRITE_TAC";
+          "ASM_REWRITE_TAC";"SIMP_TAC";"ASM_SIMP_TAC"] ->
+        (match list_items xs,list_items ys with
+         | Some a,Some b ->
+             let add seen item=let s=text item in if List.mem s seen then seen else s::seen in
+             let rules=List.rev(List.fold_left add [] (a@b)) in
+             Some(f ^ " [" ^ String.concat "; " rules ^ "]")
+         | _ -> None)
+    | _ -> None
 
   let tactic_sketch ?(fallback="tactic") tree =
     let checked render =
@@ -409,7 +438,7 @@ module Miz3_hol_input = struct
            when the original tactic needs them. *)
         let attempt forward_facts =
           let shared=ref false in
-          let render=Miz3_readable.render ~forward_facts ~named_instance in
+          let render=Miz3_readable.render ~forward_facts ~named_instance ~rewrite_names ~combined_rewrite in
           match checked (render (Some shared)) with
           | Result.Error _ when !shared -> checked (render None)
           | result -> result in
