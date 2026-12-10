@@ -1,0 +1,10 @@
+@binding:100/leibniz.ml:13:4:ALTERNATING_SUM_BOUNDS:0	checked
+@binding:100/leibniz.ml:39:4:ALTERNATING_SUM_BOUND:0	checked
+@binding:100/leibniz.ml:48:4:SUMMABLE_ALTERNATING:0	checked
+@binding:100/leibniz.ml:63:4:REAL_ATN_POWSER_ALT:0	checked
+@binding:100/leibniz.ml:81:4:SUMMABLE_LEIBNIZ:0	checked
+@binding:100/leibniz.ml:108:4:SUM_DIFFERENCES:0	checked
+@binding:100/leibniz.ml:122:4:SUM_REARRANGE_LEMMA:0	checked
+@binding:100/leibniz.ml:157:4:SUM_BOUNDS_LEMMA:0	checked
+@binding:100/leibniz.ml:187:4:SUM_BOUND_LEMMA:0	checked
+@binding:100/leibniz.ml:203:4:LEIBNIZ_PI:0	checked

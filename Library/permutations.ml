@@ -16,100 +16,37 @@ let inverse = new_definition
 
 let SURJECTIVE_INVERSE = Miz3_inline.prove
  (`!f. (!y. ?x. f x = y) <=> !y. f(inverse f y) = y`,
-  ("@binding:Library/permutations.ml:17:4:SURJECTIVE_INVERSE:0", {miz|!(f:?143006->?143003).
-    (!(y:?143003).
-         ?(x:?143006). (f:?143006->?143003) (x:?143006) = (y:?143003)) =
-    (!(y:?143003).
-         (f:?143006->?143003)
-         ((inverse:(?143006->?143003)->?143003->?143006)
-          (f:?143006->?143003)
-         (y:?143003)) =
-         (y:?143003)) [1]
-proof
-  !(f:?143006->?143003).
-      (?(g:?143003->?143006).
-           !(y:?143003).
-               (f:?143006->?143003) ((g:?143003->?143006) (y:?143003)) =
-               (y:?143003)) =
-      (!(y:?143003).
-           (f:?143006->?143003)
-           (@(x:?143006).
-                (f:?143006->?143003) (x:?143006) = (y:?143003)) =
-           (y:?143003)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SURJECTIVE_RIGHT_INVERSE; inverse]),2;
+  ("@binding:Library/permutations.ml:17:4:SURJECTIVE_INVERSE:0", {miz|!(f:?205306->?205303). ((forall y. exists x. f x = y) <=> (forall y. f (inverse f y) = y)) by (REWRITE_TAC [SURJECTIVE_RIGHT_INVERSE; inverse] THEN MESON_TAC []);
 |miz}));;
 
 let SURJECTIVE_INVERSE_o = Miz3_inline.prove
  (`!f. (!y. ?x. f x = y) <=> (f o inverse f = I)`,
-  ("@binding:Library/permutations.ml:21:4:SURJECTIVE_INVERSE_o:0", {miz|!(f:?143040->?143041).
-    (!(y:?143041).
-         ?(x:?143040). (f:?143040->?143041) (x:?143040) = (y:?143041)) =
-    (f:?143040->?143041) o
-    (inverse:(?143040->?143041)->?143041->?143040) (f:?143040->?143041) =
-    (I:?143041->?143041) [1] by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM; SURJECTIVE_INVERSE];
+  ("@binding:Library/permutations.ml:21:4:SURJECTIVE_INVERSE_o:0", {miz|!(f:?205340->?205341). ((forall y. exists x. f x = y) <=> f o inverse f = I) by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM; SURJECTIVE_INVERSE];
 |miz}));;
 
 let INJECTIVE_INVERSE = Miz3_inline.prove
  (`!f. (!x x'. f x = f x' ==> x = x') <=> !x. inverse f (f x) = x`,
-  ("@binding:Library/permutations.ml:25:4:INJECTIVE_INVERSE:0", {miz|!(f:?143078->?143059).
-    (!(x:?143078) (x':?143078).
-         (f:?143078->?143059) (x:?143078) =
-         (f:?143078->?143059) (x':?143078)
-         ==> (x:?143078) = (x':?143078)) =
-    (!(x:?143078).
-         (inverse:(?143078->?143059)->?143059->?143078)
-         (f:?143078->?143059)
-         ((f:?143078->?143059) (x:?143078)) =
-         (x:?143078)) [1] by MESON_TAC [inverse];
+  ("@binding:Library/permutations.ml:25:4:INJECTIVE_INVERSE:0", {miz|!(f:?205378->?205359). ((forall x x'. f x = f x' ==> x = x') <=>
+(forall x. inverse f (f x) = x)) by MESON_TAC [inverse];
 |miz}));;
 
 let INJECTIVE_INVERSE_o = Miz3_inline.prove
  (`!f. (!x x'. f x = f x' ==> x = x') <=> (inverse f o f = I)`,
-  ("@binding:Library/permutations.ml:29:4:INJECTIVE_INVERSE_o:0", {miz|!(f:?143115->?143096).
-    (!(x:?143115) (x':?143115).
-         (f:?143115->?143096) (x:?143115) =
-         (f:?143115->?143096) (x':?143115)
-         ==> (x:?143115) = (x':?143115)) =
-    (inverse:(?143115->?143096)->?143096->?143115) (f:?143115->?143096) o
-    (f:?143115->?143096) =
-    (I:?143115->?143115) [1] by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM; INJECTIVE_INVERSE];
+  ("@binding:Library/permutations.ml:29:4:INJECTIVE_INVERSE_o:0", {miz|!(f:?205415->?205396). ((forall x x'. f x = f x' ==> x = x') <=> inverse f o f = I) by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM; INJECTIVE_INVERSE];
 |miz}));;
 
 let INVERSE_UNIQUE_o = Miz3_inline.prove
  (`!f g. f o g = I /\ g o f = I ==> inverse f = g`,
-  ("@binding:Library/permutations.ml:33:4:INVERSE_UNIQUE_o:0", {miz|!(f:?143146->?143137) (g:?143137->?143146).
-    (f:?143146->?143137) o (g:?143137->?143146) = (I:?143137->?143137) /\
-    (g:?143137->?143146) o (f:?143146->?143137) = (I:?143146->?143146)
-    ==> (inverse:(?143146->?143137)->?143137->?143146)
-        (f:?143146->?143137) =
-        (g:?143137->?143146) [1]
-proof
-  !(f:?143146->?143137) (g:?143137->?143146).
-      (!(x:?143137).
-           (f:?143146->?143137) ((g:?143137->?143146) (x:?143137)) =
-           (x:?143137)) /\
-      (!(x:?143146).
-           (g:?143137->?143146) ((f:?143146->?143137) (x:?143146)) =
-           (x:?143146))
-      ==> (!(x:?143137).
-               (inverse:(?143146->?143137)->?143137->?143146)
-               (f:?143146->?143137)
-               (x:?143137) =
-               (g:?143137->?143146) (x:?143137)) [2]
-    by MESON_TAC [INJECTIVE_INVERSE; SURJECTIVE_INVERSE];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM]),2;
+  ("@binding:Library/permutations.ml:33:4:INVERSE_UNIQUE_o:0", {miz|!(f:?205446->?205437) g. (f o g = I /\ g o f = I ==> inverse f = g) by (REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM] THEN MESON_TAC [INJECTIVE_INVERSE; SURJECTIVE_INVERSE]);
 |miz}));;
 
 let INVERSE_I = Miz3_inline.prove
  (`inverse I = I`,
-  ("@binding:Library/permutations.ml:38:4:INVERSE_I:0", {miz|(inverse:(?143161->?143161)->?143161->?143161) (I:?143161->?143161) =
-(I:?143161->?143161) [1]
+  ("@binding:Library/permutations.ml:38:4:INVERSE_I:0", {miz|(inverse :(?205461->?205461)->?205461->?205461) I = I
 proof
-  (I:?143161->?143161) o (I:?143161->?143161) = (I:?143161->?143161) /\
-  (I:?143161->?143161) o (I:?143161->?143161) = (I:?143161->?143161) [2]
-    by REWRITE_TAC [I_O_ID];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INVERSE_UNIQUE_o),2;
+  (I :?205461->?205461) o (I :?205461->?205461) = (I :?205461->?205461) /\
+  (I :?205461->?205461) o (I :?205461->?205461) = (I :?205461->?205461) [sufficient] by REWRITE_TAC [I_O_ID];
+qed by MATCH_MP_TAC INVERSE_UNIQUE_o, sufficient;
 |miz}));;
 
 let INVERSE_UNIQUE_ALT = Miz3_inline.prove
@@ -168,114 +105,31 @@ let swap = new_definition
 
 let SWAP_REFL = Miz3_inline.prove
  (`!a. swap(a,a) = I`,
-  ("@binding:Library/permutations.ml:56:4:SWAP_REFL:0", {miz|!(a:?143239).
-    (swap:?143239#?143239->?143239->?143239) ((a:?143239),(a:?143239)) =
-    (I:?143239->?143239) [1]
-proof
-  !(a:?143239) (x:?143239).
-      (if (x:?143239) = (a:?143239)
-       then (a:?143239)
-       else if (x:?143239) = (a:?143239)
-            then (a:?143239)
-            else (x:?143239)) =
-      (x:?143239) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; swap; I_THM]),2;
+  ("@binding:Library/permutations.ml:56:4:SWAP_REFL:0", {miz|!(a:?205539). (swap (a,a) = I) by (REWRITE_TAC [FUN_EQ_THM; swap; I_THM] THEN MESON_TAC []);
 |miz}));;
 
 let SWAP_SYM = Miz3_inline.prove
  (`!a b. swap(a,b) = swap(b,a)`,
-  ("@binding:Library/permutations.ml:60:4:SWAP_SYM:0", {miz|!(a:?143260) (b:?143260).
-    (swap:?143260#?143260->?143260->?143260) ((a:?143260),(b:?143260)) =
-    (swap:?143260#?143260->?143260->?143260) ((b:?143260),(a:?143260)) [1]
-proof
-  !(a:?143260) (b:?143260) (x:?143260).
-      (if (x:?143260) = (a:?143260)
-       then (b:?143260)
-       else if (x:?143260) = (b:?143260)
-            then (a:?143260)
-            else (x:?143260)) =
-      (if (x:?143260) = (b:?143260)
-       then (a:?143260)
-       else if (x:?143260) = (a:?143260)
-            then (b:?143260)
-            else (x:?143260)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; swap; I_THM]),2;
+  ("@binding:Library/permutations.ml:60:4:SWAP_SYM:0", {miz|!(a:?205560) b. (swap (a,b) = swap (b,a)) by (REWRITE_TAC [FUN_EQ_THM; swap; I_THM] THEN MESON_TAC []);
 |miz}));;
 
 let SWAP_IDEMPOTENT = Miz3_inline.prove
  (`!a b. swap(a,b) o swap(a,b) = I`,
-  ("@binding:Library/permutations.ml:64:4:SWAP_IDEMPOTENT:0", {miz|!(a:?143293) (b:?143293).
-    (swap:?143293#?143293->?143293->?143293) ((a:?143293),(b:?143293)) o
-    (swap:?143293#?143293->?143293->?143293) ((a:?143293),(b:?143293)) =
-    (I:?143293->?143293) [1]
-proof
-  !(a:?143293) (b:?143293) (x:?143293).
-      (if (if (x:?143293) = (a:?143293)
-           then (b:?143293)
-           else if (x:?143293) = (b:?143293)
-                then (a:?143293)
-                else (x:?143293)) =
-          (a:?143293)
-       then (b:?143293)
-       else if (if (x:?143293) = (a:?143293)
-                then (b:?143293)
-                else if (x:?143293) = (b:?143293)
-                     then (a:?143293)
-                     else (x:?143293)) =
-               (b:?143293)
-            then (a:?143293)
-            else if (x:?143293) = (a:?143293)
-                 then (b:?143293)
-                 else if (x:?143293) = (b:?143293)
-                      then (a:?143293)
-                      else (x:?143293)) =
-      (x:?143293) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; swap; o_THM; I_THM]),2;
+  ("@binding:Library/permutations.ml:64:4:SWAP_IDEMPOTENT:0", {miz|!(a:?205593) b. (swap (a,b) o swap (a,b) = I) by (REWRITE_TAC [FUN_EQ_THM; swap; o_THM; I_THM] THEN MESON_TAC []);
 |miz}));;
 
 let INVERSE_SWAP = Miz3_inline.prove
  (`!a b. inverse(swap(a,b)) = swap(a,b)`,
-  ("@binding:Library/permutations.ml:68:4:INVERSE_SWAP:0", {miz|!(a:?143317) (b:?143317).
-    (inverse:(?143317->?143317)->?143317->?143317)
-    ((swap:?143317#?143317->?143317->?143317)
-    ((a:?143317),(b:?143317))) =
-    (swap:?143317#?143317->?143317->?143317) ((a:?143317),(b:?143317)) [1]
+  ("@binding:Library/permutations.ml:68:4:INVERSE_SWAP:0", {miz|!(a:?205617) b. (inverse (swap (a,b)) = swap (a,b))
 proof
-  let a b be ?143317;
-  (swap:?143317#?143317->?143317->?143317) ((a:?143317),(b:?143317)) o
-  (swap:?143317#?143317->?143317->?143317) ((a:?143317),(b:?143317)) =
-  (I:?143317->?143317) /\
-  (swap:?143317#?143317->?143317->?143317) ((a:?143317),(b:?143317)) o
-  (swap:?143317#?143317->?143317->?143317) ((a:?143317),(b:?143317)) =
-  (I:?143317->?143317) [2] by REWRITE_TAC [SWAP_SYM; SWAP_IDEMPOTENT];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC INVERSE_UNIQUE_o),2;
+  let a b be ?205617;
+  swap (a,b) o swap (a,b) = I /\ swap (a,b) o swap (a,b) = I [sufficient] by REWRITE_TAC [SWAP_SYM; SWAP_IDEMPOTENT];
+qed by MATCH_MP_TAC INVERSE_UNIQUE_o, sufficient;
 |miz}));;
 
 let SWAP_GALOIS = Miz3_inline.prove
  (`!a b x y. x = swap(a,b) y <=> y = swap(a,b) x`,
-  ("@binding:Library/permutations.ml:73:4:SWAP_GALOIS:0", {miz|!(a:?143356) (b:?143356) (x:?143356) (y:?143356).
-    ((x:?143356) =
-     (swap:?143356#?143356->?143356->?143356) ((a:?143356),(b:?143356))
-     (y:?143356)) =
-    (y:?143356) =
-    (swap:?143356#?143356->?143356->?143356) ((a:?143356),(b:?143356))
-    (x:?143356) [1]
-proof
-  !(a:?143356) (b:?143356) (x:?143356) (y:?143356).
-      ((x:?143356) =
-       (if (y:?143356) = (a:?143356)
-        then (b:?143356)
-        else if (y:?143356) = (b:?143356)
-             then (a:?143356)
-             else (y:?143356))) =
-      (y:?143356) =
-      (if (x:?143356) = (a:?143356)
-       then (b:?143356)
-       else if (x:?143356) = (b:?143356)
-            then (a:?143356)
-            else (x:?143356)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [swap]),2;
+  ("@binding:Library/permutations.ml:73:4:SWAP_GALOIS:0", {miz|!(a:?205656) b x y. (x = swap (a,b) y <=> y = swap (a,b) x) by (REWRITE_TAC [swap] THEN MESON_TAC []);
 |miz}));;
 
 let SWAP_LEFT = Miz3_inline.prove
@@ -1168,254 +1022,63 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let PERMUTES_IN_IMAGE = Miz3_inline.prove
  (`!p s x. p permutes s ==> (p(x) IN s <=> x IN s)`,
-  ("@binding:Library/permutations.ml:141:4:PERMUTES_IN_IMAGE:0", {miz|!(p:?143882->?143882) (s:?143882->bool) (x:?143882).
-    (p:?143882->?143882) permutes (s:?143882->bool)
-    ==> ((p:?143882->?143882) (x:?143882) IN (s:?143882->bool)) =
-        ((x:?143882) IN (s:?143882->bool)) [1]
-proof
-  !(p:?143882->?143882) (s:?143882->bool) (x:?143882).
-      (!(x:?143882).
-           ~((x:?143882) IN (s:?143882->bool))
-           ==> (p:?143882->?143882) (x:?143882) = (x:?143882)) /\
-      (!(y:?143882).
-           ?!(x:?143882).
-               (p:?143882->?143882) (x:?143882) = (y:?143882))
-      ==> ((p:?143882->?143882) (x:?143882) IN (s:?143882->bool)) =
-          ((x:?143882) IN (s:?143882->bool)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
+  ("@binding:Library/permutations.ml:141:4:PERMUTES_IN_IMAGE:0", {miz|!(p:?206182->?206182) s x. (p permutes s ==> (p x IN s <=> x IN s)) by (REWRITE_TAC [permutes] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_IMAGE = Miz3_inline.prove
  (`!p s. p permutes s ==> IMAGE p s = s`,
-  ("@binding:Library/permutations.ml:145:4:PERMUTES_IMAGE:0", {miz|!(p:?143897->?143897) (s:?143897->bool).
-    (p:?143897->?143897) permutes (s:?143897->bool)
-    ==> (IMAGE:(?143897->?143897)->(?143897->bool)->?143897->bool)
-        (p:?143897->?143897)
-        (s:?143897->bool) =
-        (s:?143897->bool) [1]
-proof
-  !(p:?143897->?143897) (s:?143897->bool).
-      (!(x:?143897).
-           ~((x:?143897) IN (s:?143897->bool))
-           ==> (p:?143897->?143897) (x:?143897) = (x:?143897)) /\
-      (!(y:?143897).
-           ?!(x:?143897).
-               (p:?143897->?143897) (x:?143897) = (y:?143897))
-      ==> (!(x:?143897).
-               (?(x':?143897).
-                    (x:?143897) = (p:?143897->?143897) (x':?143897) /\
-                    (x':?143897) IN (s:?143897->bool)) =
-               ((x:?143897) IN (s:?143897->bool))) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; EXTENSION; IN_IMAGE]),2;
+  ("@binding:Library/permutations.ml:145:4:PERMUTES_IMAGE:0", {miz|!(p:?206197->?206197) s. (p permutes s ==> IMAGE p s = s) by (REWRITE_TAC [permutes; EXTENSION; IN_IMAGE] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_INJECTIVE = Miz3_inline.prove
  (`!p s. p permutes s ==> !x y. p(x) = p(y) <=> x = y`,
-  ("@binding:Library/permutations.ml:149:4:PERMUTES_INJECTIVE:0", {miz|!(p:?143934->?143934) (s:?143934->bool).
-    (p:?143934->?143934) permutes (s:?143934->bool)
-    ==> (!(x:?143934) (y:?143934).
-             ((p:?143934->?143934) (x:?143934) =
-              (p:?143934->?143934) (y:?143934)) =
-             (x:?143934) =
-             (y:?143934)) [1]
-proof
-  !(p:?143934->?143934) (s:?143934->bool).
-      (!(x:?143934).
-           ~((x:?143934) IN (s:?143934->bool))
-           ==> (p:?143934->?143934) (x:?143934) = (x:?143934)) /\
-      (!(y:?143934).
-           ?!(x:?143934).
-               (p:?143934->?143934) (x:?143934) = (y:?143934))
-      ==> (!(x:?143934) (y:?143934).
-               ((p:?143934->?143934) (x:?143934) =
-                (p:?143934->?143934) (y:?143934)) =
-               (x:?143934) =
-               (y:?143934)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
+  ("@binding:Library/permutations.ml:149:4:PERMUTES_INJECTIVE:0", {miz|!(p:?206234->?206234) s. (p permutes s ==> (forall x y. p x = p y <=> x = y)) by (REWRITE_TAC [permutes] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_SURJECTIVE = Miz3_inline.prove
  (`!p s. p permutes s ==> !y. ?x. p(x) = y`,
-  ("@binding:Library/permutations.ml:153:4:PERMUTES_SURJECTIVE:0", {miz|!(p:?143959->?143959) (s:?143959->bool).
-    (p:?143959->?143959) permutes (s:?143959->bool)
-    ==> (!(y:?143959).
-             ?(x:?143959).
-                 (p:?143959->?143959) (x:?143959) = (y:?143959)) [1]
-proof
-  !(p:?143959->?143959) (s:?143959->bool).
-      (!(x:?143959).
-           ~((x:?143959) IN (s:?143959->bool))
-           ==> (p:?143959->?143959) (x:?143959) = (x:?143959)) /\
-      (!(y:?143959).
-           ?!(x:?143959).
-               (p:?143959->?143959) (x:?143959) = (y:?143959))
-      ==> (!(y:?143959).
-               ?(x:?143959).
-                   (p:?143959->?143959) (x:?143959) = (y:?143959)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
+  ("@binding:Library/permutations.ml:153:4:PERMUTES_SURJECTIVE:0", {miz|!(p:?206259->?206259) s. (p permutes s ==> (forall y. exists x. p x = y)) by (REWRITE_TAC [permutes] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_INVERSES_o = Miz3_inline.prove
  (`!p s. p permutes s ==> p o inverse(p) = I /\ inverse(p) o p = I`,
-  ("@binding:Library/permutations.ml:157:4:PERMUTES_INVERSES_o:0", {miz|!(p:?144002->?144002) (s:?144002->bool).
-    (p:?144002->?144002) permutes (s:?144002->bool)
-    ==> (p:?144002->?144002) o
-        (inverse:(?144002->?144002)->?144002->?144002)
-        (p:?144002->?144002) =
-        (I:?144002->?144002) /\
-        (inverse:(?144002->?144002)->?144002->?144002)
-        (p:?144002->?144002) o
-        (p:?144002->?144002) =
-        (I:?144002->?144002) [1]
+  ("@binding:Library/permutations.ml:157:4:PERMUTES_INVERSES_o:0", {miz|!(p:?206302->?206302) s. (p permutes s ==> p o inverse p = I /\ inverse p o p = I)
 proof
-  !(p:?144002->?144002) (s:?144002->bool).
-      (!(x:?144002).
-           ~((x:?144002) IN (s:?144002->bool))
-           ==> (p:?144002->?144002) (x:?144002) = (x:?144002)) /\
-      (!(y:?144002).
-           ?!(x:?144002).
-               (p:?144002->?144002) (x:?144002) = (y:?144002))
-      ==> (!(y:?144002).
-               ?(x:?144002).
-                   (p:?144002->?144002) (x:?144002) = (y:?144002)) /\
-          (!(x:?144002) (x':?144002).
-               (p:?144002->?144002) (x:?144002) =
-               (p:?144002->?144002) (x':?144002)
-               ==> (x:?144002) = (x':?144002)) [2] by MESON_TAC [];
-  !(p:?144002->?144002) (s:?144002->bool).
-      (p:?144002->?144002) permutes (s:?144002->bool)
-      ==> (!(y:?144002).
-               ?(x:?144002).
-                   (p:?144002->?144002) (x:?144002) = (y:?144002)) /\
-          (!(x:?144002) (x':?144002).
-               (p:?144002->?144002) (x:?144002) =
-               (p:?144002->?144002) (x':?144002)
-               ==> (x:?144002) = (x':?144002)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM INJECTIVE_INVERSE_o; GSYM SURJECTIVE_INVERSE_o]),3;
+  forall (p :?206302->?206302) s.
+      (p :?206302->?206302) permutes s
+      ==> (forall y. exists x. (p :?206302->?206302) x = y) /\
+          (forall x x'.
+               (p :?206302->?206302) x = (p :?206302->?206302) x'
+               ==> x = x') [sufficient] by (REWRITE_TAC [permutes] THEN MESON_TAC []);
+qed by REWRITE_TAC [GSYM INJECTIVE_INVERSE_o; GSYM SURJECTIVE_INVERSE_o], sufficient;
 |miz}));;
 
 let PERMUTES_INVERSES = Miz3_inline.prove
  (`!p s. p permutes s
          ==> (!x. p(inverse p x) = x) /\ (!x. inverse p (p x) = x)`,
-  ("@binding:Library/permutations.ml:162:4:PERMUTES_INVERSES:0", {miz|!(p:?144042->?144042) (s:?144042->bool).
-    (p:?144042->?144042) permutes (s:?144042->bool)
-    ==> (!(x:?144042).
-             (p:?144042->?144042)
-             ((inverse:(?144042->?144042)->?144042->?144042)
-              (p:?144042->?144042)
-             (x:?144042)) =
-             (x:?144042)) /\
-        (!(x:?144042).
-             (inverse:(?144042->?144042)->?144042->?144042)
-             (p:?144042->?144042)
-             ((p:?144042->?144042) (x:?144042)) =
-             (x:?144042)) [1]
+  ("@binding:Library/permutations.ml:162:4:PERMUTES_INVERSES:0", {miz|!(p:?206342->?206342) s. (p permutes s
+==> (forall x. p (inverse p x) = x) /\ (forall x. inverse p (p x) = x))
 proof
-  !(s:?144042->bool) (p:?144042->?144042).
-      (p:?144042->?144042) permutes (s:?144042->bool)
-      ==> (!(x:?144042).
-               (p:?144042->?144042)
-               ((inverse:(?144042->?144042)->?144042->?144042)
-                (p:?144042->?144042)
-               (x:?144042)) =
-               (x:?144042)) /\
-          (!(x:?144042).
-               (inverse:(?144042->?144042)->?144042->?144042)
-               (p:?144042->?144042)
-               ((p:?144042->?144042) (x:?144042)) =
-               (x:?144042)) [2]
-  proof
-    let s be ?144042->bool;
-    let p be ?144042->?144042;
-    (p:?144042->?144042) o
-    (inverse:(?144042->?144042)->?144042->?144042) (p:?144042->?144042) =
-    (I:?144042->?144042) /\
-    (inverse:(?144042->?144042)->?144042->?144042) (p:?144042->?144042) o
-    (p:?144042->?144042) =
-    (I:?144042->?144042)
-    ==> (!(x:?144042).
-         (p:?144042->?144042)
-         ((inverse:(?144042->?144042)->?144042->?144042)
-          (p:?144042->?144042)
-         (x:?144042)) =
-         (x:?144042)) /\
-    (!(x:?144042).
-         (inverse:(?144042->?144042)->?144042->?144042)
-         (p:?144042->?144042)
-         ((p:?144042->?144042) (x:?144042)) =
-         (x:?144042)) [3] by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM];
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP PERMUTES_INVERSES_o))),3;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+  let p be ?206342->?206342;
+  let s be ?206342->bool;
+  p o inverse p = I /\ inverse p o p = I
+  ==> (forall x. p (inverse p x) = x) /\ (forall x. inverse p (p x) = x) [sufficient] by REWRITE_TAC [FUN_EQ_THM; o_THM; I_THM];
+qed by DISCH_THEN ((o) MP_TAC (MATCH_MP PERMUTES_INVERSES_o)), sufficient;
 |miz}));;
 
 let PERMUTES_SUBSET = Miz3_inline.prove
  (`!p s t. p permutes s /\ s SUBSET t ==> p permutes t`,
-  ("@binding:Library/permutations.ml:168:4:PERMUTES_SUBSET:0", {miz|!(p:?144062->?144062) (s:?144062->bool) (t:?144062->bool).
-    (p:?144062->?144062) permutes (s:?144062->bool) /\
-    (s:?144062->bool) SUBSET (t:?144062->bool)
-    ==> (p:?144062->?144062) permutes (t:?144062->bool) [1]
-proof
-  !(p:?144062->?144062) (s:?144062->bool) (t:?144062->bool).
-      ((!(x:?144062).
-            ~((x:?144062) IN (s:?144062->bool))
-            ==> (p:?144062->?144062) (x:?144062) = (x:?144062)) /\
-       (!(y:?144062).
-            ?!(x:?144062).
-                (p:?144062->?144062) (x:?144062) = (y:?144062))) /\
-      (!(x:?144062).
-           (x:?144062) IN (s:?144062->bool)
-           ==> (x:?144062) IN (t:?144062->bool))
-      ==> (!(x:?144062).
-               ~((x:?144062) IN (t:?144062->bool))
-               ==> (p:?144062->?144062) (x:?144062) = (x:?144062)) /\
-          (!(y:?144062).
-               ?!(x:?144062).
-                   (p:?144062->?144062) (x:?144062) = (y:?144062)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; SUBSET]),2;
+  ("@binding:Library/permutations.ml:168:4:PERMUTES_SUBSET:0", {miz|!(p:?206362->?206362) s t. (p permutes s /\ s SUBSET t ==> p permutes t) by (REWRITE_TAC [permutes; SUBSET] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_EMPTY = Miz3_inline.prove
  (`!p. p permutes {} <=> p = I`,
-  ("@binding:Library/permutations.ml:172:4:PERMUTES_EMPTY:0", {miz|!(p:?144083->?144083).
-    ((p:?144083->?144083) permutes {}) =
-    (p:?144083->?144083) =
-    (I:?144083->?144083) [1]
-proof
-  !(p:?144083->?144083).
-      ((!(x:?144083). (p:?144083->?144083) (x:?144083) = (x:?144083)) /\
-       (!(y:?144083).
-            ?!(x:?144083).
-                (p:?144083->?144083) (x:?144083) = (y:?144083))) =
-      (!(x:?144083). (p:?144083->?144083) (x:?144083) = (x:?144083)) [2]
-    by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; I_THM; permutes; NOT_IN_EMPTY]),2;
+  ("@binding:Library/permutations.ml:172:4:PERMUTES_EMPTY:0", {miz|!(p:?206383->?206383). (p permutes {} <=> p = I) by (REWRITE_TAC [FUN_EQ_THM; I_THM; permutes; NOT_IN_EMPTY] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_SING = Miz3_inline.prove
  (`!p a.  p permutes {a} <=> p = I`,
-  ("@binding:Library/permutations.ml:176:4:PERMUTES_SING:0", {miz|!(p:?144105->?144105) (a:?144105).
-    ((p:?144105->?144105) permutes {(a:?144105)}) =
-    (p:?144105->?144105) =
-    (I:?144105->?144105) [1]
-proof
-  !(p:?144105->?144105) (a:?144105).
-      ((!(x:?144105).
-            ~((x:?144105) = (a:?144105))
-            ==> (p:?144105->?144105) (x:?144105) = (x:?144105)) /\
-       (!(y:?144105).
-            ?!(x:?144105).
-                (p:?144105->?144105) (x:?144105) = (y:?144105))) =
-      (!(x:?144105). (p:?144105->?144105) (x:?144105) = (x:?144105)) [2]
-    by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; I_THM; permutes; IN_SING]),2;
+  ("@binding:Library/permutations.ml:176:4:PERMUTES_SING:0", {miz|!(p:?206405->?206405) a. (p permutes {a} <=> p = I) by (REWRITE_TAC [FUN_EQ_THM; I_THM; permutes; IN_SING] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_UNIV = Miz3_inline.prove
@@ -1427,92 +1090,18 @@ let PERMUTES_UNIV = Miz3_inline.prove
 
 let PERMUTES_INVERSE_EQ = Miz3_inline.prove
  (`!p s. p permutes s ==> !x y. inverse p y = x <=> p x = y`,
-  ("@binding:Library/permutations.ml:184:4:PERMUTES_INVERSE_EQ:0", {miz|!(p:?144160->?144160) (s:?144160->bool).
-    (p:?144160->?144160) permutes (s:?144160->bool)
-    ==> (!(x:?144160) (y:?144160).
-             ((inverse:(?144160->?144160)->?144160->?144160)
-              (p:?144160->?144160)
-              (y:?144160) =
-              (x:?144160)) =
-             (p:?144160->?144160) (x:?144160) =
-             (y:?144160)) [1]
-proof
-  !(p:?144160->?144160) (s:?144160->bool).
-      (!(x:?144160).
-           ~((x:?144160) IN (s:?144160->bool))
-           ==> (p:?144160->?144160) (x:?144160) = (x:?144160)) /\
-      (!(y:?144160).
-           ?!(x:?144160).
-               (p:?144160->?144160) (x:?144160) = (y:?144160))
-      ==> (!(x:?144160) (y:?144160).
-               ((@(x:?144160).
-                     (p:?144160->?144160) (x:?144160) = (y:?144160)) =
-                (x:?144160)) =
-               (p:?144160->?144160) (x:?144160) =
-               (y:?144160)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; inverse]),2;
+  ("@binding:Library/permutations.ml:184:4:PERMUTES_INVERSE_EQ:0", {miz|!(p:?206460->?206460) s. (p permutes s ==> (forall x y. inverse p y = x <=> p x = y)) by (REWRITE_TAC [permutes; inverse] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_SWAP = Miz3_inline.prove
  (`!a b s. a IN s /\ b IN s ==> swap(a,b) permutes s`,
-  ("@binding:Library/permutations.ml:188:4:PERMUTES_SWAP:0", {miz|!(a:?144192) (b:?144192) (s:?144192->bool).
-    (a:?144192) IN (s:?144192->bool) /\
-    (b:?144192) IN (s:?144192->bool)
-    ==> (swap:?144192#?144192->?144192->?144192)
-        ((a:?144192),(b:?144192)) permutes
-        (s:?144192->bool) [1]
-proof
-  !(a:?144192) (b:?144192) (s:?144192->bool).
-      (a:?144192) IN (s:?144192->bool) /\
-      (b:?144192) IN (s:?144192->bool)
-      ==> (!(x:?144192).
-               ~((x:?144192) IN (s:?144192->bool))
-               ==> (if (x:?144192) = (a:?144192)
-                    then (b:?144192)
-                    else if (x:?144192) = (b:?144192)
-                         then (a:?144192)
-                         else (x:?144192)) =
-                   (x:?144192)) /\
-          (!(y:?144192).
-               ?!(x:?144192).
-                   (if (x:?144192) = (a:?144192)
-                    then (b:?144192)
-                    else if (x:?144192) = (b:?144192)
-                         then (a:?144192)
-                         else (x:?144192)) =
-                   (y:?144192)) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; swap]),2;
+  ("@binding:Library/permutations.ml:188:4:PERMUTES_SWAP:0", {miz|!(a:?206492) b s. (a IN s /\ b IN s ==> swap (a,b) permutes s) by (REWRITE_TAC [permutes; swap] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_SUPERSET = Miz3_inline.prove
  (`!p s t. p permutes s /\ (!x. x IN (s DIFF t) ==> p(x) = x)
            ==> p permutes t`,
-  ("@binding:Library/permutations.ml:192:4:PERMUTES_SUPERSET:0", {miz|!(p:?144228->?144228) (s:?144228->bool) (t:?144228->bool).
-    (p:?144228->?144228) permutes (s:?144228->bool) /\
-    (!(x:?144228).
-         (x:?144228) IN (s:?144228->bool) DIFF (t:?144228->bool)
-         ==> (p:?144228->?144228) (x:?144228) = (x:?144228))
-    ==> (p:?144228->?144228) permutes (t:?144228->bool) [1]
-proof
-  !(p:?144228->?144228) (s:?144228->bool) (t:?144228->bool).
-      ((!(x:?144228).
-            ~((x:?144228) IN (s:?144228->bool))
-            ==> (p:?144228->?144228) (x:?144228) = (x:?144228)) /\
-       (!(y:?144228).
-            ?!(x:?144228).
-                (p:?144228->?144228) (x:?144228) = (y:?144228))) /\
-      (!(x:?144228).
-           (x:?144228) IN (s:?144228->bool) /\
-           ~((x:?144228) IN (t:?144228->bool))
-           ==> (p:?144228->?144228) (x:?144228) = (x:?144228))
-      ==> (!(x:?144228).
-               ~((x:?144228) IN (t:?144228->bool))
-               ==> (p:?144228->?144228) (x:?144228) = (x:?144228)) /\
-          (!(y:?144228).
-               ?!(x:?144228).
-                   (p:?144228->?144228) (x:?144228) = (y:?144228)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; IN_DIFF]),2;
+  ("@binding:Library/permutations.ml:192:4:PERMUTES_SUPERSET:0", {miz|!(p:?206528->?206528) s t. (p permutes s /\ (forall x. x IN s DIFF t ==> p x = x) ==> p permutes t) by (REWRITE_TAC [permutes; IN_DIFF] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_BIJECTIONS = Miz3_inline.prove
@@ -1520,55 +1109,15 @@ let PERMUTES_BIJECTIONS = Miz3_inline.prove
          (!x. x IN s ==> q x IN s) /\ (!x. ~(x IN s) ==> q x = x) /\
          (!x. p(q x) = x) /\ (!x. q(p x) = x)
          ==> p permutes s`,
-  ("@binding:Library/permutations.ml:197:4:PERMUTES_BIJECTIONS:0", {miz|parameter s be ?144327->bool;
-!(p:?144327->?144327) (q:?144327->?144327).
-    (!(x:?144327).
-         (x:?144327) IN (s:?144327->bool)
-         ==> (p:?144327->?144327) (x:?144327) IN (s:?144327->bool)) /\
-    (!(x:?144327).
-         ~((x:?144327) IN (s:?144327->bool))
-         ==> (p:?144327->?144327) (x:?144327) = (x:?144327)) /\
-    (!(x:?144327).
-         (x:?144327) IN (s:?144327->bool)
-         ==> (q:?144327->?144327) (x:?144327) IN (s:?144327->bool)) /\
-    (!(x:?144327).
-         ~((x:?144327) IN (s:?144327->bool))
-         ==> (q:?144327->?144327) (x:?144327) = (x:?144327)) /\
-    (!(x:?144327).
-         (p:?144327->?144327) ((q:?144327->?144327) (x:?144327)) =
-         (x:?144327)) /\
-    (!(x:?144327).
-         (q:?144327->?144327) ((p:?144327->?144327) (x:?144327)) =
-         (x:?144327))
-    ==> (p:?144327->?144327) permutes (s:?144327->bool) [1]
-proof
-  !(p:?144327->?144327) (q:?144327->?144327).
-      (!(x:?144327).
-           (x:?144327) IN (s:?144327->bool)
-           ==> (p:?144327->?144327) (x:?144327) IN (s:?144327->bool)) /\
-      (!(x:?144327).
-           ~((x:?144327) IN (s:?144327->bool))
-           ==> (p:?144327->?144327) (x:?144327) = (x:?144327)) /\
-      (!(x:?144327).
-           (x:?144327) IN (s:?144327->bool)
-           ==> (q:?144327->?144327) (x:?144327) IN (s:?144327->bool)) /\
-      (!(x:?144327).
-           ~((x:?144327) IN (s:?144327->bool))
-           ==> (q:?144327->?144327) (x:?144327) = (x:?144327)) /\
-      (!(x:?144327).
-           (p:?144327->?144327) ((q:?144327->?144327) (x:?144327)) =
-           (x:?144327)) /\
-      (!(x:?144327).
-           (q:?144327->?144327) ((p:?144327->?144327) (x:?144327)) =
-           (x:?144327))
-      ==> (!(x:?144327).
-               ~((x:?144327) IN (s:?144327->bool))
-               ==> (p:?144327->?144327) (x:?144327) = (x:?144327)) /\
-          (!(y:?144327).
-               ?!(x:?144327).
-                   (p:?144327->?144327) (x:?144327) = (y:?144327)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
+  ("@binding:Library/permutations.ml:197:4:PERMUTES_BIJECTIONS:0", {miz|parameter s be ?206627->bool;
+forall p q.
+    (forall x. x IN s ==> p x IN s) /\
+    (forall x. ~(x IN s) ==> p x = x) /\
+    (forall x. x IN s ==> q x IN s) /\
+    (forall x. ~(x IN s) ==> q x = x) /\
+    (forall x. p (q x) = x) /\
+    (forall x. q (p x) = x)
+    ==> p permutes s by (REWRITE_TAC [permutes] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_INVERSE_FUNCTION = Miz3_inline.prove
@@ -2456,11 +2005,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),2;
 
 let PERMUTES_I = Miz3_inline.prove
  (`!s. I permutes s`,
-  ("@binding:Library/permutations.ml:316:4:PERMUTES_I:0", {miz|!(s:?145031->bool). (I:?145031->?145031) permutes (s:?145031->bool) [1]
-proof
-  !(y:?145031). ?!(x:?145031). (x:?145031) = (y:?145031) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; I_THM]),2;
+  ("@binding:Library/permutations.ml:316:4:PERMUTES_I:0", {miz|!(s:?207331->bool). (I permutes s) by (REWRITE_TAC [permutes; I_THM] THEN MESON_TAC []);
 |miz}));;
 
 let PERMUTES_COMPOSE = Miz3_inline.prove
@@ -2499,86 +2044,23 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes; o_THM]),2;
 
 let PERMUTES_INVERSE = Miz3_inline.prove
  (`!p s. p permutes s ==> inverse(p) permutes s`,
-  ("@binding:Library/permutations.ml:324:4:PERMUTES_INVERSE:0", {miz|!(p:?166104->?166104) (s:?166104->bool).
-    (p:?166104->?166104) permutes (s:?166104->bool)
-    ==> (inverse:(?166104->?166104)->?166104->?166104)
-        (p:?166104->?166104) permutes
-        (s:?166104->bool) [1]
+  ("@binding:Library/permutations.ml:324:4:PERMUTES_INVERSE:0", {miz|!(p:?228404->?228404) s. (p permutes s ==> inverse p permutes s)
 proof
-  let p be ?166104->?166104;
-  let s be ?166104->bool;
-  assume (p:?166104->?166104) permutes (s:?166104->bool) [2];
-  (!(x:?166104).
-       ~((x:?166104) IN (s:?166104->bool))
-       ==> (p:?166104->?166104) (x:?166104) = (x:?166104)) /\
-  (!(y:?166104).
-       ?!(x:?166104). (p:?166104->?166104) (x:?166104) = (y:?166104))
-  ==> (!(x:?166104) (y:?166104).
-           ((inverse:(?166104->?166104)->?166104->?166104)
-            (p:?166104->?166104)
-            (y:?166104) =
-            (x:?166104)) =
-           (p:?166104->?166104) (x:?166104) =
-           (y:?166104))
-  ==> (!(x:?166104).
-           ~((x:?166104) IN (s:?166104->bool))
-           ==> (inverse:(?166104->?166104)->?166104->?166104)
-               (p:?166104->?166104)
-               (x:?166104) =
-               (x:?166104)) /\
-      (!(y:?166104).
-           ?!(x:?166104).
-               (inverse:(?166104->?166104)->?166104->?166104)
-               (p:?166104->?166104)
-               (x:?166104) =
-               (y:?166104)) [3] by MESON_TAC [];
-  (p:?166104->?166104) permutes (s:?166104->bool)
-  ==> (!(x:?166104) (y:?166104).
-           ((inverse:(?166104->?166104)->?166104->?166104)
-            (p:?166104->?166104)
-            (y:?166104) =
-            (x:?166104)) =
-           (p:?166104->?166104) (x:?166104) =
-           (y:?166104))
-  ==> (inverse:(?166104->?166104)->?166104->?166104)
-      (p:?166104->?166104) permutes
-      (s:?166104->bool) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutes]),3;
-  (!(x:?166104) (y:?166104).
-       ((inverse:(?166104->?166104)->?166104->?166104)
-        (p:?166104->?166104)
-        (y:?166104) =
-        (x:?166104)) =
-       (p:?166104->?166104) (x:?166104) =
-       (y:?166104))
-  ==> (inverse:(?166104->?166104)->?166104->?166104)
-      (p:?166104->?166104) permutes
-      (s:?166104->bool) [5]
-    by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),2,4;
-qed
-  by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP PERMUTES_INVERSE_EQ))),2,5;
+  let p be ?228404->?228404;
+  let s be ?228404->bool;
+  assume p permutes s [hyp];
+  forall x y. inverse p y = x <=> p x = y [fact] by MATCH_MP PERMUTES_INVERSE_EQ, hyp;
+  p permutes s
+  ==> (forall x y. inverse p y = x <=> p x = y)
+  ==> inverse p permutes s [sufficient2] by (REWRITE_TAC [permutes] THEN MESON_TAC []);
+  (forall x y. inverse p y = x <=> p x = y) ==> inverse p permutes s [sufficient] by MATCH_MP_TAC, sufficient2, hyp;
+qed by MATCH_MP_TAC, sufficient, fact;
 |miz}));;
 
 let PERMUTES_INVERSE_INVERSE = Miz3_inline.prove
  (`!p. p permutes s ==> inverse(inverse p) = p`,
-  ("@binding:Library/permutations.ml:329:4:PERMUTES_INVERSE_INVERSE:0", {miz|parameter s be ?166120->bool;
-!(p:?166120->?166120).
-    (p:?166120->?166120) permutes (s:?166120->bool)
-    ==> (inverse:(?166120->?166120)->?166120->?166120)
-        ((inverse:(?166120->?166120)->?166120->?166120)
-        (p:?166120->?166120)) =
-        (p:?166120->?166120) [1]
-proof
-  !(p:?166120->?166120).
-      (p:?166120->?166120) permutes (s:?166120->bool)
-      ==> (!(x:?166120).
-               (inverse:(?166120->?166120)->?166120->?166120)
-               ((inverse:(?166120->?166120)->?166120->?166120)
-               (p:?166120->?166120))
-               (x:?166120) =
-               (p:?166120->?166120) (x:?166120)) [2]
-    by MESON_TAC [PERMUTES_INVERSE_EQ; PERMUTES_INVERSE];
-qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [FUN_EQ_THM]),2;
+  ("@binding:Library/permutations.ml:329:4:PERMUTES_INVERSE_INVERSE:0", {miz|parameter s be ?228420->bool;
+forall p. p permutes s ==> inverse (inverse p) = p by (SIMP_TAC [FUN_EQ_THM] THEN MESON_TAC [PERMUTES_INVERSE_EQ; PERMUTES_INVERSE]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -3575,21 +3057,12 @@ qed
 
 let FINITE_PERMUTATIONS = Miz3_inline.prove
  (`!s. FINITE s ==> FINITE {p | p permutes s}`,
-  ("@binding:Library/permutations.ml:387:4:FINITE_PERMUTATIONS:0", {miz|!(s:?166378->bool).
-    (FINITE:(?166378->bool)->bool) (s:?166378->bool)
-    ==> (FINITE:((?166378->?166378)->bool)->bool)
-        {(p:?166378->?166378) | (p:?166378->?166378) permutes
-                                (s:?166378->bool)} [1] by MESON_TAC [HAS_SIZE_PERMUTATIONS; HAS_SIZE];
+  ("@binding:Library/permutations.ml:387:4:FINITE_PERMUTATIONS:0", {miz|!(s:?228678->bool). (FINITE s ==> FINITE {p | p permutes s}) by MESON_TAC [HAS_SIZE_PERMUTATIONS; HAS_SIZE];
 |miz}));;
 
 let CARD_PERMUTATIONS = Miz3_inline.prove
  (`!s. FINITE s ==> CARD {p | p permutes s} = FACT(CARD s)`,
-  ("@binding:Library/permutations.ml:391:4:CARD_PERMUTATIONS:0", {miz|!(s:?166404->bool).
-    (FINITE:(?166404->bool)->bool) (s:?166404->bool)
-    ==> (CARD:((?166404->?166404)->bool)->num)
-        {(p:?166404->?166404) | (p:?166404->?166404) permutes
-                                (s:?166404->bool)} =
-        (FACT:num->num) ((CARD:(?166404->bool)->num) (s:?166404->bool)) [1] by MESON_TAC [HAS_SIZE; HAS_SIZE_PERMUTATIONS];
+  ("@binding:Library/permutations.ml:391:4:CARD_PERMUTATIONS:0", {miz|!(s:?228704->bool). (FINITE s ==> CARD {p | p permutes s} = FACT (CARD s)) by MESON_TAC [HAS_SIZE; HAS_SIZE_PERMUTATIONS];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -4533,78 +4006,32 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let ITERATE_PERMUTE = Miz3_inline.prove
  (`!op. monoidal op
         ==> !f p s. p permutes s ==> iterate op s f = iterate op s (f o p)`,
-  ("@binding:Library/permutations.ml:541:4:ITERATE_PERMUTE:0", {miz|!(op:?167057->?167057->?167057).
-    (monoidal:(?167057->?167057->?167057)->bool)
-    (op:?167057->?167057->?167057)
-    ==> (!(f:?167056->?167057) (p:?167056->?167056) (s:?167056->bool).
-             (p:?167056->?167056) permutes (s:?167056->bool)
-             ==> (iterate:(?167057->?167057->?167057)->(?167056->bool)->(?167056->?167057)->?167057)
-                 (op:?167057->?167057->?167057)
-                 (s:?167056->bool)
-                 (f:?167056->?167057) =
-                 (iterate:(?167057->?167057->?167057)->(?167056->bool)->(?167056->?167057)->?167057)
-                 (op:?167057->?167057->?167057)
-                 (s:?167056->bool)
-                 ((f:?167056->?167057) o (p:?167056->?167056))) [1]
+  ("@binding:Library/permutations.ml:541:4:ITERATE_PERMUTE:0", {miz|!(op:?229357->?229357->?229357). (monoidal op
+==> (forall f (p :?229356->?229356) s.
+         (p :?229356->?229356) permutes s
+         ==> iterate op s f = iterate op s (f o (p :?229356->?229356))))
 proof
-  !(op:?167057->?167057->?167057) (s:?167056->bool) (f:?167056->?167057) 
-      (p:?167056->?167056).
-      (p:?167056->?167056) permutes (s:?167056->bool)
-      ==> (monoidal:(?167057->?167057->?167057)->bool)
-          (op:?167057->?167057->?167057)
-      ==> (iterate:(?167057->?167057->?167057)->(?167056->bool)->(?167056->?167057)->?167057)
-          (op:?167057->?167057->?167057)
-          (s:?167056->bool)
-          (f:?167056->?167057) =
-          (iterate:(?167057->?167057->?167057)->(?167056->bool)->(?167056->?167057)->?167057)
-          (op:?167057->?167057->?167057)
-          (s:?167056->bool)
-          ((f:?167056->?167057) o (p:?167056->?167056)) [2]
-  proof
-    let op be ?167057->?167057->?167057;
-    let s be ?167056->bool;
-    let f be ?167056->?167057;
-    let p be ?167056->?167056;
-    assume (p:?167056->?167056) permutes (s:?167056->bool) [3];
-    assume (monoidal:(?167057->?167057->?167057)->bool)
-           (op:?167057->?167057->?167057) [4];
-    (!(x:?167056).
-         (x:?167056) IN (s:?167056->bool)
-         ==> (p:?167056->?167056) (x:?167056) IN (s:?167056->bool)) /\
-    (!(y:?167056).
-         (y:?167056) IN (s:?167056->bool)
-         ==> (?!(x:?167056).
-                  (x:?167056) IN (s:?167056->bool) /\
-                  (p:?167056->?167056) (x:?167056) = (y:?167056))) [5]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [permutes]),3;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_X_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_BIJECTION))),4,3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let op be ?229357->?229357->?229357;
+  assume monoidal op [hyp];
+  let f be ?229356->?229357;
+  let p be ?229356->?229356;
+  let s be ?229356->bool;
+  assume p permutes s [hyp2];
+  (forall x. x IN s ==> p x IN s) /\
+  (forall y. y IN s ==> (existsunique x. x IN s /\ p x = y)) [sufficient] by ASM_MESON_TAC [permutes], hyp2;
+qed by FIRST_X_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_BIJECTION)), hyp, hyp2, sufficient;
 |miz}));;
 
 let NSUM_PERMUTE = Miz3_inline.prove
  (`!f p s. p permutes s ==> nsum s f = nsum s (f o p)`,
-  ("@binding:Library/permutations.ml:548:4:NSUM_PERMUTE:0", {miz|!(f:?167088->num) (p:?167088->?167088) (s:?167088->bool).
-    (p:?167088->?167088) permutes (s:?167088->bool)
-    ==> (nsum:(?167088->bool)->(?167088->num)->num) (s:?167088->bool)
-        (f:?167088->num) =
-        (nsum:(?167088->bool)->(?167088->num)->num) (s:?167088->bool)
-        ((f:?167088->num) o (p:?167088->?167088)) [1]
+  ("@binding:Library/permutations.ml:548:4:NSUM_PERMUTE:0", {miz|!(f:?229388->num) p s. (p permutes s ==> nsum s f = nsum s (f o p))
 proof
-  (monoidal:(num->num->num)->bool) ((+):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_ADD];
-  !(f:?167088->num) (p:?167088->?167088) (s:?167088->bool).
-      (p:?167088->?167088) permutes (s:?167088->bool)
-      ==> (iterate:(num->num->num)->(?167088->bool)->(?167088->num)->num)
-          ((+):num->num->num)
-          (s:?167088->bool)
-          (f:?167088->num) =
-          (iterate:(num->num->num)->(?167088->bool)->(?167088->num)->num)
-          ((+):num->num->num)
-          (s:?167088->bool)
-          ((f:?167088->num) o (p:?167088->?167088)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_PERMUTE),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nsum]),3;
+  (monoidal :(num->num->num)->bool) (+) [sufficient2] by REWRITE_TAC [MONOIDAL_ADD];
+  forall (f :?229388->num) p s.
+      p permutes s
+      ==> iterate (+) s (f :?229388->num) =
+          iterate (+) s ((f :?229388->num) o p) [sufficient] by MATCH_MP_TAC ITERATE_PERMUTE, sufficient2;
+qed by REWRITE_TAC [nsum], sufficient;
 |miz}));;
 
 let NSUM_PERMUTE_NUMSEG = Miz3_inline.prove
@@ -4619,27 +4046,13 @@ let NSUM_PERMUTE_NUMSEG = Miz3_inline.prove
 
 let SUM_PERMUTE = Miz3_inline.prove
  (`!f p s. p permutes s ==> sum s f = sum s (f o p)`,
-  ("@binding:Library/permutations.ml:557:4:SUM_PERMUTE:0", {miz|!(f:?167162->real) (p:?167162->?167162) (s:?167162->bool).
-    (p:?167162->?167162) permutes (s:?167162->bool)
-    ==> (sum:(?167162->bool)->(?167162->real)->real) (s:?167162->bool)
-        (f:?167162->real) =
-        (sum:(?167162->bool)->(?167162->real)->real) (s:?167162->bool)
-        ((f:?167162->real) o (p:?167162->?167162)) [1]
+  ("@binding:Library/permutations.ml:557:4:SUM_PERMUTE:0", {miz|!(f:?229462->real) p s. (p permutes s ==> sum s f = sum s (f o p))
 proof
-  (monoidal:(real->real->real)->bool) (real_add:real->real->real) [2]
-    by REWRITE_TAC [MONOIDAL_REAL_ADD];
-  !(f:?167162->real) (p:?167162->?167162) (s:?167162->bool).
-      (p:?167162->?167162) permutes (s:?167162->bool)
-      ==> (iterate:(real->real->real)->(?167162->bool)->(?167162->real)->real)
-          (real_add:real->real->real)
-          (s:?167162->bool)
-          (f:?167162->real) =
-          (iterate:(real->real->real)->(?167162->bool)->(?167162->real)->real)
-          (real_add:real->real->real)
-          (s:?167162->bool)
-          ((f:?167162->real) o (p:?167162->?167162)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_PERMUTE),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sum]),3;
+  monoidal (+) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_ADD];
+  forall f (p :?229462->?229462) s.
+      (p :?229462->?229462) permutes s
+      ==> iterate (+) s f = iterate (+) s (f o (p :?229462->?229462)) [sufficient] by MATCH_MP_TAC ITERATE_PERMUTE, sufficient2;
+qed by REWRITE_TAC [sum], sufficient;
 |miz}));;
 
 let SUM_PERMUTE_NUMSEG = Miz3_inline.prove
@@ -14000,17 +13413,12 @@ let permutation = new_definition
 (* Some closure properties of the set of permutations, with lengths.         *)
 (* ------------------------------------------------------------------------- *)
 
-let SWAPSEQ_I = (Miz3_inline.theorem "@binding:Library/permutations.ml:694:4:SWAPSEQ_I:0" {miz|(swapseq:num->(?168013->?168013)->bool) 0 (I:?168013->?168013) [1] by MIZ3_HOL_RULE (CONJUNCT1 swapseq_RULES);
-|miz});;
+let SWAPSEQ_I = (Miz3_inline.prove (fst (dest_conj (concl swapseq_RULES)), ("@binding:Library/permutations.ml:694:4:SWAPSEQ_I:0", {miz|(swapseq:num->(?168013->?168013)->bool) 0 (I:?168013->?168013) [1] by MIZ3_HOL_RULE (CONJUNCT1 swapseq_RULES);
+|miz})));;
 
 let PERMUTATION_I = Miz3_inline.prove
  (`permutation I`,
-  ("@binding:Library/permutations.ml:696:4:PERMUTATION_I:0", {miz|(permutation:(?168031->?168031)->bool) (I:?168031->?168031) [1]
-proof
-  ?(n:num).
-      (swapseq:num->(?168031->?168031)->bool) (n:num)
-      (I:?168031->?168031) [2] by MESON_TAC [SWAPSEQ_I];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),2;
+  ("@binding:Library/permutations.ml:696:4:PERMUTATION_I:0", {miz|(permutation :(?230331->?230331)->bool) I by (REWRITE_TAC [permutation] THEN MESON_TAC [SWAPSEQ_I]);
 |miz}));;
 
 let SWAPSEQ_SWAP = Miz3_inline.prove
@@ -14051,104 +13459,36 @@ qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
 
 let PERMUTATION_SWAP = Miz3_inline.prove
  (`!a b. permutation(swap(a,b))`,
-  ("@binding:Library/permutations.ml:705:4:PERMUTATION_SWAP:0", {miz|!(a:?168071) (b:?168071).
-    (permutation:(?168071->?168071)->bool)
-    ((swap:?168071#?168071->?168071->?168071)
-    ((a:?168071),(b:?168071))) [1]
-proof
-  !(a:?168071) (b:?168071).
-      ?(n:num).
-          (swapseq:num->(?168071->?168071)->bool) (n:num)
-          ((swap:?168071#?168071->?168071->?168071)
-          ((a:?168071),(b:?168071))) [2] by MESON_TAC [SWAPSEQ_SWAP];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),2;
+  ("@binding:Library/permutations.ml:705:4:PERMUTATION_SWAP:0", {miz|!(a:?230371) b. (permutation (swap (a,b))) by (REWRITE_TAC [permutation] THEN MESON_TAC [SWAPSEQ_SWAP]);
 |miz}));;
 
 let SWAPSEQ_COMPOSE = Miz3_inline.prove
  (`!n p m q. swapseq n p /\ swapseq m q ==> swapseq (n + m) (p o q)`,
-  ("@binding:Library/permutations.ml:709:4:SWAPSEQ_COMPOSE:0", {miz|!(n:num) (p:?168101->?168101) (m:num) (q:?168101->?168101).
-    (swapseq:num->(?168101->?168101)->bool) (n:num)
-    (p:?168101->?168101) /\
-    (swapseq:num->(?168101->?168101)->bool) (m:num)
-    (q:?168101->?168101)
-    ==> (swapseq:num->(?168101->?168101)->bool) ((n:num) + (m:num))
-        ((p:?168101->?168101) o (q:?168101->?168101)) [1]
+  ("@binding:Library/permutations.ml:709:4:SWAPSEQ_COMPOSE:0", {miz|!n (p:?230401->?230401) m q. (swapseq n p /\ swapseq m q ==> swapseq (n + m) (p o q))
 proof
-  !(a:?168101) (b:?168101) (p:?168101->?168101) (n:num).
-      (!(m:num) (q:?168101->?168101).
-           (swapseq:num->(?168101->?168101)->bool) (m:num)
-           (q:?168101->?168101)
-           ==> (swapseq:num->(?168101->?168101)->bool)
-               ((n:num) + (m:num))
-               ((p:?168101->?168101) o (q:?168101->?168101))) /\
-      ~((a:?168101) = (b:?168101))
-      ==> (!(m:num) (q:?168101->?168101).
-               (swapseq:num->(?168101->?168101)->bool) (m:num)
-               (q:?168101->?168101)
-               ==> (swapseq:num->(?168101->?168101)->bool)
-                   ((SUC:num->num) ((n:num) + (m:num)))
-                   ((swap:?168101#?168101->?168101->?168101)
-                    ((a:?168101),(b:?168101)) o
-                    (p:?168101->?168101) o
-                    (q:?168101->?168101))) [2]
-    by MESON_TAC [swapseq_RULES];
-  (!(m:num) (q:?168101->?168101).
-       (swapseq:num->(?168101->?168101)->bool) (m:num)
-       (q:?168101->?168101)
-       ==> (swapseq:num->(?168101->?168101)->bool) (0 + (m:num))
-           ((I:?168101->?168101) o (q:?168101->?168101))) /\
-  (!(a:?168101) (b:?168101) (p:?168101->?168101) (n:num).
-       (!(m:num) (q:?168101->?168101).
-            (swapseq:num->(?168101->?168101)->bool) (m:num)
-            (q:?168101->?168101)
-            ==> (swapseq:num->(?168101->?168101)->bool)
-                ((n:num) + (m:num))
-                ((p:?168101->?168101) o (q:?168101->?168101))) /\
-       ~((a:?168101) = (b:?168101))
-       ==> (!(m:num) (q:?168101->?168101).
-                (swapseq:num->(?168101->?168101)->bool) (m:num)
-                (q:?168101->?168101)
-                ==> (swapseq:num->(?168101->?168101)->bool)
-                    ((SUC:num->num) (n:num) + (m:num))
-                    (((swap:?168101#?168101->?168101->?168101)
-                      ((a:?168101),(b:?168101)) o
-                      (p:?168101->?168101)) o
-                     (q:?168101->?168101)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ADD_CLAUSES; I_O_ID; GSYM o_ASSOC]),2;
-  !(n:num) (p:?168101->?168101).
-      (swapseq:num->(?168101->?168101)->bool) (n:num)
-      (p:?168101->?168101)
-      ==> (!(m:num) (q:?168101->?168101).
-               (swapseq:num->(?168101->?168101)->bool) (m:num)
-               (q:?168101->?168101)
-               ==> (swapseq:num->(?168101->?168101)->bool)
-                   ((n:num) + (m:num))
-                   ((p:?168101->?168101) o (q:?168101->?168101))) [4]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC swapseq_INDUCT),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RIGHT_FORALL_IMP_THM; IMP_CONJ]),4;
+  (forall m (q :?230401->?230401).
+       swapseq m (q :?230401->?230401)
+       ==> swapseq (0 + m) (I o (q :?230401->?230401))) /\
+  (forall a b p n.
+       (forall m (q :?230401->?230401).
+            swapseq m (q :?230401->?230401)
+            ==> swapseq (n + m) (p o (q :?230401->?230401))) /\
+       ~(a = b)
+       ==> (forall m (q :?230401->?230401).
+                swapseq m (q :?230401->?230401)
+                ==> swapseq (SUC n + m)
+                    ((swap (a,b) o p) o (q :?230401->?230401)))) [sufficient2] by (REWRITE_TAC [ADD_CLAUSES; I_O_ID; GSYM o_ASSOC] THEN MESON_TAC [swapseq_RULES]);
+  forall n (p :?230401->?230401).
+      swapseq n (p :?230401->?230401)
+      ==> (forall m q.
+               swapseq m q
+               ==> swapseq (n + m) ((p :?230401->?230401) o q)) [sufficient] by MATCH_MP_TAC swapseq_INDUCT, sufficient2;
+qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM; IMP_CONJ], sufficient;
 |miz}));;
 
 let PERMUTATION_COMPOSE = Miz3_inline.prove
  (`!p q. permutation p /\ permutation q ==> permutation(p o q)`,
-  ("@binding:Library/permutations.ml:716:4:PERMUTATION_COMPOSE:0", {miz|!(p:?168129->?168129) (q:?168129->?168129).
-    (permutation:(?168129->?168129)->bool) (p:?168129->?168129) /\
-    (permutation:(?168129->?168129)->bool) (q:?168129->?168129)
-    ==> (permutation:(?168129->?168129)->bool)
-        ((p:?168129->?168129) o (q:?168129->?168129)) [1]
-proof
-  !(p:?168129->?168129) (q:?168129->?168129).
-      (?(n:num).
-           (swapseq:num->(?168129->?168129)->bool) (n:num)
-           (p:?168129->?168129)) /\
-      (?(n:num).
-           (swapseq:num->(?168129->?168129)->bool) (n:num)
-           (q:?168129->?168129))
-      ==> (?(n:num).
-               (swapseq:num->(?168129->?168129)->bool) (n:num)
-               ((p:?168129->?168129) o (q:?168129->?168129))) [2]
-    by MESON_TAC [SWAPSEQ_COMPOSE];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),2;
+  ("@binding:Library/permutations.ml:716:4:PERMUTATION_COMPOSE:0", {miz|!(p:?230429->?230429) q. (permutation p /\ permutation q ==> permutation (p o q)) by (REWRITE_TAC [permutation] THEN MESON_TAC [SWAPSEQ_COMPOSE]);
 |miz}));;
 
 let SWAPSEQ_ENDSWAP = Miz3_inline.prove
@@ -14337,31 +13677,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC swapseq_INDUCT),15;
 
 let SWAPSEQ_INVERSE = Miz3_inline.prove
  (`!n p. swapseq n p ==> swapseq n (inverse p)`,
-  ("@binding:Library/permutations.ml:738:4:SWAPSEQ_INVERSE:0", {miz|!(n:num) (p:?168252->?168252).
-    (swapseq:num->(?168252->?168252)->bool) (n:num)
-    (p:?168252->?168252)
-    ==> (swapseq:num->(?168252->?168252)->bool) (n:num)
-        ((inverse:(?168252->?168252)->?168252->?168252)
-        (p:?168252->?168252)) [1] by MESON_TAC [SWAPSEQ_INVERSE_EXISTS; INVERSE_UNIQUE_o];
+  ("@binding:Library/permutations.ml:738:4:SWAPSEQ_INVERSE:0", {miz|!n (p:?230552->?230552). (swapseq n p ==> swapseq n (inverse p)) by MESON_TAC [SWAPSEQ_INVERSE_EXISTS; INVERSE_UNIQUE_o];
 |miz}));;
 
 let PERMUTATION_INVERSE = Miz3_inline.prove
  (`!p. permutation p ==> permutation(inverse p)`,
-  ("@binding:Library/permutations.ml:742:4:PERMUTATION_INVERSE:0", {miz|!(p:?168267->?168267).
-    (permutation:(?168267->?168267)->bool) (p:?168267->?168267)
-    ==> (permutation:(?168267->?168267)->bool)
-        ((inverse:(?168267->?168267)->?168267->?168267)
-        (p:?168267->?168267)) [1]
-proof
-  !(p:?168267->?168267).
-      (?(n:num).
-           (swapseq:num->(?168267->?168267)->bool) (n:num)
-           (p:?168267->?168267))
-      ==> (?(n:num).
-               (swapseq:num->(?168267->?168267)->bool) (n:num)
-               ((inverse:(?168267->?168267)->?168267->?168267)
-               (p:?168267->?168267))) [2] by MESON_TAC [SWAPSEQ_INVERSE];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),2;
+  ("@binding:Library/permutations.ml:742:4:PERMUTATION_INVERSE:0", {miz|!(p:?230567->?230567). (permutation p ==> permutation (inverse p)) by (REWRITE_TAC [permutation] THEN MESON_TAC [SWAPSEQ_INVERSE]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -15670,23 +14991,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let EVENPERM_UNIQUE = Miz3_inline.prove
  (`!n p b. swapseq n p /\ EVEN n = b ==> evenperm p = b`,
-  ("@binding:Library/permutations.ml:845:4:EVENPERM_UNIQUE:0", {miz|!(n:num) (p:?168783->?168783) (b:bool).
-    (swapseq:num->(?168783->?168783)->bool) (n:num)
-    (p:?168783->?168783) /\
-    (EVEN:num->bool) (n:num) = (b:bool)
-    ==> (evenperm:(?168783->?168783)->bool) (p:?168783->?168783) =
-        (b:bool) [1]
-proof
-  !(n:num) (p:?168783->?168783) (b:bool).
-      (swapseq:num->(?168783->?168783)->bool) (n:num)
-      (p:?168783->?168783) /\
-      (EVEN:num->bool) (n:num) = (b:bool)
-      ==> (EVEN:num->bool)
-          (@(n:num).
-               (swapseq:num->(?168783->?168783)->bool) (n:num)
-               (p:?168783->?168783)) =
-          (b:bool) [2] by MESON_TAC [SWAPSEQ_EVEN_EVEN];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [evenperm]),2;
+  ("@binding:Library/permutations.ml:845:4:EVENPERM_UNIQUE:0", {miz|!n (p:?231083->?231083) b. (swapseq n p /\ (EVEN n <=> b) ==> (evenperm p <=> b)) by (REWRITE_TAC [evenperm] THEN MESON_TAC [SWAPSEQ_EVEN_EVEN]);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -15695,14 +15000,11 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [evenperm]),2;
 
 let EVENPERM_I = Miz3_inline.prove
  (`evenperm I = T`,
-  ("@binding:Library/permutations.ml:853:4:EVENPERM_I:0", {miz|(evenperm:(?168799->?168799)->bool) (I:?168799->?168799) = (T:bool) [1]
+  ("@binding:Library/permutations.ml:853:4:EVENPERM_I:0", {miz|(evenperm :(?231099->?231099)->bool) I <=> true
 proof
-  ?(n:num).
-      (swapseq:num->(?168799->?168799)->bool) (n:num)
-      (I:?168799->?168799) /\
-      (EVEN:num->bool) (n:num) = (T:bool) [2]
-    by MESON_TAC [swapseq_RULES; EVEN];
-qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC EVENPERM_UNIQUE),2;
+  exists n.
+      (swapseq :num->(?231099->?231099)->bool) n I /\ (EVEN n <=> true) [sufficient] by MESON_TAC [swapseq_RULES; EVEN];
+qed by MATCH_MP_TAC EVENPERM_UNIQUE, sufficient;
 |miz}));;
 
 let EVENPERM_ID = Miz3_inline.prove
@@ -15731,113 +15033,54 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC EVENPERM_UNIQUE),2;
 let EVENPERM_COMPOSE = Miz3_inline.prove
  (`!p q. permutation p /\ permutation q
          ==> evenperm (p o q) = (evenperm p = evenperm q)`,
-  ("@binding:Library/permutations.ml:866:4:EVENPERM_COMPOSE:0", {miz|!(p:?168848->?168848) (q:?168848->?168848).
-    (permutation:(?168848->?168848)->bool) (p:?168848->?168848) /\
-    (permutation:(?168848->?168848)->bool) (q:?168848->?168848)
-    ==> (evenperm:(?168848->?168848)->bool)
-        ((p:?168848->?168848) o (q:?168848->?168848)) =
-        (evenperm:(?168848->?168848)->bool) (p:?168848->?168848) =
-        (evenperm:(?168848->?168848)->bool) (q:?168848->?168848) [1]
+  ("@binding:Library/permutations.ml:866:4:EVENPERM_COMPOSE:0", {miz|!(p:?231148->?231148) q. (permutation p /\ permutation q
+==> (evenperm (p o q) <=> evenperm p <=> evenperm q))
 proof
-  !(n:num) (n':num) (p:?168848->?168848) (q:?168848->?168848).
-      (swapseq:num->(?168848->?168848)->bool) (n:num)
-      (p:?168848->?168848) /\
-      (swapseq:num->(?168848->?168848)->bool) (n':num)
-      (q:?168848->?168848)
-      ==> (evenperm:(?168848->?168848)->bool)
-          ((p:?168848->?168848) o (q:?168848->?168848)) =
-          (evenperm:(?168848->?168848)->bool) (p:?168848->?168848) =
-          (evenperm:(?168848->?168848)->bool) (q:?168848->?168848) [2]
+  forall (p :?231148->?231148) q.
+      (exists n n'. swapseq n (p :?231148->?231148) /\ swapseq n' q)
+      ==> (evenperm ((p :?231148->?231148) o q) <=>
+           evenperm (p :?231148->?231148) <=>
+           evenperm q) [sufficient]
   proof
-    let n n' be num;
-    let p q be ?168848->?168848;
-    (swapseq:num->(?168848->?168848)->bool) ((n:num) + (n':num))
-    ((p:?168848->?168848) o (q:?168848->?168848))
-    ==> (swapseq:num->(?168848->?168848)->bool) (n:num)
-        (p:?168848->?168848) /\
-        (swapseq:num->(?168848->?168848)->bool) (n':num)
-        (q:?168848->?168848)
-    ==> (evenperm:(?168848->?168848)->bool)
-        ((p:?168848->?168848) o (q:?168848->?168848)) =
-        (evenperm:(?168848->?168848)->bool) (p:?168848->?168848) =
-        (evenperm:(?168848->?168848)->bool) (q:?168848->?168848) [3]
+    forall (p :?231148->?231148) q n n'.
+        swapseq n (p :?231148->?231148) /\ swapseq n' q
+        ==> (evenperm ((p :?231148->?231148) o q) <=>
+             evenperm (p :?231148->?231148) <=>
+             evenperm q) [sufficient2]
     proof
-      assume (swapseq:num->(?168848->?168848)->bool)
-             ((n:num) + (n':num))
-             ((p:?168848->?168848) o (q:?168848->?168848)) [4];
-      assume (swapseq:num->(?168848->?168848)->bool) (n:num)
-             (p:?168848->?168848) /\
-             (swapseq:num->(?168848->?168848)->bool) (n':num)
-             (q:?168848->?168848) [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [EVENPERM_UNIQUE; SWAPSEQ_COMPOSE; EVEN_ADD]),5,4;
-  qed
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN
-  (fun th -> then_ (ASSUME_TAC th) (ASSUME_TAC (MATCH_MP SWAPSEQ_COMPOSE th)))),3;
-  !(p:?168848->?168848) (q:?168848->?168848) (n:num) (n':num).
-      (swapseq:num->(?168848->?168848)->bool) (n:num)
-      (p:?168848->?168848) /\
-      (swapseq:num->(?168848->?168848)->bool) (n':num)
-      (q:?168848->?168848)
-      ==> (evenperm:(?168848->?168848)->bool)
-          ((p:?168848->?168848) o (q:?168848->?168848)) =
-          (evenperm:(?168848->?168848)->bool) (p:?168848->?168848) =
-          (evenperm:(?168848->?168848)->bool) (q:?168848->?168848) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
-  !(p:?168848->?168848) (q:?168848->?168848).
-      (?(n:num) (n':num).
-           (swapseq:num->(?168848->?168848)->bool) (n:num)
-           (p:?168848->?168848) /\
-           (swapseq:num->(?168848->?168848)->bool) (n':num)
-           (q:?168848->?168848))
-      ==> (evenperm:(?168848->?168848)->bool)
-          ((p:?168848->?168848) o (q:?168848->?168848)) =
-          (evenperm:(?168848->?168848)->bool) (p:?168848->?168848) =
-          (evenperm:(?168848->?168848)->bool) (q:?168848->?168848) [7]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),6;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation; LEFT_AND_EXISTS_THM; RIGHT_AND_EXISTS_THM]),7;
+      let p q be ?231148->?231148;
+      let n n' be num;
+      now [sufficient3]
+        assume swapseq n p /\ swapseq n' q [hyp];
+        assume swapseq (n + n') (p o q) [hyp2];
+        thus evenperm (p o q) <=> evenperm p <=> evenperm q by ASM_MESON_TAC [EVENPERM_UNIQUE; SWAPSEQ_COMPOSE; EVEN_ADD], hyp, hyp2;
+      end;
+    qed by DISCH_THEN
+      (fun th -> then_ (ASSUME_TAC th) (ASSUME_TAC (MATCH_MP SWAPSEQ_COMPOSE th))), sufficient3;
+  qed by REWRITE_TAC [LEFT_IMP_EXISTS_THM], sufficient2;
+qed by REWRITE_TAC [permutation; LEFT_AND_EXISTS_THM; RIGHT_AND_EXISTS_THM], sufficient;
 |miz}));;
 
 let EVENPERM_INVERSE = Miz3_inline.prove
  (`!p. permutation p ==> evenperm(inverse p) = evenperm p`,
-  ("@binding:Library/permutations.ml:875:4:EVENPERM_INVERSE:0", {miz|!(p:?168874->?168874).
-    (permutation:(?168874->?168874)->bool) (p:?168874->?168874)
-    ==> (evenperm:(?168874->?168874)->bool)
-        ((inverse:(?168874->?168874)->?168874->?168874)
-        (p:?168874->?168874)) =
-        (evenperm:(?168874->?168874)->bool) (p:?168874->?168874) [1]
+  ("@binding:Library/permutations.ml:875:4:EVENPERM_INVERSE:0", {miz|!(p:?231174->?231174). (permutation p ==> (evenperm (inverse p) <=> evenperm p))
 proof
-  !(n:num) (p:?168874->?168874).
-      (swapseq:num->(?168874->?168874)->bool) (n:num)
-      (p:?168874->?168874)
-      ==> (evenperm:(?168874->?168874)->bool)
-          ((inverse:(?168874->?168874)->?168874->?168874)
-          (p:?168874->?168874)) =
-          (evenperm:(?168874->?168874)->bool) (p:?168874->?168874) [2]
+  forall (p :?231174->?231174).
+      (exists n. swapseq n (p :?231174->?231174))
+      ==> (evenperm (inverse (p :?231174->?231174)) <=>
+           evenperm (p :?231174->?231174)) [sufficient]
   proof
-    let n be num;
-    let p be ?168874->?168874;
-    assume (swapseq:num->(?168874->?168874)->bool) (n:num)
-           (p:?168874->?168874) [3];
-    ?(n:num).
-        (swapseq:num->(?168874->?168874)->bool) (n:num)
-        ((inverse:(?168874->?168874)->?168874->?168874)
-        (p:?168874->?168874)) /\
-        (EVEN:num->bool) (n:num) =
-        (evenperm:(?168874->?168874)->bool) (p:?168874->?168874) [4]
-      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [SWAPSEQ_INVERSE; EVENPERM_UNIQUE]),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC EVENPERM_UNIQUE),3,4;
-  !(p:?168874->?168874).
-      (?(n:num).
-           (swapseq:num->(?168874->?168874)->bool) (n:num)
-           (p:?168874->?168874))
-      ==> (evenperm:(?168874->?168874)->bool)
-          ((inverse:(?168874->?168874)->?168874->?168874)
-          (p:?168874->?168874)) =
-          (evenperm:(?168874->?168874)->bool) (p:?168874->?168874) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),5;
+    now [sufficient2]
+      let n be num;
+      let p be ?231174->?231174;
+      assume swapseq n p [hyp];
+      thus evenperm (inverse p) <=> evenperm p
+      proof
+        exists n. swapseq n (inverse p) /\ (EVEN n <=> evenperm p) [sufficient3] by ASM_MESON_TAC [SWAPSEQ_INVERSE; EVENPERM_UNIQUE], hyp;
+      qed by MATCH_MP_TAC EVENPERM_UNIQUE, sufficient3;
+    end;
+  qed by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [permutation], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -15846,55 +15089,26 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),5;
 
 let PERMUTATION_BIJECTIVE = Miz3_inline.prove
  (`!p. permutation p ==> !y. ?!x. p(x) = y`,
-  ("@binding:Library/permutations.ml:885:4:PERMUTATION_BIJECTIVE:0", {miz|!(p:?168902->?168902).
-    (permutation:(?168902->?168902)->bool) (p:?168902->?168902)
-    ==> (!(y:?168902).
-             ?!(x:?168902).
-                 (p:?168902->?168902) (x:?168902) = (y:?168902)) [1]
+  ("@binding:Library/permutations.ml:885:4:PERMUTATION_BIJECTIVE:0", {miz|!(p:?231202->?231202). (permutation p ==> (forall y. existsunique x. p x = y))
 proof
-  !(n:num) (p:?168902->?168902) (y:?168902).
-      (swapseq:num->(?168902->?168902)->bool) (n:num)
-      (p:?168902->?168902)
-      ==> (?!(x:?168902).
-               (p:?168902->?168902) (x:?168902) = (y:?168902)) [2]
+  forall (p :?231202->?231202).
+      (exists n. swapseq n (p :?231202->?231202))
+      ==> (forall y. existsunique x. (p :?231202->?231202) x = y) [sufficient]
   proof
-    let n be num;
-    let p be ?168902->?168902;
-    let y be ?168902;
-    assume (swapseq:num->(?168902->?168902)->bool) (n:num)
-           (p:?168902->?168902) [3];
-    !(q:?168902->?168902).
-        (swapseq:num->(?168902->?168902)->bool) (n:num)
-        (q:?168902->?168902) /\
-        (!(x:?168902).
-             (p:?168902->?168902) ((q:?168902->?168902) (x:?168902)) =
-             (x:?168902)) /\
-        (!(x:?168902).
-             (q:?168902->?168902) ((p:?168902->?168902) (x:?168902)) =
-             (x:?168902))
-        ==> (?!(x:?168902).
-                 (p:?168902->?168902) (x:?168902) = (y:?168902)) [4]
-      by MESON_TAC [];
-    (?(q:?168902->?168902).
-         (swapseq:num->(?168902->?168902)->bool) (n:num)
-         (q:?168902->?168902) /\
-         (p:?168902->?168902) o (q:?168902->?168902) =
-         (I:?168902->?168902) /\
-         (q:?168902->?168902) o (p:?168902->?168902) =
-         (I:?168902->?168902))
-    ==> (?!(x:?168902). (p:?168902->?168902) (x:?168902) = (y:?168902)) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; LEFT_IMP_EXISTS_THM]),4;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP SWAPSEQ_INVERSE_EXISTS))),3,5;
-  !(p:?168902->?168902).
-      (?(n:num).
-           (swapseq:num->(?168902->?168902)->bool) (n:num)
-           (p:?168902->?168902))
-      ==> (!(y:?168902).
-               ?!(x:?168902).
-                   (p:?168902->?168902) (x:?168902) = (y:?168902)) [6]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [permutation]),6;
+    now [sufficient2]
+      let n be num;
+      let p be ?231202->?231202;
+      let y be ?231202;
+      assume swapseq n p [hyp];
+      thus existsunique x. p x = y
+      proof
+        exists q. swapseq n q /\ p o q = I /\ q o p = I [fact] by MATCH_MP SWAPSEQ_INVERSE_EXISTS, hyp;
+        (exists q. swapseq n q /\ p o q = I /\ q o p = I)
+        ==> (existsunique x. p x = y) [sufficient3] by (REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; LEFT_IMP_EXISTS_THM] THEN MESON_TAC []);
+      qed by MATCH_MP_TAC, sufficient3, fact;
+    end;
+  qed by REPEAT STRIP_TAC, sufficient2;
+qed by REWRITE_TAC [permutation], sufficient;
 |miz}));;
 
 let PERMUTATION_FINITE_SUPPORT = Miz3_inline.prove
@@ -16525,214 +15739,50 @@ qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,8;
 
 let PERMUTATION_INVERSE_WORKS = Miz3_inline.prove
  (`!p. permutation p ==> inverse p o p = I /\ p o inverse p = I`,
-  ("@binding:Library/permutations.ml:941:4:PERMUTATION_INVERSE_WORKS:0", {miz|!(p:?169208->?169208).
-    (permutation:(?169208->?169208)->bool) (p:?169208->?169208)
-    ==> (inverse:(?169208->?169208)->?169208->?169208)
-        (p:?169208->?169208) o
-        (p:?169208->?169208) =
-        (I:?169208->?169208) /\
-        (p:?169208->?169208) o
-        (inverse:(?169208->?169208)->?169208->?169208)
-        (p:?169208->?169208) =
-        (I:?169208->?169208) [1] by MESON_TAC [PERMUTATION_BIJECTIVE; SURJECTIVE_INVERSE_o; INJECTIVE_INVERSE_o];
+  ("@binding:Library/permutations.ml:941:4:PERMUTATION_INVERSE_WORKS:0", {miz|!(p:?231508->?231508). (permutation p ==> inverse p o p = I /\ p o inverse p = I) by MESON_TAC [PERMUTATION_BIJECTIVE; SURJECTIVE_INVERSE_o; INJECTIVE_INVERSE_o];
 |miz}));;
 
 let PERMUTATION_INVERSE_COMPOSE = Miz3_inline.prove
  (`!p q. permutation p /\ permutation q
          ==> inverse(p o q) = inverse q o inverse p`,
-  ("@binding:Library/permutations.ml:946:4:PERMUTATION_INVERSE_COMPOSE:0", {miz|!(p:?169247->?169247) (q:?169247->?169247).
-    (permutation:(?169247->?169247)->bool) (p:?169247->?169247) /\
-    (permutation:(?169247->?169247)->bool) (q:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        ((p:?169247->?169247) o (q:?169247->?169247)) =
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) [1]
+  ("@binding:Library/permutations.ml:946:4:PERMUTATION_INVERSE_COMPOSE:0", {miz|!(p:?231547->?231547) q. (permutation p /\ permutation q
+==> inverse (p o q) = inverse q o inverse p)
 proof
-  !(q:?169247->?169247) (p:?169247->?169247).
-      (permutation:(?169247->?169247)->bool) (q:?169247->?169247)
-      ==> (permutation:(?169247->?169247)->bool) (p:?169247->?169247)
-      ==> (inverse:(?169247->?169247)->?169247->?169247)
-          ((p:?169247->?169247) o (q:?169247->?169247)) =
-          (inverse:(?169247->?169247)->?169247->?169247)
-          (q:?169247->?169247) o
-          (inverse:(?169247->?169247)->?169247->?169247)
-          (p:?169247->?169247) [2]
+  let p q be ?231547->?231547;
+  assume permutation p /\ permutation q [hyp];
+  permutation p [part] by MESON_TAC, hyp;
+  permutation q [part2] by MESON_TAC, hyp;
+  (p o q) o inverse q o inverse p = I /\
+  (inverse q o inverse p) o p o q = I [sufficient]
   proof
-    let q p be ?169247->?169247;
-    assume (permutation:(?169247->?169247)->bool) (q:?169247->?169247) [3];
-    assume (permutation:(?169247->?169247)->bool) (p:?169247->?169247) [4];
-    (q:?169247->?169247) o
-    (inverse:(?169247->?169247)->?169247->?169247) (q:?169247->?169247) =
-    (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (p:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) o
-        (p:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (p:?169247->?169247) o
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) =
-        (I:?169247->?169247) [5]
+    inverse p o p = I /\ p o inverse p = I
+    ==> inverse q o q = I /\ q o inverse q = I
+    ==> (p o q) o inverse q o inverse p = I /\
+        (inverse q o inverse p) o p o q = I [sufficient2]
     proof
-      assume (q:?169247->?169247) o
-             (inverse:(?169247->?169247)->?169247->?169247)
-             (q:?169247->?169247) =
-             (I:?169247->?169247) [6];
-      assume (inverse:(?169247->?169247)->?169247->?169247)
-             (q:?169247->?169247) o
-             (q:?169247->?169247) =
-             (I:?169247->?169247) [7];
-      assume (p:?169247->?169247) o
-             (inverse:(?169247->?169247)->?169247->?169247)
-             (p:?169247->?169247) =
-             (I:?169247->?169247) [8];
-      assume (inverse:(?169247->?169247)->?169247->?169247)
-             (p:?169247->?169247) o
-             (p:?169247->?169247) =
-             (I:?169247->?169247) [9];
-      (p:?169247->?169247) o
-      ((q:?169247->?169247) o
-       (inverse:(?169247->?169247)->?169247->?169247)
-       (q:?169247->?169247)) o
-      (inverse:(?169247->?169247)->?169247->?169247)
-      (p:?169247->?169247) =
-      (I:?169247->?169247) [10]
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [I_O_ID]),9,8,7,6;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [o_ASSOC]),9,8,7,6,10;
-    (q:?169247->?169247) o
-    (inverse:(?169247->?169247)->?169247->?169247) (q:?169247->?169247) =
-    (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (p:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) o
-        (p:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) o
-        (p:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247) [11]
-    proof
-      assume (q:?169247->?169247) o
-             (inverse:(?169247->?169247)->?169247->?169247)
-             (q:?169247->?169247) =
-             (I:?169247->?169247) [12];
-      assume (inverse:(?169247->?169247)->?169247->?169247)
-             (q:?169247->?169247) o
-             (q:?169247->?169247) =
-             (I:?169247->?169247) [13];
-      assume (p:?169247->?169247) o
-             (inverse:(?169247->?169247)->?169247->?169247)
-             (p:?169247->?169247) =
-             (I:?169247->?169247) [14];
-      assume (inverse:(?169247->?169247)->?169247->?169247)
-             (p:?169247->?169247) o
-             (p:?169247->?169247) =
-             (I:?169247->?169247) [15];
-      (inverse:(?169247->?169247)->?169247->?169247)
-      (q:?169247->?169247) o
-      ((inverse:(?169247->?169247)->?169247->?169247)
-       (p:?169247->?169247) o
-       (p:?169247->?169247)) o
-      (q:?169247->?169247) =
-      (I:?169247->?169247) [16]
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [I_O_ID]),15,14,13,12;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [o_ASSOC]),15,14,13,12,16;
-    (inverse:(?169247->?169247)->?169247->?169247) (p:?169247->?169247) o
-    (p:?169247->?169247) =
-    (I:?169247->?169247) /\
-    (p:?169247->?169247) o
-    (inverse:(?169247->?169247)->?169247->?169247) (p:?169247->?169247) =
-    (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247) /\
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> (p:?169247->?169247) o
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) =
-        (I:?169247->?169247) /\
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) o
-        (p:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247) [17]
-      by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),5,11;
-    (inverse:(?169247->?169247)->?169247->?169247) (p:?169247->?169247) o
-    (p:?169247->?169247) =
-    (I:?169247->?169247) /\
-    (p:?169247->?169247) o
-    (inverse:(?169247->?169247)->?169247->?169247) (p:?169247->?169247) =
-    (I:?169247->?169247)
-    ==> (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247) /\
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) =
-        (I:?169247->?169247)
-    ==> ((p:?169247->?169247) o (q:?169247->?169247)) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (q:?169247->?169247) o
-        (inverse:(?169247->?169247)->?169247->?169247)
-        (p:?169247->?169247) =
-        (I:?169247->?169247) /\
-        ((inverse:(?169247->?169247)->?169247->?169247)
-         (q:?169247->?169247) o
-         (inverse:(?169247->?169247)->?169247->?169247)
-         (p:?169247->?169247)) o
-        (p:?169247->?169247) o
-        (q:?169247->?169247) =
-        (I:?169247->?169247) [18]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM o_ASSOC]),17;
-    ((p:?169247->?169247) o (q:?169247->?169247)) o
-    (inverse:(?169247->?169247)->?169247->?169247) (q:?169247->?169247) o
-    (inverse:(?169247->?169247)->?169247->?169247) (p:?169247->?169247) =
-    (I:?169247->?169247) /\
-    ((inverse:(?169247->?169247)->?169247->?169247)
-     (q:?169247->?169247) o
-     (inverse:(?169247->?169247)->?169247->?169247)
-     (p:?169247->?169247)) o
-    (p:?169247->?169247) o
-    (q:?169247->?169247) =
-    (I:?169247->?169247) [19]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP PERMUTATION_INVERSE_WORKS)))),4,3,18;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC INVERSE_UNIQUE_o),4,3,19;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+      inverse p o p = I /\ p o inverse p = I
+      ==> inverse q o q = I /\ q o inverse q = I
+      ==> p o q o inverse q o inverse p = I /\
+          inverse q o inverse p o p o q = I [sufficient3]
+      proof
+        now [first]
+          assume inverse p o p = I [hyp2];
+          assume p o inverse p = I [hyp3];
+          assume inverse q o q = I [hyp4];
+          assume q o inverse q = I [hyp5];
+          thus p o q o inverse q o inverse p = I by (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [o_ASSOC] THEN ASM_REWRITE_TAC [I_O_ID]), hyp2, hyp3, hyp4, hyp5;
+        end;
+        now [second]
+          assume inverse p o p = I [hyp6];
+          assume p o inverse p = I [hyp7];
+          assume inverse q o q = I [hyp8];
+          assume q o inverse q = I [hyp9];
+          thus inverse q o inverse p o p o q = I by (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [o_ASSOC] THEN ASM_REWRITE_TAC [I_O_ID]), hyp6, hyp7, hyp8, hyp9;
+        end;
+      qed by REPEAT STRIP_TAC, first, second;
+    qed by REWRITE_TAC [GSYM o_ASSOC], sufficient3;
+  qed by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP PERMUTATION_INVERSE_WORKS))), part, part2, sufficient2;
+qed by MATCH_MP_TAC INVERSE_UNIQUE_o, sufficient;
 |miz}));;
 
 let PERMUTATION_COMPOSE_EQ = Miz3_inline.prove
@@ -17375,22 +16425,12 @@ let sign = new_definition
 
 let SIGN_NZ = Miz3_inline.prove
  (`!p. ~(sign p = &0)`,
-  ("@binding:Library/permutations.ml:1039:4:SIGN_NZ:0", {miz|!(p:?169671->?169671).
-    ~((sign:(?169671->?169671)->real) (p:?169671->?169671) =
-      (real_of_num:num->real)0) [1]
-proof
-  !(p:?169671->?169671).
-      ~((if (evenperm:(?169671->?169671)->bool) (p:?169671->?169671)
-         then (real_of_num:num->real)1
-         else (real_neg:real->real) ((real_of_num:num->real)1)) =
-        (real_of_num:num->real)0) [2] by REAL_ARITH_TAC;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sign]),2;
+  ("@binding:Library/permutations.ml:1039:4:SIGN_NZ:0", {miz|!(p:?231971->?231971). (~(sign p = &0)) by (REWRITE_TAC [sign] THEN REAL_ARITH_TAC);
 |miz}));;
 
 let SIGN_I = Miz3_inline.prove
  (`sign I = &1`,
-  ("@binding:Library/permutations.ml:1043:4:SIGN_I:0", {miz|(sign:(?169680->?169680)->real) (I:?169680->?169680) =
-(real_of_num:num->real)1 [1] by REWRITE_TAC [sign; EVENPERM_I];
+  ("@binding:Library/permutations.ml:1043:4:SIGN_I:0", {miz|(sign :(?231980->?231980)->real) I = &1 by REWRITE_TAC [sign; EVENPERM_I];
 |miz}));;
 
 let SIGN_ID = Miz3_inline.prove
@@ -17400,113 +16440,41 @@ let SIGN_ID = Miz3_inline.prove
 
 let SIGN_INVERSE = Miz3_inline.prove
  (`!p. permutation p ==> sign(inverse p) = sign p`,
-  ("@binding:Library/permutations.ml:1051:4:SIGN_INVERSE:0", {miz|!(p:?169701->?169701).
-    (permutation:(?169701->?169701)->bool) (p:?169701->?169701)
-    ==> (sign:(?169701->?169701)->real)
-        ((inverse:(?169701->?169701)->?169701->?169701)
-        (p:?169701->?169701)) =
-        (sign:(?169701->?169701)->real) (p:?169701->?169701) [1] by SIMP_TAC [sign; EVENPERM_INVERSE];
+  ("@binding:Library/permutations.ml:1051:4:SIGN_INVERSE:0", {miz|!(p:?232001->?232001). (permutation p ==> sign (inverse p) = sign p) by SIMP_TAC [sign; EVENPERM_INVERSE];
 |miz}));;
 
 let SIGN_COMPOSE = Miz3_inline.prove
  (`!p q. permutation p /\ permutation q ==> sign(p o q) = sign(p) * sign(q)`,
-  ("@binding:Library/permutations.ml:1055:4:SIGN_COMPOSE:0", {miz|!(p:?169728->?169728) (q:?169728->?169728).
-    (permutation:(?169728->?169728)->bool) (p:?169728->?169728) /\
-    (permutation:(?169728->?169728)->bool) (q:?169728->?169728)
-    ==> (sign:(?169728->?169728)->real)
-        ((p:?169728->?169728) o (q:?169728->?169728)) =
-        (real_mul:real->real->real)
-        ((sign:(?169728->?169728)->real) (p:?169728->?169728))
-        ((sign:(?169728->?169728)->real) (q:?169728->?169728)) [1]
-proof
-  !(p:?169728->?169728) (q:?169728->?169728).
-      (permutation:(?169728->?169728)->bool) (p:?169728->?169728) /\
-      (permutation:(?169728->?169728)->bool) (q:?169728->?169728)
-      ==> (if (evenperm:(?169728->?169728)->bool) (p:?169728->?169728) =
-              (evenperm:(?169728->?169728)->bool) (q:?169728->?169728)
-           then (real_of_num:num->real)1
-           else (real_neg:real->real) ((real_of_num:num->real)1)) =
-          (real_mul:real->real->real)
-          (if (evenperm:(?169728->?169728)->bool) (p:?169728->?169728)
-           then (real_of_num:num->real)1
-           else (real_neg:real->real) ((real_of_num:num->real)1))
-          (if (evenperm:(?169728->?169728)->bool) (q:?169728->?169728)
-           then (real_of_num:num->real)1
-           else (real_neg:real->real) ((real_of_num:num->real)1)) [2]
-    by REAL_ARITH_TAC;
-qed by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [sign; EVENPERM_COMPOSE]),2;
+  ("@binding:Library/permutations.ml:1055:4:SIGN_COMPOSE:0", {miz|!(p:?232028->?232028) q. (permutation p /\ permutation q ==> sign (p o q) = sign p * sign q) by (SIMP_TAC [sign; EVENPERM_COMPOSE] THEN REAL_ARITH_TAC);
 |miz}));;
 
 let SIGN_SWAP = Miz3_inline.prove
  (`!a b. sign(swap(a,b)) = if a = b then &1 else -- &1`,
-  ("@binding:Library/permutations.ml:1059:4:SIGN_SWAP:0", {miz|!(a:?169770) (b:?169770).
-    (sign:(?169770->?169770)->real)
-    ((swap:?169770#?169770->?169770->?169770)
-    ((a:?169770),(b:?169770))) =
-    (if (a:?169770) = (b:?169770)
-     then (real_of_num:num->real)1
-     else (real_neg:real->real) ((real_of_num:num->real)1)) [1] by REWRITE_TAC [sign; EVENPERM_SWAP];
+  ("@binding:Library/permutations.ml:1059:4:SIGN_SWAP:0", {miz|!(a:?232070) b. (sign (swap (a,b)) = (if a = b then &1 else -- &1)) by REWRITE_TAC [sign; EVENPERM_SWAP];
 |miz}));;
 
 let SIGN_IDEMPOTENT = Miz3_inline.prove
  (`!p. sign(p) * sign(p) = &1`,
-  ("@binding:Library/permutations.ml:1063:4:SIGN_IDEMPOTENT:0", {miz|!(p:?169791->?169791).
-    (real_mul:real->real->real)
-    ((sign:(?169791->?169791)->real) (p:?169791->?169791))
-    ((sign:(?169791->?169791)->real) (p:?169791->?169791)) =
-    (real_of_num:num->real)1 [1]
+  ("@binding:Library/permutations.ml:1063:4:SIGN_IDEMPOTENT:0", {miz|!(p:?232091->?232091). (sign p * sign p = &1)
 proof
-  let p be ?169791->?169791;
-  (evenperm:(?169791->?169791)->bool) (p:?169791->?169791)
-  ==> (real_mul:real->real->real) ((real_of_num:num->real)1)
-      ((real_of_num:num->real)1) =
-      (real_of_num:num->real)1 [2]
+  let p be ?232091->?232091;
+  (if evenperm p then &1 else -- &1) * (if evenperm p then &1 else -- &1) =
+  &1 [sufficient]
   proof
-    assume (evenperm:(?169791->?169791)->bool) (p:?169791->?169791) [3];
-    (real_mul:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)1) =
-    (real_of_num:num->real)1 [4]
-      by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_RAT_REDUCE_CONV),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,4;
-  ~(evenperm:(?169791->?169791)->bool) (p:?169791->?169791)
-  ==> (real_mul:real->real->real)
-      ((real_neg:real->real) ((real_of_num:num->real)1))
-      ((real_neg:real->real) ((real_of_num:num->real)1)) =
-      (real_of_num:num->real)1 [5]
-  proof
-    assume ~(evenperm:(?169791->?169791)->bool) (p:?169791->?169791) [6];
-    (real_mul:real->real->real)
-    ((real_neg:real->real) ((real_of_num:num->real)1))
-    ((real_neg:real->real) ((real_of_num:num->real)1)) =
-    (real_of_num:num->real)1 [7]
-      by MIZ3_HOL_CONTEXT [""] (CONV_TAC REAL_RAT_REDUCE_CONV),6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),6,7;
-  (real_mul:real->real->real)
-  (if (evenperm:(?169791->?169791)->bool) (p:?169791->?169791)
-   then (real_of_num:num->real)1
-   else (real_neg:real->real) ((real_of_num:num->real)1))
-  (if (evenperm:(?169791->?169791)->bool) (p:?169791->?169791)
-   then (real_of_num:num->real)1
-   else (real_neg:real->real) ((real_of_num:num->real)1)) =
-  (real_of_num:num->real)1 [8]
-    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sign]),8;
+    cases;
+    suppose evenperm p [case_hyp];
+      &1 * &1 = &1 [reduced] by CONV_TAC REAL_RAT_REDUCE_CONV, case_hyp;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~evenperm p [case_hyp2];
+      -- &1 * -- &1 = &1 [reduced2] by CONV_TAC REAL_RAT_REDUCE_CONV, case_hyp2;
+    qed by REWRITE_TAC, case_hyp2, reduced2;
+  end;
+qed by REWRITE_TAC [sign], sufficient;
 |miz}));;
 
 let REAL_ABS_SIGN = Miz3_inline.prove
  (`!p. abs(sign p) = &1`,
-  ("@binding:Library/permutations.ml:1068:4:REAL_ABS_SIGN:0", {miz|!(p:?169807->?169807).
-    (real_abs:real->real)
-    ((sign:(?169807->?169807)->real) (p:?169807->?169807)) =
-    (real_of_num:num->real)1 [1]
-proof
-  !(p:?169807->?169807).
-      (real_abs:real->real)
-      (if (evenperm:(?169807->?169807)->bool) (p:?169807->?169807)
-       then (real_of_num:num->real)1
-       else (real_neg:real->real) ((real_of_num:num->real)1)) =
-      (real_of_num:num->real)1 [2] by REAL_ARITH_TAC;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [sign]),2;
+  ("@binding:Library/permutations.ml:1068:4:REAL_ABS_SIGN:0", {miz|!(p:?232107->?232107). (abs (sign p) = &1) by (REWRITE_TAC [sign] THEN REAL_ARITH_TAC);
 |miz}));;
 
 let REAL_SGN_SIGN = Miz3_inline.prove
@@ -23087,12 +22055,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let PERMSET_CONV =
   let pth_empty = Miz3_inline.prove
    (`{p | p permutes {}} = {I}`,
-    ("@binding:Library/permutations.ml:1509:18:__miz3_local_65403:0", {miz|{(p:?172604->?172604) | (p:?172604->?172604) permutes {}} =
-{(I:?172604->?172604)} [1]
-proof
-  {(p:?172604->?172604) | (p:?172604->?172604) = (I:?172604->?172604)} =
-  {(I:?172604->?172604)} [2] by SET_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [PERMUTES_EMPTY]),2;
+    ("@binding:Library/permutations.ml:1509:18:__miz3_local_65403:0", {miz|{(p :?234904->?234904) | (p :?234904->?234904) permutes {}} = {I} by (REWRITE_TAC [PERMUTES_EMPTY] THEN SET_TAC []);
 |miz}))
   and pth_cross = SET_RULE
     `IMAGE f {x,y | x IN {} /\ y IN t} = {} /\

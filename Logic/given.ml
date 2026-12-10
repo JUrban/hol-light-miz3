@@ -16917,27 +16917,343 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let ALLRESOLVENTS_FINITE = prove
+let ALLRESOLVENTS_FINITE = Miz3_inline.prove
  (`!s t. FINITE(s) /\ FINITE(t) /\
          (!c. c IN s ==> clause c) /\
          (!c. c IN t ==> clause c)
          ==> FINITE(allresolvents s t)`,
-  REPEAT STRIP_TAC THEN SUBGOAL_THEN
-   `allresolvents s t =
-        UNIONS (IMAGE (\cs. {c | isaresolvent c cs})
-                      {c1,c2 | c1 IN s /\ c2 IN t})`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; allresolvents; IN_UNIONS; IN_IMAGE;
-                IN_ELIM_THM] THEN
-    X_GEN_TAC `c:form->bool` THEN
-    EQ_TAC THENL [ALL_TAC; MESON_TAC[]] THEN
-    STRIP_TAC THEN EXISTS_TAC `{c | isaresolvent c (c1,c2)}` THEN
-    REWRITE_TAC[IN_ELIM_THM] THEN ASM_MESON_TAC[]; ALL_TAC] THEN
-  ASM_SIMP_TAC[FINITE_UNIONS; FINITE_IMAGE; FINITE_PRODUCT] THEN
-  REWRITE_TAC[IN_IMAGE] THEN X_GEN_TAC `u:(form->bool)->bool` THEN
-  DISCH_THEN(CHOOSE_THEN (CONJUNCTS_THEN2 SUBST1_TAC MP_TAC)) THEN
-  GEN_REWRITE_TAC (LAND_CONV o TOP_DEPTH_CONV) [IN_ELIM_THM; BETA_THM] THEN
-  STRIP_TAC THEN ASM_SIMP_TAC[ISARESOLVENT_FINITE]);;
+  ("@binding:Logic/given.ml:636:4:ALLRESOLVENTS_FINITE:0", {miz|!(s:(form->bool)->bool) (t:(form->bool)->bool).
+    (FINITE:((form->bool)->bool)->bool) (s:(form->bool)->bool) /\
+    (FINITE:((form->bool)->bool)->bool) (t:(form->bool)->bool) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (s:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (t:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool))
+    ==> (FINITE:((form->bool)->bool)->bool)
+        ((allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         (s:(form->bool)->bool)
+        (t:(form->bool)->bool)) [1]
+proof
+  !(s:(form->bool)->bool) (t:(form->bool)->bool).
+      (!(c:form->bool).
+           (c:form->bool) IN (t:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(c:form->bool).
+               (c:form->bool) IN (s:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (FINITE:((form->bool)->bool)->bool) (t:(form->bool)->bool)
+      ==> (FINITE:((form->bool)->bool)->bool) (s:(form->bool)->bool)
+      ==> (FINITE:((form->bool)->bool)->bool)
+          ((allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+           (s:(form->bool)->bool)
+          (t:(form->bool)->bool)) [2]
+  proof
+    let s t be (form->bool)->bool;
+    assume !(c:form->bool).
+               (c:form->bool) IN (t:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [3];
+    assume !(c:form->bool).
+               (c:form->bool) IN (s:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [4];
+    assume (FINITE:((form->bool)->bool)->bool) (t:(form->bool)->bool) [5];
+    assume (FINITE:((form->bool)->bool)->bool) (s:(form->bool)->bool) [6];
+    !(c:form->bool).
+        (?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (s:(form->bool)->bool) /\
+             (c2:form->bool) IN (t:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (c:form->bool)
+             ((c1:form->bool),(c2:form->bool))) =
+        (?(t':(form->bool)->bool).
+             (?(x:(form->bool)#(form->bool)).
+                  (!(x':form->bool).
+                       ((x':form->bool) IN (t':(form->bool)->bool)) =
+                       (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                       (x':form->bool)
+                       (x:(form->bool)#(form->bool))) /\
+                  (?(c1:form->bool) (c2:form->bool).
+                       ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                        (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                       (x:(form->bool)#(form->bool)) =
+                       (c1:form->bool),(c2:form->bool))) /\
+             (c:form->bool) IN (t':(form->bool)->bool)) [7]
+    proof
+      let c be form->bool;
+      !(c2:form->bool) (c1:form->bool).
+          (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+          (c:form->bool)
+          ((c1:form->bool),(c2:form->bool))
+          ==> (c2:form->bool) IN (t:(form->bool)->bool)
+          ==> (c1:form->bool) IN (s:(form->bool)->bool)
+          ==> (?(t':(form->bool)->bool).
+                   (?(x:(form->bool)#(form->bool)).
+                        (!(x':form->bool).
+                             ((x':form->bool) IN
+                              (t':(form->bool)->bool)) =
+                             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                             (x':form->bool)
+                             (x:(form->bool)#(form->bool))) /\
+                        (?(c1:form->bool) (c2:form->bool).
+                             ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                              (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                             (x:(form->bool)#(form->bool)) =
+                             (c1:form->bool),(c2:form->bool))) /\
+                   (c:form->bool) IN (t':(form->bool)->bool)) [8]
+      proof
+        let c2 c1 be form->bool;
+        assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (c:form->bool)
+               ((c1:form->bool),(c2:form->bool)) [9];
+        assume (c2:form->bool) IN (t:(form->bool)->bool) [10];
+        assume (c1:form->bool) IN (s:(form->bool)->bool) [11];
+        (?(x:(form->bool)#(form->bool)).
+             (!(x':form->bool).
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (x':form->bool)
+                  ((c1:form->bool),(c2:form->bool)) =
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (x':form->bool)
+                  (x:(form->bool)#(form->bool))) /\
+             (?(c1:form->bool) (c2:form->bool).
+                  ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                   (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                  (x:(form->bool)#(form->bool)) =
+                  (c1:form->bool),(c2:form->bool))) /\
+        (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+        (c:form->bool)
+        ((c1:form->bool),(c2:form->bool)) [12]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),6,5,4,3,11,10,9;
+        ((((/\) :bool->bool->bool)
+          (((?) :((form->bool)#(form->bool)->bool)->bool)
+           (\(x :(form->bool)#(form->bool)).
+            ((((/\) :bool->bool->bool)
+              (((!) :((form->bool)->bool)->bool)
+               (\(x' :form->bool).
+                ((((=) :bool->bool->bool)
+                  ((((IN) :(form->bool)->((form->bool)->bool)->bool)
+                    (x' :form->bool))
+                   ((GSPEC :((form->bool)->bool)->(form->bool)->bool)
+                    (\(v :form->bool).
+                     (((?) :((form->bool)->bool)->bool)
+                      (\(c :form->bool).
+                       ((((SETSPEC :(form->bool)->bool->(form->bool)->bool)
+                          (v :form->bool))
+                         (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                           (c :form->bool))
+                          ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                            (c1 :form->bool)) (c2 :form->bool))))
+                        (c :form->bool))))))))
+                 (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                   (x' :form->bool)) (x :(form->bool)#(form->bool)))))))
+             (((?) :((form->bool)->bool)->bool)
+              (\(c1 :form->bool).
+               (((?) :((form->bool)->bool)->bool)
+                (\(c2 :form->bool).
+                 ((((/\) :bool->bool->bool)
+                   ((((/\) :bool->bool->bool)
+                     ((((IN) :(form->bool)->((form->bool)->bool)->bool)
+                       (c1 :form->bool)) (s :(form->bool)->bool)))
+                    ((((IN) :(form->bool)->((form->bool)->bool)->bool)
+                      (c2 :form->bool)) (t :(form->bool)->bool))))
+                  ((((=) :(form->bool)#(form->bool)->(form->bool)#(form->bool)->bool)
+                    (x :(form->bool)#(form->bool)))
+                   ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                     (c1 :form->bool)) (c2 :form->bool))))))))))))
+         ((((IN) :(form->bool)->((form->bool)->bool)->bool)
+           (c :form->bool))
+          ((GSPEC :((form->bool)->bool)->(form->bool)->bool)
+           (\(v :form->bool).
+            (((?) :((form->bool)->bool)->bool)
+             (\(c :form->bool).
+              ((((SETSPEC :(form->bool)->bool->(form->bool)->bool)
+                 (v :form->bool))
+                (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                  (c :form->bool))
+                 ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                   (c1 :form->bool)) (c2 :form->bool))))
+               (c :form->bool)))))))) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),6,5,4,3,11,10,9,12;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{c | isaresolvent c (c1,c2)}")),6,5,4,3,11,10,9,13;
+      (?(c1:form->bool) (c2:form->bool).
+           (c1:form->bool) IN (s:(form->bool)->bool) /\
+           (c2:form->bool) IN (t:(form->bool)->bool) /\
+           (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (c:form->bool)
+           ((c1:form->bool),(c2:form->bool)))
+      ==> (?(t':(form->bool)->bool).
+               (?(x:(form->bool)#(form->bool)).
+                    (!(x':form->bool).
+                         ((x':form->bool) IN (t':(form->bool)->bool)) =
+                         (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                         (x':form->bool)
+                         (x:(form->bool)#(form->bool))) /\
+                    (?(c1:form->bool) (c2:form->bool).
+                         ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                          (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                         (x:(form->bool)#(form->bool)) =
+                         (c1:form->bool),(c2:form->bool))) /\
+               (c:form->bool) IN (t':(form->bool)->bool)) [14]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,8;
+      (?(t':(form->bool)->bool).
+           (?(x:(form->bool)#(form->bool)).
+                (!(x':form->bool).
+                     ((x':form->bool) IN (t':(form->bool)->bool)) =
+                     (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                     (x':form->bool)
+                     (x:(form->bool)#(form->bool))) /\
+                (?(c1:form->bool) (c2:form->bool).
+                     ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                      (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                     (x:(form->bool)#(form->bool)) =
+                     (c1:form->bool),(c2:form->bool))) /\
+           (c:form->bool) IN (t':(form->bool)->bool))
+      ==> (?(c1:form->bool) (c2:form->bool).
+               (c1:form->bool) IN (s:(form->bool)->bool) /\
+               (c2:form->bool) IN (t:(form->bool)->bool) /\
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (c:form->bool)
+               ((c1:form->bool),(c2:form->bool))) [15]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (MESON_TAC []),6,5,4,3;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (EQ_TAC),6,5,4,3,14,15;
+    !(x:form->bool).
+        (?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (s:(form->bool)->bool) /\
+             (c2:form->bool) IN (t:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) =
+        (?(t':(form->bool)->bool).
+             (?(x:(form->bool)#(form->bool)).
+                  (!(x':form->bool).
+                       ((x':form->bool) IN (t':(form->bool)->bool)) =
+                       (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                       (x':form->bool)
+                       (x:(form->bool)#(form->bool))) /\
+                  (?(c1:form->bool) (c2:form->bool).
+                       ((c1:form->bool) IN (s:(form->bool)->bool) /\
+                        (c2:form->bool) IN (t:(form->bool)->bool)) /\
+                       (x:(form->bool)#(form->bool)) =
+                       (c1:form->bool),(c2:form->bool))) /\
+             (x:form->bool) IN (t':(form->bool)->bool)) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c:form->bool")),6,5,4,3,7;
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (s:(form->bool)->bool)
+    (t:(form->bool)->bool) =
+    (UNIONS:(((form->bool)->bool)->bool)->(form->bool)->bool)
+    ((IMAGE:((form->bool)#(form->bool)->(form->bool)->bool)->((form->bool)#(form->bool)->bool)->((form->bool)->bool)->bool)
+     (\(cs:(form->bool)#(form->bool)).
+          {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                            (c:form->bool)
+                            (cs:(form->bool)#(form->bool))})
+    {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                       (s:(form->bool)->bool) /\
+                                       (c2:form->bool) IN
+                                       (t:(form->bool)->bool)}) [17]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; allresolvents; IN_UNIONS; IN_IMAGE; IN_ELIM_THM]),6,5,4,3,16;
+    !(u:(form->bool)->bool).
+        (?(x:(form->bool)#(form->bool)).
+             (u:(form->bool)->bool) =
+             {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                               (c:form->bool)
+                               (x:(form->bool)#(form->bool))} /\
+             (x:(form->bool)#(form->bool)) IN
+             {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                                (s:(form->bool)->bool) /\
+                                                (c2:form->bool) IN
+                                                (t:(form->bool)->bool)})
+        ==> (FINITE:((form->bool)->bool)->bool) (u:(form->bool)->bool) [18]
+    proof
+      let u be (form->bool)->bool;
+      !(x:(form->bool)#(form->bool)).
+          (x:(form->bool)#(form->bool)) IN
+          {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                             (s:(form->bool)->bool) /\
+                                             (c2:form->bool) IN
+                                             (t:(form->bool)->bool)}
+          ==> (FINITE:((form->bool)->bool)->bool)
+              {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                (c:form->bool)
+                                (x:(form->bool)#(form->bool))} [19]
+      proof
+        let x be (form->bool)#(form->bool);
+        !(c2:form->bool) (c1:form->bool).
+            (x:(form->bool)#(form->bool)) =
+            (c1:form->bool),(c2:form->bool)
+            ==> (c2:form->bool) IN (t:(form->bool)->bool)
+            ==> (c1:form->bool) IN (s:(form->bool)->bool)
+            ==> (FINITE:((form->bool)->bool)->bool)
+                {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                  (c:form->bool)
+                                  (x:(form->bool)#(form->bool))} [20]
+        proof
+          let c2 c1 be form->bool;
+          assume (x:(form->bool)#(form->bool)) =
+                 (c1:form->bool),(c2:form->bool) [21];
+          assume (c2:form->bool) IN (t:(form->bool)->bool) [22];
+          assume (c1:form->bool) IN (s:(form->bool)->bool) [23];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [ISARESOLVENT_FINITE]),6,5,4,3,23,22,21;
+        (?(c1:form->bool) (c2:form->bool).
+             ((c1:form->bool) IN (s:(form->bool)->bool) /\
+              (c2:form->bool) IN (t:(form->bool)->bool)) /\
+             (x:(form->bool)#(form->bool)) =
+             (c1:form->bool),(c2:form->bool))
+        ==> (FINITE:((form->bool)->bool)->bool)
+            {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (c:form->bool)
+                              (x:(form->bool)#(form->bool))} [24]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,3,20;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV TOP_DEPTH_CONV) [IN_ELIM_THM; BETA_THM]),6,5,4,3,24;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 SUBST1_TAC MP_TAC))),6,5,4,3,19;
+    !(t':(form->bool)->bool).
+        (?(x:(form->bool)#(form->bool)).
+             (t':(form->bool)->bool) =
+             {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                               (c:form->bool)
+                               (x:(form->bool)#(form->bool))} /\
+             (x:(form->bool)#(form->bool)) IN
+             {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                                (s:(form->bool)->bool) /\
+                                                (c2:form->bool) IN
+                                                (t:(form->bool)->bool)})
+        ==> (FINITE:((form->bool)->bool)->bool) (t':(form->bool)->bool) [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:(form->bool)->bool")),6,5,4,3,18;
+    !(t':(form->bool)->bool).
+        (t':(form->bool)->bool) IN
+        (IMAGE:((form->bool)#(form->bool)->(form->bool)->bool)->((form->bool)#(form->bool)->bool)->((form->bool)->bool)->bool)
+        (\(cs:(form->bool)#(form->bool)).
+             {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                               (c:form->bool)
+                               (cs:(form->bool)#(form->bool))})
+        {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                           (s:(form->bool)->bool) /\
+                                           (c2:form->bool) IN
+                                           (t:(form->bool)->bool)}
+        ==> (FINITE:((form->bool)->bool)->bool) (t':(form->bool)->bool) [26]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE]),6,5,4,3,25;
+    (FINITE:((form->bool)->bool)->bool)
+    ((UNIONS:(((form->bool)->bool)->bool)->(form->bool)->bool)
+    ((IMAGE:((form->bool)#(form->bool)->(form->bool)->bool)->((form->bool)#(form->bool)->bool)->((form->bool)->bool)->bool)
+     (\(cs:(form->bool)#(form->bool)).
+          {(c:form->bool) | (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                            (c:form->bool)
+                            (cs:(form->bool)#(form->bool))})
+    {(c1:form->bool),(c2:form->bool) | (c1:form->bool) IN
+                                       (s:(form->bool)->bool) /\
+                                       (c2:form->bool) IN
+                                       (t:(form->bool)->bool)})) [27]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_UNIONS; FINITE_IMAGE; FINITE_PRODUCT]),6,5,4,3,26;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "allresolvents s t =\n        UNIONS (IMAGE (\\cs. {c | isaresolvent c cs})\n                      {c1,c2 | c1 IN s /\\ c2 IN t})")
+  SUBST1_TAC),6,5,4,3,17,27;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Replacement.                                                              *)
@@ -16948,23 +17264,701 @@ let replace = new_recursive_definition list_RECURSION
    (replace cl (CONS c cls) =
         if cl subsumes c then CONS cl cls else CONS c (replace cl cls))`;;
 
-let REPLACE = prove
+let REPLACE = Miz3_inline.prove
  (`!cl lis. (!c. MEM c lis ==> clause c) /\ clause cl
             ==> (!c. MEM c (replace cl lis) ==> clause c) /\
                 set_of_list(replace cl lis) SUBSUMES set_of_list(CONS cl lis)`,
-  GEN_TAC THEN LIST_INDUCT_TAC THEN
-  SIMP_TAC[replace; SUBSUMES_REFL; MEM] THEN
-  REWRITE_TAC[TAUT `(a \/ b ==> c) <=> (a ==> c) /\ (b ==> c)`] THEN
-  REWRITE_TAC[FORALL_AND_THM] THEN STRIP_TAC THEN
-  FIRST_ASSUM(UNDISCH_TAC o check is_imp o concl) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN COND_CASES_TAC THEN
-  REWRITE_TAC[MEM; set_of_list] THENL
-   [UNDISCH_TAC `set_of_list(replace cl t) SUBSUMES
-                    set_of_list(CONS cl t)`;
-    UNDISCH_TAC
-     `set_of_list(replace cl t) SUBSUMES set_of_list(CONS cl t)`] THEN
-  REWRITE_TAC[SUBSUMES; IN_INSERT; set_of_list] THEN
-  REWRITE_TAC[IN_SET_OF_LIST] THEN ASM_MESON_TAC[subsumes_REFL]);;
+  ("@binding:Logic/given.ml:667:4:REPLACE:0", {miz|!(cl:form->bool) (lis:(form->bool)list).
+    (!(c:form->bool).
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (lis:(form->bool)list)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (lis:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (lis:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (lis:(form->bool)list)) [1]
+proof
+  let cl be form->bool;
+  (!(c:form->bool).
+       (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool) []
+       ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+  (clause:(form->bool)->bool) (cl:form->bool)
+  ==> (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           [])
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      []) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      [(cl:form->bool)] [2] by SIMP_TAC [replace; SUBSUMES_REFL; MEM];
+  !(h:form->bool) (t:(form->bool)list).
+      ((!(c:form->bool).
+            (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+            (t:(form->bool)list)
+            ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+       (clause:(form->bool)->bool) (cl:form->bool)
+       ==> (!(c:form->bool).
+                (MEM:(form->bool)->(form->bool)list->bool)
+                (c:form->bool)
+                ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                (t:(form->bool)list))
+                ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+           (set_of_list:(form->bool)list->(form->bool)->bool)
+           ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list)) SUBSUMES
+           (set_of_list:(form->bool)list->(form->bool)->bool)
+           ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list)))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+               (t:(form->bool)list))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (clause:(form->bool)->bool) (cl:form->bool)
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+               (t:(form->bool)list)))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          (t:(form->bool)list))) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          (t:(form->bool)list))) [3]
+  proof
+    let h be form->bool;
+    let t be (form->bool)list;
+    assume (!(c:form->bool).
+                (MEM:(form->bool)->(form->bool)list->bool)
+                (c:form->bool)
+                (t:(form->bool)list)
+                ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+           (clause:(form->bool)->bool) (cl:form->bool)
+           ==> (!(c:form->bool).
+                    (MEM:(form->bool)->(form->bool)list->bool)
+                    (c:form->bool)
+                    ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                    (t:(form->bool)list))
+                    ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list)) SUBSUMES
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list)) [4];
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (t:(form->bool)list)
+             ==> (clause:(form->bool)->bool) (c:form->bool))
+    ==> (!(c:form->bool).
+             (c:form->bool) = (h:form->bool)
+             ==> (clause:(form->bool)->bool) (c:form->bool))
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (cl:form->bool) subsumes (h:form->bool)
+              then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (t:(form->bool)list)
+              else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (h:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list)))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list))) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (h:form->bool)
+        (t:(form->bool)list))) [5]
+    proof
+      assume (clause:(form->bool)->bool) (cl:form->bool) [6];
+      assume !(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 (t:(form->bool)list)
+                 ==> (clause:(form->bool)->bool) (c:form->bool) [7];
+      assume !(c:form->bool).
+                 (c:form->bool) = (h:form->bool)
+                 ==> (clause:(form->bool)->bool) (c:form->bool) [8];
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      (t:(form->bool)list)) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      (t:(form->bool)list))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list))
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (if (cl:form->bool) subsumes (h:form->bool)
+                then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                     (t:(form->bool)list)
+                else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (h:form->bool)
+                     ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                      (cl:form->bool)
+                     (t:(form->bool)list)))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (cl:form->bool) subsumes (h:form->bool)
+           then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (t:(form->bool)list)
+           else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+                ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                (t:(form->bool)list))) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          (t:(form->bool)list))) [9]
+      proof
+        assume (set_of_list:(form->bool)list->(form->bool)->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list)) SUBSUMES
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list)) [10];
+        assume !(c:form->bool).
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list))
+                   ==> (clause:(form->bool)->bool) (c:form->bool) [11];
+        (cl:form->bool) subsumes (h:form->bool)
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (t:(form->bool)list))
+                 ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (t:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (h:form->bool)
+            (t:(form->bool)list))) [12]
+        proof
+          assume (cl:form->bool) subsumes (h:form->bool) [13];
+          (!(cl':form->bool).
+               (cl':form->bool) = (cl:form->bool) \/
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (cl':form->bool)
+               (t:(form->bool)list)
+               ==> (?(cl'':form->bool).
+                        (MEM:(form->bool)->(form->bool)list->bool)
+                        (cl'':form->bool)
+                        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                         (cl:form->bool)
+                        (t:(form->bool)list)) /\
+                        (cl'':form->bool) subsumes (cl':form->bool)))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (cl:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   (t:(form->bool)list)
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (!(cl':form->bool).
+                   (cl':form->bool) = (cl:form->bool) \/
+                   (cl':form->bool) = (h:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (cl':form->bool)
+                   (t:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            ((cl'':form->bool) = (cl:form->bool) \/
+                             (MEM:(form->bool)->(form->bool)list->bool)
+                             (cl'':form->bool)
+                             (t:(form->bool)list)) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) [14]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [subsumes_REFL]),8,7,6,11,13;
+          (!(cl':form->bool).
+               (cl':form->bool) = (cl:form->bool) \/
+               (cl':form->bool) IN
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               (t:(form->bool)list)
+               ==> (?(cl'':form->bool).
+                        (cl'':form->bool) IN
+                        (set_of_list:(form->bool)list->(form->bool)->bool)
+                        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                         (cl:form->bool)
+                        (t:(form->bool)list)) /\
+                        (cl'':form->bool) subsumes (cl':form->bool)))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (cl:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   (t:(form->bool)list)
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (!(cl':form->bool).
+                   (cl':form->bool) = (cl:form->bool) \/
+                   (cl':form->bool) = (h:form->bool) \/
+                   (cl':form->bool) IN
+                   (set_of_list:(form->bool)list->(form->bool)->bool)
+                   (t:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            ((cl'':form->bool) = (cl:form->bool) \/
+                             (cl'':form->bool) IN
+                             (set_of_list:(form->bool)list->(form->bool)->bool)
+                             (t:(form->bool)list)) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) [15]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_SET_OF_LIST]),8,7,6,11,13,14;
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (cl:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   (t:(form->bool)list)
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (cl:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) SUBSUMES
+              (cl:form->bool) INSERT
+              (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) [16]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSUMES; IN_INSERT; set_of_list]),8,7,6,11,13,15;
+          (!(c:form->bool).
+               (c:form->bool) = (cl:form->bool) \/
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (t:(form->bool)list)
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (cl:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (t:(form->bool)list) SUBSUMES
+          (cl:form->bool) INSERT
+          (h:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (t:(form->bool)list) [17]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "set_of_list(replace cl t) SUBSUMES\n                    set_of_list(CONS cl t)")),8,7,6,11,10,13,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MEM; set_of_list]),8,7,6,11,10,13,17;
+        ~((cl:form->bool) subsumes (h:form->bool))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                  (h:form->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (t:(form->bool)list)))
+                 ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (h:form->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (t:(form->bool)list))) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (h:form->bool)
+            (t:(form->bool)list))) [18]
+        proof
+          assume ~((cl:form->bool) subsumes (h:form->bool)) [19];
+          (!(cl':form->bool).
+               (cl':form->bool) = (cl:form->bool) \/
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (cl':form->bool)
+               (t:(form->bool)list)
+               ==> (?(cl'':form->bool).
+                        (MEM:(form->bool)->(form->bool)list->bool)
+                        (cl'':form->bool)
+                        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                         (cl:form->bool)
+                        (t:(form->bool)list)) /\
+                        (cl'':form->bool) subsumes (cl':form->bool)))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (h:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list))
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (!(cl':form->bool).
+                   (cl':form->bool) = (cl:form->bool) \/
+                   (cl':form->bool) = (h:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (cl':form->bool)
+                   (t:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            ((cl'':form->bool) = (h:form->bool) \/
+                             (MEM:(form->bool)->(form->bool)list->bool)
+                             (cl'':form->bool)
+                             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                              (cl:form->bool)
+                             (t:(form->bool)list))) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) [20]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC [subsumes_REFL]),8,7,6,11,19;
+          (!(cl':form->bool).
+               (cl':form->bool) = (cl:form->bool) \/
+               (cl':form->bool) IN
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               (t:(form->bool)list)
+               ==> (?(cl'':form->bool).
+                        (cl'':form->bool) IN
+                        (set_of_list:(form->bool)list->(form->bool)->bool)
+                        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                         (cl:form->bool)
+                        (t:(form->bool)list)) /\
+                        (cl'':form->bool) subsumes (cl':form->bool)))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (h:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list))
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (!(cl':form->bool).
+                   (cl':form->bool) = (cl:form->bool) \/
+                   (cl':form->bool) = (h:form->bool) \/
+                   (cl':form->bool) IN
+                   (set_of_list:(form->bool)list->(form->bool)->bool)
+                   (t:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            ((cl'':form->bool) = (h:form->bool) \/
+                             (cl'':form->bool) IN
+                             (set_of_list:(form->bool)list->(form->bool)->bool)
+                             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                              (cl:form->bool)
+                             (t:(form->bool)list))) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) [21]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_SET_OF_LIST]),8,7,6,11,19,20;
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list))
+          ==> (!(c:form->bool).
+                   (c:form->bool) = (h:form->bool) \/
+                   (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list))
+                   ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+              (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list)) SUBSUMES
+              (cl:form->bool) INSERT
+              (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) [22]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSUMES; IN_INSERT; set_of_list]),8,7,6,11,19,21;
+          (!(c:form->bool).
+               (c:form->bool) = (h:form->bool) \/
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (h:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list)) SUBSUMES
+          (cl:form->bool) INSERT
+          (h:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (t:(form->bool)list) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term "set_of_list(replace cl t) SUBSUMES set_of_list(CONS cl t)")),8,7,6,11,10,19,22;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [MEM; set_of_list]),8,7,6,11,10,19,23;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (COND_CASES_TAC),8,7,6,11,10,12,18;
+      (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list))
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      (t:(form->bool)list)) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      (t:(form->bool)list))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (if (cl:form->bool) subsumes (h:form->bool)
+                then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                     (t:(form->bool)list)
+                else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (h:form->bool)
+                     ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                      (cl:form->bool)
+                     (t:(form->bool)list)))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (cl:form->bool) subsumes (h:form->bool)
+           then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (t:(form->bool)list)
+           else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+                ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                (t:(form->bool)list))) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          (t:(form->bool)list))) [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),8,7,6,9;
+      ((!(c:form->bool).
+            (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+            (t:(form->bool)list)
+            ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+       (clause:(form->bool)->bool) (cl:form->bool)
+       ==> (!(c:form->bool).
+                (MEM:(form->bool)->(form->bool)list->bool)
+                (c:form->bool)
+                ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                (t:(form->bool)list))
+                ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+           (set_of_list:(form->bool)list->(form->bool)->bool)
+           ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list)) SUBSUMES
+           (set_of_list:(form->bool)list->(form->bool)->bool)
+           ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list)))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (if (cl:form->bool) subsumes (h:form->bool)
+                then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                     (t:(form->bool)list)
+                else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                     (h:form->bool)
+                     ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                      (cl:form->bool)
+                     (t:(form->bool)list)))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (cl:form->bool) subsumes (h:form->bool)
+           then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (t:(form->bool)list)
+           else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+                ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                (t:(form->bool)list))) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          (t:(form->bool)list))) [25]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),8,7,6,24;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) UNDISCH_TAC (check is_imp)) concl)),4,8,7,6,25;
+    ((!(c:form->bool).
+          (c:form->bool) = (h:form->bool)
+          ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+     (!(c:form->bool).
+          (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (t:(form->bool)list)
+          ==> (clause:(form->bool)->bool) (c:form->bool))) /\
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (cl:form->bool) subsumes (h:form->bool)
+              then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (t:(form->bool)list)
+              else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (h:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list)))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list))) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (h:form->bool)
+        (t:(form->bool)list))) [26]
+      by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),4,5;
+    (!(c:form->bool).
+         ((c:form->bool) = (h:form->bool)
+          ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+         ((MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (t:(form->bool)list)
+          ==> (clause:(form->bool)->bool) (c:form->bool))) /\
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (cl:form->bool) subsumes (h:form->bool)
+              then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (t:(form->bool)list)
+              else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (h:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list)))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list))) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (h:form->bool)
+        (t:(form->bool)list))) [27]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [FORALL_AND_THM]),4,26;
+    (!(c:form->bool).
+         (c:form->bool) = (h:form->bool) \/
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (t:(form->bool)list)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (cl:form->bool) subsumes (h:form->bool)
+              then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (t:(form->bool)list)
+              else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (h:form->bool)
+                   ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                    (cl:form->bool)
+                   (t:(form->bool)list)))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list))) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (h:form->bool)
+        (t:(form->bool)list))) [28]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [TAUT (parse_term "(a \\/ b ==> c) <=> (a ==> c) /\\ (b ==> c)")]),4,27;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [replace; SUBSUMES_REFL; MEM]),4,28;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),2,3;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Incorporation.                                                            *)
@@ -16975,7 +17969,7 @@ let incorporate = new_definition
         if tautologous cl \/ EX (\c. c subsumes cl) (CONS gcl current)
         then current else replace cl current`;;
 
-let INCORPORATE = prove
+let INCORPORATE = Miz3_inline.prove
  (`!gcl cl current.
         (!c. MEM c current ==> clause c) /\ clause gcl /\ clause cl
         ==> (!c. MEM c (incorporate gcl cl current) ==> clause c) /\
@@ -16984,33 +17978,831 @@ let INCORPORATE = prove
             (tautologous cl \/
              (gcl INSERT set_of_list(incorporate gcl cl current))
                 SUBSUMES set_of_list(CONS cl current))`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN REWRITE_TAC[incorporate] THEN
-  ASM_CASES_TAC `tautologous cl` THEN ASM_REWRITE_TAC[SUBSUMES_REFL] THEN
-  ASM_CASES_TAC `EX (\c. c subsumes cl) (CONS gcl current)` THEN
-  ASM_REWRITE_TAC[SUBSUMES_REFL] THENL
-   [REWRITE_TAC[set_of_list] THEN ONCE_REWRITE_TAC[SUBSUMES_CLAUSES] THEN
-    REWRITE_TAC[GSYM(CONJUNCT2 set_of_list)] THEN CONJ_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC SUBSUMES_SUBSET THEN
-      EXISTS_TAC `set_of_list(current:(form->bool)list)` THEN
-      REWRITE_TAC[SUBSUMES_REFL] THEN
-      SIMP_TAC[SUBSET; set_of_list; IN_INSERT]] THEN
-    UNDISCH_TAC `EX (\c. c subsumes cl) (CONS gcl current)` THEN
-    SPEC_TAC(`CONS (gcl:form->bool) current`,`l:(form->bool)list`) THEN
-    LIST_INDUCT_TAC THEN REWRITE_TAC[EX] THEN
-    ASM_REWRITE_TAC[set_of_list] THEN STRIP_TAC THEN
-    MATCH_MP_TAC SUBSUMES_SUBSET THENL
-     [EXISTS_TAC `{h:form->bool}`;
-      EXISTS_TAC `set_of_list(t:(form->bool)list)`] THEN
-    ASM_SIMP_TAC[SUBSET; IN_INSERT; NOT_IN_EMPTY] THEN
-    REWRITE_TAC[SUBSUMES; IN_INSERT; NOT_IN_EMPTY] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  MP_TAC(SPECL [`cl:form->bool`; `current:(form->bool)list`] REPLACE) THEN
-  ASM_REWRITE_TAC[] THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  UNDISCH_TAC `set_of_list(replace cl current) SUBSUMES
-               set_of_list (CONS cl current)` THEN
-  REWRITE_TAC[SUBSUMES; set_of_list; IN_INSERT; NOT_IN_EMPTY] THEN
-  MESON_TAC[]);;
+  ("@binding:Logic/given.ml:694:4:INCORPORATE:0", {miz|!(gcl:form->bool) (cl:form->bool) (current:(form->bool)list).
+    (!(c:form->bool).
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (current:(form->bool)list)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (clause:(form->bool)->bool) (gcl:form->bool) /\
+    (clause:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool)
+              (cl:form->bool)
+             (current:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+         (cl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) /\
+        ((tautologous:(form->bool)->bool) (cl:form->bool) \/
+         (gcl:form->bool) INSERT
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+          (gcl:form->bool)
+          (cl:form->bool)
+         (current:(form->bool)list)) SUBSUMES
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+          (cl:form->bool)
+         (current:(form->bool)list))) [1]
+proof
+  let gcl cl be form->bool;
+  let current be (form->bool)list;
+  (clause:(form->bool)->bool) (cl:form->bool)
+  ==> (clause:(form->bool)->bool) (gcl:form->bool)
+  ==> (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (current:(form->bool)list)
+           ==> (clause:(form->bool)->bool) (c:form->bool))
+  ==> (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+            (gcl:form->bool)
+            (cl:form->bool)
+           (current:(form->bool)list))
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+       (gcl:form->bool)
+       (cl:form->bool)
+      (current:(form->bool)list)) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      (current:(form->bool)list) /\
+      ((tautologous:(form->bool)->bool) (cl:form->bool) \/
+       (gcl:form->bool) INSERT
+       (set_of_list:(form->bool)list->(form->bool)->bool)
+       ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+        (gcl:form->bool)
+        (cl:form->bool)
+       (current:(form->bool)list)) SUBSUMES
+       (set_of_list:(form->bool)list->(form->bool)->bool)
+       ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+        (cl:form->bool)
+       (current:(form->bool)list))) [2]
+  proof
+    assume (clause:(form->bool)->bool) (cl:form->bool) [3];
+    assume (clause:(form->bool)->bool) (gcl:form->bool) [4];
+    assume !(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (current:(form->bool)list)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [5];
+    (tautologous:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+                 (EX:((form->bool)->bool)->(form->bool)list->bool)
+                 (\(c:form->bool).
+                      (c:form->bool) subsumes (cl:form->bool))
+                 ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                  (gcl:form->bool)
+                 (current:(form->bool)list))
+              then (current:(form->bool)list)
+              else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (current:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+            (EX:((form->bool)->bool)->(form->bool)list->bool)
+            (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (gcl:form->bool)
+            (current:(form->bool)list))
+         then (current:(form->bool)list)
+         else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) /\
+        ((tautologous:(form->bool)->bool) (cl:form->bool) \/
+         (gcl:form->bool) INSERT
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+             (EX:((form->bool)->bool)->(form->bool)list->bool)
+             (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool)
+             (current:(form->bool)list))
+          then (current:(form->bool)list)
+          else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+               (current:(form->bool)list)) SUBSUMES
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+          (cl:form->bool)
+         (current:(form->bool)list))) [6]
+    proof
+      assume (tautologous:(form->bool)->bool) (cl:form->bool) [7];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSUMES_REFL]),5,4,3,7;
+    ~(tautologous:(form->bool)->bool) (cl:form->bool)
+    ==> (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+                 (EX:((form->bool)->bool)->(form->bool)list->bool)
+                 (\(c:form->bool).
+                      (c:form->bool) subsumes (cl:form->bool))
+                 ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                  (gcl:form->bool)
+                 (current:(form->bool)list))
+              then (current:(form->bool)list)
+              else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                   (current:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+            (EX:((form->bool)->bool)->(form->bool)list->bool)
+            (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (gcl:form->bool)
+            (current:(form->bool)list))
+         then (current:(form->bool)list)
+         else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) /\
+        ((tautologous:(form->bool)->bool) (cl:form->bool) \/
+         (gcl:form->bool) INSERT
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+             (EX:((form->bool)->bool)->(form->bool)list->bool)
+             (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool)
+             (current:(form->bool)list))
+          then (current:(form->bool)list)
+          else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+               (current:(form->bool)list)) SUBSUMES
+         (set_of_list:(form->bool)list->(form->bool)->bool)
+         ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+          (cl:form->bool)
+         (current:(form->bool)list))) [8]
+    proof
+      assume ~(tautologous:(form->bool)->bool) (cl:form->bool) [9];
+      (EX:((form->bool)->bool)->(form->bool)list->bool)
+      (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+      ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+       (gcl:form->bool)
+      (current:(form->bool)list))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+                   (\(c:form->bool).
+                        (c:form->bool) subsumes (cl:form->bool))
+                   ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                    (gcl:form->bool)
+                   (current:(form->bool)list))
+                then (current:(form->bool)list)
+                else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                     (current:(form->bool)list))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+              (\(c:form->bool).
+                   (c:form->bool) subsumes (cl:form->bool))
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (gcl:form->bool)
+              (current:(form->bool)list))
+           then (current:(form->bool)list)
+           else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (current:(form->bool)list) /\
+          (gcl:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+              (\(c:form->bool).
+                   (c:form->bool) subsumes (cl:form->bool))
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (gcl:form->bool)
+              (current:(form->bool)list))
+           then (current:(form->bool)list)
+           else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) [10]
+      proof
+        assume (EX:((form->bool)->bool)->(form->bool)list->bool)
+               (\(c:form->bool).
+                    (c:form->bool) subsumes (cl:form->bool))
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (gcl:form->bool)
+               (current:(form->bool)list)) [11];
+        (EX:((form->bool)->bool)->(form->bool)list->bool)
+        (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+        []
+        ==> (set_of_list:(form->bool)list->(form->bool)->bool) [] SUBSUMES
+            {(cl:form->bool)} [12]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REWRITE_TAC [EX]),5,4,3,9;
+        !(h:form->bool) (t:(form->bool)list).
+            ((EX:((form->bool)->bool)->(form->bool)list->bool)
+             (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+             (t:(form->bool)list)
+             ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+                 (t:(form->bool)list) SUBSUMES
+                 {(cl:form->bool)})
+            ==> (EX:((form->bool)->bool)->(form->bool)list->bool)
+                (\(c:form->bool).
+                     (c:form->bool) subsumes (cl:form->bool))
+                ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                 (h:form->bool)
+                (t:(form->bool)list))
+            ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+                ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                 (h:form->bool)
+                (t:(form->bool)list)) SUBSUMES
+                {(cl:form->bool)} [13]
+        proof
+          let h be form->bool;
+          let t be (form->bool)list;
+          assume (EX:((form->bool)->bool)->(form->bool)list->bool)
+                 (\(c:form->bool).
+                      (c:form->bool) subsumes (cl:form->bool))
+                 (t:(form->bool)list)
+                 ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+                     (t:(form->bool)list) SUBSUMES
+                     {(cl:form->bool)} [14];
+          (h:form->bool) subsumes (cl:form->bool)
+          ==> (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) SUBSUMES
+              {(cl:form->bool)} [15]
+          proof
+            assume (h:form->bool) subsumes (cl:form->bool) [16];
+            !(cl':form->bool).
+                (cl':form->bool) = (cl:form->bool)
+                ==> (?(cl:form->bool).
+                         (cl:form->bool) = (h:form->bool) /\
+                         (cl:form->bool) subsumes (cl':form->bool)) [17]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),5,4,3,9,14,16;
+            {(h:form->bool)} SUBSUMES {(cl:form->bool)} [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSUMES; IN_INSERT; NOT_IN_EMPTY]),5,4,3,9,14,16,17;
+            {(h:form->bool)} SUBSUMES {(cl:form->bool)} /\
+            {(h:form->bool)} SUBSET
+            (h:form->bool) INSERT
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (t:(form->bool)list) [19]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY]),5,4,3,9,14,16,18;
+            ?(s:(form->bool)->bool).
+                (s:(form->bool)->bool) SUBSUMES {(cl:form->bool)} /\
+                (s:(form->bool)->bool) SUBSET
+                (h:form->bool) INSERT
+                (set_of_list:(form->bool)list->(form->bool)->bool)
+                (t:(form->bool)list) [20]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{h:form->bool}")),5,4,3,9,14,16,19;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSUMES_SUBSET),5,4,3,9,14,16,20;
+          (EX:((form->bool)->bool)->(form->bool)list->bool)
+          (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+          (t:(form->bool)list)
+          ==> (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) SUBSUMES
+              {(cl:form->bool)} [21]
+          proof
+            assume (EX:((form->bool)->bool)->(form->bool)list->bool)
+                   (\(c:form->bool).
+                        (c:form->bool) subsumes (cl:form->bool))
+                   (t:(form->bool)list) [22];
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (t:(form->bool)list) SUBSUMES
+            {(cl:form->bool)} /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (t:(form->bool)list) SUBSET
+            (h:form->bool) INSERT
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (t:(form->bool)list) [23]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [SUBSET; IN_INSERT; NOT_IN_EMPTY]),5,4,3,9,14,22;
+            ?(s:(form->bool)->bool).
+                (s:(form->bool)->bool) SUBSUMES {(cl:form->bool)} /\
+                (s:(form->bool)->bool) SUBSET
+                (h:form->bool) INSERT
+                (set_of_list:(form->bool)list->(form->bool)->bool)
+                (t:(form->bool)list) [24]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "set_of_list(t:(form->bool)list)")),5,4,3,9,14,22,23;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSUMES_SUBSET),5,4,3,9,14,22,24;
+          (h:form->bool) subsumes (cl:form->bool) \/
+          (EX:((form->bool)->bool)->(form->bool)list->bool)
+          (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+          (t:(form->bool)list)
+          ==> (h:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (t:(form->bool)list) SUBSUMES
+              {(cl:form->bool)} [25]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (STRIP_TAC),5,4,3,9,14,15,21;
+          (h:form->bool) subsumes (cl:form->bool) \/
+          (EX:((form->bool)->bool)->(form->bool)list->bool)
+          (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+          (t:(form->bool)list)
+          ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (h:form->bool)
+              (t:(form->bool)list)) SUBSUMES
+              {(cl:form->bool)} [26]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [set_of_list]),5,4,3,9,14,25;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [EX]),5,4,3,9,14,26;
+        !(l:(form->bool)list).
+            (EX:((form->bool)->bool)->(form->bool)list->bool)
+            (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+            (l:(form->bool)list)
+            ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+                (l:(form->bool)list) SUBSUMES
+                {(cl:form->bool)} [27]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (LIST_INDUCT_TAC),5,4,3,9,12,13;
+        (EX:((form->bool)->bool)->(form->bool)list->bool)
+        (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list))
+        ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (gcl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            {(cl:form->bool)} [28] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SPEC_TAC
+  ((parse_term "CONS (gcl:form->bool) current"),
+    (parse_term "l:(form->bool)list"))),5,4,3,9,27;
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        {(cl:form->bool)} [29]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "EX (\\c. c subsumes cl) (CONS gcl current)")),5,4,3,9,11,28;
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSET
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) [30]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [SUBSET; set_of_list; IN_INSERT]),5,4,3,9,11;
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSET
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) [31]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSUMES_REFL]),5,4,3,9,11,30;
+        ?(s:(form->bool)->bool).
+            (s:(form->bool)->bool) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (current:(form->bool)list) /\
+            (s:(form->bool)->bool) SUBSET
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (gcl:form->bool)
+            (current:(form->bool)list)) [32]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "set_of_list(current:(form->bool)list)")),5,4,3,9,11,31;
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) [33]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSUMES_SUBSET),5,4,3,9,11,32;
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        {(cl:form->bool)} /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) [34]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,9,11,29,33;
+        (gcl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSUMES
+        {(cl:form->bool)} /\
+        (gcl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) [35]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM (CONJUNCT2 set_of_list)]),5,4,3,9,11,34;
+        (gcl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSUMES
+        (cl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SUBSUMES_CLAUSES]),5,4,3,9,11,35;
+        (gcl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [set_of_list]),5,4,3,9,11,36;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSUMES_REFL]),5,4,3,9,11,37;
+      ~(EX:((form->bool)->bool)->(form->bool)list->bool)
+       (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+       ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+        (gcl:form->bool)
+       (current:(form->bool)list))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+                   (\(c:form->bool).
+                        (c:form->bool) subsumes (cl:form->bool))
+                   ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                    (gcl:form->bool)
+                   (current:(form->bool)list))
+                then (current:(form->bool)list)
+                else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                     (cl:form->bool)
+                     (current:(form->bool)list))
+               ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+              (\(c:form->bool).
+                   (c:form->bool) subsumes (cl:form->bool))
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (gcl:form->bool)
+              (current:(form->bool)list))
+           then (current:(form->bool)list)
+           else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (current:(form->bool)list) /\
+          (gcl:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+              (\(c:form->bool).
+                   (c:form->bool) subsumes (cl:form->bool))
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (gcl:form->bool)
+              (current:(form->bool)list))
+           then (current:(form->bool)list)
+           else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+                (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) [38]
+      proof
+        assume ~(EX:((form->bool)->bool)->(form->bool)list->bool)
+                (\(c:form->bool).
+                     (c:form->bool) subsumes (cl:form->bool))
+                ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                 (gcl:form->bool)
+                (current:(form->bool)list)) [39];
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list))
+                 ==> (clause:(form->bool)->bool) (c:form->bool))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list))
+                 ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (current:(form->bool)list) /\
+            (gcl:form->bool) INSERT
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) [40]
+        proof
+          assume (set_of_list:(form->bool)list->(form->bool)->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list)) SUBSUMES
+                 (set_of_list:(form->bool)list->(form->bool)->bool)
+                 ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list)) [41];
+          assume !(c:form->bool).
+                     (MEM:(form->bool)->(form->bool)list->bool)
+                     (c:form->bool)
+                     ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                      (cl:form->bool)
+                     (current:(form->bool)list))
+                     ==> (clause:(form->bool)->bool) (c:form->bool) [42];
+          (!(cl':form->bool).
+               (cl':form->bool) = (cl:form->bool) \/
+               (cl':form->bool) IN
+               (set_of_list:(form->bool)list->(form->bool)->bool)
+               (current:(form->bool)list)
+               ==> (?(cl'':form->bool).
+                        (cl'':form->bool) IN
+                        (set_of_list:(form->bool)list->(form->bool)->bool)
+                        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                         (cl:form->bool)
+                        (current:(form->bool)list)) /\
+                        (cl'':form->bool) subsumes (cl':form->bool)))
+          ==> (!(cl':form->bool).
+                   (cl':form->bool) IN
+                   (set_of_list:(form->bool)list->(form->bool)->bool)
+                   (current:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            (cl'':form->bool) IN
+                            (set_of_list:(form->bool)list->(form->bool)->bool)
+                            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                             (cl:form->bool)
+                            (current:(form->bool)list)) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) /\
+              (!(cl':form->bool).
+                   (cl':form->bool) = (cl:form->bool) \/
+                   (cl':form->bool) IN
+                   (set_of_list:(form->bool)list->(form->bool)->bool)
+                   (current:(form->bool)list)
+                   ==> (?(cl'':form->bool).
+                            ((cl'':form->bool) = (gcl:form->bool) \/
+                             (cl'':form->bool) IN
+                             (set_of_list:(form->bool)list->(form->bool)->bool)
+                             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                              (cl:form->bool)
+                             (current:(form->bool)list))) /\
+                            (cl'':form->bool) subsumes (cl':form->bool))) [43]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (MESON_TAC []),5,4,3,9,39,42;
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list))
+          ==> (set_of_list:(form->bool)list->(form->bool)->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (current:(form->bool)list)) SUBSUMES
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              (current:(form->bool)list) /\
+              (gcl:form->bool) INSERT
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (current:(form->bool)list)) SUBSUMES
+              (set_of_list:(form->bool)list->(form->bool)->bool)
+              ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (current:(form->bool)list)) [44]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSUMES; set_of_list; IN_INSERT; NOT_IN_EMPTY]),5,4,3,9,39,42,43;
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          (current:(form->bool)list) /\
+          (gcl:form->bool) INSERT
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) SUBSUMES
+          (set_of_list:(form->bool)list->(form->bool)->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (current:(form->bool)list)) [45]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "set_of_list(replace cl current) SUBSUMES\n               set_of_list (CONS cl current)")),5,4,3,9,39,42,41,44;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,9,39,42,41,45;
+        (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (current:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list))
+                 ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (current:(form->bool)list) /\
+            (gcl:form->bool) INSERT
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) [46]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,9,39,40;
+        ((!(c:form->bool).
+              (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+              (current:(form->bool)list)
+              ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+         (clause:(form->bool)->bool) (cl:form->bool)
+         ==> (!(c:form->bool).
+                  (MEM:(form->bool)->(form->bool)list->bool)
+                  (c:form->bool)
+                  ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                   (cl:form->bool)
+                  (current:(form->bool)list))
+                  ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+             (set_of_list:(form->bool)list->(form->bool)->bool)
+             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (current:(form->bool)list)) SUBSUMES
+             (set_of_list:(form->bool)list->(form->bool)->bool)
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (current:(form->bool)list)))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                  (cl:form->bool)
+                 (current:(form->bool)list))
+                 ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            (current:(form->bool)list) /\
+            (gcl:form->bool) INSERT
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+            (set_of_list:(form->bool)list->(form->bool)->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (current:(form->bool)list)) [47]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,9,39,46;
+        (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (current:(form->bool)list))
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        (current:(form->bool)list) /\
+        (gcl:form->bool) INSERT
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) SUBSUMES
+        (set_of_list:(form->bool)list->(form->bool)->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (current:(form->bool)list)) [48] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL [parse_term "cl:form->bool"; parse_term "current:(form->bool)list"]
+     REPLACE)),5,4,3,9,39,47;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSUMES_REFL]),5,4,3,9,39,48;
+      (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+               (\(c:form->bool).
+                    (c:form->bool) subsumes (cl:form->bool))
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (gcl:form->bool)
+               (current:(form->bool)list))
+            then (current:(form->bool)list)
+            else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+                 (cl:form->bool)
+                 (current:(form->bool)list))
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+          (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (gcl:form->bool)
+          (current:(form->bool)list))
+       then (current:(form->bool)list)
+       else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      (current:(form->bool)list) /\
+      (gcl:form->bool) INSERT
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      (if (EX:((form->bool)->bool)->(form->bool)list->bool)
+          (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (gcl:form->bool)
+          (current:(form->bool)list))
+       then (current:(form->bool)list)
+       else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+            (current:(form->bool)list)) SUBSUMES
+      (set_of_list:(form->bool)list->(form->bool)->bool)
+      ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      (current:(form->bool)list)) [49]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "EX (\\c. c subsumes cl) (CONS gcl current)")),5,4,3,9,10,38;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSUMES_REFL]),5,4,3,9,49;
+    (!(c:form->bool).
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+             (EX:((form->bool)->bool)->(form->bool)list->bool)
+             (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool)
+             (current:(form->bool)list))
+          then (current:(form->bool)list)
+          else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+               (current:(form->bool)list))
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (set_of_list:(form->bool)list->(form->bool)->bool)
+    (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+        (EX:((form->bool)->bool)->(form->bool)list->bool)
+        (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (current:(form->bool)list))
+     then (current:(form->bool)list)
+     else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+          (cl:form->bool)
+          (current:(form->bool)list)) SUBSUMES
+    (set_of_list:(form->bool)list->(form->bool)->bool)
+    (current:(form->bool)list) /\
+    ((tautologous:(form->bool)->bool) (cl:form->bool) \/
+     (gcl:form->bool) INSERT
+     (set_of_list:(form->bool)list->(form->bool)->bool)
+     (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+         (EX:((form->bool)->bool)->(form->bool)list->bool)
+         (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+         ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+          (gcl:form->bool)
+         (current:(form->bool)list))
+      then (current:(form->bool)list)
+      else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+           (current:(form->bool)list)) SUBSUMES
+     (set_of_list:(form->bool)list->(form->bool)->bool)
+     ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+      (cl:form->bool)
+     (current:(form->bool)list))) [50]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "tautologous cl")),5,4,3,6,8;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [incorporate]),5,4,3,50;
+qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Set insertion.                                                            *)
@@ -17030,13 +18822,140 @@ let step = new_definition
         (insert (HD unused) used,
          ITLIST (incorporate (HD unused)) new (TL unused))`;;
 
-let STEP = prove
+let STEP = Miz3_inline.prove
  (`(step(used,[]) = (used,[])) /\
    (step(used,CONS cl cls) =
         let new = resolvents cl (CONS cl used) in
         insert cl used,ITLIST (incorporate cl) new cls)`,
-  REPEAT STRIP_TAC THEN GEN_REWRITE_TAC LAND_CONV [step] THEN
-  REWRITE_TAC[NOT_CONS_NIL; HD; TL]);;
+  ("@binding:Logic/given.ml:749:4:STEP:0", {miz|parameter cls used be (form->bool)list;
+parameter cl be form->bool;
+(step:(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+((used:(form->bool)list),[]) =
+(used:(form->bool)list),[] /\
+(step:(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+((used:(form->bool)list),
+ (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+ (cl:form->bool)
+ (cls:(form->bool)list)) =
+(let (new:(form->bool)list) =
+     (resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+     (cl:form->bool)
+     ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+      (cl:form->bool)
+     (used:(form->bool)list)) in
+ (insert:(form->bool)->(form->bool)list->(form->bool)list)
+ (cl:form->bool)
+ (used:(form->bool)list),
+ (ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+ ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+ (cl:form->bool))
+ (new:(form->bool)list)
+ (cls:(form->bool)list)) [1]
+proof
+  ((((=) :(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list->bool)
+    ((((COND :bool->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+       ((((=) :(form->bool)list->(form->bool)list->bool)
+         (NIL :(form->bool)list)) (NIL :(form->bool)list)))
+      ((((,) :(form->bool)list->(form->bool)list->(form->bool)list#(form->bool)list)
+        (used :(form->bool)list)) (NIL :(form->bool)list)))
+     (((LET :((form->bool)list->(form->bool)list#(form->bool)list)->(form->bool)list->(form->bool)list#(form->bool)list)
+       (\(new :(form->bool)list).
+        ((LET_END :(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+         ((((,) :(form->bool)list->(form->bool)list->(form->bool)list#(form->bool)list)
+           (((insert :(form->bool)->(form->bool)list->(form->bool)list)
+             ((HD :(form->bool)list->form->bool)
+              (NIL :(form->bool)list))) (used :(form->bool)list)))
+          ((((ITLIST :((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+             ((incorporate :(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+              ((HD :(form->bool)list->form->bool)
+               (NIL :(form->bool)list)))) (new :(form->bool)list))
+           ((TL :(form->bool)list->(form->bool)list)
+            (NIL :(form->bool)list)))))))
+      (((resolvents :(form->bool)->(form->bool)list->(form->bool)list)
+        ((HD :(form->bool)list->form->bool) (NIL :(form->bool)list)))
+       (((CONS :(form->bool)->(form->bool)list->(form->bool)list)
+         ((HD :(form->bool)list->form->bool) (NIL :(form->bool)list)))
+        (used :(form->bool)list))))))
+   ((((,) :(form->bool)list->(form->bool)list->(form->bool)list#(form->bool)list)
+     (used :(form->bool)list)) (NIL :(form->bool)list))) [2]
+    by REWRITE_TAC [NOT_CONS_NIL; HD; TL];
+  (step:(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+  ((used:(form->bool)list),[]) =
+  (used:(form->bool)list),[] [3]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [step]),2;
+  (if (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+      (cl:form->bool)
+      (cls:(form->bool)list) =
+      []
+   then (used:(form->bool)list),
+        (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+        (cl:form->bool)
+        (cls:(form->bool)list)
+   else let (new:(form->bool)list) =
+            (resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+            ((HD:(form->bool)list->form->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (cl:form->bool)
+            (cls:(form->bool)list)))
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             ((HD:(form->bool)list->form->bool)
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+             (cls:(form->bool)list)))
+            (used:(form->bool)list)) in
+        (insert:(form->bool)->(form->bool)list->(form->bool)list)
+        ((HD:(form->bool)list->form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (cls:(form->bool)list)))
+        (used:(form->bool)list),
+        (ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+        ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+        ((HD:(form->bool)list->form->bool)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (cls:(form->bool)list))))
+        (new:(form->bool)list)
+        ((TL:(form->bool)list->(form->bool)list)
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (cls:(form->bool)list)))) =
+  (let (new:(form->bool)list) =
+       (resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+       ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+        (cl:form->bool)
+       (used:(form->bool)list)) in
+   (insert:(form->bool)->(form->bool)list->(form->bool)list)
+   (cl:form->bool)
+   (used:(form->bool)list),
+   (ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+   ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+   (cl:form->bool))
+   (new:(form->bool)list)
+   (cls:(form->bool)list)) [4] from REWRITE_TAC [NOT_CONS_NIL; HD; TL];
+  (step:(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+  ((used:(form->bool)list),
+   (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+   (cl:form->bool)
+   (cls:(form->bool)list)) =
+  (let (new:(form->bool)list) =
+       (resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+       ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+        (cl:form->bool)
+       (used:(form->bool)list)) in
+   (insert:(form->bool)->(form->bool)list->(form->bool)list)
+   (cl:form->bool)
+   (used:(form->bool)list),
+   (ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+   ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+   (cl:form->bool))
+   (new:(form->bool)list)
+   (cls:(form->bool)list)) [5]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [step]),4;
+qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),3,5;
+|miz}));;
 
 let given = new_recursive_definition num_RECURSION
   `(given 0 p = p) /\
@@ -17065,48 +18984,499 @@ let Sub_DEF = new_recursive_definition num_RECURSION
 (* The main invariant.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let TAUTOLOGOUS_INSTANCE = prove
+let TAUTOLOGOUS_INSTANCE = Miz3_inline.prove
  (`!i cl. tautologous cl ==> tautologous (IMAGE (formsubst i) cl)`,
-  REWRITE_TAC[tautologous; IN_IMAGE] THEN
-  MESON_TAC[FORMSUBST_NEGATE]);;
+  ("@binding:Logic/given.ml:784:4:TAUTOLOGOUS_INSTANCE:0", {miz|!(i:num->term) (cl:form->bool).
+    (tautologous:(form->bool)->bool) (cl:form->bool)
+    ==> (tautologous:(form->bool)->bool)
+        ((IMAGE:(form->form)->(form->bool)->form->bool)
+         ((formsubst:(num->term)->form->form) (i:num->term))
+        (cl:form->bool)) [1]
+proof
+  !(i:num->term) (cl:form->bool).
+      (?(p:form).
+           (p:form) IN (cl:form->bool) /\
+           (~~ :form->form) (p:form) IN (cl:form->bool))
+      ==> (?(p:form).
+               (?(x:form).
+                    (p:form) =
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form) /\
+                    (x:form) IN (cl:form->bool)) /\
+               (?(x:form).
+                    (~~ :form->form) (p:form) =
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form) /\
+                    (x:form) IN (cl:form->bool))) [2]
+    by MESON_TAC [FORMSUBST_NEGATE];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tautologous; IN_IMAGE]),2;
+|miz}));;
 
-let NONTAUTOLOGOUS_SUBSUMES = prove
+let NONTAUTOLOGOUS_SUBSUMES = Miz3_inline.prove
  (`cl subsumes cl' /\ ~(tautologous cl') ==> ~(tautologous cl)`,
-  REWRITE_TAC[subsumes; SUBSET; tautologous; IN_IMAGE] THEN
-  MESON_TAC[FORMSUBST_NEGATE]);;
+  ("@binding:Logic/given.ml:789:4:NONTAUTOLOGOUS_SUBSUMES:0", {miz|parameter cl' cl be form->bool;
+(cl:form->bool) subsumes (cl':form->bool) /\
+~(tautologous:(form->bool)->bool) (cl':form->bool)
+==> ~(tautologous:(form->bool)->bool) (cl:form->bool) [1]
+proof
+  (?(i:num->term).
+       !(x:form).
+           (?(x':form).
+                (x:form) =
+                (formsubst:(num->term)->form->form) (i:num->term)
+                (x':form) /\
+                (x':form) IN (cl:form->bool))
+           ==> (x:form) IN (cl':form->bool)) /\
+  ~(?(p:form).
+        (p:form) IN (cl':form->bool) /\
+        (~~ :form->form) (p:form) IN (cl':form->bool))
+  ==> ~(?(p:form).
+            (p:form) IN (cl:form->bool) /\
+            (~~ :form->form) (p:form) IN (cl:form->bool)) [2]
+    by MESON_TAC [FORMSUBST_NEGATE];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [subsumes; SUBSET; tautologous; IN_IMAGE]),2;
+|miz}));;
 
-let ALLNTRESOLVENTS_STEP = prove
+let ALLNTRESOLVENTS_STEP = Miz3_inline.prove
  (`(!c. c IN B ==> clause(c)) /\
    (!c. c IN C ==> clause(c))
    ==> ((allntresolvents B (A UNION B)) UNION
         (allntresolvents C (A UNION B UNION C)))
        SUBSUMES (allntresolvents(B UNION C) (A UNION B UNION C))`,
-  STRIP_TAC THEN MP_TAC ALLRESOLVENTS_STEP THEN ASM_REWRITE_TAC[] THEN
-  REWRITE_TAC[SUBSUMES; allntresolvents; IN_ELIM_THM; IN_UNION] THEN
-  MESON_TAC[NONTAUTOLOGOUS_SUBSUMES]);;
+  ("@binding:Logic/given.ml:794:4:ALLNTRESOLVENTS_STEP:0", {miz|parameter A B C be (form->bool)->bool;
+(!(c:form->bool).
+     (c:form->bool) IN (B:(form->bool)->bool)
+     ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+(!(c:form->bool).
+     (c:form->bool) IN (C:(form->bool)->bool)
+     ==> (clause:(form->bool)->bool) (c:form->bool))
+==> (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (B:(form->bool)->bool)
+    ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+    (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (C:(form->bool)->bool)
+    ((A:(form->bool)->bool) UNION
+     (B:(form->bool)->bool) UNION
+     (C:(form->bool)->bool)) SUBSUMES
+    (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+    ((A:(form->bool)->bool) UNION
+     (B:(form->bool)->bool) UNION
+     (C:(form->bool)->bool)) [1]
+proof
+  (!(c:form->bool).
+       (c:form->bool) IN (C:(form->bool)->bool)
+       ==> (clause:(form->bool)->bool) (c:form->bool))
+  ==> (!(c:form->bool).
+           (c:form->bool) IN (B:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool))
+  ==> (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+      (B:(form->bool)->bool)
+      ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+      (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+      (C:(form->bool)->bool)
+      ((A:(form->bool)->bool) UNION
+       (B:(form->bool)->bool) UNION
+       (C:(form->bool)->bool)) SUBSUMES
+      (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+      ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+      ((A:(form->bool)->bool) UNION
+       (B:(form->bool)->bool) UNION
+       (C:(form->bool)->bool)) [2]
+  proof
+    assume !(c:form->bool).
+               (c:form->bool) IN (C:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [3];
+    assume !(c:form->bool).
+               (c:form->bool) IN (B:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [4];
+    (!(cl':form->bool).
+         (cl':form->bool) IN
+         (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+         ((A:(form->bool)->bool) UNION
+          (B:(form->bool)->bool) UNION
+          (C:(form->bool)->bool))
+         ==> (?(cl:form->bool).
+                  ((cl:form->bool) IN
+                   (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+                   (B:(form->bool)->bool)
+                   ((A:(form->bool)->bool) UNION
+                    (B:(form->bool)->bool)) \/
+                   (cl:form->bool) IN
+                   (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+                   (C:(form->bool)->bool)
+                   ((A:(form->bool)->bool) UNION
+                    (B:(form->bool)->bool) UNION
+                    (C:(form->bool)->bool))) /\
+                  (cl:form->bool) subsumes (cl':form->bool)))
+    ==> (!(cl':form->bool).
+             (cl':form->bool) IN
+             (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+             ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+             ((A:(form->bool)->bool) UNION
+              (B:(form->bool)->bool) UNION
+              (C:(form->bool)->bool)) /\
+             ~(tautologous:(form->bool)->bool) (cl':form->bool)
+             ==> (?(cl:form->bool).
+                      ((cl:form->bool) IN
+                       (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+                       (B:(form->bool)->bool)
+                       ((A:(form->bool)->bool) UNION
+                        (B:(form->bool)->bool)) /\
+                       ~(tautologous:(form->bool)->bool)
+                        (cl:form->bool) \/
+                       (cl:form->bool) IN
+                       (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+                       (C:(form->bool)->bool)
+                       ((A:(form->bool)->bool) UNION
+                        (B:(form->bool)->bool) UNION
+                        (C:(form->bool)->bool)) /\
+                       ~(tautologous:(form->bool)->bool)
+                        (cl:form->bool)) /\
+                      (cl:form->bool) subsumes (cl':form->bool))) [5]
+      by MIZ3_HOL_CONTEXT [""; ""] (MESON_TAC [NONTAUTOLOGOUS_SUBSUMES]),4,3;
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (B:(form->bool)->bool)
+    ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (C:(form->bool)->bool)
+    ((A:(form->bool)->bool) UNION
+     (B:(form->bool)->bool) UNION
+     (C:(form->bool)->bool)) SUBSUMES
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+    ((A:(form->bool)->bool) UNION
+     (B:(form->bool)->bool) UNION
+     (C:(form->bool)->bool))
+    ==> (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (B:(form->bool)->bool)
+        ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+        (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (C:(form->bool)->bool)
+        ((A:(form->bool)->bool) UNION
+         (B:(form->bool)->bool) UNION
+         (C:(form->bool)->bool)) SUBSUMES
+        (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+        ((A:(form->bool)->bool) UNION
+         (B:(form->bool)->bool) UNION
+         (C:(form->bool)->bool)) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [SUBSUMES; allntresolvents; IN_ELIM_THM; IN_UNION]),4,3,5;
+    ((!(c:form->bool).
+          (c:form->bool) IN (B:(form->bool)->bool)
+          ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+     (!(c:form->bool).
+          (c:form->bool) IN (C:(form->bool)->bool)
+          ==> (clause:(form->bool)->bool) (c:form->bool))
+     ==> (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         (B:(form->bool)->bool)
+         ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+         (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         (C:(form->bool)->bool)
+         ((A:(form->bool)->bool) UNION
+          (B:(form->bool)->bool) UNION
+          (C:(form->bool)->bool)) SUBSUMES
+         (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+         ((A:(form->bool)->bool) UNION
+          (B:(form->bool)->bool) UNION
+          (C:(form->bool)->bool)))
+    ==> (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (B:(form->bool)->bool)
+        ((A:(form->bool)->bool) UNION (B:(form->bool)->bool)) UNION
+        (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (C:(form->bool)->bool)
+        ((A:(form->bool)->bool) UNION
+         (B:(form->bool)->bool) UNION
+         (C:(form->bool)->bool)) SUBSUMES
+        (allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        ((B:(form->bool)->bool) UNION (C:(form->bool)->bool))
+        ((A:(form->bool)->bool) UNION
+         (B:(form->bool)->bool) UNION
+         (C:(form->bool)->bool)) [7]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),4,3,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC ALLRESOLVENTS_STEP),4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+|miz}));;
 
-let ALLNTRESOLVENTS_UNION = prove
+let ALLNTRESOLVENTS_UNION = Miz3_inline.prove
  (`(allntresolvents (A UNION B) C =
         (allntresolvents A C) UNION (allntresolvents B C)) /\
    (allntresolvents A (B UNION C) =
         (allntresolvents A B) UNION (allntresolvents A C))`,
-  REWRITE_TAC[EXTENSION; allntresolvents; allresolvents;
-              IN_ELIM_THM; IN_UNION] THEN
-  MESON_TAC[]);;
+  ("@binding:Logic/given.ml:804:4:ALLNTRESOLVENTS_UNION:0", {miz|parameter B A C be (form->bool)->bool;
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+((A:(form->bool)->bool) UNION (B:(form->bool)->bool))
+(C:(form->bool)->bool) =
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+(A:(form->bool)->bool)
+(C:(form->bool)->bool) UNION
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+(B:(form->bool)->bool)
+(C:(form->bool)->bool) /\
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+(A:(form->bool)->bool)
+((B:(form->bool)->bool) UNION (C:(form->bool)->bool)) =
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+(A:(form->bool)->bool)
+(B:(form->bool)->bool) UNION
+(allntresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+(A:(form->bool)->bool)
+(C:(form->bool)->bool) [1]
+proof
+  (!(x:form->bool).
+       ((?(c1:form->bool) (c2:form->bool).
+             ((c1:form->bool) IN (A:(form->bool)->bool) \/
+              (c1:form->bool) IN (B:(form->bool)->bool)) /\
+             (c2:form->bool) IN (C:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool)) =
+       ((?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (A:(form->bool)->bool) /\
+             (c2:form->bool) IN (C:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool) \/
+        (?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (B:(form->bool)->bool) /\
+             (c2:form->bool) IN (C:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool))) /\
+  (!(x:form->bool).
+       ((?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (A:(form->bool)->bool) /\
+             ((c2:form->bool) IN (B:(form->bool)->bool) \/
+              (c2:form->bool) IN (C:(form->bool)->bool)) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool)) =
+       ((?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (A:(form->bool)->bool) /\
+             (c2:form->bool) IN (B:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool) \/
+        (?(c1:form->bool) (c2:form->bool).
+             (c1:form->bool) IN (A:(form->bool)->bool) /\
+             (c2:form->bool) IN (C:(form->bool)->bool) /\
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (x:form->bool)
+             ((c1:form->bool),(c2:form->bool))) /\
+        ~(tautologous:(form->bool)->bool) (x:form->bool))) [2]
+    by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [EXTENSION; allntresolvents; allresolvents; IN_ELIM_THM; IN_UNION]),2;
+|miz}));;
 
-let SET_OF_LIST_INSERT = prove
+let SET_OF_LIST_INSERT = Miz3_inline.prove
  (`!x s. set_of_list(insert x s) = x INSERT set_of_list(s)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[insert_def] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[set_of_list] THEN
-  POP_ASSUM MP_TAC THEN REWRITE_TAC[GSYM IN_SET_OF_LIST] THEN SET_TAC[]);;
+  ("@binding:Logic/given.ml:813:4:SET_OF_LIST_INSERT:0", {miz|!(x:?219576) (s:(?219576)list).
+    (set_of_list:(?219576)list->?219576->bool)
+    ((insert:?219576->(?219576)list->(?219576)list) (x:?219576)
+    (s:(?219576)list)) =
+    (x:?219576) INSERT
+    (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [1]
+proof
+  let x be ?219576;
+  let s be (?219576)list;
+  (MEM:?219576->(?219576)list->bool) (x:?219576) (s:(?219576)list)
+  ==> (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) =
+      (x:?219576) INSERT
+      (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [2]
+  proof
+    assume (MEM:?219576->(?219576)list->bool) (x:?219576)
+           (s:(?219576)list) [3];
+    (x:?219576) IN
+    (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list)
+    ==> (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) =
+        (x:?219576) INSERT
+        (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [4]
+      from SET_TAC [];
+    (MEM:?219576->(?219576)list->bool) (x:?219576) (s:(?219576)list)
+    ==> (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) =
+        (x:?219576) INSERT
+        (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [5]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM IN_SET_OF_LIST]),4;
+    (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) =
+    (x:?219576) INSERT
+    (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [set_of_list]),3,6;
+  ~(MEM:?219576->(?219576)list->bool) (x:?219576) (s:(?219576)list)
+  ==> (set_of_list:(?219576)list->?219576->bool)
+      ((CONS:?219576->(?219576)list->(?219576)list) (x:?219576)
+      (s:(?219576)list)) =
+      (x:?219576) INSERT
+      (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [7]
+  proof
+    assume ~(MEM:?219576->(?219576)list->bool) (x:?219576)
+            (s:(?219576)list) [8];
+  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [set_of_list]),8;
+  (set_of_list:(?219576)list->?219576->bool)
+  (if (MEM:?219576->(?219576)list->bool) (x:?219576) (s:(?219576)list)
+   then (s:(?219576)list)
+   else (CONS:?219576->(?219576)list->(?219576)list) (x:?219576)
+        (s:(?219576)list)) =
+  (x:?219576) INSERT
+  (set_of_list:(?219576)list->?219576->bool) (s:(?219576)list) [9]
+    by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [insert_def]),9;
+|miz}));;
 
-let SET_OF_LIST_FILTER = prove
+let SET_OF_LIST_FILTER = Miz3_inline.prove
  (`!P l. set_of_list(FILTER P l) = {x | x IN set_of_list l /\ P x}`,
-  GEN_TAC THEN LIST_INDUCT_TAC THEN ASM_REWRITE_TAC[FILTER; set_of_list] THENL
-   [REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY]; ALL_TAC] THEN
-  COND_CASES_TAC THEN ASM_REWRITE_TAC[set_of_list] THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; IN_INSERT] THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Logic/given.ml:819:4:SET_OF_LIST_FILTER:0", {miz|!(P:?219613->bool) (l:(?219613)list).
+    (set_of_list:(?219613)list->?219613->bool)
+    ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+     (P:?219613->bool)
+    (l:(?219613)list)) =
+    {(x:?219613) | (x:?219613) IN
+                   (set_of_list:(?219613)list->?219613->bool)
+                   (l:(?219613)list) /\
+                   (P:?219613->bool) (x:?219613)} [1]
+proof
+  let P be ?219613->bool;
+  {} =
+  {(x:?219613) | (x:?219613) IN {} /\ (P:?219613->bool) (x:?219613)} [2]
+    by REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY];
+  (set_of_list:(?219613)list->?219613->bool)
+  ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+   (P:?219613->bool)
+  []) =
+  {(x:?219613) | (x:?219613) IN
+                 (set_of_list:(?219613)list->?219613->bool) [] /\
+                 (P:?219613->bool) (x:?219613)} [3]
+    by MIZ3_HOL_BRANCHES [] 1 (ASM_REWRITE_TAC [FILTER; set_of_list]),2;
+  !(h:?219613) (t:(?219613)list).
+      (set_of_list:(?219613)list->?219613->bool)
+      ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+       (P:?219613->bool)
+      (t:(?219613)list)) =
+      {(x:?219613) | (x:?219613) IN
+                     (set_of_list:(?219613)list->?219613->bool)
+                     (t:(?219613)list) /\
+                     (P:?219613->bool) (x:?219613)}
+      ==> (set_of_list:(?219613)list->?219613->bool)
+          ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+           (P:?219613->bool)
+          ((CONS:?219613->(?219613)list->(?219613)list) (h:?219613)
+          (t:(?219613)list))) =
+          {(x:?219613) | (x:?219613) IN
+                         (set_of_list:(?219613)list->?219613->bool)
+                         ((CONS:?219613->(?219613)list->(?219613)list)
+                          (h:?219613)
+                         (t:(?219613)list)) /\
+                         (P:?219613->bool) (x:?219613)} [4]
+  proof
+    let h be ?219613;
+    let t be (?219613)list;
+    assume (set_of_list:(?219613)list->?219613->bool)
+           ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+            (P:?219613->bool)
+           (t:(?219613)list)) =
+           {(x:?219613) | (x:?219613) IN
+                          (set_of_list:(?219613)list->?219613->bool)
+                          (t:(?219613)list) /\
+                          (P:?219613->bool) (x:?219613)} [5];
+    (P:?219613->bool) (h:?219613)
+    ==> (set_of_list:(?219613)list->?219613->bool)
+        ((CONS:?219613->(?219613)list->(?219613)list) (h:?219613)
+        ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+         (P:?219613->bool)
+        (t:(?219613)list))) =
+        {(x:?219613) | (x:?219613) IN
+                       (h:?219613) INSERT
+                       (set_of_list:(?219613)list->?219613->bool)
+                       (t:(?219613)list) /\
+                       (P:?219613->bool) (x:?219613)} [6]
+    proof
+      assume (P:?219613->bool) (h:?219613) [7];
+      !(x:?219613).
+          ((x:?219613) = (h:?219613) \/
+           (x:?219613) IN
+           (set_of_list:(?219613)list->?219613->bool) (t:(?219613)list) /\
+           (P:?219613->bool) (x:?219613)) =
+          (((x:?219613) = (h:?219613) \/
+            (x:?219613) IN
+            (set_of_list:(?219613)list->?219613->bool)
+            (t:(?219613)list)) /\
+           (P:?219613->bool) (x:?219613)) [8]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,7;
+      (h:?219613) INSERT
+      {(x:?219613) | (x:?219613) IN
+                     (set_of_list:(?219613)list->?219613->bool)
+                     (t:(?219613)list) /\
+                     (P:?219613->bool) (x:?219613)} =
+      {(x:?219613) | (x:?219613) IN
+                     (h:?219613) INSERT
+                     (set_of_list:(?219613)list->?219613->bool)
+                     (t:(?219613)list) /\
+                     (P:?219613->bool) (x:?219613)} [9]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; IN_INSERT]),5,7,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [set_of_list]),5,7,9;
+    ~(P:?219613->bool) (h:?219613)
+    ==> (set_of_list:(?219613)list->?219613->bool)
+        ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+         (P:?219613->bool)
+        (t:(?219613)list)) =
+        {(x:?219613) | (x:?219613) IN
+                       (h:?219613) INSERT
+                       (set_of_list:(?219613)list->?219613->bool)
+                       (t:(?219613)list) /\
+                       (P:?219613->bool) (x:?219613)} [10]
+    proof
+      assume ~(P:?219613->bool) (h:?219613) [11];
+      !(x:?219613).
+          ((x:?219613) IN
+           (set_of_list:(?219613)list->?219613->bool) (t:(?219613)list) /\
+           (P:?219613->bool) (x:?219613)) =
+          (((x:?219613) = (h:?219613) \/
+            (x:?219613) IN
+            (set_of_list:(?219613)list->?219613->bool)
+            (t:(?219613)list)) /\
+           (P:?219613->bool) (x:?219613)) [12]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,11;
+      {(x:?219613) | (x:?219613) IN
+                     (set_of_list:(?219613)list->?219613->bool)
+                     (t:(?219613)list) /\
+                     (P:?219613->bool) (x:?219613)} =
+      {(x:?219613) | (x:?219613) IN
+                     (h:?219613) INSERT
+                     (set_of_list:(?219613)list->?219613->bool)
+                     (t:(?219613)list) /\
+                     (P:?219613->bool) (x:?219613)} [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY; IN_INSERT]),5,11,12;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [set_of_list]),5,11,13;
+    (set_of_list:(?219613)list->?219613->bool)
+    (if (P:?219613->bool) (h:?219613)
+     then (CONS:?219613->(?219613)list->(?219613)list) (h:?219613)
+          ((FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+           (P:?219613->bool)
+          (t:(?219613)list))
+     else (FILTER:(?219613->bool)->(?219613)list->(?219613)list)
+          (P:?219613->bool)
+          (t:(?219613)list)) =
+    {(x:?219613) | (x:?219613) IN
+                   (h:?219613) INSERT
+                   (set_of_list:(?219613)list->?219613->bool)
+                   (t:(?219613)list) /\
+                   (P:?219613->bool) (x:?219613)} [14]
+      by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),5,6,10;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [FILTER; set_of_list]),5,14;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+|miz}));;
 
 let USED_SUB = Miz3_inline.prove
  (`!used unused n.
@@ -30693,403 +33063,8156 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [level]),2;
 |miz}));;
 
-let level_MONO = prove
+let level_MONO = Miz3_inline.prove
  (`!used unused.
         (!c. MEM c used ==> clause c) /\
         (!c. MEM c unused ==> clause c)
         ==> !m n. m <= n
                   ==> level(used,unused) n SUBSUMES level(used,unused) m`,
-  REWRITE_TAC[level] THEN MESON_TAC[SUB_MONO; BREAK_MONO]);;
+  ("@binding:Logic/given.ml:1424:4:level_MONO:0", {miz|!(used:(form->bool)list) (unused:(form->bool)list).
+    (!(c:form->bool).
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (used:(form->bool)list)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+         (unused:(form->bool)list)
+         ==> (clause:(form->bool)->bool) (c:form->bool))
+    ==> (!(m:num) (n:num).
+             (m:num) <= (n:num)
+             ==> (level:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+                 ((used:(form->bool)list),(unused:(form->bool)list))
+                 (n:num) SUBSUMES
+                 (level:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+                 ((used:(form->bool)list),(unused:(form->bool)list))
+                 (m:num)) [1]
+proof
+  !(used:(form->bool)list) (unused:(form->bool)list).
+      (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (used:(form->bool)list)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (unused:(form->bool)list)
+           ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(m:num) (n:num).
+               (m:num) <= (n:num)
+               ==> (Sub:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+                   ((used:(form->bool)list),(unused:(form->bool)list))
+                   ((break:(form->bool)list#(form->bool)list->num->num)
+                    ((used:(form->bool)list),(unused:(form->bool)list))
+                   (n:num)) SUBSUMES
+                   (Sub:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+                   ((used:(form->bool)list),(unused:(form->bool)list))
+                   ((break:(form->bool)list#(form->bool)list->num->num)
+                    ((used:(form->bool)list),(unused:(form->bool)list))
+                   (m:num))) [2] by MESON_TAC
+  [Miz3_import_facts.get "@binding:Logic/given.ml:1045:4:SUB_MONO:0";
+  Miz3_import_facts.get "@binding:Logic/given.ml:1408:4:BREAK_MONO:0"];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [level]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Show how subsumption propagates through resolvents.                       *)
 (* ------------------------------------------------------------------------- *)
 
-let IMAGE_CLAUSE_EQ = prove
+let IMAGE_CLAUSE_EQ = Miz3_inline.prove
  (`clause p /\ (!q. qfree(q) ==> (f q = g q))
    ==> (IMAGE f p = IMAGE g p)`,
-  REWRITE_TAC[clause; EXTENSION; IN_IMAGE] THEN
-  MESON_TAC[QFREE_LITERAL]);;
+  ("@binding:Logic/given.ml:1436:4:IMAGE_CLAUSE_EQ:0", {miz|parameter f g be form->?222361;
+parameter p be form->bool;
+(clause:(form->bool)->bool) (p:form->bool) /\
+(!(q:form).
+     (qfree:form->bool) (q:form)
+     ==> (f:form->?222361) (q:form) = (g:form->?222361) (q:form))
+==> (IMAGE:(form->?222361)->(form->bool)->?222361->bool)
+    (f:form->?222361)
+    (p:form->bool) =
+    (IMAGE:(form->?222361)->(form->bool)->?222361->bool)
+    (g:form->?222361)
+    (p:form->bool) [1]
+proof
+  ((FINITE:(form->bool)->bool) (p:form->bool) /\
+   (!(p':form).
+        (p':form) IN (p:form->bool) ==> (literal:form->bool) (p':form))) /\
+  (!(q:form).
+       (qfree:form->bool) (q:form)
+       ==> (f:form->?222361) (q:form) = (g:form->?222361) (q:form))
+  ==> (!(x:?222361).
+           (?(x':form).
+                (x:?222361) = (f:form->?222361) (x':form) /\
+                (x':form) IN (p:form->bool)) =
+           (?(x':form).
+                (x:?222361) = (g:form->?222361) (x':form) /\
+                (x':form) IN (p:form->bool))) [2]
+    by MESON_TAC [QFREE_LITERAL];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [clause; EXTENSION; IN_IMAGE]),2;
+|miz}));;
 
-let FORMSUBST_TERMSUBST_EQ = prove
+let FORMSUBST_TERMSUBST_EQ = Miz3_inline.prove
  (`(!p. qfree(p) ==> (formsubst i p = formsubst j p)) <=>
    (termsubst i = termsubst j)`,
-  REWRITE_TAC[FUN_EQ_THM; o_THM] THEN EQ_TAC THEN DISCH_TAC THENL
-   [X_GEN_TAC `t:term` THEN FIRST_X_ASSUM(MP_TAC o SPEC `Atom p [t]`) THEN
-    REWRITE_TAC[qfree; formsubst; MAP; form_INJ; CONS_11];
-    MATCH_MP_TAC form_INDUCTION THEN REWRITE_TAC[qfree] THEN
-    SIMP_TAC[formsubst] THEN REWRITE_TAC[form_INJ; GSYM MAP_o] THEN
-    GEN_TAC THEN MATCH_MP_TAC MAP_EQ THEN ASM_REWRITE_TAC[o_THM; ALL_T]]);;
+  ("@binding:Logic/given.ml:1442:4:FORMSUBST_TERMSUBST_EQ:0", {miz|parameter i j be num->term;
+(!(p:form).
+     (qfree:form->bool) (p:form)
+     ==> (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
+         (formsubst:(num->term)->form->form) (j:num->term) (p:form)) =
+(termsubst:(num->term)->term->term) (i:num->term) =
+(termsubst:(num->term)->term->term) (j:num->term) [1]
+proof
+  (!(p:form).
+       (qfree:form->bool) (p:form)
+       ==> (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
+           (formsubst:(num->term)->form->form) (j:num->term) (p:form))
+  ==> (!(x:term).
+           (termsubst:(num->term)->term->term) (i:num->term) (x:term) =
+           (termsubst:(num->term)->term->term) (j:num->term) (x:term)) [2]
+  proof
+    assume !(p:form).
+               (qfree:form->bool) (p:form)
+               ==> (formsubst:(num->term)->form->form) (i:num->term)
+                   (p:form) =
+                   (formsubst:(num->term)->form->form) (j:num->term)
+                   (p:form) [3];
+    !(t:term).
+        (termsubst:(num->term)->term->term) (i:num->term) (t:term) =
+        (termsubst:(num->term)->term->term) (j:num->term) (t:term) [4]
+    proof
+      let t be term;
+      !(p:num).
+          ((qfree:form->bool)
+           ((Atom:num->(term)list->form) (p:num) [(t:term)])
+           ==> (formsubst:(num->term)->form->form) (i:num->term)
+               ((Atom:num->(term)list->form) (p:num) [(t:term)]) =
+               (formsubst:(num->term)->form->form) (j:num->term)
+               ((Atom:num->(term)list->form) (p:num) [(t:term)]))
+          ==> (termsubst:(num->term)->term->term) (i:num->term)
+              (t:term) =
+              (termsubst:(num->term)->term->term) (j:num->term)
+              (t:term) [5]
+      proof
+        let p be num;
+      qed from REWRITE_TAC [qfree; formsubst; MAP; form_INJ; CONS_11];
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "Atom p [t]")))),3,5;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "t:term")),3,4;
+  (!(x:term).
+       (termsubst:(num->term)->term->term) (i:num->term) (x:term) =
+       (termsubst:(num->term)->term->term) (j:num->term) (x:term))
+  ==> (!(p:form).
+           (qfree:form->bool) (p:form)
+           ==> (formsubst:(num->term)->form->form) (i:num->term)
+               (p:form) =
+               (formsubst:(num->term)->form->form) (j:num->term)
+               (p:form)) [6]
+  proof
+    assume !(x:term).
+               (termsubst:(num->term)->term->term) (i:num->term)
+               (x:term) =
+               (termsubst:(num->term)->term->term) (j:num->term)
+               (x:term) [7];
+    !(a1:(term)list).
+        (MAP:(term->term)->(term)list->(term)list)
+        ((termsubst:(num->term)->term->term) (i:num->term))
+        (a1:(term)list) =
+        (MAP:(term->term)->(term)list->(term)list)
+        ((termsubst:(num->term)->term->term) (j:num->term))
+        (a1:(term)list) [8]
+    proof
+      let a1 be (term)list;
+      (ALL:(term->bool)->(term)list->bool)
+      (\(x:term).
+           (termsubst:(num->term)->term->term) (i:num->term) (x:term) =
+           (termsubst:(num->term)->term->term) (j:num->term) (x:term))
+      (a1:(term)list) [9]
+        by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [o_THM; ALL_T]),7;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MAP_EQ),7,9;
+    !(a0:num) (a1:(term)list).
+        (Atom:num->(term)list->form) (a0:num)
+        ((MAP:(term->term)->(term)list->(term)list)
+         ((termsubst:(num->term)->term->term) (i:num->term))
+        (a1:(term)list)) =
+        (Atom:num->(term)list->form) (a0:num)
+        ((MAP:(term->term)->(term)list->(term)list)
+         ((termsubst:(num->term)->term->term) (j:num->term))
+        (a1:(term)list)) [10]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [form_INJ; GSYM MAP_o]),7,8;
+    (formsubst:(num->term)->form->form) (i:num->term) (False:form) =
+    (formsubst:(num->term)->form->form) (j:num->term) (False:form) /\
+    (!(a0:num) (a1:(term)list).
+         (formsubst:(num->term)->form->form) (i:num->term)
+         ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
+         (formsubst:(num->term)->form->form) (j:num->term)
+         ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
+    (!(a0:form) (a1:form).
+         ((qfree:form->bool) (a0:form)
+          ==> (formsubst:(num->term)->form->form) (i:num->term)
+              (a0:form) =
+              (formsubst:(num->term)->form->form) (j:num->term)
+              (a0:form)) /\
+         ((qfree:form->bool) (a1:form)
+          ==> (formsubst:(num->term)->form->form) (i:num->term)
+              (a1:form) =
+              (formsubst:(num->term)->form->form) (j:num->term)
+              (a1:form))
+         ==> (qfree:form->bool) (a0:form) /\
+             (qfree:form->bool) (a1:form)
+         ==> (formsubst:(num->term)->form->form) (i:num->term)
+             ((a0:form) --> (a1:form)) =
+             (formsubst:(num->term)->form->form) (j:num->term)
+             ((a0:form) --> (a1:form))) [11]
+      by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [formsubst]),7,10;
+    ((qfree:form->bool) (False:form)
+     ==> (formsubst:(num->term)->form->form) (i:num->term) (False:form) =
+         (formsubst:(num->term)->form->form) (j:num->term) (False:form)) /\
+    (!(a0:num) (a1:(term)list).
+         (qfree:form->bool)
+         ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))
+         ==> (formsubst:(num->term)->form->form) (i:num->term)
+             ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
+             (formsubst:(num->term)->form->form) (j:num->term)
+             ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
+    (!(a0:form) (a1:form).
+         ((qfree:form->bool) (a0:form)
+          ==> (formsubst:(num->term)->form->form) (i:num->term)
+              (a0:form) =
+              (formsubst:(num->term)->form->form) (j:num->term)
+              (a0:form)) /\
+         ((qfree:form->bool) (a1:form)
+          ==> (formsubst:(num->term)->form->form) (i:num->term)
+              (a1:form) =
+              (formsubst:(num->term)->form->form) (j:num->term)
+              (a1:form))
+         ==> (qfree:form->bool) ((a0:form) --> (a1:form))
+         ==> (formsubst:(num->term)->form->form) (i:num->term)
+             ((a0:form) --> (a1:form)) =
+             (formsubst:(num->term)->form->form) (j:num->term)
+             ((a0:form) --> (a1:form))) /\
+    (!(a0:num) (a1:form).
+         ((qfree:form->bool) (a1:form)
+          ==> (formsubst:(num->term)->form->form) (i:num->term)
+              (a1:form) =
+              (formsubst:(num->term)->form->form) (j:num->term)
+              (a1:form))
+         ==> (qfree:form->bool)
+             ((!! :num->form->form) (a0:num) (a1:form))
+         ==> (formsubst:(num->term)->form->form) (i:num->term)
+             ((!! :num->form->form) (a0:num) (a1:form)) =
+             (formsubst:(num->term)->form->form) (j:num->term)
+             ((!! :num->form->form) (a0:num) (a1:form))) [12]
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [qfree]),7,11;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC form_INDUCTION),7,12;
+  (!(p:form).
+       (qfree:form->bool) (p:form)
+       ==> (formsubst:(num->term)->form->form) (i:num->term) (p:form) =
+           (formsubst:(num->term)->form->form) (j:num->term) (p:form)) =
+  (!(x:term).
+       (termsubst:(num->term)->term->term) (i:num->term) (x:term) =
+       (termsubst:(num->term)->term->term) (j:num->term) (x:term)) [13]
+    by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,6;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [FUN_EQ_THM; o_THM]),13;
+|miz}));;
 
-let ISARESOLVENT_SUBSUME_L = prove
+let ISARESOLVENT_SUBSUME_L = Miz3_inline.prove
  (`!p p' q r.
         clause p /\ clause p' /\ clause q /\
         p' subsumes p /\ isaresolvent r (p,q)
         ==> p' subsumes r \/ ?r'. isaresolvent r' (p',q) /\ r' subsumes r`,
-  let lemma = prove
-   (`a SUBSET a' /\ b SUBSET b' ==> (a UNION b) SUBSET (a' UNION b')`,
-    SET_TAC[]) in
-  REPEAT STRIP_TAC THEN
-  UNDISCH_TAC `isaresolvent r (p,q)` THEN
-  GEN_REWRITE_TAC LAND_CONV [isaresolvent] THEN
-  ABBREV_TAC `q' = IMAGE (formsubst (rename q (FVS p))) q` THEN
-  CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  MAP_EVERY X_GEN_TAC [`p1:form->bool`; `q1':form->bool`] THEN
-  REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-  LET_TAC THEN DISCH_THEN(ASSUME_TAC o SYM) THEN
-  ABBREV_TAC `ri = rename q (FVS p)` THEN
-  UNDISCH_TAC `p' subsumes p` THEN REWRITE_TAC[subsumes] THEN
-  DISCH_THEN(X_CHOOSE_TAC `j:num->term`) THEN
-  ASM_CASES_TAC `(IMAGE (formsubst j) p') INTER p1 = {}` THENL
-   [DISJ1_TAC THEN EXISTS_TAC `termsubst i o (j:num->term)` THEN
-    SUBGOAL_THEN
-     `IMAGE (formsubst (termsubst i o j)) p' =
-      IMAGE (formsubst i o formsubst j) p'`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_IMAGE; o_THM] THEN
-      ASM_MESON_TAC[FORMSUBST_FORMSUBST; clause; QFREE_LITERAL]; ALL_TAC] THEN
-    REWRITE_TAC[IMAGE_o] THEN
-    EXPAND_TAC "r" THEN
-    MATCH_MP_TAC IMAGE_SUBSET THEN MATCH_MP_TAC SUBSET_TRANS THEN
-    EXISTS_TAC `(p:form->bool) DIFF p1` THEN
-    CONJ_TAC THENL [ALL_TAC; SET_TAC[]] THEN
-    UNDISCH_TAC `IMAGE (formsubst j) p' SUBSET p` THEN
-    UNDISCH_TAC `IMAGE (formsubst j) p' INTER p1 = {}` THEN
-    REWRITE_TAC[SUBSET; EXTENSION; IN_DIFF; IN_INTER; NOT_IN_EMPTY] THEN
-    MESON_TAC[]; ALL_TAC] THEN
-  DISJ2_TAC THEN
-  ABBREV_TAC `p1' = {x | x IN p' /\ (formsubst j x IN p1)}` THEN
-  SUBGOAL_THEN `(IMAGE (formsubst j) p1') SUBSET p1 /\ ~(p1' = {})`
-  STRIP_ASSUME_TAC THENL
-   [EXPAND_TAC "p1'" THEN
-    UNDISCH_TAC `~(p1:form->bool = {})` THEN
-    UNDISCH_TAC `IMAGE (formsubst j) p' SUBSET p` THEN
-    UNDISCH_TAC `~(IMAGE (formsubst j) p' INTER p1 = {})` THEN
-    REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM; SUBSET;
-                IN_INTER; NOT_IN_EMPTY] THEN
-    MESON_TAC[]; ALL_TAC] THEN
-  ABBREV_TAC `si = rename q (FVS p')` THEN
-  ABBREV_TAC `q'' = IMAGE (formsubst si) q` THEN
-  MP_TAC(SPECL [`q:form->bool`; `FVS(p)`] rename) THEN
-  ASM_SIMP_TAC[FVS_CLAUSE_FINITE] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-  REWRITE_TAC[renaming] THEN
-  DISCH_THEN(X_CHOOSE_THEN `ri':num->term` MP_TAC) THEN
-  REWRITE_TAC[FUN_EQ_THM; I_DEF; o_THM] THEN STRIP_TAC THEN
-  MP_TAC(SPECL [`q:form->bool`; `FVS(p')`] rename) THEN
-  ASM_SIMP_TAC[FVS_CLAUSE_FINITE] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-  REWRITE_TAC[renaming] THEN
-  DISCH_THEN(X_CHOOSE_THEN `si':num->term` MP_TAC) THEN
-  REWRITE_TAC[FUN_EQ_THM; I_DEF; o_THM] THEN STRIP_TAC THEN
-  ABBREV_TAC `q1'' = IMAGE (formsubst si o formsubst ri') q1'` THEN
-  SUBGOAL_THEN `(q1'':form->bool) SUBSET q''` ASSUME_TAC THENL
-   [MAP_EVERY EXPAND_TAC ["q''"; "q1''"] THEN
-    UNDISCH_TAC `q1':form->bool SUBSET q'` THEN EXPAND_TAC "q'" THEN
-    DISCH_THEN(MP_TAC o ISPEC `formsubst si o formsubst ri'` o
-               MATCH_MP IMAGE_SUBSET) THEN
-    MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN
-    REWRITE_TAC[GSYM IMAGE_o] THEN
-    MATCH_MP_TAC IMAGE_CLAUSE_EQ THEN ASM_REWRITE_TAC[] THEN
-    SIMP_TAC[o_THM; FORMSUBST_FORMSUBST] THEN
-    REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-    REWRITE_TAC[FUN_EQ_THM; GSYM TERMSUBST_TERMSUBST] THEN
-    ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  ABBREV_TAC `i' = \x. if x IN FVS(q'')
-                       then termsubst i (termsubst ri (si' x))
-                       else termsubst i (j x)` THEN
-  SUBGOAL_THEN `Unifies i' (p1' UNION {~~p | p IN q1''})` ASSUME_TAC THENL
-   [UNDISCH_THEN
-     `(\x. if x IN FVS q''
-            then termsubst i (termsubst ri (si' x))
-            else termsubst i (j x)) =
-       i'` (SUBST_ALL_TAC o SYM) THEN
-    MP_TAC(SPEC `p1 UNION {~~ p | p IN q1'}` MGU) THEN
-    ANTS_TAC THENL
-     [ASM_REWRITE_TAC[FINITE_UNION] THEN
-      SUBGOAL_THEN `{~~p | p IN q1'} = IMAGE (~~) q1'` SUBST1_TAC THENL
-       [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[];
-        ALL_TAC] THEN
-      CONJ_TAC THENL
-       [ASM_MESON_TAC[FINITE_SUBSET; clause; IMAGE_FORMSUBST_CLAUSE;
-                      FINITE_IMAGE];
-        REWRITE_TAC[IN_UNION; IN_IMAGE] THEN
-        REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[QFREE_NEGATE] THEN
-        ASM_MESON_TAC[clause; SUBSET; QFREE_LITERAL;
-                      IMAGE_FORMSUBST_CLAUSE]];
-      ALL_TAC] THEN
-    DISCH_THEN(MP_TAC o CONJUNCT1) THEN ASM_REWRITE_TAC[UNIFIES] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `P:form` THEN
-    REWRITE_TAC[IN_UNION] THEN
-    REWRITE_TAC[TAUT `(a \/ b ==> c) <=> (a ==> c) /\ (b ==> c)`] THEN
-    REWRITE_TAC[FORALL_AND_THM] THEN
-    MATCH_MP_TAC(TAUT `(a ==> a') /\ (b ==> b') ==> a /\ b ==> a' /\ b'`) THEN
-    CONJ_TAC THEN DISCH_TAC THENL
-     [X_GEN_TAC `x:form` THEN EXPAND_TAC "p1'" THEN
-      REWRITE_TAC[IN_ELIM_THM] THEN STRIP_TAC THEN
-      MATCH_MP_TAC EQ_TRANS THEN
-      EXISTS_TAC `formsubst (termsubst i o j) x` THEN CONJ_TAC THENL
-       [ALL_TAC;
-        SUBGOAL_THEN `qfree x` MP_TAC THENL
-         [ASM_MESON_TAC[clause; QFREE_LITERAL]; ALL_TAC] THEN
-        SIMP_TAC[GSYM FORMSUBST_FORMSUBST] THEN ASM_SIMP_TAC[]] THEN
-      MATCH_MP_TAC FORMSUBST_VALUATION THEN
-      X_GEN_TAC `z:num` THEN DISCH_TAC THEN REWRITE_TAC[] THEN
-      SUBGOAL_THEN `~(z IN FVS q'')`
-        (fun th -> REWRITE_TAC[th; o_THM]) THEN
-      UNDISCH_TAC `FVS q'' INTER FVS p' = {}` THEN
-      REWRITE_TAC[EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
-      DISCH_THEN(MP_TAC o SPEC `z:num`) THEN
-      MATCH_MP_TAC(TAUT `b ==> ~(a /\ b) ==> ~a`) THEN
-      REWRITE_TAC[FVS; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
-      ALL_TAC] THEN
-    X_GEN_TAC `x:form` THEN REWRITE_TAC[IN_ELIM_THM; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `y:form` THEN
-    DISCH_THEN(CONJUNCTS_THEN2 MP_TAC SUBST_ALL_TAC) THEN
-    EXPAND_TAC "q1''" THEN REWRITE_TAC[IN_IMAGE; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `u:form` THEN
-    DISCH_THEN(CONJUNCTS_THEN2 SUBST_ALL_TAC MP_TAC) THEN DISCH_TAC THEN
-    REWRITE_TAC[FORMSUBST_NEGATE] THEN
-    SUBGOAL_THEN `formsubst i (~~u) = P` (SUBST1_TAC o SYM) THENL
-     [FIRST_ASSUM MATCH_MP_TAC THEN REWRITE_TAC[IN_ELIM_THM] THEN
-      ASM_MESON_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[FORMSUBST_NEGATE] THEN AP_TERM_TAC THEN
-    REWRITE_TAC[o_THM] THEN
-    SUBGOAL_THEN `qfree u` ASSUME_TAC THENL
-     [ASM_MESON_TAC[SUBSET; clause; IMAGE_FORMSUBST_CLAUSE; QFREE_LITERAL];
-      ALL_TAC] THEN
-    MATCH_MP_TAC EQ_TRANS THEN
-    EXISTS_TAC `formsubst (termsubst i o termsubst ri o si')
-                          (formsubst si (formsubst ri' u))` THEN
-    CONJ_TAC THENL
-     [ALL_TAC;
-      ASM_SIMP_TAC[FORMSUBST_FORMSUBST] THEN
-      UNDISCH_TAC `qfree u` THEN SPEC_TAC(`u:form`,`u:form`) THEN
-      ONCE_REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-      REWRITE_TAC[o_ASSOC] THEN REWRITE_TAC[GSYM TERMSUBST_TERMSUBST_o] THEN
-      REWRITE_TAC[TERMSUBST_TERMSUBST_o] THEN
-      ASM_REWRITE_TAC[FUN_EQ_THM; o_THM]] THEN
-    MATCH_MP_TAC FORMSUBST_VALUATION THEN X_GEN_TAC `z:num` THEN
-    DISCH_TAC THEN REWRITE_TAC[o_THM] THEN
-    SUBGOAL_THEN `z IN FVS q''` (fun th -> REWRITE_TAC[th]) THEN
-    SUBGOAL_THEN `(formsubst si (formsubst ri' u)) IN q''` MP_TAC THENL
-     [ALL_TAC;
-      REWRITE_TAC[FVS; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[]] THEN
-    EXPAND_TAC "q''" THEN REWRITE_TAC[IN_IMAGE] THEN
-    EXISTS_TAC `formsubst ri' u` THEN REWRITE_TAC[] THEN
-    SUBGOAL_THEN `u:form IN q'` MP_TAC THENL
-     [ASM_MESON_TAC[SUBSET]; ALL_TAC] THEN
-    EXPAND_TAC "q'" THEN REWRITE_TAC[IN_IMAGE] THEN
-    DISCH_THEN(X_CHOOSE_THEN `x:form` STRIP_ASSUME_TAC) THEN
-    ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `formsubst ri' (formsubst ri x) = formsubst V x`
-     (fun th -> ASM_REWRITE_TAC[th; FORMSUBST_TRIV]) THEN
-    SUBGOAL_THEN `qfree x` MP_TAC THENL
-     [ASM_MESON_TAC[clause; QFREE_LITERAL]; ALL_TAC] THEN
-    SPEC_TAC(`x:form`,`x:form`) THEN
-    SIMP_TAC[FORMSUBST_FORMSUBST] THEN
-    ONCE_REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-    ASM_REWRITE_TAC[FUN_EQ_THM; GSYM TERMSUBST_TERMSUBST; TERMSUBST_TRIV];
-    ALL_TAC] THEN
-  MP_TAC(SPEC `p1' UNION {~~p | p IN q1''}` MGU) THEN
-  ANTS_TAC THENL
-   [REWRITE_TAC[CONJ_ASSOC] THEN
-    CONJ_TAC THENL
-     [ALL_TAC; EXISTS_TAC `i':num->term` THEN ASM_REWRITE_TAC[]] THEN
-    ASM_REWRITE_TAC[FINITE_UNION] THEN
-    SUBGOAL_THEN `{~~p | p IN q1''} = IMAGE (~~) q1''` SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[];
-      ALL_TAC] THEN
-    CONJ_TAC THENL
-     [CONJ_TAC THENL
-       [ALL_TAC;
-        ASM_MESON_TAC[FINITE_SUBSET; clause; IMAGE_FORMSUBST_CLAUSE;
-                    IMAGE_o; FINITE_IMAGE]] THEN
-      SUBGOAL_THEN `p1':form->bool SUBSET p'`
-        (fun th ->
-           ASM_MESON_TAC[th; FINITE_SUBSET; clause; QFREE_LITERAL]) THEN
-      EXPAND_TAC "p1'" THEN SIMP_TAC[SUBSET; IN_ELIM_THM];
-      ALL_TAC] THEN
-    EXPAND_TAC "p1'" THEN REWRITE_TAC[IN_UNION; IN_IMAGE; IN_ELIM_THM] THEN
-    REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[QFREE_NEGATE] THEN
-    ASM_MESON_TAC[clause; SUBSET; QFREE_LITERAL;
-                  IMAGE_FORMSUBST_CLAUSE];
-    ALL_TAC] THEN
-  ABBREV_TAC `k = mgu (p1' UNION {~~p | p IN q1''})` THEN STRIP_TAC THEN
-  EXISTS_TAC `IMAGE (formsubst k) ((p' DIFF p1') UNION (q'' DIFF q1''))` THEN
-  CONJ_TAC THENL
-   [ASM_REWRITE_TAC[isaresolvent] THEN
-    CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN
-    MAP_EVERY EXISTS_TAC [`p1':form->bool`; `q1'':form->bool`] THEN
-    ASM_REWRITE_TAC[] THEN CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN
-    REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [EXPAND_TAC "p1'" THEN SIMP_TAC[IN_ELIM_THM; SUBSET];
-      EXPAND_TAC "q1''" THEN UNDISCH_TAC `~(q1':form->bool = {})` THEN
-      REWRITE_TAC[EXTENSION; NOT_IN_EMPTY; IN_IMAGE] THEN MESON_TAC[];
-      EXISTS_TAC `i':num->term` THEN ASM_REWRITE_TAC[]];
-    ALL_TAC] THEN
-  EXPAND_TAC "r" THEN EXISTS_TAC `i':num->term` THEN
-  REWRITE_TAC[GSYM IMAGE_o] THEN
-  MATCH_MP_TAC SUBSET_TRANS THEN
-  EXISTS_TAC `IMAGE (formsubst i') (p' DIFF p1' UNION q'' DIFF q1'')` THEN
-  CONJ_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o SPEC `i':num->term`) THEN ASM_REWRITE_TAC[] THEN
-    SUBGOAL_THEN `!x. x IN (p' DIFF p1' UNION q'' DIFF q1'') ==> qfree x`
-     (fun th -> REWRITE_TAC[SUBSET; IN_IMAGE; o_THM] THEN MESON_TAC[th]) THEN
-    REWRITE_TAC[IN_DIFF; IN_UNION] THEN
-    ASM_MESON_TAC[IMAGE_FORMSUBST_CLAUSE; clause; QFREE_LITERAL]; ALL_TAC] THEN
-  REWRITE_TAC[IMAGE_UNION] THEN MATCH_MP_TAC lemma THEN CONJ_TAC THENL
-   [SUBGOAL_THEN `IMAGE (formsubst i') (p' DIFF p1') =
-                  IMAGE (formsubst (termsubst i o j)) (p' DIFF p1')`
-    SUBST1_TAC THENL
-     [SUBGOAL_THEN
-       `!x. x IN p' ==> (formsubst i' x = formsubst (termsubst i o j) x)`
-       (fun th -> REWRITE_TAC[EXTENSION; IN_IMAGE; IN_DIFF] THEN
-                  MESON_TAC[th]) THEN
-      X_GEN_TAC `x:form` THEN
-      DISCH_TAC THEN MATCH_MP_TAC FORMSUBST_VALUATION THEN
-      X_GEN_TAC `z:num` THEN DISCH_TAC THEN EXPAND_TAC "i'" THEN
-      SUBGOAL_THEN `~(z IN FVS q'')` (fun th -> REWRITE_TAC[th; o_THM]) THEN
-      UNDISCH_TAC `FVS q'' INTER FVS p' = {}` THEN
-      REWRITE_TAC[EXTENSION; IN_INTER; NOT_IN_EMPTY] THEN
-      DISCH_THEN(MP_TAC o SPEC `z:num`) THEN
-      MATCH_MP_TAC(TAUT `b ==> ~(a /\ b) ==> ~a`) THEN
-      REWRITE_TAC[FVS; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `IMAGE (formsubst (termsubst i o j)) (p' DIFF p1') =
-                  IMAGE (formsubst i o formsubst j) (p' DIFF p1')`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_IMAGE; IN_DIFF; o_THM] THEN
-      ASM_MESON_TAC[FORMSUBST_FORMSUBST; clause; QFREE_LITERAL]; ALL_TAC] THEN
-    EXPAND_TAC "p1'" THEN UNDISCH_TAC `IMAGE (formsubst j) p' SUBSET p` THEN
-    REWRITE_TAC[SUBSET; IN_IMAGE; IN_DIFF; IN_ELIM_THM; o_THM] THEN
-    MESON_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `IMAGE (formsubst i') (q'' DIFF q1'') =
-    IMAGE (formsubst (termsubst i o termsubst ri o si')) (q'' DIFF q1'')`
-  SUBST1_TAC THENL
-   [SUBGOAL_THEN
-     `!x. x IN q''
-          ==> (formsubst i' x = formsubst (termsubst i o termsubst ri o si') x)`
-     (fun th -> REWRITE_TAC[EXTENSION; IN_IMAGE; IN_DIFF] THEN
-                MESON_TAC[th]) THEN
-    X_GEN_TAC `x:form` THEN
-    DISCH_TAC THEN MATCH_MP_TAC FORMSUBST_VALUATION THEN
-    X_GEN_TAC `z:num` THEN DISCH_TAC THEN EXPAND_TAC "i'" THEN
-    SUBGOAL_THEN `z IN FVS q''` (fun th -> REWRITE_TAC[th; o_THM]) THEN
-    REWRITE_TAC[FVS; IN_UNIONS; IN_ELIM_THM] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `IMAGE (formsubst (termsubst i o termsubst ri o si')) (q'' DIFF q1'') =
-    IMAGE (formsubst i o formsubst ri o formsubst si') (q'' DIFF q1'')`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_IMAGE] THEN
-    SUBGOAL_THEN
-     `(!q. qfree q ==> (formsubst (termsubst i o termsubst ri o si') q =
-                        (formsubst i o formsubst ri o formsubst si') q)) /\
-      (!q. q IN (q'' DIFF q1'') ==> qfree q)`
-     (fun th -> MESON_TAC[th]) THEN
-    CONJ_TAC THENL
-     [SIMP_TAC[o_THM; FORMSUBST_FORMSUBST] THEN
-      ONCE_REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-      REWRITE_TAC[o_ASSOC] THEN REWRITE_TAC[GSYM TERMSUBST_TERMSUBST_o] THEN
-      REWRITE_TAC[TERMSUBST_TERMSUBST_o];
-      ALL_TAC] THEN
-    ASM_MESON_TAC[IN_DIFF; IMAGE_FORMSUBST_CLAUSE; clause; QFREE_LITERAL];
-    ALL_TAC] THEN
-  REWRITE_TAC[IMAGE_o] THEN MATCH_MP_TAC IMAGE_SUBSET THEN
-  REWRITE_TAC[GSYM IMAGE_o] THEN
-  MAP_EVERY EXPAND_TAC ["q''"; "q1''"; "q'"] THEN
-  REWRITE_TAC[SUBSET; IN_IMAGE; IN_DIFF; o_THM] THEN
-  X_GEN_TAC `u:form` THEN
-  DISCH_THEN(X_CHOOSE_THEN `v:form` MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 SUBST1_TAC MP_TAC) THEN
-  ONCE_REWRITE_TAC[IMP_CONJ] THEN
-  DISCH_THEN(X_CHOOSE_THEN `w:form`
-   (CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC)) THEN
-  SUBGOAL_THEN `formsubst si' (formsubst si w) = formsubst V w`
-  SUBST1_TAC THENL
-   [SUBGOAL_THEN `qfree w` MP_TAC THENL
-     [ASM_MESON_TAC[clause; QFREE_LITERAL]; ALL_TAC] THEN
-    SPEC_TAC(`w:form`,`w:form`) THEN
-    SIMP_TAC[FORMSUBST_FORMSUBST] THEN
-    ONCE_REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-    ASM_REWRITE_TAC[GSYM TERMSUBST_TERMSUBST; FUN_EQ_THM; TERMSUBST_TRIV];
-    ALL_TAC] THEN
-  REWRITE_TAC[FORMSUBST_TRIV] THEN
-  MATCH_MP_TAC(TAUT `b /\ (c ==> a) ==> ~a ==> b /\ ~c`) THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  DISCH_TAC THEN EXISTS_TAC `formsubst ri w` THEN ASM_REWRITE_TAC[] THEN
-  AP_TERM_TAC THEN GEN_REWRITE_TAC LAND_CONV [GSYM FORMSUBST_TRIV] THEN
-  SUBGOAL_THEN `qfree w` MP_TAC THENL
-   [ASM_MESON_TAC[clause; QFREE_LITERAL]; ALL_TAC] THEN
-  SPEC_TAC(`w:form`,`w:form`) THEN
-  SIMP_TAC[FORMSUBST_FORMSUBST] THEN
-  ONCE_REWRITE_TAC[FORMSUBST_TERMSUBST_EQ] THEN
-  ASM_REWRITE_TAC[GSYM TERMSUBST_TERMSUBST; FUN_EQ_THM] THEN
-  REWRITE_TAC[TERMSUBST_TRIV]);;
+  ("@binding:Logic/given.ml:1452:4:ISARESOLVENT_SUBSUME_L:0", {miz|!(p:form->bool) 
+  (p':form->bool) 
+  (q:form->bool) 
+  (r:form->bool).
+  (clause:(form->bool)->bool) (p:form->bool) /\
+  (clause:(form->bool)->bool) (p':form->bool) /\
+  (clause:(form->bool)->bool) (q:form->bool) /\
+  (p':form->bool) subsumes (p:form->bool) /\
+  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+  (r:form->bool)
+  ((p:form->bool),(q:form->bool))
+  ==> 
+  (p':form->bool) subsumes (r:form->bool) \/
+  (?(r':form->bool).
+  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+  (r':form->bool)
+  ((p':form->bool),(q:form->bool)) /\
+  (r':form->bool) subsumes (r:form->bool)) [1]
+proof
+  !(p:form->bool) 
+    (p':form->bool) 
+    (q:form->bool) 
+    (r:form->bool).
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((p:form->bool),(q:form->bool))
+    ==> 
+    (p':form->bool) subsumes (p:form->bool)
+    ==> 
+    (clause:(form->bool)->bool) (q:form->bool)
+    ==> 
+    (clause:(form->bool)->bool) (p':form->bool)
+    ==> 
+    (clause:(form->bool)->bool) (p:form->bool)
+    ==> 
+    (p':form->bool) subsumes (r:form->bool) \/
+    (?(r':form->bool).
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r':form->bool)
+    ((p':form->bool),(q:form->bool)) /\
+    (r':form->bool) subsumes (r:form->bool)) [2]
+  proof
+    let p p' q r be form->bool;
+    assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r:form->bool)
+           ((p:form->bool),(q:form->bool)) [3];
+    assume (p':form->bool) subsumes (p:form->bool) [4];
+    assume (clause:(form->bool)->bool) (q:form->bool) [5];
+    assume (clause:(form->bool)->bool) (p':form->bool) [6];
+    assume (clause:(form->bool)->bool) (p:form->bool) [7];
+    (((!) :((form->bool)->bool)->bool)
+     (\(q' :form->bool).
+      ((((==>) :bool->bool->bool)
+        ((((=) :(form->bool)->(form->bool)->bool)
+          (((IMAGE :(form->form)->(form->bool)->form->bool)
+            ((formsubst :(num->term)->form->form)
+             (((rename :(form->bool)->(num->bool)->num->term)
+               (q :form->bool))
+              ((FVS :(form->bool)->num->bool) (p :form->bool)))))
+           (q :form->bool))) (q' :form->bool)))
+       ((((==>) :bool->bool->bool)
+         (((LET :((form->bool)->bool)->(form->bool)->bool)
+           (\(cl2' :form->bool).
+            ((LET_END :bool->bool)
+             (((?) :((form->bool)->bool)->bool)
+              (\(ps1 :form->bool).
+               (((?) :((form->bool)->bool)->bool)
+                (\(ps2 :form->bool).
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                     (ps1 :form->bool)) (p :form->bool)))
+                  ((((/\) :bool->bool->bool)
+                    ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                      (ps2 :form->bool)) (cl2' :form->bool)))
+                   ((((/\) :bool->bool->bool)
+                     (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                      (ps1 :form->bool)) (EMPTY :form->bool))))
+                    ((((/\) :bool->bool->bool)
+                      (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                      (ps2 :form->bool)) (EMPTY :form->bool))))
+                     ((((/\) :bool->bool->bool)
+                      (((?) :((num->term)->bool)->bool)
+                      (\(i :num->term).
+                      (((Unifies :(num->term)->(form->bool)->bool)
+                      (i :num->term))
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                      (\(v :form).
+                      (((?) :(form->bool)->bool)
+                      (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                      ((((IN) :form->(form->bool)->bool) (p :form))
+                      (ps2 :form->bool))) 
+                      ((~~ :form->form) (p :form))))))))))))
+                      (((LET :((num->term)->bool)->(num->term)->bool)
+                      (\(i :num->term).
+                      ((LET_END :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                      (r :form->bool))
+                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                      ((formsubst :(num->term)->form->form)
+                      (i :num->term)))
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                      (p :form->bool)) (ps1 :form->bool)))
+                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                      (cl2' :form->bool)) (ps2 :form->bool))))))))
+                      ((mgu :(form->bool)->num->term)
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                      (\(v :form).
+                      (((?) :(form->bool)->bool)
+                      (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                      ((((IN) :form->(form->bool)->bool) (p :form))
+                      (ps2 :form->bool))) 
+                      ((~~ :form->form) (p :form))))))))))))))))))))))
+          (q' :form->bool)))
+        ((((\/) :bool->bool->bool)
+          ((((subsumes) :(form->bool)->(form->bool)->bool)
+            (p' :form->bool)) (r :form->bool)))
+         (((?) :((form->bool)->bool)->bool)
+          (\(r' :form->bool).
+           ((((/\) :bool->bool->bool)
+             (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+               (r' :form->bool))
+              ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                (p' :form->bool)) (q :form->bool))))
+            ((((subsumes) :(form->bool)->(form->bool)->bool)
+              (r' :form->bool)) (r :form->bool)))))))))) [8]
+    proof
+      let q' be form->bool;
+      assume (IMAGE:(form->form)->(form->bool)->form->bool)
+             ((formsubst:(num->term)->form->form)
+             ((rename:(form->bool)->(num->bool)->num->term)
+              (q:form->bool)
+             ((FVS:(form->bool)->num->bool) (p:form->bool))))
+             (q:form->bool) =
+             (q':form->bool) [9];
+      (((!) :((form->bool)->bool)->bool)
+       (\(p1 :form->bool).
+        (((!) :((form->bool)->bool)->bool)
+         (\(q1' :form->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                (p1 :form->bool)) (p :form->bool)))
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                 (q1' :form->bool)) (q' :form->bool)))
+              ((((/\) :bool->bool->bool)
+                (((~) :bool->bool)
+                 ((((=) :(form->bool)->(form->bool)->bool)
+                   (p1 :form->bool)) (EMPTY :form->bool))))
+               ((((/\) :bool->bool->bool)
+                 (((~) :bool->bool)
+                  ((((=) :(form->bool)->(form->bool)->bool)
+                    (q1' :form->bool)) (EMPTY :form->bool))))
+                ((((/\) :bool->bool->bool)
+                  (((?) :((num->term)->bool)->bool)
+                   (\(i :num->term).
+                    (((Unifies :(num->term)->(form->bool)->bool)
+                      (i :num->term))
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                       (p1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                       (\(v :form).
+                        (((?) :(form->bool)->bool)
+                        (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (q1' :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))
+                 (((LET :((num->term)->bool)->(num->term)->bool)
+                   (\(i :num->term).
+                    ((LET_END :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (r :form->bool))
+                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                        ((formsubst :(num->term)->form->form)
+                        (i :num->term)))
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (p :form->bool)) (p1 :form->bool)))
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (q' :form->bool)) (q1' :form->bool))))))))
+                  ((mgu :(form->bool)->num->term)
+                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                     (p1 :form->bool))
+                    ((GSPEC :(form->bool)->form->bool)
+                     (\(v :form).
+                      (((?) :(form->bool)->bool)
+                       (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (q1' :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))))))
+           ((((\/) :bool->bool->bool)
+             ((((subsumes) :(form->bool)->(form->bool)->bool)
+               (p' :form->bool)) (r :form->bool)))
+            (((?) :((form->bool)->bool)->bool)
+             (\(r' :form->bool).
+              ((((/\) :bool->bool->bool)
+                (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                  (r' :form->bool))
+                 ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                   (p' :form->bool)) (q :form->bool))))
+               ((((subsumes) :(form->bool)->(form->bool)->bool)
+                 (r' :form->bool)) (r :form->bool))))))))))) [10]
+      proof
+        let p1 q1' be form->bool;
+        ((((==>) :bool->bool->bool)
+          (((?) :((num->term)->bool)->bool)
+           (\(i :num->term).
+            (((Unifies :(num->term)->(form->bool)->bool)
+              (i :num->term))
+             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+               (p1 :form->bool))
+              ((GSPEC :(form->bool)->form->bool)
+               (\(v :form).
+                (((?) :(form->bool)->bool)
+                 (\(p :form).
+                  ((((SETSPEC :form->bool->form->bool) (v :form))
+                    ((((IN) :form->(form->bool)->bool) (p :form))
+                     (q1' :form->bool))) 
+                   ((~~ :form->form) (p :form))))))))))))
+         ((((==>) :bool->bool->bool)
+           (((~) :bool->bool)
+            ((((=) :(form->bool)->(form->bool)->bool)
+              (q1' :form->bool)) (EMPTY :form->bool))))
+          ((((==>) :bool->bool->bool)
+            (((~) :bool->bool)
+             ((((=) :(form->bool)->(form->bool)->bool)
+               (p1 :form->bool)) (EMPTY :form->bool))))
+           ((((==>) :bool->bool->bool)
+             ((((SUBSET) :(form->bool)->(form->bool)->bool)
+               (q1' :form->bool)) (q' :form->bool)))
+            ((((==>) :bool->bool->bool)
+              ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                (p1 :form->bool)) (p :form->bool)))
+             ((((==>) :bool->bool->bool)
+               (((LET :((num->term)->bool)->(num->term)->bool)
+                 (\(i :num->term).
+                  ((LET_END :bool->bool)
+                   ((((=) :(form->bool)->(form->bool)->bool)
+                     (r :form->bool))
+                    (((IMAGE :(form->form)->(form->bool)->form->bool)
+                      ((formsubst :(num->term)->form->form)
+                       (i :num->term)))
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                       ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                         (p :form->bool)) (p1 :form->bool)))
+                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (q' :form->bool)) (q1' :form->bool))))))))
+                ((mgu :(form->bool)->num->term)
+                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                   (p1 :form->bool))
+                  ((GSPEC :(form->bool)->form->bool)
+                   (\(v :form).
+                    (((?) :(form->bool)->bool)
+                     (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                         (q1' :form->bool)))
+                       ((~~ :form->form) (p :form)))))))))))
+              ((((\/) :bool->bool->bool)
+                ((((subsumes) :(form->bool)->(form->bool)->bool)
+                  (p' :form->bool)) (r :form->bool)))
+               (((?) :((form->bool)->bool)->bool)
+                (\(r' :form->bool).
+                 ((((/\) :bool->bool->bool)
+                   (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                     (r' :form->bool))
+                    ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                      (p' :form->bool)) (q :form->bool))))
+                  ((((subsumes) :(form->bool)->(form->bool)->bool)
+                    (r' :form->bool)) (r :form->bool)))))))))))) [11]
+        proof
+          assume ?(i:num->term).
+                     (Unifies:(num->term)->(form->bool)->bool)
+                     (i:num->term)
+                     ((p1:form->bool) UNION
+                      {(~~ :form->form) (p:form) | 
+                      (p:form) IN
+                      (q1':form->bool)}) [12];
+          assume ~((q1':form->bool) = {}) [13];
+          assume ~((p1:form->bool) = {}) [14];
+          assume (q1':form->bool) SUBSET (q':form->bool) [15];
+          assume (p1:form->bool) SUBSET (p:form->bool) [16];
+          !(i:num->term).
+            (mgu:(form->bool)->num->term)
+            ((p1:form->bool) UNION
+            {(~~ :form->form) (p:form) | 
+            (p:form) IN (q1':form->bool)}) =
+            (i:num->term)
+            ==> 
+            (r:form->bool) =
+            (IMAGE:(form->form)->(form->bool)->form->bool)
+            ((formsubst:(num->term)->form->form) (i:num->term))
+            ((p:form->bool) DIFF (p1:form->bool) UNION
+            (q':form->bool) DIFF (q1':form->bool))
+            ==> 
+            (p':form->bool) subsumes (r:form->bool) \/
+            (?(r':form->bool).
+            (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+            (r':form->bool)
+            ((p':form->bool),(q:form->bool)) /\
+            (r':form->bool) subsumes (r:form->bool)) [17]
+          proof
+            let i be num->term;
+            assume (mgu:(form->bool)->num->term)
+                   ((p1:form->bool) UNION
+                    {(~~ :form->form) (p:form) | 
+                    (p:form) IN
+                    (q1':form->bool)}) =
+                   (i:num->term) [18];
+            (IMAGE:(form->form)->(form->bool)->form->bool)
+            ((formsubst:(num->term)->form->form) (i:num->term))
+            ((p:form->bool) DIFF (p1:form->bool) UNION
+             (q':form->bool) DIFF (q1':form->bool)) =
+            (r:form->bool)
+            ==> 
+            (p':form->bool) subsumes (r:form->bool) \/
+            (?(r':form->bool).
+              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+              (r':form->bool)
+              ((p':form->bool),(q:form->bool)) /\
+              (r':form->bool) subsumes (r:form->bool)) [19]
+            proof
+              assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                     ((formsubst:(num->term)->form->form)
+                     (i:num->term))
+                     ((p:form->bool) DIFF (p1:form->bool) UNION
+                      (q':form->bool) DIFF (q1':form->bool)) =
+                     (r:form->bool) [20];
+              (((!) :((num->term)->bool)->bool)
+               (\(ri :num->term).
+                ((((==>) :bool->bool->bool)
+                  ((((=) :(num->term)->(num->term)->bool)
+                    (((rename :(form->bool)->(num->bool)->num->term)
+                      (q :form->bool))
+                     ((FVS :(form->bool)->num->bool) (p :form->bool))))
+                   (ri :num->term)))
+                 ((((==>) :bool->bool->bool)
+                   ((((=) :(form->bool)->(form->bool)->bool)
+                     (((IMAGE :(form->form)->(form->bool)->form->bool)
+                       ((formsubst :(num->term)->form->form)
+                        (i :num->term)))
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                          (p :form->bool)) (p1 :form->bool)))
+                       ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                         (q' :form->bool)) (q1' :form->bool)))))
+                    (r :form->bool)))
+                  ((((==>) :bool->bool->bool)
+                    ((((=) :(num->term)->(num->term)->bool)
+                      ((mgu :(form->bool)->num->term)
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                         (p1 :form->bool))
+                        ((GSPEC :(form->bool)->form->bool)
+                         (\(v :form).
+                          (((?) :(form->bool)->bool)
+                           (\(p :form).
+                            ((((SETSPEC :form->bool->form->bool)
+                               (v :form))
+                              ((((IN) :form->(form->bool)->bool)
+                                (p :form)) (q1' :form->bool)))
+                             ((~~ :form->form) (p :form))))))))))
+                     (i :num->term)))
+                   ((((==>) :bool->bool->bool)
+                     (((?) :((num->term)->bool)->bool)
+                      (\(i :num->term).
+                       (((Unifies :(num->term)->(form->bool)->bool)
+                         (i :num->term))
+                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                          (p1 :form->bool))
+                         ((GSPEC :(form->bool)->form->bool)
+                          (\(v :form).
+                           (((?) :(form->bool)->bool)
+                            (\(p :form).
+                             ((((SETSPEC :form->bool->form->bool)
+                                (v :form))
+                               ((((IN) :form->(form->bool)->bool)
+                                (p :form)) (q1' :form->bool)))
+                              ((~~ :form->form) (p :form))))))))))))
+                    ((((==>) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :(form->bool)->(form->bool)->bool)
+                         (q1' :form->bool)) (EMPTY :form->bool))))
+                     ((((==>) :bool->bool->bool)
+                       (((~) :bool->bool)
+                        ((((=) :(form->bool)->(form->bool)->bool)
+                          (p1 :form->bool)) (EMPTY :form->bool))))
+                      ((((==>) :bool->bool->bool)
+                        ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                          (q1' :form->bool)) (q' :form->bool)))
+                       ((((==>) :bool->bool->bool)
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (p1 :form->bool)) (p :form->bool)))
+                        ((((==>) :bool->bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (((IMAGE :(form->form)->(form->bool)->form->bool)
+                              ((formsubst :(num->term)->form->form)
+                               (ri :num->term))) (q :form->bool)))
+                           (q' :form->bool)))
+                         ((((\/) :bool->bool->bool)
+                           ((((subsumes) :(form->bool)->(form->bool)->bool)
+                             (p' :form->bool)) (r :form->bool)))
+                          (((?) :((form->bool)->bool)->bool)
+                           (\(r' :form->bool).
+                            ((((/\) :bool->bool->bool)
+                              (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                                (r' :form->bool))
+                               ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                                (p' :form->bool)) (q :form->bool))))
+                             ((((subsumes) :(form->bool)->(form->bool)->bool)
+                               (r' :form->bool)) (r :form->bool))))))))))))))))) [21]
+              proof
+                let ri be num->term;
+                assume (rename:(form->bool)->(num->bool)->num->term)
+                       (q:form->bool)
+                       ((FVS:(form->bool)->num->bool) (p:form->bool)) =
+                       (ri:num->term) [22];
+                assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                       ((formsubst:(num->term)->form->form)
+                       (i:num->term))
+                       ((p:form->bool) DIFF (p1:form->bool) UNION
+                        (q':form->bool) DIFF (q1':form->bool)) =
+                       (r:form->bool) [23];
+                assume (mgu:(form->bool)->num->term)
+                       ((p1:form->bool) UNION
+                        {(~~ :form->form) (p:form) | 
+                        (p:form) IN
+                        (q1':form->bool)}) =
+                       (i:num->term) [24];
+                assume ?(i:num->term).
+                           (Unifies:(num->term)->(form->bool)->bool)
+                           (i:num->term)
+                           ((p1:form->bool) UNION
+                            {(~~ :form->form) (p:form) | 
+                            (p:form) IN
+                            (q1':form->bool)}) [25];
+                assume ~((q1':form->bool) = {}) [26];
+                assume ~((p1:form->bool) = {}) [27];
+                assume (q1':form->bool) SUBSET (q':form->bool) [28];
+                assume (p1:form->bool) SUBSET (p:form->bool) [29];
+                assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                       ((formsubst:(num->term)->form->form)
+                       (ri:num->term))
+                       (q:form->bool) =
+                       (q':form->bool) [30];
+                !(j:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (j:num->term))
+                  (p':form->bool) SUBSET
+                  (p:form->bool)
+                  ==> 
+                  (?(i:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (i:num->term))
+                  (p':form->bool) SUBSET
+                  (r:form->bool)) \/
+                  (?(r':form->bool).
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (r':form->bool)
+                  ((p':form->bool),(q:form->bool)) /\
+                  (?(i:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (i:num->term))
+                  (r':form->bool) SUBSET
+                  (r:form->bool))) [31]
+                proof
+                  let j be num->term;
+                  assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                         ((formsubst:(num->term)->form->form)
+                         (j:num->term))
+                         (p':form->bool) SUBSET
+                         (p:form->bool) [32];
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (j:num->term))
+                  (p':form->bool) INTER
+                  (p1:form->bool) =
+                  {}
+                  ==> 
+                  (?(i:num->term).
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    (p':form->bool) SUBSET
+                    (r:form->bool)) \/
+                  (?(r':form->bool).
+                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                    (r':form->bool)
+                    ((p':form->bool),(q:form->bool)) /\
+                    (?(i:num->term).
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    (r':form->bool) SUBSET
+                    (r:form->bool))) [33]
+                  proof
+                    assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                           ((formsubst:(num->term)->form->form)
+                           (j:num->term))
+                           (p':form->bool) INTER
+                           (p1:form->bool) =
+                           {} [34];
+                    !(x:form).
+                        (?(x':form).
+                           (x:form) =
+                           (formsubst:(num->term)->form->form)
+                           ((termsubst:(num->term)->term->term)
+                           (i:num->term) o
+                           (j:num->term))
+                           (x':form) /\
+                           (x':form) IN (p':form->bool)) =
+                        (?(x':form).
+                           (x:form) =
+                           (formsubst:(num->term)->form->form)
+                           (i:num->term)
+                           (
+                           (formsubst:(num->term)->form->form)
+                           (j:num->term)
+                           (x':form)) /\
+                           (x':form) IN (p':form->bool)) [35]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FORMSUBST_FORMSUBST; clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,34;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form)
+                    ((termsubst:(num->term)->term->term) (i:num->term) o
+                     (j:num->term)))
+                    (p':form->bool) =
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term) o
+                     (formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) [36]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,34,35;
+                    (!(x:form).
+                         ~((x:form) IN
+                           (IMAGE:(form->form)->(form->bool)->form->bool)
+                           (
+                           (formsubst:(num->term)->form->form)
+                           (j:num->term))
+                           (p':form->bool) /\
+                           (x:form) IN (p1:form->bool)))
+                    ==> (!(x:form).
+                           (x:form) IN
+                           (IMAGE:(form->form)->(form->bool)->form->bool)
+                           (
+                           (formsubst:(num->term)->form->form)
+                           (j:num->term))
+                           (p':form->bool)
+                           ==> 
+                           (x:form) IN (p:form->bool))
+                    ==> (!(x:form).
+                           (x:form) IN
+                           (IMAGE:(form->form)->(form->bool)->form->bool)
+                           (
+                           (formsubst:(num->term)->form->form)
+                           (j:num->term))
+                           (p':form->bool)
+                           ==> 
+                           (x:form) IN (p:form->bool) /\
+                           ~
+                           ((x:form) IN (p1:form->bool))) [37]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) INTER
+                    (p1:form->bool) =
+                    {}
+                    ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        (j:num->term))
+                        (p':form->bool) SUBSET
+                        (p:form->bool)
+                    ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        (j:num->term))
+                        (p':form->bool) SUBSET
+                        (p:form->bool) DIFF (p1:form->bool) [38]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; EXTENSION; IN_DIFF; IN_INTER; NOT_IN_EMPTY]),7,6,5,30,29,28,27,26,25,24,23,22,37;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) SUBSET
+                    (p:form->bool)
+                    ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        (j:num->term))
+                        (p':form->bool) SUBSET
+                        (p:form->bool) DIFF (p1:form->bool) [39]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "IMAGE (formsubst j) p' INTER p1 = {}")),7,6,5,30,29,28,27,26,25,24,23,22,34,38;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) SUBSET
+                    (p:form->bool) DIFF (p1:form->bool) [40]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "IMAGE (formsubst j) p' SUBSET p")),7,6,5,30,29,28,27,26,25,24,23,22,32,34,39;
+                    (p:form->bool) DIFF (p1:form->bool) SUBSET
+                    (p:form->bool) DIFF (p1:form->bool) UNION
+                    (q':form->bool) DIFF (q1':form->bool) [41]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,34;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) SUBSET
+                    (p:form->bool) DIFF (p1:form->bool) /\
+                    (p:form->bool) DIFF (p1:form->bool) SUBSET
+                    (p:form->bool) DIFF (p1:form->bool) UNION
+                    (q':form->bool) DIFF (q1':form->bool) [42]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,34,40,41;
+                    ?(t:form->bool).
+                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        (j:num->term))
+                        (p':form->bool) SUBSET
+                        (t:form->bool) /\
+                        (t:form->bool) SUBSET
+                        (p:form->bool) DIFF (p1:form->bool) UNION
+                        (q':form->bool) DIFF (q1':form->bool) [43]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(p:form->bool) DIFF p1")),7,6,5,30,29,28,27,26,25,24,23,22,32,34,42;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) SUBSET
+                    (p:form->bool) DIFF (p1:form->bool) UNION
+                    (q':form->bool) DIFF (q1':form->bool) [44]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_TRANS),7,6,5,30,29,28,27,26,25,24,23,22,32,34,43;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                     ((formsubst:(num->term)->form->form)
+                     (j:num->term))
+                    (p':form->bool)) SUBSET
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((p:form->bool) DIFF (p1:form->bool) UNION
+                     (q':form->bool) DIFF (q1':form->bool)) [45]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_SUBSET),7,6,5,30,29,28,27,26,25,24,23,22,32,34,44;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                     ((formsubst:(num->term)->form->form)
+                     (j:num->term))
+                    (p':form->bool)) SUBSET
+                    (r:form->bool) [46]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "r"),7,6,5,30,29,28,27,26,25,24,23,22,32,34,45;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term) o
+                     (formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) SUBSET
+                    (r:form->bool) [47]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,34,46;
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form)
+                    ((termsubst:(num->term)->term->term) (i:num->term) o
+                     (j:num->term)))
+                    (p':form->bool) SUBSET
+                    (r:form->bool) [48] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (formsubst (termsubst i o j)) p' =\n      IMAGE (formsubst i o formsubst j) p'")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,34,36,47;
+                    ?(i:num->term).
+                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        (i:num->term))
+                        (p':form->bool) SUBSET
+                        (r:form->bool) [49]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "termsubst i o (j:num->term)")),7,6,5,30,29,28,27,26,25,24,23,22,32,34,48;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,34,49;
+                  ~((IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (j:num->term))
+                    (p':form->bool) INTER
+                    (p1:form->bool) =
+                    {})
+                  ==> 
+                  (?(i:num->term).
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    (p':form->bool) SUBSET
+                    (r:form->bool)) \/
+                  (?(r':form->bool).
+                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                    (r':form->bool)
+                    ((p':form->bool),(q:form->bool)) /\
+                    (?(i:num->term).
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    (r':form->bool) SUBSET
+                    (r:form->bool))) [50]
+                  proof
+                    assume ~((IMAGE:(form->form)->(form->bool)->form->bool)
+                             ((formsubst:(num->term)->form->form)
+                             (j:num->term))
+                             (p':form->bool) INTER
+                             (p1:form->bool) =
+                             {}) [51];
+                    !(p1':form->bool).
+                      {
+                      (x:form) | 
+                      (x:form) IN (p':form->bool) /\
+                      (formsubst:(num->term)->form->form) (j:num->term)
+                      (x:form) IN
+                      (p1:form->bool)} =
+                      (p1':form->bool)
+                      ==> 
+                      (?(r':form->bool).
+                      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                      (r':form->bool)
+                      ((p':form->bool),(q:form->bool)) /\
+                      (?(i:num->term).
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      (
+                      (formsubst:(num->term)->form->form)
+                      (i:num->term))
+                      (r':form->bool) SUBSET
+                      (r:form->bool))) [52]
+                    proof
+                      let p1' be form->bool;
+                      assume {(x:form) | 
+                             (x:form) IN (p':form->bool) /\
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x:form) IN
+                             (p1:form->bool)} =
+                             (p1':form->bool) [53];
+                      ~(!(x:form).
+                            ~((?(x':form).
+                             (x:form) =
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x':form) /\
+                             (x':form) IN (p':form->bool)) /\
+                             (x:form) IN (p1:form->bool)))
+                      ==> (!(x:form).
+                             (?(x':form).
+                             (x:form) =
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x':form) /\
+                             (x':form) IN (p':form->bool))
+                             ==> 
+                             (x:form) IN (p:form->bool))
+                      ==> ~(!(x:form). ~((x:form) IN (p1:form->bool)))
+                      ==> (!(x:form).
+                             (?(x':form).
+                             (x:form) =
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x':form) /\
+                             (x':form) IN (p':form->bool) /\
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x':form) IN
+                             (p1:form->bool))
+                             ==> 
+                             (x:form) IN (p1:form->bool)) /\
+                          ~(!(x:form).
+                             ~((x:form) IN (p':form->bool) /\
+                             (formsubst:(num->term)->form->form)
+                             (j:num->term)
+                             (x:form) IN
+                             (p1:form->bool))) [54]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,26,25,24,23,22,53;
+                      ((((==>) :bool->bool->bool)
+                        (((~) :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           ((((INTER) :(form->bool)->(form->bool)->form->bool)
+                             (((IMAGE :(form->form)->(form->bool)->form->bool)
+                               ((formsubst :(num->term)->form->form)
+                                (j :num->term))) (p' :form->bool)))
+                            (p1 :form->bool))) (EMPTY :form->bool))))
+                       ((((==>) :bool->bool->bool)
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              (j :num->term))) (p' :form->bool)))
+                          (p :form->bool)))
+                        ((((==>) :bool->bool->bool)
+                          (((~) :bool->bool)
+                           ((((=) :(form->bool)->(form->bool)->bool)
+                             (p1 :form->bool)) (EMPTY :form->bool))))
+                         ((((/\) :bool->bool->bool)
+                           ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                             (((IMAGE :(form->form)->(form->bool)->form->bool)
+                               ((formsubst :(num->term)->form->form)
+                                (j :num->term)))
+                              ((GSPEC :(form->bool)->form->bool)
+                               (\(v :form).
+                                (((?) :(form->bool)->bool)
+                                 (\(x :form).
+                                  ((((SETSPEC :form->bool->form->bool)
+                                     (v :form))
+                                    ((((/\) :bool->bool->bool)
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (x :form)) (p' :form->bool)))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (((formsubst :(num->term)->form->form)
+                                        (j :num->term)) (x :form)))
+                                      (p1 :form->bool)))) (x :form))))))))
+                            (p1 :form->bool)))
+                          (((~) :bool->bool)
+                           ((((=) :(form->bool)->(form->bool)->bool)
+                             ((GSPEC :(form->bool)->form->bool)
+                              (\(v :form).
+                               (((?) :(form->bool)->bool)
+                                (\(x :form).
+                                 ((((SETSPEC :form->bool->form->bool)
+                                    (v :form))
+                                   ((((/\) :bool->bool->bool)
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (x :form)) (p' :form->bool)))
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (((formsubst :(num->term)->form->form)
+                                        (j :num->term)) (x :form)))
+                                     (p1 :form->bool)))) (x :form)))))))
+                            (EMPTY :form->bool))))))) [55]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [EXTENSION; IN_IMAGE; IN_ELIM_THM; SUBSET; IN_INTER; NOT_IN_EMPTY]),7,6,5,30,29,28,26,25,24,23,22,53,54;
+                      ((((==>) :bool->bool->bool)
+                        ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                          (((IMAGE :(form->form)->(form->bool)->form->bool)
+                            ((formsubst :(num->term)->form->form)
+                             (j :num->term))) (p' :form->bool)))
+                         (p :form->bool)))
+                       ((((==>) :bool->bool->bool)
+                         (((~) :bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (p1 :form->bool)) (EMPTY :form->bool))))
+                        ((((/\) :bool->bool->bool)
+                          ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                            (((IMAGE :(form->form)->(form->bool)->form->bool)
+                              ((formsubst :(num->term)->form->form)
+                               (j :num->term)))
+                             ((GSPEC :(form->bool)->form->bool)
+                              (\(v :form).
+                               (((?) :(form->bool)->bool)
+                                (\(x :form).
+                                 ((((SETSPEC :form->bool->form->bool)
+                                    (v :form))
+                                   ((((/\) :bool->bool->bool)
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (x :form)) (p' :form->bool)))
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (((formsubst :(num->term)->form->form)
+                                        (j :num->term)) (x :form)))
+                                     (p1 :form->bool)))) (x :form))))))))
+                           (p1 :form->bool)))
+                         (((~) :bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            ((GSPEC :(form->bool)->form->bool)
+                             (\(v :form).
+                              (((?) :(form->bool)->bool)
+                               (\(x :form).
+                                ((((SETSPEC :form->bool->form->bool)
+                                   (v :form))
+                                  ((((/\) :bool->bool->bool)
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (x :form)) (p' :form->bool)))
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (((formsubst :(num->term)->form->form)
+                                       (j :num->term)) (x :form)))
+                                    (p1 :form->bool)))) (x :form)))))))
+                           (EMPTY :form->bool)))))) [56]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(IMAGE (formsubst j) p' INTER p1 = {})")),7,6,5,30,29,28,26,25,24,23,22,51,53,55;
+                      ((((==>) :bool->bool->bool)
+                        (((~) :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           (p1 :form->bool)) (EMPTY :form->bool))))
+                       ((((/\) :bool->bool->bool)
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              (j :num->term)))
+                            ((GSPEC :(form->bool)->form->bool)
+                             (\(v :form).
+                              (((?) :(form->bool)->bool)
+                               (\(x :form).
+                                ((((SETSPEC :form->bool->form->bool)
+                                   (v :form))
+                                  ((((/\) :bool->bool->bool)
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (x :form)) (p' :form->bool)))
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (((formsubst :(num->term)->form->form)
+                                       (j :num->term)) (x :form)))
+                                    (p1 :form->bool)))) (x :form))))))))
+                          (p1 :form->bool)))
+                        (((~) :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           ((GSPEC :(form->bool)->form->bool)
+                            (\(v :form).
+                             (((?) :(form->bool)->bool)
+                              (\(x :form).
+                               ((((SETSPEC :form->bool->form->bool)
+                                  (v :form))
+                                 ((((/\) :bool->bool->bool)
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (x :form)) (p' :form->bool)))
+                                  ((((IN) :form->(form->bool)->bool)
+                                    (((formsubst :(num->term)->form->form)
+                                      (j :num->term)) (x :form)))
+                                   (p1 :form->bool)))) (x :form)))))))
+                          (EMPTY :form->bool))))) [57]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "IMAGE (formsubst j) p' SUBSET p")),7,6,5,30,29,28,26,25,24,23,22,32,51,53,56;
+                      ((((/\) :bool->bool->bool)
+                        ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                          (((IMAGE :(form->form)->(form->bool)->form->bool)
+                            ((formsubst :(num->term)->form->form)
+                             (j :num->term)))
+                           ((GSPEC :(form->bool)->form->bool)
+                            (\(v :form).
+                             (((?) :(form->bool)->bool)
+                              (\(x :form).
+                               ((((SETSPEC :form->bool->form->bool)
+                                  (v :form))
+                                 ((((/\) :bool->bool->bool)
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (x :form)) (p' :form->bool)))
+                                  ((((IN) :form->(form->bool)->bool)
+                                    (((formsubst :(num->term)->form->form)
+                                      (j :num->term)) (x :form)))
+                                   (p1 :form->bool)))) (x :form))))))))
+                         (p1 :form->bool)))
+                       (((~) :bool->bool)
+                        ((((=) :(form->bool)->(form->bool)->bool)
+                          ((GSPEC :(form->bool)->form->bool)
+                           (\(v :form).
+                            (((?) :(form->bool)->bool)
+                             (\(x :form).
+                              ((((SETSPEC :form->bool->form->bool)
+                                 (v :form))
+                                ((((/\) :bool->bool->bool)
+                                  ((((IN) :form->(form->bool)->bool)
+                                    (x :form)) (p' :form->bool)))
+                                 ((((IN) :form->(form->bool)->bool)
+                                   (((formsubst :(num->term)->form->form)
+                                     (j :num->term)) (x :form)))
+                                  (p1 :form->bool)))) (x :form)))))))
+                         (EMPTY :form->bool)))) [58]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(p1:form->bool = {})")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,57;
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      ((formsubst:(num->term)->form->form)
+                      (j:num->term))
+                      (p1':form->bool) SUBSET
+                      (p1:form->bool) /\
+                      ~((p1':form->bool) = {}) [59]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p1'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,58;
+                      ~((p1':form->bool) = {})
+                      ==> 
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      ((formsubst:(num->term)->form->form)
+                      (j:num->term))
+                      (p1':form->bool) SUBSET
+                      (p1:form->bool)
+                      ==> 
+                      (?(r':form->bool).
+                        (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                        (r':form->bool)
+                        ((p':form->bool),(q:form->bool)) /\
+                        (?(i:num->term).
+                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                        (
+                        (formsubst:(num->term)->form->form)
+                        (i:num->term))
+                        (r':form->bool) SUBSET
+                        (r:form->bool))) [60]
+                      proof
+                        assume ~((p1':form->bool) = {}) [61];
+                        assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                               ((formsubst:(num->term)->form->form)
+                               (j:num->term))
+                               (p1':form->bool) SUBSET
+                               (p1:form->bool) [62];
+                        !(si:num->term).
+                          (rename:(form->bool)->(num->bool)->num->term)
+                          (q:form->bool)
+                          (
+                          (FVS:(form->bool)->num->bool)
+                          (p':form->bool)) =
+                          (si:num->term)
+                          ==> 
+                          (?(r':form->bool).
+                          (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                          (r':form->bool)
+                          ((p':form->bool),(q:form->bool)) /\
+                          (?(i:num->term).
+                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                          (
+                          (formsubst:(num->term)->form->form)
+                          (i:num->term))
+                          (r':form->bool) SUBSET
+                          (r:form->bool))) [63]
+                        proof
+                          let si be num->term;
+                          assume (rename:(form->bool)->(num->bool)->num->term)
+                                 (q:form->bool)
+                                 ((FVS:(form->bool)->num->bool)
+                                 (p':form->bool)) =
+                                 (si:num->term) [64];
+                          !(q'':form->bool).
+                            (IMAGE:(form->form)->(form->bool)->form->bool)
+                            (
+                            (formsubst:(num->term)->form->form)
+                            (si:num->term))
+                            (q:form->bool) =
+                            (q'':form->bool)
+                            ==> 
+                            (?(r':form->bool).
+                            (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                            (r':form->bool)
+                            ((p':form->bool),(q:form->bool)) /\
+                            (?(i:num->term).
+                            (IMAGE:(form->form)->(form->bool)->form->bool)
+                            (
+                            (formsubst:(num->term)->form->form)
+                            (i:num->term))
+                            (r':form->bool) SUBSET
+                            (r:form->bool))) [65]
+                          proof
+                            let q'' be form->bool;
+                            assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                                   ((formsubst:(num->term)->form->form)
+                                   (si:num->term))
+                                   (q:form->bool) =
+                                   (q'':form->bool) [66];
+                            (FVS:(form->bool)->num->bool)
+                            (q':form->bool) INTER
+                            (FVS:(form->bool)->num->bool)
+                            (p:form->bool) =
+                            {}
+                            ==> 
+                            (renaming:(num->term)->bool)
+                            (ri:num->term)
+                            ==> 
+                            (?(r':form->bool).
+                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (r':form->bool)
+                              ((p':form->bool),(q:form->bool)) /\
+                              (?(i:num->term).
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              (
+                              (formsubst:(num->term)->form->form)
+                              (i:num->term))
+                              (r':form->bool) SUBSET
+                              (r:form->bool))) [67]
+                            proof
+                              assume (FVS:(form->bool)->num->bool)
+                                     (q':form->bool) INTER
+                                     (FVS:(form->bool)->num->bool)
+                                     (p:form->bool) =
+                                     {} [68];
+                              !(ri':num->term).
+                                (termsubst:(num->term)->term->term)
+                                (ri':num->term) o
+                                (termsubst:(num->term)->term->term)
+                                (ri:num->term) =
+                                (I:term->term) /\
+                                (termsubst:(num->term)->term->term)
+                                (ri:num->term) o
+                                (termsubst:(num->term)->term->term)
+                                (ri':num->term) =
+                                (I:term->term)
+                                ==> 
+                                (?(r':form->bool).
+                                (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                (r':form->bool)
+                                ((p':form->bool),(q:form->bool)) /\
+                                (?(i:num->term).
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                (
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term))
+                                (r':form->bool) SUBSET
+                                (r:form->bool))) [69]
+                              proof
+                                let ri' be num->term;
+                                (!(x:term).
+                                  (termsubst:(num->term)->term->term)
+                                  (ri:num->term)
+                                  (
+                                  (termsubst:(num->term)->term->term)
+                                  (ri':num->term)
+                                  (x:term)) =
+                                  (x:term))
+                                ==> 
+                                (!(x:term).
+                                  (termsubst:(num->term)->term->term)
+                                  (ri':num->term)
+                                  (
+                                  (termsubst:(num->term)->term->term)
+                                  (ri:num->term)
+                                  (x:term)) =
+                                  (x:term))
+                                ==> 
+                                (?(r':form->bool).
+                                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                  (r':form->bool)
+                                  ((p':form->bool),(q:form->bool)) /\
+                                  (?(i:num->term).
+                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  (
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term))
+                                  (r':form->bool) SUBSET
+                                  (r:form->bool))) [70]
+                                proof
+                                  assume !(x:term).
+                                             (termsubst:(num->term)->term->term)
+                                             (ri:num->term)
+                                             ((termsubst:(num->term)->term->term)
+                                              (ri':num->term)
+                                             (x:term)) =
+                                             (x:term) [71];
+                                  assume !(x:term).
+                                             (termsubst:(num->term)->term->term)
+                                             (ri':num->term)
+                                             ((termsubst:(num->term)->term->term)
+                                              (ri:num->term)
+                                             (x:term)) =
+                                             (x:term) [72];
+                                  (FVS:(form->bool)->num->bool)
+                                  (q'':form->bool) INTER
+                                  (FVS:(form->bool)->num->bool)
+                                  (p':form->bool) =
+                                  {}
+                                  ==> 
+                                  (renaming:(num->term)->bool)
+                                  (si:num->term)
+                                  ==> 
+                                  (?(r':form->bool).
+                                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                    (r':form->bool)
+                                    ((p':form->bool),(q:form->bool)) /\
+                                    (?(i:num->term).
+                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    (
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    (r':form->bool) SUBSET
+                                    (r:form->bool))) [73]
+                                  proof
+                                    assume (FVS:(form->bool)->num->bool)
+                                           (q'':form->bool) INTER
+                                           (FVS:(form->bool)->num->bool)
+                                           (p':form->bool) =
+                                           {} [74];
+                                    !(si':num->term).
+                                      (termsubst:(num->term)->term->term)
+                                      (si':num->term) o
+                                      (termsubst:(num->term)->term->term)
+                                      (si:num->term) =
+                                      (I:term->term) /\
+                                      (termsubst:(num->term)->term->term)
+                                      (si:num->term) o
+                                      (termsubst:(num->term)->term->term)
+                                      (si':num->term) =
+                                      (I:term->term)
+                                      ==> 
+                                      (?(r':form->bool).
+                                      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                      (r':form->bool)
+                                      ((p':form->bool),(q:form->bool)) /\
+                                      (?(i:num->term).
+                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                      (
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term))
+                                      (r':form->bool) SUBSET
+                                      (r:form->bool))) [75]
+                                    proof
+                                      let si' be num->term;
+                                      (!(x:term).
+                                        (termsubst:(num->term)->term->term)
+                                        (si:num->term)
+                                        (
+                                        (termsubst:(num->term)->term->term)
+                                        (si':num->term)
+                                        (x:term)) =
+                                        (x:term))
+                                      ==> 
+                                      (!(x:term).
+                                        (termsubst:(num->term)->term->term)
+                                        (si':num->term)
+                                        (
+                                        (termsubst:(num->term)->term->term)
+                                        (si:num->term)
+                                        (x:term)) =
+                                        (x:term))
+                                      ==> 
+                                      (?(r':form->bool).
+                                        (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                        (r':form->bool)
+                                        ((p':form->bool),
+                                        (q:form->bool)) /\
+                                        (?(i:num->term).
+                                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                                        (
+                                        (formsubst:(num->term)->form->form)
+                                        (i:num->term))
+                                        (r':form->bool) SUBSET
+                                        (r:form->bool))) [76]
+                                      proof
+                                        assume !(x:term).
+                                                   (termsubst:(num->term)->term->term)
+                                                   (si:num->term)
+                                                   ((termsubst:(num->term)->term->term)
+                                                    (si':num->term)
+                                                   (x:term)) =
+                                                   (x:term) [77];
+                                        assume !(x:term).
+                                                   (termsubst:(num->term)->term->term)
+                                                   (si':num->term)
+                                                   ((termsubst:(num->term)->term->term)
+                                                    (si:num->term)
+                                                   (x:term)) =
+                                                   (x:term) [78];
+                                        !(q1'':form->bool).
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                          (si:num->term) o
+                                          (formsubst:(num->term)->form->form)
+                                          (ri':num->term))
+                                          (q1':form->bool) =
+                                          (q1'':form->bool)
+                                          ==> 
+                                          (?(r':form->bool).
+                                          (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                          (r':form->bool)
+                                          ((p':form->bool),
+                                          (q:form->bool)) /\
+                                          (?(i:num->term).
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          (
+                                          (formsubst:(num->term)->form->form)
+                                          (i:num->term))
+                                          (r':form->bool) SUBSET
+                                          (r:form->bool))) [79]
+                                        proof
+                                          let q1'' be form->bool;
+                                          assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                 ((formsubst:(num->term)->form->form)
+                                                  (si:num->term) o
+                                                  (formsubst:(num->term)->form->form)
+                                                  (ri':num->term))
+                                                 (q1':form->bool) =
+                                                 (q1'':form->bool) [80];
+                                          !(x:term).
+                                              (termsubst:(num->term)->term->term)
+                                              (si:num->term)
+                                              ((termsubst:(num->term)->term->term)
+                                               (ri':num->term)
+                                              ((termsubst:(num->term)->term->term)
+                                               (ri:num->term)
+                                              (x:term))) =
+                                              (termsubst:(num->term)->term->term)
+                                              (si:num->term)
+                                              (x:term) [81]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80;
+                                          (termsubst:(num->term)->term->term)
+                                          ((termsubst:(num->term)->term->term)
+                                           (si:num->term) o
+                                           (termsubst:(num->term)->term->term)
+                                           (ri':num->term) o
+                                           (ri:num->term)) =
+                                          (termsubst:(num->term)->term->term)
+                                          (si:num->term) [82]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; GSYM TERMSUBST_TERMSUBST]),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,81;
+                                          !(q:form).
+                                              (qfree:form->bool)
+                                              (q:form)
+                                              ==> 
+                                              (formsubst:(num->term)->form->form)
+                                              ((termsubst:(num->term)->term->term)
+                                               (si:num->term) o
+                                               (termsubst:(num->term)->term->term)
+                                               (ri':num->term) o
+                                               (ri:num->term))
+                                              (q:form) =
+                                              (formsubst:(num->term)->form->form)
+                                              (si:num->term)
+                                              (q:form) [83]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_TERMSUBST_EQ]),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,82;
+                                          !(q:form).
+                                              (qfree:form->bool)
+                                              (q:form)
+                                              ==> 
+                                              (((formsubst:(num->term)->form->form)
+                                                (si:num->term) o
+                                                (formsubst:(num->term)->form->form)
+                                                (ri':num->term)) o
+                                               (formsubst:(num->term)->form->form)
+                                               (ri:num->term))
+                                              (q:form) =
+                                              (formsubst:(num->term)->form->form)
+                                              (si:num->term)
+                                              (q:form) [84]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [o_THM; FORMSUBST_FORMSUBST]),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,83;
+                                          (clause:(form->bool)->bool)
+                                          (q:form->bool) /\
+                                          (!(q:form).
+                                               (qfree:form->bool)
+                                               (q:form)
+                                               ==> 
+                                               (((formsubst:(num->term)->form->form)
+                                                 (si:num->term) o
+                                                 (formsubst:(num->term)->form->form)
+                                                 (ri':num->term)) o
+                                                (formsubst:(num->term)->form->form)
+                                                (ri:num->term))
+                                               (q:form) =
+                                               (formsubst:(num->term)->form->form)
+                                               (si:num->term)
+                                               (q:form)) [85]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,84;
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          (((formsubst:(num->term)->form->form)
+                                            (si:num->term) o
+                                            (formsubst:(num->term)->form->form)
+                                            (ri':num->term)) o
+                                           (formsubst:(num->term)->form->form)
+                                           (ri:num->term))
+                                          (q:form->bool) =
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                          (si:num->term))
+                                          (q:form->bool) [86]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_CLAUSE_EQ),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,85;
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                           (si:num->term) o
+                                           (formsubst:(num->term)->form->form)
+                                           (ri':num->term))
+                                          ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                           (ri:num->term))
+                                          (q:form->bool)) =
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                          (si:num->term))
+                                          (q:form->bool) [87]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM IMAGE_o]),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,86;
+                                          ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                            (si:num->term) o
+                                            (formsubst:(num->term)->form->form)
+                                            (ri':num->term))
+                                           (q1':form->bool) SUBSET
+                                           (IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                            (si:num->term) o
+                                            (formsubst:(num->term)->form->form)
+                                            (ri':num->term))
+                                           ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                            ((formsubst:(num->term)->form->form)
+                                            (ri:num->term))
+                                           (q:form->bool))) =
+                                          ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                            (si:num->term) o
+                                            (formsubst:(num->term)->form->form)
+                                            (ri':num->term))
+                                           (q1':form->bool) SUBSET
+                                           (IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                           (si:num->term))
+                                           (q:form->bool)) [88]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,87;
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                           (si:num->term) o
+                                           (formsubst:(num->term)->form->form)
+                                           (ri':num->term))
+                                          (q1':form->bool) SUBSET
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                           (si:num->term) o
+                                           (formsubst:(num->term)->form->form)
+                                           (ri':num->term))
+                                          ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                           ((formsubst:(num->term)->form->form)
+                                           (ri:num->term))
+                                          (q:form->bool))
+                                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                               (si:num->term) o
+                                               (formsubst:(num->term)->form->form)
+                                               (ri':num->term))
+                                              (q1':form->bool) SUBSET
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                              (si:num->term))
+                                              (q:form->bool) [89]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_IMP),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,88;
+                                          (q1':form->bool) SUBSET
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                          (ri:num->term))
+                                          (q:form->bool)
+                                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                               (si:num->term) o
+                                               (formsubst:(num->term)->form->form)
+                                               (ri':num->term))
+                                              (q1':form->bool) SUBSET
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                              (si:num->term))
+                                              (q:form->bool) [90]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (ISPEC (parse_term "formsubst si o formsubst ri'")))
+     (MATCH_MP IMAGE_SUBSET))),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,89;
+                                          (q1':form->bool) SUBSET
+                                          (q':form->bool)
+                                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                               (si:num->term) o
+                                               (formsubst:(num->term)->form->form)
+                                               (ri':num->term))
+                                              (q1':form->bool) SUBSET
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              ((formsubst:(num->term)->form->form)
+                                              (si:num->term))
+                                              (q:form->bool) [91]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "q'"),7,6,5,30,29,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,90;
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                           (si:num->term) o
+                                           (formsubst:(num->term)->form->form)
+                                           (ri':num->term))
+                                          (q1':form->bool) SUBSET
+                                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                                          ((formsubst:(num->term)->form->form)
+                                          (si:num->term))
+                                          (q:form->bool) [92]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "q1':form->bool SUBSET q'")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,91;
+                                          (q1'':form->bool) SUBSET
+                                          (q'':form->bool) [93]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["q''"; "q1''"]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,92;
+                                          (q1'':form->bool) SUBSET
+                                          (q'':form->bool)
+                                          ==> 
+                                          (?(r':form->bool).
+                                            (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                            (r':form->bool)
+                                            ((p':form->bool),
+                                            (q:form->bool)) /\
+                                            (?(i:num->term).
+                                            (IMAGE:(form->form)->(form->bool)->form->bool)
+                                            (
+                                            (formsubst:(num->term)->form->form)
+                                            (i:num->term))
+                                            (r':form->bool) SUBSET
+                                            (r:form->bool))) [94]
+                                          proof
+                                            assume (q1'':form->bool) SUBSET
+                                                   (q'':form->bool) [95];
+                                            !(i':num->term).
+                                              (\(x:num).
+                                              if 
+                                             (x:num) IN
+                                             (FVS:(form->bool)->num->bool)
+                                             (q'':form->bool)
+                                              then 
+                                             (termsubst:(num->term)->term->term)
+                                             (i:num->term)
+                                             ((termsubst:(num->term)->term->term)
+                                              (ri:num->term)
+                                             ((si':num->term) (x:num)))
+                                              else 
+                                             (termsubst:(num->term)->term->term)
+                                             (i:num->term)
+                                             ((j:num->term) (x:num))) =
+                                              (i':num->term)
+                                              ==> 
+                                              (?(r':form->bool).
+                                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                              (r':form->bool)
+                                              ((p':form->bool),
+                                              (q:form->bool)) /\
+                                              (?(i:num->term).
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              (
+                                              (formsubst:(num->term)->form->form)
+                                              (i:num->term))
+                                              (r':form->bool) SUBSET
+                                              (r:form->bool))) [96]
+                                            proof
+                                              let i' be num->term;
+                                              assume (\(x:num).
+                                                          if 
+                                                         (x:num) IN
+                                                         (FVS:(form->bool)->num->bool)
+                                                         (q'':form->bool)
+                                                          then 
+                                                         (termsubst:(num->term)->term->term)
+                                                         (i:num->term)
+                                                         ((termsubst:(num->term)->term->term)
+                                                          (ri:num->term)
+                                                         ((si':num->term)
+                                                         (x:num)))
+                                                          else 
+                                                         (termsubst:(num->term)->term->term)
+                                                         (i:num->term)
+                                                         ((j:num->term)
+                                                         (x:num))) =
+                                                     (i':num->term) [97];
+                                              !(x:form).
+                                                  (?(p:form).
+                                                     (p:form) IN
+                                                     (q1':form->bool) /\
+                                                     (x:form) =
+                                                     (~~ :form->form)
+                                                     (p:form)) =
+                                                  (?(x':form).
+                                                     (x:form) =
+                                                     (~~ :form->form)
+                                                     (x':form) /\
+                                                     (x':form) IN
+                                                     (q1':form->bool)) [98]
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95;
+                                              {(~~ :form->form)
+                                               (p:form) | 
+                                              (p:form) IN
+                                              (q1':form->bool)} =
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              (~~ :form->form)
+                                              (q1':form->bool) [99]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,98;
+                                              (FINITE:(form->bool)->bool)
+                                              (p1:form->bool) /\
+                                              (FINITE:(form->bool)->bool)
+                                              ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                               (~~ :form->form)
+                                              (q1':form->bool)) [100]
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FINITE_SUBSET; clause; IMAGE_FORMSUBST_CLAUSE; FINITE_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95;
+                                              !(p'':form).
+                                                  (p'':form) IN
+                                                  (p1:form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p'':form) [101]
+                                              proof
+                                                let p'' be form;
+                                                assume (p'':form) IN
+                                                       (p1:form->bool) [102];
+                                                (qfree:form->bool)
+                                                (p'':form) [103]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; SUBSET; QFREE_LITERAL; IMAGE_FORMSUBST_CLAUSE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,102;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,102,103;
+                                              !(x:form) 
+                                                  (p'':form).
+                                                  (x:form) IN
+                                                  (q1':form->bool)
+                                                  ==> 
+                                                  (p'':form) =
+                                                  (~~ :form->form)
+                                                  (x:form)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p'':form) [104]
+                                              proof
+                                                let x p'' be form;
+                                                assume (x:form) IN
+                                                       (q1':form->bool) [105];
+                                                assume (p'':form) =
+                                                       (~~ :form->form)
+                                                       (x:form) [106];
+                                                (qfree:form->bool)
+                                                (x:form) [107]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; SUBSET; QFREE_LITERAL; IMAGE_FORMSUBST_CLAUSE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,106,105;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,106,105,107;
+                                              !(p:form).
+                                                  (p:form) IN
+                                                  (p1:form->bool) \/
+                                                  (?(x:form).
+                                                     (p:form) =
+                                                     (~~ :form->form)
+                                                     (x:form) /\
+                                                     (x:form) IN
+                                                     (q1':form->bool))
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form) [108]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,101,104;
+                                              !(p:form).
+                                                  (p:form) IN
+                                                  (p1:form->bool) UNION
+                                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (~~ :form->form)
+                                                  (q1':form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form) [109]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION; IN_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,108;
+                                              ((FINITE:(form->bool)->bool)
+                                               (p1:form->bool) /\
+                                               (FINITE:(form->bool)->bool)
+                                               ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                (~~ :form->form)
+                                               (q1':form->bool))) /\
+                                              (!(p:form).
+                                                   (p:form) IN
+                                                   (p1:form->bool) UNION
+                                                   (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                   (~~ :form->form)
+                                                   (q1':form->bool)
+                                                   ==> 
+                                                   (qfree:form->bool)
+                                                   (p:form)) [110]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,100,109;
+                                              ((((/\) :bool->bool->bool)
+                                                ((((/\) :bool->bool->bool)
+                                                  ((FINITE :(form->bool)->bool)
+                                                   (p1 :form->bool)))
+                                                 ((FINITE :(form->bool)->bool)
+                                                  ((GSPEC :(form->bool)->form->bool)
+                                                   (\(v :form).
+                                                    (((?) :(form->bool)->bool)
+                                                     (\(p :form).
+                                                      ((((SETSPEC :form->bool->form->bool)
+                                                         (v :form))
+                                                        ((((IN) :form->(form->bool)->bool)
+                                                          (p :form))
+                                                         (q1' :form->bool)))
+                                                       ((~~ :form->form)
+                                                        (p :form))))))))))
+                                               (((!) :(form->bool)->bool)
+                                                (\(p :form).
+                                                 ((((==>) :bool->bool->bool)
+                                                   ((((IN) :form->(form->bool)->bool)
+                                                     (p :form))
+                                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                      (p1 :form->bool))
+                                                     ((GSPEC :(form->bool)->form->bool)
+                                                      (\(v :form).
+                                                       (((?) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((SETSPEC :form->bool->form->bool)
+                                                            (v :form))
+                                                           ((((IN) :form->(form->bool)->bool)
+                                                             (p :form))
+                                                            (q1' :form->bool)))
+                                                          ((~~ :form->form)
+                                                           (p :form))))))))))
+                                                  ((qfree :form->bool)
+                                                   (p :form)))))) [111]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "{~~p | p IN q1'} = IMAGE (~~) q1'") SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,99,110;
+                                              ((((/\) :bool->bool->bool)
+                                                ((FINITE :(form->bool)->bool)
+                                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                   (p1 :form->bool))
+                                                  ((GSPEC :(form->bool)->form->bool)
+                                                   (\(v :form).
+                                                    (((?) :(form->bool)->bool)
+                                                     (\(p :form).
+                                                      ((((SETSPEC :form->bool->form->bool)
+                                                         (v :form))
+                                                        ((((IN) :form->(form->bool)->bool)
+                                                          (p :form))
+                                                         (q1' :form->bool)))
+                                                       ((~~ :form->form)
+                                                        (p :form))))))))))
+                                               ((((/\) :bool->bool->bool)
+                                                 (((!) :(form->bool)->bool)
+                                                  (\(p :form).
+                                                   ((((==>) :bool->bool->bool)
+                                                     ((((IN) :form->(form->bool)->bool)
+                                                       (p :form))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1 :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    ((qfree :form->bool)
+                                                     (p :form))))))
+                                                (((?) :((num->term)->bool)->bool)
+                                                 (\(i :num->term).
+                                                  (((Unifies :(num->term)->(form->bool)->bool)
+                                                    (i :num->term))
+                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                     (p1 :form->bool))
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))))) [112]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_UNION]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,111;
+                                              !(P:form).
+                                                (!(p:form).
+                                                (p:form) IN
+                                                (p1:form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (i:num->term)
+                                                (p:form) =
+                                                (P:form))
+                                                ==> 
+                                                (!(p:form).
+                                                (p:form) IN
+                                                (p1':form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1'':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (\(x:num).
+                                                if 
+                                               (x:num) IN
+                                               (FVS:(form->bool)->num->bool)
+                                               (q'':form->bool)
+                                                then 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((termsubst:(num->term)->term->term)
+                                                (ri:num->term)
+                                               ((si':num->term)
+                                               (x:num)))
+                                                else 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((j:num->term) (x:num)))
+                                                (p:form) =
+                                                (P:form)) [113]
+                                              proof
+                                                let P be form;
+                                                (!(p:form).
+                                                     (p:form) IN
+                                                     (p1:form->bool)
+                                                     ==> 
+                                                     (formsubst:(num->term)->form->form)
+                                                     (i:num->term)
+                                                     (p:form) =
+                                                     (P:form))
+                                                ==> (!(p:form).
+                                                       (p:form) IN
+                                                       (p1':form->bool)
+                                                       ==> 
+                                                       (formsubst:(num->term)->form->form)
+                                                       (\(x:num).
+                                                       if 
+                                                      (x:num) IN
+                                                      (FVS:(form->bool)->num->bool)
+                                                      (q'':form->bool)
+                                                       then 
+                                                      (termsubst:(num->term)->term->term)
+                                                      (i:num->term)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (ri:num->term)
+                                                      ((si':num->term)
+                                                      (x:num)))
+                                                       else 
+                                                      (termsubst:(num->term)->term->term)
+                                                      (i:num->term)
+                                                      ((j:num->term)
+                                                      (x:num)))
+                                                       (p:form) =
+                                                       (P:form)) [114]
+                                                proof
+                                                  assume !(p:form).
+                                                             (p:form) IN
+                                                             (p1:form->bool)
+                                                             ==> 
+                                                             (formsubst:(num->term)->form->form)
+                                                             (i:num->term)
+                                                             (p:form) =
+                                                             (P:form) [115];
+                                                  !(x:form).
+                                                      (x:form) IN
+                                                      (p1':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                         if 
+                                                        (x:num) IN
+                                                        (FVS:(form->bool)->num->bool)
+                                                        (q'':form->bool)
+                                                         then 
+                                                        (termsubst:(num->term)->term->term)
+                                                        (i:num->term)
+                                                        ((termsubst:(num->term)->term->term)
+                                                         (ri:num->term)
+                                                        ((si':num->term)
+                                                        (x:num)))
+                                                         else 
+                                                        (termsubst:(num->term)->term->term)
+                                                        (i:num->term)
+                                                        ((j:num->term)
+                                                        (x:num)))
+                                                      (x:form) =
+                                                      (P:form) [116]
+                                                  proof
+                                                    let x be form;
+                                                    (formsubst:(num->term)->form->form)
+                                                    (j:num->term)
+                                                    (x:form) IN
+                                                    (p1:form->bool)
+                                                    ==> (x:form) IN
+                                                        (p':form->bool)
+                                                    ==> (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                           if 
+                                                          (x:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool)
+                                                           then 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (ri:num->term)
+                                                          ((si':num->term)
+                                                          (x:num)))
+                                                           else 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((j:num->term)
+                                                          (x:num)))
+                                                        (x:form) =
+                                                        (P:form) [117]
+                                                    proof
+                                                      assume (formsubst:(num->term)->form->form)
+                                                             (j:num->term)
+                                                             (x:form) IN
+                                                             (p1:form->bool) [118];
+                                                      assume (x:form) IN
+                                                             (p':form->bool) [119];
+                                                      !(z:num).
+                                                          (z:num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (\(x:num).
+                                                             if 
+                                                            (x:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)
+                                                             then 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri:num->term)
+                                                            ((si':num->term)
+                                                            (x:num)))
+                                                             else 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((j:num->term)
+                                                            (x:num)))
+                                                          (z:num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (j:num->term))
+                                                          (z:num) [120]
+                                                      proof
+                                                        let z be num;
+                                                        (z:num) IN
+                                                        (FV:form->num->bool)
+                                                        (x:form)
+                                                        ==> (\(x:num).
+                                                               if 
+                                                              (x:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (q'':form->bool)
+                                                               then 
+                                                              (termsubst:(num->term)->term->term)
+                                                              (i:num->term)
+                                                              ((termsubst:(num->term)->term->term)
+                                                               (ri:num->term)
+                                                              ((si':num->term)
+                                                              (x:num)))
+                                                               else 
+                                                              (termsubst:(num->term)->term->term)
+                                                              (i:num->term)
+                                                              ((j:num->term)
+                                                              (x:num)))
+                                                            (z:num) =
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (j:num->term))
+                                                            (z:num) [121]
+                                                        proof
+                                                          assume (z:num) IN
+                                                                 (FV:form->num->bool)
+                                                                 (x:form) [122];
+                                                          ?(t:num->bool).
+                                                              (?(p:form).
+                                                                 (p:form) IN
+                                                                 (p':form->bool) /\
+                                                                 (t:num->bool) =
+                                                                 (FV:form->num->bool)
+                                                                 (p:form)) /\
+                                                              (z:num) IN
+                                                              (t:num->bool) [123]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,115,119,118,122;
+                                                          (z:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (p':form->bool) [124]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVS; IN_UNIONS; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,115,119,118,122,123;
+                                                          ~((z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool) /\
+                                                            (z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (p':form->bool))
+                                                          ==> ~((z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool)) [125]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "b ==> ~(a /\\ b) ==> ~a"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,115,119,118,122,124;
+                                                          (!(x:num).
+                                                               ~((x:num) IN
+                                                                 (FVS:(form->bool)->num->bool)
+                                                                 (q'':form->bool) /\
+                                                                 (x:num) IN
+                                                                 (FVS:(form->bool)->num->bool)
+                                                                 (p':form->bool)))
+                                                          ==> ~((z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool)) [126]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "z:num")))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,115,119,118,122,125;
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool) INTER
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (p':form->bool) =
+                                                          {}
+                                                          ==> ~((z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool)) [127]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INTER; NOT_IN_EMPTY]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,115,119,118,122,126;
+                                                          ~((z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)) [128]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "FVS q'' INTER FVS p' = {}")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,122,127;
+                                                          (if (z:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (q'':form->bool)
+                                                           then (termsubst:(num->term)->term->term)
+                                                                (i:num->term)
+                                                                ((termsubst:(num->term)->term->term)
+                                                                 (ri:num->term)
+                                                                ((si':num->term)
+                                                                (z:num)))
+                                                           else (termsubst:(num->term)->term->term)
+                                                                (i:num->term)
+                                                                ((j:num->term)
+                                                                (z:num))) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (j:num->term))
+                                                          (z:num) [129]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "~(z IN FVS q'')")
+  (fun th -> REWRITE_TAC [th; o_THM])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,122,128;
+                                                        qed
+                                                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,122,129;
+                                                      qed
+                                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,121;
+                                                      !(x':num).
+                                                          (x':num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (\(x:num).
+                                                             if 
+                                                            (x:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)
+                                                             then 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri:num->term)
+                                                            ((si':num->term)
+                                                            (x:num)))
+                                                             else 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((j:num->term)
+                                                            (x:num)))
+                                                          (x':num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (j:num->term))
+                                                          (x':num) [130]
+                                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,120;
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                           if 
+                                                          (x:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool)
+                                                           then 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (ri:num->term)
+                                                          ((si':num->term)
+                                                          (x:num)))
+                                                           else 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((j:num->term)
+                                                          (x:num)))
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (j:num->term))
+                                                      (x:form) [131]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FORMSUBST_VALUATION),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,130;
+                                                      (qfree:form->bool)
+                                                      (x:form) [132]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118;
+                                                      (qfree:form->bool)
+                                                      (x:form)
+                                                      ==> (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (j:num->term)
+                                                          (x:form)) =
+                                                          (P:form) [133]
+                                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118;
+                                                      (qfree:form->bool)
+                                                      (x:form)
+                                                      ==> (formsubst:(num->term)->form->form)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (j:num->term))
+                                                          (x:form) =
+                                                          (P:form) [134]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [GSYM FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,133;
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (j:num->term))
+                                                      (x:form) =
+                                                      (P:form) [135]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "qfree x") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,132,134;
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                           if 
+                                                          (x:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool)
+                                                           then 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (ri:num->term)
+                                                          ((si':num->term)
+                                                          (x:num)))
+                                                           else 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((j:num->term)
+                                                          (x:num)))
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (j:num->term))
+                                                      (x:form) /\
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (j:num->term))
+                                                      (x:form) =
+                                                      (P:form) [136]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,131,135;
+                                                      ?(y:form).
+                                                          (formsubst:(num->term)->form->form)
+                                                          (\(x:num).
+                                                             if 
+                                                            (x:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)
+                                                             then 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri:num->term)
+                                                            ((si':num->term)
+                                                            (x:num)))
+                                                             else 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((j:num->term)
+                                                            (x:num)))
+                                                          (x:form) =
+                                                          (y:form) /\
+                                                          (y:form) =
+                                                          (P:form) [137]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "formsubst (termsubst i o j) x")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,136;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_TRANS),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,119,118,137;
+                                                    (x:form) IN
+                                                    (p':form->bool) /\
+                                                    (formsubst:(num->term)->form->form)
+                                                    (j:num->term)
+                                                    (x:form) IN
+                                                    (p1:form->bool)
+                                                    ==> (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                           if 
+                                                          (x:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool)
+                                                           then 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (ri:num->term)
+                                                          ((si':num->term)
+                                                          (x:num)))
+                                                           else 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((j:num->term)
+                                                          (x:num)))
+                                                        (x:form) =
+                                                        (P:form) [138]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,117;
+                                                    (x:form) IN
+                                                    {(x:form) | 
+                                                    (x:form) IN
+                                                    (p':form->bool) /\
+                                                    (formsubst:(num->term)->form->form)
+                                                    (j:num->term)
+                                                    (x:form) IN
+                                                    (p1:form->bool)}
+                                                    ==> (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                           if 
+                                                          (x:num) IN
+                                                          (FVS:(form->bool)->num->bool)
+                                                          (q'':form->bool)
+                                                           then 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (ri:num->term)
+                                                          ((si':num->term)
+                                                          (x:num)))
+                                                           else 
+                                                          (termsubst:(num->term)->term->term)
+                                                          (i:num->term)
+                                                          ((j:num->term)
+                                                          (x:num)))
+                                                        (x:form) =
+                                                        (P:form) [139]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,138;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p1'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,139;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,115,116;
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form))
+                                                ==> 
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form)) [140]
+                                                proof
+                                                  assume !(p:form).
+                                                             (p:form) IN
+                                                             {(~~ :form->form)
+                                                              (p:form) | 
+                                                             (p:form) IN
+                                                             (q1':form->bool)}
+                                                             ==> 
+                                                             (formsubst:(num->term)->form->form)
+                                                             (i:num->term)
+                                                             (p:form) =
+                                                             (P:form) [141];
+                                                  !(x:form).
+                                                    (x:form) IN
+                                                    {
+                                                    (~~ :form->form)
+                                                    (p:form) | 
+                                                    (p:form) IN
+                                                    (q1'':form->bool)}
+                                                    ==> 
+                                                    (formsubst:(num->term)->form->form)
+                                                    (\(x:num).
+                                                    if 
+                                                   (x:num) IN
+                                                   (FVS:(form->bool)->num->bool)
+                                                   (q'':form->bool)
+                                                    then 
+                                                   (termsubst:(num->term)->term->term)
+                                                   (i:num->term)
+                                                   ((termsubst:(num->term)->term->term)
+                                                    (ri:num->term)
+                                                   ((si':num->term)
+                                                   (x:num)))
+                                                    else 
+                                                   (termsubst:(num->term)->term->term)
+                                                   (i:num->term)
+                                                   ((j:num->term)
+                                                   (x:num)))
+                                                    (x:form) =
+                                                    (P:form) [142]
+                                                  proof
+                                                    let x be form;
+                                                    !(y:form).
+                                                      (y:form) IN
+                                                      (q1'':form->bool) /\
+                                                      (x:form) =
+                                                      (~~ :form->form)
+                                                      (y:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                      if 
+                                                     (x:num) IN
+                                                     (FVS:(form->bool)->num->bool)
+                                                     (q'':form->bool)
+                                                      then 
+                                                     (termsubst:(num->term)->term->term)
+                                                     (i:num->term)
+                                                     ((termsubst:(num->term)->term->term)
+                                                      (ri:num->term)
+                                                     ((si':num->term)
+                                                     (x:num)))
+                                                      else 
+                                                     (termsubst:(num->term)->term->term)
+                                                     (i:num->term)
+                                                     ((j:num->term)
+                                                     (x:num)))
+                                                      (x:form) =
+                                                      (P:form) [143]
+                                                    proof
+                                                      let y be form;
+                                                      !(u:form).
+                                                        (y:form) =
+                                                        ((formsubst:(num->term)->form->form)
+                                                        (si:num->term) o
+                                                        (formsubst:(num->term)->form->form)
+                                                        (ri':num->term))
+                                                        (u:form) /\
+                                                        (u:form) IN
+                                                        (q1':form->bool)
+                                                        ==> 
+                                                        (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                        if 
+                                                       (x:num) IN
+                                                       (FVS:(form->bool)->num->bool)
+                                                       (q'':form->bool)
+                                                        then 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((termsubst:(num->term)->term->term)
+                                                        (ri:num->term)
+                                                       ((si':num->term)
+                                                       (x:num)))
+                                                        else 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((j:num->term)
+                                                       (x:num)))
+                                                        (
+                                                        (~~ :form->form)
+                                                        (y:form)) =
+                                                        (P:form) [144]
+                                                      proof
+                                                        let u be form;
+                                                        (u:form) IN
+                                                        (q1':form->bool)
+                                                        ==> 
+                                                        (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                          if 
+                                                         (x:num) IN
+                                                         (FVS:(form->bool)->num->bool)
+                                                         (q'':form->bool)
+                                                          then 
+                                                         (termsubst:(num->term)->term->term)
+                                                         (i:num->term)
+                                                         ((termsubst:(num->term)->term->term)
+                                                          (ri:num->term)
+                                                         ((si':num->term)
+                                                         (x:num)))
+                                                          else 
+                                                         (termsubst:(num->term)->term->term)
+                                                         (i:num->term)
+                                                         ((j:num->term)
+                                                         (x:num)))
+                                                        ((~~ :form->form)
+                                                        (((formsubst:(num->term)->form->form)
+                                                          (si:num->term) o
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri':num->term))
+                                                        (u:form))) =
+                                                        (P:form) [145]
+                                                        proof
+                                                          assume (u:form) IN
+                                                                 (q1':form->bool) [146];
+                                                          ?(p:form).
+                                                              (p:form) IN
+                                                              (q1':form->bool) /\
+                                                              (~~ :form->form)
+                                                              (u:form) =
+                                                              (~~ :form->form)
+                                                              (p:form) [147]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146;
+                                                          (~~ :form->form)
+                                                          (u:form) IN
+                                                          {(~~ :form->form)
+                                                           (p:form) | 
+                                                          (p:form) IN
+                                                          (q1':form->bool)} [148]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,147;
+                                                          (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          ((~~ :form->form)
+                                                          (u:form)) =
+                                                          (P:form) [149]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,148;
+                                                          (qfree:form->bool)
+                                                          (u:form) [150]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; clause; IMAGE_FORMSUBST_CLAUSE; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146;
+                                                          (qfree:form->bool)
+                                                          (u:form)
+                                                          ==> 
+                                                          (formsubst:(num->term)->form->form)
+                                                          (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (si:num->term)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (ri':num->term)
+                                                          (u:form))) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          (u:form) [151]
+                                                          proof
+                                                            assume (qfree:form->bool)
+                                                                   (u:form) [152];
+                                                            !(z:num).
+                                                              (z:num) IN
+                                                              (FV:form->num->bool)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (si:num->term)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (ri':num->term)
+                                                              (u:form)))
+                                                              ==> 
+                                                              (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                              (z:num) =
+                                                              ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term))
+                                                              (z:num) [153]
+                                                            proof
+                                                              let z be num;
+                                                              (z:num) IN
+                                                              (FV:form->num->bool)
+                                                              ((formsubst:(num->term)->form->form)
+                                                               (si:num->term)
+                                                              ((formsubst:(num->term)->form->form)
+                                                               (ri':num->term)
+                                                              (u:form)))
+                                                              ==> 
+                                                              (\(x:num).
+                                                                if 
+                                                               (x:num) IN
+                                                               (FVS:(form->bool)->num->bool)
+                                                               (q'':form->bool)
+                                                                then 
+                                                               (termsubst:(num->term)->term->term)
+                                                               (i:num->term)
+                                                               ((termsubst:(num->term)->term->term)
+                                                                (ri:num->term)
+                                                               ((si':num->term)
+                                                               (x:num)))
+                                                                else 
+                                                               (termsubst:(num->term)->term->term)
+                                                               (i:num->term)
+                                                               ((j:num->term)
+                                                               (x:num)))
+                                                              (z:num) =
+                                                              ((termsubst:(num->term)->term->term)
+                                                               (i:num->term) o
+                                                               (termsubst:(num->term)->term->term)
+                                                               (ri:num->term) o
+                                                               (si':num->term))
+                                                              (z:num) [154]
+                                                              proof
+                                                                assume (z:num) IN
+                                                                       (FV:form->num->bool)
+                                                                       ((formsubst:(num->term)->form->form)
+                                                                       (si:num->term)
+                                                                       ((formsubst:(num->term)->form->form)
+                                                                       (ri':num->term)
+                                                                       (u:form))) [155];
+                                                                (u:form) IN
+                                                                (q':form->bool) [156]
+                                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155;
+                                                                !(x:form).
+                                                                  (x:form) IN
+                                                                  (q:form->bool)
+                                                                  ==> 
+                                                                  (u:form) =
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri:num->term)
+                                                                  (x:form)
+                                                                  ==> 
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri':num->term)
+                                                                  (u:form) IN
+                                                                  (q:form->bool) [157]
+                                                                proof
+                                                                  let x be form;
+                                                                  assume (x:form) IN
+                                                                         (q:form->bool) [158];
+                                                                  assume (u:form) =
+                                                                         (formsubst:(num->term)->form->form)
+                                                                         (ri:num->term)
+                                                                         (x:form) [159];
+                                                                  (qfree:form->bool)
+                                                                  (x:form) [160]
+                                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158;
+                                                                  (termsubst:(num->term)->term->term)
+                                                                  ((termsubst:(num->term)->term->term)
+                                                                   (ri':num->term) o
+                                                                   (ri:num->term)) =
+                                                                  (termsubst:(num->term)->term->term)
+                                                                  (V:num->term) [161]
+                                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [FUN_EQ_THM; GSYM TERMSUBST_TERMSUBST; TERMSUBST_TRIV]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158;
+                                                                  !(x:form).
+                                                                    (qfree:form->bool)
+                                                                    (x:form)
+                                                                    ==> 
+                                                                    (formsubst:(num->term)->form->form)
+                                                                    ((termsubst:(num->term)->term->term)
+                                                                    (ri':num->term) o
+                                                                    (ri:num->term))
+                                                                    (x:form) =
+                                                                    (formsubst:(num->term)->form->form)
+                                                                    (V:num->term)
+                                                                    (x:form) [162]
+                                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FORMSUBST_TERMSUBST_EQ]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,161;
+                                                                  !(x:form).
+                                                                    (qfree:form->bool)
+                                                                    (x:form)
+                                                                    ==> 
+                                                                    (formsubst:(num->term)->form->form)
+                                                                    (ri':num->term)
+                                                                    (
+                                                                    (formsubst:(num->term)->form->form)
+                                                                    (ri:num->term)
+                                                                    (x:form)) =
+                                                                    (formsubst:(num->term)->form->form)
+                                                                    (V:num->term)
+                                                                    (x:form) [163]
+                                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,162;
+                                                                  (qfree:form->bool)
+                                                                  (x:form)
+                                                                  ==> 
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri':num->term)
+                                                                  ((formsubst:(num->term)->form->form)
+                                                                   (ri:num->term)
+                                                                  (x:form)) =
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (V:num->term)
+                                                                  (x:form) [164]
+                                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "x:form"), (parse_term "x:form"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,163;
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri':num->term)
+                                                                  ((formsubst:(num->term)->form->form)
+                                                                   (ri:num->term)
+                                                                  (x:form)) =
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (V:num->term)
+                                                                  (x:form) [165]
+                                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "qfree x") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,160,164;
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri':num->term)
+                                                                  ((formsubst:(num->term)->form->form)
+                                                                   (ri:num->term)
+                                                                  (x:form)) IN
+                                                                  (q:form->bool) [166]
+                                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "formsubst ri' (formsubst ri x) = formsubst V x")
+  (fun th -> ASM_REWRITE_TAC [th; FORMSUBST_TRIV])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,165;
+                                                                qed
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,159,158,166;
+                                                                (?(x:form).
+                                                                  (u:form) =
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri:num->term)
+                                                                  (x:form) /\
+                                                                  (x:form) IN
+                                                                  (q:form->bool))
+                                                                ==> 
+                                                                (formsubst:(num->term)->form->form)
+                                                                (ri':num->term)
+                                                                (u:form) IN
+                                                                (q:form->bool) [167]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "x:form") STRIP_ASSUME_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,157;
+                                                                (u:form) IN
+                                                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                (ri:num->term))
+                                                                (q:form->bool)
+                                                                ==> 
+                                                                (formsubst:(num->term)->form->form)
+                                                                (ri':num->term)
+                                                                (u:form) IN
+                                                                (q:form->bool) [168]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,167;
+                                                                (u:form) IN
+                                                                (q':form->bool)
+                                                                ==> 
+                                                                (formsubst:(num->term)->form->form)
+                                                                (ri':num->term)
+                                                                (u:form) IN
+                                                                (q:form->bool) [169]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "q'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,168;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (ri':num->term)
+                                                                (u:form) IN
+                                                                (q:form->bool) [170]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "u:form IN q'") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,156,169;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) =
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) /\
+                                                                (formsubst:(num->term)->form->form)
+                                                                (ri':num->term)
+                                                                (u:form) IN
+                                                                (q:form->bool) [171]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,170;
+                                                                ?(x:form).
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (si:num->term)
+                                                                  (
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (ri':num->term)
+                                                                  (u:form)) =
+                                                                  (formsubst:(num->term)->form->form)
+                                                                  (si:num->term)
+                                                                  (x:form) /\
+                                                                  (x:form) IN
+                                                                  (q:form->bool) [172]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "formsubst ri' u")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,171;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) IN
+                                                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                (si:num->term))
+                                                                (q:form->bool) [173]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,172;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) IN
+                                                                (q'':form->bool) [174]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "q''"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,173;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) IN
+                                                                (q'':form->bool)
+                                                                ==> 
+                                                                (?(t:num->bool).
+                                                                  (?(p:form).
+                                                                  (p:form) IN
+                                                                  (q'':form->bool) /\
+                                                                  (t:num->bool) =
+                                                                  (FV:form->num->bool)
+                                                                  (p:form)) /\
+                                                                  (z:num) IN
+                                                                  (t:num->bool)) [175]
+                                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155;
+                                                                (formsubst:(num->term)->form->form)
+                                                                (si:num->term)
+                                                                ((formsubst:(num->term)->form->form)
+                                                                 (ri':num->term)
+                                                                (u:form)) IN
+                                                                (q'':form->bool)
+                                                                ==> 
+                                                                (z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool) [176]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVS; IN_UNIONS; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,175;
+                                                                (z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool) [177]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(formsubst si (formsubst ri' u)) IN q''") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,174,176;
+                                                                (if 
+                                                                (z:num) IN
+                                                                (FVS:(form->bool)->num->bool)
+                                                                (q'':form->bool)
+                                                                 then 
+                                                                (termsubst:(num->term)->term->term)
+                                                                (i:num->term)
+                                                                ((termsubst:(num->term)->term->term)
+                                                                 (ri:num->term)
+                                                                ((si':num->term)
+                                                                (z:num)))
+                                                                 else 
+                                                                (termsubst:(num->term)->term->term)
+                                                                (i:num->term)
+                                                                ((j:num->term)
+                                                                (z:num))) =
+                                                                (termsubst:(num->term)->term->term)
+                                                                (i:num->term)
+                                                                ((termsubst:(num->term)->term->term)
+                                                                 (ri:num->term)
+                                                                ((si':num->term)
+                                                                (z:num))) [178]
+                                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "z IN FVS q''") (fun th -> REWRITE_TAC [th])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,177;
+                                                              qed
+                                                                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,155,178;
+                                                            qed
+                                                              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,154;
+                                                            !(x:num).
+                                                              (x:num) IN
+                                                              (FV:form->num->bool)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (si:num->term)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (ri':num->term)
+                                                              (u:form)))
+                                                              ==> 
+                                                              (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                              (x:num) =
+                                                              ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term))
+                                                              (x:num) [179]
+                                                              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,153;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (ri:num->term) o
+                                                             (si':num->term))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) [180]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FORMSUBST_VALUATION),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,179;
+                                                            ((((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term)) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (si':num->term)) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (si:num->term)) o
+                                                            (termsubst:(num->term)->term->term)
+                                                            (ri':num->term) =
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term) [181]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [FUN_EQ_THM; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146;
+                                                            (termsubst:(num->term)->term->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              ((termsubst:(num->term)->term->term)
+                                                              ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (ri:num->term)) o
+                                                              (si':num->term)) o
+                                                              (si:num->term)) o
+                                                             (ri':num->term)) =
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term) [182]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [TERMSUBST_TERMSUBST_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,181;
+                                                            (termsubst:(num->term)->term->term)
+                                                            (((termsubst:(num->term)->term->term)
+                                                              (((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term)) o
+                                                              (si':num->term)) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (si:num->term)) o
+                                                             (ri':num->term)) =
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term) [183]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM TERMSUBST_TERMSUBST_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,182;
+                                                            (termsubst:(num->term)->term->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term)) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (si:num->term) o
+                                                             (ri':num->term)) =
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term) [184]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_ASSOC]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,183;
+                                                            !(u:form).
+                                                              (qfree:form->bool)
+                                                              (u:form)
+                                                              ==> 
+                                                              (formsubst:(num->term)->form->form)
+                                                              ((termsubst:(num->term)->term->term)
+                                                              ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term)) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (si:num->term) o
+                                                              (ri':num->term))
+                                                              (u:form) =
+                                                              (formsubst:(num->term)->form->form)
+                                                              (i:num->term)
+                                                              (u:form) [185]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FORMSUBST_TERMSUBST_EQ]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,184;
+                                                            (qfree:form->bool)
+                                                            (u:form)
+                                                            ==> 
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term)) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (si:num->term) o
+                                                             (ri':num->term))
+                                                            (u:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (i:num->term)
+                                                            (u:form) [186]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "u:form"), (parse_term "u:form"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,185;
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (i:num->term) o
+                                                              (termsubst:(num->term)->term->term)
+                                                              (ri:num->term) o
+                                                              (si':num->term)) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (si:num->term) o
+                                                             (ri':num->term))
+                                                            (u:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (i:num->term)
+                                                            (u:form) [187]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "qfree u")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,186;
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (ri:num->term) o
+                                                             (si':num->term))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (i:num->term)
+                                                            (u:form) [188]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,187;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (ri:num->term) o
+                                                             (si':num->term))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) /\
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (ri:num->term) o
+                                                             (si':num->term))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (i:num->term)
+                                                            (u:form) [189]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,180,188;
+                                                            ?(y:form).
+                                                              (formsubst:(num->term)->form->form)
+                                                              (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (si:num->term)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (ri':num->term)
+                                                              (u:form))) =
+                                                              (y:form) /\
+                                                              (y:form) =
+                                                              (formsubst:(num->term)->form->form)
+                                                              (i:num->term)
+                                                              (u:form) [190]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "formsubst (termsubst i o termsubst ri o si')\n                          (formsubst si (formsubst ri' u))")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,189;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (\(x:num).
+                                                              if 
+                                                             (x:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)
+                                                              then 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((termsubst:(num->term)->term->term)
+                                                              (ri:num->term)
+                                                             ((si':num->term)
+                                                             (x:num)))
+                                                              else 
+                                                             (termsubst:(num->term)->term->term)
+                                                             (i:num->term)
+                                                             ((j:num->term)
+                                                             (x:num)))
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            (u:form))) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (i:num->term)
+                                                            (u:form) [191]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_TRANS),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,190;
+                                                          qed
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,152,191;
+                                                          (formsubst:(num->term)->form->form)
+                                                          (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (si:num->term)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (ri':num->term)
+                                                          (u:form))) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          (u:form) [192]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "qfree u") ASSUME_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,150,151;
+                                                          (formsubst:(num->term)->form->form)
+                                                          (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          (((formsubst:(num->term)->form->form)
+                                                            (si:num->term) o
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term))
+                                                          (u:form)) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          (u:form) [193]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,192;
+                                                          (~~ :form->form)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          (((formsubst:(num->term)->form->form)
+                                                            (si:num->term) o
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term))
+                                                          (u:form))) =
+                                                          (~~ :form->form)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (i:num->term)
+                                                          (u:form)) [194]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,193;
+                                                          (~~ :form->form)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          (((formsubst:(num->term)->form->form)
+                                                            (si:num->term) o
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term))
+                                                          (u:form))) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (i:num->term)
+                                                          ((~~ :form->form)
+                                                          (u:form)) [195]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,194;
+                                                          (~~ :form->form)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (\(x:num).
+                                                            if 
+                                                           (x:num) IN
+                                                           (FVS:(form->bool)->num->bool)
+                                                           (q'':form->bool)
+                                                            then 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((termsubst:(num->term)->term->term)
+                                                            (ri:num->term)
+                                                           ((si':num->term)
+                                                           (x:num)))
+                                                            else 
+                                                           (termsubst:(num->term)->term->term)
+                                                           (i:num->term)
+                                                           ((j:num->term)
+                                                           (x:num)))
+                                                          (((formsubst:(num->term)->form->form)
+                                                            (si:num->term) o
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term))
+                                                          (u:form))) =
+                                                          (P:form) [196]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "formsubst i (~~u) = P") ((o) SUBST1_TAC SYM)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,149,195;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,146,196;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 SUBST_ALL_TAC MP_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,145;
+                                                      !(x:form).
+                                                        (y:form) =
+                                                        ((formsubst:(num->term)->form->form)
+                                                        (si:num->term) o
+                                                        (formsubst:(num->term)->form->form)
+                                                        (ri':num->term))
+                                                        (x:form) /\
+                                                        (x:form) IN
+                                                        (q1':form->bool)
+                                                        ==> 
+                                                        (formsubst:(num->term)->form->form)
+                                                        (\(x:num).
+                                                        if 
+                                                       (x:num) IN
+                                                       (FVS:(form->bool)->num->bool)
+                                                       (q'':form->bool)
+                                                        then 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((termsubst:(num->term)->term->term)
+                                                        (ri:num->term)
+                                                       ((si':num->term)
+                                                       (x:num)))
+                                                        else 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((j:num->term)
+                                                       (x:num)))
+                                                        (
+                                                        (~~ :form->form)
+                                                        (y:form)) =
+                                                        (P:form) [197]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,144;
+                                                      (y:form) IN
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      ((formsubst:(num->term)->form->form)
+                                                       (si:num->term) o
+                                                       (formsubst:(num->term)->form->form)
+                                                       (ri':num->term))
+                                                      (q1':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                        if 
+                                                       (x:num) IN
+                                                       (FVS:(form->bool)->num->bool)
+                                                       (q'':form->bool)
+                                                        then 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((termsubst:(num->term)->term->term)
+                                                        (ri:num->term)
+                                                       ((si':num->term)
+                                                       (x:num)))
+                                                        else 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((j:num->term)
+                                                       (x:num)))
+                                                      ((~~ :form->form)
+                                                      (y:form)) =
+                                                      (P:form) [198]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; LEFT_IMP_EXISTS_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,197;
+                                                      (y:form) IN
+                                                      (q1'':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                        if 
+                                                       (x:num) IN
+                                                       (FVS:(form->bool)->num->bool)
+                                                       (q'':form->bool)
+                                                        then 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((termsubst:(num->term)->term->term)
+                                                        (ri:num->term)
+                                                       ((si':num->term)
+                                                       (x:num)))
+                                                        else 
+                                                       (termsubst:(num->term)->term->term)
+                                                       (i:num->term)
+                                                       ((j:num->term)
+                                                       (x:num)))
+                                                      ((~~ :form->form)
+                                                      (y:form)) =
+                                                      (P:form) [199]
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "q1''"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,198;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC SUBST_ALL_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,199;
+                                                    !(p:form).
+                                                      (p:form) IN
+                                                      (q1'':form->bool) /\
+                                                      (x:form) =
+                                                      (~~ :form->form)
+                                                      (p:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (\(x:num).
+                                                      if 
+                                                     (x:num) IN
+                                                     (FVS:(form->bool)->num->bool)
+                                                     (q'':form->bool)
+                                                      then 
+                                                     (termsubst:(num->term)->term->term)
+                                                     (i:num->term)
+                                                     ((termsubst:(num->term)->term->term)
+                                                      (ri:num->term)
+                                                     ((si':num->term)
+                                                     (x:num)))
+                                                      else 
+                                                     (termsubst:(num->term)->term->term)
+                                                     (i:num->term)
+                                                     ((j:num->term)
+                                                     (x:num)))
+                                                      (x:form) =
+                                                      (P:form) [200]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,143;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_ELIM_THM; LEFT_IMP_EXISTS_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,200;
+                                                  !(p:form).
+                                                    (p:form) IN
+                                                    {
+                                                    (~~ :form->form)
+                                                    (p:form) | 
+                                                    (p:form) IN
+                                                    (q1'':form->bool)}
+                                                    ==> 
+                                                    (formsubst:(num->term)->form->form)
+                                                    (\(x:num).
+                                                    if 
+                                                   (x:num) IN
+                                                   (FVS:(form->bool)->num->bool)
+                                                   (q'':form->bool)
+                                                    then 
+                                                   (termsubst:(num->term)->term->term)
+                                                   (i:num->term)
+                                                   ((termsubst:(num->term)->term->term)
+                                                    (ri:num->term)
+                                                   ((si':num->term)
+                                                   (x:num)))
+                                                    else 
+                                                   (termsubst:(num->term)->term->term)
+                                                   (i:num->term)
+                                                   ((j:num->term)
+                                                   (x:num)))
+                                                    (p:form) =
+                                                    (P:form) [201]
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,142;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,141,201;
+                                                ((!(p:form).
+                                                  (p:form) IN
+                                                  (p1:form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form))
+                                                 ==> 
+                                                 (!(p:form).
+                                                  (p:form) IN
+                                                  (p1':form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form))) /\
+                                                ((!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form))
+                                                 ==> 
+                                                 (!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form))) [202]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,114,140;
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  (p1:form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form)) /\
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form))
+                                                ==> 
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  (p1':form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form)) /\
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form)) [203]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (TAUT (parse_term "(a ==> a') /\\ (b ==> b') ==> a /\\ b ==> a' /\\ b'"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,202;
+                                                (!(p:form).
+                                                  ((p:form) IN
+                                                  (p1:form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form)) /\
+                                                  ((p:form) IN
+                                                  {(~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form)))
+                                                ==> 
+                                                (!(p:form).
+                                                  ((p:form) IN
+                                                  (p1':form->bool)
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form)) /\
+                                                  ((p:form) IN
+                                                  {(~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form))) [204]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_AND_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,203;
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  (p1:form->bool) \/
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (p:form) =
+                                                  (P:form))
+                                                ==> 
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  (p1':form->bool) \/
+                                                  (p:form) IN
+                                                  {
+                                                  (~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}
+                                                  ==> 
+                                                  (formsubst:(num->term)->form->form)
+                                                  (\(x:num).
+                                                  if 
+                                                 (x:num) IN
+                                                 (FVS:(form->bool)->num->bool)
+                                                 (q'':form->bool)
+                                                  then 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((termsubst:(num->term)->term->term)
+                                                  (ri:num->term)
+                                                 ((si':num->term)
+                                                 (x:num)))
+                                                  else 
+                                                 (termsubst:(num->term)->term->term)
+                                                 (i:num->term)
+                                                 ((j:num->term)
+                                                 (x:num)))
+                                                  (p:form) =
+                                                  (P:form)) [205]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [TAUT (parse_term "(a \\/ b ==> c) <=> (a ==> c) /\\ (b ==> c)")]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,204;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,205;
+                                              !(q:form).
+                                                (!(p:form).
+                                                (p:form) IN
+                                                (p1:form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (i:num->term)
+                                                (p:form) =
+                                                (q:form))
+                                                ==> 
+                                                (!(p:form).
+                                                (p:form) IN
+                                                (p1':form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1'':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (\(x:num).
+                                                if 
+                                               (x:num) IN
+                                               (FVS:(form->bool)->num->bool)
+                                               (q'':form->bool)
+                                                then 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((termsubst:(num->term)->term->term)
+                                                (ri:num->term)
+                                               ((si':num->term)
+                                               (x:num)))
+                                                else 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((j:num->term) (x:num)))
+                                                (p:form) =
+                                                (q:form)) [206]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "P:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,113;
+                                              (?(q:form).
+                                                !(p:form).
+                                                (p:form) IN
+                                                (p1:form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (i:num->term)
+                                                (p:form) =
+                                                (q:form))
+                                              ==> 
+                                              (?(q:form).
+                                                !(p:form).
+                                                (p:form) IN
+                                                (p1':form->bool) UNION
+                                                {
+                                                (~~ :form->form)
+                                                (p:form) | 
+                                                (p:form) IN
+                                                (q1'':form->bool)}
+                                                ==> 
+                                                (formsubst:(num->term)->form->form)
+                                                (\(x:num).
+                                                if 
+                                               (x:num) IN
+                                               (FVS:(form->bool)->num->bool)
+                                               (q'':form->bool)
+                                                then 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((termsubst:(num->term)->term->term)
+                                                (ri:num->term)
+                                               ((si':num->term)
+                                               (x:num)))
+                                                else 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((j:num->term) (x:num)))
+                                                (p:form) =
+                                                (q:form)) [207]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,206;
+                                              ((((==>) :bool->bool->bool)
+                                                (((Unifies :(num->term)->(form->bool)->bool)
+                                                  ((mgu :(form->bool)->num->term)
+                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                     (p1 :form->bool))
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))
+                                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                   (p1 :form->bool))
+                                                  ((GSPEC :(form->bool)->form->bool)
+                                                   (\(v :form).
+                                                    (((?) :(form->bool)->bool)
+                                                     (\(p :form).
+                                                      ((((SETSPEC :form->bool->form->bool)
+                                                         (v :form))
+                                                        ((((IN) :form->(form->bool)->bool)
+                                                          (p :form))
+                                                         (q1' :form->bool)))
+                                                       ((~~ :form->form)
+                                                        (p :form))))))))))
+                                               (((Unifies :(num->term)->(form->bool)->bool)
+                                                 (\(x :num).
+                                                  ((((COND :bool->term->term->term)
+                                                     ((((IN) :num->(num->bool)->bool)
+                                                       (x :num))
+                                                      ((FVS :(form->bool)->num->bool)
+                                                       (q'' :form->bool))))
+                                                    (((termsubst :(num->term)->term->term)
+                                                      (i :num->term))
+                                                     (((termsubst :(num->term)->term->term)
+                                                       (ri :num->term))
+                                                      ((si' :num->term)
+                                                       (x :num)))))
+                                                   (((termsubst :(num->term)->term->term)
+                                                     (i :num->term))
+                                                    ((j :num->term)
+                                                     (x :num))))))
+                                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                  (p1' :form->bool))
+                                                 ((GSPEC :(form->bool)->form->bool)
+                                                  (\(v :form).
+                                                   (((?) :(form->bool)->bool)
+                                                    (\(p :form).
+                                                     ((((SETSPEC :form->bool->form->bool)
+                                                        (v :form))
+                                                       ((((IN) :form->(form->bool)->bool)
+                                                         (p :form))
+                                                        (q1'' :form->bool)))
+                                                      ((~~ :form->form)
+                                                       (p :form)))))))))) [208]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [UNIFIES]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,207;
+                                              ((((==>) :bool->bool->bool)
+                                                ((((/\) :bool->bool->bool)
+                                                  (((Unifies :(num->term)->(form->bool)->bool)
+                                                    ((mgu :(form->bool)->num->term)
+                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                       (p1 :form->bool))
+                                                      ((GSPEC :(form->bool)->form->bool)
+                                                       (\(v :form).
+                                                        (((?) :(form->bool)->bool)
+                                                         (\(p :form).
+                                                          ((((SETSPEC :form->bool->form->bool)
+                                                             (v :form))
+                                                            ((((IN) :form->(form->bool)->bool)
+                                                              (p :form))
+                                                             (q1' :form->bool)))
+                                                           ((~~ :form->form)
+                                                            (p :form))))))))))
+                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                     (p1 :form->bool))
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))
+                                                 (((!) :((num->term)->bool)->bool)
+                                                  (\(i :num->term).
+                                                   ((((==>) :bool->bool->bool)
+                                                     (((Unifies :(num->term)->(form->bool)->bool)
+                                                       (i :num->term))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1 :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    (((!) :(form->bool)->bool)
+                                                     (\(p :form).
+                                                      ((((==>) :bool->bool->bool)
+                                                        ((qfree :form->bool)
+                                                         (p :form)))
+                                                       ((((=) :form->form->bool)
+                                                         (((formsubst :(num->term)->form->form)
+                                                           (i :num->term))
+                                                          (p :form)))
+                                                        (((formsubst :(num->term)->form->form)
+                                                          (i :num->term))
+                                                         (((formsubst :(num->term)->form->form)
+                                                           ((mgu :(form->bool)->num->term)
+                                                            ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                              (p1 :form->bool))
+                                                             ((GSPEC :(form->bool)->form->bool)
+                                                              (\(v :form).
+                                                               (((?) :(form->bool)->bool)
+                                                                (\(p :form).
+                                                                ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                                (q1' :form->bool)))
+                                                                ((~~ :form->form)
+                                                                (p :form))))))))))
+                                                          (p :form))))))))))))
+                                               (((Unifies :(num->term)->(form->bool)->bool)
+                                                 (\(x :num).
+                                                  ((((COND :bool->term->term->term)
+                                                     ((((IN) :num->(num->bool)->bool)
+                                                       (x :num))
+                                                      ((FVS :(form->bool)->num->bool)
+                                                       (q'' :form->bool))))
+                                                    (((termsubst :(num->term)->term->term)
+                                                      (i :num->term))
+                                                     (((termsubst :(num->term)->term->term)
+                                                       (ri :num->term))
+                                                      ((si' :num->term)
+                                                       (x :num)))))
+                                                   (((termsubst :(num->term)->term->term)
+                                                     (i :num->term))
+                                                    ((j :num->term)
+                                                     (x :num))))))
+                                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                  (p1' :form->bool))
+                                                 ((GSPEC :(form->bool)->form->bool)
+                                                  (\(v :form).
+                                                   (((?) :(form->bool)->bool)
+                                                    (\(p :form).
+                                                     ((((SETSPEC :form->bool->form->bool)
+                                                        (v :form))
+                                                       ((((IN) :form->(form->bool)->bool)
+                                                         (p :form))
+                                                        (q1'' :form->bool)))
+                                                      ((~~ :form->form)
+                                                       (p :form)))))))))) [209]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT1)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,208;
+                                              ((((==>) :bool->bool->bool)
+                                                ((((==>) :bool->bool->bool)
+                                                  ((((/\) :bool->bool->bool)
+                                                    ((FINITE :(form->bool)->bool)
+                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                       (p1 :form->bool))
+                                                      ((GSPEC :(form->bool)->form->bool)
+                                                       (\(v :form).
+                                                        (((?) :(form->bool)->bool)
+                                                         (\(p :form).
+                                                          ((((SETSPEC :form->bool->form->bool)
+                                                             (v :form))
+                                                            ((((IN) :form->(form->bool)->bool)
+                                                              (p :form))
+                                                             (q1' :form->bool)))
+                                                           ((~~ :form->form)
+                                                            (p :form))))))))))
+                                                   ((((/\) :bool->bool->bool)
+                                                     (((!) :(form->bool)->bool)
+                                                      (\(p :form).
+                                                       ((((==>) :bool->bool->bool)
+                                                         ((((IN) :form->(form->bool)->bool)
+                                                           (p :form))
+                                                          ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                            (p1 :form->bool))
+                                                           ((GSPEC :(form->bool)->form->bool)
+                                                            (\(v :form).
+                                                             (((?) :(form->bool)->bool)
+                                                              (\(p :form).
+                                                               ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                                (q1' :form->bool)))
+                                                                ((~~ :form->form)
+                                                                (p :form))))))))))
+                                                        ((qfree :form->bool)
+                                                         (p :form))))))
+                                                    (((?) :((num->term)->bool)->bool)
+                                                     (\(i :num->term).
+                                                      (((Unifies :(num->term)->(form->bool)->bool)
+                                                        (i :num->term))
+                                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                         (p1 :form->bool))
+                                                        ((GSPEC :(form->bool)->form->bool)
+                                                         (\(v :form).
+                                                          (((?) :(form->bool)->bool)
+                                                           (\(p :form).
+                                                            ((((SETSPEC :form->bool->form->bool)
+                                                               (v :form))
+                                                              ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                               (q1' :form->bool)))
+                                                             ((~~ :form->form)
+                                                              (p :form))))))))))))))
+                                                 ((((/\) :bool->bool->bool)
+                                                   (((Unifies :(num->term)->(form->bool)->bool)
+                                                     ((mgu :(form->bool)->num->term)
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1 :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                      (p1 :form->bool))
+                                                     ((GSPEC :(form->bool)->form->bool)
+                                                      (\(v :form).
+                                                       (((?) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((SETSPEC :form->bool->form->bool)
+                                                            (v :form))
+                                                           ((((IN) :form->(form->bool)->bool)
+                                                             (p :form))
+                                                            (q1' :form->bool)))
+                                                          ((~~ :form->form)
+                                                           (p :form))))))))))
+                                                  (((!) :((num->term)->bool)->bool)
+                                                   (\(i :num->term).
+                                                    ((((==>) :bool->bool->bool)
+                                                      (((Unifies :(num->term)->(form->bool)->bool)
+                                                        (i :num->term))
+                                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                         (p1 :form->bool))
+                                                        ((GSPEC :(form->bool)->form->bool)
+                                                         (\(v :form).
+                                                          (((?) :(form->bool)->bool)
+                                                           (\(p :form).
+                                                            ((((SETSPEC :form->bool->form->bool)
+                                                               (v :form))
+                                                              ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                               (q1' :form->bool)))
+                                                             ((~~ :form->form)
+                                                              (p :form))))))))))
+                                                     (((!) :(form->bool)->bool)
+                                                      (\(p :form).
+                                                       ((((==>) :bool->bool->bool)
+                                                         ((qfree :form->bool)
+                                                          (p :form)))
+                                                        ((((=) :form->form->bool)
+                                                          (((formsubst :(num->term)->form->form)
+                                                            (i :num->term))
+                                                           (p :form)))
+                                                         (((formsubst :(num->term)->form->form)
+                                                           (i :num->term))
+                                                          (((formsubst :(num->term)->form->form)
+                                                            ((mgu :(form->bool)->num->term)
+                                                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                               (p1 :form->bool))
+                                                              ((GSPEC :(form->bool)->form->bool)
+                                                               (\(v :form).
+                                                                (((?) :(form->bool)->bool)
+                                                                (\(p :form).
+                                                                ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                                (q1' :form->bool)))
+                                                                ((~~ :form->form)
+                                                                (p :form))))))))))
+                                                           (p :form)))))))))))))
+                                               (((Unifies :(num->term)->(form->bool)->bool)
+                                                 (\(x :num).
+                                                  ((((COND :bool->term->term->term)
+                                                     ((((IN) :num->(num->bool)->bool)
+                                                       (x :num))
+                                                      ((FVS :(form->bool)->num->bool)
+                                                       (q'' :form->bool))))
+                                                    (((termsubst :(num->term)->term->term)
+                                                      (i :num->term))
+                                                     (((termsubst :(num->term)->term->term)
+                                                       (ri :num->term))
+                                                      ((si' :num->term)
+                                                       (x :num)))))
+                                                   (((termsubst :(num->term)->term->term)
+                                                     (i :num->term))
+                                                    ((j :num->term)
+                                                     (x :num))))))
+                                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                  (p1' :form->bool))
+                                                 ((GSPEC :(form->bool)->form->bool)
+                                                  (\(v :form).
+                                                   (((?) :(form->bool)->bool)
+                                                    (\(p :form).
+                                                     ((((SETSPEC :form->bool->form->bool)
+                                                        (v :form))
+                                                       ((((IN) :form->(form->bool)->bool)
+                                                         (p :form))
+                                                        (q1'' :form->bool)))
+                                                      ((~~ :form->form)
+                                                       (p :form)))))))))) [210]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,112,209;
+                                              (Unifies:(num->term)->(form->bool)->bool)
+                                              (\(x:num).
+                                                if 
+                                               (x:num) IN
+                                               (FVS:(form->bool)->num->bool)
+                                               (q'':form->bool)
+                                                then 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((termsubst:(num->term)->term->term)
+                                                (ri:num->term)
+                                               ((si':num->term)
+                                               (x:num)))
+                                                else 
+                                               (termsubst:(num->term)->term->term)
+                                               (i:num->term)
+                                               ((j:num->term) (x:num)))
+                                              ((p1':form->bool) UNION
+                                               {(~~ :form->form)
+                                                (p:form) | 
+                                               (p:form) IN
+                                               (q1'':form->bool)}) [211]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "p1 UNION {~~ p | p IN q1'}") MGU)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,210;
+                                              (Unifies:(num->term)->(form->bool)->bool)
+                                              (i':num->term)
+                                              ((p1':form->bool) UNION
+                                               {(~~ :form->form)
+                                                (p:form) | 
+                                               (p:form) IN
+                                               (q1'':form->bool)}) [212]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_THEN
+  (parse_term
+     "(\\x. if x IN FVS q''\n            then termsubst i (termsubst ri (si' x))\n            else termsubst i (j x)) =\n       i'")
+  ((o) SUBST_ALL_TAC SYM)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,211;
+                                              (Unifies:(num->term)->(form->bool)->bool)
+                                              (i':num->term)
+                                              ((p1':form->bool) UNION
+                                               {(~~ :form->form)
+                                                (p:form) | 
+                                               (p:form) IN
+                                               (q1'':form->bool)})
+                                              ==> 
+                                              (?(r':form->bool).
+                                                (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                                (r':form->bool)
+                                                ((p':form->bool),
+                                                (q:form->bool)) /\
+                                                (?(i:num->term).
+                                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                (
+                                                (formsubst:(num->term)->form->form)
+                                                (i:num->term))
+                                                (r':form->bool) SUBSET
+                                                (r:form->bool))) [213]
+                                              proof
+                                                assume (Unifies:(num->term)->(form->bool)->bool)
+                                                       (i':num->term)
+                                                       ((p1':form->bool) UNION
+                                                        {(~~ :form->form)
+                                                         (p:form) | 
+                                                        (p:form) IN
+                                                        (q1'':form->bool)}) [214];
+                                                !(x:form).
+                                                  (?(p:form).
+                                                  (p:form) IN
+                                                  (q1'':form->bool) /\
+                                                  (x:form) =
+                                                  (~~ :form->form)
+                                                  (p:form)) =
+                                                  (?(x':form).
+                                                  (x:form) =
+                                                  (~~ :form->form)
+                                                  (x':form) /\
+                                                  (x':form) IN
+                                                  (q1'':form->bool)) [215]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214;
+                                                {(~~ :form->form)
+                                                 (p:form) | 
+                                                (p:form) IN
+                                                (q1'':form->bool)} =
+                                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                (~~ :form->form)
+                                                (q1'':form->bool) [216]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,215;
+                                                {(x:form) | 
+                                                (x:form) IN
+                                                (p':form->bool) /\
+                                                (formsubst:(num->term)->form->form)
+                                                (j:num->term)
+                                                (x:form) IN
+                                                (p1:form->bool)} SUBSET
+                                                (p':form->bool) [217]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [SUBSET; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214;
+                                                (p1':form->bool) SUBSET
+                                                (p':form->bool) [218]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p1'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,217;
+                                                (FINITE:(form->bool)->bool)
+                                                (p1':form->bool) [219]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "p1':form->bool SUBSET p'")
+  (fun th -> ASM_MESON_TAC [th; FINITE_SUBSET; clause; QFREE_LITERAL])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,218;
+                                                (FINITE:(form->bool)->bool)
+                                                ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                 (~~ :form->form)
+                                                (q1'':form->bool)) [220]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [FINITE_SUBSET; clause; IMAGE_FORMSUBST_CLAUSE; IMAGE_o; FINITE_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214;
+                                                (FINITE:(form->bool)->bool)
+                                                (p1':form->bool) /\
+                                                (FINITE:(form->bool)->bool)
+                                                ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                 (~~ :form->form)
+                                                (q1'':form->bool)) [221]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,219,220;
+                                                !(p'':form).
+                                                  (formsubst:(num->term)->form->form)
+                                                  (j:num->term)
+                                                  (p'':form) IN
+                                                  (p1:form->bool)
+                                                  ==> 
+                                                  (p'':form) IN
+                                                  (p':form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p'':form) [222]
+                                                proof
+                                                  let p'' be form;
+                                                  assume (formsubst:(num->term)->form->form)
+                                                         (j:num->term)
+                                                         (p'':form) IN
+                                                         (p1:form->bool) [223];
+                                                  assume (p'':form) IN
+                                                         (p':form->bool) [224];
+                                                  (qfree:form->bool)
+                                                  (p'':form) [225]
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; SUBSET; QFREE_LITERAL; IMAGE_FORMSUBST_CLAUSE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,224,223;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,224,223,225;
+                                                !(x:form) 
+                                                  (p'':form).
+                                                  (x:form) IN
+                                                  (q1'':form->bool)
+                                                  ==> 
+                                                  (p'':form) =
+                                                  (~~ :form->form)
+                                                  (x:form)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p'':form) [226]
+                                                proof
+                                                  let x p'' be form;
+                                                  assume (x:form) IN
+                                                         (q1'':form->bool) [227];
+                                                  assume (p'':form) =
+                                                         (~~ :form->form)
+                                                         (x:form) [228];
+                                                  (qfree:form->bool)
+                                                  (x:form) [229]
+                                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; SUBSET; QFREE_LITERAL; IMAGE_FORMSUBST_CLAUSE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,228,227;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,228,227,229;
+                                                !(p:form).
+                                                  (p:form) IN
+                                                  (p':form->bool) /\
+                                                  (formsubst:(num->term)->form->form)
+                                                  (j:num->term)
+                                                  (p:form) IN
+                                                  (p1:form->bool) \/
+                                                  (?(x:form).
+                                                  (p:form) =
+                                                  (~~ :form->form)
+                                                  (x:form) /\
+                                                  (x:form) IN
+                                                  (q1'':form->bool))
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form) [230]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,222,226;
+                                                !(p:form).
+                                                  (p:form) IN
+                                                  {
+                                                  (x:form) | 
+                                                  (x:form) IN
+                                                  (p':form->bool) /\
+                                                  (formsubst:(num->term)->form->form)
+                                                  (j:num->term)
+                                                  (x:form) IN
+                                                  (p1:form->bool)} UNION
+                                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (~~ :form->form)
+                                                  (q1'':form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form) [231]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION; IN_IMAGE; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,230;
+                                                !(p:form).
+                                                  (p:form) IN
+                                                  (p1':form->bool) UNION
+                                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (~~ :form->form)
+                                                  (q1'':form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form) [232]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p1'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,231;
+                                                ((FINITE:(form->bool)->bool)
+                                                 (p1':form->bool) /\
+                                                 (FINITE:(form->bool)->bool)
+                                                 ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (~~ :form->form)
+                                                 (q1'':form->bool))) /\
+                                                (!(p:form).
+                                                  (p:form) IN
+                                                  (p1':form->bool) UNION
+                                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (~~ :form->form)
+                                                  (q1'':form->bool)
+                                                  ==> 
+                                                  (qfree:form->bool)
+                                                  (p:form)) [233]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,221,232;
+                                                ((((/\) :bool->bool->bool)
+                                                  ((((/\) :bool->bool->bool)
+                                                    ((FINITE :(form->bool)->bool)
+                                                     (p1' :form->bool)))
+                                                   ((FINITE :(form->bool)->bool)
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1'' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))
+                                                 (((!) :(form->bool)->bool)
+                                                  (\(p :form).
+                                                   ((((==>) :bool->bool->bool)
+                                                     ((((IN) :form->(form->bool)->bool)
+                                                       (p :form))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1' :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1'' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    ((qfree :form->bool)
+                                                     (p :form)))))) [234]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "{~~p | p IN q1''} = IMAGE (~~) q1''") SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,216,233;
+                                                ((((/\) :bool->bool->bool)
+                                                  ((FINITE :(form->bool)->bool)
+                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                     (p1' :form->bool))
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1'' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))
+                                                 (((!) :(form->bool)->bool)
+                                                  (\(p :form).
+                                                   ((((==>) :bool->bool->bool)
+                                                     ((((IN) :form->(form->bool)->bool)
+                                                       (p :form))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1' :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1'' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    ((qfree :form->bool)
+                                                     (p :form)))))) [235]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_UNION]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,234;
+                                                (Unifies:(num->term)->(form->bool)->bool)
+                                                (i':num->term)
+                                                ((p1':form->bool) UNION
+                                                 {(~~ :form->form)
+                                                  (p:form) | 
+                                                 (p:form) IN
+                                                 (q1'':form->bool)}) [236]
+                                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214;
+                                                ?(i:num->term).
+                                                  (Unifies:(num->term)->(form->bool)->bool)
+                                                  (i:num->term)
+                                                  ((p1':form->bool) UNION
+                                                  {(~~ :form->form)
+                                                  (p:form) | 
+                                                  (p:form) IN
+                                                  (q1'':form->bool)}) [237]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "i':num->term")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,236;
+                                                ((((/\) :bool->bool->bool)
+                                                  ((((/\) :bool->bool->bool)
+                                                    ((FINITE :(form->bool)->bool)
+                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                       (p1' :form->bool))
+                                                      ((GSPEC :(form->bool)->form->bool)
+                                                       (\(v :form).
+                                                        (((?) :(form->bool)->bool)
+                                                         (\(p :form).
+                                                          ((((SETSPEC :form->bool->form->bool)
+                                                             (v :form))
+                                                            ((((IN) :form->(form->bool)->bool)
+                                                              (p :form))
+                                                             (q1'' :form->bool)))
+                                                           ((~~ :form->form)
+                                                            (p :form))))))))))
+                                                   (((!) :(form->bool)->bool)
+                                                    (\(p :form).
+                                                     ((((==>) :bool->bool->bool)
+                                                       ((((IN) :form->(form->bool)->bool)
+                                                         (p :form))
+                                                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                          (p1' :form->bool))
+                                                         ((GSPEC :(form->bool)->form->bool)
+                                                          (\(v :form).
+                                                           (((?) :(form->bool)->bool)
+                                                            (\(p :form).
+                                                             ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                               ((((IN) :form->(form->bool)->bool)
+                                                                 (p :form))
+                                                                (q1'' :form->bool)))
+                                                              ((~~ :form->form)
+                                                               (p :form))))))))))
+                                                      ((qfree :form->bool)
+                                                       (p :form)))))))
+                                                 (((?) :((num->term)->bool)->bool)
+                                                  (\(i :num->term).
+                                                   (((Unifies :(num->term)->(form->bool)->bool)
+                                                     (i :num->term))
+                                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                      (p1' :form->bool))
+                                                     ((GSPEC :(form->bool)->form->bool)
+                                                      (\(v :form).
+                                                       (((?) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((SETSPEC :form->bool->form->bool)
+                                                            (v :form))
+                                                           ((((IN) :form->(form->bool)->bool)
+                                                             (p :form))
+                                                            (q1'' :form->bool)))
+                                                          ((~~ :form->form)
+                                                           (p :form)))))))))))) [238]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,235,237;
+                                                ((((/\) :bool->bool->bool)
+                                                  ((FINITE :(form->bool)->bool)
+                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                     (p1' :form->bool))
+                                                    ((GSPEC :(form->bool)->form->bool)
+                                                     (\(v :form).
+                                                      (((?) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((SETSPEC :form->bool->form->bool)
+                                                           (v :form))
+                                                          ((((IN) :form->(form->bool)->bool)
+                                                            (p :form))
+                                                           (q1'' :form->bool)))
+                                                         ((~~ :form->form)
+                                                          (p :form))))))))))
+                                                 ((((/\) :bool->bool->bool)
+                                                   (((!) :(form->bool)->bool)
+                                                    (\(p :form).
+                                                     ((((==>) :bool->bool->bool)
+                                                       ((((IN) :form->(form->bool)->bool)
+                                                         (p :form))
+                                                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                          (p1' :form->bool))
+                                                         ((GSPEC :(form->bool)->form->bool)
+                                                          (\(v :form).
+                                                           (((?) :(form->bool)->bool)
+                                                            (\(p :form).
+                                                             ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                               ((((IN) :form->(form->bool)->bool)
+                                                                 (p :form))
+                                                                (q1'' :form->bool)))
+                                                              ((~~ :form->form)
+                                                               (p :form))))))))))
+                                                      ((qfree :form->bool)
+                                                       (p :form))))))
+                                                  (((?) :((num->term)->bool)->bool)
+                                                   (\(i :num->term).
+                                                    (((Unifies :(num->term)->(form->bool)->bool)
+                                                      (i :num->term))
+                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                       (p1' :form->bool))
+                                                      ((GSPEC :(form->bool)->form->bool)
+                                                       (\(v :form).
+                                                        (((?) :(form->bool)->bool)
+                                                         (\(p :form).
+                                                          ((((SETSPEC :form->bool->form->bool)
+                                                             (v :form))
+                                                            ((((IN) :form->(form->bool)->bool)
+                                                              (p :form))
+                                                             (q1'' :form->bool)))
+                                                           ((~~ :form->form)
+                                                            (p :form))))))))))))) [239]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONJ_ASSOC]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,238;
+                                                (((!) :((num->term)->bool)->bool)
+                                                 (\(k :num->term).
+                                                  ((((==>) :bool->bool->bool)
+                                                    ((((=) :(num->term)->(num->term)->bool)
+                                                      ((mgu :(form->bool)->num->term)
+                                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                         (p1' :form->bool))
+                                                        ((GSPEC :(form->bool)->form->bool)
+                                                         (\(v :form).
+                                                          (((?) :(form->bool)->bool)
+                                                           (\(p :form).
+                                                            ((((SETSPEC :form->bool->form->bool)
+                                                               (v :form))
+                                                              ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                               (q1'' :form->bool)))
+                                                             ((~~ :form->form)
+                                                              (p :form))))))))))
+                                                     (k :num->term)))
+                                                   ((((==>) :bool->bool->bool)
+                                                     ((((/\) :bool->bool->bool)
+                                                       (((Unifies :(num->term)->(form->bool)->bool)
+                                                         (k :num->term))
+                                                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                          (p1' :form->bool))
+                                                         ((GSPEC :(form->bool)->form->bool)
+                                                          (\(v :form).
+                                                           (((?) :(form->bool)->bool)
+                                                            (\(p :form).
+                                                             ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                               ((((IN) :form->(form->bool)->bool)
+                                                                 (p :form))
+                                                                (q1'' :form->bool)))
+                                                              ((~~ :form->form)
+                                                               (p :form))))))))))
+                                                      (((!) :((num->term)->bool)->bool)
+                                                       (\(i :num->term).
+                                                        ((((==>) :bool->bool->bool)
+                                                          (((Unifies :(num->term)->(form->bool)->bool)
+                                                            (i :num->term))
+                                                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                             (p1' :form->bool))
+                                                            ((GSPEC :(form->bool)->form->bool)
+                                                             (\(v :form).
+                                                              (((?) :(form->bool)->bool)
+                                                               (\(p :form).
+                                                                ((((SETSPEC :form->bool->form->bool)
+                                                                  (v :form))
+                                                                  ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                  (q1'' :form->bool)))
+                                                                 ((~~ :form->form)
+                                                                  (p :form))))))))))
+                                                         (((!) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((==>) :bool->bool->bool)
+                                                             ((qfree :form->bool)
+                                                              (p :form)))
+                                                            ((((=) :form->form->bool)
+                                                              (((formsubst :(num->term)->form->form)
+                                                                (i :num->term))
+                                                               (p :form)))
+                                                             (((formsubst :(num->term)->form->form)
+                                                               (i :num->term))
+                                                              (((formsubst :(num->term)->form->form)
+                                                                (k :num->term))
+                                                               (p :form))))))))))))
+                                                    (((?) :((form->bool)->bool)->bool)
+                                                     (\(r' :form->bool).
+                                                      ((((/\) :bool->bool->bool)
+                                                        (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                                                          (r' :form->bool))
+                                                         ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                                                           (p' :form->bool))
+                                                          (q :form->bool))))
+                                                       (((?) :((num->term)->bool)->bool)
+                                                        (\(i :num->term).
+                                                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                             ((formsubst :(num->term)->form->form)
+                                                              (i :num->term)))
+                                                            (r' :form->bool)))
+                                                          (r :form->bool))))))))))) [240]
+                                                proof
+                                                  let k be num->term;
+                                                  assume (mgu:(form->bool)->num->term)
+                                                         ((p1':form->bool) UNION
+                                                          {(~~ :form->form)
+                                                           (p:form) | 
+                                                          (p:form) IN
+                                                          (q1'':form->bool)}) =
+                                                         (k:num->term) [241];
+                                                  ((((==>) :bool->bool->bool)
+                                                    (((!) :((num->term)->bool)->bool)
+                                                     (\(i :num->term).
+                                                      ((((==>) :bool->bool->bool)
+                                                        (((Unifies :(num->term)->(form->bool)->bool)
+                                                          (i :num->term))
+                                                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                           (p1' :form->bool))
+                                                          ((GSPEC :(form->bool)->form->bool)
+                                                           (\(v :form).
+                                                            (((?) :(form->bool)->bool)
+                                                             (\(p :form).
+                                                              ((((SETSPEC :form->bool->form->bool)
+                                                                 (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                 (q1'' :form->bool)))
+                                                               ((~~ :form->form)
+                                                                (p :form))))))))))
+                                                       (((!) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((==>) :bool->bool->bool)
+                                                           ((qfree :form->bool)
+                                                            (p :form)))
+                                                          ((((=) :form->form->bool)
+                                                            (((formsubst :(num->term)->form->form)
+                                                              (i :num->term))
+                                                             (p :form)))
+                                                           (((formsubst :(num->term)->form->form)
+                                                             (i :num->term))
+                                                            (((formsubst :(num->term)->form->form)
+                                                              (k :num->term))
+                                                             (p :form)))))))))))
+                                                   ((((==>) :bool->bool->bool)
+                                                     (((Unifies :(num->term)->(form->bool)->bool)
+                                                       (k :num->term))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1' :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1'' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    (((?) :((form->bool)->bool)->bool)
+                                                     (\(r' :form->bool).
+                                                      ((((/\) :bool->bool->bool)
+                                                        (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                                                          (r' :form->bool))
+                                                         ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                                                           (p' :form->bool))
+                                                          (q :form->bool))))
+                                                       (((?) :((num->term)->bool)->bool)
+                                                        (\(i :num->term).
+                                                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                             ((formsubst :(num->term)->form->form)
+                                                              (i :num->term)))
+                                                            (r' :form->bool)))
+                                                          (r :form->bool))))))))) [242]
+                                                  proof
+                                                    assume !(i:num->term).
+                                                             (Unifies:(num->term)->(form->bool)->bool)
+                                                             (i:num->term)
+                                                             ((p1':form->bool) UNION
+                                                             {(~~ :form->form)
+                                                             (p:form) | 
+                                                             (p:form) IN
+                                                             (q1'':form->bool)})
+                                                             ==> 
+                                                             (!(p:form).
+                                                             (qfree:form->bool)
+                                                             (p:form)
+                                                             ==> 
+                                                             (formsubst:(num->term)->form->form)
+                                                             (i:num->term)
+                                                             (p:form) =
+                                                             (formsubst:(num->term)->form->form)
+                                                             (i:num->term)
+                                                             (
+                                                             (formsubst:(num->term)->form->form)
+                                                             (k:num->term)
+                                                             (p:form))) [243];
+                                                    assume (Unifies:(num->term)->(form->bool)->bool)
+                                                           (k:num->term)
+                                                           ((p1':form->bool) UNION
+                                                            {(~~ :form->form)
+                                                             (p:form) | 
+                                                            (p:form) IN
+                                                            (q1'':form->bool)}) [244];
+                                                    ~(!(x:form).
+                                                      ~((x:form) IN
+                                                      (q1':form->bool)))
+                                                    ==> ~
+                                                    (!(x:form).
+                                                      ~(?(x':form).
+                                                      (x:form) =
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (si:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term))
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (q1':form->bool))) [245]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,27,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    ~((q1':form->bool) =
+                                                      {})
+                                                    ==> ~
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                      (si:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term))
+                                                     (q1':form->bool) =
+                                                     {}) [246]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; NOT_IN_EMPTY; IN_IMAGE]),7,6,5,30,29,28,27,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,245;
+                                                    ~((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (si:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term))
+                                                      (q1':form->bool) =
+                                                      {}) [247]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "~(q1':form->bool = {})")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,246;
+                                                    ~((q1'':form->bool) =
+                                                      {}) [248]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "q1''"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,247;
+                                                    (Unifies:(num->term)->(form->bool)->bool)
+                                                    (i':num->term)
+                                                    ((p1':form->bool) UNION
+                                                     {(~~ :form->form)
+                                                      (p:form) | 
+                                                     (p:form) IN
+                                                     (q1'':form->bool)}) [249]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    ?(i:num->term).
+                                                      (Unifies:(num->term)->(form->bool)->bool)
+                                                      (i:num->term)
+                                                      ((p1':form->bool) UNION
+                                                      {(~~ :form->form)
+                                                      (p:form) | 
+                                                      (p:form) IN
+                                                      (q1'':form->bool)}) [250]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "i':num->term")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,249;
+                                                    (p1':form->bool) SUBSET
+                                                    (p':form->bool) /\
+                                                    ~((q1'':form->bool) =
+                                                      {}) /\
+                                                    (?(i:num->term).
+                                                      (Unifies:(num->term)->(form->bool)->bool)
+                                                      (i:num->term)
+                                                      ((p1':form->bool) UNION
+                                                      {(~~ :form->form)
+                                                      (p:form) | 
+                                                      (p:form) IN
+                                                      (q1'':form->bool)})) [251]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,218,248,250;
+                                                    (p1':form->bool) SUBSET
+                                                    (p':form->bool) /\
+                                                    ~((q1'':form->bool) =
+                                                      {}) /\
+                                                    (?(i:num->term).
+                                                      (Unifies:(num->term)->(form->bool)->bool)
+                                                      (i:num->term)
+                                                      ((p1':form->bool) UNION
+                                                      {(~~ :form->form)
+                                                      (p:form) | 
+                                                      (p:form) IN
+                                                      (q1'':form->bool)})) /\
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) =
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [252]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,251;
+                                                    (p1':form->bool) SUBSET
+                                                    (p':form->bool) /\
+                                                    ~((q1'':form->bool) =
+                                                      {}) /\
+                                                    (?(i:num->term).
+                                                      (Unifies:(num->term)->(form->bool)->bool)
+                                                      (i:num->term)
+                                                      ((p1':form->bool) UNION
+                                                      {(~~ :form->form)
+                                                      (p:form) | 
+                                                      (p:form) IN
+                                                      (q1'':form->bool)})) /\
+                                                    (let 
+                                                     (i:num->term) =
+                                                     (k:num->term) in
+                                                     (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                     ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)) =
+                                                     (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (i:num->term))
+                                                     ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool))) [253]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,252;
+                                                    ((((/\) :bool->bool->bool)
+                                                      ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                        (p1' :form->bool))
+                                                       (p' :form->bool)))
+                                                     ((((/\) :bool->bool->bool)
+                                                       ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                         (q1'' :form->bool))
+                                                        (q'' :form->bool)))
+                                                      ((((/\) :bool->bool->bool)
+                                                        (((~) :bool->bool)
+                                                         ((((=) :(form->bool)->(form->bool)->bool)
+                                                           (p1' :form->bool))
+                                                          (EMPTY :form->bool))))
+                                                       ((((/\) :bool->bool->bool)
+                                                         (((~) :bool->bool)
+                                                          ((((=) :(form->bool)->(form->bool)->bool)
+                                                            (q1'' :form->bool))
+                                                           (EMPTY :form->bool))))
+                                                        ((((/\) :bool->bool->bool)
+                                                          (((?) :((num->term)->bool)->bool)
+                                                           (\(i :num->term).
+                                                            (((Unifies :(num->term)->(form->bool)->bool)
+                                                              (i :num->term))
+                                                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                               (p1' :form->bool))
+                                                              ((GSPEC :(form->bool)->form->bool)
+                                                               (\(v :form).
+                                                                (((?) :(form->bool)->bool)
+                                                                 (\(p :form).
+                                                                  ((((SETSPEC :form->bool->form->bool)
+                                                                     (v :form))
+                                                                    ((((IN) :form->(form->bool)->bool)
+                                                                      (p :form))
+                                                                     (q1'' :form->bool)))
+                                                                   ((~~ :form->form)
+                                                                    (p :form))))))))))))
+                                                         (((LET :((num->term)->bool)->(num->term)->bool)
+                                                           (\(i :num->term).
+                                                            ((LET_END :bool->bool)
+                                                             ((((=) :(form->bool)->(form->bool)->bool)
+                                                               (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                 ((formsubst :(num->term)->form->form)
+                                                                  (k :num->term)))
+                                                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                  ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                    (p' :form->bool))
+                                                                   (p1' :form->bool)))
+                                                                 ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                   (q'' :form->bool))
+                                                                  (q1'' :form->bool)))))
+                                                              (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                ((formsubst :(num->term)->form->form)
+                                                                 (i :num->term)))
+                                                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                 ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                   (p' :form->bool))
+                                                                  (p1' :form->bool)))
+                                                                ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                  (q'' :form->bool))
+                                                                 (q1'' :form->bool))))))))
+                                                          ((mgu :(form->bool)->num->term)
+                                                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                             (p1' :form->bool))
+                                                            ((GSPEC :(form->bool)->form->bool)
+                                                             (\(v :form).
+                                                              (((?) :(form->bool)->bool)
+                                                               (\(p :form).
+                                                                ((((SETSPEC :form->bool->form->bool)
+                                                                   (v :form))
+                                                                  ((((IN) :form->(form->bool)->bool)
+                                                                    (p :form))
+                                                                   (q1'' :form->bool)))
+                                                                 ((~~ :form->form)
+                                                                  (p :form))))))))))))))) [254]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,253;
+                                                    (((?) :((form->bool)->bool)->bool)
+                                                     (\(ps1 :form->bool).
+                                                      (((?) :((form->bool)->bool)->bool)
+                                                       (\(ps2 :form->bool).
+                                                        ((((/\) :bool->bool->bool)
+                                                          ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                            (ps1 :form->bool))
+                                                           (p' :form->bool)))
+                                                         ((((/\) :bool->bool->bool)
+                                                           ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                             (ps2 :form->bool))
+                                                            (q'' :form->bool)))
+                                                          ((((/\) :bool->bool->bool)
+                                                            (((~) :bool->bool)
+                                                             ((((=) :(form->bool)->(form->bool)->bool)
+                                                               (ps1 :form->bool))
+                                                              (EMPTY :form->bool))))
+                                                           ((((/\) :bool->bool->bool)
+                                                             (((~) :bool->bool)
+                                                              ((((=) :(form->bool)->(form->bool)->bool)
+                                                                (ps2 :form->bool))
+                                                               (EMPTY :form->bool))))
+                                                            ((((/\) :bool->bool->bool)
+                                                              (((?) :((num->term)->bool)->bool)
+                                                               (\(i :num->term).
+                                                                (((Unifies :(num->term)->(form->bool)->bool)
+                                                                  (i :num->term))
+                                                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                   (ps1 :form->bool))
+                                                                  ((GSPEC :(form->bool)->form->bool)
+                                                                   (\(v :form).
+                                                                    (((?) :(form->bool)->bool)
+                                                                     (\(p :form).
+                                                                      ((((SETSPEC :form->bool->form->bool)
+                                                                      (v :form))
+                                                                      ((((IN) :form->(form->bool)->bool)
+                                                                      (p :form))
+                                                                      (ps2 :form->bool)))
+                                                                      ((~~ :form->form)
+                                                                      (p :form))))))))))))
+                                                             (((LET :((num->term)->bool)->(num->term)->bool)
+                                                               (\(i :num->term).
+                                                                ((LET_END :bool->bool)
+                                                                 ((((=) :(form->bool)->(form->bool)->bool)
+                                                                   (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                     ((formsubst :(num->term)->form->form)
+                                                                      (k :num->term)))
+                                                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (p' :form->bool))
+                                                                      (p1' :form->bool)))
+                                                                     ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (q'' :form->bool))
+                                                                      (q1'' :form->bool)))))
+                                                                  (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                    ((formsubst :(num->term)->form->form)
+                                                                     (i :num->term)))
+                                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                     ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (p' :form->bool))
+                                                                      (ps1 :form->bool)))
+                                                                    ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (q'' :form->bool))
+                                                                     (ps2 :form->bool))))))))
+                                                              ((mgu :(form->bool)->num->term)
+                                                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                 (ps1 :form->bool))
+                                                                ((GSPEC :(form->bool)->form->bool)
+                                                                 (\(v :form).
+                                                                  (((?) :(form->bool)->bool)
+                                                                   (\(p :form).
+                                                                    ((((SETSPEC :form->bool->form->bool)
+                                                                      (v :form))
+                                                                      ((((IN) :form->(form->bool)->bool)
+                                                                      (p :form))
+                                                                      (ps2 :form->bool)))
+                                                                     ((~~ :form->form)
+                                                                      (p :form))))))))))))))))))) [255]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC
+  [parse_term "p1':form->bool"; parse_term "q1'':form->bool"]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,254;
+                                                    (((LET :((form->bool)->bool)->(form->bool)->bool)
+                                                      (\(cl2' :form->bool).
+                                                       ((LET_END :bool->bool)
+                                                        (((?) :((form->bool)->bool)->bool)
+                                                         (\(ps1 :form->bool).
+                                                          (((?) :((form->bool)->bool)->bool)
+                                                           (\(ps2 :form->bool).
+                                                            ((((/\) :bool->bool->bool)
+                                                              ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                                (ps1 :form->bool))
+                                                               (p' :form->bool)))
+                                                             ((((/\) :bool->bool->bool)
+                                                               ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                                 (ps2 :form->bool))
+                                                                (cl2' :form->bool)))
+                                                              ((((/\) :bool->bool->bool)
+                                                                (((~) :bool->bool)
+                                                                 ((((=) :(form->bool)->(form->bool)->bool)
+                                                                   (ps1 :form->bool))
+                                                                  (EMPTY :form->bool))))
+                                                               ((((/\) :bool->bool->bool)
+                                                                 (((~) :bool->bool)
+                                                                  ((((=) :(form->bool)->(form->bool)->bool)
+                                                                    (ps2 :form->bool))
+                                                                   (EMPTY :form->bool))))
+                                                                ((((/\) :bool->bool->bool)
+                                                                  (((?) :((num->term)->bool)->bool)
+                                                                   (\(i :num->term).
+                                                                    (((Unifies :(num->term)->(form->bool)->bool)
+                                                                      (i :num->term))
+                                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                      (ps1 :form->bool))
+                                                                      ((GSPEC :(form->bool)->form->bool)
+                                                                      (\(v :form).
+                                                                      (((?) :(form->bool)->bool)
+                                                                      (\(p :form).
+                                                                      ((((SETSPEC :form->bool->form->bool)
+                                                                      (v :form))
+                                                                      ((((IN) :form->(form->bool)->bool)
+                                                                      (p :form))
+                                                                      (ps2 :form->bool)))
+                                                                      ((~~ :form->form)
+                                                                      (p :form))))))))))))
+                                                                 (((LET :((num->term)->bool)->(num->term)->bool)
+                                                                   (\(i :num->term).
+                                                                    ((LET_END :bool->bool)
+                                                                     ((((=) :(form->bool)->(form->bool)->bool)
+                                                                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                      ((formsubst :(num->term)->form->form)
+                                                                      (k :num->term)))
+                                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (p' :form->bool))
+                                                                      (p1' :form->bool)))
+                                                                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (q'' :form->bool))
+                                                                      (q1'' :form->bool)))))
+                                                                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                                      ((formsubst :(num->term)->form->form)
+                                                                      (i :num->term)))
+                                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (p' :form->bool))
+                                                                      (ps1 :form->bool)))
+                                                                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                                                      (cl2' :form->bool))
+                                                                      (ps2 :form->bool))))))))
+                                                                  ((mgu :(form->bool)->num->term)
+                                                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                     (ps1 :form->bool))
+                                                                    ((GSPEC :(form->bool)->form->bool)
+                                                                     (\(v :form).
+                                                                      (((?) :(form->bool)->bool)
+                                                                      (\(p :form).
+                                                                      ((((SETSPEC :form->bool->form->bool)
+                                                                      (v :form))
+                                                                      ((((IN) :form->(form->bool)->bool)
+                                                                      (p :form))
+                                                                      (ps2 :form->bool)))
+                                                                      ((~~ :form->form)
+                                                                      (p :form))))))))))))))))))))))
+                                                     (q'' :form->bool)) [256]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,255;
+                                                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)))
+                                                    ((p':form->bool),
+                                                     (q:form->bool)) [257]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [isaresolvent]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,256;
+                                                    !(x:form).
+                                                      (x:form) IN
+                                                      (p':form->bool) /\
+                                                      ~
+                                                      ((x:form) IN
+                                                      (p1':form->bool)) \/
+                                                      (x:form) IN
+                                                      (q'':form->bool) /\
+                                                      ~
+                                                      ((x:form) IN
+                                                      (q1'':form->bool))
+                                                      ==> 
+                                                      (qfree:form->bool)
+                                                      (x:form) [258]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IMAGE_FORMSUBST_CLAUSE; clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244;
+                                                    !(x:form).
+                                                      (x:form) IN
+                                                      (p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)
+                                                      ==> 
+                                                      (qfree:form->bool)
+                                                      (x:form) [259]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF; IN_UNION]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,258;
+                                                    (!(p:form).
+                                                      (qfree:form->bool)
+                                                      (p:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (p:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term)
+                                                      (p:form)))
+                                                    ==> 
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i':num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [260]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term "!x. x IN (p' DIFF p1' UNION q'' DIFF q1'') ==> qfree x")
+  (fun th -> then_ (REWRITE_TAC [SUBSET; IN_IMAGE; o_THM]) (MESON_TAC [th]))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,259;
+                                                    ((Unifies:(num->term)->(form->bool)->bool)
+                                                     (i':num->term)
+                                                     ((p1':form->bool) UNION
+                                                      {
+                                                      (~~ :form->form)
+                                                      (p:form) | 
+                                                      (p:form) IN
+                                                      (q1'':form->bool)})
+                                                     ==> 
+                                                     (!(p:form).
+                                                      (qfree:form->bool)
+                                                      (p:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (p:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term)
+                                                      (p:form))))
+                                                    ==> 
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i':num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [261]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,260;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i':num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [262]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "i':num->term")))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,261;
+                                                    !(x:form).
+                                                      (x:form) IN
+                                                      (p':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (j:num->term))
+                                                      (x:form) [263]
+                                                    proof
+                                                      let x be form;
+                                                      (x:form) IN
+                                                      (p':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (j:num->term))
+                                                      (x:form) [264]
+                                                      proof
+                                                        assume (x:form) IN
+                                                               (p':form->bool) [265];
+                                                        !(z:num).
+                                                          (z:num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (z:num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                          (i:num->term) o
+                                                          (j:num->term))
+                                                          (z:num) [266]
+                                                        proof
+                                                          let z be num;
+                                                          (z:num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (z:num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (j:num->term))
+                                                          (z:num) [267]
+                                                          proof
+                                                            assume (z:num) IN
+                                                                   (FV:form->num->bool)
+                                                                   (x:form) [268];
+                                                            ?(t:num->bool).
+                                                              (?(p:form).
+                                                              (p:form) IN
+                                                              (p':form->bool) /\
+                                                              (t:num->bool) =
+                                                              (FV:form->num->bool)
+                                                              (p:form)) /\
+                                                              (z:num) IN
+                                                              (t:num->bool) [269]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,97,214,241,244,243,265,268;
+                                                            (z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (p':form->bool) [270]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVS; IN_UNIONS; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,97,214,241,244,243,265,268,269;
+                                                            ~((z:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (q'':form->bool) /\
+                                                              (z:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (p':form->bool))
+                                                            ==> ~
+                                                            ((z:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)) [271]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "b ==> ~(a /\\ b) ==> ~a"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,97,214,241,244,243,265,268,270;
+                                                            (!(x:num).
+                                                              ~((x:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (q'':form->bool) /\
+                                                              (x:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (p':form->bool)))
+                                                            ==> ~
+                                                            ((z:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)) [272]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "z:num")))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,97,214,241,244,243,265,268,271;
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool) INTER
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (p':form->bool) =
+                                                            {}
+                                                            ==> ~
+                                                            ((z:num) IN
+                                                             (FVS:(form->bool)->num->bool)
+                                                             (q'':form->bool)) [273]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_INTER; NOT_IN_EMPTY]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,78,77,80,95,97,214,241,244,243,265,268,272;
+                                                            ~((z:num) IN
+                                                              (FVS:(form->bool)->num->bool)
+                                                              (q'':form->bool)) [274]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "FVS q'' INTER FVS p' = {}")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,268,273;
+                                                            (if 
+                                                            (z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)
+                                                             then 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri:num->term)
+                                                            ((si':num->term)
+                                                            (z:num)))
+                                                             else 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((j:num->term)
+                                                            (z:num))) =
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (j:num->term))
+                                                            (z:num) [275]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "~(z IN FVS q'')")
+  (fun th -> REWRITE_TAC [th; o_THM])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,268,274;
+                                                          qed
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "i'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,268,275;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,267;
+                                                        !(x':num).
+                                                          (x':num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (x':num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                          (i:num->term) o
+                                                          (j:num->term))
+                                                          (x':num) [276]
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,266;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FORMSUBST_VALUATION),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,265,276;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,264;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) =
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (j:num->term)))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) [277]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN p' ==> (formsubst i' x = formsubst (termsubst i o j) x)")
+  (fun th ->
+     then_ (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_DIFF]) (MESON_TAC [th]))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,263;
+                                                    !(x:form).
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (j:num->term))
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (p':form->bool) /\
+                                                      ~
+                                                      ((x':form) IN
+                                                      (p1':form->bool))) =
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (j:num->term)
+                                                      (x':form)) /\
+                                                      (x':form) IN
+                                                      (p':form->bool) /\
+                                                      ~
+                                                      ((x':form) IN
+                                                      (p1':form->bool))) [278]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FORMSUBST_FORMSUBST; clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (j:num->term)))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) =
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) [279]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_DIFF; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,278;
+                                                    (!(x:form).
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (j:num->term)
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (p':form->bool))
+                                                      ==> 
+                                                      (x:form) IN
+                                                      (p:form->bool))
+                                                    ==> 
+                                                    (!(x:form).
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (j:num->term)
+                                                      (x':form)) /\
+                                                      (x':form) IN
+                                                      (p':form->bool) /\
+                                                      ~
+                                                      ((x':form) IN
+                                                      (p':form->bool) /\
+                                                      (formsubst:(num->term)->form->form)
+                                                      (j:num->term)
+                                                      (x':form) IN
+                                                      (p1:form->bool)))
+                                                      ==> 
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term)
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (p:form->bool) /\
+                                                      ~
+                                                      ((x':form) IN
+                                                      (p1:form->bool)))) [280]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (j:num->term))
+                                                    (p':form->bool) SUBSET
+                                                    (p:form->bool)
+                                                    ==> 
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     {(x:form) | 
+                                                     (x:form) IN
+                                                     (p':form->bool) /\
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term)
+                                                     (x:form) IN
+                                                     (p1:form->bool)}) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) [281]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_DIFF; IN_ELIM_THM; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,280;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     {(x:form) | 
+                                                     (x:form) IN
+                                                     (p':form->bool) /\
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term)
+                                                     (x:form) IN
+                                                     (p1:form->bool)}) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) [282]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "IMAGE (formsubst j) p' SUBSET p")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,281;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (j:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) [283]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "p1'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,282;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (j:num->term)))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) [284]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (formsubst (termsubst i o j)) (p' DIFF p1') =\n                  IMAGE (formsubst i o formsubst j) (p' DIFF p1')")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,279,283;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) [285]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (formsubst i') (p' DIFF p1') =\n                  IMAGE (formsubst (termsubst i o j)) (p' DIFF p1')")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,277,284;
+                                                    !(x:form).
+                                                      (x:form) IN
+                                                      (q'':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (termsubst:(num->term)->term->term)
+                                                      (ri:num->term) o
+                                                      (si':num->term))
+                                                      (x:form) [286]
+                                                    proof
+                                                      let x be form;
+                                                      (x:form) IN
+                                                      (q'':form->bool)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term)
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                       (i:num->term) o
+                                                       (termsubst:(num->term)->term->term)
+                                                       (ri:num->term) o
+                                                       (si':num->term))
+                                                      (x:form) [287]
+                                                      proof
+                                                        assume (x:form) IN
+                                                               (q'':form->bool) [288];
+                                                        !(z:num).
+                                                          (z:num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (z:num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                          (i:num->term) o
+                                                          (termsubst:(num->term)->term->term)
+                                                          (ri:num->term) o
+                                                          (si':num->term))
+                                                          (z:num) [289]
+                                                        proof
+                                                          let z be num;
+                                                          (z:num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (z:num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (i:num->term) o
+                                                           (termsubst:(num->term)->term->term)
+                                                           (ri:num->term) o
+                                                           (si':num->term))
+                                                          (z:num) [290]
+                                                          proof
+                                                            assume (z:num) IN
+                                                                   (FV:form->num->bool)
+                                                                   (x:form) [291];
+                                                            ?(t:num->bool).
+                                                              (?(p:form).
+                                                              (p:form) IN
+                                                              (q'':form->bool) /\
+                                                              (t:num->bool) =
+                                                              (FV:form->num->bool)
+                                                              (p:form)) /\
+                                                              (z:num) IN
+                                                              (t:num->bool) [292]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,291;
+                                                            (z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool) [293]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FVS; IN_UNIONS; IN_ELIM_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,291,292;
+                                                            (if 
+                                                            (z:num) IN
+                                                            (FVS:(form->bool)->num->bool)
+                                                            (q'':form->bool)
+                                                             then 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri:num->term)
+                                                            ((si':num->term)
+                                                            (z:num)))
+                                                             else 
+                                                            (termsubst:(num->term)->term->term)
+                                                            (i:num->term)
+                                                            ((j:num->term)
+                                                            (z:num))) =
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (i:num->term) o
+                                                             (termsubst:(num->term)->term->term)
+                                                             (ri:num->term) o
+                                                             (si':num->term))
+                                                            (z:num) [294]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "z IN FVS q''") (fun th -> REWRITE_TAC [th; o_THM])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,291,293;
+                                                          qed
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "i'"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,291,294;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,290;
+                                                        !(x':num).
+                                                          (x':num) IN
+                                                          (FV:form->num->bool)
+                                                          (x:form)
+                                                          ==> 
+                                                          (i':num->term)
+                                                          (x':num) =
+                                                          ((termsubst:(num->term)->term->term)
+                                                          (i:num->term) o
+                                                          (termsubst:(num->term)->term->term)
+                                                          (ri:num->term) o
+                                                          (si':num->term))
+                                                          (x':num) [295]
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "z:num")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,289;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FORMSUBST_VALUATION),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,288,295;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,287;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) =
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (termsubst:(num->term)->term->term)
+                                                     (ri:num->term) o
+                                                     (si':num->term)))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [296]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN q''\n          ==> (formsubst i' x = formsubst (termsubst i o termsubst ri o si') x)")
+  (fun th ->
+     then_ (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_DIFF]) (MESON_TAC [th]))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,286;
+                                                    !(q:form).
+                                                      (qfree:form->bool)
+                                                      (q:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (termsubst:(num->term)->term->term)
+                                                      (ri:num->term) o
+                                                      (si':num->term))
+                                                      (q:form) =
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (i:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si':num->term))
+                                                      (q:form) [297]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [o_THM; FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    !(q:form).
+                                                      (q:form) IN
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)
+                                                      ==> 
+                                                      (qfree:form->bool)
+                                                      (q:form) [298]
+                                                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_DIFF; IMAGE_FORMSUBST_CLAUSE; clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243;
+                                                    (!(q:form).
+                                                      (qfree:form->bool)
+                                                      (q:form)
+                                                      ==> 
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (termsubst:(num->term)->term->term)
+                                                      (ri:num->term) o
+                                                      (si':num->term))
+                                                      (q:form) =
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (i:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si':num->term))
+                                                      (q:form)) /\
+                                                    (!(q:form).
+                                                      (q:form) IN
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)
+                                                      ==> 
+                                                      (qfree:form->bool)
+                                                      (q:form)) [299]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,297,298;
+                                                    !(x:form).
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      ((termsubst:(num->term)->term->term)
+                                                      (i:num->term) o
+                                                      (termsubst:(num->term)->term->term)
+                                                      (ri:num->term) o
+                                                      (si':num->term))
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)) =
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (i:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si':num->term))
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)) [300]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN
+  (parse_term
+     "(!q. qfree q ==> (formsubst (termsubst i o termsubst ri o si') q =\n                        (formsubst i o formsubst ri o formsubst si') q)) /\\\n      (!q. q IN (q'' DIFF q1'') ==> qfree q)")
+  (fun th -> MESON_TAC [th])),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,299;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (termsubst:(num->term)->term->term)
+                                                     (ri:num->term) o
+                                                     (si':num->term)))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) =
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (ri:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) [301]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,300;
+                                                    !(u:form).
+                                                      (?(x':form).
+                                                      (u:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si':num->term)
+                                                      (x':form)) /\
+                                                      (?(x:form).
+                                                      (x':form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si:num->term)
+                                                      (x:form) /\
+                                                      (x:form) IN
+                                                      (q:form->bool)) /\
+                                                      ~
+                                                      (?(x:form).
+                                                      (x':form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term)
+                                                      (x:form)) /\
+                                                      (x:form) IN
+                                                      (q1':form->bool)))
+                                                      ==> 
+                                                      (?(x':form).
+                                                      (u:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term)
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (q:form->bool)) /\
+                                                      ~
+                                                      ((u:form) IN
+                                                      (q1':form->bool)) [302]
+                                                    proof
+                                                      let u be form;
+                                                      !(v:form).
+                                                        (u:form) =
+                                                        (formsubst:(num->term)->form->form)
+                                                        (ri:num->term)
+                                                        (
+                                                        (formsubst:(num->term)->form->form)
+                                                        (si':num->term)
+                                                        (v:form)) /\
+                                                        (?(x:form).
+                                                        (v:form) =
+                                                        (formsubst:(num->term)->form->form)
+                                                        (si:num->term)
+                                                        (x:form) /\
+                                                        (x:form) IN
+                                                        (q:form->bool)) /\
+                                                        ~
+                                                        (?(x:form).
+                                                        (v:form) =
+                                                        (formsubst:(num->term)->form->form)
+                                                        (si:num->term)
+                                                        (
+                                                        (formsubst:(num->term)->form->form)
+                                                        (ri':num->term)
+                                                        (x:form)) /\
+                                                        (x:form) IN
+                                                        (q1':form->bool))
+                                                        ==> 
+                                                        (?(x':form).
+                                                        (u:form) =
+                                                        (formsubst:(num->term)->form->form)
+                                                        (ri:num->term)
+                                                        (x':form) /\
+                                                        (x':form) IN
+                                                        (q:form->bool)) /\
+                                                        ~
+                                                        ((u:form) IN
+                                                        (q1':form->bool)) [303]
+                                                      proof
+                                                        let v be form;
+                                                        !(w:form).
+                                                          (w:form) IN
+                                                          (q:form->bool)
+                                                          ==> ~
+                                                          (?(x:form).
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (w:form) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri':num->term)
+                                                          (x:form)) /\
+                                                          (x:form) IN
+                                                          (q1':form->bool))
+                                                          ==> 
+                                                          (?(x':form).
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (w:form))) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (x':form) /\
+                                                          (x':form) IN
+                                                          (q:form->bool)) /\
+                                                          ~
+                                                          ((formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (w:form))) IN
+                                                          (q1':form->bool)) [304]
+                                                        proof
+                                                          let w be form;
+                                                          assume (w:form) IN
+                                                                 (q:form->bool) [305];
+                                                          (qfree:form->bool)
+                                                          (w:form) [306]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; QFREE_LITERAL]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305;
+                                                          (termsubst:(num->term)->term->term)
+                                                          ((termsubst:(num->term)->term->term)
+                                                           (si':num->term) o
+                                                           (si:num->term)) =
+                                                          (termsubst:(num->term)->term->term)
+                                                          (V:num->term) [307]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [GSYM TERMSUBST_TERMSUBST; FUN_EQ_THM; TERMSUBST_TRIV]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305;
+                                                          !(w:form).
+                                                            (qfree:form->bool)
+                                                            (w:form)
+                                                            ==> 
+                                                            (formsubst:(num->term)->form->form)
+                                                            ((termsubst:(num->term)->term->term)
+                                                            (si':num->term) o
+                                                            (si:num->term))
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form) [308]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FORMSUBST_TERMSUBST_EQ]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,307;
+                                                          !(w:form).
+                                                            (qfree:form->bool)
+                                                            (w:form)
+                                                            ==> 
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si':num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form)) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form) [309]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,308;
+                                                          (qfree:form->bool)
+                                                          (w:form)
+                                                          ==> 
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (si:num->term)
+                                                          (w:form)) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (V:num->term)
+                                                          (w:form) [310]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "w:form"), (parse_term "w:form"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,309;
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (si:num->term)
+                                                          (w:form)) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (V:num->term)
+                                                          (w:form) [311]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "qfree w") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,306,310;
+                                                          ?(x':form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (x':form) /\
+                                                            (x':form) IN
+                                                            (q:form->bool) [312]
+                                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305;
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (w:form) IN
+                                                          (q1':form->bool)
+                                                          ==> 
+                                                          (?(x:form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            (x:form)) /\
+                                                            (x:form) IN
+                                                            (q1':form->bool)) [313]
+                                                          proof
+                                                            assume (formsubst:(num->term)->form->form)
+                                                                   (ri:num->term)
+                                                                   (w:form) IN
+                                                                   (q1':form->bool) [314];
+                                                            !(x:term).
+                                                              (termsubst:(num->term)->term->term)
+                                                              (V:num->term)
+                                                              (x:term) =
+                                                              (x:term) [315]
+                                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [TERMSUBST_TRIV]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314;
+                                                            (termsubst:(num->term)->term->term)
+                                                            (V:num->term) =
+                                                            (termsubst:(num->term)->term->term)
+                                                            ((termsubst:(num->term)->term->term)
+                                                             (ri':num->term) o
+                                                             (ri:num->term)) [316]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM TERMSUBST_TERMSUBST; FUN_EQ_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,315;
+                                                            !(w:form).
+                                                              (qfree:form->bool)
+                                                              (w:form)
+                                                              ==> 
+                                                              (formsubst:(num->term)->form->form)
+                                                              (V:num->term)
+                                                              (w:form) =
+                                                              (formsubst:(num->term)->form->form)
+                                                              ((termsubst:(num->term)->term->term)
+                                                              (ri':num->term) o
+                                                              (ri:num->term))
+                                                              (w:form) [317]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FORMSUBST_TERMSUBST_EQ]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,316;
+                                                            !(w:form).
+                                                              (qfree:form->bool)
+                                                              (w:form)
+                                                              ==> 
+                                                              (formsubst:(num->term)->form->form)
+                                                              (V:num->term)
+                                                              (w:form) =
+                                                              (formsubst:(num->term)->form->form)
+                                                              (ri':num->term)
+                                                              (
+                                                              (formsubst:(num->term)->form->form)
+                                                              (ri:num->term)
+                                                              (w:form)) [318]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [FORMSUBST_FORMSUBST]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,317;
+                                                            (qfree:form->bool)
+                                                            (w:form)
+                                                            ==> 
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri:num->term)
+                                                            (w:form)) [319]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "w:form"), (parse_term "w:form"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,318;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri:num->term)
+                                                            (w:form)) [320]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "qfree w") MP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,306,319;
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri:num->term)
+                                                            (w:form)) [321]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM FORMSUBST_TRIV]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,320;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri:num->term)
+                                                            (w:form))) [322]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,321;
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri':num->term)
+                                                            ((formsubst:(num->term)->form->form)
+                                                             (ri:num->term)
+                                                            (w:form))) /\
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (w:form) IN
+                                                            (q1':form->bool) [323]
+                                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,322;
+                                                          qed
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "formsubst ri w")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,314,323;
+                                                          (?(x':form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (x':form) /\
+                                                            (x':form) IN
+                                                            (q:form->bool)) /\
+                                                          ((formsubst:(num->term)->form->form)
+                                                           (ri:num->term)
+                                                           (w:form) IN
+                                                           (q1':form->bool)
+                                                           ==> 
+                                                           (?(x:form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            (x:form)) /\
+                                                            (x:form) IN
+                                                            (q1':form->bool))) [324]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,312,313;
+                                                          ~(?(x:form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            (x:form)) /\
+                                                            (x:form) IN
+                                                            (q1':form->bool))
+                                                          ==> 
+                                                          (?(x':form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (x':form) /\
+                                                            (x':form) IN
+                                                            (q:form->bool)) /\
+                                                          ~((formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (w:form) IN
+                                                            (q1':form->bool)) [325]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "b /\\ (c ==> a) ==> ~a ==> b /\\ ~c"))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,324;
+                                                          ~(?(x:form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (w:form) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (si:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri':num->term)
+                                                            (x:form)) /\
+                                                            (x:form) IN
+                                                            (q1':form->bool))
+                                                          ==> 
+                                                          (?(x':form).
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form)) =
+                                                            (formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (x':form) /\
+                                                            (x':form) IN
+                                                            (q:form->bool)) /\
+                                                          ~((formsubst:(num->term)->form->form)
+                                                            (ri:num->term)
+                                                            (
+                                                            (formsubst:(num->term)->form->form)
+                                                            (V:num->term)
+                                                            (w:form)) IN
+                                                            (q1':form->bool)) [326]
+                                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_TRIV]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,325;
+                                                        qed
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "formsubst si' (formsubst si w) = formsubst V w")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,305,311,326;
+                                                        (?(x:form).
+                                                          (v:form) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (x:form) /\
+                                                          (x:form) IN
+                                                          (q:form->bool))
+                                                        ==> ~
+                                                        (?(x:form).
+                                                          (v:form) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri':num->term)
+                                                          (x:form)) /\
+                                                          (x:form) IN
+                                                          (q1':form->bool))
+                                                        ==> 
+                                                        (?(x':form).
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (v:form)) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (x':form) /\
+                                                          (x':form) IN
+                                                          (q:form->bool)) /\
+                                                        ~((formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (v:form)) IN
+                                                          (q1':form->bool)) [327]
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (X_CHOOSE_THEN (parse_term "w:form")
+     (CONJUNCTS_THEN2 SUBST1_TAC ASSUME_TAC))),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,304;
+                                                        (?(x:form).
+                                                          (v:form) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (x:form) /\
+                                                          (x:form) IN
+                                                          (q:form->bool)) /\
+                                                        ~(?(x:form).
+                                                          (v:form) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri':num->term)
+                                                          (x:form)) /\
+                                                          (x:form) IN
+                                                          (q1':form->bool))
+                                                        ==> 
+                                                        (?(x':form).
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (v:form)) =
+                                                          (formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (x':form) /\
+                                                          (x':form) IN
+                                                          (q:form->bool)) /\
+                                                        ~((formsubst:(num->term)->form->form)
+                                                          (ri:num->term)
+                                                          (
+                                                          (formsubst:(num->term)->form->form)
+                                                          (si':num->term)
+                                                          (v:form)) IN
+                                                          (q1':form->bool)) [328]
+                                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [IMP_CONJ]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,327;
+                                                      qed
+                                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 SUBST1_TAC MP_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,328;
+                                                    qed
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "v:form") MP_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,303;
+                                                    !(x:form).
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si':num->term)
+                                                      (x':form)) /\
+                                                      (?(x:form).
+                                                      (x':form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si:num->term)
+                                                      (x:form) /\
+                                                      (x:form) IN
+                                                      (q:form->bool)) /\
+                                                      ~
+                                                      (?(x:form).
+                                                      (x':form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (si:num->term)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term)
+                                                      (x:form)) /\
+                                                      (x:form) IN
+                                                      (q1':form->bool)))
+                                                      ==> 
+                                                      (?(x':form).
+                                                      (x:form) =
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri:num->term)
+                                                      (x':form) /\
+                                                      (x':form) IN
+                                                      (q:form->bool)) /\
+                                                      ~
+                                                      ((x:form) IN
+                                                      (q1':form->bool)) [329]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "u:form")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,302;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (ri:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (si:num->term))
+                                                     (q:form->bool) DIFF
+                                                     (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                      (si:num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (ri':num->term))
+                                                     (q1':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (ri:num->term))
+                                                    (q:form->bool) DIFF
+                                                    (q1':form->bool) [330]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_DIFF; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,329;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (ri:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (q':form->bool) DIFF
+                                                    (q1':form->bool) [331]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY EXPAND_TAC ["q''"; "q1''"; "q'"]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,330;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (ri:num->term))
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool))) SUBSET
+                                                    (q':form->bool) DIFF
+                                                    (q1':form->bool) [332]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM IMAGE_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,331;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (ri:num->term))
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)))) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [333]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_SUBSET),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,332;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (ri:num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (si':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [334]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,333;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    ((termsubst:(num->term)->term->term)
+                                                     (i:num->term) o
+                                                     (termsubst:(num->term)->term->term)
+                                                     (ri:num->term) o
+                                                     (si':num->term)))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [335]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (formsubst (termsubst i o termsubst ri o si')) (q'' DIFF q1'') =\n    IMAGE (formsubst i o formsubst ri o formsubst si') (q'' DIFF q1'')")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,301,334;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [336]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE (formsubst i') (q'' DIFF q1'') =\n    IMAGE (formsubst (termsubst i o termsubst ri o si')) (q'' DIFF q1'')")
+  SUBST1_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,296,335;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) /\
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [337]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,285,336;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool)) UNION
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool)) UNION
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((q':form->bool) DIFF
+                                                     (q1':form->bool)) [338]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"a SUBSET a' /\\\\ b SUBSET b' ==> (a UNION b) SUBSET (a' UNION b')\"),\n      (SET_TAC [])) in\nMATCH_MP_TAC lemma"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,337;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool) UNION
+                                                     (q':form->bool) DIFF
+                                                     (q1':form->bool)) [339]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_UNION]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,338;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i':num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) /\
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool) UNION
+                                                     (q':form->bool) DIFF
+                                                     (q1':form->bool)) [340]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,262,339;
+                                                    ?(t:form->bool).
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      ((formsubst:(num->term)->form->form)
+                                                      (i':num->term) o
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term))
+                                                      ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool)) SUBSET
+                                                      (t:form->bool) /\
+                                                      (t:form->bool) SUBSET
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term))
+                                                      ((p:form->bool) DIFF
+                                                      (p1:form->bool) UNION
+                                                      (q':form->bool) DIFF
+                                                      (q1':form->bool)) [341]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term "IMAGE (formsubst i') (p' DIFF p1' UNION q'' DIFF q1'')")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,340;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                     (i':num->term) o
+                                                     (formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool) UNION
+                                                     (q':form->bool) DIFF
+                                                     (q1':form->bool)) [342]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_TRANS),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,341;
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i':num->term))
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool))) SUBSET
+                                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                    ((formsubst:(num->term)->form->form)
+                                                    (i:num->term))
+                                                    ((p:form->bool) DIFF
+                                                     (p1:form->bool) UNION
+                                                     (q':form->bool) DIFF
+                                                     (q1':form->bool)) [343]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM IMAGE_o]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,342;
+                                                    ?(i':num->term).
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i':num->term))
+                                                      (
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term))
+                                                      ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool))) SUBSET
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term))
+                                                      ((p:form->bool) DIFF
+                                                      (p1:form->bool) UNION
+                                                      (q':form->bool) DIFF
+                                                      (q1':form->bool)) [344]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "i':num->term")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,343;
+                                                    ?(i:num->term).
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term))
+                                                      (
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term))
+                                                      ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool))) SUBSET
+                                                      (r:form->bool) [345]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "r"),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,344;
+                                                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                                    ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                                     ((formsubst:(num->term)->form->form)
+                                                     (k:num->term))
+                                                    ((p':form->bool) DIFF
+                                                     (p1':form->bool) UNION
+                                                     (q'':form->bool) DIFF
+                                                     (q1'':form->bool)))
+                                                    ((p':form->bool),
+                                                     (q:form->bool)) /\
+                                                    (?(i:num->term).
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (i:num->term))
+                                                      (
+                                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                      (
+                                                      (formsubst:(num->term)->form->form)
+                                                      (k:num->term))
+                                                      ((p':form->bool) DIFF
+                                                      (p1':form->bool) UNION
+                                                      (q'':form->bool) DIFF
+                                                      (q1'':form->bool))) SUBSET
+                                                      (r:form->bool)) [346]
+                                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,257,345;
+                                                  qed
+                                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term "IMAGE (formsubst k) ((p' DIFF p1') UNION (q'' DIFF q1''))")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,244,243,346;
+                                                qed
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,241,242;
+                                                ((((==>) :bool->bool->bool)
+                                                  ((((/\) :bool->bool->bool)
+                                                    (((Unifies :(num->term)->(form->bool)->bool)
+                                                      ((mgu :(form->bool)->num->term)
+                                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                         (p1' :form->bool))
+                                                        ((GSPEC :(form->bool)->form->bool)
+                                                         (\(v :form).
+                                                          (((?) :(form->bool)->bool)
+                                                           (\(p :form).
+                                                            ((((SETSPEC :form->bool->form->bool)
+                                                               (v :form))
+                                                              ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                               (q1'' :form->bool)))
+                                                             ((~~ :form->form)
+                                                              (p :form))))))))))
+                                                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                       (p1' :form->bool))
+                                                      ((GSPEC :(form->bool)->form->bool)
+                                                       (\(v :form).
+                                                        (((?) :(form->bool)->bool)
+                                                         (\(p :form).
+                                                          ((((SETSPEC :form->bool->form->bool)
+                                                             (v :form))
+                                                            ((((IN) :form->(form->bool)->bool)
+                                                              (p :form))
+                                                             (q1'' :form->bool)))
+                                                           ((~~ :form->form)
+                                                            (p :form))))))))))
+                                                   (((!) :((num->term)->bool)->bool)
+                                                    (\(i :num->term).
+                                                     ((((==>) :bool->bool->bool)
+                                                       (((Unifies :(num->term)->(form->bool)->bool)
+                                                         (i :num->term))
+                                                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                          (p1' :form->bool))
+                                                         ((GSPEC :(form->bool)->form->bool)
+                                                          (\(v :form).
+                                                           (((?) :(form->bool)->bool)
+                                                            (\(p :form).
+                                                             ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                               ((((IN) :form->(form->bool)->bool)
+                                                                 (p :form))
+                                                                (q1'' :form->bool)))
+                                                              ((~~ :form->form)
+                                                               (p :form))))))))))
+                                                      (((!) :(form->bool)->bool)
+                                                       (\(p :form).
+                                                        ((((==>) :bool->bool->bool)
+                                                          ((qfree :form->bool)
+                                                           (p :form)))
+                                                         ((((=) :form->form->bool)
+                                                           (((formsubst :(num->term)->form->form)
+                                                             (i :num->term))
+                                                            (p :form)))
+                                                          (((formsubst :(num->term)->form->form)
+                                                            (i :num->term))
+                                                           (((formsubst :(num->term)->form->form)
+                                                             ((mgu :(form->bool)->num->term)
+                                                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                (p1' :form->bool))
+                                                               ((GSPEC :(form->bool)->form->bool)
+                                                                (\(v :form).
+                                                                 (((?) :(form->bool)->bool)
+                                                                  (\(p :form).
+                                                                  ((((SETSPEC :form->bool->form->bool)
+                                                                  (v :form))
+                                                                  ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                  (q1'' :form->bool)))
+                                                                  ((~~ :form->form)
+                                                                  (p :form))))))))))
+                                                            (p :form))))))))))))
+                                                 (((?) :((form->bool)->bool)->bool)
+                                                  (\(r' :form->bool).
+                                                   ((((/\) :bool->bool->bool)
+                                                     (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                                                       (r' :form->bool))
+                                                      ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                                                        (p' :form->bool))
+                                                       (q :form->bool))))
+                                                    (((?) :((num->term)->bool)->bool)
+                                                     (\(i :num->term).
+                                                      ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                        (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                          ((formsubst :(num->term)->form->form)
+                                                           (i :num->term)))
+                                                         (r' :form->bool)))
+                                                       (r :form->bool)))))))) [347]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = mgu (p1' UNION {~~p | p IN q1''})")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,240;
+                                                ((((==>) :bool->bool->bool)
+                                                  ((((==>) :bool->bool->bool)
+                                                    ((((/\) :bool->bool->bool)
+                                                      ((FINITE :(form->bool)->bool)
+                                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                         (p1' :form->bool))
+                                                        ((GSPEC :(form->bool)->form->bool)
+                                                         (\(v :form).
+                                                          (((?) :(form->bool)->bool)
+                                                           (\(p :form).
+                                                            ((((SETSPEC :form->bool->form->bool)
+                                                               (v :form))
+                                                              ((((IN) :form->(form->bool)->bool)
+                                                                (p :form))
+                                                               (q1'' :form->bool)))
+                                                             ((~~ :form->form)
+                                                              (p :form))))))))))
+                                                     ((((/\) :bool->bool->bool)
+                                                       (((!) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((==>) :bool->bool->bool)
+                                                           ((((IN) :form->(form->bool)->bool)
+                                                             (p :form))
+                                                            ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                              (p1' :form->bool))
+                                                             ((GSPEC :(form->bool)->form->bool)
+                                                              (\(v :form).
+                                                               (((?) :(form->bool)->bool)
+                                                                (\(p :form).
+                                                                 ((((SETSPEC :form->bool->form->bool)
+                                                                  (v :form))
+                                                                  ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                  (q1'' :form->bool)))
+                                                                  ((~~ :form->form)
+                                                                  (p :form))))))))))
+                                                          ((qfree :form->bool)
+                                                           (p :form))))))
+                                                      (((?) :((num->term)->bool)->bool)
+                                                       (\(i :num->term).
+                                                        (((Unifies :(num->term)->(form->bool)->bool)
+                                                          (i :num->term))
+                                                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                           (p1' :form->bool))
+                                                          ((GSPEC :(form->bool)->form->bool)
+                                                           (\(v :form).
+                                                            (((?) :(form->bool)->bool)
+                                                             (\(p :form).
+                                                              ((((SETSPEC :form->bool->form->bool)
+                                                                 (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                 (q1'' :form->bool)))
+                                                               ((~~ :form->form)
+                                                                (p :form))))))))))))))
+                                                   ((((/\) :bool->bool->bool)
+                                                     (((Unifies :(num->term)->(form->bool)->bool)
+                                                       ((mgu :(form->bool)->num->term)
+                                                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                          (p1' :form->bool))
+                                                         ((GSPEC :(form->bool)->form->bool)
+                                                          (\(v :form).
+                                                           (((?) :(form->bool)->bool)
+                                                            (\(p :form).
+                                                             ((((SETSPEC :form->bool->form->bool)
+                                                                (v :form))
+                                                               ((((IN) :form->(form->bool)->bool)
+                                                                 (p :form))
+                                                                (q1'' :form->bool)))
+                                                              ((~~ :form->form)
+                                                               (p :form))))))))))
+                                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                        (p1' :form->bool))
+                                                       ((GSPEC :(form->bool)->form->bool)
+                                                        (\(v :form).
+                                                         (((?) :(form->bool)->bool)
+                                                          (\(p :form).
+                                                           ((((SETSPEC :form->bool->form->bool)
+                                                              (v :form))
+                                                             ((((IN) :form->(form->bool)->bool)
+                                                               (p :form))
+                                                              (q1'' :form->bool)))
+                                                            ((~~ :form->form)
+                                                             (p :form))))))))))
+                                                    (((!) :((num->term)->bool)->bool)
+                                                     (\(i :num->term).
+                                                      ((((==>) :bool->bool->bool)
+                                                        (((Unifies :(num->term)->(form->bool)->bool)
+                                                          (i :num->term))
+                                                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                           (p1' :form->bool))
+                                                          ((GSPEC :(form->bool)->form->bool)
+                                                           (\(v :form).
+                                                            (((?) :(form->bool)->bool)
+                                                             (\(p :form).
+                                                              ((((SETSPEC :form->bool->form->bool)
+                                                                 (v :form))
+                                                                ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                 (q1'' :form->bool)))
+                                                               ((~~ :form->form)
+                                                                (p :form))))))))))
+                                                       (((!) :(form->bool)->bool)
+                                                        (\(p :form).
+                                                         ((((==>) :bool->bool->bool)
+                                                           ((qfree :form->bool)
+                                                            (p :form)))
+                                                          ((((=) :form->form->bool)
+                                                            (((formsubst :(num->term)->form->form)
+                                                              (i :num->term))
+                                                             (p :form)))
+                                                           (((formsubst :(num->term)->form->form)
+                                                             (i :num->term))
+                                                            (((formsubst :(num->term)->form->form)
+                                                              ((mgu :(form->bool)->num->term)
+                                                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                                                 (p1' :form->bool))
+                                                                ((GSPEC :(form->bool)->form->bool)
+                                                                 (\(v :form).
+                                                                  (((?) :(form->bool)->bool)
+                                                                  (\(p :form).
+                                                                  ((((SETSPEC :form->bool->form->bool)
+                                                                  (v :form))
+                                                                  ((((IN) :form->(form->bool)->bool)
+                                                                  (p :form))
+                                                                  (q1'' :form->bool)))
+                                                                  ((~~ :form->form)
+                                                                  (p :form))))))))))
+                                                             (p :form)))))))))))))
+                                                 (((?) :((form->bool)->bool)->bool)
+                                                  (\(r' :form->bool).
+                                                   ((((/\) :bool->bool->bool)
+                                                     (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                                                       (r' :form->bool))
+                                                      ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                                                        (p' :form->bool))
+                                                       (q :form->bool))))
+                                                    (((?) :((num->term)->bool)->bool)
+                                                     (\(i :num->term).
+                                                      ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                                        (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                                          ((formsubst :(num->term)->form->form)
+                                                           (i :num->term)))
+                                                         (r' :form->bool)))
+                                                       (r :form->bool)))))))) [348]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,239,347;
+                                                ?(r':form->bool).
+                                                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                                  (r':form->bool)
+                                                  ((p':form->bool),
+                                                  (q:form->bool)) /\
+                                                  (?(i:num->term).
+                                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                                  (
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term))
+                                                  (r':form->bool) SUBSET
+                                                  (r:form->bool)) [349]
+                                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "p1' UNION {~~p | p IN q1''}") MGU)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,348;
+                                              qed
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,214,349;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "Unifies i' (p1' UNION {~~p | p IN q1''})")
+  ASSUME_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,97,212,213;
+                                            ?(r':form->bool).
+                                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                              (r':form->bool)
+                                              ((p':form->bool),
+                                              (q:form->bool)) /\
+                                              (?(i:num->term).
+                                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                                              (
+                                              (formsubst:(num->term)->form->form)
+                                              (i:num->term))
+                                              (r':form->bool) SUBSET
+                                              (r:form->bool)) [350]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "i' = \\x. if x IN FVS(q'')\n                       then termsubst i (termsubst ri (si' x))\n                       else termsubst i (j x)")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,96;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,95,350;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(q1'':form->bool) SUBSET q''") ASSUME_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,80,93,94;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "q1'' = IMAGE (formsubst si o formsubst ri') q1'")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,78,77,79;
+                                      (!(x:term).
+                                        (termsubst:(num->term)->term->term)
+                                        (si':num->term)
+                                        (
+                                        (termsubst:(num->term)->term->term)
+                                        (si:num->term)
+                                        (x:term)) =
+                                        (x:term)) /\
+                                      (!(x:term).
+                                        (termsubst:(num->term)->term->term)
+                                        (si:num->term)
+                                        (
+                                        (termsubst:(num->term)->term->term)
+                                        (si':num->term)
+                                        (x:term)) =
+                                        (x:term))
+                                      ==> 
+                                      (?(r':form->bool).
+                                        (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                        (r':form->bool)
+                                        ((p':form->bool),
+                                        (q:form->bool)) /\
+                                        (?(i:num->term).
+                                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                                        (
+                                        (formsubst:(num->term)->form->form)
+                                        (i:num->term))
+                                        (r':form->bool) SUBSET
+                                        (r:form->bool))) [351]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,76;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; I_DEF; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,351;
+                                    (?(j:num->term).
+                                      (termsubst:(num->term)->term->term)
+                                      (j:num->term) o
+                                      (termsubst:(num->term)->term->term)
+                                      (si:num->term) =
+                                      (I:term->term) /\
+                                      (termsubst:(num->term)->term->term)
+                                      (si:num->term) o
+                                      (termsubst:(num->term)->term->term)
+                                      (j:num->term) =
+                                      (I:term->term))
+                                    ==> 
+                                    (?(r':form->bool).
+                                      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                      (r':form->bool)
+                                      ((p':form->bool),(q:form->bool)) /\
+                                      (?(i:num->term).
+                                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                                      (
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term))
+                                      (r':form->bool) SUBSET
+                                      (r:form->bool))) [352]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "si':num->term") MP_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,75;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [renaming]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,74,352;
+                                  (renaming:(num->term)->bool)
+                                  (si:num->term) /\
+                                  (FVS:(form->bool)->num->bool)
+                                  (q'':form->bool) INTER
+                                  (FVS:(form->bool)->num->bool)
+                                  (p':form->bool) =
+                                  {}
+                                  ==> 
+                                  (?(r':form->bool).
+                                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                    (r':form->bool)
+                                    ((p':form->bool),(q:form->bool)) /\
+                                    (?(i:num->term).
+                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    (
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    (r':form->bool) SUBSET
+                                    (r:form->bool))) [353]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,73;
+                                  ((FINITE:(num->bool)->bool)
+                                   ((FVS:(form->bool)->num->bool)
+                                   (p':form->bool)) /\
+                                   (clause:(form->bool)->bool)
+                                   (q:form->bool)
+                                   ==> 
+                                   (renaming:(num->term)->bool)
+                                   ((rename:(form->bool)->(num->bool)->num->term)
+                                    (q:form->bool)
+                                   ((FVS:(form->bool)->num->bool)
+                                   (p':form->bool))) /\
+                                   (FVS:(form->bool)->num->bool)
+                                   ((IMAGE:(form->form)->(form->bool)->form->bool)
+                                    (
+                                    (formsubst:(num->term)->form->form)
+                                    (
+                                    (rename:(form->bool)->(num->bool)->num->term)
+                                    (q:form->bool)
+                                    (
+                                    (FVS:(form->bool)->num->bool)
+                                    (p':form->bool))))
+                                   (q:form->bool)) INTER
+                                   (FVS:(form->bool)->num->bool)
+                                   (p':form->bool) =
+                                   {})
+                                  ==> 
+                                  (?(r':form->bool).
+                                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                    (r':form->bool)
+                                    ((p':form->bool),(q:form->bool)) /\
+                                    (?(i:num->term).
+                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    (
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    (r':form->bool) SUBSET
+                                    (r:form->bool))) [354]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FVS_CLAUSE_FINITE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,353;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPECL [parse_term "q:form->bool"; parse_term "FVS(p')"] rename)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,72,71,354;
+                                (!(x:term).
+                                  (termsubst:(num->term)->term->term)
+                                  (ri':num->term)
+                                  (
+                                  (termsubst:(num->term)->term->term)
+                                  (ri:num->term)
+                                  (x:term)) =
+                                  (x:term)) /\
+                                (!(x:term).
+                                  (termsubst:(num->term)->term->term)
+                                  (ri:num->term)
+                                  (
+                                  (termsubst:(num->term)->term->term)
+                                  (ri':num->term)
+                                  (x:term)) =
+                                  (x:term))
+                                ==> 
+                                (?(r':form->bool).
+                                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                  (r':form->bool)
+                                  ((p':form->bool),(q:form->bool)) /\
+                                  (?(i:num->term).
+                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  (
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term))
+                                  (r':form->bool) SUBSET
+                                  (r:form->bool))) [355]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,70;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM; I_DEF; o_THM]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,355;
+                              (?(j:num->term).
+                                (termsubst:(num->term)->term->term)
+                                (j:num->term) o
+                                (termsubst:(num->term)->term->term)
+                                (ri:num->term) =
+                                (I:term->term) /\
+                                (termsubst:(num->term)->term->term)
+                                (ri:num->term) o
+                                (termsubst:(num->term)->term->term)
+                                (j:num->term) =
+                                (I:term->term))
+                              ==> 
+                              (?(r':form->bool).
+                                (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                                (r':form->bool)
+                                ((p':form->bool),(q:form->bool)) /\
+                                (?(i:num->term).
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                (
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term))
+                                (r':form->bool) SUBSET
+                                (r:form->bool))) [356]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "ri':num->term") MP_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,69;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [renaming]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,68,356;
+                            (renaming:(num->term)->bool) (ri:num->term) /\
+                            (FVS:(form->bool)->num->bool)
+                            (q':form->bool) INTER
+                            (FVS:(form->bool)->num->bool)
+                            (p:form->bool) =
+                            {}
+                            ==> 
+                            (?(r':form->bool).
+                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (r':form->bool)
+                              ((p':form->bool),(q:form->bool)) /\
+                              (?(i:num->term).
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              (
+                              (formsubst:(num->term)->form->form)
+                              (i:num->term))
+                              (r':form->bool) SUBSET
+                              (r:form->bool))) [357]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,67;
+                            ((FINITE:(num->bool)->bool)
+                             ((FVS:(form->bool)->num->bool)
+                             (p:form->bool)) /\
+                             (clause:(form->bool)->bool) (q:form->bool)
+                             ==> 
+                             (renaming:(num->term)->bool)
+                             ((rename:(form->bool)->(num->bool)->num->term)
+                              (q:form->bool)
+                             ((FVS:(form->bool)->num->bool)
+                             (p:form->bool))) /\
+                             (FVS:(form->bool)->num->bool)
+                             ((IMAGE:(form->form)->(form->bool)->form->bool)
+                              (
+                              (formsubst:(num->term)->form->form)
+                              (
+                              (rename:(form->bool)->(num->bool)->num->term)
+                              (q:form->bool)
+                              (
+                              (FVS:(form->bool)->num->bool)
+                              (p:form->bool))))
+                             (q:form->bool)) INTER
+                             (FVS:(form->bool)->num->bool)
+                             (p:form->bool) =
+                             {})
+                            ==> 
+                            (?(r':form->bool).
+                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (r':form->bool)
+                              ((p':form->bool),(q:form->bool)) /\
+                              (?(i:num->term).
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              (
+                              (formsubst:(num->term)->form->form)
+                              (i:num->term))
+                              (r':form->bool) SUBSET
+                              (r:form->bool))) [358]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FVS_CLAUSE_FINITE]),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,357;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPECL [parse_term "q:form->bool"; parse_term "FVS(p)"] rename)),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,66,358;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "q'' = IMAGE (formsubst si) q")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,64,65;
+                        ?(r':form->bool).
+                          (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                          (r':form->bool)
+                          ((p':form->bool),(q:form->bool)) /\
+                          (?(i:num->term).
+                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                          (
+                          (formsubst:(num->term)->form->form)
+                          (i:num->term))
+                          (r':form->bool) SUBSET
+                          (r:form->bool)) [359]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "si = rename q (FVS p')")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,63;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,62,61,359;
+                    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(IMAGE (formsubst j) p1') SUBSET p1 /\\ ~(p1' = {})")
+  STRIP_ASSUME_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,53,59,60;
+                    ?(r':form->bool).
+                      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                      (r':form->bool)
+                      ((p':form->bool),(q:form->bool)) /\
+                      (?(i:num->term).
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      (
+                      (formsubst:(num->term)->form->form)
+                      (i:num->term))
+                      (r':form->bool) SUBSET
+                      (r:form->bool)) [360]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "p1' = {x | x IN p' /\\ (formsubst j x IN p1)}")),7,6,5,30,29,28,27,26,25,24,23,22,32,51,52;
+                    (?(i:num->term).
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      (
+                      (formsubst:(num->term)->form->form)
+                      (i:num->term))
+                      (p':form->bool) SUBSET
+                      (r:form->bool)) \/
+                    (?(r':form->bool).
+                      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                      (r':form->bool)
+                      ((p':form->bool),(q:form->bool)) /\
+                      (?(i:num->term).
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      (
+                      (formsubst:(num->term)->form->form)
+                      (i:num->term))
+                      (r':form->bool) SUBSET
+                      (r:form->bool))) [361]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,360;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,30,29,28,27,26,25,24,23,22,32,51,361;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "(IMAGE (formsubst j) p') INTER p1 = {}")),7,6,5,30,29,28,27,26,25,24,23,22,32,33,50;
+                (?(i:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (i:num->term))
+                  (p':form->bool) SUBSET
+                  (p:form->bool))
+                ==> 
+                (?(i:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (i:num->term))
+                  (p':form->bool) SUBSET
+                  (r:form->bool)) \/
+                (?(r':form->bool).
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (r':form->bool)
+                  ((p':form->bool),(q:form->bool)) /\
+                  (?(i:num->term).
+                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                  ((formsubst:(num->term)->form->form) (i:num->term))
+                  (r':form->bool) SUBSET
+                  (r:form->bool))) [362]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "j:num->term"))),7,6,5,30,29,28,27,26,25,24,23,22,31;
+                (p':form->bool) subsumes (p:form->bool)
+                ==> 
+                (p':form->bool) subsumes (r:form->bool) \/
+                (?(r':form->bool).
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (r':form->bool)
+                  ((p':form->bool),(q:form->bool)) /\
+                  (r':form->bool) subsumes (r:form->bool)) [363]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [subsumes]),7,6,5,30,29,28,27,26,25,24,23,22,362;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "p' subsumes p")),7,6,5,4,30,29,28,27,26,25,24,23,22,363;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "ri = rename q (FVS p)")),7,6,5,4,9,16,15,14,13,12,18,20,21;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC SYM)),7,6,5,4,9,16,15,14,13,12,18,19;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (LET_TAC),7,6,5,4,9,16,15,14,13,12,17;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),7,6,5,4,9,11;
+      (((!) :((form->bool)->bool)->bool)
+       (\(ps1 :form->bool).
+        (((!) :((form->bool)->bool)->bool)
+         (\(ps2 :form->bool).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                (ps1 :form->bool)) (p :form->bool)))
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                 (ps2 :form->bool)) (q' :form->bool)))
+              ((((/\) :bool->bool->bool)
+                (((~) :bool->bool)
+                 ((((=) :(form->bool)->(form->bool)->bool)
+                   (ps1 :form->bool)) (EMPTY :form->bool))))
+               ((((/\) :bool->bool->bool)
+                 (((~) :bool->bool)
+                  ((((=) :(form->bool)->(form->bool)->bool)
+                    (ps2 :form->bool)) (EMPTY :form->bool))))
+                ((((/\) :bool->bool->bool)
+                  (((?) :((num->term)->bool)->bool)
+                   (\(i :num->term).
+                    (((Unifies :(num->term)->(form->bool)->bool)
+                      (i :num->term))
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                       (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                       (\(v :form).
+                        (((?) :(form->bool)->bool)
+                        (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (ps2 :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))
+                 (((LET :((num->term)->bool)->(num->term)->bool)
+                   (\(i :num->term).
+                    ((LET_END :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (r :form->bool))
+                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                        ((formsubst :(num->term)->form->form)
+                        (i :num->term)))
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (p :form->bool)) (ps1 :form->bool)))
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (q' :form->bool)) (ps2 :form->bool))))))))
+                  ((mgu :(form->bool)->num->term)
+                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                     (ps1 :form->bool))
+                    ((GSPEC :(form->bool)->form->bool)
+                     (\(v :form).
+                      (((?) :(form->bool)->bool)
+                       (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (ps2 :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))))))
+           ((((\/) :bool->bool->bool)
+             ((((subsumes) :(form->bool)->(form->bool)->bool)
+               (p' :form->bool)) (r :form->bool)))
+            (((?) :((form->bool)->bool)->bool)
+             (\(r' :form->bool).
+              ((((/\) :bool->bool->bool)
+                (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+                  (r' :form->bool))
+                 ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+                   (p' :form->bool)) (q :form->bool))))
+               ((((subsumes) :(form->bool)->(form->bool)->bool)
+                 (r' :form->bool)) (r :form->bool))))))))))) [364]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "p1:form->bool"; parse_term "q1':form->bool"]),7,6,5,4,9,10;
+      ((((==>) :bool->bool->bool)
+        (((?) :((form->bool)->bool)->bool)
+         (\(ps1 :form->bool).
+          (((?) :((form->bool)->bool)->bool)
+           (\(ps2 :form->bool).
+            ((((/\) :bool->bool->bool)
+              ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                (ps1 :form->bool)) (p :form->bool)))
+             ((((/\) :bool->bool->bool)
+               ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                 (ps2 :form->bool)) (q' :form->bool)))
+              ((((/\) :bool->bool->bool)
+                (((~) :bool->bool)
+                 ((((=) :(form->bool)->(form->bool)->bool)
+                   (ps1 :form->bool)) (EMPTY :form->bool))))
+               ((((/\) :bool->bool->bool)
+                 (((~) :bool->bool)
+                  ((((=) :(form->bool)->(form->bool)->bool)
+                    (ps2 :form->bool)) (EMPTY :form->bool))))
+                ((((/\) :bool->bool->bool)
+                  (((?) :((num->term)->bool)->bool)
+                   (\(i :num->term).
+                    (((Unifies :(num->term)->(form->bool)->bool)
+                      (i :num->term))
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                       (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                       (\(v :form).
+                        (((?) :(form->bool)->bool)
+                        (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (ps2 :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))
+                 (((LET :((num->term)->bool)->(num->term)->bool)
+                   (\(i :num->term).
+                    ((LET_END :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (r :form->bool))
+                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                        ((formsubst :(num->term)->form->form)
+                        (i :num->term)))
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (p :form->bool)) (ps1 :form->bool)))
+                        ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                        (q' :form->bool)) (ps2 :form->bool))))))))
+                  ((mgu :(form->bool)->num->term)
+                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                     (ps1 :form->bool))
+                    ((GSPEC :(form->bool)->form->bool)
+                     (\(v :form).
+                      (((?) :(form->bool)->bool)
+                       (\(p :form).
+                        ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                        (ps2 :form->bool)))
+                        ((~~ :form->form) (p :form))))))))))))))))))))
+       ((((\/) :bool->bool->bool)
+         ((((subsumes) :(form->bool)->(form->bool)->bool)
+           (p' :form->bool)) (r :form->bool)))
+        (((?) :((form->bool)->bool)->bool)
+         (\(r' :form->bool).
+          ((((/\) :bool->bool->bool)
+            (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+              (r' :form->bool))
+             ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+               (p' :form->bool)) (q :form->bool))))
+           ((((subsumes) :(form->bool)->(form->bool)->bool)
+             (r' :form->bool)) (r :form->bool))))))) [365]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),7,6,5,4,9,364;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),7,6,5,4,9,365;
+    ((((==>) :bool->bool->bool)
+      (((LET :((form->bool)->bool)->(form->bool)->bool)
+        (\(cl2' :form->bool).
+         ((LET_END :bool->bool)
+          (((?) :((form->bool)->bool)->bool)
+           (\(ps1 :form->bool).
+            (((?) :((form->bool)->bool)->bool)
+             (\(ps2 :form->bool).
+              ((((/\) :bool->bool->bool)
+                ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                  (ps1 :form->bool)) (p :form->bool)))
+               ((((/\) :bool->bool->bool)
+                 ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                   (ps2 :form->bool)) (cl2' :form->bool)))
+                ((((/\) :bool->bool->bool)
+                  (((~) :bool->bool)
+                   ((((=) :(form->bool)->(form->bool)->bool)
+                     (ps1 :form->bool)) (EMPTY :form->bool))))
+                 ((((/\) :bool->bool->bool)
+                   (((~) :bool->bool)
+                    ((((=) :(form->bool)->(form->bool)->bool)
+                      (ps2 :form->bool)) (EMPTY :form->bool))))
+                  ((((/\) :bool->bool->bool)
+                    (((?) :((num->term)->bool)->bool)
+                     (\(i :num->term).
+                      (((Unifies :(num->term)->(form->bool)->bool)
+                      (i :num->term))
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                      (\(v :form).
+                      (((?) :(form->bool)->bool)
+                      (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                      ((((IN) :form->(form->bool)->bool) (p :form))
+                      (ps2 :form->bool))) 
+                      ((~~ :form->form) (p :form))))))))))))
+                   (((LET :((num->term)->bool)->(num->term)->bool)
+                     (\(i :num->term).
+                      ((LET_END :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                      (r :form->bool))
+                      (((IMAGE :(form->form)->(form->bool)->form->bool)
+                      ((formsubst :(num->term)->form->form)
+                      (i :num->term)))
+                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                      (p :form->bool)) (ps1 :form->bool)))
+                      ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                      (cl2' :form->bool)) (ps2 :form->bool))))))))
+                    ((mgu :(form->bool)->num->term)
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                      (ps1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                      (\(v :form).
+                      (((?) :(form->bool)->bool)
+                      (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                      ((((IN) :form->(form->bool)->bool) (p :form))
+                      (ps2 :form->bool))) 
+                      ((~~ :form->form) (p :form))))))))))))))))))))))
+       (((IMAGE :(form->form)->(form->bool)->form->bool)
+         ((formsubst :(num->term)->form->form)
+          (((rename :(form->bool)->(num->bool)->num->term)
+            (q :form->bool))
+           ((FVS :(form->bool)->num->bool) (p :form->bool)))))
+        (q :form->bool))))
+     ((((\/) :bool->bool->bool)
+       ((((subsumes) :(form->bool)->(form->bool)->bool)
+         (p' :form->bool)) (r :form->bool)))
+      (((?) :((form->bool)->bool)->bool)
+       (\(r' :form->bool).
+        ((((/\) :bool->bool->bool)
+          (((isaresolvent :(form->bool)->(form->bool)#(form->bool)->bool)
+            (r' :form->bool))
+           ((((,) :(form->bool)->(form->bool)->(form->bool)#(form->bool))
+             (p' :form->bool)) (q :form->bool))))
+         ((((subsumes) :(form->bool)->(form->bool)->bool)
+           (r' :form->bool)) (r :form->bool))))))) [366]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "q' = IMAGE (formsubst (rename q (FVS p))) q")),7,6,5,4,8;
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((p:form->bool),(q:form->bool))
+    ==> 
+    (p':form->bool) subsumes (r:form->bool) \/
+    (?(r':form->bool).
+      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+      (r':form->bool)
+      ((p':form->bool),(q:form->bool)) /\
+      (r':form->bool) subsumes (r:form->bool)) [367]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [isaresolvent]),7,6,5,4,366;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "isaresolvent r (p,q)")),7,6,5,4,3,367;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let ISARESOLVENT_SUBSUME_R = prove
+let ISARESOLVENT_SUBSUME_R = Miz3_inline.prove
  (`!p q q' r.
         clause p /\ clause q /\ clause q' /\
         q' subsumes q /\ isaresolvent r (p,q)
         ==> q' subsumes r \/ ?r'. isaresolvent r' (p,q') /\ r' subsumes r`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`q:form->bool`; `p:form->bool`; `r:form->bool`]
-               ISARESOLVENT_SYM) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `r':form->bool` STRIP_ASSUME_TAC) THEN
-  MP_TAC(SPECL [`q:form->bool`; `q':form->bool`; `p:form->bool`;
-                `r':form->bool`] ISARESOLVENT_SUBSUME_L) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(DISJ_CASES_THEN2 ASSUME_TAC MP_TAC) THENL
-   [DISJ1_TAC THEN MATCH_MP_TAC subsumes_TRANS THEN
-    EXISTS_TAC `r':form->bool` THEN ASM_REWRITE_TAC[]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `r'':form->bool` STRIP_ASSUME_TAC) THEN
-  DISJ2_TAC THEN
-  MP_TAC(SPECL [`p:form->bool`; `q':form->bool`; `r'':form->bool`]
-               ISARESOLVENT_SYM) THEN
-  ASM_REWRITE_TAC[] THEN
-  ASM MESON_TAC[ISARESOLVENT_CLAUSE; subsumes_TRANS]);;
+  ("@binding:Logic/given.ml:1760:4:ISARESOLVENT_SUBSUME_R:0", {miz|!(p:form->bool) (q:form->bool) (q':form->bool) (r:form->bool).
+    (clause:(form->bool)->bool) (p:form->bool) /\
+    (clause:(form->bool)->bool) (q:form->bool) /\
+    (clause:(form->bool)->bool) (q':form->bool) /\
+    (q':form->bool) subsumes (q:form->bool) /\
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((p:form->bool),(q:form->bool))
+    ==> (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p:form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [1]
+proof
+  !(q:form->bool) (p:form->bool) (q':form->bool) (r:form->bool).
+      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+      (r:form->bool)
+      ((p:form->bool),(q:form->bool))
+      ==> (q':form->bool) subsumes (q:form->bool)
+      ==> (clause:(form->bool)->bool) (q':form->bool)
+      ==> (clause:(form->bool)->bool) (q:form->bool)
+      ==> (clause:(form->bool)->bool) (p:form->bool)
+      ==> (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p:form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [2]
+  proof
+    let q p q' r be form->bool;
+    assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r:form->bool)
+           ((p:form->bool),(q:form->bool)) [3];
+    assume (q':form->bool) subsumes (q:form->bool) [4];
+    assume (clause:(form->bool)->bool) (q':form->bool) [5];
+    assume (clause:(form->bool)->bool) (q:form->bool) [6];
+    assume (clause:(form->bool)->bool) (p:form->bool) [7];
+    !(r':form->bool).
+        (r':form->bool) subsumes (r:form->bool)
+        ==> (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+            (r':form->bool)
+            ((q:form->bool),(p:form->bool))
+        ==> (q':form->bool) subsumes (r:form->bool) \/
+            (?(r':form->bool).
+                 (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                 (r':form->bool)
+                 ((p:form->bool),(q':form->bool)) /\
+                 (r':form->bool) subsumes (r:form->bool)) [8]
+    proof
+      let r' be form->bool;
+      assume (r':form->bool) subsumes (r:form->bool) [9];
+      assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((q:form->bool),(p:form->bool)) [10];
+      (q':form->bool) subsumes (r':form->bool)
+      ==> (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p:form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [11]
+      proof
+        assume (q':form->bool) subsumes (r':form->bool) [12];
+        (clause:(form->bool)->bool) (q':form->bool) /\
+        (q':form->bool) subsumes (r':form->bool) /\
+        (r':form->bool) subsumes (r:form->bool) [13]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,3,10,9,12;
+        ?(cl2:form->bool).
+            (clause:(form->bool)->bool) (q':form->bool) /\
+            (q':form->bool) subsumes (cl2:form->bool) /\
+            (cl2:form->bool) subsumes (r:form->bool) [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "r':form->bool")),7,6,5,4,3,10,9,12,13;
+        (q':form->bool) subsumes (r:form->bool) [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC subsumes_TRANS),7,6,5,4,3,10,9,12,14;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),7,6,5,4,3,10,9,12,15;
+      !(r'':form->bool).
+          (r'':form->bool) subsumes (r':form->bool)
+          ==> (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+              (r'':form->bool)
+              ((q':form->bool),(p:form->bool))
+          ==> (q':form->bool) subsumes (r:form->bool) \/
+              (?(r':form->bool).
+                   (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                   (r':form->bool)
+                   ((p:form->bool),(q':form->bool)) /\
+                   (r':form->bool) subsumes (r:form->bool)) [16]
+      proof
+        let r'' be form->bool;
+        assume (r'':form->bool) subsumes (r':form->bool) [17];
+        assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r'':form->bool)
+               ((q':form->bool),(p:form->bool)) [18];
+        (?(cl':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (cl':form->bool)
+             ((p:form->bool),(q':form->bool)) /\
+             (cl':form->bool) subsumes (r'':form->bool))
+        ==> (?(r':form->bool).
+                 (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                 (r':form->bool)
+                 ((p:form->bool),(q':form->bool)) /\
+                 (r':form->bool) subsumes (r:form->bool)) [19]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM MESON_TAC [ISARESOLVENT_CLAUSE; subsumes_TRANS]),7,6,5,4,3,10,9,18,17;
+        ((clause:(form->bool)->bool) (p:form->bool) /\
+         (clause:(form->bool)->bool) (q':form->bool) /\
+         (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+         (r'':form->bool)
+         ((q':form->bool),(p:form->bool))
+         ==> (?(cl':form->bool).
+                  (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                  (cl':form->bool)
+                  ((p:form->bool),(q':form->bool)) /\
+                  (cl':form->bool) subsumes (r'':form->bool)))
+        ==> (?(r':form->bool).
+                 (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                 (r':form->bool)
+                 ((p:form->bool),(q':form->bool)) /\
+                 (r':form->bool) subsumes (r:form->bool)) [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,3,10,9,18,17,19;
+        ?(r':form->bool).
+            (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+            (r':form->bool)
+            ((p:form->bool),(q':form->bool)) /\
+            (r':form->bool) subsumes (r:form->bool) [21]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "p:form->bool";
+     parse_term "q':form->bool";
+     parse_term "r'':form->bool"] ISARESOLVENT_SYM)),7,6,5,4,3,10,9,18,17,20;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),7,6,5,4,3,10,9,18,17,21;
+      (?(r'':form->bool).
+           (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r'':form->bool)
+           ((q':form->bool),(p:form->bool)) /\
+           (r'':form->bool) subsumes (r':form->bool))
+      ==> (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p:form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [22]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r'':form->bool") STRIP_ASSUME_TAC)),7,6,5,4,3,10,9,16;
+      (q':form->bool) subsumes (r':form->bool) \/
+      (?(r'':form->bool).
+           (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r'':form->bool)
+           ((q':form->bool),(p:form->bool)) /\
+           (r'':form->bool) subsumes (r':form->bool))
+      ==> (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p:form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [23]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 ASSUME_TAC MP_TAC)),7,6,5,4,3,10,9,11,22;
+      ((clause:(form->bool)->bool) (q:form->bool) /\
+       (clause:(form->bool)->bool) (q':form->bool) /\
+       (clause:(form->bool)->bool) (p:form->bool) /\
+       (q':form->bool) subsumes (q:form->bool) /\
+       (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+       (r':form->bool)
+       ((q:form->bool),(p:form->bool))
+       ==> (q':form->bool) subsumes (r':form->bool) \/
+           (?(r'':form->bool).
+                (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                (r'':form->bool)
+                ((q':form->bool),(p:form->bool)) /\
+                (r'':form->bool) subsumes (r':form->bool)))
+      ==> (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p:form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,3,10,9,23;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "q:form->bool";
+     parse_term "q':form->bool";
+     parse_term "p:form->bool";
+     parse_term "r':form->bool"] ISARESOLVENT_SUBSUME_L)),7,6,5,4,3,10,9,24;
+    (?(cl':form->bool).
+         (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+         (cl':form->bool)
+         ((q:form->bool),(p:form->bool)) /\
+         (cl':form->bool) subsumes (r:form->bool))
+    ==> (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p:form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r':form->bool") STRIP_ASSUME_TAC)),7,6,5,4,3,8;
+    ((clause:(form->bool)->bool) (q:form->bool) /\
+     (clause:(form->bool)->bool) (p:form->bool) /\
+     (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+     (r:form->bool)
+     ((p:form->bool),(q:form->bool))
+     ==> (?(cl':form->bool).
+              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+              (cl':form->bool)
+              ((q:form->bool),(p:form->bool)) /\
+              (cl':form->bool) subsumes (r:form->bool)))
+    ==> (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p:form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [26]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,3,25;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "q:form->bool";
+     parse_term "p:form->bool";
+     parse_term "r:form->bool"] ISARESOLVENT_SYM)),7,6,5,4,3,26;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let ISARESOLVENT_SUBSUME = prove
+let ISARESOLVENT_SUBSUME = Miz3_inline.prove
  (`!p p' q q' r.
         clause p /\ clause p' /\ clause q /\ clause q' /\
         p' subsumes p /\ q' subsumes q /\ isaresolvent r (p,q)
         ==> p' subsumes r \/ q' subsumes r \/
             ?r'. isaresolvent r' (p',q') /\ r' subsumes r`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(SPECL [`p:form->bool`; `q:form->bool`;
-                `q':form->bool`; `r:form->bool`] ISARESOLVENT_SUBSUME_R) THEN
-  ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(DISJ_CASES_THEN2 ASSUME_TAC MP_TAC) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_THEN(X_CHOOSE_THEN `r':form->bool` STRIP_ASSUME_TAC) THEN
-  MP_TAC(SPECL [`p:form->bool`; `p':form->bool`;
-                `q':form->bool`; `r':form->bool`] ISARESOLVENT_SUBSUME_L) THEN
-  ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[subsumes_TRANS; ISARESOLVENT_CLAUSE]);;
+  ("@binding:Logic/given.ml:1783:4:ISARESOLVENT_SUBSUME:0", {miz|!(p:form->bool) (p':form->bool) (q:form->bool) (q':form->bool) 
+    (r:form->bool).
+    (clause:(form->bool)->bool) (p:form->bool) /\
+    (clause:(form->bool)->bool) (p':form->bool) /\
+    (clause:(form->bool)->bool) (q:form->bool) /\
+    (clause:(form->bool)->bool) (q':form->bool) /\
+    (p':form->bool) subsumes (p:form->bool) /\
+    (q':form->bool) subsumes (q:form->bool) /\
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((p:form->bool),(q:form->bool))
+    ==> (p':form->bool) subsumes (r:form->bool) \/
+        (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p':form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [1]
+proof
+  !(q:form->bool) (p:form->bool) (p':form->bool) (q':form->bool) 
+      (r:form->bool).
+      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+      (r:form->bool)
+      ((p:form->bool),(q:form->bool))
+      ==> (q':form->bool) subsumes (q:form->bool)
+      ==> (p':form->bool) subsumes (p:form->bool)
+      ==> (clause:(form->bool)->bool) (q':form->bool)
+      ==> (clause:(form->bool)->bool) (q:form->bool)
+      ==> (clause:(form->bool)->bool) (p':form->bool)
+      ==> (clause:(form->bool)->bool) (p:form->bool)
+      ==> (p':form->bool) subsumes (r:form->bool) \/
+          (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p':form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [2]
+  proof
+    let q p p' q' r be form->bool;
+    assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r:form->bool)
+           ((p:form->bool),(q:form->bool)) [3];
+    assume (q':form->bool) subsumes (q:form->bool) [4];
+    assume (p':form->bool) subsumes (p:form->bool) [5];
+    assume (clause:(form->bool)->bool) (q':form->bool) [6];
+    assume (clause:(form->bool)->bool) (q:form->bool) [7];
+    assume (clause:(form->bool)->bool) (p':form->bool) [8];
+    assume (clause:(form->bool)->bool) (p:form->bool) [9];
+    (q':form->bool) subsumes (r:form->bool)
+    ==> (p':form->bool) subsumes (r:form->bool) \/
+        (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p':form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [10]
+    proof
+      assume (q':form->bool) subsumes (r:form->bool) [11];
+    qed
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,11;
+    !(r':form->bool).
+        (r':form->bool) subsumes (r:form->bool)
+        ==> (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+            (r':form->bool)
+            ((p:form->bool),(q':form->bool))
+        ==> (p':form->bool) subsumes (r:form->bool) \/
+            (q':form->bool) subsumes (r:form->bool) \/
+            (?(r':form->bool).
+                 (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                 (r':form->bool)
+                 ((p':form->bool),(q':form->bool)) /\
+                 (r':form->bool) subsumes (r:form->bool)) [12]
+    proof
+      let r' be form->bool;
+      assume (r':form->bool) subsumes (r:form->bool) [13];
+      assume (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p:form->bool),(q':form->bool)) [14];
+      (p':form->bool) subsumes (r':form->bool) \/
+      (?(r'':form->bool).
+           (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+           (r'':form->bool)
+           ((p':form->bool),(q':form->bool)) /\
+           (r'':form->bool) subsumes (r':form->bool))
+      ==> (p':form->bool) subsumes (r:form->bool) \/
+          (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p':form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [15]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [subsumes_TRANS; ISARESOLVENT_CLAUSE]),9,8,7,6,5,4,3,14,13;
+      ((clause:(form->bool)->bool) (p:form->bool) /\
+       (clause:(form->bool)->bool) (p':form->bool) /\
+       (clause:(form->bool)->bool) (q':form->bool) /\
+       (p':form->bool) subsumes (p:form->bool) /\
+       (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+       (r':form->bool)
+       ((p:form->bool),(q':form->bool))
+       ==> (p':form->bool) subsumes (r':form->bool) \/
+           (?(r'':form->bool).
+                (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                (r'':form->bool)
+                ((p':form->bool),(q':form->bool)) /\
+                (r'':form->bool) subsumes (r':form->bool)))
+      ==> (p':form->bool) subsumes (r:form->bool) \/
+          (q':form->bool) subsumes (r:form->bool) \/
+          (?(r':form->bool).
+               (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+               (r':form->bool)
+               ((p':form->bool),(q':form->bool)) /\
+               (r':form->bool) subsumes (r:form->bool)) [16]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,14,13,15;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "p:form->bool";
+     parse_term "p':form->bool";
+     parse_term "q':form->bool";
+     parse_term "r':form->bool"] ISARESOLVENT_SUBSUME_L)),9,8,7,6,5,4,3,14,13,16;
+    (?(r':form->bool).
+         (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+         (r':form->bool)
+         ((p:form->bool),(q':form->bool)) /\
+         (r':form->bool) subsumes (r:form->bool))
+    ==> (p':form->bool) subsumes (r:form->bool) \/
+        (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p':form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [17]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "r':form->bool") STRIP_ASSUME_TAC)),9,8,7,6,5,4,3,12;
+    (q':form->bool) subsumes (r:form->bool) \/
+    (?(r':form->bool).
+         (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+         (r':form->bool)
+         ((p:form->bool),(q':form->bool)) /\
+         (r':form->bool) subsumes (r:form->bool))
+    ==> (p':form->bool) subsumes (r:form->bool) \/
+        (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p':form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [18]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 ASSUME_TAC MP_TAC)),9,8,7,6,5,4,3,10,17;
+    ((clause:(form->bool)->bool) (p:form->bool) /\
+     (clause:(form->bool)->bool) (q:form->bool) /\
+     (clause:(form->bool)->bool) (q':form->bool) /\
+     (q':form->bool) subsumes (q:form->bool) /\
+     (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+     (r:form->bool)
+     ((p:form->bool),(q:form->bool))
+     ==> (q':form->bool) subsumes (r:form->bool) \/
+         (?(r':form->bool).
+              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+              (r':form->bool)
+              ((p:form->bool),(q':form->bool)) /\
+              (r':form->bool) subsumes (r:form->bool)))
+    ==> (p':form->bool) subsumes (r:form->bool) \/
+        (q':form->bool) subsumes (r:form->bool) \/
+        (?(r':form->bool).
+             (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+             (r':form->bool)
+             ((p':form->bool),(q':form->bool)) /\
+             (r':form->bool) subsumes (r:form->bool)) [19]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,3,18;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (SPECL
+     [parse_term "p:form->bool";
+     parse_term "q:form->bool";
+     parse_term "q':form->bool";
+     parse_term "r:form->bool"] ISARESOLVENT_SUBSUME_R)),9,8,7,6,5,4,3,19;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let ALLRESOLVENTS_SUBSUME_L = prove
+let ALLRESOLVENTS_SUBSUME_L = Miz3_inline.prove
  (`!s t u.
       (!c. c IN s ==> clause c) /\
       (!c. c IN t ==> clause c) /\
       (!c. c IN u ==> clause c) /\
       s SUBSUMES t
       ==> (s UNION (allresolvents s u)) SUBSUMES (allresolvents t u)`,
-  REWRITE_TAC[SUBSUMES; IN_UNION; allresolvents; IN_ELIM_THM] THEN
-  MESON_TAC[ISARESOLVENT_SUBSUME_L; subsumes_REFL]);;
+  ("@binding:Logic/given.ml:1800:4:ALLRESOLVENTS_SUBSUME_L:0", {miz|!(s:(form->bool)->bool) (t:(form->bool)->bool) (u:(form->bool)->bool).
+    (!(c:form->bool).
+         (c:form->bool) IN (s:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (t:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (u:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (s:(form->bool)->bool) SUBSUMES (t:(form->bool)->bool)
+    ==> (s:(form->bool)->bool) UNION
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (u:(form->bool)->bool) SUBSUMES
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (t:(form->bool)->bool)
+        (u:(form->bool)->bool) [1]
+proof
+  !(s:(form->bool)->bool) (t:(form->bool)->bool) (u:(form->bool)->bool).
+      (!(c:form->bool).
+           (c:form->bool) IN (s:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(c:form->bool).
+           (c:form->bool) IN (t:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(c:form->bool).
+           (c:form->bool) IN (u:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(cl':form->bool).
+           (cl':form->bool) IN (t:(form->bool)->bool)
+           ==> (?(cl:form->bool).
+                    (cl:form->bool) IN (s:(form->bool)->bool) /\
+                    (cl:form->bool) subsumes (cl':form->bool)))
+      ==> (!(cl':form->bool).
+               (?(c1:form->bool) (c2:form->bool).
+                    (c1:form->bool) IN (t:(form->bool)->bool) /\
+                    (c2:form->bool) IN (u:(form->bool)->bool) /\
+                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                    (cl':form->bool)
+                    ((c1:form->bool),(c2:form->bool)))
+               ==> (?(cl:form->bool).
+                        ((cl:form->bool) IN (s:(form->bool)->bool) \/
+                         (?(c1:form->bool) (c2:form->bool).
+                              (c1:form->bool) IN (s:(form->bool)->bool) /\
+                              (c2:form->bool) IN (u:(form->bool)->bool) /\
+                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (cl:form->bool)
+                              ((c1:form->bool),(c2:form->bool)))) /\
+                        (cl:form->bool) subsumes (cl':form->bool))) [2]
+    by MESON_TAC [ISARESOLVENT_SUBSUME_L; subsumes_REFL];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSUMES; IN_UNION; allresolvents; IN_ELIM_THM]),2;
+|miz}));;
 
-let ALLRESOLVENTS_SUBSUME_R = prove
+let ALLRESOLVENTS_SUBSUME_R = Miz3_inline.prove
  (`!s t u.
       (!c. c IN s ==> clause c) /\
       (!c. c IN t ==> clause c) /\
       (!c. c IN u ==> clause c) /\
       t SUBSUMES u
       ==> (t UNION (allresolvents s t)) SUBSUMES (allresolvents s u)`,
-  REWRITE_TAC[SUBSUMES; IN_UNION; allresolvents; IN_ELIM_THM] THEN
-  MESON_TAC[ISARESOLVENT_SUBSUME_R; subsumes_REFL]);;
+  ("@binding:Logic/given.ml:1810:4:ALLRESOLVENTS_SUBSUME_R:0", {miz|!(s:(form->bool)->bool) (t:(form->bool)->bool) (u:(form->bool)->bool).
+    (!(c:form->bool).
+         (c:form->bool) IN (s:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (t:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (u:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (t:(form->bool)->bool) SUBSUMES (u:(form->bool)->bool)
+    ==> (t:(form->bool)->bool) UNION
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (t:(form->bool)->bool) SUBSUMES
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (u:(form->bool)->bool) [1]
+proof
+  !(s:(form->bool)->bool) (t:(form->bool)->bool) (u:(form->bool)->bool).
+      (!(c:form->bool).
+           (c:form->bool) IN (s:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(c:form->bool).
+           (c:form->bool) IN (t:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(c:form->bool).
+           (c:form->bool) IN (u:(form->bool)->bool)
+           ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+      (!(cl':form->bool).
+           (cl':form->bool) IN (u:(form->bool)->bool)
+           ==> (?(cl:form->bool).
+                    (cl:form->bool) IN (t:(form->bool)->bool) /\
+                    (cl:form->bool) subsumes (cl':form->bool)))
+      ==> (!(cl':form->bool).
+               (?(c1:form->bool) (c2:form->bool).
+                    (c1:form->bool) IN (s:(form->bool)->bool) /\
+                    (c2:form->bool) IN (u:(form->bool)->bool) /\
+                    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                    (cl':form->bool)
+                    ((c1:form->bool),(c2:form->bool)))
+               ==> (?(cl:form->bool).
+                        ((cl:form->bool) IN (t:(form->bool)->bool) \/
+                         (?(c1:form->bool) (c2:form->bool).
+                              (c1:form->bool) IN (s:(form->bool)->bool) /\
+                              (c2:form->bool) IN (t:(form->bool)->bool) /\
+                              (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+                              (cl:form->bool)
+                              ((c1:form->bool),(c2:form->bool)))) /\
+                        (cl:form->bool) subsumes (cl':form->bool))) [2]
+    by MESON_TAC [ISARESOLVENT_SUBSUME_R; subsumes_REFL];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSUMES; IN_UNION; allresolvents; IN_ELIM_THM]),2;
+|miz}));;
 
-let ALLRESOLVENTS_SUBSUME = prove
+let ALLRESOLVENTS_SUBSUME = Miz3_inline.prove
  (`!s t s' t'.
       (!c. c IN s ==> clause c) /\
       (!c. c IN s' ==> clause c) /\
@@ -31098,126 +41221,2551 @@ let ALLRESOLVENTS_SUBSUME = prove
       s SUBSUMES s' /\ t SUBSUMES t'
       ==> (s UNION t UNION (allresolvents s t)) SUBSUMES
           (allresolvents s' t')`,
-  REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC SUBSUMES_TRANS THEN
-  EXISTS_TAC `s UNION (allresolvents s t')` THEN
-  ASM_SIMP_TAC[ALLRESOLVENTS_SUBSUME_L; ALLRESOLVENTS_SUBSUME_R;
-               SUBSUMES_UNION; SUBSUMES_REFL; IN_UNION] THEN
-  ASM_MESON_TAC[ALLRESOLVENTS_CLAUSE]);;
+  ("@binding:Logic/given.ml:1820:4:ALLRESOLVENTS_SUBSUME:0", {miz|!(s:(form->bool)->bool) (t:(form->bool)->bool) (s':(form->bool)->bool) 
+    (t':(form->bool)->bool).
+    (!(c:form->bool).
+         (c:form->bool) IN (s:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (s':(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (t:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (!(c:form->bool).
+         (c:form->bool) IN (t':(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (s:(form->bool)->bool) SUBSUMES (s':(form->bool)->bool) /\
+    (t:(form->bool)->bool) SUBSUMES (t':(form->bool)->bool)
+    ==> (s:(form->bool)->bool) UNION
+        (t:(form->bool)->bool) UNION
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (t:(form->bool)->bool) SUBSUMES
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s':(form->bool)->bool)
+        (t':(form->bool)->bool) [1]
+proof
+  !(s:(form->bool)->bool) (t:(form->bool)->bool) (s':(form->bool)->bool) 
+      (t':(form->bool)->bool).
+      (t:(form->bool)->bool) SUBSUMES (t':(form->bool)->bool)
+      ==> (s:(form->bool)->bool) SUBSUMES (s':(form->bool)->bool)
+      ==> (!(c:form->bool).
+               (c:form->bool) IN (t':(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(c:form->bool).
+               (c:form->bool) IN (t:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(c:form->bool).
+               (c:form->bool) IN (s':(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (!(c:form->bool).
+               (c:form->bool) IN (s:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool))
+      ==> (s:(form->bool)->bool) UNION
+          (t:(form->bool)->bool) UNION
+          (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+          (s:(form->bool)->bool)
+          (t:(form->bool)->bool) SUBSUMES
+          (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+          (s':(form->bool)->bool)
+          (t':(form->bool)->bool) [2]
+  proof
+    let s t s' t' be (form->bool)->bool;
+    assume (t:(form->bool)->bool) SUBSUMES (t':(form->bool)->bool) [3];
+    assume (s:(form->bool)->bool) SUBSUMES (s':(form->bool)->bool) [4];
+    assume !(c:form->bool).
+               (c:form->bool) IN (t':(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [5];
+    assume !(c:form->bool).
+               (c:form->bool) IN (t:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [6];
+    assume !(c:form->bool).
+               (c:form->bool) IN (s':(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [7];
+    assume !(c:form->bool).
+               (c:form->bool) IN (s:(form->bool)->bool)
+               ==> (clause:(form->bool)->bool) (c:form->bool) [8];
+    !(c:form->bool).
+        (c:form->bool) IN (s:(form->bool)->bool) \/
+        (c:form->bool) IN (t:(form->bool)->bool) \/
+        (c:form->bool) IN
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (t:(form->bool)->bool)
+        ==> (clause:(form->bool)->bool) (c:form->bool) [9]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [ALLRESOLVENTS_CLAUSE]),8,7,6,5,4,3;
+    (!(c:form->bool).
+         (c:form->bool) IN
+         (s:(form->bool)->bool) UNION
+         (t:(form->bool)->bool) UNION
+         (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+         (s:(form->bool)->bool)
+         (t:(form->bool)->bool)
+         ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+    (s:(form->bool)->bool) UNION
+    (t:(form->bool)->bool) UNION
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (s:(form->bool)->bool)
+    (t:(form->bool)->bool) SUBSUMES
+    (s:(form->bool)->bool) UNION
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (s:(form->bool)->bool)
+    (t':(form->bool)->bool) /\
+    (s:(form->bool)->bool) UNION
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (s:(form->bool)->bool)
+    (t':(form->bool)->bool) SUBSUMES
+    (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+    (s':(form->bool)->bool)
+    (t':(form->bool)->bool) [10] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [ALLRESOLVENTS_SUBSUME_L;
+  ALLRESOLVENTS_SUBSUME_R;
+  SUBSUMES_UNION;
+  SUBSUMES_REFL;
+  IN_UNION]),8,7,6,5,4,3,9;
+    ?(t'':(form->bool)->bool).
+        (!(c:form->bool).
+             (c:form->bool) IN
+             (s:(form->bool)->bool) UNION
+             (t:(form->bool)->bool) UNION
+             (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+             (s:(form->bool)->bool)
+             (t:(form->bool)->bool)
+             ==> (clause:(form->bool)->bool) (c:form->bool)) /\
+        (s:(form->bool)->bool) UNION
+        (t:(form->bool)->bool) UNION
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s:(form->bool)->bool)
+        (t:(form->bool)->bool) SUBSUMES
+        (t'':(form->bool)->bool) /\
+        (t'':(form->bool)->bool) SUBSUMES
+        (allresolvents:((form->bool)->bool)->((form->bool)->bool)->(form->bool)->bool)
+        (s':(form->bool)->bool)
+        (t':(form->bool)->bool) [11]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "s UNION (allresolvents s t')")),8,7,6,5,4,3,10;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSUMES_TRANS),8,7,6,5,4,3,11;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Show how the tautology elimination doesn't hurt us.                       *)
 (* ------------------------------------------------------------------------- *)
 
-let ISARESOLVENT_TAUTOLOGY_L = prove
+let ISARESOLVENT_TAUTOLOGY_L = Miz3_inline.prove
  (`!p q r.
       clause p /\ clause q /\
       tautologous(p) /\ isaresolvent r (p,q)
       ==> tautologous(r) \/ q subsumes r`,
-  let lemma = prove
-   (`{~~p | p IN s} = IMAGE (~~) s`,
-    REWRITE_TAC[EXTENSION; IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC[]) in
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  REWRITE_TAC[tautologous; isaresolvent] THEN
-  DISCH_THEN(CONJUNCTS_THEN2
-   (X_CHOOSE_THEN `x:form` STRIP_ASSUME_TAC) MP_TAC) THEN
-  ABBREV_TAC `q' = IMAGE (formsubst (rename q (FVS p))) q` THEN
-  CONV_TAC(ONCE_DEPTH_CONV let_CONV) THEN REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  MAP_EVERY X_GEN_TAC [`p1:form->bool`; `q1':form->bool`] THEN
-  REPEAT(DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)) THEN
-  LET_TAC THEN DISCH_THEN(ASSUME_TAC o SYM) THEN
-  ASM_CASES_TAC `x IN (p DIFF p1) /\ ~~x IN (p DIFF p1)` THENL
-   [DISJ1_TAC THEN EXISTS_TAC `formsubst i x` THEN
-    EXPAND_TAC "r" THEN REWRITE_TAC[GSYM FORMSUBST_NEGATE] THEN
-    REWRITE_TAC[IN_IMAGE; IN_DIFF; IN_UNION] THEN
-    ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
-  ABBREV_TAC `k = rename q (FVS p)` THEN
-  DISJ2_TAC THEN ASM_CASES_TAC `x:form IN p1` THENL
-   [REWRITE_TAC[subsumes] THEN
-    EXISTS_TAC `termsubst i o (k:num->term)` THEN
-    MP_TAC(SPEC `p1 UNION {~~p | p IN q1'}` MGU) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [CONJ_TAC THENL
-       [REWRITE_TAC[lemma; FINITE_UNION] THEN
-        ASM_MESON_TAC[FINITE_IMAGE; FINITE_SUBSET; clause; SUBSET; IN_DIFF];
-        REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN
-        REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[QFREE_NEGATE] THEN
-        ASM_MESON_TAC[QFREE_LITERAL; clause; SUBSET; IN_IMAGE;
-                        IMAGE_FORMSUBST_CLAUSE]];
-      ALL_TAC] THEN
-    DISCH_THEN(MP_TAC o CONJUNCT1) THEN
-    REWRITE_TAC[Unifies_DEF; IN_UNION; IN_ELIM_THM] THEN
-    DISCH_THEN(fun th -> ASSUME_TAC th THEN
-      MP_TAC(SPECL [`x:form`; `~~x`] th)) THEN
-    REWRITE_TAC[FORMSUBST_NEGATE; NEGATE_REFL; ASSUME `x:form IN p1`] THEN
-    REWRITE_TAC[DE_MORGAN_THM] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `!y. y IN q1' ==> (formsubst i (~~y) = formsubst i x)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    SUBGOAL_THEN
-     `IMAGE(formsubst (termsubst i o k)) q =
-      IMAGE (formsubst i o formsubst k) q`
-    SUBST1_TAC THENL
-     [REWRITE_TAC[EXTENSION; IN_IMAGE; o_THM] THEN
-      ASM_MESON_TAC[clause; FORMSUBST_FORMSUBST; QFREE_LITERAL];
-      ALL_TAC] THEN
-    ASM_REWRITE_TAC[IMAGE_o] THEN
-    SUBGOAL_THEN `!y. y IN q1' ==> (formsubst i y = formsubst i (~~x))`
-    MP_TAC THENL
-     [REPEAT STRIP_TAC THEN
-      UNDISCH_TAC `!y. y IN q1' ==> (formsubst i (~~ y) = formsubst i x)` THEN
-      DISCH_THEN(MP_TAC o SPEC `y:form`) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(MP_TAC o AP_TERM `(~~)`) THEN
-      REWRITE_TAC[GSYM FORMSUBST_NEGATE] THEN
-      ASM_MESON_TAC[NEGATE_NEGATE; clause; IMAGE_FORMSUBST_CLAUSE; SUBSET];
-      ALL_TAC] THEN
-    EXPAND_TAC "r" THEN
-    REWRITE_TAC[SUBSET; IN_IMAGE; IN_DIFF; IN_UNION] THEN ASM_MESON_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `~~x IN p1` ASSUME_TAC THENL
-   [ASM_MESON_TAC[IN_DIFF]; ALL_TAC] THEN
-  REWRITE_TAC[subsumes] THEN
-  EXISTS_TAC `termsubst i o (k:num->term)` THEN
-  MP_TAC(SPEC `p1 UNION {~~p | p IN q1'}` MGU) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [REWRITE_TAC[lemma; FINITE_UNION] THEN
-      ASM_MESON_TAC[FINITE_IMAGE; FINITE_SUBSET; clause; SUBSET; IN_DIFF];
-      REWRITE_TAC[IN_UNION; IN_ELIM_THM] THEN
-      REPEAT STRIP_TAC THEN ASM_REWRITE_TAC[QFREE_NEGATE] THEN
-      ASM_MESON_TAC[QFREE_LITERAL; clause; SUBSET; IN_IMAGE;
-                      IMAGE_FORMSUBST_CLAUSE]];
-    ALL_TAC] THEN
-  DISCH_THEN(MP_TAC o CONJUNCT1) THEN
-  REWRITE_TAC[Unifies_DEF; IN_UNION; IN_ELIM_THM] THEN
-  DISCH_THEN(fun th -> ASSUME_TAC th THEN
-    MP_TAC(SPECL [`~~x`; `x:form`] th)) THEN
-  REWRITE_TAC[FORMSUBST_NEGATE; NEGATE_REFL; ASSUME `~~x IN p1`] THEN
-  REWRITE_TAC[DE_MORGAN_THM] THEN STRIP_TAC THEN
-  SUBGOAL_THEN `!y. y IN q1' ==> (formsubst i (~~y) = formsubst i (~~x))`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `IMAGE(formsubst (termsubst i o k)) q =
-    IMAGE (formsubst i o formsubst k) q`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[EXTENSION; IN_IMAGE; o_THM] THEN
-    ASM_MESON_TAC[clause; FORMSUBST_FORMSUBST; QFREE_LITERAL];
-    ALL_TAC] THEN
-  ASM_REWRITE_TAC[IMAGE_o] THEN
-  SUBGOAL_THEN `!y. y IN q1' ==> (formsubst i y = formsubst i x)`
-  MP_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    UNDISCH_TAC `!y. y IN q1' ==> (formsubst i (~~y) = formsubst i (~~x))` THEN
-    DISCH_THEN(MP_TAC o SPEC `y:form`) THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(MP_TAC o AP_TERM `(~~)`) THEN
-    REWRITE_TAC[GSYM FORMSUBST_NEGATE] THEN
-    SUBGOAL_THEN `literal x /\ literal y`
-      (fun th -> MESON_TAC[NEGATE_NEGATE; th]) THEN
-    ASM_MESON_TAC[clause; IMAGE_FORMSUBST_CLAUSE; SUBSET];
-    ALL_TAC] THEN
-  EXPAND_TAC "r" THEN
-  REWRITE_TAC[SUBSET; IN_IMAGE; IN_DIFF; IN_UNION] THEN ASM_MESON_TAC[]);;
+  ("@binding:Logic/given.ml:1840:4:ISARESOLVENT_TAUTOLOGY_L:0", {miz|!(p:form->bool) (q:form->bool) 
+    (r:form->bool).
+    (clause:(form->bool)->bool) (p:form->bool) /\
+    (clause:(form->bool)->bool) (q:form->bool) /\
+    (tautologous:(form->bool)->bool) (p:form->bool) /\
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((p:form->bool),(q:form->bool))
+    ==> (tautologous:(form->bool)->bool) (r:form->bool) \/
+        (q:form->bool) subsumes (r:form->bool) [1]
+proof
+  let p q r be form->bool;
+  (clause:(form->bool)->bool) (p:form->bool)
+  ==> (clause:(form->bool)->bool) (q:form->bool) /\
+      (tautologous:(form->bool)->bool) (p:form->bool) /\
+      (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+      (r:form->bool)
+      ((p:form->bool),(q:form->bool))
+  ==> (tautologous:(form->bool)->bool) (r:form->bool) \/
+      (q:form->bool) subsumes (r:form->bool) [2]
+  proof
+    assume (clause:(form->bool)->bool) (p:form->bool) [3];
+    (clause:(form->bool)->bool) (q:form->bool)
+    ==> (tautologous:(form->bool)->bool) (p:form->bool) /\
+        (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+        (r:form->bool)
+        ((p:form->bool),(q:form->bool))
+    ==> (tautologous:(form->bool)->bool) (r:form->bool) \/
+        (q:form->bool) subsumes (r:form->bool) [4]
+    proof
+      assume (clause:(form->bool)->bool) (q:form->bool) [5];
+      (((!) :(form->bool)->bool)
+       (\(x :form).
+        ((((==>) :bool->bool->bool)
+          ((((IN) :form->(form->bool)->bool)
+            ((~~ :form->form) (x :form))) (p :form->bool)))
+         ((((==>) :bool->bool->bool)
+           ((((IN) :form->(form->bool)->bool) (x :form))
+            (p :form->bool)))
+          ((((==>) :bool->bool->bool)
+            (((LET :((form->bool)->bool)->(form->bool)->bool)
+              (\(cl2' :form->bool).
+               ((LET_END :bool->bool)
+                (((?) :((form->bool)->bool)->bool)
+                 (\(ps1 :form->bool).
+                  (((?) :((form->bool)->bool)->bool)
+                   (\(ps2 :form->bool).
+                    ((((/\) :bool->bool->bool)
+                      ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                        (ps1 :form->bool)) (p :form->bool)))
+                     ((((/\) :bool->bool->bool)
+                       ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                         (ps2 :form->bool)) (cl2' :form->bool)))
+                      ((((/\) :bool->bool->bool)
+                        (((~) :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           (ps1 :form->bool)) (EMPTY :form->bool))))
+                       ((((/\) :bool->bool->bool)
+                         (((~) :bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (ps2 :form->bool)) (EMPTY :form->bool))))
+                        ((((/\) :bool->bool->bool)
+                          (((?) :((num->term)->bool)->bool)
+                           (\(i :num->term).
+                            (((Unifies :(num->term)->(form->bool)->bool)
+                              (i :num->term))
+                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                               (ps1 :form->bool))
+                              ((GSPEC :(form->bool)->form->bool)
+                               (\(v :form).
+                                (((?) :(form->bool)->bool)
+                                 (\(p :form).
+                                  ((((SETSPEC :form->bool->form->bool)
+                                     (v :form))
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (p :form)) (ps2 :form->bool)))
+                                   ((~~ :form->form) (p :form))))))))))))
+                         (((LET :((num->term)->bool)->(num->term)->bool)
+                           (\(i :num->term).
+                            ((LET_END :bool->bool)
+                             ((((=) :(form->bool)->(form->bool)->bool)
+                               (r :form->bool))
+                              (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                ((formsubst :(num->term)->form->form)
+                                 (i :num->term)))
+                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                 ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                   (p :form->bool)) (ps1 :form->bool)))
+                                ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                  (cl2' :form->bool))
+                                 (ps2 :form->bool))))))))
+                          ((mgu :(form->bool)->num->term)
+                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                             (ps1 :form->bool))
+                            ((GSPEC :(form->bool)->form->bool)
+                             (\(v :form).
+                              (((?) :(form->bool)->bool)
+                               (\(p :form).
+                                ((((SETSPEC :form->bool->form->bool)
+                                   (v :form))
+                                  ((((IN) :form->(form->bool)->bool)
+                                    (p :form)) (ps2 :form->bool)))
+                                 ((~~ :form->form) (p :form))))))))))))))))))))))
+             (((IMAGE :(form->form)->(form->bool)->form->bool)
+               ((formsubst :(num->term)->form->form)
+                (((rename :(form->bool)->(num->bool)->num->term)
+                  (q :form->bool))
+                 ((FVS :(form->bool)->num->bool) (p :form->bool)))))
+              (q :form->bool))))
+           ((((\/) :bool->bool->bool)
+             (((?) :(form->bool)->bool)
+              (\(p :form).
+               ((((/\) :bool->bool->bool)
+                 ((((IN) :form->(form->bool)->bool) (p :form))
+                  (r :form->bool)))
+                ((((IN) :form->(form->bool)->bool)
+                  ((~~ :form->form) (p :form))) (r :form->bool))))))
+            ((((subsumes) :(form->bool)->(form->bool)->bool)
+              (q :form->bool)) (r :form->bool)))))))) [6]
+      proof
+        let x be form;
+        assume (~~ :form->form) (x:form) IN (p:form->bool) [7];
+        assume (x:form) IN (p:form->bool) [8];
+        (((!) :((form->bool)->bool)->bool)
+         (\(q' :form->bool).
+          ((((==>) :bool->bool->bool)
+            ((((=) :(form->bool)->(form->bool)->bool)
+              (((IMAGE :(form->form)->(form->bool)->form->bool)
+                ((formsubst :(num->term)->form->form)
+                 (((rename :(form->bool)->(num->bool)->num->term)
+                   (q :form->bool))
+                  ((FVS :(form->bool)->num->bool) (p :form->bool)))))
+               (q :form->bool))) (q' :form->bool)))
+           ((((==>) :bool->bool->bool)
+             (((LET :((form->bool)->bool)->(form->bool)->bool)
+               (\(cl2' :form->bool).
+                ((LET_END :bool->bool)
+                 (((?) :((form->bool)->bool)->bool)
+                  (\(ps1 :form->bool).
+                   (((?) :((form->bool)->bool)->bool)
+                    (\(ps2 :form->bool).
+                     ((((/\) :bool->bool->bool)
+                       ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                         (ps1 :form->bool)) (p :form->bool)))
+                      ((((/\) :bool->bool->bool)
+                        ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                          (ps2 :form->bool)) (cl2' :form->bool)))
+                       ((((/\) :bool->bool->bool)
+                         (((~) :bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (ps1 :form->bool)) (EMPTY :form->bool))))
+                        ((((/\) :bool->bool->bool)
+                          (((~) :bool->bool)
+                           ((((=) :(form->bool)->(form->bool)->bool)
+                             (ps2 :form->bool)) (EMPTY :form->bool))))
+                         ((((/\) :bool->bool->bool)
+                           (((?) :((num->term)->bool)->bool)
+                            (\(i :num->term).
+                             (((Unifies :(num->term)->(form->bool)->bool)
+                               (i :num->term))
+                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                (ps1 :form->bool))
+                               ((GSPEC :(form->bool)->form->bool)
+                                (\(v :form).
+                                 (((?) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((SETSPEC :form->bool->form->bool)
+                                      (v :form))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form)) (ps2 :form->bool)))
+                                    ((~~ :form->form) (p :form))))))))))))
+                          (((LET :((num->term)->bool)->(num->term)->bool)
+                            (\(i :num->term).
+                             ((LET_END :bool->bool)
+                              ((((=) :(form->bool)->(form->bool)->bool)
+                                (r :form->bool))
+                               (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                 ((formsubst :(num->term)->form->form)
+                                  (i :num->term)))
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                    (p :form->bool)) (ps1 :form->bool)))
+                                 ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                   (cl2' :form->bool))
+                                  (ps2 :form->bool))))))))
+                           ((mgu :(form->bool)->num->term)
+                            ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                              (ps1 :form->bool))
+                             ((GSPEC :(form->bool)->form->bool)
+                              (\(v :form).
+                               (((?) :(form->bool)->bool)
+                                (\(p :form).
+                                 ((((SETSPEC :form->bool->form->bool)
+                                    (v :form))
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (p :form)) (ps2 :form->bool)))
+                                  ((~~ :form->form) (p :form))))))))))))))))))))))
+              (q' :form->bool)))
+            ((((\/) :bool->bool->bool)
+              (((?) :(form->bool)->bool)
+               (\(p :form).
+                ((((/\) :bool->bool->bool)
+                  ((((IN) :form->(form->bool)->bool) (p :form))
+                   (r :form->bool)))
+                 ((((IN) :form->(form->bool)->bool)
+                   ((~~ :form->form) (p :form))) (r :form->bool))))))
+             ((((subsumes) :(form->bool)->(form->bool)->bool)
+               (q :form->bool)) (r :form->bool))))))) [9]
+        proof
+          let q' be form->bool;
+          assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                 ((formsubst:(num->term)->form->form)
+                 ((rename:(form->bool)->(num->bool)->num->term)
+                  (q:form->bool)
+                 ((FVS:(form->bool)->num->bool) (p:form->bool))))
+                 (q:form->bool) =
+                 (q':form->bool) [10];
+          (((!) :((form->bool)->bool)->bool)
+           (\(p1 :form->bool).
+            (((!) :((form->bool)->bool)->bool)
+             (\(q1' :form->bool).
+              ((((==>) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                    (p1 :form->bool)) (p :form->bool)))
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                     (q1' :form->bool)) (q' :form->bool)))
+                  ((((/\) :bool->bool->bool)
+                    (((~) :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (p1 :form->bool)) (EMPTY :form->bool))))
+                   ((((/\) :bool->bool->bool)
+                     (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                        (q1' :form->bool)) (EMPTY :form->bool))))
+                    ((((/\) :bool->bool->bool)
+                      (((?) :((num->term)->bool)->bool)
+                       (\(i :num->term).
+                        (((Unifies :(num->term)->(form->bool)->bool)
+                          (i :num->term))
+                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                           (p1 :form->bool))
+                          ((GSPEC :(form->bool)->form->bool)
+                           (\(v :form).
+                            (((?) :(form->bool)->bool)
+                             (\(p :form).
+                              ((((SETSPEC :form->bool->form->bool)
+                                 (v :form))
+                                ((((IN) :form->(form->bool)->bool)
+                                  (p :form)) (q1' :form->bool)))
+                               ((~~ :form->form) (p :form))))))))))))
+                     (((LET :((num->term)->bool)->(num->term)->bool)
+                       (\(i :num->term).
+                        ((LET_END :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           (r :form->bool))
+                          (((IMAGE :(form->form)->(form->bool)->form->bool)
+                            ((formsubst :(num->term)->form->form)
+                             (i :num->term)))
+                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                             ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                               (p :form->bool)) (p1 :form->bool)))
+                            ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                              (q' :form->bool)) (q1' :form->bool))))))))
+                      ((mgu :(form->bool)->num->term)
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                         (p1 :form->bool))
+                        ((GSPEC :(form->bool)->form->bool)
+                         (\(v :form).
+                          (((?) :(form->bool)->bool)
+                           (\(p :form).
+                            ((((SETSPEC :form->bool->form->bool)
+                               (v :form))
+                              ((((IN) :form->(form->bool)->bool)
+                                (p :form)) (q1' :form->bool)))
+                             ((~~ :form->form) (p :form))))))))))))))))
+               ((((\/) :bool->bool->bool)
+                 (((?) :(form->bool)->bool)
+                  (\(p :form).
+                   ((((/\) :bool->bool->bool)
+                     ((((IN) :form->(form->bool)->bool) (p :form))
+                      (r :form->bool)))
+                    ((((IN) :form->(form->bool)->bool)
+                      ((~~ :form->form) (p :form))) (r :form->bool))))))
+                ((((subsumes) :(form->bool)->(form->bool)->bool)
+                  (q :form->bool)) (r :form->bool)))))))) [11]
+          proof
+            let p1 q1' be form->bool;
+            ((((==>) :bool->bool->bool)
+              (((?) :((num->term)->bool)->bool)
+               (\(i :num->term).
+                (((Unifies :(num->term)->(form->bool)->bool)
+                  (i :num->term))
+                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                   (p1 :form->bool))
+                  ((GSPEC :(form->bool)->form->bool)
+                   (\(v :form).
+                    (((?) :(form->bool)->bool)
+                     (\(p :form).
+                      ((((SETSPEC :form->bool->form->bool) (v :form))
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                         (q1' :form->bool)))
+                       ((~~ :form->form) (p :form))))))))))))
+             ((((==>) :bool->bool->bool)
+               (((~) :bool->bool)
+                ((((=) :(form->bool)->(form->bool)->bool)
+                  (q1' :form->bool)) (EMPTY :form->bool))))
+              ((((==>) :bool->bool->bool)
+                (((~) :bool->bool)
+                 ((((=) :(form->bool)->(form->bool)->bool)
+                   (p1 :form->bool)) (EMPTY :form->bool))))
+               ((((==>) :bool->bool->bool)
+                 ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                   (q1' :form->bool)) (q' :form->bool)))
+                ((((==>) :bool->bool->bool)
+                  ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                    (p1 :form->bool)) (p :form->bool)))
+                 ((((==>) :bool->bool->bool)
+                   (((LET :((num->term)->bool)->(num->term)->bool)
+                     (\(i :num->term).
+                      ((LET_END :bool->bool)
+                       ((((=) :(form->bool)->(form->bool)->bool)
+                         (r :form->bool))
+                        (((IMAGE :(form->form)->(form->bool)->form->bool)
+                          ((formsubst :(num->term)->form->form)
+                           (i :num->term)))
+                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                           ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                             (p :form->bool)) (p1 :form->bool)))
+                          ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                            (q' :form->bool)) (q1' :form->bool))))))))
+                    ((mgu :(form->bool)->num->term)
+                     ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                       (p1 :form->bool))
+                      ((GSPEC :(form->bool)->form->bool)
+                       (\(v :form).
+                        (((?) :(form->bool)->bool)
+                         (\(p :form).
+                          ((((SETSPEC :form->bool->form->bool)
+                             (v :form))
+                            ((((IN) :form->(form->bool)->bool)
+                              (p :form)) (q1' :form->bool)))
+                           ((~~ :form->form) (p :form)))))))))))
+                  ((((\/) :bool->bool->bool)
+                    (((?) :(form->bool)->bool)
+                     (\(p :form).
+                      ((((/\) :bool->bool->bool)
+                        ((((IN) :form->(form->bool)->bool) (p :form))
+                         (r :form->bool)))
+                       ((((IN) :form->(form->bool)->bool)
+                         ((~~ :form->form) (p :form))) (r :form->bool))))))
+                   ((((subsumes) :(form->bool)->(form->bool)->bool)
+                     (q :form->bool)) (r :form->bool))))))))) [12]
+            proof
+              assume ?(i:num->term).
+                         (Unifies:(num->term)->(form->bool)->bool)
+                         (i:num->term)
+                         ((p1:form->bool) UNION
+                          {(~~ :form->form) (p:form) | (p:form) IN
+                                                       (q1':form->bool)}) [13];
+              assume ~((q1':form->bool) = {}) [14];
+              assume ~((p1:form->bool) = {}) [15];
+              assume (q1':form->bool) SUBSET (q':form->bool) [16];
+              assume (p1:form->bool) SUBSET (p:form->bool) [17];
+              !(i:num->term).
+                  (mgu:(form->bool)->num->term)
+                  ((p1:form->bool) UNION
+                   {(~~ :form->form) (p:form) | 
+                   (p:form) IN
+                   (q1':form->bool)}) =
+                  (i:num->term)
+                  ==> (r:form->bool) =
+                      (IMAGE:(form->form)->(form->bool)->form->bool)
+                      ((formsubst:(num->term)->form->form)
+                      (i:num->term))
+                      ((p:form->bool) DIFF (p1:form->bool) UNION
+                       (q':form->bool) DIFF (q1':form->bool))
+                  ==> (?(p:form).
+                           (p:form) IN (r:form->bool) /\
+                           (~~ :form->form) (p:form) IN (r:form->bool)) \/
+                      (q:form->bool) subsumes (r:form->bool) [18]
+              proof
+                let i be num->term;
+                assume (mgu:(form->bool)->num->term)
+                       ((p1:form->bool) UNION
+                        {(~~ :form->form) (p:form) | (p:form) IN
+                                                     (q1':form->bool)}) =
+                       (i:num->term) [19];
+                (IMAGE:(form->form)->(form->bool)->form->bool)
+                ((formsubst:(num->term)->form->form) (i:num->term))
+                ((p:form->bool) DIFF (p1:form->bool) UNION
+                 (q':form->bool) DIFF (q1':form->bool)) =
+                (r:form->bool)
+                ==> (?(p:form).
+                         (p:form) IN (r:form->bool) /\
+                         (~~ :form->form) (p:form) IN (r:form->bool)) \/
+                    (q:form->bool) subsumes (r:form->bool) [20]
+                proof
+                  assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                         ((formsubst:(num->term)->form->form)
+                         (i:num->term))
+                         ((p:form->bool) DIFF (p1:form->bool) UNION
+                          (q':form->bool) DIFF (q1':form->bool)) =
+                         (r:form->bool) [21];
+                  (x:form) IN (p:form->bool) DIFF (p1:form->bool) /\
+                  (~~ :form->form) (x:form) IN
+                  (p:form->bool) DIFF (p1:form->bool)
+                  ==> (?(p:form).
+                           (p:form) IN (r:form->bool) /\
+                           (~~ :form->form) (p:form) IN (r:form->bool)) \/
+                      (q:form->bool) subsumes (r:form->bool) [22]
+                  proof
+                    assume (x:form) IN
+                           (p:form->bool) DIFF (p1:form->bool) /\
+                           (~~ :form->form) (x:form) IN
+                           (p:form->bool) DIFF (p1:form->bool) [23];
+                    (?(x':form).
+                         (formsubst:(num->term)->form->form)
+                         (i:num->term)
+                         (x:form) =
+                         (formsubst:(num->term)->form->form)
+                         (i:num->term)
+                         (x':form) /\
+                         ((x':form) IN (p:form->bool) /\
+                          ~((x':form) IN (p1:form->bool)) \/
+                          (x':form) IN (q':form->bool) /\
+                          ~((x':form) IN (q1':form->bool)))) /\
+                    (?(x':form).
+                         (formsubst:(num->term)->form->form)
+                         (i:num->term)
+                         ((~~ :form->form) (x:form)) =
+                         (formsubst:(num->term)->form->form)
+                         (i:num->term)
+                         (x':form) /\
+                         ((x':form) IN (p:form->bool) /\
+                          ~((x':form) IN (p1:form->bool)) \/
+                          (x':form) IN (q':form->bool) /\
+                          ~((x':form) IN (q1':form->bool)))) [24]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_DIFF]),3,5,8,7,10,17,16,15,14,13,19,21,23;
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form) IN
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((p:form->bool) DIFF (p1:form->bool) UNION
+                     (q':form->bool) DIFF (q1':form->bool)) /\
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    ((~~ :form->form) (x:form)) IN
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((p:form->bool) DIFF (p1:form->bool) UNION
+                     (q':form->bool) DIFF (q1':form->bool)) [25]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_IMAGE; IN_DIFF; IN_UNION]),3,5,8,7,10,17,16,15,14,13,19,21,23,24;
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form) IN
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((p:form->bool) DIFF (p1:form->bool) UNION
+                     (q':form->bool) DIFF (q1':form->bool)) /\
+                    (~~ :form->form)
+                    ((formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form)) IN
+                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                    ((formsubst:(num->term)->form->form) (i:num->term))
+                    ((p:form->bool) DIFF (p1:form->bool) UNION
+                     (q':form->bool) DIFF (q1':form->bool)) [26]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM FORMSUBST_NEGATE]),3,5,8,7,10,17,16,15,14,13,19,21,23,25;
+                    (formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form) IN
+                    (r:form->bool) /\
+                    (~~ :form->form)
+                    ((formsubst:(num->term)->form->form) (i:num->term)
+                    (x:form)) IN
+                    (r:form->bool) [27]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "r"),3,5,8,7,10,17,16,15,14,13,19,21,23,26;
+                    ?(p:form).
+                        (p:form) IN (r:form->bool) /\
+                        (~~ :form->form) (p:form) IN (r:form->bool) [28]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "formsubst i x")),3,5,8,7,10,17,16,15,14,13,19,21,23,27;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ1_TAC),3,5,8,7,10,17,16,15,14,13,19,21,23,28;
+                  ~((x:form) IN (p:form->bool) DIFF (p1:form->bool) /\
+                    (~~ :form->form) (x:form) IN
+                    (p:form->bool) DIFF (p1:form->bool))
+                  ==> (?(p:form).
+                           (p:form) IN (r:form->bool) /\
+                           (~~ :form->form) (p:form) IN (r:form->bool)) \/
+                      (q:form->bool) subsumes (r:form->bool) [29]
+                  proof
+                    assume ~((x:form) IN (p:form->bool) DIFF (p1:form->bool) /\
+                           (~~ :form->form) (x:form) IN
+                           (p:form->bool) DIFF (p1:form->bool)) [30];
+                    (((!) :((num->term)->bool)->bool)
+                     (\(k :num->term).
+                      ((((==>) :bool->bool->bool)
+                        ((((=) :(num->term)->(num->term)->bool)
+                          (((rename :(form->bool)->(num->bool)->num->term)
+                            (q :form->bool))
+                           ((FVS :(form->bool)->num->bool)
+                            (p :form->bool)))) (k :num->term)))
+                       ((((==>) :bool->bool->bool)
+                         (((~) :bool->bool)
+                          ((((/\) :bool->bool->bool)
+                            ((((IN) :form->(form->bool)->bool)
+                              (x :form))
+                             ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                               (p :form->bool)) (p1 :form->bool))))
+                           ((((IN) :form->(form->bool)->bool)
+                             ((~~ :form->form) (x :form)))
+                            ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                              (p :form->bool)) (p1 :form->bool))))))
+                        ((((==>) :bool->bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (((IMAGE :(form->form)->(form->bool)->form->bool)
+                              ((formsubst :(num->term)->form->form)
+                               (i :num->term)))
+                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                               ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                 (p :form->bool)) (p1 :form->bool)))
+                              ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                (q' :form->bool)) (q1' :form->bool)))))
+                           (r :form->bool)))
+                         ((((==>) :bool->bool->bool)
+                           ((((=) :(num->term)->(num->term)->bool)
+                             ((mgu :(form->bool)->num->term)
+                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                (p1 :form->bool))
+                               ((GSPEC :(form->bool)->form->bool)
+                                (\(v :form).
+                                 (((?) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((SETSPEC :form->bool->form->bool)
+                                      (v :form))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form)) (q1' :form->bool)))
+                                    ((~~ :form->form) (p :form))))))))))
+                            (i :num->term)))
+                          ((((==>) :bool->bool->bool)
+                            (((?) :((num->term)->bool)->bool)
+                             (\(i :num->term).
+                              (((Unifies :(num->term)->(form->bool)->bool)
+                                (i :num->term))
+                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                 (p1 :form->bool))
+                                ((GSPEC :(form->bool)->form->bool)
+                                 (\(v :form).
+                                  (((?) :(form->bool)->bool)
+                                   (\(p :form).
+                                    ((((SETSPEC :form->bool->form->bool)
+                                       (v :form))
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (p :form)) (q1' :form->bool)))
+                                     ((~~ :form->form) (p :form))))))))))))
+                           ((((==>) :bool->bool->bool)
+                             (((~) :bool->bool)
+                              ((((=) :(form->bool)->(form->bool)->bool)
+                                (q1' :form->bool)) (EMPTY :form->bool))))
+                            ((((==>) :bool->bool->bool)
+                              (((~) :bool->bool)
+                               ((((=) :(form->bool)->(form->bool)->bool)
+                                 (p1 :form->bool)) (EMPTY :form->bool))))
+                             ((((==>) :bool->bool->bool)
+                               ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                 (q1' :form->bool)) (q' :form->bool)))
+                              ((((==>) :bool->bool->bool)
+                                ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                                  (p1 :form->bool)) (p :form->bool)))
+                               ((((==>) :bool->bool->bool)
+                                 ((((=) :(form->bool)->(form->bool)->bool)
+                                   (((IMAGE :(form->form)->(form->bool)->form->bool)
+                                     ((formsubst :(num->term)->form->form)
+                                      (k :num->term))) (q :form->bool)))
+                                  (q' :form->bool)))
+                                ((((\/) :bool->bool->bool)
+                                  (((?) :(form->bool)->bool)
+                                   (\(p :form).
+                                    ((((/\) :bool->bool->bool)
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (p :form)) (r :form->bool)))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       ((~~ :form->form) (p :form)))
+                                      (r :form->bool))))))
+                                 ((((subsumes) :(form->bool)->(form->bool)->bool)
+                                   (q :form->bool)) (r :form->bool))))))))))))))) [31]
+                    proof
+                      let k be num->term;
+                      assume (rename:(form->bool)->(num->bool)->num->term)
+                             (q:form->bool)
+                             ((FVS:(form->bool)->num->bool)
+                             (p:form->bool)) =
+                             (k:num->term) [32];
+                      assume ~((x:form) IN
+                               (p:form->bool) DIFF (p1:form->bool) /\
+                               (~~ :form->form) (x:form) IN
+                               (p:form->bool) DIFF (p1:form->bool)) [33];
+                      assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                             ((formsubst:(num->term)->form->form)
+                             (i:num->term))
+                             ((p:form->bool) DIFF (p1:form->bool) UNION
+                              (q':form->bool) DIFF (q1':form->bool)) =
+                             (r:form->bool) [34];
+                      assume (mgu:(form->bool)->num->term)
+                             ((p1:form->bool) UNION
+                              {(~~ :form->form) (p:form) | (p:form) IN
+                                                           (q1':form->bool)}) =
+                             (i:num->term) [35];
+                      assume ?(i:num->term).
+                                 (Unifies:(num->term)->(form->bool)->bool)
+                                 (i:num->term)
+                                 ((p1:form->bool) UNION
+                                  {(~~ :form->form) (p:form) | (p:form) IN
+                                                               (q1':form->bool)}) [36];
+                      assume ~((q1':form->bool) = {}) [37];
+                      assume ~((p1:form->bool) = {}) [38];
+                      assume (q1':form->bool) SUBSET (q':form->bool) [39];
+                      assume (p1:form->bool) SUBSET (p:form->bool) [40];
+                      assume (IMAGE:(form->form)->(form->bool)->form->bool)
+                             ((formsubst:(num->term)->form->form)
+                             (k:num->term))
+                             (q:form->bool) =
+                             (q':form->bool) [41];
+                      (x:form) IN (p1:form->bool)
+                      ==> (q:form->bool) subsumes (r:form->bool) [42]
+                      proof
+                        assume (x:form) IN (p1:form->bool) [43];
+                        (FINITE:(form->bool)->bool) (p1:form->bool) /\
+                        (FINITE:(form->bool)->bool)
+                        ((IMAGE:(form->form)->(form->bool)->form->bool)
+                         (~~ :form->form)
+                        (q1':form->bool)) [44]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FINITE_IMAGE; FINITE_SUBSET; clause; SUBSET; IN_DIFF]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43;
+                        (FINITE:(form->bool)->bool)
+                        ((p1:form->bool) UNION
+                         {(~~ :form->form) (p:form) | (p:form) IN
+                                                      (q1':form->bool)}) [45]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"{~~p | p IN s} = IMAGE (~~) s\"),\n      (then_ (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_ELIM_THM]) (MESON_TAC []))) in\nREWRITE_TAC [lemma; FINITE_UNION]"),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,44;
+                        !(p':form).
+                            (p':form) IN (p1:form->bool)
+                            ==> (qfree:form->bool) (p':form) [46]
+                        proof
+                          let p' be form;
+                          assume (p':form) IN (p1:form->bool) [47];
+                          (qfree:form->bool) (p':form) [48]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [QFREE_LITERAL; clause; SUBSET; IN_IMAGE; IMAGE_FORMSUBST_CLAUSE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,47;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,47,48;
+                        !(p'':form) (p':form).
+                            (p':form) = (~~ :form->form) (p'':form)
+                            ==> (p'':form) IN (q1':form->bool)
+                            ==> (qfree:form->bool) (p':form) [49]
+                        proof
+                          let p'' p' be form;
+                          assume (p':form) =
+                                 (~~ :form->form) (p'':form) [50];
+                          assume (p'':form) IN (q1':form->bool) [51];
+                          (qfree:form->bool) (p'':form) [52]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [QFREE_LITERAL; clause; SUBSET; IN_IMAGE; IMAGE_FORMSUBST_CLAUSE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,51,50;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,51,50,52;
+                        !(p:form).
+                            (p:form) IN (p1:form->bool) \/
+                            (?(p':form).
+                                 (p':form) IN (q1':form->bool) /\
+                                 (p:form) = (~~ :form->form) (p':form))
+                            ==> (qfree:form->bool) (p:form) [53]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,46,49;
+                        !(p:form).
+                            (p:form) IN
+                            (p1:form->bool) UNION
+                            {(~~ :form->form) (p:form) | (p:form) IN
+                                                         (q1':form->bool)}
+                            ==> (qfree:form->bool) (p:form) [54]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION; IN_ELIM_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,53;
+                        ((((/\) :bool->bool->bool)
+                          ((FINITE :(form->bool)->bool)
+                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                             (p1 :form->bool))
+                            ((GSPEC :(form->bool)->form->bool)
+                             (\(v :form).
+                              (((?) :(form->bool)->bool)
+                               (\(p :form).
+                                ((((SETSPEC :form->bool->form->bool)
+                                   (v :form))
+                                  ((((IN) :form->(form->bool)->bool)
+                                    (p :form)) (q1' :form->bool)))
+                                 ((~~ :form->form) (p :form))))))))))
+                         (((!) :(form->bool)->bool)
+                          (\(p :form).
+                           ((((==>) :bool->bool->bool)
+                             ((((IN) :form->(form->bool)->bool)
+                               (p :form))
+                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                (p1 :form->bool))
+                               ((GSPEC :(form->bool)->form->bool)
+                                (\(v :form).
+                                 (((?) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((SETSPEC :form->bool->form->bool)
+                                      (v :form))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form)) (q1' :form->bool)))
+                                    ((~~ :form->form) (p :form))))))))))
+                            ((qfree :form->bool) (p :form)))))) [55]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,45,54;
+                        (!(p:form) (q:form).
+                             ((p:form) IN (p1:form->bool) \/
+                              (?(p':form).
+                                   (p':form) IN (q1':form->bool) /\
+                                   (p:form) =
+                                   (~~ :form->form) (p':form))) /\
+                             ((q:form) IN (p1:form->bool) \/
+                              (?(p:form).
+                                   (p:form) IN (q1':form->bool) /\
+                                   (q:form) = (~~ :form->form) (p:form)))
+                             ==> (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 (p:form) =
+                                 (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 (q:form))
+                        ==> (((x:form) IN (p1:form->bool) \/
+                              (?(p':form).
+                                   (p':form) IN (q1':form->bool) /\
+                                   (x:form) =
+                                   (~~ :form->form) (p':form))) /\
+                             ((~~ :form->form) (x:form) IN
+                              (p1:form->bool) \/
+                              (?(p:form).
+                                   (p:form) IN (q1':form->bool) /\
+                                   (~~ :form->form) (x:form) =
+                                   (~~ :form->form) (p:form)))
+                             ==> (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 (x:form) =
+                                 (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 ((~~ :form->form) (x:form)))
+                        ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                            ((formsubst:(num->term)->form->form)
+                            ((termsubst:(num->term)->term->term)
+                             (i:num->term) o
+                             (k:num->term)))
+                            (q:form->bool) SUBSET
+                            (r:form->bool) [56]
+                        proof
+                          assume !(p:form) (q:form).
+                                     ((p:form) IN (p1:form->bool) \/
+                                      (?(p':form).
+                                           (p':form) IN
+                                           (q1':form->bool) /\
+                                           (p:form) =
+                                           (~~ :form->form) (p':form))) /\
+                                     ((q:form) IN (p1:form->bool) \/
+                                      (?(p:form).
+                                           (p:form) IN (q1':form->bool) /\
+                                           (q:form) =
+                                           (~~ :form->form) (p:form)))
+                                     ==> (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (p:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (q:form) [57];
+                          ~(?(p:form).
+                                (p:form) IN (q1':form->bool) /\
+                                (~~ :form->form) (x:form) =
+                                (~~ :form->form) (p:form))
+                          ==> ~((~~ :form->form) (x:form) IN
+                                (p1:form->bool))
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [58]
+                          proof
+                            assume ~(?(p:form).
+                                         (p:form) IN (q1':form->bool) /\
+                                         (~~ :form->form) (x:form) =
+                                         (~~ :form->form) (p:form)) [59];
+                            assume ~((~~ :form->form) (x:form) IN
+                                     (p1:form->bool)) [60];
+                            !(y:form).
+                                (y:form) IN (q1':form->bool)
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (y:form)) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (x:form) [61]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59;
+                            (!(y:form).
+                                 (y:form) IN (q1':form->bool)
+                                 ==> (formsubst:(num->term)->form->form)
+                                     (i:num->term)
+                                     ((~~ :form->form) (y:form)) =
+                                     (formsubst:(num->term)->form->form)
+                                     (i:num->term)
+                                     (x:form))
+                            ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [62]
+                            proof
+                              assume !(y:form).
+                                         (y:form) IN (q1':form->bool)
+                                         ==> (formsubst:(num->term)->form->form)
+                                             (i:num->term)
+                                             ((~~ :form->form)
+                                             (y:form)) =
+                                             (formsubst:(num->term)->form->form)
+                                             (i:num->term)
+                                             (x:form) [63];
+                              !(x:form).
+                                  (?(x':form).
+                                       (x:form) =
+                                       (formsubst:(num->term)->form->form)
+                                       ((termsubst:(num->term)->term->term)
+                                        (i:num->term) o
+                                        (k:num->term))
+                                       (x':form) /\
+                                       (x':form) IN (q:form->bool)) =
+                                  (?(x':form).
+                                       (x:form) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((formsubst:(num->term)->form->form)
+                                        (k:num->term)
+                                       (x':form)) /\
+                                       (x':form) IN (q:form->bool)) [64]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; FORMSUBST_FORMSUBST; QFREE_LITERAL]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63;
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) =
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                               (i:num->term) o
+                               (formsubst:(num->term)->form->form)
+                               (k:num->term))
+                              (q:form->bool) [65]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; o_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,64;
+                              !(y:form).
+                                  (y:form) IN (q1':form->bool)
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      ((~~ :form->form) (x:form)) [66]
+                              proof
+                                let y be form;
+                                assume (y:form) IN (q1':form->bool) [67];
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term)
+                                ((~~ :form->form)
+                                ((~~ :form->form) (y:form))) =
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term)
+                                ((~~ :form->form) (x:form))
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (y:form) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (x:form)) [68]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [NEGATE_NEGATE; clause; IMAGE_FORMSUBST_CLAUSE; SUBSET]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,67;
+                                (~~ :form->form)
+                                ((formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                ((~~ :form->form) (y:form))) =
+                                (~~ :form->form)
+                                ((formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                (x:form))
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (y:form) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (x:form)) [69]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM FORMSUBST_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,67,68;
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term)
+                                ((~~ :form->form) (y:form)) =
+                                (formsubst:(num->term)->form->form)
+                                (i:num->term)
+                                (x:form)
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (y:form) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (x:form)) [70]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "(~~)")))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,67,69;
+                                ((y:form) IN (q1':form->bool)
+                                 ==> (formsubst:(num->term)->form->form)
+                                     (i:num->term)
+                                     ((~~ :form->form) (y:form)) =
+                                     (formsubst:(num->term)->form->form)
+                                     (i:num->term)
+                                     (x:form))
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (y:form) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (x:form)) [71]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,67,70;
+                                (!(y:form).
+                                     (y:form) IN (q1':form->bool)
+                                     ==> (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         ((~~ :form->form) (y:form)) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (x:form))
+                                ==> (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    (y:form) =
+                                    (formsubst:(num->term)->form->form)
+                                    (i:num->term)
+                                    ((~~ :form->form) (x:form)) [72]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "y:form")))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,67,71;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term "!y. y IN q1' ==> (formsubst i (~~ y) = formsubst i x)")),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,67,72;
+                              (!(y:form).
+                                   (y:form) IN (q1':form->bool)
+                                   ==> (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       (y:form) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (x:form)))
+                              ==> (!(x:form).
+                                       (?(x':form).
+                                            (x:form) =
+                                            (formsubst:(num->term)->form->form)
+                                            (i:num->term)
+                                            (x':form) /\
+                                            (x':form) IN
+                                            (q':form->bool))
+                                       ==> (?(x':form).
+                                                (x:form) =
+                                                (formsubst:(num->term)->form->form)
+                                                (i:num->term)
+                                                (x':form) /\
+                                                ((x':form) IN
+                                                 (p:form->bool) /\
+                                                 ~((x':form) IN
+                                                   (p1:form->bool)) \/
+                                                 (x':form) IN
+                                                 (q':form->bool) /\
+                                                 ~((x':form) IN
+                                                   (q1':form->bool))))) [73]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63;
+                              (!(y:form).
+                                   (y:form) IN (q1':form->bool)
+                                   ==> (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       (y:form) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (x:form)))
+                              ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  ((formsubst:(num->term)->form->form)
+                                  (i:num->term))
+                                  (q':form->bool) SUBSET
+                                  (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  ((formsubst:(num->term)->form->form)
+                                  (i:num->term))
+                                  ((p:form->bool) DIFF (p1:form->bool) UNION
+                                   (q':form->bool) DIFF
+                                   (q1':form->bool)) [74]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_DIFF; IN_UNION]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,73;
+                              (!(y:form).
+                                   (y:form) IN (q1':form->bool)
+                                   ==> (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       (y:form) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (x:form)))
+                              ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  ((formsubst:(num->term)->form->form)
+                                  (i:num->term))
+                                  (q':form->bool) SUBSET
+                                  (r:form->bool) [75]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "r"),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,74;
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              (i:num->term))
+                              (q':form->bool) SUBSET
+                              (r:form->bool) [76]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!y. y IN q1' ==> (formsubst i y = formsubst i (~~x))") MP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,66,75;
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                               (i:num->term) o
+                               (formsubst:(num->term)->form->form)
+                               (k:num->term))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [77]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IMAGE_o]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,76;
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [78] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE(formsubst (termsubst i o k)) q =\n      IMAGE (formsubst i o formsubst k) q")
+  SUBST1_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,65,77;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,63,78;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!y. y IN q1' ==> (formsubst i (~~y) = formsubst i x)")
+  ASSUME_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,60,59,61,62;
+                          ~((~~ :form->form) (x:form) IN
+                            (p1:form->bool)) /\
+                          ~(?(p:form).
+                                (p:form) IN (q1':form->bool) /\
+                                (~~ :form->form) (x:form) =
+                                (~~ :form->form) (p:form))
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [79]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,58;
+                          ~((~~ :form->form) (x:form) IN
+                            (p1:form->bool) \/
+                            (?(p:form).
+                                 (p:form) IN (q1':form->bool) /\
+                                 (~~ :form->form) (x:form) =
+                                 (~~ :form->form) (p:form)))
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [80]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,79;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [FORMSUBST_NEGATE; NEGATE_REFL; ASSUME (parse_term "x:form IN p1")]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,57,80;
+                        (!(p:form) (q:form).
+                             ((p:form) IN (p1:form->bool) \/
+                              (?(p':form).
+                                   (p':form) IN (q1':form->bool) /\
+                                   (p:form) =
+                                   (~~ :form->form) (p':form))) /\
+                             ((q:form) IN (p1:form->bool) \/
+                              (?(p:form).
+                                   (p:form) IN (q1':form->bool) /\
+                                   (q:form) = (~~ :form->form) (p:form)))
+                             ==> (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 (p:form) =
+                                 (formsubst:(num->term)->form->form)
+                                 (i:num->term)
+                                 (q:form))
+                        ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                            ((formsubst:(num->term)->form->form)
+                            ((termsubst:(num->term)->term->term)
+                             (i:num->term) o
+                             (k:num->term)))
+                            (q:form->bool) SUBSET
+                            (r:form->bool) [81]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (ASSUME_TAC th)
+       (MP_TAC (SPECL [parse_term "x:form"; parse_term "~~x"] th)))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,56;
+                        (Unifies:(num->term)->(form->bool)->bool)
+                        (i:num->term)
+                        ((p1:form->bool) UNION
+                         {(~~ :form->form) (p:form) | 
+                         (p:form) IN
+                         (q1':form->bool)})
+                        ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                            ((formsubst:(num->term)->form->form)
+                            ((termsubst:(num->term)->term->term)
+                             (i:num->term) o
+                             (k:num->term)))
+                            (q:form->bool) SUBSET
+                            (r:form->bool) [82]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [Unifies_DEF; IN_UNION; IN_ELIM_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,81;
+                        ((((==>) :bool->bool->bool)
+                          ((((/\) :bool->bool->bool)
+                            (((Unifies :(num->term)->(form->bool)->bool)
+                              (i :num->term))
+                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                               (p1 :form->bool))
+                              ((GSPEC :(form->bool)->form->bool)
+                               (\(v :form).
+                                (((?) :(form->bool)->bool)
+                                 (\(p :form).
+                                  ((((SETSPEC :form->bool->form->bool)
+                                     (v :form))
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (p :form)) (q1' :form->bool)))
+                                   ((~~ :form->form) (p :form))))))))))
+                           (((!) :((num->term)->bool)->bool)
+                            (\(i' :num->term).
+                             ((((==>) :bool->bool->bool)
+                               (((Unifies :(num->term)->(form->bool)->bool)
+                                 (i' :num->term))
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  (p1 :form->bool))
+                                 ((GSPEC :(form->bool)->form->bool)
+                                  (\(v :form).
+                                   (((?) :(form->bool)->bool)
+                                    (\(p :form).
+                                     ((((SETSPEC :form->bool->form->bool)
+                                        (v :form))
+                                       ((((IN) :form->(form->bool)->bool)
+                                         (p :form)) (q1' :form->bool)))
+                                      ((~~ :form->form) (p :form))))))))))
+                              (((!) :(form->bool)->bool)
+                               (\(p :form).
+                                ((((==>) :bool->bool->bool)
+                                  ((qfree :form->bool) (p :form)))
+                                 ((((=) :form->form->bool)
+                                   (((formsubst :(num->term)->form->form)
+                                     (i' :num->term)) (p :form)))
+                                  (((formsubst :(num->term)->form->form)
+                                    (i' :num->term))
+                                   (((formsubst :(num->term)->form->form)
+                                     (i :num->term)) (p :form))))))))))))
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              ((((o) :(term->term)->(num->term)->num->term)
+                                ((termsubst :(num->term)->term->term)
+                                 (i :num->term))) (k :num->term))))
+                            (q :form->bool))) (r :form->bool))) [83]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT1)),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,82;
+                        ((((==>) :bool->bool->bool)
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              ((FINITE :(form->bool)->bool)
+                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                 (p1 :form->bool))
+                                ((GSPEC :(form->bool)->form->bool)
+                                 (\(v :form).
+                                  (((?) :(form->bool)->bool)
+                                   (\(p :form).
+                                    ((((SETSPEC :form->bool->form->bool)
+                                       (v :form))
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (p :form)) (q1' :form->bool)))
+                                     ((~~ :form->form) (p :form))))))))))
+                             (((!) :(form->bool)->bool)
+                              (\(p :form).
+                               ((((==>) :bool->bool->bool)
+                                 ((((IN) :form->(form->bool)->bool)
+                                   (p :form))
+                                  ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                    (p1 :form->bool))
+                                   ((GSPEC :(form->bool)->form->bool)
+                                    (\(v :form).
+                                     (((?) :(form->bool)->bool)
+                                      (\(p :form).
+                                       ((((SETSPEC :form->bool->form->bool)
+                                          (v :form))
+                                         ((((IN) :form->(form->bool)->bool)
+                                           (p :form))
+                                          (q1' :form->bool)))
+                                        ((~~ :form->form) (p :form))))))))))
+                                ((qfree :form->bool) (p :form)))))))
+                           ((((/\) :bool->bool->bool)
+                             (((Unifies :(num->term)->(form->bool)->bool)
+                               (i :num->term))
+                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                (p1 :form->bool))
+                               ((GSPEC :(form->bool)->form->bool)
+                                (\(v :form).
+                                 (((?) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((SETSPEC :form->bool->form->bool)
+                                      (v :form))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form)) (q1' :form->bool)))
+                                    ((~~ :form->form) (p :form))))))))))
+                            (((!) :((num->term)->bool)->bool)
+                             (\(i' :num->term).
+                              ((((==>) :bool->bool->bool)
+                                (((Unifies :(num->term)->(form->bool)->bool)
+                                  (i' :num->term))
+                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                   (p1 :form->bool))
+                                  ((GSPEC :(form->bool)->form->bool)
+                                   (\(v :form).
+                                    (((?) :(form->bool)->bool)
+                                     (\(p :form).
+                                      ((((SETSPEC :form->bool->form->bool)
+                                         (v :form))
+                                        ((((IN) :form->(form->bool)->bool)
+                                          (p :form)) (q1' :form->bool)))
+                                       ((~~ :form->form) (p :form))))))))))
+                               (((!) :(form->bool)->bool)
+                                (\(p :form).
+                                 ((((==>) :bool->bool->bool)
+                                   ((qfree :form->bool) (p :form)))
+                                  ((((=) :form->form->bool)
+                                    (((formsubst :(num->term)->form->form)
+                                      (i' :num->term)) (p :form)))
+                                   (((formsubst :(num->term)->form->form)
+                                     (i' :num->term))
+                                    (((formsubst :(num->term)->form->form)
+                                      (i :num->term)) (p :form)))))))))))))
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              ((((o) :(term->term)->(num->term)->num->term)
+                                ((termsubst :(num->term)->term->term)
+                                 (i :num->term))) (k :num->term))))
+                            (q :form->bool))) (r :form->bool))) [84]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,55,83;
+                        ((((==>) :bool->bool->bool)
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              ((FINITE :(form->bool)->bool)
+                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                 (p1 :form->bool))
+                                ((GSPEC :(form->bool)->form->bool)
+                                 (\(v :form).
+                                  (((?) :(form->bool)->bool)
+                                   (\(p :form).
+                                    ((((SETSPEC :form->bool->form->bool)
+                                       (v :form))
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (p :form)) (q1' :form->bool)))
+                                     ((~~ :form->form) (p :form))))))))))
+                             ((((/\) :bool->bool->bool)
+                               (((!) :(form->bool)->bool)
+                                (\(p :form).
+                                 ((((==>) :bool->bool->bool)
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (p :form))
+                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                      (p1 :form->bool))
+                                     ((GSPEC :(form->bool)->form->bool)
+                                      (\(v :form).
+                                       (((?) :(form->bool)->bool)
+                                        (\(p :form).
+                                         ((((SETSPEC :form->bool->form->bool)
+                                            (v :form))
+                                           ((((IN) :form->(form->bool)->bool)
+                                             (p :form))
+                                            (q1' :form->bool)))
+                                          ((~~ :form->form) (p :form))))))))))
+                                  ((qfree :form->bool) (p :form))))))
+                              (((?) :((num->term)->bool)->bool)
+                               (\(i :num->term).
+                                (((Unifies :(num->term)->(form->bool)->bool)
+                                  (i :num->term))
+                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                   (p1 :form->bool))
+                                  ((GSPEC :(form->bool)->form->bool)
+                                   (\(v :form).
+                                    (((?) :(form->bool)->bool)
+                                     (\(p :form).
+                                      ((((SETSPEC :form->bool->form->bool)
+                                         (v :form))
+                                        ((((IN) :form->(form->bool)->bool)
+                                          (p :form)) (q1' :form->bool)))
+                                       ((~~ :form->form) (p :form))))))))))))))
+                           ((((/\) :bool->bool->bool)
+                             (((Unifies :(num->term)->(form->bool)->bool)
+                               ((mgu :(form->bool)->num->term)
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  (p1 :form->bool))
+                                 ((GSPEC :(form->bool)->form->bool)
+                                  (\(v :form).
+                                   (((?) :(form->bool)->bool)
+                                    (\(p :form).
+                                     ((((SETSPEC :form->bool->form->bool)
+                                        (v :form))
+                                       ((((IN) :form->(form->bool)->bool)
+                                         (p :form)) (q1' :form->bool)))
+                                      ((~~ :form->form) (p :form))))))))))
+                              ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                (p1 :form->bool))
+                               ((GSPEC :(form->bool)->form->bool)
+                                (\(v :form).
+                                 (((?) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((SETSPEC :form->bool->form->bool)
+                                      (v :form))
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form)) (q1' :form->bool)))
+                                    ((~~ :form->form) (p :form))))))))))
+                            (((!) :((num->term)->bool)->bool)
+                             (\(i :num->term).
+                              ((((==>) :bool->bool->bool)
+                                (((Unifies :(num->term)->(form->bool)->bool)
+                                  (i :num->term))
+                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                   (p1 :form->bool))
+                                  ((GSPEC :(form->bool)->form->bool)
+                                   (\(v :form).
+                                    (((?) :(form->bool)->bool)
+                                     (\(p :form).
+                                      ((((SETSPEC :form->bool->form->bool)
+                                         (v :form))
+                                        ((((IN) :form->(form->bool)->bool)
+                                          (p :form)) (q1' :form->bool)))
+                                       ((~~ :form->form) (p :form))))))))))
+                               (((!) :(form->bool)->bool)
+                                (\(p :form).
+                                 ((((==>) :bool->bool->bool)
+                                   ((qfree :form->bool) (p :form)))
+                                  ((((=) :form->form->bool)
+                                    (((formsubst :(num->term)->form->form)
+                                      (i :num->term)) (p :form)))
+                                   (((formsubst :(num->term)->form->form)
+                                     (i :num->term))
+                                    (((formsubst :(num->term)->form->form)
+                                      ((mgu :(form->bool)->num->term)
+                                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                         (p1 :form->bool))
+                                        ((GSPEC :(form->bool)->form->bool)
+                                         (\(v :form).
+                                          (((?) :(form->bool)->bool)
+                                           (\(p :form).
+                                            ((((SETSPEC :form->bool->form->bool)
+                                               (v :form))
+                                              ((((IN) :form->(form->bool)->bool)
+                                                (p :form))
+                                               (q1' :form->bool)))
+                                             ((~~ :form->form)
+                                              (p :form))))))))))
+                                     (p :form)))))))))))))
+                         ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              ((((o) :(term->term)->(num->term)->num->term)
+                                ((termsubst :(num->term)->term->term)
+                                 (i :num->term))) (k :num->term))))
+                            (q :form->bool))) (r :form->bool))) [85]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,84;
+                        (IMAGE:(form->form)->(form->bool)->form->bool)
+                        ((formsubst:(num->term)->form->form)
+                        ((termsubst:(num->term)->term->term)
+                         (i:num->term) o
+                         (k:num->term)))
+                        (q:form->bool) SUBSET
+                        (r:form->bool) [86]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "p1 UNION {~~p | p IN q1'}") MGU)),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,85;
+                        ?(i:num->term).
+                            (IMAGE:(form->form)->(form->bool)->form->bool)
+                            ((formsubst:(num->term)->form->form)
+                            (i:num->term))
+                            (q:form->bool) SUBSET
+                            (r:form->bool) [87]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "termsubst i o (k:num->term)")),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,86;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [subsumes]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,43,87;
+                      ~((x:form) IN (p1:form->bool))
+                      ==> (q:form->bool) subsumes (r:form->bool) [88]
+                      proof
+                        assume ~((x:form) IN (p1:form->bool)) [89];
+                        (~~ :form->form) (x:form) IN (p1:form->bool) [90]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [IN_DIFF]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89;
+                        (~~ :form->form) (x:form) IN (p1:form->bool)
+                        ==> (q:form->bool) subsumes (r:form->bool) [91]
+                        proof
+                          assume (~~ :form->form) (x:form) IN
+                                 (p1:form->bool) [92];
+                          (FINITE:(form->bool)->bool) (p1:form->bool) /\
+                          (FINITE:(form->bool)->bool)
+                          ((IMAGE:(form->form)->(form->bool)->form->bool)
+                           (~~ :form->form)
+                          (q1':form->bool)) [93]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FINITE_IMAGE; FINITE_SUBSET; clause; SUBSET; IN_DIFF]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92;
+                          (FINITE:(form->bool)->bool)
+                          ((p1:form->bool) UNION
+                           {(~~ :form->form) (p:form) | 
+                           (p:form) IN
+                           (q1':form->bool)}) [94]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term \"{~~p | p IN s} = IMAGE (~~) s\"),\n      (then_ (REWRITE_TAC [EXTENSION; IN_IMAGE; IN_ELIM_THM]) (MESON_TAC []))) in\nREWRITE_TAC [lemma; FINITE_UNION]"),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,93;
+                          !(p':form).
+                              (p':form) IN (p1:form->bool)
+                              ==> (qfree:form->bool) (p':form) [95]
+                          proof
+                            let p' be form;
+                            assume (p':form) IN (p1:form->bool) [96];
+                            (qfree:form->bool) (p':form) [97]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [QFREE_LITERAL; clause; SUBSET; IN_IMAGE; IMAGE_FORMSUBST_CLAUSE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,96;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,96,97;
+                          !(p'':form) (p':form).
+                              (p':form) = (~~ :form->form) (p'':form)
+                              ==> (p'':form) IN (q1':form->bool)
+                              ==> (qfree:form->bool) (p':form) [98]
+                          proof
+                            let p'' p' be form;
+                            assume (p':form) =
+                                   (~~ :form->form) (p'':form) [99];
+                            assume (p'':form) IN (q1':form->bool) [100];
+                            (qfree:form->bool) (p'':form) [101]
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC
+  [QFREE_LITERAL; clause; SUBSET; IN_IMAGE; IMAGE_FORMSUBST_CLAUSE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,100,99;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [QFREE_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,100,99,101;
+                          !(p:form).
+                              (p:form) IN (p1:form->bool) \/
+                              (?(p':form).
+                                   (p':form) IN (q1':form->bool) /\
+                                   (p:form) =
+                                   (~~ :form->form) (p':form))
+                              ==> (qfree:form->bool) (p:form) [102]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,95,98;
+                          !(p:form).
+                              (p:form) IN
+                              (p1:form->bool) UNION
+                              {(~~ :form->form) (p:form) | 
+                              (p:form) IN
+                              (q1':form->bool)}
+                              ==> (qfree:form->bool) (p:form) [103]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_UNION; IN_ELIM_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,102;
+                          ((((/\) :bool->bool->bool)
+                            ((FINITE :(form->bool)->bool)
+                             ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                               (p1 :form->bool))
+                              ((GSPEC :(form->bool)->form->bool)
+                               (\(v :form).
+                                (((?) :(form->bool)->bool)
+                                 (\(p :form).
+                                  ((((SETSPEC :form->bool->form->bool)
+                                     (v :form))
+                                    ((((IN) :form->(form->bool)->bool)
+                                      (p :form)) (q1' :form->bool)))
+                                   ((~~ :form->form) (p :form))))))))))
+                           (((!) :(form->bool)->bool)
+                            (\(p :form).
+                             ((((==>) :bool->bool->bool)
+                               ((((IN) :form->(form->bool)->bool)
+                                 (p :form))
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  (p1 :form->bool))
+                                 ((GSPEC :(form->bool)->form->bool)
+                                  (\(v :form).
+                                   (((?) :(form->bool)->bool)
+                                    (\(p :form).
+                                     ((((SETSPEC :form->bool->form->bool)
+                                        (v :form))
+                                       ((((IN) :form->(form->bool)->bool)
+                                         (p :form)) (q1' :form->bool)))
+                                      ((~~ :form->form) (p :form))))))))))
+                              ((qfree :form->bool) (p :form)))))) [104]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,94,103;
+                          (!(p:form) (q:form).
+                               ((p:form) IN (p1:form->bool) \/
+                                (?(p':form).
+                                     (p':form) IN (q1':form->bool) /\
+                                     (p:form) =
+                                     (~~ :form->form) (p':form))) /\
+                               ((q:form) IN (p1:form->bool) \/
+                                (?(p:form).
+                                     (p:form) IN (q1':form->bool) /\
+                                     (q:form) =
+                                     (~~ :form->form) (p:form)))
+                               ==> (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   (p:form) =
+                                   (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   (q:form))
+                          ==> (((~~ :form->form) (x:form) IN
+                                (p1:form->bool) \/
+                                (?(p':form).
+                                     (p':form) IN (q1':form->bool) /\
+                                     (~~ :form->form) (x:form) =
+                                     (~~ :form->form) (p':form))) /\
+                               ((x:form) IN (p1:form->bool) \/
+                                (?(p:form).
+                                     (p:form) IN (q1':form->bool) /\
+                                     (x:form) =
+                                     (~~ :form->form) (p:form)))
+                               ==> (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   ((~~ :form->form) (x:form)) =
+                                   (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   (x:form))
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [105]
+                          proof
+                            assume !(p:form) (q:form).
+                                       ((p:form) IN (p1:form->bool) \/
+                                        (?(p':form).
+                                             (p':form) IN
+                                             (q1':form->bool) /\
+                                             (p:form) =
+                                             (~~ :form->form) (p':form))) /\
+                                       ((q:form) IN (p1:form->bool) \/
+                                        (?(p:form).
+                                             (p:form) IN
+                                             (q1':form->bool) /\
+                                             (q:form) =
+                                             (~~ :form->form) (p:form)))
+                                       ==> (formsubst:(num->term)->form->form)
+                                           (i:num->term)
+                                           (p:form) =
+                                           (formsubst:(num->term)->form->form)
+                                           (i:num->term)
+                                           (q:form) [106];
+                            ~(?(p:form).
+                                  (p:form) IN (q1':form->bool) /\
+                                  (x:form) = (~~ :form->form) (p:form))
+                            ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [107]
+                            proof
+                              assume ~(?(p:form).
+                                           (p:form) IN (q1':form->bool) /\
+                                           (x:form) =
+                                           (~~ :form->form) (p:form)) [108];
+                              !(y:form).
+                                  (y:form) IN (q1':form->bool)
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      ((~~ :form->form) (y:form)) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      ((~~ :form->form) (x:form)) [109]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108;
+                              (!(y:form).
+                                   (y:form) IN (q1':form->bool)
+                                   ==> (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (y:form)) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (x:form)))
+                              ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                  ((formsubst:(num->term)->form->form)
+                                  ((termsubst:(num->term)->term->term)
+                                   (i:num->term) o
+                                   (k:num->term)))
+                                  (q:form->bool) SUBSET
+                                  (r:form->bool) [110]
+                              proof
+                                assume !(y:form).
+                                           (y:form) IN (q1':form->bool)
+                                           ==> (formsubst:(num->term)->form->form)
+                                               (i:num->term)
+                                               ((~~ :form->form)
+                                               (y:form)) =
+                                               (formsubst:(num->term)->form->form)
+                                               (i:num->term)
+                                               ((~~ :form->form)
+                                               (x:form)) [111];
+                                !(x:form).
+                                    (?(x':form).
+                                         (x:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         ((termsubst:(num->term)->term->term)
+                                          (i:num->term) o
+                                          (k:num->term))
+                                         (x':form) /\
+                                         (x':form) IN (q:form->bool)) =
+                                    (?(x':form).
+                                         (x:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         ((formsubst:(num->term)->form->form)
+                                          (k:num->term)
+                                         (x':form)) /\
+                                         (x':form) IN (q:form->bool)) [112]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; FORMSUBST_FORMSUBST; QFREE_LITERAL]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111;
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) =
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 (i:num->term) o
+                                 (formsubst:(num->term)->form->form)
+                                 (k:num->term))
+                                (q:form->bool) [113]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EXTENSION; IN_IMAGE; o_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,112;
+                                !(y:form).
+                                    (y:form) IN (q1':form->bool)
+                                    ==> (formsubst:(num->term)->form->form)
+                                        (i:num->term)
+                                        (y:form) =
+                                        (formsubst:(num->term)->form->form)
+                                        (i:num->term)
+                                        (x:form) [114]
+                                proof
+                                  let y be form;
+                                  assume (y:form) IN (q1':form->bool) [115];
+                                  (literal:form->bool) (x:form) /\
+                                  (literal:form->bool) (y:form) [116]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [clause; IMAGE_FORMSUBST_CLAUSE; SUBSET]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115;
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term)
+                                  ((~~ :form->form)
+                                  ((~~ :form->form) (y:form))) =
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term)
+                                  ((~~ :form->form)
+                                  ((~~ :form->form) (x:form)))
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (x:form) [117]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "literal x /\\ literal y")
+  (fun th -> MESON_TAC [NEGATE_NEGATE; th])),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115,116;
+                                  (~~ :form->form)
+                                  ((formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                  ((~~ :form->form) (y:form))) =
+                                  (~~ :form->form)
+                                  ((formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                  ((~~ :form->form) (x:form)))
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (x:form) [118]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM FORMSUBST_NEGATE]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115,117;
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term)
+                                  ((~~ :form->form) (y:form)) =
+                                  (formsubst:(num->term)->form->form)
+                                  (i:num->term)
+                                  ((~~ :form->form) (x:form))
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (x:form) [119]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "(~~)")))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115,118;
+                                  ((y:form) IN (q1':form->bool)
+                                   ==> (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (y:form)) =
+                                       (formsubst:(num->term)->form->form)
+                                       (i:num->term)
+                                       ((~~ :form->form) (x:form)))
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (x:form) [120]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115,119;
+                                  (!(y:form).
+                                       (y:form) IN (q1':form->bool)
+                                       ==> (formsubst:(num->term)->form->form)
+                                           (i:num->term)
+                                           ((~~ :form->form) (y:form)) =
+                                           (formsubst:(num->term)->form->form)
+                                           (i:num->term)
+                                           ((~~ :form->form) (x:form)))
+                                  ==> (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (y:form) =
+                                      (formsubst:(num->term)->form->form)
+                                      (i:num->term)
+                                      (x:form) [121]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "y:form")))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,115,120;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term "!y. y IN q1' ==> (formsubst i (~~y) = formsubst i (~~x))")),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,115,121;
+                                (!(y:form).
+                                     (y:form) IN (q1':form->bool)
+                                     ==> (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (y:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (x:form))
+                                ==> (!(x:form).
+                                         (?(x':form).
+                                              (x:form) =
+                                              (formsubst:(num->term)->form->form)
+                                              (i:num->term)
+                                              (x':form) /\
+                                              (x':form) IN
+                                              (q':form->bool))
+                                         ==> (?(x':form).
+                                                  (x:form) =
+                                                  (formsubst:(num->term)->form->form)
+                                                  (i:num->term)
+                                                  (x':form) /\
+                                                  ((x':form) IN
+                                                   (p:form->bool) /\
+                                                   ~((x':form) IN
+                                                     (p1:form->bool)) \/
+                                                   (x':form) IN
+                                                   (q':form->bool) /\
+                                                   ~((x':form) IN
+                                                     (q1':form->bool))))) [122]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111;
+                                (!(y:form).
+                                     (y:form) IN (q1':form->bool)
+                                     ==> (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (y:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (x:form))
+                                ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    ((formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    (q':form->bool) SUBSET
+                                    (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    ((formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    ((p:form->bool) DIFF
+                                     (p1:form->bool) UNION
+                                     (q':form->bool) DIFF
+                                     (q1':form->bool)) [123]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_IMAGE; IN_DIFF; IN_UNION]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,122;
+                                (!(y:form).
+                                     (y:form) IN (q1':form->bool)
+                                     ==> (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (y:form) =
+                                         (formsubst:(num->term)->form->form)
+                                         (i:num->term)
+                                         (x:form))
+                                ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                    ((formsubst:(num->term)->form->form)
+                                    (i:num->term))
+                                    (q':form->bool) SUBSET
+                                    (r:form->bool) [124]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "r"),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,123;
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                (i:num->term))
+                                (q':form->bool) SUBSET
+                                (r:form->bool) [125]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!y. y IN q1' ==> (formsubst i y = formsubst i x)")
+  MP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,114,124;
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                 (i:num->term) o
+                                 (formsubst:(num->term)->form->form)
+                                 (k:num->term))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [126]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IMAGE_o]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,125;
+                                (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [127]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "IMAGE(formsubst (termsubst i o k)) q =\n    IMAGE (formsubst i o formsubst k) q")
+  SUBST1_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,113,126;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,111,127;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!y. y IN q1' ==> (formsubst i (~~y) = formsubst i (~~x))")
+  ASSUME_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,108,109,110;
+                            ~((x:form) IN (p1:form->bool)) /\
+                            ~(?(p:form).
+                                  (p:form) IN (q1':form->bool) /\
+                                  (x:form) = (~~ :form->form) (p:form))
+                            ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [128]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,107;
+                            ~((x:form) IN (p1:form->bool) \/
+                              (?(p:form).
+                                   (p:form) IN (q1':form->bool) /\
+                                   (x:form) = (~~ :form->form) (p:form)))
+                            ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                                ((formsubst:(num->term)->form->form)
+                                ((termsubst:(num->term)->term->term)
+                                 (i:num->term) o
+                                 (k:num->term)))
+                                (q:form->bool) SUBSET
+                                (r:form->bool) [129]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DE_MORGAN_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,128;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORMSUBST_NEGATE; NEGATE_REFL; ASSUME (parse_term "~~x IN p1")]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,106,129;
+                          (!(p:form) (q:form).
+                               ((p:form) IN (p1:form->bool) \/
+                                (?(p':form).
+                                     (p':form) IN (q1':form->bool) /\
+                                     (p:form) =
+                                     (~~ :form->form) (p':form))) /\
+                               ((q:form) IN (p1:form->bool) \/
+                                (?(p:form).
+                                     (p:form) IN (q1':form->bool) /\
+                                     (q:form) =
+                                     (~~ :form->form) (p:form)))
+                               ==> (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   (p:form) =
+                                   (formsubst:(num->term)->form->form)
+                                   (i:num->term)
+                                   (q:form))
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [130]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  (fun th ->
+     then_ (ASSUME_TAC th)
+       (MP_TAC (SPECL [parse_term "~~x"; parse_term "x:form"] th)))),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,105;
+                          (Unifies:(num->term)->(form->bool)->bool)
+                          (i:num->term)
+                          ((p1:form->bool) UNION
+                           {(~~ :form->form) (p:form) | 
+                           (p:form) IN
+                           (q1':form->bool)})
+                          ==> (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              ((termsubst:(num->term)->term->term)
+                               (i:num->term) o
+                               (k:num->term)))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [131]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [Unifies_DEF; IN_UNION; IN_ELIM_THM]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,130;
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              (((Unifies :(num->term)->(form->bool)->bool)
+                                (i :num->term))
+                               ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                 (p1 :form->bool))
+                                ((GSPEC :(form->bool)->form->bool)
+                                 (\(v :form).
+                                  (((?) :(form->bool)->bool)
+                                   (\(p :form).
+                                    ((((SETSPEC :form->bool->form->bool)
+                                       (v :form))
+                                      ((((IN) :form->(form->bool)->bool)
+                                        (p :form)) (q1' :form->bool)))
+                                     ((~~ :form->form) (p :form))))))))))
+                             (((!) :((num->term)->bool)->bool)
+                              (\(i' :num->term).
+                               ((((==>) :bool->bool->bool)
+                                 (((Unifies :(num->term)->(form->bool)->bool)
+                                   (i' :num->term))
+                                  ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                    (p1 :form->bool))
+                                   ((GSPEC :(form->bool)->form->bool)
+                                    (\(v :form).
+                                     (((?) :(form->bool)->bool)
+                                      (\(p :form).
+                                       ((((SETSPEC :form->bool->form->bool)
+                                          (v :form))
+                                         ((((IN) :form->(form->bool)->bool)
+                                           (p :form))
+                                          (q1' :form->bool)))
+                                        ((~~ :form->form) (p :form))))))))))
+                                (((!) :(form->bool)->bool)
+                                 (\(p :form).
+                                  ((((==>) :bool->bool->bool)
+                                    ((qfree :form->bool) (p :form)))
+                                   ((((=) :form->form->bool)
+                                     (((formsubst :(num->term)->form->form)
+                                       (i' :num->term)) (p :form)))
+                                    (((formsubst :(num->term)->form->form)
+                                      (i' :num->term))
+                                     (((formsubst :(num->term)->form->form)
+                                       (i :num->term)) (p :form))))))))))))
+                           ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                             (((IMAGE :(form->form)->(form->bool)->form->bool)
+                               ((formsubst :(num->term)->form->form)
+                                ((((o) :(term->term)->(num->term)->num->term)
+                                  ((termsubst :(num->term)->term->term)
+                                   (i :num->term))) (k :num->term))))
+                              (q :form->bool))) (r :form->bool))) [132]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT1)),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,131;
+                          ((((==>) :bool->bool->bool)
+                            ((((==>) :bool->bool->bool)
+                              ((((/\) :bool->bool->bool)
+                                ((FINITE :(form->bool)->bool)
+                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                   (p1 :form->bool))
+                                  ((GSPEC :(form->bool)->form->bool)
+                                   (\(v :form).
+                                    (((?) :(form->bool)->bool)
+                                     (\(p :form).
+                                      ((((SETSPEC :form->bool->form->bool)
+                                         (v :form))
+                                        ((((IN) :form->(form->bool)->bool)
+                                          (p :form)) (q1' :form->bool)))
+                                       ((~~ :form->form) (p :form))))))))))
+                               (((!) :(form->bool)->bool)
+                                (\(p :form).
+                                 ((((==>) :bool->bool->bool)
+                                   ((((IN) :form->(form->bool)->bool)
+                                     (p :form))
+                                    ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                      (p1 :form->bool))
+                                     ((GSPEC :(form->bool)->form->bool)
+                                      (\(v :form).
+                                       (((?) :(form->bool)->bool)
+                                        (\(p :form).
+                                         ((((SETSPEC :form->bool->form->bool)
+                                            (v :form))
+                                           ((((IN) :form->(form->bool)->bool)
+                                             (p :form))
+                                            (q1' :form->bool)))
+                                          ((~~ :form->form) (p :form))))))))))
+                                  ((qfree :form->bool) (p :form)))))))
+                             ((((/\) :bool->bool->bool)
+                               (((Unifies :(num->term)->(form->bool)->bool)
+                                 (i :num->term))
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  (p1 :form->bool))
+                                 ((GSPEC :(form->bool)->form->bool)
+                                  (\(v :form).
+                                   (((?) :(form->bool)->bool)
+                                    (\(p :form).
+                                     ((((SETSPEC :form->bool->form->bool)
+                                        (v :form))
+                                       ((((IN) :form->(form->bool)->bool)
+                                         (p :form)) (q1' :form->bool)))
+                                      ((~~ :form->form) (p :form))))))))))
+                              (((!) :((num->term)->bool)->bool)
+                               (\(i' :num->term).
+                                ((((==>) :bool->bool->bool)
+                                  (((Unifies :(num->term)->(form->bool)->bool)
+                                    (i' :num->term))
+                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                     (p1 :form->bool))
+                                    ((GSPEC :(form->bool)->form->bool)
+                                     (\(v :form).
+                                      (((?) :(form->bool)->bool)
+                                       (\(p :form).
+                                        ((((SETSPEC :form->bool->form->bool)
+                                           (v :form))
+                                          ((((IN) :form->(form->bool)->bool)
+                                            (p :form))
+                                           (q1' :form->bool)))
+                                         ((~~ :form->form) (p :form))))))))))
+                                 (((!) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((==>) :bool->bool->bool)
+                                     ((qfree :form->bool) (p :form)))
+                                    ((((=) :form->form->bool)
+                                      (((formsubst :(num->term)->form->form)
+                                        (i' :num->term)) (p :form)))
+                                     (((formsubst :(num->term)->form->form)
+                                       (i' :num->term))
+                                      (((formsubst :(num->term)->form->form)
+                                        (i :num->term)) (p :form)))))))))))))
+                           ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                             (((IMAGE :(form->form)->(form->bool)->form->bool)
+                               ((formsubst :(num->term)->form->form)
+                                ((((o) :(term->term)->(num->term)->num->term)
+                                  ((termsubst :(num->term)->term->term)
+                                   (i :num->term))) (k :num->term))))
+                              (q :form->bool))) (r :form->bool))) [133]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,104,132;
+                          ((((==>) :bool->bool->bool)
+                            ((((==>) :bool->bool->bool)
+                              ((((/\) :bool->bool->bool)
+                                ((FINITE :(form->bool)->bool)
+                                 ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                   (p1 :form->bool))
+                                  ((GSPEC :(form->bool)->form->bool)
+                                   (\(v :form).
+                                    (((?) :(form->bool)->bool)
+                                     (\(p :form).
+                                      ((((SETSPEC :form->bool->form->bool)
+                                         (v :form))
+                                        ((((IN) :form->(form->bool)->bool)
+                                          (p :form)) (q1' :form->bool)))
+                                       ((~~ :form->form) (p :form))))))))))
+                               ((((/\) :bool->bool->bool)
+                                 (((!) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((==>) :bool->bool->bool)
+                                     ((((IN) :form->(form->bool)->bool)
+                                       (p :form))
+                                      ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                        (p1 :form->bool))
+                                       ((GSPEC :(form->bool)->form->bool)
+                                        (\(v :form).
+                                         (((?) :(form->bool)->bool)
+                                          (\(p :form).
+                                           ((((SETSPEC :form->bool->form->bool)
+                                              (v :form))
+                                             ((((IN) :form->(form->bool)->bool)
+                                               (p :form))
+                                              (q1' :form->bool)))
+                                            ((~~ :form->form)
+                                             (p :form))))))))))
+                                    ((qfree :form->bool) (p :form))))))
+                                (((?) :((num->term)->bool)->bool)
+                                 (\(i :num->term).
+                                  (((Unifies :(num->term)->(form->bool)->bool)
+                                    (i :num->term))
+                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                     (p1 :form->bool))
+                                    ((GSPEC :(form->bool)->form->bool)
+                                     (\(v :form).
+                                      (((?) :(form->bool)->bool)
+                                       (\(p :form).
+                                        ((((SETSPEC :form->bool->form->bool)
+                                           (v :form))
+                                          ((((IN) :form->(form->bool)->bool)
+                                            (p :form))
+                                           (q1' :form->bool)))
+                                         ((~~ :form->form) (p :form))))))))))))))
+                             ((((/\) :bool->bool->bool)
+                               (((Unifies :(num->term)->(form->bool)->bool)
+                                 ((mgu :(form->bool)->num->term)
+                                  ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                    (p1 :form->bool))
+                                   ((GSPEC :(form->bool)->form->bool)
+                                    (\(v :form).
+                                     (((?) :(form->bool)->bool)
+                                      (\(p :form).
+                                       ((((SETSPEC :form->bool->form->bool)
+                                          (v :form))
+                                         ((((IN) :form->(form->bool)->bool)
+                                           (p :form))
+                                          (q1' :form->bool)))
+                                        ((~~ :form->form) (p :form))))))))))
+                                ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                  (p1 :form->bool))
+                                 ((GSPEC :(form->bool)->form->bool)
+                                  (\(v :form).
+                                   (((?) :(form->bool)->bool)
+                                    (\(p :form).
+                                     ((((SETSPEC :form->bool->form->bool)
+                                        (v :form))
+                                       ((((IN) :form->(form->bool)->bool)
+                                         (p :form)) (q1' :form->bool)))
+                                      ((~~ :form->form) (p :form))))))))))
+                              (((!) :((num->term)->bool)->bool)
+                               (\(i :num->term).
+                                ((((==>) :bool->bool->bool)
+                                  (((Unifies :(num->term)->(form->bool)->bool)
+                                    (i :num->term))
+                                   ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                     (p1 :form->bool))
+                                    ((GSPEC :(form->bool)->form->bool)
+                                     (\(v :form).
+                                      (((?) :(form->bool)->bool)
+                                       (\(p :form).
+                                        ((((SETSPEC :form->bool->form->bool)
+                                           (v :form))
+                                          ((((IN) :form->(form->bool)->bool)
+                                            (p :form))
+                                           (q1' :form->bool)))
+                                         ((~~ :form->form) (p :form))))))))))
+                                 (((!) :(form->bool)->bool)
+                                  (\(p :form).
+                                   ((((==>) :bool->bool->bool)
+                                     ((qfree :form->bool) (p :form)))
+                                    ((((=) :form->form->bool)
+                                      (((formsubst :(num->term)->form->form)
+                                        (i :num->term)) (p :form)))
+                                     (((formsubst :(num->term)->form->form)
+                                       (i :num->term))
+                                      (((formsubst :(num->term)->form->form)
+                                        ((mgu :(form->bool)->num->term)
+                                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                                           (p1 :form->bool))
+                                          ((GSPEC :(form->bool)->form->bool)
+                                           (\(v :form).
+                                            (((?) :(form->bool)->bool)
+                                             (\(p :form).
+                                              ((((SETSPEC :form->bool->form->bool)
+                                                 (v :form))
+                                                ((((IN) :form->(form->bool)->bool)
+                                                  (p :form))
+                                                 (q1' :form->bool)))
+                                               ((~~ :form->form)
+                                                (p :form))))))))))
+                                       (p :form)))))))))))))
+                           ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                             (((IMAGE :(form->form)->(form->bool)->form->bool)
+                               ((formsubst :(num->term)->form->form)
+                                ((((o) :(term->term)->(num->term)->num->term)
+                                  ((termsubst :(num->term)->term->term)
+                                   (i :num->term))) (k :num->term))))
+                              (q :form->bool))) (r :form->bool))) [134]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,133;
+                          (IMAGE:(form->form)->(form->bool)->form->bool)
+                          ((formsubst:(num->term)->form->form)
+                          ((termsubst:(num->term)->term->term)
+                           (i:num->term) o
+                           (k:num->term)))
+                          (q:form->bool) SUBSET
+                          (r:form->bool) [135]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "p1 UNION {~~p | p IN q1'}") MGU)),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,134;
+                          ?(i:num->term).
+                              (IMAGE:(form->form)->(form->bool)->form->bool)
+                              ((formsubst:(num->term)->form->form)
+                              (i:num->term))
+                              (q:form->bool) SUBSET
+                              (r:form->bool) [136]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "termsubst i o (k:num->term)")),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,135;
+                          (q:form->bool) subsumes (r:form->bool) [137]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [subsumes]),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,136;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,92,137;
+                        (q:form->bool) subsumes (r:form->bool) [138]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "~~x IN p1") ASSUME_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,90,91;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,89,138;
+                      (q:form->bool) subsumes (r:form->bool) [139]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x:form IN p1")),3,5,8,7,41,40,39,38,37,36,35,34,33,32,42,88;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISJ2_TAC),3,5,8,7,41,40,39,38,37,36,35,34,33,32,139;
+                    (?(p:form).
+                         (p:form) IN (r:form->bool) /\
+                         (~~ :form->form) (p:form) IN (r:form->bool)) \/
+                    (q:form->bool) subsumes (r:form->bool) [140]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "k = rename q (FVS p)")),3,5,8,7,10,17,16,15,14,13,19,21,30,31;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),3,5,8,7,10,17,16,15,14,13,19,21,30,140;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "x IN (p DIFF p1) /\\ ~~x IN (p DIFF p1)")),3,5,8,7,10,17,16,15,14,13,19,21,22,29;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) ASSUME_TAC SYM)),3,5,8,7,10,17,16,15,14,13,19,20;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (LET_TAC),3,5,8,7,10,17,16,15,14,13,18;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),3,5,8,7,10,12;
+          (((!) :((form->bool)->bool)->bool)
+           (\(ps1 :form->bool).
+            (((!) :((form->bool)->bool)->bool)
+             (\(ps2 :form->bool).
+              ((((==>) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                    (ps1 :form->bool)) (p :form->bool)))
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                     (ps2 :form->bool)) (q' :form->bool)))
+                  ((((/\) :bool->bool->bool)
+                    (((~) :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (ps1 :form->bool)) (EMPTY :form->bool))))
+                   ((((/\) :bool->bool->bool)
+                     (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                        (ps2 :form->bool)) (EMPTY :form->bool))))
+                    ((((/\) :bool->bool->bool)
+                      (((?) :((num->term)->bool)->bool)
+                       (\(i :num->term).
+                        (((Unifies :(num->term)->(form->bool)->bool)
+                          (i :num->term))
+                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                           (ps1 :form->bool))
+                          ((GSPEC :(form->bool)->form->bool)
+                           (\(v :form).
+                            (((?) :(form->bool)->bool)
+                             (\(p :form).
+                              ((((SETSPEC :form->bool->form->bool)
+                                 (v :form))
+                                ((((IN) :form->(form->bool)->bool)
+                                  (p :form)) (ps2 :form->bool)))
+                               ((~~ :form->form) (p :form))))))))))))
+                     (((LET :((num->term)->bool)->(num->term)->bool)
+                       (\(i :num->term).
+                        ((LET_END :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           (r :form->bool))
+                          (((IMAGE :(form->form)->(form->bool)->form->bool)
+                            ((formsubst :(num->term)->form->form)
+                             (i :num->term)))
+                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                             ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                               (p :form->bool)) (ps1 :form->bool)))
+                            ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                              (q' :form->bool)) (ps2 :form->bool))))))))
+                      ((mgu :(form->bool)->num->term)
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                         (ps1 :form->bool))
+                        ((GSPEC :(form->bool)->form->bool)
+                         (\(v :form).
+                          (((?) :(form->bool)->bool)
+                           (\(p :form).
+                            ((((SETSPEC :form->bool->form->bool)
+                               (v :form))
+                              ((((IN) :form->(form->bool)->bool)
+                                (p :form)) (ps2 :form->bool)))
+                             ((~~ :form->form) (p :form))))))))))))))))
+               ((((\/) :bool->bool->bool)
+                 (((?) :(form->bool)->bool)
+                  (\(p :form).
+                   ((((/\) :bool->bool->bool)
+                     ((((IN) :form->(form->bool)->bool) (p :form))
+                      (r :form->bool)))
+                    ((((IN) :form->(form->bool)->bool)
+                      ((~~ :form->form) (p :form))) (r :form->bool))))))
+                ((((subsumes) :(form->bool)->(form->bool)->bool)
+                  (q :form->bool)) (r :form->bool)))))))) [141]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "p1:form->bool"; parse_term "q1':form->bool"]),3,5,8,7,10,11;
+          ((((==>) :bool->bool->bool)
+            (((?) :((form->bool)->bool)->bool)
+             (\(ps1 :form->bool).
+              (((?) :((form->bool)->bool)->bool)
+               (\(ps2 :form->bool).
+                ((((/\) :bool->bool->bool)
+                  ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                    (ps1 :form->bool)) (p :form->bool)))
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                     (ps2 :form->bool)) (q' :form->bool)))
+                  ((((/\) :bool->bool->bool)
+                    (((~) :bool->bool)
+                     ((((=) :(form->bool)->(form->bool)->bool)
+                       (ps1 :form->bool)) (EMPTY :form->bool))))
+                   ((((/\) :bool->bool->bool)
+                     (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                        (ps2 :form->bool)) (EMPTY :form->bool))))
+                    ((((/\) :bool->bool->bool)
+                      (((?) :((num->term)->bool)->bool)
+                       (\(i :num->term).
+                        (((Unifies :(num->term)->(form->bool)->bool)
+                          (i :num->term))
+                         ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                           (ps1 :form->bool))
+                          ((GSPEC :(form->bool)->form->bool)
+                           (\(v :form).
+                            (((?) :(form->bool)->bool)
+                             (\(p :form).
+                              ((((SETSPEC :form->bool->form->bool)
+                                 (v :form))
+                                ((((IN) :form->(form->bool)->bool)
+                                  (p :form)) (ps2 :form->bool)))
+                               ((~~ :form->form) (p :form))))))))))))
+                     (((LET :((num->term)->bool)->(num->term)->bool)
+                       (\(i :num->term).
+                        ((LET_END :bool->bool)
+                         ((((=) :(form->bool)->(form->bool)->bool)
+                           (r :form->bool))
+                          (((IMAGE :(form->form)->(form->bool)->form->bool)
+                            ((formsubst :(num->term)->form->form)
+                             (i :num->term)))
+                           ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                             ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                               (p :form->bool)) (ps1 :form->bool)))
+                            ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                              (q' :form->bool)) (ps2 :form->bool))))))))
+                      ((mgu :(form->bool)->num->term)
+                       ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                         (ps1 :form->bool))
+                        ((GSPEC :(form->bool)->form->bool)
+                         (\(v :form).
+                          (((?) :(form->bool)->bool)
+                           (\(p :form).
+                            ((((SETSPEC :form->bool->form->bool)
+                               (v :form))
+                              ((((IN) :form->(form->bool)->bool)
+                                (p :form)) (ps2 :form->bool)))
+                             ((~~ :form->form) (p :form))))))))))))))))))))
+           ((((\/) :bool->bool->bool)
+             (((?) :(form->bool)->bool)
+              (\(p :form).
+               ((((/\) :bool->bool->bool)
+                 ((((IN) :form->(form->bool)->bool) (p :form))
+                  (r :form->bool)))
+                ((((IN) :form->(form->bool)->bool)
+                  ((~~ :form->form) (p :form))) (r :form->bool))))))
+            ((((subsumes) :(form->bool)->(form->bool)->bool)
+              (q :form->bool)) (r :form->bool)))) [142]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),3,5,8,7,10,141;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV let_CONV)),3,5,8,7,10,142;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ABBREV_TAC (parse_term "q' = IMAGE (formsubst (rename q (FVS p))) q")),3,5,8,7,9;
+      ((((==>) :bool->bool->bool)
+        ((((/\) :bool->bool->bool)
+          (((?) :(form->bool)->bool)
+           (\(p' :form).
+            ((((/\) :bool->bool->bool)
+              ((((IN) :form->(form->bool)->bool) (p' :form))
+               (p :form->bool)))
+             ((((IN) :form->(form->bool)->bool)
+               ((~~ :form->form) (p' :form))) (p :form->bool))))))
+         (((LET :((form->bool)->bool)->(form->bool)->bool)
+           (\(cl2' :form->bool).
+            ((LET_END :bool->bool)
+             (((?) :((form->bool)->bool)->bool)
+              (\(ps1 :form->bool).
+               (((?) :((form->bool)->bool)->bool)
+                (\(ps2 :form->bool).
+                 ((((/\) :bool->bool->bool)
+                   ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                     (ps1 :form->bool)) (p :form->bool)))
+                  ((((/\) :bool->bool->bool)
+                    ((((SUBSET) :(form->bool)->(form->bool)->bool)
+                      (ps2 :form->bool)) (cl2' :form->bool)))
+                   ((((/\) :bool->bool->bool)
+                     (((~) :bool->bool)
+                      ((((=) :(form->bool)->(form->bool)->bool)
+                        (ps1 :form->bool)) (EMPTY :form->bool))))
+                    ((((/\) :bool->bool->bool)
+                      (((~) :bool->bool)
+                       ((((=) :(form->bool)->(form->bool)->bool)
+                         (ps2 :form->bool)) (EMPTY :form->bool))))
+                     ((((/\) :bool->bool->bool)
+                       (((?) :((num->term)->bool)->bool)
+                        (\(i :num->term).
+                         (((Unifies :(num->term)->(form->bool)->bool)
+                           (i :num->term))
+                          ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                            (ps1 :form->bool))
+                           ((GSPEC :(form->bool)->form->bool)
+                            (\(v :form).
+                             (((?) :(form->bool)->bool)
+                              (\(p :form).
+                               ((((SETSPEC :form->bool->form->bool)
+                                  (v :form))
+                                 ((((IN) :form->(form->bool)->bool)
+                                   (p :form)) (ps2 :form->bool)))
+                                ((~~ :form->form) (p :form))))))))))))
+                      (((LET :((num->term)->bool)->(num->term)->bool)
+                        (\(i :num->term).
+                         ((LET_END :bool->bool)
+                          ((((=) :(form->bool)->(form->bool)->bool)
+                            (r :form->bool))
+                           (((IMAGE :(form->form)->(form->bool)->form->bool)
+                             ((formsubst :(num->term)->form->form)
+                              (i :num->term)))
+                            ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                              ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                                (p :form->bool)) (ps1 :form->bool)))
+                             ((((DIFF) :(form->bool)->(form->bool)->form->bool)
+                               (cl2' :form->bool)) (ps2 :form->bool))))))))
+                       ((mgu :(form->bool)->num->term)
+                        ((((UNION) :(form->bool)->(form->bool)->form->bool)
+                          (ps1 :form->bool))
+                         ((GSPEC :(form->bool)->form->bool)
+                          (\(v :form).
+                           (((?) :(form->bool)->bool)
+                            (\(p :form).
+                             ((((SETSPEC :form->bool->form->bool)
+                                (v :form))
+                               ((((IN) :form->(form->bool)->bool)
+                                 (p :form)) (ps2 :form->bool)))
+                              ((~~ :form->form) (p :form))))))))))))))))))))))
+          (((IMAGE :(form->form)->(form->bool)->form->bool)
+            ((formsubst :(num->term)->form->form)
+             (((rename :(form->bool)->(num->bool)->num->term)
+               (q :form->bool))
+              ((FVS :(form->bool)->num->bool) (p :form->bool)))))
+           (q :form->bool)))))
+       ((((\/) :bool->bool->bool)
+         (((?) :(form->bool)->bool)
+          (\(p :form).
+           ((((/\) :bool->bool->bool)
+             ((((IN) :form->(form->bool)->bool) (p :form))
+              (r :form->bool)))
+            ((((IN) :form->(form->bool)->bool)
+              ((~~ :form->form) (p :form))) (r :form->bool))))))
+        ((((subsumes) :(form->bool)->(form->bool)->bool)
+          (q :form->bool)) (r :form->bool)))) [143] by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN
+  (CONJUNCTS_THEN2 (X_CHOOSE_THEN (parse_term "x:form") STRIP_ASSUME_TAC)
+     MP_TAC)),3,5,6;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [tautologous; isaresolvent]),3,5,143;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),3,4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)),2;
+|miz}));;
 
 let TAUTOLOGOUS_SUBSUMES = Miz3_inline.prove
  (`!p q. p subsumes q /\ tautologous(p) ==> tautologous(q)`,
@@ -31227,13 +43775,26 @@ let TAUTOLOGOUS_SUBSUMES = Miz3_inline.prove
     ==> (tautologous:(form->bool)->bool) (q:form->bool) [1] by MESON_TAC [subsumes; tautologous; SUBSET; TAUTOLOGOUS_INSTANCE];
 |miz}));;
 
-let ISARESOLVENT_TAUTOLOGY_R = prove
+let ISARESOLVENT_TAUTOLOGY_R = Miz3_inline.prove
  (`!p q r.
       clause p /\ clause q /\
       tautologous(p) /\ isaresolvent r (q,p)
       ==> tautologous(r) \/ q subsumes r`,
-  MESON_TAC[ISARESOLVENT_SYM; ISARESOLVENT_TAUTOLOGY_L; subsumes_TRANS;
-            TAUTOLOGOUS_SUBSUMES]);;
+  ("@binding:Logic/given.ml:1954:4:ISARESOLVENT_TAUTOLOGY_R:0", {miz|!(p:form->bool) (q:form->bool) (r:form->bool).
+    (clause:(form->bool)->bool) (p:form->bool) /\
+    (clause:(form->bool)->bool) (q:form->bool) /\
+    (tautologous:(form->bool)->bool) (p:form->bool) /\
+    (isaresolvent:(form->bool)->(form->bool)#(form->bool)->bool)
+    (r:form->bool)
+    ((q:form->bool),(p:form->bool))
+    ==> (tautologous:(form->bool)->bool) (r:form->bool) \/
+        (q:form->bool) subsumes (r:form->bool) [1] by MESON_TAC
+  [ISARESOLVENT_SYM;
+  ISARESOLVENT_TAUTOLOGY_L;
+  subsumes_TRANS;
+  Miz3_import_facts.get
+    "@binding:Logic/given.ml:1950:4:TAUTOLOGOUS_SUBSUMES:0"];
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Show that everything in the levels comes from initial unused or one of    *)
@@ -31241,24 +43802,349 @@ let ISARESOLVENT_TAUTOLOGY_R = prove
 (* it will be detected if we just scan the new resolvents each cycle.        *)
 (* ------------------------------------------------------------------------- *)
 
-let REPLACE_FROMNEW = prove
+let REPLACE_FROMNEW = Miz3_inline.prove
  (`!cl lis c. MEM c (replace cl lis) ==> MEM c lis \/ (c = cl)`,
-  GEN_TAC THEN LIST_INDUCT_TAC THEN REWRITE_TAC[replace] THEN
-  SIMP_TAC[MEM] THEN GEN_TAC THEN COND_CASES_TAC THEN
-  SIMP_TAC[MEM] THEN ASM_MESON_TAC[]);;
+  ("@binding:Logic/given.ml:1968:4:REPLACE_FROMNEW:0", {miz|!(cl:form->bool) (lis:(form->bool)list) (c:form->bool).
+    (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+    ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+     (cl:form->bool)
+    (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) \/
+        (c:form->bool) = (cl:form->bool) [1]
+proof
+  let cl be form->bool;
+  !(c:form->bool).
+      (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+      [(cl:form->bool)]
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool) [] \/
+          (c:form->bool) = (cl:form->bool) [2] by SIMP_TAC [MEM];
+  !(c:form->bool).
+      (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+      ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+       (cl:form->bool)
+      [])
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool) [] \/
+          (c:form->bool) = (cl:form->bool) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [replace]),2;
+  !(h:form->bool) (t:(form->bool)list).
+      (!(c:form->bool).
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+            (cl:form->bool)
+           (t:(form->bool)list))
+           ==> (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (t:(form->bool)list) \/
+               (c:form->bool) = (cl:form->bool))
+      ==> (!(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (h:form->bool)
+               (t:(form->bool)list)))
+               ==> (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                    (h:form->bool)
+                   (t:(form->bool)list)) \/
+                   (c:form->bool) = (cl:form->bool)) [4]
+  proof
+    let h be form->bool;
+    let t be (form->bool)list;
+    assume !(c:form->bool).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+                (cl:form->bool)
+               (t:(form->bool)list))
+               ==> (MEM:(form->bool)->(form->bool)list->bool)
+                   (c:form->bool)
+                   (t:(form->bool)list) \/
+                   (c:form->bool) = (cl:form->bool) [5];
+    !(c:form->bool).
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list)))
+        ==> ((c:form->bool) = (h:form->bool) \/
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (t:(form->bool)list)) \/
+            (c:form->bool) = (cl:form->bool) [6]
+    proof
+      let c be form->bool;
+      (cl:form->bool) subsumes (h:form->bool)
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list))
+      ==> ((c:form->bool) = (h:form->bool) \/
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (t:(form->bool)list)) \/
+          (c:form->bool) = (cl:form->bool) [7]
+      proof
+        assume (cl:form->bool) subsumes (h:form->bool) [8];
+        (c:form->bool) = (cl:form->bool) \/
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (t:(form->bool)list)
+        ==> ((c:form->bool) = (h:form->bool) \/
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (t:(form->bool)list)) \/
+            (c:form->bool) = (cl:form->bool) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,8;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [MEM]),5,8,9;
+      ~((cl:form->bool) subsumes (h:form->bool))
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+           (h:form->bool)
+          ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+           (cl:form->bool)
+          (t:(form->bool)list)))
+      ==> ((c:form->bool) = (h:form->bool) \/
+           (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+           (t:(form->bool)list)) \/
+          (c:form->bool) = (cl:form->bool) [10]
+      proof
+        assume ~((cl:form->bool) subsumes (h:form->bool)) [11];
+        (c:form->bool) = (h:form->bool) \/
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (t:(form->bool)list))
+        ==> ((c:form->bool) = (h:form->bool) \/
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             (t:(form->bool)list)) \/
+            (c:form->bool) = (cl:form->bool) [12]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC []),5,11;
+      qed by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [MEM]),5,11,12;
+    qed by MIZ3_HOL_BRANCHES [""] 2 (COND_CASES_TAC),5,7,10;
+    !(c:form->bool).
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (if (cl:form->bool) subsumes (h:form->bool)
+         then (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (cl:form->bool)
+              (t:(form->bool)list)
+         else (CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (h:form->bool)
+              ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+               (cl:form->bool)
+              (t:(form->bool)list)))
+        ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+            ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+             (h:form->bool)
+            (t:(form->bool)list)) \/
+            (c:form->bool) = (cl:form->bool) [13]
+      by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [MEM]),5,6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [replace]),5,13;
+qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+|miz}));;
 
-let INCORPORATE_FROMNEW = prove
+let INCORPORATE_FROMNEW = Miz3_inline.prove
  (`!gcl cl lis c.
         MEM c (incorporate gcl cl lis) ==> MEM c lis \/ (c = cl)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[incorporate] THEN COND_CASES_TAC THEN
-  MESON_TAC[REPLACE_FROMNEW]);;
+  ("@binding:Logic/given.ml:1974:4:INCORPORATE_FROMNEW:0", {miz|!(gcl:form->bool) (cl:form->bool) (lis:(form->bool)list) 
+    (c:form->bool).
+    (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+    ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+     (gcl:form->bool)
+     (cl:form->bool)
+    (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) \/
+        (c:form->bool) = (cl:form->bool) [1]
+proof
+  !(gcl:form->bool) (c:form->bool) (cl:form->bool) (lis:(form->bool)list).
+      (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+      ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+       (gcl:form->bool)
+       (cl:form->bool)
+      (lis:(form->bool)list))
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (lis:(form->bool)list) \/
+          (c:form->bool) = (cl:form->bool) [2]
+  proof
+    let gcl c cl be form->bool;
+    let lis be (form->bool)list;
+    (tautologous:(form->bool)->bool) (cl:form->bool) \/
+    (EX:((form->bool)->bool)->(form->bool)list->bool)
+    (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+    ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+     (gcl:form->bool)
+    (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list)
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) \/
+        (c:form->bool) = (cl:form->bool) [3]
+    proof
+      assume (tautologous:(form->bool)->bool) (cl:form->bool) \/
+             (EX:((form->bool)->bool)->(form->bool)list->bool)
+             (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool)
+             (lis:(form->bool)list)) [4];
+    qed by MIZ3_HOL_CONTEXT [""] (MESON_TAC [REPLACE_FROMNEW]),4;
+    ~((tautologous:(form->bool)->bool) (cl:form->bool) \/
+      (EX:((form->bool)->bool)->(form->bool)list->bool)
+      (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+      ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+       (gcl:form->bool)
+      (lis:(form->bool)list)))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        ((replace:(form->bool)->(form->bool)list->(form->bool)list)
+         (cl:form->bool)
+        (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) \/
+        (c:form->bool) = (cl:form->bool) [5]
+    proof
+      assume ~((tautologous:(form->bool)->bool) (cl:form->bool) \/
+               (EX:((form->bool)->bool)->(form->bool)list->bool)
+               (\(c:form->bool).
+                    (c:form->bool) subsumes (cl:form->bool))
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                (gcl:form->bool)
+               (lis:(form->bool)list))) [6];
+    qed by MIZ3_HOL_CONTEXT [""] (MESON_TAC [REPLACE_FROMNEW]),6;
+    (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+    (if (tautologous:(form->bool)->bool) (cl:form->bool) \/
+        (EX:((form->bool)->bool)->(form->bool)list->bool)
+        (\(c:form->bool). (c:form->bool) subsumes (cl:form->bool))
+        ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool)
+        (lis:(form->bool)list))
+     then (lis:(form->bool)list)
+     else (replace:(form->bool)->(form->bool)list->(form->bool)list)
+          (cl:form->bool)
+          (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) \/
+        (c:form->bool) = (cl:form->bool) [7]
+      by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),3,5;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [incorporate]),7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let ITLIST_INCORPORATE_FROMNEW = prove
+let ITLIST_INCORPORATE_FROMNEW = Miz3_inline.prove
  (`!gcl lis new c.
         MEM c (ITLIST (incorporate gcl) new lis)
         ==> MEM c new \/ MEM c lis`,
-  GEN_TAC THEN GEN_TAC THEN LIST_INDUCT_TAC THEN
-  REWRITE_TAC[ITLIST; MEM] THEN ASM_MESON_TAC[INCORPORATE_FROMNEW]);;
+  ("@binding:Logic/given.ml:1980:4:ITLIST_INCORPORATE_FROMNEW:0", {miz|!(gcl:form->bool) (lis:(form->bool)list) (new:(form->bool)list) 
+    (c:form->bool).
+    (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+    ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+     ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+     (gcl:form->bool))
+     (new:(form->bool)list)
+    (lis:(form->bool)list))
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (new:(form->bool)list) \/
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (lis:(form->bool)list) [1]
+proof
+  let gcl be form->bool;
+  !(lis:(form->bool)list) (new:(form->bool)list) (c:form->bool).
+      (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+      ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+       ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+       (gcl:form->bool))
+       (new:(form->bool)list)
+      (lis:(form->bool)list))
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (new:(form->bool)list) \/
+          (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (lis:(form->bool)list) [2]
+  proof
+    let lis be (form->bool)list;
+    !(c:form->bool).
+        (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+         ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+         (gcl:form->bool))
+         []
+        (lis:(form->bool)list))
+        ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+            [] \/
+            (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+            (lis:(form->bool)list) [3] by REWRITE_TAC [ITLIST; MEM];
+    !(h:form->bool) (t:(form->bool)list).
+        (!(c:form->bool).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+              ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+              (gcl:form->bool))
+              (t:(form->bool)list)
+             (lis:(form->bool)list))
+             ==> (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 (t:(form->bool)list) \/
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 (lis:(form->bool)list))
+        ==> (!(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+                  ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+                  (gcl:form->bool))
+                  ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                   (h:form->bool)
+                  (t:(form->bool)list))
+                 (lis:(form->bool)list))
+                 ==> (MEM:(form->bool)->(form->bool)list->bool)
+                     (c:form->bool)
+                     ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                      (h:form->bool)
+                     (t:(form->bool)list)) \/
+                     (MEM:(form->bool)->(form->bool)list->bool)
+                     (c:form->bool)
+                     (lis:(form->bool)list)) [4]
+    proof
+      let h be form->bool;
+      let t be (form->bool)list;
+      assume !(c:form->bool).
+                 (MEM:(form->bool)->(form->bool)list->bool)
+                 (c:form->bool)
+                 ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+                  ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+                  (gcl:form->bool))
+                  (t:(form->bool)list)
+                 (lis:(form->bool)list))
+                 ==> (MEM:(form->bool)->(form->bool)list->bool)
+                     (c:form->bool)
+                     (t:(form->bool)list) \/
+                     (MEM:(form->bool)->(form->bool)list->bool)
+                     (c:form->bool)
+                     (lis:(form->bool)list) [5];
+      !(c:form->bool).
+          (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+           (gcl:form->bool)
+           (h:form->bool)
+          ((ITLIST:((form->bool)->(form->bool)list->(form->bool)list)->(form->bool)list->(form->bool)list->(form->bool)list)
+           ((incorporate:(form->bool)->(form->bool)->(form->bool)list->(form->bool)list)
+           (gcl:form->bool))
+           (t:(form->bool)list)
+          (lis:(form->bool)list)))
+          ==> ((c:form->bool) = (h:form->bool) \/
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               (t:(form->bool)list)) \/
+              (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+              (lis:(form->bool)list) [6]
+        by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [INCORPORATE_FROMNEW]),5;
+    qed by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ITLIST; MEM]),5,6;
+  qed by MIZ3_HOL_BRANCHES [] 2 (LIST_INDUCT_TAC),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+|miz}));;
 
 let UNUSED_FROMNEW = Miz3_inline.prove
  (`!used unused c n.
@@ -32905,7 +45791,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
 |miz}));;
 
-let LEVEL_FROMNEW = prove
+let LEVEL_FROMNEW = Miz3_inline.prove
  (`!used unused c n.
         c IN level(used,unused) n
         ==> MEM c unused \/
@@ -32913,4 +45799,60 @@ let LEVEL_FROMNEW = prove
                          (HD(SND(given m (used,unused))))
                          (CONS (HD(SND(given m (used,unused))))
                                (FST(given m (used,unused)))))`,
-  REWRITE_TAC[level] THEN MESON_TAC[SUB_FROMNEW]);;
+  ("@binding:Logic/given.ml:2039:4:LEVEL_FROMNEW:0", {miz|!(used:(form->bool)list) (unused:(form->bool)list) (c:form->bool) (n:num).
+    (c:form->bool) IN
+    (level:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+    ((used:(form->bool)list),(unused:(form->bool)list))
+    (n:num)
+    ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+        (unused:(form->bool)list) \/
+        (?(m:num).
+             (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+             ((resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+              ((HD:(form->bool)list->form->bool)
+              ((SND:(form->bool)list#(form->bool)list->(form->bool)list)
+              ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+               (m:num)
+              ((used:(form->bool)list),(unused:(form->bool)list)))))
+             ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+              ((HD:(form->bool)list->form->bool)
+              ((SND:(form->bool)list#(form->bool)list->(form->bool)list)
+              ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+               (m:num)
+              ((used:(form->bool)list),(unused:(form->bool)list)))))
+             ((FST:(form->bool)list#(form->bool)list->(form->bool)list)
+             ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+              (m:num)
+             ((used:(form->bool)list),(unused:(form->bool)list))))))) [1]
+proof
+  !(used:(form->bool)list) (unused:(form->bool)list) (c:form->bool) (n:num).
+      (c:form->bool) IN
+      (Sub:(form->bool)list#(form->bool)list->num->(form->bool)->bool)
+      ((used:(form->bool)list),(unused:(form->bool)list))
+      ((break:(form->bool)list#(form->bool)list->num->num)
+       ((used:(form->bool)list),(unused:(form->bool)list))
+      (n:num))
+      ==> (MEM:(form->bool)->(form->bool)list->bool) (c:form->bool)
+          (unused:(form->bool)list) \/
+          (?(m:num).
+               (MEM:(form->bool)->(form->bool)list->bool)
+               (c:form->bool)
+               ((resolvents:(form->bool)->(form->bool)list->(form->bool)list)
+                ((HD:(form->bool)list->form->bool)
+                ((SND:(form->bool)list#(form->bool)list->(form->bool)list)
+                ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+                 (m:num)
+                ((used:(form->bool)list),(unused:(form->bool)list)))))
+               ((CONS:(form->bool)->(form->bool)list->(form->bool)list)
+                ((HD:(form->bool)list->form->bool)
+                ((SND:(form->bool)list#(form->bool)list->(form->bool)list)
+                ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+                 (m:num)
+                ((used:(form->bool)list),(unused:(form->bool)list)))))
+               ((FST:(form->bool)list#(form->bool)list->(form->bool)list)
+               ((given:num->(form->bool)list#(form->bool)list->(form->bool)list#(form->bool)list)
+                (m:num)
+               ((used:(form->bool)list),(unused:(form->bool)list))))))) [2] by MESON_TAC
+  [Miz3_import_facts.get "@binding:Logic/given.ml:2013:4:SUB_FROMNEW:0"];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [level]),2;
+|miz}));;

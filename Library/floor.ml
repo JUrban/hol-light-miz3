@@ -1303,23 +1303,14 @@ let RATIONAL_INV_EQ = Miz3_inline.prove
 
 let RATIONAL_SUM = Miz3_inline.prove
  (`!s x. (!i. i IN s ==> rational(x i)) ==> rational(sum s x)`,
-  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?144329->bool) (x:?144329->real). ((forall (i:?144329).
-     (i:?144329) IN (s:?144329->bool)
-     ==> rational ((x:?144329->real) (i:?144329)))
-==> rational
-    ((sum:(?144329->bool)->(?144329->real)->real) (s:?144329->bool)
-    (x:?144329->real)))
+  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?205989->bool) x. ((forall i. i IN s ==> rational (x i)) ==> rational (sum s x))
 proof
-  let s be ?144329->bool;
-  let x be ?144329->real;
-  assume forall (i:?144329).
-      (i:?144329) IN (s:?144329->bool)
-      ==> rational ((x:?144329->real) (i:?144329)) [hyp];
+  let s be ?205989->bool;
+  let x be ?205989->real;
+  assume forall i. i IN s ==> rational (x i) [hyp];
   rational (&0) /\
   (forall x y. rational x /\ rational y ==> rational (x + y)) /\
-  (forall (a:?144329).
-       (a:?144329) IN (s:?144329->bool)
-       ==> rational ((x:?144329->real) (a:?144329))) [sufficient] by ASM_SIMP_TAC [RATIONAL_CLOSED], hyp;
+  (forall a. a IN s ==> rational (x a)) [sufficient] by ASM_SIMP_TAC [RATIONAL_CLOSED], hyp;
 qed by MATCH_MP_TAC SUM_CLOSED, sufficient;
 |miz}));;
 

@@ -10,17 +10,12 @@ prioritize_real();;
 (* Summability of alternating series.                                        *)
 (* ------------------------------------------------------------------------- *)
 
-let ALTERNATING_SUM_BOUNDS = Miz3_inline.prove
+let ALTERNATING_SUM_BOUNDS = Miz3_inline.prove_block
  (`!a. (!n. a(2 * n + 1) <= &0 /\ &0 <= a(2 * n)) /\
        (!n. abs(a(n + 1)) <= abs(a(n)))
        ==> !m n. (EVEN m ==> &0 <= sum(m,n) a /\ sum(m,n) a <= a(m)) /\
                  (ODD m ==> a(m) <= sum(m,n) a /\ sum(m,n) a <= &0)`,
-  ("@binding:100/leibniz.ml:13:4:ALTERNATING_SUM_BOUNDS:0", {miz|!a. ((forall n. a (2 * n + 1) <= &0 /\ &0 <= a (2 * n)) /\
-(forall n. abs (a (n + 1)) <= abs (a n))
-==> (forall m n.
-         (EVEN m ==> &0 <= sum (m,n) a /\ sum (m,n) a <= a m) /\
-         (ODD m ==> a m <= sum (m,n) a /\ sum (m,n) a <= &0)))
-proof
+  ("@binding:100/leibniz.ml:13:4:ALTERNATING_SUM_BOUNDS:0", {miz|proof
   let a be num->real;
   assume (forall n. a (2 * n + 1) <= &0 /\ &0 <= a (2 * n)) /\
   (forall n. abs (a (n + 1)) <= abs (a n)) [hyp];
@@ -163,14 +158,11 @@ proof
 qed by ONCE_REWRITE_TAC [SWAP_FORALL_THM], sufficient;
 |miz}));;
 
-let ALTERNATING_SUM_BOUND = Miz3_inline.prove
+let ALTERNATING_SUM_BOUND = Miz3_inline.prove_block
  (`!a. (!n. a(2 * n + 1) <= &0 /\ &0 <= a(2 * n)) /\
        (!n. abs(a(n + 1)) <= abs(a(n)))
        ==> !m n. abs(sum(m,n) a) <= abs(a m)`,
-  ("@binding:100/leibniz.ml:39:4:ALTERNATING_SUM_BOUND:0", {miz|!a. ((forall n. a (2 * n + 1) <= &0 /\ &0 <= a (2 * n)) /\
-(forall n. abs (a (n + 1)) <= abs (a n))
-==> (forall m n. abs (sum (m,n) a) <= abs (a m)))
-proof
+  ("@binding:100/leibniz.ml:39:4:ALTERNATING_SUM_BOUND:0", {miz|proof
   let a be num->real;
   (forall m n.
        (EVEN m ==> &0 <= sum (m,n) a /\ sum (m,n) a <= a m) /\
@@ -244,13 +236,11 @@ qed by REWRITE_TAC [SER_CAUCHY], sufficient;
 (* Another version of the atan series.                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let REAL_ATN_POWSER_ALT = Miz3_inline.prove
+let REAL_ATN_POWSER_ALT = Miz3_inline.prove_block
  (`!x. abs(x) < &1
        ==> (\n. (-- &1) pow n / &(2 * n + 1) * x pow (2 * n + 1))
            sums (atn x)`,
-  ("@binding:100/leibniz.ml:63:4:REAL_ATN_POWSER_ALT:0", {miz|!x. (abs x < &1
-==> (\n. -- &1 pow n / &(2 * n + 1) * x pow (2 * n + 1)) sums atn x)
-proof
+  ("@binding:100/leibniz.ml:63:4:REAL_ATN_POWSER_ALT:0", {miz|proof
   let x be real;
   assume abs x < &1 [hyp];
   now [sufficient]
@@ -293,10 +283,9 @@ qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP REAL_ATN_POWSER)), hyp, sufficient;
 (* Summability of the same series for x = 1.                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let SUMMABLE_LEIBNIZ = Miz3_inline.prove
+let SUMMABLE_LEIBNIZ = Miz3_inline.prove_block
  (`summable (\n. (-- &1) pow n / &(2 * n + 1))`,
-  ("@binding:100/leibniz.ml:81:4:SUMMABLE_LEIBNIZ:0", {miz|summable (\n. -- &1 pow n / &(2 * n + 1))
-proof
+  ("@binding:100/leibniz.ml:81:4:SUMMABLE_LEIBNIZ:0", {miz|proof
   (forall n.
        (\n. -- &1 pow n / &(2 * n + 1)) (2 * n + 1) <= &0 /\
        &0 <= (\n. -- &1 pow n / &(2 * n + 1)) (2 * n)) /\
@@ -384,11 +373,9 @@ qed by MATCH_MP_TAC SUMMABLE_ALTERNATING, sufficient;
 (* The tricky sum-bounding lemma.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let SUM_DIFFERENCES = Miz3_inline.prove
+let SUM_DIFFERENCES = Miz3_inline.prove_block
  (`!a m n. m <= n + 1 ==> sum(m..n) (\i. a(i) - a(i+1)) = a(m) - a(n + 1)`,
-  ("@binding:100/leibniz.ml:108:4:SUM_DIFFERENCES:0", {miz|forall a m n.
-    m <= n + 1 ==> sum (m..n) (\i. a i - a (i + 1)) = a m - a (n + 1)
-proof
+  ("@binding:100/leibniz.ml:108:4:SUM_DIFFERENCES:0", {miz|proof
   let a be num->real;
   let m be num;
   m <= 0 + 1 ==> sum (m..0) (\i. a i - a (i + 1)) = a m - a (0 + 1) [base]
@@ -1770,21 +1757,14 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPLICATE_TAC 3 GEN_TAC),2;
 |miz}));;
 
-let SUM_BOUNDS_LEMMA = Miz3_inline.prove
+let SUM_BOUNDS_LEMMA = Miz3_inline.prove_block
  (`!a v l u m n.
         m <= n /\
         (!i. m <= i /\ i <= n ==> &0 <= v(i) /\ v(i+1) <= v(i)) /\
         (!k. m <= k /\ k <= n ==> l <= sum(m..k) a /\ sum(m..k) a <= u)
         ==> l * v(m) <= sum(m..n) (\i. a(i) * v(i)) /\
             sum(m..n) (\i. a(i) * v(i)) <= u * v(m)`,
-  ("@binding:100/leibniz.ml:157:4:SUM_BOUNDS_LEMMA:0", {miz|forall a v l u m n.
-    m <= n /\
-    (forall i. m <= i /\ i <= n ==> &0 <= v i /\ v (i + 1) <= v i) /\
-    (forall k.
-         m <= k /\ k <= n ==> l <= sum (m..k) a /\ sum (m..k) a <= u)
-    ==> l * v m <= sum (m..n) (\i. a i * v i) /\
-        sum (m..n) (\i. a i * v i) <= u * v m
-proof
+  ("@binding:100/leibniz.ml:157:4:SUM_BOUNDS_LEMMA:0", {miz|proof
   let a v be num->real;
   let l u be real;
   let m be num;
@@ -1960,18 +1940,13 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let SUM_BOUND_LEMMA = Miz3_inline.prove
+let SUM_BOUND_LEMMA = Miz3_inline.prove_block
  (`!a v b m n.
         m <= n /\
         (!i. m <= i /\ i <= n ==> &0 <= v(i) /\ v(i+1) <= v(i)) /\
         (!k. m <= k /\ k <= n ==> abs(sum(m..k) a) <= b)
         ==> abs(sum(m..n) (\i. a(i) * v(i))) <= b * abs(v m)`,
-  ("@binding:100/leibniz.ml:187:4:SUM_BOUND_LEMMA:0", {miz|forall a v b m n.
-    m <= n /\
-    (forall i. m <= i /\ i <= n ==> &0 <= v i /\ v (i + 1) <= v i) /\
-    (forall k. m <= k /\ k <= n ==> abs (sum (m..k) a) <= b)
-    ==> abs (sum (m..n) (\i. a i * v i)) <= b * abs (v m)
-proof
+  ("@binding:100/leibniz.ml:187:4:SUM_BOUND_LEMMA:0", {miz|proof
   let a v be num->real;
   let b be real;
   let m n be num;

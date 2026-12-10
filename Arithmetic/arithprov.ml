@@ -11065,9 +11065,20 @@ let FV_AXIOM = Miz3_inline.prove
 (* ------------------------------------------------------------------------- *)
 
 let arith_prov1,ARITH_PROV1 =
-  let PROV1' = REWRITE_RULE[IN] PROV1 in
+  (let miz3_definition,_ = let PROV1' = REWRITE_RULE[IN] PROV1 in
  OBJECTIFY [ASSUME `!v n. holds v (A n) <=> Ax (termval v n)`; ARITH_AXIOM]
-   "arith_prov1" PROV1';;
+   "arith_prov1" PROV1' in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0" {miz|parameter A be term->form;
+parameter Ax be num->bool;
+(forall v n. holds v (A n) <=> Ax (termval v n))
+==> (forall v x y.
+         holds v (arith_prov1 A x y) <=>
+         PROV1 Ax (termval v x) (termval v y))
+proof
+  assume forall v n. holds v (A n) <=> Ax (termval v n) [hyp];
+  let v be num->num;
+  let x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_prov1"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ASSUME `!v n. holds v (A n) <=> Ax (termval v n)`; ARITH_AXIOM])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (let PROV1' = REWRITE_RULE [IN] PROV1 in PROV1')])) THEN REFL_TAC), hyp;
+|miz})));;
 
 let ARITH_PROV1 = Miz3_inline.prove
  (`(!v t. holds v (A t) <=> Ax(termval v t))

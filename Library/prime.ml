@@ -9752,6 +9752,108 @@ let PRIME_FACTORIZATION_ALT = Miz3_inline.prove
  (`!n. ~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n`,
   ("@binding:Library/prime.ml:1740:4:PRIME_FACTORIZATION_ALT:0", {miz|forall n. ~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n
 proof
+  (forall p.
+       prime p
+       ==> ~(p = 0)
+       ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
+  (forall m n.
+       (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+       (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+       ==> ~(m = 0) /\ ~(n = 0)
+       ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient3]
+  proof
+    thus forall p.
+        prime p
+        ==> ~(p = 0)
+        ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p
+    proof
+      let p be num;
+      assume prime p [hyp3];
+      assume ~(p = 0) [hyp4];
+      nproduct {p | prime p} (\p'. if p' = p then p' else 1) = p [sufficient13] by ASM_SIMP_TAC
+        [IN_ELIM_THM;
+        REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
+          (MATCH_MP ITERATE_DELTA MONOIDAL_MUL)], hyp3;
+      nproduct {p | prime p} (\p'. if p = p' then p' else 1) = p [sufficient12] by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [EQ_SYM_EQ], hyp3, hyp4, sufficient13;
+      nproduct {p | prime p} (\p'. p' EXP (if p = p' then 1 else 0)) = p [sufficient11] by REWRITE_TAC [COND_RAND; EXP; EXP_1], sufficient12;
+    qed by ASM_SIMP_TAC [INDEX_PRIME], hyp3, hyp4, sufficient11;
+    thus forall m n.
+        (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+        (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+        ==> ~(m = 0) /\ ~(n = 0)
+        ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
+    proof
+      let m n be num;
+      now [sufficient4]
+        assume ~(m = 0) [hyp];
+        assume ~(n = 0) [hyp2];
+        thus (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+        (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+        ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
+        proof
+          FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
+          FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)} [first] by (ASM_REWRITE_TAC [IN_ELIM_THM; EXP_EQ_1; INDEX_EQ_0] THEN ASM_SIMP_TAC [DE_MORGAN_THM; CONJ_ASSOC; FINITE_SPECIAL_DIVISORS]), hyp, hyp2;
+          nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+          nproduct {p | prime p} (\p. p EXP index p m) *
+          nproduct {p | prime p} (\p. p EXP index p n)
+          ==> nproduct {p | prime p} (\p. p EXP index p m) *
+              nproduct {p | prime p} (\p. p EXP index p n) =
+              nproduct {p | prime p} (\p. p EXP index p (m * n)) [second]
+          proof
+            forall x.
+                x IN {p | prime p}
+                ==> (\x. x EXP index x m * x EXP index x n) x =
+                    (\p. p EXP index p (m * n)) x [sufficient10] by ASM_SIMP_TAC [IN_ELIM_THM; INDEX_MUL; EXP_ADD], hyp, hyp2;
+            nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+            nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient9] by MATCH_MP_TAC
+              (REWRITE_RULE [GSYM nproduct] (MATCH_MP ITERATE_EQ MONOIDAL_MUL)), sufficient10;
+          qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, hyp2, sufficient9;
+          (FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
+           FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)}
+           ==> nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+               nproduct {p | prime p} (\p. p EXP index p m) *
+               nproduct {p | prime p} (\p. p EXP index p n))
+          ==> nproduct {p | prime p} (\p. p EXP index p m) *
+              nproduct {p | prime p} (\p. p EXP index p n) =
+              nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient8] by ANTS_TAC, hyp, hyp2, first, second;
+          (FINITE (support (*) (\p. p EXP index p m) {p | prime p}) /\
+           FINITE (support (*) (\p. p EXP index p n) {p | prime p})
+           ==> nproduct {p | prime p}
+               (\x. (\p. p EXP index p m) x * (\p. p EXP index p n) x) =
+               nproduct {p | prime p} (\p. p EXP index p m) *
+               nproduct {p | prime p} (\p. p EXP index p n))
+          ==> nproduct {p | prime p} (\p. p EXP index p m) *
+              nproduct {p | prime p} (\p. p EXP index p n) =
+              nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient7] by REWRITE_TAC [support; NEUTRAL_MUL], sufficient8;
+          nproduct {p | prime p} (\p. p EXP index p m) *
+          nproduct {p | prime p} (\p. p EXP index p n) =
+          nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient6] by W
+            ((o)
+               ((o)
+                  ((o) MP_TAC
+                     (PART_MATCH ((o) rand rand)
+                        (REWRITE_RULE [GSYM nproduct]
+                           (MATCH_MP ITERATE_OP_GEN MONOIDAL_MUL)))) lhand) snd), hyp, hyp2, sufficient7;
+          nproduct {p | prime p} (\p. p EXP index p m) = m /\
+          nproduct {p | prime p} (\p. p EXP index p n) = n
+          ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n [sufficient5] by MATCH_MP_TAC
+            (MESON [] `x * y = z ==> x = m /\ y = n ==> z = m * n`), sufficient6;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+      end;
+    qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient4;
+  end;
+  nproduct {p | prime p} (\p. 1) = 1 /\
+  (forall p.
+       prime p
+       ==> ~(p = 0)
+       ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
+  (forall m n.
+       (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+       (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+       ==> ~(m = 0) /\ ~(n = 0)
+       ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient2] by SIMP_TAC
+    [REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
+       (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_MUL)], sufficient3;
   (~(0 = 0) ==> nproduct {p | prime p} (\p. p EXP index p 0) = 0) /\
   (~(1 = 0) ==> nproduct {p | prime p} (\p. p EXP index p 1) = 1) /\
   (forall p.
@@ -9762,121 +9864,7 @@ proof
        (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
        (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
        ==> ~(m * n = 0)
-       ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient]
-  proof
-    nproduct {p | prime p} (\p. 1) = 1 /\
-    (forall p.
-         prime p
-         ==> ~(p = 0)
-         ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
-    (forall m n.
-         (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
-         (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
-         ==> ~(m = 0) /\ ~(n = 0)
-         ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient2]
-    proof
-      (forall p.
-           prime p
-           ==> ~(p = 0)
-           ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
-      (forall m n.
-           (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
-           (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
-           ==> ~(m = 0) /\ ~(n = 0)
-           ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient3]
-      proof
-        thus forall p.
-            prime p
-            ==> ~(p = 0)
-            ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p
-        proof
-          let p be num;
-          assume prime p [hyp3];
-          assume ~(p = 0) [hyp4];
-          nproduct {p | prime p} (\p'. if p' = p then p' else 1) = p [sufficient13] by ASM_SIMP_TAC
-            [IN_ELIM_THM;
-            REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
-              (MATCH_MP ITERATE_DELTA MONOIDAL_MUL)], hyp3;
-          nproduct {p | prime p} (\p'. if p = p' then p' else 1) = p [sufficient12] by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [EQ_SYM_EQ], hyp3, hyp4, sufficient13;
-          nproduct {p | prime p} (\p'. p' EXP (if p = p' then 1 else 0)) = p [sufficient11] by REWRITE_TAC [COND_RAND; EXP; EXP_1], sufficient12;
-        qed by ASM_SIMP_TAC [INDEX_PRIME], hyp3, hyp4, sufficient11;
-        thus forall m n.
-            (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
-            (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
-            ==> ~(m = 0) /\ ~(n = 0)
-            ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
-        proof
-          let m n be num;
-          now [sufficient4]
-            assume ~(m = 0) [hyp];
-            assume ~(n = 0) [hyp2];
-            thus (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
-            (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
-            ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
-            proof
-              nproduct {p | prime p} (\p. p EXP index p m) = m /\
-              nproduct {p | prime p} (\p. p EXP index p n) = n
-              ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n [sufficient5]
-              proof
-                nproduct {p | prime p} (\p. p EXP index p m) *
-                nproduct {p | prime p} (\p. p EXP index p n) =
-                nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient6]
-                proof
-                  (FINITE (support (*) (\p. p EXP index p m) {p | prime p}) /\
-                   FINITE (support (*) (\p. p EXP index p n) {p | prime p})
-                   ==> nproduct {p | prime p}
-                       (\x. (\p. p EXP index p m) x * (\p. p EXP index p n) x) =
-                       nproduct {p | prime p} (\p. p EXP index p m) *
-                       nproduct {p | prime p} (\p. p EXP index p n))
-                  ==> nproduct {p | prime p} (\p. p EXP index p m) *
-                      nproduct {p | prime p} (\p. p EXP index p n) =
-                      nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient7]
-                  proof
-                    (FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
-                     FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)}
-                     ==> nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
-                         nproduct {p | prime p} (\p. p EXP index p m) *
-                         nproduct {p | prime p} (\p. p EXP index p n))
-                    ==> nproduct {p | prime p} (\p. p EXP index p m) *
-                        nproduct {p | prime p} (\p. p EXP index p n) =
-                        nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient8]
-                    proof
-                      FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
-                      FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)} [first] by (ASM_REWRITE_TAC [IN_ELIM_THM; EXP_EQ_1; INDEX_EQ_0] THEN ASM_SIMP_TAC [DE_MORGAN_THM; CONJ_ASSOC; FINITE_SPECIAL_DIVISORS]), hyp, hyp2;
-                      nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
-                      nproduct {p | prime p} (\p. p EXP index p m) *
-                      nproduct {p | prime p} (\p. p EXP index p n)
-                      ==> nproduct {p | prime p} (\p. p EXP index p m) *
-                          nproduct {p | prime p} (\p. p EXP index p n) =
-                          nproduct {p | prime p} (\p. p EXP index p (m * n)) [second]
-                      proof
-                        forall x.
-                            x IN {p | prime p}
-                            ==> (\x. x EXP index x m * x EXP index x n) x =
-                                (\p. p EXP index p (m * n)) x [sufficient10] by ASM_SIMP_TAC [IN_ELIM_THM; INDEX_MUL; EXP_ADD], hyp, hyp2;
-                        nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
-                        nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient9] by MATCH_MP_TAC
-                          (REWRITE_RULE [GSYM nproduct] (MATCH_MP ITERATE_EQ MONOIDAL_MUL)), sufficient10;
-                      qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, hyp2, sufficient9;
-                    qed by ANTS_TAC, hyp, hyp2, first, second;
-                  qed by REWRITE_TAC [support; NEUTRAL_MUL], sufficient8;
-                qed by W
-                  ((o)
-                     ((o)
-                        ((o) MP_TAC
-                           (PART_MATCH ((o) rand rand)
-                              (REWRITE_RULE [GSYM nproduct]
-                                 (MATCH_MP ITERATE_OP_GEN MONOIDAL_MUL)))) lhand) snd), hyp, hyp2, sufficient7;
-              qed by MATCH_MP_TAC
-                (MESON [] `x * y = z ==> x = m /\ y = n ==> z = m * n`), sufficient6;
-            qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
-          end;
-        qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient4;
-      end;
-    qed by SIMP_TAC
-      [REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
-         (MATCH_MP ITERATE_EQ_NEUTRAL MONOIDAL_MUL)], sufficient3;
-  qed by REWRITE_TAC [INDEX_0; INDEX_1; MULT_EQ_0; ARITH_EQ; DE_MORGAN_THM; EXP], sufficient2;
+       ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient] by REWRITE_TAC [INDEX_0; INDEX_1; MULT_EQ_0; ARITH_EQ; DE_MORGAN_THM; EXP], sufficient2;
 qed by MATCH_MP_TAC COMPLETE_FACTOR_INDUCT, sufficient;
 |miz}));;
 

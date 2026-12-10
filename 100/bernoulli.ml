@@ -288,152 +288,122 @@ let bernpoly = new_definition
 
 let DIFF_BERNPOLY = Miz3_inline.prove
  (`!n x. ((bernpoly (SUC n)) diffl (&(SUC n) * bernpoly n x)) x`,
-  ("@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0", {miz|!(n:num) (x:real). ((bernpoly (SUC n) diffl &(SUC n) * bernpoly n x) x)
+  ("@binding:100/bernoulli.ml:74:4:DIFF_BERNPOLY:0", {miz|forall n x. (bernpoly (SUC n) diffl &(SUC n) * bernpoly n x) x
 proof
   let n be num;
   let x be real;
-  ((\x. bernpoly (SUC n) x) diffl &(SUC n) * bernpoly n x) x [sufficient]
+  forall k.
+      0 <= k /\ k <= n
+      ==> ((\x.
+                (\k.
+                     &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))
+                k) diffl
+           (\x'.
+                &(SUC n) *
+                &(binom (n,x')) *
+                bernoulli x' *
+                x pow (n - x'))
+           k)
+          x [sufficient7]
   proof
-    ((\x.
-          sum (0..n)
-          (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k)) +
-          &(binom (SUC n,SUC n)) *
-          bernoulli (SUC n) *
-          x pow (SUC n - SUC n)) diffl
-     &(SUC n) *
-     sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
-    x [sufficient2]
+    let k be num;
+    assume 0 <= k /\ k <= n [hyp];
+    &k <= &n
+    ==> (((((&n + &1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
+        (&n + &1) / (&n + &1 - &k) *
+        &(binom (n,k)) =
+        (&n + &1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient15]
     proof
-      ((\x.
-            sum (0..n)
-            (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k)) +
-            &(binom (SUC n,SUC n)) *
-            bernoulli (SUC n) *
-            x pow (SUC n - SUC n)) diffl
-       &(SUC n) *
-       sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)) +
-       &0)
-      x [sufficient3]
-      proof
-        ((\x.
-              sum (0..n)
-              (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
-         &(SUC n) *
-         sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
-        x /\
-        ((\x.
-              &(binom (SUC n,SUC n)) *
-              bernoulli (SUC n) *
-              x pow (SUC n - SUC n)) diffl
-         &0)
-        x [sufficient4]
-        proof
-          ((\x.
-                sum (0..n)
-                (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
-           &(SUC n) *
-           sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
-          x [sufficient5]
-          proof
-            ((\x.
-                  sum (0..n)
-                  (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
-             sum (0..n)
-             (\x'. &(SUC n) * &(binom (n,x')) * bernoulli x' * x pow (n - x')))
-            x [sufficient6]
-            proof
-              forall k.
-                  0 <= k /\ k <= n
-                  ==> ((\x.
-                            (\k.
-                                 &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))
-                            k) diffl
-                       (\x'.
-                            &(SUC n) *
-                            &(binom (n,x')) *
-                            bernoulli x' *
-                            x pow (n - x'))
-                       k)
-                      x [sufficient7]
-              proof
-                let k be num;
-                assume 0 <= k /\ k <= n [hyp];
-                0 <= k [part] by MESON_TAC, hyp;
-                k <= n [part2] by MESON_TAC, hyp;
-                ((\x.
-                      (if k = n + 1
-                       then &1
-                       else (&n + &1) / (&n + &1 - &k) * &(binom (n,k))) *
-                      bernoulli k *
-                      x pow ((n + 1) - k)) diffl
-                 &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k))
-                x [sufficient8]
-                proof
-                  &0 * bernoulli k * x pow ((n + 1) - k) +
-                  (&0 * x pow ((n + 1) - k) +
-                   ((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
-                  (if k = n + 1 then &1 else (&n + &1) / (&n + &1 - &k) * &(binom (n,k))) =
-                  &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient9]
-                  proof
-                    &0 * bernoulli k * x pow ((n + 1) - k) +
-                    (&0 * x pow ((n + 1) - k) +
-                     ((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
-                    (&n + &1) / (&n + &1 - &k) *
-                    &(binom (n,k)) =
-                    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient10]
-                    proof
-                      (((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
-                      (&n + &1) / (&n + &1 - &k) *
-                      &(binom (n,k)) =
-                      &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient11]
-                      proof
-                        (((&((n + 1) - k) * x pow (n - k)) * &1) * bernoulli k) *
-                        (&n + &1) / (&n + &1 - &k) *
-                        &(binom (n,k)) =
-                        &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient12]
-                        proof
-                          ((((&(n + 1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
-                          (&n + &1) / (&n + &1 - &k) *
-                          &(binom (n,k)) =
-                          &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient13]
-                          proof
-                            k <= n
-                            ==> ((((&(n + 1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
-                                (&n + &1) / (&n + &1 - &k) *
-                                &(binom (n,k)) =
-                                &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient14]
-                            proof
-                              &k <= &n
-                              ==> (((((&n + &1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
-                                  (&n + &1) / (&n + &1 - &k) *
-                                  &(binom (n,k)) =
-                                  (&n + &1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient15]
-                              proof
-                                now [sufficient16]
-                                  let z be real;
-                                  assume x pow (n - k) = z [hyp2];
-                                  thus &k <= &n
-                                  ==> (((((&n + &1) - &k) * z) * &1) * bernoulli k) *
-                                      (&n + &1) / (&n + &1 - &k) *
-                                      &(binom (n,k)) =
-                                      (&n + &1) * &(binom (n,k)) * bernoulli k * z by CONV_TAC REAL_FIELD, part, hyp2;
-                                end;
-                              qed by ABBREV_TAC (parse_term "z = x pow (n - k)"), part, sufficient16;
-                            qed by REWRITE_TAC [GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_LE], sufficient15;
-                          qed by UNDISCH_TAC (parse_term "k <= n:num"), part, part2, sufficient14;
-                        qed by ASM_SIMP_TAC
-                          [GSYM REAL_OF_NUM_SUB; ARITH_RULE (parse_term "k <= n ==> k <= n + 1")], part, part2, sufficient13;
-                      qed by ASM_SIMP_TAC [ARITH_RULE (parse_term "k <= n ==> (n + 1) - k - 1 = n - k")], part, part2, sufficient12;
-                    qed by REWRITE_TAC [REAL_MUL_LZERO; REAL_ADD_LID], sufficient11;
-                  qed by ASM_SIMP_TAC [ARITH_RULE (parse_term "k <= n ==> ~(k = n + 1)")], part, part2, sufficient10;
-                qed by DIFF_TAC, part, part2, sufficient9;
-              qed by REWRITE_TAC [ADD1; BINOM_TOP_STEP_REAL], sufficient8;
-            qed by MATCH_MP_TAC DIFF_SUM, sufficient7;
-          qed by REWRITE_TAC [GSYM SUM_LMUL], sufficient6;
-        qed by REWRITE_TAC [SUB_REFL; real_pow; DIFF_CONST], sufficient5;
-      qed by MATCH_MP_TAC DIFF_ADD, sufficient4;
-    qed by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID], sufficient3;
-  qed by REWRITE_TAC [bernpoly; SUM_CLAUSES_NUMSEG; LE_0], sufficient2;
+      set z = x pow (n - k);
+      x pow (n - k) = z [fold] by REFL_TAC;
+      &k <= &n
+      ==> (((((&n + &1) - &k) * z) * &1) * bernoulli k) *
+          (&n + &1) / (&n + &1 - &k) *
+          &(binom (n,k)) =
+          (&n + &1) * &(binom (n,k)) * bernoulli k * z [result] by CONV_TAC REAL_FIELD, hyp, fold;
+    qed by result;
+    k <= n
+    ==> ((((&(n + 1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
+        (&n + &1) / (&n + &1 - &k) *
+        &(binom (n,k)) =
+        &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient14] by REWRITE_TAC [GSYM REAL_OF_NUM_ADD; GSYM REAL_OF_NUM_LE], sufficient15;
+    ((((&(n + 1) - &k) * x pow (n - k)) * &1) * bernoulli k) *
+    (&n + &1) / (&n + &1 - &k) *
+    &(binom (n,k)) =
+    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient13] by MATCH_MP_TAC, sufficient14, hyp;
+    (((&((n + 1) - k) * x pow (n - k)) * &1) * bernoulli k) *
+    (&n + &1) / (&n + &1 - &k) *
+    &(binom (n,k)) =
+    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient12] by ASM_SIMP_TAC
+      [GSYM REAL_OF_NUM_SUB; ARITH_RULE `k <= n ==> k <= n + 1`], hyp, sufficient13;
+    (((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
+    (&n + &1) / (&n + &1 - &k) *
+    &(binom (n,k)) =
+    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient11] by ASM_SIMP_TAC [ARITH_RULE `k <= n ==> (n + 1) - k - 1 = n - k`], hyp, sufficient12;
+    &0 * bernoulli k * x pow ((n + 1) - k) +
+    (&0 * x pow ((n + 1) - k) +
+     ((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
+    (&n + &1) / (&n + &1 - &k) *
+    &(binom (n,k)) =
+    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient10] by REWRITE_TAC [REAL_MUL_LZERO; REAL_ADD_LID], sufficient11;
+    &0 * bernoulli k * x pow ((n + 1) - k) +
+    (&0 * x pow ((n + 1) - k) +
+     ((&((n + 1) - k) * x pow ((n + 1) - k - 1)) * &1) * bernoulli k) *
+    (if k = n + 1 then &1 else (&n + &1) / (&n + &1 - &k) * &(binom (n,k))) =
+    &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k) [sufficient9] by ASM_SIMP_TAC [ARITH_RULE `k <= n ==> ~(k = n + 1)`], hyp, sufficient10;
+    ((\x.
+          (if k = n + 1
+           then &1
+           else (&n + &1) / (&n + &1 - &k) * &(binom (n,k))) *
+          bernoulli k *
+          x pow ((n + 1) - k)) diffl
+     &(n + 1) * &(binom (n,k)) * bernoulli k * x pow (n - k))
+    x [sufficient8] by DIFF_TAC, hyp, sufficient9;
+  qed by REWRITE_TAC [ADD1; BINOM_TOP_STEP_REAL], sufficient8;
+  ((\x.
+        sum (0..n)
+        (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
+   sum (0..n)
+   (\x'. &(SUC n) * &(binom (n,x')) * bernoulli x' * x pow (n - x')))
+  x [sufficient6] by MATCH_MP_TAC DIFF_SUM, sufficient7;
+  ((\x.
+        sum (0..n)
+        (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
+   &(SUC n) *
+   sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
+  x [sufficient5] by REWRITE_TAC [GSYM SUM_LMUL], sufficient6;
+  ((\x.
+        sum (0..n)
+        (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k))) diffl
+   &(SUC n) *
+   sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
+  x /\
+  ((\x.
+        &(binom (SUC n,SUC n)) *
+        bernoulli (SUC n) *
+        x pow (SUC n - SUC n)) diffl
+   &0)
+  x [sufficient4] by REWRITE_TAC [SUB_REFL; real_pow; DIFF_CONST], sufficient5;
+  ((\x.
+        sum (0..n)
+        (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k)) +
+        &(binom (SUC n,SUC n)) *
+        bernoulli (SUC n) *
+        x pow (SUC n - SUC n)) diffl
+   &(SUC n) *
+   sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)) +
+   &0)
+  x [sufficient3] by MATCH_MP_TAC DIFF_ADD, sufficient4;
+  ((\x.
+        sum (0..n)
+        (\k. &(binom (SUC n,k)) * bernoulli k * x pow (SUC n - k)) +
+        &(binom (SUC n,SUC n)) *
+        bernoulli (SUC n) *
+        x pow (SUC n - SUC n)) diffl
+   &(SUC n) *
+   sum (0..n) (\k. &(binom (n,k)) * bernoulli k * x pow (n - k)))
+  x [sufficient2] by GEN_REWRITE_TAC LAND_CONV [GSYM REAL_ADD_RID], sufficient3;
+  ((\x. bernpoly (SUC n) x) diffl &(SUC n) * bernpoly n x) x [sufficient] by REWRITE_TAC [bernpoly; SUM_CLAUSES_NUMSEG; LE_0], sufficient2;
 qed by GEN_REWRITE_TAC ((o) RATOR_CONV LAND_CONV) [GSYM ETA_AX], sufficient;
 |miz}));;
 

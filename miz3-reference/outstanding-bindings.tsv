@@ -1,18 +1,8 @@
 selector	producer	independent_checker	run	detail
-@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
-@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
-@binding:Arithmetic/arithprov.ml:503:4:arith_prov1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
-@binding:Arithmetic/arithprov.ml:503:4:arith_prov1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: itlist")
 @binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: itlist")
 @binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	1800s
 @binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	1800s
-@binding:GL/completeness.ml:976:23:GL_STDWORLDS_INDUCT:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
-@binding:GL/completeness.ml:976:43:GL_STDWORLDS_CASES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
-@binding:GL/completeness.ml:976:4:GL_STDWORLDS_RULES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
-@binding:GL/modal.ml:110:19:IN_MINOR_INDUCT:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
-@binding:GL/modal.ml:110:35:IN_MINOR_CASES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
-@binding:GL/modal.ml:110:4:IN_MINOR_RULES:0	source_failed		runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/	Failure("unsupported HOL theorem expression: new_inductive_set")
 @binding:Jordan/metric_spaces.ml:116:4:DIFF_INTER:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=1,0,0
 @binding:Jordan/metric_spaces.ml:250:4:inters_subset:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
 @binding:Jordan/metric_spaces.ml:260:4:delete_inters:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
@@ -29,6 +19,27 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:928:4:num_infinite:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
 @binding:Jordan/num_ext_gcd.ml:37:4:DIVIDE_EQ:0	timeout		runs/repair-wave-96-ordered-binders/ordered-binders/	150s
 @binding:Jordan/tactics_ext2.ml:1446:4:drop_ant_tac_example:0	check_failed		runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/	errors=0,1,0
+@binding:Logic/fol.ml:100:4:form_INJ:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: prove_constructors_injective")
+@binding:Logic/fol.ml:291:4:termval:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: new_nested_recursive_definition")
+@binding:Logic/fol.ml:446:4:termsubst:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: new_nested_recursive_definition")
+@binding:Logic/fol.ml:82:4:term_INJ:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: prove_constructors_injective")
+@binding:Logic/lpo.ml:167:4:LEX:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("dest_comb: not a combination")
+@binding:Logic/positive.ml:409:4:PROPFLIP_INVOLUTE:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/positive.ml:514:4:PHOLDS_ATOM_PROPFLIP_DIFF:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/positive.ml:59:4:PRESOLUTION_LEMMA:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/prenex.ml:240:4:PRENEX_RIGHT_EXISTENCE:0	check_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	header=true errors=0,1,0
+@binding:Logic/prenex.ml:293:4:PRENEX_LEFT_EXISTENCE:0	check_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	header=true errors=0,1,0
+@binding:Logic/prolog.ml:229:4:HOLDS_HORN:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:435:4:FORMSUBST_NEGATE:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:43:4:PHOLDS_NEGATE:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:479:4:QFREE_NEGATE:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:50:4:HOLDS_NEGATE:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:57:4:NEGATE_NEG:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/resolution.ml:61:4:NEGATE_ATOM:0	worker_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	worker terminated
+@binding:Logic/skolem.ml:707:4:num_of_term:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: new_nested_recursive_definition")
+@binding:Logic/unif.ml:1194:4:OPTION_INJ:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("unsupported HOL theorem expression: prove_constructors_injective")
+@binding:Logic/unif.ml:23:4:WF_FINITE_LEMMA:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	Failure("Miz3 HOL input compilation: Failure(\"typechecking error (initial type assignment): u cannot have type num->term and num->A simultaneously\")")
+@binding:Logic/unif.ml:375:4:SOLVE:0	checked	errors=1,0,0	runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/	
 @binding:Rqe/asym.ml:1007:4:lem:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1043:4:NONCONSTANT_LENGTH:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1054:4:NONCONSTANT_DIFF_NIL:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")

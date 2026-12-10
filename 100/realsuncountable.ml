@@ -565,13 +565,13 @@ proof
                     (:num) *_c (:num)
             proof
               let x be num->bool;
-              now [sufficient16]
+              now [sufficient14]
                 let n be num;
-                assume (minimal n. forall m. m >= n ==> x m) = n [hyp4];
+                assume (minimal n. forall m. m >= n ==> x m) = n [hyp2];
                 thus (exists n. forall m. m >= n ==> x m)
-                ==> n,nsum (0..n) (\i. if x i then 2 EXP i else 0) IN (:num) *_c (:num) by (REWRITE_TAC [mul_c; IN_ELIM_THM; IN_UNIV] THEN MESON_TAC []), hyp4;
+                ==> n,nsum (0..n) (\i. if x i then 2 EXP i else 0) IN (:num) *_c (:num) by (REWRITE_TAC [mul_c; IN_ELIM_THM; IN_UNIV] THEN MESON_TAC []), hyp2;
               end;
-            qed by LET_TAC, sufficient16;
+            qed by LET_TAC, sufficient14;
             thus forall x y.
                 (exists n. forall m. m >= n ==> x m) /\
                 (exists n. forall m. m >= n ==> y m) /\
@@ -605,104 +605,101 @@ proof
                    n,nsum (0..n) (\i. if t i then 2 EXP i else 0))
                   ==> s = t [sufficient7]
                   proof
-                    now [sufficient8]
-                      let k be num;
-                      assume (minimal n. forall m. m >= n ==> s m) = k [hyp];
-                      thus ((forall m. m >= k ==> s m) /\
+                    set k = minimal n. forall m. m >= n ==> s m [definition];
+                    (minimal n. forall m. m >= n ==> s m) = k [fold] by SYM, definition;
+                    ((forall m. m >= k ==> s m) /\
+                     (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
+                    ((forall m. m >= (minimal n. forall m. m >= n ==> t m) ==> t m) /\
+                     (forall m.
+                          m < (minimal n. forall m. m >= n ==> t m)
+                          ==> ~(forall m'. m' >= m ==> t m'))) /\
+                    (let n = k in n,nsum (0..n) (\i. if s i then 2 EXP i else 0)) =
+                    (let n = (minimal n. forall m. m >= n ==> t m) in
+                     n,nsum (0..n) (\i. if t i then 2 EXP i else 0))
+                    ==> s = t [result2]
+                    proof
+                      set l = minimal n. forall m. m >= n ==> t m [definition2];
+                      (minimal n. forall m. m >= n ==> t m) = l [fold2] by SYM, definition2;
+                      ((forall m. m >= k ==> s m) /\
                        (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
-                      ((forall m. m >= (minimal n. forall m. m >= n ==> t m) ==> t m) /\
-                       (forall m.
-                            m < (minimal n. forall m. m >= n ==> t m)
-                            ==> ~(forall m'. m' >= m ==> t m'))) /\
+                      ((forall m. m >= l ==> t m) /\
+                       (forall m. m < l ==> ~(forall m'. m' >= m ==> t m'))) /\
                       (let n = k in n,nsum (0..n) (\i. if s i then 2 EXP i else 0)) =
-                      (let n = (minimal n. forall m. m >= n ==> t m) in
-                       n,nsum (0..n) (\i. if t i then 2 EXP i else 0))
-                      ==> s = t
+                      (let n = l in n,nsum (0..n) (\i. if t i then 2 EXP i else 0))
+                      ==> s = t [result]
                       proof
-                        now [sufficient9]
-                          let l be num;
-                          assume (minimal n. forall m. m >= n ==> t m) = l [hyp2];
-                          thus ((forall m. m >= k ==> s m) /\
+                        ((forall m. m >= k ==> s m) /\
+                         (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
+                        ((forall m. m >= l ==> t m) /\
+                         (forall m. m < l ==> ~(forall m'. m' >= m ==> t m'))) /\
+                        k = l /\
+                        nsum (0..k) (\i. if s i then 2 EXP i else 0) =
+                        nsum (0..l) (\i. if t i then 2 EXP i else 0)
+                        ==> s = t [sufficient8]
+                        proof
+                          ((forall m. m >= k ==> s m) /\
                            (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
                           ((forall m. m >= l ==> t m) /\
                            (forall m. m < l ==> ~(forall m'. m' >= m ==> t m'))) /\
-                          (let n = k in n,nsum (0..n) (\i. if s i then 2 EXP i else 0)) =
-                          (let n = l in n,nsum (0..n) (\i. if t i then 2 EXP i else 0))
-                          ==> s = t
+                          k = l /\
+                          nsum (0..k) (\i. if s i then 2 EXP i else 0) =
+                          nsum (0..l) (\i. if t i then 2 EXP i else 0)
+                          ==> s = t [sufficient9]
                           proof
-                            ((forall m. m >= k ==> s m) /\
-                             (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
-                            ((forall m. m >= l ==> t m) /\
-                             (forall m. m < l ==> ~(forall m'. m' >= m ==> t m'))) /\
-                            k = l /\
-                            nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                            nsum (0..l) (\i. if t i then 2 EXP i else 0)
-                            ==> s = t [sufficient10]
-                            proof
+                            cases;
+                            suppose l = k [case_hyp];
                               ((forall m. m >= k ==> s m) /\
                                (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
-                              ((forall m. m >= l ==> t m) /\
-                               (forall m. m < l ==> ~(forall m'. m' >= m ==> t m'))) /\
-                              k = l /\
+                              ((forall m. m >= k ==> t m) /\
+                               (forall m. m < k ==> ~(forall m'. m' >= m ==> t m'))) /\
                               nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                              nsum (0..l) (\i. if t i then 2 EXP i else 0)
-                              ==> s = t [sufficient11]
+                              nsum (0..k) (\i. if t i then 2 EXP i else 0)
+                              ==> s = t [sufficient10]
                               proof
-                                cases;
-                                suppose l = k [case_hyp];
-                                  ((forall m. m >= k ==> s m) /\
-                                   (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
-                                  ((forall m. m >= k ==> t m) /\
-                                   (forall m. m < k ==> ~(forall m'. m' >= m ==> t m'))) /\
+                                ((forall m. m >= k ==> s m) /\
+                                 (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
+                                ((forall m. m >= k ==> t m) /\
+                                 (forall m. m < k ==> ~(forall m'. m' >= m ==> t m'))) /\
+                                nsum (0..k) (\i. if s i then 2 EXP i else 0) =
+                                nsum (0..k) (\i. if t i then 2 EXP i else 0)
+                                ==> s = t [sufficient11]
+                                proof
+                                  ((forall m. k <= m ==> s m) /\
+                                   (forall m. m < k ==> ~(forall m'. m <= m' ==> s m'))) /\
+                                  ((forall m. k <= m ==> t m) /\
+                                   (forall m. m < k ==> ~(forall m'. m <= m' ==> t m'))) /\
                                   nsum (0..k) (\i. if s i then 2 EXP i else 0) =
                                   nsum (0..k) (\i. if t i then 2 EXP i else 0)
-                                  ==> s = t [sufficient12]
+                                  ==> (forall x. s x <=> t x) [sufficient12]
                                   proof
-                                    ((forall m. m >= k ==> s m) /\
-                                     (forall m. m < k ==> ~(forall m'. m' >= m ==> s m'))) /\
-                                    ((forall m. m >= k ==> t m) /\
-                                     (forall m. m < k ==> ~(forall m'. m' >= m ==> t m'))) /\
+                                    assume ((forall m. k <= m ==> s m) /\
+                                     (forall m. m < k ==> ~(forall m'. m <= m' ==> s m'))) /\
+                                    ((forall m. k <= m ==> t m) /\
+                                     (forall m. m < k ==> ~(forall m'. m <= m' ==> t m'))) /\
                                     nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                                    nsum (0..k) (\i. if t i then 2 EXP i else 0)
-                                    ==> s = t [sufficient13]
-                                    proof
-                                      ((forall m. k <= m ==> s m) /\
-                                       (forall m. m < k ==> ~(forall m'. m <= m' ==> s m'))) /\
-                                      ((forall m. k <= m ==> t m) /\
-                                       (forall m. m < k ==> ~(forall m'. m <= m' ==> t m'))) /\
-                                      nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                                      nsum (0..k) (\i. if t i then 2 EXP i else 0)
-                                      ==> (forall x. s x <=> t x) [sufficient14]
-                                      proof
-                                        assume ((forall m. k <= m ==> s m) /\
-                                         (forall m. m < k ==> ~(forall m'. m <= m' ==> s m'))) /\
-                                        ((forall m. k <= m ==> t m) /\
-                                         (forall m. m < k ==> ~(forall m'. m <= m' ==> t m'))) /\
-                                        nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                                        nsum (0..k) (\i. if t i then 2 EXP i else 0) [hyp3];
-                                        forall m. k <= m ==> s m [part] by MESON_TAC, hyp3;
-                                        forall m. m < k ==> ~(forall m'. m <= m' ==> s m') [part2] by MESON_TAC, hyp3;
-                                        forall m. k <= m ==> t m [part3] by MESON_TAC, hyp3;
-                                        forall m. m < k ==> ~(forall m'. m <= m' ==> t m') [part4] by MESON_TAC, hyp3;
-                                        nsum (0..k) (\i. if s i then 2 EXP i else 0) =
-                                        nsum (0..k) (\i. if t i then 2 EXP i else 0) [part5] by MESON_TAC, hyp3;
-                                        (forall i. i <= k ==> (s i <=> t i)) ==> (forall x. s x <=> t x) [sufficient15] by ASM_MESON_TAC [LE_CASES], part, part2, part3, part4;
-                                      qed by FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP BINARY_UNIQUE_LEMMA)), part, part2, part3, part4, part5, sufficient15;
-                                    qed by REWRITE_TAC [FUN_EQ_THM; GE], sufficient14;
-                                  qed by FIRST_X_ASSUM SUBST_ALL_TAC, case_hyp, sufficient13;
-                                qed by ASM_REWRITE_TAC [], case_hyp, sufficient12;
-                                suppose ~(l = k) [case_hyp2];
-                                qed by ASM_REWRITE_TAC [], case_hyp2;
-                              end;
-                            qed by REPEAT (POP_ASSUM (K ALL_TAC)), hyp, hyp2, sufficient11;
-                          qed by ASM_REWRITE_TAC [LET_DEF; LET_END_DEF; PAIR_EQ], hyp, hyp2, sufficient10;
-                        end;
-                      qed by ABBREV_TAC (parse_term "l = minimal n. !m. m >= n ==> t m"), hyp, sufficient9;
-                    end;
-                  qed by ABBREV_TAC (parse_term "k = minimal n. !m. m >= n ==> s m"), sufficient8;
+                                    nsum (0..k) (\i. if t i then 2 EXP i else 0) [hyp];
+                                    forall m. k <= m ==> s m [part] by MESON_TAC, hyp;
+                                    forall m. m < k ==> ~(forall m'. m <= m' ==> s m') [part2] by MESON_TAC, hyp;
+                                    forall m. k <= m ==> t m [part3] by MESON_TAC, hyp;
+                                    forall m. m < k ==> ~(forall m'. m <= m' ==> t m') [part4] by MESON_TAC, hyp;
+                                    nsum (0..k) (\i. if s i then 2 EXP i else 0) =
+                                    nsum (0..k) (\i. if t i then 2 EXP i else 0) [part5] by MESON_TAC, hyp;
+                                    forall i. i <= k ==> (s i <=> t i) [fact] by MATCH_MP BINARY_UNIQUE_LEMMA, part5;
+                                    (forall i. i <= k ==> (s i <=> t i)) ==> (forall x. s x <=> t x) [sufficient13] by ASM_MESON_TAC [LE_CASES], part, part2, part3, part4;
+                                  qed by MATCH_MP_TAC, sufficient13, fact;
+                                qed by REWRITE_TAC [FUN_EQ_THM; GE], sufficient12;
+                              qed by FIRST_X_ASSUM SUBST_ALL_TAC, case_hyp, sufficient11;
+                            qed by ASM_REWRITE_TAC [], case_hyp, sufficient10;
+                            suppose ~(l = k) [case_hyp2];
+                            qed by ASM_REWRITE_TAC [], case_hyp2;
+                          end;
+                        qed by REPEAT (POP_ASSUM (K ALL_TAC)), fold, fold2, sufficient9;
+                      qed by ASM_REWRITE_TAC [LET_DEF; LET_END_DEF; PAIR_EQ], fold, fold2, sufficient8;
+                    qed by SUBS, definition2, result;
+                  qed by SUBS, definition, result2;
                 qed by ONCE_REWRITE_TAC [MINIMAL], sufficient7;
               end;
-            qed by MAP_EVERY X_GEN_TAC [parse_term "s:num->bool"; parse_term "t:num->bool"], sufficient6;
+            qed by MAP_EVERY X_GEN_TAC [`s:num->bool`; `t:num->bool`], sufficient6;
           end;
         qed by REWRITE_TAC [repeating; IN_ELIM_THM], sufficient5;
       qed by REWRITE_TAC [le_c], sufficient4;
@@ -711,7 +708,7 @@ proof
         (:num) *_c (:num) =_c (:num) [sufficient3] by REWRITE_TAC [CARD_SQUARE_NUM];
       qed by MATCH_MP_TAC CARD_EQ_IMP_LE, sufficient3;
     end;
-  qed by TRANS_TAC CARD_LE_TRANS (parse_term "(UNIV:num->bool) *_c (UNIV:num->bool)"), sufficient2;
+  qed by TRANS_TAC CARD_LE_TRANS `(UNIV:num->bool) *_c (UNIV:num->bool)`, sufficient2;
 qed by REWRITE_TAC [countable], sufficient;
 |miz}));;
 
@@ -1313,73 +1310,71 @@ proof
                             ~(~(s (minimal x. ~(s x <=> t x)) <=> t (minimal x. ~(s x <=> t x))) /\
                               (forall m. m < (minimal x. ~(s x <=> t x)) ==> ~ ~(s m <=> t m))) [sufficient13]
                             proof
-                              now [sufficient14]
-                                let n be num;
-                                assume (minimal x. ~(s x <=> t x)) = n [hyp3];
-                                thus ~(~(s n <=> t n) /\ (forall m. m < n ==> ~ ~(s m <=> t m)))
+                              set n = minimal x. ~(s x <=> t x) [definition];
+                              (minimal x. ~(s x <=> t x)) = n [fold] by SYM, definition;
+                              ~(~(s n <=> t n) /\ (forall m. m < n ==> ~ ~(s m <=> t m))) [result]
+                              proof
+                                ~(~(s n <=> t n) /\ (forall m. m < n ==> ~ ~(s m <=> t m))) [sufficient14]
                                 proof
-                                  ~(~(s n <=> t n) /\ (forall m. m < n ==> ~ ~(s m <=> t m))) [sufficient15]
-                                  proof
-                                    cases;
-                                    suppose t n [case_hyp];
-                                      ~(~s n /\ (forall m. m < n ==> (s m <=> t m))) [sufficient16]
-                                      proof
-                                        now [sufficient17]
-                                          assume ~s n [hyp4];
-                                          assume forall m. m < n ==> (s m <=> t m) [hyp5];
-                                          thus false
-                                          proof
-                                            exists n.
-                                                ~s n /\
-                                                t n /\
-                                                (forall m. m < n ==> (s m <=> t m)) /\
-                                                (forall n. exists m. m >= n /\ ~s m) [sufficient20] by ASM_MESON_TAC [], part, part2, case_hyp, hyp4, hyp5;
-                                            suminf (\n. if s n then inv (&2 pow n) else &0) <
-                                            suminf (\n. if t n then inv (&2 pow n) else &0) [sufficient19] by MATCH_MP_TAC SUMINF_INJ_LEMMA, sufficient20;
-                                            suminf (\n. if t n then inv (&2 pow n) else &0) =
-                                            suminf (\n. if s n then inv (&2 pow n) else &0)
-                                            ==> false [sufficient18] by MATCH_MP_TAC (REAL_ARITH (parse_term "b < a ==> a = b ==> F")), sufficient19;
-                                          qed by FIRST_X_ASSUM ((o) MP_TAC SYM), part, part2, part3, case_hyp, hyp4, hyp5, sufficient18;
-                                        end;
-                                      qed by STRIP_TAC, part, part2, part3, case_hyp, sufficient17;
-                                    qed by ASM_REWRITE_TAC [], part, part2, part3, case_hyp, sufficient16;
-                                    suppose ~t n [case_hyp2];
-                                      ~(s n /\ (forall m. m < n ==> (s m <=> t m))) [sufficient21]
-                                      proof
-                                        now [sufficient22]
-                                          assume s n [hyp6];
-                                          assume forall m. m < n ==> (s m <=> t m) [hyp7];
-                                          thus false
-                                          proof
-                                            exists n.
-                                                ~t n /\
-                                                s n /\
-                                                (forall m. m < n ==> (t m <=> s m)) /\
-                                                (forall n. exists m. m >= n /\ ~t m) [sufficient25] by ASM_MESON_TAC [], part, part2, case_hyp2, hyp6, hyp7;
-                                            suminf (\n. if t n then inv (&2 pow n) else &0) <
-                                            suminf (\n. if s n then inv (&2 pow n) else &0) [sufficient24] by MATCH_MP_TAC SUMINF_INJ_LEMMA, sufficient25;
-                                            suminf (\n. if t n then inv (&2 pow n) else &0) =
-                                            suminf (\n. if s n then inv (&2 pow n) else &0)
-                                            ==> false [sufficient23] by MATCH_MP_TAC (REAL_ARITH (parse_term "a < b ==> a = b ==> F")), sufficient24;
-                                          qed by FIRST_X_ASSUM ((o) MP_TAC SYM), part, part2, part3, case_hyp2, hyp6, hyp7, sufficient23;
-                                        end;
-                                      qed by STRIP_TAC, part, part2, part3, case_hyp2, sufficient22;
-                                    qed by ASM_REWRITE_TAC [], part, part2, part3, case_hyp2, sufficient21;
-                                  end;
-                                qed by FIRST_X_ASSUM ((o) (K ALL_TAC) (check ((o) ((o) is_var rhs) concl))), part, part2, part3, hyp3, sufficient15;
-                              end;
-                            qed by ABBREV_TAC (parse_term "n = minimal x. ~(s x <=> t x)"), part, part2, part3, sufficient14;
-                          qed by ONCE_REWRITE_TAC [MINIMAL], part, part2, part3, sufficient13;
-                        qed by GEN_REWRITE_TAC I [MESON [] (parse_term "(!x. P x) <=> ~(?x. ~P x)")], part, part2, part3, sufficient12;
+                                  cases;
+                                  suppose t n [case_hyp];
+                                    ~(~s n /\ (forall m. m < n ==> (s m <=> t m))) [sufficient15]
+                                    proof
+                                      now [sufficient16]
+                                        assume ~s n [hyp3];
+                                        assume forall m. m < n ==> (s m <=> t m) [hyp4];
+                                        thus false
+                                        proof
+                                          exists n.
+                                              ~s n /\
+                                              t n /\
+                                              (forall m. m < n ==> (s m <=> t m)) /\
+                                              (forall n. exists m. m >= n /\ ~s m) [sufficient19] by ASM_MESON_TAC [], part, part2, case_hyp, hyp3, hyp4;
+                                          suminf (\n. if s n then inv (&2 pow n) else &0) <
+                                          suminf (\n. if t n then inv (&2 pow n) else &0) [sufficient18] by MATCH_MP_TAC SUMINF_INJ_LEMMA, sufficient19;
+                                          suminf (\n. if t n then inv (&2 pow n) else &0) =
+                                          suminf (\n. if s n then inv (&2 pow n) else &0)
+                                          ==> false [sufficient17] by MATCH_MP_TAC (REAL_ARITH `b < a ==> a = b ==> F`), sufficient18;
+                                        qed by FIRST_X_ASSUM ((o) MP_TAC SYM), part, part2, part3, case_hyp, hyp3, hyp4, sufficient17;
+                                      end;
+                                    qed by STRIP_TAC, part, part2, part3, case_hyp, sufficient16;
+                                  qed by ASM_REWRITE_TAC [], part, part2, part3, case_hyp, sufficient15;
+                                  suppose ~t n [case_hyp2];
+                                    ~(s n /\ (forall m. m < n ==> (s m <=> t m))) [sufficient20]
+                                    proof
+                                      now [sufficient21]
+                                        assume s n [hyp5];
+                                        assume forall m. m < n ==> (s m <=> t m) [hyp6];
+                                        thus false
+                                        proof
+                                          exists n.
+                                              ~t n /\
+                                              s n /\
+                                              (forall m. m < n ==> (t m <=> s m)) /\
+                                              (forall n. exists m. m >= n /\ ~t m) [sufficient24] by ASM_MESON_TAC [], part, part2, case_hyp2, hyp5, hyp6;
+                                          suminf (\n. if t n then inv (&2 pow n) else &0) <
+                                          suminf (\n. if s n then inv (&2 pow n) else &0) [sufficient23] by MATCH_MP_TAC SUMINF_INJ_LEMMA, sufficient24;
+                                          suminf (\n. if t n then inv (&2 pow n) else &0) =
+                                          suminf (\n. if s n then inv (&2 pow n) else &0)
+                                          ==> false [sufficient22] by MATCH_MP_TAC (REAL_ARITH `a < b ==> a = b ==> F`), sufficient23;
+                                        qed by FIRST_X_ASSUM ((o) MP_TAC SYM), part, part2, part3, case_hyp2, hyp5, hyp6, sufficient22;
+                                      end;
+                                    qed by STRIP_TAC, part, part2, part3, case_hyp2, sufficient21;
+                                  qed by ASM_REWRITE_TAC [], part, part2, part3, case_hyp2, sufficient20;
+                                end;
+                              qed by FIRST_X_ASSUM ((o) (K ALL_TAC) (check ((o) ((o) is_var rhs) concl))), part, part2, part3, fold, sufficient14;
+                            qed by SUBS, definition, result;
+                          qed by ONCE_REWRITE_TAC [MINIMAL], sufficient13;
+                        qed by GEN_REWRITE_TAC I [MESON [] `(!x. P x) <=> ~(?x. ~P x)`], part, part2, part3, sufficient12;
                       qed by REWRITE_TAC [FUN_EQ_THM], sufficient11;
                     qed by REWRITE_TAC [canonical; IN_ELIM_THM], sufficient10;
                   end;
-                qed by MAP_EVERY X_GEN_TAC [parse_term "s:num->bool"; parse_term "t:num->bool"], sufficient9;
+                qed by MAP_EVERY X_GEN_TAC [`s:num->bool`; `t:num->bool`], sufficient9;
               qed by REWRITE_TAC [IN_UNIV], sufficient8;
             qed by REWRITE_TAC [le_c], sufficient7;
           qed by POP_ASSUM (K ALL_TAC), hyp, sufficient6;
         qed by ASM_REWRITE_TAC [], hyp, sufficient5;
-      qed by TRANS_TAC CARD_LE_TRANS (parse_term "UNIV:real->bool"), hyp, sufficient4;
+      qed by TRANS_TAC CARD_LE_TRANS `UNIV:real->bool`, hyp, sufficient4;
     qed by REWRITE_TAC [countable], sufficient3;
   qed by REWRITE_TAC [CONTRAPOS_THM], sufficient2;
 qed by MP_TAC UNCOUNTABLE_CANONICAL, sufficient;
