@@ -1,385 +1,54 @@
 selector	producer	independent_checker	run	detail
-@binding:Arithmetic/arithprov.ml:101:4:FORM_LEMMA1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:112:4:FORM_LEMMA2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:120:4:FORM_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:147:4:ISAFTERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:169:4:FREETERM_LEMMA1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:176:4:FREETERM_LEMMA2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:189:4:FREETERM_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:228:4:ISAFFORM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:271:4:FREEFORM_LEMMA1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:279:4:FREEFORM_LEMMA2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:27:4:ALLN:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:299:4:FREEFORM_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:349:4:GTERM_CASES_ALT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:353:4:GFORM_CASES_ALT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:360:4:AXIOM_FORMULA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:369:4:AXIOM_THM_STRONG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:390:4:PROV_LEMMA1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:414:4:PROV_LEMMA2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:419:4:PROV_THM_STRONG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:429:4:PROV_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
 @binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_term1; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:439:4:FV_TERM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTC")
 @binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY_RTC computes this theorem after declaring arith_term; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:445:4:FV_TERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTC")
 @binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_form1; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:452:4:FV_FORM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTC")
 @binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY_RTC computes this theorem after declaring arith_form; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:458:4:FV_FORM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTC")
 @binding:Arithmetic/arithprov.ml:462:20:ARITH_FREETERM1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:462:20:ARITH_FREETERM1:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_freeterm1; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:465:4:FV_FREETERM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:462:20:ARITH_FREETERM1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTCP")
 @binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY_RTCP computes this theorem after declaring arith_freeterm; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:472:4:FV_FREETERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTCP")
 @binding:Arithmetic/arithprov.ml:476:20:ARITH_FREEFORM1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:476:20:ARITH_FREEFORM1:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_freeform1; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:479:4:FV_FREEFORM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:476:20:ARITH_FREEFORM1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTCP")
 @binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY_RTCP computes this theorem after declaring arith_freeform; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:486:4:FV_FREEFORM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY_RTCP")
 @binding:Arithmetic/arithprov.ml:490:16:ARITH_AXIOM:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:490:16:ARITH_AXIOM:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_axiom; replay requires its existing definition")
-@binding:Arithmetic/arithprov.ml:494:4:FV_AXIOM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:490:16:ARITH_AXIOM:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
+@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/arithprov.ml:503:4:arith_prov1:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
-@binding:Arithmetic/arithprov.ml:508:4:ARITH_PROV1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:519:4:FV_PROV1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:529:4:ARITH_PROV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:539:4:FV_PROV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:547:4:PROV_DEFINABLE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:54:4:TERM_LEMMA1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:565:4:GODEL_CRUDE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:61:4:TERM_LEMMA2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/arithprov.ml:66:4:TERM_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:101:4:PSEQ_BOUND:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:117:4:RELPOW_LEMMA_1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:14:4:NPAIR_NONZERO:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:18:4:NPAIR_INJ_LEMMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:203:4:RELPOW_LEMMA_2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:250:4:RELPOW_LEMMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:269:4:RTC_SIGMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:26:4:NPAIR_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:304:4:ARITH_PAIR:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:308:4:FVT_PAIR:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:39:4:NPAIR_LT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/arithprov.ml:503:4:arith_prov1:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:431:18:ARITH_DIVIDES:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:431:18:ARITH_DIVIDES:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_divides; replay requires its existing definition")
-@binding:Arithmetic/definability.ml:434:4:FV_DIVIDES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/definability.ml:431:18:ARITH_DIVIDES:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:438:16:ARITH_PRIME:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:438:16:ARITH_PRIME:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_prime; replay requires its existing definition")
-@binding:Arithmetic/definability.ml:441:4:FV_PRIME:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/definability.ml:438:16:ARITH_PRIME:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:445:19:ARITH_PRIMEPOW:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:445:19:ARITH_PRIMEPOW:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_primepow; replay requires its existing definition")
-@binding:Arithmetic/definability.ml:448:4:FV_PRIMEPOW:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/definability.ml:445:19:ARITH_PRIMEPOW:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:452:14:ARITH_RTC:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:452:14:ARITH_RTC:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_rtc; replay requires its existing definition")
-@binding:Arithmetic/definability.ml:458:4:FV_RTC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:468:12:__miz3_local_20525:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:487:4:RTCP_SIGMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/definability.ml:452:14:ARITH_RTC:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:490:15:ARITH_RTCP:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/definability.ml:490:15:ARITH_RTCP:0	source_failed		runs/repair-wave-76-arithmetic-defining-returns/definition-generators/	Failure("OBJECTIFY computes this theorem after declaring arith_rtcp; replay requires its existing definition")
-@binding:Arithmetic/definability.ml:497:4:ARITH_RTC_PARAMETRIZED:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:499:4:FV_RTCP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:505:12:__miz3_local_21979:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:528:4:PRIMREC_SIGMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:54:4:divides_DELTA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:550:4:ARITH_PRIMRECSTEP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:561:4:FV_PRIMRECSTEP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:575:4:ARITH_PRIMREC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:590:4:FV_PRIMREC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:64:4:prime_DELTA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:71:4:primepow_DELTA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:89:4:PSEQ_SPLIT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/definability.ml:97:4:PSEQ_1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:103:4:iff_imp1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:107:4:iff_imp2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:111:4:imp_antisym:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:115:4:add_assum:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:119:4:imp_refl:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:123:4:imp_add_assum:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:127:4:imp_unduplicate:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:131:4:imp_trans:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:135:4:imp_swap:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:139:4:imp_trans_chain_2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:144:4:imp_trans_th:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:148:4:imp_add_concl:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:152:4:imp_trans2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:156:4:imp_swap_th:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:15:4:axiom_addimp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:160:4:contrapos:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:164:4:imp_truefalse:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:168:4:imp_insert:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:172:4:imp_mono_th:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:176:4:ex_falso:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:180:4:imp_contr:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:184:4:imp_contrf:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:191:4:contrad:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:195:4:bool_cases:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:199:4:imp_false_rule:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:19:4:axiom_distribimp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:205:4:imp_true_rule:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:210:4:truth:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:214:4:and_left:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:219:4:and_right:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:224:4:and_pair:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:229:4:META_AND:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:233:4:shunt:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:237:4:ante_conj:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:23:4:axiom_doubleneg:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:241:4:not_not_false:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:245:4:iff_sym:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:249:4:iff_trans:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:253:4:not_not:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:258:4:contrapos_eq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:262:4:or_left:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:266:4:or_right:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:270:4:ante_disj:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:277:4:iff_def:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:27:4:axiom_allimp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:282:4:iff_refl:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:290:4:eq_sym:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:294:4:icongruence_general:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:309:4:icongruence:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:314:4:icongruence_var:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:31:4:axiom_impall:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:323:4:gen_right:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:328:4:genimp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:332:4:eximp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:337:4:exists_imp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:356:4:subspec:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:35:4:axiom_existseq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:361:4:subalpha:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:392:4:COMPLEXITY_FORMSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:397:4:isubst_general:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:39:4:axiom_eqrefl:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:43:4:axiom_funcong:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:49:4:axiom_predcong:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:518:4:isubst:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:523:4:isubst_var:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:527:4:alpha:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:552:4:VARS_FINITE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:557:4:FV_SUBSET_VARS:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:55:4:axiom_iffimp1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:563:4:TERMSUBST_TWICE_GENERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:572:4:TERMSUBST_TWICE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:578:4:FORMSUBST_TWICE_GENERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:59:4:axiom_iffimp2:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:63:4:axiom_impiff:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:643:4:FORMSUBST_TWICE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:656:4:ispec_lemma:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:663:4:ispec:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:67:4:axiom_true:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:683:4:spec:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:687:4:spec_var:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:693:4:instantiation:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:71:4:axiom_not:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:75:4:axiom_and:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:766:4:PROVES_MONO:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:772:4:DEDUCTION_LEMMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:782:4:DEDUCTION:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:791:4:eq_trans:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:796:4:spec_right:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:79:4:axiom_or:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:800:4:eq_trans_rule:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:804:4:eq_sym_rule:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:808:4:allimp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:812:4:alliff:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:816:4:exiff:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:820:4:cong_suc:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:824:4:cong_add:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:828:4:cong_mul:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:832:4:cong_eq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:837:4:cong_le:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:83:4:axiom_exists:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:842:4:cong_lt:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:847:4:iexists:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:855:4:exists_intro:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:859:4:impex:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:867:4:ichoose:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:875:4:eq_trans_imp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:87:4:assume:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:915:4:TERMSUBST_NUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:91:4:modusponens:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/derived.ml:95:4:gen:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:101:4:VALMOD_VALMOD_BASIC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:106:4:VALMOD_REPEAT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:110:4:FORALL_VALMOD:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:114:4:VALMOD_SWAP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:119:4:VALMOD_TRIVIAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:132:4:ASSIGN:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:136:4:ASSIGN_TRIV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:165:4:FVT_FINITE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:170:4:FV_FINITE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:217:4:TERMVAL_VALUATION:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:21:4:term_CASES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:224:4:HOLDS_VALUATION:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:235:4:TERMVAL_VALMOD_OTHER:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:239:4:HOLDS_VALMOD_OTHER:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:23:4:term_DISTINCT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:247:4:AXIOMS_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:25:4:term_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:277:4:THEOREMS_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:289:4:MAX_SYM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:293:4:MAX_ASSOC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:303:4:SETMAX_LEMMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:314:4:SETMAX_MEMBER:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:325:4:SETMAX_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:333:4:SETMAX_UNION:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:348:4:VARIANT_FINITE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:353:4:VARIANT_THM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:357:4:NOT_IN_VARIANT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:372:4:TERMVAL_TERMSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:377:4:TERMSUBST_TERMSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:382:4:TERMSUBST_TRIV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:386:4:TERMSUBST_EQ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:392:4:TERMSUBST_FVT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:398:4:TERMSUBST_ASSIGN:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:404:4:TERMSUBST_TRIVIAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:432:4:FORMSUBST_PROPERTIES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:459:4:FORMSUBST_FV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:463:4:HOLDS_FORMSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:467:4:FORMSUBST_EQ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:488:4:FORMSUBST_TRIV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:497:4:FORMSUBST_TRIVIAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:508:4:SAFE_FOR_V:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:512:4:SAFE_FOR_VALMOD:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:517:4:SAFE_FOR_ASSIGN:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:521:4:FORMSUBST_SAFE_FOR:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:536:4:FV_QSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:540:4:HOLDS_QSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:54:4:form_CASES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:557:4:TERMVAL_NUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:561:4:FVT_NUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:56:4:form_DISTINCT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:58:4:form_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:93:4:VALMOD:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/fol.ml:97:4:VALMOD_BASIC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:167:4:SIGMAPI_CLAUSES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:205:4:SIGMAPI_FORMSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:258:4:SIGMAPI_DIVIDES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:262:4:SIGMAPI_PRIME:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:266:4:SIGMAPI_PRIMEPOW:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:270:4:SIGMAPI_RTC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:280:4:SIGMAPI_RTCP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:290:4:SIGMAPI_TERM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:294:4:SIGMAPI_TERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:298:4:SIGMAPI_FORM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:302:4:SIGMAPI_FORM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:306:4:SIGMAPI_FREETERM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:310:4:SIGMAPI_FREETERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:314:4:SIGMAPI_FREEFORM1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:318:4:SIGMAPI_FREEFORM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:322:4:SIGMAPI_AXIOM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:327:4:SIGMAPI_PROV1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:331:4:SIGMAPI_PROV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:335:4:SIGMAPI_PRIMRECSTEP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:340:4:SIGMAPI_PRIMREC:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:345:5:SIGMAPI_GNUMERAL1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:349:4:SIGMAPI_GNUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:354:4:SIGMAPI_QSUBST:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:358:4:SIGMAPI_QDIAG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:362:4:SIGMAPI_DIAGONALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:367:4:SIGMAPI_FIXPOINT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:37:4:SIGMAPI_PROP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:382:4:FV_HSENTENCE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:388:4:FV_GSENTENCE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:392:4:SIGMAPI_HSENTENCE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:396:4:SIGMAPI_GSENTENCE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:404:4:HSENTENCE_FIX_STRONG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:415:4:HSENTENCE_FIX:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:421:4:GSENTENCE_FIX:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:444:4:CONSISTENT_ALT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:452:4:DEFINABLE_BY_ONEVAR:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:465:4:CLOSED_NOT_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:470:4:G1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:512:4:COMPLETE_SOUND_SENTENCE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:523:4:G1_TRAD:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:64:4:SIGMAPI_MONO_LEMMA:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:75:4:SIGMAPI_REV_EXISTS:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:84:4:SIGMAPI_REV_FORALL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/godel.ml:93:4:SIGMAPI_CLAUSES_CODE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/definability.ml:490:15:ARITH_RTCP:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: OBJECTIFY")
 @binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	source_failed		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	Failure("unsupported HOL theorem expression: itlist")
-@binding:Arithmetic/sigmacomplete.ml:124:4:false_imp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:126:4:true_imp:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:135:4:suc_inj_eq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:139:4:suc_le_eq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:152:4:le_iff_lt:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:158:4:suc_lt_eq:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:162:4:not_suc_eq_0:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:172:4:not_suc_le_0:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:190:4:not_lt_0:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:198:4:add_0_right:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:203:4:ATOM_EQ_FALSE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:14:num_cases:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:25:add_0:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:32:add_suc:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:41:mul_0:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:48:mul_suc:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:57:le_def:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:5:suc_inj:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:20:65:lt_def:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:213:4:ATOM_LE_FALSE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:219:4:ATOM_LT_FALSE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:226:4:ATOM_EQ_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:230:4:ATOM_LE_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:243:4:ATOM_LT_TRUE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:24:4:suc_inj':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:254:4:FORMSUBST_FORMSUBST_SAME_NONE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:284:4:num_cases_rule:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:28:4:num_cases':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	source_failed		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	Failure("unsupported HOL theorem expression: itlist")
 @binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	1800s
-@binding:Arithmetic/sigmacomplete.ml:570:4:G1_ROBINSON:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:57:4:add_0':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:609:4:TRUE_GENERALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:616:4:PROVABLE_GENERALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:61:4:add_suc':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:622:4:FV_GENERALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:628:4:CLOSED_CLOSURE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:633:4:TRUE_CLOSURE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:637:4:PROVABLE_CLOSURE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:641:4:DEFINABLE_DEFINABLE_BY:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:645:4:DEFINABLE_ONEVAR:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:656:4:CLOSED_TRUE_OR_FALSE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:65:4:mul_0':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:661:4:SEMCOMPLETE_IMP_COMPLETE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:665:4:SOUND_CLOSED:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:670:4:SOUND_IMP_CONSISTENT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:676:4:SEMCOMPLETE_SOUND_EQ_CONSISTENT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:69:4:mul_suc':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:73:4:lt_def':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:81:4:SIGMA1_COMPLETE_ADD:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:86:4:SIGMA1_COMPLETE_MUL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/sigmacomplete.ml:96:4:SIGMA1_COMPLETE_TERM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:110:4:GFORM_CASES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:150:4:ARITH_GNUMERAL1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:157:4:FV_GNUMERAL1:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:164:4:ARITH_GNUMERAL1':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:172:4:FV_GNUMERAL1':0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:17:4:NUMBER_DENUMBER:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:182:4:ARITH_GNUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:196:4:FV_GNUMERAL:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:220:4:QDIAG_FV:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:224:4:HOLDS_QDIAG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:228:4:ARITH_QDIAG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:237:4:FV_QDIAG:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:256:4:FV_DIAGONALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:25:4:NUMBER_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:270:4:ARITH_DIAGONALIZE:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:298:4:FV_FIXPOINT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:29:4:NUMBER_SURJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:304:4:HOLDS_FIXPOINT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:314:4:HOLDS_IFF_FIXPOINT:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:320:4:CARNAP:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:336:4:TARSKI_THEOREM:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:62:4:GTERM_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:74:4:GFORM_INJ:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
-@binding:Arithmetic/tarski.ml:97:4:GTERM_CASES:0	checked		runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/	source-and-reader-grammar
+@binding:Arithmetic/sigmacomplete.ml:331:4:SIGMAPI1_COMPLETE:0	timeout		runs/repair-wave-94-arithmetic-independent/arithmetic-independent/	1800s
 @binding:Model/syntax.ml:554:4:INST_CORE_EXISTS:0	check_failed		runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/	header=true errors=4,0,0
 @binding:Rqe/asym.ml:1007:4:lem:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")
 @binding:Rqe/asym.ml:1043:4:NONCONSTANT_LENGTH:0	source_failed		runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/	Failure("unsupported HOL theorem expression: prove_by_refinement")

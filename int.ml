@@ -12379,226 +12379,69 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let INT_REM_REM_POW_MIN = Miz3_inline.prove
  (`!x p m n. x rem (p pow m) rem (p pow n) = x rem (p pow MIN m n)`,
-  ("@binding:int.ml:2357:4:INT_REM_REM_POW_MIN:0", {miz|!(x:int) (p:int) (m:num) (n:num).
-    (x:int) rem
-    (int_pow:int->num->int) (p:int) (m:num) rem
-    (int_pow:int->num->int) (p:int) (n:num) =
-    (x:int) rem
-    (int_pow:int->num->int) (p:int)
-    ((MIN:num->num->num) (m:num) (n:num)) [1]
+  ("@binding:int.ml:2357:4:INT_REM_REM_POW_MIN:0", {miz|forall x p m n. x rem p pow m rem p pow n = x rem p pow MIN m n
 proof
   let x p be int;
   let m n be num;
-  (x:int) = (int_of_num:num->int)0
-  ==> (x:int) rem
-      (int_pow:int->num->int) (p:int) (m:num) rem
-      (int_pow:int->num->int) (p:int) (n:num) =
-      (x:int) rem
-      (int_pow:int->num->int) (p:int)
-      ((MIN:num->num->num) (m:num) (n:num)) [2]
-  proof
-    assume (x:int) = (int_of_num:num->int)0 [3];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [INT_REM_ZERO]),3;
-  ~((x:int) = (int_of_num:num->int)0)
-  ==> (x:int) rem
-      (int_pow:int->num->int) (p:int) (m:num) rem
-      (int_pow:int->num->int) (p:int) (n:num) =
-      (x:int) rem
-      (int_pow:int->num->int) (p:int)
-      ((MIN:num->num->num) (m:num) (n:num)) [4]
-  proof
-    assume ~((x:int) = (int_of_num:num->int)0) [5];
-    (p:int) = (int_of_num:num->int)0
-    ==> (x:int) rem
-        (int_pow:int->num->int) (p:int) (m:num) rem
-        (int_pow:int->num->int) (p:int) (n:num) =
-        (x:int) rem
-        (int_pow:int->num->int) (p:int)
-        ((MIN:num->num->num) (m:num) (n:num)) [6]
-    proof
-      assume (p:int) = (int_of_num:num->int)0 [7];
-      (n:num) = 0
-      ==> (m:num) = 0
-      ==> (x:int) rem
-          (if (m:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) rem
-          (if (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) =
-          (x:int) rem
-          (if (m:num) = 0 \/ (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) [8]
+  cases;
+  suppose x = &0 [case_hyp];
+  qed by ASM_REWRITE_TAC [INT_REM_ZERO], case_hyp;
+  suppose ~(x = &0) [case_hyp2];
+    cases;
+    suppose p = &0 [case_hyp3];
+      x rem (if m = 0 then &1 else &0) rem (if n = 0 then &1 else &0) =
+      x rem (if m = 0 \/ n = 0 then &1 else &0) [sufficient]
       proof
-        assume (n:num) = 0 [9];
-        assume (m:num) = 0 [10];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [INT_REM_0; INT_REM_1]),5,7,10,9;
-      ~((n:num) = 0)
-      ==> (m:num) = 0
-      ==> (x:int) rem
-          (if (m:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) rem
-          (if (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) =
-          (x:int) rem
-          (if (m:num) = 0 \/ (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) [11]
+        cases;
+        suppose m = 0 [case_hyp4];
+          cases;
+          suppose n = 0 [case_hyp5];
+          qed by ASM_REWRITE_TAC [INT_REM_0; INT_REM_1], case_hyp5;
+          suppose ~(n = 0) [case_hyp6];
+          qed by ASM_REWRITE_TAC [INT_REM_0; INT_REM_1], case_hyp6;
+        end;
+        suppose ~(m = 0) [case_hyp7];
+          cases;
+          suppose n = 0 [case_hyp8];
+          qed by ASM_REWRITE_TAC [INT_REM_0; INT_REM_1], case_hyp8;
+          suppose ~(n = 0) [case_hyp9];
+          qed by ASM_REWRITE_TAC [INT_REM_0; INT_REM_1], case_hyp9;
+        end;
+      end;
+    qed by ASM_REWRITE_TAC
+      [INT_POW_ZERO; ARITH_RULE (parse_term "MIN a b = 0 <=> a = 0 \\/ b = 0")], case_hyp2, case_hyp3, sufficient;
+    suppose ~(p = &0) [case_hyp10];
+      x rem p pow m rem p pow n = x rem p pow (if n <= m then n else m) [sufficient2]
       proof
-        assume ~((n:num) = 0) [12];
-        assume (m:num) = 0 [13];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [INT_REM_0; INT_REM_1]),5,7,13,12;
-      (n:num) = 0
-      ==> ~((m:num) = 0)
-      ==> (x:int) rem
-          (if (m:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) rem
-          (if (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) =
-          (x:int) rem
-          (if (m:num) = 0 \/ (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) [14]
-      proof
-        assume (n:num) = 0 [15];
-        assume ~((m:num) = 0) [16];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [INT_REM_0; INT_REM_1]),5,7,16,15;
-      ~((n:num) = 0)
-      ==> ~((m:num) = 0)
-      ==> (x:int) rem
-          (if (m:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) rem
-          (if (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) =
-          (x:int) rem
-          (if (m:num) = 0 \/ (n:num) = 0
-           then (int_of_num:num->int)1
-           else (int_of_num:num->int)0) [17]
-      proof
-        assume ~((n:num) = 0) [18];
-        assume ~((m:num) = 0) [19];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [INT_REM_0; INT_REM_1]),5,7,19,18;
-      (x:int) rem
-      (if (m:num) = 0
-       then (int_of_num:num->int)1
-       else (int_of_num:num->int)0) rem
-      (if (n:num) = 0
-       then (int_of_num:num->int)1
-       else (int_of_num:num->int)0) =
-      (x:int) rem
-      (if (m:num) = 0 \/ (n:num) = 0
-       then (int_of_num:num->int)1
-       else (int_of_num:num->int)0) [20]
-        by MIZ3_HOL_BRANCHES [""; ""] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "m = 0"; parse_term "n = 0"]),5,7,8,11,14,17;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC
-  [INT_POW_ZERO; ARITH_RULE (parse_term "MIN a b = 0 <=> a = 0 \\/ b = 0")]),5,7,20;
-    ~((p:int) = (int_of_num:num->int)0)
-    ==> (x:int) rem
-        (int_pow:int->num->int) (p:int) (m:num) rem
-        (int_pow:int->num->int) (p:int) (n:num) =
-        (x:int) rem
-        (int_pow:int->num->int) (p:int)
-        ((MIN:num->num->num) (m:num) (n:num)) [21]
-    proof
-      assume ~((p:int) = (int_of_num:num->int)0) [22];
-      (n:num) <= (m:num)
-      ==> (x:int) rem
-          (int_pow:int->num->int) (p:int) (m:num) rem
-          (int_pow:int->num->int) (p:int) (n:num) =
-          (x:int) rem (int_pow:int->num->int) (p:int) (n:num) [23]
-      proof
-        assume (n:num) <= (m:num) [24];
-        !(d:num).
-            (x:int) rem
-            (int_pow:int->num->int) (p:int) ((n:num) + (d:num)) rem
-            (int_pow:int->num->int) (p:int) (n:num) =
-            (x:int) rem (int_pow:int->num->int) (p:int) (n:num) [25]
-        proof
-          let d be num;
-        qed
-          by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [INT_POW_ADD; INT_REM_REM_MUL]),5,22;
-        (x:int) rem
-        (int_pow:int->num->int) (p:int) (m:num) rem
-        (int_pow:int->num->int) (p:int) (n:num) =
-        (x:int) rem (int_pow:int->num->int) (p:int) (n:num) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (GEN_REWRITE_RULE I [LE_EXISTS]))),5,22,24,25;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,22,24,26;
-      ~((n:num) <= (m:num))
-      ==> (x:int) rem
-          (int_pow:int->num->int) (p:int) (m:num) rem
-          (int_pow:int->num->int) (p:int) (n:num) =
-          (x:int) rem (int_pow:int->num->int) (p:int) (m:num) [27]
-      proof
-        assume ~((n:num) <= (m:num)) [28];
-        (m:num) < (n:num)
-        ==> (x:int) rem
-            (int_pow:int->num->int) (p:int) (m:num) rem
-            (int_pow:int->num->int) (p:int) (n:num) =
-            (x:int) rem (int_pow:int->num->int) (p:int) (m:num) [29]
-        proof
-          assume (m:num) < (n:num) [30];
-          (int_le:int->int->bool) ((int_of_num:num->int)1)
-          ((int_abs:int->int) (p:int)) [31]
-            by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_INT_ARITH_TAC),5,22,30;
-          (int_le:int->int->bool) ((int_of_num:num->int)1)
-          ((int_abs:int->int) (p:int)) /\
-          (m:num) <= (n:num) [32]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [LT_IMP_LE]),5,22,30,31;
-          (int_le:int->int->bool)
-          ((int_pow:int->num->int) ((int_abs:int->int) (p:int))
-          (m:num))
-          ((int_pow:int->num->int) ((int_abs:int->int) (p:int))
-          (n:num)) [33]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_POW_MONO),5,22,30,32;
-          ~((int_pow:int->num->int) (p:int) (m:num) =
-            (int_of_num:num->int)0) /\
-          (int_le:int->int->bool)
-          ((int_abs:int->int)
-          ((int_pow:int->num->int) (p:int) (m:num)))
-          ((int_abs:int->int)
-          ((int_pow:int->num->int) (p:int) (n:num))) [34]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [INT_POW_EQ_0; INT_ABS_POW]),5,22,30,33;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC INT_REM_REM_LE),5,22,30,34;
-        (x:int) rem
-        (int_pow:int->num->int) (p:int) (m:num) rem
-        (int_pow:int->num->int) (p:int) (n:num) =
-        (x:int) rem (int_pow:int->num->int) (p:int) (m:num) [35]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [NOT_LE])),5,22,28,29;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),5,22,28,35;
-      (x:int) rem
-      (int_pow:int->num->int) (p:int) (m:num) rem
-      (int_pow:int->num->int) (p:int) (n:num) =
-      (x:int) rem
-      (int_pow:int->num->int) (p:int)
-      (if (n:num) <= (m:num) then (n:num) else (m:num)) [36]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (COND_CASES_TAC),5,22,23,27;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ARITH_RULE (parse_term "MIN m n = if n <= m then n else m")]),5,22,36;
-    (x:int) rem
-    (int_pow:int->num->int) (p:int) (m:num) rem
-    (int_pow:int->num->int) (p:int) (n:num) =
-    (x:int) rem
-    (int_pow:int->num->int) (p:int)
-    ((MIN:num->num->num) (m:num) (n:num)) [37]
-      by MIZ3_HOL_BRANCHES [""] 2 (ASM_CASES_TAC (parse_term "p:int = &0")),5,6,21;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [INT_REM_ZERO]),5,37;
-qed
-  by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "x:int = &0")),2,4;
+        now [first]
+          assume n <= m [hyp];
+          thus x rem p pow m rem p pow n = x rem p pow n
+          proof
+            now [sufficient3]
+              let d be num;
+              thus x rem p pow (n + d) rem p pow n = x rem p pow n by REWRITE_TAC [INT_POW_ADD; INT_REM_REM_MUL];
+            end;
+          qed by FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (GEN_REWRITE_RULE I [LE_EXISTS])), case_hyp2, case_hyp10, hyp, sufficient3;
+        end;
+        now [second]
+          assume ~(n <= m) [hyp2];
+          thus x rem p pow m rem p pow n = x rem p pow m
+          proof
+            now [sufficient4]
+              assume m < n [hyp3];
+              thus x rem p pow m rem p pow n = x rem p pow m
+              proof
+                &1 <= abs p /\ m <= n [sufficient7] by (ASM_SIMP_TAC [LT_IMP_LE] THEN ASM_INT_ARITH_TAC), case_hyp2, case_hyp10, hyp3;
+                abs p pow m <= abs p pow n [sufficient6] by MATCH_MP_TAC INT_POW_MONO, sufficient7;
+                ~(p pow m = &0) /\ abs (p pow m) <= abs (p pow n) [sufficient5] by ASM_REWRITE_TAC [INT_POW_EQ_0; INT_ABS_POW], case_hyp2, case_hyp10, hyp3, sufficient6;
+              qed by MATCH_MP_TAC INT_REM_REM_LE, sufficient5;
+            end;
+          qed by RULE_ASSUM_TAC (REWRITE_RULE [NOT_LE]), case_hyp2, case_hyp10, hyp2, sufficient4;
+        end;
+      qed by COND_CASES_TAC, case_hyp2, case_hyp10, first, second;
+    qed by REWRITE_TAC [ARITH_RULE (parse_term "MIN m n = if n <= m then n else m")], sufficient2;
+  end;
+end;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

@@ -1277,104 +1277,46 @@ end;
 
 let COPRIME = Miz3_inline.prove
  (`!a b. coprime(a,b) <=> !d. d divides a /\ d divides b <=> d = 1`,
-  ("@binding:Library/prime.ml:402:4:COPRIME:0", {miz|!(a:num) (b:num).
-    (num_coprime:num#num->bool) ((a:num),(b:num)) =
-    (!(d:num).
-         ((num_divides:num->num->bool) (d:num) (a:num) /\
-          (num_divides:num->num->bool) (d:num) (b:num)) =
-         (d:num) =
-         1) [1]
+  ("@binding:Library/prime.ml:402:4:COPRIME:0", {miz|forall a b.
+    coprime (a,b) <=> (forall d. d divides a /\ d divides b <=> d = 1)
 proof
   let a b be num;
-  !(d:num).
-      (num_divides:num->num->bool) (d:num) (b:num)
-      ==> (num_divides:num->num->bool) (d:num) (a:num)
-      ==> (!(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1)
-      ==> (d:num) = 1 [2]
+  (forall d. d divides a /\ d divides b ==> d = 1) <=>
+  (forall d. d divides a /\ d divides b <=> d = 1) [sufficient]
   proof
-    let d be num;
-    assume (num_divides:num->num->bool) (d:num) (b:num) [3];
-    assume (num_divides:num->num->bool) (d:num) (a:num) [4];
-    assume !(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1 [5];
-    (num_divides:num->num->bool) (d:num) (a:num) /\
-    (num_divides:num->num->bool) (d:num) (b:num) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_REWRITE_TAC []),5,4,3;
-    (d:num) = 1 [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [DIVIDES_1]),5,4,3,7;
-  !(d:num).
-      (d:num) = 1
-      ==> (!(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1)
-      ==> (num_divides:num->num->bool) (d:num) (a:num) [8]
-  proof
-    let d be num;
-    assume (d:num) = 1 [9];
-    assume !(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1 [10];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [DIVIDES_1]),10,9;
-  !(d:num).
-      (d:num) = 1
-      ==> (!(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1)
-      ==> (num_divides:num->num->bool) (d:num) (b:num) [11]
-  proof
-    let d be num;
-    assume (d:num) = 1 [12];
-    assume !(d:num).
-               (num_divides:num->num->bool) (d:num) (a:num) /\
-               (num_divides:num->num->bool) (d:num) (b:num)
-               ==> (d:num) = 1 [13];
-  qed by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [DIVIDES_1]),13,12;
-  !(d:num).
-      (num_divides:num->num->bool) (d:num) (b:num)
-      ==> (num_divides:num->num->bool) (d:num) (a:num)
-      ==> (!(d:num).
-               ((num_divides:num->num->bool) (d:num) (a:num) /\
-                (num_divides:num->num->bool) (d:num) (b:num)) =
-               (d:num) =
-               1)
-      ==> (d:num) = 1 [14]
-  proof
-    let d be num;
-    assume (num_divides:num->num->bool) (d:num) (b:num) [15];
-    assume (num_divides:num->num->bool) (d:num) (a:num) [16];
-    assume !(d:num).
-               ((num_divides:num->num->bool) (d:num) (a:num) /\
-                (num_divides:num->num->bool) (d:num) (b:num)) =
-               (d:num) =
-               1 [17];
-    (num_divides:num->num->bool) (d:num) (a:num) /\
-    (num_divides:num->num->bool) (d:num) (b:num) [18]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),17,16,15,16,15;
-    (d:num) = 1 [19]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) ((o) CONV_TAC REWR_CONV) GSYM)),17,16,15,18;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [DIVIDES_1]),17,16,15,19;
-  (!(d:num).
-       (num_divides:num->num->bool) (d:num) (a:num) /\
-       (num_divides:num->num->bool) (d:num) (b:num)
-       ==> (d:num) = 1) =
-  (!(d:num).
-       ((num_divides:num->num->bool) (d:num) (a:num) /\
-        (num_divides:num->num->bool) (d:num) (b:num)) =
-       (d:num) =
-       1) [20]
-    by MIZ3_HOL_BRANCHES [] 4 (REPEAT (orelse_ EQ_TAC STRIP_TAC)),2,8,11,14;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [coprime]),20;
+    now [branch]
+      let d be num;
+      assume forall d. d divides a /\ d divides b ==> d = 1 [hyp];
+      assume d divides a [hyp2];
+      assume d divides b [hyp3];
+      thus d = 1 by (FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3;
+    end;
+    now [branch2]
+      let d be num;
+      assume d = 1 [hyp5];
+      thus d divides a by ASM_REWRITE_TAC [DIVIDES_1], hyp5;
+    end;
+    now [branch3]
+      let d be num;
+      assume d = 1 [hyp7];
+      thus d divides b by ASM_REWRITE_TAC [DIVIDES_1], hyp7;
+    end;
+    now [branch4]
+      let d be num;
+      assume forall d. d divides a /\ d divides b <=> d = 1 [hyp8];
+      assume d divides a [hyp9];
+      assume d divides b [hyp10];
+      thus d = 1
+      proof
+        d divides a /\ d divides b [sufficient2]
+        proof
+          thus d divides a by ASM_REWRITE_TAC [], hyp9;
+          thus d divides b by ASM_REWRITE_TAC [], hyp10;
+        end;
+      qed by FIRST_ASSUM ((o) ((o) CONV_TAC REWR_CONV) GSYM), hyp8, hyp9, hyp10, sufficient2;
+    end;
+  qed by REPEAT (orelse_ EQ_TAC STRIP_TAC), branch, branch2, branch3, branch4;
+qed by REWRITE_TAC [coprime], sufficient;
 |miz}));;
 
 let COPRIME_GCD = Miz3_inline.prove
@@ -2688,138 +2630,51 @@ let COPRIME_PRIME_PRIME = Miz3_inline.prove
 let DIVIDES_PRIME_EXP_LE = Miz3_inline.prove
  (`!p q m n. prime p /\ prime q
              ==> ((p EXP m) divides (q EXP n) <=> m = 0 \/ p = q /\ m <= n)`,
-  ("@binding:Library/prime.ml:807:4:DIVIDES_PRIME_EXP_LE:0", {miz|!(p:num) (q:num) (m:num) (n:num).
-    (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-    ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-        ((q:num) EXP (n:num)) =
-        ((m:num) = 0 \/ (p:num) = (q:num) /\ (m:num) <= (n:num)) [1]
+  ("@binding:Library/prime.ml:807:4:DIVIDES_PRIME_EXP_LE:0", {miz|forall p q m n.
+    prime p /\ prime q
+    ==> (p EXP m divides q EXP n <=> m = 0 \/ p = q /\ m <= n)
 proof
   let p be num;
-  !(q:num) (m:num) (n:num).
-      (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-      ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-          ((q:num) EXP (n:num)) =
-          ((m:num) = 0 \/ (p:num) = (q:num) /\ (m:num) <= (n:num)) [2]
-  proof
-    let q be num;
-    (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-    ==> (num_divides:num->num->bool) ((p:num) EXP 0) ((q:num) EXP 0) =
-        (0 = 0 \/ (p:num) = (q:num) /\ 0 <= 0) [3]
-      by ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC];
-    !(n:num).
-        ((prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-         ==> (num_divides:num->num->bool) ((p:num) EXP 0)
-             ((q:num) EXP (n:num)) =
-             (0 = 0 \/ (p:num) = (q:num) /\ 0 <= (n:num)))
-        ==> (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-        ==> (num_divides:num->num->bool) ((p:num) EXP 0)
-            ((q:num) EXP (SUC:num->num) (n:num)) =
-            (0 = 0 \/ (p:num) = (q:num) /\ 0 <= (SUC:num->num) (n:num)) [4]
+  let q be num;
+  prime p /\ prime q
+  ==> (p EXP 0 divides q EXP 0 <=> 0 = 0 \/ p = q /\ 0 <= 0) [branch] by ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC];
+  now [branch2]
+    let n be num;
+    thus prime p /\ prime q
+    ==> (p EXP 0 divides q EXP SUC n <=> 0 = 0 \/ p = q /\ 0 <= SUC n) by ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC];
+  end;
+  now [branch3]
+    let m be num;
+    assume forall n.
+        prime p /\ prime q
+        ==> (p EXP m divides q EXP n <=> m = 0 \/ p = q /\ m <= n) [hyp2];
+    thus prime p /\ prime q
+    ==> (p EXP SUC m divides q EXP 0 <=> SUC m = 0 \/ p = q /\ SUC m <= 0) by (ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC] THEN MESON_TAC [PRIME_1; ARITH_RULE (parse_term "~(SUC m <= 0)")]), hyp2;
+  end;
+  now [branch4]
+    let m n be num;
+    assume forall n.
+        prime p /\ prime q
+        ==> (p EXP m divides q EXP n <=> m = 0 \/ p = q /\ m <= n) [hyp3];
+    assume prime p /\ prime q
+    ==> (p EXP SUC m divides q EXP n <=> SUC m = 0 \/ p = q /\ SUC m <= n) [hyp4];
+    thus prime p /\ prime q
+    ==> (p EXP SUC m divides q EXP SUC n <=>
+         SUC m = 0 \/ p = q /\ SUC m <= SUC n)
     proof
-      let n be num;
-      assume (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-             ==> (num_divides:num->num->bool) ((p:num) EXP 0)
-                 ((q:num) EXP (n:num)) =
-                 (0 = 0 \/ (p:num) = (q:num) /\ 0 <= (n:num)) [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC]),5;
-    !(m:num).
-        (!(n:num).
-             (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-             ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-                 ((q:num) EXP (n:num)) =
-                 ((m:num) = 0 \/
-                  (p:num) = (q:num) /\ (m:num) <= (n:num)))
-        ==> (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-        ==> (num_divides:num->num->bool)
-            ((p:num) EXP (SUC:num->num) (m:num))
-            ((q:num) EXP 0) =
-            ((SUC:num->num) (m:num) = 0 \/
-             (p:num) = (q:num) /\ (SUC:num->num) (m:num) <= 0) [6]
-    proof
-      let m be num;
-      assume !(n:num).
-                 (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-                 ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-                     ((q:num) EXP (n:num)) =
-                     ((m:num) = 0 \/
-                      (p:num) = (q:num) /\ (m:num) <= (n:num)) [7];
-      (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-      ==> ((p:num) = 1 /\ (p:num) EXP (m:num) = 1) =
-          ((p:num) = (q:num) /\ (SUC:num->num) (m:num) <= 0) [8]
-        by MIZ3_HOL_CONTEXT [""] (MESON_TAC [PRIME_1; ARITH_RULE (parse_term "~(SUC m <= 0)")]),7;
-    qed
-      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC]),7,8;
-    !(m:num) (n:num).
-        ((prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-         ==> (num_divides:num->num->bool)
-             ((p:num) EXP (SUC:num->num) (m:num))
-             ((q:num) EXP (n:num)) =
-             ((SUC:num->num) (m:num) = 0 \/
-              (p:num) = (q:num) /\ (SUC:num->num) (m:num) <= (n:num)))
-        ==> (!(n:num).
-                 (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-                 ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-                     ((q:num) EXP (n:num)) =
-                     ((m:num) = 0 \/
-                      (p:num) = (q:num) /\ (m:num) <= (n:num)))
-        ==> (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-        ==> (num_divides:num->num->bool)
-            ((p:num) EXP (SUC:num->num) (m:num))
-            ((q:num) EXP (SUC:num->num) (n:num)) =
-            ((SUC:num->num) (m:num) = 0 \/
-             (p:num) = (q:num) /\
-             (SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) [9]
-    proof
-      let m n be num;
-      assume (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-             ==> (num_divides:num->num->bool)
-                 ((p:num) EXP (SUC:num->num) (m:num))
-                 ((q:num) EXP (n:num)) =
-                 ((SUC:num->num) (m:num) = 0 \/
-                  (p:num) = (q:num) /\
-                  (SUC:num->num) (m:num) <= (n:num)) [10];
-      assume !(n:num).
-                 (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-                 ==> (num_divides:num->num->bool) ((p:num) EXP (m:num))
-                     ((q:num) EXP (n:num)) =
-                     ((m:num) = 0 \/
-                      (p:num) = (q:num) /\ (m:num) <= (n:num)) [11];
-      (p:num) = (q:num)
-      ==> (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-      ==> (num_divides:num->num->bool) ((p:num) * (p:num) EXP (m:num))
-          ((q:num) * (q:num) EXP (n:num)) =
-          ((p:num) = (q:num) /\
-           (SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) [12]
+      prime p /\ prime q
+      ==> (p * p EXP m divides q * q EXP n <=> p = q /\ SUC m <= SUC n) [sufficient]
       proof
-        assume (p:num) = (q:num) [13];
-      qed
-        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [DIVIDES_EXP_LE; PRIME_GE_2; GSYM (CONJUNCT2 EXP)]),11,10,13;
-      ~((p:num) = (q:num))
-      ==> (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-      ==> (num_divides:num->num->bool) ((p:num) * (p:num) EXP (m:num))
-          ((q:num) * (q:num) EXP (n:num)) =
-          ((p:num) = (q:num) /\
-           (SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) [14]
-      proof
-        assume ~((p:num) = (q:num)) [15];
-        (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-        ==> ~(num_divides:num->num->bool)
-             ((p:num) EXP (SUC:num->num) (m:num))
-             ((q:num) EXP (SUC:num->num) (n:num)) [16]
-          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [PRIME_DIVEXP; DIVIDES_PRIME_PRIME; EXP; DIVIDES_RMUL2]),11,10,15;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [DIVIDES_EXP_LE; PRIME_GE_2; GSYM (CONJUNCT2 EXP)]),11,10,15,16;
-      (prime:num->bool) (p:num) /\ (prime:num->bool) (q:num)
-      ==> (num_divides:num->num->bool) ((p:num) * (p:num) EXP (m:num))
-          ((q:num) * (q:num) EXP (n:num)) =
-          ((p:num) = (q:num) /\
-           (SUC:num->num) (m:num) <= (SUC:num->num) (n:num)) [17]
-        by MIZ3_HOL_BRANCHES [""; ""] 2 (ASM_CASES_TAC (parse_term "p:num = q")),11,10,12,14;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC]),11,10,17;
-  qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT INDUCT_TAC),3,4,6,9;
-qed by MIZ3_HOL_BRANCHES [] 1 (GEN_TAC),2;
+        cases;
+        suppose p = q [case_hyp];
+        qed by ASM_SIMP_TAC [DIVIDES_EXP_LE; PRIME_GE_2; GSYM (CONJUNCT2 EXP)], case_hyp;
+        suppose ~(p = q) [case_hyp2];
+          prime p /\ prime q ==> ~(p EXP SUC m divides q EXP SUC n) [sufficient2] by ASM_MESON_TAC [PRIME_DIVEXP; DIVIDES_PRIME_PRIME; EXP; DIVIDES_RMUL2], hyp3, hyp4, case_hyp2;
+        qed by ASM_SIMP_TAC [DIVIDES_EXP_LE; PRIME_GE_2; GSYM (CONJUNCT2 EXP)], hyp3, hyp4, case_hyp2, sufficient2;
+      end;
+    qed by ASM_SIMP_TAC [EXP; DIVIDES_1; DIVIDES_ONE; MULT_EQ_1; NOT_SUC], hyp3, hyp4, sufficient;
+  end;
+qed by REPEAT INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}));;
 
 let EQ_PRIME_EXP = Miz3_inline.prove
@@ -11708,62 +11563,20 @@ qed by (GEN_REWRITE_TAC RAND_CONV [EQ_SYM_EQ] THEN SIMP_TAC [GSYM LCM_UNIQUE; DI
 
 let MULT_LCM_GCD = Miz3_inline.prove
  (`!m n. lcm(m,n) * gcd(m,n) = m * n`,
-  ("@binding:Library/prime.ml:1958:4:MULT_LCM_GCD:0", {miz|!(m:num) (n:num).
-    (num_lcm:num#num->num) ((m:num),(n:num)) *
-    (num_gcd:num#num->num) ((m:num),(n:num)) =
-    (m:num) * (n:num) [1]
+  ("@binding:Library/prime.ml:1958:4:MULT_LCM_GCD:0", {miz|forall m n. lcm (m,n) * gcd (m,n) = m * n
 proof
   let m n be num;
-  (n:num) = 0
-  ==> (m:num) = 0
-  ==> (num_lcm:num#num->num) ((m:num),(n:num)) *
-      (num_gcd:num#num->num) ((m:num),(n:num)) =
-      (m:num) * (n:num) [2]
-  proof
-    assume (n:num) = 0 [3];
-    assume (m:num) = 0 [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES]),4,3;
-  ~((n:num) = 0)
-  ==> (m:num) = 0
-  ==> (num_lcm:num#num->num) ((m:num),(n:num)) *
-      (num_gcd:num#num->num) ((m:num),(n:num)) =
-      (m:num) * (n:num) [5]
-  proof
-    assume ~((n:num) = 0) [6];
-    assume (m:num) = 0 [7];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES]),7,6;
-  (n:num) = 0
-  ==> ~((m:num) = 0)
-  ==> (num_lcm:num#num->num) ((m:num),(n:num)) *
-      (num_gcd:num#num->num) ((m:num),(n:num)) =
-      (m:num) * (n:num) [8]
-  proof
-    assume (n:num) = 0 [9];
-    assume ~((m:num) = 0) [10];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES]),10,9;
-  ~((n:num) = 0)
-  ==> ~((m:num) = 0)
-  ==> (num_lcm:num#num->num) ((m:num),(n:num)) *
-      (num_gcd:num#num->num) ((m:num),(n:num)) =
-      (m:num) * (n:num) [11]
-  proof
-    assume ~((n:num) = 0) [12];
-    assume ~((m:num) = 0) [13];
-    (num_divides:num->num->bool)
-    ((num_gcd:num#num->num) ((m:num),(n:num)))
-    ((m:num) * (n:num)) [14]
-      by MIZ3_HOL_CONTEXT [""; ""] (CONV_TAC NUMBER_RULE),13,12;
-    (num_lcm:num#num->num) ((m:num),(n:num)) *
-    (num_gcd:num#num->num) ((m:num),(n:num)) =
-    (m:num) * (n:num) [15]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [lcm; MULT_EQ_0; GSYM DIVIDES_DIV_MULT]),13,12,14;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES]),13,12,15;
-qed
-  by MIZ3_HOL_BRANCHES [] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "m = 0"; parse_term "n = 0"]),2,5,8,11;
+  cases;
+  suppose m = 0 [case_hyp];
+  qed by ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES], case_hyp;
+  suppose ~(m = 0) [case_hyp2];
+    cases;
+    suppose n = 0 [case_hyp3];
+    qed by ASM_REWRITE_TAC [GCD_0; LCM_0; MULT_CLAUSES], case_hyp3;
+    suppose ~(n = 0) [case_hyp4];
+    qed by (ASM_REWRITE_TAC [lcm; MULT_EQ_0; GSYM DIVIDES_DIV_MULT] THEN CONV_TAC NUMBER_RULE), case_hyp2, case_hyp4;
+  end;
+end;
 |miz}));;
 
 let MULT_GCD_LCM = Miz3_inline.prove
@@ -12222,112 +12035,46 @@ qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "m = 0")),2,6;
 let LE_LCM = Miz3_inline.prove
  (`(!m n. m <= lcm(m,n) <=> n = 0 ==> m = 0) /\
    (!m n. n <= lcm(m,n) <=> m = 0 ==> n = 0)`,
-  ("@binding:Library/prime.ml:2031:4:LE_LCM:0", {miz|(!(m:num) (n:num).
-     ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-     ((n:num) = 0 ==> (m:num) = 0)) /\
-(!(m:num) (n:num).
-     ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-     ((m:num) = 0 ==> (n:num) = 0)) [1]
+  ("@binding:Library/prime.ml:2031:4:LE_LCM:0", {miz|(forall m n. m <= lcm (m,n) <=> n = 0 ==> m = 0) /\
+(forall m n. n <= lcm (m,n) <=> m = 0 ==> n = 0)
 proof
-  !(n:num) (m:num).
-      ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-      ((n:num) = 0 ==> (m:num) = 0) [2]
-  proof
+  now [first]
     let n m be num;
-    (n:num) = 0
-    ==> (m:num) = 0
-    ==> ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((n:num) = 0 ==> (m:num) = 0) [3]
+    thus m <= lcm (m,n) <=> n = 0 ==> m = 0
     proof
-      assume (n:num) = 0 [4];
-      assume (m:num) = 0 [5];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),5,4;
-    ~((n:num) = 0)
-    ==> (m:num) = 0
-    ==> ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((n:num) = 0 ==> (m:num) = 0) [6]
-    proof
-      assume ~((n:num) = 0) [7];
-      assume (m:num) = 0 [8];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),8,7;
-    (n:num) = 0
-    ==> ~((m:num) = 0)
-    ==> ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((n:num) = 0 ==> (m:num) = 0) [9]
-    proof
-      assume (n:num) = 0 [10];
-      assume ~((m:num) = 0) [11];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),11,10;
-    ~((n:num) = 0)
-    ==> ~((m:num) = 0)
-    ==> ((m:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((n:num) = 0 ==> (m:num) = 0) [12]
-    proof
-      assume ~((n:num) = 0) [13];
-      assume ~((m:num) = 0) [14];
-      (num_divides:num->num->bool) (m:num)
-      ((num_lcm:num#num->num) ((m:num),(n:num))) /\
-      ((num_lcm:num#num->num) ((m:num),(n:num)) = 0 ==> (m:num) = 0) [15]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM; LCM_ZERO]),14,13;
-      (m:num) <= (num_lcm:num#num->num) ((m:num),(n:num)) [16]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIVIDES_LE_IMP),14,13,15;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),14,13,16;
-  qed
-    by MIZ3_HOL_BRANCHES [] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "m = 0"; parse_term "n = 0"]),3,6,9,12;
-  !(m:num) (n:num).
-      ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-      ((m:num) = 0 ==> (n:num) = 0) [17]
-  proof
+      cases;
+      suppose m = 0 [case_hyp];
+      qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp;
+      suppose ~(m = 0) [case_hyp2];
+        cases;
+        suppose n = 0 [case_hyp3];
+        qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp3;
+        suppose ~(n = 0) [case_hyp4];
+          m divides lcm (m,n) /\ (lcm (m,n) = 0 ==> m = 0) [sufficient2] by ASM_REWRITE_TAC [LCM; LCM_ZERO], case_hyp4;
+          m <= lcm (m,n) [sufficient] by MATCH_MP_TAC DIVIDES_LE_IMP, sufficient2;
+        qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp2, case_hyp4, sufficient;
+      end;
+    end;
+  end;
+  now [second]
     let m n be num;
-    (n:num) = 0
-    ==> (m:num) = 0
-    ==> ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((m:num) = 0 ==> (n:num) = 0) [18]
+    thus n <= lcm (m,n) <=> m = 0 ==> n = 0
     proof
-      assume (n:num) = 0 [19];
-      assume (m:num) = 0 [20];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),20,19;
-    ~((n:num) = 0)
-    ==> (m:num) = 0
-    ==> ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((m:num) = 0 ==> (n:num) = 0) [21]
-    proof
-      assume ~((n:num) = 0) [22];
-      assume (m:num) = 0 [23];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),23,22;
-    (n:num) = 0
-    ==> ~((m:num) = 0)
-    ==> ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((m:num) = 0 ==> (n:num) = 0) [24]
-    proof
-      assume (n:num) = 0 [25];
-      assume ~((m:num) = 0) [26];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),26,25;
-    ~((n:num) = 0)
-    ==> ~((m:num) = 0)
-    ==> ((n:num) <= (num_lcm:num#num->num) ((m:num),(n:num))) =
-        ((m:num) = 0 ==> (n:num) = 0) [27]
-    proof
-      assume ~((n:num) = 0) [28];
-      assume ~((m:num) = 0) [29];
-      (num_divides:num->num->bool) (n:num)
-      ((num_lcm:num#num->num) ((m:num),(n:num))) /\
-      ((num_lcm:num#num->num) ((m:num),(n:num)) = 0 ==> (n:num) = 0) [30]
-        by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LCM; LCM_ZERO]),29,28;
-      (n:num) <= (num_lcm:num#num->num) ((m:num),(n:num)) [31]
-        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC DIVIDES_LE_IMP),29,28,30;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [LCM_0; LE_REFL; LE]),29,28,31;
-  qed
-    by MIZ3_HOL_BRANCHES [] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "m = 0"; parse_term "n = 0"]),18,21,24,27;
-qed by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,17;
+      cases;
+      suppose m = 0 [case_hyp5];
+      qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp5;
+      suppose ~(m = 0) [case_hyp6];
+        cases;
+        suppose n = 0 [case_hyp7];
+        qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp7;
+        suppose ~(n = 0) [case_hyp8];
+          n divides lcm (m,n) /\ (lcm (m,n) = 0 ==> n = 0) [sufficient4] by ASM_REWRITE_TAC [LCM; LCM_ZERO], case_hyp6;
+          n <= lcm (m,n) [sufficient3] by MATCH_MP_TAC DIVIDES_LE_IMP, sufficient4;
+        qed by ASM_REWRITE_TAC [LCM_0; LE_REFL; LE], case_hyp6, case_hyp8, sufficient3;
+      end;
+    end;
+  end;
+qed by REPEAT STRIP_TAC, first, second;
 |miz}));;
 
 let LCM_LE_MULT = Miz3_inline.prove

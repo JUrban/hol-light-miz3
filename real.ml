@@ -2377,84 +2377,30 @@ let REAL_ABS_DIV = Miz3_inline.prove
 
 let REAL_INV_MUL = Miz3_inline.prove
  (`!x y. inv(x * y) = inv(x) * inv(y)`,
-  ("@binding:real.ml:795:4:REAL_INV_MUL:0", {miz|!(x:real) (y:real).
-    (real_inv:real->real)
-    ((real_mul:real->real->real) (x:real) (y:real)) =
-    (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-    ((real_inv:real->real) (y:real)) [1]
+  ("@binding:real.ml:795:4:REAL_INV_MUL:0", {miz|forall x y. inv (x * y) = inv x * inv y
 proof
   let x y be real;
-  (y:real) = (real_of_num:num->real)0
-  ==> (x:real) = (real_of_num:num->real)0
-  ==> (real_inv:real->real)
-      ((real_mul:real->real->real) (x:real) (y:real)) =
-      (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-      ((real_inv:real->real) (y:real)) [2]
-  proof
-    assume (y:real) = (real_of_num:num->real)0 [3];
-    assume (x:real) = (real_of_num:num->real)0 [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO]),4,3;
-  ~((y:real) = (real_of_num:num->real)0)
-  ==> (x:real) = (real_of_num:num->real)0
-  ==> (real_inv:real->real)
-      ((real_mul:real->real->real) (x:real) (y:real)) =
-      (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-      ((real_inv:real->real) (y:real)) [5]
-  proof
-    assume ~((y:real) = (real_of_num:num->real)0) [6];
-    assume (x:real) = (real_of_num:num->real)0 [7];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO]),7,6;
-  (y:real) = (real_of_num:num->real)0
-  ==> ~((x:real) = (real_of_num:num->real)0)
-  ==> (real_inv:real->real)
-      ((real_mul:real->real->real) (x:real) (y:real)) =
-      (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-      ((real_inv:real->real) (y:real)) [8]
-  proof
-    assume (y:real) = (real_of_num:num->real)0 [9];
-    assume ~((x:real) = (real_of_num:num->real)0) [10];
-  qed
-    by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO]),10,9;
-  ~((y:real) = (real_of_num:num->real)0)
-  ==> ~((x:real) = (real_of_num:num->real)0)
-  ==> (real_inv:real->real)
-      ((real_mul:real->real->real) (x:real) (y:real)) =
-      (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-      ((real_inv:real->real) (y:real)) [11]
-  proof
-    assume ~((y:real) = (real_of_num:num->real)0) [12];
-    assume ~((x:real) = (real_of_num:num->real)0) [13];
-    (real_mul:real->real->real) ((real_of_num:num->real)1)
-    ((real_of_num:num->real)1) =
-    (real_of_num:num->real)1 [14]
-      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_MUL_LID]),13,12;
-    (real_mul:real->real->real)
-    ((real_mul:real->real->real) ((real_inv:real->real) (x:real))
-    (x:real))
-    ((real_mul:real->real->real) ((real_inv:real->real) (y:real))
-    (y:real)) =
-    (real_of_num:num->real)1 [15]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (EVERY_ASSUM ((o) SUBST1_TAC (MATCH_MP REAL_MUL_LINV))),13,12,14;
-    (real_mul:real->real->real)
-    ((real_mul:real->real->real) ((real_inv:real->real) (x:real))
-    ((real_inv:real->real) (y:real)))
-    ((real_mul:real->real->real) (x:real) (y:real)) =
-    (real_of_num:num->real)1 [16]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC
-  [AC REAL_MUL_AC
-     (parse_term
-        "(real_mul:real->real->real) ((real_mul:real->real->real) (a:real) (b:real))\n((real_mul:real->real->real) (c:real) (d:real)) =\n(real_mul:real->real->real) ((real_mul:real->real->real) (a:real) (c:real))\n((real_mul:real->real->real) (b:real) (d:real))")]),13,12,15;
-    (real_inv:real->real)
-    ((real_mul:real->real->real) (x:real) (y:real)) =
-    (real_mul:real->real->real) ((real_inv:real->real) (x:real))
-    ((real_inv:real->real) (y:real)) [17]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC REAL_MUL_LINV_UNIQ),13,12,16;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO]),13,12,17;
-qed
-  by MIZ3_HOL_BRANCHES [] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "x = &0"; parse_term "y = &0"]),2,5,8,11;
+  cases;
+  suppose x = &0 [case_hyp];
+    cases;
+    suppose y = &0 [case_hyp2];
+    qed by ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO], case_hyp2;
+    suppose ~(y = &0) [case_hyp3];
+    qed by ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO], case_hyp;
+  end;
+  suppose ~(x = &0) [case_hyp4];
+    cases;
+    suppose y = &0 [case_hyp5];
+    qed by ASM_REWRITE_TAC [REAL_INV_0; REAL_MUL_LZERO; REAL_MUL_RZERO], case_hyp5;
+    suppose ~(y = &0) [case_hyp6];
+      (inv x * x) * inv y * y = &1 [sufficient2] by (EVERY_ASSUM ((o) SUBST1_TAC (MATCH_MP REAL_MUL_LINV)) THEN REWRITE_TAC [REAL_MUL_LID]), case_hyp4, case_hyp6;
+      (inv x * inv y) * x * y = &1 [sufficient] by ONCE_REWRITE_TAC
+        [AC REAL_MUL_AC
+           (parse_term
+              "(real_mul:real->real->real) ((real_mul:real->real->real) (a:real) (b:real))\n((real_mul:real->real->real) (c:real) (d:real)) =\n(real_mul:real->real->real) ((real_mul:real->real->real) (a:real) (c:real))\n((real_mul:real->real->real) (b:real) (d:real))")], case_hyp4, case_hyp6, sufficient2;
+    qed by MATCH_MP_TAC REAL_MUL_LINV_UNIQ, sufficient;
+  end;
+end;
 |miz}));;
 
 let REAL_INV_DIV = Miz3_inline.prove

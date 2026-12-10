@@ -23206,258 +23206,305 @@ let NET_SUM = Miz3_inline.prove
        ==> !m n. (!r. m <= r /\ r < m + n ==> (f r --> l r)(mtop(mr1),g))
                  ==> ((\x. sum(m,n) (\r. f r x)) --> sum(m,n) l)
                      (mtop(mr1),g)`,
-  ("@binding:Library/analysis.ml:3163:4:NET_SUM:0", {miz|parameter f be num->?159936->real;
+  ("@binding:Library/analysis.ml:3163:4:NET_SUM:0", {miz|parameter f be num->?186477->real;
 parameter l be num->real;
-!(g:?159936->?159936->bool).
-    (dorder:(?159936->?159936->bool)->bool) (g:?159936->?159936->bool) /\
-    ((\(x:?159936). (real_of_num:num->real)0) tends
-     (real_of_num:num->real)0)
-    ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-     (g:?159936->?159936->bool))
-    ==> (!(m:num) (n:num).
-             (!(r:num).
-                  (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-                  ==> ((f:num->?159936->real) (r:num) tends
-                       (l:num->real) (r:num))
-                      ((mtop:(real)metric->(real)topology)
-                       (mr1:(real)metric),
-                       (g:?159936->?159936->bool)))
-             ==> ((\(x:?159936).
-                       (psum:num#num->(num->real)->real)
-                       ((m:num),(n:num))
-                       (\(r:num).
-                            (f:num->?159936->real) (r:num) (x:?159936))) tends
-                  (psum:num#num->(num->real)->real) ((m:num),(n:num))
-                  (l:num->real))
-                 ((mtop:(real)metric->(real)topology)
-                  (mr1:(real)metric),
-                  (g:?159936->?159936->bool))) [1]
+!(g:?186477->?186477->bool). (((((==>) :bool->bool->bool)
+  ((((/\) :bool->bool->bool)
+    ((dorder :(?186477->?186477->bool)->bool)
+     (g :?186477->?186477->bool)))
+   (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+      (\(x :?186477).
+       ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+      ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+     (g :?186477->?186477->bool)))))
+ (((!) :(num->bool)->bool)
+  (\(m :num).
+   (((!) :(num->bool)->bool)
+    (\(n :num).
+     ((((==>) :bool->bool->bool)
+       (((!) :(num->bool)->bool)
+        (\(r :num).
+         ((((==>) :bool->bool->bool)
+           ((((/\) :bool->bool->bool)
+             ((((<=) :num->num->bool) (m :num)) (r :num)))
+            ((((<) :num->num->bool) (r :num))
+             ((((+) :num->num->num) (m :num)) (n :num)))))
+          (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+             ((f :num->?186477->real) (r :num)))
+            ((l :num->real) (r :num)))
+           ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+             ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+            (g :?186477->?186477->bool)))))))
+      (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+         (\(x :?186477).
+          (((psum :num#num->(num->real)->real)
+            ((((,) :num->num->num#num) (m :num)) (n :num)))
+           (\(r :num).
+            (((f :num->?186477->real) (r :num)) (x :?186477))))))
+        (((psum :num#num->(num->real)->real)
+          ((((,) :num->num->num#num) (m :num)) (n :num)))
+         (l :num->real)))
+       ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+         ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+        (g :?186477->?186477->bool))))))))))
 proof
-  let g be ?159936->?159936->bool;
-  ((\(x:?159936). (real_of_num:num->real)0) tends
-   (real_of_num:num->real)0)
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (g:?159936->?159936->bool))
-  ==> (dorder:(?159936->?159936->bool)->bool)
-      (g:?159936->?159936->bool)
-  ==> (!(m:num) (n:num).
-           (!(r:num).
-                (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-                ==> ((f:num->?159936->real) (r:num) tends
-                     (l:num->real) (r:num))
-                    ((mtop:(real)metric->(real)topology)
-                     (mr1:(real)metric),
-                     (g:?159936->?159936->bool)))
-           ==> ((\(x:?159936).
-                     (psum:num#num->(num->real)->real)
-                     ((m:num),(n:num))
-                     (\(r:num).
-                          (f:num->?159936->real) (r:num) (x:?159936))) tends
-                (psum:num#num->(num->real)->real) ((m:num),(n:num))
-                (l:num->real))
-               ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-                (g:?159936->?159936->bool))) [2]
+  let g be ?186477->?186477->bool;
+  assume ((((/\) :bool->bool->bool)
+    ((dorder :(?186477->?186477->bool)->bool)
+     (g :?186477->?186477->bool)))
+   (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+      (\(x :?186477).
+       ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+      ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+     (g :?186477->?186477->bool)))) [hyp];
+  dorder g [part] by MESON_TAC, hyp;
+  (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+     (\(x :?186477).
+      ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
+    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+   ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+     ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+    (g :?186477->?186477->bool))) [part2] by MESON_TAC, hyp;
+  (((!) :(num->bool)->bool)
+   (\(n :num).
+    (((!) :(num->bool)->bool)
+     (\(m :num).
+      ((((==>) :bool->bool->bool)
+        (((!) :(num->bool)->bool)
+         (\(r :num).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((<=) :num->num->bool) (m :num)) (r :num)))
+             ((((<) :num->num->bool) (r :num))
+              ((((+) :num->num->num) (m :num)) (n :num)))))
+           (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+              ((f :num->?186477->real) (r :num)))
+             ((l :num->real) (r :num)))
+            ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+              ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+             (g :?186477->?186477->bool)))))))
+       (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+          (\(x :?186477).
+           (((psum :num#num->(num->real)->real)
+             ((((,) :num->num->num#num) (m :num)) (n :num)))
+            (\(r :num).
+             (((f :num->?186477->real) (r :num)) (x :?186477))))))
+         (((psum :num#num->(num->real)->real)
+           ((((,) :num->num->num#num) (m :num)) (n :num)))
+          (l :num->real)))
+        ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+          ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+         (g :?186477->?186477->bool)))))))) [sufficient]
   proof
-    assume ((\(x:?159936). (real_of_num:num->real)0) tends
-            (real_of_num:num->real)0)
-           ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-            (g:?159936->?159936->bool)) [3];
-    assume (dorder:(?159936->?159936->bool)->bool)
-           (g:?159936->?159936->bool) [4];
-    !(m:num).
-        (!(r:num).
-             (m:num) <= (r:num) /\ (r:num) < (m:num) + 0
-             ==> ((f:num->?159936->real) (r:num) tends
-                  (l:num->real) (r:num))
-                 ((mtop:(real)metric->(real)topology)
-                  (mr1:(real)metric),
-                  (g:?159936->?159936->bool)))
-        ==> ((\(x:?159936).
-                  (psum:num#num->(num->real)->real) ((m:num),0)
-                  (\(r:num).
-                       (f:num->?159936->real) (r:num) (x:?159936))) tends
-             (psum:num#num->(num->real)->real) ((m:num),0)
-             (l:num->real))
-            ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-             (g:?159936->?159936->bool)) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [sum]),4,3;
-    !(n:num).
-        (!(m:num).
-             (!(r:num).
-                  (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-                  ==> ((f:num->?159936->real) (r:num) tends
-                       (l:num->real) (r:num))
-                      ((mtop:(real)metric->(real)topology)
-                       (mr1:(real)metric),
-                       (g:?159936->?159936->bool)))
-             ==> ((\(x:?159936).
-                       (psum:num#num->(num->real)->real)
-                       ((m:num),(n:num))
-                       (\(r:num).
-                            (f:num->?159936->real) (r:num) (x:?159936))) tends
-                  (psum:num#num->(num->real)->real) ((m:num),(n:num))
-                  (l:num->real))
-                 ((mtop:(real)metric->(real)topology)
-                  (mr1:(real)metric),
-                  (g:?159936->?159936->bool)))
-        ==> (!(m:num).
-                 (!(r:num).
-                      (m:num) <= (r:num) /\
-                      (r:num) < (m:num) + (SUC:num->num) (n:num)
-                      ==> ((f:num->?159936->real) (r:num) tends
-                           (l:num->real) (r:num))
-                          ((mtop:(real)metric->(real)topology)
-                           (mr1:(real)metric),
-                           (g:?159936->?159936->bool)))
-                 ==> ((\(x:?159936).
-                           (psum:num#num->(num->real)->real)
-                           ((m:num),(SUC:num->num) (n:num))
-                           (\(r:num).
-                                (f:num->?159936->real) (r:num)
-                                (x:?159936))) tends
-                      (psum:num#num->(num->real)->real)
-                      ((m:num),(SUC:num->num) (n:num))
-                      (l:num->real))
-                     ((mtop:(real)metric->(real)topology)
-                      (mr1:(real)metric),
-                      (g:?159936->?159936->bool))) [6]
-    proof
+    (((!) :(num->bool)->bool)
+     (\(m :num).
+      ((((==>) :bool->bool->bool)
+        (((!) :(num->bool)->bool)
+         (\(r :num).
+          ((((==>) :bool->bool->bool)
+            ((((/\) :bool->bool->bool)
+              ((((<=) :num->num->bool) (m :num)) (r :num)))
+             ((((<) :num->num->bool) (r :num))
+              ((((+) :num->num->num) (m :num))
+               ((NUMERAL :num->num) (_0 :num))))))
+           (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+              ((f :num->?186477->real) (r :num)))
+             ((l :num->real) (r :num)))
+            ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+              ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+             (g :?186477->?186477->bool)))))))
+       (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+          (\(x :?186477).
+           (((psum :num#num->(num->real)->real)
+             ((((,) :num->num->num#num) (m :num))
+              ((NUMERAL :num->num) (_0 :num))))
+            (\(r :num). (((f :num->?186477->real) (r :num)) (x :?186477))))))
+         (((psum :num#num->(num->real)->real)
+           ((((,) :num->num->num#num) (m :num))
+            ((NUMERAL :num->num) (_0 :num)))) (l :num->real)))
+        ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+          ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+         (g :?186477->?186477->bool)))))) [base] by ASM_SIMP_TAC [sum], part2;
+    now [step]
       let n be num;
-      assume !(m:num).
-                 (!(r:num).
-                      (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-                      ==> ((f:num->?159936->real) (r:num) tends
-                           (l:num->real) (r:num))
-                          ((mtop:(real)metric->(real)topology)
-                           (mr1:(real)metric),
-                           (g:?159936->?159936->bool)))
-                 ==> ((\(x:?159936).
-                           (psum:num#num->(num->real)->real)
-                           ((m:num),(n:num))
-                           (\(r:num).
-                                (f:num->?159936->real) (r:num)
-                                (x:?159936))) tends
-                      (psum:num#num->(num->real)->real)
-                      ((m:num),(n:num))
-                      (l:num->real))
-                     ((mtop:(real)metric->(real)topology)
-                      (mr1:(real)metric),
-                      (g:?159936->?159936->bool)) [7];
-      !(m:num).
-          (!(r:num).
-               (m:num) <= (r:num) /\
-               (r:num) < (m:num) + (SUC:num->num) (n:num)
-               ==> ((f:num->?159936->real) (r:num) tends
-                    (l:num->real) (r:num))
-                   ((mtop:(real)metric->(real)topology)
-                    (mr1:(real)metric),
-                    (g:?159936->?159936->bool)))
-          ==> ((\(x:?159936).
-                    (real_add:real->real->real)
-                    ((psum:num#num->(num->real)->real)
-                     ((m:num),(n:num))
-                    (\(r:num).
-                         (f:num->?159936->real) (r:num) (x:?159936)))
-                    ((f:num->?159936->real) ((m:num) + (n:num))
-                    (x:?159936))) tends
-               (real_add:real->real->real)
-               ((psum:num#num->(num->real)->real) ((m:num),(n:num))
-               (l:num->real))
-               ((l:num->real) ((m:num) + (n:num))))
-              ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-               (g:?159936->?159936->bool)) [8]
+      assume (((!) :(num->bool)->bool)
+       (\(m :num).
+        ((((==>) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(r :num).
+            ((((==>) :bool->bool->bool)
+              ((((/\) :bool->bool->bool)
+                ((((<=) :num->num->bool) (m :num)) (r :num)))
+               ((((<) :num->num->bool) (r :num))
+                ((((+) :num->num->num) (m :num)) (n :num)))))
+             (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                ((f :num->?186477->real) (r :num)))
+               ((l :num->real) (r :num)))
+              ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+               (g :?186477->?186477->bool)))))))
+         (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+            (\(x :?186477).
+             (((psum :num#num->(num->real)->real)
+               ((((,) :num->num->num#num) (m :num)) (n :num)))
+              (\(r :num). (((f :num->?186477->real) (r :num)) (x :?186477))))))
+           (((psum :num#num->(num->real)->real)
+             ((((,) :num->num->num#num) (m :num)) (n :num))) (l :num->real)))
+          ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+            ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+           (g :?186477->?186477->bool)))))) [hyp2];
+      thus (((!) :(num->bool)->bool)
+       (\(m :num).
+        ((((==>) :bool->bool->bool)
+          (((!) :(num->bool)->bool)
+           (\(r :num).
+            ((((==>) :bool->bool->bool)
+              ((((/\) :bool->bool->bool)
+                ((((<=) :num->num->bool) (m :num)) (r :num)))
+               ((((<) :num->num->bool) (r :num))
+                ((((+) :num->num->num) (m :num)) ((SUC :num->num) (n :num))))))
+             (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                ((f :num->?186477->real) (r :num)))
+               ((l :num->real) (r :num)))
+              ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+               (g :?186477->?186477->bool)))))))
+         (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+            (\(x :?186477).
+             (((psum :num#num->(num->real)->real)
+               ((((,) :num->num->num#num) (m :num))
+                ((SUC :num->num) (n :num))))
+              (\(r :num). (((f :num->?186477->real) (r :num)) (x :?186477))))))
+           (((psum :num#num->(num->real)->real)
+             ((((,) :num->num->num#num) (m :num)) ((SUC :num->num) (n :num))))
+            (l :num->real)))
+          ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+            ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+           (g :?186477->?186477->bool))))))
       proof
-        let m be num;
-        assume !(r:num).
-                   (m:num) <= (r:num) /\
-                   (r:num) < (m:num) + (SUC:num->num) (n:num)
-                   ==> ((f:num->?159936->real) (r:num) tends
-                        (l:num->real) (r:num))
-                       ((mtop:(real)metric->(real)topology)
-                        (mr1:(real)metric),
-                        (g:?159936->?159936->bool)) [9];
-        !(r:num).
-            (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-            ==> ((f:num->?159936->real) (r:num) tends
-                 (l:num->real) (r:num))
-                ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-                 (g:?159936->?159936->bool)) [10]
+        (((!) :(num->bool)->bool)
+         (\(m :num).
+          ((((==>) :bool->bool->bool)
+            (((!) :(num->bool)->bool)
+             (\(r :num).
+              ((((==>) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  ((((<=) :num->num->bool) (m :num)) (r :num)))
+                 ((((<) :num->num->bool) (r :num))
+                  ((((+) :num->num->num) (m :num)) ((SUC :num->num) (n :num))))))
+               (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                  ((f :num->?186477->real) (r :num)))
+                 ((l :num->real) (r :num)))
+                ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                  ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+                 (g :?186477->?186477->bool)))))))
+           (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+              (\(x :?186477).
+               (((real_add :real->real->real)
+                 (((psum :num#num->(num->real)->real)
+                   ((((,) :num->num->num#num) (m :num)) (n :num)))
+                  (\(r :num).
+                   (((f :num->?186477->real) (r :num)) (x :?186477)))))
+                (((f :num->?186477->real)
+                  ((((+) :num->num->num) (m :num)) (n :num))) (x :?186477)))))
+             (((real_add :real->real->real)
+               (((psum :num#num->(num->real)->real)
+                 ((((,) :num->num->num#num) (m :num)) (n :num)))
+                (l :num->real)))
+              ((l :num->real) ((((+) :num->num->num) (m :num)) (n :num)))))
+            ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+              ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+             (g :?186477->?186477->bool)))))) [sufficient2]
         proof
-          let r be num;
-          (r:num) < (m:num) + (n:num)
-          ==> (m:num) <= (r:num)
-          ==> ((f:num->?159936->real) (r:num) tends
-               (l:num->real) (r:num))
-              ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-               (g:?159936->?159936->bool)) [11]
+          let m be num;
+          assume (((!) :(num->bool)->bool)
+           (\(r :num).
+            ((((==>) :bool->bool->bool)
+              ((((/\) :bool->bool->bool)
+                ((((<=) :num->num->bool) (m :num)) (r :num)))
+               ((((<) :num->num->bool) (r :num))
+                ((((+) :num->num->num) (m :num)) ((SUC :num->num) (n :num))))))
+             (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                ((f :num->?186477->real) (r :num))) ((l :num->real) (r :num)))
+              ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+               (g :?186477->?186477->bool)))))) [hyp3];
+          ((((/\) :bool->bool->bool)
+            (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+               (\(x :?186477).
+                (((psum :num#num->(num->real)->real)
+                  ((((,) :num->num->num#num) (m :num)) (n :num)))
+                 (\(r :num). (((f :num->?186477->real) (r :num)) (x :?186477))))))
+              (((psum :num#num->(num->real)->real)
+                ((((,) :num->num->num#num) (m :num)) (n :num))) (l :num->real)))
+             ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+               ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+              (g :?186477->?186477->bool))))
+           (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+              (\(x :?186477).
+               (((f :num->?186477->real)
+                 ((((+) :num->num->num) (m :num)) (n :num))) (x :?186477))))
+             ((l :num->real) ((((+) :num->num->num) (m :num)) (n :num))))
+            ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+              ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+             (g :?186477->?186477->bool)))) [sufficient3]
           proof
-            assume (r:num) < (m:num) + (n:num) [12];
-            assume (m:num) <= (r:num) [13];
-            (m:num) <= (r:num) /\
-            (r:num) < (m:num) + (SUC:num->num) (n:num) [14]
-              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [ARITH_RULE (parse_term "a < b + c ==> a < b + SUC c")]),4,3,7,9,13,12;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,7,9,13,12,14;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REPEAT STRIP_TAC),4,3,7,9,11;
-        ((\(x:?159936).
-              (psum:num#num->(num->real)->real) ((m:num),(n:num))
-              (\(r:num). (f:num->?159936->real) (r:num) (x:?159936))) tends
-         (psum:num#num->(num->real)->real) ((m:num),(n:num))
-         (l:num->real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:?159936->?159936->bool)) [15]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,7,9,10;
-        (m:num) <= (m:num) + (n:num) /\
-        (m:num) + (n:num) < (m:num) + (SUC:num->num) (n:num) [16]
-          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),4,3,7,9;
-        ((f:num->?159936->real) ((m:num) + (n:num)) tends
-         (l:num->real) ((m:num) + (n:num)))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:?159936->?159936->bool)) [17]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,7,9,16;
-        ((\(x:?159936).
-              (f:num->?159936->real) ((m:num) + (n:num)) (x:?159936)) tends
-         (l:num->real) ((m:num) + (n:num)))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:?159936->?159936->bool)) [18]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (CONV_TAC (ONCE_DEPTH_CONV ETA_CONV)),4,3,7,9,17;
-        ((\(x:?159936).
-              (psum:num#num->(num->real)->real) ((m:num),(n:num))
-              (\(r:num). (f:num->?159936->real) (r:num) (x:?159936))) tends
-         (psum:num#num->(num->real)->real) ((m:num),(n:num))
-         (l:num->real))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:?159936->?159936->bool)) /\
-        ((\(x:?159936).
-              (f:num->?159936->real) ((m:num) + (n:num)) (x:?159936)) tends
-         (l:num->real) ((m:num) + (n:num)))
-        ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-         (g:?159936->?159936->bool)) [19]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),4,3,7,9,15,18;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_ADD))),4,3,7,9,19;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [sum]),4,3,7,8;
-    !(n:num) (m:num).
-        (!(r:num).
-             (m:num) <= (r:num) /\ (r:num) < (m:num) + (n:num)
-             ==> ((f:num->?159936->real) (r:num) tends
-                  (l:num->real) (r:num))
-                 ((mtop:(real)metric->(real)topology)
-                  (mr1:(real)metric),
-                  (g:?159936->?159936->bool)))
-        ==> ((\(x:?159936).
-                  (psum:num#num->(num->real)->real) ((m:num),(n:num))
-                  (\(r:num).
-                       (f:num->?159936->real) (r:num) (x:?159936))) tends
-             (psum:num#num->(num->real)->real) ((m:num),(n:num))
-             (l:num->real))
-            ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-             (g:?159936->?159936->bool)) [20]
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (INDUCT_TAC),4,3,5,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [SWAP_FORALL_THM]),4,3,20;
-qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+            thus (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+               (\(x :?186477).
+                (((psum :num#num->(num->real)->real)
+                  ((((,) :num->num->num#num) (m :num)) (n :num)))
+                 (\(r :num). (((f :num->?186477->real) (r :num)) (x :?186477))))))
+              (((psum :num#num->(num->real)->real)
+                ((((,) :num->num->num#num) (m :num)) (n :num))) (l :num->real)))
+             ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+               ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+              (g :?186477->?186477->bool)))
+            proof
+              (((!) :(num->bool)->bool)
+               (\(r :num).
+                ((((==>) :bool->bool->bool)
+                  ((((/\) :bool->bool->bool)
+                    ((((<=) :num->num->bool) (m :num)) (r :num)))
+                   ((((<) :num->num->bool) (r :num))
+                    ((((+) :num->num->num) (m :num)) (n :num)))))
+                 (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                    ((f :num->?186477->real) (r :num))) ((l :num->real) (r :num)))
+                  ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                    ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+                   (g :?186477->?186477->bool)))))) [sufficient5]
+              proof
+                let r be num;
+                assume m <= r /\ r < m + n [hyp4];
+                m <= r [part3] by MESON_TAC, hyp4;
+                r < m + n [part4] by MESON_TAC, hyp4;
+              qed by (FIRST_ASSUM MATCH_MP_TAC THEN ASM_SIMP_TAC [ARITH_RULE (parse_term "a < b + c ==> a < b + SUC c")]), part, part2, hyp2, hyp3, part3, part4;
+            qed by FIRST_ASSUM MATCH_MP_TAC, part, part2, hyp2, hyp3, sufficient5;
+            thus (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+               (\(x :?186477).
+                (((f :num->?186477->real)
+                  ((((+) :num->num->num) (m :num)) (n :num))) (x :?186477))))
+              ((l :num->real) ((((+) :num->num->num) (m :num)) (n :num))))
+             ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+               ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+              (g :?186477->?186477->bool)))
+            proof
+              (((((tends) :(?186477->real)->real->(real)topology#(?186477->?186477->bool)->bool)
+                 ((f :num->?186477->real) ((((+) :num->num->num) (m :num)) (n :num))))
+                ((l :num->real) ((((+) :num->num->num) (m :num)) (n :num))))
+               ((((,) :(real)topology->(?186477->?186477->bool)->(real)topology#(?186477->?186477->bool))
+                 ((mtop :(real)metric->(real)topology) (mr1 :(real)metric)))
+                (g :?186477->?186477->bool))) [sufficient4] by (FIRST_ASSUM MATCH_MP_TAC THEN ARITH_TAC), part, part2, hyp2, hyp3;
+            qed by CONV_TAC (ONCE_DEPTH_CONV ETA_CONV), part, part2, hyp2, hyp3, sufficient4;
+          end;
+        qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP NET_ADD)), part, part2, hyp2, hyp3, sufficient3;
+      qed by ASM_SIMP_TAC [sum], part, part2, hyp2, sufficient2;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by ONCE_REWRITE_TAC [SWAP_FORALL_THM], part, part2, sufficient;
 |miz}));;
 
 (*----------------------------------------------------------------------------*)
@@ -41156,168 +41203,81 @@ let LIM_ADD = Miz3_inline.prove(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) + g(x)) --> (l + m))(x)`,
   ("@binding:Library/analysis.ml:4716:4:LIM_ADD:0", {miz|parameter x be real;
-!(f:real->real) (g:real->real) (l:real) (m:real).
-    ((f:real->real) tends_real_real (l:real)) (x:real) /\
-    ((g:real->real) tends_real_real (m:real)) (x:real)
-    ==> ((\(x':real).
-              (real_add:real->real->real) ((f:real->real) (x':real))
-              ((g:real->real) (x':real))) tends_real_real
-         (real_add:real->real->real) (l:real) (m:real))
-        (x:real) [1]
+forall f g l m.
+    (f tends_real_real l) x /\ (g tends_real_real m) x
+    ==> ((\x. f x + g x) tends_real_real l + m) x
 proof
   let f g be real->real;
   let l m be real;
-  (dorder:(real->real->bool)->bool)
-  ((tendsto:(real)metric#real->real->real->bool)
-  ((mr1:(real)metric),(x:real))) [2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
-  ((f:real->real) tends (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) /\
-  ((g:real->real) tends (m:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real)))
-  ==> ((\(x':real).
-            (real_add:real->real->real) ((f:real->real) (x':real))
-            ((g:real->real) (x':real))) tends
-       (real_add:real->real->real) (l:real) (m:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (tendsto:(real)metric#real->real->real->bool)
-       ((mr1:(real)metric),(x:real))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_ADD),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_real_real]),3;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) /\
+  (g tends m) (mtop mr1,tendsto (mr1,x))
+  ==> ((\x. f x + g x) tends l + m) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_ADD, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
 let LIM_MUL = Miz3_inline.prove(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) * g(x)) --> (l * m))(x)`,
   ("@binding:Library/analysis.ml:4722:4:LIM_MUL:0", {miz|parameter x be real;
-!(f:real->real) (g:real->real) (l:real) (m:real).
-    ((f:real->real) tends_real_real (l:real)) (x:real) /\
-    ((g:real->real) tends_real_real (m:real)) (x:real)
-    ==> ((\(x':real).
-              (real_mul:real->real->real) ((f:real->real) (x':real))
-              ((g:real->real) (x':real))) tends_real_real
-         (real_mul:real->real->real) (l:real) (m:real))
-        (x:real) [1]
+forall f g l m.
+    (f tends_real_real l) x /\ (g tends_real_real m) x
+    ==> ((\x. f x * g x) tends_real_real l * m) x
 proof
   let f g be real->real;
   let l m be real;
-  (dorder:(real->real->bool)->bool)
-  ((tendsto:(real)metric#real->real->real->bool)
-  ((mr1:(real)metric),(x:real))) [2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
-  ((f:real->real) tends (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) /\
-  ((g:real->real) tends (m:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real)))
-  ==> ((\(x':real).
-            (real_mul:real->real->real) ((f:real->real) (x':real))
-            ((g:real->real) (x':real))) tends
-       (real_mul:real->real->real) (l:real) (m:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (tendsto:(real)metric#real->real->real->bool)
-       ((mr1:(real)metric),(x:real))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_MUL),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_real_real]),3;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) /\
+  (g tends m) (mtop mr1,tendsto (mr1,x))
+  ==> ((\x. f x * g x) tends l * m) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_MUL, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
 let LIM_NEG = Miz3_inline.prove(
   `!f l. (f --> l)(x) <=> ((\x. --(f(x))) --> --l)(x)`,
   ("@binding:Library/analysis.ml:4728:4:LIM_NEG:0", {miz|parameter x be real;
-!(f:real->real) (l:real).
-    ((f:real->real) tends_real_real (l:real)) (x:real) =
-    ((\(x':real). (real_neg:real->real) ((f:real->real) (x':real))) tends_real_real
-     (real_neg:real->real) (l:real))
-    (x:real) [1]
+forall f l.
+    (f tends_real_real l) x <=> ((\x. --f x) tends_real_real --l) x
 proof
   let f be real->real;
   let l be real;
-  (dorder:(real->real->bool)->bool)
-  ((tendsto:(real)metric#real->real->real->bool)
-  ((mr1:(real)metric),(x:real))) [2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
-  ((f:real->real) tends (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) =
-  ((\(x':real). (real_neg:real->real) ((f:real->real) (x':real))) tends
-   (real_neg:real->real) (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_NEG),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_real_real]),3;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) <=>
+  ((\x. --f x) tends --l) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_NEG, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
 let LIM_INV = Miz3_inline.prove(
   `!f l. (f --> l)(x) /\ ~(l = &0) ==>
         ((\x. inv(f(x))) --> inv l)(x)`,
   ("@binding:Library/analysis.ml:4733:4:LIM_INV:0", {miz|parameter x be real;
-!(f:real->real) (l:real).
-    ((f:real->real) tends_real_real (l:real)) (x:real) /\
-    ~((l:real) = (real_of_num:num->real)0)
-    ==> ((\(x':real). (real_inv:real->real) ((f:real->real) (x':real))) tends_real_real
-         (real_inv:real->real) (l:real))
-        (x:real) [1]
+forall f l.
+    (f tends_real_real l) x /\ ~(l = &0)
+    ==> ((\x. inv (f x)) tends_real_real inv l) x
 proof
   let f be real->real;
   let l be real;
-  (dorder:(real->real->bool)->bool)
-  ((tendsto:(real)metric#real->real->real->bool)
-  ((mr1:(real)metric),(x:real))) [2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
-  ((f:real->real) tends (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) /\
-  ~((l:real) = (real_of_num:num->real)0)
-  ==> ((\(x':real). (real_inv:real->real) ((f:real->real) (x':real))) tends
-       (real_inv:real->real) (l:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (tendsto:(real)metric#real->real->real->bool)
-       ((mr1:(real)metric),(x:real))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_INV),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_real_real]),3;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) /\ ~(l = &0)
+  ==> ((\x. inv (f x)) tends inv l) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_INV, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
 let LIM_SUB = Miz3_inline.prove(
   `!f g l m. (f --> l)(x) /\ (g --> m)(x) ==>
       ((\x. f(x) - g(x)) --> (l - m))(x)`,
   ("@binding:Library/analysis.ml:4739:4:LIM_SUB:0", {miz|parameter x be real;
-!(f:real->real) (g:real->real) (l:real) (m:real).
-    ((f:real->real) tends_real_real (l:real)) (x:real) /\
-    ((g:real->real) tends_real_real (m:real)) (x:real)
-    ==> ((\(x':real).
-              (real_sub:real->real->real) ((f:real->real) (x':real))
-              ((g:real->real) (x':real))) tends_real_real
-         (real_sub:real->real->real) (l:real) (m:real))
-        (x:real) [1]
+forall f g l m.
+    (f tends_real_real l) x /\ (g tends_real_real m) x
+    ==> ((\x. f x - g x) tends_real_real l - m) x
 proof
   let f g be real->real;
   let l m be real;
-  (dorder:(real->real->bool)->bool)
-  ((tendsto:(real)metric#real->real->real->bool)
-  ((mr1:(real)metric),(x:real))) [2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
-  ((f:real->real) tends (l:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real))) /\
-  ((g:real->real) tends (m:real))
-  ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-   (tendsto:(real)metric#real->real->real->bool)
-   ((mr1:(real)metric),(x:real)))
-  ==> ((\(x':real).
-            (real_sub:real->real->real) ((f:real->real) (x':real))
-            ((g:real->real) (x':real))) tends
-       (real_sub:real->real->real) (l:real) (m:real))
-      ((mtop:(real)metric->(real)topology) (mr1:(real)metric),
-       (tendsto:(real)metric#real->real->real->bool)
-       ((mr1:(real)metric),(x:real))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC NET_SUB),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [tends_real_real]),3;
+  dorder (tendsto (mr1,x)) [sufficient2] by MATCH_ACCEPT_TAC DORDER_TENDSTO;
+  (f tends l) (mtop mr1,tendsto (mr1,x)) /\
+  (g tends m) (mtop mr1,tendsto (mr1,x))
+  ==> ((\x. f x - g x) tends l - m) (mtop mr1,tendsto (mr1,x)) [sufficient] by MATCH_MP_TAC NET_SUB, sufficient2;
+qed by REWRITE_TAC [tends_real_real], sufficient;
 |miz}));;
 
 let LIM_DIV = Miz3_inline.prove(
@@ -43876,49 +43836,24 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTL_LIM]),2;
 let CONT_SUB = Miz3_inline.prove(
   `!x. f contl x /\ g contl x ==> (\x. f(x) - g(x)) contl x`,
   ("@binding:Library/analysis.ml:4927:4:CONT_SUB:0", {miz|parameter f g be real->real;
-!(x:real).
-    (f:real->real) contl (x:real) /\ (g:real->real) contl (x:real)
-    ==> (\(x':real).
-             (real_sub:real->real->real) ((f:real->real) (x':real))
-             ((g:real->real) (x':real))) contl
-        (x:real) [1]
+forall x. f contl x /\ g contl x ==> (\x. f x - g x) contl x
 proof
   let x be real;
-  ((f:real->real) tends_real_real (f:real->real) (x:real)) (x:real) /\
-  ((g:real->real) tends_real_real (g:real->real) (x:real)) (x:real)
-  ==> ((\(x':real).
-            (real_sub:real->real->real) ((f:real->real) (x':real))
-            ((g:real->real) (x':real))) tends_real_real
-       (real_sub:real->real->real) ((f:real->real) (x:real))
-       ((g:real->real) (x:real)))
-      (x:real) [2] by MATCH_ACCEPT_TAC LIM_SUB;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTL_LIM]),2;
+  (f tends_real_real f x) x /\ (g tends_real_real g x) x
+  ==> ((\x. f x - g x) tends_real_real f x - g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_SUB;
+qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
 let CONT_DIV = Miz3_inline.prove(
   `!x. f contl x /\ g contl x /\ ~(g x = &0) ==>
         (\x. f(x) / g(x)) contl x`,
   ("@binding:Library/analysis.ml:4932:4:CONT_DIV:0", {miz|parameter f g be real->real;
-!(x:real).
-    (f:real->real) contl (x:real) /\
-    (g:real->real) contl (x:real) /\
-    ~((g:real->real) (x:real) = (real_of_num:num->real)0)
-    ==> (\(x':real).
-             (real_div:real->real->real) ((f:real->real) (x':real))
-             ((g:real->real) (x':real))) contl
-        (x:real) [1]
+!(x:real). (f contl x /\ g contl x /\ ~(g x = &0) ==> (\x. f x / g x) contl x)
 proof
   let x be real;
-  ((f:real->real) tends_real_real (f:real->real) (x:real)) (x:real) /\
-  ((g:real->real) tends_real_real (g:real->real) (x:real)) (x:real) /\
-  ~((g:real->real) (x:real) = (real_of_num:num->real)0)
-  ==> ((\(x':real).
-            (real_div:real->real->real) ((f:real->real) (x':real))
-            ((g:real->real) (x':real))) tends_real_real
-       (real_div:real->real->real) ((f:real->real) (x:real))
-       ((g:real->real) (x:real)))
-      (x:real) [2] by MATCH_ACCEPT_TAC LIM_DIV;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [CONTL_LIM]),2;
+  (f tends_real_real f x) x /\ (g tends_real_real g x) x /\ ~(g x = &0)
+  ==> ((\x. f x / g x) tends_real_real f x / g x) x [sufficient] by MATCH_ACCEPT_TAC LIM_DIV;
+qed by REWRITE_TAC [CONTL_LIM], sufficient;
 |miz}));;
 
 let CONT_ABS = Miz3_inline.prove

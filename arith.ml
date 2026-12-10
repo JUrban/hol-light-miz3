@@ -2454,10 +2454,8 @@ let LT_ADD2 = Miz3_inline.prove
 proof
   let m n p q be num;
   assume m < p /\ n < q [hyp];
-  m < p /\ n <= q [sufficient]
-  proof
-    n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, hyp;
-  qed by ASM_REWRITE_TAC [], hyp, sufficient2;
+  n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, hyp;
+  m < p /\ n <= q [sufficient] by ASM_REWRITE_TAC [], hyp, sufficient2;
 qed by MATCH_MP_TAC LTE_ADD2, sufficient;
 |miz}));;
 

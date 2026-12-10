@@ -9,28 +9,26 @@ let binom = define
 
 let BINOM_0 = Miz3_inline.prove
  (`!n. binom(0,n) = if n = 0 then 1 else 0`,
-  ("@binding:Library/binomial.ml:10:4:BINOM_0:0", {miz|!(n:num). (binom (0,n) = (if n = 0 then 1 else 0))
+  ("@binding:Library/binomial.ml:10:4:BINOM_0:0", {miz|forall n. binom (0,n) = (if n = 0 then 1 else 0)
 proof
   binom (0,0) = (if 0 = 0 then 1 else 0) [base] by REWRITE_TAC [binom; NOT_SUC];
   now [step]
     let n be num;
-    assume binom (0,n) = (if n = 0 then 1 else 0) [hyp];
-    thus binom (0,SUC n) = (if SUC n = 0 then 1 else 0) by REWRITE_TAC [binom; NOT_SUC], hyp;
+    thus binom (0,SUC n) = (if SUC n = 0 then 1 else 0) by REWRITE_TAC [binom; NOT_SUC];
   end;
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let BINOM_LT = Miz3_inline.prove
  (`!n k. n < k ==> binom(n,k) = 0`,
-  ("@binding:Library/binomial.ml:14:4:BINOM_LT:0", {miz|!(n:num) (k:num). (n < k ==> binom (n,k) = 0)
+  ("@binding:Library/binomial.ml:14:4:BINOM_LT:0", {miz|forall n k. n < k ==> binom (n,k) = 0
 proof
   forall k. 0 < k ==> binom (0,k) = 0 [base]
   proof
     0 < 0 ==> binom (0,0) = 0 [base2] by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
     now [step]
       let k be num;
-      assume 0 < k ==> binom (0,k) = 0 [hyp];
-      thus 0 < SUC k ==> binom (0,SUC k) = 0 by REWRITE_TAC [binom; ARITH; LT_SUC; LT], hyp;
+      thus 0 < SUC k ==> binom (0,SUC k) = 0 by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
     end;
   qed by INDUCT_TAC, base2, step;
   now [step2]
@@ -38,7 +36,7 @@ proof
     assume forall k. n < k ==> binom (n,k) = 0 [hyp2];
     thus forall k. SUC n < k ==> binom (SUC n,k) = 0
     proof
-      SUC n < 0 ==> binom (SUC n,0) = 0 [base3] by REWRITE_TAC [binom; ARITH; LT_SUC; LT], hyp2;
+      SUC n < 0 ==> binom (SUC n,0) = 0 [base3] by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
       now [step3]
         let k be num;
         assume SUC n < k ==> binom (SUC n,k) = 0 [hyp3];
@@ -51,7 +49,7 @@ qed by INDUCT_TAC, base, step2;
 
 let BINOM_REFL = Miz3_inline.prove
  (`!n. binom(n,n) = 1`,
-  ("@binding:Library/binomial.ml:19:4:BINOM_REFL:0", {miz|!(n:num). (binom (n,n) = 1)
+  ("@binding:Library/binomial.ml:19:4:BINOM_REFL:0", {miz|forall n. binom (n,n) = 1
 proof
   binom (0,0) = 1 [base] by ASM_SIMP_TAC [binom; BINOM_LT; LT; ARITH];
   now [step]
@@ -64,7 +62,7 @@ qed by INDUCT_TAC, base, step;
 
 let BINOM_1 = Miz3_inline.prove
  (`!n. binom(n,1) = n`,
-  ("@binding:Library/binomial.ml:23:4:BINOM_1:0", {miz|!(n:num). (binom (n,1) = n)
+  ("@binding:Library/binomial.ml:23:4:BINOM_1:0", {miz|forall n. binom (n,1) = n
 proof
   forall n. binom (n,SUC 0) = n [sufficient]
   proof
@@ -244,7 +242,7 @@ qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 
 let BINOM_EQ_0 = Miz3_inline.prove
  (`!n k. binom(n,k) = 0 <=> n < k`,
-  ("@binding:Library/binomial.ml:35:4:BINOM_EQ_0:0", {miz|!(n:num) (k:num). (binom (n,k) = 0 <=> n < k)
+  ("@binding:Library/binomial.ml:35:4:BINOM_EQ_0:0", {miz|forall n k. binom (n,k) = 0 <=> n < k
 proof
   let n k be num;
   binom (n,k) = 0 ==> n < k [forward]
@@ -275,7 +273,7 @@ qed by EQ_TAC, forward, backward;
 
 let BINOM_PENULT = Miz3_inline.prove
  (`!n. binom(SUC n,n) = SUC n`,
-  ("@binding:Library/binomial.ml:44:4:BINOM_PENULT:0", {miz|!(n:num). (binom (SUC n,n) = SUC n)
+  ("@binding:Library/binomial.ml:44:4:BINOM_PENULT:0", {miz|forall n. binom (SUC n,n) = SUC n
 proof
   binom (SUC 0,0) = SUC 0 [base] by ASM_REWRITE_TAC [binom; ONE; BINOM_REFL];
   now [step]
@@ -283,11 +281,9 @@ proof
     assume binom (SUC n,n) = SUC n [hyp];
     thus binom (SUC (SUC n),SUC n) = SUC (SUC n)
     proof
-      (binom (n,SUC n) + SUC 0) + SUC n = SUC (SUC n) [sufficient]
-      proof
-        binom (n,SUC n) = 0 [first] by REWRITE_TAC [BINOM_EQ_0; LT], hyp;
-        (0 + SUC 0) + SUC n = SUC (SUC n) [second] by REWRITE_TAC [ADD; ADD_0; ADD_SUC; SUC_INJ], hyp;
-      qed by SUBGOAL_THEN (parse_term "binom(n,SUC n) = 0") SUBST1_TAC, hyp, first, second;
+      binom (n,SUC n) = 0 [first] by REWRITE_TAC [BINOM_EQ_0; LT];
+      (0 + SUC 0) + SUC n = SUC (SUC n) [second] by REWRITE_TAC [ADD; ADD_0; ADD_SUC; SUC_INJ];
+      (binom (n,SUC n) + SUC 0) + SUC n = SUC (SUC n) [sufficient] by SUBGOAL_THEN (parse_term "binom(n,SUC n) = 0") SUBST1_TAC, hyp, first, second;
     qed by ASM_REWRITE_TAC [binom; ONE; BINOM_REFL], hyp, sufficient;
   end;
 qed by INDUCT_TAC, base, step;
@@ -1513,20 +1509,12 @@ qed
 
 let CARD_RESTRICTED_POWERSET = Miz3_inline.prove
  (`!s k. FINITE s ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom(CARD s,k)`,
-  ("@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0", {miz|!(s:?143679->bool) (k:num). ((FINITE:(?143679->bool)->bool) (s:?143679->bool)
-==> (CARD:((?143679->bool)->bool)->num)
-    {(t:?143679->bool) | (t:?143679->bool) SUBSET (s:?143679->bool) /\
-                         (t:?143679->bool) HAS_SIZE k} =
-    binom ((CARD:(?143679->bool)->num) (s:?143679->bool),k))
+  ("@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0", {miz|!(s:?143679->bool) (k:num). (FINITE s ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom (CARD s,k))
 proof
   let s be ?143679->bool;
   let k be num;
-  (s:?143679->bool) HAS_SIZE
-  (CARD:(?143679->bool)->num) (s:?143679->bool)
-  ==> (CARD:((?143679->bool)->bool)->num)
-      {(t:?143679->bool) | (t:?143679->bool) SUBSET (s:?143679->bool) /\
-                           (t:?143679->bool) HAS_SIZE k} =
-      binom ((CARD:(?143679->bool)->num) (s:?143679->bool),k) [sufficient] by (DISCH_THEN
+  s HAS_SIZE CARD s
+  ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom (CARD s,k) [sufficient] by (DISCH_THEN
     ((o) ((o) MP_TAC (SPEC (parse_term "k:num")))
        (MATCH_MP HAS_SIZE_RESTRICTED_POWERSET)) THEN SIMP_TAC [HAS_SIZE]);
 qed by REWRITE_TAC [FINITE_HAS_SIZE], sufficient;
@@ -1539,7 +1527,9 @@ qed by REWRITE_TAC [FINITE_HAS_SIZE], sufficient;
 let BINOMIAL_THEOREM = Miz3_inline.prove
  (`!n x y.
       (x + y) EXP n = nsum(0..n) (\k. binom(n,k) * x EXP k * y EXP (n - k))`,
-  ("@binding:Library/binomial.ml:151:4:BINOMIAL_THEOREM:0", {miz|!(n:num) (x:num) (y:num). ((x + y) EXP n = nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k)))
+  ("@binding:Library/binomial.ml:151:4:BINOMIAL_THEOREM:0", {miz|forall n x y.
+    (x + y) EXP n =
+    nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k))
 proof
   forall x y.
       (x + y) EXP 0 =
@@ -1588,40 +1578,32 @@ proof
               (\i. binom (n,SUC i) * (x * x EXP i) * y EXP (SUC n - SUC i)) [sufficient5]
               proof
                 thus nsum (0..n) (\x'. x * binom (n,x') * x EXP x' * y EXP (n - x')) =
-                nsum (0..n) (\i. binom (n,i) * (x * x EXP i) * y EXP (SUC n - SUC i)) by REWRITE_TAC [MULT_AC; SUB_SUC], hyp;
+                nsum (0..n) (\i. binom (n,i) * (x * x EXP i) * y EXP (SUC n - SUC i)) by REWRITE_TAC [MULT_AC; SUB_SUC];
                 thus nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
                 y EXP SUC n +
                 nsum (0..n)
                 (\i. binom (n,SUC i) * (x * x EXP i) * y EXP (SUC n - SUC i))
                 proof
+                  y * y EXP n +
+                  nsum (1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+                  y * y EXP n +
+                  nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) [sufficient10] by (SIMP_TAC
+                    [ARITH; ARITH_RULE (parse_term "k <= n ==> SUC n - k = SUC(n - k)"); EXP] THEN REWRITE_TAC [MULT_AC]), hyp;
+                  y * binom (n,0) * x EXP 0 * y EXP (n - 0) +
+                  nsum (0 + 1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+                  y EXP SUC n +
+                  nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
+                  binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient9] by SIMP_TAC [BINOM_LT; LT; MULT_CLAUSES; ADD_CLAUSES; SUB_0; EXP; binom], hyp, sufficient10;
                   nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
                   y EXP SUC n +
-                  nsum (0..n) (\i. binom (n,SUC i) * x EXP SUC i * y EXP (SUC n - SUC i)) [sufficient6]
-                  proof
-                    nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
-                    y EXP (n + 1) +
-                    nsum (0 + 1..n + 1) (\i. binom (n,i) * x EXP i * y EXP ((n + 1) - i)) [sufficient7]
-                    proof
-                      nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
-                      y EXP SUC n +
-                      nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
-                      binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient8]
-                      proof
-                        y * binom (n,0) * x EXP 0 * y EXP (n - 0) +
-                        nsum (0 + 1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
-                        y EXP SUC n +
-                        nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
-                        binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient9]
-                        proof
-                          y * y EXP n +
-                          nsum (1..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
-                          y * y EXP n +
-                          nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) [sufficient10] by (SIMP_TAC
-                            [ARITH; ARITH_RULE (parse_term "k <= n ==> SUC n - k = SUC(n - k)"); EXP] THEN REWRITE_TAC [MULT_AC]), hyp;
-                        qed by SIMP_TAC [BINOM_LT; LT; MULT_CLAUSES; ADD_CLAUSES; SUB_0; EXP; binom], hyp, sufficient10;
-                      qed by SIMP_TAC [NSUM_CLAUSES_LEFT; LE_0], hyp, sufficient9;
-                    qed by REWRITE_TAC [NSUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0], sufficient8;
-                  qed by SIMP_TAC
+                  nsum (SUC 0..n) (\i. binom (n,i) * x EXP i * y EXP (SUC n - i)) +
+                  binom (n,SUC n) * x EXP SUC n * y EXP (SUC n - SUC n) [sufficient8] by SIMP_TAC [NSUM_CLAUSES_LEFT; LE_0], hyp, sufficient9;
+                  nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+                  y EXP (n + 1) +
+                  nsum (0 + 1..n + 1) (\i. binom (n,i) * x EXP i * y EXP ((n + 1) - i)) [sufficient7] by REWRITE_TAC [NSUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0], sufficient8;
+                  nsum (0..n) (\x'. y * binom (n,x') * x EXP x' * y EXP (n - x')) =
+                  y EXP SUC n +
+                  nsum (0..n) (\i. binom (n,SUC i) * x EXP SUC i * y EXP (SUC n - SUC i)) [sufficient6] by SIMP_TAC
                     [ADD1;
                     SYM (REWRITE_CONV [NSUM_OFFSET] (parse_term "nsum(m+1..n+1) (\\i. f i)"))], hyp, sufficient7;
                 qed by REWRITE_TAC [GSYM EXP], sufficient6;
@@ -1647,8 +1629,9 @@ qed by INDUCT_TAC, base, step;
 let REAL_BINOMIAL_THEOREM = Miz3_inline.prove
  (`!n x y.
      (x + y) pow n = sum(0..n) (\k. &(binom(n,k)) * x pow k * y pow (n - k))`,
-  ("@binding:Library/binomial.ml:172:4:REAL_BINOMIAL_THEOREM:0", {miz|!(n:num) (x:real) (y:real). ((x + y) pow n =
-sum (0..n) (\k. &(binom (n,k)) * x pow k * y pow (n - k)))
+  ("@binding:Library/binomial.ml:172:4:REAL_BINOMIAL_THEOREM:0", {miz|forall n x y.
+    (x + y) pow n =
+    sum (0..n) (\k. &(binom (n,k)) * x pow k * y pow (n - k))
 proof
   forall x y.
       (x + y) pow 0 =
@@ -1707,46 +1690,40 @@ proof
                 (\i. &(binom (n,SUC i)) * (x * x pow i) * y pow (SUC n - SUC i)) [sufficient6]
                 proof
                   thus sum (0..n) (\x'. x * &(binom (n,x')) * x pow x' * y pow (n - x')) =
-                  sum (0..n) (\i. &(binom (n,i)) * (x * x pow i) * y pow (SUC n - SUC i)) by SIMP_TAC [REAL_MUL_AC; SUB_SUC], hyp;
+                  sum (0..n) (\i. &(binom (n,i)) * (x * x pow i) * y pow (SUC n - SUC i)) by SIMP_TAC [REAL_MUL_AC; SUB_SUC];
                   thus sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
                   y pow SUC n +
                   sum (0..n)
                   (\i. &(binom (n,SUC i)) * (x * x pow i) * y pow (SUC n - SUC i))
                   proof
+                    y * y pow n +
+                    sum (0 + 1..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
+                    y * y pow n +
+                    sum (SUC 0..n) (\i. &(binom (n,i)) * x pow i * y pow (SUC n - i)) [sufficient10] by (SIMP_TAC
+                      [ARITH;
+                      ARITH_RULE (parse_term "k <= n ==> SUC n - k = SUC(n - k)");
+                      real_pow] THEN REWRITE_TAC [REAL_MUL_AC]), hyp;
+                    sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
+                    y pow SUC n +
+                    sum (SUC 0..n) (\i. &(binom (n,i)) * x pow i * y pow (SUC n - i)) +
+                    &(binom (n,SUC n)) * x pow SUC n * y pow (SUC n - SUC n) [sufficient9] by SIMP_TAC
+                      [SUM_CLAUSES_LEFT;
+                      LE_0;
+                      BINOM_LT;
+                      LT;
+                      REAL_MUL_LID;
+                      SUB_0;
+                      real_pow;
+                      binom;
+                      REAL_MUL_LZERO;
+                      REAL_ADD_RID], hyp, sufficient10;
+                    sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
+                    y pow (n + 1) +
+                    sum (0 + 1..n + 1) (\i. &(binom (n,i)) * x pow i * y pow ((n + 1) - i)) [sufficient8] by REWRITE_TAC [SUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0], sufficient9;
                     sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
                     y pow SUC n +
                     sum (0..n)
-                    (\i. &(binom (n,SUC i)) * x pow SUC i * y pow (SUC n - SUC i)) [sufficient7]
-                    proof
-                      sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
-                      y pow (n + 1) +
-                      sum (0 + 1..n + 1) (\i. &(binom (n,i)) * x pow i * y pow ((n + 1) - i)) [sufficient8]
-                      proof
-                        sum (0..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
-                        y pow SUC n +
-                        sum (SUC 0..n) (\i. &(binom (n,i)) * x pow i * y pow (SUC n - i)) +
-                        &(binom (n,SUC n)) * x pow SUC n * y pow (SUC n - SUC n) [sufficient9]
-                        proof
-                          y * y pow n +
-                          sum (0 + 1..n) (\x'. y * &(binom (n,x')) * x pow x' * y pow (n - x')) =
-                          y * y pow n +
-                          sum (SUC 0..n) (\i. &(binom (n,i)) * x pow i * y pow (SUC n - i)) [sufficient10] by (SIMP_TAC
-                            [ARITH;
-                            ARITH_RULE (parse_term "k <= n ==> SUC n - k = SUC(n - k)");
-                            real_pow] THEN REWRITE_TAC [REAL_MUL_AC]), hyp;
-                        qed by SIMP_TAC
-                          [SUM_CLAUSES_LEFT;
-                          LE_0;
-                          BINOM_LT;
-                          LT;
-                          REAL_MUL_LID;
-                          SUB_0;
-                          real_pow;
-                          binom;
-                          REAL_MUL_LZERO;
-                          REAL_ADD_RID], hyp, sufficient10;
-                      qed by REWRITE_TAC [SUM_CLAUSES_NUMSEG; GSYM ADD1; LE_SUC; LE_0], sufficient9;
-                    qed by SIMP_TAC
+                    (\i. &(binom (n,SUC i)) * x pow SUC i * y pow (SUC n - SUC i)) [sufficient7] by SIMP_TAC
                       [ADD1;
                       SYM (REWRITE_CONV [SUM_OFFSET] (parse_term "sum(m+1..n+1) (\\i. f i)"))], hyp, sufficient8;
                   qed by SIMP_TAC [GSYM real_pow], hyp, sufficient7;
@@ -1793,17 +1770,13 @@ proof
         assume k <= n + 1 [hyp6];
         thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k))
         proof
+          k <= n
+          ==> ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
+          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient3] by (REWRITE_TAC [GSYM REAL_OF_NUM_LE] THEN CONV_TAC REAL_FIELD), hyp6;
+          ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
+          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient2] by UNDISCH_TAC (parse_term "k <= n:num"), hyp5, hyp6, sufficient3;
           ((n + 1) - k) * binom (n + 1,k) = (n + 1) * binom (n,k)
-          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient]
-          proof
-            ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
-            ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient2]
-            proof
-              k <= n
-              ==> ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
-              ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient3] by (REWRITE_TAC [GSYM REAL_OF_NUM_LE] THEN CONV_TAC REAL_FIELD), hyp6;
-            qed by UNDISCH_TAC (parse_term "k <= n:num"), hyp5, hyp6, sufficient3;
-          qed by ASM_SIMP_TAC
+          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient] by ASM_SIMP_TAC
             [GSYM REAL_OF_NUM_EQ;
             GSYM REAL_OF_NUM_MUL;
             GSYM REAL_OF_NUM_ADD;
@@ -1822,7 +1795,7 @@ qed by COND_CASES_TAC, first, second;
 
 let BINOM_BOTTOM_STEP_REAL = Miz3_inline.prove
  (`!n k. &(binom(n,k+1)):real = (&n - &k) / (&k + &1) * &(binom(n,k))`,
-  ("@binding:Library/binomial.ml:208:4:BINOM_BOTTOM_STEP_REAL:0", {miz|!(n:num) (k:num). (&(binom (n,k + 1)) = (&n - &k) / (&k + &1) * &(binom (n,k)))
+  ("@binding:Library/binomial.ml:208:4:BINOM_BOTTOM_STEP_REAL:0", {miz|forall n k. &(binom (n,k + 1)) = (&n - &k) / (&k + &1) * &(binom (n,k))
 proof
   let n k be num;
   now [first]
@@ -1864,10 +1837,8 @@ proof
           thus &(binom (k + d,k)) * &(FACT ((k + d) - k)) * &(FACT k) =
           &(FACT (k + d))
           proof
-            &(binom (k + d,k)) * &(FACT d) * &(FACT k) = &(FACT (k + d)) [sufficient3]
-            proof
-              &(binom (d + k,k)) * &(FACT d) * &(FACT k) = &(FACT (d + k)) [sufficient4] by (REWRITE_TAC [GSYM BINOM_FACT] THEN REWRITE_TAC [REAL_OF_NUM_MUL; MULT_AC]), hyp;
-            qed by ONCE_REWRITE_TAC [ADD_SYM], hyp, sufficient4;
+            &(binom (d + k,k)) * &(FACT d) * &(FACT k) = &(FACT (d + k)) [sufficient4] by (REWRITE_TAC [GSYM BINOM_FACT] THEN REWRITE_TAC [REAL_OF_NUM_MUL; MULT_AC]), hyp;
+            &(binom (k + d,k)) * &(FACT d) * &(FACT k) = &(FACT (k + d)) [sufficient3] by ONCE_REWRITE_TAC [ADD_SYM], hyp, sufficient4;
           qed by REWRITE_TAC [ADD_SUB2], sufficient3;
         end;
       qed by FIRST_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])), hyp, sufficient2;
@@ -2115,7 +2086,7 @@ qed
 
 let BINOM_BOTH_STEP = Miz3_inline.prove
  (`!p k. (k + 1) * binom(p + 1,k + 1) = (p + 1) * binom(p,k)`,
-  ("@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0", {miz|!(p:num) (k:num). ((k + 1) * binom (p + 1,k + 1) = (p + 1) * binom (p,k))
+  ("@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0", {miz|forall p k. (k + 1) * binom (p + 1,k + 1) = (p + 1) * binom (p,k)
 proof
   forall p k.
       &(k + 1) * &(binom (p + 1,k + 1)) = &(p + 1) * &(binom (p,k)) [sufficient] by (REWRITE_TAC [BINOM_BOTH_STEP_REAL; GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);
@@ -2124,96 +2095,30 @@ qed by REWRITE_TAC [GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_MUL], sufficient;
 
 let BINOM_BOTH_STEP_DOWN = Miz3_inline.prove
  (`!p k. (k = 0 ==> p = 0) ==> k * binom(p,k) = p * binom(p - 1,k - 1)`,
-  ("@binding:Library/binomial.ml:246:4:BINOM_BOTH_STEP_DOWN:0", {miz|!(p:num) (k:num).
-    ((k:num) = 0 ==> (p:num) = 0)
-    ==> (k:num) * (binom:num#num->num) ((p:num),(k:num)) =
-        (p:num) * (binom:num#num->num) ((p:num) - 1,(k:num) - 1) [1]
+  ("@binding:Library/binomial.ml:246:4:BINOM_BOTH_STEP_DOWN:0", {miz|forall p k.
+    (k = 0 ==> p = 0) ==> k * binom (p,k) = p * binom (p - 1,k - 1)
 proof
-  (0 = 0 ==> 0 = 0)
-  ==> 0 * (binom:num#num->num) (0,0) =
-      0 * (binom:num#num->num) (0 - 1,0 - 1) [2]
-    by SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH];
-  !(k:num).
-      (((k:num) = 0 ==> 0 = 0)
-       ==> (k:num) * (binom:num#num->num) (0,(k:num)) =
-           0 * (binom:num#num->num) (0 - 1,(k:num) - 1))
-      ==> ((SUC:num->num) (k:num) = 0 ==> 0 = 0)
-      ==> (SUC:num->num) (k:num) *
-          (binom:num#num->num) (0,(SUC:num->num) (k:num)) =
-          0 * (binom:num#num->num) (0 - 1,(SUC:num->num) (k:num) - 1) [3]
-  proof
+  (0 = 0 ==> 0 = 0) ==> 0 * binom (0,0) = 0 * binom (0 - 1,0 - 1) [branch] by SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH];
+  now [branch2]
     let k be num;
-    assume ((k:num) = 0 ==> 0 = 0)
-           ==> (k:num) * (binom:num#num->num) (0,(k:num)) =
-               0 * (binom:num#num->num) (0 - 1,(k:num) - 1) [4];
-    ((k:num) + 1) * 0 = 0 * (binom:num#num->num) (0,(k:num)) [5]
-      by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [MULT_CLAUSES]),4;
-    (SUC:num->num) (k:num) * 0 =
-    0 * (binom:num#num->num) (0,(SUC:num->num) (k:num) - 1) [6]
-      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [SUC_SUB1; ADD1; BINOM_BOTH_STEP]),4,5;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH]),4,6;
-  !(p:num).
-      (!(k:num).
-           ((k:num) = 0 ==> (p:num) = 0)
-           ==> (k:num) * (binom:num#num->num) ((p:num),(k:num)) =
-               (p:num) * (binom:num#num->num) ((p:num) - 1,(k:num) - 1))
-      ==> (0 = 0 ==> (SUC:num->num) (p:num) = 0)
-      ==> 0 * (binom:num#num->num) ((SUC:num->num) (p:num),0) =
-          (SUC:num->num) (p:num) *
-          (binom:num#num->num) ((SUC:num->num) (p:num) - 1,0 - 1) [7]
-  proof
+    assume (k = 0 ==> 0 = 0) ==> k * binom (0,k) = 0 * binom (0 - 1,k - 1) [hyp];
+    thus (SUC k = 0 ==> 0 = 0)
+    ==> SUC k * binom (0,SUC k) = 0 * binom (0 - 1,SUC k - 1)
+    proof
+      SUC k * 0 = 0 * binom (0,SUC k - 1) [sufficient] by (REWRITE_TAC [SUC_SUB1; ADD1; BINOM_BOTH_STEP] THEN REWRITE_TAC [MULT_CLAUSES]), hyp;
+    qed by SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH], hyp, sufficient;
+  end;
+  now [branch3]
     let p be num;
-    assume !(k:num).
-               ((k:num) = 0 ==> (p:num) = 0)
-               ==> (k:num) * (binom:num#num->num) ((p:num),(k:num)) =
-                   (p:num) *
-                   (binom:num#num->num) ((p:num) - 1,(k:num) - 1) [8];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH]),8;
-  !(p:num) (k:num).
-      (((k:num) = 0 ==> (SUC:num->num) (p:num) = 0)
-       ==> (k:num) *
-           (binom:num#num->num) ((SUC:num->num) (p:num),(k:num)) =
-           (SUC:num->num) (p:num) *
-           (binom:num#num->num)
-           ((SUC:num->num) (p:num) - 1,(k:num) - 1))
-      ==> (!(k:num).
-               ((k:num) = 0 ==> (p:num) = 0)
-               ==> (k:num) * (binom:num#num->num) ((p:num),(k:num)) =
-                   (p:num) *
-                   (binom:num#num->num) ((p:num) - 1,(k:num) - 1))
-      ==> ((SUC:num->num) (k:num) = 0 ==> (SUC:num->num) (p:num) = 0)
-      ==> (SUC:num->num) (k:num) *
-          (binom:num#num->num)
-          ((SUC:num->num) (p:num),(SUC:num->num) (k:num)) =
-          (SUC:num->num) (p:num) *
-          (binom:num#num->num)
-          ((SUC:num->num) (p:num) - 1,(SUC:num->num) (k:num) - 1) [9]
-  proof
+    thus (0 = 0 ==> SUC p = 0)
+    ==> 0 * binom (SUC p,0) = SUC p * binom (SUC p - 1,0 - 1) by SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH];
+  end;
+  now [branch4]
     let p k be num;
-    assume ((k:num) = 0 ==> (SUC:num->num) (p:num) = 0)
-           ==> (k:num) *
-               (binom:num#num->num) ((SUC:num->num) (p:num),(k:num)) =
-               (SUC:num->num) (p:num) *
-               (binom:num#num->num)
-               ((SUC:num->num) (p:num) - 1,(k:num) - 1) [10];
-    assume !(k:num).
-               ((k:num) = 0 ==> (p:num) = 0)
-               ==> (k:num) * (binom:num#num->num) ((p:num),(k:num)) =
-                   (p:num) *
-                   (binom:num#num->num) ((p:num) - 1,(k:num) - 1) [11];
-    ((SUC:num->num) (k:num) = 0 ==> (SUC:num->num) (p:num) = 0)
-    ==> (SUC:num->num) (k:num) *
-        (binom:num#num->num)
-        ((SUC:num->num) (p:num),(SUC:num->num) (k:num)) =
-        (SUC:num->num) (p:num) *
-        (binom:num#num->num)
-        ((SUC:num->num) (p:num) - 1,(SUC:num->num) (k:num) - 1) [12]
-      by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [SUC_SUB1; ADD1; BINOM_BOTH_STEP]),11,10;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH]),11,10,12;
-qed by MIZ3_HOL_BRANCHES [] 4 (REPEAT INDUCT_TAC),2,3,7,9;
+    thus (SUC k = 0 ==> SUC p = 0)
+    ==> SUC k * binom (SUC p,SUC k) = SUC p * binom (SUC p - 1,SUC k - 1) by REWRITE_TAC [SUC_SUB1; ADD1; BINOM_BOTH_STEP];
+  end;
+qed by REPEAT INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}));;
 
 let BINOM = Miz3_inline.prove
@@ -2316,7 +2221,7 @@ qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "k = 0")),2,5;
 
 let DIVIDES_COPRIME_BINOM = Miz3_inline.prove
  (`!n k. coprime(n,k) ==> n divides binom (n,k)`,
-  ("@binding:Library/binomial.ml:273:4:DIVIDES_COPRIME_BINOM:0", {miz|!(n:num) (k:num). (coprime (n,k) ==> n divides binom (n,k)) by MESON_TAC
+  ("@binding:Library/binomial.ml:273:4:DIVIDES_COPRIME_BINOM:0", {miz|forall n k. coprime (n,k) ==> n divides binom (n,k) by MESON_TAC
   [DIVIDES_GCD_BINOM;
   MULT_CLAUSES;
   NUMBER_RULE (parse_term "coprime(n,k) <=> gcd(n,k) = 1")];
@@ -2345,21 +2250,19 @@ qed by MATCH_MP_TAC DIVIDES_COPRIME_BINOM, sufficient;
 
 let BINOM_SYM = Miz3_inline.prove
  (`!n k. binom(n,n-k) = if k <= n then binom(n,k) else 1`,
-  ("@binding:Library/binomial.ml:289:4:BINOM_SYM:0", {miz|!(n:num) (k:num). (binom (n,n - k) = (if k <= n then binom (n,k) else 1))
+  ("@binding:Library/binomial.ml:289:4:BINOM_SYM:0", {miz|forall n k. binom (n,n - k) = (if k <= n then binom (n,k) else 1)
 proof
   let n k be num;
   now [first]
     assume k <= n [hyp];
     thus binom (n,n - k) = binom (n,k)
     proof
+      &(FACT n) / (&(FACT (n - (n - k))) * &(FACT (n - k))) =
+      &(FACT n) / (&(FACT (n - k)) * &(FACT k)) [sufficient2] by (ASM_SIMP_TAC [ARITH_RULE (parse_term "k:num <= n ==> n - (n - k) = k")] THEN REWRITE_TAC [REAL_OF_NUM_MUL; MULT_SYM]), hyp;
       (if n - k <= n
        then &(FACT n) / (&(FACT (n - (n - k))) * &(FACT (n - k)))
        else &0) =
-      (if k <= n then &(FACT n) / (&(FACT (n - k)) * &(FACT k)) else &0) [sufficient]
-      proof
-        &(FACT n) / (&(FACT (n - (n - k))) * &(FACT (n - k))) =
-        &(FACT n) / (&(FACT (n - k)) * &(FACT k)) [sufficient2] by (ASM_SIMP_TAC [ARITH_RULE (parse_term "k:num <= n ==> n - (n - k) = k")] THEN REWRITE_TAC [REAL_OF_NUM_MUL; MULT_SYM]), hyp;
-      qed by ASM_REWRITE_TAC [ARITH_RULE (parse_term "n - k:num <= n")], hyp, sufficient2;
+      (if k <= n then &(FACT n) / (&(FACT (n - k)) * &(FACT k)) else &0) [sufficient] by ASM_REWRITE_TAC [ARITH_RULE (parse_term "n - k:num <= n")], hyp, sufficient2;
     qed by REWRITE_TAC [GSYM REAL_OF_NUM_EQ; REAL_OF_NUM_BINOM], sufficient;
   end;
   now [second]
@@ -3468,34 +3371,26 @@ proof
                   proof
                     let k j be num;
                     assume (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k [hyp];
-                    0 <= k [part] by MESON_TAC, hyp;
-                    k <= n [part2] by MESON_TAC, hyp;
-                    0 <= j [part3] by MESON_TAC, hyp;
-                    j <= k [part4] by MESON_TAC, hyp;
+                    &(binom (n,k)) * &(binom (k,j)) =
+                    &(binom (n,j)) * &(binom (n - j,k - j)) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], hyp;
+                    &(binom (n,j)) *
+                    c j *
+                    &(binom (n - j,k - j)) *
+                    x pow (k - j) *
+                    y pow (n - k) =
+                    &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient10] by MATCH_MP_TAC
+                      (REAL_RING
+                         (parse_term
+                            "c * d:real = a * b ==> a * z * b * x * y = c * (d * z * x) * y")), hyp, sufficient11;
                     &(binom (n,j)) *
                     c j *
                     &(binom (n - j,k - j)) *
                     x pow (k - j) *
                     y pow (n - j - (k - j)) =
-                    &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient9]
-                    proof
-                      &(binom (n,j)) *
-                      c j *
-                      &(binom (n - j,k - j)) *
-                      x pow (k - j) *
-                      y pow (n - k) =
-                      &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient10]
-                      proof
-                        &(binom (n,k)) * &(binom (k,j)) =
-                        &(binom (n,j)) * &(binom (n - j,k - j)) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], part4;
-                      qed by MATCH_MP_TAC
-                        (REAL_RING
-                           (parse_term
-                              "c * d:real = a * b ==> a * z * b * x * y = c * (d * z * x) * y")), part, part2, part3, part4, sufficient11;
-                    qed by ASM_SIMP_TAC
+                    &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient9] by ASM_SIMP_TAC
                       [ARITH_RULE
-                         (parse_term "j:num <= k /\\ k <= n ==> (n - j) - (k - j) = n - k")], part, part2, part3, part4, sufficient10;
-                  qed by REPEAT (thenl_ CONJ_TAC [ASM_ARITH_TAC; ALL_TAC]), part, part2, part3, part4, sufficient9;
+                         (parse_term "j:num <= k /\\ k <= n ==> (n - j) - (k - j) = n - k")], hyp, sufficient10;
+                  qed by REPEAT (thenl_ CONJ_TAC [ASM_ARITH_TAC; ALL_TAC]), hyp, sufficient9;
                 end;
               qed by REWRITE_TAC [PAIR_EQ; IN_NUMSEG], sufficient8;
             qed by REWRITE_TAC [FORALL_IN_GSPEC; IN_ELIM_PAIR_THM], sufficient7;

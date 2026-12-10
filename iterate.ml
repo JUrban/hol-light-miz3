@@ -715,948 +715,332 @@ let TOPOLOGICAL_SORT = Miz3_inline.prove
                     ==> ?f. s = IMAGE f (1..n) /\
                             (!j k. j IN 1..n /\ k IN 1..n /\ j < k
                                    ==> ~(f k << f j))`,
-  ("@binding:iterate.ml:196:4:TOPOLOGICAL_SORT:0", {miz|!(v:A->A->bool).
-    (!(x:A) (y:A).
-         (v:A->A->bool) (x:A) (y:A) /\ (v:A->A->bool) (y:A) (x:A)
-         ==> (x:A) = (y:A)) /\
-    (!(x:A) (y:A) (z:A).
-         (v:A->A->bool) (x:A) (y:A) /\ (v:A->A->bool) (y:A) (z:A)
-         ==> (v:A->A->bool) (x:A) (z:A))
-    ==> (!(n:num) (s:A->bool).
-             (s:A->bool) HAS_SIZE (n:num)
-             ==> (?(f:num->A).
-                      (s:A->bool) =
-                      (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                      (1..(n:num)) /\
-                      (!(j:num) 
-                           (k:num).
-                           (j:num) IN 1..(n:num) /\
-                           (k:num) IN 1..(n:num) /\
-                           (j:num) < (k:num)
-                           ==> ~
-                           (v:A->A->bool) ((f:num->A) (k:num))
-                           ((f:num->A) (j:num))))) [1]
+  ("@binding:iterate.ml:196:4:TOPOLOGICAL_SORT:0", {miz|!(v:A->A->bool). ((forall x y. v x y /\ v y x ==> x = y) /\
+(forall x y z. v x y /\ v y z ==> v x z)
+==> (forall n s.
+         s HAS_SIZE n
+         ==> (exists f.
+                  s = IMAGE f (1..n) /\
+                  (forall j k.
+                       j IN 1..n /\ k IN 1..n /\ j < k
+                       ==> ~v (f k) (f j)))))
 proof
   let << be A->A->bool;
-  assume (!(x:A) (y:A).
-              (x:A) << (y:A) /\ (y:A) << (x:A) ==> (x:A) = (y:A)) /\
-         (!(x:A) (y:A) (z:A).
-              (x:A) << (y:A) /\ (y:A) << (z:A) ==> (x:A) << (z:A)) [2];
-  !(s:A->bool).
-      (s:A->bool) HAS_SIZE 0 /\ ~((s:A->bool) = {})
-      ==> (?(a:A).
-               (a:A) IN (s:A->bool) /\
-               (!(b:A).
-                    (b:A) IN (s:A->bool) DELETE (a:A)
-                    ==> ~((b:A) << (a:A)))) [3]
-    by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [HAS_SIZE_0; HAS_SIZE_SUC; TAUT (parse_term "~(a /\\ ~a)")]),2;
-  !(n:num).
-      (!(s:A->bool).
-           (s:A->bool) HAS_SIZE (n:num) /\ ~((s:A->bool) = {})
-           ==> (?(a:A).
-                    (a:A) IN (s:A->bool) /\
-                    (!(b:A).
-                         (b:A) IN (s:A->bool) DELETE (a:A)
-                         ==> ~((b:A) << (a:A)))))
-      ==> (!(s:A->bool).
-               (s:A->bool) HAS_SIZE (SUC:num->num) (n:num) /\
-               ~((s:A->bool) = {})
-               ==> (?(a:A).
-                        (a:A) IN (s:A->bool) /\
-                        (!(b:A).
-                             (b:A) IN (s:A->bool) DELETE (a:A)
-                             ==> ~
-                             ((b:A) << (a:A))))) [4]
+  assume (forall x y. x << y /\ y << x ==> x = y) /\
+  (forall x y z. x << y /\ y << z ==> x << z) [hyp];
+  forall n s.
+      s HAS_SIZE n /\ ~(s = {})
+      ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [fact]
   proof
-    let n be num;
-    assume !(s:A->bool).
-               (s:A->bool) HAS_SIZE (n:num) /\ ~((s:A->bool) = {})
-               ==> (?(a:A).
-                        (a:A) IN (s:A->bool) /\
-                        (!(b:A).
-                             (b:A) IN (s:A->bool) DELETE (a:A)
-                             ==> ~((b:A) << (a:A)))) [5];
-    !(s:A->bool).
-        (~((s:A->bool) = {}) /\
-         (!(a:A).
-              (a:A) IN (s:A->bool)
-              ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num))) /\
-        ~((s:A->bool) = {})
-        ==> (?(a:A).
-                 (a:A) IN (s:A->bool) /\
-                 (!(b:A).
-                      (b:A) IN (s:A->bool) DELETE (a:A)
-                      ==> ~((b:A) << (a:A)))) [6]
-    proof
-      let s be A->bool;
-      (!(a:A).
-           (a:A) IN (s:A->bool)
-           ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num))
-      ==> ~((s:A->bool) = {})
-      ==> (?(a:A).
-               (a:A) IN (s:A->bool) /\
-               (!(b:A).
-                    (b:A) IN (s:A->bool) DELETE (a:A)
-                    ==> ~((b:A) << (a:A)))) [7]
-      proof
-        assume !(a:A).
-                   (a:A) IN (s:A->bool)
-                   ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num) [8];
-        assume ~((s:A->bool) = {}) [9];
-        !(a:A).
-            (a:A) IN (s:A->bool)
-            ==> (?(a':A).
-                     (a':A) IN (s:A->bool) /\
-                     (!(b:A).
-                          (b:A) IN (s:A->bool) DELETE (a':A)
-                          ==> ~((b:A) << (a':A)))) [10]
-        proof
-          let a be A;
-          assume (a:A) IN (s:A->bool) [11];
-          (s:A->bool) DELETE (a:A) HAS_SIZE (n:num)
-          ==> (?(a':A).
-                   (a':A) IN (s:A->bool) /\
-                   (!(b:A).
-                        (b:A) IN (s:A->bool) DELETE (a':A)
-                        ==> ~((b:A) << (a':A)))) [12]
-          proof
-            assume (s:A->bool) DELETE (a:A) HAS_SIZE (n:num) [13];
-            (s:A->bool) = {(a:A)}
-            ==> (~((s:A->bool) = {(a:A)})
-                 ==> (?(a':A).
-                          (a':A) IN (s:A->bool) DELETE (a:A) /\
-                          (!(b:A).
-                               (b:A) IN
-                               (s:A->bool) DELETE (a:A) DELETE (a':A)
-                               ==> ~((b:A) << (a':A)))))
-            ==> (?(a':A).
-                     (a':A) IN (s:A->bool) /\
-                     (!(b:A).
-                          (b:A) IN (s:A->bool) DELETE (a':A)
-                          ==> ~((b:A) << (a':A)))) [14]
-            proof
-              assume (s:A->bool) = {(a:A)} [15];
-              (a:A) IN {(a:A)} /\
-              (!(b:A).
-                   (b:A) IN {(a:A)} DELETE (a:A) ==> ~((b:A) << (a:A))) [16]
-                by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (SET_TAC []),2,11,13,15;
-              ?(a':A).
-                  (a':A) IN {(a:A)} /\
-                  (!(b:A).
-                       (b:A) IN {(a:A)} DELETE (a':A)
-                       ==> ~((b:A) << (a':A))) [17]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:A")),2,11,13,15,16;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,11,13,15,17;
-            ~((s:A->bool) = {(a:A)})
-            ==> (~((s:A->bool) = {(a:A)})
-                 ==> (?(a':A).
-                          (a':A) IN (s:A->bool) DELETE (a:A) /\
-                          (!(b:A).
-                               (b:A) IN
-                               (s:A->bool) DELETE (a:A) DELETE (a':A)
-                               ==> ~((b:A) << (a':A)))))
-            ==> (?(a':A).
-                     (a':A) IN (s:A->bool) /\
-                     (!(b:A).
-                          (b:A) IN (s:A->bool) DELETE (a':A)
-                          ==> ~((b:A) << (a':A)))) [18]
-            proof
-              assume ~((s:A->bool) = {(a:A)}) [19];
-              !(b:A).
-                  (!(b':A).
-                       (b':A) IN (s:A->bool) DELETE (a:A) DELETE (b:A)
-                       ==> ~((b':A) << (b:A)))
-                  ==> (b:A) IN (s:A->bool) DELETE (a:A)
-                  ==> (?(a':A).
-                           (a':A) IN (s:A->bool) /\
-                           (!(b':A).
-                                (b':A) IN (s:A->bool) DELETE (a':A)
-                                ==> ~((b':A) << (a':A)))) [20]
-              proof
-                let b be A;
-                assume !(b':A).
-                           (b':A) IN
-                           (s:A->bool) DELETE (a:A) DELETE (b:A)
-                           ==> ~((b':A) << (b:A)) [21];
-                assume (b:A) IN (s:A->bool) DELETE (a:A) [22];
-                (a:A) << (b:A)
-                ==> (?(a':A).
-                         (a':A) IN (s:A->bool) /\
-                         (!(b':A).
-                              (b':A) IN (s:A->bool) DELETE (a':A)
-                              ==> ~((b':A) << (a':A)))) [23]
-                proof
-                  assume (a:A) << (b:A) [24];
-                  (a:A) IN (s:A->bool) /\
-                  (!(b:A).
-                       (b:A) IN (s:A->bool) DELETE (a:A)
-                       ==> ~((b:A) << (a:A))) [25]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),2,11,13,19,22,21,24;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "a:A")),2,11,13,19,22,21,24,25;
-                ~((a:A) << (b:A))
-                ==> (?(a':A).
-                         (a':A) IN (s:A->bool) /\
-                         (!(b':A).
-                              (b':A) IN (s:A->bool) DELETE (a':A)
-                              ==> ~((b':A) << (a':A)))) [26]
-                proof
-                  assume ~((a:A) << (b:A)) [27];
-                  (b:A) IN (s:A->bool) /\
-                  (!(b':A).
-                       (b':A) IN (s:A->bool) DELETE (b:A)
-                       ==> ~((b':A) << (b:A))) [28]
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),2,11,13,19,22,21,27;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "b:A")),2,11,13,19,22,21,27,28;
-              qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "((a:A) << (b:A)) :bool")),2,11,13,19,22,21,23,26;
-              (?(a':A).
-                   (a':A) IN (s:A->bool) DELETE (a:A) /\
-                   (!(b:A).
-                        (b:A) IN (s:A->bool) DELETE (a:A) DELETE (a':A)
-                        ==> ~((b:A) << (a':A))))
-              ==> (?(a':A).
-                       (a':A) IN (s:A->bool) /\
-                       (!(b:A).
-                            (b:A) IN (s:A->bool) DELETE (a':A)
-                            ==> ~((b:A) << (a':A)))) [29]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "b:A") STRIP_ASSUME_TAC)),2,11,13,19,20;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,11,13,19,29;
-            (~((s:A->bool) = {(a:A)})
-             ==> (?(a':A).
-                      (a':A) IN (s:A->bool) DELETE (a:A) /\
-                      (!(b:A).
-                           (b:A) IN
-                           (s:A->bool) DELETE (a:A) DELETE (a':A)
-                           ==> ~((b:A) << (a':A)))))
-            ==> (?(a':A).
-                     (a':A) IN (s:A->bool) /\
-                     (!(b:A).
-                          (b:A) IN (s:A->bool) DELETE (a':A)
-                          ==> ~((b:A) << (a':A)))) [30]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (ASM_CASES_TAC (parse_term "s = {a:A}")),2,11,13,14,18;
-            ((s:A->bool) DELETE (a:A) HAS_SIZE (n:num) /\
-             ~((s:A->bool) DELETE (a:A) = {})
-             ==> (?(a':A).
-                      (a':A) IN (s:A->bool) DELETE (a:A) /\
-                      (!(b:A).
-                           (b:A) IN
-                           (s:A->bool) DELETE (a:A) DELETE (a':A)
-                           ==> ~((b:A) << (a':A)))))
-            ==> (?(a':A).
-                     (a':A) IN (s:A->bool) /\
-                     (!(b:A).
-                          (b:A) IN (s:A->bool) DELETE (a':A)
-                          ==> ~((b:A) << (a':A)))) [31]
-              by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
-  [SET_RULE (parse_term "a IN s ==> (s DELETE a = {} <=> s = {a})")]),2,11,13,30;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s DELETE (a:A)")))),2,5,11,13,31;
-          ((a:A) IN (s:A->bool)
-           ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num))
-          ==> (?(a':A).
-                   (a':A) IN (s:A->bool) /\
-                   (!(b:A).
-                        (b:A) IN (s:A->bool) DELETE (a':A)
-                        ==> ~((b:A) << (a':A)))) [32]
-            by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC []),2,5,11,12;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "a:A")))),2,5,8,11,32;
-        (?(x:A). (x:A) IN (s:A->bool))
-        ==> (?(a:A).
-                 (a:A) IN (s:A->bool) /\
-                 (!(b:A).
-                      (b:A) IN (s:A->bool) DELETE (a:A)
-                      ==> ~((b:A) << (a:A)))) [33]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "a:A"))),2,5,8,10;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY]))),2,5,9,8,33;
-    qed by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),2,5,7;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [HAS_SIZE_0; HAS_SIZE_SUC; TAUT (parse_term "~(a /\\ ~a)")]),2,5,6;
-  !(n:num) (s:A->bool).
-      (s:A->bool) HAS_SIZE (n:num) /\ ~((s:A->bool) = {})
-      ==> (?(a:A).
-               (a:A) IN (s:A->bool) /\
-               (!(b:A).
-                    (b:A) IN (s:A->bool) DELETE (a:A)
-                    ==> ~((b:A) << (a:A)))) [34]
-    by MIZ3_HOL_BRANCHES [""] 2 (INDUCT_TAC),2,3,4;
-  (!(n:num) (s:A->bool).
-       (s:A->bool) HAS_SIZE (n:num) /\ ~((s:A->bool) = {})
-       ==> (?(a:A).
-                (a:A) IN (s:A->bool) /\
-                (!(b:A).
-                     (b:A) IN (s:A->bool) DELETE (a:A)
-                     ==> ~((b:A) << (a:A)))))
-  ==> (!(n:num) (s:A->bool).
-           (s:A->bool) HAS_SIZE (n:num)
-           ==> (?(f:num->A).
-                    (s:A->bool) =
-                    (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                    (1..(n:num)) /\
-                    (!(j:num) (k:num).
-                         (j:num) IN 1..(n:num) /\
-                         (k:num) IN 1..(n:num) /\
-                         (j:num) < (k:num)
-                         ==> ~((f:num->A) (k:num) <<
-                               (f:num->A) (j:num))))) [35]
-  proof
-    assume !(n:num) (s:A->bool).
-               (s:A->bool) HAS_SIZE (n:num) /\ ~((s:A->bool) = {})
-               ==> (?(a:A).
-                        (a:A) IN (s:A->bool) /\
-                        (!(b:A).
-                             (b:A) IN (s:A->bool) DELETE (a:A)
-                             ==> ~((b:A) << (a:A)))) [36];
-    !(s:A->bool).
-        (s:A->bool) HAS_SIZE 0
-        ==> (?(f:num->A).
-                 (s:A->bool) =
-                 (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                 (1..0) /\
-                 (!(j:num) (k:num).
-                      (j:num) IN 1..0 /\
-                      (k:num) IN 1..0 /\
-                      (j:num) < (k:num)
-                      ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [37]
-      by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [HAS_SIZE_0; NUMSEG_CLAUSES; ARITH; IMAGE_CLAUSES; NOT_IN_EMPTY]),2,36;
-    !(n:num).
-        (!(s:A->bool).
-             (s:A->bool) HAS_SIZE (n:num)
-             ==> (?(f:num->A).
-                      (s:A->bool) =
-                      (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                      (1..(n:num)) /\
-                      (!(j:num) (k:num).
-                           (j:num) IN 1..(n:num) /\
-                           (k:num) IN 1..(n:num) /\
-                           (j:num) < (k:num)
-                           ==> ~((f:num->A) (k:num) <<
-                                 (f:num->A) (j:num)))))
-        ==> (!(s:A->bool).
-                 (s:A->bool) HAS_SIZE (SUC:num->num) (n:num)
-                 ==> (?(f:num->A).
-                          (s:A->bool) =
-                          (IMAGE:(num->A)->(num->bool)->A->bool)
-                          (f:num->A)
-                          (1..(SUC:num->num) (n:num)) /\
-                          (!(j:num) 
-                               (k:num).
-                               (j:num) IN 1..(SUC:num->num) (n:num) /\
-                               (k:num) IN 1..(SUC:num->num) (n:num) /\
-                               (j:num) < (k:num)
-                               ==> ~
-                               ((f:num->A) (k:num) <<
-                                (f:num->A) (j:num))))) [38]
-    proof
+    forall s.
+        s HAS_SIZE 0 /\ ~(s = {})
+        ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [base2] by REWRITE_TAC [HAS_SIZE_0; HAS_SIZE_SUC; TAUT (parse_term "~(a /\\ ~a)")];
+    now [step2]
       let n be num;
-      assume !(s:A->bool).
-                 (s:A->bool) HAS_SIZE (n:num)
-                 ==> (?(f:num->A).
-                          (s:A->bool) =
-                          (IMAGE:(num->A)->(num->bool)->A->bool)
-                          (f:num->A)
-                          (1..(n:num)) /\
-                          (!(j:num) (k:num).
-                               (j:num) IN 1..(n:num) /\
-                               (k:num) IN 1..(n:num) /\
-                               (j:num) < (k:num)
-                               ==> ~((f:num->A) (k:num) <<
-                                     (f:num->A) (j:num)))) [39];
-      !(s:A->bool).
-          ~((s:A->bool) = {}) /\
-          (!(a:A).
-               (a:A) IN (s:A->bool)
-               ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num))
-          ==> (?(f:num->A).
-                   (s:A->bool) =
-                   (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                   (1..(SUC:num->num) (n:num)) /\
-                   (!(j:num) (k:num).
-                        (j:num) IN 1..(SUC:num->num) (n:num) /\
-                        (k:num) IN 1..(SUC:num->num) (n:num) /\
-                        (j:num) < (k:num)
-                        ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [40]
+      assume forall s.
+          s HAS_SIZE n /\ ~(s = {})
+          ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [hyp9];
+      thus forall s.
+          s HAS_SIZE SUC n /\ ~(s = {})
+          ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a)))
+      proof
+        forall s.
+            (~(s = {}) /\ (forall a. a IN s ==> s DELETE a HAS_SIZE n)) /\
+            ~(s = {})
+            ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient17]
+        proof
+          let s be A->bool;
+          assume (~(s = {}) /\ (forall a. a IN s ==> s DELETE a HAS_SIZE n)) /\
+          ~(s = {}) [hyp10];
+          ~(s = {}) [part13] by MESON_TAC, hyp10;
+          forall a. a IN s ==> s DELETE a HAS_SIZE n [part14] by MESON_TAC, hyp10;
+          ~(s = {}) [part15] by MESON_TAC, hyp10;
+          (exists x. x IN s)
+          ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient18]
+          proof
+            assume exists x. x IN s [given3];
+            consider a such that a IN s [given_fact2] by MESON_TAC, given3;
+            (a IN s ==> s DELETE a HAS_SIZE n)
+            ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient19]
+            proof
+              s DELETE a HAS_SIZE n
+              ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient20]
+              proof
+                assume s DELETE a HAS_SIZE n [hyp11];
+                (s DELETE a HAS_SIZE n /\ ~(s DELETE a = {})
+                 ==> (exists a'.
+                          a' IN s DELETE a /\
+                          (forall b. b IN s DELETE a DELETE a' ==> ~(b << a'))))
+                ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient21]
+                proof
+                  (~(s = {a})
+                   ==> (exists a'.
+                            a' IN s DELETE a /\
+                            (forall b. b IN s DELETE a DELETE a' ==> ~(b << a'))))
+                  ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient22]
+                  proof
+                    cases;
+                    suppose s = {a} [case_hyp9];
+                      exists a'. a' IN {a} /\ (forall b. b IN {a} DELETE a' ==> ~(b << a')) [sufficient23]
+                      proof
+                        take a;
+                      qed by SET_TAC [], hyp, given_fact2, hyp11, case_hyp9;
+                    qed by ASM_REWRITE_TAC [], hyp, given_fact2, hyp11, case_hyp9, sufficient23;
+                    suppose ~(s = {a}) [case_hyp10];
+                      (exists a'.
+                           a' IN s DELETE a /\
+                           (forall b. b IN s DELETE a DELETE a' ==> ~(b << a')))
+                      ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))) [sufficient24]
+                      proof
+                        now [sufficient25]
+                          let b be A;
+                          assume b IN s DELETE a [hyp12];
+                          assume forall b'. b' IN s DELETE a DELETE b ==> ~(b' << b) [hyp13];
+                          thus exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))
+                          proof
+                            cases;
+                            suppose a << b [case_hyp11];
+                            qed by (EXISTS_TAC (parse_term "a:A") THEN ASM SET_TAC []), hyp, given_fact2, hyp11, case_hyp10, hyp12, hyp13, case_hyp11;
+                            suppose ~(a << b) [case_hyp12];
+                              take b;
+                            qed by ASM SET_TAC [], hyp, given_fact2, hyp11, case_hyp10, hyp12, hyp13, case_hyp12;
+                          end;
+                        end;
+                      qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "b:A") STRIP_ASSUME_TAC), hyp, given_fact2, hyp11, case_hyp10, sufficient25;
+                    qed by ASM_REWRITE_TAC [], hyp, given_fact2, hyp11, case_hyp10, sufficient24;
+                  end;
+                qed by ASM_SIMP_TAC
+                  [SET_RULE (parse_term "a IN s ==> (s DELETE a = {} <=> s = {a})")], hyp, given_fact2, hyp11, sufficient22;
+              qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s DELETE (a:A)"))), hyp, hyp9, given_fact2, hyp11, sufficient21;
+            qed by ASM_REWRITE_TAC [], hyp, hyp9, given_fact2, sufficient20;
+          qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "a:A"))), hyp, hyp9, part14, given_fact2, sufficient19;
+        qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM MEMBER_NOT_EMPTY])), hyp, hyp9, part15, part14, sufficient18;
+      qed by REWRITE_TAC [HAS_SIZE_0; HAS_SIZE_SUC; TAUT (parse_term "~(a /\\ ~a)")], sufficient17;
+    end;
+  qed by INDUCT_TAC, base2, step2;
+  forall s.
+      s HAS_SIZE 0
+      ==> (exists f.
+               s = IMAGE f (1..0) /\
+               (forall j k.
+                    j IN 1..0 /\ k IN 1..0 /\ j < k ==> ~(f k << f j))) [base] by SIMP_TAC [HAS_SIZE_0; NUMSEG_CLAUSES; ARITH; IMAGE_CLAUSES; NOT_IN_EMPTY];
+  now [step]
+    let n be num;
+    assume forall s.
+        s HAS_SIZE n
+        ==> (exists f.
+                 s = IMAGE f (1..n) /\
+                 (forall j k.
+                      j IN 1..n /\ k IN 1..n /\ j < k ==> ~(f k << f j))) [hyp2];
+    thus forall s.
+        s HAS_SIZE SUC n
+        ==> (exists f.
+                 s = IMAGE f (1..SUC n) /\
+                 (forall j k.
+                      j IN 1..SUC n /\ k IN 1..SUC n /\ j < k
+                      ==> ~(f k << f j)))
+    proof
+      forall s.
+          ~(s = {}) /\ (forall a. a IN s ==> s DELETE a HAS_SIZE n)
+          ==> (exists f.
+                   s = IMAGE f (1..SUC n) /\
+                   (forall j k.
+                        j IN 1..SUC n /\ k IN 1..SUC n /\ j < k
+                        ==> ~(f k << f j))) [sufficient]
       proof
         let s be A->bool;
-        (!(a:A).
-             (a:A) IN (s:A->bool)
-             ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num))
-        ==> ~((s:A->bool) = {})
-        ==> (?(f:num->A).
-                 (s:A->bool) =
-                 (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                 (1..(SUC:num->num) (n:num)) /\
-                 (!(j:num) (k:num).
-                      (j:num) IN 1..(SUC:num->num) (n:num) /\
-                      (k:num) IN 1..(SUC:num->num) (n:num) /\
-                      (j:num) < (k:num)
-                      ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [41]
+        assume ~(s = {}) /\ (forall a. a IN s ==> s DELETE a HAS_SIZE n) [hyp3];
+        ~(s = {}) [part] by MESON_TAC, hyp3;
+        forall a. a IN s ==> s DELETE a HAS_SIZE n [part2] by MESON_TAC, hyp3;
+        (s HAS_SIZE SUC n /\ ~(s = {})
+         ==> (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))))
+        ==> (exists f.
+                 s = IMAGE f (1..SUC n) /\
+                 (forall j k.
+                      j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j))) [sufficient2]
         proof
-          assume !(a:A).
-                     (a:A) IN (s:A->bool)
-                     ==> (s:A->bool) DELETE (a:A) HAS_SIZE (n:num) [42];
-          assume ~((s:A->bool) = {}) [43];
-          !(a:A).
-              (a:A) IN (s:A->bool) /\
-              (!(b:A).
-                   (b:A) IN (s:A->bool) DELETE (a:A)
-                   ==> ~((b:A) << (a:A)))
-              ==> (?(f:num->A).
-                       (s:A->bool) =
-                       (IMAGE:(num->A)->(num->bool)->A->bool)
-                       (f:num->A)
-                       (1..(SUC:num->num) (n:num)) /\
-                       (!(j:num) (k:num).
-                            (j:num) IN 1..(SUC:num->num) (n:num) /\
-                            (k:num) IN 1..(SUC:num->num) (n:num) /\
-                            (j:num) < (k:num)
-                            ==> ~((f:num->A) (k:num) <<
-                                  (f:num->A) (j:num)))) [44]
+          (exists a. a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a)))
+          ==> (exists f.
+                   s = IMAGE f (1..SUC n) /\
+                   (forall j k.
+                        j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j))) [sufficient3]
           proof
-            let a be A;
-            (!(b:A).
-                 (b:A) IN (s:A->bool) DELETE (a:A)
-                 ==> ~((b:A) << (a:A)))
-            ==> (a:A) IN (s:A->bool)
-            ==> (?(f:num->A).
-                     (s:A->bool) =
-                     (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                     (1..(SUC:num->num) (n:num)) /\
-                     (!(j:num) (k:num).
-                          (j:num) IN 1..(SUC:num->num) (n:num) /\
-                          (k:num) IN 1..(SUC:num->num) (n:num) /\
-                          (j:num) < (k:num)
-                          ==> ~((f:num->A) (k:num) <<
-                                (f:num->A) (j:num)))) [45]
-            proof
-              assume !(b:A).
-                         (b:A) IN (s:A->bool) DELETE (a:A)
-                         ==> ~((b:A) << (a:A)) [46];
-              assume (a:A) IN (s:A->bool) [47];
-              !(f:num->A).
-                  (!(j:num) (k:num).
-                       (j:num) IN 1..(n:num) /\
-                       (k:num) IN 1..(n:num) /\
-                       (j:num) < (k:num)
-                       ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))
-                  ==> (s:A->bool) DELETE (a:A) =
-                      (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                      (1..(n:num))
-                  ==> (?(f':num->A).
-                           (s:A->bool) =
-                           (IMAGE:(num->A)->(num->bool)->A->bool)
-                           (f':num->A)
-                           (1..(SUC:num->num) (n:num)) /\
-                           (!(j:num) (k:num).
-                                (j:num) IN 1..(SUC:num->num) (n:num) /\
-                                (k:num) IN 1..(SUC:num->num) (n:num) /\
-                                (j:num) < (k:num)
-                                ==> ~((f':num->A) (k:num) <<
-                                      (f':num->A) (j:num)))) [48]
+            now [sufficient4]
+              let a be A;
+              thus a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a))
+              ==> (exists f.
+                       s = IMAGE f (1..SUC n) /\
+                       (forall j k.
+                            j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j)))
               proof
-                let f be num->A;
-                assume !(j:num) (k:num).
-                           (j:num) IN 1..(n:num) /\
-                           (k:num) IN 1..(n:num) /\
-                           (j:num) < (k:num)
-                           ==> ~((f:num->A) (k:num) <<
-                                 (f:num->A) (j:num)) [49];
-                assume (s:A->bool) DELETE (a:A) =
-                       (IMAGE:(num->A)->(num->bool)->A->bool)
-                       (f:num->A)
-                       (1..(n:num)) [50];
-                !(i:num).
-                    (1 <= (i:num) /\ (i:num) <= (SUC:num->num) (n:num)) =
-                    ((i:num) = 1 \/
-                     1 < (i:num) /\
-                     1 <= (i:num) - 1 /\
-                     (i:num) - 1 <= (n:num)) [51]
-                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),2,43,42,47,46,50,49;
-                !(i:num).
-                    ((i:num) IN 1..(SUC:num->num) (n:num)) =
-                    ((i:num) = 1 \/
-                     1 < (i:num) /\ (i:num) - 1 IN 1..(n:num)) [52]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG]),2,43,42,47,46,50,49,51;
-                !(b:A).
-                    ((b:A) IN (s:A->bool)) =
-                    (?(x:num).
-                         (b:A) =
-                         (if (x:num) = 1
-                          then (a:A)
-                          else (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [53]
+                assume a IN s /\ (forall b. b IN s DELETE a ==> ~(b << a)) [hyp4];
+                a IN s [part3] by MESON_TAC, hyp4;
+                forall b. b IN s DELETE a ==> ~(b << a) [part4] by MESON_TAC, hyp4;
+                (s DELETE a HAS_SIZE n
+                 ==> (exists f.
+                          s DELETE a = IMAGE f (1..n) /\
+                          (forall j k.
+                               j IN 1..n /\ k IN 1..n /\ j < k ==> ~(f k << f j))))
+                ==> (exists f.
+                         s = IMAGE f (1..SUC n) /\
+                         (forall j k.
+                              j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j))) [sufficient5]
                 proof
-                  let b be A;
-                  (b:A) = (a:A)
-                  ==> ((b:A) IN (s:A->bool)) =
-                      (?(x:num).
-                           (b:A) =
-                           (if (x:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((x:num) - 1)) /\
-                           ((x:num) = 1 \/
-                            1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [54]
+                  (exists f.
+                       s DELETE a = IMAGE f (1..n) /\
+                       (forall j k. j IN 1..n /\ k IN 1..n /\ j < k ==> ~(f k << f j)))
+                  ==> (exists f.
+                           s = IMAGE f (1..SUC n) /\
+                           (forall j k.
+                                j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j))) [sufficient6]
                   proof
-                    assume (b:A) = (a:A) [55];
-                  qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,43,42,47,46,50,49,55;
-                  ~((b:A) = (a:A))
-                  ==> ((b:A) IN (s:A->bool)) =
-                      (?(x:num).
-                           (b:A) =
-                           (if (x:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((x:num) - 1)) /\
-                           ((x:num) = 1 \/
-                            1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [56]
-                  proof
-                    assume ~((b:A) = (a:A)) [57];
-                    !(i:num).
-                        (b:A) = (f:num->A) (i:num) /\
-                        1 <= (i:num) /\
-                        (i:num) <= (n:num)
-                        ==> (?(x:num).
-                                 (if (x:num) = 1
-                                  then (F:bool)
-                                  else (b:A) = (f:num->A) ((x:num) - 1)) /\
-                                 ((x:num) = 1 \/
-                                  1 < (x:num) /\
-                                  1 <= (x:num) - 1 /\
-                                  (x:num) - 1 <= (n:num))) [58]
-                    proof
-                      let i be num;
-                      assume (b:A) = (f:num->A) (i:num) /\
-                             1 <= (i:num) /\
-                             (i:num) <= (n:num) [59];
-                      (if (i:num) + 1 = 1
-                       then (F:bool)
-                       else (b:A) = (f:num->A) (((i:num) + 1) - 1)) /\
-                      ((i:num) + 1 = 1 \/
-                       1 < (i:num) + 1 /\
-                       1 <= ((i:num) + 1) - 1 /\
-                       ((i:num) + 1) - 1 <= (n:num)) [60]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
-  [ARITH_RULE (parse_term "1 <= x ==> 1 < x + 1 /\\ ~(x + 1 = 1)"); ADD_SUB]),2,43,42,47,46,50,49,57,59;
-                    qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "i + 1")),2,43,42,47,46,50,49,57,59,60;
-                    (?(x:num).
-                         (b:A) = (f:num->A) (x:num) /\
-                         1 <= (x:num) /\
-                         (x:num) <= (n:num))
-                    ==> (?(x:num).
-                             (if (x:num) = 1
-                              then (F:bool)
-                              else (b:A) = (f:num->A) ((x:num) - 1)) /\
-                             ((x:num) = 1 \/
-                              1 < (x:num) /\
-                              1 <= (x:num) - 1 /\
-                              (x:num) - 1 <= (n:num))) [61]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "i:num"))),2,43,42,47,46,50,49,57,58;
-                    (?(x:num).
-                         (if (x:num) = 1
-                          then (F:bool)
-                          else (b:A) = (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\
-                          1 <= (x:num) - 1 /\
-                          (x:num) - 1 <= (n:num)))
-                    ==> (?(x:num).
-                             (b:A) = (f:num->A) (x:num) /\
-                             1 <= (x:num) /\
-                             (x:num) <= (n:num)) [62]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (MESON_TAC []),2,43,42,47,46,50,49,57;
-                    (?(x:num).
-                         (b:A) = (f:num->A) (x:num) /\
-                         1 <= (x:num) /\
-                         (x:num) <= (n:num)) =
-                    (?(x:num).
-                         (if (x:num) = 1
-                          then (F:bool)
-                          else (b:A) = (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\
-                          1 <= (x:num) - 1 /\
-                          (x:num) - 1 <= (n:num))) [63]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (EQ_TAC),2,43,42,47,46,50,49,57,61,62;
-                    ((b:A) IN (s:A->bool) DELETE (a:A)) =
-                    (?(x:num).
-                         (if (x:num) = 1
-                          then (b:A) = (a:A)
-                          else (b:A) = (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [64]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [IN_IMAGE; IN_NUMSEG]),2,43,42,47,46,50,49,57,63;
-                    ((b:A) IN (s:A->bool) DELETE (a:A)) =
-                    (?(x:num).
-                         (b:A) =
-                         (if (x:num) = 1
-                          then (a:A)
-                          else (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [65]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [COND_RAND]),2,43,42,47,46,50,49,57,64;
-                    ((b:A) IN (s:A->bool)) =
-                    (?(x:num).
-                         (b:A) =
-                         (if (x:num) = 1
-                          then (a:A)
-                          else (f:num->A) ((x:num) - 1)) /\
-                         ((x:num) = 1 \/
-                          1 < (x:num) /\ (x:num) - 1 IN 1..(n:num))) [66]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
-  (fun th ->
-     ONCE_REWRITE_TAC
-       [MATCH_MP
-          (SET_RULE
-             (parse_term "~(b = a) ==> (b IN s <=> b IN (s DELETE a))")) th])),2,43,42,47,46,50,49,57,65;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),2,43,42,47,46,50,49,57,66;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (ASM_CASES_TAC (parse_term "b:A = a")),2,43,42,47,46,50,49,54,56;
-                !(x:A).
-                    ((x:A) IN (s:A->bool)) =
-                    (?(x':num).
-                         (x:A) =
-                         (if (x':num) = 1
-                          then (a:A)
-                          else (f:num->A) ((x':num) - 1)) /\
-                         ((x':num) = 1 \/
-                          1 < (x':num) /\ (x':num) - 1 IN 1..(n:num))) [67]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "b:A")),2,43,42,47,46,50,49,53;
-                !(k:num) (j:num).
-                    ((j:num) = 1 \/
-                     1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                    ((k:num) = 1 \/
-                     1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                    (j:num) < (k:num)
-                    ==> ~((if (k:num) = 1
-                           then (a:A)
-                           else (f:num->A) ((k:num) - 1)) <<
-                          (if (j:num) = 1
-                           then (a:A)
-                           else (f:num->A) ((j:num) - 1))) [68]
-                proof
-                  let k j be num;
-                  (k:num) = 1
-                  ==> (j:num) = 1
-                  ==> ((j:num) = 1 \/
-                       1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                      ((k:num) = 1 \/
-                       1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                      (j:num) < (k:num)
-                  ==> ~((if (k:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((k:num) - 1)) <<
-                        (if (j:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((j:num) - 1))) [69]
-                  proof
-                    assume (k:num) = 1 [70];
-                    assume (j:num) = 1 [71];
-                  qed
-                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [LT_REFL]),2,43,42,47,46,50,49,71,70;
-                  ~((k:num) = 1)
-                  ==> (j:num) = 1
-                  ==> ((j:num) = 1 \/
-                       1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                      ((k:num) = 1 \/
-                       1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                      (j:num) < (k:num)
-                  ==> ~((if (k:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((k:num) - 1)) <<
-                        (if (j:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((j:num) - 1))) [72]
-                  proof
-                    assume ~((k:num) = 1) [73];
-                    assume (j:num) = 1 [74];
-                    (k:num) - 1 IN 1..(n:num)
-                    ==> 1 < (k:num)
-                    ==> ~((f:num->A) ((k:num) - 1) << (a:A)) [75]
-                    proof
-                      assume (k:num) - 1 IN 1..(n:num) [76];
-                      assume 1 < (k:num) [77];
-                      (f:num->A) ((k:num) - 1) IN
-                      (s:A->bool) DELETE (a:A) [78]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),2,43,42,47,50,49,74,73,77,76;
-                    qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),2,43,42,47,46,50,49,74,73,77,76,78;
-                    (1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                    1 < (k:num)
-                    ==> ~((f:num->A) ((k:num) - 1) << (a:A)) [79]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),2,43,42,47,46,50,49,74,73,75;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),2,43,42,47,46,50,49,74,73,79;
-                  (k:num) = 1
-                  ==> ~((j:num) = 1)
-                  ==> ((j:num) = 1 \/
-                       1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                      ((k:num) = 1 \/
-                       1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                      (j:num) < (k:num)
-                  ==> ~((if (k:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((k:num) - 1)) <<
-                        (if (j:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((j:num) - 1))) [80]
-                  proof
-                    assume (k:num) = 1 [81];
-                    assume ~((j:num) = 1) [82];
-                    (1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                    (j:num) < 1
-                    ==> ~((a:A) << (f:num->A) ((j:num) - 1)) [83]
-                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),2,43,42,47,46,50,49,82,81;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),2,43,42,47,46,50,49,82,81,83;
-                  ~((k:num) = 1)
-                  ==> ~((j:num) = 1)
-                  ==> ((j:num) = 1 \/
-                       1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                      ((k:num) = 1 \/
-                       1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                      (j:num) < (k:num)
-                  ==> ~((if (k:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((k:num) - 1)) <<
-                        (if (j:num) = 1
-                         then (a:A)
-                         else (f:num->A) ((j:num) - 1))) [84]
-                  proof
-                    assume ~((k:num) = 1) [85];
-                    assume ~((j:num) = 1) [86];
-                    (j:num) < (k:num)
-                    ==> (k:num) - 1 IN 1..(n:num)
-                    ==> 1 < (k:num)
-                    ==> (j:num) - 1 IN 1..(n:num)
-                    ==> 1 < (j:num)
-                    ==> ~((f:num->A) ((k:num) - 1) <<
-                          (f:num->A) ((j:num) - 1)) [87]
-                    proof
-                      assume (j:num) < (k:num) [88];
-                      assume (k:num) - 1 IN 1..(n:num) [89];
-                      assume 1 < (k:num) [90];
-                      assume (j:num) - 1 IN 1..(n:num) [91];
-                      assume 1 < (j:num) [92];
-                      (j:num) - 1 < (k:num) - 1 [93]
-                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),2,43,42,47,46,50,86,85,92,91,90,89,88;
-                      (j:num) - 1 IN 1..(n:num) /\
-                      (k:num) - 1 IN 1..(n:num) /\
-                      (j:num) - 1 < (k:num) - 1 [94]
-                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),2,43,42,47,46,50,86,85,92,91,90,89,88,93;
-                    qed
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),2,43,42,47,46,50,49,86,85,92,91,90,89,88,94;
-                    (1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                    (1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                    (j:num) < (k:num)
-                    ==> ~((f:num->A) ((k:num) - 1) <<
-                          (f:num->A) ((j:num) - 1)) [95]
-                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),2,43,42,47,46,50,49,86,85,87;
-                  qed
-                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT_REFL]),2,43,42,47,46,50,49,86,85,95;
-                qed
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 4 (MAP_EVERY ASM_CASES_TAC [parse_term "j = 1"; parse_term "k = 1"]),2,43,42,47,46,50,49,69,72,80,84;
-                !(j:num) (k:num).
-                    ((j:num) = 1 \/
-                     1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                    ((k:num) = 1 \/
-                     1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                    (j:num) < (k:num)
-                    ==> ~((if (k:num) = 1
-                           then (a:A)
-                           else (f:num->A) ((k:num) - 1)) <<
-                          (if (j:num) = 1
-                           then (a:A)
-                           else (f:num->A) ((j:num) - 1))) [96]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "j:num"; parse_term "k:num"]),2,43,42,47,46,50,49,68;
-                (!(x:A).
-                     ((x:A) IN (s:A->bool)) =
-                     (?(x':num).
-                          (x:A) =
-                          (if (x':num) = 1
-                           then (a:A)
-                           else (f:num->A) ((x':num) - 1)) /\
-                          ((x':num) = 1 \/
-                           1 < (x':num) /\ (x':num) - 1 IN 1..(n:num)))) /\
-                (!(j:num) (k:num).
-                     ((j:num) = 1 \/
-                      1 < (j:num) /\ (j:num) - 1 IN 1..(n:num)) /\
-                     ((k:num) = 1 \/
-                      1 < (k:num) /\ (k:num) - 1 IN 1..(n:num)) /\
-                     (j:num) < (k:num)
-                     ==> ~((if (k:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((k:num) - 1)) <<
-                           (if (j:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((j:num) - 1)))) [97]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),2,43,42,47,46,50,49,67,96;
-                (s:A->bool) =
-                (IMAGE:(num->A)->(num->bool)->A->bool)
-                (\(k:num).
-                     if (k:num) = 1
-                     then (a:A)
-                     else (f:num->A) ((k:num) - 1))
-                (1..(SUC:num->num) (n:num)) /\
-                (!(j:num) (k:num).
-                     (j:num) IN 1..(SUC:num->num) (n:num) /\
-                     (k:num) IN 1..(SUC:num->num) (n:num) /\
-                     (j:num) < (k:num)
-                     ==> ~((if (k:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((k:num) - 1)) <<
-                           (if (j:num) = 1
-                            then (a:A)
-                            else (f:num->A) ((j:num) - 1)))) [98]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
-  (parse_term "!i. i IN 1..SUC n <=> i = 1 \\/ 1 < i /\\ (i - 1) IN 1..n")
-  (fun th -> REWRITE_TAC [EXTENSION; IN_IMAGE; th])),2,43,42,47,46,50,49,52,97;
-                (s:A->bool) =
-                (IMAGE:(num->A)->(num->bool)->A->bool)
-                (\(k:num).
-                     if (k:num) = 1
-                     then (a:A)
-                     else (f:num->A) ((k:num) - 1))
-                (1..(SUC:num->num) (n:num)) /\
-                (!(j:num) (k:num).
-                     (j:num) IN 1..(SUC:num->num) (n:num) /\
-                     (k:num) IN 1..(SUC:num->num) (n:num) /\
-                     (j:num) < (k:num)
-                     ==> ~((\(k':num).
-                                if (k':num) = 1
-                                then (a:A)
-                                else (f:num->A) ((k':num) - 1))
-                           (k:num) <<
-                           (\(k':num).
-                                if (k':num) = 1
-                                then (a:A)
-                                else (f:num->A) ((k':num) - 1))
-                           (j:num))) [99]
-                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [ARITH_RULE (parse_term "1 <= k ==> ~(SUC k = 1)"); SUC_SUB1]),2,43,42,47,46,50,49,98;
-              qed
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\k. if k = 1 then a:A else f(k - 1)")),2,43,42,47,46,50,49,99;
-              (?(f:num->A).
-                   (s:A->bool) DELETE (a:A) =
-                   (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                   (1..(n:num)) /\
-                   (!(j:num) (k:num).
-                        (j:num) IN 1..(n:num) /\
-                        (k:num) IN 1..(n:num) /\
-                        (j:num) < (k:num)
-                        ==> ~((f:num->A) (k:num) << (f:num->A) (j:num))))
-              ==> (?(f:num->A).
-                       (s:A->bool) =
-                       (IMAGE:(num->A)->(num->bool)->A->bool)
-                       (f:num->A)
-                       (1..(SUC:num->num) (n:num)) /\
-                       (!(j:num) (k:num).
-                            (j:num) IN 1..(SUC:num->num) (n:num) /\
-                            (k:num) IN 1..(SUC:num->num) (n:num) /\
-                            (j:num) < (k:num)
-                            ==> ~((f:num->A) (k:num) <<
-                                  (f:num->A) (j:num)))) [100]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "f:num->A") STRIP_ASSUME_TAC)),2,43,42,47,46,48;
-              ((s:A->bool) DELETE (a:A) HAS_SIZE (n:num)
-               ==> (?(f:num->A).
-                        (s:A->bool) DELETE (a:A) =
-                        (IMAGE:(num->A)->(num->bool)->A->bool)
-                        (f:num->A)
-                        (1..(n:num)) /\
-                        (!(j:num) (k:num).
-                             (j:num) IN 1..(n:num) /\
-                             (k:num) IN 1..(n:num) /\
-                             (j:num) < (k:num)
-                             ==> ~((f:num->A) (k:num) <<
-                                   (f:num->A) (j:num)))))
-              ==> (?(f:num->A).
-                       (s:A->bool) =
-                       (IMAGE:(num->A)->(num->bool)->A->bool)
-                       (f:num->A)
-                       (1..(SUC:num->num) (n:num)) /\
-                       (!(j:num) (k:num).
-                            (j:num) IN 1..(SUC:num->num) (n:num) /\
-                            (k:num) IN 1..(SUC:num->num) (n:num) /\
-                            (j:num) < (k:num)
-                            ==> ~((f:num->A) (k:num) <<
-                                  (f:num->A) (j:num)))) [101]
-                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),2,43,42,47,46,100;
-            qed
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s DELETE (a:A)")))),2,39,43,42,47,46,101;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),2,39,43,42,45;
-          (?(a:A).
-               (a:A) IN (s:A->bool) /\
-               (!(b:A).
-                    (b:A) IN (s:A->bool) DELETE (a:A)
-                    ==> ~((b:A) << (a:A))))
-          ==> (?(f:num->A).
-                   (s:A->bool) =
-                   (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                   (1..(SUC:num->num) (n:num)) /\
-                   (!(j:num) (k:num).
-                        (j:num) IN 1..(SUC:num->num) (n:num) /\
-                        (k:num) IN 1..(SUC:num->num) (n:num) /\
-                        (j:num) < (k:num)
-                        ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [102]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "a:A") MP_TAC)),2,39,43,42,44;
-          ((s:A->bool) HAS_SIZE (SUC:num->num) (n:num) /\
-           ~((s:A->bool) = {})
-           ==> (?(a:A).
-                    (a:A) IN (s:A->bool) /\
-                    (!(b:A).
-                         (b:A) IN (s:A->bool) DELETE (a:A)
-                         ==> ~((b:A) << (a:A)))))
-          ==> (?(f:num->A).
-                   (s:A->bool) =
-                   (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                   (1..(SUC:num->num) (n:num)) /\
-                   (!(j:num) (k:num).
-                        (j:num) IN 1..(SUC:num->num) (n:num) /\
-                        (k:num) IN 1..(SUC:num->num) (n:num) /\
-                        (j:num) < (k:num)
-                        ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [103]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC [HAS_SIZE_SUC]),2,39,43,42,102;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
-  ((o) MP_TAC (SPECL [parse_term "SUC n"; parse_term "s:A->bool"]))),2,36,39,43,42,103;
-      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),2,36,39,41;
-      !(s:A->bool).
-          (s:A->bool) HAS_SIZE (SUC:num->num) (n:num)
-          ==> (?(f:num->A).
-                   (s:A->bool) =
-                   (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                   (1..(SUC:num->num) (n:num)) /\
-                   (!(j:num) (k:num).
-                        (j:num) IN 1..(SUC:num->num) (n:num) /\
-                        (k:num) IN 1..(SUC:num->num) (n:num) /\
-                        (j:num) < (k:num)
-                        ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [104]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [HAS_SIZE_SUC]),2,36,39,40;
-    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ALL_TAC),2,36,39,104;
-    !(n:num) (s:A->bool).
-        (s:A->bool) HAS_SIZE (n:num)
-        ==> (?(f:num->A).
-                 (s:A->bool) =
-                 (IMAGE:(num->A)->(num->bool)->A->bool) (f:num->A)
-                 (1..(n:num)) /\
-                 (!(j:num) (k:num).
-                      (j:num) IN 1..(n:num) /\
-                      (k:num) IN 1..(n:num) /\
-                      (j:num) < (k:num)
-                      ==> ~((f:num->A) (k:num) << (f:num->A) (j:num)))) [105]
-      by MIZ3_HOL_BRANCHES [""; ""] 2 (INDUCT_TAC),2,36,37,38;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ALL_TAC),2,36,105;
-qed by MIZ3_HOL_BRANCHES [""] 2 (SUBGOAL_THEN
-  (parse_term
-     "!n s. s HAS_SIZE n /\\ ~(s = {})\n                      ==> ?a:A. a IN s /\\ !b. b IN (s DELETE a) ==> ~(b << a)")
-  ASSUME_TAC),2,34,35;
+                    now [sufficient7]
+                      let f be num->A;
+                      assume s DELETE a = IMAGE f (1..n) [hyp5];
+                      assume forall j k. j IN 1..n /\ k IN 1..n /\ j < k ==> ~(f k << f j) [hyp6];
+                      thus exists f.
+                          s = IMAGE f (1..SUC n) /\
+                          (forall j k.
+                               j IN 1..SUC n /\ k IN 1..SUC n /\ j < k ==> ~(f k << f j))
+                      proof
+                        take \k. if k = 1 then a else f (k - 1);
+                        s = IMAGE (\k. if k = 1 then a else f (k - 1)) (1..SUC n) /\
+                        (forall j k.
+                             j IN 1..SUC n /\ k IN 1..SUC n /\ j < k
+                             ==> ~((if k = 1 then a else f (k - 1)) <<
+                                   (if j = 1 then a else f (j - 1)))) [sufficient8]
+                        proof
+                          forall i. i IN 1..SUC n <=> i = 1 \/ 1 < i /\ i - 1 IN 1..n [first] by (REWRITE_TAC [IN_NUMSEG] THEN ARITH_TAC), hyp, part, part2, part3, part4, hyp5, hyp6;
+                          (forall x.
+                               x IN s <=>
+                               (exists x'.
+                                    x = (if x' = 1 then a else f (x' - 1)) /\
+                                    (x' = 1 \/ 1 < x' /\ x' - 1 IN 1..n))) /\
+                          (forall j k.
+                               (j = 1 \/ 1 < j /\ j - 1 IN 1..n) /\
+                               (k = 1 \/ 1 < k /\ k - 1 IN 1..n) /\
+                               j < k
+                               ==> ~((if k = 1 then a else f (k - 1)) <<
+                                     (if j = 1 then a else f (j - 1)))) [second]
+                          proof
+                            thus forall x.
+                                x IN s <=>
+                                (exists x'.
+                                     x = (if x' = 1 then a else f (x' - 1)) /\
+                                     (x' = 1 \/ 1 < x' /\ x' - 1 IN 1..n))
+                            proof
+                              now [sufficient13]
+                                let b be A;
+                                thus b IN s <=>
+                                (exists x.
+                                     b = (if x = 1 then a else f (x - 1)) /\
+                                     (x = 1 \/ 1 < x /\ x - 1 IN 1..n))
+                                proof
+                                  cases;
+                                  suppose b = a [case_hyp7];
+                                  qed by ASM_MESON_TAC [], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp7;
+                                  suppose ~(b = a) [case_hyp8];
+                                    b IN s DELETE a <=>
+                                    (exists x.
+                                         b = (if x = 1 then a else f (x - 1)) /\
+                                         (x = 1 \/ 1 < x /\ x - 1 IN 1..n)) [sufficient14]
+                                    proof
+                                      b IN s DELETE a <=>
+                                      (exists x.
+                                           (if x = 1 then b = a else b = f (x - 1)) /\
+                                           (x = 1 \/ 1 < x /\ x - 1 IN 1..n)) [sufficient15]
+                                      proof
+                                        (exists x. b = f x /\ 1 <= x /\ x <= n) <=>
+                                        (exists x.
+                                             (if x = 1 then false else b = f (x - 1)) /\
+                                             (x = 1 \/ 1 < x /\ 1 <= x - 1 /\ x - 1 <= n)) [sufficient16]
+                                        proof
+                                          (exists x. b = f x /\ 1 <= x /\ x <= n)
+                                          ==> (exists x.
+                                                   (if x = 1 then false else b = f (x - 1)) /\
+                                                   (x = 1 \/ 1 < x /\ 1 <= x - 1 /\ x - 1 <= n)) [forward]
+                                          proof
+                                            assume exists x. b = f x /\ 1 <= x /\ x <= n [given2];
+                                            consider i such that b = f i /\ 1 <= i /\ i <= n [given_fact] by MESON_TAC, given2;
+                                            take i + 1;
+                                          qed by ASM_SIMP_TAC
+                                            [ARITH_RULE (parse_term "1 <= x ==> 1 < x + 1 /\\ ~(x + 1 = 1)"); ADD_SUB], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp8, given_fact;
+                                          (exists x.
+                                               (if x = 1 then false else b = f (x - 1)) /\
+                                               (x = 1 \/ 1 < x /\ 1 <= x - 1 /\ x - 1 <= n))
+                                          ==> (exists x. b = f x /\ 1 <= x /\ x <= n) [backward] by MESON_TAC [], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp8;
+                                        qed by EQ_TAC, forward, backward;
+                                      qed by ASM_REWRITE_TAC [IN_IMAGE; IN_NUMSEG], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp8, sufficient16;
+                                    qed by ONCE_REWRITE_TAC [COND_RAND], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp8, sufficient15;
+                                  qed by FIRST_ASSUM
+                                    (fun th ->
+                                       ONCE_REWRITE_TAC
+                                         [MATCH_MP
+                                            (SET_RULE
+                                               (parse_term "~(b = a) ==> (b IN s <=> b IN (s DELETE a))")) th]), hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp8, sufficient14;
+                                end;
+                              end;
+                            qed by X_GEN_TAC (parse_term "b:A"), hyp, part, part2, part3, part4, hyp5, hyp6, sufficient13;
+                            thus forall j k.
+                                (j = 1 \/ 1 < j /\ j - 1 IN 1..n) /\
+                                (k = 1 \/ 1 < k /\ k - 1 IN 1..n) /\
+                                j < k
+                                ==> ~((if k = 1 then a else f (k - 1)) <<
+                                      (if j = 1 then a else f (j - 1)))
+                            proof
+                              let j k be num;
+                              cases;
+                              suppose j = 1 [case_hyp];
+                                cases;
+                                suppose k = 1 [case_hyp2];
+                                qed by ASM_REWRITE_TAC [LT_REFL], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp, case_hyp2;
+                                suppose ~(k = 1) [case_hyp3];
+                                  (1 < k /\ k - 1 IN 1..n) /\ 1 < k ==> ~(f (k - 1) << a) [sufficient9]
+                                  proof
+                                    assume (1 < k /\ k - 1 IN 1..n) /\ 1 < k [hyp7];
+                                    1 < k [part5] by MESON_TAC, hyp7;
+                                    k - 1 IN 1..n [part6] by MESON_TAC, hyp7;
+                                    1 < k [part7] by MESON_TAC, hyp7;
+                                    f (k - 1) IN s DELETE a [sufficient10] by ASM SET_TAC [], hyp, part, part2, part3, hyp5, hyp6, case_hyp, case_hyp3, part7, part6;
+                                  qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp, case_hyp3, part7, part6, sufficient10;
+                                qed by ASM_REWRITE_TAC [LT_REFL], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp, case_hyp3, sufficient9;
+                              end;
+                              suppose ~(j = 1) [case_hyp4];
+                                cases;
+                                suppose k = 1 [case_hyp5];
+                                qed by (ASM_REWRITE_TAC [LT_REFL] THEN ARITH_TAC), hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp4, case_hyp5;
+                                suppose ~(k = 1) [case_hyp6];
+                                  (1 < j /\ j - 1 IN 1..n) /\ (1 < k /\ k - 1 IN 1..n) /\ j < k
+                                  ==> ~(f (k - 1) << f (j - 1)) [sufficient11]
+                                  proof
+                                    assume (1 < j /\ j - 1 IN 1..n) /\ (1 < k /\ k - 1 IN 1..n) /\ j < k [hyp8];
+                                    1 < j [part8] by MESON_TAC, hyp8;
+                                    j - 1 IN 1..n [part9] by MESON_TAC, hyp8;
+                                    1 < k [part10] by MESON_TAC, hyp8;
+                                    k - 1 IN 1..n [part11] by MESON_TAC, hyp8;
+                                    j < k [part12] by MESON_TAC, hyp8;
+                                    j - 1 IN 1..n /\ k - 1 IN 1..n /\ j - 1 < k - 1 [sufficient12] by (ASM_REWRITE_TAC [] THEN ASM_ARITH_TAC), hyp, part, part2, part3, part4, hyp5, case_hyp4, case_hyp6, part8, part9, part10, part11, part12;
+                                  qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp4, case_hyp6, part8, part9, part10, part11, part12, sufficient12;
+                                qed by ASM_REWRITE_TAC [LT_REFL], hyp, part, part2, part3, part4, hyp5, hyp6, case_hyp4, case_hyp6, sufficient11;
+                              end;
+                            end;
+                          end;
+                        qed by SUBGOAL_THEN
+                          (parse_term "!i. i IN 1..SUC n <=> i = 1 \\/ 1 < i /\\ (i - 1) IN 1..n")
+                          (fun th -> REWRITE_TAC [EXTENSION; IN_IMAGE; th]), hyp, part, part2, part3, part4, hyp5, hyp6, first, second;
+                      qed by SIMP_TAC [ARITH_RULE (parse_term "1 <= k ==> ~(SUC k = 1)"); SUC_SUB1], hyp, part, part2, part3, part4, hyp5, hyp6, sufficient8;
+                    end;
+                  qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "f:num->A") STRIP_ASSUME_TAC), hyp, part, part2, part3, part4, sufficient7;
+                qed by ASM_SIMP_TAC [], hyp, part, part2, part3, part4, sufficient6;
+              qed by FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "s DELETE (a:A)"))), hyp, hyp2, part, part2, part3, part4, sufficient5;
+            end;
+          qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "a:A") MP_TAC), hyp, hyp2, part, part2, sufficient4;
+        qed by ASM_REWRITE_TAC [HAS_SIZE_SUC], hyp, hyp2, part, part2, sufficient3;
+      qed by FIRST_X_ASSUM
+        ((o) MP_TAC (SPECL [parse_term "SUC n"; parse_term "s:A->bool"])), hyp, fact, hyp2, part, part2, sufficient2;
+    qed by REWRITE_TAC [HAS_SIZE_SUC], sufficient;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -7684,16 +7068,14 @@ proof
       thus iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) =
       iterate op (support op f s UNION support op g s) (\x. op (f x) (g x))
       proof
+        support op (\x. op (f x) (g x)) s SUBSET
+        support op f s UNION support op g s /\
+        (forall x.
+             x IN support op f s UNION support op g s /\
+             ~(x IN support op (\x. op (f x) (g x)) s)
+             ==> (\x. op (f x) (g x)) x = neutral op) [sufficient7] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, hyp2;
         iterate op (support op f s UNION support op g s) (\x. op (f x) (g x)) =
-        iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) [sufficient6]
-        proof
-          support op (\x. op (f x) (g x)) s SUBSET
-          support op f s UNION support op g s /\
-          (forall x.
-               x IN support op f s UNION support op g s /\
-               ~(x IN support op (\x. op (f x) (g x)) s)
-               ==> (\x. op (f x) (g x)) x = neutral op) [sufficient7] by (REWRITE_TAC [support; IN_ELIM_THM; SUBSET; IN_UNION] THEN ASM_MESON_TAC [monoidal]), hyp, hyp2;
-        qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, hyp2, sufficient7;
+        iterate op (support op (\x. op (f x) (g x)) s) (\x. op (f x) (g x)) [sufficient6] by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP ITERATE_SUPERSET)), hyp, hyp2, sufficient7;
       qed by CONV_TAC SYM_CONV, hyp, hyp2, sufficient6;
       thus iterate op (support op f s UNION support op g s) (\x. op (f x) (g x)) =
       op (iterate op (support op f s) f) (iterate op (support op g s) g)
