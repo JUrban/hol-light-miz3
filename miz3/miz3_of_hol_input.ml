@@ -759,9 +759,16 @@ module Miz3_hol_input = struct
           let steps=[Tac("REPEAT (GEN_TAC ORELSE DISCH_TAC)",REPEAT (GEN_TAC ORELSE DISCH_TAC));
                      Tac(code,exec_tactic code)] in
           tactic_sketch (tree (concl stock) steps)
-        else if b.index=1 then failwith
-          (generator ^ " computes this theorem after declaring " ^ name ^
-           "; replay requires its existing definition")
+        else if b.index=1 then
+          (* The closure generators take the one-step correctness theorem
+             and the source characterization of the relation as arguments. *)
+          let closure=if generator="OBJECTIFY_RTC" then "ARITH_RTC"
+                      else "ARITH_RTC_PARAMETRIZED" in
+          let code="REWRITE_TAC [Miz3_import_facts.definition " ^ Printf.sprintf "%S" name ^
+            "; HOLDS_FORMSUBST; MATCH_MP " ^ closure ^ " (" ^ text(printed defs) ^
+            "); termval; o_DEF; ARITH_EQ; valmod; ARITH_PAIR; TERMVAL_NUMERAL; (" ^
+            text(printed law) ^ ")]" in
+          tactic_sketch (tree (concl stock) [Tac(code,exec_tactic code)])
         else failwith (generator ^ " returned no matching HOL definition for " ^ name)
     | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
       when Filename.check_suffix file "100/piseries.ml" ->

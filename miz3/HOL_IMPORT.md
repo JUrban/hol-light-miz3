@@ -102,6 +102,8 @@ python3 miz3/run_hol_miz3_corpus.py --root . --out /tmp/structured-developments 
 
 These instructions use HOL Light commit `433477862bb90b328a593e012e09390e99b2439b` and the OCaml 4.14 toplevel. The importer uses HOL Light's OCaml parser to read the theorem binding, executes its source tactics, then passes those tactics and goals to Wiedijk's `prooftree_of_script` and `step_of_prooftree`. The output is a text file that the patched Miz3 checker can read in a separate HOL session.
 
+When a mathematical formula prints as nested applications of `(==>)`, inspect its compact spelling in the original syntax and in the reader syntax. Repeated set comprehensions require a stable name for HOL's implicit binder. Miz3 assigns this binder a capture-free name while parsing set notation. HOL's explicitly written binders retain their names. For a polymorphic formula, the exporter tries typing individual mathematical variables before it considers fully typed operator applications. A spelling must parse back to the same kernel term in the required scopes, and the complete generated proof passes through the ordinary reader.
+
 ### Refresh original bootstrap files
 
 The mathematical core runs inside `hol_lib.ml` before an extension loads. Select its files with `--core-file`. Both HOL processes start once and serve isolated jobs for successive files. The producer observes the original definitions, tactic environments and eager local proofs as each selected file runs. The reader starts with ordinary stock HOL. Each finished file has a source inventory, written proof texts and an independent `disk.tsv` in its archive.
@@ -377,6 +379,8 @@ Some developments modify tactic settings while they load. Jordan changes `labels
 ### Paired definitions and correctness theorems
 
 In the Arithmetic development, `OBJECTIFY rules "constant" law` declares a HOL constant and returns its defining equation together with a correctness theorem. Keep the defining call at the original position. When replacing the second tuple component, discard the returned correctness theorem and independently prove the statement from the defining equation, the supplied rewrite rules, and the earlier characterization `law`. The reader resolves the defining equation by its unique constant head in HOL's definition registry. A second call to the generator in the same context attempts to redeclare the constant.
+
+For `OBJECTIFY_RTC` and `OBJECTIFY_RTCP`, the first argument proves the meaning of one step. Instantiate the previously proved ordinary or parametrized arithmetic closure theorem with it. Rewrite using that instance, the defining equation and the last argument, which characterizes the HOL relation. The exporter obtains both arguments from the source expression. The original declaration executes once at its tuple binding, and the reader checks the second component independently.
 
 For a new generator, record the original sequents of both components. Check each written proof in an independent HOL process and load the edited file through its original driver. For example, `Arithmetic/make.ml` sets `prioritize_num()` before loading the prerequisite libraries. The dedicated tests for `ARITH_DIVIDES`, `ARITH_PRIME`, `ARITH_PRIMEPOW`, and `ARITH_RTC` check both the independent proof and its tuple position.
 

@@ -176,7 +176,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
                 # returned theorem before reading its separately checked proof.
                 generator_pair=(path.startswith('Arithmetic/') and shape.startswith('(') and
                     len(names)==2 and len(bound)==2 and set(entries)=={names[1]} and
-                    re.match(rb'\s*OBJECTIFY\b',original[start:stop]) is not None and
+                    re.match(rb'\s*OBJECTIFY(?:_RTC|_RTCP)?\b',original[start:stop]) is not None and
                     json.dumps(names[0]).encode() in original[start:stop])
                 if generator_pair:bound=[names[1]]
                 if len(bound)!=len(entries) or set(bound)!=set(entries): continue

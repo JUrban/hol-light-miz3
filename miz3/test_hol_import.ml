@@ -386,6 +386,20 @@ let test_miz3_hol_import () =
       failwith "source parser was unavailable");
   if not (Miz3_parse_scope.same initial (Miz3_parse_scope.snapshot ())) then
     failwith "temporary source parser escaped its binding";
+  let parsed_set s =
+    let source=parse_term s in
+    let error,tm=term_of_hol false (frees source) (lex2 s) in
+    if error<>0 || not(aconv tm source) then failwith ("changed set scope: " ^ s);
+    tm in
+  let nested="{x:num | x IN {y | y < x}}" in
+  if parsed_set nested<>parsed_set nested then failwith "unstable nested set notation";
+  let written=parsed_set {|GSPEC (\visible. ?x:num. SETSPEC visible (x<1) x)|} in
+  if fst(dest_var(bndvar(rand written)))<>"visible" then failwith "renamed a written binder";
+  let cart=concl FINITE_CART in
+  let compact=miz3_compact_term1 "" 0 cart in
+  let err,again=term_of_hol true (frees cart) (lex2 compact) in
+  if err<>0 || not(aconv again cart) || not(String.contains compact '{') ||
+     contains compact "((==>) :" then failwith "lost cartesian product notation";
   let internal = mk_var("GEN%PVAR%123",bool_ty) in
   roundtrip "internal HOL binder spelling" (mk_forall(internal,mk_eq(internal,internal)));
   let s = `{SUC n | n IN s}` and t = `{SUC n | n IN t}` in

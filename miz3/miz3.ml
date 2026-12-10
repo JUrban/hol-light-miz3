@@ -393,6 +393,14 @@ let term_of_preterm1 =
     match ptm with
       Varp(s,pty) -> mk_var(s,type_of_pretype1 pty)
     | Constp(s,pty) -> mk_mconst(s,type_of_pretype1 pty)
+    | Combp((Constp("GSPEC",_) as c),Absp((Varp(s,_) as binder),body))
+      when String.starts_with ~prefix:"GEN%PVAR%" s ->
+        (* HOL gives the implicit binder in {x | P x} a fresh name on every
+           parse. Choose a stable, capture-free binder for this notation;
+           ordered rewriting can then recognize repeated comprehensions. *)
+        let v = term_of_preterm1 binder and b = term_of_preterm1 body in
+        let v' = variant (variables b) (mk_var("GEN%MIZ3%SET",type_of v)) in
+        mk_comb(term_of_preterm1 c,mk_abs(v',vsubst [v',v] b))
     | Combp(l,r) -> mk_comb(term_of_preterm1 l,term_of_preterm1 r)
     | Absp(v,bod) -> mk_gabs(term_of_preterm1 v,term_of_preterm1 bod)
     | Typing(ptm,pty) -> term_of_preterm1 ptm in
@@ -1033,7 +1041,7 @@ let string_of_term1,miz3_compact_term1 =
             List.exists (fun (symbol,(name,_)) -> name=fst(dest_const head) && symbol<>name) !the_interface
           else false in
         let atoms = find_terms needs_type t in
-        if atoms=[] || List.length atoms>12 then None else
+        if atoms=[] then None else
         let annotate atoms =
           let names = List.map (fun u -> u,"(" ^ String.trim(render "" 0 u) ^
             " :" ^ string_of_type(type_of u) ^ ")") atoms in
@@ -1053,9 +1061,16 @@ let string_of_term1,miz3_compact_term1 =
             if matches candidate then rest,candidate else kept,best) (atoms,text) atoms in
           Some best in
         let data=List.filter (fun u -> not(can dest_fun_ty (type_of u))) atoms in
-        match choose data with Some text -> Some text
-        | None when List.length data<List.length atoms -> choose atoms
-        | None -> None) in
+        (* A large formula can contain many polymorphic logical operators,
+           while only one mathematical variable needs a type to fix the
+           statement. Spend the bounded minimization budget on variables first. *)
+        let vars=List.filter (fun u -> is_var u && not(String.contains (fst(dest_var u)) '%')) atoms in
+        let groups=if List.length atoms<=12 then [vars;data;atoms] else [vars;data] in
+        let rec first tried = function
+          | [] -> None
+          | xs::rest when xs=[] || List.length xs>12 || List.mem xs tried -> first tried rest
+          | xs::rest -> (match choose xs with Some text -> Some text | None -> first (xs::tried) rest) in
+        first [] groups) in
     match short with Some text -> Result.Ok text | None -> conventional () in
   let format compact prefix width tm =
     let original=miz3_printable_term tm in
