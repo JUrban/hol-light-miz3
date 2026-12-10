@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/transc.ml": "2e67e7e9637f47cf03688853941020a96b546038d5dd65b115975cc0b13a0716"
-  },
-  "loads": [
-    "100/stirling.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

@@ -1,0 +1,5 @@
+@binding:Tutorial/Recursive_definitions.ml:22:4:fusc:0	checked
+@binding:Tutorial/Recursive_definitions.ml:35:4:BINOM_LT:0	checked
+@binding:Tutorial/Recursive_definitions.ml:40:4:BINOM_REFL:0	checked
+@binding:Tutorial/Recursive_definitions.ml:44:4:BINOM_FACT:0	checked
+@binding:Tutorial/Recursive_definitions.ml:51:4:BINOMIAL_THEOREM:0	checked

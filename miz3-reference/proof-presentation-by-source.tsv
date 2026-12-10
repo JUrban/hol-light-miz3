@@ -5,6 +5,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/birthday.ml	9	9	7	143	3600	116516
 100/cantor.ml	10	9	4	37	1096	3757
 100/combinations.ml	2	0	0	0	153	1812
+100/cubic.ml	2	0	0	0	825	6338
 100/derangements.ml	35	3	3	227	112	194235
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
@@ -79,6 +80,7 @@ Examples/pseudoprime.ml	42	8	8	725	1348	191806
 Examples/reduct.ml	32	28	12	172	1694	51454
 Examples/safetyliveness.ml	3	3	1	11	1217	10281
 Examples/schnirelmann.ml	32	6	4	202	705	188899
+Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/zolotarev.ml	13	3	3	154	1082	64939
 GL/completeness.ml	48	40	30	603	2986	831934
@@ -94,8 +96,8 @@ IEEE/ieee_thms.hl	32	1	1	7	405	15404
 IsabelleLight/make.ml	6	6	5	9	339	430
 IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	95	17	17	110	202	55100
-Jordan/metric_spaces.ml	12	1	1	2	203	1378
-Jordan/misc_defs_and_lemmas.ml	30	2	2	38	203	20342
+Jordan/metric_spaces.ml	31	1	1	2	521	5455
+Jordan/misc_defs_and_lemmas.ml	41	2	2	38	367	20342
 Jordan/num_ext_gcd.ml	8	6	5	14	611	14448
 Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	77	0	0	0	200	460
@@ -104,7 +106,7 @@ Jordan/tactics_ext2.ml	54	0	0	0	120	341
 Library/agm.ml	7	3	2	89	385	80216
 Library/analysis.ml	481	104	71	2305	602	189418
 Library/binary.ml	18	12	5	105	673	31586
-Library/binomial.ml	31	7	6	82	1091	46805
+Library/binomial.ml	31	7	6	82	1121	46805
 Library/bitmatch.ml	22	4	0	24	502	4334
 Library/bitsize.ml	23	20	10	71	513	5755
 Library/calc_real.ml	61	49	39	1340	7025	200154
@@ -122,7 +124,7 @@ Library/permutations.ml	140	79	59	684	1200	397133
 Library/pocklington.ml	200	145	110	1540	1729	38896
 Library/poly.ml	118	63	55	702	2139	60181
 Library/pratt.ml	41	28	21	524	2475	109001
-Library/prime.ml	286	42	38	558	355	38239
+Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	58	25	197	616	145956
 Library/rstc.ml	119	2	1	30	130	15590
@@ -188,16 +190,21 @@ Rqe/rqe_tactics_ext.ml	1	0	0	0	177	177
 Rqe/signs.ml	1	0	0	0	334	334
 Rqe/signs_thms.ml	22	8	1	67	191	8578
 Rqe/testform_thms.ml	32	0	0	0	167	200
-Rqe/work_thms.ml	140	92	92	3801	10161	1090092
+Rqe/work_thms.ml	141	93	93	3966	13650	1093224
 TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
 Tutorial/Changing_proof_style.ml	1	1	1	11	4665	4665
+Tutorial/Embedding_of_logics_deep.ml	12	2	1	19	150	17187
+Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	1045	12458
 Tutorial/HOL_basics.ml	1	0	0	0	661	661
 Tutorial/Inductive_datatypes.ml	9	0	0	0	409	1657
 Tutorial/Inductive_definitions.ml	5	2	0	5	2976	4355
 Tutorial/Number_theory.ml	23	8	8	45	126	5082
 Tutorial/Propositional_logic.ml	2	0	0	0	550	1796
+Tutorial/Recursive_definitions.ml	5	1	1	6	2494	4451
+Tutorial/Semantics_of_programming_languages_deep.ml	8	0	0	0	171	10633
+Tutorial/Sets_and_functions.ml	6	1	0	1	587	1306
 Tutorial/Tactics_and_tacticals.ml	9	9	7	32	1255	4802
 Tutorial/Wellfounded_induction.ml	1	0	0	0	1709	1709
 UnitTests/basic_tests.ml	9	6	0	8	203	983

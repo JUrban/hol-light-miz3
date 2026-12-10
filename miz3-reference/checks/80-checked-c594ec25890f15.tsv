@@ -1,0 +1,11 @@
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:14:4:eth:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:31:4:eth':0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:40:4:SIZEOF_INDUCT:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:42:4:SIZEOF_NZ:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:46:4:ITE_INDUCT:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:78:4:NORMALIZED_NORM:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:82:4:NORMALIZED_INDUCT:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:97:4:HOLDS_NORM:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:113:4:NORMALIZED_TAUT:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:131:4:TAUTOLOGY:0	checked
+@binding:Tutorial/HOL_as_a_functional_programming_language.ml:135:4:HOLDS_BACK:0	checked

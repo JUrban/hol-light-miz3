@@ -58951,7 +58951,7 @@ let INTEGRAL_LE = Miz3_inline.prove
         a <= b /\ integrable(a,b) f /\ integrable(a,b) g /\
         (!x. a <= x /\ x <= b ==> f(x) <= g(x))
         ==> integral(a,b) f <= integral(a,b) g`,
-  ("@binding:Library/transc.ml:4439:4:INTEGRAL_LE:0", {miz|!(f:real->real) (g:real->real) (a:real) (b:real) (i:?187346) (j:?187350). (a <= b /\
+  ("@binding:Library/transc.ml:4439:4:INTEGRAL_LE:0", {miz|!f g a b (i:?188300) (j:?188304). (a <= b /\
 integrable (a,b) f /\
 integrable (a,b) g /\
 (forall x. a <= x /\ x <= b ==> f x <= g x)
@@ -58959,8 +58959,8 @@ integrable (a,b) g /\
 proof
   let f g be real->real;
   let a b be real;
-  let i be ?187346;
-  let j be ?187350;
+  let i be ?188300;
+  let j be ?188304;
   assume a <= b /\
   integrable (a,b) f /\
   integrable (a,b) g /\
@@ -58976,144 +58976,124 @@ proof
     proof
       ~(&0 < integral (a,b) f - integral (a,b) g) [sufficient2]
       proof
+        set e = integral (a,b) f - integral (a,b) g [definition];
+        integral (a,b) f - integral (a,b) g = e [fold] by SYM, definition;
         now [sufficient3]
-          let e be real;
-          assume integral (a,b) f - integral (a,b) g = e [hyp4];
-          thus ~(&0 < e)
+          assume &0 < e [hyp4];
+          thus false
           proof
-            now [sufficient4]
-              assume &0 < e [hyp5];
-              thus false
+            now [sufficient6]
+              let g1 be real->real;
+              assume gauge (\x. a <= x /\ x <= b) g1 [hyp5];
+              assume forall D p.
+                  tdiv (a,b) (D,p) /\ fine g1 (D,p)
+                  ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2 [hyp6];
+              thus ~(exists g.
+                    gauge (\x. a <= x /\ x <= b) g /\
+                    (forall D p.
+                         tdiv (a,b) (D,p) /\ fine g (D,p)
+                         ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2))
               proof
-                (&0 < e / &2
-                 ==> (exists g'.
-                          gauge (\x. a <= x /\ x <= b) g' /\
-                          (forall D p.
-                               tdiv (a,b) (D,p) /\ fine g' (D,p)
-                               ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)))
-                ==> (&0 < e / &2
-                     ==> (exists g.
-                              gauge (\x. a <= x /\ x <= b) g /\
-                              (forall D p.
-                                   tdiv (a,b) (D,p) /\ fine g (D,p)
-                                   ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)))
-                ==> false [sufficient5]
-                proof
-                  (exists g'.
-                       gauge (\x. a <= x /\ x <= b) g' /\
-                       (forall D p.
-                            tdiv (a,b) (D,p) /\ fine g' (D,p)
-                            ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2))
-                  ==> ~(exists g.
-                            gauge (\x. a <= x /\ x <= b) g /\
-                            (forall D p.
-                                 tdiv (a,b) (D,p) /\ fine g (D,p)
-                                 ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)) [sufficient6]
+                now [sufficient7]
+                  let g2 be real->real;
+                  assume gauge (\x. a <= x /\ x <= b) g2 [hyp7];
+                  assume forall D p.
+                      tdiv (a,b) (D,p) /\ fine g2 (D,p)
+                      ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2 [hyp8];
+                  thus false
                   proof
-                    now [sufficient7]
-                      let g1 be real->real;
-                      assume gauge (\x. a <= x /\ x <= b) g1 [hyp6];
-                      assume forall D p.
-                          tdiv (a,b) (D,p) /\ fine g1 (D,p)
-                          ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2 [hyp7];
-                      thus ~(exists g.
-                            gauge (\x. a <= x /\ x <= b) g /\
-                            (forall D p.
-                                 tdiv (a,b) (D,p) /\ fine g (D,p)
-                                 ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2))
-                      proof
-                        now [sufficient8]
-                          let g2 be real->real;
-                          assume gauge (\x. a <= x /\ x <= b) g2 [hyp8];
-                          assume forall D p.
-                              tdiv (a,b) (D,p) /\ fine g2 (D,p)
-                              ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2 [hyp9];
-                          thus false
+                    forall D p.
+                        ~(tdiv (a,b) (D,p) /\
+                          fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)) [sufficient9]
+                    proof
+                      let D p be num->real;
+                      now [sufficient10]
+                        assume tdiv (a,b) (D,p) [hyp9];
+                        assume fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p) [hyp10];
+                        thus false
+                        proof
+                          forall r.
+                              0 <= r /\ r < dsize D + 0
+                              ==> (\n. f (p n) * (D (SUC n) - D n)) r <=
+                                  (\n. g (p n) * (D (SUC n) - D n)) r [sufficient16]
                           proof
-                            (a <= b /\
-                             gauge (\x. a <= x /\ x <= b) (\x. if g1 x < g2 x then g1 x else g2 x)
-                             ==> (exists D p.
-                                      tdiv (a,b) (D,p) /\
-                                      fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)))
-                            ==> false [sufficient9]
+                            let r be num;
+                            0 <= r /\ r < dsize D
+                            ==> f (p r) * (D (SUC r) - D r) <= g (p r) * (D (SUC r) - D r) [sufficient17]
                             proof
-                              forall D p.
-                                  ~(tdiv (a,b) (D,p) /\
-                                    fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)) [sufficient10]
-                              proof
-                                let D p be num->real;
-                                now [sufficient11]
-                                  assume tdiv (a,b) (D,p) [hyp10];
-                                  assume fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p) [hyp11];
-                                  thus false
-                                  proof
-                                    (tdiv (a,b) (D,p) /\ fine g1 (D,p)
-                                     ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)
-                                    ==> (tdiv (a,b) (D,p) /\ fine g2 (D,p)
-                                         ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)
-                                    ==> false [sufficient12]
-                                    proof
-                                      abs (rsum (D,p) g - integral (a,b) g) < e / &2
-                                      ==> ~(abs (rsum (D,p) f - integral (a,b) f) < e / &2) [sufficient13]
-                                      proof
-                                        integral (a,b) f - integral (a,b) g = e /\
-                                        &0 < e /\
-                                        rsum (D,p) f <= rsum (D,p) g [sufficient14]
-                                        proof
-                                          rsum (D,p) f <= rsum (D,p) g [sufficient15]
-                                          proof
-                                            sum (0,dsize D) (\n. f (p n) * (D (SUC n) - D n)) <=
-                                            sum (0,dsize D) (\n. g (p n) * (D (SUC n) - D n)) [sufficient16]
-                                            proof
-                                              forall r.
-                                                  0 <= r /\ r < dsize D + 0
-                                                  ==> (\n. f (p n) * (D (SUC n) - D n)) r <=
-                                                      (\n. g (p n) * (D (SUC n) - D n)) r [sufficient17]
-                                              proof
-                                                let r be num;
-                                                0 <= r /\ r < dsize D
-                                                ==> f (p r) * (D (SUC r) - D r) <= g (p r) * (D (SUC r) - D r) [sufficient18]
-                                                proof
-                                                  assume 0 <= r /\ r < dsize D [hyp12];
-                                                  0 <= r [part5] by MESON_TAC, hyp12;
-                                                  r < dsize D [part6] by MESON_TAC, hyp12;
-                                                  f (p r) <= g (p r) /\ &0 <= D (SUC r) - D r [sufficient19] by (REWRITE_TAC [REAL_SUB_LE] THEN ASM_MESON_TAC [TDIV_BOUNDS; REAL_LT_IMP_LE; DIVISION_THM; tdiv]), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, part5, part6;
-                                                qed by MATCH_MP_TAC REAL_LE_RMUL, sufficient19;
-                                              qed by REWRITE_TAC [ADD_CLAUSES], sufficient18;
-                                            qed by MATCH_MP_TAC SUM_LE, sufficient17;
-                                          qed by REWRITE_TAC [rsum], sufficient16;
-                                        qed by ASM_REWRITE_TAC [], part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient15;
-                                      qed by MATCH_MP_TAC
-                                        (REAL_ARITH
-                                           (parse_term
-                                              "ih - ig = e /\\ &0 < e /\\ sh <= sg\n    ==> abs(sg - ig) < e / &2 ==> ~(abs(sh - ih) < e / &2)")), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient14;
-                                    qed by FIRST_ASSUM (fun th -> ASM_REWRITE_TAC [MATCH_MP FINE_MIN th]), part, part4, hyp4, hyp5, hyp6, hyp8, hyp10, hyp11, sufficient13;
-                                  qed by REPEAT
-                                    (FIRST_X_ASSUM
-                                       ((o) MP_TAC (SPECL [parse_term "D:num->real"; parse_term "p:num->real"]))), part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, sufficient12;
-                                end;
-                              qed by STRIP_TAC, part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient11;
-                            qed by ASM_SIMP_TAC [GAUGE_MIN; NOT_EXISTS_THM], part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient10;
-                          qed by MP_TAC
-                            (SPECL
-                               [parse_term "a:real";
-                               parse_term "b:real";
-                               parse_term "\\x:real. if g1(x) < g2(x) then g1(x) else g2(x)"]
-                               DIVISION_EXISTS), part, part4, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient9;
-                        end;
-                      qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "g2:real->real") STRIP_ASSUME_TAC), part, part4, hyp4, hyp5, hyp6, hyp7, sufficient8;
-                    end;
-                  qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "g1:real->real") STRIP_ASSUME_TAC), part, part4, hyp4, hyp5, sufficient7;
-                qed by ASM_REWRITE_TAC [REAL_ARITH (parse_term "&0 < e / &2 <=> &0 < e")], part, part4, hyp4, hyp5, sufficient6;
-              qed by REPEAT
-                (FIRST_X_ASSUM
-                   ((o) ((o) MP_TAC (SPEC (parse_term "e / &2")))
-                      (GEN_REWRITE_RULE I [defint]))), part, part4, hyp2, hyp3, hyp4, hyp5, sufficient5;
+                              assume 0 <= r /\ r < dsize D [hyp11];
+                              0 <= r [part5] by MESON_TAC, hyp11;
+                              r < dsize D [part6] by MESON_TAC, hyp11;
+                              f (p r) <= g (p r) /\ &0 <= D (SUC r) - D r [sufficient18] by (REWRITE_TAC [REAL_SUB_LE] THEN ASM_MESON_TAC [TDIV_BOUNDS; REAL_LT_IMP_LE; DIVISION_THM; tdiv]), part, part4, fold, hyp4, hyp5, hyp7, hyp9, hyp10, part5, part6;
+                            qed by MATCH_MP_TAC REAL_LE_RMUL, sufficient18;
+                          qed by REWRITE_TAC [ADD_CLAUSES], sufficient17;
+                          sum (0,dsize D) (\n. f (p n) * (D (SUC n) - D n)) <=
+                          sum (0,dsize D) (\n. g (p n) * (D (SUC n) - D n)) [sufficient15] by MATCH_MP_TAC SUM_LE, sufficient16;
+                          rsum (D,p) f <= rsum (D,p) g [sufficient14] by REWRITE_TAC [rsum], sufficient15;
+                          integral (a,b) f - integral (a,b) g = e /\
+                          &0 < e /\
+                          rsum (D,p) f <= rsum (D,p) g [sufficient13] by ASM_REWRITE_TAC [], part, part4, fold, hyp4, hyp5, hyp7, hyp9, hyp10, sufficient14;
+                          abs (rsum (D,p) g - integral (a,b) g) < e / &2
+                          ==> ~(abs (rsum (D,p) f - integral (a,b) f) < e / &2) [sufficient12] by MATCH_MP_TAC
+                            (REAL_ARITH
+                               `ih - ig = e /\ &0 < e /\ sh <= sg
+                              ==> abs(sg - ig) < e / &2 ==> ~(abs(sh - ih) < e / &2)`), sufficient13;
+                          (tdiv (a,b) (D,p) /\ fine g1 (D,p)
+                           ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)
+                          ==> (tdiv (a,b) (D,p) /\ fine g2 (D,p)
+                               ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)
+                          ==> false [sufficient11] by FIRST_ASSUM (fun th -> ASM_REWRITE_TAC [MATCH_MP FINE_MIN th]), part, part4, fold, hyp4, hyp5, hyp7, hyp9, hyp10, sufficient12;
+                        qed by REPEAT
+                          (FIRST_X_ASSUM
+                             ((o) MP_TAC (SPECL [`D:num->real`; `p:num->real`]))), part, part4, fold, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, sufficient11;
+                      end;
+                    qed by STRIP_TAC, part, part4, fold, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient10;
+                    (a <= b /\
+                     gauge (\x. a <= x /\ x <= b) (\x. if g1 x < g2 x then g1 x else g2 x)
+                     ==> (exists D p.
+                              tdiv (a,b) (D,p) /\
+                              fine (\x. if g1 x < g2 x then g1 x else g2 x) (D,p)))
+                    ==> false [sufficient8] by ASM_SIMP_TAC [GAUGE_MIN; NOT_EXISTS_THM], part, part4, fold, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient9;
+                  qed by MP_TAC
+                    (SPECL
+                       [`a:real`;
+                       `b:real`;
+                       `\x:real. if g1(x) < g2(x) then g1(x) else g2(x)`]
+                       DIVISION_EXISTS), part, part4, fold, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient8;
+                end;
+              qed by DISCH_THEN (X_CHOOSE_THEN `g2:real->real` STRIP_ASSUME_TAC), part, part4, fold, hyp4, hyp5, hyp6, sufficient7;
             end;
-          qed by DISCH_TAC, part, part4, hyp2, hyp3, hyp4, sufficient4;
+            (exists g'.
+                 gauge (\x. a <= x /\ x <= b) g' /\
+                 (forall D p.
+                      tdiv (a,b) (D,p) /\ fine g' (D,p)
+                      ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2))
+            ==> ~(exists g.
+                      gauge (\x. a <= x /\ x <= b) g /\
+                      (forall D p.
+                           tdiv (a,b) (D,p) /\ fine g (D,p)
+                           ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)) [sufficient5] by DISCH_THEN (X_CHOOSE_THEN `g1:real->real` STRIP_ASSUME_TAC), part, part4, fold, hyp4, sufficient6;
+            (&0 < e / &2
+             ==> (exists g'.
+                      gauge (\x. a <= x /\ x <= b) g' /\
+                      (forall D p.
+                           tdiv (a,b) (D,p) /\ fine g' (D,p)
+                           ==> abs (rsum (D,p) g - integral (a,b) g) < e / &2)))
+            ==> (&0 < e / &2
+                 ==> (exists g.
+                          gauge (\x. a <= x /\ x <= b) g /\
+                          (forall D p.
+                               tdiv (a,b) (D,p) /\ fine g (D,p)
+                               ==> abs (rsum (D,p) f - integral (a,b) f) < e / &2)))
+            ==> false [sufficient4] by ASM_REWRITE_TAC [REAL_ARITH `&0 < e / &2 <=> &0 < e`], part, part4, fold, hyp4, sufficient5;
+          qed by REPEAT
+            (FIRST_X_ASSUM
+               ((o) ((o) MP_TAC (SPEC `e / &2`))
+                  (GEN_REWRITE_RULE I [defint]))), part, part4, hyp2, hyp3, fold, hyp4, sufficient4;
         end;
-      qed by ABBREV_TAC (parse_term "e = integral(a,b) f - integral(a,b) g"), part, part4, hyp2, hyp3, sufficient3;
-    qed by MATCH_MP_TAC (REAL_ARITH (parse_term "~(&0 < x - y) ==> x <= y")), sufficient2;
+        ~(&0 < e) [result] by DISCH_TAC, part, part4, hyp2, hyp3, fold, sufficient3;
+      qed by SUBS, definition, result;
+    qed by MATCH_MP_TAC (REAL_ARITH `~(&0 < x - y) ==> x <= y`), sufficient2;
   end;
 qed by REPEAT (FIRST_X_ASSUM ((o) ASSUME_TAC (MATCH_MP INTEGRABLE_DEFINT))), part, part2, part3, part4, sufficient;
 |miz}));;

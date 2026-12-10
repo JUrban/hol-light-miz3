@@ -1502,13 +1502,13 @@ qed
 
 let CARD_RESTRICTED_POWERSET = Miz3_inline.prove
  (`!s k. FINITE s ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom(CARD s,k)`,
-  ("@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0", {miz|!(s:?143679->bool) (k:num). (FINITE s ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom (CARD s,k))
+  ("@binding:Library/binomial.ml:141:4:CARD_RESTRICTED_POWERSET:0", {miz|!(s:?155027->bool) k. (FINITE s ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom (CARD s,k))
 proof
-  let s be ?143679->bool;
+  let s be ?155027->bool;
   let k be num;
   s HAS_SIZE CARD s
   ==> CARD {t | t SUBSET s /\ t HAS_SIZE k} = binom (CARD s,k) [sufficient] by (DISCH_THEN
-    ((o) ((o) MP_TAC (SPEC (parse_term "k:num")))
+    ((o) ((o) MP_TAC (SPEC `k:num`))
        (MATCH_MP HAS_SIZE_RESTRICTED_POWERSET)) THEN SIMP_TAC [HAS_SIZE]);
 qed by REWRITE_TAC [FINITE_HAS_SIZE], sufficient;
 |miz}));;
@@ -1737,45 +1737,44 @@ let BINOM_TOP_STEP_REAL = Miz3_inline.prove_block
            else (&n + &1) / (&n + &1 - &k) * &(binom(n,k))`,
   ("@binding:Library/binomial.ml:194:4:BINOM_TOP_STEP_REAL:0", {miz|proof
   let n k be num;
-  now [first]
-    assume k = n + 1 [hyp];
-    thus &(binom (n + 1,k)) = &1 by ASM_REWRITE_TAC [BINOM_REFL], hyp;
-  end;
-  now [second]
-    assume ~(k = n + 1) [hyp2];
-    thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k))
-    proof
-      now [first2]
-        assume n < k [hyp3];
-        assume n + 1 < k [hyp4];
-        thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) by ASM_SIMP_TAC [BINOM_LT; REAL_MUL_RZERO], hyp3, hyp4;
-      end;
-      now [second2]
-        assume k <= n [hyp5];
-        assume k <= n + 1 [hyp6];
-        thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k))
-        proof
-          k <= n
-          ==> ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
-          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient3] by (REWRITE_TAC [GSYM REAL_OF_NUM_LE] THEN CONV_TAC REAL_FIELD), hyp6;
-          ((&n + &1) - &k) * &(binom (n + 1,k)) = (&n + &1) * &(binom (n,k))
-          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient2] by UNDISCH_TAC (parse_term "k <= n:num"), hyp5, hyp6, sufficient3;
-          ((n + 1) - k) * binom (n + 1,k) = (n + 1) * binom (n,k)
-          ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient] by ASM_SIMP_TAC
-            [GSYM REAL_OF_NUM_EQ;
-            GSYM REAL_OF_NUM_MUL;
-            GSYM REAL_OF_NUM_ADD;
-            GSYM REAL_OF_NUM_SUB], hyp5, hyp6, sufficient2;
-        qed by MP_TAC (SPECL [parse_term "n:num"; parse_term "k:num"] BINOM_TOP_STEP), hyp5, hyp6, sufficient;
-      end;
-    qed by FIRST_X_ASSUM
+  cases;
+  suppose k = n + 1 [case_hyp];
+  qed by ASM_REWRITE_TAC [BINOM_REFL], case_hyp;
+  suppose ~(k = n + 1) [case_hyp2];
+    now [first]
+      assume n < k [hyp];
+      assume n + 1 < k [hyp2];
+      thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) by ASM_SIMP_TAC [BINOM_LT; REAL_MUL_RZERO], hyp, hyp2;
+    end;
+    now [second]
+      assume k <= n [hyp3];
+      assume k <= n + 1 [hyp4];
+      thus &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k))
+      proof
+        k <= n
+        ==> ((&n + (&1 :real)) - &k) * &(binom (n + 1,k)) =
+            (&n + (&1 :real)) * &(binom (n,k))
+        ==> &(binom (n + 1,k)) =
+            (&n + (&1 :real)) / (&n + (&1 :real) - &k) * &(binom (n,k)) [sufficient3] by (REWRITE_TAC [GSYM REAL_OF_NUM_LE] THEN CONV_TAC REAL_FIELD), hyp4;
+        ((&n + (&1 :real)) - &k) * &(binom (n + 1,k)) =
+        (&n + (&1 :real)) * &(binom (n,k))
+        ==> &(binom (n + 1,k)) =
+            (&n + (&1 :real)) / (&n + (&1 :real) - &k) * &(binom (n,k)) [sufficient2] by MATCH_MP_TAC, sufficient3, hyp3;
+        ((n + 1) - k) * binom (n + 1,k) = (n + 1) * binom (n,k)
+        ==> &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [sufficient] by ASM_SIMP_TAC
+          [GSYM REAL_OF_NUM_EQ;
+          GSYM REAL_OF_NUM_MUL;
+          GSYM REAL_OF_NUM_ADD;
+          GSYM REAL_OF_NUM_SUB], hyp3, hyp4, sufficient2;
+      qed by MP_TAC (SPECL [`n:num`; `k:num`] BINOM_TOP_STEP), hyp3, hyp4, sufficient;
+    end;
+    &(binom (n + 1,k)) = (&n + &1) / (&n + &1 - &k) * &(binom (n,k)) [reduced] by FIRST_X_ASSUM
       ((o) STRIP_ASSUME_TAC
          (MATCH_MP
             (ARITH_RULE
-               (parse_term
-                  "~(k = n + 1) ==> n < k /\\ n + 1 < k \\/ k <= n /\\ k <= n + 1")))), hyp2, first2, second2;
-  end;
-qed by COND_CASES_TAC, first, second;
+               `~(k = n + 1) ==> n < k /\ n + 1 < k \/ k <= n /\ k <= n + 1`))), case_hyp2, first, second;
+  qed by REWRITE_TAC, case_hyp2, reduced;
+end;
 |miz}));;
 
 let BINOM_BOTTOM_STEP_REAL = Miz3_inline.prove_block
@@ -1808,29 +1807,64 @@ let REAL_OF_NUM_BINOM = Miz3_inline.prove_block
              else &0`,
   ("@binding:Library/binomial.ml:217:4:REAL_OF_NUM_BINOM:0", {miz|proof
   let n k be num;
-  now [first]
-    assume k <= n [hyp];
-    thus &(binom (n,k)) = &(FACT n) / (&(FACT (n - k)) * &(FACT k))
-    proof
-      &(binom (n,k)) * &(FACT (n - k)) * &(FACT k) = &(FACT n) [sufficient]
+  cases;
+  suppose k <= n [case_hyp];
+    now [sufficient2]
+      let d be num;
+      thus ((((=) :real->real->bool)
+        (((real_mul :real->real->real)
+          ((real_of_num :num->real)
+           ((binom :num#num->num)
+            ((((,) :num->num->num#num)
+              ((((+) :num->num->num) (k :num)) (d :num))) (k :num)))))
+         (((real_mul :real->real->real)
+           ((real_of_num :num->real)
+            ((FACT :num->num)
+             ((((-) :num->num->num)
+               ((((+) :num->num->num) (k :num)) (d :num))) (k :num)))))
+          ((real_of_num :num->real) ((FACT :num->num) (k :num))))))
+       ((real_of_num :num->real)
+        ((FACT :num->num) ((((+) :num->num->num) (k :num)) (d :num)))))
       proof
-        now [sufficient2]
-          let d be num;
-          thus &(binom (k + d,k)) * &(FACT ((k + d) - k)) * &(FACT k) =
-          &(FACT (k + d))
-          proof
-            &(binom (d + k,k)) * &(FACT d) * &(FACT k) = &(FACT (d + k)) [sufficient4] by (REWRITE_TAC [GSYM BINOM_FACT] THEN REWRITE_TAC [REAL_OF_NUM_MUL; MULT_AC]), hyp;
-            &(binom (k + d,k)) * &(FACT d) * &(FACT k) = &(FACT (k + d)) [sufficient3] by ONCE_REWRITE_TAC [ADD_SYM], hyp, sufficient4;
-          qed by REWRITE_TAC [ADD_SUB2], sufficient3;
-        end;
-      qed by FIRST_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])), hyp, sufficient2;
-    qed by SIMP_TAC [REAL_EQ_RDIV_EQ; REAL_LT_MUL; REAL_OF_NUM_LT; FACT_LT], hyp, sufficient;
-  end;
-  now [second]
-    assume ~(k <= n) [hyp2];
-    thus &(binom (n,k)) = &0 by ASM_SIMP_TAC [BINOM_LT; GSYM NOT_LE], hyp2;
-  end;
-qed by COND_CASES_TAC, first, second;
+        ((((=) :real->real->bool)
+          (((real_mul :real->real->real)
+            ((real_of_num :num->real)
+             ((binom :num#num->num)
+              ((((,) :num->num->num#num)
+                ((((+) :num->num->num) (d :num)) (k :num))) (k :num)))))
+           (((real_mul :real->real->real)
+             ((real_of_num :num->real) ((FACT :num->num) (d :num))))
+            ((real_of_num :num->real) ((FACT :num->num) (k :num))))))
+         ((real_of_num :num->real)
+          ((FACT :num->num) ((((+) :num->num->num) (d :num)) (k :num))))) [sufficient4] by REWRITE_TAC [GSYM BINOM_FACT; REAL_OF_NUM_MUL; MULT_AC];
+        ((((=) :real->real->bool)
+          (((real_mul :real->real->real)
+            ((real_of_num :num->real)
+             ((binom :num#num->num)
+              ((((,) :num->num->num#num)
+                ((((+) :num->num->num) (k :num)) (d :num))) (k :num)))))
+           (((real_mul :real->real->real)
+             ((real_of_num :num->real) ((FACT :num->num) (d :num))))
+            ((real_of_num :num->real) ((FACT :num->num) (k :num))))))
+         ((real_of_num :num->real)
+          ((FACT :num->num) ((((+) :num->num->num) (k :num)) (d :num))))) [sufficient3] by ONCE_REWRITE_TAC [ADD_SYM], sufficient4;
+      qed by REWRITE_TAC [ADD_SUB2], sufficient3;
+    end;
+    ((((=) :real->real->bool)
+      (((real_mul :real->real->real)
+        ((real_of_num :num->real)
+         ((binom :num#num->num)
+          ((((,) :num->num->num#num) (n :num)) (k :num)))))
+       (((real_mul :real->real->real)
+         ((real_of_num :num->real)
+          ((FACT :num->num) ((((-) :num->num->num) (n :num)) (k :num)))))
+        ((real_of_num :num->real) ((FACT :num->num) (k :num))))))
+     ((real_of_num :num->real) ((FACT :num->num) (n :num)))) [sufficient] by FIRST_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])), case_hyp, sufficient2;
+    &(binom (n,k)) = &(FACT n) / (&(FACT (n - k)) * &(FACT k)) [reduced] by SIMP_TAC [REAL_EQ_RDIV_EQ; REAL_LT_MUL; REAL_OF_NUM_LT; FACT_LT], case_hyp, sufficient;
+  qed by REWRITE_TAC, case_hyp, reduced;
+  suppose ~(k <= n) [case_hyp2];
+  qed by ASM_SIMP_TAC [BINOM_LT; GSYM NOT_LE], case_hyp2;
+end;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2069,8 +2103,29 @@ qed
 let BINOM_BOTH_STEP = Miz3_inline.prove_block
  (`!p k. (k + 1) * binom(p + 1,k + 1) = (p + 1) * binom(p,k)`,
   ("@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0", {miz|proof
-  forall p k.
-      &(k + 1) * &(binom (p + 1,k + 1)) = &(p + 1) * &(binom (p,k)) [sufficient] by (REWRITE_TAC [BINOM_BOTH_STEP_REAL; GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);
+  (((!) :(num->bool)->bool)
+   (\(p :num).
+    (((!) :(num->bool)->bool)
+     (\(k :num).
+      ((((=) :real->real->bool)
+        (((real_mul :real->real->real)
+          ((real_of_num :num->real)
+           ((((+) :num->num->num) (k :num))
+            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+         ((real_of_num :num->real)
+          ((binom :num#num->num)
+           ((((,) :num->num->num#num)
+             ((((+) :num->num->num) (p :num))
+              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+            ((((+) :num->num->num) (k :num))
+             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))))
+       (((real_mul :real->real->real)
+         ((real_of_num :num->real)
+          ((((+) :num->num->num) (p :num))
+           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
+        ((real_of_num :num->real)
+         ((binom :num#num->num)
+          ((((,) :num->num->num#num) (p :num)) (k :num)))))))))) [sufficient] by (REWRITE_TAC [BINOM_BOTH_STEP_REAL; GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);
 qed by REWRITE_TAC [GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_MUL], sufficient;
 |miz}));;
 
@@ -2196,9 +2251,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "k = 0")),2,5;
 |miz}));;
 
-let DIVIDES_COPRIME_BINOM = Miz3_inline.prove
+let DIVIDES_COPRIME_BINOM = Miz3_inline.prove_block
  (`!n k. coprime(n,k) ==> n divides binom (n,k)`,
-  ("@binding:Library/binomial.ml:273:4:DIVIDES_COPRIME_BINOM:0", {miz|forall n k. coprime (n,k) ==> n divides binom (n,k) by MESON_TAC
+  ("@binding:Library/binomial.ml:273:4:DIVIDES_COPRIME_BINOM:0", {miz|by MESON_TAC
   [DIVIDES_GCD_BINOM;
   MULT_CLAUSES;
   NUMBER_RULE (parse_term "coprime(n,k) <=> gcd(n,k) = 1")];
@@ -2695,6 +2750,181 @@ let APPELL_SEQUENCE = Miz3_inline.prove_block
   let c be num->real;
   let n be num;
   let x y be real;
+  (forall k j.
+       (0 <= k /\ k <= n) /\ 0 <= j /\ j <= n - k
+       ==> ((0 <= k + j /\ k + j <= n) /\ 0 <= k /\ k <= k + j) /\
+           (k + j) - k = j) /\
+  (forall k j.
+       (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k
+       ==> ((0 <= j /\ j <= n) /\ 0 <= k - j /\ k - j <= n - j) /\
+           j + k - j = k /\
+           &(binom (n,j)) *
+           c j *
+           &(binom (n - j,k - j)) *
+           x pow (k - j) *
+           y pow (n - j - (k - j)) =
+           &(binom (n,k)) *
+           (&(binom (k,j)) * c j * x pow (k - j)) *
+           y pow (n - k)) [sufficient8]
+  proof
+    thus forall k j.
+        (0 <= k /\ k <= n) /\ 0 <= j /\ j <= n - k
+        ==> ((0 <= k + j /\ k + j <= n) /\ 0 <= k /\ k <= k + j) /\
+            (k + j) - k = j by ARITH_TAC;
+    thus forall k j.
+        (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k
+        ==> ((0 <= j /\ j <= n) /\ 0 <= k - j /\ k - j <= n - j) /\
+            j + k - j = k /\
+            &(binom (n,j)) *
+            c j *
+            &(binom (n - j,k - j)) *
+            x pow (k - j) *
+            y pow (n - j - (k - j)) =
+            &(binom (n,k)) *
+            (&(binom (k,j)) * c j * x pow (k - j)) *
+            y pow (n - k)
+    proof
+      let k j be num;
+      assume (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k [hyp];
+      ((((=) :real->real->bool)
+        (((real_mul :real->real->real)
+          ((real_of_num :num->real)
+           ((binom :num#num->num)
+            ((((,) :num->num->num#num) (n :num)) (k :num)))))
+         ((real_of_num :num->real)
+          ((binom :num#num->num)
+           ((((,) :num->num->num#num) (k :num)) (j :num))))))
+       (((real_mul :real->real->real)
+         ((real_of_num :num->real)
+          ((binom :num#num->num)
+           ((((,) :num->num->num#num) (n :num)) (j :num)))))
+        ((real_of_num :num->real)
+         ((binom :num#num->num)
+          ((((,) :num->num->num#num)
+            ((((-) :num->num->num) (n :num)) (j :num)))
+           ((((-) :num->num->num) (k :num)) (j :num))))))) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], hyp;
+      &(binom (n,j)) *
+      c j *
+      &(binom (n - j,k - j)) *
+      x pow (k - j) *
+      y pow (n - k) =
+      &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient10] by MATCH_MP_TAC
+        (REAL_RING
+           `c * d:real = a * b ==> a * z * b * x * y = c * (d * z * x) * y`), sufficient11;
+      &(binom (n,j)) *
+      c j *
+      &(binom (n - j,k - j)) *
+      x pow (k - j) *
+      y pow (n - j - (k - j)) =
+      &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient9] by ASM_SIMP_TAC
+        [ARITH_RULE
+           `j:num <= k /\ k <= n ==> (n - j) - (k - j) = n - k`], hyp, sufficient10;
+    qed by REPEAT (thenl_ CONJ_TAC [ASM_ARITH_TAC; ALL_TAC]), hyp, sufficient9;
+  end;
+  (forall k j.
+       k IN 0..n /\ j IN 0..n - k
+       ==> (k + j IN 0..n /\ k IN 0..k + j) /\ k,(k + j) - k = k,j) /\
+  (forall k j.
+       k IN 0..n /\ j IN 0..k
+       ==> (j IN 0..n /\ k - j IN 0..n - j) /\
+           j + k - j,j = k,j /\
+           &(binom (n,j)) *
+           c j *
+           &(binom (n - j,k - j)) *
+           x pow (k - j) *
+           y pow (n - j - (k - j)) =
+           &(binom (n,k)) *
+           (&(binom (k,j)) * c j * x pow (k - j)) *
+           y pow (n - k)) [sufficient7] by REWRITE_TAC [PAIR_EQ; IN_NUMSEG], sufficient8;
+  (forall y.
+       y IN {k,j | k IN 0..n /\ j IN 0..n - k}
+       ==> (\(x,y). x + y,x) y IN {k,j | k IN 0..n /\ j IN 0..k} /\
+           (\(x,y). y,x - y) ((\(x,y). x + y,x) y) = y) /\
+  (forall x'.
+       x' IN {k,j | k IN 0..n /\ j IN 0..k}
+       ==> (\(x,y). y,x - y) x' IN {k,j | k IN 0..n /\ j IN 0..n - k} /\
+           (\(x,y). x + y,x) ((\(x,y). y,x - y) x') = x' /\
+           (\(k,j).
+                &(binom (n,k)) *
+                c k *
+                &(binom (n - k,j)) *
+                x pow j *
+                y pow (n - k - j))
+           ((\(x,y). y,x - y) x') =
+           (\(k,j).
+                &(binom (n,k)) *
+                (&(binom (k,j)) * c j * x pow (k - j)) *
+                y pow (n - k))
+           x') [sufficient6] by REWRITE_TAC [FORALL_IN_GSPEC; IN_ELIM_PAIR_THM], sufficient7;
+  exists k.
+      (forall y.
+           y IN {k,j | k IN 0..n /\ j IN 0..n - k}
+           ==> k y IN {k,j | k IN 0..n /\ j IN 0..k} /\
+               (\(x,y). y,x - y) (k y) = y) /\
+      (forall x'.
+           x' IN {k,j | k IN 0..n /\ j IN 0..k}
+           ==> (\(x,y). y,x - y) x' IN {k,j | k IN 0..n /\ j IN 0..n - k} /\
+               k ((\(x,y). y,x - y) x') = x' /\
+               (\(k,j).
+                    &(binom (n,k)) *
+                    c k *
+                    &(binom (n - k,j)) *
+                    x pow j *
+                    y pow (n - k - j))
+               ((\(x,y). y,x - y) x') =
+               (\(k,j).
+                    &(binom (n,k)) *
+                    (&(binom (k,j)) * c j * x pow (k - j)) *
+                    y pow (n - k))
+               x') [sufficient5] by EXISTS_TAC `(\(x,y). x + y,x):num#num->num#num`, sufficient6;
+  exists h k.
+      (forall y.
+           y IN {k,j | k IN 0..n /\ j IN 0..n - k}
+           ==> k y IN {k,j | k IN 0..n /\ j IN 0..k} /\ h (k y) = y) /\
+      (forall x'.
+           x' IN {k,j | k IN 0..n /\ j IN 0..k}
+           ==> h x' IN {k,j | k IN 0..n /\ j IN 0..n - k} /\
+               k (h x') = x' /\
+               (\(k,j).
+                    &(binom (n,k)) *
+                    c k *
+                    &(binom (n - k,j)) *
+                    x pow j *
+                    y pow (n - k - j))
+               (h x') =
+               (\(k,j).
+                    &(binom (n,k)) *
+                    (&(binom (k,j)) * c j * x pow (k - j)) *
+                    y pow (n - k))
+               x') [sufficient4] by EXISTS_TAC `(\(x,y). y,x - y):num#num->num#num`, sufficient5;
+  sum {k,j | k IN 0..n /\ j IN 0..k}
+  (\(k,j).
+       &(binom (n,k)) *
+       (&(binom (k,j)) * c j * x pow (k - j)) *
+       y pow (n - k)) =
+  sum {k,j | k IN 0..n /\ j IN 0..n - k}
+  (\(k,j).
+       &(binom (n,k)) *
+       c k *
+       &(binom (n - k,j)) *
+       x pow j *
+       y pow (n - k - j)) [sufficient3] by MATCH_MP_TAC SUM_EQ_GENERAL_INVERSES, sufficient4;
+  sum (0..n)
+  (\k.
+       sum (0..k)
+       (\x'.
+            &(binom (n,k)) *
+            (&(binom (k,x')) * c x' * x pow (k - x')) *
+            y pow (n - k))) =
+  sum (0..n)
+  (\k.
+       sum (0..n - k)
+       (\x'.
+            &(binom (n,k)) *
+            c k *
+            &(binom (n - k,x')) *
+            x pow x' *
+            y pow (n - k - x'))) [sufficient2] by SIMP_TAC [SUM_SUM_PRODUCT; FINITE_NUMSEG], sufficient3;
   sum (0..n)
   (\k.
        &(binom (n,k)) *
@@ -2705,668 +2935,7 @@ let APPELL_SEQUENCE = Miz3_inline.prove_block
        &(binom (n,k)) *
        c k *
        sum (0..n - k)
-       (\k'. &(binom (n - k,k')) * x pow k' * y pow (n - k - k'))) [sufficient]
-  proof
-    sum (0..n)
-    (\k.
-         sum (0..k)
-         (\x'.
-              &(binom (n,k)) *
-              (&(binom (k,x')) * c x' * x pow (k - x')) *
-              y pow (n - k))) =
-    sum (0..n)
-    (\k.
-         sum (0..n - k)
-         (\x'.
-              &(binom (n,k)) *
-              c k *
-              &(binom (n - k,x')) *
-              x pow x' *
-              y pow (n - k - x'))) [sufficient2]
-    proof
-      sum {k,j | k IN 0..n /\ j IN 0..k}
-      (\(k,j).
-           &(binom (n,k)) *
-           (&(binom (k,j)) * c j * x pow (k - j)) *
-           y pow (n - k)) =
-      sum {k,j | k IN 0..n /\ j IN 0..n - k}
-      (\(k,j).
-           &(binom (n,k)) *
-           c k *
-           &(binom (n - k,j)) *
-           x pow j *
-           y pow (n - k - j)) [sufficient3]
-      proof
-        (((?) :((num#num->num#num)->bool)->bool)
-         (\(h :num#num->num#num).
-          (((?) :((num#num->num#num)->bool)->bool)
-           (\(k :num#num->num#num).
-            ((((/\) :bool->bool->bool)
-              (((!) :(num#num->bool)->bool)
-               (\(y :num#num).
-                ((((==>) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool)
-                            (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :num#num->(num#num->bool)->bool)
-                     ((k :num#num->num#num) (y :num#num)))
-                    ((GSPEC :(num#num->bool)->num#num->bool)
-                     (\(v :num#num).
-                      (((?) :(num->bool)->bool)
-                       (\(k :num).
-                        (((?) :(num->bool)->bool)
-                         (\(j :num).
-                          ((((SETSPEC :num#num->bool->num#num->bool)
-                             (v :num#num))
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool) (k :num))
-                               ((((..) :num->num->num->bool)
-                                 ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                             ((((IN) :num->(num->bool)->bool) (j :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                           ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                  ((((=) :num#num->num#num->bool)
-                    ((h :num#num->num#num)
-                     ((k :num#num->num#num) (y :num#num)))) (y :num#num)))))))
-             (((!) :(num#num->bool)->bool)
-              (\(x' :num#num).
-               ((((==>) :bool->bool->bool)
-                 ((((IN) :num#num->(num#num->bool)->bool) (x' :num#num))
-                  ((GSPEC :(num#num->bool)->num#num->bool)
-                   (\(v :num#num).
-                    (((?) :(num->bool)->bool)
-                     (\(k :num).
-                      (((?) :(num->bool)->bool)
-                       (\(j :num).
-                        ((((SETSPEC :num#num->bool->num#num->bool)
-                           (v :num#num))
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (k :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                           ((((IN) :num->(num->bool)->bool) (j :num))
-                            ((((..) :num->num->num->bool)
-                              ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                         ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool)
-                    ((h :num#num->num#num) (x' :num#num)))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool)
-                            (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :num#num->num#num->bool)
-                     ((k :num#num->num#num)
-                      ((h :num#num->num#num) (x' :num#num)))) (x' :num#num)))
-                  ((((=) :real->real->bool)
-                    (((GABS :((num#num->real)->bool)->num#num->real)
-                      (\(f :num#num->real).
-                       (((!) :(num->bool)->bool)
-                        (\(k :num).
-                         (((!) :(num->bool)->bool)
-                          (\(j :num).
-                           (((GEQ :real->real->bool)
-                             ((f :num#num->real)
-                              ((((,) :num->num->num#num) (k :num)) (j :num))))
-                            (((real_mul :real->real->real)
-                              ((real_of_num :num->real)
-                               ((binom :num#num->num)
-                                ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                             (((real_mul :real->real->real)
-                               ((c :num->real) (k :num)))
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num)
-                                    ((((-) :num->num->num) (n :num)) (k :num)))
-                                   (j :num)))))
-                               (((real_mul :real->real->real)
-                                 (((real_pow :real->num->real) (x :real))
-                                  (j :num)))
-                                (((real_pow :real->num->real) (y :real))
-                                 ((((-) :num->num->num)
-                                   ((((-) :num->num->num) (n :num)) (k :num)))
-                                  (j :num))))))))))))))
-                     ((h :num#num->num#num) (x' :num#num))))
-                   (((GABS :((num#num->real)->bool)->num#num->real)
-                     (\(f :num#num->real).
-                      (((!) :(num->bool)->bool)
-                       (\(k :num).
-                        (((!) :(num->bool)->bool)
-                         (\(j :num).
-                          (((GEQ :real->real->bool)
-                            ((f :num#num->real)
-                             ((((,) :num->num->num#num) (k :num)) (j :num))))
-                           (((real_mul :real->real->real)
-                             ((real_of_num :num->real)
-                              ((binom :num#num->num)
-                               ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                            (((real_mul :real->real->real)
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num) (k :num))
-                                   (j :num)))))
-                               (((real_mul :real->real->real)
-                                 ((c :num->real) (j :num)))
-                                (((real_pow :real->num->real) (x :real))
-                                 ((((-) :num->num->num) (k :num)) (j :num))))))
-                             (((real_pow :real->num->real) (y :real))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))))))))
-                    (x' :num#num))))))))))))) [sufficient4]
-        proof
-          (((?) :((num#num->num#num)->bool)->bool)
-           (\(k :num#num->num#num).
-            ((((/\) :bool->bool->bool)
-              (((!) :(num#num->bool)->bool)
-               (\(y :num#num).
-                ((((==>) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :num#num->(num#num->bool)->bool)
-                     ((k :num#num->num#num) (y :num#num)))
-                    ((GSPEC :(num#num->bool)->num#num->bool)
-                     (\(v :num#num).
-                      (((?) :(num->bool)->bool)
-                       (\(k :num).
-                        (((?) :(num->bool)->bool)
-                         (\(j :num).
-                          ((((SETSPEC :num#num->bool->num#num->bool)
-                             (v :num#num))
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool) (k :num))
-                               ((((..) :num->num->num->bool)
-                                 ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                             ((((IN) :num->(num->bool)->bool) (j :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                           ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                  ((((=) :num#num->num#num->bool)
-                    (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                      (\(f :num#num->num#num).
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         (((!) :(num->bool)->bool)
-                          (\(y :num).
-                           (((GEQ :num#num->num#num->bool)
-                             ((f :num#num->num#num)
-                              ((((,) :num->num->num#num) (x :num)) (y :num))))
-                            ((((,) :num->num->num#num) (y :num))
-                             ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                     ((k :num#num->num#num) (y :num#num)))) (y :num#num)))))))
-             (((!) :(num#num->bool)->bool)
-              (\(x' :num#num).
-               ((((==>) :bool->bool->bool)
-                 ((((IN) :num#num->(num#num->bool)->bool) (x' :num#num))
-                  ((GSPEC :(num#num->bool)->num#num->bool)
-                   (\(v :num#num).
-                    (((?) :(num->bool)->bool)
-                     (\(k :num).
-                      (((?) :(num->bool)->bool)
-                       (\(j :num).
-                        ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (k :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                           ((((IN) :num->(num->bool)->bool) (j :num))
-                            ((((..) :num->num->num->bool)
-                              ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                         ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool)
-                    (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                      (\(f :num#num->num#num).
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         (((!) :(num->bool)->bool)
-                          (\(y :num).
-                           (((GEQ :num#num->num#num->bool)
-                             ((f :num#num->num#num)
-                              ((((,) :num->num->num#num) (x :num)) (y :num))))
-                            ((((,) :num->num->num#num) (y :num))
-                             ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                     (x' :num#num)))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :num#num->num#num->bool)
-                     ((k :num#num->num#num)
-                      (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                        (\(f :num#num->num#num).
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           (((!) :(num->bool)->bool)
-                            (\(y :num).
-                             (((GEQ :num#num->num#num->bool)
-                               ((f :num#num->num#num)
-                                ((((,) :num->num->num#num) (x :num)) (y :num))))
-                              ((((,) :num->num->num#num) (y :num))
-                               ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                       (x' :num#num)))) (x' :num#num)))
-                  ((((=) :real->real->bool)
-                    (((GABS :((num#num->real)->bool)->num#num->real)
-                      (\(f :num#num->real).
-                       (((!) :(num->bool)->bool)
-                        (\(k :num).
-                         (((!) :(num->bool)->bool)
-                          (\(j :num).
-                           (((GEQ :real->real->bool)
-                             ((f :num#num->real)
-                              ((((,) :num->num->num#num) (k :num)) (j :num))))
-                            (((real_mul :real->real->real)
-                              ((real_of_num :num->real)
-                               ((binom :num#num->num)
-                                ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                             (((real_mul :real->real->real)
-                               ((c :num->real) (k :num)))
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num)
-                                    ((((-) :num->num->num) (n :num)) (k :num)))
-                                   (j :num)))))
-                               (((real_mul :real->real->real)
-                                 (((real_pow :real->num->real) (x :real))
-                                  (j :num)))
-                                (((real_pow :real->num->real) (y :real))
-                                 ((((-) :num->num->num)
-                                   ((((-) :num->num->num) (n :num)) (k :num)))
-                                  (j :num))))))))))))))
-                     (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                       (\(f :num#num->num#num).
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          (((!) :(num->bool)->bool)
-                           (\(y :num).
-                            (((GEQ :num#num->num#num->bool)
-                              ((f :num#num->num#num)
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))
-                             ((((,) :num->num->num#num) (y :num))
-                              ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                      (x' :num#num))))
-                   (((GABS :((num#num->real)->bool)->num#num->real)
-                     (\(f :num#num->real).
-                      (((!) :(num->bool)->bool)
-                       (\(k :num).
-                        (((!) :(num->bool)->bool)
-                         (\(j :num).
-                          (((GEQ :real->real->bool)
-                            ((f :num#num->real)
-                             ((((,) :num->num->num#num) (k :num)) (j :num))))
-                           (((real_mul :real->real->real)
-                             ((real_of_num :num->real)
-                              ((binom :num#num->num)
-                               ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                            (((real_mul :real->real->real)
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num) (k :num)) (j :num)))))
-                               (((real_mul :real->real->real)
-                                 ((c :num->real) (j :num)))
-                                (((real_pow :real->num->real) (x :real))
-                                 ((((-) :num->num->num) (k :num)) (j :num))))))
-                             (((real_pow :real->num->real) (y :real))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))))))))
-                    (x' :num#num))))))))))) [sufficient5]
-          proof
-            ((((/\) :bool->bool->bool)
-              (((!) :(num#num->bool)->bool)
-               (\(y :num#num).
-                ((((==>) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool) (y :num#num))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :num#num->(num#num->bool)->bool)
-                     (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                       (\(f :num#num->num#num).
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          (((!) :(num->bool)->bool)
-                           (\(y :num).
-                            (((GEQ :num#num->num#num->bool)
-                              ((f :num#num->num#num)
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))
-                             ((((,) :num->num->num#num)
-                               ((((+) :num->num->num) (x :num)) (y :num)))
-                              (x :num))))))))) (y :num#num)))
-                    ((GSPEC :(num#num->bool)->num#num->bool)
-                     (\(v :num#num).
-                      (((?) :(num->bool)->bool)
-                       (\(k :num).
-                        (((?) :(num->bool)->bool)
-                         (\(j :num).
-                          ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                            ((((/\) :bool->bool->bool)
-                              ((((IN) :num->(num->bool)->bool) (k :num))
-                               ((((..) :num->num->num->bool)
-                                 ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                             ((((IN) :num->(num->bool)->bool) (j :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                           ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                  ((((=) :num#num->num#num->bool)
-                    (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                      (\(f :num#num->num#num).
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         (((!) :(num->bool)->bool)
-                          (\(y :num).
-                           (((GEQ :num#num->num#num->bool)
-                             ((f :num#num->num#num)
-                              ((((,) :num->num->num#num) (x :num)) (y :num))))
-                            ((((,) :num->num->num#num) (y :num))
-                             ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                     (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                       (\(f :num#num->num#num).
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          (((!) :(num->bool)->bool)
-                           (\(y :num).
-                            (((GEQ :num#num->num#num->bool)
-                              ((f :num#num->num#num)
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))
-                             ((((,) :num->num->num#num)
-                               ((((+) :num->num->num) (x :num)) (y :num)))
-                              (x :num))))))))) (y :num#num)))) (y :num#num)))))))
-             (((!) :(num#num->bool)->bool)
-              (\(x' :num#num).
-               ((((==>) :bool->bool->bool)
-                 ((((IN) :num#num->(num#num->bool)->bool) (x' :num#num))
-                  ((GSPEC :(num#num->bool)->num#num->bool)
-                   (\(v :num#num).
-                    (((?) :(num->bool)->bool)
-                     (\(k :num).
-                      (((?) :(num->bool)->bool)
-                       (\(j :num).
-                        ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                          ((((/\) :bool->bool->bool)
-                            ((((IN) :num->(num->bool)->bool) (k :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                           ((((IN) :num->(num->bool)->bool) (j :num))
-                            ((((..) :num->num->num->bool)
-                              ((NUMERAL :num->num) (_0 :num))) (k :num)))))
-                         ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :num#num->(num#num->bool)->bool)
-                    (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                      (\(f :num#num->num#num).
-                       (((!) :(num->bool)->bool)
-                        (\(x :num).
-                         (((!) :(num->bool)->bool)
-                          (\(y :num).
-                           (((GEQ :num#num->num#num->bool)
-                             ((f :num#num->num#num)
-                              ((((,) :num->num->num#num) (x :num)) (y :num))))
-                            ((((,) :num->num->num#num) (y :num))
-                             ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                     (x' :num#num)))
-                   ((GSPEC :(num#num->bool)->num#num->bool)
-                    (\(v :num#num).
-                     (((?) :(num->bool)->bool)
-                      (\(k :num).
-                       (((?) :(num->bool)->bool)
-                        (\(j :num).
-                         ((((SETSPEC :num#num->bool->num#num->bool) (v :num#num))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :num->(num->bool)->bool) (k :num))
-                              ((((..) :num->num->num->bool)
-                                ((NUMERAL :num->num) (_0 :num))) (n :num))))
-                            ((((IN) :num->(num->bool)->bool) (j :num))
-                             ((((..) :num->num->num->bool)
-                               ((NUMERAL :num->num) (_0 :num)))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))
-                          ((((,) :num->num->num#num) (k :num)) (j :num)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((=) :num#num->num#num->bool)
-                     (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                       (\(f :num#num->num#num).
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          (((!) :(num->bool)->bool)
-                           (\(y :num).
-                            (((GEQ :num#num->num#num->bool)
-                              ((f :num#num->num#num)
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))
-                             ((((,) :num->num->num#num)
-                               ((((+) :num->num->num) (x :num)) (y :num)))
-                              (x :num)))))))))
-                      (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                        (\(f :num#num->num#num).
-                         (((!) :(num->bool)->bool)
-                          (\(x :num).
-                           (((!) :(num->bool)->bool)
-                            (\(y :num).
-                             (((GEQ :num#num->num#num->bool)
-                               ((f :num#num->num#num)
-                                ((((,) :num->num->num#num) (x :num)) (y :num))))
-                              ((((,) :num->num->num#num) (y :num))
-                               ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                       (x' :num#num)))) (x' :num#num)))
-                  ((((=) :real->real->bool)
-                    (((GABS :((num#num->real)->bool)->num#num->real)
-                      (\(f :num#num->real).
-                       (((!) :(num->bool)->bool)
-                        (\(k :num).
-                         (((!) :(num->bool)->bool)
-                          (\(j :num).
-                           (((GEQ :real->real->bool)
-                             ((f :num#num->real)
-                              ((((,) :num->num->num#num) (k :num)) (j :num))))
-                            (((real_mul :real->real->real)
-                              ((real_of_num :num->real)
-                               ((binom :num#num->num)
-                                ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                             (((real_mul :real->real->real)
-                               ((c :num->real) (k :num)))
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num)
-                                    ((((-) :num->num->num) (n :num)) (k :num)))
-                                   (j :num)))))
-                               (((real_mul :real->real->real)
-                                 (((real_pow :real->num->real) (x :real)) (j :num)))
-                                (((real_pow :real->num->real) (y :real))
-                                 ((((-) :num->num->num)
-                                   ((((-) :num->num->num) (n :num)) (k :num)))
-                                  (j :num))))))))))))))
-                     (((GABS :((num#num->num#num)->bool)->num#num->num#num)
-                       (\(f :num#num->num#num).
-                        (((!) :(num->bool)->bool)
-                         (\(x :num).
-                          (((!) :(num->bool)->bool)
-                           (\(y :num).
-                            (((GEQ :num#num->num#num->bool)
-                              ((f :num#num->num#num)
-                               ((((,) :num->num->num#num) (x :num)) (y :num))))
-                             ((((,) :num->num->num#num) (y :num))
-                              ((((-) :num->num->num) (x :num)) (y :num))))))))))
-                      (x' :num#num))))
-                   (((GABS :((num#num->real)->bool)->num#num->real)
-                     (\(f :num#num->real).
-                      (((!) :(num->bool)->bool)
-                       (\(k :num).
-                        (((!) :(num->bool)->bool)
-                         (\(j :num).
-                          (((GEQ :real->real->bool)
-                            ((f :num#num->real)
-                             ((((,) :num->num->num#num) (k :num)) (j :num))))
-                           (((real_mul :real->real->real)
-                             ((real_of_num :num->real)
-                              ((binom :num#num->num)
-                               ((((,) :num->num->num#num) (n :num)) (k :num)))))
-                            (((real_mul :real->real->real)
-                              (((real_mul :real->real->real)
-                                ((real_of_num :num->real)
-                                 ((binom :num#num->num)
-                                  ((((,) :num->num->num#num) (k :num)) (j :num)))))
-                               (((real_mul :real->real->real)
-                                 ((c :num->real) (j :num)))
-                                (((real_pow :real->num->real) (x :real))
-                                 ((((-) :num->num->num) (k :num)) (j :num))))))
-                             (((real_pow :real->num->real) (y :real))
-                              ((((-) :num->num->num) (n :num)) (k :num))))))))))))
-                    (x' :num#num))))))))) [sufficient6]
-            proof
-              (forall k j.
-                   k IN 0..n /\ j IN 0..n - k
-                   ==> (k + j IN 0..n /\ k IN 0..k + j) /\ k,(k + j) - k = k,j) /\
-              (forall k j.
-                   k IN 0..n /\ j IN 0..k
-                   ==> (j IN 0..n /\ k - j IN 0..n - j) /\
-                       j + k - j,j = k,j /\
-                       &(binom (n,j)) *
-                       c j *
-                       &(binom (n - j,k - j)) *
-                       x pow (k - j) *
-                       y pow (n - j - (k - j)) =
-                       &(binom (n,k)) *
-                       (&(binom (k,j)) * c j * x pow (k - j)) *
-                       y pow (n - k)) [sufficient7]
-              proof
-                (forall k j.
-                     (0 <= k /\ k <= n) /\ 0 <= j /\ j <= n - k
-                     ==> ((0 <= k + j /\ k + j <= n) /\ 0 <= k /\ k <= k + j) /\
-                         (k + j) - k = j) /\
-                (forall k j.
-                     (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k
-                     ==> ((0 <= j /\ j <= n) /\ 0 <= k - j /\ k - j <= n - j) /\
-                         j + k - j = k /\
-                         &(binom (n,j)) *
-                         c j *
-                         &(binom (n - j,k - j)) *
-                         x pow (k - j) *
-                         y pow (n - j - (k - j)) =
-                         &(binom (n,k)) *
-                         (&(binom (k,j)) * c j * x pow (k - j)) *
-                         y pow (n - k)) [sufficient8]
-                proof
-                  thus forall k j.
-                      (0 <= k /\ k <= n) /\ 0 <= j /\ j <= n - k
-                      ==> ((0 <= k + j /\ k + j <= n) /\ 0 <= k /\ k <= k + j) /\
-                          (k + j) - k = j by ARITH_TAC;
-                  thus forall k j.
-                      (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k
-                      ==> ((0 <= j /\ j <= n) /\ 0 <= k - j /\ k - j <= n - j) /\
-                          j + k - j = k /\
-                          &(binom (n,j)) *
-                          c j *
-                          &(binom (n - j,k - j)) *
-                          x pow (k - j) *
-                          y pow (n - j - (k - j)) =
-                          &(binom (n,k)) *
-                          (&(binom (k,j)) * c j * x pow (k - j)) *
-                          y pow (n - k)
-                  proof
-                    let k j be num;
-                    assume (0 <= k /\ k <= n) /\ 0 <= j /\ j <= k [hyp];
-                    &(binom (n,k)) * &(binom (k,j)) =
-                    &(binom (n,j)) * &(binom (n - j,k - j)) [sufficient11] by ASM_SIMP_TAC [REAL_OF_NUM_MUL; REAL_OF_NUM_EQ; BINOM_MUL_SHIFT], hyp;
-                    &(binom (n,j)) *
-                    c j *
-                    &(binom (n - j,k - j)) *
-                    x pow (k - j) *
-                    y pow (n - k) =
-                    &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient10] by MATCH_MP_TAC
-                      (REAL_RING
-                         (parse_term
-                            "c * d:real = a * b ==> a * z * b * x * y = c * (d * z * x) * y")), hyp, sufficient11;
-                    &(binom (n,j)) *
-                    c j *
-                    &(binom (n - j,k - j)) *
-                    x pow (k - j) *
-                    y pow (n - j - (k - j)) =
-                    &(binom (n,k)) * (&(binom (k,j)) * c j * x pow (k - j)) * y pow (n - k) [sufficient9] by ASM_SIMP_TAC
-                      [ARITH_RULE
-                         (parse_term "j:num <= k /\\ k <= n ==> (n - j) - (k - j) = n - k")], hyp, sufficient10;
-                  qed by REPEAT (thenl_ CONJ_TAC [ASM_ARITH_TAC; ALL_TAC]), hyp, sufficient9;
-                end;
-              qed by REWRITE_TAC [PAIR_EQ; IN_NUMSEG], sufficient8;
-            qed by REWRITE_TAC [FORALL_IN_GSPEC; IN_ELIM_PAIR_THM], sufficient7;
-          qed by EXISTS_TAC (parse_term "(\\(x,y). x + y,x):num#num->num#num"), sufficient6;
-        qed by EXISTS_TAC (parse_term "(\\(x,y). y,x - y):num#num->num#num"), sufficient5;
-      qed by MATCH_MP_TAC SUM_EQ_GENERAL_INVERSES, sufficient4;
-    qed by SIMP_TAC [SUM_SUM_PRODUCT; FINITE_NUMSEG], sufficient3;
-  qed by REWRITE_TAC [GSYM SUM_LMUL; GSYM SUM_RMUL], sufficient2;
+       (\k'. &(binom (n - k,k')) * x pow k' * y pow (n - k - k'))) [sufficient] by REWRITE_TAC [GSYM SUM_LMUL; GSYM SUM_RMUL], sufficient2;
 qed by REWRITE_TAC [REAL_BINOMIAL_THEOREM], sufficient;
 |miz}));;
 
@@ -3385,20 +2954,17 @@ let NUM_BINOM_CONV =
   ==> binom (SUC n,k) = x [sufficient] by (REWRITE_TAC [ADD1; GSYM BINOM_TOP_STEP; EQ_MULT_LCANCEL; SUB_EQ_0] THEN ARITH_TAC);
 qed by DISCH_THEN ((o) SUBST1_TAC SYM), sufficient;
 |miz}))
-  and pth_0 = Miz3_inline.prove
+  and pth_0 = Miz3_inline.prove_block
    (`n < k ==> binom(n,k) = 0`,
-    ("@binding:Library/binomial.ml:351:14:__miz3_local_16913:0", {miz|parameter n k be num;
-n < k ==> binom (n,k) = 0 by REWRITE_TAC [BINOM_LT];
+    ("@binding:Library/binomial.ml:351:14:__miz3_local_16913:0", {miz|by REWRITE_TAC [BINOM_LT];
 |miz}))
-  and pth_1 = Miz3_inline.prove
+  and pth_1 = Miz3_inline.prove_block
    (`binom(n,n) = 1`,
-    ("@binding:Library/binomial.ml:354:14:__miz3_local_16992:0", {miz|parameter n be num;
-binom (n,n) = 1 by REWRITE_TAC [BINOM_REFL];
+    ("@binding:Library/binomial.ml:354:14:__miz3_local_16992:0", {miz|by REWRITE_TAC [BINOM_REFL];
 |miz}))
-  and pth_swap = Miz3_inline.prove
+  and pth_swap = Miz3_inline.prove_block
    (`k <= n ==> binom(n,k) = binom(n,n - k)`,
-    ("@binding:Library/binomial.ml:357:17:__miz3_local_17066:0", {miz|parameter n k be num;
-k <= n ==> binom (n,k) = binom (n,n - k) by MESON_TAC [BINOM_SYM];
+    ("@binding:Library/binomial.ml:357:17:__miz3_local_17066:0", {miz|by MESON_TAC [BINOM_SYM];
 |miz}))
   and k_tm = `k:num` and n_tm = `n:num`
   and x_tm = `x:num` and y_tm = `y:num`

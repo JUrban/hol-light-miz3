@@ -1361,12 +1361,17 @@ let REAL_SOSFIELD =
 
 let INT_SOS =
   let atom_CONV =
-    let pth = prove
+    let pth = Miz3_inline.prove
       (`(~(x <= y) <=> y + &1 <= x:int) /\
         (~(x < y) <=> y <= x) /\
         (~(x = y) <=> x + &1 <= y \/ y + &1 <= x) /\
         (x < y <=> x + &1 <= y)`,
-       REWRITE_TAC[INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE]) in
+       ("@binding:Examples/sos.ml:1006:14:__miz3_local_56666:0", {miz|parameter x y be int;
+(~(x <= y) <=> y + &1 <= x) /\
+(~(x < y) <=> y <= x) /\
+(~(x = y) <=> x + &1 <= y \/ y + &1 <= x) /\
+(x < y <=> x + &1 <= y) by REWRITE_TAC [INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE];
+|miz})) in
     GEN_REWRITE_CONV I [pth]
   and bub_CONV = GEN_REWRITE_CONV TOP_SWEEP_CONV
    [int_eq; int_le; int_lt; int_ge; int_gt;

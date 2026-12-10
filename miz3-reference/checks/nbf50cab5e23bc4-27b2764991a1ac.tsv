@@ -1,0 +1,6 @@
+@binding:Tutorial/Sets_and_functions.ml:1:4:SURJECTIVE_IFF_RIGHT_INVERSE:0	checked
+@binding:Tutorial/Sets_and_functions.ml:5:4:INJECTIVE_IFF_LEFT_INVERSE:0	checked
+@binding:Tutorial/Sets_and_functions.ml:24:4:CANTOR_LEMMA_LEMMA:0	checked
+@binding:Tutorial/Sets_and_functions.ml:34:4:CANTOR_LEMMA:0	checked
+@binding:Tutorial/Sets_and_functions.ml:38:4:CANTOR_INJ:0	checked
+@binding:Tutorial/Sets_and_functions.ml:46:4:CANTOR_THM:0	checked

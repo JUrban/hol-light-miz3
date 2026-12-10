@@ -1,0 +1,8 @@
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:45:4:DETERMINISM:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:62:4:WP_TOTAL:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:66:4:WP_MONOTONIC:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:70:4:WP_DISJUNCTIVE:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:75:4:WP_SEQ:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:85:4:CORRECT_PRESTRENGTH:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:89:4:CORRECT_POSTWEAK:0	checked
+@binding:Tutorial/Semantics_of_programming_languages_deep.ml:93:4:CORRECT_SEQ:0	checked

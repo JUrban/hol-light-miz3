@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/HOL_as_a_functional_programming_language.ml": "e17ea015d2dd5f3449788104b8a830f023e747333efd5ee4eaf37552bbde4814"
+  },
+  "loads": [
+    "Tutorial/HOL_as_a_functional_programming_language.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

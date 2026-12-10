@@ -1,0 +1,12 @@
+@binding:Tutorial/Embedding_of_logics_deep.ml:64:4:TAUT_1:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:65:4:TAUT_2:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:66:4:TAUT_3:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:67:4:TAUT_4:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:68:4:TAUT_5:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:69:4:TAUT_6:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:71:4:HOLDS_FORALL_LEMMA:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:83:4:MODAL_REFL:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:87:4:MODAL_TRANS:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:93:4:MODAL_SERIAL:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:98:4:MODAL_SYM:0	checked
+@binding:Tutorial/Embedding_of_logics_deep.ml:104:4:MODAL_WFTRANS:0	checked

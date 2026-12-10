@@ -525,14 +525,25 @@ let SURJ_IMAGE = prove_by_refinement(
   `!(f:A->B) a b. SURJ f a b ==> (b = (IMAGE f a))`,
 (* {{{ proof *)
 
-  [
-  REPEAT GEN_TAC;
-  REWRITE_TAC[SURJ;IMAGE];
-  DISCH_ALL_TAC;
-  REWRITE_TAC[EXTENSION];
-  GEN_TAC;
-  REWRITE_TAC[IN_ELIM_THM];
-  ASM_MESON_TAC[]]
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:368:4:SURJ_IMAGE:0", {miz|!(f:A->B) a b. (SURJ f a b ==> b = IMAGE f a)
+proof
+  let f be A->B;
+  let a be A->bool;
+  let b be B->bool;
+  (forall x. x IN a ==> f x IN b) /\
+  (forall x. x IN b ==> (exists y. y IN a /\ f y = x))
+  ==> b = {y | exists x. x IN a /\ y = f x} [sufficient]
+  proof
+    assume (forall x. x IN a ==> f x IN b) /\
+    (forall x. x IN b ==> (exists y. y IN a /\ f y = x)) [hyp];
+    forall x. x IN b <=> x IN {y | exists x. x IN a /\ y = f x} [sufficient2]
+    proof
+      let x be B;
+      x IN b <=> (exists x'. x' IN a /\ x = f x') [sufficient3] by ASM_MESON_TAC [], hyp;
+    qed by REWRITE_TAC [IN_ELIM_THM], sufficient3;
+  qed by REWRITE_TAC [EXTENSION], sufficient2;
+qed by REWRITE_TAC [SURJ; IMAGE], sufficient;
+|miz}))]
 
 (* }}} *)
 );;
@@ -610,24 +621,32 @@ let UNIONS_INTERS = prove_by_refinement(
 let INTERS_SUBSET = prove_by_refinement (
    `!X (A:A->bool).  (A IN X) ==> (INTERS X SUBSET A)`,
 (* {{{ *)
-  [
-  REPEAT GEN_TAC;
-  REWRITE_TAC[SUBSET;IN_INTERS];
-  MESON_TAC[IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:455:4:INTERS_SUBSET:0", {miz|!(X:(A->bool)->bool) A. (A IN X ==> INTERS X SUBSET A)
+proof
+  let X be (A->bool)->bool;
+  let A be A->bool;
+  A IN X ==> (forall x. (forall t. t IN X ==> x IN t) ==> x IN A) [sufficient] by MESON_TAC [IN];
+qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let sub_union = prove_by_refinement(
   `!X (U:(A->bool)->bool). (U X) ==> (X SUBSET (UNIONS U))`,
 (* {{{ *)
- [
- DISCH_ALL_TAC;
- REWRITE_TAC[SUBSET;IN_ELIM_THM;UNIONS];
- REWRITE_TAC[IN];
- DISCH_ALL_TAC;
- EXISTS_TAC `X:A->bool`;
- ASM_REWRITE_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:465:4:sub_union:0", {miz|!(X:A->bool) U. (U X ==> X SUBSET UNIONS U)
+proof
+  let X be A->bool;
+  let U be (A->bool)->bool;
+  assume U X [hyp];
+  forall x. X x ==> (exists u. U u /\ u x) [sufficient2]
+  proof
+    let x be A;
+    assume X x [hyp2];
+    take X;
+  qed by ASM_REWRITE_TAC [], hyp, hyp2;
+  forall x. x IN X ==> (exists u. u IN U /\ x IN u) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [SUBSET; IN_ELIM_THM; UNIONS], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let IMAGE_SURJ = prove_by_refinement(
@@ -755,20 +774,29 @@ qed by REWRITE_TAC [SUBSET; INTER; IN_ELIM_THM], sufficient;
 let EMPTY_EXISTS = prove_by_refinement(
  `!X. ~(X = {}) <=> (? (u:A). (u IN X))`,
 (* {{{ *)
- [
- REWRITE_TAC[EXTENSION];
- REWRITE_TAC[IN;EMPTY];
- MESON_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:552:4:EMPTY_EXISTS:0", {miz|!(X:A->bool). (~(X = {}) <=> (exists u. u IN X))
+proof
+  forall (X :A->bool).
+      ~(forall x. ~(X :A->bool) x) <=> (exists u. (X :A->bool) u) [sufficient2] by MESON_TAC [];
+  forall X.
+      ~(forall (x :A). (x :A) IN X <=> (x :A) IN {}) <=>
+      (exists u. u IN X) [sufficient] by REWRITE_TAC [IN; EMPTY], sufficient2;
+qed by REWRITE_TAC [EXTENSION], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let UNIONS_UNIONS = prove_by_refinement(
  `!A B. (A SUBSET B) ==>(UNIONS (A:(A->bool)->bool) SUBSET (UNIONS B))`,
 (* {{{ *)
- [
- REWRITE_TAC[SUBSET;UNIONS;IN_ELIM_THM];
- MESON_TAC[IN];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:562:4:UNIONS_UNIONS:0", {miz|!(A:(A->bool)->bool) B. (A SUBSET B ==> UNIONS A SUBSET UNIONS B)
+proof
+  forall A B.
+      (forall (x :A->bool). (x :A->bool) IN A ==> (x :A->bool) IN B)
+      ==> (forall x.
+               (exists u. u IN A /\ x IN u)
+               ==> (exists u. u IN B /\ x IN u)) [sufficient] by MESON_TAC [IN];
+qed by REWRITE_TAC [SUBSET; UNIONS; IN_ELIM_THM], sufficient;
+|miz}))]);;
 (* }}} *)
 
 
@@ -815,11 +843,19 @@ let UNIONS_IMAGE_UNIONS = prove_by_refinement(
 let INTERS_SUBSET2 = prove_by_refinement(
   `!X A. (?(x:A->bool). (A x /\ (x SUBSET X))) ==> ((INTERS A) SUBSET X)`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;INTERS;IN_ELIM_THM'];
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:612:4:INTERS_SUBSET2:0", {miz|!(X:A->bool) A. ((exists x. A x /\ x SUBSET X) ==> INTERS A SUBSET X)
+proof
+  forall X (A :(A->bool)->bool).
+      (exists x. (A :(A->bool)->bool) x /\ (forall x'. x x' ==> X x'))
+      ==> (forall x. (forall u. (A :(A->bool)->bool) u ==> u x) ==> X x) [sufficient2] by MESON_TAC [];
+  forall X (A :(A->bool)->bool).
+      (exists x.
+           (A :(A->bool)->bool) x /\ (forall x'. x' IN x ==> x' IN X))
+      ==> (forall x.
+               (forall u. u IN (A :(A->bool)->bool) ==> x IN u)
+               ==> x IN X) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [SUBSET; INTERS; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 (**** New proof by JRH; old one breaks because of new set comprehensions
@@ -1372,14 +1408,31 @@ let COUNTABLE_CARD = prove_by_refinement(
 let COUNTABLE_NUMSEG = prove_by_refinement(
   `!n. COUNTABLE {x | x <| n}`,
   (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[COUNTABLE;GE_C;IN_UNIV];
-  EXISTS_TAC `I:num->num`;
-  REDUCE_TAC;
-  REWRITE_TAC[IN_ELIM_THM'];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:901:4:COUNTABLE_NUMSEG:0", {miz|!(n:num). (COUNTABLE {x | x < n})
+proof
+  let n be num;
+  (((?) :((num->num)->bool)->bool)
+   (\(f :num->num).
+    (((!) :(num->bool)->bool)
+     (\(y :num).
+      ((((==>) :bool->bool->bool)
+        ((((IN) :num->(num->bool)->bool) (y :num))
+         ((GSPEC :(num->bool)->num->bool)
+          (\(v :num).
+           (((?) :(num->bool)->bool)
+            (\(x :num).
+             ((((SETSPEC :num->bool->num->bool) (v :num))
+               ((((<) :num->num->bool) (x :num)) (n :num))) (x :num))))))))
+       (((?) :(num->bool)->bool)
+        (\(x :num).
+         ((((=) :num->num->bool) (y :num)) ((f :num->num) (x :num)))))))))) [sufficient]
+  proof
+    take (I :num->num);
+    forall y. y < n ==> (exists x. y = x) [sufficient3] by MESON_TAC [];
+    forall y. y IN {x | x < n} ==> (exists x. y = x) [sufficient2] by REWRITE_TAC [IN_ELIM_THM'], sufficient3;
+  qed by REDUCE_TAC, sufficient2;
+qed by REWRITE_TAC [COUNTABLE; GE_C; IN_UNIV], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let FINITE_COUNTABLE = prove_by_refinement(
@@ -1672,15 +1725,29 @@ let real_FINITE = prove_by_refinement(
 let UNIONS_DELETE = prove_by_refinement(
   `!s. (UNIONS (s:(A->bool)->bool)) = (UNIONS (s DELETE (EMPTY)))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[UNIONS;DELETE;EMPTY];
-  GEN_TAC;
-  MATCH_MP_TAC EQ_EXT;
-  REWRITE_TAC[IN_ELIM_THM'];
-  GEN_TAC;
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1201:4:UNIONS_DELETE:0", {miz|!(s:(A->bool)->bool). (UNIONS s = UNIONS (s DELETE {}))
+proof
+  forall s.
+      {x | exists (u :A->bool). (u :A->bool) IN s /\ x IN (u :A->bool)} =
+      {x | exists (u :A->bool).
+               (u :A->bool) IN {y | y IN s /\ ~(y = (\x. false))} /\
+               x IN (u :A->bool)} [sufficient]
+  proof
+    let s be (A->bool)->bool;
+    forall x.
+        (exists u. u IN s /\ x IN u) <=>
+        (exists u. (u IN s /\ ~(u = (\x. false))) /\ x IN u) [sufficient3]
+    proof
+      let x be A;
+      (exists u. s u /\ u x) <=>
+      (exists u. (s u /\ ~(u = (\x. false))) /\ u x) [sufficient4] by MESON_TAC [];
+    qed by REWRITE_TAC [IN], sufficient4;
+    forall x.
+        {x | exists u. u IN s /\ x IN u} x <=>
+        {x | exists u. u IN {y | y IN s /\ ~(y = (\x. false))} /\ x IN u} x [sufficient2] by REWRITE_TAC [IN_ELIM_THM'], sufficient3;
+  qed by MATCH_MP_TAC EQ_EXT, sufficient2;
+qed by REWRITE_TAC [UNIONS; DELETE; EMPTY], sufficient;
+|miz}))]);;
   (* }}} *)
 
 
@@ -1852,26 +1919,46 @@ let FINITE_INJ = prove_by_refinement(
   `!a b (f:A->B). FINITE b /\ (INJ f a b) ==> (FINITE a)`,
 (* {{{ proof *)
 
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  MP_TAC (SPECL [`f:A->B`;`b:B->bool`;`a:A->bool`] FINITE_IMAGE_INJ_GENERAL);
-  DISCH_ALL_TAC;
-  SUBGOAL_THEN `(a:A->bool) SUBSET ({x | (x IN a) /\ ((f:A->B) x IN b)})` ASSUME_TAC;
-  REWRITE_TAC[SUBSET];
-  GEN_TAC ;
-  REWRITE_TAC[IN_ELIM_THM];
-  POPL_TAC[0;1];
-  ASM_MESON_TAC[BIJ;INJ];
-  MATCH_MP_TAC FINITE_SUBSET;
-  EXISTS_TAC `({x | (x IN a) /\ ((f:A->B) x IN b)})` ;
-  CONJ_TAC;
-  FIRST_X_ASSUM (fun th -> MATCH_MP_TAC th);
-  CONJ_TAC;
-  ASM_MESON_TAC[BIJ;INJ];
-  ASM_REWRITE_TAC[];
-  ASM_REWRITE_TAC[];
-  ]
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1375:4:FINITE_INJ:0", {miz|forall a b (f :A->B). FINITE b /\ INJ (f :A->B) a b ==> FINITE a
+proof
+  let a be A->bool;
+  let b be B->bool;
+  let f be A->B;
+  assume FINITE b /\ INJ f a b [hyp];
+  ((forall x y. x IN a /\ y IN a /\ f x = f y ==> x = y) /\ FINITE b
+   ==> FINITE {x | x IN a /\ f x IN b})
+  ==> FINITE a [sufficient]
+  proof
+    assume (forall x y. x IN a /\ y IN a /\ f x = f y ==> x = y) /\ FINITE b
+    ==> FINITE {x | x IN a /\ f x IN b} [hyp2];
+    a SUBSET {x | x IN a /\ f x IN b} [fact]
+    proof
+      forall x. x IN a ==> x IN {x | x IN a /\ f x IN b} [sufficient4]
+      proof
+        let x be A;
+        x IN a ==> x IN a /\ f x IN b [sufficient6] by ASM_MESON_TAC [BIJ; INJ], hyp;
+        x IN a ==> x IN a /\ f x IN b [sufficient5] by POPL_TAC [0; 1], hyp, hyp2, sufficient6;
+      qed by REWRITE_TAC [IN_ELIM_THM], sufficient5;
+    qed by REWRITE_TAC [SUBSET], sufficient4;
+    exists t. FINITE t /\ a SUBSET t [sufficient2]
+    proof
+      take {x | x IN a /\ f x IN b};
+      thus FINITE {x | x IN a /\ f x IN b}
+      proof
+        (forall x y. x IN a /\ y IN a /\ f x = f y ==> x = y) /\ FINITE b [sufficient3]
+        proof
+          thus forall x y. x IN a /\ y IN a /\ f x = f y ==> x = y by ASM_MESON_TAC [BIJ; INJ], hyp, fact;
+          thus FINITE b by ASM_REWRITE_TAC [], hyp;
+        end;
+      qed by FIRST_X_ASSUM (fun th -> MATCH_MP_TAC th), hyp, hyp2, fact, sufficient3;
+      thus a SUBSET {x | x IN a /\ f x IN b} by ASM_REWRITE_TAC [], fact;
+    end;
+  qed by MATCH_MP_TAC FINITE_SUBSET, sufficient2;
+qed by MP_TAC
+  (SPECL
+     [`f:A->B`; `b:B->bool`; `a:A->bool`]
+     FINITE_IMAGE_INJ_GENERAL), hyp, sufficient;
+|miz}))]
 );;
 
 (* }}} *)
@@ -1952,20 +2039,36 @@ let NUM_INTRO = prove_by_refinement(
 let DOMAIN_EMPTY = prove_by_refinement(
   `!b. FUN (EMPTY:A->bool) b = { (\ (u:A). (CHOICE (UNIV:B->bool))) }`,
 (* {{{ proof *)
-  [
-  GEN_TAC;
-  REWRITE_TAC[EXTENSION;FUN];
-  X_GEN_TAC `f:A->B`;
-  REWRITE_TAC[IN_ELIM_THM;INSERT;NOT_IN_EMPTY;SUBSET_EMPTY;SUPP];
-  REWRITE_TAC[EMPTY];
-  ONCE_REWRITE_TAC[EXTENSION];
-  REWRITE_TAC[IN];
-  EQ_TAC;
-  DISCH_TAC THEN (MATCH_MP_TAC EQ_EXT);
-  BETA_TAC;
-  ASM_REWRITE_TAC[];
-  DISCH_TAC THEN (ASM_REWRITE_TAC[]) THEN BETA_TAC;
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1475:4:DOMAIN_EMPTY:0", {miz|!b. ((FUN :(A->bool)->(B->bool)->(A->B)->bool) {} b = {(\u. CHOICE (:B))})
+proof
+  let b be B->bool;
+  now [sufficient2]
+    let f be A->B;
+    thus f IN (\f. (forall x. x IN {} ==> f x IN b) /\ SUPP f SUBSET {}) <=>
+    f IN {(\u. CHOICE (:B))}
+    proof
+      (forall x. f x = CHOICE (:B)) ==> f = (\u. CHOICE (:B)) [forward]
+      proof
+        assume forall x. f x = CHOICE (:B) [hyp];
+        forall x. f x = (\u. CHOICE (:B)) x [sufficient7] by BETA_TAC, hyp, hyp;
+      qed by MATCH_MP_TAC EQ_EXT, sufficient7;
+      f = (\u. CHOICE (:B)) ==> (forall x. f x = CHOICE (:B)) [backward]
+      proof
+        assume f = (\u. CHOICE (:B)) [hyp2];
+      qed by ASM_REWRITE_TAC [], hyp2;
+      (forall x. f x = CHOICE (:B)) <=> f = (\u. CHOICE (:B)) [sufficient6] by EQ_TAC, forward, backward;
+      (forall x. x IN (\x. ~(f x = CHOICE (:B))) <=> x IN (\x. false)) <=>
+      f = (\u. CHOICE (:B)) [sufficient5] by REWRITE_TAC [IN], sufficient6;
+      (\x. ~(f x = CHOICE (:B))) = (\x. false) <=> f = (\u. CHOICE (:B)) [sufficient4] by ONCE_REWRITE_TAC [EXTENSION], sufficient5;
+      (\x. ~(f x = CHOICE (:B))) = {} <=> f = (\u. CHOICE (:B)) [sufficient3] by REWRITE_TAC [EMPTY], sufficient4;
+    qed by REWRITE_TAC [IN_ELIM_THM; INSERT; NOT_IN_EMPTY; SUBSET_EMPTY; SUPP], sufficient3;
+  end;
+  forall (x :A->B).
+      (x :A->B) IN
+      (\f. (forall x. x IN {} ==> f x IN b) /\ SUPP f SUBSET {}) <=>
+      (x :A->B) IN {(\u. CHOICE (:B))} [sufficient] by X_GEN_TAC `f:A->B`, sufficient2;
+qed by REWRITE_TAC [EXTENSION; FUN], sufficient;
+|miz}))]);;
 (* }}} *)
 
 (* Law of cardinal exponents B^A * B = B^(A+1) *)
@@ -2072,14 +2175,15 @@ let CARD_DELETE_CHOICE = prove_by_refinement(
   `!(a:(A->bool)). ((FINITE a) /\ (~(a=EMPTY))) ==>
    (SUC (CARD (a DELETE (CHOICE a))) = (CARD a))`,
 (* {{{ proof *)
-  [
-  REPEAT GEN_TAC;
-  DISCH_ALL_TAC;
-  ASM_SIMP_TAC[CARD_DELETE];
-  ASM_SIMP_TAC[CHOICE_DEF];
-  MATCH_MP_TAC (ARITH_RULE `~(x=0) ==> (SUC (x -| 1) = x)`);
-  ASM_MESON_TAC[HAS_SIZE_0;HAS_SIZE];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/misc_defs_and_lemmas.ml:1594:4:CARD_DELETE_CHOICE:0", {miz|!(a:A->bool). (FINITE a /\ ~(a = {}) ==> SUC (CARD (a DELETE CHOICE a)) = CARD a)
+proof
+  let a be A->bool;
+  assume FINITE a /\ ~(a = {}) [hyp];
+  ~(CARD a = 0) [sufficient3] by ASM_MESON_TAC [HAS_SIZE_0; HAS_SIZE], hyp;
+  SUC (CARD a - 1) = CARD a [sufficient2] by MATCH_MP_TAC (ARITH_RULE `~(x=0) ==> (SUC (x -| 1) = x)`), sufficient3;
+  SUC (if CHOICE a IN a then CARD a - 1 else CARD a) = CARD a [sufficient] by ASM_SIMP_TAC [CHOICE_DEF], hyp, sufficient2;
+qed by ASM_SIMP_TAC [CARD_DELETE], hyp, sufficient;
+|miz}))]);;
 (* }}} *)
 
 

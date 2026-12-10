@@ -380,46 +380,21 @@ let MULTIPLES_EQ = Miz3_inline.prove
 let DIVIDES_NSUM = Miz3_inline.prove
  (`!n f s. FINITE s /\ (!i. i IN s ==> n divides (f i))
            ==> n divides nsum s f`,
-  ("@binding:Library/prime.ml:183:4:DIVIDES_NSUM:0", {miz|!(n:num) (f:?144041->num) (s:?144041->bool). ((FINITE:(?144041->bool)->bool) (s:?144041->bool) /\
-(forall (i:?144041).
-     (i:?144041) IN (s:?144041->bool)
-     ==> n divides (f:?144041->num) (i:?144041))
-==> n divides
-    (nsum:(?144041->bool)->(?144041->num)->num) (s:?144041->bool)
-    (f:?144041->num))
+  ("@binding:Library/prime.ml:183:4:DIVIDES_NSUM:0", {miz|!n (f:?199519->num) s. (FINITE s /\ (forall i. i IN s ==> n divides f i) ==> n divides nsum s f)
 proof
   let n be num;
-  let f be ?144041->num;
-  forall (s:?144041->bool).
-      (FINITE:(?144041->bool)->bool) (s:?144041->bool)
-      ==> (forall (i:?144041).
-               (i:?144041) IN (s:?144041->bool)
-               ==> n divides (f:?144041->num) (i:?144041))
-      ==> n divides
-          (nsum:(?144041->bool)->(?144041->num)->num) (s:?144041->bool)
-          (f:?144041->num) [sufficient]
-  proof
-    ((forall (i:?144041).
-          (i:?144041) IN {} ==> n divides (f:?144041->num) (i:?144041))
-     ==> n divides
-         (nsum:(?144041->bool)->(?144041->num)->num) {} (f:?144041->num)) /\
-    (forall (x:?144041) (s:?144041->bool).
-         ((forall (i:?144041).
-               (i:?144041) IN (s:?144041->bool)
-               ==> n divides (f:?144041->num) (i:?144041))
-          ==> n divides
-              (nsum:(?144041->bool)->(?144041->num)->num) (s:?144041->bool)
-              (f:?144041->num)) /\
-         ~((x:?144041) IN (s:?144041->bool)) /\
-         (FINITE:(?144041->bool)->bool) (s:?144041->bool)
-         ==> (forall (i:?144041).
-                  (i:?144041) IN (x:?144041) INSERT (s:?144041->bool)
-                  ==> n divides (f:?144041->num) (i:?144041))
-         ==> n divides
-             (nsum:(?144041->bool)->(?144041->num)->num)
-             ((x:?144041) INSERT (s:?144041->bool))
-             (f:?144041->num)) [sufficient2] by ASM_SIMP_TAC [DIVIDES_0; NSUM_CLAUSES; FORALL_IN_INSERT; DIVIDES_ADD];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+  let f be ?199519->num;
+  ((forall i. i IN {} ==> n divides f i) ==> n divides nsum {} f) /\
+  (forall x s.
+       ((forall i. i IN s ==> n divides f i) ==> n divides nsum s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall i. i IN x INSERT s ==> n divides f i)
+       ==> n divides nsum (x INSERT s) f) [sufficient2] by ASM_SIMP_TAC [DIVIDES_0; NSUM_CLAUSES; FORALL_IN_INSERT; DIVIDES_ADD];
+  forall s.
+      FINITE s
+      ==> (forall i. i IN s ==> n divides f i)
+      ==> n divides nsum s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -1810,15 +1785,10 @@ qed by GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV) [COPRIME_SYM], sufficient
 let COPRIME_NPRODUCT = Miz3_inline.prove
  (`!s n. FINITE s /\ (!x. x IN s ==> coprime(n,a x))
          ==> coprime(n,nproduct s a)`,
-  ("@binding:Library/prime.ml:548:4:COPRIME_NPRODUCT:0", {miz|parameter a be ?146961->num;
-!(s:?146961->bool) (n:num). ((FINITE:(?146961->bool)->bool) (s:?146961->bool) /\
-(forall (x:?146961).
-     (x:?146961) IN (s:?146961->bool)
-     ==> coprime (n,(a:?146961->num) (x:?146961)))
-==> coprime
-    (n,
-     (nproduct:(?146961->bool)->(?146961->num)->num) (s:?146961->bool)
-     (a:?146961->num))) by SIMP_TAC [COPRIME_NPRODUCT_EQ];
+  ("@binding:Library/prime.ml:548:4:COPRIME_NPRODUCT:0", {miz|parameter a be ?202439->num;
+forall s n.
+    FINITE s /\ (forall x. x IN s ==> coprime (n,a x))
+    ==> coprime (n,nproduct s a) by SIMP_TAC [COPRIME_NPRODUCT_EQ];
 |miz}));;
 
 let COPRIME_DIVISORS = Miz3_inline.prove

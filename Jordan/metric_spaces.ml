@@ -98,12 +98,16 @@ let DIFF_SUBSET = prove_by_refinement(
 let SUBSET_INTERS = prove_by_refinement(
   `!X (A:A->bool). A SUBSET (INTERS X) <=> (!x. X x ==> (A SUBSET x))`,
   (* {{{ proof *)
-  [
-  REP_GEN_TAC;
-  REWRITE_TAC[SUBSET;INTERS];
-  REWRITE_TAC [IN_ELIM_THM'];
-  MESON_TAC[IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:86:4:SUBSET_INTERS:0", {miz|!(X:(A->bool)->bool) A. (A SUBSET INTERS X <=> (forall x. X x ==> A SUBSET x))
+proof
+  let X be (A->bool)->bool;
+  let A be A->bool;
+  (forall x. x IN A ==> (forall u. u IN X ==> x IN u)) <=>
+  (forall x. X x ==> (forall x'. x' IN A ==> x' IN x)) [sufficient2] by MESON_TAC [IN];
+  (forall x. x IN A ==> x IN {x | forall u. u IN X ==> x IN u}) <=>
+  (forall x. X x ==> (forall x'. x' IN A ==> x' IN x)) [sufficient] by REWRITE_TAC [IN_ELIM_THM'], sufficient2;
+qed by REWRITE_TAC [SUBSET; INTERS], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let EQ_EMPTY = prove_by_refinement(
@@ -237,15 +241,26 @@ let finite_subset = prove_by_refinement(
 let inters_singleton = prove_by_refinement(
   `!(A:A->bool). INTERS {A} = A`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[INSERT;INTERS];
-  REWRITE_TAC[IN_ELIM_THM';NOT_IN_EMPTY];
-  GEN_TAC;
-  MATCH_MP_TAC  EQ_EXT;
-  GEN_TAC;
-  REWRITE_TAC[IN_ELIM_THM'];
-  ASM_MESON_TAC[IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:199:4:inters_singleton:0", {miz|!(A:A->bool). (INTERS {A} = A)
+proof
+  forall A.
+      {x | forall (u :A->bool). (u :A->bool) = A ==> x IN (u :A->bool)} =
+      A [sufficient2]
+  proof
+    let A be A->bool;
+    forall x. {x | forall u. u = A ==> x IN u} x <=> A x [sufficient3]
+    proof
+      let x be A;
+      (forall u. u = A ==> x IN u) <=> A x [sufficient4] by ASM_MESON_TAC [IN];
+    qed by REWRITE_TAC [IN_ELIM_THM'], sufficient4;
+  qed by MATCH_MP_TAC EQ_EXT, sufficient3;
+  forall A.
+      {x | forall (u :A->bool).
+               (u :A->bool) IN {y | y IN {} \/ y = A}
+               ==> x IN (u :A->bool)} =
+      A [sufficient] by REWRITE_TAC [IN_ELIM_THM'; NOT_IN_EMPTY], sufficient2;
+qed by REWRITE_TAC [INSERT; INTERS], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let delete_empty = prove_by_refinement(
@@ -288,11 +303,14 @@ let delete_empty = prove_by_refinement(
 let inters_subset = prove_by_refinement(
   `!A (B:(A->bool)->bool). A SUBSET B ==> INTERS B SUBSET INTERS A`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[INTERS;SUBSET;IN_ELIM_THM'];
-  ASM_MESON_TAC[SUBSET;IN];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:250:4:inters_subset:0", {miz|!(A:(A->bool)->bool) B. (A SUBSET B ==> INTERS B SUBSET INTERS A)
+proof
+  let A B be (A->bool)->bool;
+  assume A SUBSET B [hyp];
+  forall x.
+      (forall u. u IN B ==> x IN u) ==> (forall u. u IN A ==> x IN u) [sufficient] by ASM_MESON_TAC [SUBSET; IN], hyp;
+qed by REWRITE_TAC [INTERS; SUBSET; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let delete_inters = prove_by_refinement(
@@ -381,11 +399,18 @@ let INTERS_EQ_EMPTY = prove_by_refinement(
   `!((A:(A->bool)->bool)). ((INTERS A) = EMPTY) <=>
     (!x . ?a.  (A a) /\ ~(a x))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[INTERS;EQ_EMPTY;IN_ELIM_THM'];
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-   ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:343:4:INTERS_EQ_EMPTY:0", {miz|!(A:(A->bool)->bool). (INTERS A = {} <=> (forall x. exists a. A a /\ ~a x))
+proof
+  forall (A :(A->bool)->bool).
+      (forall x. ~(forall u. (A :(A->bool)->bool) u ==> u x)) <=>
+      (forall x. exists a. (A :(A->bool)->bool) a /\ ~a x) [sufficient2] by MESON_TAC [];
+  forall A.
+      (forall x.
+           ~(forall (u :A->bool).
+                 (u :A->bool) IN A ==> x IN (u :A->bool))) <=>
+      (forall x. exists a. A a /\ ~a x) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [INTERS; EQ_EMPTY; IN_ELIM_THM'], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let CARD_SING_CONV = prove_by_refinement(
@@ -576,28 +601,67 @@ let preimage_unions = prove_by_refinement(
   `!dom (f:A->B) C. preimage dom f (UNIONS C) =
      (UNIONS (IMAGE (preimage dom f) C))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[preimage;IN_UNIONS ];
-  REWRITE_TAC[UNIONS;IN_IMAGE ];
-  REWRITE_TAC[preimage;IN];
-  DISCH_ALL_TAC;
-  IMATCH_MP_TAC  EQ_EXT ;
-  DISCH_ALL_TAC;
-  REWRITE_TAC[IN_ELIM_THM'];
-  REWRITE_TAC[Q_ELIM_THM;IN_ELIM_THM' ];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:499:4:preimage_unions:0", {miz|!dom (f:A->B) C. (preimage dom f (UNIONS C) = UNIONS (IMAGE (preimage dom f) C))
+proof
+  forall (dom :A->bool) f (C :(B->bool)->bool).
+      {x | (dom :A->bool) x /\
+           (exists t. (C :(B->bool)->bool) t /\ t (f x))} =
+      {x | exists u.
+               (exists x.
+                    u = {x' | (dom :A->bool) x' /\ x (f x')} /\
+                    (C :(B->bool)->bool) x) /\
+               u x} [sufficient3]
+  proof
+    let dom be A->bool;
+    let f be A->B;
+    let C be (B->bool)->bool;
+    forall x.
+        {x | dom x /\ (exists t. C t /\ t (f x))} x <=>
+        {x | exists u.
+                 (exists x. u = {x' | dom x' /\ x (f x')} /\ C x) /\ u x}
+        x [sufficient4]
+    proof
+      let x be A;
+      dom x /\ (exists t. C t /\ t (f x)) <=>
+      (exists x'. C x' /\ dom x /\ x' (f x)) [sufficient6] by MESON_TAC [];
+      dom x /\ (exists t. C t /\ t (f x)) <=>
+      (exists u. (exists x. u = {x' | dom x' /\ x (f x')} /\ C x) /\ u x) [sufficient5] by REWRITE_TAC [Q_ELIM_THM; IN_ELIM_THM'], sufficient6;
+    qed by REWRITE_TAC [IN_ELIM_THM'], sufficient5;
+  qed by IMATCH_MP_TAC EQ_EXT, sufficient4;
+  forall dom f C.
+      {(x :A) | (x :A) IN dom /\
+                (exists (t :B->bool).
+                     (t :B->bool) IN C /\ f (x :A) IN (t :B->bool))} =
+      {(x :A) | exists u.
+                    (exists x. u = preimage dom f x /\ x IN C) /\
+                    (x :A) IN u} [sufficient2] by REWRITE_TAC [preimage; IN], sufficient3;
+  forall dom f C.
+      {(x :A) | (x :A) IN dom /\
+                (exists (t :B->bool).
+                     (t :B->bool) IN C /\ f (x :A) IN (t :B->bool))} =
+      UNIONS (IMAGE (preimage dom f) C) [sufficient] by REWRITE_TAC [UNIONS; IN_IMAGE], sufficient2;
+qed by REWRITE_TAC [preimage; IN_UNIONS], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let preimage_subset = prove_by_refinement(
   `!(f:A->B) X  A B. (A SUBSET B) ==>
    (preimage X f A SUBSET (preimage X f B))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;in_preimage];
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:516:4:preimage_subset:0", {miz|!(f:A->B) X A B. (A SUBSET B ==> preimage X f A SUBSET preimage X f B)
+proof
+  forall f (X :A->bool) (A :B->bool) B.
+      (forall x. (A :B->bool) x ==> B x)
+      ==> (forall x.
+               (X :A->bool) x /\ (A :B->bool) (f x)
+               ==> (X :A->bool) x /\ B (f x)) [sufficient2] by MESON_TAC [];
+  forall f X A B.
+      (forall (x :B). (x :B) IN A ==> (x :B) IN B)
+      ==> (forall (x :A).
+               (x :A) IN X /\ f (x :A) IN A
+               ==> (x :A) IN X /\ f (x :A) IN B) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [SUBSET; in_preimage], sufficient;
+|miz}))]);;
   (* }}} *)
 
 (* to fix two varying descriptions of ((INTER) Y): *)
@@ -2346,20 +2410,27 @@ let open_ball_nonempty = prove_by_refinement(
 let open_ball_subset = prove_by_refinement(
  `!(X:A->bool) d a r. (open_ball (X,d) a r SUBSET X)`,
 (* {{{ proof *)
- [
- REWRITE_TAC[SUBSET;open_ball;IN_ELIM_THM];
- MESON_TAC[IN];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2259:4:open_ball_subset:0", {miz|!(X:A->bool) d a r. (open_ball (X,d) a r SUBSET X)
+proof
+  forall (X :A->bool) d a r x.
+      (X :A->bool) a /\ (X :A->bool) x /\ d a x < r ==> x IN (X :A->bool) [sufficient] by MESON_TAC [IN];
+qed by REWRITE_TAC [SUBSET; open_ball; IN_ELIM_THM], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let open_ball_subspace = prove_by_refinement(
   `!(X:A->bool) Y d a r. (Y SUBSET X) ==>
     (open_ball(Y,d) a r SUBSET open_ball(X,d) a r)`,
 (* {{{ proof *)
- [
- REWRITE_TAC[SUBSET;open_ball;IN_ELIM_THM];
- MESON_TAC[IN];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2268:4:open_ball_subspace:0", {miz|!(X:A->bool) Y d a r. (Y SUBSET X ==> open_ball (Y,d) a r SUBSET open_ball (X,d) a r)
+proof
+  forall X Y d a r.
+      (forall (x :A). (x :A) IN Y ==> (x :A) IN X)
+      ==> (forall (x :A).
+               Y a /\ Y (x :A) /\ d a (x :A) < r
+               ==> X a /\ X (x :A) /\ d a (x :A) < r) [sufficient] by MESON_TAC [IN];
+qed by REWRITE_TAC [SUBSET; open_ball; IN_ELIM_THM], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let open_ball_empty = prove_by_refinement(
@@ -2399,11 +2470,20 @@ let open_ball_intersect = prove_by_refinement(
   `!(X:A->bool) Y d a r. (Y SUBSET X) /\ (a IN Y) ==>
    (open_ball(Y,d) a r = (open_ball(X,d) a r INTER Y))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[SUBSET;IN;INTER;open_ball];
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM];
-  MESON_TAC[]
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2311:4:open_ball_intersect:0", {miz|!(X:A->bool) Y d a r. (Y SUBSET X /\ a IN Y
+==> open_ball (Y,d) a r = open_ball (X,d) a r INTER Y)
+proof
+  forall X (Y :A->bool) d a r.
+      (forall x. (Y :A->bool) x ==> X x) /\ (Y :A->bool) a
+      ==> (forall x.
+               (Y :A->bool) a /\ (Y :A->bool) x /\ d a x < r <=>
+               (X a /\ X x /\ d a x < r) /\ (Y :A->bool) x) [sufficient2] by MESON_TAC [];
+  forall X (Y :A->bool) d a r.
+      (forall x. (Y :A->bool) x ==> X x) /\ (Y :A->bool) a
+      ==> {y | (Y :A->bool) a /\ (Y :A->bool) y /\ d a y < r} =
+          {x | {y | X a /\ X y /\ d a y < r} x /\ (Y :A->bool) x} [sufficient] by REWRITE_TAC [EXTENSION; IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [SUBSET; IN; INTER; open_ball], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_ball_center = prove_by_refinement(
@@ -2412,27 +2492,85 @@ let open_ball_center = prove_by_refinement(
      (?r'. (&.0 <. r') /\
          ((open_ball(X,d) a r') SUBSET (open_ball(X,d) b r)))`,
 (* {{{ proof *)
- [
- REWRITE_TAC[metric_space;open_ball];
- DISCH_ALL_TAC;
- EXISTS_TAC `r -. (d (a:A) (b:A))`;
- REWRITE_TAC[SUBSET;IN_ELIM_THM];
- UNDISCH_FIND_TAC `(IN)`;
- REWRITE_TAC[IN_ELIM_THM];
- DISCH_ALL_TAC;
- CONJ_TAC;
- REWRITE_TAC[REAL_ARITH `(&.0 < r -. s)= (s <. r)`];
- ASM_MESON_TAC[];
- GEN_TAC;
- ASM_REWRITE_TAC[];
- REWRITE_TAC[REAL_ARITH `(u <. v-.w) <=> (w +. u <. v)`];
- DISCH_ALL_TAC;
- ASM_REWRITE_TAC[];
- UNDISCH_FIND_TAC `(!)`;
- DISCH_THEN (fun t-> (MP_TAC (SPECL [`b:A`;`a:A`;`x:A`] t)));
- ASM_REWRITE_TAC[];
- ASM_MESON_TAC[REAL_LET_TRANS;REAL_LTE_TRANS];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2322:4:open_ball_center:0", {miz|!(X:A->bool) d a b r. (metric_space (X,d) /\ a IN open_ball (X,d) b r
+==> (exists r'.
+         &0 < r' /\ open_ball (X,d) a r' SUBSET open_ball (X,d) b r))
+proof
+  forall (X :A->bool) d a b r.
+      (forall x y z.
+           (X :A->bool) x /\ (X :A->bool) y /\ (X :A->bool) z
+           ==> &0 <= d x y /\
+               (&0 = d x y <=> x = y) /\
+               d x y = d y x /\
+               d x z <= d x y + d y z) /\
+      a IN {y | (X :A->bool) b /\ (X :A->bool) y /\ d b y < r}
+      ==> (exists r'.
+               &0 < r' /\
+               {y | (X :A->bool) a /\ (X :A->bool) y /\ d a y < r'} SUBSET
+               {y | (X :A->bool) b /\ (X :A->bool) y /\ d b y < r}) [sufficient]
+  proof
+    let X be A->bool;
+    let d be A->A->real;
+    let a b be A;
+    let r be real;
+    assume (forall x y z.
+         X x /\ X y /\ X z
+         ==> &0 <= d x y /\
+             (&0 = d x y <=> x = y) /\
+             d x y = d y x /\
+             d x z <= d x y + d y z) /\
+    a IN {y | X b /\ X y /\ d b y < r} [hyp];
+    take r - d a b;
+    X b /\ X a /\ d b a < r
+    ==> &0 < r - d a b /\
+        (forall x.
+             X a /\ X x /\ d a x < r - d a b ==> X b /\ X x /\ d b x < r) [sufficient4]
+    proof
+      assume X b /\ X a /\ d b a < r [hyp2];
+      thus &0 < r - d a b
+      proof
+        d a b < r [sufficient11] by ASM_MESON_TAC [], hyp, hyp2;
+      qed by REWRITE_TAC [REAL_ARITH `(&.0 < r -. s)= (s <. r)`], sufficient11;
+      thus forall x. X a /\ X x /\ d a x < r - d a b ==> X b /\ X x /\ d b x < r
+      proof
+        let x be A;
+        X x /\ d a b + d a x < r ==> X x /\ d b x < r [sufficient6]
+        proof
+          assume X x /\ d a b + d a x < r [hyp3];
+          &0 <= d b a /\
+          (&0 = d b a <=> b = a) /\
+          d b a = d a b /\
+          d b x <= d b a + d a x
+          ==> d b x < r [sufficient10] by ASM_MESON_TAC [REAL_LET_TRANS; REAL_LTE_TRANS], hyp2, hyp3;
+          (X b /\ X a /\ X x
+           ==> &0 <= d b a /\
+               (&0 = d b a <=> b = a) /\
+               d b a = d a b /\
+               d b x <= d b a + d a x)
+          ==> d b x < r [sufficient9] by ASM_REWRITE_TAC [], hyp2, hyp3, sufficient10;
+          (forall x y z.
+               X x /\ X y /\ X z
+               ==> &0 <= d x y /\
+                   (&0 = d x y <=> x = y) /\
+                   d x y = d y x /\
+                   d x z <= d x y + d y z)
+          ==> d b x < r [sufficient8] by DISCH_THEN
+            (fun t ->
+               MP_TAC (SPECL [`b:A`; `a:A`; `x:A`] t)), hyp2, hyp3, sufficient9;
+          d b x < r [sufficient7] by MATCH_MP_TAC, sufficient8, hyp;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, hyp3, sufficient7;
+        X x /\ d a x < r - d a b ==> X x /\ d b x < r [sufficient5] by REWRITE_TAC [REAL_ARITH `(u <. v-.w) <=> (w +. u <. v)`], sufficient6;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+    end;
+    a IN {y | X b /\ X y /\ d b y < r}
+    ==> &0 < r - d a b /\
+        (forall x.
+             X a /\ X x /\ d a x < r - d a b ==> X b /\ X x /\ d b x < r) [sufficient3] by REWRITE_TAC [IN_ELIM_THM], sufficient4;
+    &0 < r - d a b /\
+    (forall x. X a /\ X x /\ d a x < r - d a b ==> X b /\ X x /\ d b x < r) [sufficient2] by MATCH_MP_TAC, sufficient3, hyp;
+  qed by REWRITE_TAC [SUBSET; IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [metric_space; open_ball], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let open_ball_nonempty_center = prove_by_refinement(
@@ -2625,60 +2763,135 @@ let top_of_metric_unions = prove_by_refinement(
  `!(X:A->bool) d. (metric_space (X,d)) ==>
     (X = UNIONS (top_of_metric (X,d)))`,
   (* {{{ proof *)
- [
- REPEAT GEN_TAC;
- DISCH_TAC;
- MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC;
- REWRITE_TAC[SUBSET];
- REWRITE_TAC[IN_UNIONS;top_of_metric];
- DISCH_ALL_TAC;
- EXISTS_TAC `open_ball(X,d) (x:A) (&.1)`;
- UNDISCH_TAC `(x:A) IN X` THEN (REWRITE_TAC[IN_ELIM_THM]);
- DISCH_ALL_TAC;
- CONJ_TAC;
- EXISTS_TAC `{(open_ball(X,d) (x:A) (&.1))}`;
- REWRITE_TAC[GSYM UNIONS_1;INSERT_SUBSET;EMPTY_SUBSET];
- REWRITE_TAC[open_balls;IN_ELIM_THM];
- MESON_TAC[];
- REWRITE_TAC[IN_ELIM_THM;open_ball];
- UNDISCH_FIND_TAC `(IN)`;
- ASM_REWRITE_TAC[IN];
- DISCH_TAC;
- ASM_REWRITE_TAC[];
- UNDISCH_FIND_TAC `metric_space`;
- REWRITE_TAC[metric_space];
- DISCH_THEN (fun t -> MP_TAC (ISPECL [`x:A`;`x:A`;`x:A`] t));
- ASM_MESON_TAC[REAL_ARITH `(&.0) <. (&.1)`];
- MATCH_MP_TAC UNIONS_SUBSET;
- GEN_TAC;
- REWRITE_TAC[top_of_metric;IN_ELIM_THM];
- DISCH_THEN CHOOSE_TAC;
- ASM_REWRITE_TAC[];
- MATCH_MP_TAC UNIONS_SUBSET;
- X_GEN_TAC `B:A->bool`;
- DISCH_TAC;
- SUBGOAL_TAC `(B:A->bool) IN open_balls (X,d)`;
- ASM SET_TAC[];
- REWRITE_TAC[open_balls;IN_ELIM_THM];
- DISCH_THEN (CHOOSE_THEN MP_TAC);
- DISCH_THEN (CHOOSE_THEN ASSUME_TAC);
- ASM_REWRITE_TAC[];
- REWRITE_TAC[open_ball;SUBSET;IN_ELIM_THM];
- MESON_TAC[IN];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2537:4:top_of_metric_unions:0", {miz|!(X:A->bool) d. (metric_space (X,d) ==> X = UNIONS (top_of_metric (X,d)))
+proof
+  let X be A->bool;
+  let d be A->A->real;
+  assume metric_space (X,d) [hyp];
+  X SUBSET UNIONS (top_of_metric (X,d)) /\
+  UNIONS (top_of_metric (X,d)) SUBSET X [sufficient]
+  proof
+    thus X SUBSET UNIONS (top_of_metric (X,d))
+    proof
+      forall x.
+          x IN X
+          ==> (exists t.
+                   t IN
+                   {A | exists F. F SUBSET open_balls (X,d) /\ A = UNIONS F} /\
+                   x IN t) [sufficient12]
+      proof
+        let x be A;
+        assume x IN X [hyp3];
+        take open_ball (X,d) x (&1);
+        x IN X
+        ==> (exists F.
+                 F SUBSET open_balls (X,d) /\ open_ball (X,d) x (&1) = UNIONS F) /\
+            x IN open_ball (X,d) x (&1) [sufficient14]
+        proof
+          assume x IN X [hyp4];
+          thus exists F.
+              F SUBSET open_balls (X,d) /\ open_ball (X,d) x (&1) = UNIONS F
+          proof
+            take {open_ball (X,d) x (&1)};
+            exists x' r. open_ball (X,d) x (&1) = open_ball (X,d) x' r [sufficient23] by MESON_TAC [], hyp, hyp4;
+            open_ball (X,d) x (&1) IN open_balls (X,d) [sufficient22] by REWRITE_TAC [open_balls; IN_ELIM_THM], sufficient23;
+          qed by REWRITE_TAC [GSYM UNIONS_1; INSERT_SUBSET; EMPTY_SUBSET], sufficient22;
+          thus x IN open_ball (X,d) x (&1)
+          proof
+            X x ==> X x /\ X x /\ d x x < &1 [sufficient17]
+            proof
+              assume X x [hyp5];
+              (X x /\ X x /\ X x
+               ==> &0 <= d x x /\
+                   (&0 = d x x <=> x = x) /\
+                   d x x = d x x /\
+                   d x x <= d x x + d x x)
+              ==> d x x < &1 [sufficient21] by ASM_MESON_TAC [REAL_ARITH `(&.0) <. (&.1)`], hyp5;
+              (forall x y z.
+                   X x /\ X y /\ X z
+                   ==> &0 <= d x y /\
+                       (&0 = d x y <=> x = y) /\
+                       d x y = d y x /\
+                       d x z <= d x y + d y z)
+              ==> d x x < &1 [sufficient20] by DISCH_THEN
+                (fun t ->
+                   MP_TAC (ISPECL [`x:A`; `x:A`; `x:A`] t)), hyp5, sufficient21;
+              metric_space (X,d) ==> d x x < &1 [sufficient19] by REWRITE_TAC [metric_space], sufficient20;
+              d x x < &1 [sufficient18] by MATCH_MP_TAC, sufficient19, hyp;
+            qed by ASM_REWRITE_TAC [], hyp, hyp5, sufficient18;
+            x IN X ==> X x /\ X x /\ d x x < &1 [sufficient16] by ASM_REWRITE_TAC [IN], hyp, sufficient17;
+            X x /\ X x /\ d x x < &1 [sufficient15] by MATCH_MP_TAC, sufficient16, hyp4;
+          qed by REWRITE_TAC [IN_ELIM_THM; open_ball], sufficient15;
+        end;
+        x IN X
+        ==> open_ball (X,d) x (&1) IN
+            {A | exists F. F SUBSET open_balls (X,d) /\ A = UNIONS F} /\
+            x IN open_ball (X,d) x (&1) [sufficient13] by REWRITE_TAC [IN_ELIM_THM], sufficient14;
+      qed by MATCH_MP_TAC, sufficient13, hyp3;
+      forall x. x IN X ==> x IN UNIONS (top_of_metric (X,d)) [sufficient11] by REWRITE_TAC [IN_UNIONS; top_of_metric], sufficient12;
+    qed by REWRITE_TAC [SUBSET], sufficient11;
+    thus UNIONS (top_of_metric (X,d)) SUBSET X
+    proof
+      forall A. A IN top_of_metric (X,d) ==> A SUBSET X [sufficient2]
+      proof
+        let A be A->bool;
+        (exists F. F SUBSET open_balls (X,d) /\ A = UNIONS F) ==> A SUBSET X [sufficient3]
+        proof
+          assume exists F. F SUBSET open_balls (X,d) /\ A = UNIONS F [given];
+          consider F' such that F' SUBSET open_balls (X,d) /\ A = UNIONS F' [given_fact] by MESON_TAC, given;
+          now [sufficient6]
+            let B be A->bool;
+            thus B IN F' ==> B SUBSET X
+            proof
+              assume B IN F' [hyp2];
+              B IN open_balls (X,d) [first] by ASM SET_TAC [], hyp, given_fact, hyp2;
+              B IN open_balls (X,d) ==> B SUBSET X [second]
+              proof
+                now [sufficient8]
+                  let x be A;
+                  thus (exists r. B = open_ball (X,d) x r) ==> B SUBSET X
+                  proof
+                    assume exists r. B = open_ball (X,d) x r [given2];
+                    consider r such that B = open_ball (X,d) x r [given_fact2] by MESON_TAC, given2;
+                    forall x'. X x /\ X x' /\ d x x' < r ==> x' IN X [sufficient10] by MESON_TAC [IN], hyp, given_fact, hyp2, given_fact2;
+                    open_ball (X,d) x r SUBSET X [sufficient9] by REWRITE_TAC [open_ball; SUBSET; IN_ELIM_THM], sufficient10;
+                  qed by ASM_REWRITE_TAC [], hyp, given_fact, hyp2, given_fact2, sufficient9;
+                end;
+                (exists x r. B = open_ball (X,d) x r) ==> B SUBSET X [sufficient7] by DISCH_THEN (CHOOSE_THEN MP_TAC), hyp, given_fact, hyp2, sufficient8;
+              qed by REWRITE_TAC [open_balls; IN_ELIM_THM], sufficient7;
+            qed by SUBGOAL_TAC `(B:A->bool) IN open_balls (X,d)`, hyp, given_fact, hyp2, first, second;
+          end;
+          forall A. A IN F' ==> A SUBSET X [sufficient5] by X_GEN_TAC `B:A->bool`, hyp, given_fact, sufficient6;
+          UNIONS F' SUBSET X [sufficient4] by MATCH_MP_TAC UNIONS_SUBSET, sufficient5;
+        qed by ASM_REWRITE_TAC [], hyp, given_fact, sufficient4;
+      qed by REWRITE_TAC [top_of_metric; IN_ELIM_THM], sufficient3;
+    qed by MATCH_MP_TAC UNIONS_SUBSET, sufficient2;
+  end;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}))]);;
 (* }}} *)
 
 let top_of_metric_empty = prove_by_refinement(
  `!(X:A->bool) d.
    ( (top_of_metric (X,d)) EMPTY)`,
   (* {{{ proof  *)
- [
- REWRITE_TAC[top_of_metric];
- REPEAT GEN_TAC;
- REWRITE_TAC[IN_ELIM_THM];
- EXISTS_TAC `EMPTY:(A->bool)->bool`;
- REWRITE_TAC[UNIONS_0;EMPTY_SUBSET];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2584:4:top_of_metric_empty:0", {miz|!(X:A->bool) d. (top_of_metric (X,d) {})
+proof
+  forall X d.
+      {A | exists (F' :(A->bool)->bool).
+               (F' :(A->bool)->bool) SUBSET open_balls (X,d) /\
+               A = UNIONS (F' :(A->bool)->bool)}
+      {} [sufficient]
+  proof
+    let X be A->bool;
+    let d be A->A->real;
+    exists F. F SUBSET open_balls (X,d) /\ {} = UNIONS F [sufficient2]
+    proof
+      take ({} :(A->bool)->bool);
+    qed by REWRITE_TAC [UNIONS_0; EMPTY_SUBSET];
+  qed by REWRITE_TAC [IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [top_of_metric], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let top_of_metric_open = prove_by_refinement(
@@ -2696,13 +2909,24 @@ let top_of_metric_open_balls = prove_by_refinement(
  `!(X:A->bool) d.
     (open_balls (X,d)) SUBSET (top_of_metric(X,d))`,
  (* {{{ proof *)
- [
- REWRITE_TAC[SUBSET];
- REWRITE_TAC[top_of_metric;IN_ELIM_THM];
- DISCH_ALL_TAC;
- EXISTS_TAC `{(x:A->bool)}`;
- ASM SET_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2608:4:top_of_metric_open_balls:0", {miz|!(X:A->bool) d. (open_balls (X,d) SUBSET top_of_metric (X,d))
+proof
+  forall X d (x :A->bool).
+      (x :A->bool) IN open_balls (X,d)
+      ==> (exists F'.
+               F' SUBSET open_balls (X,d) /\ (x :A->bool) = UNIONS F') [sufficient2]
+  proof
+    let X be A->bool;
+    let d be A->A->real;
+    let x be A->bool;
+    assume x IN open_balls (X,d) [hyp];
+    take {x};
+  qed by ASM SET_TAC [], hyp;
+  forall X d (x :A->bool).
+      (x :A->bool) IN open_balls (X,d)
+      ==> (x :A->bool) IN top_of_metric (X,d) [sufficient] by REWRITE_TAC [top_of_metric; IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [SUBSET], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let open_ball_open = prove_by_refinement(
@@ -2996,19 +3220,33 @@ let closure_closed = prove_by_refinement(
   `!U (A:A->bool). (topology_ U) /\ (A SUBSET (UNIONS U))  ==>
     (closed_ U (closure U A))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  REWRITE_TAC[closure];
-  MATCH_MP_TAC closed_inter;
-  REWRITE_TAC[IN_ELIM_THM];
-  ASM_REWRITE_TAC[];
-  CONJ_TAC;
-  MESON_TAC[];
-  REWRITE_TAC[EMPTY_EXISTS];
-  TYPE_THEN `UNIONS U` EXISTS_TAC;
-  ASM_REWRITE_TAC[IN_ELIM_THM'];
-  ASM_SIMP_TAC[closed_UNIV];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2908:4:closure_closed:0", {miz|!(U:(A->bool)->bool) A. (topology_ U /\ A SUBSET UNIONS U ==> closed_ U (closure U A))
+proof
+  let U be (A->bool)->bool;
+  let A be A->bool;
+  assume topology_ U /\ A SUBSET UNIONS U [hyp];
+  (forall a. closed_ U a /\ A SUBSET a ==> closed_ U a) /\
+  ~({B | closed_ U B /\ A SUBSET B} = {}) [sufficient4]
+  proof
+    thus forall a. closed_ U a /\ A SUBSET a ==> closed_ U a by MESON_TAC [], hyp;
+    thus ~({B | closed_ U B /\ A SUBSET B} = {})
+    proof
+      exists u. u IN {B | closed_ U B /\ A SUBSET B} [sufficient5]
+      proof
+        take UNIONS U;
+        closed_ U (UNIONS U) [sufficient6] by ASM_SIMP_TAC [closed_UNIV], hyp;
+      qed by ASM_REWRITE_TAC [IN_ELIM_THM'], hyp, sufficient6;
+    qed by REWRITE_TAC [EMPTY_EXISTS], sufficient5;
+  end;
+  topology_ U /\
+  (forall a. closed_ U a /\ A SUBSET a ==> closed_ U a) /\
+  ~({B | closed_ U B /\ A SUBSET B} = {}) [sufficient3] by ASM_REWRITE_TAC [], hyp, sufficient4;
+  topology_ U /\
+  (forall a. {B | closed_ U B /\ A SUBSET B} a ==> closed_ U a) /\
+  ~({B | closed_ U B /\ A SUBSET B} = {}) [sufficient2] by REWRITE_TAC [IN_ELIM_THM], sufficient3;
+  closed_ U (INTERS {B | closed_ U B /\ A SUBSET B}) [sufficient] by MATCH_MP_TAC closed_inter, sufficient2;
+qed by REWRITE_TAC [closure], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let subset_closure = prove_by_refinement(
@@ -3052,22 +3290,49 @@ let closure_close = prove_by_refinement(
          (!B. (closed_ U B) /\ ((Z SUBSET B)) ==>
              (A SUBSET B))))`,
   (* {{{ proof *)
-  [
-  DISCH_ALL_TAC;
-  EQ_TAC;
-  DISCH_THEN (REWRT_TAC);
-  ASM_SIMP_TAC[subset_closure;closure_closed;closure_subset];
-  DISCH_ALL_TAC;
-  REWRITE_TAC [closure];
-  MATCH_MP_TAC (SUBSET_ANTISYM);
-  CONJ_TAC;
-  REWRITE_TAC[SUBSET_INTERS];
-  REWRITE_TAC[IN_ELIM_THM'];
-  ASM_MESON_TAC[];
-  MATCH_MP_TAC  INTERS_SUBSET;
-  REWRITE_TAC[IN_ELIM_THM'];
-  ASM_REWRITE_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:2962:4:closure_close:0", {miz|!(U:(A->bool)->bool) Z A. (topology_ U /\ Z SUBSET UNIONS U
+==> (A = closure U Z <=>
+     Z SUBSET A /\
+     closed_ U A /\
+     (forall B. closed_ U B /\ Z SUBSET B ==> A SUBSET B)))
+proof
+  let U be (A->bool)->bool;
+  let Z A be A->bool;
+  assume topology_ U /\ Z SUBSET UNIONS U [hyp];
+  A = closure U Z
+  ==> Z SUBSET A /\
+      closed_ U A /\
+      (forall B. closed_ U B /\ Z SUBSET B ==> A SUBSET B) [forward]
+  proof
+    Z SUBSET closure U Z /\
+    closed_ U (closure U Z) /\
+    (forall B. closed_ U B /\ Z SUBSET B ==> closure U Z SUBSET B) [sufficient] by ASM_SIMP_TAC [subset_closure; closure_closed; closure_subset], hyp;
+  qed by DISCH_THEN REWRT_TAC, hyp, sufficient;
+  Z SUBSET A /\
+  closed_ U A /\
+  (forall B. closed_ U B /\ Z SUBSET B ==> A SUBSET B)
+  ==> A = closure U Z [backward]
+  proof
+    assume Z SUBSET A /\
+    closed_ U A /\
+    (forall B. closed_ U B /\ Z SUBSET B ==> A SUBSET B) [hyp2];
+    A SUBSET INTERS {B | closed_ U B /\ Z SUBSET B} /\
+    INTERS {B | closed_ U B /\ Z SUBSET B} SUBSET A [sufficient3]
+    proof
+      thus A SUBSET INTERS {B | closed_ U B /\ Z SUBSET B}
+      proof
+        forall x. {B | closed_ U B /\ Z SUBSET B} x ==> A SUBSET x [sufficient6] by REWRITE_TAC [IN_ELIM_THM'], hyp2;
+      qed by REWRITE_TAC [SUBSET_INTERS], sufficient6;
+      thus INTERS {B | closed_ U B /\ Z SUBSET B} SUBSET A
+      proof
+        closed_ U A /\ Z SUBSET A [sufficient5] by ASM_REWRITE_TAC [], hyp2;
+        A IN {B | closed_ U B /\ Z SUBSET B} [sufficient4] by REWRITE_TAC [IN_ELIM_THM'], sufficient5;
+      qed by MATCH_MP_TAC INTERS_SUBSET, sufficient4;
+    end;
+    A = INTERS {B | closed_ U B /\ Z SUBSET B} [sufficient2] by MATCH_MP_TAC SUBSET_ANTISYM, sufficient3;
+  qed by REWRITE_TAC [closure], sufficient2;
+qed by EQ_TAC, forward, backward;
+|miz}))]);;
   (* }}} *)
 
 let closure_open = prove_by_refinement(
@@ -3199,12 +3464,18 @@ let induced_top_open = prove_by_refinement(
  `!U (C:A->bool) A. (topology_ U) ==> (induced_top U C A =
      (?B. (U B) /\ ((B INTER C) = A)))`,
   (* {{{ proof *)
- [
- DISCH_ALL_TAC;
- REWRITE_TAC[induced_top;IMAGE];
- REWRITE_TAC[IN_ELIM_THM];
- MESON_TAC[IN];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:3111:4:induced_top_open:0", {miz|!(U:(A->bool)->bool) C A. (topology_ U
+==> (induced_top U C A <=> (exists B. U B /\ B INTER C = A)))
+proof
+  let U be (A->bool)->bool;
+  let C A be A->bool;
+  assume topology_ U [hyp];
+  (exists x. x IN U /\ A = x INTER C) <=>
+  (exists B. U B /\ B INTER C = A) [sufficient2] by MESON_TAC [IN], hyp;
+  {y | exists x. x IN U /\ y = x INTER C} A <=>
+  (exists B. U B /\ B INTER C = A) [sufficient] by REWRITE_TAC [IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [induced_top; IMAGE], sufficient;
+|miz}))]);;
 (* }}} *)
 
 let induced_trans = prove_by_refinement(
@@ -3454,10 +3725,20 @@ let metric_continuous_pt_domain = prove_by_refinement(`!f X dX Y dY x .
    ~(x IN X) ==> (metric_continuous_pt (f:A->B) (X,dX) (Y,dY) x)`,
   (* {{{ proof *)
 
- [
- REWRITE_TAC[metric_continuous_pt];
- MESON_TAC[];
- ]);;
+ [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:3366:4:metric_continuous_pt_domain:0", {miz|!(f:A->B) X dX Y dY x. (~(x IN X) ==> metric_continuous_pt f (X,dX) (Y,dY) x)
+proof
+  forall f X dX (dY :B->B->real) (x :A).
+      ~((x :A) IN X)
+      ==> (forall epsilon.
+               exists delta.
+                   &0 < epsilon
+                   ==> &0 < delta /\
+                       (forall y.
+                            (x :A) IN X /\ y IN X /\ dX (x :A) y < delta
+                            ==> (dY :B->B->real) (f (x :A)) (f y) <
+                                epsilon)) [sufficient] by MESON_TAC [];
+qed by REWRITE_TAC [metric_continuous_pt], sufficient;
+|miz}))]);;
 
  (* }}} *)
 
@@ -3841,12 +4122,15 @@ let sequence_in = prove_by_refinement(
   `!X (f:num->A) i. sequence X f ==> X (f i)`,
   (* {{{ proof *)
 
-  [
-  REPEAT GEN_TAC;
-  REWRITE_TAC[sequence;SUBSET;IN_IMAGE;IN_UNIV];
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:3753:4:sequence_in:0", {miz|!(X:A->bool) f i. (sequence X f ==> X (f i))
+proof
+  let X be A->bool;
+  let f be num->A;
+  let i be num;
+  (forall x. (exists x'. x = f x') ==> X x) ==> X (f i) [sufficient2] by MESON_TAC [];
+  (forall x. (exists x'. x = f x') ==> x IN X) ==> X (f i) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [sequence; SUBSET; IN_IMAGE; IN_UNIV], sufficient;
+|miz}))]);;
 
   (* }}} *)
 
@@ -4925,11 +5209,54 @@ let sequence_subseq = prove_by_refinement(
   `!(X:A->bool) f (ss:num->num). (sequence X f) ==>
     (sequence X (f o ss))`,
   (* {{{ proof *)
-  [
-  REWRITE_TAC[sequence;IMAGE;IN_UNIV;SUBSET;IN_ELIM_THM';o_DEF];
-  REWRITE_TAC[IN];
-  MESON_TAC[];
-  ]);;
+  [(Miz3_inline.tactic ("@binding:Jordan/metric_spaces.ml:4837:4:sequence_subseq:0", {miz|!(X:A->bool) f ss. (sequence X f ==> sequence X (f o ss))
+proof
+  (((!) :((A->bool)->bool)->bool)
+   (\(X :A->bool).
+    (((!) :((num->A)->bool)->bool)
+     (\(f :num->A).
+      (((!) :((num->num)->bool)->bool)
+       (\(ss :num->num).
+        ((((==>) :bool->bool->bool)
+          (((!) :(A->bool)->bool)
+           (\(x :A).
+            ((((==>) :bool->bool->bool)
+              (((?) :(num->bool)->bool)
+               (\(x' :num).
+                ((((=) :A->A->bool) (x :A)) ((f :num->A) (x' :num))))))
+             ((X :A->bool) (x :A))))))
+         (((!) :(A->bool)->bool)
+          (\(x :A).
+           ((((==>) :bool->bool->bool)
+             (((?) :(num->bool)->bool)
+              (\(x' :num).
+               ((((=) :A->A->bool) (x :A))
+                ((f :num->A) ((ss :num->num) (x' :num)))))))
+            ((X :A->bool) (x :A)))))))))))) [sufficient2] by MESON_TAC [];
+  (((!) :((A->bool)->bool)->bool)
+   (\(X :A->bool).
+    (((!) :((num->A)->bool)->bool)
+     (\(f :num->A).
+      (((!) :((num->num)->bool)->bool)
+       (\(ss :num->num).
+        ((((==>) :bool->bool->bool)
+          (((!) :(A->bool)->bool)
+           (\(x :A).
+            ((((==>) :bool->bool->bool)
+              (((?) :(num->bool)->bool)
+               (\(x' :num).
+                ((((=) :A->A->bool) (x :A)) ((f :num->A) (x' :num))))))
+             ((((IN) :A->(A->bool)->bool) (x :A)) (X :A->bool))))))
+         (((!) :(A->bool)->bool)
+          (\(x :A).
+           ((((==>) :bool->bool->bool)
+             (((?) :(num->bool)->bool)
+              (\(x' :num).
+               ((((=) :A->A->bool) (x :A))
+                ((f :num->A) ((ss :num->num) (x' :num)))))))
+            ((((IN) :A->(A->bool)->bool) (x :A)) (X :A->bool)))))))))))) [sufficient] by REWRITE_TAC [IN], sufficient2;
+qed by REWRITE_TAC [sequence; IMAGE; IN_UNIV; SUBSET; IN_ELIM_THM'; o_DEF], sufficient;
+|miz}))]);;
   (* }}} *)
 
 let cauchy_subseq = prove_by_refinement(
