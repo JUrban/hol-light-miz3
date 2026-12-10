@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Library/products.ml": "2b2c7eb2823a7dd8ff695d9189fb33782a4472c33c61e0186312eee88d43594a"
+  },
+  "loads": [
+    "Library/products.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

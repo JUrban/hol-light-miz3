@@ -131,90 +131,51 @@ let NOT_SUC = Miz3_inline.prove
 
 let SUC_INJ = Miz3_inline.prove
  (`!m n. SUC m = SUC n <=> m = n`,
-  ("@binding:nums.ml:80:4:SUC_INJ:0", {miz|!(m:num) (n:num).
-    ((SUC:num->num) (m:num) = (SUC:num->num) (n:num)) =
-    (m:num) =
-    (n:num) [1]
+  ("@binding:nums.ml:80:4:SUC_INJ:0", {miz|forall m n. SUC m = SUC n <=> m = n
 proof
   let m n be num;
-  (mk_num:ind->num) ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num))) =
-  (mk_num:ind->num) ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num)))
-  ==> (m:num) = (n:num) [2]
+  mk_num (IND_SUC (dest_num m)) = mk_num (IND_SUC (dest_num n)) <=> m = n [sufficient]
   proof
-    assume (mk_num:ind->num)
-           ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num))) =
-           (mk_num:ind->num)
-           ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))) [3];
-    !(p:num).
-        (NUM_REP:ind->bool)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (p:num))) [4]
-    proof
-      let p be num;
-      (NUM_REP:ind->bool) ((dest_num:num->ind) (p:num)) [5]
-        from REWRITE_TAC [fst num_tydef; snd num_tydef];
-    qed
-      by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (CONJUNCT2 NUM_REP_RULES)),5;
-    (!(p:num).
-         (dest_num:num->ind)
-         ((mk_num:ind->num)
-         ((IND_SUC:ind->ind) ((dest_num:num->ind) (p:num)))) =
-         (IND_SUC:ind->ind) ((dest_num:num->ind) (p:num)))
-    ==> (dest_num:num->ind)
-        ((mk_num:ind->num)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num)))) =
-        (dest_num:num->ind)
-        ((mk_num:ind->num)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))))
-    ==> (m:num) = (n:num) [6]
-    proof
-      assume !(p:num).
-                 (dest_num:num->ind)
-                 ((mk_num:ind->num)
-                 ((IND_SUC:ind->ind) ((dest_num:num->ind) (p:num)))) =
-                 (IND_SUC:ind->ind) ((dest_num:num->ind) (p:num)) [7];
-      (mk_num:ind->num) ((dest_num:num->ind) (m:num)) =
-      (mk_num:ind->num) ((dest_num:num->ind) (n:num))
-      ==> (m:num) = (n:num) [8]
-        by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [fst num_tydef]),7;
-      (dest_num:num->ind) (m:num) = (dest_num:num->ind) (n:num)
-      ==> (m:num) = (n:num) [9]
-        by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN ((o) MP_TAC (AP_TERM (parse_term "mk_num")))),7,8;
-    qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC [IND_SUC_INJ]),7,9;
-    (!(p:num).
-         (NUM_REP:ind->bool)
-         ((IND_SUC:ind->ind) ((dest_num:num->ind) (p:num))))
-    ==> (dest_num:num->ind)
-        ((mk_num:ind->num)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num)))) =
-        (dest_num:num->ind)
-        ((mk_num:ind->num)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))))
-    ==> (m:num) = (n:num) [10]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [fst num_tydef; snd num_tydef]),6;
-    (dest_num:num->ind)
-    ((mk_num:ind->num)
-    ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num)))) =
-    (dest_num:num->ind)
-    ((mk_num:ind->num)
-    ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))))
-    ==> (m:num) = (n:num) [11]
-      by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!p. NUM_REP (IND_SUC (dest_num p))") MP_TAC),4,10;
-    (m:num) = (n:num) [12]
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM ((o) MP_TAC (AP_TERM (parse_term "dest_num")))),3,11;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_REWRITE_TAC []),3,12;
-  (m:num) = (n:num)
-  ==> (mk_num:ind->num)
-      ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num))) =
-      (mk_num:ind->num)
-      ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))) [13]
-  proof
-    assume (m:num) = (n:num) [14];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC []),14;
-  ((mk_num:ind->num) ((IND_SUC:ind->ind) ((dest_num:num->ind) (m:num))) =
-   (mk_num:ind->num) ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num)))) =
-  (m:num) =
-  (n:num) [15] by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,13;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUC_DEF]),15;
+    now [forward]
+      assume mk_num (IND_SUC (dest_num m)) = mk_num (IND_SUC (dest_num n)) [hyp];
+      thus m = n
+      proof
+        dest_num (mk_num (IND_SUC (dest_num m))) =
+        dest_num (mk_num (IND_SUC (dest_num n))) [fact] by AP_TERM `dest_num`, hyp;
+        dest_num (mk_num (IND_SUC (dest_num m))) =
+        dest_num (mk_num (IND_SUC (dest_num n)))
+        ==> m = n [sufficient2]
+        proof
+          forall p. NUM_REP (IND_SUC (dest_num p)) [first]
+          proof
+            let p be num;
+            NUM_REP (dest_num p) [sufficient3] by REWRITE_TAC [fst num_tydef; snd num_tydef];
+          qed by MATCH_MP_TAC (CONJUNCT2 NUM_REP_RULES), sufficient3;
+          (forall p. NUM_REP (IND_SUC (dest_num p)))
+          ==> dest_num (mk_num (IND_SUC (dest_num m))) =
+              dest_num (mk_num (IND_SUC (dest_num n)))
+          ==> m = n [second]
+          proof
+            (forall p.
+                 dest_num (mk_num (IND_SUC (dest_num p))) = IND_SUC (dest_num p))
+            ==> dest_num (mk_num (IND_SUC (dest_num m))) =
+                dest_num (mk_num (IND_SUC (dest_num n)))
+            ==> m = n [sufficient4]
+            proof
+              assume forall p.
+                  dest_num (mk_num (IND_SUC (dest_num p))) = IND_SUC (dest_num p) [hyp2];
+              dest_num m = dest_num n ==> m = n [sufficient5] by (DISCH_THEN ((o) MP_TAC (AP_TERM `mk_num`)) THEN REWRITE_TAC [fst num_tydef]), hyp2;
+            qed by ASM_REWRITE_TAC [IND_SUC_INJ], hyp2, sufficient5;
+          qed by REWRITE_TAC [fst num_tydef; snd num_tydef], sufficient4;
+        qed by SUBGOAL_THEN `!p. NUM_REP (IND_SUC (dest_num p))` MP_TAC, first, second;
+      qed by MATCH_MP_TAC, sufficient2, fact;
+    end;
+    now [backward]
+      assume m = n [hyp3];
+      thus mk_num (IND_SUC (dest_num m)) = mk_num (IND_SUC (dest_num n)) by ASM_REWRITE_TAC [], hyp3;
+    end;
+  qed by EQ_TAC, forward, backward;
+qed by REWRITE_TAC [SUC_DEF], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

@@ -74,7 +74,7 @@ Library/multiplicative	checked	Library/multiplicative.ml	runs/corpus-main/c757c1
 RichterHilbertAxiomGeometry/miz3/make	checked	RichterHilbertAxiomGeometry/miz3/make.ml	runs/corpus-main/8cb936dd1f3b275a154f/|runs/repair-wave-56-native-hilbert/82d1def9d568c9a2b46c/|runs/repair-wave-56-native-hilbert/8823da73df0f9a613d6d/|runs/repair-wave-56-native-hilbert/95db4acad481971cf973/|runs/repair-wave-57-stock-native-hilbert/4c1c4aa5f62528687b3d/|runs/repair-wave-57-stock-native-hilbert/628c97c981be5c69ca34/|runs/repair-wave-57-stock-native-hilbert/8c71526882daf50fca67/|runs/repair-wave-57-stock-native-hilbert/a18b869b2e81c0c52955/|runs/repair-wave-62-fixed-native-hilbert/a18b869b2e81c0c52955/
 100/reciprocity	checked	100/reciprocity.ml	runs/corpus-main/1d75e53daf95ac5a63fd/|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/
 Library/matroids	loaded as dependency	Library/matroids.ml	
-Arithmetic/make	selected bindings partial	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/
+Arithmetic/make	selected bindings checked	Arithmetic/make.ml	runs/corpus-main/27fcbbe488dc46d4cbec/|runs/repair-wave-64-arithmetic-preload/27fcbbe488dc46d4cbec/|runs/repair-wave-76-arithmetic-defining-returns/definition-generators/|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/
 100/lhopital	checked	100/lhopital.ml	runs/corpus-main/d291cdd0ed245801d629/|runs/repair-wave-58-shared-analysis/5c910b7ab60cda016aea/
 Unity/make	checked	Unity/make.ml	runs/corpus-main/18c319cf83b14e603bc3/|runs/repair-wave-60-unity-preload/18c319cf83b14e603bc3/|runs/repair-wave-66-unity-tactics/18c319cf83b14e603bc3/|runs/repair-wave-77-unity-resolution/unity-resolution/
 Model/make	checked	Model/make.ml	runs/corpus-main/83617460ce9de2b48b45/|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/
@@ -115,7 +115,7 @@ Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9f
 Library/grouptheory	pending	Library/grouptheory.ml	
 Examples/lucas_lehmer	pending	Examples/lucas_lehmer.ml	
 Library/symmetric_group	pending	Library/symmetric_group.ml	
-Logic/make	pending	Logic/make.ml	
+Logic/make	selected bindings checked	Logic/make.ml	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/
 Examples/inverse_bug_puzzle_tac	pending	Examples/inverse_bug_puzzle_tac.ml	
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read	pending	RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	
 Examples/inverse_bug_puzzle_miz3	pending	Examples/inverse_bug_puzzle_miz3.ml	
@@ -297,7 +297,7 @@ source/Mizarlight/miz2a.ml	pending	Mizarlight/miz2a.ml
 source/Boyer_Moore/definitions.ml	pending	Boyer_Moore/definitions.ml	
 source/IEEE/ieee.hl	loaded as dependency	IEEE/ieee.hl	
 source/Rqe/main_thms.ml	source load observed; binding coverage pending	Rqe/main_thms.ml	
-source/Logic/herbrand.ml	pending	Logic/herbrand.ml	
+source/Logic/herbrand.ml	source load observed; binding coverage pending	Logic/herbrand.ml	
 source/Jordan/parse_ext_override_interface.ml	source load observed; binding coverage pending	Jordan/parse_ext_override_interface.ml	
 source/Rqe/rqe_tactics_ext.ml	loaded as dependency	Rqe/rqe_tactics_ext.ml	
 source/Formal_ineqs/misc/misc_vars.hl	pending	Formal_ineqs/misc/misc_vars.hl	
@@ -331,7 +331,7 @@ source/Rqe/inferpsign_thms.ml	source load observed; binding coverage pending	Rqe
 source/Functionspaces/utils.ml	pending	Functionspaces/utils.ml	
 source/Rqe/rqe_real.ml	source load observed; binding coverage pending	Rqe/rqe_real.ml	
 source/Formal_ineqs/verifier/certificate.hl	pending	Formal_ineqs/verifier/certificate.hl	
-source/Logic/trs.ml	pending	Logic/trs.ml	
+source/Logic/trs.ml	source load observed; binding coverage pending	Logic/trs.ml	
 source/Boyer_Moore/main.ml	pending	Boyer_Moore/main.ml	
 source/IEEE/float.hl	loaded as dependency	IEEE/float.hl	
 source/Rqe/inferpsign.ml	loaded as dependency	Rqe/inferpsign.ml	
@@ -346,7 +346,7 @@ source/Permutation/nummax.ml	pending	Permutation/nummax.ml
 source/Arithmetic/tarski.ml	source load observed; binding coverage pending	Arithmetic/tarski.ml	
 source/GL/decid.ml	loaded as dependency	GL/decid.ml	
 source/Boyer_Moore/irrelevance.ml	pending	Boyer_Moore/irrelevance.ml	
-source/Logic/fol_prop.ml	pending	Logic/fol_prop.ml	
+source/Logic/fol_prop.ml	source load observed; binding coverage pending	Logic/fol_prop.ml	
 source/Proofrecording/diffs/basics.ml	HOL implementation or alternate kernel	Proofrecording/diffs/basics.ml	
 source/IsabelleLight/new_tactics.ml	loaded as dependency	IsabelleLight/new_tactics.ml	
 source/Rqe/rol.ml	source load observed; binding coverage pending	Rqe/rol.ml	
@@ -381,9 +381,9 @@ source/Model/syntax.ml	loaded as dependency	Model/syntax.ml
 source/UnitTests/basic_tests.ml	checked	UnitTests/basic_tests.ml	runs/repair-wave-15-source-UnitTests-basic_tests.ml/33ce44286d38ee72ca78/|runs/repair-wave-16-source-UnitTests-basic_tests.ml/33ce44286d38ee72ca78/
 source/Tutorial/Inductive_definitions.ml	pending	Tutorial/Inductive_definitions.ml	
 source/Boyer_Moore/generalize.ml	pending	Boyer_Moore/generalize.ml	
-source/Logic/prenex.ml	pending	Logic/prenex.ml	
+source/Logic/prenex.ml	source load observed; binding coverage pending	Logic/prenex.ml	
 source/Formal_ineqs/informal/informal_float.hl	pending	Formal_ineqs/informal/informal_float.hl	
-source/Logic/canon.ml	pending	Logic/canon.ml	
+source/Logic/canon.ml	source load observed; binding coverage pending	Logic/canon.ml	
 source/Proofrecording/diffs/proofobjects_trt.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_trt.ml	
 source/Arithmetic/sigmacomplete.ml	source load observed; binding coverage pending	Arithmetic/sigmacomplete.ml	
 source/Model/modelset.ml	loaded as dependency	Model/modelset.ml	
@@ -393,40 +393,40 @@ source/Formal_ineqs/lib/ssreflect/ssreflect.hl	pending	Formal_ineqs/lib/ssreflec
 source/GL/k4lr.ml	loaded as dependency	GL/k4lr.ml	
 source/RichterHilbertAxiomGeometry/readable.ml	loaded as dependency	RichterHilbertAxiomGeometry/readable.ml	
 source/IEEE/common.hl	loaded as dependency	IEEE/common.hl	
-source/Logic/linear.ml	pending	Logic/linear.ml	
+source/Logic/linear.ml	source load observed; binding coverage pending	Logic/linear.ml	
 source/Unity/mk_unless.ml	loaded as dependency	Unity/mk_unless.ml	
-source/Logic/resolution.ml	pending	Logic/resolution.ml	
+source/Logic/resolution.ml	source load observed; binding coverage pending	Logic/resolution.ml	
 source/Library/tactician_light.ml	pending	Library/tactician_light.ml	
 source/Formal_ineqs/informal/informal_interval.hl	pending	Formal_ineqs/informal/informal_interval.hl	
 source/QBF/qbf.ml	loaded as dependency	QBF/qbf.ml	
 source/Boyer_Moore/waterfall.ml	pending	Boyer_Moore/waterfall.ml	
-source/Logic/prolog.ml	pending	Logic/prolog.ml	
+source/Logic/prolog.ml	source load observed; binding coverage pending	Logic/prolog.ml	
 source/Unity/mk_unity_prog.ml	loaded as dependency	Unity/mk_unity_prog.ml	
 source/Arithmetic/derived.ml	source load observed; binding coverage pending	Arithmetic/derived.ml	
-source/Logic/lpo.ml	pending	Logic/lpo.ml	
+source/Logic/lpo.ml	source load observed; binding coverage pending	Logic/lpo.ml	
 source/GL/gl.ml	loaded as dependency	GL/gl.ml	
 source/TacticTrace/tracer.ml	separate upstream test or trace driver	TacticTrace/tracer.ml	
 source/Formal_ineqs/informal/informal_poly.hl	pending	Formal_ineqs/informal/informal_poly.hl	
 source/Boyer_Moore/terms_and_clauses.ml	loaded as dependency	Boyer_Moore/terms_and_clauses.ml	
 source/RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	pending	RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	
-source/Logic/support.ml	pending	Logic/support.ml	
+source/Logic/support.ml	source load observed; binding coverage pending	Logic/support.ml	
 source/RichterHilbertAxiomGeometry/error-checking.ml	pending	RichterHilbertAxiomGeometry/error-checking.ml	
-source/Logic/givensem.ml	pending	Logic/givensem.ml	
+source/Logic/givensem.ml	source load observed; binding coverage pending	Logic/givensem.ml	
 source/Quaternions/quaternion.hl	pending	Quaternions/quaternion.hl	
 source/GL/completeness.ml	source load observed; binding coverage pending	GL/completeness.ml	
-source/Logic/fol.ml	pending	Logic/fol.ml	
+source/Logic/fol.ml	source load observed; binding coverage pending	Logic/fol.ml	
 source/Jordan/tactics_ext2.ml	source load observed; binding coverage pending	Jordan/tactics_ext2.ml	
-source/Logic/fole.ml	pending	Logic/fole.ml	
+source/Logic/fole.ml	source load observed; binding coverage pending	Logic/fole.ml	
 source/Model/semantics.ml	loaded as dependency	Model/semantics.ml	
 source/IsabelleLight/meta_rules.ml	loaded as dependency	IsabelleLight/meta_rules.ml	
-source/Logic/birkhoff.ml	pending	Logic/birkhoff.ml	
-source/Logic/skolem.ml	pending	Logic/skolem.ml	
+source/Logic/birkhoff.ml	source load observed; binding coverage pending	Logic/birkhoff.ml	
+source/Logic/skolem.ml	source load observed; binding coverage pending	Logic/skolem.ml	
 source/Divstep/divstep.ml	pending	Divstep/divstep.ml	
 source/Jordan/float.ml	source load observed; binding coverage pending	Jordan/float.ml	
 source/Jordan/misc_defs_and_lemmas.ml	source load observed; binding coverage pending	Jordan/misc_defs_and_lemmas.ml	
 source/Formal_ineqs/lib/ssrfun.hl	pending	Formal_ineqs/lib/ssrfun.hl	
 source/Proofrecording/diffs/proofobjects_coq.ml	HOL implementation or alternate kernel	Proofrecording/diffs/proofobjects_coq.ml	
-source/Logic/positive.ml	pending	Logic/positive.ml	
+source/Logic/positive.ml	source load observed; binding coverage pending	Logic/positive.ml	
 source/Formal_ineqs/arith/arith_num.hl	pending	Formal_ineqs/arith/arith_num.hl	
 source/pa_j/pa_j_3.1x_5.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_5.xx.ml	
 source/Formal_ineqs/arith/arith_cache.hl	pending	Formal_ineqs/arith/arith_cache.hl	
@@ -440,8 +440,8 @@ source/Rqe/asym.ml	source load observed; binding coverage pending	Rqe/asym.ml
 source/Divstep/idivstep.ml	pending	Divstep/idivstep.ml	
 source/Formal_ineqs/arith/num_exp_theory.hl	pending	Formal_ineqs/arith/num_exp_theory.hl	
 source/Formal_ineqs/lib/ssrbool.hl	pending	Formal_ineqs/lib/ssrbool.hl	
-source/Logic/unif.ml	pending	Logic/unif.ml	
-source/Logic/given.ml	pending	Logic/given.ml	
+source/Logic/unif.ml	source load observed; binding coverage pending	Logic/unif.ml	
+source/Logic/given.ml	source load observed; binding coverage pending	Logic/given.ml	
 source/pa_j/pa_j_3.1x_6.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.xx.ml	
 source/pa_j/pa_j_3.1x_6.02.2.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.02.2.ml	
 source/pa_j/pa_j_3.1x_6.02.1.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.1x_6.02.1.ml	
@@ -496,7 +496,7 @@ source/Multivariate/multivariate_database.ml	pending	Multivariate/multivariate_d
 source/Multivariate/vectors.ml	checked	Multivariate/vectors.ml	runs/corpus-long/3dcda34cf92249c1132c/|runs/repair-wave-22-vector-bindings/3dcda34cf92249c1132c/|runs/repair-wave-29-file-Library-matroids.ml/657b27d64502f479b994/|runs/repair-wave-47-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-54-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/|runs/repair-wave-55-source-Multivariate-vectors.ml/3dcda34cf92249c1132c/
 source/Multivariate/clifford.ml	pending	Multivariate/clifford.ml	
 source/Multivariate/complex_database.ml	pending	Multivariate/complex_database.ml	
-source/Rqe/examples.ml	pending	Rqe/make.ml|Rqe/examples.ml	
+source/Rqe/examples.ml	source load timeout	Rqe/make.ml|Rqe/examples.ml	runs/repair-wave-08-anonymous/74b215935c9f90f3f5d1/
 source/Geometric_Algebra/geometricalgebra.ml	pending	Geometric_Algebra/geometricalgebra.ml	
 source/Tutorial/HOLs_number_systems.ml	pending	Tutorial/HOLs_number_systems.ml	
 source/Multivariate/determinants.ml	pending	Multivariate/determinants.ml	
@@ -604,5 +604,8 @@ source/Probability/characteristic_functions.ml	pending	Probability/characteristi
 source/Probability/clt.ml	pending	Probability/clt.ml	
 source/Probability/distributions.ml	pending	Probability/distributions.ml	
 source/Probability/ergodic.ml	pending	Probability/ergodic.ml	
+core/arith.ml	checked	arith.ml	runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/
+core/wf.ml	checked	wf.ml	runs/repair-wave-110-bootstrap-presentations/286395f6d4a1570e6632/
+core/cart.ml	checked	cart.ml	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/
 core/pair.ml	checked	pair.ml	runs/repair-wave-110-bootstrap-presentations/6b2e3305c28f26826509/
 core/nums.ml	checked	nums.ml	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/

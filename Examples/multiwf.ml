@@ -4,26 +4,26 @@
 
 let EMPTY_IS_FINITE = Miz3_inline.prove
  (`!s. (s = EMPTY) ==> FINITE s`,
-  ("@binding:Examples/multiwf.ml:5:4:EMPTY_IS_FINITE:0", {miz|!(s:?142942->bool).
-    (s:?142942->bool) = {}
-    ==> (FINITE:(?142942->bool)->bool) (s:?142942->bool) [1] by SIMP_TAC [FINITE_RULES];
+  ("@binding:Examples/multiwf.ml:5:4:EMPTY_IS_FINITE:0", {miz|!(s:?183845->bool).
+    (s:?183845->bool) = {}
+    ==> (FINITE:(?183845->bool)->bool) (s:?183845->bool) [1] by SIMP_TAC [FINITE_RULES];
 |miz}));;
 
 let SING_IS_FINITE = Miz3_inline.prove
  (`!s a. (s = {a}) ==> FINITE s`,
-  ("@binding:Examples/multiwf.ml:9:4:SING_IS_FINITE:0", {miz|!(s:?142962->bool) (a:?142962).
-    (s:?142962->bool) = {(a:?142962)}
-    ==> (FINITE:(?142962->bool)->bool) (s:?142962->bool) [1] by SIMP_TAC [FINITE_INSERT; FINITE_RULES];
+  ("@binding:Examples/multiwf.ml:9:4:SING_IS_FINITE:0", {miz|!(s:?183865->bool) (a:?183865).
+    (s:?183865->bool) = {(a:?183865)}
+    ==> (FINITE:(?183865->bool)->bool) (s:?183865->bool) [1] by SIMP_TAC [FINITE_INSERT; FINITE_RULES];
 |miz}));;
 
 let UNION_NONZERO = Miz3_inline.prove
  (`{a | ~(f a + g a = 0)} = {a | ~(f a = 0)} UNION {a | ~(g a = 0)}`,
-  ("@binding:Examples/multiwf.ml:13:4:UNION_NONZERO:0", {miz|parameter f g be ?143026->num;
-{(a:?143026) | ~((f:?143026->num) (a:?143026) +
-                 (g:?143026->num) (a:?143026) =
+  ("@binding:Examples/multiwf.ml:13:4:UNION_NONZERO:0", {miz|parameter f g be ?183929->num;
+{(a:?183929) | ~((f:?183929->num) (a:?183929) +
+                 (g:?183929->num) (a:?183929) =
                  0)} =
-{(a:?143026) | ~((f:?143026->num) (a:?143026) = 0)} UNION
-{(a:?143026) | ~((g:?143026->num) (a:?143026) = 0)} [1] by REWRITE_TAC [ADD_EQ_0; EXTENSION; IN_UNION; IN_ELIM_THM; DE_MORGAN_THM];
+{(a:?183929) | ~((f:?183929->num) (a:?183929) = 0)} UNION
+{(a:?183929) | ~((g:?183929->num) (a:?183929) = 0)} [1] by REWRITE_TAC [ADD_EQ_0; EXTENSION; IN_UNION; IN_ELIM_THM; DE_MORGAN_THM];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -67,29 +67,29 @@ let mdiff = new_definition
 
 let MEXTENSION = Miz3_inline.prove
  (`(M = N) = !a. multiplicity M a = multiplicity N a`,
-  ("@binding:Examples/multiwf.ml:52:4:MEXTENSION:0", {miz|parameter M N be (?143142)multiset;
-((M:(?143142)multiset) = (N:(?143142)multiset)) =
-(!(a:?143142).
-     (multiplicity:(?143142)multiset->?143142->num)
-     (M:(?143142)multiset)
-     (a:?143142) =
-     (multiplicity:(?143142)multiset->?143142->num)
-     (N:(?143142)multiset)
-     (a:?143142)) [1]
+  ("@binding:Examples/multiwf.ml:52:4:MEXTENSION:0", {miz|parameter M N be (?184045)multiset;
+((M:(?184045)multiset) = (N:(?184045)multiset)) =
+(!(a:?184045).
+     (multiplicity:(?184045)multiset->?184045->num)
+     (M:(?184045)multiset)
+     (a:?184045) =
+     (multiplicity:(?184045)multiset->?184045->num)
+     (N:(?184045)multiset)
+     (a:?184045)) [1]
 proof
-  ((M:(?143142)multiset) = (N:(?143142)multiset)) =
-  (multiplicity:(?143142)multiset->?143142->num) (M:(?143142)multiset) =
-  (multiplicity:(?143142)multiset->?143142->num) (N:(?143142)multiset) [2]
+  ((M:(?184045)multiset) = (N:(?184045)multiset)) =
+  (multiplicity:(?184045)multiset->?184045->num) (M:(?184045)multiset) =
+  (multiplicity:(?184045)multiset->?184045->num) (N:(?184045)multiset) [2]
     by MESON_TAC [multiset_tybij];
-  ((M:(?143142)multiset) = (N:(?143142)multiset)) =
-  (\(a:?143142).
-       (multiplicity:(?143142)multiset->?143142->num)
-       (M:(?143142)multiset)
-       (a:?143142)) =
-  (\(a:?143142).
-       (multiplicity:(?143142)multiset->?143142->num)
-       (N:(?143142)multiset)
-       (a:?143142)) [3]
+  ((M:(?184045)multiset) = (N:(?184045)multiset)) =
+  (\(a:?184045).
+       (multiplicity:(?184045)multiset->?184045->num)
+       (M:(?184045)multiset)
+       (a:?184045)) =
+  (\(a:?184045).
+       (multiplicity:(?184045)multiset->?184045->num)
+       (N:(?184045)multiset)
+       (a:?184045)) [3]
     by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV ETA_CONV)),2;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM FUN_EQ_THM]),3;
 |miz}));;
@@ -100,33 +100,33 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM FUN_EQ_THM]),3;
 
 let MULTIPLICITY_MULTISET = Miz3_inline.prove
  (`FINITE {a | ~(f a = 0)} /\ (f a = y) ==> (multiplicity(multiset f) a = y)`,
-  ("@binding:Examples/multiwf.ml:61:4:MULTIPLICITY_MULTISET:0", {miz|parameter f be ?143175->num;
-parameter a be ?143175;
+  ("@binding:Examples/multiwf.ml:61:4:MULTIPLICITY_MULTISET:0", {miz|parameter f be ?184078->num;
+parameter a be ?184078;
 parameter y be num;
-(FINITE:(?143175->bool)->bool)
-{(a:?143175) | ~((f:?143175->num) (a:?143175) = 0)} /\
-(f:?143175->num) (a:?143175) = (y:num)
-==> (multiplicity:(?143175)multiset->?143175->num)
-    ((multiset:(?143175->num)->(?143175)multiset) (f:?143175->num))
-    (a:?143175) =
+(FINITE:(?184078->bool)->bool)
+{(a:?184078) | ~((f:?184078->num) (a:?184078) = 0)} /\
+(f:?184078->num) (a:?184078) = (y:num)
+==> (multiplicity:(?184078)multiset->?184078->num)
+    ((multiset:(?184078->num)->(?184078)multiset) (f:?184078->num))
+    (a:?184078) =
     (y:num) [1] by SIMP_TAC [multiset_tybij];
 |miz}));;
 
 let MEMPTY = Miz3_inline.prove
  (`multiplicity mempty a = 0`,
-  ("@binding:Examples/multiwf.ml:65:4:MEMPTY:0", {miz|parameter a be ?143191;
-(multiplicity:(?143191)multiset->?143191->num)
-(mempty:(?143191)multiset)
-(a:?143191) =
+  ("@binding:Examples/multiwf.ml:65:4:MEMPTY:0", {miz|parameter a be ?184094;
+(multiplicity:(?184094)multiset->?184094->num)
+(mempty:(?184094)multiset)
+(a:?184094) =
 0 [1]
 proof
-  (FINITE:(?143191->bool)->bool)
-  {(a:?143191) | ~((\(b:?143191). 0) (a:?143191) = 0)} /\
-  (\(b:?143191). 0) (a:?143191) = 0 [2]
-    by SIMP_TAC [EMPTY_IS_FINITE; EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY];
-  (multiplicity:(?143191)multiset->?143191->num)
-  ((multiset:(?143191->num)->(?143191)multiset) (\(b:?143191). 0))
-  (a:?143191) =
+  (FINITE:(?184094->bool)->bool)
+  {(a:?184094) | ~((\(b:?184094). 0) (a:?184094) = 0)} /\
+  (\(b:?184094). 0) (a:?184094) = 0 [2]
+    by MIZ3_HOL_RAW (fun () -> (fun _ -> (SIMP_TAC [EMPTY_IS_FINITE; EXTENSION; IN_ELIM_THM; NOT_IN_EMPTY])));
+  (multiplicity:(?184094)multiset->?184094->num)
+  ((multiset:(?184094->num)->(?184094)multiset) (\(b:?184094). 0))
+  (a:?184094) =
   0 [3] by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MULTIPLICITY_MULTISET),2;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [mempty]),3;
 |miz}));;
@@ -173,96 +173,96 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [msing]),11;
 
 let MUNION = Miz3_inline.prove
  (`multiplicity (M munion N) a = multiplicity M a + multiplicity N a`,
-  ("@binding:Examples/multiwf.ml:77:4:MUNION:0", {miz|parameter M N be (?143218)multiset;
-parameter a be ?143218;
-(multiplicity:(?143218)multiset->?143218->num)
-((M:(?143218)multiset) munion (N:(?143218)multiset))
-(a:?143218) =
-(multiplicity:(?143218)multiset->?143218->num) (M:(?143218)multiset)
-(a:?143218) +
-(multiplicity:(?143218)multiset->?143218->num) (N:(?143218)multiset)
-(a:?143218) [1]
+  ("@binding:Examples/multiwf.ml:77:4:MUNION:0", {miz|parameter M N be (?184121)multiset;
+parameter a be ?184121;
+(multiplicity:(?184121)multiset->?184121->num)
+((M:(?184121)multiset) munion (N:(?184121)multiset))
+(a:?184121) =
+(multiplicity:(?184121)multiset->?184121->num) (M:(?184121)multiset)
+(a:?184121) +
+(multiplicity:(?184121)multiset->?184121->num) (N:(?184121)multiset)
+(a:?184121) [1]
 proof
-  (multiplicity:(?143218)multiset->?143218->num)
-  ((multiset:(?143218->num)->(?143218)multiset)
-  ((multiplicity:(?143218)multiset->?143218->num)
-  (M:(?143218)multiset))) =
-  (multiplicity:(?143218)multiset->?143218->num) (M:(?143218)multiset) /\
-  (multiplicity:(?143218)multiset->?143218->num)
-  ((multiset:(?143218->num)->(?143218)multiset)
-  ((multiplicity:(?143218)multiset->?143218->num)
-  (N:(?143218)multiset))) =
-  (multiplicity:(?143218)multiset->?143218->num) (N:(?143218)multiset) [2]
+  (multiplicity:(?184121)multiset->?184121->num)
+  ((multiset:(?184121->num)->(?184121)multiset)
+  ((multiplicity:(?184121)multiset->?184121->num)
+  (M:(?184121)multiset))) =
+  (multiplicity:(?184121)multiset->?184121->num) (M:(?184121)multiset) /\
+  (multiplicity:(?184121)multiset->?184121->num)
+  ((multiset:(?184121->num)->(?184121)multiset)
+  ((multiplicity:(?184121)multiset->?184121->num)
+  (N:(?184121)multiset))) =
+  (multiplicity:(?184121)multiset->?184121->num) (N:(?184121)multiset) [2]
     by REWRITE_TAC [multiset_tybij];
-  (multiplicity:(?143218)multiset->?143218->num)
-  ((multiset:(?143218->num)->(?143218)multiset)
-  (\(a:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (M:(?143218)multiset)
-       (a:?143218))) =
-  (\(a:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (M:(?143218)multiset)
-       (a:?143218)) /\
-  (multiplicity:(?143218)multiset->?143218->num)
-  ((multiset:(?143218->num)->(?143218)multiset)
-  (\(a:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (N:(?143218)multiset)
-       (a:?143218))) =
-  (\(a:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (N:(?143218)multiset)
-       (a:?143218)) [3]
+  (multiplicity:(?184121)multiset->?184121->num)
+  ((multiset:(?184121->num)->(?184121)multiset)
+  (\(a:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (M:(?184121)multiset)
+       (a:?184121))) =
+  (\(a:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (M:(?184121)multiset)
+       (a:?184121)) /\
+  (multiplicity:(?184121)multiset->?184121->num)
+  ((multiset:(?184121->num)->(?184121)multiset)
+  (\(a:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (N:(?184121)multiset)
+       (a:?184121))) =
+  (\(a:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (N:(?184121)multiset)
+       (a:?184121)) [3]
     by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (ONCE_DEPTH_CONV ETA_CONV)),2;
-  (FINITE:(?143218->bool)->bool)
-  {(a:?143218) | ~((multiplicity:(?143218)multiset->?143218->num)
-                   (M:(?143218)multiset)
-                   (a:?143218) =
+  (FINITE:(?184121->bool)->bool)
+  {(a:?184121) | ~((multiplicity:(?184121)multiset->?184121->num)
+                   (M:(?184121)multiset)
+                   (a:?184121) =
                    0)} /\
-  (FINITE:(?143218->bool)->bool)
-  {(a:?143218) | ~((multiplicity:(?143218)multiset->?143218->num)
-                   (N:(?143218)multiset)
-                   (a:?143218) =
+  (FINITE:(?184121->bool)->bool)
+  {(a:?184121) | ~((multiplicity:(?184121)multiset->?184121->num)
+                   (N:(?184121)multiset)
+                   (a:?184121) =
                    0)} [4]
     by MIZ3_HOL_BRANCHES [] 1 (SIMP_TAC [multiset_tybij]),3;
-  (FINITE:(?143218->bool)->bool)
-  {(a:?143218) | ~((\(b:?143218).
-                        (multiplicity:(?143218)multiset->?143218->num)
-                        (M:(?143218)multiset)
-                        (b:?143218) +
-                        (multiplicity:(?143218)multiset->?143218->num)
-                        (N:(?143218)multiset)
-                        (b:?143218))
-                   (a:?143218) =
+  (FINITE:(?184121->bool)->bool)
+  {(a:?184121) | ~((\(b:?184121).
+                        (multiplicity:(?184121)multiset->?184121->num)
+                        (M:(?184121)multiset)
+                        (b:?184121) +
+                        (multiplicity:(?184121)multiset->?184121->num)
+                        (N:(?184121)multiset)
+                        (b:?184121))
+                   (a:?184121) =
                    0)} /\
-  (\(b:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (M:(?143218)multiset)
-       (b:?143218) +
-       (multiplicity:(?143218)multiset->?143218->num)
-       (N:(?143218)multiset)
-       (b:?143218))
-  (a:?143218) =
-  (multiplicity:(?143218)multiset->?143218->num) (M:(?143218)multiset)
-  (a:?143218) +
-  (multiplicity:(?143218)multiset->?143218->num) (N:(?143218)multiset)
-  (a:?143218) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNION_NONZERO; FINITE_UNION]),4;
-  (multiplicity:(?143218)multiset->?143218->num)
-  ((multiset:(?143218->num)->(?143218)multiset)
-  (\(b:?143218).
-       (multiplicity:(?143218)multiset->?143218->num)
-       (M:(?143218)multiset)
-       (b:?143218) +
-       (multiplicity:(?143218)multiset->?143218->num)
-       (N:(?143218)multiset)
-       (b:?143218)))
-  (a:?143218) =
-  (multiplicity:(?143218)multiset->?143218->num) (M:(?143218)multiset)
-  (a:?143218) +
-  (multiplicity:(?143218)multiset->?143218->num) (N:(?143218)multiset)
-  (a:?143218) [6]
+  (\(b:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (M:(?184121)multiset)
+       (b:?184121) +
+       (multiplicity:(?184121)multiset->?184121->num)
+       (N:(?184121)multiset)
+       (b:?184121))
+  (a:?184121) =
+  (multiplicity:(?184121)multiset->?184121->num) (M:(?184121)multiset)
+  (a:?184121) +
+  (multiplicity:(?184121)multiset->?184121->num) (N:(?184121)multiset)
+  (a:?184121) [5]
+    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNION_NONZERO; FINITE_UNION])),4;
+  (multiplicity:(?184121)multiset->?184121->num)
+  ((multiset:(?184121->num)->(?184121)multiset)
+  (\(b:?184121).
+       (multiplicity:(?184121)multiset->?184121->num)
+       (M:(?184121)multiset)
+       (b:?184121) +
+       (multiplicity:(?184121)multiset->?184121->num)
+       (N:(?184121)multiset)
+       (b:?184121)))
+  (a:?184121) =
+  (multiplicity:(?184121)multiset->?184121->num) (M:(?184121)multiset)
+  (a:?184121) +
+  (multiplicity:(?184121)multiset->?184121->num) (N:(?184121)multiset)
+  (a:?184121) [6]
     by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC MULTIPLICITY_MULTISET),5;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [munion]),6;
 |miz}));;
@@ -406,128 +406,128 @@ qed
 
 let MMEMBER_MUNION = Miz3_inline.prove
  (`x mmember (M munion N) <=> x mmember M \/ x mmember N`,
-  ("@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0", {miz|parameter M N be (?143294)multiset;
-parameter x be ?143294;
-((x:?143294) mmember
- (M:(?143294)multiset) munion (N:(?143294)multiset)) =
-((x:?143294) mmember (M:(?143294)multiset) \/
- (x:?143294) mmember (N:(?143294)multiset)) [1] by REWRITE_TAC [mmember; MUNION; ADD_EQ_0; DE_MORGAN_THM];
+  ("@binding:Examples/multiwf.ml:102:4:MMEMBER_MUNION:0", {miz|parameter M N be (?184197)multiset;
+parameter x be ?184197;
+((x:?184197) mmember
+ (M:(?184197)multiset) munion (N:(?184197)multiset)) =
+((x:?184197) mmember (M:(?184197)multiset) \/
+ (x:?184197) mmember (N:(?184197)multiset)) [1] by REWRITE_TAC [mmember; MUNION; ADD_EQ_0; DE_MORGAN_THM];
 |miz}));;
 
 let MMEMBER_MSING = Miz3_inline.prove
  (`x mmember (msing a) <=> (x = a)`,
-  ("@binding:Examples/multiwf.ml:106:4:MMEMBER_MSING:0", {miz|parameter x a be ?143304;
-((x:?143304) mmember (msing:?143304->(?143304)multiset) (a:?143304)) =
-(x:?143304) =
-(a:?143304) [1]
+  ("@binding:Examples/multiwf.ml:106:4:MMEMBER_MSING:0", {miz|parameter x a be ?184207;
+((x:?184207) mmember (msing:?184207->(?184207)multiset) (a:?184207)) =
+(x:?184207) =
+(a:?184207) [1]
 proof
-  (x:?143304) = (a:?143304) ==> ~(1 = 0) = (T:bool) [2]
+  (x:?184207) = (a:?184207) ==> ~(1 = 0) = (T:bool) [2]
   proof
-    assume (x:?143304) = (a:?143304) [3];
+    assume (x:?184207) = (a:?184207) [3];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ARITH_EQ]),3;
-  ~((x:?143304) = (a:?143304)) ==> ~(0 = 0) = (F:bool) [4]
+  ~((x:?184207) = (a:?184207)) ==> ~(0 = 0) = (F:bool) [4]
   proof
-    assume ~((x:?143304) = (a:?143304)) [5];
+    assume ~((x:?184207) = (a:?184207)) [5];
   qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [ARITH_EQ]),5;
-  ~((if (x:?143304) = (a:?143304) then 1 else 0) = 0) =
-  (x:?143304) =
-  (a:?143304) [6] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
+  ~((if (x:?184207) = (a:?184207) then 1 else 0) = 0) =
+  (x:?184207) =
+  (a:?184207) [6] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [mmember; MSING]),6;
 |miz}));;
 
 let MUNION_EMPTY = Miz3_inline.prove
  (`M munion mempty = M`,
-  ("@binding:Examples/multiwf.ml:110:4:MUNION_EMPTY:0", {miz|parameter M be (?143314)multiset;
-(M:(?143314)multiset) munion (mempty:(?143314)multiset) =
-(M:(?143314)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; MEMPTY; ADD_CLAUSES];
+  ("@binding:Examples/multiwf.ml:110:4:MUNION_EMPTY:0", {miz|parameter M be (?184217)multiset;
+(M:(?184217)multiset) munion (mempty:(?184217)multiset) =
+(M:(?184217)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; MEMPTY; ADD_CLAUSES];
 |miz}));;
 
 let MUNION_ASSOC = Miz3_inline.prove
  (`M1 munion (M2 munion M3) = (M1 munion M2) munion M3`,
-  ("@binding:Examples/multiwf.ml:114:4:MUNION_ASSOC:0", {miz|parameter M1 M2 M3 be (?143330)multiset;
-(M1:(?143330)multiset) munion
-(M2:(?143330)multiset) munion
-(M3:(?143330)multiset) =
-((M1:(?143330)multiset) munion (M2:(?143330)multiset)) munion
-(M3:(?143330)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; ADD_ASSOC];
+  ("@binding:Examples/multiwf.ml:114:4:MUNION_ASSOC:0", {miz|parameter M1 M2 M3 be (?184233)multiset;
+(M1:(?184233)multiset) munion
+(M2:(?184233)multiset) munion
+(M3:(?184233)multiset) =
+((M1:(?184233)multiset) munion (M2:(?184233)multiset)) munion
+(M3:(?184233)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; ADD_ASSOC];
 |miz}));;
 
 let MUNION_AC = Miz3_inline.prove
  (`(M1 munion M2 = M2 munion M1) /\
    ((M1 munion M2) munion M3 = M1 munion M2 munion M3) /\
    (M1 munion M2 munion M3 = M2 munion M1 munion M3)`,
-  ("@binding:Examples/multiwf.ml:118:4:MUNION_AC:0", {miz|parameter M2 M1 M3 be (?143374)multiset;
-(M1:(?143374)multiset) munion (M2:(?143374)multiset) =
-(M2:(?143374)multiset) munion (M1:(?143374)multiset) /\
-((M1:(?143374)multiset) munion (M2:(?143374)multiset)) munion
-(M3:(?143374)multiset) =
-(M1:(?143374)multiset) munion
-(M2:(?143374)multiset) munion
-(M3:(?143374)multiset) /\
-(M1:(?143374)multiset) munion
-(M2:(?143374)multiset) munion
-(M3:(?143374)multiset) =
-(M2:(?143374)multiset) munion
-(M1:(?143374)multiset) munion
-(M3:(?143374)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; ADD_AC];
+  ("@binding:Examples/multiwf.ml:118:4:MUNION_AC:0", {miz|parameter M2 M1 M3 be (?184277)multiset;
+(M1:(?184277)multiset) munion (M2:(?184277)multiset) =
+(M2:(?184277)multiset) munion (M1:(?184277)multiset) /\
+((M1:(?184277)multiset) munion (M2:(?184277)multiset)) munion
+(M3:(?184277)multiset) =
+(M1:(?184277)multiset) munion
+(M2:(?184277)multiset) munion
+(M3:(?184277)multiset) /\
+(M1:(?184277)multiset) munion
+(M2:(?184277)multiset) munion
+(M3:(?184277)multiset) =
+(M2:(?184277)multiset) munion
+(M1:(?184277)multiset) munion
+(M3:(?184277)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; ADD_AC];
 |miz}));;
 
 let MUNION_11 = Miz3_inline.prove
  (`(M1 munion N = M2 munion N) <=> (M1 = M2)`,
-  ("@binding:Examples/multiwf.ml:124:4:MUNION_11:0", {miz|parameter N M1 M2 be (?143386)multiset;
-((M1:(?143386)multiset) munion (N:(?143386)multiset) =
- (M2:(?143386)multiset) munion (N:(?143386)multiset)) =
-(M1:(?143386)multiset) =
-(M2:(?143386)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; EQ_ADD_RCANCEL];
+  ("@binding:Examples/multiwf.ml:124:4:MUNION_11:0", {miz|parameter N M1 M2 be (?184289)multiset;
+((M1:(?184289)multiset) munion (N:(?184289)multiset) =
+ (M2:(?184289)multiset) munion (N:(?184289)multiset)) =
+(M1:(?184289)multiset) =
+(M2:(?184289)multiset) [1] by REWRITE_TAC [MEXTENSION; MUNION; EQ_ADD_RCANCEL];
 |miz}));;
 
 let MUNION_INUNION = Miz3_inline.prove
  (`a mmember (M munion (msing b)) /\ ~(b = a) ==> a mmember M`,
-  ("@binding:Examples/multiwf.ml:128:4:MUNION_INUNION:0", {miz|parameter b a be ?143408;
-parameter M be (?143408)multiset;
-(a:?143408) mmember
-(M:(?143408)multiset) munion
-(msing:?143408->(?143408)multiset) (b:?143408) /\
-~((b:?143408) = (a:?143408))
-==> (a:?143408) mmember (M:(?143408)multiset) [1]
+  ("@binding:Examples/multiwf.ml:128:4:MUNION_INUNION:0", {miz|parameter b a be ?184311;
+parameter M be (?184311)multiset;
+(a:?184311) mmember
+(M:(?184311)multiset) munion
+(msing:?184311->(?184311)multiset) (b:?184311) /\
+~((b:?184311) = (a:?184311))
+==> (a:?184311) mmember (M:(?184311)multiset) [1]
 proof
-  (a:?143408) = (b:?143408)
-  ==> ~((multiplicity:(?143408)multiset->?143408->num)
-        (M:(?143408)multiset)
-        (a:?143408) =
+  (a:?184311) = (b:?184311)
+  ==> ~((multiplicity:(?184311)multiset->?184311->num)
+        (M:(?184311)multiset)
+        (a:?184311) =
         0 /\
         1 = 0) /\
-      ~((b:?143408) = (a:?143408))
-  ==> ~((multiplicity:(?143408)multiset->?143408->num)
-        (M:(?143408)multiset)
-        (a:?143408) =
+      ~((b:?184311) = (a:?184311))
+  ==> ~((multiplicity:(?184311)multiset->?184311->num)
+        (M:(?184311)multiset)
+        (a:?184311) =
         0) [2]
   proof
-    assume (a:?143408) = (b:?143408) [3];
+    assume (a:?184311) = (b:?184311) [3];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ARITH_EQ]),3;
-  ~((a:?143408) = (b:?143408))
-  ==> ~((multiplicity:(?143408)multiset->?143408->num)
-        (M:(?143408)multiset)
-        (a:?143408) =
+  ~((a:?184311) = (b:?184311))
+  ==> ~((multiplicity:(?184311)multiset->?184311->num)
+        (M:(?184311)multiset)
+        (a:?184311) =
         0 /\
         0 = 0) /\
-      ~((b:?143408) = (a:?143408))
-  ==> ~((multiplicity:(?143408)multiset->?143408->num)
-        (M:(?143408)multiset)
-        (a:?143408) =
+      ~((b:?184311) = (a:?184311))
+  ==> ~((multiplicity:(?184311)multiset->?184311->num)
+        (M:(?184311)multiset)
+        (a:?184311) =
         0) [4]
   proof
-    assume ~((a:?143408) = (b:?143408)) [5];
+    assume ~((a:?184311) = (b:?184311)) [5];
   qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ARITH_EQ]),5;
-  ~((multiplicity:(?143408)multiset->?143408->num)
-    (M:(?143408)multiset)
-    (a:?143408) =
+  ~((multiplicity:(?184311)multiset->?184311->num)
+    (M:(?184311)multiset)
+    (a:?184311) =
     0 /\
-    (if (a:?143408) = (b:?143408) then 1 else 0) = 0) /\
-  ~((b:?143408) = (a:?143408))
-  ==> ~((multiplicity:(?143408)multiset->?143408->num)
-        (M:(?143408)multiset)
-        (a:?143408) =
+    (if (a:?184311) = (b:?184311) then 1 else 0) = 0) /\
+  ~((b:?184311) = (a:?184311))
+  ==> ~((multiplicity:(?184311)multiset->?184311->num)
+        (M:(?184311)multiset)
+        (a:?184311) =
         0) [6] by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [mmember; MUNION; MSING; ADD_EQ_0]),6;

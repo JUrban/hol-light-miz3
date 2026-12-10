@@ -758,26 +758,240 @@ let SEMRESPROOF_CLAUSE = prove
   EXPAND_TAC "cl2'" THEN REWRITE_TAC[IN_IMAGE; IN_UNION; IN_DIFF] THEN
   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[FORMSUBST_LITERAL]);;
 
-let QFREE_HOLDS_PHOLDS = prove
+let QFREE_HOLDS_PHOLDS = Miz3_inline.prove
  (`!p. qfree(p) ==> (holds M v p <=> pholds (holds M v) p)`,
-  MATCH_MP_TAC form_INDUCTION THEN SIMP_TAC[HOLDS; PHOLDS; qfree]);;
+  ("@binding:Logic/positive.ml:761:4:QFREE_HOLDS_PHOLDS:0", {miz|parameter M be (?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool);
+parameter v be num->?234281;
+!(p:form).
+    (qfree:form->bool) (p:form)
+    ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+        (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+        (v:num->?234281)
+        (p:form) =
+        (pholds:(form->bool)->form->bool)
+        ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+         (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+        (v:num->?234281))
+        (p:form) [1]
+proof
+  ((qfree:form->bool) (False:form)
+   ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+       (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+       (v:num->?234281)
+       (False:form) =
+       (pholds:(form->bool)->form->bool)
+       ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+        (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+       (v:num->?234281))
+       (False:form)) /\
+  (!(a0:num) (a1:(term)list).
+       (qfree:form->bool)
+       ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))
+       ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+           (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281)
+           ((Atom:num->(term)list->form) (a0:num) (a1:(term)list)) =
+           (pholds:(form->bool)->form->bool)
+           ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281))
+           ((Atom:num->(term)list->form) (a0:num) (a1:(term)list))) /\
+  (!(a0:form) (a1:form).
+       ((qfree:form->bool) (a0:form)
+        ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281)
+            (a0:form) =
+            (pholds:(form->bool)->form->bool)
+            ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+             (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281))
+            (a0:form)) /\
+       ((qfree:form->bool) (a1:form)
+        ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281)
+            (a1:form) =
+            (pholds:(form->bool)->form->bool)
+            ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+             (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281))
+            (a1:form))
+       ==> (qfree:form->bool) ((a0:form) --> (a1:form))
+       ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+           (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281)
+           ((a0:form) --> (a1:form)) =
+           (pholds:(form->bool)->form->bool)
+           ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281))
+           ((a0:form) --> (a1:form))) /\
+  (!(a0:num) (a1:form).
+       ((qfree:form->bool) (a1:form)
+        ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281)
+            (a1:form) =
+            (pholds:(form->bool)->form->bool)
+            ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+             (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+            (v:num->?234281))
+            (a1:form))
+       ==> (qfree:form->bool)
+           ((!! :num->form->form) (a0:num) (a1:form))
+       ==> (holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+           (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281)
+           ((!! :num->form->form) (a0:num) (a1:form)) =
+           (pholds:(form->bool)->form->bool)
+           ((holds:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool)->(num->?234281)->form->bool)
+            (M:(?234281->bool)#(num->(?234281)list->?234281)#(num->(?234281)list->bool))
+           (v:num->?234281))
+           ((!! :num->form->form) (a0:num) (a1:form))) [2]
+    by SIMP_TAC [HOLDS; PHOLDS; qfree];
+qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC form_INDUCTION),2;
+|miz}));;
 
-let LIFTING_FALSIFY = prove
+let LIFTING_FALSIFY = Miz3_inline.prove
  (`!p M w. qfree(p) /\ (!v. holds M v p)
            ==> pholds (holds M w) (formsubst i p)`,
-  SIMP_TAC[GSYM QFREE_HOLDS_PHOLDS; QFREE_FORMSUBST; HOLDS_FORMSUBST]);;
+  ("@binding:Logic/positive.ml:765:4:LIFTING_FALSIFY:0", {miz|parameter i be num->term;
+!(p:form) (M:(?234312->bool)#(num->(?234312)list->?234312)#(num->(?234312)list->bool)) 
+    (w:num->?234312).
+    (qfree:form->bool) (p:form) /\
+    (!(v:num->?234312).
+         (holds:(?234312->bool)#(num->(?234312)list->?234312)#(num->(?234312)list->bool)->(num->?234312)->form->bool)
+         (M:(?234312->bool)#(num->(?234312)list->?234312)#(num->(?234312)list->bool))
+         (v:num->?234312)
+         (p:form))
+    ==> (pholds:(form->bool)->form->bool)
+        ((holds:(?234312->bool)#(num->(?234312)list->?234312)#(num->(?234312)list->bool)->(num->?234312)->form->bool)
+         (M:(?234312->bool)#(num->(?234312)list->?234312)#(num->(?234312)list->bool))
+        (w:num->?234312))
+        ((formsubst:(num->term)->form->form) (i:num->term) (p:form)) [1] by SIMP_TAC
+  [GSYM
+     (Miz3_import_facts.get
+        "@binding:Logic/positive.ml:761:4:QFREE_HOLDS_PHOLDS:0");
+  QFREE_FORMSUBST;
+  HOLDS_FORMSUBST];
+|miz}));;
 
-let LIFTING_FALSITY_CLAUSE = prove
+let LIFTING_FALSITY_CLAUSE = Miz3_inline.prove
  (`clause A /\ (!v:num->A. holds M v (interp A)) /\ A' instance_of A
    ==> pholds (holds M w) (interp A')`,
-  REPEAT STRIP_TAC THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [instance_of]) THEN
-  DISCH_THEN(X_CHOOSE_THEN `i:num->term` SUBST1_TAC) THEN
-  SUBGOAL_THEN `pholds (holds M (w:num->A)) (formsubst i (interp A))`
-  MP_TAC THENL [ASM_MESON_TAC[LIFTING_FALSIFY; QFREE_INTERP]; ALL_TAC] THEN
-  ASM_SIMP_TAC[PHOLDS_INTERP; IMAGE_FORMSUBST_CLAUSE; FINITE_IMAGE;
-               CLAUSE_FINITE; PHOLDS_FORMSUBST; QFREE_INTERP] THEN
-  ASM_MESON_TAC[IN_IMAGE; clause; QFREE_LITERAL; PHOLDS_FORMSUBST]);;
+  ("@binding:Logic/positive.ml:770:4:LIFTING_FALSITY_CLAUSE:0", {miz|parameter A A' be form->bool;
+parameter M be (A->bool)#(num->(A)list->A)#(num->(A)list->bool);
+parameter w be num->A;
+(clause:(form->bool)->bool) (A:form->bool) /\
+(!(v:num->A).
+     (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+     (v:num->A)
+     ((interp:(form->bool)->form) (A:form->bool))) /\
+(A':form->bool) instance_of (A:form->bool)
+==> (pholds:(form->bool)->form->bool)
+    ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+     (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+    (w:num->A))
+    ((interp:(form->bool)->form) (A':form->bool)) [1]
+proof
+  (A':form->bool) instance_of (A:form->bool)
+  ==> (!(v:num->A).
+           (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+           (v:num->A)
+           ((interp:(form->bool)->form) (A:form->bool)))
+  ==> (clause:(form->bool)->bool) (A:form->bool)
+  ==> (pholds:(form->bool)->form->bool)
+      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+      (w:num->A))
+      ((interp:(form->bool)->form) (A':form->bool)) [2]
+  proof
+    assume (A':form->bool) instance_of (A:form->bool) [3];
+    assume !(v:num->A).
+               (holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+               (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+               (v:num->A)
+               ((interp:(form->bool)->form) (A:form->bool)) [4];
+    assume (clause:(form->bool)->bool) (A:form->bool) [5];
+    !(i:num->term).
+        (pholds:(form->bool)->form->bool)
+        ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (w:num->A))
+        ((interp:(form->bool)->form)
+        ((IMAGE:(form->form)->(form->bool)->form->bool)
+         ((formsubst:(num->term)->form->form) (i:num->term))
+        (A:form->bool))) [6]
+    proof
+      let i be num->term;
+      (pholds:(form->bool)->form->bool)
+      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+      (w:num->A))
+      ((formsubst:(num->term)->form->form) (i:num->term)
+      ((interp:(form->bool)->form) (A:form->bool))) [7] by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC
+  [Miz3_import_facts.get "@binding:Logic/positive.ml:765:4:LIFTING_FALSIFY:0";
+  QFREE_INTERP]),5,4;
+      (?(p:form).
+           (p:form) IN (A:form->bool) /\
+           (pholds:(form->bool)->form->bool)
+           ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+            (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+            (w:num->A) o
+            (formsubst:(num->term)->form->form) (i:num->term))
+           (p:form))
+      ==> (?(p:form).
+               (p:form) IN
+               (IMAGE:(form->form)->(form->bool)->form->bool)
+               ((formsubst:(num->term)->form->form) (i:num->term))
+               (A:form->bool) /\
+               (pholds:(form->bool)->form->bool)
+               ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+                (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+               (w:num->A))
+               (p:form)) [8]
+        by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [IN_IMAGE; clause; QFREE_LITERAL; PHOLDS_FORMSUBST]),5,4;
+      (pholds:(form->bool)->form->bool)
+      ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+       (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+      (w:num->A))
+      ((formsubst:(num->term)->form->form) (i:num->term)
+      ((interp:(form->bool)->form) (A:form->bool)))
+      ==> (pholds:(form->bool)->form->bool)
+          ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+           (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+          (w:num->A))
+          ((interp:(form->bool)->form)
+          ((IMAGE:(form->form)->(form->bool)->form->bool)
+           ((formsubst:(num->term)->form->form) (i:num->term))
+          (A:form->bool))) [9] by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC
+  [PHOLDS_INTERP;
+  IMAGE_FORMSUBST_CLAUSE;
+  FINITE_IMAGE;
+  CLAUSE_FINITE;
+  PHOLDS_FORMSUBST;
+  QFREE_INTERP]),5,4,8;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (SUBGOAL_THEN
+  (parse_term "pholds (holds M (w:num->A)) (formsubst i (interp A))") MP_TAC),5,4,7,9;
+    (?(i:num->term).
+         (A':form->bool) =
+         (IMAGE:(form->form)->(form->bool)->form->bool)
+         ((formsubst:(num->term)->form->form) (i:num->term))
+         (A:form->bool))
+    ==> (pholds:(form->bool)->form->bool)
+        ((holds:(A->bool)#(num->(A)list->A)#(num->(A)list->bool)->(num->A)->form->bool)
+         (M:(A->bool)#(num->(A)list->A)#(num->(A)list->bool))
+        (w:num->A))
+        ((interp:(form->bool)->form) (A':form->bool)) [10]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "i:num->term") SUBST1_TAC)),5,4,6;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [instance_of]))),5,4,3,10;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 let SEMRESOLUTION_COMPLETE = prove
  (`(!cl. cl IN hyps ==> clause cl) /\

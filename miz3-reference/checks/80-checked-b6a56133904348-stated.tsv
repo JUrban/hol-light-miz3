@@ -29,5 +29,3 @@
 @binding:Library/binomial.ml:351:14:__miz3_local_16913:0	checked
 @binding:Library/binomial.ml:354:14:__miz3_local_16992:0	checked
 @binding:Library/binomial.ml:357:17:__miz3_local_17066:0	checked
-@binding:100/combinations.ml:11:4:NUMBER_OF_COMBINATIONS:0	checked
-@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0	checked

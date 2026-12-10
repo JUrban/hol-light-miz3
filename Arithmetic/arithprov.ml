@@ -10914,7 +10914,13 @@ let PROV_THM = Miz3_inline.prove
 (* Now really objectify all that.                                            *)
 (* ------------------------------------------------------------------------- *)
 
-let arith_term1,ARITH_TERM1 = OBJECTIFY [] "arith_term1" TERM1;;
+let arith_term1,ARITH_TERM1 = (let miz3_definition,_ = OBJECTIFY [] "arith_term1" TERM1 in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:437:16:ARITH_TERM1:0" {miz|forall v x y.
+    holds v (arith_term1 x y) <=> TERM1 (termval v x) (termval v y)
+proof
+  let v be num->num;
+  let x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_term1"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (TERM1)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_TERM1 = Miz3_inline.prove
  (`!s t. FV(arith_term1 s t) = (FVT s) UNION (FVT t)`,
@@ -10934,7 +10940,13 @@ let FV_TERM = Miz3_inline.prove
 |miz}));;
 
 let arith_form1,ARITH_FORM1 =
- OBJECTIFY [ARITH_TERM] "arith_form1" FORM1;;
+ (let miz3_definition,_ = OBJECTIFY [ARITH_TERM] "arith_form1" FORM1 in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:449:16:ARITH_FORM1:0" {miz|forall v x y.
+    holds v (arith_form1 x y) <=> FORM1 (termval v x) (termval v y)
+proof
+  let v be num->num;
+  let x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_form1"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_TERM])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (FORM1)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_FORM1 = Miz3_inline.prove
  (`!s t. FV(arith_form1 s t) = (FVT s) UNION (FVT t)`,
@@ -10954,7 +10966,14 @@ let FV_FORM = Miz3_inline.prove
 |miz}));;
 
 let arith_freeterm1,ARITH_FREETERM1 =
- OBJECTIFY [] "arith_freeterm1" FREETERM1;;
+ (let miz3_definition,_ = OBJECTIFY [] "arith_freeterm1" FREETERM1 in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:462:20:ARITH_FREETERM1:0" {miz|forall v m x y.
+    holds v (arith_freeterm1 m x y) <=>
+    FREETERM1 (termval v m) (termval v x) (termval v y)
+proof
+  let v be num->num;
+  let m x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_freeterm1"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (FREETERM1)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_FREETERM1 = Miz3_inline.prove
  (`!s t u. FV(arith_freeterm1 s t u) = (FVT s) UNION (FVT t) UNION (FVT u)`,
@@ -10979,7 +10998,14 @@ let FV_FREETERM = Miz3_inline.prove
 |miz}));;
 
 let arith_freeform1,ARITH_FREEFORM1 =
- OBJECTIFY [ARITH_FREETERM; ARITH_FORM] "arith_freeform1" FREEFORM1;;
+ (let miz3_definition,_ = OBJECTIFY [ARITH_FREETERM; ARITH_FORM] "arith_freeform1" FREEFORM1 in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:476:20:ARITH_FREEFORM1:0" {miz|forall v m x y.
+    holds v (arith_freeform1 m x y) <=>
+    FREEFORM1 (termval v m) (termval v x) (termval v y)
+proof
+  let v be num->num;
+  let m x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_freeform1"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_FREETERM; ARITH_FORM])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (FREEFORM1)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_FREEFORM1 = Miz3_inline.prove
  (`!s t u. FV(arith_freeform1 s t u) = (FVT s) UNION (FVT t) UNION (FVT u)`,
@@ -11004,8 +11030,13 @@ let FV_FREEFORM = Miz3_inline.prove
 |miz}));;
 
 let arith_axiom,ARITH_AXIOM =
- OBJECTIFY [ARITH_FORM; ARITH_FREEFORM; ARITH_FREETERM; ARITH_TERM]
-           "arith_axiom" AXIOM;;
+ (let miz3_definition,_ = OBJECTIFY [ARITH_FORM; ARITH_FREEFORM; ARITH_FREETERM; ARITH_TERM]
+           "arith_axiom" AXIOM in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:490:16:ARITH_AXIOM:0" {miz|forall v a. holds v (arith_axiom a) <=> AXIOM (termval v a)
+proof
+  let v be num->num;
+  let a be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_axiom"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_FORM; ARITH_FREEFORM; ARITH_FREETERM; ARITH_TERM])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (AXIOM)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_AXIOM = Miz3_inline.prove
  (`!t. FV(arith_axiom t) = FVT t`,

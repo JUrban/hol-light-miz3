@@ -4403,7 +4403,13 @@ let FV_TAC ths =
 (* ------------------------------------------------------------------------- *)
 
 let arith_divides,ARITH_DIVIDES =
-  OBJECTIFY [] "arith_divides" divides_DELTA;;
+  (let miz3_definition,_ = OBJECTIFY [] "arith_divides" divides_DELTA in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/definability.ml:431:18:ARITH_DIVIDES:0" {miz|forall v m n.
+    holds v (arith_divides m n) <=> termval v m divides termval v n
+proof
+  let v be num->num;
+  let m n be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_divides"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (divides_DELTA)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_DIVIDES = Miz3_inline.prove
  (`!s t. FV(arith_divides s t) = FVT(s) UNION FVT(t)`,
@@ -4414,7 +4420,12 @@ let FV_DIVIDES = Miz3_inline.prove
 |miz}));;
 
 let arith_prime,ARITH_PRIME =
-  OBJECTIFY [ARITH_DIVIDES] "arith_prime" prime_DELTA;;
+  (let miz3_definition,_ = OBJECTIFY [ARITH_DIVIDES] "arith_prime" prime_DELTA in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/definability.ml:438:16:ARITH_PRIME:0" {miz|forall v p. holds v (arith_prime p) <=> prime (termval v p)
+proof
+  let v be num->num;
+  let p be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_prime"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_DIVIDES])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (prime_DELTA)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_PRIME = Miz3_inline.prove
  (`!t. FV(arith_prime t) = FVT(t)`,
@@ -4424,7 +4435,14 @@ let FV_PRIME = Miz3_inline.prove
 |miz}));;
 
 let arith_primepow,ARITH_PRIMEPOW =
-  OBJECTIFY [ARITH_PRIME; ARITH_DIVIDES] "arith_primepow" primepow_DELTA;;
+  (let miz3_definition,_ = OBJECTIFY [ARITH_PRIME; ARITH_DIVIDES] "arith_primepow" primepow_DELTA in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/definability.ml:445:19:ARITH_PRIMEPOW:0" {miz|forall v p x.
+    holds v (arith_primepow p x) <=>
+    primepow (termval v p) (termval v x)
+proof
+  let v be num->num;
+  let p x be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_primepow"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_PRIME; ARITH_DIVIDES])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (primepow_DELTA)])) THEN REFL_TAC);
+|miz})));;
 
 let FV_PRIMEPOW = Miz3_inline.prove
  (`!s t. FV(arith_primepow s t) = FVT(s) UNION FVT(t)`,
@@ -4435,10 +4453,23 @@ let FV_PRIMEPOW = Miz3_inline.prove
 |miz}));;
 
 let arith_rtc,ARITH_RTC =
-  OBJECTIFY
+  (let miz3_definition,_ = OBJECTIFY
    [ARITH_PRIMEPOW;
     ASSUME `!v s t. holds v (R s t) <=> r (termval v s) (termval v t)`]
-   "arith_rtc" RTC_SIGMA;;
+   "arith_rtc" RTC_SIGMA in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/definability.ml:452:14:ARITH_RTC:0" {miz|parameter R be term->term->form;
+parameter r be num->num->bool;
+(forall v s t. holds v (R s t) <=> r (termval v s) (termval v t))
+==> (forall v x y.
+         holds v (arith_rtc R x y) <=>
+         RTC r (termval v x) (termval v y))
+proof
+  assume forall v s t. holds v (R s t) <=> r (termval v s) (termval v t) [hyp];
+  let v be num->num;
+  let x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_rtc"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_PRIMEPOW;
+ASSUME
+  (parse_term "!v s t. holds v (R s t) <=> r (termval v s) (termval v t)")])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (RTC_SIGMA)])) THEN REFL_TAC), hyp;
+|miz})));;
 
 let FV_RTC = Miz3_inline.prove
  (`!R. (!s t. FV(R s t) = FVT(s) UNION FVT(t))
@@ -4666,11 +4697,27 @@ parameter R be num->num->num->bool;
 |miz});;
 
 let arith_rtcp,ARITH_RTCP =
-  OBJECTIFY
+  (let miz3_definition,_ = OBJECTIFY
    [ARITH_PRIMEPOW;
     ASSUME `!v m s t. holds v (R m s t) <=>
                    r (termval v m) (termval v s) (termval v t)`]
-   "arith_rtcp" RTCP_SIGMA;;
+   "arith_rtcp" RTCP_SIGMA in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/definability.ml:490:15:ARITH_RTCP:0" {miz|parameter R be term->term->term->form;
+parameter r be num->num->num->bool;
+(forall v m s t.
+     holds v (R m s t) <=> r (termval v m) (termval v s) (termval v t))
+==> (forall v m x y.
+         holds v (arith_rtcp R m x y) <=>
+         RTCP r (termval v m) (termval v x) (termval v y))
+proof
+  assume forall v m s t.
+      holds v (R m s t) <=> r (termval v m) (termval v s) (termval v t) [hyp];
+  let v be num->num;
+  let m x y be term;
+qed by (CONV_TAC (LAND_CONV (REWRITE_CONV ([Miz3_import_facts.definition "arith_rtcp"; holds; HOLDS_FORMSUBST; TERMVAL_NUMERAL; ARITH_PAIR] @ ([ARITH_PRIMEPOW;
+ASSUME
+  (parse_term
+     "!v m s t. holds v (R m s t) <=>\n                   r (termval v m) (termval v s) (termval v t)")])) THENC REWRITE_CONV [termval; ARITH_EQ; o_THM; valmod] THENC GEN_REWRITE_CONV I [GSYM (RTCP_SIGMA)])) THEN REFL_TAC), hyp;
+|miz})));;
 
 let ARITH_RTC_PARAMETRIZED = (Miz3_inline.theorem "@binding:Arithmetic/definability.ml:497:4:ARITH_RTC_PARAMETRIZED:0" {miz|parameter R be term->term->term->form;
 parameter r be num->num->num->bool;

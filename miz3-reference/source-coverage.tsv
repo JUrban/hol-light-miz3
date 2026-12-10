@@ -66,12 +66,12 @@ file	checked_proof_bindings	observed_declarations	observed_unresolved_bindings	s
 100/triangular.ml	0	0	0		100/triangular=pending
 100/two_squares.ml	20	4	0	runs/corpus-main/171b7c9947ce5fc13575/loaded.tsv	100/two_squares=checked
 100/wilson.ml	6	0	0	runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/load-trace.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/loaded.tsv	100/wilson=checked
-Arithmetic/arithprov.ml	38	28	11	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/arithprov.ml=source load observed; binding coverage pending
-Arithmetic/definability.ml	30	12	5	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/definability.ml=source load observed; binding coverage pending
+Arithmetic/arithprov.ml	43	28	6	runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/loaded.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/arithprov.ml=source load observed; binding coverage pending
+Arithmetic/definability.ml	35	12	0	runs/repair-wave-116-arithmetic-objectification/objectification/loaded.tsv|runs/repair-wave-117-Arithmetic-OBJECTIFY/05fd0ddd1ce189822d56/loaded.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/definability.ml=source load observed; binding coverage pending
 Arithmetic/derived.ml	110	4	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/derived.ml=source load observed; binding coverage pending
 Arithmetic/fol.ml	53	25	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/fol.ml=source load observed; binding coverage pending
 Arithmetic/godel.ml	44	12	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/godel.ml=source load observed; binding coverage pending
-Arithmetic/make.ml	0	0	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	Arithmetic/make=selected bindings partial
+Arithmetic/make.ml	0	0	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	Arithmetic/make=selected bindings checked
 Arithmetic/pa.ml	0	0	0		source/Arithmetic/pa.ml=pending
 Arithmetic/sigmacomplete.ml	50	6	2	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/sigmacomplete.ml=source load observed; binding coverage pending
 Arithmetic/tarski.ml	24	14	0	runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	source/Arithmetic/tarski.ml=source load observed; binding coverage pending
@@ -183,7 +183,7 @@ Examples/mccarthy.ml	5	13	0	runs/corpus-repairs/c091d55cf9c612ca7089/loaded.tsv|
 Examples/miller_rabin.ml	19	2	0	runs/corpus-main/c38d2a2b32ba61d68056/load-trace.tsv|runs/corpus-main/c38d2a2b32ba61d68056/loaded.tsv	Examples/miller_rabin=checked
 Examples/misiurewicz.ml	0	0	0		Examples/misiurewicz=pending
 Examples/mizar.ml	0	4	0	runs/corpus-main/f6698f0ba6850838c440/loaded.tsv	Examples/mizar=checked
-Examples/multiwf.ml	31	10	0	runs/corpus-wide/57a2a0302d56817c9a58/loaded.tsv	Examples/multiwf=checked
+Examples/multiwf.ml	31	10	0	runs/corpus-wide/57a2a0302d56817c9a58/loaded.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	Examples/multiwf=checked
 Examples/padics.ml	0	0	0		Examples/padics=pending
 Examples/pell.ml	67	2	0	runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/load-trace.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/loaded.tsv	Examples/pell=checked
 Examples/polylog.ml	5	0	0	runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/loaded.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/load-trace.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/loaded.tsv|runs/repair-wave-96-ordered-binders/ordered-binders/loaded.tsv	Library/analysis-transc=checked
@@ -191,7 +191,7 @@ Examples/prog.ml	53	26	0	runs/corpus-main/7bb4488dfeebe79f482e/loaded.tsv|runs/r
 Examples/prover9.ml	11	0	0	runs/corpus-prover9/621f15f681dd1f1cf094/loaded.tsv|runs/repair-wave-05-prover9/621f15f681dd1f1cf094/loaded.tsv	Examples/prover9=checked
 Examples/pseudoprime.ml	0	0	0		Examples/pseudoprime=pending
 Examples/rectypes.ml	0	40	0	runs/repair-wave-52-rectypes-original/8835f10f96c1c91dae9c/loaded.tsv	Examples/rectypes=checked
-Examples/reduct.ml	32	9	0	runs/corpus-main/9e3a084111e5188db069/loaded.tsv|runs/corpus-main/eda4b8fcd5b1a22670ab/loaded.tsv	Library/rstc-reduct=checked
+Examples/reduct.ml	32	9	0	runs/corpus-main/9e3a084111e5188db069/loaded.tsv|runs/corpus-main/eda4b8fcd5b1a22670ab/loaded.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	Library/rstc-reduct=checked
 Examples/safetyliveness.ml	3	2	0	runs/corpus/d9dddce928c5f6e9f91f/loaded.tsv	Examples/safetyliveness=checked
 Examples/schnirelmann.ml	32	3	0	runs/corpus-main/ae00ee351ca3c7e3d48c/load-trace.tsv|runs/corpus-main/ae00ee351ca3c7e3d48c/loaded.tsv	Examples/schnirelmann=checked
 Examples/solovay.ml	0	0	0		Examples/solovay=pending
@@ -353,32 +353,32 @@ Library/q.ml	0	0	0		Library/q=checked
 Library/rabin_test.ml	0	0	0		Library/rabin_test=pending
 Library/records.ml	0	0	0	runs/repair-wave-43-small-developments/c4f0f80deb5341be2b1f/load-trace.tsv|runs/repair-wave-43-small-developments/c4f0f80deb5341be2b1f/loaded.tsv	source/Library/records.ml=checked
 Library/ringtheory.ml	0	0	0		Library/ringtheory=pending
-Library/rstc.ml	119	15	0	runs/corpus-main/180de86921243ed4933b/load-trace.tsv|runs/corpus-main/180de86921243ed4933b/loaded.tsv|runs/corpus-main/221f52f4dde5de657136/load-trace.tsv|runs/corpus-main/221f52f4dde5de657136/loaded.tsv|runs/corpus-main/9e3a084111e5188db069/loaded.tsv|runs/corpus-main/eda4b8fcd5b1a22670ab/loaded.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/load-trace.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/loaded.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/load-trace.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/loaded.tsv|runs/repair-wave-79-Library-rstc/9ef789ec9b6c4612ab1e/loaded.tsv|runs/repair-wave-82-Library-rstc/9ef789ec9b6c4612ab1e/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	Library/rstc-reduct=checked
+Library/rstc.ml	119	15	0	runs/corpus-main/180de86921243ed4933b/load-trace.tsv|runs/corpus-main/180de86921243ed4933b/loaded.tsv|runs/corpus-main/221f52f4dde5de657136/load-trace.tsv|runs/corpus-main/221f52f4dde5de657136/loaded.tsv|runs/corpus-main/9e3a084111e5188db069/loaded.tsv|runs/corpus-main/eda4b8fcd5b1a22670ab/loaded.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/load-trace.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/loaded.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/load-trace.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/loaded.tsv|runs/repair-wave-79-Library-rstc/9ef789ec9b6c4612ab1e/loaded.tsv|runs/repair-wave-82-Library-rstc/9ef789ec9b6c4612ab1e/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/load-trace.tsv|runs/repair-wave-94-arithmetic-independent/arithmetic-independent/loaded.tsv	Library/rstc-reduct=checked
 Library/symmetric_group.ml	0	0	0		Library/symmetric_group=pending
 Library/tactician_light.ml	0	0	0		source/Library/tactician_light.ml=pending
 Library/transc.ml	312	20	0	runs/corpus-main/7417988b8ba925ecdc41/load-trace.tsv|runs/corpus-main/7417988b8ba925ecdc41/loaded.tsv|runs/repair-wave-08-anonymous/b45414764ba308e02c9a/load-trace.tsv|runs/repair-wave-08-anonymous/b45414764ba308e02c9a/loaded.tsv|runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/loaded.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/load-trace.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/loaded.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/load-trace.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/loaded.tsv|runs/repair-wave-41-irrat2/17ff831971afec0fa653/load-trace.tsv|runs/repair-wave-41-irrat2/17ff831971afec0fa653/loaded.tsv|runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/load-trace.tsv|runs/repair-wave-58-shared-analysis/983137dfef5e9e2b632b/loaded.tsv|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/loaded.tsv|runs/repair-wave-81-complex-early-checker/cc0f8dd18f9676ae1e32/load-trace.tsv|runs/repair-wave-81-complex-early-checker/cc0f8dd18f9676ae1e32/loaded.tsv|runs/repair-wave-88-complex-transc-prefix/complex-transc-source/loaded.tsv|runs/repair-wave-96-ordered-binders/ordered-binders/loaded.tsv	Library/analysis-transc=checked
-Library/wo.ml	146	13	0	runs/corpus-long/3dcda34cf92249c1132c/loaded.tsv|runs/corpus-main/24f8a39e30b540e03dd0/loaded.tsv|runs/corpus-main/5896c0de00fae63c9dc2/load-trace.tsv|runs/corpus-main/5896c0de00fae63c9dc2/loaded.tsv|runs/corpus-main/5f5730bea79e7b5d09ea/load-trace.tsv|runs/corpus-main/5f5730bea79e7b5d09ea/loaded.tsv|runs/corpus-main/ae00ee351ca3c7e3d48c/load-trace.tsv|runs/corpus-main/ae00ee351ca3c7e3d48c/loaded.tsv|runs/corpus-main/f191dc45470092447a60/load-trace.tsv|runs/corpus-main/f191dc45470092447a60/loaded.tsv|runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/load-trace.tsv|runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/loaded.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/load-trace.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/loaded.tsv|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/load-trace.tsv|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/loaded.tsv	Library/wo=checked
+Library/wo.ml	146	13	0	runs/corpus-long/3dcda34cf92249c1132c/loaded.tsv|runs/corpus-main/24f8a39e30b540e03dd0/loaded.tsv|runs/corpus-main/5896c0de00fae63c9dc2/load-trace.tsv|runs/corpus-main/5896c0de00fae63c9dc2/loaded.tsv|runs/corpus-main/5f5730bea79e7b5d09ea/load-trace.tsv|runs/corpus-main/5f5730bea79e7b5d09ea/loaded.tsv|runs/corpus-main/ae00ee351ca3c7e3d48c/load-trace.tsv|runs/corpus-main/ae00ee351ca3c7e3d48c/loaded.tsv|runs/corpus-main/f191dc45470092447a60/load-trace.tsv|runs/corpus-main/f191dc45470092447a60/loaded.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv|runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/load-trace.tsv|runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/loaded.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/load-trace.tsv|runs/repair-wave-70-frozen-corpus/63852ef5d1180f787139/loaded.tsv|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/load-trace.tsv|runs/repair-wave-70-frozen-corpus/83617460ce9de2b48b45/loaded.tsv	Library/wo=checked
 Library/word_automata.ml	18	1	0	runs/corpus-main/180de86921243ed4933b/load-trace.tsv|runs/corpus-main/180de86921243ed4933b/loaded.tsv|runs/corpus-main/221f52f4dde5de657136/load-trace.tsv|runs/corpus-main/221f52f4dde5de657136/loaded.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/load-trace.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/loaded.tsv	Library/word_automata=checked
 Library/words.ml	796	84	0	runs/corpus-main/0705bafb8b6893d4041a/load-trace.tsv|runs/corpus-main/0705bafb8b6893d4041a/loaded.tsv|runs/corpus-main/180de86921243ed4933b/load-trace.tsv|runs/corpus-main/180de86921243ed4933b/loaded.tsv|runs/corpus-main/221f52f4dde5de657136/load-trace.tsv|runs/corpus-main/221f52f4dde5de657136/loaded.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/load-trace.tsv|runs/repair-wave-08-anonymous/180de86921243ed4933b/loaded.tsv|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/load-trace.tsv|runs/repair-wave-70-frozen-corpus/16d6d56e9687b090bca4/loaded.tsv	Library/words=checked
-Logic/birkhoff.ml	0	0	0		source/Logic/birkhoff.ml=pending
-Logic/canon.ml	0	0	0		source/Logic/canon.ml=pending
-Logic/fol.ml	0	0	0		source/Logic/fol.ml=pending
-Logic/fol_prop.ml	0	0	0		source/Logic/fol_prop.ml=pending
-Logic/fole.ml	0	0	0		source/Logic/fole.ml=pending
-Logic/given.ml	0	0	0		source/Logic/given.ml=pending
-Logic/givensem.ml	0	0	0		source/Logic/givensem.ml=pending
-Logic/herbrand.ml	0	0	0		source/Logic/herbrand.ml=pending
-Logic/linear.ml	0	0	0		source/Logic/linear.ml=pending
-Logic/lpo.ml	0	0	0		source/Logic/lpo.ml=pending
-Logic/make.ml	0	0	0		Logic/make=pending
-Logic/positive.ml	0	0	0		source/Logic/positive.ml=pending
-Logic/prenex.ml	0	0	0		source/Logic/prenex.ml=pending
-Logic/prolog.ml	0	0	0		source/Logic/prolog.ml=pending
-Logic/resolution.ml	0	0	0		source/Logic/resolution.ml=pending
-Logic/skolem.ml	0	0	0		source/Logic/skolem.ml=pending
-Logic/support.ml	0	0	0		source/Logic/support.ml=pending
-Logic/trs.ml	0	0	0		source/Logic/trs.ml=pending
-Logic/unif.ml	0	0	0		source/Logic/unif.ml=pending
+Logic/birkhoff.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	source/Logic/birkhoff.ml=source load observed; binding coverage pending
+Logic/canon.ml	28	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/canon.ml=source load observed; binding coverage pending
+Logic/fol.ml	62	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/fol.ml=source load observed; binding coverage pending
+Logic/fol_prop.ml	16	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/fol_prop.ml=source load observed; binding coverage pending
+Logic/fole.ml	49	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/fole.ml=source load observed; binding coverage pending
+Logic/given.ml	48	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/given.ml=source load observed; binding coverage pending
+Logic/givensem.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	source/Logic/givensem.ml=source load observed; binding coverage pending
+Logic/herbrand.ml	13	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/herbrand.ml=source load observed; binding coverage pending
+Logic/linear.ml	3	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/linear.ml=source load observed; binding coverage pending
+Logic/lpo.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	source/Logic/lpo.ml=source load observed; binding coverage pending
+Logic/make.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	Logic/make=selected bindings checked
+Logic/positive.ml	3	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/positive.ml=source load observed; binding coverage pending
+Logic/prenex.ml	33	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/prenex.ml=source load observed; binding coverage pending
+Logic/prolog.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	source/Logic/prolog.ml=source load observed; binding coverage pending
+Logic/resolution.ml	32	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/resolution.ml=source load observed; binding coverage pending
+Logic/skolem.ml	31	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/skolem.ml=source load observed; binding coverage pending
+Logic/support.ml	0	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv	source/Logic/support.ml=source load observed; binding coverage pending
+Logic/trs.ml	1	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/trs.ml=source load observed; binding coverage pending
+Logic/unif.ml	63	0	0	runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/load-trace.tsv|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/loaded.tsv	source/Logic/unif.ml=source load observed; binding coverage pending
 Minisat/dimacs_tools.ml	0	0	0	runs/corpus-main/059201f49c3c8ee6b20f/load-trace.tsv|runs/corpus-main/059201f49c3c8ee6b20f/loaded.tsv|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/load-trace.tsv	source/Minisat/dimacs_tools.ml=loaded as dependency
 Minisat/make.ml	0	0	0	runs/corpus-main/059201f49c3c8ee6b20f/load-trace.tsv|runs/corpus-main/059201f49c3c8ee6b20f/loaded.tsv|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/load-trace.tsv|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/loaded.tsv	Minisat/make-test=checked
 Minisat/minisat_parse.ml	0	0	0	runs/corpus-main/059201f49c3c8ee6b20f/load-trace.tsv|runs/corpus-main/059201f49c3c8ee6b20f/loaded.tsv|runs/repair-wave-23-Minisat/059201f49c3c8ee6b20f/load-trace.tsv	source/Minisat/minisat_parse.ml=loaded as dependency
@@ -498,7 +498,7 @@ Rqe/condense_thms.ml	5	0	1	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa5
 Rqe/dedmatrix.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/dedmatrix.ml=loaded as dependency
 Rqe/dedmatrix_thms.ml	0	0	13	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/dedmatrix_thms.ml=source load observed; binding coverage pending
 Rqe/defs.ml	5	6	1	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv|runs/repair-wave-86-rqe-testform/rqe-source-prefix/loaded.tsv	source/Rqe/defs.ml=source load observed; binding coverage pending
-Rqe/examples.ml	0	0	0		source/Rqe/examples.ml=pending
+Rqe/examples.ml	0	0	0		source/Rqe/examples.ml=source load timeout
 Rqe/inferisign.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/inferisign.ml=loaded as dependency
 Rqe/inferisign_thms.ml	0	0	16	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/inferisign_thms.ml=source load observed; binding coverage pending
 Rqe/inferpsign.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/inferpsign.ml=loaded as dependency
@@ -506,7 +506,7 @@ Rqe/inferpsign_thms.ml	1	0	8	runs/repair-wave-69-frozen-shared-analysis/bc21ae9f
 Rqe/lift_qelim.ml	2	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv|runs/repair-wave-86-rqe-testform/rqe-source-prefix/loaded.tsv	source/Rqe/lift_qelim.ml=loaded as dependency
 Rqe/list_rewrites.ml	0	0	1	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv|runs/repair-wave-86-rqe-testform/rqe-source-prefix/loaded.tsv	source/Rqe/list_rewrites.ml=source load observed; binding coverage pending
 Rqe/main_thms.ml	7	0	16	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/main_thms.ml=source load observed; binding coverage pending
-Rqe/make.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	Rqe/make=partial|source/Rqe/examples.ml=pending
+Rqe/make.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	Rqe/make=partial|source/Rqe/examples.ml=source load timeout
 Rqe/matinsert.ml	0	0	0	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/matinsert.ml=loaded as dependency
 Rqe/matinsert_thms.ml	0	0	1	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv	source/Rqe/matinsert_thms.ml=source load observed; binding coverage pending
 Rqe/num_calc_simp.ml	0	0	0	runs/repair-wave-101-jordan-written-candidates/original-prefix-through-metric-spaces/loaded.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/load-trace.tsv|runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/loaded.tsv|runs/repair-wave-86-rqe-testform/rqe-source-prefix/loaded.tsv|runs/repair-wave-96-ordered-binders/ordered-binders/loaded.tsv	source/Rqe/num_calc_simp.ml=loaded as dependency
@@ -575,7 +575,7 @@ WZ/make.ml	0	0	0		WZ/make=pending
 WZ/maxima.ml	0	0	0		source/WZ/maxima.ml=pending
 WZ/nonexamples.ml	0	0	0		source/WZ/nonexamples.ml=pending
 WZ/wz.ml	0	0	0		source/WZ/wz.ml=pending
-arith.ml	249	16	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	
+arith.ml	249	16	0	runs/repair-wave-102-conditional-branches/conditional-branches/loaded.tsv|runs/repair-wave-110-bootstrap-presentations/1e21308615a85a0e2728/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-90-compound-premises/compound-premises/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/arith.ml=checked
 basics.ml	0	0	0		
 bignum_num.ml	0	0	0		
 bignum_zarith.ml	0	0	0		
@@ -584,7 +584,7 @@ calc_int.ml	24	0	0
 calc_num.ml	26	0	0		
 calc_rat.ml	30	1	0		
 canon.ml	4	0	0		
-cart.ml	90	17	0	runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	
+cart.ml	90	17	0	runs/repair-wave-110-bootstrap-presentations/53d2429864752a9416a3/loaded.tsv|runs/repair-wave-80-structured-core-proofs/structured-core-proofs/loaded.tsv|runs/repair-wave-92-flat-core/flat-core/loaded.tsv	core/cart.ml=checked
 class.ml	44	3	0		
 compute.ml	0	0	0		
 database.ml	0	0	0		
@@ -638,7 +638,7 @@ miz3/miz3_of_hol.ml	0	0	0		source/miz3/miz3_of_hol.ml=Miz3 implementation or tes
 miz3/test.ml	0	0	0		miz3/make-test=pending|miz3/make-test=pending
 nets.ml	0	0	0		
 normalizer.ml	2	0	0		
-nums.ml	12	12	0	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/loaded.tsv	core/nums.ml=checked
+nums.ml	12	12	0	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/loaded.tsv|runs/repair-wave-118-forward-premises/forward-premises/loaded.tsv|runs/repair-wave-123-historical-forward-premises/forward-premises/loaded.tsv	core/nums.ml=checked
 pa_j/pa_j_3.07.ml	0	0	0		source/pa_j/pa_j_3.07.ml=HOL implementation or alternate kernel
 pa_j/pa_j_3.08.ml	0	0	0		source/pa_j/pa_j_3.08.ml=HOL implementation or alternate kernel
 pa_j/pa_j_3.09.ml	0	0	0		source/pa_j/pa_j_3.09.ml=HOL implementation or alternate kernel
@@ -675,4 +675,4 @@ update_database/update_database_4.14.ml	0	0	0		source/update_database/update_dat
 update_database/update_database_4.ml	0	0	0		source/update_database/update_database_4.ml=HOL implementation or alternate kernel
 update_database/update_database_5.4.ml	0	0	0		source/update_database/update_database_5.4.ml=HOL implementation or alternate kernel
 update_database/update_database_5.ml	0	0	0		source/update_database/update_database_5.ml=HOL implementation or alternate kernel
-wf.ml	29	2	0		
+wf.ml	29	2	0	runs/repair-wave-110-bootstrap-presentations/286395f6d4a1570e6632/loaded.tsv|runs/repair-wave-118-forward-premises/forward-premises/loaded.tsv|runs/repair-wave-123-historical-forward-premises/forward-premises/loaded.tsv	core/wf.ml=checked

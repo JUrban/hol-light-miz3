@@ -15,15 +15,12 @@ let NUMBER_OF_COMBINATIONS = Miz3_inline.prove
   ("@binding:100/combinations.ml:11:4:NUMBER_OF_COMBINATIONS:0", {miz|!(n:num) (m:num) (s:A->bool). (s HAS_SIZE n ==> {t | t SUBSET s /\ t HAS_SIZE m} HAS_SIZE binom (n,m)) by MATCH_ACCEPT_TAC HAS_SIZE_RESTRICTED_POWERSET;
 |miz}));;
 
-let NUMBER_OF_COMBINATIONS_EXPLICIT = Miz3_inline.prove
+let NUMBER_OF_COMBINATIONS_EXPLICIT = Miz3_inline.prove_block
  (`!n m s:A->bool.
         s HAS_SIZE n
         ==> {t | t SUBSET s /\ t HAS_SIZE m} HAS_SIZE
             (if n < m then 0 else FACT(n) DIV (FACT(m) * FACT(n - m)))`,
-  ("@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0", {miz|!(n:num) (m:num) (s:A->bool). (s HAS_SIZE n
-==> {t | t SUBSET s /\ t HAS_SIZE m} HAS_SIZE
-    (if n < m then 0 else FACT n DIV (FACT m * FACT (n - m))))
-proof
+  ("@binding:100/combinations.ml:17:4:NUMBER_OF_COMBINATIONS_EXPLICIT:0", {miz|proof
   let n m be num;
   let s be A->bool;
   ((((==>) :bool->bool->bool)

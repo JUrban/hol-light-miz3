@@ -7,10 +7,9 @@ let binom = define
    (!k. binom(0,SUC(k)) = 0) /\
    (!n k. binom(SUC(n),SUC(k)) = binom(n,SUC(k)) + binom(n,k))`;;
 
-let BINOM_0 = Miz3_inline.prove
+let BINOM_0 = Miz3_inline.prove_block
  (`!n. binom(0,n) = if n = 0 then 1 else 0`,
-  ("@binding:Library/binomial.ml:10:4:BINOM_0:0", {miz|forall n. binom (0,n) = (if n = 0 then 1 else 0)
-proof
+  ("@binding:Library/binomial.ml:10:4:BINOM_0:0", {miz|proof
   binom (0,0) = (if 0 = 0 then 1 else 0) [base] by REWRITE_TAC [binom; NOT_SUC];
   now [step]
     let n be num;
@@ -19,10 +18,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let BINOM_LT = Miz3_inline.prove
+let BINOM_LT = Miz3_inline.prove_block
  (`!n k. n < k ==> binom(n,k) = 0`,
-  ("@binding:Library/binomial.ml:14:4:BINOM_LT:0", {miz|forall n k. n < k ==> binom (n,k) = 0
-proof
+  ("@binding:Library/binomial.ml:14:4:BINOM_LT:0", {miz|proof
   forall k. 0 < k ==> binom (0,k) = 0 [base]
   proof
     0 < 0 ==> binom (0,0) = 0 [base2] by REWRITE_TAC [binom; ARITH; LT_SUC; LT];
@@ -47,10 +45,9 @@ proof
 qed by INDUCT_TAC, base, step2;
 |miz}));;
 
-let BINOM_REFL = Miz3_inline.prove
+let BINOM_REFL = Miz3_inline.prove_block
  (`!n. binom(n,n) = 1`,
-  ("@binding:Library/binomial.ml:19:4:BINOM_REFL:0", {miz|forall n. binom (n,n) = 1
-proof
+  ("@binding:Library/binomial.ml:19:4:BINOM_REFL:0", {miz|proof
   binom (0,0) = 1 [base] by ASM_SIMP_TAC [binom; BINOM_LT; LT; ARITH];
   now [step]
     let n be num;
@@ -60,10 +57,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let BINOM_1 = Miz3_inline.prove
+let BINOM_1 = Miz3_inline.prove_block
  (`!n. binom(n,1) = n`,
-  ("@binding:Library/binomial.ml:23:4:BINOM_1:0", {miz|forall n. binom (n,1) = n
-proof
+  ("@binding:Library/binomial.ml:23:4:BINOM_1:0", {miz|proof
   forall n. binom (n,SUC 0) = n [sufficient]
   proof
     binom (0,SUC 0) = 0 [base] by ASM_REWRITE_TAC [binom];
@@ -240,10 +236,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
 |miz}));;
 
-let BINOM_EQ_0 = Miz3_inline.prove
+let BINOM_EQ_0 = Miz3_inline.prove_block
  (`!n k. binom(n,k) = 0 <=> n < k`,
-  ("@binding:Library/binomial.ml:35:4:BINOM_EQ_0:0", {miz|forall n k. binom (n,k) = 0 <=> n < k
-proof
+  ("@binding:Library/binomial.ml:35:4:BINOM_EQ_0:0", {miz|proof
   let n k be num;
   binom (n,k) = 0 ==> n < k [forward]
   proof
@@ -271,10 +266,9 @@ proof
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let BINOM_PENULT = Miz3_inline.prove
+let BINOM_PENULT = Miz3_inline.prove_block
  (`!n. binom(SUC n,n) = SUC n`,
-  ("@binding:Library/binomial.ml:44:4:BINOM_PENULT:0", {miz|forall n. binom (SUC n,n) = SUC n
-proof
+  ("@binding:Library/binomial.ml:44:4:BINOM_PENULT:0", {miz|proof
   binom (SUC 0,0) = SUC 0 [base] by ASM_REWRITE_TAC [binom; ONE; BINOM_REFL];
   now [step]
     let n be num;
@@ -289,10 +283,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let BINOM_GE_TOP = Miz3_inline.prove
+let BINOM_GE_TOP = Miz3_inline.prove_block
  (`!m n. 1 <= m /\ m < n ==> n <= binom(n,m)`,
-  ("@binding:Library/binomial.ml:50:4:BINOM_GE_TOP:0", {miz|forall m n. 1 <= m /\ m < n ==> n <= binom (n,m)
-proof
+  ("@binding:Library/binomial.ml:50:4:BINOM_GE_TOP:0", {miz|proof
   forall n. 1 <= 0 /\ 0 < n ==> n <= binom (n,0) [base]
   proof
     1 <= 0 /\ 0 < 0 ==> 0 <= binom (0,0) [base2] by (REWRITE_TAC [binom] THEN CONV_TAC NUM_REDUCE_CONV);
@@ -1524,13 +1517,10 @@ qed by REWRITE_TAC [FINITE_HAS_SIZE], sufficient;
 (* Binomial expansion.                                                       *)
 (* ------------------------------------------------------------------------- *)
 
-let BINOMIAL_THEOREM = Miz3_inline.prove
+let BINOMIAL_THEOREM = Miz3_inline.prove_block
  (`!n x y.
       (x + y) EXP n = nsum(0..n) (\k. binom(n,k) * x EXP k * y EXP (n - k))`,
-  ("@binding:Library/binomial.ml:151:4:BINOMIAL_THEOREM:0", {miz|forall n x y.
-    (x + y) EXP n =
-    nsum (0..n) (\k. binom (n,k) * x EXP k * y EXP (n - k))
-proof
+  ("@binding:Library/binomial.ml:151:4:BINOMIAL_THEOREM:0", {miz|proof
   forall x y.
       (x + y) EXP 0 =
       nsum (0..0) (\k. binom (0,k) * x EXP k * y EXP (0 - k)) [base]
@@ -1626,13 +1616,10 @@ qed by INDUCT_TAC, base, step;
 (* Same thing for the reals.                                                 *)
 (* ------------------------------------------------------------------------- *)
 
-let REAL_BINOMIAL_THEOREM = Miz3_inline.prove
+let REAL_BINOMIAL_THEOREM = Miz3_inline.prove_block
  (`!n x y.
      (x + y) pow n = sum(0..n) (\k. &(binom(n,k)) * x pow k * y pow (n - k))`,
-  ("@binding:Library/binomial.ml:172:4:REAL_BINOMIAL_THEOREM:0", {miz|forall n x y.
-    (x + y) pow n =
-    sum (0..n) (\k. &(binom (n,k)) * x pow k * y pow (n - k))
-proof
+  ("@binding:Library/binomial.ml:172:4:REAL_BINOMIAL_THEOREM:0", {miz|proof
   forall x y.
       (x + y) pow 0 =
       sum (0..0) (\k. &(binom (0,k)) * x pow k * y pow (0 - k)) [base]
@@ -1744,13 +1731,11 @@ qed by INDUCT_TAC, base, step;
 (* More direct stepping theorems over the reals.                             *)
 (* ------------------------------------------------------------------------- *)
 
-let BINOM_TOP_STEP_REAL = Miz3_inline.prove
+let BINOM_TOP_STEP_REAL = Miz3_inline.prove_block
  (`!n k. &(binom(n + 1,k)):real =
            if k = n + 1 then &1
            else (&n + &1) / (&n + &1 - &k) * &(binom(n,k))`,
-  ("@binding:Library/binomial.ml:194:4:BINOM_TOP_STEP_REAL:0", {miz|!(n:num) (k:num). (&(binom (n + 1,k)) =
-(if k = n + 1 then &1 else (&n + &1) / (&n + &1 - &k) * &(binom (n,k))))
-proof
+  ("@binding:Library/binomial.ml:194:4:BINOM_TOP_STEP_REAL:0", {miz|proof
   let n k be num;
   now [first]
     assume k = n + 1 [hyp];
@@ -1793,10 +1778,9 @@ proof
 qed by COND_CASES_TAC, first, second;
 |miz}));;
 
-let BINOM_BOTTOM_STEP_REAL = Miz3_inline.prove
+let BINOM_BOTTOM_STEP_REAL = Miz3_inline.prove_block
  (`!n k. &(binom(n,k+1)):real = (&n - &k) / (&k + &1) * &(binom(n,k))`,
-  ("@binding:Library/binomial.ml:208:4:BINOM_BOTTOM_STEP_REAL:0", {miz|forall n k. &(binom (n,k + 1)) = (&n - &k) / (&k + &1) * &(binom (n,k))
-proof
+  ("@binding:Library/binomial.ml:208:4:BINOM_BOTTOM_STEP_REAL:0", {miz|proof
   let n k be num;
   now [first]
     assume n < k [hyp];
@@ -1818,13 +1802,11 @@ proof
 qed by DISJ_CASES_TAC (ARITH_RULE (parse_term "n:num < k \\/ k <= n")), first, second;
 |miz}));;
 
-let REAL_OF_NUM_BINOM = Miz3_inline.prove
+let REAL_OF_NUM_BINOM = Miz3_inline.prove_block
  (`!n k. &(binom(n,k)):real =
              if k <= n then &(FACT n) / (&(FACT(n - k)) * &(FACT k))
              else &0`,
-  ("@binding:Library/binomial.ml:217:4:REAL_OF_NUM_BINOM:0", {miz|!(n:num) (k:num). (&(binom (n,k)) =
-(if k <= n then &(FACT n) / (&(FACT (n - k)) * &(FACT k)) else &0))
-proof
+  ("@binding:Library/binomial.ml:217:4:REAL_OF_NUM_BINOM:0", {miz|proof
   let n k be num;
   now [first]
     assume k <= n [hyp];
@@ -2084,20 +2066,17 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [BINOM_TOP_STEP_REAL; BINOM_BOTTOM_STEP_REAL]),2;
 |miz}));;
 
-let BINOM_BOTH_STEP = Miz3_inline.prove
+let BINOM_BOTH_STEP = Miz3_inline.prove_block
  (`!p k. (k + 1) * binom(p + 1,k + 1) = (p + 1) * binom(p,k)`,
-  ("@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0", {miz|forall p k. (k + 1) * binom (p + 1,k + 1) = (p + 1) * binom (p,k)
-proof
+  ("@binding:Library/binomial.ml:240:4:BINOM_BOTH_STEP:0", {miz|proof
   forall p k.
       &(k + 1) * &(binom (p + 1,k + 1)) = &(p + 1) * &(binom (p,k)) [sufficient] by (REWRITE_TAC [BINOM_BOTH_STEP_REAL; GSYM REAL_OF_NUM_ADD] THEN CONV_TAC REAL_FIELD);
 qed by REWRITE_TAC [GSYM REAL_OF_NUM_EQ; GSYM REAL_OF_NUM_MUL], sufficient;
 |miz}));;
 
-let BINOM_BOTH_STEP_DOWN = Miz3_inline.prove
+let BINOM_BOTH_STEP_DOWN = Miz3_inline.prove_block
  (`!p k. (k = 0 ==> p = 0) ==> k * binom(p,k) = p * binom(p - 1,k - 1)`,
-  ("@binding:Library/binomial.ml:246:4:BINOM_BOTH_STEP_DOWN:0", {miz|forall p k.
-    (k = 0 ==> p = 0) ==> k * binom (p,k) = p * binom (p - 1,k - 1)
-proof
+  ("@binding:Library/binomial.ml:246:4:BINOM_BOTH_STEP_DOWN:0", {miz|proof
   (0 = 0 ==> 0 = 0) ==> 0 * binom (0,0) = 0 * binom (0 - 1,0 - 1) [branch] by SIMP_TAC [BINOM_LT; LT_0; LT_REFL; ARITH];
   now [branch2]
     let k be num;
@@ -2121,13 +2100,11 @@ proof
 qed by REPEAT INDUCT_TAC, branch, branch2, branch3, branch4;
 |miz}));;
 
-let BINOM = Miz3_inline.prove
+let BINOM = Miz3_inline.prove_block
  (`!n k. binom(n,k) =
             if k <= n then FACT(n) DIV (FACT(n - k) * FACT(k))
             else 0`,
-  ("@binding:Library/binomial.ml:253:4:BINOM:0", {miz|!(n:num) (k:num). (binom (n,k) =
-(if k <= n then FACT n DIV (FACT (n - k) * FACT k) else 0))
-proof
+  ("@binding:Library/binomial.ml:253:4:BINOM:0", {miz|proof
   let n k be num;
   now [first]
     assume k <= n [hyp];
@@ -2227,10 +2204,9 @@ let DIVIDES_COPRIME_BINOM = Miz3_inline.prove
   NUMBER_RULE (parse_term "coprime(n,k) <=> gcd(n,k) = 1")];
 |miz}));;
 
-let DIVIDES_PRIME_BINOM = Miz3_inline.prove
+let DIVIDES_PRIME_BINOM = Miz3_inline.prove_block
  (`!n p. prime p /\ 0 < n /\ n < p ==> p divides binom(p,n)`,
-  ("@binding:Library/binomial.ml:278:4:DIVIDES_PRIME_BINOM:0", {miz|forall n p. prime p /\ 0 < n /\ n < p ==> p divides binom (p,n)
-proof
+  ("@binding:Library/binomial.ml:278:4:DIVIDES_PRIME_BINOM:0", {miz|proof
   let n p be num;
   assume prime p /\ 0 < n /\ n < p [hyp];
   coprime (p,n) [sufficient]
@@ -2248,10 +2224,9 @@ qed by MATCH_MP_TAC DIVIDES_COPRIME_BINOM, sufficient;
 (* Additional lemmas.                                                        *)
 (* ------------------------------------------------------------------------- *)
 
-let BINOM_SYM = Miz3_inline.prove
+let BINOM_SYM = Miz3_inline.prove_block
  (`!n k. binom(n,n-k) = if k <= n then binom(n,k) else 1`,
-  ("@binding:Library/binomial.ml:289:4:BINOM_SYM:0", {miz|forall n k. binom (n,n - k) = (if k <= n then binom (n,k) else 1)
-proof
+  ("@binding:Library/binomial.ml:289:4:BINOM_SYM:0", {miz|proof
   let n k be num;
   now [first]
     assume k <= n [hyp];
@@ -2709,21 +2684,14 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let APPELL_SEQUENCE = Miz3_inline.prove
+let APPELL_SEQUENCE = Miz3_inline.prove_block
  (`!c n x y. sum (0..n)
                (\k.  &(binom(n,k)) *
                      sum(0..k)
                         (\l. &(binom(k,l)) * c l * x pow (k - l)) *
                      y pow (n - k)) =
            sum (0..n) (\k. &(binom(n,k)) * c k * (x + y) pow (n - k))`,
-  ("@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0", {miz|forall c n x y.
-    sum (0..n)
-    (\k.
-         &(binom (n,k)) *
-         sum (0..k) (\l. &(binom (k,l)) * c l * x pow (k - l)) *
-         y pow (n - k)) =
-    sum (0..n) (\k. &(binom (n,k)) * c k * (x + y) pow (n - k))
-proof
+  ("@binding:Library/binomial.ml:316:4:APPELL_SEQUENCE:0", {miz|proof
   let c be num->real;
   let n be num;
   let x y be real;
@@ -3407,16 +3375,11 @@ qed by REWRITE_TAC [REAL_BINOMIAL_THEOREM], sufficient;
 (* ------------------------------------------------------------------------- *)
 
 let NUM_BINOM_CONV =
-  let pth_step = Miz3_inline.prove
+  let pth_step = Miz3_inline.prove_block
    (`binom(n,k) = y
      ==> k <= n
          ==> (SUC n) * y = ((n + 1) - k) * x ==> binom(SUC n,k) = x`,
-    ("@binding:Library/binomial.ml:344:17:__miz3_local_16659:0", {miz|parameter y n k x be num;
-binom (n,k) = y
-==> k <= n
-==> SUC n * y = ((n + 1) - k) * x
-==> binom (SUC n,k) = x
-proof
+    ("@binding:Library/binomial.ml:344:17:__miz3_local_16659:0", {miz|proof
   k <= n
   ==> SUC n * binom (n,k) = ((n + 1) - k) * x
   ==> binom (SUC n,k) = x [sufficient] by (REWRITE_TAC [ADD1; GSYM BINOM_TOP_STEP; EQ_MULT_LCANCEL; SUB_EQ_0] THEN ARITH_TAC);

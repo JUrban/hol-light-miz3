@@ -13,30 +13,356 @@ let TRS_RULES,TRS_INDUCT,TRS_CASES = new_inductive_definition
 (* Nice general result justfying both deletion and right-simplification.     *)
 (* ------------------------------------------------------------------------- *)
 
-let CONVERGENT_MODIFY_LEMMA = prove
+let CONVERGENT_MODIFY_LEMMA = Miz3_inline.prove
  (`!R S. SN R /\
          CR(RTC R) /\
          (!x y. S x y ==> TC R x y) /\
          (!x y. R x y ==> ?y'. S x y')
          ==> !y:A. NORMAL(R) y ==> !x. RTC R x y ==> RTC S x y`,
-  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[GSYM SN_TC] THEN
-  REWRITE_TAC[SN_NOETHERIAN] THEN STRIP_TAC THEN
-  GEN_TAC THEN REWRITE_TAC[NORMAL; NOT_EXISTS_THM] THEN DISCH_TAC THEN
-  FIRST_ASSUM MATCH_MP_TAC THEN X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-  GEN_REWRITE_TAC LAND_CONV [RTC_CASES_R] THEN
-  DISCH_THEN(DISJ_CASES_THEN2 SUBST1_TAC MP_TAC) THEN
-  REWRITE_TAC[RTC_REFL] THEN
-  DISCH_THEN(X_CHOOSE_THEN `u:A` STRIP_ASSUME_TAC) THEN
-  UNDISCH_TAC `!x:A y:A. R x y ==> (?y':A. S x y')` THEN
-  DISCH_THEN(MP_TAC o SPECL [`x:A`; `u:A`]) THEN
-  ASM_REWRITE_TAC[] THEN DISCH_THEN(X_CHOOSE_TAC `v:A`) THEN
-  FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `v:A`]) THEN ASM_REWRITE_TAC[] THEN
-  DISCH_TAC THEN FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [CR]) THEN
-  DISCH_THEN(MP_TAC o SPECL [`x:A`; `y:A`; `v:A`]) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [ASM_MESON_TAC[RTC_CASES_R; TC_RTC_CASES_R]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN `z:A = y` SUBST_ALL_TAC THEN ASM_MESON_TAC[RTC_CASES_R]);;
+  ("@binding:Logic/trs.ml:16:4:CONVERGENT_MODIFY_LEMMA:0", {miz|!(R:A->A->bool) (S:A->A->bool).
+    (SN:(A->A->bool)->bool) (R:A->A->bool) /\
+    (CR:(A->A->bool)->bool)
+    ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)) /\
+    (!(x:A) (y:A).
+         (S:A->A->bool) (x:A) (y:A)
+         ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A) (y:A)) /\
+    (!(x:A) (y:A).
+         (R:A->A->bool) (x:A) (y:A)
+         ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+    ==> (!(y:A).
+             (NORMAL:(A->A->bool)->A->bool) (R:A->A->bool) (y:A)
+             ==> (!(x:A).
+                      (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                      (x:A)
+                      (y:A)
+                      ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                          (x:A)
+                          (y:A))) [1]
+proof
+  let R S be A->A->bool;
+  (!(x:A) (y:A).
+       (R:A->A->bool) (x:A) (y:A)
+       ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+  ==> (!(x:A) (y:A).
+           (S:A->A->bool) (x:A) (y:A)
+           ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A) (y:A))
+  ==> (CR:(A->A->bool)->bool)
+      ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool))
+  ==> (!(P:A->bool).
+           (!(x:A).
+                (!(y:A).
+                     (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                     (y:A)
+                     ==> (P:A->bool) (y:A))
+                ==> (P:A->bool) (x:A))
+           ==> (!(x:A). (P:A->bool) (x:A)))
+  ==> (!(y:A).
+           (NORMAL:(A->A->bool)->A->bool) (R:A->A->bool) (y:A)
+           ==> (!(x:A).
+                    (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                    (y:A)
+                    ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                        (x:A)
+                        (y:A))) [2]
+  proof
+    assume !(x:A) (y:A).
+               (R:A->A->bool) (x:A) (y:A)
+               ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)) [3];
+    assume !(x:A) (y:A).
+               (S:A->A->bool) (x:A) (y:A)
+               ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                   (y:A) [4];
+    assume (CR:(A->A->bool)->bool)
+           ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)) [5];
+    assume !(P:A->bool).
+               (!(x:A).
+                    (!(y:A).
+                         (TC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                         (x:A)
+                         (y:A)
+                         ==> (P:A->bool) (y:A))
+                    ==> (P:A->bool) (x:A))
+               ==> (!(x:A). (P:A->bool) (x:A)) [6];
+    !(y:A).
+        (NORMAL:(A->A->bool)->A->bool) (R:A->A->bool) (y:A)
+        ==> (!(x:A).
+                 (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                 (y:A)
+                 ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                     (x:A)
+                     (y:A)) [7]
+    proof
+      let y be A;
+      (!(y':A). ~(R:A->A->bool) (y:A) (y':A))
+      ==> (!(x:A).
+               (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+               (y:A)
+               ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                   (y:A)) [8]
+      proof
+        assume !(y':A). ~(R:A->A->bool) (y:A) (y':A) [9];
+        !(x:A).
+            (!(y':A).
+                 (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                 (y':A)
+                 ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                     (y':A)
+                     (y:A)
+                 ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                     (y':A)
+                     (y:A))
+            ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                (y:A)
+            ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                (y:A) [10]
+        proof
+          let x be A;
+          (!(y':A).
+               (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+               (y':A)
+               ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (y':A)
+                   (y:A)
+               ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (y':A)
+                   (y:A))
+          ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A) (y:A)
+          ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A) (y:A) [11]
+          proof
+            assume !(y':A).
+                       (TC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                       (x:A)
+                       (y':A)
+                       ==> (RTC:(A->A->bool)->A->A->bool)
+                           (R:A->A->bool)
+                           (y':A)
+                           (y:A)
+                       ==> (RTC:(A->A->bool)->A->A->bool)
+                           (S:A->A->bool)
+                           (y':A)
+                           (y:A) [12];
+            (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (y:A) (y:A) [13]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (REWRITE_TAC [RTC_REFL]),6,5,4,3,9,12;
+            !(u:A).
+                (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (u:A)
+                (y:A)
+                ==> (R:A->A->bool) (x:A) (u:A)
+                ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                    (y:A) [14]
+            proof
+              let u be A;
+              assume (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                     (u:A)
+                     (y:A) [15];
+              assume (R:A->A->bool) (x:A) (u:A) [16];
+              !(v:A).
+                  (S:A->A->bool) (x:A) (v:A)
+                  ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                      (x:A)
+                      (y:A) [17]
+              proof
+                let v be A;
+                assume (S:A->A->bool) (x:A) (v:A) [18];
+                (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                (v:A)
+                ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                    (y:A) [19]
+                proof
+                  assume (TC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                         (x:A)
+                         (v:A) [20];
+                  (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                  (y:A) /\
+                  (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                  (v:A) [21]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RTC_CASES_R; TC_RTC_CASES_R]),6,5,9,12,16,15,18,20;
+                  !(z:A).
+                      (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                      (v:A)
+                      (z:A)
+                      ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                          (y:A)
+                          (z:A)
+                      ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                          (x:A)
+                          (y:A) [22]
+                  proof
+                    let z be A;
+                    assume (RTC:(A->A->bool)->A->A->bool)
+                           (R:A->A->bool)
+                           (v:A)
+                           (z:A) [23];
+                    assume (RTC:(A->A->bool)->A->A->bool)
+                           (R:A->A->bool)
+                           (y:A)
+                           (z:A) [24];
+                    (z:A) = (y:A) [25]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RTC_CASES_R]),6,5,9,12,16,15,18,20,24,23;
+                    (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (v:A)
+                    (y:A)
+                    ==> (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                        (y:A)
+                        (y:A)
+                    ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                        (x:A)
+                        (y:A) [26]
+                    proof
+                      assume (RTC:(A->A->bool)->A->A->bool)
+                             (R:A->A->bool)
+                             (v:A)
+                             (y:A) [27];
+                      assume (RTC:(A->A->bool)->A->A->bool)
+                             (R:A->A->bool)
+                             (y:A)
+                             (y:A) [28];
+                    qed
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RTC_CASES_R]),6,5,9,12,16,15,18,20,28,27;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "z:A = y") SUBST_ALL_TAC),6,5,9,12,16,15,18,20,24,23,25,26;
+                  (?(z:A).
+                       (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                       (y:A)
+                       (z:A) /\
+                       (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                       (v:A)
+                       (z:A))
+                  ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                      (x:A)
+                      (y:A) [29]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "z:A") STRIP_ASSUME_TAC)),6,5,9,12,16,15,18,20,22;
+                  ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                   (y:A) /\
+                   (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                   (v:A)
+                   ==> (?(z:A).
+                            (RTC:(A->A->bool)->A->A->bool)
+                            (R:A->A->bool)
+                            (y:A)
+                            (z:A) /\
+                            (RTC:(A->A->bool)->A->A->bool)
+                            (R:A->A->bool)
+                            (v:A)
+                            (z:A)))
+                  ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                      (x:A)
+                      (y:A) [30]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),6,5,9,12,16,15,18,20,21,29;
+                  (!(x:A) (y1:A) (y2:A).
+                       (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                       (x:A)
+                       (y1:A) /\
+                       (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)
+                       (x:A)
+                       (y2:A)
+                       ==> (?(z:A).
+                                (RTC:(A->A->bool)->A->A->bool)
+                                (R:A->A->bool)
+                                (y1:A)
+                                (z:A) /\
+                                (RTC:(A->A->bool)->A->A->bool)
+                                (R:A->A->bool)
+                                (y2:A)
+                                (z:A)))
+                  ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                      (x:A)
+                      (y:A) [31]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:A"; parse_term "v:A"]))),6,5,9,12,16,15,18,20,30;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [CR]))),6,5,9,12,16,15,18,20,31;
+                ((S:A->A->bool) (x:A) (v:A)
+                 ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                     (v:A))
+                ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                    (y:A) [32]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,9,12,16,15,18,19;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "v:A"]))),6,5,4,9,12,16,15,18,32;
+              (?(y':A). (S:A->A->bool) (x:A) (y':A))
+              ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                  (y:A) [33]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "v:A"))),6,5,4,9,12,16,15,17;
+              ((R:A->A->bool) (x:A) (u:A)
+               ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+              ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                  (y:A) [34]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),6,5,4,9,12,16,15,33;
+              (!(x:A) (y:A).
+                   (R:A->A->bool) (x:A) (y:A)
+                   ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+              ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                  (y:A) [35]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "u:A"]))),6,5,4,9,12,16,15,34;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "!x:A y:A. R x y ==> (?y':A. S x y')")),6,5,4,3,9,12,16,15,35;
+            (?(y':A).
+                 (R:A->A->bool) (x:A) (y':A) /\
+                 (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (y':A)
+                 (y:A))
+            ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                (y:A) [36]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "u:A") STRIP_ASSUME_TAC)),6,5,4,3,9,12,14;
+            (x:A) = (y:A) \/
+            (?(y':A).
+                 (R:A->A->bool) (x:A) (y':A) /\
+                 (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (y':A)
+                 (y:A))
+            ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool) (x:A)
+                (y:A) [37]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (DISCH_THEN (DISJ_CASES_THEN2 SUBST1_TAC MP_TAC)),6,5,4,3,9,12,13,36;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [RTC_CASES_R]),6,5,4,3,9,12,37;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),6,5,4,3,9,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),6,5,4,3,9,10;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [NORMAL; NOT_EXISTS_THM]),6,5,4,3,8;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (GEN_TAC),6,5,4,3,7;
+  (!(P:A->bool).
+       (!(x:A).
+            (!(y:A).
+                 (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                 (y:A)
+                 ==> (P:A->bool) (y:A))
+            ==> (P:A->bool) (x:A))
+       ==> (!(x:A). (P:A->bool) (x:A))) /\
+  (CR:(A->A->bool)->bool)
+  ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)) /\
+  (!(x:A) (y:A).
+       (S:A->A->bool) (x:A) (y:A)
+       ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A) (y:A)) /\
+  (!(x:A) (y:A).
+       (R:A->A->bool) (x:A) (y:A)
+       ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+  ==> (!(y:A).
+           (NORMAL:(A->A->bool)->A->bool) (R:A->A->bool) (y:A)
+           ==> (!(x:A).
+                    (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                    (y:A)
+                    ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                        (x:A)
+                        (y:A))) [38]
+    by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+  (SN:(A->A->bool)->bool)
+  ((TC:(A->A->bool)->A->A->bool) (R:A->A->bool)) /\
+  (CR:(A->A->bool)->bool)
+  ((RTC:(A->A->bool)->A->A->bool) (R:A->A->bool)) /\
+  (!(x:A) (y:A).
+       (S:A->A->bool) (x:A) (y:A)
+       ==> (TC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A) (y:A)) /\
+  (!(x:A) (y:A).
+       (R:A->A->bool) (x:A) (y:A)
+       ==> (?(y':A). (S:A->A->bool) (x:A) (y':A)))
+  ==> (!(y:A).
+           (NORMAL:(A->A->bool)->A->bool) (R:A->A->bool) (y:A)
+           ==> (!(x:A).
+                    (RTC:(A->A->bool)->A->A->bool) (R:A->A->bool) (x:A)
+                    (y:A)
+                    ==> (RTC:(A->A->bool)->A->A->bool) (S:A->A->bool)
+                        (x:A)
+                        (y:A))) [39]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SN_NOETHERIAN]),38;
+qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [GSYM SN_TC]),39;
+|miz}));;
 
 let CONVERGENT_MODIFY = prove
  (`!R S. SN R /\

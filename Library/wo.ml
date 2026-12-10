@@ -7,22 +7,22 @@ let PBETA_TAC = CONV_TAC(ONCE_DEPTH_CONV GEN_BETA_CONV);;
 
 let SUBSET_PRED = Miz3_inline.prove
  (`!P Q. P SUBSET Q <=> !x. P x ==> Q x`,
-  ("@binding:Library/wo.ml:8:4:SUBSET_PRED:0", {miz|!(P:?142953->bool) (Q:?142953->bool).
-    ((P:?142953->bool) SUBSET (Q:?142953->bool)) =
-    (!(x:?142953).
-         (P:?142953->bool) (x:?142953)
-         ==> (Q:?142953->bool) (x:?142953)) [1] by REWRITE_TAC [SUBSET; IN];
+  ("@binding:Library/wo.ml:8:4:SUBSET_PRED:0", {miz|!(P:?169496->bool) (Q:?169496->bool).
+    ((P:?169496->bool) SUBSET (Q:?169496->bool)) =
+    (!(x:?169496).
+         (P:?169496->bool) (x:?169496)
+         ==> (Q:?169496->bool) (x:?169496)) [1] by REWRITE_TAC [SUBSET; IN];
 |miz}));;
 
 let UNIONS_PRED = Miz3_inline.prove
  (`UNIONS P = \x. ?p. P p /\ p x`,
-  ("@binding:Library/wo.ml:12:4:UNIONS_PRED:0", {miz|parameter P be (?142969->bool)->bool;
-(UNIONS:((?142969->bool)->bool)->?142969->bool)
-(P:(?142969->bool)->bool) =
-(\(x:?142969).
-     ?(p:?142969->bool).
-         (P:(?142969->bool)->bool) (p:?142969->bool) /\
-         (p:?142969->bool) (x:?142969)) [1] by REWRITE_TAC [UNIONS; FUN_EQ_THM; IN_ELIM_THM; IN];
+  ("@binding:Library/wo.ml:12:4:UNIONS_PRED:0", {miz|parameter P be (?169512->bool)->bool;
+(UNIONS:((?169512->bool)->bool)->?169512->bool)
+(P:(?169512->bool)->bool) =
+(\(x:?169512).
+     ?(p:?169512->bool).
+         (P:(?169512->bool)->bool) (p:?169512->bool) /\
+         (p:?169512->bool) (x:?169512)) [1] by REWRITE_TAC [UNIONS; FUN_EQ_THM; IN_ELIM_THM; IN];
 |miz}));;
 
 (* ======================================================================== *)
@@ -1144,29 +1144,29 @@ qed
 let PROPERLY_MONO = Miz3_inline.prove
  (`!R S. (!x y. R x y ==> S x y)
          ==> (!x y. properly R x y ==> properly S x y)`,
-  ("@binding:Library/wo.ml:223:4:PROPERLY_MONO:0", {miz|!(R:?144095->?144095->bool) (S:?144095->?144095->bool).
-    (!(x:?144095) (y:?144095).
-         (R:?144095->?144095->bool) (x:?144095) (y:?144095)
-         ==> (S:?144095->?144095->bool) (x:?144095) (y:?144095))
-    ==> (!(x:?144095) (y:?144095).
-             (properly:(?144095->?144095->bool)->?144095->?144095->bool)
-             (R:?144095->?144095->bool)
-             (x:?144095)
-             (y:?144095)
-             ==> (properly:(?144095->?144095->bool)->?144095->?144095->bool)
-                 (S:?144095->?144095->bool)
-                 (x:?144095)
-                 (y:?144095)) [1]
+  ("@binding:Library/wo.ml:223:4:PROPERLY_MONO:0", {miz|!(R:?170638->?170638->bool) (S:?170638->?170638->bool).
+    (!(x:?170638) (y:?170638).
+         (R:?170638->?170638->bool) (x:?170638) (y:?170638)
+         ==> (S:?170638->?170638->bool) (x:?170638) (y:?170638))
+    ==> (!(x:?170638) (y:?170638).
+             (properly:(?170638->?170638->bool)->?170638->?170638->bool)
+             (R:?170638->?170638->bool)
+             (x:?170638)
+             (y:?170638)
+             ==> (properly:(?170638->?170638->bool)->?170638->?170638->bool)
+                 (S:?170638->?170638->bool)
+                 (x:?170638)
+                 (y:?170638)) [1]
 proof
-  !(R:?144095->?144095->bool) (S:?144095->?144095->bool).
-      (!(x:?144095) (y:?144095).
-           (R:?144095->?144095->bool) (x:?144095) (y:?144095)
-           ==> (S:?144095->?144095->bool) (x:?144095) (y:?144095))
-      ==> (!(x:?144095) (y:?144095).
-               (R:?144095->?144095->bool) (x:?144095) (y:?144095) /\
-               ~((x:?144095) = (y:?144095))
-               ==> (S:?144095->?144095->bool) (x:?144095) (y:?144095) /\
-                   ~((x:?144095) = (y:?144095))) [2] by MESON_TAC [];
+  !(R:?170638->?170638->bool) (S:?170638->?170638->bool).
+      (!(x:?170638) (y:?170638).
+           (R:?170638->?170638->bool) (x:?170638) (y:?170638)
+           ==> (S:?170638->?170638->bool) (x:?170638) (y:?170638))
+      ==> (!(x:?170638) (y:?170638).
+               (R:?170638->?170638->bool) (x:?170638) (y:?170638) /\
+               ~((x:?170638) = (y:?170638))
+               ==> (S:?170638->?170638->bool) (x:?170638) (y:?170638) /\
+                   ~((x:?170638) = (y:?170638))) [2] by MESON_TAC [];
 qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [properly]),2;
 |miz}));;
 
@@ -28042,87 +28042,87 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let POSET_RESTRICTED_SUBSET = Miz3_inline.prove
  (`!P. poset(\x y. P(x) /\ P(y) /\ x SUBSET y)`,
-  ("@binding:Library/wo.ml:1609:4:POSET_RESTRICTED_SUBSET:0", {miz|!(P:(?150147->bool)->bool).
-    (poset:((?150147->bool)->(?150147->bool)->bool)->bool)
-    (\(x:?150147->bool) (y:?150147->bool).
-         (P:(?150147->bool)->bool) (x:?150147->bool) /\
-         (P:(?150147->bool)->bool) (y:?150147->bool) /\
-         (x:?150147->bool) SUBSET (y:?150147->bool)) [1]
+  ("@binding:Library/wo.ml:1609:4:POSET_RESTRICTED_SUBSET:0", {miz|!(P:(?176690->bool)->bool).
+    (poset:((?176690->bool)->(?176690->bool)->bool)->bool)
+    (\(x:?176690->bool) (y:?176690->bool).
+         (P:(?176690->bool)->bool) (x:?176690->bool) /\
+         (P:(?176690->bool)->bool) (y:?176690->bool) /\
+         (x:?176690->bool) SUBSET (y:?176690->bool)) [1]
 proof
-  let P be (?150147->bool)->bool;
-  (!(x:?150147->bool).
-       (?(y:?150147->bool).
-            (P:(?150147->bool)->bool) (x:?150147->bool) /\
-            (P:(?150147->bool)->bool) (y:?150147->bool) /\
-            (!(x':?150147).
-                 (x':?150147) IN (x:?150147->bool)
-                 ==> (x':?150147) IN (y:?150147->bool)) \/
-            (P:(?150147->bool)->bool) (y:?150147->bool) /\
-            (P:(?150147->bool)->bool) (x:?150147->bool) /\
-            (!(x':?150147).
-                 (x':?150147) IN (y:?150147->bool)
-                 ==> (x':?150147) IN (x:?150147->bool)))
-       ==> (P:(?150147->bool)->bool) (x:?150147->bool)) /\
-  (!(x:?150147->bool) (y:?150147->bool) (z:?150147->bool).
-       ((P:(?150147->bool)->bool) (x:?150147->bool) /\
-        (P:(?150147->bool)->bool) (y:?150147->bool) /\
-        (!(x':?150147).
-             (x':?150147) IN (x:?150147->bool)
-             ==> (x':?150147) IN (y:?150147->bool))) /\
-       (P:(?150147->bool)->bool) (y:?150147->bool) /\
-       (P:(?150147->bool)->bool) (z:?150147->bool) /\
-       (!(x':?150147).
-            (x':?150147) IN (y:?150147->bool)
-            ==> (x':?150147) IN (z:?150147->bool))
-       ==> (P:(?150147->bool)->bool) (x:?150147->bool) /\
-           (P:(?150147->bool)->bool) (z:?150147->bool) /\
-           (!(x':?150147).
-                (x':?150147) IN (x:?150147->bool)
-                ==> (x':?150147) IN (z:?150147->bool))) /\
-  (!(x:?150147->bool) (y:?150147->bool).
-       ((P:(?150147->bool)->bool) (x:?150147->bool) /\
-        (P:(?150147->bool)->bool) (y:?150147->bool) /\
-        (!(x':?150147).
-             (x':?150147) IN (x:?150147->bool)
-             ==> (x':?150147) IN (y:?150147->bool))) /\
-       (P:(?150147->bool)->bool) (y:?150147->bool) /\
-       (P:(?150147->bool)->bool) (x:?150147->bool) /\
-       (!(x':?150147).
-            (x':?150147) IN (y:?150147->bool)
-            ==> (x':?150147) IN (x:?150147->bool))
-       ==> (!(x':?150147).
-                ((x':?150147) IN (x:?150147->bool)) =
-                ((x':?150147) IN (y:?150147->bool)))) [2]
+  let P be (?176690->bool)->bool;
+  (!(x:?176690->bool).
+       (?(y:?176690->bool).
+            (P:(?176690->bool)->bool) (x:?176690->bool) /\
+            (P:(?176690->bool)->bool) (y:?176690->bool) /\
+            (!(x':?176690).
+                 (x':?176690) IN (x:?176690->bool)
+                 ==> (x':?176690) IN (y:?176690->bool)) \/
+            (P:(?176690->bool)->bool) (y:?176690->bool) /\
+            (P:(?176690->bool)->bool) (x:?176690->bool) /\
+            (!(x':?176690).
+                 (x':?176690) IN (y:?176690->bool)
+                 ==> (x':?176690) IN (x:?176690->bool)))
+       ==> (P:(?176690->bool)->bool) (x:?176690->bool)) /\
+  (!(x:?176690->bool) (y:?176690->bool) (z:?176690->bool).
+       ((P:(?176690->bool)->bool) (x:?176690->bool) /\
+        (P:(?176690->bool)->bool) (y:?176690->bool) /\
+        (!(x':?176690).
+             (x':?176690) IN (x:?176690->bool)
+             ==> (x':?176690) IN (y:?176690->bool))) /\
+       (P:(?176690->bool)->bool) (y:?176690->bool) /\
+       (P:(?176690->bool)->bool) (z:?176690->bool) /\
+       (!(x:?176690).
+            (x:?176690) IN (y:?176690->bool)
+            ==> (x:?176690) IN (z:?176690->bool))
+       ==> (P:(?176690->bool)->bool) (x:?176690->bool) /\
+           (P:(?176690->bool)->bool) (z:?176690->bool) /\
+           (!(x':?176690).
+                (x':?176690) IN (x:?176690->bool)
+                ==> (x':?176690) IN (z:?176690->bool))) /\
+  (!(x:?176690->bool) (y:?176690->bool).
+       ((P:(?176690->bool)->bool) (x:?176690->bool) /\
+        (P:(?176690->bool)->bool) (y:?176690->bool) /\
+        (!(x':?176690).
+             (x':?176690) IN (x:?176690->bool)
+             ==> (x':?176690) IN (y:?176690->bool))) /\
+       (P:(?176690->bool)->bool) (y:?176690->bool) /\
+       (P:(?176690->bool)->bool) (x:?176690->bool) /\
+       (!(x':?176690).
+            (x':?176690) IN (y:?176690->bool)
+            ==> (x':?176690) IN (x:?176690->bool))
+       ==> (!(x':?176690).
+                ((x':?176690) IN (x:?176690->bool)) =
+                ((x':?176690) IN (y:?176690->bool)))) [2]
     by MESON_TAC [];
-  (!(x:?150147->bool).
-       (?(y:?150147->bool).
-            (P:(?150147->bool)->bool) (x:?150147->bool) /\
-            (P:(?150147->bool)->bool) (y:?150147->bool) /\
-            (x:?150147->bool) SUBSET (y:?150147->bool) \/
-            (P:(?150147->bool)->bool) (y:?150147->bool) /\
-            (P:(?150147->bool)->bool) (x:?150147->bool) /\
-            (y:?150147->bool) SUBSET (x:?150147->bool))
-       ==> (P:(?150147->bool)->bool) (x:?150147->bool) /\
-           (P:(?150147->bool)->bool) (x:?150147->bool) /\
-           (x:?150147->bool) SUBSET (x:?150147->bool)) /\
-  (!(x:?150147->bool) (y:?150147->bool) (z:?150147->bool).
-       ((P:(?150147->bool)->bool) (x:?150147->bool) /\
-        (P:(?150147->bool)->bool) (y:?150147->bool) /\
-        (x:?150147->bool) SUBSET (y:?150147->bool)) /\
-       (P:(?150147->bool)->bool) (y:?150147->bool) /\
-       (P:(?150147->bool)->bool) (z:?150147->bool) /\
-       (y:?150147->bool) SUBSET (z:?150147->bool)
-       ==> (P:(?150147->bool)->bool) (x:?150147->bool) /\
-           (P:(?150147->bool)->bool) (z:?150147->bool) /\
-           (x:?150147->bool) SUBSET (z:?150147->bool)) /\
-  (!(x:?150147->bool) (y:?150147->bool).
-       ((P:(?150147->bool)->bool) (x:?150147->bool) /\
-        (P:(?150147->bool)->bool) (y:?150147->bool) /\
-        (x:?150147->bool) SUBSET (y:?150147->bool)) /\
-       (P:(?150147->bool)->bool) (y:?150147->bool) /\
-       (P:(?150147->bool)->bool) (x:?150147->bool) /\
-       (y:?150147->bool) SUBSET (x:?150147->bool)
-       ==> (x:?150147->bool) = (y:?150147->bool)) [3]
+  (!(x:?176690->bool).
+       (?(y:?176690->bool).
+            (P:(?176690->bool)->bool) (x:?176690->bool) /\
+            (P:(?176690->bool)->bool) (y:?176690->bool) /\
+            (x:?176690->bool) SUBSET (y:?176690->bool) \/
+            (P:(?176690->bool)->bool) (y:?176690->bool) /\
+            (P:(?176690->bool)->bool) (x:?176690->bool) /\
+            (y:?176690->bool) SUBSET (x:?176690->bool))
+       ==> (P:(?176690->bool)->bool) (x:?176690->bool) /\
+           (P:(?176690->bool)->bool) (x:?176690->bool) /\
+           (x:?176690->bool) SUBSET (x:?176690->bool)) /\
+  (!(x:?176690->bool) (y:?176690->bool) (z:?176690->bool).
+       ((P:(?176690->bool)->bool) (x:?176690->bool) /\
+        (P:(?176690->bool)->bool) (y:?176690->bool) /\
+        (x:?176690->bool) SUBSET (y:?176690->bool)) /\
+       (P:(?176690->bool)->bool) (y:?176690->bool) /\
+       (P:(?176690->bool)->bool) (z:?176690->bool) /\
+       (y:?176690->bool) SUBSET (z:?176690->bool)
+       ==> (P:(?176690->bool)->bool) (x:?176690->bool) /\
+           (P:(?176690->bool)->bool) (z:?176690->bool) /\
+           (x:?176690->bool) SUBSET (z:?176690->bool)) /\
+  (!(x:?176690->bool) (y:?176690->bool).
+       ((P:(?176690->bool)->bool) (x:?176690->bool) /\
+        (P:(?176690->bool)->bool) (y:?176690->bool) /\
+        (x:?176690->bool) SUBSET (y:?176690->bool)) /\
+       (P:(?176690->bool)->bool) (y:?176690->bool) /\
+       (P:(?176690->bool)->bool) (x:?176690->bool) /\
+       (y:?176690->bool) SUBSET (x:?176690->bool)
+       ==> (x:?176690->bool) = (y:?176690->bool)) [3]
     by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; EXTENSION]),2;
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [poset; IN; REWRITE_RULE [IN] IN_FLD]),3;
@@ -28130,23 +28130,23 @@ qed
 
 let FLD_RESTRICTED_SUBSET = Miz3_inline.prove
  (`!P. fld(\ x y. P(x) /\ P(y) /\ x SUBSET y) = P`,
-  ("@binding:Library/wo.ml:1615:4:FLD_RESTRICTED_SUBSET:0", {miz|!(P:(?150170->bool)->bool).
-    (fld:((?150170->bool)->(?150170->bool)->bool)->(?150170->bool)->bool)
-    (\(x:?150170->bool) (y:?150170->bool).
-         (P:(?150170->bool)->bool) (x:?150170->bool) /\
-         (P:(?150170->bool)->bool) (y:?150170->bool) /\
-         (x:?150170->bool) SUBSET (y:?150170->bool)) =
-    (P:(?150170->bool)->bool) [1]
+  ("@binding:Library/wo.ml:1615:4:FLD_RESTRICTED_SUBSET:0", {miz|!(P:(?176713->bool)->bool).
+    (fld:((?176713->bool)->(?176713->bool)->bool)->(?176713->bool)->bool)
+    (\(x:?176713->bool) (y:?176713->bool).
+         (P:(?176713->bool)->bool) (x:?176713->bool) /\
+         (P:(?176713->bool)->bool) (y:?176713->bool) /\
+         (x:?176713->bool) SUBSET (y:?176713->bool)) =
+    (P:(?176713->bool)->bool) [1]
 proof
-  !(P:(?150170->bool)->bool) (x:?150170->bool).
-      (?(y:?150170->bool).
-           (P:(?150170->bool)->bool) (x:?150170->bool) /\
-           (P:(?150170->bool)->bool) (y:?150170->bool) /\
-           (x:?150170->bool) SUBSET (y:?150170->bool) \/
-           (P:(?150170->bool)->bool) (y:?150170->bool) /\
-           (P:(?150170->bool)->bool) (x:?150170->bool) /\
-           (y:?150170->bool) SUBSET (x:?150170->bool)) =
-      (P:(?150170->bool)->bool) (x:?150170->bool) [2]
+  !(P:(?176713->bool)->bool) (x:?176713->bool).
+      (?(y:?176713->bool).
+           (P:(?176713->bool)->bool) (x:?176713->bool) /\
+           (P:(?176713->bool)->bool) (y:?176713->bool) /\
+           (x:?176713->bool) SUBSET (y:?176713->bool) \/
+           (P:(?176713->bool)->bool) (y:?176713->bool) /\
+           (P:(?176713->bool)->bool) (x:?176713->bool) /\
+           (y:?176713->bool) SUBSET (x:?176713->bool)) =
+      (P:(?176713->bool)->bool) (x:?176713->bool) [2]
     by MESON_TAC [SUBSET_REFL];
 qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [REWRITE_RULE [IN] IN_FLD; FORALL_PAIR_THM; FUN_EQ_THM]),2;

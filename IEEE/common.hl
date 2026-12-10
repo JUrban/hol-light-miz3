@@ -29,9 +29,8 @@ let ipow = define
 parse_as_infix("ipow",(24,"left"));;
 
 let IPOW_LT_0 =
-  Miz3_inline.prove(`!(r:real) (i:int). &0 < r ==> &0 < r ipow i`,
-	("@binding:IEEE/common.hl:31:4:IPOW_LT_0:0", {miz|!(r:real) (i:int). (&0 < r ==> &0 < r ipow i)
-proof
+  Miz3_inline.prove_block(`!(r:real) (i:int). &0 < r ==> &0 < r ipow i`,
+	("@binding:IEEE/common.hl:31:4:IPOW_LT_0:0", {miz|proof
   let r be real;
   let i be int;
   assume &0 < r [hyp];
@@ -1195,15 +1194,11 @@ qed
 |miz}));;
 
 let IPOW_BETWEEN =
-  Miz3_inline.prove(`!(x:real) (y:num) (z:num) (e:int).
+  Miz3_inline.prove_block(`!(x:real) (y:num) (z:num) (e:int).
 	  &0 < x /\ &y * x ipow e <= &z * x ipow e /\
 	  &z * x ipow e <= (&y + &1) * x ipow e ==>
 	  z = y \/ z = y + 1`,
-	("@binding:IEEE/common.hl:219:4:IPOW_BETWEEN:0", {miz|!(x:real) (y:num) (z:num) (e:int). (&0 < x /\
-&y * x ipow e <= &z * x ipow e /\
-&z * x ipow e <= (&y + &1) * x ipow e
-==> z = y \/ z = y + 1)
-proof
+	("@binding:IEEE/common.hl:219:4:IPOW_BETWEEN:0", {miz|proof
   let x be real;
   let y z be num;
   let e be int;
@@ -1248,9 +1243,8 @@ qed by ASM_ARITH_TAC, part, part2, part3, fact, fact2;
 |miz}));;
 
 let IPOW_TO_1 =
-  Miz3_inline.prove(`!(x:real). x ipow &1 = x`,
-	("@binding:IEEE/common.hl:245:4:IPOW_TO_1:0", {miz|!(x:real). (x ipow &1 = x)
-proof
+  Miz3_inline.prove_block(`!(x:real). x ipow &1 = x`,
+	("@binding:IEEE/common.hl:245:4:IPOW_TO_1:0", {miz|proof
   let x be real;
   ((((=) :real->real->bool)
     ((((COND :bool->real->real->real)
@@ -1276,9 +1270,8 @@ qed by REWRITE_TAC [ipow], sufficient;
 |miz}));;
 
 let IPOW_TO_0 =
-  Miz3_inline.prove(`!(x:real). x ipow &0 = &1`,
-	("@binding:IEEE/common.hl:251:4:IPOW_TO_0:0", {miz|!(x:real). (x ipow &0 = &1)
-proof
+  Miz3_inline.prove_block(`!(x:real). x ipow &0 = &1`,
+	("@binding:IEEE/common.hl:251:4:IPOW_TO_0:0", {miz|proof
   let x be real;
   ((((=) :real->real->bool)
     ((((COND :bool->real->real->real)
@@ -2932,9 +2925,8 @@ let DOUBLE_NOT_ODD =
 |miz}));;
 
 let DOUBLE_NEG_1_ODD =
-  Miz3_inline.prove(`!(f:num). 0 < f ==> ODD(2 * f - 1)`,
-	("@binding:IEEE/common.hl:556:4:DOUBLE_NEG_1_ODD:0", {miz|!(f:num). (0 < f ==> ODD (2 * f - 1))
-proof
+  Miz3_inline.prove_block(`!(f:num). 0 < f ==> ODD(2 * f - 1)`,
+	("@binding:IEEE/common.hl:556:4:DOUBLE_NEG_1_ODD:0", {miz|proof
   let f be num;
   now [sufficient]
     let d be num;
@@ -2957,9 +2949,8 @@ let REAL_MULT_NOT_0 =
 |miz});;
 
 let EXP_LE_1 =
-  Miz3_inline.prove(`!(x:num) (n:num). ~(x = 0) ==> 1 <= x EXP n`,
-	("@binding:IEEE/common.hl:566:4:EXP_LE_1:0", {miz|!(x:num) (n:num). (~(x = 0) ==> 1 <= x EXP n)
-proof
+  Miz3_inline.prove_block(`!(x:num) (n:num). ~(x = 0) ==> 1 <= x EXP n`,
+	("@binding:IEEE/common.hl:566:4:EXP_LE_1:0", {miz|proof
   let x n be num;
   assume ~(x = 0) [hyp];
   x EXP 0 <= x EXP n [sufficient]
@@ -2978,9 +2969,8 @@ qed by GEN_REWRITE_TAC ((o) RATOR_CONV RAND_CONV)
 |miz}));;
 
 let NUM_LE_MUL_1 =
-  Miz3_inline.prove(`!(a:num) (b:num). 1 <= a * b ==> 1 <= a`,
-	("@binding:IEEE/common.hl:576:4:NUM_LE_MUL_1:0", {miz|!(a:num) (b:num). (1 <= a * b ==> 1 <= a)
-proof
+  Miz3_inline.prove_block(`!(a:num) (b:num). 1 <= a * b ==> 1 <= a`,
+	("@binding:IEEE/common.hl:576:4:NUM_LE_MUL_1:0", {miz|proof
   let a b be num;
   now [first]
     assume a = 0 [hyp];

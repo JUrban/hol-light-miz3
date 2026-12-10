@@ -24,10 +24,9 @@ let FFORMAT_SPLIT = (Miz3_inline.theorem "@binding:IEEE/fixed_thms.hl:12:4:FFORM
 |miz});;
 
 let FFORMAT_VALID_IMP_RADIX_LT_1 =
-  Miz3_inline.prove(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
+  Miz3_inline.prove_block(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
                                       1 < (FST (r,p,e)))`,
-        ("@binding:IEEE/fixed_thms.hl:17:4:FFORMAT_VALID_IMP_RADIX_LT_1:0", {miz|!(r:num) (p:num) (e:int). (is_valid_fformat (r,p,e) ==> 1 < FST (r,p,e))
-proof
+        ("@binding:IEEE/fixed_thms.hl:17:4:FFORMAT_VALID_IMP_RADIX_LT_1:0", {miz|proof
   let r p be num;
   let e be int;
   1 < r /\ EVEN r /\ 0 < p ==> 1 < r [sufficient] by ARITH_TAC;
@@ -35,10 +34,9 @@ qed by REWRITE_TAC [is_valid_fformat], sufficient;
 |miz}));;
 
 let FFORMAT_VALID_IMP_RADIX_EVEN =
-  Miz3_inline.prove(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
+  Miz3_inline.prove_block(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
                                       EVEN (FST (r,p,e)))`,
-        ("@binding:IEEE/fixed_thms.hl:22:4:FFORMAT_VALID_IMP_RADIX_EVEN:0", {miz|!(r:num) (p:num) (e:int). (is_valid_fformat (r,p,e) ==> EVEN (FST (r,p,e)))
-proof
+        ("@binding:IEEE/fixed_thms.hl:22:4:FFORMAT_VALID_IMP_RADIX_EVEN:0", {miz|proof
   let r p be num;
   let e be int;
   1 < r /\ EVEN r /\ 0 < p ==> EVEN r [sufficient] by MESON_TAC [];
@@ -46,10 +44,9 @@ qed by REWRITE_TAC [is_valid_fformat], sufficient;
 |miz}));;
 
 let FFORMAT_VALID_IMP_PREC_LT_0 =
-  Miz3_inline.prove(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
+  Miz3_inline.prove_block(`!(r:num) (p:num) (e:int). ((is_valid_fformat (r,p,e)) ==>
                                       0 < (FST (SND (r,p,e))))`,
-        ("@binding:IEEE/fixed_thms.hl:27:4:FFORMAT_VALID_IMP_PREC_LT_0:0", {miz|!(r:num) (p:num) (e:int). (is_valid_fformat (r,p,e) ==> 0 < FST (SND (r,p,e)))
-proof
+        ("@binding:IEEE/fixed_thms.hl:27:4:FFORMAT_VALID_IMP_PREC_LT_0:0", {miz|proof
   let r p be num;
   let e be int;
   1 < r /\ EVEN r /\ 0 < p ==> 0 < p [sufficient] by MESON_TAC [];
@@ -62,9 +59,8 @@ let FFORMAT_VALID =
 |miz}));;
 
 let FFORMAT_RADIX_LT_1 =
-  Miz3_inline.prove(`!(fmt:fformat). 1 < (fr fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:36:4:FFORMAT_RADIX_LT_1:0", {miz|!(fmt:fformat). (1 < fr fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). 1 < (fr fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:36:4:FFORMAT_RADIX_LT_1:0", {miz|proof
   let fmt be fformat;
   1 < FST (dest_fformat fmt) [sufficient]
   proof
@@ -84,18 +80,16 @@ qed by REWRITE_TAC [fr], sufficient;
 |miz}));;
 
 let FFORMAT_RADIX_LT_0 =
-  Miz3_inline.prove(`!(fmt:fformat). 0 < (fr fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:42:4:FFORMAT_RADIX_LT_0:0", {miz|!(fmt:fformat). (0 < fr fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). 0 < (fr fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:42:4:FFORMAT_RADIX_LT_0:0", {miz|proof
   let fmt be fformat;
   1 < fr fmt [sufficient] by REWRITE_TAC [FFORMAT_RADIX_LT_1];
 qed by MATCH_MP_TAC (ARITH_RULE (parse_term "1 < x ==> 0 < x")), sufficient;
 |miz}));;
 
 let FFORMAT_RADIX_NE_0 =
-  Miz3_inline.prove(`!(fmt:fformat). ~(&(fr fmt) = &0)`,
-        ("@binding:IEEE/fixed_thms.hl:47:4:FFORMAT_RADIX_NE_0:0", {miz|!(fmt:fformat). (~(&(fr fmt) = &0))
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). ~(&(fr fmt) = &0)`,
+        ("@binding:IEEE/fixed_thms.hl:47:4:FFORMAT_RADIX_NE_0:0", {miz|proof
   let fmt be fformat;
   ~(fr fmt = 0) [sufficient]
   proof
@@ -105,9 +99,8 @@ qed by REWRITE_TAC [REAL_OF_NUM_EQ], sufficient;
 |miz}));;
 
 let FFORMAT_RADIX_EVEN =
-  Miz3_inline.prove(`!(fmt:fformat). EVEN (fr fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:53:4:FFORMAT_RADIX_EVEN:0", {miz|!(fmt:fformat). (EVEN (fr fmt))
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). EVEN (fr fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:53:4:FFORMAT_RADIX_EVEN:0", {miz|proof
   let fmt be fformat;
   EVEN (FST (dest_fformat fmt)) [sufficient]
   proof
@@ -127,9 +120,8 @@ qed by REWRITE_TAC [fr], sufficient;
 |miz}));;
 
 let FFORMAT_PREC_LT_0 =
-  Miz3_inline.prove(`!(fmt:fformat). 0 < (fp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:59:4:FFORMAT_PREC_LT_0:0", {miz|!(fmt:fformat). (0 < fp fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). 0 < (fp fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:59:4:FFORMAT_PREC_LT_0:0", {miz|proof
   let fmt be fformat;
   0 < FST (SND (dest_fformat fmt)) [sufficient]
   proof
@@ -150,14 +142,8 @@ qed by REWRITE_TAC [fp], sufficient;
 |miz}));;
 
 let FFORMAT_PREC_MINUS_1 =
-  Miz3_inline.prove(`!(fmt:fformat). &0 <= (&(fp fmt):int) - (&1:int)`,
-        ("@binding:IEEE/fixed_thms.hl:65:4:FFORMAT_PREC_MINUS_1:0", {miz|!(fmt:fformat). ((((int_le :int->int->bool)
-  ((int_of_num :num->int) ((NUMERAL :num->num) (_0 :num))))
- (((int_sub :int->int->int)
-   ((int_of_num :num->int) ((fp :fformat->num) (fmt :fformat))))
-  ((int_of_num :num->int)
-   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). &0 <= (&(fp fmt):int) - (&1:int)`,
+        ("@binding:IEEE/fixed_thms.hl:65:4:FFORMAT_PREC_MINUS_1:0", {miz|proof
   (((!) :(fformat->bool)->bool)
    (\(fmt :fformat).
     (((int_le :int->int->bool)
@@ -171,19 +157,17 @@ qed by REWRITE_TAC [ARITH_RULE (parse_term "&0 <= x:int - &1:int <=> &1 <= x")],
 |miz}));;
 
 let FFORMAT_PREC_IPOW_EQ_EXP =
-  Miz3_inline.prove(`!(fmt:fformat). &(fr fmt) ipow (&(fp fmt) - &1) =
+  Miz3_inline.prove_block(`!(fmt:fformat). &(fr fmt) ipow (&(fp fmt) - &1) =
       &((fr fmt) EXP ((fp fmt) - 1))`,
-        ("@binding:IEEE/fixed_thms.hl:72:4:FFORMAT_PREC_IPOW_EQ_EXP:0", {miz|!(fmt:fformat). (&(fr fmt) ipow (&(fp fmt) - &1) = &(fr fmt EXP (fp fmt - 1)))
-proof
+        ("@binding:IEEE/fixed_thms.hl:72:4:FFORMAT_PREC_IPOW_EQ_EXP:0", {miz|proof
   let fmt be fformat;
   0 < fp fmt [sufficient] by REWRITE_TAC [FFORMAT_PREC_LT_0];
 qed by MATCH_MP_TAC IPOW_EQ_EXP_P, sufficient;
 |miz}));;
 
 let FFORMAT_RADIX_IPOW_LE_0 =
-  Miz3_inline.prove(`!(fmt:fformat) (e:int). &0 <= &(fr fmt) ipow e`,
-        ("@binding:IEEE/fixed_thms.hl:78:4:FFORMAT_RADIX_IPOW_LE_0:0", {miz|!(fmt:fformat) (e:int). (&0 <= &(fr fmt) ipow e)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat) (e:int). &0 <= &(fr fmt) ipow e`,
+        ("@binding:IEEE/fixed_thms.hl:78:4:FFORMAT_RADIX_IPOW_LE_0:0", {miz|proof
   let fmt be fformat;
   let e be int;
   &0 < &(fr fmt) ipow e [sufficient]
@@ -194,9 +178,8 @@ qed by MATCH_MP_TAC (ARITH_RULE (parse_term "&0 < (x:real) ==> &0 <= x")), suffi
 |miz}));;
 
 let FFORMAT_RADIX_IPOW_LT_0 =
-  Miz3_inline.prove(`!(fmt:fformat) (e:int). &0 < &(fr fmt) ipow e`,
-        ("@binding:IEEE/fixed_thms.hl:86:4:FFORMAT_RADIX_IPOW_LT_0:0", {miz|!(fmt:fformat) (e:int). (&0 < &(fr fmt) ipow e)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat) (e:int). &0 < &(fr fmt) ipow e`,
+        ("@binding:IEEE/fixed_thms.hl:86:4:FFORMAT_RADIX_IPOW_LT_0:0", {miz|proof
   let fmt be fformat;
   let e be int;
   &0 < &(fr fmt) [sufficient] by (REWRITE_TAC [REAL_OF_NUM_LT] THEN REWRITE_TAC [FFORMAT_RADIX_LT_0]);
@@ -204,9 +187,8 @@ qed by MATCH_MP_TAC IPOW_LT_0, sufficient;
 |miz}));;
 
 let FFORMAT_RADIX_IPOW_NEQ_0 =
-  Miz3_inline.prove(`!(fmt:fformat) (e:int). ~(&(fr fmt) ipow e = &0)`,
-        ("@binding:IEEE/fixed_thms.hl:93:4:FFORMAT_RADIX_IPOW_NEQ_0:0", {miz|!(fmt:fformat) (e:int). (~(&(fr fmt) ipow e = &0))
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat) (e:int). ~(&(fr fmt) ipow e = &0)`,
+        ("@binding:IEEE/fixed_thms.hl:93:4:FFORMAT_RADIX_IPOW_NEQ_0:0", {miz|proof
   let fmt be fformat;
   let e be int;
   &0 < &(fr fmt) ipow e [sufficient]
@@ -217,10 +199,9 @@ qed by MATCH_MP_TAC (ARITH_RULE (parse_term "&0 < (x:real) ==> ~(x = &0)")), suf
 |miz}));;
 
 let FFORMAT_RADIX_IPOW_ADD_EXP =
-  Miz3_inline.prove(`!(fmt:fformat) (u:int) (v:int).
+  Miz3_inline.prove_block(`!(fmt:fformat) (u:int) (v:int).
         &(fr fmt) ipow u * &(fr fmt) ipow v = &(fr fmt) ipow (u + v)`,
-        ("@binding:IEEE/fixed_thms.hl:101:4:FFORMAT_RADIX_IPOW_ADD_EXP:0", {miz|!(fmt:fformat) (u:int) (v:int). (&(fr fmt) ipow u * &(fr fmt) ipow v = &(fr fmt) ipow (u + v))
-proof
+        ("@binding:IEEE/fixed_thms.hl:101:4:FFORMAT_RADIX_IPOW_ADD_EXP:0", {miz|proof
   let fmt be fformat;
   let u v be int;
   ~(&(fr fmt) = &0) [sufficient] by REWRITE_TAC [FFORMAT_RADIX_NE_0];
@@ -232,9 +213,8 @@ qed by MATCH_MP_TAC IPOW_ADD_EXP, sufficient;
 (* -------------------------------------------------------------------------- *)
 
 let FIXED_NEG_SYM =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real). (x IN (fixed fmt)) <=> (-- x IN (fixed fmt))`,
-        ("@binding:IEEE/fixed_thms.hl:111:4:FIXED_NEG_SYM:0", {miz|!(fmt:fformat) (x:real). (x IN fixed fmt <=> --x IN fixed fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real). (x IN (fixed fmt)) <=> (-- x IN (fixed fmt))`,
+        ("@binding:IEEE/fixed_thms.hl:111:4:FIXED_NEG_SYM:0", {miz|proof
   let fmt be fformat;
   let x be real;
   ((((=) :bool->bool->bool)
@@ -399,9 +379,8 @@ qed
 |miz}));;
 
 let FIXED_ZERO_IN_FIXED =
-  Miz3_inline.prove(`!(fmt:fformat). &0 IN (fixed fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:143:4:FIXED_ZERO_IN_FIXED:0", {miz|!(fmt:fformat). (&0 IN fixed fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). &0 IN (fixed fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:143:4:FIXED_ZERO_IN_FIXED:0", {miz|proof
   let fmt be fformat;
   &0 IN {x | is_fixed fmt x} [sufficient]
   proof
@@ -417,9 +396,8 @@ qed by REWRITE_TAC [fixed], sufficient;
 |miz}));;
 
 let FIXED_FULP_IN_FIXED =
-  Miz3_inline.prove(`!(fmt:fformat). (fulp fmt) IN (fixed fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:149:4:FIXED_FULP_IN_FIXED:0", {miz|!(fmt:fformat). (fulp fmt IN fixed fmt)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). (fulp fmt) IN (fixed fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:149:4:FIXED_FULP_IN_FIXED:0", {miz|proof
   let fmt be fformat;
   &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) IN fixed fmt [sufficient]
   proof
@@ -457,10 +435,9 @@ qed by REWRITE_TAC [fulp], sufficient;
 |miz}));;
 
 let FIXED_FINF_BOUNDS =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real). x IN (fixed fmt) ==> -- (finf fmt) <= x /\
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real). x IN (fixed fmt) ==> -- (finf fmt) <= x /\
           x <= (finf fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:163:4:FIXED_FINF_BOUNDS:0", {miz|!(fmt:fformat) (x:real). (x IN fixed fmt ==> --finf fmt <= x /\ x <= finf fmt)
-proof
+        ("@binding:IEEE/fixed_thms.hl:163:4:FIXED_FINF_BOUNDS:0", {miz|proof
   let fmt be fformat;
   let x be real;
   now [sufficient]
@@ -798,25 +775,22 @@ qed
 |miz}));;
 
 let FIXED_FULP_LE_0 =
-  Miz3_inline.prove(`!(fmt:fformat). &0 <= (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0", {miz|forall fmt. &0 <= fulp fmt
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). &0 <= (fulp fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0", {miz|proof
   let fmt be fformat;
 qed by REWRITE_TAC [fulp; FFORMAT_RADIX_IPOW_LE_0];
 |miz}));;
 
 let FIXED_FULP_LT_0 =
-  Miz3_inline.prove(`!(fmt:fformat). &0 < (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:241:4:FIXED_FULP_LT_0:0", {miz|forall fmt. &0 < fulp fmt
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). &0 < (fulp fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:241:4:FIXED_FULP_LT_0:0", {miz|proof
   let fmt be fformat;
 qed by REWRITE_TAC [fulp; FFORMAT_RADIX_IPOW_LT_0];
 |miz}));;
 
 let FIXED_FULP_LE_FINF =
-  Miz3_inline.prove(`!(fmt:fformat). (fulp fmt) <= (finf fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:246:4:FIXED_FULP_LE_FINF:0", {miz|forall fmt. fulp fmt <= finf fmt
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). (fulp fmt) <= (finf fmt)`,
+        ("@binding:IEEE/fixed_thms.hl:246:4:FIXED_FULP_LE_FINF:0", {miz|proof
   let fmt be fformat;
   &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) <= finf fmt [sufficient]
   proof
@@ -2593,9 +2567,8 @@ qed by MIZ3_HOL_BRANCHES [] 2 (SUBGOAL_THEN (parse_term "!(fmt:fformat). FINITE(
 |miz}));;
 
 let FIXED_NONEMPTY =
-  Miz3_inline.prove(`!(fmt:fformat). ~((fixed fmt) = {})`,
-        ("@binding:IEEE/fixed_thms.hl:514:4:FIXED_NONEMPTY:0", {miz|!(fmt:fformat). (~(fixed fmt = {}))
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat). ~((fixed fmt) = {})`,
+        ("@binding:IEEE/fixed_thms.hl:514:4:FIXED_NONEMPTY:0", {miz|proof
   let fmt be fformat;
   exists x. x IN fixed fmt [sufficient]
   proof
@@ -7677,11 +7650,9 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 let FIXED_GLB_LUB_DIST =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real). abs(x) <= (finf fmt) ==>
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real). abs(x) <= (finf fmt) ==>
           lub(fmt) x = glb(fmt) x \/ lub(fmt) x = glb(fmt) x + (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:1012:4:FIXED_GLB_LUB_DIST:0", {miz|!(fmt:fformat) (x:real). (abs x <= finf fmt
-==> lub fmt x = glb fmt x \/ lub fmt x = glb fmt x + fulp fmt)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1012:4:FIXED_GLB_LUB_DIST:0", {miz|proof
   let fmt be fformat;
   let x be real;
   assume abs x <= finf fmt [hyp];
@@ -7707,11 +7678,9 @@ qed by MATCH_MP_TAC FIXED_FULP_DISTANCE, sufficient;
 |miz}));;
 
 let FIXED_GLB_LUB_DIST_2 =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real). abs(x) <= (finf fmt) ==>
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real). abs(x) <= (finf fmt) ==>
           abs(lub(fmt) x - glb(fmt) x) <= (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:1024:4:FIXED_GLB_LUB_DIST_2:0", {miz|forall fmt x.
-    abs x <= finf fmt ==> abs (lub fmt x - glb fmt x) <= fulp fmt
-proof
+        ("@binding:IEEE/fixed_thms.hl:1024:4:FIXED_GLB_LUB_DIST_2:0", {miz|proof
   let fmt be fformat;
   let x be real;
   now [first]
@@ -9546,10 +9515,9 @@ qed
 (* -------------------------------------------------------------------------- *)
 
 let CLOSER_LOWER =
-  Miz3_inline.prove(`!(x:real) (y:real) (z:real). x < y /\ y <= z ==>
+  Miz3_inline.prove_block(`!(x:real) (y:real) (z:real). x < y /\ y <= z ==>
           closer y x z`,
-        ("@binding:IEEE/fixed_thms.hl:1228:4:CLOSER_LOWER:0", {miz|!(x:real) (y:real) (z:real). (x < y /\ y <= z ==> closer y x z)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1228:4:CLOSER_LOWER:0", {miz|proof
   let x y z be real;
   x < y /\ y <= z ==> abs (y - z) < abs (x - z) [sufficient]
   proof
@@ -9565,10 +9533,9 @@ qed by REWRITE_TAC [closer], sufficient;
 |miz}));;
 
 let CLOSER_HIGHER =
-  Miz3_inline.prove(`!(x:real) (y:real) (z:real). x <= y /\ y < z ==>
+  Miz3_inline.prove_block(`!(x:real) (y:real) (z:real). x <= y /\ y < z ==>
           closer y z x`,
-        ("@binding:IEEE/fixed_thms.hl:1242:4:CLOSER_HIGHER:0", {miz|!(x:real) (y:real) (z:real). (x <= y /\ y < z ==> closer y z x)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1242:4:CLOSER_HIGHER:0", {miz|proof
   let x y z be real;
   x <= y /\ y < z ==> abs (y - x) < abs (z - x) [sufficient]
   proof
@@ -9581,58 +9548,50 @@ qed by REWRITE_TAC [closer], sufficient;
 |miz}));;
 
 let CLOSER_EQ =
-  Miz3_inline.prove(`!(x:real) (y:real). closer y y x <=> F`,
-        ("@binding:IEEE/fixed_thms.hl:1256:4:CLOSER_EQ:0", {miz|!(x:real) (y:real). (closer y y x <=> false)
-proof
+  Miz3_inline.prove_block(`!(x:real) (y:real). closer y y x <=> F`,
+        ("@binding:IEEE/fixed_thms.hl:1256:4:CLOSER_EQ:0", {miz|proof
   let x y be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
 
 let CLOSER_NEG =
-  Miz3_inline.prove(`!(a:real) (x:real) (y:real). (closer x y a) ==> ~(closer y x a)`,
-        ("@binding:IEEE/fixed_thms.hl:1260:4:CLOSER_NEG:0", {miz|!(a:real) (x:real) (y:real). (closer x y a ==> ~closer y x a)
-proof
+  Miz3_inline.prove_block(`!(a:real) (x:real) (y:real). (closer x y a) ==> ~(closer y x a)`,
+        ("@binding:IEEE/fixed_thms.hl:1260:4:CLOSER_NEG:0", {miz|proof
   let a x y be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
 
 let CLOSER_TRANS =
-  Miz3_inline.prove(`!(a:real) (x:real) (y:real) (z:real).
+  Miz3_inline.prove_block(`!(a:real) (x:real) (y:real) (z:real).
           (closer x y a) /\ (closer y z a) ==> (closer x z a)`,
-        ("@binding:IEEE/fixed_thms.hl:1264:4:CLOSER_TRANS:0", {miz|!(a:real) (x:real) (y:real) (z:real). (closer x y a /\ closer y z a ==> closer x z a)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1264:4:CLOSER_TRANS:0", {miz|proof
   let a x y z be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
 
 let CLOSER_TRANS_2 =
-  Miz3_inline.prove(`!(a:real) (x:real) (y:real) (z:real).
+  Miz3_inline.prove_block(`!(a:real) (x:real) (y:real) (z:real).
           ~(closer x y a) /\ ~(closer y x a) /\ (closer y z a) ==>
           (closer x z a)`,
-        ("@binding:IEEE/fixed_thms.hl:1269:4:CLOSER_TRANS_2:0", {miz|!(a:real) (x:real) (y:real) (z:real). (~closer x y a /\ ~closer y x a /\ closer y z a ==> closer x z a)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1269:4:CLOSER_TRANS_2:0", {miz|proof
   let a x y z be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
 
 let CLOSER_BETWEEN_1 =
-  Miz3_inline.prove(`!(a:real) (x:real) (y:real).
+  Miz3_inline.prove_block(`!(a:real) (x:real) (y:real).
           (closer x y a \/ ~closer y x a) /\ x <= a /\ a <= y ==>
           abs(x - a) <= abs(y - x) / &2`,
-         ("@binding:IEEE/fixed_thms.hl:1275:4:CLOSER_BETWEEN_1:0", {miz|!(a:real) (x:real) (y:real). ((closer x y a \/ ~closer y x a) /\ x <= a /\ a <= y
-==> abs (x - a) <= abs (y - x) / &2)
-proof
+         ("@binding:IEEE/fixed_thms.hl:1275:4:CLOSER_BETWEEN_1:0", {miz|proof
   let a x y be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
 
 let CLOSER_BETWEEN_2 =
-  Miz3_inline.prove(`!(a:real) (x:real) (y:real).
+  Miz3_inline.prove_block(`!(a:real) (x:real) (y:real).
           (closer y x a \/ ~closer x y a) /\ x <= a /\ a <= y ==>
               abs(y - a) <= abs(y - x) / &2`,
-         ("@binding:IEEE/fixed_thms.hl:1281:4:CLOSER_BETWEEN_2:0", {miz|!(a:real) (x:real) (y:real). ((closer y x a \/ ~closer x y a) /\ x <= a /\ a <= y
-==> abs (y - a) <= abs (y - x) / &2)
-proof
+         ("@binding:IEEE/fixed_thms.hl:1281:4:CLOSER_BETWEEN_2:0", {miz|proof
   let a x y be real;
 qed by (REWRITE_TAC [closer] THEN ARITH_TAC);
 |miz}));;
@@ -13419,11 +13378,10 @@ qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (LABEL_TAC "absx")),2;
 (* -------------------------------------------------------------------------- *)
 
 let FIXED_RD_IS_GLB_LUB =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real) (m:roundmode) (y:real).
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real) (m:roundmode) (y:real).
           fround(fmt) m x = y ==>
              y = glb(fmt) x \/ y = lub(fmt) x`,
-        ("@binding:IEEE/fixed_thms.hl:1772:4:FIXED_RD_IS_GLB_LUB:0", {miz|!(fmt:fformat) (x:real) (m:roundmode) (y:real). (fround fmt m x = y ==> y = glb fmt x \/ y = lub fmt x)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1772:4:FIXED_RD_IS_GLB_LUB:0", {miz|proof
   let fmt be fformat;
   let x be real;
   (forall y. fround fmt To_near x = y ==> y = glb fmt x \/ y = lub fmt x) /\
@@ -13540,10 +13498,9 @@ qed by MATCH_MP_TAC roundmode_INDUCT, sufficient;
 |miz}));;
 
 let FIXED_RD_IS_GLB_LUB_2 =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real) (m:roundmode).
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real) (m:roundmode).
           fround(fmt) m x = glb(fmt) x \/ fround(fmt) m x = lub(fmt) x`,
-        ("@binding:IEEE/fixed_thms.hl:1791:4:FIXED_RD_IS_GLB_LUB_2:0", {miz|!(fmt:fformat) (x:real) (m:roundmode). (fround fmt m x = glb fmt x \/ fround fmt m x = lub fmt x)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1791:4:FIXED_RD_IS_GLB_LUB_2:0", {miz|proof
   let fmt be fformat;
   let x be real;
   (fround fmt To_near x = glb fmt x \/ fround fmt To_near x = lub fmt x) /\
@@ -13673,11 +13630,10 @@ qed by MATCH_MP_TAC roundmode_INDUCT, sufficient;
 |miz}));;
 
 let FIXED_RD_LE_0 =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real) (m:roundmode). abs(x) <= (finf fmt) /\
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real) (m:roundmode). abs(x) <= (finf fmt) /\
           &0 <= x ==>
           &0 <= (fround(fmt) m x)`,
-        ("@binding:IEEE/fixed_thms.hl:1809:4:FIXED_RD_LE_0:0", {miz|!(fmt:fformat) (x:real) (m:roundmode). (abs x <= finf fmt /\ &0 <= x ==> &0 <= fround fmt m x)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1809:4:FIXED_RD_LE_0:0", {miz|proof
   let fmt be fformat;
   let x be real;
   let m be roundmode;
@@ -13697,11 +13653,10 @@ qed by DISJ_CASES_TAC
 |miz}));;
 
 let FIXED_RD_LE_0_2 =
-  Miz3_inline.prove(`!(fmt:fformat) (x:real) (m:roundmode). abs(x) <= (finf fmt) /\
+  Miz3_inline.prove_block(`!(fmt:fformat) (x:real) (m:roundmode). abs(x) <= (finf fmt) /\
           x <= &0 ==>
           (fround(fmt) m x) <= &0`,
-        ("@binding:IEEE/fixed_thms.hl:1819:4:FIXED_RD_LE_0_2:0", {miz|!(fmt:fformat) (x:real) (m:roundmode). (abs x <= finf fmt /\ x <= &0 ==> fround fmt m x <= &0)
-proof
+        ("@binding:IEEE/fixed_thms.hl:1819:4:FIXED_RD_LE_0_2:0", {miz|proof
   let fmt be fformat;
   let x be real;
   let m be roundmode;
@@ -14227,9 +14182,8 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
 let FIXED_RD_EQ_0 =
-  Miz3_inline.prove(`!(fmt:fformat) (m:roundmode). (fround(fmt) m (&0)) = &0`,
-        ("@binding:IEEE/fixed_thms.hl:1873:4:FIXED_RD_EQ_0:0", {miz|!(fmt:fformat) (m:roundmode). (fround fmt m (&0) = &0)
-proof
+  Miz3_inline.prove_block(`!(fmt:fformat) (m:roundmode). (fround(fmt) m (&0)) = &0`,
+        ("@binding:IEEE/fixed_thms.hl:1873:4:FIXED_RD_EQ_0:0", {miz|proof
   let fmt be fformat;
   let m be roundmode;
   &0 <= fround fmt m (&0) [fact]

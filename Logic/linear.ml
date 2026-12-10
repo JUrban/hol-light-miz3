@@ -6,10 +6,39 @@
 (* Some clause-preservation lemmas.                                          *)
 (* ------------------------------------------------------------------------- *)
 
-let RESOLVE_CLAUSE = prove
+let RESOLVE_CLAUSE = Miz3_inline.prove
  (`!c1 c2 p. clause c1 /\ clause c2 ==> clause(resolve p c1 c2)`,
-  REWRITE_TAC[clause; resolve; FINITE_UNION; IN_UNION; IN_DELETE] THEN
-  MESON_TAC[DELETE_SUBSET; FINITE_SUBSET]);;
+  ("@binding:Logic/linear.ml:9:4:RESOLVE_CLAUSE:0", {miz|!(c1:form->bool) (c2:form->bool) (p:form).
+    (clause:(form->bool)->bool) (c1:form->bool) /\
+    (clause:(form->bool)->bool) (c2:form->bool)
+    ==> (clause:(form->bool)->bool)
+        ((resolve:form->(form->bool)->(form->bool)->form->bool)
+         (p:form)
+         (c1:form->bool)
+        (c2:form->bool)) [1]
+proof
+  !(c1:form->bool) (c2:form->bool) (p:form).
+      ((FINITE:(form->bool)->bool) (c1:form->bool) /\
+       (!(p:form).
+            (p:form) IN (c1:form->bool)
+            ==> (literal:form->bool) (p:form))) /\
+      (FINITE:(form->bool)->bool) (c2:form->bool) /\
+      (!(p:form).
+           (p:form) IN (c2:form->bool)
+           ==> (literal:form->bool) (p:form))
+      ==> ((FINITE:(form->bool)->bool)
+           ((c1:form->bool) DELETE (p:form)) /\
+           (FINITE:(form->bool)->bool)
+           ((c2:form->bool) DELETE (~~ :form->form) (p:form))) /\
+          (!(p':form).
+               (p':form) IN (c1:form->bool) /\ ~((p':form) = (p:form)) \/
+               (p':form) IN (c2:form->bool) /\
+               ~((p':form) = (~~ :form->form) (p:form))
+               ==> (literal:form->bool) (p':form)) [2]
+    by MESON_TAC [DELETE_SUBSET; FINITE_SUBSET];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [clause; resolve; FINITE_UNION; IN_UNION; IN_DELETE]),2;
+|miz}));;
 
 let PRESPROOF_CLAUSE = prove
  (`!hyps cl. (!c. c IN hyps ==> clause c) /\ presproof hyps cl ==> clause cl`,
@@ -17,11 +46,37 @@ let PRESPROOF_CLAUSE = prove
   GEN_TAC THEN REWRITE_TAC[RIGHT_FORALL_IMP_THM] THEN DISCH_TAC THEN
   MATCH_MP_TAC presproof_INDUCT THEN ASM_MESON_TAC[RESOLVE_CLAUSE]);;
 
-let RESOLVE_MONO = prove
+let RESOLVE_MONO = Miz3_inline.prove
  (`!c1 c2 c1' c2' p.
         c1 SUBSET c1' /\ c2 SUBSET c2'
         ==> (resolve p c1 c2) SUBSET (resolve p c1' c2')`,
-  REWRITE_TAC[SUBSET; resolve; IN_UNION; IN_DELETE] THEN MESON_TAC[]);;
+  ("@binding:Logic/linear.ml:20:4:RESOLVE_MONO:0", {miz|!(c1:form->bool) (c2:form->bool) (c1':form->bool) (c2':form->bool) (p:form).
+    (c1:form->bool) SUBSET (c1':form->bool) /\
+    (c2:form->bool) SUBSET (c2':form->bool)
+    ==> (resolve:form->(form->bool)->(form->bool)->form->bool) (p:form)
+        (c1:form->bool)
+        (c2:form->bool) SUBSET
+        (resolve:form->(form->bool)->(form->bool)->form->bool) (p:form)
+        (c1':form->bool)
+        (c2':form->bool) [1]
+proof
+  !(c1:form->bool) (c2:form->bool) (c1':form->bool) (c2':form->bool) (p:form).
+      (!(x:form).
+           (x:form) IN (c1:form->bool) ==> (x:form) IN (c1':form->bool)) /\
+      (!(x:form).
+           (x:form) IN (c2:form->bool) ==> (x:form) IN (c2':form->bool))
+      ==> (!(x:form).
+               (x:form) IN (c1:form->bool) /\ ~((x:form) = (p:form)) \/
+               (x:form) IN (c2:form->bool) /\
+               ~((x:form) = (~~ :form->form) (p:form))
+               ==> (x:form) IN (c1':form->bool) /\
+                   ~((x:form) = (p:form)) \/
+                   (x:form) IN (c2':form->bool) /\
+                   ~((x:form) = (~~ :form->form) (p:form))) [2]
+    by MESON_TAC [];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; resolve; IN_UNION; IN_DELETE]),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* More refined provability predicate, tracking participating hypotheses.    *)
@@ -238,10 +293,95 @@ let SUFFIX_ANTISYM = prove
 (* Main linearization theorem.                                               *)
 (* ------------------------------------------------------------------------- *)
 
-let NEGATE_LITERAL = prove
+let NEGATE_LITERAL = Miz3_inline.prove
  (`!q. literal q ==> literal(~~q)`,
-  REWRITE_TAC[literal; ATOM] THEN REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[] THEN ASM_MESON_TAC[ATOM; NEGATE_ATOM; NEGATE_NEG]);;
+  ("@binding:Logic/linear.ml:241:4:NEGATE_LITERAL:0", {miz|!(q:form).
+    (literal:form->bool) (q:form)
+    ==> (literal:form->bool) ((~~ :form->form) (q:form)) [1]
+proof
+  !(q':num) (l:(term)list) (q:form).
+      (q:form) = (Atom:num->(term)list->form) (q':num) (l:(term)list)
+      ==> (?(q':num) (l:(term)list).
+               (~~ :form->form) (q:form) =
+               (Atom:num->(term)list->form) (q':num) (l:(term)list)) \/
+          (?(q':form).
+               (?(q:num) (l:(term)list).
+                    (q':form) =
+                    (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+               (~~ :form->form) (q:form) = (Not:form->form) (q':form)) [2]
+  proof
+    let q' be num;
+    let l be (term)list;
+    let q be form;
+    assume (q:form) =
+           (Atom:num->(term)list->form) (q':num) (l:(term)list) [3];
+    (?(q:num) (l':(term)list).
+         (~~ :form->form)
+         ((Atom:num->(term)list->form) (q':num) (l:(term)list)) =
+         (Atom:num->(term)list->form) (q:num) (l':(term)list)) \/
+    (?(q'':form).
+         (?(q:num) (l:(term)list).
+              (q'':form) =
+              (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+         (~~ :form->form)
+         ((Atom:num->(term)list->form) (q':num) (l:(term)list)) =
+         (Not:form->form) (q'':form)) [4]
+      by MIZ3_HOL_CONTEXT [""] (ASM_MESON_TAC [ATOM; NEGATE_ATOM; NEGATE_NEG]),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC []),3,4;
+  !(q':form) (q:form) (q'':num) (l:(term)list).
+      (q:form) = (Not:form->form) (q':form)
+      ==> (q':form) =
+          (Atom:num->(term)list->form) (q'':num) (l:(term)list)
+      ==> (?(q':num) (l:(term)list).
+               (~~ :form->form) (q:form) =
+               (Atom:num->(term)list->form) (q':num) (l:(term)list)) \/
+          (?(q':form).
+               (?(q:num) (l:(term)list).
+                    (q':form) =
+                    (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+               (~~ :form->form) (q:form) = (Not:form->form) (q':form)) [5]
+  proof
+    let q' q be form;
+    let q'' be num;
+    let l be (term)list;
+    assume (q:form) = (Not:form->form) (q':form) [6];
+    assume (q':form) =
+           (Atom:num->(term)list->form) (q'':num) (l:(term)list) [7];
+    (?(q:num) (l':(term)list).
+         (~~ :form->form)
+         ((Not:form->form)
+         ((Atom:num->(term)list->form) (q'':num) (l:(term)list))) =
+         (Atom:num->(term)list->form) (q:num) (l':(term)list)) \/
+    (?(q':form).
+         (?(q:num) (l:(term)list).
+              (q':form) =
+              (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+         (~~ :form->form)
+         ((Not:form->form)
+         ((Atom:num->(term)list->form) (q'':num) (l:(term)list))) =
+         (Not:form->form) (q':form)) [8]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [ATOM; NEGATE_ATOM; NEGATE_NEG]),7,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC []),7,6,8;
+  !(q:form).
+      (?(q':num) (l:(term)list).
+           (q:form) =
+           (Atom:num->(term)list->form) (q':num) (l:(term)list)) \/
+      (?(q':form).
+           (?(q:num) (l:(term)list).
+                (q':form) =
+                (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+           (q:form) = (Not:form->form) (q':form))
+      ==> (?(q':num) (l:(term)list).
+               (~~ :form->form) (q:form) =
+               (Atom:num->(term)list->form) (q':num) (l:(term)list)) \/
+          (?(q':form).
+               (?(q:num) (l:(term)list).
+                    (q':form) =
+                    (Atom:num->(term)list->form) (q:num) (l:(term)list)) /\
+               (~~ :form->form) (q:form) = (Not:form->form) (q':form)) [9]
+    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,5;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [literal; ATOM]),9;
+|miz}));;
 
 let SYMMETRY_LEMMA_1 = prove
   (`(!q basm B casm C c.
