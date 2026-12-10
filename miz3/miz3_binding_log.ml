@@ -40,14 +40,15 @@ module Miz3_binding_log = struct
   let pending_native = ref (None : thm option)
   let native_bindings = Hashtbl.create 32
   let note_native theorem = pending_native := Some theorem; theorem
-  let observe_native_file file =
+  let observe_native_files files =
     let previous = !on_theorem in
     on_theorem := (fun id theorem ->
       (match !pending_native,String.split_on_char ':' id with
-       | Some checked,_::source::_ when source=file && checked==theorem ->
+       | Some checked,_::source::_ when List.mem source files && checked==theorem ->
            Hashtbl.replace native_bindings id checked
        | _ -> ());
       pending_native := None; previous id theorem)
+  let observe_native_file file = observe_native_files [file]
   let was_native id theorem =
     match Hashtbl.find_opt native_bindings id with
     | Some checked -> checked==theorem | None -> false

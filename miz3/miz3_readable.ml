@@ -632,7 +632,7 @@ module Miz3_readable = struct
     | Prooftree(_,_,[]) -> "readable-direct"
     | _ -> "readable-structured"
 
-  let checked check_reader generate tree =
+  let checked ?(step_seconds=4) check_reader generate tree =
     let phase=ref "render" in
     let goal=snd(goal_of_prooftree tree) in
     let inspect text =
@@ -644,7 +644,7 @@ module Miz3_readable = struct
         (* A speculative presentation must leave time for the original replay.
            Quit at the first unproved step. The ordinary editor and disk reader
            retain their normal timeout and error reporting. *)
-        timeout:=max 1 (min 4 old_timeout);
+        timeout:=max 1 (min step_seconds old_timeout);
         let parsed=parse_proof text in
         match List.rev parsed with
         | ((_,_,Have (header,_,_)) as step)::params when aconv header goal &&

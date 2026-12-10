@@ -688,17 +688,21 @@ module Miz3_hol_input = struct
       | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string(s,_,_));_}] ->
           (try ignore(miz3_invented_inst (parse_term s) goal);true with Failure _ -> false)
       | _ -> false in
-    let expression=match plain.pexp_desc with
+    (* The original rule has already proved this very quotation. Give its
+       direct citation the ordinary proof budget. A short speculative deadline
+       can discard a correct algebraic certificate under CPU contention. *)
+    let expression,step_seconds=match plain.pexp_desc with
       | Pexp_apply(f,args) when args<>[] && last_quote(snd(List.hd(List.rev args))) ->
-          (match List.rev args with _::[] -> f
-           | _::rest -> {plain with pexp_desc=Pexp_apply(f,List.rev rest)}
-           | [] -> plain)
-      | _ -> plain in
+          let rule=match List.rev args with _::[] -> f
+            | _::rest -> {plain with pexp_desc=Pexp_apply(f,List.rev rest)}
+            | [] -> plain in
+          rule,!timeout
+      | _ -> plain,4 in
     let label=quoted_tactic(text expression) in
     match proof with
     | Prooftree(g,(_,tac),[]) ->
         let proposed=Prooftree(g,(label,tac),[]) in
-        (match Miz3_readable.checked !check_reader (Miz3_readable.render None) proposed with
+        (match Miz3_readable.checked ~step_seconds !check_reader (Miz3_readable.render None) proposed with
          | Ok step -> Some(Sketch("readable-direct",step))
          | Result.Error _ -> None)
     | _ -> None

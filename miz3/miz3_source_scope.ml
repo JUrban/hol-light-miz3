@@ -21,11 +21,11 @@ module Miz3_source_scope = struct
   (* Native files can change their automatic prover and citation horizon
      between quotations. Save those values only for the selected source. *)
   let native_settings = Hashtbl.create 32
-  let track_native_settings file horizon prover =
+  let track_native_files files horizon prover =
     let previous = !Miz3_binding_log.on_theorem in
     Miz3_binding_log.on_theorem := (fun id th ->
       (match String.split_on_char ':' id with
-       | _::path::_ when path=file ->
+       | _::path::_ when List.mem path files ->
            let h = !horizon and p = !prover in
            Hashtbl.replace native_settings id (fun () ->
              let old_h = !horizon and old_p = !prover in
@@ -33,6 +33,8 @@ module Miz3_source_scope = struct
              fun () -> horizon := old_h; prover := old_p)
        | _ -> ());
       previous id th)
+
+  let track_native_settings file = track_native_files [file]
 
   let at id convert =
     match Hashtbl.find_opt saved id with

@@ -4,7 +4,9 @@ needs "miz3/miz3_hol_recheck.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
 let miz3_counted_calls = ref 0;;
-let MIZ3_COUNTED_RULE tm = incr miz3_counted_calls; TAUT tm;;
+let miz3_counted_budget = ref 0;;
+let MIZ3_COUNTED_RULE tm =
+  incr miz3_counted_calls; miz3_counted_budget := !timeout; TAUT tm;;
 let miz3_counted_source = MIZ3_COUNTED_RULE `!p:bool. p ==> p`;;
 let MIZ3_COUNTED_TAC g = incr miz3_counted_calls; REFL_TAC g;;
 let miz3_counted_tactic_source = prove (`0 = 0`, MIZ3_COUNTED_TAC);;
@@ -513,8 +515,11 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
    | Thm(_,th) -> exact "OCaml theorem with a lowercase name" th miz3_counted_source
    | _ -> failwith "hid a bound OCaml value behind a label");
   miz3_counted_calls := 0;
-  let counted=miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml")
-              "miz3_counted_source" in
+  let prior_timeout= !timeout in
+  let counted=Fun.protect ~finally:(fun () -> timeout:=prior_timeout) (fun () ->
+    timeout:=17;
+    miz3_of_hol_text (Filename.concat !hol_dir "miz3/test_hol_import.ml") "miz3_counted_source") in
+  if !miz3_counted_budget<>17 then failwith "direct source rule lost its proof budget";
   if !miz3_counted_calls<>1 || not(contains counted "by MIZ3_COUNTED_RULE;") then
     failwith (Printf.sprintf "direct citation ran the source rule %d times" !miz3_counted_calls);
   exact "counted citation" miz3_counted_source (thm_of_string counted);

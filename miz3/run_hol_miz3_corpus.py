@@ -520,11 +520,17 @@ def run(args, *, workers=None):
                 meta['explicit_timeouts']=dict(files={f:TIMED_SAMPLES[f] for f in roots if f in TIMED_SAMPLES},retry_seconds=60,trigger='HOL Timeout')
                 (directory/'profile.json').write_text(json.dumps(meta))
             reader_preload=preload
-            if native_file and roots!=[GEOMETRY_DRIVER]:
-                preload+='Miz3_source_scope.track_native_settings '+ml_string(native_file)+' horizon default_prover;;\n'
-                preload+=('Miz3_binding_log.observe_native_file '+ml_string(native_file)+';;\n'
-                          'let miz3_accept_native = thm;;\n'
-                          'let thm steps = Miz3_binding_log.note_native (miz3_accept_native steps);;\n')
+            native_sources = (list(suite_budgets(root)) if roots==NATIVE_SUITE else
+                              [native_file] if native_file and roots!=[GEOMETRY_DRIVER] else [])
+            native_observer = ''
+            if native_sources:
+                paths = ml_list(native_sources)
+                native_observer = ('Miz3_source_scope.track_native_files '+paths+' horizon default_prover;;\n'
+                                   'Miz3_binding_log.observe_native_files '+paths+';;\n'
+                                   'let miz3_accept_native = thm;;\n'
+                                   'let thm steps = Miz3_binding_log.note_native (miz3_accept_native steps);;\n')
+                if roots!=NATIVE_SUITE:
+                    preload+=native_observer
             # UNITY binds e to a term. Arithmetic rebinds alpha and the last Complex
             # examples rebind the OCaml list function length to a HOL theorem.
             # Compile the checker while its core tactic and alpha-conversion
@@ -585,7 +591,12 @@ def run(args, *, workers=None):
                 file=ml_string(roots[0])
                 get_files=f'let miz3_original_files = [{file}];;\n'
             loaded=directory/'original-loaded.ok' 
-            traced=trace_source_loads(load,root,out/'tracked-sources.txt',directory/'load-trace.tsv')
+            # The suite creates thm, horizon and default_prover in its first
+            # command. Observe the actual theorem object at both subsequent
+            # visits. The ordinary reader executes the original loader commands.
+            observed_load = (load_commands[0]+native_observer+''.join(load_commands[1:])
+                             if roots==NATIVE_SUITE else load)
+            traced=trace_source_loads(observed_load,root,out/'tracked-sources.txt',directory/'load-trace.tsv')
             if bootstrap:
                 expected=hashlib.md5((root/roots[0]).read_bytes()).hexdigest()
                 traced=(f'let miz3_core_digest = Hashtbl.find Miz3_binding_log.bootstrap_loads {file};;\n'
@@ -599,7 +610,7 @@ def run(args, *, workers=None):
                 early+=f'Miz3_binding_log.local_sites := [{local_values}];;\n'
                 traced+='Miz3_binding_log.require_local_sites ();;\n'
             source=early+preloaded+traced+'close_out (open_out '+ml_string(loaded)+');;\n'+get_files+'needs "miz3/miz3_corpus_profile.ml";;\n'
-            if native_file and roots!=[GEOMETRY_DRIVER]:
+            if native_sources:
                 source+=('Miz3_hol_batch.at_native := Miz3_source_scope.at_native;;\n'
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
             source+='Miz3_hol_jobs.write '+ml_string(directory/'loaded.tsv')+' (String.concat "\\n" miz3_original_files);;\n'
