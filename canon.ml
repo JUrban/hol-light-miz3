@@ -502,9 +502,12 @@ let ASSOC_CONV th =
 let SELECT_ELIM_TAC =
   let SELECT_ELIM_CONV =
     let SELECT_ELIM_THM =
-      let pth = prove
+      let pth = Miz3_inline.prove
        (`(P:A->bool)((@) P) <=> (?) P`,
-        REWRITE_TAC[EXISTS_THM] THEN BETA_TAC THEN REFL_TAC)
+        ("@binding:canon.ml:505:16:__miz3_local_23852:0", {miz|parameter P be A->bool;
+(P:A->bool) (((@):(A->bool)->A) (P:A->bool)) =
+((?):(A->bool)->bool) (P:A->bool) [1] by REWRITE_TAC [EXISTS_THM];
+|miz}))
       and ptm = `P:A->bool` in
       fun tm -> let stm,atm = dest_comb tm in
                 if is_const stm && fst(dest_const stm) = "@" then
@@ -554,9 +557,12 @@ let SELECT_ELIM_TAC =
 
 let LAMBDA_ELIM_CONV =
   let HALF_MK_ABS_CONV =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`(s = \x. t x) <=> (!x. s x = t x)`,
-      REWRITE_TAC[FUN_EQ_THM]) in
+      ("@binding:canon.ml:557:14:__miz3_local_26265:0", {miz|parameter s t be ?3698->?3694;
+((s:?3698->?3694) = (\(x:?3698). (t:?3698->?3694) (x:?3698))) =
+(!(x:?3698). (s:?3698->?3694) (x:?3698) = (t:?3698->?3694) (x:?3698)) [1] by REWRITE_TAC [FUN_EQ_THM];
+|miz})) in
     let rec conv vs tm =
       if vs = [] then REFL tm else
       (GEN_REWRITE_CONV I [pth] THENC BINDER_CONV(conv (tl vs))) tm in
@@ -577,9 +583,16 @@ let LAMBDA_ELIM_CONV =
     then BINDER_CONV (ELIM_LAMBDA conv) tm
     else COMB_CONV (ELIM_LAMBDA conv) tm in
   let APPLY_PTH =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`(!a. (a = c) ==> (P = Q a)) ==> (P <=> !a. (a = c) ==> Q a)`,
-      SIMP_TAC[LEFT_FORALL_IMP_THM; EXISTS_REFL]) in
+      ("@binding:canon.ml:580:14:__miz3_local_27171:0", {miz|parameter P be bool;
+parameter c be ?3726;
+parameter Q be ?3726->bool;
+(!(a:?3726).
+     (a:?3726) = (c:?3726) ==> (P:bool) = (Q:?3726->bool) (a:?3726))
+==> (P:bool) =
+    (!(a:?3726). (a:?3726) = (c:?3726) ==> (Q:?3726->bool) (a:?3726)) [1] by SIMP_TAC [LEFT_FORALL_IMP_THM; EXISTS_REFL];
+|miz})) in
     MATCH_MP pth in
   let LAMB1_CONV tm =
     let atm = find_lambda tm in
@@ -682,9 +695,10 @@ let ASM_FOL_TAC =
   let get_thm_heads th sofar =
     get_heads (freesl(hyp th)) (concl th) sofar in
   let APP_CONV =
-    let th = prove
+    let th = Miz3_inline.prove
      (`!(f:A->B) x. f x = I f x`,
-      REWRITE_TAC[I_THM]) in
+      ("@binding:canon.ml:685:13:__miz3_local_31820:0", {miz|!(f:A->B) (x:A). (f:A->B) (x:A) = (I:(A->B)->A->B) (f:A->B) (x:A) [1] by REWRITE_TAC [I_THM];
+|miz})) in
     REWR_CONV th in
   let rec APP_N_CONV n tm =
     if n = 1 then APP_CONV tm

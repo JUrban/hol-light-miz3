@@ -1,0 +1,9 @@
+{
+  "files": {
+    "miz3/Samples/forster.ml": "a4699a80006534cbba8f83caeac7330f969c4652f9b413b768f09b3bbf6b114f"
+  },
+  "loads": [
+    "miz3/Samples/forster.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

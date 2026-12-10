@@ -346,7 +346,7 @@ Library/permutations.ml	140	10	0	runs/corpus-main/e6e9435cba4d274219b0/loaded.ts
 Library/pocklington.ml	200	5	0	runs/corpus-main/1d75e53daf95ac5a63fd/load-trace.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/loaded.tsv|runs/corpus-main/3c8890d53e64421d02fa/load-trace.tsv|runs/corpus-main/3c8890d53e64421d02fa/loaded.tsv|runs/corpus-main/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/corpus-main/b0fabb4f3d4efa704c5f/loaded.tsv|runs/corpus-main/c757c18b06b41b66ad82/load-trace.tsv|runs/corpus-main/c757c18b06b41b66ad82/loaded.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/load-trace.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/load-trace.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/loaded.tsv	Library/prime-pocklington=checked
 Library/poly.ml	118	13	0	runs/corpus-main/c313a673ec656a34b10d/load-trace.tsv|runs/corpus-main/c313a673ec656a34b10d/loaded.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/load-trace.tsv|runs/repair-wave-27-analytic/01f80553f17c9449bbad/loaded.tsv	Library/analysis-transc=checked
 Library/pratt.ml	41	2	0	runs/corpus-main/6ee9b8c141c9d8f1f598/loaded.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/load-trace.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/loaded.tsv	Library/prime-pratt=checked
-Library/prime.ml	286	1	0	runs/corpus-main/14052f33b6db9a24e0a9/loaded.tsv|runs/corpus-main/171b7c9947ce5fc13575/loaded.tsv|runs/corpus-main/1a46bec2947f40b671f7/loaded.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/load-trace.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/loaded.tsv|runs/corpus-main/3c8890d53e64421d02fa/load-trace.tsv|runs/corpus-main/3c8890d53e64421d02fa/loaded.tsv|runs/corpus-main/6ee9b8c141c9d8f1f598/loaded.tsv|runs/corpus-main/732dd57e5b7ee8fa23fe/loaded.tsv|runs/corpus-main/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/corpus-main/a00bc3ba56b580a29c35/loaded.tsv|runs/corpus-main/b0fabb4f3d4efa704c5f/loaded.tsv|runs/corpus-main/bb7ca735b7f17dd9c761/loaded.tsv|runs/corpus-main/c757c18b06b41b66ad82/load-trace.tsv|runs/corpus-main/c757c18b06b41b66ad82/loaded.tsv|runs/corpus-main/e8e04ddd0a82dba5a9ec/loaded.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/load-trace.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/loaded.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/load-trace.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/repair-wave-19-100-gcd/732dd57e5b7ee8fa23fe/loaded.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/load-trace.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/loaded.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/load-trace.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/loaded.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-43-small-developments/b80adbcb494a22efff11/load-trace.tsv|runs/repair-wave-43-small-developments/b80adbcb494a22efff11/loaded.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/load-trace.tsv|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/loaded.tsv	Library/prime-pratt=checked|Library/prime-pocklington=checked
+Library/prime.ml	286	1	0	runs/corpus-main/14052f33b6db9a24e0a9/loaded.tsv|runs/corpus-main/171b7c9947ce5fc13575/loaded.tsv|runs/corpus-main/1a46bec2947f40b671f7/loaded.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/load-trace.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/loaded.tsv|runs/corpus-main/3c8890d53e64421d02fa/load-trace.tsv|runs/corpus-main/3c8890d53e64421d02fa/loaded.tsv|runs/corpus-main/6ee9b8c141c9d8f1f598/loaded.tsv|runs/corpus-main/732dd57e5b7ee8fa23fe/loaded.tsv|runs/corpus-main/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/corpus-main/a00bc3ba56b580a29c35/loaded.tsv|runs/corpus-main/b0fabb4f3d4efa704c5f/loaded.tsv|runs/corpus-main/bb7ca735b7f17dd9c761/loaded.tsv|runs/corpus-main/c757c18b06b41b66ad82/load-trace.tsv|runs/corpus-main/c757c18b06b41b66ad82/loaded.tsv|runs/corpus-main/e8e04ddd0a82dba5a9ec/loaded.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/load-trace.tsv|runs/repair-wave-08-anonymous/6ee9b8c141c9d8f1f598/loaded.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/load-trace.tsv|runs/repair-wave-08-anonymous/7fe7e82f6a88ba2e9b5f/loaded.tsv|runs/repair-wave-19-100-gcd/732dd57e5b7ee8fa23fe/loaded.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/load-trace.tsv|runs/repair-wave-27-analytic/39a45a3ec04afc51eb04/loaded.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/load-trace.tsv|runs/repair-wave-35-wilson/c75dbf163c5b64e52e63/loaded.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-43-small-developments/b80adbcb494a22efff11/load-trace.tsv|runs/repair-wave-43-small-developments/b80adbcb494a22efff11/loaded.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/load-trace.tsv|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/loaded.tsv|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/loaded.tsv	Library/prime-pratt=checked|Library/prime-pocklington=checked
 Library/primitive.ml	0	0	0		Library/primitive=pending
 Library/products.ml	150	0	0	runs/corpus-main/14052f33b6db9a24e0a9/loaded.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/load-trace.tsv|runs/corpus-main/1d75e53daf95ac5a63fd/loaded.tsv|runs/corpus-main/306b86dd2b440314069e/loaded.tsv|runs/corpus-main/a24eb0657e0c112c7f85/loaded.tsv|runs/corpus-main/c757c18b06b41b66ad82/load-trace.tsv|runs/corpus-main/c757c18b06b41b66ad82/loaded.tsv|runs/repair-wave-53-static-local-backfill/f91ffde08904955b04a9/load-trace.tsv|runs/repair-wave-53-static-local-backfill/f91ffde08904955b04a9/loaded.tsv|runs/repair-wave-59-reciprocity-definition/1d75e53daf95ac5a63fd/loaded.tsv	Library/products=checked
 Library/q.ml	0	0	0		Library/q=checked
@@ -580,12 +580,12 @@ basics.ml	0	0	0
 bignum_num.ml	0	0	0		
 bignum_zarith.ml	0	0	0		
 bool.ml	1	9	0		
-calc_int.ml	19	0	0		
-calc_num.ml	18	0	0		
-calc_rat.ml	16	1	0		
-canon.ml	0	0	0		
-cart.ml	86	17	0		
-class.ml	40	3	0		
+calc_int.ml	24	0	0		
+calc_num.ml	26	0	0		
+calc_rat.ml	30	1	0		
+canon.ml	4	0	0		
+cart.ml	90	17	0		
+class.ml	44	3	0		
 compute.ml	0	0	0		
 database.ml	0	0	0		
 define.ml	33	4	0		
@@ -593,21 +593,21 @@ drule.ml	0	0	0
 equal.ml	0	0	0		
 firstorder.ml	0	0	0		
 fusion.ml	0	0	0		
-grobner.ml	0	0	0		
+grobner.ml	4	0	0		
 help.ml	0	0	0		
 hol.ml	0	0	0		
 hol_lib.ml	0	0	0		
 hol_lib_use_module.ml	0	0	0		
 hol_loader.ml	0	0	0		
 impconv.ml	0	0	0		
-ind_defs.ml	0	0	0		
-ind_types.ml	23	26	0		
+ind_defs.ml	1	0	0		
+ind_types.ml	24	26	0		
 inline_load.ml	0	0	0		
-int.ml	482	32	0		
+int.ml	494	32	0		
 itab.ml	0	0	0		
-iterate.ml	317	13	0		
+iterate.ml	319	13	0		
 lib.ml	0	0	0		
-lists.ml	107	26	0		
+lists.ml	108	26	0		
 load_camlp4.ml	0	0	0		
 load_camlp5.ml	0	0	0		
 load_camlp5_topfind.ml	0	0	0		
@@ -622,7 +622,7 @@ miz3/Samples/drinker.ml	1	0	0	runs/repair-wave-34-upstream-miz3/423fcf0cbb72b8d7
 miz3/Samples/forster.ml	6	0	0	runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/load-trace.tsv|runs/repair-wave-50-native-position-reader/64697e1aac86f11fe27f/loaded.tsv	source/miz3/Samples/forster.ml=checked
 miz3/Samples/icms.ml	7	0	0	runs/repair-wave-37-native-samples/07884e8c427059a0d47a/load-trace.tsv|runs/repair-wave-37-native-samples/07884e8c427059a0d47a/loaded.tsv	source/miz3/Samples/icms.ml=checked
 miz3/Samples/irrat2.ml	6	1	0	runs/repair-wave-41-irrat2/17ff831971afec0fa653/load-trace.tsv|runs/repair-wave-41-irrat2/17ff831971afec0fa653/loaded.tsv	source/miz3/Samples/irrat2.ml=checked
-miz3/Samples/lagrange.ml	4	4	0	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/loaded.tsv	source/miz3/Samples/lagrange.ml=checked
+miz3/Samples/lagrange.ml	4	4	0	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/loaded.tsv|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/load-trace.tsv|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/loaded.tsv	source/miz3/Samples/lagrange.ml=checked
 miz3/Samples/lagrange1.ml	2	2	0	runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/load-trace.tsv|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/loaded.tsv	source/miz3/Samples/lagrange1.ml=checked
 miz3/Samples/luxury.ml	4	0	0	runs/repair-wave-37-native-samples/51faa03247f3a1b91c0e/load-trace.tsv|runs/repair-wave-37-native-samples/51faa03247f3a1b91c0e/loaded.tsv	source/miz3/Samples/luxury.ml=checked
 miz3/Samples/other_mizs.ml	22	6	0	runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/load-trace.tsv|runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/loaded.tsv|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/load-trace.tsv|runs/repair-wave-73-native-original-witnesses/91698f8bfcf13706f880/loaded.tsv	source/miz3/Samples/other_mizs.ml=checked
@@ -637,7 +637,7 @@ miz3/miz3.ml	0	0	0		source/miz3/miz3.ml=Miz3 implementation or test driver
 miz3/miz3_of_hol.ml	0	0	0		source/miz3/miz3_of_hol.ml=Miz3 implementation or test driver
 miz3/test.ml	0	0	0		miz3/make-test=pending|miz3/make-test=pending
 nets.ml	0	0	0		
-normalizer.ml	0	0	0		
+normalizer.ml	2	0	0		
 nums.ml	12	12	0		
 pa_j/pa_j_3.07.ml	0	0	0		source/pa_j/pa_j_3.07.ml=HOL implementation or alternate kernel
 pa_j/pa_j_3.08.ml	0	0	0		source/pa_j/pa_j_3.08.ml=HOL implementation or alternate kernel
@@ -654,16 +654,16 @@ pa_j/pa_j_4.xx_8.02.ml	0	0	0		source/pa_j/pa_j_4.xx_8.02.ml=HOL implementation o
 pa_j/pa_j_4.xx_8.03.06.ml	0	0	0		source/pa_j/pa_j_4.xx_8.03.06.ml=HOL implementation or alternate kernel
 pa_j/pa_j_4.xx_8.03.ml	0	0	0		source/pa_j/pa_j_4.xx_8.03.ml=HOL implementation or alternate kernel
 pa_j/pa_j_5.4_8.04.00.ml	0	0	0		source/pa_j/pa_j_5.4_8.04.00.ml=HOL implementation or alternate kernel
-pair.ml	33	17	0		
+pair.ml	34	17	0		
 parser.ml	0	0	0		
 preterm.ml	0	0	0		
 printer.ml	0	0	0		
-quot.ml	0	0	0		
+quot.ml	2	0	0		
 real.ml	329	2	0		
-realarith.ml	29	0	0		
+realarith.ml	37	0	0		
 realax.ml	186	49	0		
 recursion.ml	0	0	0		
-sets.ml	610	53	0		
+sets.ml	612	53	0		
 simp.ml	0	0	0		
 system.ml	0	0	0		
 tactics.ml	0	1	0		
@@ -675,4 +675,4 @@ update_database/update_database_4.14.ml	0	0	0		source/update_database/update_dat
 update_database/update_database_4.ml	0	0	0		source/update_database/update_database_4.ml=HOL implementation or alternate kernel
 update_database/update_database_5.4.ml	0	0	0		source/update_database/update_database_5.4.ml=HOL implementation or alternate kernel
 update_database/update_database_5.ml	0	0	0		source/update_database/update_database_5.ml=HOL implementation or alternate kernel
-wf.ml	27	2	0		
+wf.ml	29	2	0		

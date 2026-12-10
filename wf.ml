@@ -4040,12 +4040,28 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let WF_INDUCT_TAC =
   let qqconv =
-    let pth = prove
-     (`(!x. P x ==> !y. Q x y) <=> !y x. P x ==> Q x y`, MESON_TAC[]) in
+    let pth = Miz3_inline.prove
+     (`(!x. P x ==> !y. Q x y) <=> !y x. P x ==> Q x y`, ("@binding:wf.ml:422:14:__miz3_local_19963:0", {miz|parameter P be ?26302->bool;
+parameter Q be ?26302->?26301->bool;
+(!(x:?26302).
+     (P:?26302->bool) (x:?26302)
+     ==> (!(y:?26301). (Q:?26302->?26301->bool) (x:?26302) (y:?26301))) =
+(!(y:?26301) (x:?26302).
+     (P:?26302->bool) (x:?26302)
+     ==> (Q:?26302->?26301->bool) (x:?26302) (y:?26301)) [1] by MESON_TAC [];
+|miz})) in
     GEN_REWRITE_CONV I [pth]
   and eqconv =
-    let pth = prove
-     (`(!m. P m ==> (m = e) ==> Q) <=> (P e ==> Q)`, MESON_TAC[]) in
+    let pth = Miz3_inline.prove
+     (`(!m. P m ==> (m = e) ==> Q) <=> (P e ==> Q)`, ("@binding:wf.ml:426:14:__miz3_local_20100:0", {miz|parameter P be ?26320->bool;
+parameter e be ?26320;
+parameter Q be bool;
+(!(m:?26320).
+     (P:?26320->bool) (m:?26320)
+     ==> (m:?26320) = (e:?26320)
+     ==> (Q:bool)) =
+((P:?26320->bool) (e:?26320) ==> (Q:bool)) [1] by MESON_TAC [];
+|miz})) in
     REWR_CONV pth in
   let rec qqconvs tm =
     try (qqconv THENC BINDER_CONV qqconvs) tm

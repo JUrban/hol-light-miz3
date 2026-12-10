@@ -7,7 +7,7 @@
 needs "calc_num.ml";;
 
 let SEMIRING_NORMALIZERS_CONV =
-  let SEMIRING_PTHS = prove
+  let SEMIRING_PTHS = Miz3_inline.prove
    (`(!x:A y z. add x (add y z) = add (add x y) z) /\
      (!x y. add x y = add y x) /\
      (!x. add r0 x = x) /\
@@ -56,37 +56,645 @@ let SEMIRING_NORMALIZERS_CONV =
          (pwr x 1 = x) /\
          (mul x (add y z) = add (mul x y) (mul x z)) /\
          (pwr x (SUC q) = mul x (pwr x q))`,
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `(!m:A n. add m n = add n m) /\
-      (!m n p. add (add m n) p = add m (add n p)) /\
-      (!m n p. add m (add n p) = add n (add m p)) /\
-      (!x. add x r0 = x) /\
-      (!m n. mul m n = mul n m) /\
-      (!m n p. mul (mul m n) p = mul m (mul n p)) /\
-      (!m n p. mul m (mul n p) = mul n (mul m p)) /\
-      (!m n p. mul (add m n) p = add (mul m p) (mul n p)) /\
-      (!x. mul x r1 = x) /\
-      (!x. mul x r0 = r0)`
-    MP_TAC THENL
-     [ASM_MESON_TAC[];
-      MAP_EVERY (fun t -> UNDISCH_THEN t (K ALL_TAC))
-       [`!x:A y z. add x (add y z) = add (add x y) z`;
-        `!x:A y. add x y :A = add y x`;
-        `!x:A y z. mul x (mul y z) = mul (mul x y) z`;
-        `!x:A y. mul x y :A = mul y x`] THEN
-      STRIP_TAC] THEN
-    ASM_REWRITE_TAC[num_CONV `2`; num_CONV `1`] THEN
-    SUBGOAL_THEN `!m n:num x:A. pwr x (m + n) :A = mul (pwr x m) (pwr x n)`
-    ASSUME_TAC THENL
-     [GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[ADD_CLAUSES]; ALL_TAC] THEN
-    SUBGOAL_THEN `!x:A y:A n:num. pwr (mul x y) n = mul (pwr x n) (pwr y n)`
-    ASSUME_TAC THENL
-     [GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `!x:A m:num n. pwr (pwr x m) n = pwr x (m * n)`
-     (fun th -> ASM_MESON_TAC[th]) THEN
-    GEN_TAC THEN GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[MULT_CLAUSES])
+    ("@binding:normalizer.ml:10:22:__miz3_local_478:0", {miz|parameter m r0 ly rx lx ry b a c d r1 y z x be A;
+parameter p q be num;
+parameter add mul be A->A->A;
+parameter pwr be A->num->A;
+(!(x:A) (y:A) (z:A).
+     (add:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+     (add:A->A->A) ((add:A->A->A) (x:A) (y:A)) (z:A)) /\
+(!(x:A) (y:A). (add:A->A->A) (x:A) (y:A) = (add:A->A->A) (y:A) (x:A)) /\
+(!(x:A). (add:A->A->A) (r0:A) (x:A) = (x:A)) /\
+(!(x:A) (y:A) (z:A).
+     (mul:A->A->A) (x:A) ((mul:A->A->A) (y:A) (z:A)) =
+     (mul:A->A->A) ((mul:A->A->A) (x:A) (y:A)) (z:A)) /\
+(!(x:A) (y:A). (mul:A->A->A) (x:A) (y:A) = (mul:A->A->A) (y:A) (x:A)) /\
+(!(x:A). (mul:A->A->A) (r1:A) (x:A) = (x:A)) /\
+(!(x:A). (mul:A->A->A) (r0:A) (x:A) = (r0:A)) /\
+(!(x:A) (y:A) (z:A).
+     (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+     (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+     ((mul:A->A->A) (x:A) (z:A))) /\
+(!(x:A). (pwr:A->num->A) (x:A) 0 = (r1:A)) /\
+(!(x:A) (n:num).
+     (pwr:A->num->A) (x:A) ((SUC:num->num) (n:num)) =
+     (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (n:num)))
+==> (mul:A->A->A) (r1:A) (x:A) = (x:A) /\
+    (add:A->A->A) ((mul:A->A->A) (a:A) (m:A))
+    ((mul:A->A->A) (b:A) (m:A)) =
+    (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (m:A) /\
+    (add:A->A->A) ((mul:A->A->A) (a:A) (m:A)) (m:A) =
+    (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+    (add:A->A->A) (m:A) ((mul:A->A->A) (a:A) (m:A)) =
+    (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+    (add:A->A->A) (m:A) (m:A) =
+    (mul:A->A->A) ((add:A->A->A) (r1:A) (r1:A)) (m:A) /\
+    (mul:A->A->A) (r0:A) (m:A) = (r0:A) /\
+    (add:A->A->A) (r0:A) (a:A) = (a:A) /\
+    (add:A->A->A) (a:A) (r0:A) = (a:A) /\
+    (mul:A->A->A) (a:A) (b:A) = (mul:A->A->A) (b:A) (a:A) /\
+    (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+    (add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+    ((mul:A->A->A) (b:A) (c:A)) /\
+    (mul:A->A->A) (r0:A) (a:A) = (r0:A) /\
+    (mul:A->A->A) (a:A) (r0:A) = (r0:A) /\
+    (mul:A->A->A) (r1:A) (a:A) = (a:A) /\
+    (mul:A->A->A) (a:A) (r1:A) = (a:A) /\
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+    ((mul:A->A->A) (rx:A) (ry:A)) =
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A))
+    ((mul:A->A->A) (ly:A) (ry:A)) /\
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+    ((mul:A->A->A) (rx:A) (ry:A)) =
+    (mul:A->A->A) (lx:A)
+    ((mul:A->A->A) (ly:A) ((mul:A->A->A) (rx:A) (ry:A))) /\
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+    ((mul:A->A->A) (rx:A) (ry:A)) =
+    (mul:A->A->A) (rx:A)
+    ((mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (ry:A)) /\
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ly:A) /\
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+    (mul:A->A->A) (lx:A) ((mul:A->A->A) (ly:A) (rx:A)) /\
+    (mul:A->A->A) (lx:A) (rx:A) = (mul:A->A->A) (rx:A) (lx:A) /\
+    (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+    (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ry:A) /\
+    (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+    (mul:A->A->A) (rx:A) ((mul:A->A->A) (lx:A) (ry:A)) /\
+    (add:A->A->A) ((add:A->A->A) (a:A) (b:A))
+    ((add:A->A->A) (c:A) (d:A)) =
+    (add:A->A->A) ((add:A->A->A) (a:A) (c:A))
+    ((add:A->A->A) (b:A) (d:A)) /\
+    (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+    (add:A->A->A) (a:A) ((add:A->A->A) (b:A) (c:A)) /\
+    (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+    (add:A->A->A) (c:A) ((add:A->A->A) (a:A) (d:A)) /\
+    (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+    (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (b:A) /\
+    (add:A->A->A) (a:A) (c:A) = (add:A->A->A) (c:A) (a:A) /\
+    (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+    (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (d:A) /\
+    (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+    ((pwr:A->num->A) (x:A) (q:num)) =
+    (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+    (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) =
+    (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+    (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num)) (x:A) =
+    (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+    (mul:A->A->A) (x:A) (x:A) = (pwr:A->num->A) (x:A) 2 /\
+    (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+    (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+    ((pwr:A->num->A) (y:A) (q:num)) /\
+    (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+    (pwr:A->num->A) (x:A) ((p:num) * (q:num)) /\
+    (pwr:A->num->A) (x:A) 0 = (r1:A) /\
+    (pwr:A->num->A) (x:A) 1 = (x:A) /\
+    (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+    (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+    ((mul:A->A->A) (x:A) (z:A)) /\
+    (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) =
+    (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) [1]
+proof
+  (!(x:A) (n:num).
+       (pwr:A->num->A) (x:A) ((SUC:num->num) (n:num)) =
+       (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (n:num)))
+  ==> (!(x:A). (pwr:A->num->A) (x:A) 0 = (r1:A))
+  ==> (!(x:A) (y:A) (z:A).
+           (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+           (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+           ((mul:A->A->A) (x:A) (z:A)))
+  ==> (!(x:A). (mul:A->A->A) (r0:A) (x:A) = (r0:A))
+  ==> (!(x:A). (mul:A->A->A) (r1:A) (x:A) = (x:A))
+  ==> (!(x:A) (y:A).
+           (mul:A->A->A) (x:A) (y:A) = (mul:A->A->A) (y:A) (x:A))
+  ==> (!(x:A) (y:A) (z:A).
+           (mul:A->A->A) (x:A) ((mul:A->A->A) (y:A) (z:A)) =
+           (mul:A->A->A) ((mul:A->A->A) (x:A) (y:A)) (z:A))
+  ==> (!(x:A). (add:A->A->A) (r0:A) (x:A) = (x:A))
+  ==> (!(x:A) (y:A).
+           (add:A->A->A) (x:A) (y:A) = (add:A->A->A) (y:A) (x:A))
+  ==> (!(x:A) (y:A) (z:A).
+           (add:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+           (add:A->A->A) ((add:A->A->A) (x:A) (y:A)) (z:A))
+  ==> (mul:A->A->A) (r1:A) (x:A) = (x:A) /\
+      (add:A->A->A) ((mul:A->A->A) (a:A) (m:A))
+      ((mul:A->A->A) (b:A) (m:A)) =
+      (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (m:A) /\
+      (add:A->A->A) ((mul:A->A->A) (a:A) (m:A)) (m:A) =
+      (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+      (add:A->A->A) (m:A) ((mul:A->A->A) (a:A) (m:A)) =
+      (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+      (add:A->A->A) (m:A) (m:A) =
+      (mul:A->A->A) ((add:A->A->A) (r1:A) (r1:A)) (m:A) /\
+      (mul:A->A->A) (r0:A) (m:A) = (r0:A) /\
+      (add:A->A->A) (r0:A) (a:A) = (a:A) /\
+      (add:A->A->A) (a:A) (r0:A) = (a:A) /\
+      (mul:A->A->A) (a:A) (b:A) = (mul:A->A->A) (b:A) (a:A) /\
+      (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+      (add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+      ((mul:A->A->A) (b:A) (c:A)) /\
+      (mul:A->A->A) (r0:A) (a:A) = (r0:A) /\
+      (mul:A->A->A) (a:A) (r0:A) = (r0:A) /\
+      (mul:A->A->A) (r1:A) (a:A) = (a:A) /\
+      (mul:A->A->A) (a:A) (r1:A) = (a:A) /\
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+      ((mul:A->A->A) (rx:A) (ry:A)) =
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A))
+      ((mul:A->A->A) (ly:A) (ry:A)) /\
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+      ((mul:A->A->A) (rx:A) (ry:A)) =
+      (mul:A->A->A) (lx:A)
+      ((mul:A->A->A) (ly:A) ((mul:A->A->A) (rx:A) (ry:A))) /\
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+      ((mul:A->A->A) (rx:A) (ry:A)) =
+      (mul:A->A->A) (rx:A)
+      ((mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (ry:A)) /\
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ly:A) /\
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+      (mul:A->A->A) (lx:A) ((mul:A->A->A) (ly:A) (rx:A)) /\
+      (mul:A->A->A) (lx:A) (rx:A) = (mul:A->A->A) (rx:A) (lx:A) /\
+      (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+      (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ry:A) /\
+      (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+      (mul:A->A->A) (rx:A) ((mul:A->A->A) (lx:A) (ry:A)) /\
+      (add:A->A->A) ((add:A->A->A) (a:A) (b:A))
+      ((add:A->A->A) (c:A) (d:A)) =
+      (add:A->A->A) ((add:A->A->A) (a:A) (c:A))
+      ((add:A->A->A) (b:A) (d:A)) /\
+      (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+      (add:A->A->A) (a:A) ((add:A->A->A) (b:A) (c:A)) /\
+      (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+      (add:A->A->A) (c:A) ((add:A->A->A) (a:A) (d:A)) /\
+      (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+      (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (b:A) /\
+      (add:A->A->A) (a:A) (c:A) = (add:A->A->A) (c:A) (a:A) /\
+      (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+      (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (d:A) /\
+      (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+      ((pwr:A->num->A) (x:A) (q:num)) =
+      (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+      (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) =
+      (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+      (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num)) (x:A) =
+      (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+      (mul:A->A->A) (x:A) (x:A) = (pwr:A->num->A) (x:A) 2 /\
+      (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+      (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+      ((pwr:A->num->A) (y:A) (q:num)) /\
+      (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+      (pwr:A->num->A) (x:A) ((p:num) * (q:num)) /\
+      (pwr:A->num->A) (x:A) 0 = (r1:A) /\
+      (pwr:A->num->A) (x:A) 1 = (x:A) /\
+      (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+      (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+      ((mul:A->A->A) (x:A) (z:A)) /\
+      (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) =
+      (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) [2]
+  proof
+    assume !(x:A) (n:num).
+               (pwr:A->num->A) (x:A) ((SUC:num->num) (n:num)) =
+               (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (n:num)) [3];
+    assume !(x:A). (pwr:A->num->A) (x:A) 0 = (r1:A) [4];
+    assume !(x:A) (y:A) (z:A).
+               (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+               (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+               ((mul:A->A->A) (x:A) (z:A)) [5];
+    assume !(x:A). (mul:A->A->A) (r0:A) (x:A) = (r0:A) [6];
+    assume !(x:A). (mul:A->A->A) (r1:A) (x:A) = (x:A) [7];
+    assume !(x:A) (y:A).
+               (mul:A->A->A) (x:A) (y:A) = (mul:A->A->A) (y:A) (x:A) [8];
+    assume !(x:A) (y:A) (z:A).
+               (mul:A->A->A) (x:A) ((mul:A->A->A) (y:A) (z:A)) =
+               (mul:A->A->A) ((mul:A->A->A) (x:A) (y:A)) (z:A) [9];
+    assume !(x:A). (add:A->A->A) (r0:A) (x:A) = (x:A) [10];
+    assume !(x:A) (y:A).
+               (add:A->A->A) (x:A) (y:A) = (add:A->A->A) (y:A) (x:A) [11];
+    assume !(x:A) (y:A) (z:A).
+               (add:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+               (add:A->A->A) ((add:A->A->A) (x:A) (y:A)) (z:A) [12];
+    (!(m:A) (n:A).
+         (add:A->A->A) (m:A) (n:A) = (add:A->A->A) (n:A) (m:A)) /\
+    (!(m:A) (n:A) (p:A).
+         (add:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+         (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)) =
+         (add:A->A->A) (n:A) ((add:A->A->A) (m:A) (p:A))) /\
+    (!(x:A). (add:A->A->A) (x:A) (r0:A) = (x:A)) /\
+    (!(m:A) (n:A).
+         (mul:A->A->A) (m:A) (n:A) = (mul:A->A->A) (n:A) (m:A)) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) ((mul:A->A->A) (m:A) (n:A)) (p:A) =
+         (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)) =
+         (mul:A->A->A) (n:A) ((mul:A->A->A) (m:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+         (add:A->A->A) ((mul:A->A->A) (m:A) (p:A))
+         ((mul:A->A->A) (n:A) (p:A))) /\
+    (!(x:A). (mul:A->A->A) (x:A) (r1:A) = (x:A)) /\
+    (!(x:A). (mul:A->A->A) (x:A) (r0:A) = (r0:A)) [13]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),12,11,10,9,8,7,6,5,4,3;
+    (!(x:A). (mul:A->A->A) (x:A) (r0:A) = (r0:A))
+    ==> (!(x:A). (mul:A->A->A) (x:A) (r1:A) = (x:A))
+    ==> (!(m:A) (n:A) (p:A).
+             (mul:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+             (add:A->A->A) ((mul:A->A->A) (m:A) (p:A))
+             ((mul:A->A->A) (n:A) (p:A)))
+    ==> (!(m:A) (n:A) (p:A).
+             (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)) =
+             (mul:A->A->A) (n:A) ((mul:A->A->A) (m:A) (p:A)))
+    ==> (!(m:A) (n:A) (p:A).
+             (mul:A->A->A) ((mul:A->A->A) (m:A) (n:A)) (p:A) =
+             (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)))
+    ==> (!(m:A) (n:A).
+             (mul:A->A->A) (m:A) (n:A) = (mul:A->A->A) (n:A) (m:A))
+    ==> (!(x:A). (add:A->A->A) (x:A) (r0:A) = (x:A))
+    ==> (!(m:A) (n:A) (p:A).
+             (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)) =
+             (add:A->A->A) (n:A) ((add:A->A->A) (m:A) (p:A)))
+    ==> (!(m:A) (n:A) (p:A).
+             (add:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+             (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)))
+    ==> (!(m:A) (n:A).
+             (add:A->A->A) (m:A) (n:A) = (add:A->A->A) (n:A) (m:A))
+    ==> (mul:A->A->A) (r1:A) (x:A) = (x:A) /\
+        (add:A->A->A) ((mul:A->A->A) (a:A) (m:A))
+        ((mul:A->A->A) (b:A) (m:A)) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (m:A) /\
+        (add:A->A->A) ((mul:A->A->A) (a:A) (m:A)) (m:A) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+        (add:A->A->A) (m:A) ((mul:A->A->A) (a:A) (m:A)) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+        (add:A->A->A) (m:A) (m:A) =
+        (mul:A->A->A) ((add:A->A->A) (r1:A) (r1:A)) (m:A) /\
+        (mul:A->A->A) (r0:A) (m:A) = (r0:A) /\
+        (add:A->A->A) (r0:A) (a:A) = (a:A) /\
+        (add:A->A->A) (a:A) (r0:A) = (a:A) /\
+        (mul:A->A->A) (a:A) (b:A) = (mul:A->A->A) (b:A) (a:A) /\
+        (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+        ((mul:A->A->A) (b:A) (c:A)) /\
+        (mul:A->A->A) (r0:A) (a:A) = (r0:A) /\
+        (mul:A->A->A) (a:A) (r0:A) = (r0:A) /\
+        (mul:A->A->A) (r1:A) (a:A) = (a:A) /\
+        (mul:A->A->A) (a:A) (r1:A) = (a:A) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A))
+        ((mul:A->A->A) (ly:A) (ry:A)) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (lx:A)
+        ((mul:A->A->A) (ly:A) ((mul:A->A->A) (rx:A) (ry:A))) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (rx:A)
+        ((mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (ry:A)) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ly:A) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (ly:A) (rx:A)) /\
+        (mul:A->A->A) (lx:A) (rx:A) = (mul:A->A->A) (rx:A) (lx:A) /\
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ry:A) /\
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (rx:A) ((mul:A->A->A) (lx:A) (ry:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A))
+        ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A))
+        ((add:A->A->A) (b:A) (d:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) (a:A) ((add:A->A->A) (b:A) (c:A)) /\
+        (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) (c:A) ((add:A->A->A) (a:A) (d:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (b:A) /\
+        (add:A->A->A) (a:A) (c:A) = (add:A->A->A) (c:A) (a:A) /\
+        (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (d:A) /\
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+        ((pwr:A->num->A) (x:A) (q:num)) =
+        (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+        (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) =
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num)) (x:A) =
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+        (mul:A->A->A) (x:A) (x:A) = (pwr:A->num->A) (x:A) 2 /\
+        (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+        ((pwr:A->num->A) (y:A) (q:num)) /\
+        (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+        (pwr:A->num->A) (x:A) ((p:num) * (q:num)) /\
+        (pwr:A->num->A) (x:A) 0 = (r1:A) /\
+        (pwr:A->num->A) (x:A) 1 = (x:A) /\
+        (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+        (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+        ((mul:A->A->A) (x:A) (z:A)) /\
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) =
+        (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) [14]
+    proof
+      assume !(x:A). (mul:A->A->A) (x:A) (r0:A) = (r0:A) [15];
+      assume !(x:A). (mul:A->A->A) (x:A) (r1:A) = (x:A) [16];
+      assume !(m:A) (n:A) (p:A).
+                 (mul:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+                 (add:A->A->A) ((mul:A->A->A) (m:A) (p:A))
+                 ((mul:A->A->A) (n:A) (p:A)) [17];
+      assume !(m:A) (n:A) (p:A).
+                 (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)) =
+                 (mul:A->A->A) (n:A) ((mul:A->A->A) (m:A) (p:A)) [18];
+      assume !(m:A) (n:A) (p:A).
+                 (mul:A->A->A) ((mul:A->A->A) (m:A) (n:A)) (p:A) =
+                 (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)) [19];
+      assume !(m:A) (n:A).
+                 (mul:A->A->A) (m:A) (n:A) = (mul:A->A->A) (n:A) (m:A) [20];
+      assume !(x:A). (add:A->A->A) (x:A) (r0:A) = (x:A) [21];
+      assume !(m:A) (n:A) (p:A).
+                 (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)) =
+                 (add:A->A->A) (n:A) ((add:A->A->A) (m:A) (p:A)) [22];
+      assume !(m:A) (n:A) (p:A).
+                 (add:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+                 (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)) [23];
+      assume !(m:A) (n:A).
+                 (add:A->A->A) (m:A) (n:A) = (add:A->A->A) (n:A) (m:A) [24];
+      !(m:num) (n:num) (x:A).
+          (pwr:A->num->A) (x:A) ((m:num) + (n:num)) =
+          (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+          ((pwr:A->num->A) (x:A) (n:num)) [25]
+      proof
+        let m be num;
+        !(x:A).
+            (pwr:A->num->A) (x:A) ((m:num) + 0) =
+            (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+            ((pwr:A->num->A) (x:A) 0) [26]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15;
+        !(n:num).
+            (!(x:A).
+                 (pwr:A->num->A) (x:A) ((m:num) + (n:num)) =
+                 (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+                 ((pwr:A->num->A) (x:A) (n:num)))
+            ==> (!(x:A).
+                     (pwr:A->num->A) (x:A)
+                     ((m:num) + (SUC:num->num) (n:num)) =
+                     (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+                     ((pwr:A->num->A) (x:A) ((SUC:num->num) (n:num)))) [27]
+        proof
+          let n be num;
+          assume !(x:A).
+                     (pwr:A->num->A) (x:A) ((m:num) + (n:num)) =
+                     (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+                     ((pwr:A->num->A) (x:A) (n:num)) [28];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ADD_CLAUSES]),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,28;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (INDUCT_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,26,27;
+      (!(m:num) (n:num) (x:A).
+           (pwr:A->num->A) (x:A) ((m:num) + (n:num)) =
+           (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+           ((pwr:A->num->A) (x:A) (n:num)))
+      ==> (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+          ((pwr:A->num->A) (x:A) (q:num)) =
+          (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+          (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+          (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+          ((pwr:A->num->A) (y:A) (q:num)) /\
+          (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+          (pwr:A->num->A) (x:A) ((p:num) * (q:num)) [29]
+      proof
+        assume !(m:num) (n:num) (x:A).
+                   (pwr:A->num->A) (x:A) ((m:num) + (n:num)) =
+                   (mul:A->A->A) ((pwr:A->num->A) (x:A) (m:num))
+                   ((pwr:A->num->A) (x:A) (n:num)) [30];
+        !(x:A) (y:A) (n:num).
+            (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (n:num) =
+            (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+            ((pwr:A->num->A) (y:A) (n:num)) [31]
+        proof
+          let x be A;
+          !(y:A) (n:num).
+              (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (n:num) =
+              (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+              ((pwr:A->num->A) (y:A) (n:num)) [32]
+          proof
+            let y be A;
+            (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) 0 =
+            (mul:A->A->A) ((pwr:A->num->A) (x:A) 0)
+            ((pwr:A->num->A) (y:A) 0) [33]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30;
+            !(n:num).
+                (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (n:num) =
+                (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+                ((pwr:A->num->A) (y:A) (n:num))
+                ==> (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A))
+                    ((SUC:num->num) (n:num)) =
+                    (mul:A->A->A)
+                    ((pwr:A->num->A) (x:A) ((SUC:num->num) (n:num)))
+                    ((pwr:A->num->A) (y:A) ((SUC:num->num) (n:num))) [34]
+            proof
+              let n be num;
+              assume (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A))
+                     (n:num) =
+                     (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+                     ((pwr:A->num->A) (y:A) (n:num)) [35];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,35;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (INDUCT_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,33,34;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,32;
+        (!(x:A) (y:A) (n:num).
+             (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (n:num) =
+             (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+             ((pwr:A->num->A) (y:A) (n:num)))
+        ==> (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+            ((pwr:A->num->A) (x:A) (q:num)) =
+            (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+            (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+            (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+            ((pwr:A->num->A) (y:A) (q:num)) /\
+            (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+            (pwr:A->num->A) (x:A) ((p:num) * (q:num)) [36]
+        proof
+          assume !(x:A) (y:A) (n:num).
+                     (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A))
+                     (n:num) =
+                     (mul:A->A->A) ((pwr:A->num->A) (x:A) (n:num))
+                     ((pwr:A->num->A) (y:A) (n:num)) [37];
+          !(x:A) (m:num) (n:num).
+              (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num)) (n:num) =
+              (pwr:A->num->A) (x:A) ((m:num) * (n:num)) [38]
+          proof
+            let x be A;
+            !(m:num) (n:num).
+                (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num)) (n:num) =
+                (pwr:A->num->A) (x:A) ((m:num) * (n:num)) [39]
+            proof
+              let m be num;
+              (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num)) 0 =
+              (pwr:A->num->A) (x:A) ((m:num) * 0) [40]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [MULT_CLAUSES]),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37;
+              !(n:num).
+                  (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num))
+                  (n:num) =
+                  (pwr:A->num->A) (x:A) ((m:num) * (n:num))
+                  ==> (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num))
+                      ((SUC:num->num) (n:num)) =
+                      (pwr:A->num->A) (x:A)
+                      ((m:num) * (SUC:num->num) (n:num)) [41]
+              proof
+                let n be num;
+                assume (pwr:A->num->A) ((pwr:A->num->A) (x:A) (m:num))
+                       (n:num) =
+                       (pwr:A->num->A) (x:A) ((m:num) * (n:num)) [42];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [MULT_CLAUSES]),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37,42;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (INDUCT_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37,40,41;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37,39;
+          (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+          ((pwr:A->num->A) (x:A) (q:num)) =
+          (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+          (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+          (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+          ((pwr:A->num->A) (y:A) (q:num)) /\
+          (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+          (pwr:A->num->A) (x:A) ((p:num) * (q:num)) [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SUBGOAL_THEN (parse_term "!x:A m:num n. pwr (pwr x m) n = pwr x (m * n)")
+  (fun th -> ASM_MESON_TAC [th])),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37,38;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,37,43;
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+        ((pwr:A->num->A) (x:A) (q:num)) =
+        (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+        (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+        ((pwr:A->num->A) (y:A) (q:num)) /\
+        (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+        (pwr:A->num->A) (x:A) ((p:num) * (q:num)) [44] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!x:A y:A n:num. pwr (mul x y) n = mul (pwr x n) (pwr y n)")
+  ASSUME_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,31,36;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ALL_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,30,44;
+      (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+      ((pwr:A->num->A) (x:A) (q:num)) =
+      (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+      (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+      (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+      ((pwr:A->num->A) (y:A) (q:num)) /\
+      (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+      (pwr:A->num->A) (x:A) ((p:num) * (q:num)) [45] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!m n:num x:A. pwr x (m + n) :A = mul (pwr x m) (pwr x n)")
+  ASSUME_TAC),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,25,29;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [num_CONV (parse_term "2"); num_CONV (parse_term "1")]),10,7,6,5,4,3,24,23,22,21,20,19,18,17,16,15,45;
+    (!(m:A) (n:A).
+         (add:A->A->A) (m:A) (n:A) = (add:A->A->A) (n:A) (m:A)) /\
+    (!(m:A) (n:A) (p:A).
+         (add:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+         (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (add:A->A->A) (m:A) ((add:A->A->A) (n:A) (p:A)) =
+         (add:A->A->A) (n:A) ((add:A->A->A) (m:A) (p:A))) /\
+    (!(x:A). (add:A->A->A) (x:A) (r0:A) = (x:A)) /\
+    (!(m:A) (n:A).
+         (mul:A->A->A) (m:A) (n:A) = (mul:A->A->A) (n:A) (m:A)) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) ((mul:A->A->A) (m:A) (n:A)) (p:A) =
+         (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) (m:A) ((mul:A->A->A) (n:A) (p:A)) =
+         (mul:A->A->A) (n:A) ((mul:A->A->A) (m:A) (p:A))) /\
+    (!(m:A) (n:A) (p:A).
+         (mul:A->A->A) ((add:A->A->A) (m:A) (n:A)) (p:A) =
+         (add:A->A->A) ((mul:A->A->A) (m:A) (p:A))
+         ((mul:A->A->A) (n:A) (p:A))) /\
+    (!(x:A). (mul:A->A->A) (x:A) (r1:A) = (x:A)) /\
+    (!(x:A). (mul:A->A->A) (x:A) (r0:A) = (r0:A))
+    ==> (mul:A->A->A) (r1:A) (x:A) = (x:A) /\
+        (add:A->A->A) ((mul:A->A->A) (a:A) (m:A))
+        ((mul:A->A->A) (b:A) (m:A)) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (m:A) /\
+        (add:A->A->A) ((mul:A->A->A) (a:A) (m:A)) (m:A) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+        (add:A->A->A) (m:A) ((mul:A->A->A) (a:A) (m:A)) =
+        (mul:A->A->A) ((add:A->A->A) (a:A) (r1:A)) (m:A) /\
+        (add:A->A->A) (m:A) (m:A) =
+        (mul:A->A->A) ((add:A->A->A) (r1:A) (r1:A)) (m:A) /\
+        (mul:A->A->A) (r0:A) (m:A) = (r0:A) /\
+        (add:A->A->A) (r0:A) (a:A) = (a:A) /\
+        (add:A->A->A) (a:A) (r0:A) = (a:A) /\
+        (mul:A->A->A) (a:A) (b:A) = (mul:A->A->A) (b:A) (a:A) /\
+        (mul:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+        ((mul:A->A->A) (b:A) (c:A)) /\
+        (mul:A->A->A) (r0:A) (a:A) = (r0:A) /\
+        (mul:A->A->A) (a:A) (r0:A) = (r0:A) /\
+        (mul:A->A->A) (r1:A) (a:A) = (a:A) /\
+        (mul:A->A->A) (a:A) (r1:A) = (a:A) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A))
+        ((mul:A->A->A) (ly:A) (ry:A)) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (lx:A)
+        ((mul:A->A->A) (ly:A) ((mul:A->A->A) (rx:A) (ry:A))) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A))
+        ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (rx:A)
+        ((mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (ry:A)) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ly:A) /\
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (ly:A)) (rx:A) =
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (ly:A) (rx:A)) /\
+        (mul:A->A->A) (lx:A) (rx:A) = (mul:A->A->A) (rx:A) (lx:A) /\
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) ((mul:A->A->A) (lx:A) (rx:A)) (ry:A) /\
+        (mul:A->A->A) (lx:A) ((mul:A->A->A) (rx:A) (ry:A)) =
+        (mul:A->A->A) (rx:A) ((mul:A->A->A) (lx:A) (ry:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A))
+        ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A))
+        ((add:A->A->A) (b:A) (d:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) (a:A) ((add:A->A->A) (b:A) (c:A)) /\
+        (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) (c:A) ((add:A->A->A) (a:A) (d:A)) /\
+        (add:A->A->A) ((add:A->A->A) (a:A) (b:A)) (c:A) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (b:A) /\
+        (add:A->A->A) (a:A) (c:A) = (add:A->A->A) (c:A) (a:A) /\
+        (add:A->A->A) (a:A) ((add:A->A->A) (c:A) (d:A)) =
+        (add:A->A->A) ((add:A->A->A) (a:A) (c:A)) (d:A) /\
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (p:num))
+        ((pwr:A->num->A) (x:A) (q:num)) =
+        (pwr:A->num->A) (x:A) ((p:num) + (q:num)) /\
+        (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) =
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num)) (x:A) =
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) /\
+        (mul:A->A->A) (x:A) (x:A) = (pwr:A->num->A) (x:A) 2 /\
+        (pwr:A->num->A) ((mul:A->A->A) (x:A) (y:A)) (q:num) =
+        (mul:A->A->A) ((pwr:A->num->A) (x:A) (q:num))
+        ((pwr:A->num->A) (y:A) (q:num)) /\
+        (pwr:A->num->A) ((pwr:A->num->A) (x:A) (p:num)) (q:num) =
+        (pwr:A->num->A) (x:A) ((p:num) * (q:num)) /\
+        (pwr:A->num->A) (x:A) 0 = (r1:A) /\
+        (pwr:A->num->A) (x:A) 1 = (x:A) /\
+        (mul:A->A->A) (x:A) ((add:A->A->A) (y:A) (z:A)) =
+        (add:A->A->A) ((mul:A->A->A) (x:A) (y:A))
+        ((mul:A->A->A) (x:A) (z:A)) /\
+        (pwr:A->num->A) (x:A) ((SUC:num->num) (q:num)) =
+        (mul:A->A->A) (x:A) ((pwr:A->num->A) (x:A) (q:num)) [46]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),10,7,6,5,4,3,14;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!m:A n. add m n = add n m) /\\\n      (!m n p. add (add m n) p = add m (add n p)) /\\\n      (!m n p. add m (add n p) = add n (add m p)) /\\\n      (!x. add x r0 = x) /\\\n      (!m n. mul m n = mul n m) /\\\n      (!m n p. mul (mul m n) p = mul m (mul n p)) /\\\n      (!m n p. mul m (mul n p) = mul n (mul m p)) /\\\n      (!m n p. mul (add m n) p = add (mul m p) (mul n p)) /\\\n      (!x. mul x r1 = x) /\\\n      (!x. mul x r0 = r0)")
+  MP_TAC),12,11,10,9,8,7,6,5,4,3,13,46;
+qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+|miz}))
   and true_tm = concl TRUTH in
   fun sth rth (is_semiring_constant,
                SEMIRING_ADD_CONV,
@@ -539,7 +1147,7 @@ let SEMIRING_NORMALIZERS_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let NUM_NORMALIZE_CONV =
-  let sth = prove
+  let sth = Miz3_inline.prove
    (`(!x y z. x + (y + z) = (x + y) + z) /\
      (!x y. x + y = y + x) /\
      (!x. 0 + x = x) /\
@@ -550,8 +1158,32 @@ let NUM_NORMALIZE_CONV =
      (!x y z. x * (y + z) = x * y + x * z) /\
      (!x. x EXP 0 = 1) /\
      (!x n. x EXP (SUC n) = x * x EXP n)`,
-    REWRITE_TAC[EXP; MULT_CLAUSES; ADD_CLAUSES; LEFT_ADD_DISTRIB] THEN
-    REWRITE_TAC[ADD_AC; MULT_AC])
+    ("@binding:normalizer.ml:542:12:__miz3_local_24135:0", {miz|(!(x:num) (y:num) (z:num).
+     (x:num) + (y:num) + (z:num) = ((x:num) + (y:num)) + (z:num)) /\
+(!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) /\
+(!(x:num). 0 + (x:num) = (x:num)) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * (y:num) * (z:num) = ((x:num) * (y:num)) * (z:num)) /\
+(!(x:num) (y:num). (x:num) * (y:num) = (y:num) * (x:num)) /\
+(!(x:num). 1 * (x:num) = (x:num)) /\
+(!(x:num). 0 * (x:num) = 0) /\
+(!(x:num) (y:num) (z:num).
+     (x:num) * ((y:num) + (z:num)) =
+     (x:num) * (y:num) + (x:num) * (z:num)) /\
+(!(x:num). (x:num) EXP 0 = 1) /\
+(!(x:num) (n:num).
+     (x:num) EXP (SUC:num->num) (n:num) = (x:num) * (x:num) EXP (n:num)) [1]
+proof
+  (!(x:num) (y:num) (z:num).
+       (x:num) + (y:num) + (z:num) = ((x:num) + (y:num)) + (z:num)) /\
+  (!(x:num) (y:num). (x:num) + (y:num) = (y:num) + (x:num)) /\
+  (!(x:num) (y:num) (z:num).
+       (x:num) * (y:num) * (z:num) = ((x:num) * (y:num)) * (z:num)) /\
+  (!(x:num) (y:num). (x:num) * (y:num) = (y:num) * (x:num)) [2]
+    by REWRITE_TAC [ADD_AC; MULT_AC];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXP; MULT_CLAUSES; ADD_CLAUSES; LEFT_ADD_DISTRIB]),2;
+|miz}))
   and rth = TRUTH
   and is_semiring_constant = is_numeral
   and SEMIRING_ADD_CONV = NUM_ADD_CONV

@@ -333,7 +333,7 @@ let RING_AND_IDEAL_CONV =
   (* We return an IDEAL_CONV and the actual ring prover.                     *)
   (* ----------------------------------------------------------------------- *)
 
-  let pth_step = prove
+  let pth_step = Miz3_inline.prove
    (`!(add:A->A->A) (mul:A->A->A) (n0:A).
           (!x. mul n0 x = n0) /\
           (!x y z. (add x y = add x z) <=> (y = z)) /\
@@ -345,11 +345,148 @@ let RING_AND_IDEAL_CONV =
               (!n a b c d. ~(n = n0)
                            ==> (a = b) /\ ~(c = d)
                                ==> ~(add a (mul n c) = add b (mul n d)))`,
-    REPEAT GEN_TAC THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[GSYM DE_MORGAN_THM] THEN
-    REPEAT GEN_TAC THEN DISCH_TAC THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`n0:A`; `n:A`; `d:A`; `c:A`]) THEN
-    ONCE_REWRITE_TAC[GSYM CONTRAPOS_THM] THEN ASM_SIMP_TAC[])
+    ("@binding:grobner.ml:336:17:__miz3_local_15326:0", {miz|!(add:A->A->A) (mul:A->A->A) (n0:A).
+    (!(x:A). (mul:A->A->A) (n0:A) (x:A) = (n0:A)) /\
+    (!(x:A) (y:A) (z:A).
+         ((add:A->A->A) (x:A) (y:A) = (add:A->A->A) (x:A) (z:A)) =
+         (y:A) =
+         (z:A)) /\
+    (!(w:A) (x:A) (y:A) (z:A).
+         ((add:A->A->A) ((mul:A->A->A) (w:A) (y:A))
+          ((mul:A->A->A) (x:A) (z:A)) =
+          (add:A->A->A) ((mul:A->A->A) (w:A) (z:A))
+          ((mul:A->A->A) (x:A) (y:A))) =
+         ((w:A) = (x:A) \/ (y:A) = (z:A)))
+    ==> (!(a:A) (b:A) (c:A) (d:A).
+             (~((a:A) = (b:A)) /\ ~((c:A) = (d:A))) =
+             ~((add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+               ((mul:A->A->A) (b:A) (d:A)) =
+               (add:A->A->A) ((mul:A->A->A) (a:A) (d:A))
+               ((mul:A->A->A) (b:A) (c:A)))) /\
+        (!(n:A) (a:A) (b:A) (c:A) (d:A).
+             ~((n:A) = (n0:A))
+             ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+             ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                   (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A)))) [1]
+proof
+  !(n0:A) (add:A->A->A) (mul:A->A->A).
+      (!(x:A). (mul:A->A->A) (n0:A) (x:A) = (n0:A)) /\
+      (!(x:A) (y:A) (z:A).
+           ((add:A->A->A) (x:A) (y:A) = (add:A->A->A) (x:A) (z:A)) =
+           (y:A) =
+           (z:A)) /\
+      (!(w:A) (x:A) (y:A) (z:A).
+           ((add:A->A->A) ((mul:A->A->A) (w:A) (y:A))
+            ((mul:A->A->A) (x:A) (z:A)) =
+            (add:A->A->A) ((mul:A->A->A) (w:A) (z:A))
+            ((mul:A->A->A) (x:A) (y:A))) =
+           ((w:A) = (x:A) \/ (y:A) = (z:A)))
+      ==> (!(a:A) (b:A) (c:A) (d:A).
+               (~((a:A) = (b:A)) /\ ~((c:A) = (d:A))) =
+               ~((add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+                 ((mul:A->A->A) (b:A) (d:A)) =
+                 (add:A->A->A) ((mul:A->A->A) (a:A) (d:A))
+                 ((mul:A->A->A) (b:A) (c:A)))) /\
+          (!(n:A) (a:A) (b:A) (c:A) (d:A).
+               ~((n:A) = (n0:A))
+               ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+               ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                     (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A)))) [2]
+  proof
+    let n0 be A;
+    let add mul be A->A->A;
+    (!(w:A) (x:A) (y:A) (z:A).
+         ((add:A->A->A) ((mul:A->A->A) (w:A) (y:A))
+          ((mul:A->A->A) (x:A) (z:A)) =
+          (add:A->A->A) ((mul:A->A->A) (w:A) (z:A))
+          ((mul:A->A->A) (x:A) (y:A))) =
+         ((w:A) = (x:A) \/ (y:A) = (z:A)))
+    ==> (!(x:A) (y:A) (z:A).
+             ((add:A->A->A) (x:A) (y:A) = (add:A->A->A) (x:A) (z:A)) =
+             (y:A) =
+             (z:A))
+    ==> (!(x:A). (mul:A->A->A) (n0:A) (x:A) = (n0:A))
+    ==> (!(a:A) (b:A) (c:A) (d:A).
+             (~((a:A) = (b:A)) /\ ~((c:A) = (d:A))) =
+             ~((add:A->A->A) ((mul:A->A->A) (a:A) (c:A))
+               ((mul:A->A->A) (b:A) (d:A)) =
+               (add:A->A->A) ((mul:A->A->A) (a:A) (d:A))
+               ((mul:A->A->A) (b:A) (c:A)))) /\
+        (!(n:A) (a:A) (b:A) (c:A) (d:A).
+             ~((n:A) = (n0:A))
+             ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+             ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                   (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A)))) [3]
+    proof
+      assume !(w:A) (x:A) (y:A) (z:A).
+                 ((add:A->A->A) ((mul:A->A->A) (w:A) (y:A))
+                  ((mul:A->A->A) (x:A) (z:A)) =
+                  (add:A->A->A) ((mul:A->A->A) (w:A) (z:A))
+                  ((mul:A->A->A) (x:A) (y:A))) =
+                 ((w:A) = (x:A) \/ (y:A) = (z:A)) [4];
+      assume !(x:A) (y:A) (z:A).
+                 ((add:A->A->A) (x:A) (y:A) =
+                  (add:A->A->A) (x:A) (z:A)) =
+                 (y:A) =
+                 (z:A) [5];
+      assume !(x:A). (mul:A->A->A) (n0:A) (x:A) = (n0:A) [6];
+      !(a:A) (c:A) (b:A) (n:A) (d:A).
+          ~((n:A) = (n0:A))
+          ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+          ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A))) [7]
+      proof
+        let a c b n d be A;
+        ~((n:A) = (n0:A))
+        ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+        ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+              (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A))) [8]
+        proof
+          assume ~((n:A) = (n0:A)) [9];
+          ~((c:A) = (d:A))
+          ==> (a:A) = (b:A)
+          ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A))) [10]
+          proof
+            assume ~((c:A) = (d:A)) [11];
+            assume (a:A) = (b:A) [12];
+            ~ ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A)))
+            ==> ~(((add:A->A->A) ((mul:A->A->A) (n0:A) (d:A))
+                   ((mul:A->A->A) (n:A) (c:A)) =
+                   (add:A->A->A) ((mul:A->A->A) (n0:A) (c:A))
+                   ((mul:A->A->A) (n:A) (d:A))) =
+                  ((n0:A) = (n:A) \/ (d:A) = (c:A))) [13]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC []),6,5,9,12,11;
+            ((add:A->A->A) ((mul:A->A->A) (n0:A) (d:A))
+             ((mul:A->A->A) (n:A) (c:A)) =
+             (add:A->A->A) ((mul:A->A->A) (n0:A) (c:A))
+             ((mul:A->A->A) (n:A) (d:A))) =
+            ((n0:A) = (n:A) \/ (d:A) = (c:A))
+            ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                  (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A))) [14]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM CONTRAPOS_THM]),6,5,9,12,11,13;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC
+     (SPECL
+        [parse_term "n0:A";
+        parse_term "n:A";
+        parse_term "d:A";
+        parse_term "c:A"]))),6,5,4,9,12,11,14;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (STRIP_TAC),6,5,4,9,10;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_TAC),6,5,4,8;
+      !(n:A) (a:A) (b:A) (c:A) (d:A).
+          ~((n:A) = (n0:A))
+          ==> (a:A) = (b:A) /\ ~((c:A) = (d:A))
+          ==> ~((add:A->A->A) (a:A) ((mul:A->A->A) (n:A) (c:A)) =
+                (add:A->A->A) (b:A) ((mul:A->A->A) (n:A) (d:A))) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REPEAT GEN_TAC),6,5,4,7;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM DE_MORGAN_THM]),6,5,4,15;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}))
   and FINAL_RULE = MATCH_MP(TAUT `(p ==> F) ==> (~q = p) ==> q`)
   and false_tm = `F` in
   let rec refute_disj rfn tm =
@@ -641,13 +778,25 @@ let NUM_SIMPLIFY_CONV =
   and PRE_ELIM_THM'' = CONV_RULE (RAND_CONV NNF_CONV) PRE_ELIM_THM
   and SUB_ELIM_THM'' = CONV_RULE (RAND_CONV NNF_CONV) SUB_ELIM_THM
   and DIVMOD_ELIM_THM'' = CONV_RULE (RAND_CONV NNF_CONV) DIVMOD_ELIM_THM
-  and pth_evenodd = prove
+  and pth_evenodd = Miz3_inline.prove
    (`(EVEN(x) <=> (!y. ~(x = SUC(2 * y)))) /\
      (ODD(x) <=> (!y. ~(x = 2 * y))) /\
      (~EVEN(x) <=> (!y. ~(x = 2 * y))) /\
      (~ODD(x) <=> (!y. ~(x = SUC(2 * y))))`,
-    REWRITE_TAC[GSYM NOT_EXISTS_THM; GSYM EVEN_EXISTS; GSYM ODD_EXISTS] THEN
-    REWRITE_TAC[NOT_EVEN; NOT_ODD]) in
+    ("@binding:grobner.ml:644:20:__miz3_local_29425:0", {miz|parameter x be num;
+(EVEN:num->bool) (x:num) =
+(!(y:num). ~((x:num) = (SUC:num->num) (2 * (y:num)))) /\
+(ODD:num->bool) (x:num) = (!(y:num). ~((x:num) = 2 * (y:num))) /\
+~(EVEN:num->bool) (x:num) = (!(y:num). ~((x:num) = 2 * (y:num))) /\
+~(ODD:num->bool) (x:num) =
+(!(y:num). ~((x:num) = (SUC:num->num) (2 * (y:num)))) [1]
+proof
+  (EVEN:num->bool) (x:num) = ~(ODD:num->bool) (x:num) /\
+  (ODD:num->bool) (x:num) = ~(EVEN:num->bool) (x:num) [2]
+    by REWRITE_TAC [NOT_EVEN; NOT_ODD];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM NOT_EXISTS_THM; GSYM EVEN_EXISTS; GSYM ODD_EXISTS]),2;
+|miz})) in
   let rec NUM_MULTIPLY_CONV pos tm =
     if is_forall tm || is_exists tm || is_uexists tm then
        BINDER_CONV (NUM_MULTIPLY_CONV pos) tm
@@ -705,25 +854,163 @@ let NUM_SIMPLIFY_CONV =
 (* ----------------------------------------------------------------------- *)
 
 let NUM_RING =
-  let NUM_INTEGRAL_LEMMA = prove
+  let NUM_INTEGRAL_LEMMA = Miz3_inline.prove
    (`(w = x + d) /\ (y = z + e)
      ==> ((w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    DISCH_THEN(fun th -> REWRITE_TAC[th]) THEN
-    REWRITE_TAC[LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; GSYM ADD_ASSOC] THEN
-    ONCE_REWRITE_TAC[AC ADD_AC
-     `a + b + c + d + e = a + c + e + b + d`] THEN
-    REWRITE_TAC[EQ_ADD_LCANCEL; EQ_ADD_LCANCEL_0; MULT_EQ_0]) in
-  let NUM_INTEGRAL = prove
+    ("@binding:grobner.ml:708:27:__miz3_local_32536:0", {miz|parameter d e w x y z be num;
+(w:num) = (x:num) + (d:num) /\ (y:num) = (z:num) + (e:num)
+==> ((w:num) * (y:num) + (x:num) * (z:num) =
+     (w:num) * (z:num) + (x:num) * (y:num)) =
+    ((w:num) = (x:num) \/ (y:num) = (z:num)) [1]
+proof
+  ((x:num) * (z:num) +
+   (d:num) * (z:num) +
+   (x:num) * (z:num) +
+   (x:num) * (e:num) +
+   (d:num) * (e:num) =
+   (x:num) * (z:num) +
+   (d:num) * (z:num) +
+   (x:num) * (z:num) +
+   (x:num) * (e:num)) =
+  ((x:num) + (d:num) = (x:num) \/ (z:num) + (e:num) = (z:num)) [2]
+    by REWRITE_TAC [EQ_ADD_LCANCEL; EQ_ADD_LCANCEL_0; MULT_EQ_0];
+  ((x:num) * (z:num) +
+   (x:num) * (e:num) +
+   (d:num) * (z:num) +
+   (d:num) * (e:num) +
+   (x:num) * (z:num) =
+   (x:num) * (z:num) +
+   (d:num) * (z:num) +
+   (x:num) * (z:num) +
+   (x:num) * (e:num)) =
+  ((x:num) + (d:num) = (x:num) \/ (z:num) + (e:num) = (z:num)) [3] by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC
+  [AC ADD_AC (parse_term "a + b + c + d + e = a + c + e + b + d")]),2;
+  (((x:num) + (d:num)) * ((z:num) + (e:num)) + (x:num) * (z:num) =
+   ((x:num) + (d:num)) * (z:num) + (x:num) * ((z:num) + (e:num))) =
+  ((x:num) + (d:num) = (x:num) \/ (z:num) + (e:num) = (z:num)) [4]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LEFT_ADD_DISTRIB; RIGHT_ADD_DISTRIB; GSYM ADD_ASSOC]),3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> REWRITE_TAC [th])),4;
+|miz})) in
+  let NUM_INTEGRAL = Miz3_inline.prove
    (`(!x. 0 * x = 0) /\
      (!x y z. (x + y = x + z) <=> (y = z)) /\
      (!w x y z. (w * y + x * z = w * z + x * y) <=> (w = x) \/ (y = z))`,
-    REWRITE_TAC[MULT_CLAUSES; EQ_ADD_LCANCEL] THEN
-    REPEAT GEN_TAC THEN
-    DISJ_CASES_TAC (SPECL [`w:num`; `x:num`] LE_CASES) THEN
-    DISJ_CASES_TAC (SPECL [`y:num`; `z:num`] LE_CASES) THEN
-    REPEAT(FIRST_X_ASSUM
-     (CHOOSE_THEN SUBST1_TAC o REWRITE_RULE[LE_EXISTS])) THEN
-    ASM_MESON_TAC[NUM_INTEGRAL_LEMMA; ADD_SYM; MULT_SYM]) in
+    ("@binding:grobner.ml:716:21:__miz3_local_32931:0", {miz|(!(x:num). 0 * (x:num) = 0) /\
+(!(x:num) (y:num) (z:num).
+     ((x:num) + (y:num) = (x:num) + (z:num)) = (y:num) = (z:num)) /\
+(!(w:num) (x:num) (y:num) (z:num).
+     ((w:num) * (y:num) + (x:num) * (z:num) =
+      (w:num) * (z:num) + (x:num) * (y:num)) =
+     ((w:num) = (x:num) \/ (y:num) = (z:num))) [1]
+proof
+  !(w:num) (x:num) (y:num) (z:num).
+      ((w:num) * (y:num) + (x:num) * (z:num) =
+       (w:num) * (z:num) + (x:num) * (y:num)) =
+      ((w:num) = (x:num) \/ (y:num) = (z:num)) [2]
+  proof
+    let w x y z be num;
+    (w:num) <= (x:num)
+    ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+         (w:num) * (z:num) + (x:num) * (y:num)) =
+        ((w:num) = (x:num) \/ (y:num) = (z:num)) [3]
+    proof
+      assume (w:num) <= (x:num) [4];
+      (y:num) <= (z:num)
+      ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+           (w:num) * (z:num) + (x:num) * (y:num)) =
+          ((w:num) = (x:num) \/ (y:num) = (z:num)) [5]
+      proof
+        assume (y:num) <= (z:num) [6];
+        !(d':num) (d:num).
+            ((w:num) * (y:num) +
+             ((w:num) + (d':num)) * ((y:num) + (d:num)) =
+             (w:num) * ((y:num) + (d:num)) +
+             ((w:num) + (d':num)) * (y:num)) =
+            ((w:num) = (w:num) + (d':num) \/
+             (y:num) = (y:num) + (d:num)) [7]
+        proof
+          let d' d be num;
+        qed
+          from exec_tactic "let NUM_INTEGRAL_LEMMA =\n  Miz3_import_facts.get \"@binding:grobner.ml:708:27:__miz3_local_32536:0\" in\nASM_MESON_TAC [NUM_INTEGRAL_LEMMA; ADD_SYM; MULT_SYM]";
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])))),4,6,7;
+      (z:num) <= (y:num)
+      ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+           (w:num) * (z:num) + (x:num) * (y:num)) =
+          ((w:num) = (x:num) \/ (y:num) = (z:num)) [8]
+      proof
+        assume (z:num) <= (y:num) [9];
+        !(d':num) (d:num).
+            ((w:num) * ((z:num) + (d:num)) +
+             ((w:num) + (d':num)) * (z:num) =
+             (w:num) * (z:num) +
+             ((w:num) + (d':num)) * ((z:num) + (d:num))) =
+            ((w:num) = (w:num) + (d':num) \/
+             (z:num) + (d:num) = (z:num)) [10]
+        proof
+          let d' d be num;
+        qed
+          from exec_tactic "let NUM_INTEGRAL_LEMMA =\n  Miz3_import_facts.get \"@binding:grobner.ml:708:27:__miz3_local_32536:0\" in\nASM_MESON_TAC [NUM_INTEGRAL_LEMMA; ADD_SYM; MULT_SYM]";
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])))),4,9,10;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (DISJ_CASES_TAC (SPECL [parse_term "y:num"; parse_term "z:num"] LE_CASES)),4,5,8;
+    (x:num) <= (w:num)
+    ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+         (w:num) * (z:num) + (x:num) * (y:num)) =
+        ((w:num) = (x:num) \/ (y:num) = (z:num)) [11]
+    proof
+      assume (x:num) <= (w:num) [12];
+      (y:num) <= (z:num)
+      ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+           (w:num) * (z:num) + (x:num) * (y:num)) =
+          ((w:num) = (x:num) \/ (y:num) = (z:num)) [13]
+      proof
+        assume (y:num) <= (z:num) [14];
+        !(d':num) (d:num).
+            (((x:num) + (d':num)) * (y:num) +
+             (x:num) * ((y:num) + (d:num)) =
+             ((x:num) + (d':num)) * ((y:num) + (d:num)) +
+             (x:num) * (y:num)) =
+            ((x:num) + (d':num) = (x:num) \/
+             (y:num) = (y:num) + (d:num)) [15]
+        proof
+          let d' d be num;
+        qed
+          from exec_tactic "let NUM_INTEGRAL_LEMMA =\n  Miz3_import_facts.get \"@binding:grobner.ml:708:27:__miz3_local_32536:0\" in\nASM_MESON_TAC [NUM_INTEGRAL_LEMMA; ADD_SYM; MULT_SYM]";
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])))),12,14,15;
+      (z:num) <= (y:num)
+      ==> ((w:num) * (y:num) + (x:num) * (z:num) =
+           (w:num) * (z:num) + (x:num) * (y:num)) =
+          ((w:num) = (x:num) \/ (y:num) = (z:num)) [16]
+      proof
+        assume (z:num) <= (y:num) [17];
+        !(d':num) (d:num).
+            (((x:num) + (d':num)) * ((z:num) + (d:num)) +
+             (x:num) * (z:num) =
+             ((x:num) + (d':num)) * (z:num) +
+             (x:num) * ((z:num) + (d:num))) =
+            ((x:num) + (d':num) = (x:num) \/
+             (z:num) + (d:num) = (z:num)) [18]
+        proof
+          let d' d be num;
+        qed
+          from exec_tactic "let NUM_INTEGRAL_LEMMA =\n  Miz3_import_facts.get \"@binding:grobner.ml:708:27:__miz3_local_32536:0\" in\nASM_MESON_TAC [NUM_INTEGRAL_LEMMA; ADD_SYM; MULT_SYM]";
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM ((o) (CHOOSE_THEN SUBST1_TAC) (REWRITE_RULE [LE_EXISTS])))),12,17,18;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 2 (DISJ_CASES_TAC (SPECL [parse_term "y:num"; parse_term "z:num"] LE_CASES)),12,13,16;
+  qed
+    by MIZ3_HOL_BRANCHES [] 2 (DISJ_CASES_TAC (SPECL [parse_term "w:num"; parse_term "x:num"] LE_CASES)),3,11;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [MULT_CLAUSES; EQ_ADD_LCANCEL]),2;
+|miz})) in
   let rawring =
     RING(dest_numeral,mk_numeral,NUM_EQ_CONV,
          genvar bool_ty,`(+):num->num->num`,genvar bool_ty,

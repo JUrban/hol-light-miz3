@@ -591,19 +591,39 @@ let REAL_INT_LE_CONV,REAL_INT_LT_CONV,
   REAL_INT_GE_CONV,REAL_INT_GT_CONV,REAL_INT_EQ_CONV;;
 
 let REAL_INT_NEG_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(--(&0) = &0) /\
      (--(--(&x)) = &x)`,
-    REWRITE_TAC[REAL_NEG_NEG; REAL_NEG_0]) in
+    ("@binding:calc_int.ml:249:12:__miz3_local_9581:0", {miz|parameter x be num;
+(real_neg:real->real) ((real_of_num:num->real)0) =
+(real_of_num:num->real)0 /\
+(real_neg:real->real)
+((real_neg:real->real) ((real_of_num:num->real)(x:num))) =
+(real_of_num:num->real)(x:num) [1] by REWRITE_TAC [REAL_NEG_NEG; REAL_NEG_0];
+|miz})) in
   GEN_REWRITE_CONV I [pth];;
 
 let REAL_INT_MUL_CONV =
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(&0 * &x = &0) /\
      (&0 * --(&x) = &0) /\
      (&x * &0 = &0) /\
      (--(&x) * &0 = &0)`,
-    REWRITE_TAC[REAL_MUL_LZERO; REAL_MUL_RZERO])
+    ("@binding:calc_int.ml:256:13:__miz3_local_9747:0", {miz|parameter x be num;
+(real_mul:real->real->real) ((real_of_num:num->real)0)
+((real_of_num:num->real)(x:num)) =
+(real_of_num:num->real)0 /\
+(real_mul:real->real->real) ((real_of_num:num->real)0)
+((real_neg:real->real) ((real_of_num:num->real)(x:num))) =
+(real_of_num:num->real)0 /\
+(real_mul:real->real->real) ((real_of_num:num->real)(x:num))
+((real_of_num:num->real)0) =
+(real_of_num:num->real)0 /\
+(real_mul:real->real->real)
+((real_neg:real->real) ((real_of_num:num->real)(x:num)))
+((real_of_num:num->real)0) =
+(real_of_num:num->real)0 [1] by REWRITE_TAC [REAL_MUL_LZERO; REAL_MUL_RZERO];
+|miz}))
   and pth1,pth2 = (CONJ_PAIR o prove)
    (`((&m * &n = &(m * n)) /\
       (--(&m) * --(&n) = &(m * n))) /\
@@ -622,10 +642,18 @@ let REAL_INT_ADD_CONV =
   let add_tm = `(+)` in
   let dest = dest_binop `(+)` in
   let m_tm = `m:num` and n_tm = `n:num` in
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(--(&m) + &m = &0) /\
      (&m + --(&m) = &0)`,
-    REWRITE_TAC[REAL_ADD_LINV; REAL_ADD_RINV]) in
+    ("@binding:calc_int.ml:280:13:__miz3_local_10550:0", {miz|parameter m be num;
+(real_add:real->real->real)
+((real_neg:real->real) ((real_of_num:num->real)(m:num)))
+((real_of_num:num->real)(m:num)) =
+(real_of_num:num->real)0 /\
+(real_add:real->real->real) ((real_of_num:num->real)(m:num))
+((real_neg:real->real) ((real_of_num:num->real)(m:num))) =
+(real_of_num:num->real)0 [1] by REWRITE_TAC [REAL_ADD_LINV; REAL_ADD_RINV];
+|miz})) in
   let [pth1; pth2; pth3; pth4; pth5; pth6] = (CONJUNCTS o prove)
    (`(--(&m) + --(&n) = --(&(m + n))) /\
      (--(&m) + &(m + n) = &n) /\
@@ -700,9 +728,12 @@ let REAL_INT_POW_CONV =
    (`(&x pow n = &(x EXP n)) /\
      ((--(&x)) pow n = if EVEN n then &(x EXP n) else --(&(x EXP n)))`,
     REWRITE_TAC[REAL_OF_NUM_POW; REAL_POW_NEG]) in
-  let tth = prove
+  let tth = Miz3_inline.prove
    (`((if T then x:real else y) = x) /\ ((if F then x:real else y) = y)`,
-    REWRITE_TAC[]) in
+    ("@binding:calc_int.ml:358:12:__miz3_local_13978:0", {miz|parameter x y be real;
+(if (T:bool) then (x:real) else (y:real)) = (x:real) /\
+(if (F:bool) then (x:real) else (y:real)) = (y:real) [1] by REWRITE_TAC [];
+|miz})) in
   let neg_tm = `(--)` in
   (GEN_REWRITE_CONV I [pth1] THENC RAND_CONV NUM_EXP_CONV) ORELSEC
   (GEN_REWRITE_CONV I [pth2] THENC
@@ -712,10 +743,16 @@ let REAL_INT_POW_CONV =
               else RAND_CONV NUM_EXP_CONV  tm));;
 
 let REAL_INT_ABS_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(abs(--(&x)) = &x) /\
      (abs(&x) = &x)`,
-    REWRITE_TAC[REAL_ABS_NEG; REAL_ABS_NUM]) in
+    ("@binding:calc_int.ml:370:12:__miz3_local_14462:0", {miz|parameter x be num;
+(real_abs:real->real)
+((real_neg:real->real) ((real_of_num:num->real)(x:num))) =
+(real_of_num:num->real)(x:num) /\
+(real_abs:real->real) ((real_of_num:num->real)(x:num)) =
+(real_of_num:num->real)(x:num) [1] by REWRITE_TAC [REAL_ABS_NEG; REAL_ABS_NUM];
+|miz})) in
   GEN_REWRITE_CONV I [pth];;
 
 let real_int_red_conv_list =

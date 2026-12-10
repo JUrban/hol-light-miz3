@@ -1862,10 +1862,34 @@ let INT_OF_REAL_THM =
   let dest = `real_of_int`
   and real_ty = `:real`
   and int_ty = `:int`
-  and cond_th = prove
+  and cond_th = Miz3_inline.prove
    (`real_of_int(if b then x else y) =
        if b then real_of_int x else real_of_int y`,
-    COND_CASES_TAC THEN REWRITE_TAC[]) in
+    ("@binding:int.ml:294:16:__miz3_local_12823:0", {miz|parameter b be bool;
+parameter x y be int;
+(real_of_int:int->real) (if (b:bool) then (x:int) else (y:int)) =
+(if (b:bool)
+ then (real_of_int:int->real) (x:int)
+ else (real_of_int:int->real) (y:int)) [1]
+proof
+  (b:bool)
+  ==> (real_of_int:int->real) (x:int) =
+      (if (T:bool)
+       then (real_of_int:int->real) (x:int)
+       else (real_of_int:int->real) (y:int)) [2]
+  proof
+    assume (b:bool) [3];
+  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),3;
+  ~(b:bool)
+  ==> (real_of_int:int->real) (y:int) =
+      (if (F:bool)
+       then (real_of_int:int->real) (x:int)
+       else (real_of_int:int->real) (y:int)) [4]
+  proof
+    assume ~(b:bool) [5];
+  qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC []),5;
+qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
+|miz})) in
   let thlist = map GSYM
    [int_eq; int_le; int_lt; int_ge; int_gt;
     int_of_num_th; int_neg_th; int_add_th; int_mul_th; int_sgn_th;
@@ -3717,12 +3741,30 @@ let INT_LT = Miz3_inline.prove
 
 let INT_ARITH =
   let atom_CONV =
-    let pth = prove
+    let pth = Miz3_inline.prove
       (`(~(x:int <= y) <=> y + &1 <= x) /\
         (~(x < y) <=> y <= x) /\
         (~(x = y) <=> x + &1 <= y \/ y + &1 <= x) /\
         (x < y <=> x + &1 <= y)`,
-       REWRITE_TAC[INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE]) in
+       ("@binding:int.ml:676:14:__miz3_local_31414:0", {miz|parameter x y be int;
+~(int_le:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool)
+((int_add:int->int->int) (y:int) ((int_of_num:num->int)1))
+(x:int) /\
+~(int_lt:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool) (y:int) (x:int) /\
+~((x:int) = (y:int)) =
+((int_le:int->int->bool)
+ ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+ (y:int) \/
+ (int_le:int->int->bool)
+ ((int_add:int->int->int) (y:int) ((int_of_num:num->int)1))
+ (x:int)) /\
+(int_lt:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool)
+((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+(y:int) [1] by REWRITE_TAC [INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE];
+|miz})) in
     GEN_REWRITE_CONV I [pth]
   and bub_CONV = GEN_REWRITE_CONV TOP_SWEEP_CONV
    [int_eq; int_le; int_lt; int_ge; int_gt;
@@ -4958,19 +5000,37 @@ let INT_LE_CONV,INT_LT_CONV,INT_GE_CONV,INT_GT_CONV,INT_EQ_CONV =
   INT_GE_CONV,INT_GT_CONV,INT_EQ_CONV;;
 
 let INT_NEG_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(--(&0) = &0) /\
      (--(--(&x)) = &x)`,
-    REWRITE_TAC[INT_NEG_NEG; INT_NEG_0]) in
+    ("@binding:int.ml:942:12:__miz3_local_42603:0", {miz|parameter x be num;
+(int_neg:int->int) ((int_of_num:num->int)0) = (int_of_num:num->int)0 /\
+(int_neg:int->int) ((int_neg:int->int) ((int_of_num:num->int)(x:num))) =
+(int_of_num:num->int)(x:num) [1] by REWRITE_TAC [INT_NEG_NEG; INT_NEG_0];
+|miz})) in
   GEN_REWRITE_CONV I [pth];;
 
 let INT_MUL_CONV =
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(&0 * &x = &0) /\
      (&0 * --(&x) = &0) /\
      (&x * &0 = &0) /\
      (--(&x) * &0 = &0)`,
-    REWRITE_TAC[INT_MUL_LZERO; INT_MUL_RZERO])
+    ("@binding:int.ml:949:13:__miz3_local_42762:0", {miz|parameter x be num;
+(int_mul:int->int->int) ((int_of_num:num->int)0)
+((int_of_num:num->int)(x:num)) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int) ((int_of_num:num->int)0)
+((int_neg:int->int) ((int_of_num:num->int)(x:num))) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int) ((int_of_num:num->int)(x:num))
+((int_of_num:num->int)0) =
+(int_of_num:num->int)0 /\
+(int_mul:int->int->int)
+((int_neg:int->int) ((int_of_num:num->int)(x:num)))
+((int_of_num:num->int)0) =
+(int_of_num:num->int)0 [1] by REWRITE_TAC [INT_MUL_LZERO; INT_MUL_RZERO];
+|miz}))
   and pth1,pth2 = (CONJ_PAIR o prove)
    (`((&m * &n = &(m * n)) /\
       (--(&m) * --(&n) = &(m * n))) /\
@@ -4989,10 +5049,18 @@ let INT_ADD_CONV =
   let add_tm = `(+)` in
   let dest = dest_binop `(+)` in
   let m_tm = `m:num` and n_tm = `n:num` in
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`(--(&m) + &m = &0) /\
      (&m + --(&m) = &0)`,
-    REWRITE_TAC[INT_ADD_LINV; INT_ADD_RINV]) in
+    ("@binding:int.ml:973:13:__miz3_local_43554:0", {miz|parameter m be num;
+(int_add:int->int->int)
+((int_neg:int->int) ((int_of_num:num->int)(m:num)))
+((int_of_num:num->int)(m:num)) =
+(int_of_num:num->int)0 /\
+(int_add:int->int->int) ((int_of_num:num->int)(m:num))
+((int_neg:int->int) ((int_of_num:num->int)(m:num))) =
+(int_of_num:num->int)0 [1] by REWRITE_TAC [INT_ADD_LINV; INT_ADD_RINV];
+|miz})) in
   let [pth1; pth2; pth3; pth4; pth5; pth6] = (CONJUNCTS o prove)
    (`(--(&m) + --(&n) = --(&(m + n))) /\
      (--(&m) + &(m + n) = &n) /\
@@ -5067,9 +5135,12 @@ let INT_POW_CONV =
    (`(&x pow n = &(x EXP n)) /\
      ((--(&x)) pow n = if EVEN n then &(x EXP n) else --(&(x EXP n)))`,
     REWRITE_TAC[INT_OF_NUM_POW; INT_POW_NEG]) in
-  let tth = prove
+  let tth = Miz3_inline.prove
    (`((if T then x:int else y) = x) /\ ((if F then x:int else y) = y)`,
-    REWRITE_TAC[]) in
+    ("@binding:int.ml:1051:12:__miz3_local_46931:0", {miz|parameter x y be int;
+(if (T:bool) then (x:int) else (y:int)) = (x:int) /\
+(if (F:bool) then (x:int) else (y:int)) = (y:int) [1] by REWRITE_TAC [];
+|miz})) in
   let neg_tm = `(--)` in
   (GEN_REWRITE_CONV I [pth1] THENC RAND_CONV NUM_EXP_CONV) ORELSEC
   (GEN_REWRITE_CONV I [pth2] THENC
@@ -5079,10 +5150,15 @@ let INT_POW_CONV =
               else RAND_CONV NUM_EXP_CONV  tm));;
 
 let INT_ABS_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(abs(--(&x)) = &x) /\
      (abs(&x) = &x)`,
-    REWRITE_TAC[INT_ABS_NEG; INT_ABS_NUM]) in
+    ("@binding:int.ml:1063:12:__miz3_local_47408:0", {miz|parameter x be num;
+(int_abs:int->int) ((int_neg:int->int) ((int_of_num:num->int)(x:num))) =
+(int_of_num:num->int)(x:num) /\
+(int_abs:int->int) ((int_of_num:num->int)(x:num)) =
+(int_of_num:num->int)(x:num) [1] by REWRITE_TAC [INT_ABS_NEG; INT_ABS_NUM];
+|miz})) in
   GEN_REWRITE_CONV I [pth];;
 
 let INT_MAX_CONV =
@@ -5108,7 +5184,7 @@ let INT_SGN_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let INT_POLY_CONV =
-  let sth = prove
+  let sth = Miz3_inline.prove
    (`(!x y z. x + (y + z) = (x + y) + z) /\
      (!x y. x + y = y + x) /\
      (!x. &0 + x = x) /\
@@ -5119,11 +5195,90 @@ let INT_POLY_CONV =
      (!x y z. x * (y + z) = x * y + x * z) /\
      (!x. x pow 0 = &1) /\
      (!x n. x pow (SUC n) = x * x pow n)`,
-    REWRITE_TAC[INT_POW] THEN INT_ARITH_TAC)
-  and rth = prove
+    ("@binding:int.ml:1092:12:__miz3_local_48402:0", {miz|(!(x:int) (y:int) (z:int).
+     (int_add:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_add:int->int->int) ((int_add:int->int->int) (x:int) (y:int))
+     (z:int)) /\
+(!(x:int) (y:int).
+     (int_add:int->int->int) (x:int) (y:int) =
+     (int_add:int->int->int) (y:int) (x:int)) /\
+(!(x:int).
+     (int_add:int->int->int) ((int_of_num:num->int)0) (x:int) = (x:int)) /\
+(!(x:int) (y:int) (z:int).
+     (int_mul:int->int->int) (x:int)
+     ((int_mul:int->int->int) (y:int) (z:int)) =
+     (int_mul:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
+     (z:int)) /\
+(!(x:int) (y:int).
+     (int_mul:int->int->int) (x:int) (y:int) =
+     (int_mul:int->int->int) (y:int) (x:int)) /\
+(!(x:int).
+     (int_mul:int->int->int) ((int_of_num:num->int)1) (x:int) = (x:int)) /\
+(!(x:int).
+     (int_mul:int->int->int) ((int_of_num:num->int)0) (x:int) =
+     (int_of_num:num->int)0) /\
+(!(x:int) (y:int) (z:int).
+     (int_mul:int->int->int) (x:int)
+     ((int_add:int->int->int) (y:int) (z:int)) =
+     (int_add:int->int->int) ((int_mul:int->int->int) (x:int) (y:int))
+     ((int_mul:int->int->int) (x:int) (z:int))) /\
+(!(x:int). (int_pow:int->num->int) (x:int) 0 = (int_of_num:num->int)1) /\
+(!(x:int) (n:num).
+     (int_pow:int->num->int) (x:int) ((SUC:num->num) (n:num)) =
+     (int_mul:int->int->int) (x:int)
+     ((int_pow:int->num->int) (x:int) (n:num))) [1]
+proof
+  (!(x:int) (y:int) (z:int).
+       (int_add:int->int->int) (x:int)
+       ((int_add:int->int->int) (y:int) (z:int)) =
+       (int_add:int->int->int)
+       ((int_add:int->int->int) (x:int) (y:int))
+       (z:int)) /\
+  (!(x:int) (y:int).
+       (int_add:int->int->int) (x:int) (y:int) =
+       (int_add:int->int->int) (y:int) (x:int)) /\
+  (!(x:int).
+       (int_add:int->int->int) ((int_of_num:num->int)0) (x:int) =
+       (x:int)) /\
+  (!(x:int) (y:int) (z:int).
+       (int_mul:int->int->int) (x:int)
+       ((int_mul:int->int->int) (y:int) (z:int)) =
+       (int_mul:int->int->int)
+       ((int_mul:int->int->int) (x:int) (y:int))
+       (z:int)) /\
+  (!(x:int) (y:int).
+       (int_mul:int->int->int) (x:int) (y:int) =
+       (int_mul:int->int->int) (y:int) (x:int)) /\
+  (!(x:int).
+       (int_mul:int->int->int) ((int_of_num:num->int)1) (x:int) =
+       (x:int)) /\
+  (!(x:int).
+       (int_mul:int->int->int) ((int_of_num:num->int)0) (x:int) =
+       (int_of_num:num->int)0) /\
+  (!(x:int) (y:int) (z:int).
+       (int_mul:int->int->int) (x:int)
+       ((int_add:int->int->int) (y:int) (z:int)) =
+       (int_add:int->int->int)
+       ((int_mul:int->int->int) (x:int) (y:int))
+       ((int_mul:int->int->int) (x:int) (z:int))) [2] by INT_ARITH_TAC;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_POW]),2;
+|miz}))
+  and rth = Miz3_inline.prove
    (`(!x. --x = --(&1) * x) /\
      (!x y. x - y = x + --(&1) * y)`,
-    INT_ARITH_TAC)
+    ("@binding:int.ml:1104:12:__miz3_local_48805:0", {miz|(!(x:int).
+     (int_neg:int->int) (x:int) =
+     (int_mul:int->int->int)
+     ((int_neg:int->int) ((int_of_num:num->int)1))
+     (x:int)) /\
+(!(x:int) (y:int).
+     (int_sub:int->int->int) (x:int) (y:int) =
+     (int_add:int->int->int) (x:int)
+     ((int_mul:int->int->int)
+      ((int_neg:int->int) ((int_of_num:num->int)1))
+     (y:int))) [1] by INT_ARITH_TAC;
+|miz}))
   and is_semiring_constant = is_intconst
   and SEMIRING_ADD_CONV = INT_ADD_CONV
   and SEMIRING_MUL_CONV = INT_MUL_CONV
@@ -11861,10 +12016,28 @@ let num_lcm = new_definition
 (* ------------------------------------------------------------------------- *)
 
 let NUM_TO_INT_CONV =
-  let pth_relativize = prove
+  let pth_relativize = Miz3_inline.prove
    (`((!n. P(&n)) <=> (!i. ~(&0 <= i) \/ P i)) /\
      ((?n. P(&n)) <=> (?i. &0 <= i /\ P i))`,
-    REWRITE_TAC[INT_EXISTS_POS; INT_FORALL_POS] THEN MESON_TAC[]) in
+    ("@binding:int.ml:2139:23:__miz3_local_92863:0", {miz|parameter P be int->bool;
+(!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+(!(i:int).
+     ~(int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) \/
+     (P:int->bool) (i:int)) /\
+(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+(?(i:int).
+     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
+     (P:int->bool) (i:int)) [1]
+proof
+  (!(i:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
+       ==> (P:int->bool) (i:int)) =
+  (!(i:int).
+       ~(int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) \/
+       (P:int->bool) (i:int)) [2] by MESON_TAC [];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [INT_EXISTS_POS; INT_FORALL_POS]),2;
+|miz})) in
   let relation_conv = (GEN_REWRITE_CONV TOP_SWEEP_CONV o map GSYM)
    [INT_OF_NUM_EQ; INT_OF_NUM_LE; INT_OF_NUM_LT; INT_OF_NUM_GE; INT_OF_NUM_GT;
     INT_OF_NUM_SUC; INT_OF_NUM_ADD; INT_OF_NUM_MUL; INT_OF_NUM_POW]
@@ -11917,12 +12090,30 @@ let ASM_ARITH_TAC =
 
 let INT_ARITH =
   let atom_CONV =
-    let pth = prove
+    let pth = Miz3_inline.prove
       (`(~(x:int <= y) <=> y + &1 <= x) /\
         (~(x < y) <=> y <= x) /\
         (~(x = y) <=> x + &1 <= y \/ y + &1 <= x) /\
         (x < y <=> x + &1 <= y)`,
-       REWRITE_TAC[INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE]) in
+       ("@binding:int.ml:2195:14:__miz3_local_95237:0", {miz|parameter x y be int;
+~(int_le:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool)
+((int_add:int->int->int) (y:int) ((int_of_num:num->int)1))
+(x:int) /\
+~(int_lt:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool) (y:int) (x:int) /\
+~((x:int) = (y:int)) =
+((int_le:int->int->bool)
+ ((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+ (y:int) \/
+ (int_le:int->int->bool)
+ ((int_add:int->int->int) (y:int) ((int_of_num:num->int)1))
+ (x:int)) /\
+(int_lt:int->int->bool) (x:int) (y:int) =
+(int_le:int->int->bool)
+((int_add:int->int->int) (x:int) ((int_of_num:num->int)1))
+(y:int) [1] by REWRITE_TAC [INT_NOT_LE; INT_NOT_LT; INT_NOT_EQ; INT_LT_DISCRETE];
+|miz})) in
     GEN_REWRITE_CONV I [pth]
   and bub_CONV = GEN_REWRITE_CONV TOP_SWEEP_CONV
    [int_eq; int_le; int_lt; int_ge; int_gt;
@@ -12930,11 +13121,37 @@ let NUMBER_TAC =
     else if is_conj tm || is_disj tm then BINOP_CONV antisym_conv tm
     else if is_imp tm then RAND_CONV antisym_conv tm
     else conva tm in
-  let pth_relativize = prove
+  let pth_relativize = Miz3_inline.prove
    (`((!n. P(&n)) <=> (!i:int. &0 <= i ==> P i)) /\
      ((?n. P(&n)) <=> (?i:int. &0 <= i /\ P i))`,
-    GEN_REWRITE_TAC RAND_CONV [TAUT `(a <=> b) <=> (~a <=> ~b)`] THEN
-    REWRITE_TAC[NOT_EXISTS_THM; INT_FORALL_POS] THEN MESON_TAC[]) in
+    ("@binding:int.ml:2510:23:__miz3_local_108214:0", {miz|parameter P be int->bool;
+(!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+(!(i:int).
+     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
+     ==> (P:int->bool) (i:int)) /\
+(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+(?(i:int).
+     (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
+     (P:int->bool) (i:int)) [1]
+proof
+  (!(i:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
+       ==> ~(P:int->bool) (i:int)) =
+  (!(i:int).
+       ~((int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
+         (P:int->bool) (i:int))) [2] by MESON_TAC [];
+  (!(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+  (!(i:int).
+       (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int)
+       ==> (P:int->bool) (i:int)) /\
+  ~(?(n:num). (P:int->bool) ((int_of_num:num->int)(n:num))) =
+  ~(?(i:int).
+        (int_le:int->int->bool) ((int_of_num:num->int)0) (i:int) /\
+        (P:int->bool) (i:int)) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NOT_EXISTS_THM; INT_FORALL_POS]),2;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC RAND_CONV [TAUT (parse_term "(a <=> b) <=> (~a <=> ~b)")]),3;
+|miz})) in
   let relation_conv =
    GEN_REWRITE_CONV TOP_SWEEP_CONV
     (num_divides::num_congruent::num_coprime::NUM_GCD::NUM_LCM::(map GSYM

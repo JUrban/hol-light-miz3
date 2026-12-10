@@ -383,9 +383,12 @@ let GEN_BETA_CONV =
   let GEQ_CONV = REWR_CONV(GSYM GEQ_DEF)
   and DEGEQ_RULE = CONV_RULE(REWR_CONV GEQ_DEF) in
   let GABS_RULE =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`(?) P ==> P (GABS P)`,
-      SIMP_TAC[GABS_DEF; SELECT_AX; ETA_AX]) in
+      ("@binding:pair.ml:246:14:__miz3_local_9820:0", {miz|parameter P be ?5199->bool;
+((?):(?5199->bool)->bool) (P:?5199->bool)
+==> (P:?5199->bool) ((GABS:(?5199->bool)->?5199) (P:?5199->bool)) [1] by SIMP_TAC [GABS_DEF; SELECT_AX; ETA_AX];
+|miz})) in
     MATCH_MP pth in
   let rec create_iterated_projections tm =
     if frees tm = [] then []

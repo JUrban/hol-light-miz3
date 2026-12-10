@@ -11802,16 +11802,50 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [HAS_SIZE_0]),5;
 (* ------------------------------------------------------------------------- *)
 
 let HAS_SIZE_CONV =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(~((a:A) IN {}) /\ P <=> P) /\
      (~(a IN {b}) /\ P <=> ~(a = b) /\ P) /\
      (~(a IN (b INSERT cs)) /\ P <=> ~(a = b) /\ ~(a IN cs) /\ P)`,
-    SET_TAC[])
-  and qth = prove
+    ("@binding:sets.ml:2207:12:__miz3_local_82739:0", {miz|parameter b a be A;
+parameter cs be A->bool;
+parameter P be bool;
+(~((a:A) IN {}) /\ (P:bool)) = (P:bool) /\
+(~((a:A) IN {(b:A)}) /\ (P:bool)) = (~((a:A) = (b:A)) /\ (P:bool)) /\
+(~((a:A) IN (b:A) INSERT (cs:A->bool)) /\ (P:bool)) =
+(~((a:A) = (b:A)) /\ ~((a:A) IN (cs:A->bool)) /\ (P:bool)) [1] by SET_TAC [];
+|miz}))
+  and qth = Miz3_inline.prove
    (`((?s. s HAS_SIZE 0 /\ P s) <=> P {}) /\
      ((?s. s HAS_SIZE (SUC n) /\ P s) <=>
       (?(a:A) s. s HAS_SIZE n /\ ~(a IN s) /\ P(a INSERT s)))`,
-    REWRITE_TAC[HAS_SIZE_CLAUSES] THEN MESON_TAC[]) in
+    ("@binding:sets.ml:2212:12:__miz3_local_82921:0", {miz|parameter n be num;
+parameter P be (A->bool)->bool;
+(?(s:A->bool).
+     (s:A->bool) HAS_SIZE 0 /\ (P:(A->bool)->bool) (s:A->bool)) =
+(P:(A->bool)->bool) {} /\
+(?(s:A->bool).
+     (s:A->bool) HAS_SIZE (SUC:num->num) (n:num) /\
+     (P:(A->bool)->bool) (s:A->bool)) =
+(?(a:A) (s:A->bool).
+     (s:A->bool) HAS_SIZE (n:num) /\
+     ~((a:A) IN (s:A->bool)) /\
+     (P:(A->bool)->bool) ((a:A) INSERT (s:A->bool))) [1]
+proof
+  (?(s:A->bool). (s:A->bool) = {} /\ (P:(A->bool)->bool) (s:A->bool)) =
+  (P:(A->bool)->bool) {} /\
+  (?(s:A->bool).
+       (?(a:A) (t:A->bool).
+            (t:A->bool) HAS_SIZE (n:num) /\
+            ~((a:A) IN (t:A->bool)) /\
+            (s:A->bool) = (a:A) INSERT (t:A->bool)) /\
+       (P:(A->bool)->bool) (s:A->bool)) =
+  (?(a:A) (s:A->bool).
+       (s:A->bool) HAS_SIZE (n:num) /\
+       ~((a:A) IN (s:A->bool)) /\
+       (P:(A->bool)->bool) ((a:A) INSERT (s:A->bool))) [2]
+    by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [HAS_SIZE_CLAUSES]),2;
+|miz})) in
   let qconv_0 = GEN_REWRITE_CONV I [CONJUNCT1 qth]
   and qconv_1 = GEN_REWRITE_CONV I [CONJUNCT2 qth]
   and rconv_0 = GEN_REWRITE_CONV I [CONJUNCT1 pth]

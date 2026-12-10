@@ -50,10 +50,15 @@ let define_quotient_type =
 (* ------------------------------------------------------------------------- *)
 
 let lift_function =
-  let SELECT_LEMMA = prove
+  let SELECT_LEMMA = Miz3_inline.prove
    (`!x:A. (@y. x = y) = x`,
-    GEN_TAC THEN GEN_REWRITE_TAC (LAND_CONV o BINDER_CONV) [EQ_SYM_EQ] THEN
-    MATCH_ACCEPT_TAC SELECT_REFL) in
+    ("@binding:quot.ml:53:21:__miz3_local_3260:0", {miz|!(x:A). (@(y:A). (x:A) = (y:A)) = (x:A) [1]
+proof
+  let x be A;
+  (@(y:A). (y:A) = (x:A)) = (x:A) [2] by MATCH_ACCEPT_TAC SELECT_REFL;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV BINDER_CONV) [EQ_SYM_EQ]),2;
+|miz})) in
   fun tybij2 ->
     let tybl,tybr = dest_comb(concl tybij2) in
     let eqvx = rand(body(rand(rand tybl))) in
@@ -127,7 +132,7 @@ let lift_function =
 (* ------------------------------------------------------------------------- *)
 
 let lift_theorem =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(!x:Repty. R x x) /\
      (!x y. R x y <=> R y x) /\
      (!x y z. R x y /\ R y z ==> R x z) /\
@@ -137,22 +142,319 @@ let lift_theorem =
          (!P. (!x. P(mk(R x))) <=> (!x. P x)) /\
          (!P. (?x. P(mk(R x))) <=> (?x. P x)) /\
          (!x:Absty. mk(R((@)(dest x))) = x)`,
-    STRIP_TAC THEN
-    SUBGOAL_THEN
-     `!x y. (mk((R:Repty->Repty->bool) x):Absty = mk(R y)) <=> (R x = R y)`
-    ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    MATCH_MP_TAC(TAUT `(a /\ b /\ c) /\ (b ==> a ==> d)
-                       ==> a /\ b /\ c /\ d`) THEN
-    CONJ_TAC THENL
-     [ASM_REWRITE_TAC[] THEN REWRITE_TAC[FUN_EQ_THM] THEN ASM_MESON_TAC[];
-      ALL_TAC] THEN
-    REPEAT(DISCH_THEN(fun th -> REWRITE_TAC[GSYM th])) THEN
-    X_GEN_TAC `x:Repty` THEN
-    SUBGOAL_THEN `dest(mk((R:Repty->Repty->bool) x):Absty) = R x`
-    SUBST1_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ETA_AX] THEN
-    FIRST_ASSUM(fun th -> GEN_REWRITE_TAC I [th]) THEN
-    CONV_TAC SELECT_CONV THEN ASM_MESON_TAC[]) in
+    ("@binding:quot.ml:130:12:__miz3_local_6771:0", {miz|parameter mk be (Repty->bool)->Absty;
+parameter R be Repty->Repty->bool;
+parameter dest be Absty->Repty->bool;
+(!(x:Repty). (R:Repty->Repty->bool) (x:Repty) (x:Repty)) /\
+(!(x:Repty) (y:Repty).
+     (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+     (R:Repty->Repty->bool) (y:Repty) (x:Repty)) /\
+(!(x:Repty) (y:Repty) (z:Repty).
+     (R:Repty->Repty->bool) (x:Repty) (y:Repty) /\
+     (R:Repty->Repty->bool) (y:Repty) (z:Repty)
+     ==> (R:Repty->Repty->bool) (x:Repty) (z:Repty)) /\
+(!(a:Absty).
+     (mk:(Repty->bool)->Absty) ((dest:Absty->Repty->bool) (a:Absty)) =
+     (a:Absty)) /\
+(!(r:Repty->bool).
+     (?(x:Repty). (r:Repty->bool) = (R:Repty->Repty->bool) (x:Repty)) =
+     (dest:Absty->Repty->bool)
+     ((mk:(Repty->bool)->Absty) (r:Repty->bool)) =
+     (r:Repty->bool))
+==> (!(x:Repty) (y:Repty).
+         (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+         (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+         (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) /\
+    (!(P:Absty->bool).
+         (!(x:Repty).
+              (P:Absty->bool)
+              ((mk:(Repty->bool)->Absty)
+              ((R:Repty->Repty->bool) (x:Repty)))) =
+         (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+    (!(P:Absty->bool).
+         (?(x:Repty).
+              (P:Absty->bool)
+              ((mk:(Repty->bool)->Absty)
+              ((R:Repty->Repty->bool) (x:Repty)))) =
+         (?(x:Absty). (P:Absty->bool) (x:Absty))) /\
+    (!(x:Absty).
+         (mk:(Repty->bool)->Absty)
+         ((R:Repty->Repty->bool)
+         (((@):(Repty->bool)->Repty)
+         ((dest:Absty->Repty->bool) (x:Absty)))) =
+         (x:Absty)) [1]
+proof
+  (!(r:Repty->bool).
+       (?(x:Repty). (r:Repty->bool) = (R:Repty->Repty->bool) (x:Repty)) =
+       (dest:Absty->Repty->bool)
+       ((mk:(Repty->bool)->Absty) (r:Repty->bool)) =
+       (r:Repty->bool))
+  ==> (!(a:Absty).
+           (mk:(Repty->bool)->Absty)
+           ((dest:Absty->Repty->bool) (a:Absty)) =
+           (a:Absty))
+  ==> (!(x:Repty) (y:Repty) (z:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) /\
+           (R:Repty->Repty->bool) (y:Repty) (z:Repty)
+           ==> (R:Repty->Repty->bool) (x:Repty) (z:Repty))
+  ==> (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (R:Repty->Repty->bool) (y:Repty) (x:Repty))
+  ==> (!(x:Repty). (R:Repty->Repty->bool) (x:Repty) (x:Repty))
+  ==> (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) /\
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(P:Absty->bool).
+           (?(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (?(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(x:Absty).
+           (mk:(Repty->bool)->Absty)
+           ((R:Repty->Repty->bool)
+           (((@):(Repty->bool)->Repty)
+           ((dest:Absty->Repty->bool) (x:Absty)))) =
+           (x:Absty)) [2]
+  proof
+    assume !(r:Repty->bool).
+               (?(x:Repty).
+                    (r:Repty->bool) = (R:Repty->Repty->bool) (x:Repty)) =
+               (dest:Absty->Repty->bool)
+               ((mk:(Repty->bool)->Absty) (r:Repty->bool)) =
+               (r:Repty->bool) [3];
+    assume !(a:Absty).
+               (mk:(Repty->bool)->Absty)
+               ((dest:Absty->Repty->bool) (a:Absty)) =
+               (a:Absty) [4];
+    assume !(x:Repty) (y:Repty) (z:Repty).
+               (R:Repty->Repty->bool) (x:Repty) (y:Repty) /\
+               (R:Repty->Repty->bool) (y:Repty) (z:Repty)
+               ==> (R:Repty->Repty->bool) (x:Repty) (z:Repty) [5];
+    assume !(x:Repty) (y:Repty).
+               (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+               (R:Repty->Repty->bool) (y:Repty) (x:Repty) [6];
+    assume !(x:Repty). (R:Repty->Repty->bool) (x:Repty) (x:Repty) [7];
+    !(x:Repty) (y:Repty).
+        ((mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+         (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) =
+        (R:Repty->Repty->bool) (x:Repty) =
+        (R:Repty->Repty->bool) (y:Repty) [8]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,4,3;
+    (!(x:Repty) (y:Repty).
+         ((mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+          (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) =
+         (R:Repty->Repty->bool) (x:Repty) =
+         (R:Repty->Repty->bool) (y:Repty))
+    ==> (!(x:Repty) (y:Repty).
+             (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+             (mk:(Repty->bool)->Absty)
+             ((R:Repty->Repty->bool) (x:Repty)) =
+             (mk:(Repty->bool)->Absty)
+             ((R:Repty->Repty->bool) (y:Repty))) /\
+        (!(P:Absty->bool).
+             (!(x:Repty).
+                  (P:Absty->bool)
+                  ((mk:(Repty->bool)->Absty)
+                  ((R:Repty->Repty->bool) (x:Repty)))) =
+             (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+        (!(P:Absty->bool).
+             (?(x:Repty).
+                  (P:Absty->bool)
+                  ((mk:(Repty->bool)->Absty)
+                  ((R:Repty->Repty->bool) (x:Repty)))) =
+             (?(x:Absty). (P:Absty->bool) (x:Absty))) /\
+        (!(x:Absty).
+             (mk:(Repty->bool)->Absty)
+             ((R:Repty->Repty->bool)
+             (((@):(Repty->bool)->Repty)
+             ((dest:Absty->Repty->bool) (x:Absty)))) =
+             (x:Absty)) [9]
+    proof
+      assume !(x:Repty) (y:Repty).
+                 ((mk:(Repty->bool)->Absty)
+                  ((R:Repty->Repty->bool) (x:Repty)) =
+                  (mk:(Repty->bool)->Absty)
+                  ((R:Repty->Repty->bool) (y:Repty))) =
+                 (R:Repty->Repty->bool) (x:Repty) =
+                 (R:Repty->Repty->bool) (y:Repty) [10];
+      (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (!(x':Repty).
+                (R:Repty->Repty->bool) (x:Repty) (x':Repty) =
+                (R:Repty->Repty->bool) (y:Repty) (x':Repty))) /\
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(P:Absty->bool).
+           (?(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (?(x:Absty). (P:Absty->bool) (x:Absty))) [11]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,4,3,10;
+      (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (R:Repty->Repty->bool) (x:Repty) =
+           (R:Repty->Repty->bool) (y:Repty)) /\
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(P:Absty->bool).
+           (?(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (?(x:Absty). (P:Absty->bool) (x:Absty))) [12]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FUN_EQ_THM]),7,6,5,4,3,10,11;
+      (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) /\
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(P:Absty->bool).
+           (?(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (?(x:Absty). (P:Absty->bool) (x:Absty))) [13]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,3,10,12;
+      !(x:Repty).
+          (R:Repty->Repty->bool)
+          (((@):(Repty->bool)->Repty)
+          ((dest:Absty->Repty->bool)
+          ((mk:(Repty->bool)->Absty)
+          ((R:Repty->Repty->bool) (x:Repty)))))
+          (x:Repty) [14]
+      proof
+        let x be Repty;
+        (dest:Absty->Repty->bool)
+        ((mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty))) =
+        (R:Repty->Repty->bool) (x:Repty) [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,4,3,10;
+        ?(x':Repty). (R:Repty->Repty->bool) (x:Repty) (x':Repty) [16]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),7,6,5,4,3,10;
+        (R:Repty->Repty->bool) (x:Repty)
+        (@(x':Repty). (R:Repty->Repty->bool) (x:Repty) (x':Repty)) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (CONV_TAC SELECT_CONV),7,6,5,4,3,10,16;
+        (R:Repty->Repty->bool)
+        (@(x':Repty). (R:Repty->Repty->bool) (x:Repty) (x':Repty))
+        (x:Repty) [18]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [th])),7,6,5,4,3,10,17;
+        (R:Repty->Repty->bool)
+        (((@):(Repty->bool)->Repty) ((R:Repty->Repty->bool) (x:Repty)))
+        (x:Repty) [19]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX]),7,6,5,4,3,10,18;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "dest(mk((R:Repty->Repty->bool) x):Absty) = R x")
+  SUBST1_TAC),7,6,5,4,3,10,15,19;
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty)))
+      ==> (!(x:Repty) (y:Repty).
+               (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+               (mk:(Repty->bool)->Absty)
+               ((R:Repty->Repty->bool) (x:Repty)) =
+               (mk:(Repty->bool)->Absty)
+               ((R:Repty->Repty->bool) (y:Repty)))
+      ==> (!(x:Absty).
+               (mk:(Repty->bool)->Absty)
+               ((R:Repty->Repty->bool)
+               (((@):(Repty->bool)->Repty)
+               ((dest:Absty->Repty->bool) (x:Absty)))) =
+               (x:Absty)) [20]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT (DISCH_THEN (fun th -> REWRITE_TAC [GSYM th]))),7,6,5,4,3,10,14;
+      ((!(x:Repty) (y:Repty).
+            (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+            (mk:(Repty->bool)->Absty)
+            ((R:Repty->Repty->bool) (x:Repty)) =
+            (mk:(Repty->bool)->Absty)
+            ((R:Repty->Repty->bool) (y:Repty))) /\
+       (!(P:Absty->bool).
+            (!(x:Repty).
+                 (P:Absty->bool)
+                 ((mk:(Repty->bool)->Absty)
+                 ((R:Repty->Repty->bool) (x:Repty)))) =
+            (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+       (!(P:Absty->bool).
+            (?(x:Repty).
+                 (P:Absty->bool)
+                 ((mk:(Repty->bool)->Absty)
+                 ((R:Repty->Repty->bool) (x:Repty)))) =
+            (?(x:Absty). (P:Absty->bool) (x:Absty)))) /\
+      ((!(P:Absty->bool).
+            (!(x:Repty).
+                 (P:Absty->bool)
+                 ((mk:(Repty->bool)->Absty)
+                 ((R:Repty->Repty->bool) (x:Repty)))) =
+            (!(x:Absty). (P:Absty->bool) (x:Absty)))
+       ==> (!(x:Repty) (y:Repty).
+                (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+                (mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)) =
+                (mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (y:Repty)))
+       ==> (!(x:Absty).
+                (mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool)
+                (((@):(Repty->bool)->Repty)
+                ((dest:Absty->Repty->bool) (x:Absty)))) =
+                (x:Absty))) [21]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,3,10,13,20;
+      (!(x:Repty) (y:Repty).
+           (R:Repty->Repty->bool) (x:Repty) (y:Repty) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (x:Repty)) =
+           (mk:(Repty->bool)->Absty) ((R:Repty->Repty->bool) (y:Repty))) /\
+      (!(P:Absty->bool).
+           (!(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (!(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(P:Absty->bool).
+           (?(x:Repty).
+                (P:Absty->bool)
+                ((mk:(Repty->bool)->Absty)
+                ((R:Repty->Repty->bool) (x:Repty)))) =
+           (?(x:Absty). (P:Absty->bool) (x:Absty))) /\
+      (!(x:Absty).
+           (mk:(Repty->bool)->Absty)
+           ((R:Repty->Repty->bool)
+           (((@):(Repty->bool)->Repty)
+           ((dest:Absty->Repty->bool) (x:Absty)))) =
+           (x:Absty)) [22]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (TAUT
+     (parse_term
+        "(a /\\ b /\\ c) /\\ (b ==> a ==> d)\n                       ==> a /\\ b /\\ c /\\ d"))),7,6,5,4,3,10,21;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ALL_TAC),7,6,5,4,3,10,22;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x y. (mk((R:Repty->Repty->bool) x):Absty = mk(R y)) <=> (R x = R y)")
+  ASSUME_TAC),7,6,5,4,3,8,9;
+qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),2;
+|miz})) in
   fun tybij (refl_th,sym_th,trans_th) ->
     let tybij1 = GEN_ALL (fst tybij)
     and tybij2 = GEN_ALL (snd tybij) in

@@ -20082,7 +20082,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let th = prove
+let th = Miz3_inline.prove
  (`(!f g s:A->bool.
         (!x. x IN s ==> f(x) = g(x))
         ==> nsum s (\i. f(i)) = nsum s g) /\
@@ -20090,8 +20090,164 @@ let th = prove
               ==> nsum(a..b) (\i. f(i)) = nsum(a..b) g) /\
    (!f g p. (!x. p x ==> f x = g x)
             ==> nsum {y | p y} (\i. f(i)) = nsum {y | p y} g)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC NSUM_EQ THEN
-  ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+  ("@binding:iterate.ml:1907:9:__miz3_local_81097:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((A->num)->bool)->bool)
+   (\(f :A->num).
+    (((!) :((A->num)->bool)->bool)
+     (\(g :A->num).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(A->bool)->bool)
+           (\(x :A).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+             ((((=) :num->num->bool) ((f :A->num) (x :A)))
+              ((g :A->num) (x :A)))))))
+         ((((=) :num->num->bool)
+           (((nsum :(A->bool)->(A->num)->num) (s :A->bool))
+            (\(i :A). ((f :A->num) (i :A)))))
+          (((nsum :(A->bool)->(A->num)->num) (s :A->bool)) (g :A->num)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->num)->bool)->bool)
+    (\(f :num->num).
+     (((!) :((num->num)->bool)->bool)
+      (\(g :num->num).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :num->num->bool) ((f :num->num) (i :num)))
+                 ((g :num->num) (i :num)))))))
+            ((((=) :num->num->bool)
+              (((nsum :(num->bool)->(num->num)->num)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->num) (i :num)))))
+             (((nsum :(num->bool)->(num->num)->num)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->num)))))))))))))
+  (((!) :((?126346->num)->bool)->bool)
+   (\(f :?126346->num).
+    (((!) :((?126346->num)->bool)->bool)
+     (\(g :?126346->num).
+      (((!) :((?126346->bool)->bool)->bool)
+       (\(p :?126346->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?126346->bool)->bool)
+           (\(x :?126346).
+            ((((==>) :bool->bool->bool)
+              ((p :?126346->bool) (x :?126346)))
+             ((((=) :num->num->bool) ((f :?126346->num) (x :?126346)))
+              ((g :?126346->num) (x :?126346)))))))
+         ((((=) :num->num->bool)
+           (((nsum :(?126346->bool)->(?126346->num)->num)
+             ((GSPEC :(?126346->bool)->?126346->bool)
+              (\(v :?126346).
+               (((?) :(?126346->bool)->bool)
+                (\(y :?126346).
+                 ((((SETSPEC :?126346->bool->?126346->bool)
+                    (v :?126346)) ((p :?126346->bool) (y :?126346)))
+                  (y :?126346)))))))
+            (\(i :?126346). ((f :?126346->num) (i :?126346)))))
+          (((nsum :(?126346->bool)->(?126346->num)->num)
+            ((GSPEC :(?126346->bool)->?126346->bool)
+             (\(v :?126346).
+              (((?) :(?126346->bool)->bool)
+               (\(y :?126346).
+                ((((SETSPEC :?126346->bool->?126346->bool)
+                   (v :?126346)) ((p :?126346->bool) (y :?126346)))
+                 (y :?126346))))))) (g :?126346->num)))))))))))) [1]
+proof
+  !(f:A->num) (g:A->num) (s:A->bool).
+      (!(x:A).
+           (x:A) IN (s:A->bool) ==> (f:A->num) (x:A) = (g:A->num) (x:A))
+      ==> (nsum:(A->bool)->(A->num)->num) (s:A->bool)
+          (\(i:A). (f:A->num) (i:A)) =
+          (nsum:(A->bool)->(A->num)->num) (s:A->bool) (g:A->num) [2]
+  proof
+    let f g be A->num;
+    let s be A->bool;
+    assume !(x:A).
+               (x:A) IN (s:A->bool)
+               ==> (f:A->num) (x:A) = (g:A->num) (x:A) [3];
+    !(x:A).
+        (x:A) IN (s:A->bool)
+        ==> (\(i:A). (f:A->num) (i:A)) (x:A) = (g:A->num) (x:A) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NSUM_EQ),3,4;
+  !(f:num->num) (g:num->num) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->num) (i:num) = (g:num->num) (i:num))
+      ==> (nsum:(num->bool)->(num->num)->num) ((a:num)..(b:num))
+          (\(i:num). (f:num->num) (i:num)) =
+          (nsum:(num->bool)->(num->num)->num) ((a:num)..(b:num))
+          (g:num->num) [5]
+  proof
+    let f g be num->num;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->num) (i:num) = (g:num->num) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->num) (i:num)) (x:num) =
+            (g:num->num) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NSUM_EQ),6,7;
+  (((!) :((?126346->num)->bool)->bool)
+   (\(f :?126346->num).
+    (((!) :((?126346->num)->bool)->bool)
+     (\(g :?126346->num).
+      (((!) :((?126346->bool)->bool)->bool)
+       (\(p :?126346->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?126346->bool)->bool)
+           (\(x :?126346).
+            ((((==>) :bool->bool->bool)
+              ((p :?126346->bool) (x :?126346)))
+             ((((=) :num->num->bool) ((f :?126346->num) (x :?126346)))
+              ((g :?126346->num) (x :?126346)))))))
+         ((((=) :num->num->bool)
+           (((nsum :(?126346->bool)->(?126346->num)->num)
+             ((GSPEC :(?126346->bool)->?126346->bool)
+              (\(v :?126346).
+               (((?) :(?126346->bool)->bool)
+                (\(y :?126346).
+                 ((((SETSPEC :?126346->bool->?126346->bool)
+                    (v :?126346)) ((p :?126346->bool) (y :?126346)))
+                  (y :?126346)))))))
+            (\(i :?126346). ((f :?126346->num) (i :?126346)))))
+          (((nsum :(?126346->bool)->(?126346->num)->num)
+            ((GSPEC :(?126346->bool)->?126346->bool)
+             (\(v :?126346).
+              (((?) :(?126346->bool)->bool)
+               (\(y :?126346).
+                ((((SETSPEC :?126346->bool->?126346->bool)
+                   (v :?126346)) ((p :?126346->bool) (y :?126346)))
+                 (y :?126346))))))) (g :?126346->num)))))))))) [8]
+  proof
+    let f g be ?126346->num;
+    let p be ?126346->bool;
+    assume !(x:?126346).
+               (p:?126346->bool) (x:?126346)
+               ==> (f:?126346->num) (x:?126346) =
+                   (g:?126346->num) (x:?126346) [9];
+    !(x:?126346).
+        (x:?126346) IN {(y:?126346) | (p:?126346->bool) (y:?126346)}
+        ==> (\(i:?126346). (f:?126346->num) (i:?126346)) (x:?126346) =
+            (g:?126346->num) (x:?126346) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NSUM_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
   extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
 (* ------------------------------------------------------------------------- *)
@@ -27178,7 +27334,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 (* redex or we'll get a loop since f(x) will lambda-reduce recursively.      *)
 (* ------------------------------------------------------------------------- *)
 
-let th = prove
+let th = Miz3_inline.prove
  (`(!f g s:A->bool.
         (!x. x IN s ==> f(x) = g(x))
         ==> sum s (\i. f(i)) = sum s g) /\
@@ -27186,8 +27342,168 @@ let th = prove
               ==> sum(a..b) (\i. f(i)) = sum(a..b) g) /\
    (!f g p. (!x. p x ==> f x = g x)
             ==> sum {y | p y} (\i. f(i)) = sum {y | p y} g)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUM_EQ THEN
-  ASM_SIMP_TAC[IN_ELIM_THM; IN_NUMSEG]) in
+  ("@binding:iterate.ml:2783:9:__miz3_local_116246:0", {miz|((((/\) :bool->bool->bool)
+  (((!) :((A->real)->bool)->bool)
+   (\(f :A->real).
+    (((!) :((A->real)->bool)->bool)
+     (\(g :A->real).
+      (((!) :((A->bool)->bool)->bool)
+       (\(s :A->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(A->bool)->bool)
+           (\(x :A).
+            ((((==>) :bool->bool->bool)
+              ((((IN) :A->(A->bool)->bool) (x :A)) (s :A->bool)))
+             ((((=) :real->real->bool) ((f :A->real) (x :A)))
+              ((g :A->real) (x :A)))))))
+         ((((=) :real->real->bool)
+           (((sum :(A->bool)->(A->real)->real) (s :A->bool))
+            (\(i :A). ((f :A->real) (i :A)))))
+          (((sum :(A->bool)->(A->real)->real) (s :A->bool))
+           (g :A->real)))))))))))
+ ((((/\) :bool->bool->bool)
+   (((!) :((num->real)->bool)->bool)
+    (\(f :num->real).
+     (((!) :((num->real)->bool)->bool)
+      (\(g :num->real).
+       (((!) :(num->bool)->bool)
+        (\(a :num).
+         (((!) :(num->bool)->bool)
+          (\(b :num).
+           ((((==>) :bool->bool->bool)
+             (((!) :(num->bool)->bool)
+              (\(i :num).
+               ((((==>) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   ((((<=) :num->num->bool) (a :num)) (i :num)))
+                  ((((<=) :num->num->bool) (i :num)) (b :num))))
+                ((((=) :real->real->bool) ((f :num->real) (i :num)))
+                 ((g :num->real) (i :num)))))))
+            ((((=) :real->real->bool)
+              (((sum :(num->bool)->(num->real)->real)
+                ((((..) :num->num->num->bool) (a :num)) (b :num)))
+               (\(i :num). ((f :num->real) (i :num)))))
+             (((sum :(num->bool)->(num->real)->real)
+               ((((..) :num->num->num->bool) (a :num)) (b :num)))
+              (g :num->real)))))))))))))
+  (((!) :((?132885->real)->bool)->bool)
+   (\(f :?132885->real).
+    (((!) :((?132885->real)->bool)->bool)
+     (\(g :?132885->real).
+      (((!) :((?132885->bool)->bool)->bool)
+       (\(p :?132885->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?132885->bool)->bool)
+           (\(x :?132885).
+            ((((==>) :bool->bool->bool)
+              ((p :?132885->bool) (x :?132885)))
+             ((((=) :real->real->bool)
+               ((f :?132885->real) (x :?132885)))
+              ((g :?132885->real) (x :?132885)))))))
+         ((((=) :real->real->bool)
+           (((sum :(?132885->bool)->(?132885->real)->real)
+             ((GSPEC :(?132885->bool)->?132885->bool)
+              (\(v :?132885).
+               (((?) :(?132885->bool)->bool)
+                (\(y :?132885).
+                 ((((SETSPEC :?132885->bool->?132885->bool)
+                    (v :?132885)) ((p :?132885->bool) (y :?132885)))
+                  (y :?132885)))))))
+            (\(i :?132885). ((f :?132885->real) (i :?132885)))))
+          (((sum :(?132885->bool)->(?132885->real)->real)
+            ((GSPEC :(?132885->bool)->?132885->bool)
+             (\(v :?132885).
+              (((?) :(?132885->bool)->bool)
+               (\(y :?132885).
+                ((((SETSPEC :?132885->bool->?132885->bool)
+                   (v :?132885)) ((p :?132885->bool) (y :?132885)))
+                 (y :?132885))))))) (g :?132885->real)))))))))))) [1]
+proof
+  !(f:A->real) (g:A->real) (s:A->bool).
+      (!(x:A).
+           (x:A) IN (s:A->bool)
+           ==> (f:A->real) (x:A) = (g:A->real) (x:A))
+      ==> (sum:(A->bool)->(A->real)->real) (s:A->bool)
+          (\(i:A). (f:A->real) (i:A)) =
+          (sum:(A->bool)->(A->real)->real) (s:A->bool) (g:A->real) [2]
+  proof
+    let f g be A->real;
+    let s be A->bool;
+    assume !(x:A).
+               (x:A) IN (s:A->bool)
+               ==> (f:A->real) (x:A) = (g:A->real) (x:A) [3];
+    !(x:A).
+        (x:A) IN (s:A->bool)
+        ==> (\(i:A). (f:A->real) (i:A)) (x:A) = (g:A->real) (x:A) [4]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUM_EQ),3,4;
+  !(f:num->real) (g:num->real) (a:num) (b:num).
+      (!(i:num).
+           (a:num) <= (i:num) /\ (i:num) <= (b:num)
+           ==> (f:num->real) (i:num) = (g:num->real) (i:num))
+      ==> (sum:(num->bool)->(num->real)->real) ((a:num)..(b:num))
+          (\(i:num). (f:num->real) (i:num)) =
+          (sum:(num->bool)->(num->real)->real) ((a:num)..(b:num))
+          (g:num->real) [5]
+  proof
+    let f g be num->real;
+    let a b be num;
+    assume !(i:num).
+               (a:num) <= (i:num) /\ (i:num) <= (b:num)
+               ==> (f:num->real) (i:num) = (g:num->real) (i:num) [6];
+    !(x:num).
+        (x:num) IN (a:num)..(b:num)
+        ==> (\(i:num). (f:num->real) (i:num)) (x:num) =
+            (g:num->real) (x:num) [7]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUM_EQ),6,7;
+  (((!) :((?132885->real)->bool)->bool)
+   (\(f :?132885->real).
+    (((!) :((?132885->real)->bool)->bool)
+     (\(g :?132885->real).
+      (((!) :((?132885->bool)->bool)->bool)
+       (\(p :?132885->bool).
+        ((((==>) :bool->bool->bool)
+          (((!) :(?132885->bool)->bool)
+           (\(x :?132885).
+            ((((==>) :bool->bool->bool)
+              ((p :?132885->bool) (x :?132885)))
+             ((((=) :real->real->bool)
+               ((f :?132885->real) (x :?132885)))
+              ((g :?132885->real) (x :?132885)))))))
+         ((((=) :real->real->bool)
+           (((sum :(?132885->bool)->(?132885->real)->real)
+             ((GSPEC :(?132885->bool)->?132885->bool)
+              (\(v :?132885).
+               (((?) :(?132885->bool)->bool)
+                (\(y :?132885).
+                 ((((SETSPEC :?132885->bool->?132885->bool)
+                    (v :?132885)) ((p :?132885->bool) (y :?132885)))
+                  (y :?132885)))))))
+            (\(i :?132885). ((f :?132885->real) (i :?132885)))))
+          (((sum :(?132885->bool)->(?132885->real)->real)
+            ((GSPEC :(?132885->bool)->?132885->bool)
+             (\(v :?132885).
+              (((?) :(?132885->bool)->bool)
+               (\(y :?132885).
+                ((((SETSPEC :?132885->bool->?132885->bool)
+                   (v :?132885)) ((p :?132885->bool) (y :?132885)))
+                 (y :?132885))))))) (g :?132885->real)))))))))) [8]
+  proof
+    let f g be ?132885->real;
+    let p be ?132885->bool;
+    assume !(x:?132885).
+               (p:?132885->bool) (x:?132885)
+               ==> (f:?132885->real) (x:?132885) =
+                   (g:?132885->real) (x:?132885) [9];
+    !(x:?132885).
+        (x:?132885) IN {(y:?132885) | (p:?132885->bool) (y:?132885)}
+        ==> (\(i:?132885). (f:?132885->real) (i:?132885)) (x:?132885) =
+            (g:?132885->real) (x:?132885) [10]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SUM_EQ),9,10;
+qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+|miz})) in
   extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
 (* ------------------------------------------------------------------------- *)

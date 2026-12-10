@@ -15,9 +15,16 @@ needs "ind_types.ml";;
 (* ------------------------------------------------------------------------- *)
 
 let LIST_INDUCT_TAC =
-  let list_INDUCT = prove
+  let list_INDUCT = Miz3_inline.prove
    (`!P:(A)list->bool. P [] /\ (!h t. P t ==> P (CONS h t)) ==> !l. P l`,
-    MATCH_ACCEPT_TAC list_INDUCT) in
+    ("@binding:lists.ml:18:20:__miz3_local_1028:0", {miz|!(P:(A)list->bool).
+    (P:(A)list->bool) [] /\
+    (!(h:A) (t:(A)list).
+         (P:(A)list->bool) (t:(A)list)
+         ==> (P:(A)list->bool)
+             ((CONS:A->(A)list->(A)list) (h:A) (t:(A)list)))
+    ==> (!(l:(A)list). (P:(A)list->bool) (l:(A)list)) [1] by MATCH_ACCEPT_TAC list_INDUCT;
+|miz})) in
   MATCH_MP_TAC list_INDUCT THEN
   CONJ_TAC THENL [ALL_TAC; GEN_TAC THEN GEN_TAC THEN DISCH_TAC];;
 

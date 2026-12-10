@@ -3401,11 +3401,25 @@ let define_type_raw =
   (* ----------------------------------------------------------------------- *)
 
   let DE_EXISTENTIALIZE_RULE =
-    let pth = prove
+    let pth = Miz3_inline.prove
      (`(?) P ==> (c = (@)P) ==> P c`,
-      GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM ETA_AX] THEN
-      DISCH_TAC THEN DISCH_THEN SUBST1_TAC THEN
-      MATCH_MP_TAC SELECT_AX THEN POP_ASSUM ACCEPT_TAC) in
+      ("@binding:ind_types.ml:1131:14:__miz3_local_52724:0", {miz|parameter P be ?33583->bool;
+parameter c be ?33583;
+((?):(?33583->bool)->bool) (P:?33583->bool)
+==> (c:?33583) = ((@):(?33583->bool)->?33583) (P:?33583->bool)
+==> (P:?33583->bool) (c:?33583) [1]
+proof
+  (?(x:?33583). (P:?33583->bool) (x:?33583))
+  ==> (c:?33583) = ((@):(?33583->bool)->?33583) (P:?33583->bool)
+  ==> (P:?33583->bool) (c:?33583) [2]
+  proof
+    assume ?(x:?33583). (P:?33583->bool) (x:?33583) [3];
+    (P:?33583->bool) (((@):(?33583->bool)->?33583) (P:?33583->bool)) [4]
+      by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC SELECT_AX),3,3;
+  qed by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN SUBST1_TAC),3,4;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM ETA_AX]),2;
+|miz})) in
     let USE_PTH = MATCH_MP pth in
     let rec DE_EXISTENTIALIZE_RULE th =
       if not (is_exists(concl th)) then [],th else

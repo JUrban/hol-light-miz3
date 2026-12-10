@@ -18,7 +18,9 @@ let ETA_AX = new_axiom
 
 let ETA_CONV =
   let t = `t:A->B` in
-  let pth = prove(`(\x. (t:A->B) x) = t`,MATCH_ACCEPT_TAC ETA_AX) in
+  let pth = Miz3_inline.prove(`(\x. (t:A->B) x) = t`,("@binding:class.ml:21:12:__miz3_local_1007:0", {miz|parameter t be A->B;
+(\(x:A). (t:A->B) (x:A)) = (t:A->B) [1] by MATCH_ACCEPT_TAC ETA_AX;
+|miz})) in
   fun tm ->
     try let bv,bod = dest_abs tm in
         let l,r = dest_comb bod in
@@ -123,9 +125,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC EQ_EXT),9;
 
 let SELECT_RULE =
   let P = `P:A->bool` in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(?) (P:A->bool) ==> P((@) P)`,
-    SIMP_TAC[SELECT_AX; ETA_AX]) in
+    ("@binding:class.ml:74:12:__miz3_local_3024:0", {miz|parameter P be A->bool;
+((?):(A->bool)->bool) (P:A->bool)
+==> (P:A->bool) (((@):(A->bool)->A) (P:A->bool)) [1] by SIMP_TAC [SELECT_AX; ETA_AX];
+|miz})) in
   fun th ->
     try let abs = rand(concl th) in
         let ty = type_of(bndvar abs) in
@@ -134,9 +139,12 @@ let SELECT_RULE =
 
 let SELECT_CONV =
   let P = `P:A->bool` in
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(P:A->bool)((@) P) = (?) P`,
-    REWRITE_TAC[EXISTS_THM] THEN BETA_TAC THEN REFL_TAC) in
+    ("@binding:class.ml:85:12:__miz3_local_3358:0", {miz|parameter P be A->bool;
+(P:A->bool) (((@):(A->bool)->A) (P:A->bool)) =
+((?):(A->bool)->bool) (P:A->bool) [1] by REWRITE_TAC [EXISTS_THM];
+|miz})) in
    fun tm ->
      try let is_epsok t = is_select t &&
                           let bv,bod = dest_select t in
@@ -1084,9 +1092,12 @@ let COND_CONG =
         ((if g then t else e) = (if g' then t' else e'))` in
   extend_basic_congs [COND_CONG];;
 
-let COND_EQ_CLAUSE = prove
+let COND_EQ_CLAUSE = Miz3_inline.prove
  (`(if x = x then y else z) = y`,
-  REWRITE_TAC[]) in
+  ("@binding:class.ml:470:21:__miz3_local_19430:0", {miz|parameter x be ?3094;
+parameter z y be ?3087;
+(if (x:?3094) = (x:?3094) then (y:?3087) else (z:?3087)) = (y:?3087) [1] by REWRITE_TAC [];
+|miz})) in
  extend_basic_rewrites [COND_EQ_CLAUSE];;
 
 (* ------------------------------------------------------------------------- *)

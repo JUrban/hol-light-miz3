@@ -1,5 +1,5 @@
 profile	status	entry_files	runs
-TacticTrace/make-test	external toolchain required		runs/corpus/9976ce3f0877ea14e34e/|runs/repair-wave-32-tactictrace-build/9976ce3f0877ea14e34e/
+TacticTrace/make-test	selected bindings checked		runs/corpus/9976ce3f0877ea14e34e/|runs/repair-wave-32-tactictrace-build/9976ce3f0877ea14e34e/|runs/repair-wave-71-core-locals/bootstrap-local-proofs/
 100/arithmetic	checked	100/arithmetic.ml	runs/corpus/b2241e4f43d763f05eea/
 Examples/safetyliveness	checked	Examples/safetyliveness.ml	runs/corpus/d9dddce928c5f6e9f91f/
 Examples/dickson	checked	Examples/dickson.ml	runs/corpus/6336f93f0ef95d11f39b/
@@ -451,7 +451,7 @@ source/pa_j/pa_j_3.1x_6.11.ml	HOL implementation or alternate kernel	pa_j/pa_j_3
 source/pa_j/pa_j_4.xx_7.06.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.06.ml	
 source/pa_j/pa_j_4.xx_7.xx.ml	HOL implementation or alternate kernel	pa_j/pa_j_4.xx_7.xx.ml	
 source/Tutorial/Semantics_of_programming_languages_shallow.ml	pending	Tutorial/Semantics_of_programming_languages_shallow.ml	
-source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/
+source/miz3/Samples/lagrange.ml	checked	miz3/Samples/lagrange.ml	runs/repair-wave-37-native-samples/90a3a4d1cb52dc41126b/|runs/repair-wave-63-lagrange-positions/90a3a4d1cb52dc41126b/|runs/repair-wave-65-lagrange-source-settings/90a3a4d1cb52dc41126b/|runs/repair-wave-73-native-original-witnesses/90a3a4d1cb52dc41126b/
 source/IEEE/fixed_thms.hl	pending	IEEE/fixed_thms.hl	
 source/miz3/Samples/lagrange1.ml	checked	miz3/Samples/lagrange1.ml	runs/repair-wave-37-native-samples/e111f823e838d69caea0/|runs/repair-wave-67-native-samples-retest/e111f823e838d69caea0/
 source/miz3/miz3.ml	Miz3 implementation or test driver	miz3/miz3.ml	

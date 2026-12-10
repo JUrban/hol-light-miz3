@@ -34,12 +34,35 @@ let RIGHT_BETAS =
 (* ------------------------------------------------------------------------- *)
 
 let EXISTS_EQUATION =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`!P t. (!x:A. (x = t) ==> P x) ==> (?) P`,
-    REWRITE_TAC[EXISTS_DEF] THEN BETA_TAC THEN
-    REPEAT STRIP_TAC THEN FIRST_ASSUM MATCH_MP_TAC THEN
-    EXISTS_TAC `t:A` THEN FIRST_ASSUM MATCH_MP_TAC THEN
-    REFL_TAC) in
+    ("@binding:ind_defs.ml:37:12:__miz3_local_1838:0", {miz|!(P:A->bool) (t:A).
+    (!(x:A). (x:A) = (t:A) ==> (P:A->bool) (x:A))
+    ==> ((?):(A->bool)->bool) (P:A->bool) [1]
+proof
+  !(t:A) (P:A->bool) (q:bool).
+      (!(x:A). (P:A->bool) (x:A) ==> (q:bool))
+      ==> (!(x:A). (x:A) = (t:A) ==> (P:A->bool) (x:A))
+      ==> (q:bool) [2]
+  proof
+    let t be A;
+    let P be A->bool;
+    let q be bool;
+    assume !(x:A). (P:A->bool) (x:A) ==> (q:bool) [3];
+    assume !(x:A). (x:A) = (t:A) ==> (P:A->bool) (x:A) [4];
+    (t:A) = (t:A) [5] by MIZ3_HOL_CONTEXT [""; ""] (REFL_TAC),4,3;
+    (P:A->bool) (t:A) [6]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,5;
+    ?(x:A). (P:A->bool) (x:A) [7]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "t:A")),4,3,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),4,3,7;
+  !(P:A->bool) (t:A).
+      (!(x:A). (x:A) = (t:A) ==> (P:A->bool) (x:A))
+      ==> (!(q:bool).
+               (!(x:A). (P:A->bool) (x:A) ==> (q:bool)) ==> (q:bool)) [8]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXISTS_DEF]),8;
+|miz})) in
   fun tm th ->
     let l,r = dest_eq tm in
     let P = mk_abs(l,concl th) in

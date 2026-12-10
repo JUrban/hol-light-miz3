@@ -2248,12 +2248,19 @@ let NUM_GT_CONV = GEN_REWRITE_CONV I [GT] THENC NUM_LT_CONV;;
 let NUM_GE_CONV = GEN_REWRITE_CONV I [GE] THENC NUM_LE_CONV;;
 
 let NUM_PRE_CONV =
-  let tth = prove
+  let tth = Miz3_inline.prove
    (`PRE 0 = 0`,
-    REWRITE_TAC[PRE]) in
-  let pth = prove
+    ("@binding:calc_num.ml:1325:12:__miz3_local_61400:0", {miz|(PRE:num->num) 0 = 0 [1] by REWRITE_TAC [PRE];
+|miz})) in
+  let pth = Miz3_inline.prove
    (`(SUC m = n) ==> (PRE n = m)`,
-    DISCH_THEN(SUBST1_TAC o SYM) THEN REWRITE_TAC[PRE])
+    ("@binding:calc_num.ml:1328:12:__miz3_local_61460:0", {miz|parameter n m be num;
+(SUC:num->num) (m:num) = (n:num) ==> (PRE:num->num) (n:num) = (m:num) [1]
+proof
+  (PRE:num->num) ((SUC:num->num) (m:num)) = (m:num) [2]
+    by REWRITE_TAC [PRE];
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),2;
+|miz}))
   and m = `m:num` and n = `n:num` in
   let suc = `SUC` in
   let pre = `PRE` in
@@ -2267,13 +2274,19 @@ let NUM_PRE_CONV =
             with Failure _ -> failwith "NUM_PRE_CONV";;
 
 let NUM_SUB_CONV =
-  let pth0 = prove
+  let pth0 = Miz3_inline.prove
    (`p <= n ==> (p - n = 0)`,
-    REWRITE_TAC[SUB_EQ_0])
-  and pth1 = prove
+    ("@binding:calc_num.ml:1344:13:__miz3_local_62064:0", {miz|parameter p n be num;
+(p:num) <= (n:num) ==> (p:num) - (n:num) = 0 [1] by REWRITE_TAC [SUB_EQ_0];
+|miz}))
+  and pth1 = Miz3_inline.prove
    (`(m + n = p) ==> (p - n = m)`,
-    DISCH_THEN(SUBST1_TAC o SYM) THEN
-    REWRITE_TAC[ADD_SUB])
+    ("@binding:calc_num.ml:1347:13:__miz3_local_62140:0", {miz|parameter p n m be num;
+(m:num) + (n:num) = (p:num) ==> (p:num) - (n:num) = (m:num) [1]
+proof
+  ((m:num) + (n:num)) - (n:num) = (m:num) [2] by REWRITE_TAC [ADD_SUB];
+qed by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN ((o) SUBST1_TAC SYM)),2;
+|miz}))
   and m = `m:num` and n = `n:num` and p = `p:num`
   and minus = `(-)`
   and plus = `(+)`
@@ -2323,13 +2336,24 @@ let NUM_DIV_CONV,NUM_MOD_CONV =
 let NUM_FACT_CONV =
   let suc = `SUC`
   and mul = `(*)` in
-  let pth_0 = prove
+  let pth_0 = Miz3_inline.prove
    (`FACT 0 = 1`,
-    REWRITE_TAC[FACT])
-  and pth_suc = prove
+    ("@binding:calc_num.ml:1400:14:__miz3_local_64222:0", {miz|(FACT:num->num) 0 = 1 [1] by REWRITE_TAC [FACT];
+|miz}))
+  and pth_suc = Miz3_inline.prove
    (`(SUC x = y) ==> (FACT x = w) ==> (y * w = z) ==> (FACT y = z)`,
-    REPEAT (DISCH_THEN(SUBST1_TAC o SYM)) THEN
-    REWRITE_TAC[FACT])
+    ("@binding:calc_num.ml:1403:16:__miz3_local_64285:0", {miz|parameter x w y z be num;
+(SUC:num->num) (x:num) = (y:num)
+==> (FACT:num->num) (x:num) = (w:num)
+==> (y:num) * (w:num) = (z:num)
+==> (FACT:num->num) (y:num) = (z:num) [1]
+proof
+  (FACT:num->num) ((SUC:num->num) (x:num)) =
+  (SUC:num->num) (x:num) * (FACT:num->num) (x:num) [2]
+    by REWRITE_TAC [FACT];
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REPEAT (DISCH_THEN ((o) SUBST1_TAC SYM))),2;
+|miz}))
   and w = `w:num` and x = `x:num` and y = `y:num` and z = `z:num` in
   let mksuc n =
     let n' = n -/ (num 1) in
@@ -2435,12 +2459,25 @@ let num_CONV =
 (* ------------------------------------------------------------------------- *)
 
 let EXPAND_CASES_CONV =
-  let pth_base = prove
+  let pth_base = Miz3_inline.prove
    (`(!n. n < 0 ==> P n) <=> T`,
-    REWRITE_TAC[LT])
-  and pth_step = prove
+    ("@binding:calc_num.ml:1512:17:__miz3_local_68224:0", {miz|parameter P be num->bool;
+(!(n:num). (n:num) < 0 ==> (P:num->bool) (n:num)) = (T:bool) [1] by REWRITE_TAC [LT];
+|miz}))
+  and pth_step = Miz3_inline.prove
    (`(!n. n < SUC k ==> P n) <=> (!n. n < k ==> P n) /\ P k`,
-    REWRITE_TAC[LT] THEN MESON_TAC[]) in
+    ("@binding:calc_num.ml:1515:17:__miz3_local_68301:0", {miz|parameter P be num->bool;
+parameter k be num;
+(!(n:num). (n:num) < (SUC:num->num) (k:num) ==> (P:num->bool) (n:num)) =
+((!(n:num). (n:num) < (k:num) ==> (P:num->bool) (n:num)) /\
+ (P:num->bool) (k:num)) [1]
+proof
+  (!(n:num).
+       (n:num) = (k:num) \/ (n:num) < (k:num) ==> (P:num->bool) (n:num)) =
+  ((!(n:num). (n:num) < (k:num) ==> (P:num->bool) (n:num)) /\
+   (P:num->bool) (k:num)) [2] by MESON_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LT]),2;
+|miz})) in
   let base_CONV = GEN_REWRITE_CONV I [pth_base]
   and step_CONV =
     BINDER_CONV(LAND_CONV(RAND_CONV num_CONV)) THENC

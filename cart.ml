@@ -462,10 +462,20 @@ qed by MIZ3_HOL_BRANCHES [] 2 (EQ_TAC),2,3;
 (* ------------------------------------------------------------------------- *)
 
 let finite_sum_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?x. x IN 1..(dimindex(:A) + dimindex(:B))`,
-    EXISTS_TAC `1` THEN SIMP_TAC[IN_NUMSEG; LE_REFL; DIMINDEX_GE_1;
-      ARITH_RULE `1 <= a ==> 1 <= a + b`]) in
+    ("@binding:cart.ml:175:11:__miz3_local_6869:0", {miz|?(x:num).
+    (x:num) IN
+    1..(dimindex:(A->bool)->num) (:A) + (dimindex:(B->bool)->num) (:B) [1]
+proof
+  1 IN
+  1..(dimindex:(A->bool)->num) (:A) + (dimindex:(B->bool)->num) (:B) [2] by SIMP_TAC
+  [IN_NUMSEG;
+  LE_REFL;
+  DIMINDEX_GE_1;
+  ARITH_RULE (parse_term "1 <= a ==> 1 <= a + b")];
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "1")),2;
+|miz})) in
   new_type_definition "finite_sum" ("mk_finite_sum","dest_finite_sum") th;;
 
 let pastecart = new_definition
@@ -1176,10 +1186,29 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [pastecart]),19;
 (* ------------------------------------------------------------------------- *)
 
 let finite_diff_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?x. x IN 1..(if dimindex(:B) < dimindex(:A)
                   then dimindex(:A) - dimindex(:B) else 1)`,
-    EXISTS_TAC `1` THEN REWRITE_TAC[IN_NUMSEG] THEN ARITH_TAC) in
+    ("@binding:cart.ml:280:11:__miz3_local_11312:0", {miz|?(x:num).
+    (x:num) IN
+    1..
+    (if (dimindex:(B->bool)->num) (:B) < (dimindex:(A->bool)->num) (:A)
+     then (dimindex:(A->bool)->num) (:A) -
+          (dimindex:(B->bool)->num) (:B)
+     else 1) [1]
+proof
+  1 <= 1 /\
+  1 <=
+  (if (dimindex:(B->bool)->num) (:B) < (dimindex:(A->bool)->num) (:A)
+   then (dimindex:(A->bool)->num) (:A) - (dimindex:(B->bool)->num) (:B)
+   else 1) [2] by ARITH_TAC;
+  1 IN
+  1..
+  (if (dimindex:(B->bool)->num) (:B) < (dimindex:(A->bool)->num) (:A)
+   then (dimindex:(A->bool)->num) (:A) - (dimindex:(B->bool)->num) (:B)
+   else 1) [3] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_NUMSEG]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "1")),3;
+|miz})) in
   new_type_definition "finite_diff" ("mk_finite_diff","dest_finite_diff") th;;
 
 let FINITE_DIFF_IMAGE = Miz3_inline.prove
@@ -1299,10 +1328,19 @@ qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [dimindex]),2;
 (* ------------------------------------------------------------------------- *)
 
 let finite_prod_tybij =
-  let th = prove
+  let th = Miz3_inline.prove
    (`?x. x IN 1..(dimindex(:A) * dimindex(:B))`,
-     EXISTS_TAC `1` THEN REWRITE_TAC[IN_NUMSEG; LE_REFL] THEN
-     MESON_TAC[LE_1; DIMINDEX_GE_1; MULT_EQ_0]) in
+     ("@binding:cart.ml:313:11:__miz3_local_12736:0", {miz|?(x:num).
+    (x:num) IN
+    1..(dimindex:(A->bool)->num) (:A) * (dimindex:(B->bool)->num) (:B) [1]
+proof
+  1 <= (dimindex:(A->bool)->num) (:A) * (dimindex:(B->bool)->num) (:B) [2]
+    by MESON_TAC [LE_1; DIMINDEX_GE_1; MULT_EQ_0];
+  1 IN
+  1..(dimindex:(A->bool)->num) (:A) * (dimindex:(B->bool)->num) (:B) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IN_NUMSEG; LE_REFL]),2;
+qed by MIZ3_HOL_BRANCHES [] 1 (EXISTS_TAC (parse_term "1")),3;
+|miz})) in
   new_type_definition "finite_prod" ("mk_finite_prod","dest_finite_prod") th;;
 
 let FINITE_PROD_IMAGE = Miz3_inline.prove
@@ -1616,9 +1654,13 @@ let DIMINDEX_CONV : conv =
    | _ -> failwith "DIMINDEX_CONV";;
 
 let HAS_SIZE_DIMINDEX_RULE =
-  let pth = prove
+  let pth = Miz3_inline.prove
    (`(:A) HAS_SIZE n <=> FINITE(:A) /\ dimindex(:A) = n`,
-    MESON_TAC[UNIV_HAS_SIZE_DIMINDEX; HAS_SIZE]) in
+    ("@binding:cart.ml:443:12:__miz3_local_17716:0", {miz|parameter n be num;
+((:A) HAS_SIZE (n:num)) =
+((FINITE:(A->bool)->bool) (:A) /\
+ (dimindex:(A->bool)->num) (:A) = (n:num)) [1] by MESON_TAC [UNIV_HAS_SIZE_DIMINDEX; HAS_SIZE];
+|miz})) in
   let htm = `(HAS_SIZE) (:A)`
   and conv = GEN_REWRITE_CONV I [pth]
   and rule = EQT_ELIM o GEN_REWRITE_CONV I [FINITE_CLAUSES] in
