@@ -799,23 +799,23 @@ qed
 
 let FIXED_FULP_LE_0 =
   Miz3_inline.prove(`!(fmt:fformat). &0 <= (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0", {miz|!(fmt:fformat). (&0 <= fulp fmt)
+        ("@binding:IEEE/fixed_thms.hl:236:4:FIXED_FULP_LE_0:0", {miz|forall fmt. &0 <= fulp fmt
 proof
   let fmt be fformat;
-qed by (REWRITE_TAC [fulp] THEN REWRITE_TAC [SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_IPOW_LE_0]);
+qed by REWRITE_TAC [fulp; FFORMAT_RADIX_IPOW_LE_0];
 |miz}));;
 
 let FIXED_FULP_LT_0 =
   Miz3_inline.prove(`!(fmt:fformat). &0 < (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:241:4:FIXED_FULP_LT_0:0", {miz|!(fmt:fformat). (&0 < fulp fmt)
+        ("@binding:IEEE/fixed_thms.hl:241:4:FIXED_FULP_LT_0:0", {miz|forall fmt. &0 < fulp fmt
 proof
   let fmt be fformat;
-qed by (REWRITE_TAC [fulp] THEN REWRITE_TAC [SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_IPOW_LT_0]);
+qed by REWRITE_TAC [fulp; FFORMAT_RADIX_IPOW_LT_0];
 |miz}));;
 
 let FIXED_FULP_LE_FINF =
   Miz3_inline.prove(`!(fmt:fformat). (fulp fmt) <= (finf fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:246:4:FIXED_FULP_LE_FINF:0", {miz|!(fmt:fformat). (fulp fmt <= finf fmt)
+        ("@binding:IEEE/fixed_thms.hl:246:4:FIXED_FULP_LE_FINF:0", {miz|forall fmt. fulp fmt <= finf fmt
 proof
   let fmt be fformat;
   &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) <= finf fmt [sufficient]
@@ -841,34 +841,23 @@ proof
                 proof
                   if fr fmt = 0 then fp fmt - 1 = 0 else fr fmt = 1 \/ 0 <= fp fmt - 1 [sufficient10]
                   proof
-                    now [first]
-                      assume fr fmt = 0 [hyp];
-                      thus fp fmt - 1 = 0
-                      proof
-                        now [sufficient11]
-                          assume ~(fr fmt = 0) [hyp2];
-                          thus fp fmt - 1 = 0 by ASM_ARITH_TAC, hyp, hyp2;
-                        end;
-                      qed by ASSUME_TAC
-                        (REWRITE_RULE [REAL_OF_NUM_EQ]
-                           (SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_NE_0)), hyp, sufficient11;
-                    end;
-                    now [second]
-                      assume ~(fr fmt = 0) [hyp3];
-                      thus fr fmt = 1 \/ 0 <= fp fmt - 1
-                      proof
-                        0 <= fp fmt - 1 [sufficient12]
-                        proof
-                          0 < fp fmt [sufficient13] by REWRITE_TAC [SPEC (parse_term "fmt:fformat") FFORMAT_PREC_LT_0], hyp3;
-                        qed by MATCH_MP_TAC (ARITH_RULE (parse_term "0 < n ==> 0 <= n - 1")), sufficient13;
-                      qed by DISJ2_TAC, hyp3, sufficient12;
-                    end;
-                  qed by COND_CASES_TAC, first, second;
-                qed by REWRITE_TAC [SPEC (parse_term "(fr fmt)") LE_EXP], sufficient10;
+                    cases;
+                    suppose fr fmt = 0 [case_hyp];
+                      ~(fr fmt = 0) [fact] by MATCH_ACCEPT_TAC (REWRITE_RULE [REAL_OF_NUM_EQ]
+                           (SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_NE_0));
+                      fp fmt - 1 = 0 [reduced] by ASM_ARITH_TAC, case_hyp, fact;
+                    qed by REWRITE_TAC, case_hyp, reduced;
+                    suppose ~(fr fmt = 0) [case_hyp2];
+                      0 < fp fmt [sufficient12] by REWRITE_TAC [FFORMAT_PREC_LT_0];
+                      0 <= fp fmt - 1 [sufficient11] by MATCH_MP_TAC (ARITH_RULE (parse_term "0 < n ==> 0 <= n - 1")), sufficient12;
+                      fr fmt = 1 \/ 0 <= fp fmt - 1 [reduced2] by DISJ2_TAC, case_hyp2, sufficient11;
+                    qed by REWRITE_TAC, case_hyp2, reduced2;
+                  end;
+                qed by REWRITE_TAC [LE_EXP], sufficient10;
               qed by GEN_REWRITE_TAC ((o) RATOR_CONV RAND_CONV)
                 [ARITH_RULE (parse_term "1 = (fr fmt) EXP 0")], sufficient9;
             qed by REWRITE_TAC [REAL_OF_NUM_LE], sufficient8;
-            thus &0 <= &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) by REWRITE_TAC [SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_IPOW_LE_0];
+            thus &0 <= &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) by REWRITE_TAC [FFORMAT_RADIX_IPOW_LE_0];
           end;
         qed by MATCH_MP_TAC REAL_LE_RMUL, sufficient7;
       qed by GEN_REWRITE_TAC ((o) ((o) RATOR_CONV RAND_CONV) ONCE_DEPTH_CONV)
@@ -876,15 +865,11 @@ proof
       thus &(fr fmt EXP (fp fmt - 1)) * &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) <=
       finf fmt
       proof
+        &(fr fmt) ipow fe fmt <= finf fmt [sufficient5] by (REWRITE_TAC [finf] THEN ARITH_TAC);
+        &(fr fmt) ipow (&(fp fmt) - &1 + fe fmt - &(fp fmt) + &1) <= finf fmt [sufficient4] by REWRITE_TAC [ARITH_RULE (parse_term "(x:int) - y + z - x + y = z")], sufficient5;
         &(fr fmt) ipow (&(fp fmt) - &1) *
         &(fr fmt) ipow (fe fmt - &(fp fmt) + &1) <=
-        finf fmt [sufficient3]
-        proof
-          &(fr fmt) ipow (&(fp fmt) - &1 + fe fmt - &(fp fmt) + &1) <= finf fmt [sufficient4]
-          proof
-            &(fr fmt) ipow fe fmt <= finf fmt [sufficient5] by (REWRITE_TAC [finf] THEN ARITH_TAC);
-          qed by REWRITE_TAC [ARITH_RULE (parse_term "(x:int) - y + z - x + y = z")], sufficient5;
-        qed by REWRITE_TAC
+        finf fmt [sufficient3] by REWRITE_TAC
           [MATCH_MP (SPEC (parse_term "&(fr fmt)") IPOW_ADD_EXP)
              (SPEC (parse_term "fmt:fformat") FFORMAT_RADIX_NE_0)], sufficient4;
       qed by REWRITE_TAC
@@ -7724,7 +7709,8 @@ qed by MATCH_MP_TAC FIXED_FULP_DISTANCE, sufficient;
 let FIXED_GLB_LUB_DIST_2 =
   Miz3_inline.prove(`!(fmt:fformat) (x:real). abs(x) <= (finf fmt) ==>
           abs(lub(fmt) x - glb(fmt) x) <= (fulp fmt)`,
-        ("@binding:IEEE/fixed_thms.hl:1024:4:FIXED_GLB_LUB_DIST_2:0", {miz|!(fmt:fformat) (x:real). (abs x <= finf fmt ==> abs (lub fmt x - glb fmt x) <= fulp fmt)
+        ("@binding:IEEE/fixed_thms.hl:1024:4:FIXED_GLB_LUB_DIST_2:0", {miz|forall fmt x.
+    abs x <= finf fmt ==> abs (lub fmt x - glb fmt x) <= fulp fmt
 proof
   let fmt be fformat;
   let x be real;
@@ -7732,22 +7718,18 @@ proof
     assume lub fmt x = glb fmt x [hyp];
     thus abs (lub fmt x - glb fmt x) <= fulp fmt
     proof
-      abs (glb fmt x - glb fmt x) <= fulp fmt [sufficient] by (REWRITE_TAC [ARITH_RULE (parse_term "abs((x:real) - x) = &0")] THEN REWRITE_TAC [SPEC (parse_term "fmt:fformat") FIXED_FULP_LE_0]), hyp;
+      abs (glb fmt x - glb fmt x) <= fulp fmt [sufficient] by REWRITE_TAC [ARITH_RULE (parse_term "abs((x:real) - x) = &0"); FIXED_FULP_LE_0];
     qed by ASM_REWRITE_TAC [], hyp, sufficient;
   end;
   now [second]
     assume lub fmt x = glb fmt x + fulp fmt [hyp2];
     thus abs (lub fmt x - glb fmt x) <= fulp fmt
     proof
-      abs ((glb fmt x + fulp fmt) - glb fmt x) <= fulp fmt [sufficient2]
-      proof
-        abs (fulp fmt) <= fulp fmt [sufficient3]
-        proof
-          fulp fmt <= fulp fmt [sufficient4] by ARITH_TAC, hyp2;
-        qed by REWRITE_TAC
-          [MATCH_MP (ARITH_RULE (parse_term "&0 <= (x:real) ==> abs(x) = x"))
-             (SPEC (parse_term "fmt:fformat") FIXED_FULP_LE_0)], hyp2, sufficient4;
-      qed by REWRITE_TAC [ARITH_RULE (parse_term "((x:real) + y) - x = y")], sufficient3;
+      fulp fmt <= fulp fmt [sufficient4] by ARITH_TAC, hyp2;
+      abs (fulp fmt) <= fulp fmt [sufficient3] by REWRITE_TAC
+        [MATCH_MP (ARITH_RULE (parse_term "&0 <= (x:real) ==> abs(x) = x"))
+           (SPEC (parse_term "fmt:fformat") FIXED_FULP_LE_0)], sufficient4;
+      abs ((glb fmt x + fulp fmt) - glb fmt x) <= fulp fmt [sufficient2] by REWRITE_TAC [ARITH_RULE (parse_term "((x:real) + y) - x = y")], sufficient3;
     qed by ASM_REWRITE_TAC [], hyp2, sufficient2;
   end;
 qed by DISCH_THEN (fun thm -> DISJ_CASES_TAC (MATCH_MP FIXED_GLB_LUB_DIST thm)), first, second;

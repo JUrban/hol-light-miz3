@@ -1,0 +1,32 @@
+{
+  "files": {
+    "Jordan/float.ml": "2097791696d6291c149686344883eedd78b52c8cbced992b1011bd71f78c6b0b",
+    "Jordan/metric_spaces.ml": "f5134c1e93e7649a028a96fea114390902bfbc5032253dfded8c42642b125f87",
+    "Jordan/misc_defs_and_lemmas.ml": "fb230e6a64e502288e260304d31deaa0d623ff3791258261fddf94e3724fa701",
+    "Jordan/num_ext_gcd.ml": "0f002a6483f840f83f1bbced82bc94fef4b346a61f0d1bbd1056756db90c758c",
+    "Jordan/num_ext_nabs.ml": "a6fea6c7909e2e2f68ca5af88bd18b73b8250e8457cbc421adbc97b84dca6074",
+    "Jordan/real_ext.ml": "08e332a5f34f0e02ee706d77d5f9f67bd69d1143569901bdf576c412d282f8a4",
+    "Jordan/real_ext_geom_series.ml": "dbfaa4d31c4ecf21751ba50298031be7e485c048da9eecfa80506b3c2145af38",
+    "Jordan/tactics_ext2.ml": "5d64249cfd941a01d30f9775dd908dffe7bf2b1944e88ff3af45defdae7d1fde"
+  },
+  "loads": [
+    "Library/analysis.ml",
+    "Library/transc.ml",
+    "Examples/polylog.ml",
+    "Jordan/tactics_refine.ml",
+    "Jordan/lib_ext.ml",
+    "Jordan/tactics_fix.ml",
+    "Jordan/parse_ext_override_interface.ml",
+    "Jordan/tactics_ext.ml",
+    "Jordan/num_ext_gcd.ml",
+    "Jordan/num_ext_nabs.ml",
+    "Jordan/real_ext_geom_series.ml",
+    "Rqe/num_calc_simp.ml",
+    "Jordan/real_ext.ml",
+    "Jordan/float.ml",
+    "Jordan/tactics_ext2.ml",
+    "Jordan/misc_defs_and_lemmas.ml",
+    "Jordan/metric_spaces.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

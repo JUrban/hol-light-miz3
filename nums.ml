@@ -34,57 +34,54 @@ let INFINITY_AX = new_axiom
 
 let IND_SUC_0_EXISTS = Miz3_inline.prove
  (`?(f:ind->ind) z. (!x1 x2. (f x1 = f x2) = (x1 = x2)) /\ (!x. ~(f x = z))`,
-  ("@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0", {miz|?(f:ind->ind) (z:ind).
-    (!(x1:ind) (x2:ind).
-         ((f:ind->ind) (x1:ind) = (f:ind->ind) (x2:ind)) =
-         (x1:ind) =
-         (x2:ind)) /\
-    (!(x:ind). ~((f:ind->ind) (x:ind) = (z:ind))) [1]
+  ("@binding:nums.ml:35:4:IND_SUC_0_EXISTS:0", {miz|(((?) :((ind->ind)->bool)->bool)
+ (\(f :ind->ind).
+  (((?) :(ind->bool)->bool)
+   (\(z :ind).
+    ((((/\) :bool->bool->bool)
+      (((!) :(ind->bool)->bool)
+       (\(x1 :ind).
+        (((!) :(ind->bool)->bool)
+         (\(x2 :ind).
+          ((((=) :bool->bool->bool)
+            ((((=) :ind->ind->bool) ((f :ind->ind) (x1 :ind)))
+             ((f :ind->ind) (x2 :ind))))
+           ((((=) :ind->ind->bool) (x1 :ind)) (x2 :ind))))))))
+     (((!) :(ind->bool)->bool)
+      (\(x :ind).
+       (((~) :bool->bool)
+        ((((=) :ind->ind->bool) ((f :ind->ind) (x :ind))) (z :ind))))))))))
 proof
-  !(f:ind->ind).
-      (ONE_ONE:(ind->ind)->bool) (f:ind->ind) /\
-      ~(ONTO:(ind->ind)->bool) (f:ind->ind)
-      ==> (?(f':ind->ind) (z:ind).
-               (!(x1:ind) (x2:ind).
-                    ((f':ind->ind) (x1:ind) = (f':ind->ind) (x2:ind)) =
-                    (x1:ind) =
-                    (x2:ind)) /\
-               (!(x:ind). ~((f':ind->ind) (x:ind) = (z:ind)))) [2]
-  proof
+  now [sufficient]
     let f be ind->ind;
-    assume (ONE_ONE:(ind->ind)->bool) (f:ind->ind) /\
-           ~(ONTO:(ind->ind)->bool) (f:ind->ind) [3];
-    (!(x1:ind) (x2:ind).
-         (f:ind->ind) (x1:ind) = (f:ind->ind) (x2:ind)
-         ==> (x1:ind) = (x2:ind)) /\
-    ~(!(y:ind). ?(x:ind). (y:ind) = (f:ind->ind) (x:ind))
-    ==> (?(z:ind).
-             (!(x1:ind) (x2:ind).
-                  ((f:ind->ind) (x1:ind) = (f:ind->ind) (x2:ind)) =
-                  (x1:ind) =
-                  (x2:ind)) /\
-             (!(x:ind). ~((f:ind->ind) (x:ind) = (z:ind)))) [4]
-      by MESON_TAC [];
-    (ONE_ONE:(ind->ind)->bool) (f:ind->ind) /\
-    ~(ONTO:(ind->ind)->bool) (f:ind->ind)
-    ==> (?(z:ind).
-             (!(x1:ind) (x2:ind).
-                  ((f:ind->ind) (x1:ind) = (f:ind->ind) (x2:ind)) =
-                  (x1:ind) =
-                  (x2:ind)) /\
-             (!(x:ind). ~((f:ind->ind) (x:ind) = (z:ind)))) [5]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ONE_ONE; ONTO]),4;
-    ?(z:ind).
-        (!(x1:ind) (x2:ind).
-             ((f:ind->ind) (x1:ind) = (f:ind->ind) (x2:ind)) =
-             (x1:ind) =
-             (x2:ind)) /\
-        (!(x:ind). ~((f:ind->ind) (x:ind) = (z:ind))) [6]
-      by MIZ3_HOL_BRANCHES [""] 1 (POP_ASSUM MP_TAC),3,5;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (EXISTS_TAC (parse_term "f:ind->ind")),3,6;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (X_CHOOSE_TAC (parse_term "f:ind->ind") INFINITY_AX),2;
+    assume ONE_ONE f /\ ~ONTO f [hyp];
+    thus (((?) :((ind->ind)->bool)->bool)
+     (\(f :ind->ind).
+      (((?) :(ind->bool)->bool)
+       (\(z :ind).
+        ((((/\) :bool->bool->bool)
+          (((!) :(ind->bool)->bool)
+           (\(x1 :ind).
+            (((!) :(ind->bool)->bool)
+             (\(x2 :ind).
+              ((((=) :bool->bool->bool)
+                ((((=) :ind->ind->bool) ((f :ind->ind) (x1 :ind)))
+                 ((f :ind->ind) (x2 :ind))))
+               ((((=) :ind->ind->bool) (x1 :ind)) (x2 :ind))))))))
+         (((!) :(ind->bool)->bool)
+          (\(x :ind).
+           (((~) :bool->bool)
+            ((((=) :ind->ind->bool) ((f :ind->ind) (x :ind))) (z :ind))))))))))
+    proof
+      ONE_ONE f /\ ~ONTO f
+      ==> (exists z.
+               (forall x1 x2. f x1 = f x2 <=> x1 = x2) /\
+               (forall x. ~(f x = z))) [sufficient3] by (REWRITE_TAC [ONE_ONE; ONTO] THEN MESON_TAC []);
+      exists z.
+          (forall x1 x2. f x1 = f x2 <=> x1 = x2) /\ (forall x. ~(f x = z)) [sufficient2] by MATCH_MP_TAC, sufficient3, hyp;
+    qed by EXISTS_TAC (parse_term "f:ind->ind"), hyp, sufficient2;
+  end;
+qed by X_CHOOSE_TAC (parse_term "f:ind->ind") INFINITY_AX, sufficient;
 |miz}));;
 
 let IND_SUC_SPEC =
@@ -129,14 +126,7 @@ let SUC_DEF = new_definition
 
 let NOT_SUC = Miz3_inline.prove
  (`!n. ~(SUC n = _0)`,
-  ("@binding:nums.ml:75:4:NOT_SUC:0", {miz|!(n:num). ~((SUC:num->num) (n:num) = (_0:num)) [1]
-proof
-  !(n:num).
-      ~((mk_num:ind->num)
-        ((IND_SUC:ind->ind) ((dest_num:num->ind) (n:num))) =
-        (mk_num:ind->num) (IND_0:ind)) [2]
-    by MESON_TAC [NUM_REP_RULES; fst num_tydef; snd num_tydef; IND_SUC_0];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUC_DEF; ZERO_DEF]),2;
+  ("@binding:nums.ml:75:4:NOT_SUC:0", {miz|forall n. ~(SUC n = _0) by (REWRITE_TAC [SUC_DEF; ZERO_DEF] THEN MESON_TAC [NUM_REP_RULES; fst num_tydef; snd num_tydef; IND_SUC_0]);
 |miz}));;
 
 let SUC_INJ = Miz3_inline.prove
@@ -161,7 +151,7 @@ proof
     proof
       let p be num;
       (NUM_REP:ind->bool) ((dest_num:num->ind) (p:num)) [5]
-        by REWRITE_TAC [fst num_tydef; snd num_tydef];
+        from REWRITE_TAC [fst num_tydef; snd num_tydef];
     qed
       by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (CONJUNCT2 NUM_REP_RULES)),5;
     (!(p:num).
@@ -241,9 +231,9 @@ let num_INDUCTION = Miz3_inline.prove
     ==> (!(n:num). (P:num->bool) (n:num)) [1]
 proof
   !(P:num->bool) (n:num).
-      (!(n':num).
-           (P:num->bool) (n':num)
-           ==> (P:num->bool) ((SUC:num->num) (n':num)))
+      (!(n:num).
+           (P:num->bool) (n:num)
+           ==> (P:num->bool) ((SUC:num->num) (n:num)))
       ==> (P:num->bool) (_0:num)
       ==> (P:num->bool) (n:num) [2]
   proof
@@ -325,13 +315,13 @@ proof
           (P:num->bool) ((mk_num:ind->num) (i:ind)))
      (IND_0:ind) /\
      (!(i:ind).
-          (\(i':ind).
-               (NUM_REP:ind->bool) (i':ind) /\
-               (P:num->bool) ((mk_num:ind->num) (i':ind)))
+          (\(i:ind).
+               (NUM_REP:ind->bool) (i:ind) /\
+               (P:num->bool) ((mk_num:ind->num) (i:ind)))
           (i:ind)
-          ==> (\(i':ind).
-                   (NUM_REP:ind->bool) (i':ind) /\
-                   (P:num->bool) ((mk_num:ind->num) (i':ind)))
+          ==> (\(i:ind).
+                   (NUM_REP:ind->bool) (i:ind) /\
+                   (P:num->bool) ((mk_num:ind->num) (i:ind)))
               ((IND_SUC:ind->ind) (i:ind)))
      ==> (!(a:ind).
               (NUM_REP:ind->bool) (a:ind)
@@ -340,7 +330,7 @@ proof
                        (P:num->bool) ((mk_num:ind->num) (i:ind)))
                   (a:ind)))
     ==> (P:num->bool) (n:num) [20]
-      by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM ZERO_DEF; NUM_REP_RULES]),4,3,19;
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [GSYM ZERO_DEF; NUM_REP_RULES])),4,3,19;
   qed
     by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC
   (SPEC (parse_term "\\i. NUM_REP i /\\ P(mk_num i):bool") NUM_REP_INDUCT)),4,3,20;
@@ -354,372 +344,175 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 let num_Axiom = Miz3_inline.prove
  (`!(e:A) f. ?!fn. (fn _0 = e) /\
                    (!n. fn (SUC n) = f (fn n) n)`,
-  ("@binding:nums.ml:116:4:num_Axiom:0", {miz|!(e:A) (f:A->num->A).
-    ?!(fn:num->A).
-        (fn:num->A) (_0:num) = (e:A) /\
-        (!(n:num).
-             (fn:num->A) ((SUC:num->num) (n:num)) =
-             (f:A->num->A) ((fn:num->A) (n:num)) (n:num)) [1]
+  ("@binding:nums.ml:116:4:num_Axiom:0", {miz|!(e:A) f. (existsunique fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n))
 proof
   let e be A;
   let f be A->num->A;
-  !(PRG:num->A->bool).
-      (PRG:num->A->bool) (_0:num) (e:A) /\
-      (!(b:A) (n:num).
-           (PRG:num->A->bool) (n:num) (b:A)
-           ==> (PRG:num->A->bool) ((SUC:num->num) (n:num))
-               ((f:A->num->A) (b:A) (n:num)))
-      ==> (!(PRG':num->A->bool).
-               (PRG':num->A->bool) (_0:num) (e:A) /\
-               (!(b:A) (n:num).
-                    (PRG':num->A->bool) (n:num) (b:A)
-                    ==> (PRG':num->A->bool) ((SUC:num->num) (n:num))
-                        ((f:A->num->A) (b:A) (n:num)))
-               ==> (!(a0:num) (a1:A).
-                        (PRG:num->A->bool) (a0:num) (a1:A)
-                        ==> (PRG':num->A->bool) (a0:num) (a1:A))) /\
-          (!(a0:num) (a1:A).
-               (PRG:num->A->bool) (a0:num) (a1:A) =
-               ((a0:num) = (_0:num) /\ (a1:A) = (e:A) \/
-                (?(b:A) (n:num).
-                     (a0:num) = (SUC:num->num) (n:num) /\
-                     (a1:A) = (f:A->num->A) (b:A) (n:num) /\
-                     (PRG:num->A->bool) (n:num) (b:A))))
-      ==> (?(fn:num->A).
-               (fn:num->A) (_0:num) = (e:A) /\
-               (!(n:num).
-                    (fn:num->A) ((SUC:num->num) (n:num)) =
-                    (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) [2]
+  (exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) /\
+  (forall fn x'.
+       (fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) /\
+       x' _0 = e /\
+       (forall n. x' (SUC n) = f (x' n) n)
+       ==> fn = x') [sufficient]
   proof
-    let PRG be num->A->bool;
-    assume (PRG:num->A->bool) (_0:num) (e:A) /\
-           (!(b:A) (n:num).
-                (PRG:num->A->bool) (n:num) (b:A)
-                ==> (PRG:num->A->bool) ((SUC:num->num) (n:num))
-                    ((f:A->num->A) (b:A) (n:num))) [3];
-    (!(a0:num) (a1:A).
-         ((a0:num) = (_0:num) /\ (a1:A) = (e:A) \/
-          (?(b:A) (n:num).
-               (a0:num) = (SUC:num->num) (n:num) /\
-               (a1:A) = (f:A->num->A) (b:A) (n:num) /\
-               (PRG:num->A->bool) (n:num) (b:A))) =
-         (PRG:num->A->bool) (a0:num) (a1:A))
-    ==> (!(PRG':num->A->bool).
-             (PRG':num->A->bool) (_0:num) (e:A) /\
-             (!(b:A) (n:num).
-                  (PRG':num->A->bool) (n:num) (b:A)
-                  ==> (PRG':num->A->bool) ((SUC:num->num) (n:num))
-                      ((f:A->num->A) (b:A) (n:num)))
-             ==> (!(a0:num) (a1:A).
-                      (PRG:num->A->bool) (a0:num) (a1:A)
-                      ==> (PRG':num->A->bool) (a0:num) (a1:A)))
-    ==> (?(fn:num->A).
-             (fn:num->A) (_0:num) = (e:A) /\
-             (!(n:num).
-                  (fn:num->A) ((SUC:num->num) (n:num)) =
-                  (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) [4]
+    thus exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)
     proof
-      assume !(a0:num) (a1:A).
-                 ((a0:num) = (_0:num) /\ (a1:A) = (e:A) \/
-                  (?(b:A) (n:num).
-                       (a0:num) = (SUC:num->num) (n:num) /\
-                       (a1:A) = (f:A->num->A) (b:A) (n:num) /\
-                       (PRG:num->A->bool) (n:num) (b:A))) =
-                 (PRG:num->A->bool) (a0:num) (a1:A) [5];
-      assume !(PRG':num->A->bool).
-                 (PRG':num->A->bool) (_0:num) (e:A) /\
-                 (!(b:A) (n:num).
-                      (PRG':num->A->bool) (n:num) (b:A)
-                      ==> (PRG':num->A->bool) ((SUC:num->num) (n:num))
-                          ((f:A->num->A) (b:A) (n:num)))
-                 ==> (!(a0:num) (a1:A).
-                          (PRG:num->A->bool) (a0:num) (a1:A)
-                          ==> (PRG':num->A->bool) (a0:num) (a1:A)) [6];
-      ?!(y:A).
-          (_0:num) = (_0:num) /\ (y:A) = (e:A) \/
-          (?(b:A) (n:num).
-               (_0:num) = (SUC:num->num) (n:num) /\
-               (y:A) = (f:A->num->A) (b:A) (n:num) /\
-               (PRG:num->A->bool) (n:num) (b:A)) [7] by MIZ3_HOL_CONTEXT [""; ""; ""] (REWRITE_TAC
-  [GSYM (Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0");
-  Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0";
-  SUC_INJ;
-  EXISTS_UNIQUE_REFL]),3,6,5;
-      ?!(y:A). (PRG:num->A->bool) (_0:num) (y:A) [8]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC BINDER_CONV [GSYM th])),3,6,5,7;
-      !(n:num).
-          (?!(y:A). (PRG:num->A->bool) (n:num) (y:A))
-          ==> (?!(y:A).
-                   (PRG:num->A->bool) ((SUC:num->num) (n:num)) (y:A)) [9]
+      (exists PRG.
+           (PRG _0 e /\ (forall b n. PRG n b ==> PRG (SUC n) (f b n))) /\
+           (forall PRG'.
+                PRG' _0 e /\ (forall b n. PRG' n b ==> PRG' (SUC n) (f b n))
+                ==> (forall a0 a1. PRG a0 a1 ==> PRG' a0 a1)) /\
+           (forall a0 a1.
+                PRG a0 a1 <=>
+                a0 = _0 /\ a1 = e \/
+                (exists b n. a0 = SUC n /\ a1 = f b n /\ PRG n b)))
+      ==> (exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) [sufficient5]
       proof
-        let n be num;
-        assume ?!(y:A). (PRG:num->A->bool) (n:num) (y:A) [10];
-        !(y:A).
-            (!(y':A) (x':A).
-                 (PRG:num->A->bool) (n:num) (y':A) /\
-                 (PRG:num->A->bool) (n:num) (x':A)
-                 ==> (y':A) = (x':A))
-            ==> (PRG:num->A->bool) (n:num) (y:A)
-            ==> (?(y':A) (b:A).
-                     (y':A) = (f:A->num->A) (b:A) (n:num) /\
-                     (PRG:num->A->bool) (n:num) (b:A)) /\
-                (!(y':A) (x':A).
-                     (?(b:A).
-                          (y':A) = (f:A->num->A) (b:A) (n:num) /\
-                          (PRG:num->A->bool) (n:num) (b:A)) /\
-                     (?(b:A).
-                          (x':A) = (f:A->num->A) (b:A) (n:num) /\
-                          (PRG:num->A->bool) (n:num) (b:A))
-                     ==> (y':A) = (x':A)) [11]
-        proof
-          let y be A;
-          assume !(y:A) (x':A).
-                     (PRG:num->A->bool) (n:num) (y:A) /\
-                     (PRG:num->A->bool) (n:num) (x':A)
-                     ==> (y:A) = (x':A) [12];
-          assume (PRG:num->A->bool) (n:num) (y:A) [13];
-          (f:A->num->A) (y:A) (n:num) = (f:A->num->A) (y:A) (n:num) /\
-          (PRG:num->A->bool) (n:num) (y:A) [14]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),3,6,5,13,12;
-          ?(y:A) (b:A).
-              (y:A) = (f:A->num->A) (b:A) (n:num) /\
-              (PRG:num->A->bool) (n:num) (b:A) [15]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MAP_EVERY EXISTS_TAC [parse_term "(f:A->num->A) y n"; parse_term "y:A"]),3,6,5,13,12,14;
-          !(b':A) (b:A) (y':A) (x':A).
-              (PRG:num->A->bool) (n:num) (b':A)
-              ==> (x':A) = (f:A->num->A) (b':A) (n:num)
-              ==> (PRG:num->A->bool) (n:num) (b:A)
-              ==> (y':A) = (f:A->num->A) (b:A) (n:num)
-              ==> (y':A) = (x':A) [16]
+        now [sufficient6]
+          let PRG be num->A->bool;
+          assume PRG _0 e /\ (forall b n. PRG n b ==> PRG (SUC n) (f b n)) [hyp3];
+          thus (forall PRG'.
+               PRG' _0 e /\ (forall b n. PRG' n b ==> PRG' (SUC n) (f b n))
+               ==> (forall a0 a1. PRG a0 a1 ==> PRG' a0 a1)) /\
+          (forall a0 a1.
+               PRG a0 a1 <=>
+               a0 = _0 /\ a1 = e \/
+               (exists b n. a0 = SUC n /\ a1 = f b n /\ PRG n b))
+          ==> (exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n))
           proof
-            let b' b y' x' be A;
-            assume (PRG:num->A->bool) (n:num) (b':A) [17];
-            assume (x':A) = (f:A->num->A) (b':A) (n:num) [18];
-            assume (PRG:num->A->bool) (n:num) (b:A) [19];
-            assume (y':A) = (f:A->num->A) (b:A) (n:num) [20];
-            (PRG:num->A->bool) (n:num) (b:A) /\
-            (PRG:num->A->bool) (n:num) (b':A) [21]
-              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),3,6,5,13,12,20,19,18,17;
-            (b:A) = (b':A) [22]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM MATCH_MP_TAC),3,6,5,13,12,20,19,18,17,21;
-            (f:A->num->A) (b:A) = (f:A->num->A) (b':A) [23]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),3,6,5,13,12,20,19,18,17,22;
-            (f:A->num->A) (b:A) (n:num) = (f:A->num->A) (b':A) (n:num) [24]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),3,6,5,13,12,20,19,18,17,23;
-          qed
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,6,5,13,12,20,19,18,17,24;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (REPEAT STRIP_TAC),3,6,5,13,12,15,16;
-        (?(y:A). (PRG:num->A->bool) (n:num) (y:A)) /\
-        (!(y:A) (x':A).
-             (PRG:num->A->bool) (n:num) (y:A) /\
-             (PRG:num->A->bool) (n:num) (x':A)
-             ==> (y:A) = (x':A))
-        ==> (?(y:A) (b:A).
-                 (y:A) = (f:A->num->A) (b:A) (n:num) /\
-                 (PRG:num->A->bool) (n:num) (b:A)) /\
-            (!(y:A) (x':A).
-                 (?(b:A).
-                      (y:A) = (f:A->num->A) (b:A) (n:num) /\
-                      (PRG:num->A->bool) (n:num) (b:A)) /\
-                 (?(b:A).
-                      (x':A) = (f:A->num->A) (b:A) (n:num) /\
-                      (PRG:num->A->bool) (n:num) (b:A))
-                 ==> (y:A) = (x':A)) [25]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 (X_CHOOSE_TAC (parse_term "y:A")) ASSUME_TAC)),3,6,5,11;
-        (?!(y:A). (PRG:num->A->bool) (n:num) (y:A))
-        ==> (?!(y:A).
-                 ?(b:A).
-                     (y:A) = (f:A->num->A) (b:A) (n:num) /\
-                     (PRG:num->A->bool) (n:num) (b:A)) [26]
-          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [EXISTS_UNIQUE_THM]),3,6,5,25;
-        ?!(y:A).
-            ?(b:A).
-                (y:A) = (f:A->num->A) (b:A) (n:num) /\
-                (PRG:num->A->bool) (n:num) (b:A) [27]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "?!y. PRG (n:num) (y:A)")),3,6,5,10,26;
-        ?!(y:A).
-            ?(b:A) (n':num).
-                (n:num) = (n':num) /\
-                (y:A) = (f:A->num->A) (b:A) (n':num) /\
-                (PRG:num->A->bool) (n':num) (b:A) [28]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC [UNWIND_THM1]),3,6,5,10,27;
-        ?!(y:A).
-            (SUC:num->num) (n:num) = (_0:num) /\ (y:A) = (e:A) \/
-            (?(b:A) (n':num).
-                 (SUC:num->num) (n:num) = (SUC:num->num) (n':num) /\
-                 (y:A) = (f:A->num->A) (b:A) (n':num) /\
-                 (PRG:num->A->bool) (n':num) (b:A)) [29] by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (REWRITE_TAC
-  [GSYM (Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0");
-  Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0";
-  SUC_INJ;
-  EXISTS_UNIQUE_REFL]),3,6,5,10,28;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC BINDER_CONV [GSYM th])),3,6,5,10,29;
-      (?!(y:A). (PRG:num->A->bool) (_0:num) (y:A)) /\
-      (!(n:num).
-           (?!(y:A). (PRG:num->A->bool) (n:num) (y:A))
-           ==> (?!(y:A).
-                    (PRG:num->A->bool) ((SUC:num->num) (n:num)) (y:A))) [30]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),3,6,5,8,9;
-      !(n:num). ?!(y:A). (PRG:num->A->bool) (n:num) (y:A) [31]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC (Miz3_import_facts.get "@binding:nums.ml:96:4:num_INDUCTION:0")),3,6,5,30;
-      !(fn:num->A).
-          (!(n:num) (y:A).
-               ((fn:num->A) (n:num) = (y:A)) =
-               (PRG:num->A->bool) (n:num) (y:A))
-          ==> (?(fn':num->A).
-                   (fn':num->A) (_0:num) = (e:A) /\
-                   (!(n:num).
-                        (fn':num->A) ((SUC:num->num) (n:num)) =
-                        (f:A->num->A) ((fn':num->A) (n:num)) (n:num))) [32]
-      proof
-        let fn be num->A;
-        assume !(n:num) (y:A).
-                   ((fn:num->A) (n:num) = (y:A)) =
-                   (PRG:num->A->bool) (n:num) (y:A) [33];
-        !(n:num).
-            (PRG:num->A->bool) ((SUC:num->num) (n:num))
-            ((f:A->num->A) ((fn:num->A) (n:num)) (n:num)) [34]
-        proof
-          let n be num;
-          (fn:num->A) (n:num) = (fn:num->A) (n:num) [35]
-            by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (REFL_TAC),3,6,5,33;
-          (PRG:num->A->bool) (n:num) ((fn:num->A) (n:num)) [36]
-            by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th])),3,6,5,33,35;
-        qed
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2)),3,6,5,33,36;
-        (fn:num->A) (_0:num) = (e:A) /\
-        (!(n:num).
-             (fn:num->A) ((SUC:num->num) (n:num)) =
-             (f:A->num->A) ((fn:num->A) (n:num)) (n:num)) [37]
-          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),3,6,5,33,34;
-      qed
-        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "fn:num->A")),3,6,5,33,37;
-      (?(f':num->A).
-           !(n:num) (y:A).
-               (PRG:num->A->bool) (n:num) (y:A) =
-               (f':num->A) (n:num) =
-               (y:A))
-      ==> (?(fn:num->A).
-               (fn:num->A) (_0:num) = (e:A) /\
-               (!(n:num).
-                    (fn:num->A) ((SUC:num->num) (n:num)) =
-                    (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) [38]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "fn:num->A") ((o) ASSUME_TAC GSYM))),3,6,5,32;
-      (!(n:num). ?!(y:A). (PRG:num->A->bool) (n:num) (y:A))
-      ==> (?(fn:num->A).
-               (fn:num->A) (_0:num) = (e:A) /\
-               (!(n:num).
-                    (fn:num->A) ((SUC:num->num) (n:num)) =
-                    (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) [39]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [UNIQUE_SKOLEM_ALT]),3,6,5,38;
-    qed
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. ?!y:A. PRG n y") MP_TAC),3,6,5,31,39;
-  qed
-    by MIZ3_HOL_BRANCHES [""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) ASSUME_TAC GSYM))),3,4;
-  (?(PRG:num->A->bool).
-       ((PRG:num->A->bool) (_0:num) (e:A) /\
-        (!(b:A) (n:num).
-             (PRG:num->A->bool) (n:num) (b:A)
-             ==> (PRG:num->A->bool) ((SUC:num->num) (n:num))
-                 ((f:A->num->A) (b:A) (n:num)))) /\
-       (!(PRG':num->A->bool).
-            (PRG':num->A->bool) (_0:num) (e:A) /\
-            (!(b:A) (n:num).
-                 (PRG':num->A->bool) (n:num) (b:A)
-                 ==> (PRG':num->A->bool) ((SUC:num->num) (n:num))
-                     ((f:A->num->A) (b:A) (n:num)))
-            ==> (!(a0:num) (a1:A).
-                     (PRG:num->A->bool) (a0:num) (a1:A)
-                     ==> (PRG':num->A->bool) (a0:num) (a1:A))) /\
-       (!(a0:num) (a1:A).
-            (PRG:num->A->bool) (a0:num) (a1:A) =
-            ((a0:num) = (_0:num) /\ (a1:A) = (e:A) \/
-             (?(b:A) (n:num).
-                  (a0:num) = (SUC:num->num) (n:num) /\
-                  (a1:A) = (f:A->num->A) (b:A) (n:num) /\
-                  (PRG:num->A->bool) (n:num) (b:A)))))
-  ==> (?(fn:num->A).
-           (fn:num->A) (_0:num) = (e:A) /\
-           (!(n:num).
-                (fn:num->A) ((SUC:num->num) (n:num)) =
-                (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) [40]
-    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC))),2;
-  ?(fn:num->A).
-      (fn:num->A) (_0:num) = (e:A) /\
-      (!(n:num).
-           (fn:num->A) ((SUC:num->num) (n:num)) =
-           (f:A->num->A) ((fn:num->A) (n:num)) (n:num)) [41]
-    by MIZ3_HOL_BRANCHES [] 1 ((o) MP_TAC prove_inductive_relations_exist
-  (parse_term "PRG _0 e /\\ (!b:A n:num. PRG n b ==> PRG (SUC n) (f b n))")),40;
-  !(fn:num->A) (x':num->A).
-      (!(n:num).
-           (x':num->A) ((SUC:num->num) (n:num)) =
-           (f:A->num->A) ((x':num->A) (n:num)) (n:num))
-      ==> (x':num->A) (_0:num) = (e:A)
-      ==> (!(n:num).
-               (fn:num->A) ((SUC:num->num) (n:num)) =
-               (f:A->num->A) ((fn:num->A) (n:num)) (n:num))
-      ==> (fn:num->A) (_0:num) = (e:A)
-      ==> (fn:num->A) = (x':num->A) [42]
-  proof
-    let fn x' be num->A;
-    assume !(n:num).
-               (x':num->A) ((SUC:num->num) (n:num)) =
-               (f:A->num->A) ((x':num->A) (n:num)) (n:num) [43];
-    assume (x':num->A) (_0:num) = (e:A) [44];
-    assume !(n:num).
-               (fn:num->A) ((SUC:num->num) (n:num)) =
-               (f:A->num->A) ((fn:num->A) (n:num)) (n:num) [45];
-    assume (fn:num->A) (_0:num) = (e:A) [46];
-    !(x:num).
-        (fn:num->A) (x:num) = (x':num->A) (x:num)
-        ==> (f:A->num->A) ((fn:num->A) (x:num)) (x:num) =
-            (f:A->num->A) ((x':num->A) (x:num)) (x:num) [47]
+            now [sufficient7]
+              assume forall PRG'.
+                  PRG' _0 e /\ (forall b n. PRG' n b ==> PRG' (SUC n) (f b n))
+                  ==> (forall a0 a1. PRG a0 a1 ==> PRG' a0 a1) [hyp4];
+              assume forall a0 a1.
+                  a0 = _0 /\ a1 = e \/
+                  (exists b n. a0 = SUC n /\ a1 = f b n /\ PRG n b) <=>
+                  PRG a0 a1 [hyp5];
+              thus exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)
+              proof
+                forall n. existsunique y. PRG n y [first]
+                proof
+                  (existsunique y. PRG _0 y) /\
+                  (forall n.
+                       (existsunique y. PRG n y) ==> (existsunique y. PRG (SUC n) y)) [sufficient8]
+                  proof
+                    existsunique y. PRG _0 y [first2]
+                    proof
+                      existsunique y.
+                          _0 = _0 /\ y = e \/
+                          (exists b n. _0 = SUC n /\ y = f b n /\ PRG n b) [sufficient9] by REWRITE_TAC
+                        [GSYM (Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0");
+                        Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0";
+                        SUC_INJ;
+                        EXISTS_UNIQUE_REFL];
+                    qed by FIRST_ASSUM (fun th -> GEN_REWRITE_TAC BINDER_CONV [GSYM th]), hyp3, hyp4, hyp5, sufficient9;
+                    now [second]
+                      let n be num;
+                      assume existsunique y. PRG n y [hyp6];
+                      thus existsunique y. PRG (SUC n) y
+                      proof
+                        existsunique y.
+                            SUC n = _0 /\ y = e \/
+                            (exists b n'. SUC n = SUC n' /\ y = f b n' /\ PRG n' b) [sufficient10]
+                        proof
+                          existsunique y. exists b n'. n = n' /\ y = f b n' /\ PRG n' b [sufficient11]
+                          proof
+                            existsunique y. exists b. y = f b n /\ PRG n b [sufficient12]
+                            proof
+                              (existsunique y. PRG n y)
+                              ==> (existsunique y. exists b. y = f b n /\ PRG n b) [sufficient13]
+                              proof
+                                (exists y. PRG n y) /\ (forall y x'. PRG n y /\ PRG n x' ==> y = x')
+                                ==> (exists y b. y = f b n /\ PRG n b) /\
+                                    (forall y x'.
+                                         (exists b. y = f b n /\ PRG n b) /\
+                                         (exists b. x' = f b n /\ PRG n b)
+                                         ==> y = x') [sufficient14]
+                                proof
+                                  assume (exists y. PRG n y) /\ (forall y x'. PRG n y /\ PRG n x' ==> y = x') [given2];
+                                  consider y such that PRG n y [given_fact2] by MESON_TAC, given2;
+                                  forall y x'. PRG n y /\ PRG n x' ==> y = x' [given_fact3] by MESON_TAC, given2;
+                                  exists y b. y = f b n /\ PRG n b [first3] by (MAP_EVERY EXISTS_TAC [parse_term "(f:A->num->A) y n"; parse_term "y:A"] THEN ASM_REWRITE_TAC []), hyp3, hyp4, hyp5, given_fact2, given_fact3;
+                                  now [second2]
+                                    let b' b y' x' be A;
+                                    assume y' = f b n [hyp7];
+                                    assume PRG n b [hyp8];
+                                    assume x' = f b' n [hyp9];
+                                    assume PRG n b' [hyp10];
+                                    thus y' = x'
+                                    proof
+                                      b = b' [sufficient17] by (FIRST_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC []), hyp3, hyp4, hyp5, given_fact2, given_fact3, hyp7, hyp8, hyp9, hyp10;
+                                      f b = f b' [sufficient16] by AP_TERM_TAC, sufficient17;
+                                      f b n = f b' n [sufficient15] by AP_THM_TAC, hyp3, hyp4, hyp5, given_fact2, given_fact3, hyp7, hyp8, hyp9, hyp10, sufficient16;
+                                    qed by ASM_REWRITE_TAC [], hyp3, hyp4, hyp5, given_fact2, given_fact3, hyp7, hyp8, hyp9, hyp10, sufficient15;
+                                  end;
+                                qed by REPEAT STRIP_TAC, hyp3, hyp4, hyp5, given_fact2, given_fact3, first3, second2;
+                              qed by REWRITE_TAC [EXISTS_UNIQUE_THM], sufficient14;
+                            qed by MATCH_MP_TAC, sufficient13, hyp6;
+                          qed by REWRITE_TAC [UNWIND_THM1], sufficient12;
+                        qed by REWRITE_TAC
+                          [GSYM (Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0");
+                          Miz3_import_facts.get "@binding:nums.ml:75:4:NOT_SUC:0";
+                          SUC_INJ;
+                          EXISTS_UNIQUE_REFL], sufficient11;
+                      qed by FIRST_ASSUM (fun th -> GEN_REWRITE_TAC BINDER_CONV [GSYM th]), hyp3, hyp4, hyp5, hyp6, sufficient10;
+                    end;
+                  qed by REPEAT STRIP_TAC, hyp3, hyp4, hyp5, first2, second;
+                qed by MATCH_MP_TAC (Miz3_import_facts.get "@binding:nums.ml:96:4:num_INDUCTION:0"), sufficient8;
+                (forall n. existsunique y. PRG n y)
+                ==> (exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) [second3]
+                proof
+                  (exists f. forall n y. PRG n y <=> f n = y)
+                  ==> (exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) [sufficient18]
+                  proof
+                    now [sufficient19]
+                      let fn be num->A;
+                      assume forall n y. fn n = y <=> PRG n y [hyp11];
+                      thus exists fn. fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)
+                      proof
+                        fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n) [sufficient20]
+                        proof
+                          forall n. PRG (SUC n) (f (fn n) n) [sufficient21]
+                          proof
+                            let n be num;
+                            PRG n (fn n) [sufficient22] by (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th]) THEN REFL_TAC), hyp3, hyp4, hyp5, hyp11;
+                          qed by FIRST_ASSUM ((o) MATCH_MP_TAC CONJUNCT2), hyp3, hyp4, hyp5, hyp11, sufficient22;
+                        qed by ASM_REWRITE_TAC [], hyp3, hyp4, hyp5, hyp11, sufficient21;
+                      qed by EXISTS_TAC (parse_term "fn:num->A"), hyp3, hyp4, hyp5, hyp11, sufficient20;
+                    end;
+                  qed by DISCH_THEN (X_CHOOSE_THEN (parse_term "fn:num->A") ((o) ASSUME_TAC GSYM)), hyp3, hyp4, hyp5, sufficient19;
+                qed by REWRITE_TAC [UNIQUE_SKOLEM_ALT], sufficient18;
+              qed by SUBGOAL_THEN (parse_term "!n:num. ?!y:A. PRG n y") MP_TAC, hyp3, hyp4, hyp5, first, second3;
+            end;
+          qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC ((o) ASSUME_TAC GSYM)), hyp3, sufficient7;
+        end;
+      qed by DISCH_THEN (CHOOSE_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)), sufficient6;
+    qed by (o) MP_TAC prove_inductive_relations_exist
+      (parse_term "PRG _0 e /\\ (!b:A n:num. PRG n b ==> PRG (SUC n) (f b n))"), sufficient5;
+    thus forall fn x'.
+        (fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) /\
+        x' _0 = e /\
+        (forall n. x' (SUC n) = f (x' n) n)
+        ==> fn = x'
     proof
-      let x be num;
-      assume (fn:num->A) (x:num) = (x':num->A) (x:num) [48];
-    qed
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),46,45,44,43,48;
-    (fn:num->A) (_0:num) = (x':num->A) (_0:num) /\
-    (!(x:num).
-         (fn:num->A) (x:num) = (x':num->A) (x:num)
-         ==> (fn:num->A) ((SUC:num->num) (x:num)) =
-             (x':num->A) ((SUC:num->num) (x:num))) [49]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),46,45,44,43,47;
-    !(x:num). (fn:num->A) (x:num) = (x':num->A) (x:num) [50]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC (Miz3_import_facts.get "@binding:nums.ml:96:4:num_INDUCTION:0")),46,45,44,43,49;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [FUN_EQ_THM]),46,45,44,43,50;
-  !(fn:num->A) (x':num->A).
-      ((fn:num->A) (_0:num) = (e:A) /\
-       (!(n:num).
-            (fn:num->A) ((SUC:num->num) (n:num)) =
-            (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) /\
-      (x':num->A) (_0:num) = (e:A) /\
-      (!(n:num).
-           (x':num->A) ((SUC:num->num) (n:num)) =
-           (f:A->num->A) ((x':num->A) (n:num)) (n:num))
-      ==> (fn:num->A) = (x':num->A) [51]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),42;
-  (?(fn:num->A).
-       (fn:num->A) (_0:num) = (e:A) /\
-       (!(n:num).
-            (fn:num->A) ((SUC:num->num) (n:num)) =
-            (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) /\
-  (!(fn:num->A) (x':num->A).
-       ((fn:num->A) (_0:num) = (e:A) /\
-        (!(n:num).
-             (fn:num->A) ((SUC:num->num) (n:num)) =
-             (f:A->num->A) ((fn:num->A) (n:num)) (n:num))) /\
-       (x':num->A) (_0:num) = (e:A) /\
-       (!(n:num).
-            (x':num->A) ((SUC:num->num) (n:num)) =
-            (f:A->num->A) ((x':num->A) (n:num)) (n:num))
-       ==> (fn:num->A) = (x':num->A)) [52]
-    by MIZ3_HOL_BRANCHES [] 2 (CONJ_TAC),41,51;
-qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [EXISTS_UNIQUE_THM]),52;
+      let fn x' be num->A;
+      assume (fn _0 = e /\ (forall n. fn (SUC n) = f (fn n) n)) /\
+      x' _0 = e /\
+      (forall n. x' (SUC n) = f (x' n) n) [hyp];
+      forall x. fn x = x' x [sufficient2]
+      proof
+        fn _0 = x' _0 /\ (forall x. fn x = x' x ==> fn (SUC x) = x' (SUC x)) [sufficient3]
+        proof
+          forall x. fn x = x' x ==> f (fn x) x = f (x' x) x [sufficient4]
+          proof
+            let x be num;
+            assume fn x = x' x [hyp2];
+          qed by ASM_REWRITE_TAC [], hyp2;
+        qed by ASM_REWRITE_TAC [], hyp, sufficient4;
+      qed by MATCH_MP_TAC (Miz3_import_facts.get "@binding:nums.ml:96:4:num_INDUCTION:0"), sufficient3;
+    qed by ONCE_REWRITE_TAC [FUN_EQ_THM], sufficient2;
+  end;
+qed by ONCE_REWRITE_TAC [EXISTS_UNIQUE_THM], sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -772,18 +565,15 @@ let num_RECURSION =
 
 let num_CASES = Miz3_inline.prove
  (`!m. (m = 0) \/ (?n. m = SUC n)`,
-  ("@binding:nums.ml:177:4:num_CASES:0", {miz|!(m:num). (m:num) = 0 \/ (?(n:num). (m:num) = (SUC:num->num) (n:num)) [1]
+  ("@binding:nums.ml:177:4:num_CASES:0", {miz|forall m. m = 0 \/ (exists n. m = SUC n)
 proof
-  0 = 0 \/ (?(n:num). 0 = (SUC:num->num) (n:num)) [2] by MESON_TAC [];
-  !(m:num).
-      (m:num) = 0 \/ (?(n:num). (m:num) = (SUC:num->num) (n:num))
-      ==> (SUC:num->num) (m:num) = 0 \/
-          (?(n:num). (SUC:num->num) (m:num) = (SUC:num->num) (n:num)) [3]
-  proof
+  0 = 0 \/ (exists n. 0 = SUC n) [base] by MESON_TAC [];
+  now [step]
     let m be num;
-    assume (m:num) = 0 \/ (?(n:num). (m:num) = (SUC:num->num) (n:num)) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (MESON_TAC []),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume m = 0 \/ (exists n. m = SUC n) [hyp];
+    thus SUC m = 0 \/ (exists n. SUC m = SUC n) by MESON_TAC [], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

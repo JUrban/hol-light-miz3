@@ -58931,16 +58931,8 @@ proof
   (q UNLESS r) (CONS st Pr) /\
   (p' LEADSTO q' \/* r) (CONS st Pr) /\
   (q' UNLESS r) (CONS st Pr) [hyp];
-  (p LEADSTO q \/* r) (CONS st Pr) [part] by MESON_TAC, hyp;
-  (q UNLESS r) (CONS st Pr) [part2] by MESON_TAC, hyp;
-  (p' LEADSTO q' \/* r) (CONS st Pr) [part3] by MESON_TAC, hyp;
-  (q' UNLESS r) (CONS st Pr) [part4] by MESON_TAC, hyp;
-  (r UNLESS r) (CONS st Pr) [fact] by MATCH_ACCEPT_TAC (SPECL [parse_term "r:'a->bool"; parse_term "CONS (st:'a->'a) Pr"]
-       UNLESS_thm1);
-  (q UNLESS r) (CONS st Pr) /\ (r UNLESS r) (CONS st Pr) [fact2] by MATCH_ACCEPT_TAC (UNDISCH_ALL
-       (SPECL
-          [parse_term "((q:'a->bool) UNLESS r)(CONS st Pr)";
-          parse_term "((r:'a->bool) UNLESS r)(CONS st Pr)"] AND_INTRO_THM)), part2, fact;
+  (r UNLESS r) (CONS st Pr) [fact] by MATCH_ACCEPT_TAC, UNLESS_thm1;
+  (q UNLESS r) (CONS st Pr) /\ (r UNLESS r) (CONS st Pr) [fact2] by MESON_TAC, hyp, fact;
   (q \/* r UNLESS r) (CONS st Pr) [fact3] by MATCH_ACCEPT_TAC (REWRITE_RULE [OR_OR_lemma]
        (UNDISCH_ALL
           (SPECL
@@ -58949,10 +58941,7 @@ proof
              parse_term "r:'a->bool";
              parse_term "r:'a->bool";
              parse_term "CONS (st:'a->'a) Pr"] UNLESS_thm7))), fact2;
-  (q' UNLESS r) (CONS st Pr) /\ (r UNLESS r) (CONS st Pr) [fact4] by MATCH_ACCEPT_TAC (UNDISCH_ALL
-       (SPECL
-          [parse_term "((q':'a->bool)UNLESS r)(CONS st Pr)";
-          parse_term "((r:'a->bool) UNLESS r)(CONS st Pr)"] AND_INTRO_THM)), part4, fact;
+  (q' UNLESS r) (CONS st Pr) /\ (r UNLESS r) (CONS st Pr) [fact4] by MESON_TAC, hyp, fact;
   (q' \/* r UNLESS r) (CONS st Pr) [fact5] by MATCH_ACCEPT_TAC (REWRITE_RULE [OR_OR_lemma]
        (UNDISCH_ALL
           (SPECL
@@ -58965,36 +58954,15 @@ proof
   (p' LEADSTO q' \/* r) (CONS st Pr) /\
   (q \/* r UNLESS r) (CONS st Pr) /\
   (q' \/* r UNLESS r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO (q \/* r) /\* (q' \/* r) \/* r) (CONS st Pr) [fact6] by MATCH_ACCEPT_TAC (SPECL
-       [parse_term "p:'a->bool";
-       parse_term "(q:'a->bool) \\/* r";
-       parse_term "p':'a->bool";
-       parse_term "(q':'a->bool) \\/* r";
-       parse_term "r:'a->bool";
-       parse_term "st:'a->'a";
-       parse_term "Pr:('a->'a)list"] LEADSTO_thm35);
-  (p /\* p' LEADSTO (q \/* r) /\* (q' \/* r) \/* r) (CONS st Pr) [fact11] by MESON_TAC, fact6, part, part3, fact3, fact5;
-  (p /\* p' LEADSTO (q /\* q' \/* r) \/* r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO q /\* q' \/* r) (CONS st Pr) [sufficient5] by REWRITE_TAC [OR_ASSOC_lemma; OR_OR_lemma];
-  (p /\* p' LEADSTO (r \/* q /\* q') \/* r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO q /\* q' \/* r) (CONS st Pr) [sufficient4] by ONCE_REWRITE_TAC
+  ==> (p /\* p' LEADSTO (q \/* r) /\* (q' \/* r) \/* r) (CONS st Pr) [fact6] by MATCH_ACCEPT_TAC, LEADSTO_thm35;
+  (p /\* p' LEADSTO (q \/* r) /\* (q' \/* r) \/* r) (CONS st Pr) [fact11] by MESON_TAC, fact6, hyp, fact3, fact5;
+  (p /\* p' LEADSTO (q \/* r) /\* (r \/* q') \/* r) (CONS st Pr) [step] by ONCE_REWRITE_RULE [AND_OR_COMM_lemma], fact11;
+  (p /\* p' LEADSTO (r \/* q) /\* (r \/* q') \/* r) (CONS st Pr) [step2] by ONCE_REWRITE_RULE [OR_COMM_AND_lemma], step;
+  (p /\* p' LEADSTO (r \/* q /\* q') \/* r) (CONS st Pr) [step3] by REWRITE_RULE [GEN_ALL (SYM (SPEC_ALL OR_AND_DISTR_lemma))], step2;
+  (p /\* p' LEADSTO (q /\* q' \/* r) \/* r) (CONS st Pr) [step4] by ONCE_REWRITE_RULE
     [SPECL [parse_term "r:'a->bool"; parse_term "(q:'a->bool) /\\* q'"]
-       OR_COMM_lemma], sufficient5;
-  (p /\* p' LEADSTO (r \/* q) /\* (r \/* q') \/* r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO q /\* q' \/* r) (CONS st Pr) [sufficient3] by REWRITE_TAC [GEN_ALL (SYM (SPEC_ALL OR_AND_DISTR_lemma))], sufficient4;
-  (p /\* p' LEADSTO (q \/* r) /\* (r \/* q') \/* r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO q /\* q' \/* r) (CONS st Pr) [sufficient2] by ONCE_REWRITE_TAC
-    [SPECL
-       [parse_term "(r:'a->bool) \\/* q'";
-       parse_term "r:'a->bool";
-       parse_term "q:'a->bool"] OR_COMM_AND_lemma], sufficient3;
-  (p /\* p' LEADSTO (q \/* r) /\* (q' \/* r) \/* r) (CONS st Pr)
-  ==> (p /\* p' LEADSTO q /\* q' \/* r) (CONS st Pr) [sufficient] by ONCE_REWRITE_TAC
-    [SPECL
-       [parse_term "(q:'a->bool) \\/* r";
-       parse_term "r:'a->bool";
-       parse_term "q':'a->bool"] AND_OR_COMM_lemma], sufficient2;
-qed by MATCH_MP_TAC, sufficient, fact11;
+       OR_COMM_lemma], step3;
+qed by REWRITE_RULE [OR_ASSOC_lemma; OR_OR_lemma], step4;
 |miz})));;
 
 

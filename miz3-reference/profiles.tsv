@@ -604,3 +604,5 @@ source/Probability/characteristic_functions.ml	pending	Probability/characteristi
 source/Probability/clt.ml	pending	Probability/clt.ml	
 source/Probability/distributions.ml	pending	Probability/distributions.ml	
 source/Probability/ergodic.ml	pending	Probability/ergodic.ml	
+core/pair.ml	checked	pair.ml	runs/repair-wave-110-bootstrap-presentations/6b2e3305c28f26826509/
+core/nums.ml	checked	nums.ml	runs/repair-wave-110-bootstrap-presentations/cc67101d47c9fee82f6b/
