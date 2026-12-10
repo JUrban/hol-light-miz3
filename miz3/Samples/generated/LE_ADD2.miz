@@ -1,0 +1,12 @@
+!(m:num) (n:num) (p:num) (q:num). (m <= p /\ n <= q ==> m + n <= p + q)
+proof
+  let m n p q be num;
+  (exists d. p = m + d) /\ (exists d. q = n + d)
+  ==> (exists d. p + q = (m + n) + d) [sufficient]
+  proof
+    assume (exists d. p = m + d) /\ (exists d. q = n + d) [given];
+    consider a such that p = m + a [given_fact] by MESON_TAC, given;
+    consider b such that q = n + b [given_fact2] by MESON_TAC, given;
+    take a + b;
+  qed by ASM_REWRITE_TAC [ADD_AC], given_fact, given_fact2;
+qed by REWRITE_TAC [LE_EXISTS], sufficient;

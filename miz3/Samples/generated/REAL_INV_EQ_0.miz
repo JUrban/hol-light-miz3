@@ -1,0 +1,12 @@
+!(x:real). (inv x = &0 <=> x = &0)
+proof
+  let x be real;
+  now [forward]
+    assume inv x = &0 [hyp];
+    thus x = &0 by (ONCE_REWRITE_TAC [GSYM REAL_INV_INV] THEN ASM_REWRITE_TAC [REAL_INV_0]), hyp;
+  end;
+  now [backward]
+    assume x = &0 [hyp2];
+    thus inv x = &0 by ASM_REWRITE_TAC [REAL_INV_0], hyp2;
+  end;
+qed by EQ_TAC, forward, backward;

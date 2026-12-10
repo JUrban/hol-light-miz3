@@ -1,0 +1,11 @@
+!(a:A). (list_of_set {a} = [a])
+proof
+  let a be A;
+  set P = (\y:(A)list. set_of_list y = {a} /\ LENGTH y = CARD {a} <=> y = [a]);
+  (P []) [empty] by SIMP_TAC, CARD_CLAUSES, FINITE_EMPTY, LENGTH, NOT_CONS_NIL, NOT_IN_EMPTY, NOT_SUC;
+  (!h. P [h]) [singleton] by (SIMP_TAC [CARD_CLAUSES; CONS_11; FINITE_EMPTY; LENGTH; set_of_list] THEN SET_TAC []);
+  (!h k t. P (CONS h (CONS k t))) [longer] by SIMP_TAC, CARD_CLAUSES, CONS_11, FINITE_EMPTY, LENGTH, NOT_CONS_NIL, NOT_IN_EMPTY, NOT_SUC, SUC_INJ;
+  !h t. P (CONS h t) [cons]
+    by GEN_TAC THEN LIST_INDUCT_TAC, singleton, longer;
+  !y. P y [unique] by LIST_INDUCT_TAC, empty, cons;
+qed by REWRITE_TAC [list_of_set] THEN MATCH_MP_TAC SELECT_UNIQUE THEN BETA_TAC, unique;

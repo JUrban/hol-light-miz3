@@ -1,0 +1,2 @@
+!(P:A->bool) (s:A->bool) (t:A->bool). ({x | x IN s UNION t /\ P x} =
+{x | x IN s /\ P x} UNION {x | x IN t /\ P x}) by SET_TAC [];

@@ -1,0 +1,10 @@
+!(x:real). (inv (inv x) = x)
+proof
+  let x be real;
+  cases;
+  suppose x = &0 [case_hyp];
+  qed by ASM_REWRITE_TAC [REAL_INV_0], case_hyp;
+  suppose ~(x = &0) [case_hyp2];
+    inv x * x = &1 [sufficient] by MATCH_MP_TAC REAL_MUL_LINV, case_hyp2;
+  qed by MATCH_MP_TAC REAL_MUL_RINV_UNIQ, sufficient;
+end;

@@ -1,0 +1,11 @@
+!(m:num) (n:num) (p:num) (q:num). (m < p /\ n < q ==> m + n < p + q)
+proof
+  let m n p q be num;
+  assume m < p /\ n < q [hyp];
+  m < p [part] by MESON_TAC, hyp;
+  n < q [part2] by MESON_TAC, hyp;
+  m < p /\ n <= q [sufficient]
+  proof
+    n <= q [sufficient2] by MATCH_MP_TAC LT_IMP_LE, part2;
+  qed by ASM_REWRITE_TAC [], part, part2, sufficient2;
+qed by MATCH_MP_TAC LTE_ADD2, sufficient;

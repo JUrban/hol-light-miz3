@@ -1,0 +1,33 @@
+parameter P be (A->bool)->bool;
+!(t:A->bool) (u:A->bool). ((forall s. s SUBSET t UNION u ==> P s) <=>
+(forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u')))
+proof
+  let t u be A->bool;
+  now [forward]
+    assume forall s. s SUBSET t UNION u ==> P s [hyp];
+    let t' u' be A->bool;
+    assume t' SUBSET t /\ u' SUBSET u [hyp2];
+    t' SUBSET t [part] by MESON_TAC, hyp2;
+    u' SUBSET u [part2] by MESON_TAC, hyp2;
+    thus P (t' UNION u')
+    proof
+      t' UNION u' SUBSET t UNION u [sufficient] by ASM SET_TAC [], part, part2;
+    qed by FIRST_X_ASSUM MATCH_MP_TAC, hyp, part, part2, sufficient;
+  end;
+  now [backward]
+    assume forall t' u'. t' SUBSET t /\ u' SUBSET u ==> P (t' UNION u') [hyp3];
+    thus forall s. s SUBSET t UNION u ==> P s
+    proof
+      let s be A->bool;
+      assume s SUBSET t UNION u [hyp4];
+      s INTER t SUBSET t /\ s INTER u SUBSET u
+      ==> P (s INTER t UNION s INTER u) [instance] by MATCH_ACCEPT_TAC, hyp3;
+      s INTER t SUBSET t /\ s INTER u SUBSET u [condition] by ASM SET_TAC [], hyp3, hyp4;
+      P (s INTER t UNION s INTER u) [obtained] by MATCH_MP_TAC, instance, condition;
+      P (s INTER t UNION s INTER u) ==> P s [conclude]
+      proof
+        P (s INTER t UNION s INTER u) <=> P s [sufficient2] by (AP_TERM_TAC THEN ASM SET_TAC []), hyp3, hyp4;
+      qed by MATCH_MP_TAC EQ_IMP, sufficient2;
+    qed by MATCH_MP_TAC, conclude, obtained;
+  end;
+qed by EQ_TAC, forward, backward;

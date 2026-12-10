@@ -1,0 +1,9 @@
+!(m:num) (n:num). (m + n = n + m)
+proof
+  forall n. 0 + n = n + 0 [base] by ASM_REWRITE_TAC [ADD_CLAUSES];
+  now [step]
+    let m be num;
+    assume forall n. m + n = n + m [hyp];
+    thus forall n. SUC m + n = n + SUC m by ASM_REWRITE_TAC [ADD_CLAUSES], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
