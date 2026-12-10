@@ -24,7 +24,7 @@ def ml_list(items):
 def trace_source_loads(load, root, tracked, receipt):
     """Observe successful HOL loader calls, including drivers with no theorem-valued bindings."""
     return ('''let miz3_tracked_sources =
-      let ch = open_in TRACKED in
+      let ch = Stdlib.open_in TRACKED in
       Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
         let files = Hashtbl.create 1024 in
         (try while true do Hashtbl.add files (input_line ch) () done with End_of_file -> ()); files);;
@@ -359,7 +359,7 @@ def recover_partial_producer(directory):
 
 
 def run(args, *, workers=None):
-    from miz3_native_positions import GEOMETRY_DRIVER, native_reader, native_source, timing_setup
+    from miz3_native_positions import GEOMETRY_DRIVER, TIMED_SAMPLE, native_reader, native_source, suite_timing_setup, timing_setup
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
     profiles,tracked=upstream_plan(root,closures=closures)
@@ -532,8 +532,11 @@ def run(args, *, workers=None):
                 # The suite loads the checker itself, which creates a fresh
                 # one-second timeout. Set the normal batch allowance only
                 # after that load, and execute both original test entries.
-                load_commands.insert(1, f'timeout := {int(args.seconds)};;\n')
+                load_commands.insert(1, f'timeout := {int(args.seconds)};;\n' + suite_timing_setup())
+                load_commands.append('Hol_loader.file_loader := miz3_suite_loader;;\n')
                 meta['native_inference_seconds'] = int(args.seconds)
+                meta['explicit_timeouts'] = dict(file=TIMED_SAMPLE, first_seconds=[2,3],
+                                                 retry_seconds=60, trigger='HOL Timeout')
                 (directory/'profile.json').write_text(json.dumps(meta))
             load = ''.join(load_commands)
             get_files="""let miz3_original_files = List.map fst miz3_load_receipts @

@@ -221,17 +221,20 @@ let rec cut_steps toks =
   if rst = [] then steps else steps@[rst];;
 
 let strings_of_toks toks =
-  let rec string_of_toks1 toks =
-    match toks with
-    | [] -> "",""
-    | [x,Ident y,z] | [x,Resword y,z] -> x^y,z
-    | (x,Ident y,z)::rst | (x,Resword y,z)::rst  ->
-        let u,v = string_of_toks1 rst in x^y^z^u,v in
   match toks with
   | [] -> "","",""
   | [x,Ident y,z] | [x,Resword y,z] -> x,y,z
   | (x,Ident y,z)::rst | (x,Resword y,z)::rst ->
-      let u,v = string_of_toks1 rst in x,y^z^u,v;;
+      let body = Buffer.create 128 in
+      Buffer.add_string body y;
+      let rec append trailing = function
+        | [] -> x,Buffer.contents body,trailing
+        | (before,Ident name,after)::rest | (before,Resword name,after)::rest ->
+            Buffer.add_string body trailing;
+            Buffer.add_string body before;
+            Buffer.add_string body name;
+            append after rest in
+      append z rst;;
 
 let string_of_toks = middle o strings_of_toks;;
 
@@ -927,19 +930,17 @@ let terms_of_cases =
        | Proof(_, case, _) -> case
        | _ -> failwith "terms_of_cases"));;
 
-let print_to_string1 printer =
-  let sbuff = ref "" in
-  let output s m n = sbuff := (!sbuff)^(String.sub s m n) and flush() = () in
-  let fmt = make_formatter output flush in
+let print_to_string1 printer prefix' n i =
+  let buf = Buffer.create 128 in
+  (* A narrower margin can also lower Format's maximum indentation. Keep
+     that state local so an earlier proof cannot change this one's layout. *)
+  let fmt = Format.formatter_of_buffer buf in
   ignore(pp_set_max_boxes fmt 100);
-  fun prefix' n i ->
-    let prefix = prefix'^(implode (replicate " " n)) in
-    let m = String.length prefix in
-    pp_set_margin fmt ((!proof_width) - m);
-    ignore(printer fmt i);
-    ignore(pp_print_flush fmt ());
-    let s = !sbuff in sbuff := "";
-    implode (map (fun x -> if x = "\n" then "\n"^prefix else x) (explode s));;
+  let prefix = prefix' ^ String.make n ' ' in
+  pp_set_margin fmt ((!proof_width) - String.length prefix);
+  ignore(printer fmt i);
+  ignore(pp_print_flush fmt ());
+  String.concat ("\n" ^ prefix) (String.split_on_char '\n' (Buffer.contents buf));;
 
 (* HOL variables are identified by both name and type. Printed binders
    share a lexical namespace across types when the text is read again. *)
@@ -1922,20 +1923,28 @@ let insert_errors n s l ee =
 let string_of_src m steps =
   let add_error l n e =
     if e > (if !sketch_mode then 2 else 0) then l@[n,e] else l in
-  let rec string_of_src1 s n l s3' steps ee =
+  let text = Buffer.create 1024 in
+  let emit = Buffer.add_string text in
+  let rec string_of_src1 n l s3' steps ee =
     match steps with
     | [] ->
         let s',n',l',ee' = insert_errors n s3' l ee in
-        if l' = [] then s^s' else
-          let s'',_,_,_ = insert_errors n' "\n" l' ee' in
-          s^s'^s''
+        emit s';
+        if l' <> [] then
+          let s'',_,_,_ = insert_errors n' "\n" l' ee' in emit s''
     | (e,(s1,"",s3))::steps' ->
-        string_of_src1 s n (add_error l n e) (s3'^s1^s3) steps' ee
+        string_of_src1 n (add_error l n e) (s3'^s1^s3) steps' ee
     | (e,(s1,s2,s3))::steps' ->
         let s',n',l',ee' = insert_errors n (s3'^s1) l ee in
         let n'' = add_width n' s2 in
-        string_of_src1 (s^s'^s2) n'' (add_error l' n'' e) s3 steps' ee' in
-  string_of_src1 "" m [] "" steps [];;
+        emit s'; emit s2;
+        string_of_src1 n'' (add_error l' n'' e) s3 steps' ee' in
+  (* The ordinary proof output already contains all its whitespace. Column
+     accounting is only needed when the editor inserts diagnostic markers. *)
+  if List.for_all (fun (e,_) -> e <= (if !sketch_mode then 2 else 0)) steps then
+    List.iter (fun (_,(before,body,after)) -> emit before; emit body; emit after) steps
+  else string_of_src1 m [] "" steps [];
+  Buffer.contents text;;
 
 let print_boxed f s =
   let print_boxed_char c =
@@ -2293,7 +2302,7 @@ let check_file_verbose name lemma =
     (0,0,0),TRUTH)
   else
  (last_thm_internal := None;
-  let file = open_in name in
+  let file = Stdlib.open_in name in
   let n = in_channel_length file in
   let s = really_input_string file n in
   close_in file;
@@ -2340,7 +2349,7 @@ usr2_handler :=
   fun () ->
     let cleanup () = let _ = Unix.system ("rm -f "^(!miz3_filename)) in () in
     try
-      let namefile = open_in !miz3_filename in
+      let namefile = Stdlib.open_in !miz3_filename in
       let name = input_line namefile in
       let lemma = try Some (input_line namefile) with End_of_file -> None in
       close_in namefile;
@@ -2364,7 +2373,7 @@ let server_down () =
   if Unix.fork() = 0 then
    (exit_proc := (fun () -> ());
    (try
-      let pidfile = open_in !miz3_pid in
+      let pidfile = Stdlib.open_in !miz3_pid in
       let pid_string = input_line pidfile in
       close_in pidfile;
       if pid_string <> string_of_int (Unix.getppid())

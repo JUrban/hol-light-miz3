@@ -14,7 +14,7 @@ let read_script filename lemmaname =
     | ";"::";"::_ -> true
     | " "::l' -> check_semisemi l'
     | _ -> false in
-  let file = open_in filename in
+  let file = Stdlib.open_in filename in
   let lemma_string = "let "^lemmaname^" = prove" in
   let n = String.length lemma_string in
   let rec read_script1 () =
@@ -237,31 +237,29 @@ let rec step_of_prooftree prefix n context t =
           | _ -> just in
         steps,just,n',context'
     | Open_goal(g) -> [],By([Hole],[],false),n,context in
-  let prefix' = prefix^(!proof_indent) in
   match t with
-  | Prooftree((_,w as g),_,_) ->
-      let steps,_,_,_ =
-        steps_of_prooftrees prefix n context g [t] in
-     (match last steps with
-      | _,_,Have(_,_,just) ->
-          step_of_substep prefix (Have(w,[string_of_int n],
-            if length steps = 1 then just else
-            let steps',labs,_,_ =
-              steps_of_prooftrees prefix' (n + 1) context g [t] in
-            (* References in the final justification belong to the same
-               numbering pass as the body printed immediately before it. *)
-            let body,final = match last steps',labs with
-              | (_,_,Have(claim,ls,j)),[Label lab] when claim=w && mem lab ls ->
-                  butlast steps',j
-              | _,[Label lab] ->
+  | Prooftree((_,w as g),_,children) ->
+      let single () =
+        match steps_of_prooftrees prefix n context g [t] with
+        | [_,_,Have(_,_,just)],_,_,_ -> just
+        | _ -> failwith "step_of_prooftree" in
+      let just = if children=[] then single () else
+        (* Build the nested body with its final indentation and labels once.
+           A tree that collapses to a single step uses the outer layout. *)
+        match steps_of_prooftrees (prefix^(!proof_indent)) (n + 1) context g [t] with
+        | [_],_,_,_ -> single ()
+        | steps,[Label lab],_,_ ->
+            let body,final = match last steps with
+              | _,_,Have(claim,ls,j) when claim=w && mem lab ls -> butlast steps,j
+              | _,_,Have _ ->
                   (* A projection can already have been proved in the
                      middle of its combined proof. Follow the returned label. *)
-                  steps',By([Tactic("ACCEPT_TAC",fun ths -> ACCEPT_TAC (hd ths));Label lab],[],false)
+                  steps,By([Tactic("ACCEPT_TAC",fun ths -> ACCEPT_TAC (hd ths));Label lab],[],false)
               | _ -> failwith "step_of_prooftree" in
-            Proof (Some (step_of_substep prefix Bracket_proof),
-              (body@
-            [rewrap_step (step_of_substep prefix (Qed final))]), None)))
-      | _ -> failwith "step_of_prooftree")
+            Proof(Some (step_of_substep prefix Bracket_proof),
+                  body@[rewrap_step (step_of_substep prefix (Qed final))],None)
+        | _ -> failwith "step_of_prooftree" in
+      step_of_substep prefix (Have(w,[string_of_int n],just))
   | _ -> failwith "step_of_prooftree";;
 
 let miz3_of_hol filename lemmaname =

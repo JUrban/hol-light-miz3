@@ -29,6 +29,18 @@ let TIMED_TAC n tac goal =
 '''
 
 
+def suite_timing_setup():
+    """Apply the standalone sample's explicit timeout retry only while that file loads."""
+    return timing_setup([TIMED_SAMPLE]) + f'''let miz3_timed_sample_path =
+  Unix.realpath (file_on_path !load_path {ml_string(TIMED_SAMPLE)});;
+let miz3_suite_loader = !Hol_loader.file_loader;;
+Hol_loader.file_loader := (fun file ->
+  let previous = !miz3_recorded_timing in
+  miz3_recorded_timing := Unix.realpath file = miz3_timed_sample_path;
+  Fun.protect ~finally:(fun () -> miz3_recorded_timing := previous)
+    (fun () -> miz3_suite_loader file));;
+'''
+
 
 def native_source(root, roots):
     if len(roots) != 1:
