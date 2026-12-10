@@ -5,6 +5,15 @@ let test_miz3_hol_import () =
   let exact name a b =
     if not (aconv (concl a) (concl b) && hyp a = hyp b) then
       failwith ("different HOL sequent: " ^ name) in
+  let literal = `T` in
+  let closed = [Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH);
+                Par [[Tac("NO_TAC",NO_TAC)]]] in
+  let exported = string_of_miz3_theorem
+    (step_of_prooftree "" 1 [] (prooftree_of_script ([],literal) closed)) in
+  exact "THENL after a closed goal" (run_script (literal,closed)) (thm_of_string exported);
+  let live = [Tac("CONJ_TAC",CONJ_TAC); Par [[Tac("ALL_TAC",ALL_TAC)]]] in
+  if (try ignore(prooftree_of_script ([],`T /\ T`) live); true with Failure _ -> false)
+  then failwith "accepted a branch-count mismatch on an open goal";
   let p = `p:bool` and q = `q:bool` in
   let cache_fact fact =
     let items = [Thm("premise",fact); Tactic("use cited fact",fun ths -> ACCEPT_TAC (hd ths))] in

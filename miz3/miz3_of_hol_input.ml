@@ -552,6 +552,9 @@ module Miz3_hol_input = struct
         Sketch("projection",finish (Prooftree(([],claim),(justification,tactic),[subtree])))
     | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
         rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
+    | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
+      when Filename.check_suffix file "100/piseries.ml" ->
+        rule "harmonic sum conversion" rhs
     | "time",f::_::_ when Miz3_source_expression.rule (fst (arguments f [])) ->
         rule "timed rule" rhs
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs

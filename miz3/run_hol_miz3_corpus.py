@@ -236,9 +236,22 @@ def run(args, *, workers=None):
         if sites:meta['local_sites']=sites
         if shared:meta['shared_first_need']=shared
         (directory/'profile.json').write_text(json.dumps(meta))
-        if fixed_runtime is not None:
-            (directory/'toolchain-runtime.tsv').write_text(''.join(
-                f'{file}\t{hashlib.sha256(data).hexdigest()}\n' for file,data in fixed_runtime.items()))
+        runtime_file=directory/'toolchain-runtime.tsv'
+        reader_file=directory/'reader-toolchain-runtime.tsv'
+        runtime_bytes=(''.join(f'{file}\t{hashlib.sha256(data).hexdigest()}\n'
+                               for file,data in fixed_runtime.items()).encode()
+                       if fixed_runtime is not None else None)
+        if not (directory/'original.ok').exists():
+            if runtime_bytes is None:
+                runtime_file.unlink(missing_ok=True)
+            else:
+                runtime_file.write_bytes(runtime_bytes)
+        # A resumed independent job can have a different frozen toolchain.
+        # A supplied worker without a snapshot cannot attest either version.
+        if runtime_bytes is not None and (not runtime_file.exists() or runtime_file.read_bytes()!=runtime_bytes):
+            reader_file.write_bytes(runtime_bytes)
+        else:
+            reader_file.unlink(missing_ok=True)
         if implementation_profile(name):
             status=implementation_profile(name)
             (directory/'status.txt').write_text(status+'\n')

@@ -115,6 +115,9 @@ let prooftree_of_script g l =
         prooftree_of_script2 t gltl
     | (Par ll)::l' ->
         let gl,t = prooftree_of_script1 g l' in
+        (* HOL's THENL ignores its branch list when the first tactic closes
+           the goal. Nonempty subgoal lists still require exact arity. *)
+        if gl = [] then gl,t else
         let gltl = map2 prooftree_of_script1 gl (map rev ll) in
         prooftree_of_script2 t gltl in
   let gl,t = prooftree_of_script1 g (rev l) in
