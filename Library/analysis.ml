@@ -375,9 +375,7 @@ prioritize_real();;
 
 let real_le = Miz3_inline.prove
  (`!x y. x <= y <=> ~(y < x)`,
-  ("@binding:Library/analysis.ml:277:4:real_le:0", {miz|!(x:real) (y:real).
-    (real_le:real->real->bool) (x:real) (y:real) =
-    ~(real_lt:real->real->bool) (y:real) (x:real) [1] by REWRITE_TAC
+  ("@binding:Library/analysis.ml:277:4:real_le:0", {miz|forall x y. x <= y <=> ~(y < x) by REWRITE_TAC
   [Miz3_import_facts.get "@binding:realarith.ml:66:4:REAL_NOT_LT:0"];
 |miz}));;
 

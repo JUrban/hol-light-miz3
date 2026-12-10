@@ -4984,14 +4984,32 @@ let SOLVEC_RAW = new_specification ["SOLVEC"] SOLVE_EXISTS;;
 let SOLVE = new_definition
   `SOLVE sol uns = SOLVEC (sol,uns)`;;
 
-let SOLVE = prove
+let SOLVE = Miz3_inline.prove
  (`(!sol. SOLVE sol [] = sol) /\
    (!sol p oth. SOLVE sol (CONS p oth) =
                 SOLVE (CONS p (MAP (rightsubst p) sol))
                       (MAP (rightsubst p) oth))`,
-  REWRITE_TAC[SOLVE] THEN REPEAT STRIP_TAC THEN
-  GEN_REWRITE_TAC LAND_CONV [SOLVEC_RAW] THEN
-  REWRITE_TAC[NOT_CONS_NIL; HD; TL]);;
+  ("@binding:Logic/unif.ml:375:4:SOLVE:0", {miz|(forall sol. SOLVE sol [] = sol) /\
+(forall sol p oth.
+     SOLVE sol (CONS p oth) =
+     SOLVE (CONS p (MAP (rightsubst p) sol)) (MAP (rightsubst p) oth))
+proof
+  now [first]
+    let sol be (num#term)list;
+    thus SOLVEC (sol,[]) = sol by (GEN_REWRITE_TAC LAND_CONV [SOLVEC_RAW] THEN REWRITE_TAC [NOT_CONS_NIL; HD; TL]);
+  end;
+  now [second]
+    let sol oth be (num#term)list;
+    let p be num#term;
+    thus SOLVEC (sol,CONS p oth) =
+    SOLVEC (CONS p (MAP (rightsubst p) sol),MAP (rightsubst p) oth) by (GEN_REWRITE_TAC LAND_CONV [SOLVEC_RAW] THEN REWRITE_TAC [NOT_CONS_NIL; HD; TL]);
+  end;
+  (forall sol. SOLVEC (sol,[]) = sol) /\
+  (forall sol p oth.
+       SOLVEC (sol,CONS p oth) =
+       SOLVEC (CONS p (MAP (rightsubst p) sol),MAP (rightsubst p) oth)) [sufficient] by REPEAT STRIP_TAC, first, second;
+qed by REWRITE_TAC [Miz3_import_facts.definition "SOLVE"], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Fact that the list gives no conflicting definitions.                      *)

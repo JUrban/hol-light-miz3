@@ -1,0 +1,14 @@
+{
+  "files": {
+    "Library/poly.ml": "f2bd78c6c6286999f4cd62a83014baf5dc36f11f09e3204f3b029c062e8de711",
+    "Rqe/asym.ml": "675f5134cd9d34dda632fc4a35b7f8ee555c4e83b0a3377daf4525fc9f90dc69",
+    "Rqe/list_rewrites.ml": "0a8d7a26cafbb43592a53260c37612e636076f380aa63afd158cc6d97a4b5005",
+    "Rqe/rqe_list.ml": "f5eee12944d2d9e595e59d7838ab6f688cca0184cb31f185a5ecb82016b838c9",
+    "Rqe/rqe_num.ml": "49f6efe294929b7e18dafbf4d7c6d1349f04509c0bb7f386a4b0f9f829ede74f",
+    "Rqe/rqe_real.ml": "93292a94e6133adff58e94b09547ec94cc4dd55f28ff27f9ca28690d21161ee1"
+  },
+  "loads": [
+    "Rqe/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

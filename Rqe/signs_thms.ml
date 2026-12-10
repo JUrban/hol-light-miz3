@@ -950,74 +950,81 @@ qed
 let pth_nzg = prove_by_refinement(
   `p <> &0 ==> c > &0 ==> c * p <> &0`,
 (* {{{ Proof *)
-[
-  REWRITE_TAC[NEQ;REAL_ENTIRE] THEN REAL_ARITH_TAC;
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:16:4:pth_nzg:0", {miz|parameter c p be real;
+p <> &0 ==> c > &0 ==> c * p <> &0 by (REWRITE_TAC [NEQ; REAL_ENTIRE] THEN REAL_ARITH_TAC);
+|miz}))]);;
 (* }}} *)
 
 let pth_nzl = prove_by_refinement(
   `p <> &0 ==> c < &0 ==> c * p <> &0`,
 (* {{{ Proof *)
-[
-  REWRITE_TAC[NEQ;REAL_ENTIRE] THEN REAL_ARITH_TAC;
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:24:4:pth_nzl:0", {miz|parameter c p be real;
+p <> &0 ==> c < &0 ==> c * p <> &0 by (REWRITE_TAC [NEQ; REAL_ENTIRE] THEN REAL_ARITH_TAC);
+|miz}))]);;
 (* }}} *)
 
 let signs_lem01 = prove_by_refinement(
   `c < &0 ==> p < &0 ==> (c * p = p') ==> p' > &0`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:32:4:signs_lem01:0", {miz|parameter c p p' be real;
+c < &0 ==> p < &0 ==> c * p = p' ==> p' > &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem02 = prove_by_refinement(
   `c > &0 ==> p < &0 ==> (c * p = p') ==> p' < &0`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:40:4:signs_lem02:0", {miz|parameter c p p' be real;
+c > &0 ==> p < &0 ==> c * p = p' ==> p' < &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem03 = prove_by_refinement(
   `c < &0 ==> p > &0 ==> (c * p = p') ==> p' < &0`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:48:4:signs_lem03:0", {miz|parameter c p p' be real;
+c < &0 ==> p > &0 ==> c * p = p' ==> p' < &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem04 = prove_by_refinement(
   `c > &0 ==> p > &0 ==> (c * p = p') ==> p' > &0`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:56:4:signs_lem04:0", {miz|parameter c p p' be real;
+c > &0 ==> p > &0 ==> c * p = p' ==> p' > &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem05 = prove_by_refinement(
   `c < &0 ==> (p = &0) ==> (c * p = p') ==> (p' = &0)`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt;REAL_MUL_RZERO];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:64:4:signs_lem05:0", {miz|parameter c p p' be real;
+c < &0 ==> p = &0 ==> c * p = p' ==> p' = &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt; REAL_MUL_RZERO];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem06 = prove_by_refinement(
   `c > &0 ==> (p = &0) ==> (c * p = p') ==> (p' = &0)`,
 (* {{{ Proof *)
-[
-  ASM_MESON_TAC[REAL_MUL_LT;REAL_MUL_GT;real_gt;REAL_MUL_RZERO];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:72:4:signs_lem06:0", {miz|parameter c p p' be real;
+c > &0 ==> p = &0 ==> c * p = p' ==> p' = &0 by ASM_MESON_TAC [REAL_MUL_LT; REAL_MUL_GT; real_gt; REAL_MUL_RZERO];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem07 = prove_by_refinement(
   `c < &0 ==> p <> &0 ==> (c * p = p') ==> p' <> &0`,
 (* {{{ Proof *)
 
-[
-  ASM_MESON_TAC[NEQ;REAL_MUL_LT;REAL_MUL_GT;real_gt;REAL_MUL_RZERO;REAL_ENTIRE;REAL_GT_IMP_NZ];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:80:4:signs_lem07:0", {miz|parameter c p p' be real;
+c < &0 ==> p <> &0 ==> c * p = p' ==> p' <> &0 by ASM_MESON_TAC
+  [NEQ;
+  REAL_MUL_LT;
+  REAL_MUL_GT;
+  real_gt;
+  REAL_MUL_RZERO;
+  REAL_ENTIRE;
+  REAL_GT_IMP_NZ];
+|miz}))]);;
 
 (* }}} *)
 
@@ -1025,18 +1032,24 @@ let signs_lem08 = prove_by_refinement(
   `c > &0 ==> p <> &0 ==> (c * p = p') ==> p' <> &0`,
 (* {{{ Proof *)
 
-[
-  ASM_MESON_TAC[NEQ;REAL_MUL_LT;REAL_MUL_GT;real_gt;REAL_MUL_RZERO;REAL_ENTIRE;REAL_LT_IMP_NZ];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:90:4:signs_lem08:0", {miz|parameter c p p' be real;
+c > &0 ==> p <> &0 ==> c * p = p' ==> p' <> &0 by ASM_MESON_TAC
+  [NEQ;
+  REAL_MUL_LT;
+  REAL_MUL_GT;
+  real_gt;
+  REAL_MUL_RZERO;
+  REAL_ENTIRE;
+  REAL_LT_IMP_NZ];
+|miz}))]);;
 
 (* }}} *)
 
 let signs_lem002 = prove_by_refinement(
   `!p. (p = &0) \/ (p <> &0)`,
 (* {{{ Proof *)
-[
-  MESON_TAC[NEQ];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/signs_thms.ml:100:4:signs_lem002:0", {miz|forall p. p = &0 \/ p <> &0 by MESON_TAC [NEQ];
+|miz}))]);;
 (* }}} *)
 
 let signs_lem003 = (Miz3_inline.theorem "@binding:Rqe/signs_thms.ml:108:4:signs_lem003:0" {miz|parameter a x b y be bool;
@@ -1135,18 +1148,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 (* }}} *)
 
 let signs_lem0002 = Miz3_inline.prove(
-  `!p. p <> &0 ==> (p > &0) \/ (p < &0)`,("@binding:Rqe/signs_thms.ml:121:4:signs_lem0002:0", {miz|!(p:real).
-    (p:real) <> (real_of_num:num->real)0
-    ==> (real_gt:real->real->bool) (p:real) ((real_of_num:num->real)0) \/
-        (real_lt:real->real->bool) (p:real) ((real_of_num:num->real)0) [1]
-proof
-  !(p:real).
-      ~((p:real) = (real_of_num:num->real)0)
-      ==> (real_gt:real->real->bool) (p:real)
-          ((real_of_num:num->real)0) \/
-          (real_lt:real->real->bool) (p:real)
-          ((real_of_num:num->real)0) [2] by REAL_ARITH_TAC;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NEQ]),2;
+  `!p. p <> &0 ==> (p > &0) \/ (p < &0)`,("@binding:Rqe/signs_thms.ml:121:4:signs_lem0002:0", {miz|forall p. p <> &0 ==> p > &0 \/ p < &0 by (REWRITE_TAC [NEQ] THEN REAL_ARITH_TAC);
 |miz}));;
 let signs_lem0003 = (Miz3_inline.theorem "@binding:Rqe/signs_thms.ml:123:4:signs_lem0003:0" {miz|parameter a x b y be bool;
 (a:bool) \/ (b:bool)

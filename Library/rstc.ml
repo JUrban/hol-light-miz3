@@ -729,164 +729,49 @@ let RTC_SYM = Miz3_inline.prove
 
 let RTC_STUTTER = Miz3_inline.prove
  (`RTC R = RTC (\x y. R x y /\ ~(x = y))`,
-  ("@binding:Library/rstc.ml:373:4:RTC_STUTTER:0", {miz|parameter R be ?145090->?145090->bool;
-(RTC:(?145090->?145090->bool)->?145090->?145090->bool)
-(R:?145090->?145090->bool) =
-(RTC:(?145090->?145090->bool)->?145090->?145090->bool)
-(\(x:?145090) (y:?145090).
-     (R:?145090->?145090->bool) (x:?145090) (y:?145090) /\
-     ~((x:?145090) = (y:?145090)))
+  ("@binding:Library/rstc.ml:373:4:RTC_STUTTER:0", {miz|parameter R be ?146213->?146213->bool;
+RTC R = RTC (\x y. R x y /\ ~(x = y))
 proof
-  (TC:(?145090->?145090->bool)->?145090->?145090->bool)
-  ((RC:(?145090->?145090->bool)->?145090->?145090->bool)
-  (R:?145090->?145090->bool)) =
-  (TC:(?145090->?145090->bool)->?145090->?145090->bool)
-  ((RC:(?145090->?145090->bool)->?145090->?145090->bool)
-  (\(x:?145090) (y:?145090).
-       (R:?145090->?145090->bool) (x:?145090) (y:?145090) /\
-       ~((x:?145090) = (y:?145090)))) [sufficient]
-  proof
-    (RC:(?145090->?145090->bool)->?145090->?145090->bool)
-    (R:?145090->?145090->bool) =
-    (RC:(?145090->?145090->bool)->?145090->?145090->bool)
-    (\(x:?145090) (y:?145090).
-         (R:?145090->?145090->bool) (x:?145090) (y:?145090) /\
-         ~((x:?145090) = (y:?145090))) [sufficient2]
-    proof
-      forall (x:?145090) (x':?145090).
-          (RC:(?145090->?145090->bool)->?145090->?145090->bool)
-          (R:?145090->?145090->bool)
-          (x:?145090)
-          (x':?145090) <=>
-          (RC:(?145090->?145090->bool)->?145090->?145090->bool)
-          (\(x:?145090) (y:?145090).
-               (R:?145090->?145090->bool) (x:?145090) (y:?145090) /\
-               ~((x:?145090) = (y:?145090)))
-          (x:?145090)
-          (x':?145090) [sufficient3] by (REWRITE_TAC [RC_CASES] THEN MESON_TAC []);
-    qed by REWRITE_TAC [FUN_EQ_THM], sufficient3;
-  qed by AP_TERM_TAC, sufficient2;
+  forall x x'. RC R x x' <=> RC (\x y. R x y /\ ~(x = y)) x x' [sufficient3] by (REWRITE_TAC [RC_CASES] THEN MESON_TAC []);
+  RC R = RC (\x y. R x y /\ ~(x = y)) [sufficient2] by REWRITE_TAC [FUN_EQ_THM], sufficient3;
+  TC (RC R) = TC (RC (\x y. R x y /\ ~(x = y))) [sufficient] by AP_TERM_TAC, sufficient2;
 qed by REWRITE_TAC [RC_TC; RTC], sufficient;
 |miz}));;
 
 let TC_RTC_CASES_L = Miz3_inline.prove
  (`TC R x z <=> ?y. RTC R x y /\ R y z`,
-  ("@binding:Library/rstc.ml:379:4:TC_RTC_CASES_L:0", {miz|parameter x z be ?145110;
-parameter R be ?145110->?145110->bool;
-(TC:(?145110->?145110->bool)->?145110->?145110->bool)
-(R:?145110->?145110->bool)
-(x:?145110)
-(z:?145110) <=>
-(exists (y:?145110).
-     (RTC:(?145110->?145110->bool)->?145110->?145110->bool)
-     (R:?145110->?145110->bool)
-     (x:?145110)
-     (y:?145110) /\
-     (R:?145110->?145110->bool) (y:?145110) (z:?145110)) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_CASES_L; TC_INC]);
+  ("@binding:Library/rstc.ml:379:4:TC_RTC_CASES_L:0", {miz|parameter x z be ?146233;
+parameter R be ?146233->?146233->bool;
+TC R x z <=> (exists y. RTC R x y /\ R y z) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_CASES_L; TC_INC]);
 |miz}));;
 
 let TC_RTC_CASES_R = Miz3_inline.prove
  (`!R x z. TC R x z <=> ?y. R x y /\ RTC R y z`,
-  ("@binding:Library/rstc.ml:383:4:TC_RTC_CASES_R:0", {miz|!(R:?145137->?145137->bool) (x:?145137) (z:?145137). ((TC:(?145137->?145137->bool)->?145137->?145137->bool)
-(R:?145137->?145137->bool)
-(x:?145137)
-(z:?145137) <=>
-(exists (y:?145137).
-     (R:?145137->?145137->bool) (x:?145137) (y:?145137) /\
-     (RTC:(?145137->?145137->bool)->?145137->?145137->bool)
-     (R:?145137->?145137->bool)
-     (y:?145137)
-     (z:?145137))) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_CASES_R; TC_INC]);
+  ("@binding:Library/rstc.ml:383:4:TC_RTC_CASES_R:0", {miz|!(R:?146260->?146260->bool) x z. (TC R x z <=> (exists y. R x y /\ RTC R y z)) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_CASES_R; TC_INC]);
 |miz}));;
 
 let TC_TC_RTC_CASES = Miz3_inline.prove
  (`!R x z. TC R x z <=> ?y. TC R x y /\ RTC R y z`,
-  ("@binding:Library/rstc.ml:387:4:TC_TC_RTC_CASES:0", {miz|!(R:?145158->?145158->bool) (x:?145158) (z:?145158). ((TC:(?145158->?145158->bool)->?145158->?145158->bool)
-(R:?145158->?145158->bool)
-(x:?145158)
-(z:?145158) <=>
-(exists (y:?145158).
-     (TC:(?145158->?145158->bool)->?145158->?145158->bool)
-     (R:?145158->?145158->bool)
-     (x:?145158)
-     (y:?145158) /\
-     (RTC:(?145158->?145158->bool)->?145158->?145158->bool)
-     (R:?145158->?145158->bool)
-     (y:?145158)
-     (z:?145158))) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_TRANS]);
+  ("@binding:Library/rstc.ml:387:4:TC_TC_RTC_CASES:0", {miz|!(R:?146281->?146281->bool) x z. (TC R x z <=> (exists y. TC R x y /\ RTC R y z)) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_TRANS]);
 |miz}));;
 
 let TC_RTC_TC_CASES = Miz3_inline.prove
  (`!R x z. TC R x z <=> ?y. RTC R x y /\ TC R y z`,
-  ("@binding:Library/rstc.ml:391:4:TC_RTC_TC_CASES:0", {miz|!(R:?145191->?145191->bool) (x:?145191) (z:?145191). ((TC:(?145191->?145191->bool)->?145191->?145191->bool)
-(R:?145191->?145191->bool)
-(x:?145191)
-(z:?145191) <=>
-(exists (y:?145191).
-     (RTC:(?145191->?145191->bool)->?145191->?145191->bool)
-     (R:?145191->?145191->bool)
-     (x:?145191)
-     (y:?145191) /\
-     (TC:(?145191->?145191->bool)->?145191->?145191->bool)
-     (R:?145191->?145191->bool)
-     (y:?145191)
-     (z:?145191))) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_TRANS]);
+  ("@binding:Library/rstc.ml:391:4:TC_RTC_TC_CASES:0", {miz|!(R:?146314->?146314->bool) x z. (TC R x z <=> (exists y. RTC R x y /\ TC R y z)) by (REWRITE_TAC [RTC; RC_CASES] THEN MESON_TAC [TC_TRANS]);
 |miz}));;
 
 let RTC_NE_IMP_TC = Miz3_inline.prove
  (`!R x y. RTC R x y /\ ~(x = y) ==> TC R x y`,
-  ("@binding:Library/rstc.ml:395:4:RTC_NE_IMP_TC:0", {miz|!(R:?145231->?145231->bool) (x:?145231) (y:?145231). ((RTC:(?145231->?145231->bool)->?145231->?145231->bool)
-(R:?145231->?145231->bool)
-(x:?145231)
-(y:?145231) /\
-~((x:?145231) = (y:?145231))
-==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-    (R:?145231->?145231->bool)
-    (x:?145231)
-    (y:?145231))
+  ("@binding:Library/rstc.ml:395:4:RTC_NE_IMP_TC:0", {miz|!(R:?146354->?146354->bool) x y. (RTC R x y /\ ~(x = y) ==> TC R x y)
 proof
-  let R be ?145231->?145231->bool;
-  forall (x:?145231) (y:?145231).
-      (RTC:(?145231->?145231->bool)->?145231->?145231->bool)
-      (R:?145231->?145231->bool)
-      (x:?145231)
-      (y:?145231)
-      ==> ~((x:?145231) = (y:?145231))
-      ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-          (R:?145231->?145231->bool)
-          (x:?145231)
-          (y:?145231) [sufficient]
-  proof
-    (forall (x:?145231) (y:?145231).
-         (R:?145231->?145231->bool) (x:?145231) (y:?145231)
-         ==> ~((x:?145231) = (y:?145231))
-         ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-             (R:?145231->?145231->bool)
-             (x:?145231)
-             (y:?145231)) /\
-    (forall (x:?145231).
-         ~((x:?145231) = (x:?145231))
-         ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-             (R:?145231->?145231->bool)
-             (x:?145231)
-             (x:?145231)) /\
-    (forall (x:?145231) (y:?145231) (z:?145231).
-         (~((x:?145231) = (y:?145231))
-          ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-              (R:?145231->?145231->bool)
-              (x:?145231)
-              (y:?145231)) /\
-         (~((y:?145231) = (z:?145231))
-          ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-              (R:?145231->?145231->bool)
-              (y:?145231)
-              (z:?145231))
-         ==> ~((x:?145231) = (z:?145231))
-         ==> (TC:(?145231->?145231->bool)->?145231->?145231->bool)
-             (R:?145231->?145231->bool)
-             (x:?145231)
-             (z:?145231)) [sufficient2] by (REWRITE_TAC [] THEN MESON_TAC [TC_INC; TC_CASES]);
-  qed by MATCH_MP_TAC RTC_INDUCT, sufficient2;
+  let R be ?146354->?146354->bool;
+  (forall x y. R x y ==> ~(x = y) ==> TC R x y) /\
+  (forall x. ~(x = x) ==> TC R x x) /\
+  (forall x y z.
+       (~(x = y) ==> TC R x y) /\ (~(y = z) ==> TC R y z)
+       ==> ~(x = z)
+       ==> TC R x z) [sufficient2] by (REWRITE_TAC [] THEN MESON_TAC [TC_INC; TC_CASES]);
+  forall x y. RTC R x y ==> ~(x = y) ==> TC R x y [sufficient] by MATCH_MP_TAC RTC_INDUCT, sufficient2;
 qed by ONCE_REWRITE_TAC [GSYM IMP_IMP], sufficient;
 |miz}));;
 
@@ -1331,124 +1216,39 @@ let INV = new_definition
 
 let RC_INV = Miz3_inline.prove
  (`RC(INV R) = INV(RC R)`,
-  ("@binding:Library/rstc.ml:617:4:RC_INV:0", {miz|parameter R be ?146605->?146605->bool;
-(RC:(?146605->?146605->bool)->?146605->?146605->bool)
-((INV:(?146605->?146605->bool)->?146605->?146605->bool)
-(R:?146605->?146605->bool)) =
-(INV:(?146605->?146605->bool)->?146605->?146605->bool)
-((RC:(?146605->?146605->bool)->?146605->?146605->bool)
-(R:?146605->?146605->bool)) by REWRITE_TAC [FUN_EQ_THM; RC_EXPLICIT; INV; EQ_SYM_EQ];
+  ("@binding:Library/rstc.ml:617:4:RC_INV:0", {miz|parameter R be ?147728->?147728->bool;
+RC (INV R) = INV (RC R) by REWRITE_TAC [FUN_EQ_THM; RC_EXPLICIT; INV; EQ_SYM_EQ];
 |miz}));;
 
 let SC_INV = Miz3_inline.prove
  (`SC(INV R) = INV(SC R)`,
-  ("@binding:Library/rstc.ml:621:4:SC_INV:0", {miz|parameter R be ?146619->?146619->bool;
-(SC:(?146619->?146619->bool)->?146619->?146619->bool)
-((INV:(?146619->?146619->bool)->?146619->?146619->bool)
-(R:?146619->?146619->bool)) =
-(INV:(?146619->?146619->bool)->?146619->?146619->bool)
-((SC:(?146619->?146619->bool)->?146619->?146619->bool)
-(R:?146619->?146619->bool)) by REWRITE_TAC [FUN_EQ_THM; SC_EXPLICIT; INV; DISJ_SYM];
+  ("@binding:Library/rstc.ml:621:4:SC_INV:0", {miz|parameter R be ?147742->?147742->bool;
+SC (INV R) = INV (SC R) by REWRITE_TAC [FUN_EQ_THM; SC_EXPLICIT; INV; DISJ_SYM];
 |miz}));;
 
 let SC_INV_STRONG = Miz3_inline.prove
  (`SC(INV R) = SC R`,
-  ("@binding:Library/rstc.ml:625:4:SC_INV_STRONG:0", {miz|parameter R be ?146630->?146630->bool;
-(SC:(?146630->?146630->bool)->?146630->?146630->bool)
-((INV:(?146630->?146630->bool)->?146630->?146630->bool)
-(R:?146630->?146630->bool)) =
-(SC:(?146630->?146630->bool)->?146630->?146630->bool)
-(R:?146630->?146630->bool) by REWRITE_TAC [FUN_EQ_THM; SC_EXPLICIT; INV; DISJ_SYM];
+  ("@binding:Library/rstc.ml:625:4:SC_INV_STRONG:0", {miz|parameter R be ?147753->?147753->bool;
+SC (INV R) = SC R by REWRITE_TAC [FUN_EQ_THM; SC_EXPLICIT; INV; DISJ_SYM];
 |miz}));;
 
 let TC_INV = Miz3_inline.prove
  (`TC(INV R) = INV(TC R)`,
-  ("@binding:Library/rstc.ml:629:4:TC_INV:0", {miz|parameter R be ?146644->?146644->bool;
-(TC:(?146644->?146644->bool)->?146644->?146644->bool)
-((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-(R:?146644->?146644->bool)) =
-(INV:(?146644->?146644->bool)->?146644->?146644->bool)
-((TC:(?146644->?146644->bool)->?146644->?146644->bool)
-(R:?146644->?146644->bool))
+  ("@binding:Library/rstc.ml:629:4:TC_INV:0", {miz|parameter R be ?147767->?147767->bool;
+TC (INV R) = INV (TC R)
 proof
-  forall (x:?146644) (x':?146644).
-      (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-      ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-      (R:?146644->?146644->bool))
-      (x:?146644)
-      (x':?146644) <=>
-      (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-      (R:?146644->?146644->bool)
-      (x':?146644)
-      (x:?146644) [sufficient]
+  forall x x'. TC (INV R) x x' <=> TC R x' x [sufficient]
   proof
-    let x x' be ?146644;
-    (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-    ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-    (R:?146644->?146644->bool))
-    (x:?146644)
-    (x':?146644)
-    ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-        (R:?146644->?146644->bool)
-        (x':?146644)
-        (x:?146644) [forward]
+    let x x' be ?147767;
+    TC (INV R) x x' ==> TC R x' x [forward]
     proof
-      (forall (x:?146644) (y:?146644).
-           (INV:(?146644->?146644->bool)->?146644->?146644->bool)
-           (R:?146644->?146644->bool)
-           (x:?146644)
-           (y:?146644)
-           ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-               (R:?146644->?146644->bool)
-               (y:?146644)
-               (x:?146644)) /\
-      (forall (x:?146644) (y:?146644) (z:?146644).
-           (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-           (R:?146644->?146644->bool)
-           (y:?146644)
-           (x:?146644) /\
-           (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-           (R:?146644->?146644->bool)
-           (z:?146644)
-           (y:?146644)
-           ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-               (R:?146644->?146644->bool)
-               (z:?146644)
-               (x:?146644)) [sufficient2] by MESON_TAC [INV; TC_RULES];
+      (forall x y. INV R x y ==> TC R y x) /\
+      (forall x y z. TC R y x /\ TC R z y ==> TC R z x) [sufficient2] by MESON_TAC [INV; TC_RULES];
     qed by RULE_INDUCT_TAC TC_INDUCT, sufficient2;
-    (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-    (R:?146644->?146644->bool)
-    (x':?146644)
-    (x:?146644)
-    ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-        ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-        (R:?146644->?146644->bool))
-        (x:?146644)
-        (x':?146644) [backward]
+    TC R x' x ==> TC (INV R) x x' [backward]
     proof
-      (forall (x:?146644) (y:?146644).
-           (R:?146644->?146644->bool) (x:?146644) (y:?146644)
-           ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-               ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-               (R:?146644->?146644->bool))
-               (y:?146644)
-               (x:?146644)) /\
-      (forall (x:?146644) (y:?146644) (z:?146644).
-           (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-           ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-           (R:?146644->?146644->bool))
-           (y:?146644)
-           (x:?146644) /\
-           (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-           ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-           (R:?146644->?146644->bool))
-           (z:?146644)
-           (y:?146644)
-           ==> (TC:(?146644->?146644->bool)->?146644->?146644->bool)
-               ((INV:(?146644->?146644->bool)->?146644->?146644->bool)
-               (R:?146644->?146644->bool))
-               (z:?146644)
-               (x:?146644)) [sufficient3] by MESON_TAC [INV; TC_RULES];
+      (forall x y. R x y ==> TC (INV R) y x) /\
+      (forall x y z. TC (INV R) y x /\ TC (INV R) z y ==> TC (INV R) z x) [sufficient3] by MESON_TAC [INV; TC_RULES];
     qed by RULE_INDUCT_TAC TC_INDUCT, sufficient3;
   qed by EQ_TAC, forward, backward;
 qed by REWRITE_TAC [FUN_EQ_THM; INV], sufficient;
@@ -1456,46 +1256,26 @@ qed by REWRITE_TAC [FUN_EQ_THM; INV], sufficient;
 
 let RSC_INV = Miz3_inline.prove
  (`RSC(INV R) = INV(RSC R)`,
-  ("@binding:Library/rstc.ml:634:4:RSC_INV:0", {miz|parameter R be ?146658->?146658->bool;
-(RSC:(?146658->?146658->bool)->?146658->?146658->bool)
-((INV:(?146658->?146658->bool)->?146658->?146658->bool)
-(R:?146658->?146658->bool)) =
-(INV:(?146658->?146658->bool)->?146658->?146658->bool)
-((RSC:(?146658->?146658->bool)->?146658->?146658->bool)
-(R:?146658->?146658->bool)) by REWRITE_TAC [RSC; RC_INV; SC_INV];
+  ("@binding:Library/rstc.ml:634:4:RSC_INV:0", {miz|parameter R be ?147781->?147781->bool;
+RSC (INV R) = INV (RSC R) by REWRITE_TAC [RSC; RC_INV; SC_INV];
 |miz}));;
 
 let RTC_INV = Miz3_inline.prove
  (`RTC(INV R) = INV(RTC R)`,
-  ("@binding:Library/rstc.ml:638:4:RTC_INV:0", {miz|parameter R be ?146672->?146672->bool;
-(RTC:(?146672->?146672->bool)->?146672->?146672->bool)
-((INV:(?146672->?146672->bool)->?146672->?146672->bool)
-(R:?146672->?146672->bool)) =
-(INV:(?146672->?146672->bool)->?146672->?146672->bool)
-((RTC:(?146672->?146672->bool)->?146672->?146672->bool)
-(R:?146672->?146672->bool)) by REWRITE_TAC [RTC; RC_INV; TC_INV];
+  ("@binding:Library/rstc.ml:638:4:RTC_INV:0", {miz|parameter R be ?147795->?147795->bool;
+RTC (INV R) = INV (RTC R) by REWRITE_TAC [RTC; RC_INV; TC_INV];
 |miz}));;
 
 let STC_INV = Miz3_inline.prove
  (`STC(INV R) = INV(STC R)`,
-  ("@binding:Library/rstc.ml:642:4:STC_INV:0", {miz|parameter R be ?146686->?146686->bool;
-(STC:(?146686->?146686->bool)->?146686->?146686->bool)
-((INV:(?146686->?146686->bool)->?146686->?146686->bool)
-(R:?146686->?146686->bool)) =
-(INV:(?146686->?146686->bool)->?146686->?146686->bool)
-((STC:(?146686->?146686->bool)->?146686->?146686->bool)
-(R:?146686->?146686->bool)) by REWRITE_TAC [STC; SC_INV; TC_INV];
+  ("@binding:Library/rstc.ml:642:4:STC_INV:0", {miz|parameter R be ?147809->?147809->bool;
+STC (INV R) = INV (STC R) by REWRITE_TAC [STC; SC_INV; TC_INV];
 |miz}));;
 
 let RSTC_INV = Miz3_inline.prove
  (`RSTC(INV R) = INV(RSTC R)`,
-  ("@binding:Library/rstc.ml:646:4:RSTC_INV:0", {miz|parameter R be ?146700->?146700->bool;
-(RSTC:(?146700->?146700->bool)->?146700->?146700->bool)
-((INV:(?146700->?146700->bool)->?146700->?146700->bool)
-(R:?146700->?146700->bool)) =
-(INV:(?146700->?146700->bool)->?146700->?146700->bool)
-((RSTC:(?146700->?146700->bool)->?146700->?146700->bool)
-(R:?146700->?146700->bool)) by REWRITE_TAC [RSTC; RC_INV; SC_INV; TC_INV];
+  ("@binding:Library/rstc.ml:646:4:RSTC_INV:0", {miz|parameter R be ?147823->?147823->bool;
+RSTC (INV R) = INV (RSTC R) by REWRITE_TAC [RSTC; RC_INV; SC_INV; TC_INV];
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

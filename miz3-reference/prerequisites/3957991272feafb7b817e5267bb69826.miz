@@ -1,3 +1,1 @@
-!(x:real) (y:real).
-    ~(real_lt:real->real->bool) (x:real) (y:real) =
-    (real_le:real->real->bool) (y:real) (x:real) [1] by REWRITE_TAC [real_lt];
+forall x y. ~(x < y) <=> y <= x by REWRITE_TAC [real_lt];

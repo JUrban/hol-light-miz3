@@ -148,9 +148,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [real_lt]),3;
 
 let REAL_NOT_LT = Miz3_inline.prove
  (`!x y. ~(x < y) <=> y <= x`,
-  ("@binding:realarith.ml:66:4:REAL_NOT_LT:0", {miz|!(x:real) (y:real).
-    ~(real_lt:real->real->bool) (x:real) (y:real) =
-    (real_le:real->real->bool) (y:real) (x:real) [1] by REWRITE_TAC [real_lt];
+  ("@binding:realarith.ml:66:4:REAL_NOT_LT:0", {miz|forall x y. ~(x < y) <=> y <= x by REWRITE_TAC [real_lt];
 |miz}));;
 
 let REAL_SUB_0 = Miz3_inline.prove

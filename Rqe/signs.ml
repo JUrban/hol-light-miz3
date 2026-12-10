@@ -29,28 +29,13 @@ let FINDSIGN =
    (`r (a * b * p) (&0) ==> (a * b = &1) ==> r p (&0)`,
     ("@binding:Rqe/signs.ml:28:12:__miz3_local_757:0", {miz|parameter a b p be real;
 parameter r be real->real->bool;
-(r:real->real->bool)
-((real_mul:real->real->real) (a:real)
-((real_mul:real->real->real) (b:real) (p:real)))
-((real_of_num:num->real)0)
-==> (real_mul:real->real->real) (a:real) (b:real) =
-    (real_of_num:num->real)1
-==> (r:real->real->bool) (p:real) ((real_of_num:num->real)0) [1]
+r (a * b * p) (&0) ==> a * b = &1 ==> r p (&0)
 proof
-  (real_mul:real->real->real) (a:real) (b:real) =
-  (real_of_num:num->real)1
-  ==> (r:real->real->bool)
-      ((real_mul:real->real->real) (a:real)
-      ((real_mul:real->real->real) (b:real) (p:real)))
-      ((real_of_num:num->real)0)
-  ==> (r:real->real->bool) (p:real) ((real_of_num:num->real)0) [2]
-  proof
-    assume (real_mul:real->real->real) (a:real) (b:real) =
-           (real_of_num:num->real)1 [3];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [REAL_MUL_ASSOC; REAL_MUL_LID]),3;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> then_ DISCH_TAC (MP_TAC th))),2;
+  now [sufficient]
+    assume a * b = &1 [hyp];
+    thus r (a * b * p) (&0) ==> r p (&0) by ASM_REWRITE_TAC [REAL_MUL_ASSOC; REAL_MUL_LID], hyp;
+  end;
+qed by DISCH_THEN (fun th -> then_ DISCH_TAC (MP_TAC th)), sufficient;
 |miz})) in
   let rec FINDSIGN vars sgns p =
   try

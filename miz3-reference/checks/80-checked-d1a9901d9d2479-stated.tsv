@@ -1,0 +1,5 @@
+@binding:Tutorial/Inductive_definitions.ml:25:4:MOVE_INVARIANT:0	checked
+@binding:Tutorial/Inductive_definitions.ml:29:4:REACHABLE_INVARIANT:0	checked
+@binding:Tutorial/Inductive_definitions.ml:33:4:IMPOSSIBILITY_B:0	checked
+@binding:Tutorial/Inductive_definitions.ml:75:4:INDUCTIVE_INVARIANT:0	checked
+@binding:Tutorial/Inductive_definitions.ml:86:4:MUTEX:0	checked

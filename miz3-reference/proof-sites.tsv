@@ -18447,7 +18447,7 @@ Logic/lpo.ml	3109	4563	WF_MINIMAL_DCHAIN	checked call	@binding:Logic/lpo.ml:71:4
 Logic/lpo.ml	4835	5335	SEQUENCE_SUBSEQUENCE	checked call	@binding:Logic/lpo.ml:105:4:SEQUENCE_SUBSEQUENCE:0
 Logic/lpo.ml	5370	6329	SEQUENCE_PARTITION_LEMMA	checked call	@binding:Logic/lpo.ml:116:4:SEQUENCE_PARTITION_LEMMA:0
 Logic/lpo.ml	6596	7176	termsize_EXISTS	checked call	@binding:Logic/lpo.ml:140:4:termsize_EXISTS:0
-Logic/lpo.ml	7735	7983	LEX	original call retained	
+Logic/lpo.ml	7735	7983	LEX	checked call	@binding:Logic/lpo.ml:167:4:LEX:0
 Logic/lpo.ml	8004	8235	LEX_LENGTH	checked call	@binding:Logic/lpo.ml:175:4:LEX_LENGTH:0
 Logic/lpo.ml	8254	8583	MONO_LEX	checked call	@binding:Logic/lpo.ml:182:4:MONO_LEX:0
 Logic/lpo.ml	8664	8917	LEX_MAP	checked call	@binding:Logic/lpo.ml:192:4:LEX_MAP:0
@@ -18553,8 +18553,8 @@ Logic/prenex.ml	8612	8798	SIZE_FORMSUBST	checked call	@binding:Logic/prenex.ml:1
 Logic/prenex.ml	9416	9628	PRENEX_DISTINCT	checked call	@binding:Logic/prenex.ml:216:4:PRENEX_DISTINCT:0
 Logic/prenex.ml	9643	10214	PPAT	checked call	@binding:Logic/prenex.ml:222:4:PPAT:0
 Logic/prenex.ml	10233	10424	SIZE_REC	checked call	@binding:Logic/prenex.ml:234:4:SIZE_REC:0
-Logic/prenex.ml	10457	13107	PRENEX_RIGHT_EXISTENCE	original call retained	
-Logic/prenex.ml	13219	15908	PRENEX_LEFT_EXISTENCE	original call retained	
+Logic/prenex.ml	10457	13107	PRENEX_RIGHT_EXISTENCE	checked call	@binding:Logic/prenex.ml:240:4:PRENEX_RIGHT_EXISTENCE:0
+Logic/prenex.ml	13219	15908	PRENEX_LEFT_EXISTENCE	checked call	@binding:Logic/prenex.ml:293:4:PRENEX_LEFT_EXISTENCE:0
 Logic/prenex.ml	16481	18124	PRENEX_RIGHT_FORALL	checked call	@binding:Logic/prenex.ml:357:4:PRENEX_RIGHT_FORALL:0
 Logic/prenex.ml	18154	19872	PRENEX_RIGHT_EXISTS	checked call	@binding:Logic/prenex.ml:392:4:PRENEX_RIGHT_EXISTS:0
 Logic/prenex.ml	19904	20087	PRENEX_DUALITY_LEMMAS	checked call	@binding:Logic/prenex.ml:429:4:PRENEX_DUALITY_LEMMAS:0
@@ -18735,7 +18735,7 @@ Logic/unif.ml	14667	15302	loopcheck	checked call	@binding:Logic/unif.ml:311:4:lo
 Logic/unif.ml	15563	16621	LOOPCHECK	checked call	@binding:Logic/unif.ml:329:4:LOOPCHECK:0
 Logic/unif.ml	17004	17462	SOLVE_EXISTS	checked call	@binding:Logic/unif.ml:359:4:SOLVE_EXISTS:0
 Logic/unif.ml	17297	17402	SOLVE_EXISTS/lemma	within a checked replacement	@binding:Logic/unif.ml:359:4:SOLVE_EXISTS:0
-Logic/unif.ml	17607	17923	SOLVE	original call retained	
+Logic/unif.ml	17607	17923	SOLVE	checked call	@binding:Logic/unif.ml:375:4:SOLVE:0
 Logic/unif.ml	18558	19569	SOLVE_PRESERVES_LOOPFREE_LEMMA	checked call	@binding:Logic/unif.ml:395:4:SOLVE_PRESERVES_LOOPFREE_LEMMA:0
 Logic/unif.ml	19604	19752	SOLVE_PRESERVES_LOOPFREE	checked call	@binding:Logic/unif.ml:413:4:SOLVE_PRESERVES_LOOPFREE:0
 Logic/unif.ml	20038	20238	SOLVE_PRESERVES_CONFLICTFREE_LEMMA	checked call	@binding:Logic/unif.ml:421:4:SOLVE_PRESERVES_CONFLICTFREE_LEMMA:0
@@ -38724,23 +38724,23 @@ Rqe/testform_thms.ml	6100	6232	gt_le_thm	checked call	@binding:Rqe/testform_thms
 Rqe/testform_thms.ml	6330	6462	lt_ge_thm	checked call	@binding:Rqe/testform_thms.ml:167:4:lt_ge_thm:0
 Rqe/testform_thms.ml	6482	6623	eq_ge_thm	checked call	@binding:Rqe/testform_thms.ml:171:4:eq_ge_thm:0
 Rqe/testform_thms.ml	6643	6784	gt_ge_thm	checked call	@binding:Rqe/testform_thms.ml:175:4:gt_ge_thm:0
-Rqe/work_thms.ml	6144	6184	ALL2_HD	original call retained	
-Rqe/work_thms.ml	6616	6656	ALL2_TL	original call retained	
+Rqe/work_thms.ml	6144	6184	ALL2_HD	within a checked replacement	@binding:Rqe/work_thms.ml:222:4:ALL2_HD:0
+Rqe/work_thms.ml	6616	6656	ALL2_TL	within a checked replacement	@binding:Rqe/work_thms.ml:243:4:ALL2_TL:0
 Rqe/work_thms.ml	24608	24649	LENGTH_N/n_nz	original call retained	
 Rqe/work_thms.ml	24766	24817	LENGTH_N/n_suc	original call retained	
 Rqe/work_thms.ml	25357	25459	LENGTH_N/right	original call retained	
-Rqe/work_thms.ml	188070	188130	INFIN_SING_POS_POS	original call retained	
-Rqe/work_thms.ml	188234	188288	INFIN_SING_POS_POS	original call retained	
-Rqe/work_thms.ml	189052	189112	INFIN_SING_POS_NEG	original call retained	
-Rqe/work_thms.ml	189216	189270	INFIN_SING_POS_NEG	original call retained	
-Rqe/work_thms.ml	190034	190094	INFIN_SING_NEG_POS	original call retained	
-Rqe/work_thms.ml	190198	190252	INFIN_SING_NEG_POS	original call retained	
-Rqe/work_thms.ml	191016	191076	INFIN_SING_NEG_NEG	original call retained	
-Rqe/work_thms.ml	191180	191234	INFIN_SING_NEG_NEG	original call retained	
+Rqe/work_thms.ml	188070	188130	INFIN_SING_POS_POS	within a checked replacement	@binding:Rqe/work_thms.ml:5106:4:INFIN_SING_POS_POS:0
+Rqe/work_thms.ml	188234	188288	INFIN_SING_POS_POS	within a checked replacement	@binding:Rqe/work_thms.ml:5106:4:INFIN_SING_POS_POS:0
+Rqe/work_thms.ml	189052	189112	INFIN_SING_POS_NEG	within a checked replacement	@binding:Rqe/work_thms.ml:5137:4:INFIN_SING_POS_NEG:0
+Rqe/work_thms.ml	189216	189270	INFIN_SING_POS_NEG	within a checked replacement	@binding:Rqe/work_thms.ml:5137:4:INFIN_SING_POS_NEG:0
+Rqe/work_thms.ml	190034	190094	INFIN_SING_NEG_POS	within a checked replacement	@binding:Rqe/work_thms.ml:5168:4:INFIN_SING_NEG_POS:0
+Rqe/work_thms.ml	190198	190252	INFIN_SING_NEG_POS	within a checked replacement	@binding:Rqe/work_thms.ml:5168:4:INFIN_SING_NEG_POS:0
+Rqe/work_thms.ml	191016	191076	INFIN_SING_NEG_NEG	within a checked replacement	@binding:Rqe/work_thms.ml:5199:4:INFIN_SING_NEG_NEG:0
+Rqe/work_thms.ml	191180	191234	INFIN_SING_NEG_NEG	within a checked replacement	@binding:Rqe/work_thms.ml:5199:4:INFIN_SING_NEG_NEG:0
 TacticTrace/examples/conv.ml	396	481	thm	checked call	@binding:TacticTrace/examples/conv.ml:10:4:thm:0
 TacticTrace/examples/conv.ml	527	564	thm3	checked call	@binding:TacticTrace/examples/conv.ml:12:4:thm3:0
 TacticTrace/examples/tactic.ml	257	370	thm	checked call	@binding:TacticTrace/examples/tactic.ml:10:4:thm:0
-Tutorial/Changing_proof_style.ml	992	1848	NSQRT_2	original call retained	
+Tutorial/Changing_proof_style.ml	992	1848	NSQRT_2	checked call	@binding:Tutorial/Changing_proof_style.ml:35:4:NSQRT_2:0
 Tutorial/Custom_tactics.ml	1754	1818	SQRT_2_POW	original call retained	
 Tutorial/Custom_tactics.ml	1915	2075	PROVE_NONTRIVIAL	original call retained	
 Tutorial/Custom_tactics.ml	2169	2327	PROVE_ORTHOGONAL	original call retained	
@@ -38777,17 +38777,17 @@ Tutorial/HOL_as_a_functional_programming_language.ml	3402	3546	HOLDS_NORM	origin
 Tutorial/HOL_as_a_functional_programming_language.ml	3926	4810	NORMALIZED_TAUT	original call retained	
 Tutorial/HOL_as_a_functional_programming_language.ml	4830	4949	TAUTOLOGY	original call retained	
 Tutorial/HOL_as_a_functional_programming_language.ml	4970	5493	HOLDS_BACK	original call retained	
-Tutorial/Inductive_datatypes.ml	812	1066	ON_CLAUSES	original call retained	
-Tutorial/Inductive_datatypes.ml	1089	1274	FORALL_POINT	original call retained	
-Tutorial/Inductive_datatypes.ml	1296	1473	FORALL_LINE	original call retained	
-Tutorial/Inductive_datatypes.ml	1496	1739	EXISTS_POINT	original call retained	
-Tutorial/Inductive_datatypes.ml	1761	1996	EXISTS_LINE	original call retained	
+Tutorial/Inductive_datatypes.ml	812	1066	ON_CLAUSES	checked call	@binding:Tutorial/Inductive_datatypes.ml:25:4:ON_CLAUSES:0
+Tutorial/Inductive_datatypes.ml	1089	1274	FORALL_POINT	checked call	@binding:Tutorial/Inductive_datatypes.ml:32:4:FORALL_POINT:0
+Tutorial/Inductive_datatypes.ml	1296	1473	FORALL_LINE	checked call	@binding:Tutorial/Inductive_datatypes.ml:37:4:FORALL_LINE:0
+Tutorial/Inductive_datatypes.ml	1496	1739	EXISTS_POINT	checked call	@binding:Tutorial/Inductive_datatypes.ml:42:4:EXISTS_POINT:0
+Tutorial/Inductive_datatypes.ml	1761	1996	EXISTS_LINE	checked call	@binding:Tutorial/Inductive_datatypes.ml:48:4:EXISTS_LINE:0
 Tutorial/Inductive_datatypes.ml	2242	2260	FANO_RULE	original call retained	
-Tutorial/Inductive_definitions.ml	1082	1225	MOVE_INVARIANT	original call retained	
-Tutorial/Inductive_definitions.ml	1255	1390	REACHABLE_INVARIANT	original call retained	
-Tutorial/Inductive_definitions.ml	1416	1982	IMPOSSIBILITY_B	original call retained	
-Tutorial/Inductive_definitions.ml	3323	3707	INDUCTIVE_INVARIANT	original call retained	
-Tutorial/Inductive_definitions.ml	3723	3929	MUTEX	original call retained	
+Tutorial/Inductive_definitions.ml	1082	1225	MOVE_INVARIANT	checked call	@binding:Tutorial/Inductive_definitions.ml:25:4:MOVE_INVARIANT:0
+Tutorial/Inductive_definitions.ml	1255	1390	REACHABLE_INVARIANT	checked call	@binding:Tutorial/Inductive_definitions.ml:29:4:REACHABLE_INVARIANT:0
+Tutorial/Inductive_definitions.ml	1416	1982	IMPOSSIBILITY_B	checked call	@binding:Tutorial/Inductive_definitions.ml:33:4:IMPOSSIBILITY_B:0
+Tutorial/Inductive_definitions.ml	3323	3707	INDUCTIVE_INVARIANT	checked call	@binding:Tutorial/Inductive_definitions.ml:75:4:INDUCTIVE_INVARIANT:0
+Tutorial/Inductive_definitions.ml	3723	3929	MUTEX	checked call	@binding:Tutorial/Inductive_definitions.ml:86:4:MUTEX:0
 Tutorial/Linking_external_tools.ml	3837	4520	SIN_N_CLAUSES	original call retained	
 Tutorial/Linking_external_tools.ml	5027	5078	ANTIDERIV_CONV/th2	original call retained	
 Tutorial/Linking_external_tools.ml	5265	5368	FCT1_WEAK	original call retained	
@@ -38863,7 +38863,7 @@ Tutorial/Vectors.ml	1636	1785	VECTOR_ZERO	original call retained
 Tutorial/Vectors.ml	1813	1966	ORTHOGONAL_VECTOR	original call retained	
 Tutorial/Vectors.ml	2387	2405	VEC3_RULE	original call retained	
 Tutorial/Vectors.ml	3244	3576	NORMAL_EXISTS	original call retained	
-Tutorial/Wellfounded_induction.ml	14	574	NSQRT_2	original call retained	
+Tutorial/Wellfounded_induction.ml	14	574	NSQRT_2	checked call	@binding:Tutorial/Wellfounded_induction.ml:1:4:NSQRT_2:0
 Tutorial/all.ml	3478	3687	trivial	original call retained	
 Tutorial/all.ml	3705	3899	trivial	original call retained	
 Tutorial/all.ml	3917	4107	trivial	original call retained	

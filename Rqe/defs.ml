@@ -12,10 +12,35 @@ let sign_INDUCT,sign_RECURSION = define_type
 let SIGN_CASES = prove_by_refinement(
   `!s. (s = Pos) \/ (s = Neg) \/ (s = Zero) \/ (s = Nonzero) \/ (s = Unknown)`,
 (* {{{ Proof *)
-[
-  MATCH_MP_TAC sign_INDUCT;
-  REWRITE_TAC[];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/defs.ml:12:4:SIGN_CASES:0", {miz|forall s. s = Pos \/ s = Neg \/ s = Zero \/ s = Nonzero \/ s = Unknown
+proof
+  (Zero = Pos \/
+   Zero = Neg \/
+   Zero = Zero \/
+   Zero = Nonzero \/
+   Zero = Unknown) /\
+  (Pos = Pos \/
+   Pos = Neg \/
+   Pos = Zero \/
+   Pos = Nonzero \/
+   Pos = Unknown) /\
+  (Neg = Pos \/
+   Neg = Neg \/
+   Neg = Zero \/
+   Neg = Nonzero \/
+   Neg = Unknown) /\
+  (Nonzero = Pos \/
+   Nonzero = Neg \/
+   Nonzero = Zero \/
+   Nonzero = Nonzero \/
+   Nonzero = Unknown) /\
+  (Unknown = Pos \/
+   Unknown = Neg \/
+   Unknown = Zero \/
+   Unknown = Nonzero \/
+   Unknown = Unknown) [sufficient] by REWRITE_TAC [];
+qed by MATCH_MP_TAC sign_INDUCT, sufficient;
+|miz}))]);;
 (* }}} *)
 
 let szero_tm,spos_tm,sneg_tm,snonz_tm,sunk_tm = `Zero`,`Pos`,`Neg`,`Nonzero`,`Unknown`;;

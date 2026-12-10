@@ -1962,13 +1962,20 @@ let LEX_DEF = new_recursive_definition list_RECURSION
         else if h << HD l then LENGTH t = LENGTH(TL l)
         else (h = HD l) /\ LEX(<<) t (TL l))`;;
 
-let LEX = prove
+let LEX = Miz3_inline.prove
  (`(LEX(<<) [] l <=> F) /\
    (LEX(<<) (CONS h1 t1) [] <=> F) /\
    (LEX(<<) (CONS h1 t1) (CONS h2 t2) <=>
         if h1 << h2 then LENGTH t1 = LENGTH t2
         else (h1 = h2) /\ LEX(<<) t1 t2)`,
-  REWRITE_TAC[LEX_DEF; NOT_CONS_NIL; HD; TL]);;
+  ("@binding:Logic/lpo.ml:167:4:LEX:0", {miz|parameter l t1 t2 be (?252424)list;
+parameter h1 h2 be ?252424;
+parameter << be ?252424->?252424->bool;
+(LEX (<<) [] l <=> false) /\
+(LEX (<<) (CONS h1 t1) [] <=> false) /\
+(LEX (<<) (CONS h1 t1) (CONS h2 t2) <=>
+ (if h1 << h2 then LENGTH t1 = LENGTH t2 else h1 = h2 /\ LEX (<<) t1 t2)) by REWRITE_TAC [LEX_DEF; NOT_CONS_NIL; HD; TL];
+|miz}));;
 
 let LEX_LENGTH = Miz3_inline.prove
  (`!l1 l2 R. LEX(R) l1 l2 ==> (LENGTH l1 = LENGTH l2)`,

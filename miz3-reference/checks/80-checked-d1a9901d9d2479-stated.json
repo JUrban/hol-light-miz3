@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Tutorial/Inductive_definitions.ml": "f648f0769fef07e8e8bd0581506da13bd97b359f3d92de6e97d7ea124841c46a"
+  },
+  "loads": [
+    "Tutorial/Inductive_definitions.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

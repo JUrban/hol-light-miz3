@@ -1,9 +1,0 @@
-{
-  "files": {
-    "Library/rstc.ml": "25a9ac82465777f0b2a1d25ad9166366196608dea39f130e7a3c7647e7f2b79d"
-  },
-  "loads": [
-    "Library/rstc.ml"
-  ],
-  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
-}

@@ -1,0 +1,9 @@
+@binding:Tutorial/Inductive_datatypes.ml:25:4:ON_CLAUSES:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:32:4:FORALL_POINT:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:37:4:FORALL_LINE:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:42:4:EXISTS_POINT:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:48:4:EXISTS_LINE:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:63:4:AXIOM_1:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:67:4:AXIOM_2:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:70:4:AXIOM_3:0	checked
+@binding:Tutorial/Inductive_datatypes.ml:74:4:AXIOM_4:0	checked
