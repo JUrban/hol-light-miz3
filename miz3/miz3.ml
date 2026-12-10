@@ -169,13 +169,23 @@ let unident' s =
    Only the former has the grammar "let <names> be <type>". Preserve the
    HOL token until the HOL parser receives the term. *)
 let lex2 s =
-  let declaration rest =
-    try ignore ((many ident' ++ a' "be") rest); true with Noparse -> false in
+  let rec declaration names = function
+    | ((_,Resword "be",_) as be)::rest when names<>[] -> Some(List.rev names,be,rest)
+    | ((_,Ident _,_) as tok)::rest -> declaration (tok::names) rest
+    | (x,Resword w,y)::rest when mem w mizar_words ->
+        declaration ((x,Ident w,y)::names) rest
+    | _ -> None in
   let rec mark = function
-    | (x,Resword w,y)::((_,(Ident ":" | Resword ":"),_)::_ as rest)
+    | ((_,Ident "parameter",_) as tok)::rest ->
+        (match declaration [] rest with
+         | Some(names,be,more) -> tok::(names @ (be::mark more))
+         | None -> tok::mark rest)
+    | (x,Resword w,y)::((_,(Ident ":" | Resword ":" | Ident ":?" | Resword ":?"),_)::_ as rest)
         when mem w mizar_words -> (x,Ident w,y)::mark rest
-    | (x,Resword "let",y)::rest when not (declaration rest) ->
-        (x,Ident "let",y)::mark rest
+    | ((x,Resword "let",y) as tok)::rest ->
+        (match declaration [] rest with
+         | Some(names,be,more) -> tok::(names @ (be::mark more))
+         | None -> (x,Ident "let",y)::mark rest)
     | tok::rest -> tok::mark rest | [] -> [] in
   mark (lex1 (explode s));;
 
@@ -899,7 +909,7 @@ let miz3_printable_term tm =
         (match n.[0] with 'a'..'z' | 'A'..'Z' | '_' -> true | _ -> false) &&
         (try lex (explode n) = [Ident n] with Failure _ | Noparse -> false)
         then n else "v" in
-      let name = fresh base in
+      let name = fresh (if mem base mizar_words then base ^ "'" else base) in
       let v' = if name=n then v else mk_var(name,ty) in
       let b' = walk ((v,v')::bound) b in
       if v' == v && b' == b then t else mk_abs(v',b')
@@ -937,7 +947,7 @@ let miz3_explicit_term fmt tm =
 (* An importer can require printed claims to parse both in the final reader
    and at their original source position. Ordinary Miz3 uses one grammar. *)
 let miz3_second_parse : ((unit -> bool) -> bool) option ref = ref None;;
-let string_of_term1 =
+let string_of_term1,miz3_compact_term1 =
   let render = print_to_string1 pp_print_term
   and explicit = print_to_string1 miz3_explicit_term in
   (* HOL's comprehension syntax invents a new binder on every parse.
@@ -956,9 +966,8 @@ let string_of_term1 =
         let f,x = dest_comb t and g,y = dest_comb u in walk f g && walk x y
       else true in
     original = parsed || walk original parsed in
-  fun prefix width tm ->
+  let format compact prefix width tm =
     let t = miz3_printable_term tm in
-    let text = render prefix width t in
     let roundtrip s () = try
       let tokens = lex2 s in
       let err,reparsed = term_of_hol false (frees t) tokens in
@@ -967,18 +976,65 @@ let string_of_term1 =
       with _ -> false in
     let matches s = roundtrip s () && match !miz3_second_parse with
       | None -> true | Some also -> also (roundtrip s) in
-    if matches text then text else
-    let typed = "(" ^ text ^ " :" ^ string_of_type (type_of t) ^ ")" in
-    if matches typed then typed else
-    let full = explicit prefix width t in
-    if matches full then full else
-    (* An explicitly typed occurrence of a bound variable named F can
-       resolve to HOL's Boolean constant before its point type is inferred.
-       Preserve the original binder and try HOL's ordinary inference first. *)
+    let conventional () =
+      let text = render prefix width t in
+      if matches text then text else
+      let typed = "(" ^ text ^ " :" ^ string_of_type (type_of t) ^ ")" in
+      if matches typed then typed else
+      let full = explicit prefix width t in
+      if matches full then full else
+      (* An explicitly typed occurrence of a bound variable named F can
+         resolve to HOL's Boolean constant before its point type is inferred.
+         Preserve the original binder and try HOL's ordinary inference first. *)
+      let previous = !print_types_of_subterms in
+      let inferred = Fun.protect ~finally:(fun () -> print_types_of_subterms := previous)
+        (fun () -> print_types_of_subterms := 1; render prefix width t) in
+      if matches inferred then inferred else full in
+    if not compact then conventional () else
+    (* Use ordinary notation with binding types supplied by the Miz3 scope.
+       Some closed subterms (e.g. the empty list or empty set) still need a
+       type. Try annotations on polymorphic atoms and keep them only when
+       the same exact term reparses under every requested grammar. *)
     let previous = !print_types_of_subterms in
-    let inferred = Fun.protect ~finally:(fun () -> print_types_of_subterms := previous)
-      (fun () -> print_types_of_subterms := 1; render prefix width t) in
-    if matches inferred then inferred else full;;
+    let short = Fun.protect ~finally:(fun () -> print_types_of_subterms := previous)
+      (fun () ->
+        print_types_of_subterms := 0;
+        let plain = render prefix width t in
+        if matches plain then Some plain else
+        let needs_type u =
+          if is_var u then tyvars(type_of u)<>[] || mem (fst(dest_var u)) mizar_words
+          else if is_const u then tyvars(get_const_type(fst(dest_const u)))<>[]
+          else if is_comb u && not(can dest_fun_ty (type_of u)) then
+            let head,arg=dest_comb u in
+            is_const head && is_numeral arg &&
+            List.exists (fun (symbol,(name,_)) -> name=fst(dest_const head) && symbol<>name) !the_interface
+          else false in
+        let atoms = find_terms needs_type t in
+        if atoms=[] || List.length atoms>12 then None else
+        let annotate atoms =
+          let names = List.map (fun u -> u,"(" ^ String.trim(render "" 0 u) ^
+            " :" ^ string_of_type(type_of u) ^ ")") atoms in
+          let printer fmt u = match List.assoc_opt u names with
+            | Some text -> Format.pp_print_string fmt text
+            | None -> failwith "unannotated atom" in
+          let key="miz3 scoped type annotations" in
+          install_user_printer(key,printer);
+          Fun.protect ~finally:(fun () -> delete_user_printer key)
+            (fun () -> render prefix width t) in
+        let choose atoms =
+          let text=annotate atoms in
+          if not(matches text) then None else
+          let _,best=List.fold_left (fun (kept,best) atom ->
+            let rest=List.filter ((<>) atom) kept in
+            let candidate=annotate rest in
+            if matches candidate then rest,candidate else kept,best) (atoms,text) atoms in
+          Some best in
+        let data=List.filter (fun u -> not(can dest_fun_ty (type_of u))) atoms in
+        match choose data with Some text -> Some text
+        | None when List.length data<List.length atoms -> choose atoms
+        | None -> None) in
+    match short with Some text -> text | None -> conventional () in
+  format false,format true;;
 let string_of_type1 = print_to_string1 pp_print_type;;
 
 let string_of_substep prefix substep =

@@ -117,7 +117,7 @@ def proof_constructor(source, start, stop):
         if depth:
             if source[i:i+2]==b'*)': depth-=1;i+=2
             else:i+=1
-        elif match:=re.match(rb'(prove_thm|TAC_PROOF|prove)\b',source[i:stop]):
+        elif match:=re.match(rb'(prove_by_refinement|prove_thm|TAC_PROOF|prove)\b',source[i:stop]):
             return i,match[1]
         elif source[i:i+4]==b'time':i+=4
         elif source[i] in b' \t\r\n()':i+=1
@@ -132,7 +132,7 @@ def prove_head(source, start, stop):
     return head
 
 
-def generate(root,out,spans,proofs):
+def generate(root,out,spans,proofs,*,previous_tree=None):
     byfile=defaultdict(dict)
     for ident,proof in proofs.items():
         path,line,column,name,occurrence=ident.removeprefix('@binding:').rsplit(':',4)
@@ -196,6 +196,8 @@ def generate(root,out,spans,proofs):
                         a=head
                     else:
                         new=b'(Miz3_inline.tactic '+new+b')'
+                        if constructor==b'prove_by_refinement':
+                            new=b'['+new+b']'
                 ids=[entries[n][0] for n in bound]
                 if not 0<=start<=a<b<=stop<=len(original): raise ValueError((path,ids,a,b))
                 edits.append((a,b,new,ids))
@@ -213,7 +215,12 @@ def generate(root,out,spans,proofs):
                     maps[-1]['observed_sequent_sha256']=sorted(proofs[i][5])
             included.update(ids); cursor=b
         dest.extend(original[cursor:])
-        target=out/path; target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(dest)
+        target=out/path; target.parent.mkdir(parents=True,exist_ok=True)
+        prior=previous_tree/path if previous_tree is not None else None
+        if prior is not None and prior.is_file() and not target.exists() and prior.read_bytes()==dest:
+            target.hardlink_to(prior)
+        else:
+            target.write_bytes(dest)
     receipts=out/'miz3-reference';receipts.mkdir(exist_ok=True)
     (receipts/'revision.txt').write_bytes(subprocess.check_output(['git','-C',root,'rev-parse','HEAD']))
     (receipts/'correspondence.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in maps))

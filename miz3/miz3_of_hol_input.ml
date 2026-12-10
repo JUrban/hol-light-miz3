@@ -8,6 +8,8 @@ needs "miz3/miz3_source_expression.ml";;
 
 module Miz3_input_values = struct
   let result : (term * script_step list) option ref = ref None
+  let refinements : (term * script_step list list) option ref = ref None
+  let store_refinements goal steps = refinements := Some(goal,steps)
   let exception_text : string option ref = ref None
   let protect f = try f () with ex ->
     exception_text := Some (Printexc.to_string ex); raise ex
@@ -321,8 +323,8 @@ module Miz3_hol_input = struct
     Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source;
       check_reader := previous) f
 
-  let execute expression =
-    Miz3_input_values.result := None;
+  let execute_into slot expression =
+    slot := None;
     Miz3_input_values.exception_text := None;
     let buf = Buffer.create 200 in
     let fmt = Format.formatter_of_buffer buf in
@@ -330,10 +332,12 @@ module Miz3_hol_input = struct
       [Exp.fun_ Nolabel None (Pat.any ()) expression] in
     let ok = Toploop.execute_phrase false fmt (Ptop_def [Str.eval expression]) in
     Format.pp_print_flush fmt ();
-    match ok,!Miz3_input_values.result with
-    | true,Some x -> Miz3_input_values.result := None; x
+    match ok,!slot with
+    | true,Some x -> slot := None; x
     | _ -> failwith ("Miz3 HOL input compilation: " ^
         Option.value !Miz3_input_values.exception_text ~default:(Buffer.contents buf))
+
+  let execute expression = execute_into Miz3_input_values.result expression
 
   let tree goal steps =
     let t = prooftree_of_script ([],goal) steps in
@@ -365,13 +369,13 @@ module Miz3_hol_input = struct
         print_types_of_subterms := types; miz3_second_parse := second)
       (fun () -> step_of_prooftree "" 1 [] t)
   let on_structured_fallback = ref (fun (_:string) -> ())
-  let tactic_sketch tree =
+  let tactic_sketch ?(fallback="tactic") tree =
     let checked render=Miz3_readable.checked !check_reader render tree in
     match checked Miz3_readable_list.generate with
     | Ok step -> Sketch("readable-list-induction",step)
     | Result.Error _ -> match checked Miz3_readable.generate with
       | Ok step -> Sketch(Miz3_readable.presentation tree,step)
-      | Result.Error reason -> !on_structured_fallback reason; Sketch("tactic",finish tree)
+      | Result.Error reason -> !on_structured_fallback reason; Sketch(fallback,finish tree)
 
   let shared = Hashtbl.create 16
 
@@ -425,6 +429,41 @@ module Miz3_hol_input = struct
     ignore(miz3_invented_inst goal expected);
     Sketch("readable proof",finish (tree expected steps))
 
+  (* Both interactive e and prove_by_refinement focus the first pending goal.
+     A command can itself contain THEN or THENL; visit its open leaves in HOL
+     order before continuing with any older sibling. *)
+  let first_goal_tree expected commands =
+    let pending = ref commands in
+    let rec fill = function
+      | Prooftree(g,t,children) -> Prooftree(g,t,List.map fill children)
+      | Open_goal g -> match !pending with
+          | step::rest -> pending := rest; fill (prooftree_of_script g step)
+          | [] -> failwith "refinement script left an open HOL goal" in
+    let proof = fill (Open_goal ([],expected)) in
+    if !pending<>[] then failwith "extra tactics after the refinement goal closed";
+    proof
+
+  let rec scopes e scope printed = match e.pexp_desc with
+    | Pexp_let(r,bs,body) ->
+        let wrap x = {e with pexp_desc=Pexp_let(r,bs,x)} in
+        scopes body (fun x -> scope(wrap x)) (fun x -> printed(if uses bs x then wrap x else x))
+    | _ -> e,scope,printed
+
+  let refinement_theorem directory expected scope printed goal tactics =
+    let tactics,list_scope,printed = scopes tactics Fun.id printed in
+    let entries = match list_items tactics with
+      | Some entries -> entries | None -> failwith "expected a literal HOL refinement list" in
+    let label = ident "LABEL_ALL_TAC" in
+    let after = if directory="Jordan" then
+      call (ident "then_") [call (ident "!") [ident "EVERY_STEP_TAC"];label]
+      else label in
+    let entry e = call (ident "@") [script printed e;
+      Exp.ifthenelse (call (ident "!") [ident "labels_flag"]) (script Fun.id after) (Some(list []))] in
+    let tm,steps = execute_into Miz3_input_values.refinements
+      (scope (call (helper "store_refinements") [goal;list_scope (list (List.map entry entries))])) in
+    ignore(miz3_invented_inst tm expected);
+    tactic_sketch (first_goal_tree expected steps)
+
   let interactive_theorem file expected expression =
     let dummy = call (ident "concl") [ident "TRUTH"] in
     let compile command =
@@ -452,17 +491,8 @@ module Miz3_hol_input = struct
     | Pexp_tuple (start::steps) ->
         let tm,_ = compile start in
         ignore(miz3_invented_inst tm expected);
-        let commands = ref (List.map (fun e -> snd(compile e)) steps) in
-        (* HOL's e refines the first pending goal. Fill the open leaves of
-           Wiedijk's tree in that same order, including within a THENL. *)
-        let rec fill = function
-          | Prooftree(g,t,children) -> Prooftree(g,t,List.map fill children)
-          | Open_goal g -> (match !commands with
-              | step::rest -> commands:=rest; fill (prooftree_of_script g step)
-              | [] -> failwith "interactive transcript left an open HOL goal") in
-        let proof = fill (Open_goal ([],expected)) in
-        if !commands<>[] then failwith "extra tactics after the interactive goal closed";
-        Sketch("interactive proof",finish proof)
+        let commands = List.map (fun e -> snd(compile e)) steps in
+        tactic_sketch ~fallback:"interactive proof" (first_goal_tree expected commands)
     | _ -> failwith "missing interactive HOL transcript"
 
   (* For a literal tuple of named proofs, use the code for the selected
@@ -521,11 +551,6 @@ module Miz3_hol_input = struct
     | Some head -> Declaration(head,text rhs)
     | None ->
       let rhs = tuple_component b rhs in
-      let rec scopes e scope printed = match e.pexp_desc with
-        | Pexp_let(r,bs,body) ->
-            let wrap x = {e with pexp_desc=Pexp_let(r,bs,x)} in
-            scopes body (fun x -> scope(wrap x)) (fun x -> printed(if uses bs x then wrap x else x))
-        | _ -> e,scope,printed in
       let body,scope,printed = scopes rhs Fun.id Fun.id in
       let conjuncts e i = match arguments e [] with
         | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};
@@ -556,6 +581,9 @@ module Miz3_hol_input = struct
     | "theorem",[argument] when readable_file -> readable_theorem file (concl stock) (scope argument)
     | "theorem",[quotation;steps] when Filename.basename(Filename.dirname file)="Mizarlight" ->
         mizarlight_theorem file (concl stock) quotation steps
+    | "prove_by_refinement",[{pexp_desc=Pexp_tuple [g;ts];_}]
+      when List.mem (Filename.basename(Filename.dirname file)) ["Rqe";"Jordan"] ->
+        refinement_theorem (Filename.basename(Filename.dirname file)) (concl stock) scope printed g ts
     | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;g];_};t];_}]
         when list_items asl=Some [] ->
         tactic_sketch (snd(proof ~expected:(concl stock) ~scope ~printed g t))

@@ -7,14 +7,17 @@ module Miz3_readable = struct
   let unsupported () = failwith "no structured presentation"
   let name = fst o dest_var
   let binder v = name v ^ ":" ^ string_of_type(type_of v)
-  let print tm = String.trim(string_of_term1 "" 0 tm)
-  let header tm =
-    let vs,body=strip_forall tm in
-    if vs=[] then print body else
-    "!" ^ String.concat " " (List.map (fun v -> "("^binder v^")") vs) ^
-    ". (" ^ print body ^ ")"
+  let print tm = String.trim(miz3_compact_term1 "" 0 tm)
   let claim tm =
     let s=print tm in if String.ends_with ~suffix:"]" s then "(" ^ s ^ ")" else s
+  let header tm =
+    let tm=miz3_printable_term tm in
+    let vs,body=strip_forall tm in
+    if vs=[] then claim body else
+    let typed="!" ^ String.concat " " (List.map (fun v -> "("^binder v^")") vs) ^
+      ". (" ^ print body ^ ")" in
+    let inferred=claim tm in
+    if String.length inferred<String.length typed then inferred else typed
   let let_vars vars = List.map (fun vs ->
     "let " ^ String.concat " " (List.map name vs) ^ " be " ^
     string_of_type(type_of(List.hd vs)) ^ ";") (miz3_group_vars vars)

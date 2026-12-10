@@ -24,6 +24,40 @@ let test_miz3_hol_import () =
      "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
      "arith.ml","LE_ADD2",["consider ";"take "];
      "sets.ml","LIST_OF_SET_SING",["[empty]";"[singleton]";"SELECT_UNIQUE"]];
+  let short tm forbidden =
+    let text=Miz3_readable.claim tm in
+    let err,reparsed=term_of_hol false (frees tm) (lex2 text) in
+    if err<>0 || not(aconv tm reparsed) || List.exists (fun bad ->
+      let n=String.length bad in
+      let rec scan i=i+n<=String.length text &&
+        (String.sub text i n=bad || scan(i+1)) in scan 0) forbidden
+    then failwith ("typed mathematical notation: " ^ text) in
+  short `LENGTH ([]:A list) = 0 <=> ([]:A list) = []` ["NIL";"NUMERAL";"LENGTH:"];
+  short `({}:A->bool) = {}` ["EMPTY";"((=)"];
+  let arithmetic = `(&0:real) = &0` and saved= !the_interface in
+  Fun.protect ~finally:(fun () -> the_interface:=saved)
+    (fun () -> prioritize_int (); short arithmetic ["real_of_num";"NUMERAL"]);
+  let first_goal=Miz3_hol_input.first_goal_tree in
+  let goal=`T /\ (1=1)` in
+  let commands=[[Tac("CONJ_TAC",CONJ_TAC)];[Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH)];
+    [Tac("REFL_TAC",REFL_TAC)]] in
+  let tree=first_goal goal commands in
+  (match Miz3_hol_input.tactic_sketch tree with
+   | Miz3_hol_input.Sketch(_,step) ->
+       exact "first-open-goal refinement" (CONJ TRUTH (REFL `1`))
+         (thm_of_string (string_of_miz3_theorem step))
+   | _ -> failwith "missing refinement proof");
+  if can (first_goal goal) (butlast commands) || can (first_goal goal) (commands@[[]])
+  then failwith "accepted an incomplete or overlong refinement script";
+  let set = mk_var("set",`:real->bool`) in
+  exact "schematic predicate named set" (REFL set)
+    (thm_of_string "parameter set be real->bool; (set:real->bool) = (set:real->bool) by REFL_TAC;");
+  let ty=mk_vartype "?92037" in
+  let reserved=mk_var("set",ty) in
+  let both=mk_forall(reserved,mk_eq(reserved,reserved)) in
+  let old=thm_of_string "!(set:?92037). (set:?92037) = (set:?92037) by REWRITE_TAC[];" in
+  if hyp old<>[] || not(aconv (concl old) both) then failwith "typed reserved HOL binder";
+  short both ["(=)";"set :?"];
   let literal = `T` in
   let closed = [Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH);
                 Par [[Tac("NO_TAC",NO_TAC)]]] in
@@ -117,7 +151,7 @@ let test_miz3_hol_import () =
     let load name line = Miz3_hol_input.import ~file:transcript ~line ~column:4
       ~name ~occurrence:0 ~stock in
     (match load "closed" 7 with
-     | Miz3_hol_input.Sketch("interactive proof",step) ->
+     | Miz3_hol_input.Sketch(_,step) ->
          exact "interactive branching and undo" stock (thm_of_string (string_of_miz3_theorem step))
      | _ -> failwith "interactive transcript was not reconstructed");
     if can (load "incomplete") 10 then failwith "accepted an incomplete interactive proof");
