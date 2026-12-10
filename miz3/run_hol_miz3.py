@@ -58,8 +58,8 @@ def observe_source(root, shadow, *, local_sites=(), core_files=()):
         anchor=f'loads "{file}";;'
         if file not in core_loads(root) or loader.count(anchor)!=1:
             raise ValueError(f'No unique observed bootstrap entry for {file}')
-        loader=loader.replace(anchor, 'Miz3_binding_log.auto_local_proofs := true;;\n'+
-                              anchor+'\nMiz3_binding_log.auto_local_proofs := false;;')
+        loader=loader.replace(anchor, f'Miz3_binding_log.observe_bootstrap {ml_string(file)} '
+                                      f'(fun () -> loads {ml_string(file)});;')
     (shadow / "hol_lib.ml").write_text(loader)
 
 

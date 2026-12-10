@@ -359,7 +359,7 @@ def recover_partial_producer(directory):
 
 
 def run(args, *, workers=None):
-    from miz3_native_positions import GEOMETRY_DRIVER, TIMED_SAMPLE, native_reader, native_source, suite_timing_setup, timing_setup
+    from miz3_native_positions import GEOMETRY_DRIVER, NATIVE_SUITE, TIMED_SAMPLES, native_reader, native_source, suite_budgets, suite_timing_setup, timing_setup
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
     profiles,tracked=upstream_plan(root,closures=closures)
@@ -511,7 +511,7 @@ def run(args, *, workers=None):
             timing=timing_setup(roots)
             if timing:
                 preload+=timing+'miz3_recorded_timing := true;;\n'
-                meta['explicit_timeouts']={'first_seconds':[2,3],'retry_seconds':60,'trigger':'HOL Timeout'}
+                meta['explicit_timeouts']=dict(files={f:TIMED_SAMPLES[f] for f in roots if f in TIMED_SAMPLES},retry_seconds=60,trigger='HOL Timeout')
                 (directory/'profile.json').write_text(json.dumps(meta))
             reader_preload=preload
             if native_file and roots!=[GEOMETRY_DRIVER]:
@@ -528,20 +528,25 @@ def run(args, *, workers=None):
                 preload='needs "miz3/miz3_corpus_profile.ml";;\n'
                 reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'
             load_commands = ['loadt '+ml_string(f)+';;\n' for f in roots]
-            if roots[:2] == ['miz3/make.ml', 'miz3/test.ml']:
+            if roots == NATIVE_SUITE:
                 # The suite loads the checker itself, which creates a fresh
                 # one-second timeout. Set the normal batch allowance only
                 # after that load, and execute both original test entries.
-                load_commands.insert(1, f'timeout := {int(args.seconds)};;\n' + suite_timing_setup())
+                load_commands.insert(1, f'timeout := {int(args.seconds)};;\n' + suite_timing_setup(root))
                 load_commands.append('Hol_loader.file_loader := miz3_suite_loader;;\n')
                 meta['native_inference_seconds'] = int(args.seconds)
-                meta['explicit_timeouts'] = dict(file=TIMED_SAMPLE, first_seconds=[2,3],
+                meta['explicit_timeouts'] = dict(files=suite_budgets(root),
                                                  retry_seconds=60, trigger='HOL Timeout')
                 (directory/'profile.json').write_text(json.dumps(meta))
             load = ''.join(load_commands)
             get_files="""let miz3_original_files = List.map fst miz3_load_receipts @
         (Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1))
         |> List.filter (fun f -> String.contains f '/') |> List.sort_uniq compare;;\n"""
+            if roots==NATIVE_SUITE:
+                # The suite executes this checkout's extended Miz3 checker.
+                # Its implementation bindings do not belong to the pinned
+                # mathematical sources collected by this profile.
+                get_files+='let miz3_original_files = List.filter ((<>) "miz3/miz3.ml") miz3_original_files;;\n'
             if preload:
                 get_files+='let miz3_original_files = subtract miz3_original_files miz3_preload_files;;\n'
             if native_file and roots==[GEOMETRY_DRIVER]:
@@ -573,12 +578,15 @@ def run(args, *, workers=None):
                 # A second load here could redefine constants or capture later grammar.
                 load=''
                 file=ml_string(roots[0])
-                get_files=('let miz3_original_files = if List.exists (fun (id,_) -> '+
-                           "List.nth (String.split_on_char ':' id) 1 = "+file+
-                           ') (Miz3_binding_log.bindings ()) then ['+file+
-                           '] else failwith "No original bootstrap bindings observed";;\n')
+                get_files=f'let miz3_original_files = [{file}];;\n'
             loaded=directory/'original-loaded.ok' 
             traced=trace_source_loads(load,root,out/'tracked-sources.txt',directory/'load-trace.tsv')
+            if bootstrap:
+                expected=hashlib.md5((root/roots[0]).read_bytes()).hexdigest()
+                traced=(f'let miz3_core_digest = Hashtbl.find Miz3_binding_log.bootstrap_loads {file};;\n'
+                        f'if miz3_core_digest <> {ml_string(expected)} then failwith "Different HOL bootstrap source";;\n'
+                        'let () = let oc = open_out '+ml_string(directory/'load-trace.tsv')+' in '
+                        f'Fun.protect ~finally:(fun () -> close_out oc) (fun () -> Printf.fprintf oc "%s\\t%s\\n" {file} miz3_core_digest);;\n')
             preloaded=(preload+"let miz3_preload_files = Miz3_binding_log.bindings () |> List.map (fun (id,_) -> List.nth (String.split_on_char ':' id) 1) |> List.sort_uniq compare;;\n") if preload else ''
             early+='Miz3_binding_log.auto_local_proofs := true;;\n'
             if sites:
@@ -591,8 +599,9 @@ def run(args, *, workers=None):
                          'Miz3_hol_batch.original_native := Miz3_binding_log.was_native;;\n')
             source+='Miz3_hol_jobs.write '+ml_string(directory/'loaded.tsv')+' (String.concat "\\n" miz3_original_files);;\n'
             source+=f'miz3_profile{capture} {ml_string(directory)} miz3_original_files {ml_string(knownfile)} {args.jobs} {args.seconds}.;;'
-            if native_file:
-                source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+ml_list([native_file])+' '+ml_string(directory/'native-spans.tsv')+';;'
+            if native_file or roots==NATIVE_SUITE:
+                native_files=ml_list([native_file]) if native_file else '(List.filter (String.starts_with ~prefix:"miz3/Samples/") miz3_original_files)'
+                source+='\nneeds "miz3/miz3_source_spans.ml";;\nMiz3_source_spans.write !hol_dir '+native_files+' '+ml_string(directory/'native-spans.tsv')+';;'
             print('Importing',name,flush=True)
             produced=directory/'original.ok'
             if not produced.is_file(): loaded.unlink(missing_ok=True)

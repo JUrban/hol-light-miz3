@@ -819,15 +819,18 @@ exception Timeout;;
 
 Sys.set_signal Sys.sigalrm (Sys.Signal_handle (fun _ -> raise Timeout));;
 
+(* Batch drivers can retry an upstream example's machine-dependent alarm.
+   The ordinary reader keeps the original deadline. *)
+let miz3_timeout_retry = ref (fun (_:int) (_:goal) -> (None:int option));;
+
 let TIMED_TAC n tac g =
-  let _ = Unix.alarm n in
-  try
-    let gs = tac g in
-    let _ = Unix.alarm 0 in
-    gs
-  with x ->
-    let _ = Unix.alarm 0 in
-    raise x;;
+  let run seconds =
+    ignore(Unix.alarm seconds);
+    Fun.protect ~finally:(fun () -> ignore(Unix.alarm 0)) (fun () -> tac g) in
+  try run n with Timeout as ex ->
+    match !miz3_timeout_retry n g with
+    | Some seconds when seconds>n -> run seconds
+    | _ -> raise ex;;
 
 let FAKE_TAC : bool -> thm list -> tactic =
   fun fake thl (asl,w as g) ->
@@ -1634,11 +1637,22 @@ let tactic_of_by fake l l' b =
                     let gs' = TIMED_TAC (!timeout) (tac thms) g'' in
                     if grow then raise (Grown (steps_of_goals g gs'))
                             else gs') THEN
+                  (* A cited case may quantify the eigenvariables introduced
+                     by the tactic. Match it while the branch hypotheses are
+                     still available. Using such an equality as a rewrite
+                     rule can expand the branch indefinitely. *)
+                  TRY (FIRST (map MATCH_ACCEPT_TAC thms'')) THEN
                   REPEAT (fun (asl'',_ as g'') ->
                     if subset asl'' asl' then NO_TAC g''
                     else FIRST_ASSUM (UNDISCH_TAC o concl) g'') THEN
                   TRY (FIRST (map ACCEPT_TAC thms'')) THEN
-                  REWRITE_TAC thms'' THEN NO_TAC) g' in
+                  TIMED_TAC (!timeout)
+                    ((REWRITE_TAC thms'' THEN NO_TAC) ORELSE
+                     (* The theory can extend its basic rewrites after a
+                        proof was written. Compare a cited fact and the
+                        remaining goal in the same simplifier state. *)
+                     (REWRITE_TAC [] THEN FIRST (map (fun th goal ->
+                        MATCH_ACCEPT_TAC (REWRITE_RULE [] th) goal) thms'')))) g' in
                 let th = just null_inst [] in
                 just_cache := (key |-> (0,th)) !just_cache;
                 gs

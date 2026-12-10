@@ -22,6 +22,15 @@ module Miz3_binding_log = struct
     !on_binding selector
 
   let auto_local_proofs = ref false
+  let bootstrap_loads = Hashtbl.create 32
+  let observe_bootstrap file load =
+    let strict = !Hol_loader.use_file_raise_failure and locals = !auto_local_proofs in
+    Fun.protect ~finally:(fun () ->
+      Hol_loader.use_file_raise_failure := strict; auto_local_proofs := locals) (fun () ->
+      Hol_loader.use_file_raise_failure := true; auto_local_proofs := true;
+      load ();
+      Hashtbl.replace bootstrap_loads file (Digest.to_hex (Digest.file (Filename.concat !hol_dir file))))
+
   let local_sites : (string * int) list ref = ref []
   let local_value entry theorem = capture_value entry theorem; theorem
 

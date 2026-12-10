@@ -10,7 +10,7 @@ import tempfile
 from zipfile import ZipFile
 
 from run_hol_miz3 import session, ml_string
-from miz3_native_positions import TIMED_SAMPLE, timing_setup
+from miz3_native_positions import TIMED_SAMPLES, ml_limits, timing_setup
 
 def bootstrap(tree, temporary):
     """Supply the ordinary core while constructing the checker that uses it."""
@@ -130,10 +130,13 @@ let () = Miz3_inline.on_checked := (fun id th ->
         text+=f'if List.exists (fun (n,_) -> n={ml_string(f)}) !loaded_files then loaded_files := ({ml_string(f)},Digest.file {ml_string(tree/f)}) :: !loaded_files;;\n'
     text+=timing_setup(loads)
     def load_entry(file):
-        load='needs '+ml_string(file)
-        if file==TIMED_SAMPLE:
+        # The stock bootstrap already loaded core files. A core file named
+        # explicitly as a verification target must execute its rewritten
+        # expressions for the required source-position receipts.
+        load=('loadt ' if '/' not in file and file in targets else 'needs ')+ml_string(file)
+        if file in TIMED_SAMPLES:
             load=('Fun.protect ~finally:(fun () -> miz3_recorded_timing := false) '
-                  '(fun () -> miz3_recorded_timing := true; '+load+')')
+                  f'(fun () -> miz3_timed_source := {ml_string(file)}; miz3_recorded_limits := {ml_limits(TIMED_SAMPLES[file])}; miz3_recorded_timing := true; '+load+')')
         return load+';\n'
     text+=f'let () = if Hashtbl.length miz3_required <> {len(required)} || Hashtbl.length miz3_expected <> {len(rows)} then failwith "incomplete reference inventory";\n'+''.join(load_entry(f) for f in loads)
     text+='if Hashtbl.length miz3_required<>0 then failwith ("missing embedded source bindings: " ^ string_of_int (Hashtbl.length miz3_required)); close_out miz3_oc; print_endline "MIZ3_INLINE_COMPLETE";;\n'

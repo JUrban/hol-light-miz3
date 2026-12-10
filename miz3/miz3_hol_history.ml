@@ -138,8 +138,8 @@ module Miz3_hol_history = struct
     let entry = Hashtbl.find h.entries id in
     let filename = Filename.concat root entry.file in
     let b = binding filename entry.line entry.column entry.name in
-    let current = !Toploop.toplevel_env in
-    let imported,deps = at id (fun () -> with_values current (fun () ->
+    let current = !Toploop.toplevel_env and reader_rewrites = basic_rewrites () in
+    let imported,deps = at id (fun () -> with_values ~reader_rewrites current (fun () ->
       let rhs = Miz3_hol_input.qualify_rhs entry.name (input_expression b) in
       let rhs,locals = bind_local_facts h entry b.local_deps rhs in
       let rhs,deps = prepare h entry filename {b with rhs=rhs} in

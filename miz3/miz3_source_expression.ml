@@ -102,8 +102,33 @@ module Miz3_source_expression = struct
     | Pexp_let(_,_,body) -> returns_function body
     | _ -> false
 
+  (* Tuple initializers may build several tactics in a local module. Locate
+     theorem rules applied to literal HOL quotations at initialization time.
+     Tuple sites are opt-in. The observer checks that every requested site
+     actually runs, and the importer compares its original kernel sequent. *)
+  let tuple_initializer_rules transform root =
+    let base=Ast_mapper.default_mapper in
+    let expr self e = match call e [] with
+      | ("TAUT"|"ARITH_RULE"|"REAL_ARITH"|"INT_ARITH"),[q] when
+          (match call q [] with
+           | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] -> true
+           | _ -> false) ->
+          let loc=e.pexp_loc in transform (local_name loc) loc [] e
+      | _ -> match e.pexp_desc with
+        | Pexp_let _ | Pexp_letmodule _ | Pexp_apply _ | Pexp_tuple _
+        | Pexp_sequence _ | Pexp_constraint _ -> base.expr self e
+        | _ -> e in
+    let module_expr self m = match m.pmod_desc with
+      | Pmod_structure _ | Pmod_constraint _ -> base.module_expr self m
+      | _ -> m in
+    let structure_item self item = match item.pstr_desc with
+      | Pstr_eval _ | Pstr_value _ | Pstr_module _ -> base.structure_item self item
+      | _ -> item in
+    let mapper={base with expr;module_expr;structure_item} in mapper.expr mapper root
+
   let initial_local_proofs transform outer = match outer.pvb_pat.ppat_desc with
     | Ppat_var _ -> {outer with pvb_expr=initial_expression_proofs transform outer.pvb_expr}
+    | Ppat_tuple _ -> {outer with pvb_expr=tuple_initializer_rules transform outer.pvb_expr}
     | _ -> outer
 
   let rewrite ?(in_source=fun (_:Location.t) -> true) items = List.map (fun item -> match item.pstr_desc with

@@ -293,7 +293,7 @@ module Miz3_hol_input = struct
   (* Replaying a theorem in an earlier OCaml environment requires only this
      fresh module in addition to the names visible in the original source. *)
   let check_reader = ref (fun (_:unit -> unit) -> ())
-  let with_values current f =
+  let with_values ?(reader_rewrites=basic_rewrites ()) current f =
     let source = !Toploop.toplevel_env in
     let add env name =
       let path,decl = Env.lookup_module ~use:false ~loc:Location.none
@@ -314,10 +314,14 @@ module Miz3_hol_input = struct
       "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule"] in
     let previous= !check_reader in
     check_reader := (fun read ->
-      let before= !Toploop.toplevel_env in
+      let before= !Toploop.toplevel_env and source_rewrites=basic_rewrites () in
+      let change=source_rewrites!=reader_rewrites && source_rewrites<>reader_rewrites in
       Toploop.toplevel_env := current;
-      Fun.protect ~finally:(fun () -> Toploop.toplevel_env := before)
-        (fun () -> with_syntax !reader_syntax read));
+      Fun.protect ~finally:(fun () ->
+        Toploop.toplevel_env := before;
+        if change then set_basic_rewrites source_rewrites) (fun () ->
+          if change then set_basic_rewrites reader_rewrites;
+          with_syntax !reader_syntax read));
     Toploop.toplevel_env := env;
     Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source;
       check_reader := previous) f
@@ -743,6 +747,23 @@ module Miz3_hol_input = struct
        matching raw result in HOL's registry. A surrounding derived proof
        remains a separate obligation. *)
     (match arguments rhs [] with
+     | ("euclid_def"|"jordan_def"|"local_def" as name),[quotation]
+         when b.layout=Single && Filename.basename(Filename.dirname file)="Jordan" ->
+         (* Jordan/lib_ext.ml calls new_definition on a package-prefixed
+            constant. Only accept the original theorem object stored by HOL,
+            with the correct qualified constant on the left of its equation. *)
+         let package=match name with "euclid_def" -> "euclid"
+           | "jordan_def" -> "jordan" | _ -> "trig" in
+         (match arguments quotation [] with
+          | "parse_term",[{pexp_desc=Pexp_constant(Pconst_string _);_}] ->
+              (try
+                let l,_=dest_eq (snd(strip_forall(concl stock))) in
+                let defined,_=dest_const(fst(strip_comb l)) in
+                if defined=package ^ "'" ^ List.hd b.names &&
+                   List.exists (fun th -> th==stock) !the_definitions then
+                  declares:=Some "local_definition/new_definition"
+               with Failure _ -> ())
+          | _ -> ())
      | "new_nested_recursive_definition",[_;_] when b.layout=Single &&
            Filename.basename(Filename.dirname file)="Logic" ->
          (* Logic/fol.ml returns a specialization of the new specification

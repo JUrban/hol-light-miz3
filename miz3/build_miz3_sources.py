@@ -181,6 +181,7 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
         if path in byfile:
             groups[path][(int(start),int(stop),shape)].append((int(ln),int(col),name,int(ta),int(tz)))
     maps=[]; included=set()
+    repeated={}
     for path,items in byfile.items():
         pathdata=(root/path).read_bytes()
         original=subprocess.check_output(['git','-C',root,'show','HEAD:'+path])
@@ -191,8 +192,18 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
             for ln,col,name,ta,tz in variables:
                 ids=items.get((ln,col,name),[])
                 if not ids:continue  # Validate the complete source pattern below.
-                if len(ids)!=1 or not proofs.get(ids[0]): break
-                ident=ids[0]; entries[name.rsplit('.',1)[-1]]=(ident,ta,tz)
+                if len(ids)>1:
+                    # Multiple loads of the same upstream source visit one
+                    # static proof position. Preserve the first visit when
+                    # every recorded kernel sequent is byte-identical.
+                    ids=sorted(ids,key=lambda i:int(i.rsplit(':',1)[1]))
+                    first=proofs.get(ids[0])
+                    if not first or any(not proofs[i] or proofs[i][1]!=first[1] for i in ids[1:]):
+                        break
+                    repeated.update((i,ids[0]) for i in ids[1:])
+                ident=ids[0]
+                if not proofs.get(ident):break
+                entries[name.rsplit('.',1)[-1]]=(ident,ta,tz)
             else:
                 if '?' in shape or not entries: continue
                 names=re.findall(r"[A-Za-z_][A-Za-z_0-9']*",shape)
@@ -300,7 +311,16 @@ def generate(root,out,spans,proofs,*,previous_tree=None,stated_files=()):
     receipts=out/'miz3-reference';receipts.mkdir(exist_ok=True)
     (receipts/'revision.txt').write_bytes(subprocess.check_output(['git','-C',root,'rev-parse','HEAD']))
     (receipts/'correspondence.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in maps))
-    (receipts/'unplaced.tsv').write_text(''.join(i+'\t'+('context-dependent sequent' if not proofs[i] else 'shared or unsupported source pattern')+'\n' for i in sorted(set(proofs)-included)))
+    repeats={i:primary for i,primary in repeated.items() if primary in included}
+    (receipts/'repeated-source-visits.tsv').write_text(
+        'selector\toriginal_position_selector\tsequent_sha256\twritten_proof_sha256\tsame_proof_bytes\n'+
+        ''.join('\t'.join([i,primary,hashlib.sha256(proofs[i][1]).hexdigest(),
+                          hashlib.sha256(proofs[i][0]).hexdigest(),str(proofs[i][0]==proofs[primary][0]).lower()])+'\n'
+                for i,primary in sorted(repeats.items())))
+    (receipts/'unplaced.tsv').write_text(''.join(i+'\t'+(
+        ('repeat visit to '+repeats[i]) if i in repeats else
+        'context-dependent sequent' if not proofs[i] else 'shared or unsupported source pattern')+'\n'
+        for i in sorted(set(proofs)-included)))
     with ZipFile(receipts/'original-sequents.zip','w',ZIP_DEFLATED) as z:
         for i in sorted(included): z.writestr(key(i)+'.sequent',proofs[i][1])
     # A stock bootstrap can shadow early core theorems. Reconstruct just

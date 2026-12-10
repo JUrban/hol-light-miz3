@@ -398,6 +398,22 @@ For `OBJECTIFY_RTC` and `OBJECTIFY_RTCP`, the first argument proves the meaning 
 
 For a new generator, record the original sequents of both components. Check each written proof in an independent HOL process and load the edited file through its original driver. For example, `Arithmetic/make.ml` sets `prioritize_num()` before loading the prerequisite libraries. The dedicated tests for `ARITH_DIVIDES`, `ARITH_PRIME`, `ARITH_PRIMEPOW`, and `ARITH_RTC` check both the independent proof and its tuple position.
 
+### Tracing a slow proof
+
+Keep the original sequent and the emitted Miz3 file when a worker exceeds its budget. Measure the original tactic steps, proof formatting, and the ordinary read separately. A wall-clock timeout covers all three operations and any time spent sharing the processor. The reader can reproduce a failure from the saved text without another export.
+
+For example, the four commands in `Rqe/work_thms.ml` for `HD_APPEND1` finished in milliseconds. The delay occurred after `LIST_INDUCT_TAC` had returned its branches. A cited, universally quantified induction case also happened to be a recursive equality. Match the case against the branch before trying to rewrite with it. Check the generated proof at citation horizons zero and one and compare both results to the original kernel sequent.
+
+When a proof works at its binding but fails after a full development loads, compare the ordinary reader's basic rewrite rules to the ones at the binding. The Jordan development adds `IN` to those rules. An earlier intermediate fact may still contain membership notation when a goal has already simplified it. The checker can simplify the cited theorem and goal under the same rules, then use HOL matching. Keep a test of the written proof with the rule both present and absent.
+
+### Checking bootstrap and native sample files
+
+Run a foundational file with `--core-file FILE` to observe it while `hol_lib.ml` loads it. The loader records the digest after the file completes, including for files that only define OCaml functions. Inspect both `load-trace.tsv` and `inventory.tsv`. An empty theorem inventory can accompany a successful source load.
+
+A tuple of ML tactics can contain eager proof initializers inside a local module. For these cases, `Miz3_source_spans.write` finds theorem rules applied to literal HOL quotations and gives their original byte ranges. Select the corresponding `--local-site FILE:BYTE_OFFSET` entries. The original source must actually evaluate every selected expression. Compare the written proofs with these observed theorem values in an ordinary reader.
+
+The upstream `miz3/make-test` recipe loads `miz3/test.ml` twice. Retain the occurrence number when matching a manifest entry to its native quotation. Replay each saved quotation at the matching visit with the original notation, default prover and earlier bindings. For a sample with an explicit one-, two-, or three-second deadline, the runner first tries that sample's original limit. The one-second setting restored by `robbins.ml` also affects later samples, including `forster.ml` and the second suite visit. On a HOL `Timeout` at a registered short deadline, the runner logs the sample path, original limit, retry allowance and goal digest, then retries the same tactic once.
+
 ### Checking a large development in stages
 
 Once a profile's original HOL run is complete and its independent reader has loaded the theory, the reader records each exact sequent comparison as it finishes. To package the completed portion while that reader continues, use the same work directory that contains its `original.ok` and `independent-loaded.ok` markers.

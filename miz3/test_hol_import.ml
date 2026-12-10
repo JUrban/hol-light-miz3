@@ -429,6 +429,27 @@ let test_miz3_hol_import () =
           List.iter (fun h -> horizon:=h; by_item_cache:=undefined; just_cache:=undefined;
             exact issue (run_script(goal,script)) (thm_of_string text)) [0;1])
     | _ -> failwith issue in
+  check_set_step "match the quantified induction case before rewriting"
+    `!h i (l1:A list) l2.
+       HD (APPEND l1 (CONS h l2)) = HD (APPEND l1 (CONS h (CONS i l2)))`
+    [Tac("STRIP_TAC",STRIP_TAC);Tac("STRIP_TAC",STRIP_TAC);
+     Tac("LIST_INDUCT_TAC",LIST_INDUCT_TAC);
+     Tac("ASM_REWRITE_TAC [HD; APPEND]",ASM_REWRITE_TAC [HD; APPEND])]
+    ["[base]";"now [step]";"qed by LIST_INDUCT_TAC, base, step;"];
+  let inters = prove (`!X (a:A->bool). a IN X ==> INTERS X SUBSET a`,
+    REWRITE_TAC [SUBSET;IN_INTERS] THEN MESON_TAC [IN]) in
+  let published = {|!(X:(A->bool)->bool) A. (A IN X ==> INTERS X SUBSET A)
+proof
+  let X be (A->bool)->bool;
+  let A be A->bool;
+  A IN X ==> (forall x. (forall t. t IN X ==> x IN t) ==> x IN A) [sufficient] by MESON_TAC [IN];
+qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
+  let rewrites=basic_rewrites () and old_horizon= !horizon in
+  Fun.protect ~finally:(fun () -> set_basic_rewrites rewrites; horizon:=old_horizon)
+    (fun () ->
+       extend_basic_rewrites [IN];
+       List.iter (fun h -> horizon:=h; by_item_cache:=undefined; just_cache:=undefined;
+         exact "cited formula after Jordan extends basic rewrites" inters (thm_of_string published)) [0;1]);
   let k=Tac("ABBREV_TAC `k=m+1`",ABBREV_TAC `k=m+1`) in
   check_set_step "implicit abbreviation under a changed hypothesis"
     `!m:num. m+1 < 3 ==> m+1 <= 4`

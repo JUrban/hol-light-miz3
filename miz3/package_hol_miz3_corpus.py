@@ -16,6 +16,30 @@ from run_hol_miz3 import core_loads
 from build_miz3_sources import invented_type_key
 
 
+def timeout_receipts(budget, roots, log):
+    files=budget.get('files')
+    if files is None:
+        file=budget.get('file') or (roots[0] if len(roots)==1 else None)
+        if file is None:
+            raise ValueError('Missing source for explicit timeout budget')
+        files={file:budget['first_seconds']}
+    pattern=rb'MIZ3_EXPLICIT_TIMEOUT_RETRY (?:file=([^\s]+) )?first=(\d+) second=(\d+) goal=([a-f0-9]{32})$'
+    for source,first,second,goal in re.findall(pattern,log,re.M):
+        possible=sorted(f for f,limits in files.items() if int(first) in limits)
+        if source:
+            file=source.decode()
+            if file not in possible:
+                raise ValueError('Timeout receipt outside the registered source budget: '+file)
+        elif possible:
+            # Earlier suite transcripts recorded the goal but omitted the path.
+            file=possible[0] if len(possible)==1 else 'undetermined among '+' | '.join(possible)
+        else:
+            raise ValueError('Unknown original timeout in native transcript')
+        if int(second)!=budget['retry_seconds']:
+            raise ValueError('Incorrect retry allowance in native transcript')
+        yield file,first.decode(),second.decode(),goal.decode()
+
+
 @contextmanager
 def scopes(path):
     if path.is_file():
@@ -176,16 +200,12 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                             profiles.setdefault(profile,[file])
                         budget=meta.get('explicit_timeouts')
                         if budget:
-                            file,=meta['roots']
                             for phase in ('original','independent'):
                                 log=phase+'.log'
                                 if log not in names:continue
-                                for n,secondary,goal in re.findall(
-                                        rb'^MIZ3_EXPLICIT_TIMEOUT_RETRY first=(\d+) second=(\d+) goal=([a-f0-9]{32})$',
-                                        read(log),re.M):
-                                    if int(n) not in budget['first_seconds'] or int(secondary)!=budget['retry_seconds']:
-                                        raise ValueError('Timing receipt differs from configured source budget in '+run)
-                                    timed_retries.append((file,phase,n.decode(),secondary.decode(),goal.decode(),run+log))
+                                allowance=meta.get('original_explicit_timeouts',budget) if phase=='original' else budget
+                                for file,first,second,goal in timeout_receipts(allowance,meta['roots'],read(log)):
+                                    timed_retries.append((file,phase,first,second,goal,run+log))
                         # Early focused runs used source/<path> even when the
                         # upstream test recipe already named that entry.
                         aliases=entry_names[tuple(meta['roots'])]
