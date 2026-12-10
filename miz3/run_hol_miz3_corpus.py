@@ -203,7 +203,7 @@ def run(args, *, workers=None):
             raise ValueError('A shared first need requires explicit profiles, a tracked source and isolated HOL servers')
         for name,roots in profiles.items():
             if (len(roots)!=1 or roots[0].startswith(('miz3/','Mizarlight/','RichterHilbertAxiomGeometry/miz3/'))
-                    or roots[0] in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml')):
+                    or roots[0] in ('Boyer_Moore/make.ml','Examples/mizar.ml','Unity/make.ml','Arithmetic/make.ml','Complex/make.ml')):
                 raise ValueError('This profile has separate startup commands: '+name)
     def preparation(observed):
         if not shared:return ''
@@ -279,10 +279,11 @@ def run(args, *, workers=None):
                 preload+=('Miz3_binding_log.observe_native_file '+ml_string(native_file)+';;\n'
                           'let miz3_accept_native = thm;;\n'
                           'let thm steps = Miz3_binding_log.note_native (miz3_accept_native steps);;\n')
-            # UNITY binds e to a term and Arithmetic binds alpha to a theorem.
+            # UNITY binds e to a term. Arithmetic rebinds alpha and the last Complex
+            # examples rebind the OCaml list function length to a HOL theorem.
             # Compile the checker while its core tactic and alpha-conversion
             # bindings are still visible. Observe the actual theories afterward.
-            early_checker=any(f in ('Unity/make.ml','Arithmetic/make.ml') for f in roots)
+            early_checker=any(f in ('Unity/make.ml','Arithmetic/make.ml','Complex/make.ml') for f in roots)
             if early_checker:
                 preload='needs "miz3/miz3_corpus_profile.ml";;\n'
                 reader_preload='needs "miz3/make.ml";;\nneeds "miz3/miz3_hol_recheck.ml";;\n'

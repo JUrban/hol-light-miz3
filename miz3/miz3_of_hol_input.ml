@@ -2,7 +2,7 @@
    HOL's own parser retains quotations, string arguments and lexical bindings.
    The proof tree, proof steps, labels and pretty-printer are upstream Miz3. *)
 
-needs "miz3/miz3_of_hol.ml";;
+needs "miz3/miz3_readable_list.ml";;
 needs "miz3/miz3_parse_scope.ml";;
 needs "miz3/miz3_source_expression.ml";;
 
@@ -274,6 +274,15 @@ module Miz3_hol_input = struct
         (* Its witness is a HOL metavariable instantiated by the following
            tactic. A separate Miz3 claim would freeze it as a free variable. *)
         leaf e
+    | _,("then_",[a;b]) when fst (arguments b [])="IMP_RES_TAC" ->
+        (* HOL88 resolution generalizes variables that do not occur in a
+           theorem's hypotheses. Rebuild a preceding derived assumption in
+           the same tactic so its actual hypotheses reach the resolver. *)
+        (match arguments a [] with
+         | "ASSUME_TAC",[_] -> leaf e
+         | "then_",[prefix;given] when fst (arguments given [])="ASSUME_TAC" ->
+             call (ident "@") [script wrap prefix;leaf (call (ident "then_") [given;b])]
+         | _ -> call (ident "@") [script wrap a;leaf b])
     | _,("then_",[a;b]) -> call (ident "@") [script wrap a;leaf b]
     | _,("thenl_",[a;b]) -> (match list_items b with
         | Some branches -> call (helper "parallel") [script wrap a;list (List.map (script wrap) branches)]
@@ -282,6 +291,7 @@ module Miz3_hol_input = struct
 
   (* Replaying a theorem in an earlier OCaml environment requires only this
      fresh module in addition to the names visible in the original source. *)
+  let check_reader = ref (fun (_:unit -> unit) -> ())
   let with_values current f =
     let source = !Toploop.toplevel_env in
     let add env name =
@@ -290,8 +300,26 @@ module Miz3_hol_input = struct
       match path with
       | Path.Pident key -> Env.add_module_declaration ~check:false key Types.Mp_present decl env
       | _ -> failwith "unexpected Miz3 value module" in
-    Toploop.toplevel_env := List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"];
-    Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source) f
+    (* The stock proof reader compiles assignments to these result slots.
+       Share just the slots with the earlier source environment, so theorem
+       and tactic names in a compact proof resolve at their actual binding. *)
+    let add_slot env name =
+      let path,desc=Env.lookup_value ~use:false ~loc:Location.none
+        (Longident.Lident name) current in
+      match path with Path.Pident key -> Env.add_value key desc env
+      | _ -> failwith "unexpected Miz3 evaluator result" in
+    let env=List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"] in
+    let env=List.fold_left add_slot env ["exec_thm_out";"exec_tactic_out";
+      "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out"] in
+    let previous= !check_reader in
+    check_reader := (fun read ->
+      let before= !Toploop.toplevel_env in
+      Toploop.toplevel_env := current;
+      Fun.protect ~finally:(fun () -> Toploop.toplevel_env := before)
+        (fun () -> with_syntax !reader_syntax read));
+    Toploop.toplevel_env := env;
+    Fun.protect ~finally:(fun () -> Toploop.toplevel_env := source;
+      check_reader := previous) f
 
   let execute expression =
     Miz3_input_values.result := None;
@@ -336,6 +364,15 @@ module Miz3_hol_input = struct
     Fun.protect ~finally:(fun () -> reverse_interface_mapping := previous;
         print_types_of_subterms := types; miz3_second_parse := second)
       (fun () -> step_of_prooftree "" 1 [] t)
+  let on_structured_fallback = ref (fun (_:string) -> ())
+  let tactic_sketch tree =
+    let checked render=Miz3_readable.checked !check_reader render tree in
+    match checked Miz3_readable_list.generate with
+    | Ok step -> Sketch("readable-list-induction",step)
+    | Result.Error _ -> match checked Miz3_readable.generate with
+      | Ok step -> Sketch(Miz3_readable.presentation tree,step)
+      | Result.Error reason -> !on_structured_fallback reason; Sketch("tactic",finish tree)
+
   let shared = Hashtbl.create 16
 
   let mizarlight_theorem file expected quotation steps =
@@ -521,12 +558,12 @@ module Miz3_hol_input = struct
         mizarlight_theorem file (concl stock) quotation steps
     | "TAC_PROOF",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_tuple [asl;g];_};t];_}]
         when list_items asl=Some [] ->
-        Sketch("tactic",finish (snd (proof ~expected:(concl stock) ~scope ~printed g t)))
+        tactic_sketch (snd(proof ~expected:(concl stock) ~scope ~printed g t))
     | "prove_thm",[{pexp_desc=Pexp_tuple [{pexp_desc=Pexp_constant(Pconst_string _);_};g;t];_}]
     | ("prove",[ {pexp_desc=Pexp_tuple [g;t];_} ])
     | ("time",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
                 {pexp_desc=Pexp_tuple [g;t];_}]) ->
-        Sketch("tactic",finish (snd (proof ~expected:(concl stock) ~scope ~printed g t)))
+        tactic_sketch (snd(proof ~expected:(concl stock) ~scope ~printed g t))
     | "o",[{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "UNDISCH";_};_};
            {pexp_desc=Pexp_ident {Location.txt=Longident.Lident "prove";_};_};
            {pexp_desc=Pexp_tuple [g;t];_}] ->
@@ -552,6 +589,18 @@ module Miz3_hol_input = struct
         Sketch("projection",finish (Prooftree(([],claim),(justification,tactic),[subtree])))
     | "CONJ_PAIR",[_] when b.layout=Tuple && List.length b.names=2 ->
         rule "projection" (call (ident (if b.index=0 then "fst" else "snd")) [rhs])
+    | ("OBJECTIFY" | "OBJECTIFY_RTC" | "OBJECTIFY_RTCP" as generator),
+      [_;{pexp_desc=Pexp_constant(Pconst_string(name,_,_));_};_]
+      when Filename.basename(Filename.dirname file)="Arithmetic" &&
+           b.layout=Tuple && List.length b.names=2 && List.hd b.names=name ->
+        (* The first return is the new HOL definition itself. The paired
+           correctness theorem is a distinct proof obligation. *)
+        if b.index=0 && List.exists (fun d -> dest_thm d=dest_thm stock) !the_definitions
+        then Declaration(generator ^ "/new_definition",text rhs)
+        else if b.index=1 then failwith
+          (generator ^ " computes this theorem after declaring " ^ name ^
+           "; replay requires its existing definition")
+        else failwith (generator ^ " returned no matching HOL definition for " ^ name)
     | "mk_harmonic",[{pexp_desc=Pexp_constant(Pconst_integer(_,None));_}]
       when Filename.check_suffix file "100/piseries.ml" ->
         rule "harmonic sum conversion" rhs

@@ -32,7 +32,12 @@ module Miz3_hol_batch = struct
   let run_one history root at dir e =
     let deps = ref [] and phase = ref "source" in
     try
-      let imported,used = import history ~root ~at e.id in
+      let previous= !Miz3_hol_input.on_structured_fallback in
+      Miz3_hol_input.on_structured_fallback := (fun reason ->
+        write (Filename.concat dir (key e.id ^ ".presentation.txt")) (cell reason ^ "\n"));
+      let imported,used=Fun.protect
+        ~finally:(fun () -> Miz3_hol_input.on_structured_fallback := previous)
+        (fun () -> import history ~root ~at e.id) in
       deps := used;
       match imported with
       | Miz3_hol_input.Declaration(head,_) -> receipt dir e "declaration" head used
@@ -67,7 +72,7 @@ module Miz3_hol_batch = struct
           let flags=if !Miz3_hol_input.changed_fixity then ["source-and-reader-grammar"] else [] in
           if open_rule then write (prefix ^ ".rule")
             (if count=1 then "UNDISCH\n" else Printf.sprintf "UNDISCH %d\n" count);
-          receipt dir e "checked" (String.concat "," (if open_rule || kind="upstream-miz3" then kind::flags else flags)) used
+          receipt dir e "checked" (String.concat "," (if open_rule || kind="upstream-miz3" || String.starts_with ~prefix:"readable-" kind then kind::flags else flags)) used
         end
         else begin
           write (prefix ^ ".diagnostic") (string_of_src 0 (src_of_steps steps));

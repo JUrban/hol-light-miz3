@@ -13,7 +13,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 from miz3_proof_sites import read_scan, compare_sites
 
-RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_of_hol_input.ml miz3_binding_log.ml '
+RUNTIME = ('miz3.ml miz3_of_hol.ml miz3_readable.ml miz3_readable_list.ml miz3_of_hol_input.ml miz3_binding_log.ml '
            'miz3_source_scope.ml miz3_parse_scope.ml miz3_source_expression.ml miz3_shared_context.ml miz3_hol_history.ml miz3_hol_driver.ml miz3_hol_batch.ml '
            'miz3_hol_recheck.ml miz3_proof_calls.ml miz3_proof_sites.py miz3_native_positions.py miz3_hol_jobs.ml miz3_inline.ml miz3_source_spans.ml '
            'miz3_warm_worker.ml miz3_corpus_profile.ml test_hol_import.ml test_source_sequents.py '
@@ -75,6 +75,10 @@ def release(root,tree,output,checks,corpus=None,proof_calls=None):
         def add(name,data,mode=stat.S_IFREG|0o644):
             entry=ZipInfo('hol-light/'+name);entry.external_attr=mode<<16;entry.create_system=3
             z.writestr(entry,data,compress_type=ZIP_DEFLATED,compresslevel=5)
+        presentations=Counter(row.get('presentation','other checked export') for row in rows)
+        add('miz3-reference/proof-presentations.tsv',
+            ('presentation\tbindings\n'+''.join(f'{name}\t{count}\n' for name,count in
+             sorted(presentations.items()))).encode())
         proc=subprocess.Popen(['git','-C',root,'archive','--format=tar',pin],stdout=subprocess.PIPE)
         with tarfile.open(fileobj=proc.stdout,mode='r|') as snapshot:
             for f in snapshot:

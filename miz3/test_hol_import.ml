@@ -5,6 +5,25 @@ let test_miz3_hol_import () =
   let exact name a b =
     if not (aconv (concl a) (concl b) && hyp a = hyp b) then
       failwith ("different HOL sequent: " ^ name) in
+  let check_presentation file name markers =
+    match miz3_of_hol_extended (Filename.concat !hol_dir file) name with
+    | Miz3_hol_input.Sketch(method_name,step)
+        when String.starts_with ~prefix:"readable-" method_name ->
+        let text=string_of_miz3_theorem step in
+        let contains part =
+          let n=String.length part in
+          let rec scan i=i+n<=String.length text &&
+            (String.sub text i n=part || scan(i+1)) in scan 0 in
+        if not(List.for_all contains markers) || contains "MIZ3_HOL_BRANCHES"
+        then failwith ("unexpected proof structure for " ^ name);
+        exact name (exec_thm name) (thm_of_string text)
+    | _ -> failwith ("expected a generated declarative proof for " ^ name) in
+  List.iter (fun (file,name,markers) -> check_presentation file name markers)
+    ["arith.ml","ADD_SYM",["[base]";"[step]";"assume "];
+     "real.ml","REAL_INV_INV",["cases;";"suppose "];
+     "real.ml","REAL_INV_EQ_0",["now [forward]";"now [backward]"];
+     "arith.ml","LE_ADD2",["consider ";"take "];
+     "sets.ml","LIST_OF_SET_SING",["[empty]";"[singleton]";"SELECT_UNIQUE"]];
   let literal = `T` in
   let closed = [Tac("ACCEPT_TAC TRUTH",ACCEPT_TAC TRUTH);
                 Par [[Tac("NO_TAC",NO_TAC)]]] in

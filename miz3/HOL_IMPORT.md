@@ -1,5 +1,14 @@
 # Importing HOL Light tactic proofs into Miz3
 
+## Reading the generated proofs
+
+The exporter runs the original tactics and uses their actual goals and hypotheses to write Miz3. An introduced variable becomes a `let`, an implication can introduce an `assume`, and an existential witness can become a `take` or `consider`. Conjunctions, the two directions of an equivalence, complementary cases, induction, and intermediate claims have separate presentation rules. Routine rewrites can share a justification. A source proof which uses one solver call can have a single justification. These rules apply across HOL theories. The exporter also handles a recurring list-induction pattern with nested cases.
+
+For example, compare `ADD_SYM` in `arith.ml`, `REAL_INV_INV` in `real.ml`, and `FORALL_SUBSET_UNION` in `sets.ml`. Inspect what each claim tells a reader and whether the source argument survives. The presentation tag records how a body was generated. Some generated proofs still expose technical tactics, particularly when an assumption changes shape or a theorem is instantiated several times.
+
+A proposed presentation must reparse and prove the original statement in the source environment. The importer checks it again with the reader's grammar and names. The batch independently reads the written proof and compares the complete sequent. The detailed tactic-tree rendering remains available when the structured renderer cannot pass its checks. In a source release, `miz3-reference/proof-presentations.tsv` counts the selected presentations and `correspondence.jsonl` identifies each selected body by hash and source position. When a new tactic proof falls back, its .presentation.txt in the checked corpus records the phase and reason. Older checked exports have no presentation tag.
+
+
 These instructions use HOL Light commit `433477862bb90b328a593e012e09390e99b2439b` and the OCaml 4.14 toplevel. The importer uses HOL Light's OCaml parser to read the theorem binding, executes its source tactics, then passes those tactics and goals to Wiedijk's `prooftree_of_script` and `step_of_prooftree`. The output is a text file that the patched Miz3 checker can read in a separate HOL session.
 
 ## Convert and check a proof

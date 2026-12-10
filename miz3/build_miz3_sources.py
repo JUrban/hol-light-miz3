@@ -85,8 +85,20 @@ def accept_scope(read, prefix, proofs, origin):
                 proofs[ident]=()
                 continue
             variants = variants.union(hashlib.sha256(s).hexdigest() for s in (old[1], seq))
-        if old is None or 'source-and-reader-grammar' in flags:
-            proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,"upstream-miz3" in flags)
+        presentation=next((f for f in flags if f.startswith('readable-')), None)
+        if 'upstream-miz3' in flags:
+            presentation='upstream-miz3'
+        # Prefer an independently reread structured version of the same
+        # sequent. Retain the original native quotations ahead of generated ones.
+        old_presentation=old[7] if old and len(old)>7 else None
+        prefer=(old is None or
+                (presentation=='upstream-miz3' and old_presentation!='upstream-miz3') or
+                (old_presentation!='upstream-miz3' and
+                 (presentation is not None or
+                  (old_presentation is None and 'source-and-reader-grammar' in flags))))
+        if prefer:
+            proofs[ident]=(text,seq,origin,tuple(filter(None,deps.split('|'))),rule,variants,
+                           'upstream-miz3' in flags,presentation)
         elif variants != old[5]:
             proofs[ident]=old[:5]+(variants,)+old[6:]
 
@@ -195,6 +207,8 @@ def generate(root,out,spans,proofs):
             dest.extend(original[cursor:a]); new_a=len(dest); dest.extend(new)
             for i in ids:
                 maps.append(dict(selector=i,file=path,kind=('local proof' if i.rsplit(':',2)[-2].startswith('__miz3_local_') else 'expression' if i.rsplit(':',2)[-2].startswith('__miz3_expression_') else 'binding'),original=[a,b],rewritten=[new_a,len(dest)],run=proofs[i][2],proof_sha256=hashlib.sha256(proofs[i][0]).hexdigest(),kernel_rule=proofs[i][4]))
+                if len(proofs[i])>7 and proofs[i][7]:
+                    maps[-1]['presentation']=proofs[i][7]
                 if proofs[i][5]:
                     maps[-1]['observed_sequent_sha256']=sorted(proofs[i][5])
             included.update(ids); cursor=b
