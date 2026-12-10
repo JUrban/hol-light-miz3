@@ -1,8 +1,4 @@
 profile	selector	original_sequent_md5
-Arithmetic/make	@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0	a4d92f2825983c73506344b08e3e9514
-Arithmetic/make	@binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0	85bcd75df71b18e8b51ac057763c9d68
-Arithmetic/make	@binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0	85697a5acc590d7123bb72ec60f170e4
-Arithmetic/make	@binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0	76ee2ce78325581cc5898352452a99dc
 Arithmetic/make	@binding:Arithmetic/arithprov.ml:503:16:ARITH_PROV1:0	232c1534e4513d758b671b321f1b073b
 Arithmetic/make	@binding:Arithmetic/arithprov.ml:503:4:arith_prov1:0	f006cc1e804778c621c626c3033ee0f4
 Arithmetic/make	@binding:Arithmetic/sigmacomplete.ml:115:4:canonize_clauses:0	48f74b139912e166ddd5fd0a87ac29e4

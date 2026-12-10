@@ -1255,153 +1255,43 @@ let HAS_SIZE_4 = (Miz3_inline.theorem "@binding:cart.ml:477:4:HAS_SIZE_4:0" {miz
 let FINITE_CART = Miz3_inline.prove
  (`!P. (!i. 1 <= i /\ i <= dimindex(:N) ==> FINITE {x | P i x})
        ==> FINITE {v:A^N | !i. 1 <= i /\ i <= dimindex(:N) ==> P i (v$i)}`,
-  ("@binding:cart.ml:483:4:FINITE_CART:0", {miz|!P. (((((==>) :bool->bool->bool)
-  (((!) :(num->bool)->bool)
-   (\(i :num).
-    ((((==>) :bool->bool->bool)
-      ((((/\) :bool->bool->bool)
-        ((((<=) :num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
-       ((((<=) :num->num->bool) (i :num))
-        ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-     ((FINITE :(A->bool)->bool)
-      ((GSPEC :(A->bool)->A->bool)
-       (\(v :A).
-        (((?) :(A->bool)->bool)
-         (\(x :A).
-          ((((SETSPEC :A->bool->A->bool) (v :A))
-            (((P :num->A->bool) (i :num)) (x :A))) (x :A)))))))))))
- ((FINITE :(A^N->bool)->bool)
-  ((GSPEC :(A^N->bool)->A^N->bool)
-   (\(v :A^N).
-    (((?) :(A^N->bool)->bool)
-     (\(v' :A^N).
-      ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-        (((!) :(num->bool)->bool)
-         (\(i :num).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              ((((<=) :num->num->bool)
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-               (i :num)))
-             ((((<=) :num->num->bool) (i :num))
-              ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-           (((P :num->A->bool) (i :num))
-            (((($) :A^N->num->A) (v' :A^N)) (i :num))))))) (v' :A^N)))))))))
+  ("@binding:cart.ml:483:4:FINITE_CART:0", {miz|!P. ((forall i. 1 <= i /\ i <= dimindex (:N) ==> FINITE {x | P i x})
+==> FINITE
+    {(v' :A^N) | forall i.
+                     1 <= i /\ i <= dimindex (:N) ==> P i ((v' :A^N)$i)})
 proof
   let P be num->A->bool;
   assume forall i. 1 <= i /\ i <= dimindex (:N) ==> FINITE {x | P i x} [hyp];
-  (((!) :(num->bool)->bool)
-   (\(n :num).
-    ((((==>) :bool->bool->bool)
-      ((((<=) :num->num->bool) (n :num))
-       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-     ((FINITE :(A^N->bool)->bool)
-      ((GSPEC :(A^N->bool)->A^N->bool)
-       (\(v :A^N).
-        (((?) :(A^N->bool)->bool)
-         (\(v' :A^N).
-          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (i :num)))
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool) (i :num))
-                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                    ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                 (((P :num->A->bool) (i :num))
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool) (i :num))
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                   ((((<) :num->num->bool) (n :num)) (i :num)))))
-                ((((=) :A->A->bool)
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                 (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-           (v' :A^N)))))))))) [first]
+  forall n.
+      n <= dimindex (:N)
+      ==> FINITE
+          {(v' :A^N) | (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ i <= n
+                            ==> P i ((v' :A^N)$i)) /\
+                       (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ n < i
+                            ==> (v' :A^N)$i = (@x. false))} [first]
   proof
-    ((((==>) :bool->bool->bool)
-      ((((<=) :num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-     ((FINITE :(A^N->bool)->bool)
-      ((GSPEC :(A^N->bool)->A^N->bool)
-       (\(v :A^N).
-        (((?) :(A^N->bool)->bool)
-         (\(v' :A^N).
-          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (i :num)))
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool) (i :num))
-                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                    ((((<=) :num->num->bool) (i :num))
-                     ((NUMERAL :num->num) (_0 :num))))))
-                 (((P :num->A->bool) (i :num))
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool) (i :num))
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                   ((((<) :num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-                    (i :num)))))
-                ((((=) :A->A->bool)
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                 (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-           (v' :A^N)))))))) [base]
+    0 <= dimindex (:N)
+    ==> FINITE
+        {(v' :A^N) | (forall i.
+                          1 <= i /\ i <= dimindex (:N) /\ i <= 0
+                          ==> P i ((v' :A^N)$i)) /\
+                     (forall i.
+                          1 <= i /\ i <= dimindex (:N) /\ 0 < i
+                          ==> (v' :A^N)$i = (@x. false))} [base]
     proof
-      ((((=) :(A^N->bool)->(A^N->bool)->bool)
-        ((GSPEC :(A^N->bool)->A^N->bool)
-         (\(v :A^N).
-          (((?) :(A^N->bool)->bool)
-           (\(v' :A^N).
-            ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (i :num)))
-                   ((((<=) :num->num->bool) (i :num))
-                    ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-                 ((((=) :A->A->bool)
-                   (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                  (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))) (v' :A^N)))))))
-       ((((INSERT) :A^N->(A^N->bool)->A^N->bool)
-         (((lambda) :(num->A)->A^N)
-          (\(i :num). (((@) :(A->bool)->A) (\(x :A). (F :bool))))))
-        (EMPTY :A^N->bool))) [sufficient3] by SIMP_TAC [EXTENSION; IN_SING; IN_ELIM_THM; CART_EQ; LAMBDA_BETA];
+      {(v' :A^N) | forall i.
+                       1 <= i /\ i <= dimindex (:N)
+                       ==> (v' :A^N)$i = (@x. false)} =
+      {(lambda i. @x. false)} [sufficient3] by SIMP_TAC [EXTENSION; IN_SING; IN_ELIM_THM; CART_EQ; LAMBDA_BETA];
       0 <= dimindex (:N)
       ==> FINITE
           {(v' :A^N) | forall i.
                            1 <= i /\ i <= dimindex (:N)
                            ==> (v' :A^N)$i = (@x. false)} [sufficient2] by SUBGOAL_THEN
-        (parse_term
-           "{v | !i. 1 <= i /\\ i <= dimindex (:N) ==> v$i = (@x. F)} =\n      {(lambda i. @x. F):A^N}")
+        `{v | !i. 1 <= i /\ i <= dimindex (:N) ==> v$i = (@x. F)} =
+            {(lambda i. @x. F):A^N}`
         (fun th -> SIMP_TAC [FINITE_RULES; th]), hyp, sufficient3;
       0 <= dimindex (:N)
       ==> FINITE
@@ -1409,131 +1299,37 @@ proof
                            1 <= i /\ i <= dimindex (:N) /\ 0 < i
                            ==> (v' :A^N)$i = (@x. false)} [sufficient] by SIMP_TAC
         [ARITH_RULE
-           (parse_term "1 <= i /\\ i <= n /\\ 0 < i <=> 1 <= i /\\ i <= n")], hyp, sufficient2;
-    qed by REWRITE_TAC [ARITH_RULE (parse_term "1 <= i /\\ i <= n /\\ i <= 0 <=> F")], sufficient;
+           `1 <= i /\ i <= n /\ 0 < i <=> 1 <= i /\ i <= n`], hyp, sufficient2;
+    qed by REWRITE_TAC [ARITH_RULE `1 <= i /\ i <= n /\ i <= 0 <=> F`], sufficient;
     now [step]
       let n be num;
-      assume ((((==>) :bool->bool->bool)
-        ((((<=) :num->num->bool) (n :num))
-         ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-       ((FINITE :(A^N->bool)->bool)
-        ((GSPEC :(A^N->bool)->A^N->bool)
-         (\(v :A^N).
-          (((?) :(A^N->bool)->bool)
-           (\(v' :A^N).
-            ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                       (i :num)))
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool) (i :num))
-                        ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                      ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                   (((P :num->A->bool) (i :num))
-                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-               (((!) :(num->bool)->bool)
-                (\(i :num).
-                 ((((==>) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                      (i :num)))
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool) (i :num))
-                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                     ((((<) :num->num->bool) (n :num)) (i :num)))))
-                  ((((=) :A->A->bool)
-                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                   (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-             (v' :A^N)))))))) [hyp2];
-      thus ((((==>) :bool->bool->bool)
-        ((((<=) :num->num->bool) ((SUC :num->num) (n :num)))
-         ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-       ((FINITE :(A^N->bool)->bool)
-        ((GSPEC :(A^N->bool)->A^N->bool)
-         (\(v :A^N).
-          (((?) :(A^N->bool)->bool)
-           (\(v' :A^N).
-            ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-              ((((/\) :bool->bool->bool)
-                (((!) :(num->bool)->bool)
-                 (\(i :num).
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool)
-                        ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                       (i :num)))
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool) (i :num))
-                        ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                      ((((<=) :num->num->bool) (i :num))
-                       ((SUC :num->num) (n :num))))))
-                   (((P :num->A->bool) (i :num))
-                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-               (((!) :(num->bool)->bool)
-                (\(i :num).
-                 ((((==>) :bool->bool->bool)
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                      (i :num)))
-                    ((((/\) :bool->bool->bool)
-                      ((((<=) :num->num->bool) (i :num))
-                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                     ((((<) :num->num->bool) ((SUC :num->num) (n :num)))
-                      (i :num)))))
-                  ((((=) :A->A->bool)
-                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                   (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-             (v' :A^N))))))))
+      assume n <= dimindex (:N)
+      ==> FINITE
+          {(v' :A^N) | (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ i <= n
+                            ==> P i ((v' :A^N)$i)) /\
+                       (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ n < i
+                            ==> (v' :A^N)$i = (@x. false))} [hyp2];
+      thus SUC n <= dimindex (:N)
+      ==> FINITE
+          {(v' :A^N) | (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                            ==> P i ((v' :A^N)$i)) /\
+                       (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                            ==> (v' :A^N)$i = (@x. false))}
       proof
         assume SUC n <= dimindex (:N) [hyp3];
-        (((?) :((A^N->bool)->bool)->bool)
-         (\(t :A^N->bool).
-          ((((/\) :bool->bool->bool)
-            ((FINITE :(A^N->bool)->bool) (t :A^N->bool)))
-           ((((SUBSET) :(A^N->bool)->(A^N->bool)->bool)
-             ((GSPEC :(A^N->bool)->A^N->bool)
-              (\(v :A^N).
-               (((?) :(A^N->bool)->bool)
-                (\(v' :A^N).
-                 ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                   ((((/\) :bool->bool->bool)
-                     (((!) :(num->bool)->bool)
-                      (\(i :num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                            (i :num)))
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool) (i :num))
-                             ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                           ((((<=) :num->num->bool) (i :num))
-                            ((SUC :num->num) (n :num))))))
-                        (((P :num->A->bool) (i :num))
-                         (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                    (((!) :(num->bool)->bool)
-                     (\(i :num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                           (i :num)))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool) (i :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                          ((((<) :num->num->bool) ((SUC :num->num) (n :num)))
-                           (i :num)))))
-                       ((((=) :A->A->bool)
-                         (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                        (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                  (v' :A^N))))))) (t :A^N->bool))))) [sufficient4]
+        exists (t :A^N->bool).
+            FINITE (t :A^N->bool) /\
+            {v' | (forall i.
+                       1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                       ==> P i (v'$i)) /\
+                  (forall i.
+                       1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                       ==> v'$i = (@x. false))} SUBSET
+            (t :A^N->bool) [sufficient4]
         proof
           take (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
             ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
@@ -1672,434 +1468,86 @@ proof
                            (v' :A^N)))))))))
                    ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
           proof
-            ((FINITE :(A#A^N->bool)->bool)
-             ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-              (\(v :A#A^N).
-               (((?) :(A->bool)->bool)
-                (\(x :A).
-                 (((?) :(A^N->bool)->bool)
-                  (\(v' :A^N).
-                   ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                     ((((/\) :bool->bool->bool)
-                       ((((IN) :A->(A->bool)->bool) (x :A))
-                        ((GSPEC :(A->bool)->A->bool)
-                         (\(v :A).
-                          (((?) :(A->bool)->bool)
-                           (\(x :A).
-                            ((((SETSPEC :A->bool->A->bool) (v :A))
-                              (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                               (x :A))) (x :A))))))))
-                      ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                       ((GSPEC :(A^N->bool)->A^N->bool)
-                        (\(v :A^N).
-                         (((?) :(A^N->bool)->bool)
-                          (\(v' :A^N).
-                           ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                             ((((/\) :bool->bool->bool)
-                               (((!) :(num->bool)->bool)
-                                (\(i :num).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool)
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((<=) :num->num->bool) (i :num))
-                                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                     ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                                  (((P :num->A->bool) (i :num))
-                                   (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                    ((((<) :num->num->bool) (n :num)) (i :num)))))
-                                 ((((=) :A->A->bool)
-                                   (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                                  (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                            (v' :A^N)))))))))
-                    ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))) [sufficient9] by ASM_SIMP_TAC
+            FINITE
+            {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                           (v' :A^N) IN
+                           {(v' :A^N) | (forall i.
+                                             1 <= i /\ i <= dimindex (:N) /\ i <= n
+                                             ==> P i ((v' :A^N)$i)) /\
+                                        (forall i.
+                                             1 <= i /\ i <= dimindex (:N) /\ n < i
+                                             ==> (v' :A^N)$i = (@x. false))}} [sufficient9] by ASM_SIMP_TAC
               [FINITE_PRODUCT;
-              ARITH_RULE (parse_term "1 <= SUC n");
-              ARITH_RULE (parse_term "SUC n <= m ==> n <= m")], hyp, hyp2, hyp3;
+              ARITH_RULE `1 <= SUC n`;
+              ARITH_RULE `SUC n <= m ==> n <= m`], hyp, hyp2, hyp3;
           qed by MATCH_MP_TAC FINITE_IMAGE, sufficient9;
-          thus ((((SUBSET) :(A^N->bool)->(A^N->bool)->bool)
-            ((GSPEC :(A^N->bool)->A^N->bool)
-             (\(v :A^N).
-              (((?) :(A^N->bool)->bool)
-               (\(v' :A^N).
-                ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                  ((((/\) :bool->bool->bool)
-                    (((!) :(num->bool)->bool)
-                     (\(i :num).
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                           (i :num)))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool) (i :num))
-                            ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                          ((((<=) :num->num->bool) (i :num))
-                           ((SUC :num->num) (n :num))))))
-                       (((P :num->A->bool) (i :num))
-                        (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                   (((!) :(num->bool)->bool)
-                    (\(i :num).
-                     ((((==>) :bool->bool->bool)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                          (i :num)))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool) (i :num))
-                           ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                         ((((<) :num->num->bool) ((SUC :num->num) (n :num)))
-                          (i :num)))))
-                      ((((=) :A->A->bool)
-                        (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                       (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                 (v' :A^N)))))))
-           (((IMAGE :(A#A^N->A^N)->(A#A^N->bool)->A^N->bool)
-             ((GABS :((A#A^N->A^N)->bool)->A#A^N->A^N)
-              (\(f :A#A^N->A^N).
-               (((!) :(A->bool)->bool)
-                (\(x :A).
-                 (((!) :(A^N->bool)->bool)
-                  (\(v :A^N).
-                   (((GEQ :A^N->A^N->bool)
-                     ((f :A#A^N->A^N) ((((,) :A->A^N->A#A^N) (x :A)) (v :A^N))))
-                    (((lambda) :(num->A)->A^N)
-                     (\(i :num).
-                      ((((COND :bool->A->A->A)
-                         ((((=) :num->num->bool) (i :num))
-                          ((SUC :num->num) (n :num)))) (x :A))
-                       (((($) :A^N->num->A) (v :A^N)) (i :num)))))))))))))
-            ((GSPEC :(A#A^N->bool)->A#A^N->bool)
-             (\(v :A#A^N).
-              (((?) :(A->bool)->bool)
-               (\(x :A).
-                (((?) :(A^N->bool)->bool)
-                 (\(v' :A^N).
-                  ((((SETSPEC :A#A^N->bool->A#A^N->bool) (v :A#A^N))
-                    ((((/\) :bool->bool->bool)
-                      ((((IN) :A->(A->bool)->bool) (x :A))
-                       ((GSPEC :(A->bool)->A->bool)
-                        (\(v :A).
-                         (((?) :(A->bool)->bool)
-                          (\(x :A).
-                           ((((SETSPEC :A->bool->A->bool) (v :A))
-                             (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                              (x :A))) (x :A))))))))
-                     ((((IN) :A^N->(A^N->bool)->bool) (v' :A^N))
-                      ((GSPEC :(A^N->bool)->A^N->bool)
-                       (\(v :A^N).
-                        (((?) :(A^N->bool)->bool)
-                         (\(v' :A^N).
-                          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num)
-                                       (UNIV :N->bool))))
-                                    ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                                 (((P :num->A->bool) (i :num))
-                                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                             (((!) :(num->bool)->bool)
-                              (\(i :num).
-                               ((((==>) :bool->bool->bool)
-                                 ((((/\) :bool->bool->bool)
-                                   ((((<=) :num->num->bool)
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool) (i :num))
-                                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                   ((((<) :num->num->bool) (n :num)) (i :num)))))
-                                ((((=) :A->A->bool)
-                                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                                 (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                           (v' :A^N)))))))))
-                   ((((,) :A->A^N->A#A^N) (x :A)) (v' :A^N)))))))))))
+          thus {(v' :A^N) | (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                            ==> P i ((v' :A^N)$i)) /\
+                       (forall i.
+                            1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                            ==> (v' :A^N)$i = (@x. false))} SUBSET
+          IMAGE (\(x,v). lambda i. if i = SUC n then x else v$i)
+          {x,(v' :A^N) | x IN {x | P (SUC n) x} /\
+                         (v' :A^N) IN
+                         {(v' :A^N) | (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                                           ==> P i ((v' :A^N)$i)) /\
+                                      (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                                           ==> (v' :A^N)$i = (@x. false))}}
           proof
-            (((!) :(A^N->bool)->bool)
-             (\(x :A^N).
-              ((((==>) :bool->bool->bool)
-                ((((IN) :A^N->(A^N->bool)->bool) (x :A^N))
-                 ((GSPEC :(A^N->bool)->A^N->bool)
-                  (\(v :A^N).
-                   (((?) :(A^N->bool)->bool)
-                    (\(v' :A^N).
-                     ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                       ((((/\) :bool->bool->bool)
-                         (((!) :(num->bool)->bool)
-                          (\(i :num).
-                           ((((==>) :bool->bool->bool)
-                             ((((/\) :bool->bool->bool)
-                               ((((<=) :num->num->bool)
-                                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                                (i :num)))
-                              ((((/\) :bool->bool->bool)
-                                ((((<=) :num->num->bool) (i :num))
-                                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                               ((((<=) :num->num->bool) (i :num))
-                                ((SUC :num->num) (n :num))))))
-                            (((P :num->A->bool) (i :num))
-                             (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                        (((!) :(num->bool)->bool)
-                         (\(i :num).
-                          ((((==>) :bool->bool->bool)
-                            ((((/\) :bool->bool->bool)
-                              ((((<=) :num->num->bool)
-                                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                               (i :num)))
-                             ((((/\) :bool->bool->bool)
-                               ((((<=) :num->num->bool) (i :num))
-                                ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                              ((((<) :num->num->bool) ((SUC :num->num) (n :num)))
-                               (i :num)))))
-                           ((((=) :A->A->bool)
-                             (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                            (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                      (v' :A^N))))))))
-               (((?) :(A->bool)->bool)
-                (\(p1 :A).
-                 (((?) :(A^N->bool)->bool)
-                  (\(p2 :A^N).
-                   ((((/\) :bool->bool->bool)
-                     ((((=) :A^N->A^N->bool) (x :A^N))
-                      (((lambda) :(num->A)->A^N)
-                       (\(i :num).
-                        ((((COND :bool->A->A->A)
-                           ((((=) :num->num->bool) (i :num))
-                            ((SUC :num->num) (n :num)))) (p1 :A))
-                         (((($) :A^N->num->A) (p2 :A^N)) (i :num)))))))
-                    ((((/\) :bool->bool->bool)
-                      ((((IN) :A->(A->bool)->bool) (p1 :A))
-                       ((GSPEC :(A->bool)->A->bool)
-                        (\(v :A).
-                         (((?) :(A->bool)->bool)
-                          (\(x :A).
-                           ((((SETSPEC :A->bool->A->bool) (v :A))
-                             (((P :num->A->bool) ((SUC :num->num) (n :num)))
-                              (x :A))) (x :A))))))))
-                     ((((IN) :A^N->(A^N->bool)->bool) (p2 :A^N))
-                      ((GSPEC :(A^N->bool)->A^N->bool)
-                       (\(v :A^N).
-                        (((?) :(A^N->bool)->bool)
-                         (\(v' :A^N).
-                          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                            ((((/\) :bool->bool->bool)
-                              (((!) :(num->bool)->bool)
-                               (\(i :num).
-                                ((((==>) :bool->bool->bool)
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool)
-                                      ((NUMERAL :num->num)
-                                       ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool) (i :num))
-                                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                    ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                                 (((P :num->A->bool) (i :num))
-                                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                             (((!) :(num->bool)->bool)
-                              (\(i :num).
-                               ((((==>) :bool->bool->bool)
-                                 ((((/\) :bool->bool->bool)
-                                   ((((<=) :num->num->bool)
-                                     ((NUMERAL :num->num)
-                                      ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                  ((((/\) :bool->bool->bool)
-                                    ((((<=) :num->num->bool) (i :num))
-                                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                   ((((<) :num->num->bool) (n :num)) (i :num)))))
-                                ((((=) :A->A->bool)
-                                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                                 (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                           (v' :A^N)))))))))))))))) [sufficient5]
+            forall x.
+                x IN
+                {(v' :A^N) | (forall i.
+                                  1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                                  ==> P i ((v' :A^N)$i)) /\
+                             (forall i.
+                                  1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                                  ==> (v' :A^N)$i = (@x. false))}
+                ==> (exists p1 p2.
+                         x = (lambda i. if i = SUC n then p1 else p2$i) /\
+                         p1 IN {x | P (SUC n) x} /\
+                         p2 IN
+                         {(v' :A^N) | (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                                           ==> P i ((v' :A^N)$i)) /\
+                                      (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                                           ==> (v' :A^N)$i = (@x. false))}) [sufficient5]
             proof
               now [sufficient6]
                 let v be A^N;
-                thus ((((==>) :bool->bool->bool)
-                  ((((IN) :A^N->(A^N->bool)->bool) (v :A^N))
-                   ((GSPEC :(A^N->bool)->A^N->bool)
-                    (\(v :A^N).
-                     (((?) :(A^N->bool)->bool)
-                      (\(v' :A^N).
-                       ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(i :num).
-                             ((((==>) :bool->bool->bool)
-                               ((((/\) :bool->bool->bool)
-                                 ((((<=) :num->num->bool)
-                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                                  (i :num)))
-                                ((((/\) :bool->bool->bool)
-                                  ((((<=) :num->num->bool) (i :num))
-                                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                 ((((<=) :num->num->bool) (i :num))
-                                  ((SUC :num->num) (n :num))))))
-                              (((P :num->A->bool) (i :num))
-                               (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                          (((!) :(num->bool)->bool)
-                           (\(i :num).
-                            ((((==>) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((<=) :num->num->bool)
-                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                                 (i :num)))
-                               ((((/\) :bool->bool->bool)
-                                 ((((<=) :num->num->bool) (i :num))
-                                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                ((((<) :num->num->bool) ((SUC :num->num) (n :num)))
-                                 (i :num)))))
-                             ((((=) :A->A->bool)
-                               (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                              (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                        (v' :A^N))))))))
-                 (((?) :(A->bool)->bool)
-                  (\(p1 :A).
-                   (((?) :(A^N->bool)->bool)
-                    (\(p2 :A^N).
-                     ((((/\) :bool->bool->bool)
-                       ((((=) :A^N->A^N->bool) (v :A^N))
-                        (((lambda) :(num->A)->A^N)
-                         (\(i :num).
-                          ((((COND :bool->A->A->A)
-                             ((((=) :num->num->bool) (i :num))
-                              ((SUC :num->num) (n :num)))) (p1 :A))
-                           (((($) :A^N->num->A) (p2 :A^N)) (i :num)))))))
-                      ((((/\) :bool->bool->bool)
-                        ((((IN) :A->(A->bool)->bool) (p1 :A))
-                         ((GSPEC :(A->bool)->A->bool)
-                          (\(v :A).
-                           (((?) :(A->bool)->bool)
-                            (\(x :A).
-                             ((((SETSPEC :A->bool->A->bool) (v :A))
-                               (((P :num->A->bool) ((SUC :num->num) (n :num))) (x :A)))
-                              (x :A))))))))
-                       ((((IN) :A^N->(A^N->bool)->bool) (p2 :A^N))
-                        ((GSPEC :(A^N->bool)->A^N->bool)
-                         (\(v :A^N).
-                          (((?) :(A^N->bool)->bool)
-                           (\(v' :A^N).
-                            ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-                              ((((/\) :bool->bool->bool)
-                                (((!) :(num->bool)->bool)
-                                 (\(i :num).
-                                  ((((==>) :bool->bool->bool)
-                                    ((((/\) :bool->bool->bool)
-                                      ((((<=) :num->num->bool)
-                                        ((NUMERAL :num->num)
-                                         ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                     ((((/\) :bool->bool->bool)
-                                       ((((<=) :num->num->bool) (i :num))
-                                        ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                      ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                                   (((P :num->A->bool) (i :num))
-                                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-                               (((!) :(num->bool)->bool)
-                                (\(i :num).
-                                 ((((==>) :bool->bool->bool)
-                                   ((((/\) :bool->bool->bool)
-                                     ((((<=) :num->num->bool)
-                                       ((NUMERAL :num->num)
-                                        ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                                    ((((/\) :bool->bool->bool)
-                                      ((((<=) :num->num->bool) (i :num))
-                                       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                     ((((<) :num->num->bool) (n :num)) (i :num)))))
-                                  ((((=) :A->A->bool)
-                                    (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                                   (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                             (v' :A^N))))))))))))))
+                thus v IN
+                {(v' :A^N) | (forall i.
+                                  1 <= i /\ i <= dimindex (:N) /\ i <= SUC n
+                                  ==> P i ((v' :A^N)$i)) /\
+                             (forall i.
+                                  1 <= i /\ i <= dimindex (:N) /\ SUC n < i
+                                  ==> (v' :A^N)$i = (@x. false))}
+                ==> (exists p1 p2.
+                         v = (lambda i. if i = SUC n then p1 else p2$i) /\
+                         p1 IN {x | P (SUC n) x} /\
+                         p2 IN
+                         {(v' :A^N) | (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ i <= n
+                                           ==> P i ((v' :A^N)$i)) /\
+                                      (forall i.
+                                           1 <= i /\ i <= dimindex (:N) /\ n < i
+                                           ==> (v' :A^N)$i = (@x. false))})
                 proof
-                  ((((==>) :bool->bool->bool)
-                    ((((/\) :bool->bool->bool)
-                      (((!) :(num->bool)->bool)
-                       (\(i :num).
-                        ((((==>) :bool->bool->bool)
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                             (i :num)))
-                           ((((/\) :bool->bool->bool)
-                             ((((<=) :num->num->bool) (i :num))
-                              ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                            ((((<=) :num->num->bool) (i :num))
-                             ((SUC :num->num) (n :num))))))
-                         (((P :num->A->bool) (i :num))
-                          (((($) :A^N->num->A) (v :A^N)) (i :num)))))))
-                     (((!) :(num->bool)->bool)
-                      (\(i :num).
-                       ((((==>) :bool->bool->bool)
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                            (i :num)))
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool) (i :num))
-                             ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                           ((((<) :num->num->bool) ((SUC :num->num) (n :num))) (i :num)))))
-                        ((((=) :A->A->bool) (((($) :A^N->num->A) (v :A^N)) (i :num)))
-                         (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-                   (((?) :(A->bool)->bool)
-                    (\(p1 :A).
-                     (((?) :(A^N->bool)->bool)
-                      (\(p2 :A^N).
-                       ((((/\) :bool->bool->bool)
-                         ((((=) :A^N->A^N->bool) (v :A^N))
-                          (((lambda) :(num->A)->A^N)
-                           (\(i :num).
-                            ((((COND :bool->A->A->A)
-                               ((((=) :num->num->bool) (i :num))
-                                ((SUC :num->num) (n :num)))) (p1 :A))
-                             (((($) :A^N->num->A) (p2 :A^N)) (i :num)))))))
-                        ((((/\) :bool->bool->bool)
-                          (((P :num->A->bool) ((SUC :num->num) (n :num))) (p1 :A)))
-                         ((((/\) :bool->bool->bool)
-                           (((!) :(num->bool)->bool)
-                            (\(i :num).
-                             ((((==>) :bool->bool->bool)
-                               ((((/\) :bool->bool->bool)
-                                 ((((<=) :num->num->bool)
-                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                                  (i :num)))
-                                ((((/\) :bool->bool->bool)
-                                  ((((<=) :num->num->bool) (i :num))
-                                   ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                 ((((<=) :num->num->bool) (i :num)) (n :num)))))
-                              (((P :num->A->bool) (i :num))
-                               (((($) :A^N->num->A) (p2 :A^N)) (i :num)))))))
-                          (((!) :(num->bool)->bool)
-                           (\(i :num).
-                            ((((==>) :bool->bool->bool)
-                              ((((/\) :bool->bool->bool)
-                                ((((<=) :num->num->bool)
-                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                                 (i :num)))
-                               ((((/\) :bool->bool->bool)
-                                 ((((<=) :num->num->bool) (i :num))
-                                  ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                                ((((<) :num->num->bool) (n :num)) (i :num)))))
-                             ((((=) :A->A->bool)
-                               (((($) :A^N->num->A) (p2 :A^N)) (i :num)))
-                              (((@) :(A->bool)->A) (\(x :A). (F :bool))))))))))))))) [sufficient7]
+                  (forall i. 1 <= i /\ i <= dimindex (:N) /\ i <= SUC n ==> P i (v$i)) /\
+                  (forall i.
+                       1 <= i /\ i <= dimindex (:N) /\ SUC n < i ==> v$i = (@x. false))
+                  ==> (exists p1 (p2 :A^N).
+                           v = (lambda i. if i = SUC n then p1 else (p2 :A^N)$i) /\
+                           P (SUC n) p1 /\
+                           (forall i.
+                                1 <= i /\ i <= dimindex (:N) /\ i <= n
+                                ==> P i ((p2 :A^N)$i)) /\
+                           (forall i.
+                                1 <= i /\ i <= dimindex (:N) /\ n < i
+                                ==> (p2 :A^N)$i = (@x. false))) [sufficient7]
                   proof
                     assume (forall i. 1 <= i /\ i <= dimindex (:N) /\ i <= SUC n ==> P i (v$i)) /\
                     (forall i.
@@ -2120,82 +1568,40 @@ proof
                          1 <= i /\ i <= dimindex (:N) /\ n < i
                          ==> (if i = SUC n then @x. false else v$i) = (@x. false)) [sufficient8] by ASM_MESON_TAC
                       [LE;
-                      ARITH_RULE (parse_term "1 <= SUC n");
-                      ARITH_RULE (parse_term "n < i /\\ ~(i = SUC n) ==> SUC n < i")], hyp, hyp2, hyp3, hyp4;
+                      ARITH_RULE `1 <= SUC n`;
+                      ARITH_RULE `n < i /\ ~(i = SUC n) ==> SUC n < i`], hyp, hyp2, hyp3, hyp4;
                   qed by SIMP_TAC
-                    [CART_EQ; LAMBDA_BETA; ARITH_RULE (parse_term "i <= n ==> ~(i = SUC n)")], hyp, hyp2, hyp3, hyp4, sufficient8;
+                    [CART_EQ; LAMBDA_BETA; ARITH_RULE `i <= n ==> ~(i = SUC n)`], hyp, hyp2, hyp3, hyp4, sufficient8;
                 qed by REWRITE_TAC [IN_ELIM_THM], sufficient7;
               end;
-            qed by X_GEN_TAC (parse_term "v:A^N"), hyp, hyp2, hyp3, sufficient6;
+            qed by X_GEN_TAC `v:A^N`, hyp, hyp2, hyp3, sufficient6;
           qed by REWRITE_TAC [SUBSET; IN_IMAGE; IN_ELIM_PAIR_THM; EXISTS_PAIR_THM], sufficient5;
         end;
       qed by MATCH_MP_TAC FINITE_SUBSET, sufficient4;
     end;
   qed by INDUCT_TAC, base, step;
-  ((((==>) :bool->bool->bool)
-    ((((==>) :bool->bool->bool)
-      ((((<=) :num->num->bool)
-        ((dimindex :(N->bool)->num) (UNIV :N->bool)))
-       ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-     ((FINITE :(A^N->bool)->bool)
-      ((GSPEC :(A^N->bool)->A^N->bool)
-       (\(v :A^N).
-        (((?) :(A^N->bool)->bool)
-         (\(v' :A^N).
-          ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-            ((((/\) :bool->bool->bool)
-              (((!) :(num->bool)->bool)
-               (\(i :num).
-                ((((==>) :bool->bool->bool)
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (i :num)))
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool) (i :num))
-                      ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                    ((((<=) :num->num->bool) (i :num))
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))))
-                 (((P :num->A->bool) (i :num))
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))))))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool) (i :num))
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-                   ((((<) :num->num->bool)
-                     ((dimindex :(N->bool)->num) (UNIV :N->bool)))
-                    (i :num)))))
-                ((((=) :A->A->bool)
-                  (((($) :A^N->num->A) (v' :A^N)) (i :num)))
-                 (((@) :(A->bool)->A) (\(x :A). (F :bool)))))))))
-           (v' :A^N)))))))))
-   ((FINITE :(A^N->bool)->bool)
-    ((GSPEC :(A^N->bool)->A^N->bool)
-     (\(v :A^N).
-      (((?) :(A^N->bool)->bool)
-       (\(v' :A^N).
-        ((((SETSPEC :A^N->bool->A^N->bool) (v :A^N))
-          (((!) :(num->bool)->bool)
-           (\(i :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((<=) :num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (i :num)))
-               ((((<=) :num->num->bool) (i :num))
-                ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-             (((P :num->A->bool) (i :num))
-              (((($) :A^N->num->A) (v' :A^N)) (i :num))))))) (v' :A^N)))))))) [second] by REWRITE_TAC [LE_REFL; LET_ANTISYM];
+  (dimindex (:N) <= dimindex (:N)
+   ==> FINITE
+       {(v' :A^N) | (forall i.
+                         1 <= i /\
+                         i <= dimindex (:N) /\
+                         i <= dimindex (:N)
+                         ==> P i ((v' :A^N)$i)) /\
+                    (forall i.
+                         1 <= i /\
+                         i <= dimindex (:N) /\
+                         dimindex (:N) < i
+                         ==> (v' :A^N)$i = (@x. false))})
+  ==> FINITE
+      {(v' :A^N) | forall i.
+                       1 <= i /\ i <= dimindex (:N) ==> P i ((v' :A^N)$i)} [second] by REWRITE_TAC [LE_REFL; LET_ANTISYM];
 qed by SUBGOAL_THEN
-  (parse_term
-     "!n. n <= dimindex(:N)\n        ==> FINITE {v:A^N | (!i. 1 <= i /\\ i <= dimindex(:N) /\\ i <= n\n                                 ==> P i (v$i)) /\\\n                            (!i. 1 <= i /\\ i <= dimindex(:N) /\\ n < i\n                                 ==> v$i = @x. F)}")
-  ((o) MP_TAC (SPEC (parse_term "dimindex(:N)"))), hyp, first, second;
+  `!n. n <= dimindex(:N)
+        ==> FINITE {v:A^N | (!i. 1 <= i /\ i <= dimindex(:N) /\ i <= n
+                                 ==> P i (v$i)) /\
+                            (!i. 1 <= i /\ i <= dimindex(:N) /\ n < i
+                                 ==> v$i = @x. F)}`
+  ((o) MP_TAC (SPEC `dimindex(:N)`)), hyp, first, second;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -2425,158 +1831,30 @@ proof
   let t be A^N->bool;
   let m n be num;
   assume s HAS_SIZE m /\ t HAS_SIZE n [hyp];
+  {x,y | x IN s /\ y IN t} HAS_SIZE m * n [fact] by MATCH_MP HAS_SIZE_PRODUCT, hyp;
   {x,y | x IN s /\ y IN t} HAS_SIZE m * n ==> s PCROSS t HAS_SIZE m * n [sufficient]
   proof
     {x,y | x IN s /\ y IN t} HAS_SIZE m * n <=> s PCROSS t HAS_SIZE m * n [sufficient2]
     proof
       forall k. {x,y | x IN s /\ y IN t} HAS_SIZE k <=> s PCROSS t HAS_SIZE k [sufficient3]
       proof
-        (((?) :((A^M#A^N->A^(M,N)finite_sum)->bool)->bool)
-         (\(f :A^M#A^N->A^(M,N)finite_sum).
-          (((?) :((A^(M,N)finite_sum->A^M#A^N)->bool)->bool)
-           (\(g :A^(M,N)finite_sum->A^M#A^N).
-            ((((/\) :bool->bool->bool)
-              (((!) :(A^M#A^N->bool)->bool)
-               (\(x :A^M#A^N).
-                ((((==>) :bool->bool->bool)
-                  ((((IN) :A^M#A^N->(A^M#A^N->bool)->bool) (x :A^M#A^N))
-                   ((GSPEC :(A^M#A^N->bool)->A^M#A^N->bool)
-                    (\(v :A^M#A^N).
-                     (((?) :(A^M->bool)->bool)
-                      (\(x :A^M).
-                       (((?) :(A^N->bool)->bool)
-                        (\(y :A^N).
-                         ((((SETSPEC :A^M#A^N->bool->A^M#A^N->bool)
-                            (v :A^M#A^N))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
-                              (s :A^M->bool)))
-                            ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
-                             (t :A^N->bool))))
-                          ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :A^(M,N)finite_sum->(A^(M,N)finite_sum->bool)->bool)
-                     ((f :A^M#A^N->A^(M,N)finite_sum) (x :A^M#A^N)))
-                    ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
-                      (s :A^M->bool)) (t :A^N->bool))))
-                  ((((=) :A^M#A^N->A^M#A^N->bool)
-                    ((g :A^(M,N)finite_sum->A^M#A^N)
-                     ((f :A^M#A^N->A^(M,N)finite_sum) (x :A^M#A^N))))
-                   (x :A^M#A^N)))))))
-             (((!) :(A^(M,N)finite_sum->bool)->bool)
-              (\(y :A^(M,N)finite_sum).
-               ((((==>) :bool->bool->bool)
-                 ((((IN) :A^(M,N)finite_sum->(A^(M,N)finite_sum->bool)->bool)
-                   (y :A^(M,N)finite_sum))
-                  ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
-                    (s :A^M->bool)) (t :A^N->bool))))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :A^M#A^N->(A^M#A^N->bool)->bool)
-                    ((g :A^(M,N)finite_sum->A^M#A^N) (y :A^(M,N)finite_sum)))
-                   ((GSPEC :(A^M#A^N->bool)->A^M#A^N->bool)
-                    (\(v :A^M#A^N).
-                     (((?) :(A^M->bool)->bool)
-                      (\(x :A^M).
-                       (((?) :(A^N->bool)->bool)
-                        (\(y :A^N).
-                         ((((SETSPEC :A^M#A^N->bool->A^M#A^N->bool)
-                            (v :A^M#A^N))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
-                              (s :A^M->bool)))
-                            ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
-                             (t :A^N->bool))))
-                          ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N)))))))))))
-                 ((((=) :A^(M,N)finite_sum->A^(M,N)finite_sum->bool)
-                   ((f :A^M#A^N->A^(M,N)finite_sum)
-                    ((g :A^(M,N)finite_sum->A^M#A^N) (y :A^(M,N)finite_sum))))
-                  (y :A^(M,N)finite_sum))))))))))) [sufficient4]
+        exists f g.
+            (forall x.
+                 x IN {x,y | x IN s /\ y IN t}
+                 ==> f x IN s PCROSS t /\ g (f x) = x) /\
+            (forall y.
+                 y IN s PCROSS t
+                 ==> g y IN {x,y | x IN s /\ y IN t} /\ f (g y) = y) [sufficient4]
         proof
-          (((?) :((A^(M,N)finite_sum->A^M#A^N)->bool)->bool)
-           (\(g :A^(M,N)finite_sum->A^M#A^N).
-            ((((/\) :bool->bool->bool)
-              (((!) :(A^M#A^N->bool)->bool)
-               (\(x :A^M#A^N).
-                ((((==>) :bool->bool->bool)
-                  ((((IN) :A^M#A^N->(A^M#A^N->bool)->bool) (x :A^M#A^N))
-                   ((GSPEC :(A^M#A^N->bool)->A^M#A^N->bool)
-                    (\(v :A^M#A^N).
-                     (((?) :(A^M->bool)->bool)
-                      (\(x :A^M).
-                       (((?) :(A^N->bool)->bool)
-                        (\(y :A^N).
-                         ((((SETSPEC :A^M#A^N->bool->A^M#A^N->bool) (v :A^M#A^N))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
-                              (s :A^M->bool)))
-                            ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
-                             (t :A^N->bool))))
-                          ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N)))))))))))
-                 ((((/\) :bool->bool->bool)
-                   ((((IN) :A^(M,N)finite_sum->(A^(M,N)finite_sum->bool)->bool)
-                     (((GABS :((A^M#A^N->A^(M,N)finite_sum)->bool)->A^M#A^N->A^(M,N)finite_sum)
-                       (\(f :A^M#A^N->A^(M,N)finite_sum).
-                        (((!) :(A^M->bool)->bool)
-                         (\(x :A^M).
-                          (((!) :(A^N->bool)->bool)
-                           (\(y :A^N).
-                            (((GEQ :A^(M,N)finite_sum->A^(M,N)finite_sum->bool)
-                              ((f :A^M#A^N->A^(M,N)finite_sum)
-                               ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N))))
-                             (((pastecart :A^M->A^N->A^(M,N)finite_sum) (x :A^M))
-                              (y :A^N))))))))) (x :A^M#A^N)))
-                    ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
-                      (s :A^M->bool)) (t :A^N->bool))))
-                  ((((=) :A^M#A^N->A^M#A^N->bool)
-                    ((g :A^(M,N)finite_sum->A^M#A^N)
-                     (((GABS :((A^M#A^N->A^(M,N)finite_sum)->bool)->A^M#A^N->A^(M,N)finite_sum)
-                       (\(f :A^M#A^N->A^(M,N)finite_sum).
-                        (((!) :(A^M->bool)->bool)
-                         (\(x :A^M).
-                          (((!) :(A^N->bool)->bool)
-                           (\(y :A^N).
-                            (((GEQ :A^(M,N)finite_sum->A^(M,N)finite_sum->bool)
-                              ((f :A^M#A^N->A^(M,N)finite_sum)
-                               ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N))))
-                             (((pastecart :A^M->A^N->A^(M,N)finite_sum) (x :A^M))
-                              (y :A^N))))))))) (x :A^M#A^N)))) (x :A^M#A^N)))))))
-             (((!) :(A^(M,N)finite_sum->bool)->bool)
-              (\(y :A^(M,N)finite_sum).
-               ((((==>) :bool->bool->bool)
-                 ((((IN) :A^(M,N)finite_sum->(A^(M,N)finite_sum->bool)->bool)
-                   (y :A^(M,N)finite_sum))
-                  ((((PCROSS) :(A^M->bool)->(A^N->bool)->A^(M,N)finite_sum->bool)
-                    (s :A^M->bool)) (t :A^N->bool))))
-                ((((/\) :bool->bool->bool)
-                  ((((IN) :A^M#A^N->(A^M#A^N->bool)->bool)
-                    ((g :A^(M,N)finite_sum->A^M#A^N) (y :A^(M,N)finite_sum)))
-                   ((GSPEC :(A^M#A^N->bool)->A^M#A^N->bool)
-                    (\(v :A^M#A^N).
-                     (((?) :(A^M->bool)->bool)
-                      (\(x :A^M).
-                       (((?) :(A^N->bool)->bool)
-                        (\(y :A^N).
-                         ((((SETSPEC :A^M#A^N->bool->A^M#A^N->bool) (v :A^M#A^N))
-                           ((((/\) :bool->bool->bool)
-                             ((((IN) :A^M->(A^M->bool)->bool) (x :A^M))
-                              (s :A^M->bool)))
-                            ((((IN) :A^N->(A^N->bool)->bool) (y :A^N))
-                             (t :A^N->bool))))
-                          ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N)))))))))))
-                 ((((=) :A^(M,N)finite_sum->A^(M,N)finite_sum->bool)
-                   (((GABS :((A^M#A^N->A^(M,N)finite_sum)->bool)->A^M#A^N->A^(M,N)finite_sum)
-                     (\(f :A^M#A^N->A^(M,N)finite_sum).
-                      (((!) :(A^M->bool)->bool)
-                       (\(x :A^M).
-                        (((!) :(A^N->bool)->bool)
-                         (\(y :A^N).
-                          (((GEQ :A^(M,N)finite_sum->A^(M,N)finite_sum->bool)
-                            ((f :A^M#A^N->A^(M,N)finite_sum)
-                             ((((,) :A^M->A^N->A^M#A^N) (x :A^M)) (y :A^N))))
-                           (((pastecart :A^M->A^N->A^(M,N)finite_sum) (x :A^M))
-                            (y :A^N)))))))))
-                    ((g :A^(M,N)finite_sum->A^M#A^N) (y :A^(M,N)finite_sum))))
-                  (y :A^(M,N)finite_sum))))))))) [sufficient5]
+          exists g.
+              (forall x.
+                   x IN {x,y | x IN s /\ y IN t}
+                   ==> (\(x,y). pastecart x y) x IN s PCROSS t /\
+                       g ((\(x,y). pastecart x y) x) = x) /\
+              (forall y.
+                   y IN s PCROSS t
+                   ==> g y IN {x,y | x IN s /\ y IN t} /\
+                       (\(x,y). pastecart x y) (g y) = y) [sufficient5]
           proof
             take \(z :A^(M,N)finite_sum).
                 fstcart (z :A^(M,N)finite_sum),sndcart (z :A^(M,N)finite_sum);
@@ -2587,13 +1865,13 @@ proof
             (forall y.
                  y IN s PCROSS t
                  ==> fstcart y,sndcart y IN {x,y | x IN s /\ y IN t} /\
-                     pastecart (fstcart y) (sndcart y) = y) [sufficient6] by (REWRITE_TAC [IN_ELIM_PAIR_THM; PASTECART_FST_SND] THEN REWRITE_TAC [FORALL_IN_PCROSS; FSTCART_PASTECART; SNDCART_PASTECART]), hyp;
+                     pastecart (fstcart y) (sndcart y) = y) [sufficient6] by REWRITE_TAC [IN_ELIM_PAIR_THM; PASTECART_FST_SND; FORALL_IN_PCROSS; FSTCART_PASTECART; SNDCART_PASTECART];
           qed by REWRITE_TAC [FORALL_IN_GSPEC; PASTECART_IN_PCROSS], sufficient6;
-        qed by EXISTS_TAC (parse_term "\\(x:A^M,y:A^N). pastecart x y"), hyp, sufficient5;
+        qed by EXISTS_TAC `\(x:A^M,y:A^N). pastecart x y`, hyp, sufficient5;
       qed by MATCH_MP_TAC BIJECTIONS_HAS_SIZE_EQ, sufficient4;
-    qed by SPEC_TAC ((parse_term "m * n:num"), (parse_term "k:num")), hyp, sufficient3;
+    qed by SPEC_TAC (`m * n:num`, `k:num`), hyp, sufficient3;
   qed by MATCH_MP_TAC EQ_IMP, sufficient2;
-qed by FIRST_ASSUM ((o) MP_TAC (MATCH_MP HAS_SIZE_PRODUCT)), hyp, sufficient;
+qed by MATCH_MP_TAC, sufficient, fact;
 |miz}));;
 
 let FINITE_PCROSS = Miz3_inline.prove

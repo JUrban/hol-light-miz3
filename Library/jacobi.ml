@@ -8,11 +8,10 @@ needs "Library/primitive.ml";;
 (* Some fairly generic lemmas, but it's not quite clear where to put them.   *)
 (* ------------------------------------------------------------------------- *)
 
-let COPRIME_IPRODUCT = Miz3_inline.prove
+let COPRIME_IPRODUCT = Miz3_inline.prove_block
  (`!s (a:A->int) n.
         (!i. i IN s ==> coprime(n,a i)) ==> coprime(n,iproduct s a)`,
-  ("@binding:Library/jacobi.ml:11:4:COPRIME_IPRODUCT:0", {miz|!(s:A->bool) (a:A->int) (n:int). ((forall i. i IN s ==> coprime (n,a i)) ==> coprime (n,iproduct s a))
-proof
+  ("@binding:Library/jacobi.ml:11:4:COPRIME_IPRODUCT:0", {miz|proof
   let s be A->bool;
   let a be A->int;
   let n be int;
@@ -154,10 +153,9 @@ let jacobi = new_definition
                             else if ?x. (x EXP 2 == a) (mod p) then &1
                             else --(&1)) pow index p n)`;;
 
-let JACOBI_BOUND = Miz3_inline.prove
+let JACOBI_BOUND = Miz3_inline.prove_block
  (`!a n. abs(jacobi(a,n)) <= &1`,
-  ("@binding:Library/jacobi.ml:43:4:JACOBI_BOUND:0", {miz|forall a n. abs (jacobi (a,n)) <= &1
-proof
+  ("@binding:Library/jacobi.ml:43:4:JACOBI_BOUND:0", {miz|proof
   let a n be num;
   abs
   (if n = 0
@@ -299,11 +297,9 @@ proof
 qed by REWRITE_TAC [jacobi], sufficient;
 |miz}));;
 
-let JACOBI_CASES = Miz3_inline.prove
+let JACOBI_CASES = Miz3_inline.prove_block
  (`!a n. jacobi(a,n) = -- &1 \/ jacobi(a,n) = &0 \/ jacobi(a,n) = &1`,
-  ("@binding:Library/jacobi.ml:54:4:JACOBI_CASES:0", {miz|forall a n.
-    jacobi (a,n) = -- &1 \/ jacobi (a,n) = &0 \/ jacobi (a,n) = &1
-proof
+  ("@binding:Library/jacobi.ml:54:4:JACOBI_CASES:0", {miz|proof
   (forall a n. abs (jacobi (a,n)) <= &1)
   ==> (forall a n.
            jacobi (a,n) = -- &1 \/ jacobi (a,n) = &0 \/ jacobi (a,n) = &1) [sufficient]
@@ -317,18 +313,13 @@ proof
 qed by MP_TAC JACOBI_BOUND, sufficient;
 |miz}));;
 
-let JACOBI_PRIME = Miz3_inline.prove
+let JACOBI_PRIME = Miz3_inline.prove_block
  (`!a p. prime p
          ==> jacobi(a,p) =
              if p divides a then &0
              else if ?x. (x EXP 2 == a) (mod p) then &1
              else --(&1)`,
-  ("@binding:Library/jacobi.ml:59:4:JACOBI_PRIME:0", {miz|!(a:num) (p:num). (prime p
-==> jacobi (a,p) =
-    (if p divides a
-     then &0
-     else if exists x. (x EXP 2 == a) (mod p) then &1 else -- &1))
-proof
+  ("@binding:Library/jacobi.ml:59:4:JACOBI_PRIME:0", {miz|proof
   let a p be num;
   assume prime p [hyp];
   iproduct {p' | prime p' /\ p' divides p}
@@ -409,17 +400,12 @@ proof
 qed by ASM_SIMP_TAC [jacobi; PRIME_IMP_NZ], hyp, sufficient;
 |miz}));;
 
-let JACOBI = Miz3_inline.prove
+let JACOBI = Miz3_inline.prove_block
  (`!a n. jacobi(a,n) =
          if n = 0 then if a = 1 then &1 else &0
          else iproduct {p | prime p /\ p divides n}
                        (\p. jacobi(a,p) pow index p n)`,
-  ("@binding:Library/jacobi.ml:73:4:JACOBI:0", {miz|!(a:num) (n:num). (jacobi (a,n) =
-(if n = 0
- then if a = 1 then &1 else &0
- else iproduct {p | prime p /\ p divides n}
-      (\p. jacobi (a,p) pow index p n)))
-proof
+  ("@binding:Library/jacobi.ml:73:4:JACOBI:0", {miz|proof
   let a n be num;
   ((((=) :int->int->bool)
     ((((COND :bool->int->int->int)
@@ -769,10 +755,9 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (ASM_CASES_TAC (parse_term "n = 0")),2,8;
 |miz}));;
 
-let JACOBI_EQ_0 = Miz3_inline.prove
+let JACOBI_EQ_0 = Miz3_inline.prove_block
  (`!a n. jacobi(a,n) = &0 <=> ~coprime(a,n)`,
-  ("@binding:Library/jacobi.ml:101:4:JACOBI_EQ_0:0", {miz|forall a n. jacobi (a,n) = &0 <=> ~coprime (a,n)
-proof
+  ("@binding:Library/jacobi.ml:101:4:JACOBI_EQ_0:0", {miz|proof
   let a n be num;
   (if n = 0
    then if a = 1 then &1 else &0
@@ -878,11 +863,10 @@ let JACOBI_ZERO = Miz3_inline.prove
 forall a (b:?200463). ~coprime (a,n) ==> jacobi (a,n) = &0 by REWRITE_TAC [JACOBI_EQ_0];
 |miz}));;
 
-let JACOBI_1 = Miz3_inline.prove
+let JACOBI_1 = Miz3_inline.prove_block
  (`(!n. jacobi(1,n) = &1) /\
    (!a. jacobi(a,1) = &1)`,
-  ("@binding:Library/jacobi.ml:122:4:JACOBI_1:0", {miz|(forall n. jacobi (1,n) = &1) /\ (forall a. jacobi (a,1) = &1)
-proof
+  ("@binding:Library/jacobi.ml:122:4:JACOBI_1:0", {miz|proof
   now [first]
     let n be num;
     thus jacobi (1,n) = &1
@@ -952,12 +936,10 @@ proof
 qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
-let JACOBI_0 = Miz3_inline.prove
+let JACOBI_0 = Miz3_inline.prove_block
  (`(!n. jacobi(0,n) = if n = 1 then &1 else &0) /\
    (!a. jacobi(a,0) = if a = 1 then &1 else &0)`,
-  ("@binding:Library/jacobi.ml:139:4:JACOBI_0:0", {miz|(forall n. jacobi (0,n) = (if n = 1 then &1 else &0)) /\
-(forall a. jacobi (a,0) = (if a = 1 then &1 else &0))
-proof
+  ("@binding:Library/jacobi.ml:139:4:JACOBI_0:0", {miz|proof
   now [first]
     let n be num;
     thus jacobi (0,n) = (if n = 1 then &1 else &0)
@@ -989,10 +971,9 @@ proof
 qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
-let JACOBI_2_CASES = Miz3_inline.prove
+let JACOBI_2_CASES = Miz3_inline.prove_block
  (`!a. jacobi(a,2) = if ODD a then &1 else &0`,
-  ("@binding:Library/jacobi.ml:145:4:JACOBI_2_CASES:0", {miz|forall a. jacobi (a,2) = (if ODD a then &1 else &0)
-proof
+  ("@binding:Library/jacobi.ml:145:4:JACOBI_2_CASES:0", {miz|proof
   let a be num;
   (if EVEN a
    then (&0 :int)
@@ -1011,21 +992,18 @@ proof
 qed by SIMP_TAC [JACOBI_PRIME; PRIME_2; DIVIDES_2; GSYM NOT_EVEN], sufficient;
 |miz}));;
 
-let JACOBI_2 = Miz3_inline.prove
+let JACOBI_2 = Miz3_inline.prove_block
  (`!a. jacobi(a,2) = &(a MOD 2)`,
-  ("@binding:Library/jacobi.ml:152:4:JACOBI_2:0", {miz|forall a. jacobi (a,2) = &(a MOD 2)
-proof
+  ("@binding:Library/jacobi.ml:152:4:JACOBI_2:0", {miz|proof
   let a be num;
   (if ODD a then (&1 :int) else &0) = &(if EVEN a then 0 else 1) [sufficient] by (REWRITE_TAC [GSYM NOT_ODD; COND_SWAP] THEN MESON_TAC []);
 qed by REWRITE_TAC [JACOBI_2_CASES; MOD_2_CASES], sufficient;
 |miz}));;
 
-let JACOBI_EULER = Miz3_inline.prove
+let JACOBI_EULER = Miz3_inline.prove_block
  (`!a p. prime p /\ ~(p = 2)
          ==> (jacobi(a,p) == &a pow ((p - 1) DIV 2)) (mod &p)`,
-  ("@binding:Library/jacobi.ml:157:4:JACOBI_EULER:0", {miz|!(a:num) (p:num). (prime p /\ ~(p = 2)
-==> (jacobi (a,p) == &a pow ((p - 1) DIV 2)) (mod &p))
-proof
+  ("@binding:Library/jacobi.ml:157:4:JACOBI_EULER:0", {miz|proof
   let a p be num;
   assume prime p /\ ~(p = 2) [hyp];
   prime p [part] by MESON_TAC, hyp;
@@ -1145,14 +1123,11 @@ proof
 qed by ASM_SIMP_TAC [EULER_CRITERION; JACOBI_PRIME], part, part2, sufficient;
 |miz}));;
 
-let JACOBI_EULER_ALT = Miz3_inline.prove
+let JACOBI_EULER_ALT = Miz3_inline.prove_block
  (`!a p. prime p
          ==> (jacobi(a,p) == &a pow (if p = 2 then 1 else (p - 1) DIV 2))
              (mod &p)`,
-  ("@binding:Library/jacobi.ml:185:4:JACOBI_EULER_ALT:0", {miz|!(a:num) (p:num). (prime p
-==> (jacobi (a,p) == &a pow (if p = 2 then 1 else (p - 1) DIV 2))
-    (mod &p))
-proof
+  ("@binding:Library/jacobi.ml:185:4:JACOBI_EULER_ALT:0", {miz|proof
   let a p be num;
   now [first]
     assume p = 2 [hyp];
@@ -1184,10 +1159,9 @@ proof
 qed by COND_CASES_TAC, first, second2;
 |miz}));;
 
-let JACOBI_RMUL = Miz3_inline.prove
+let JACOBI_RMUL = Miz3_inline.prove_block
  (`!a m n. jacobi(a,m * n) = jacobi(a,m) * jacobi(a,n)`,
-  ("@binding:Library/jacobi.ml:194:4:JACOBI_RMUL:0", {miz|forall a m n. jacobi (a,m * n) = jacobi (a,m) * jacobi (a,n)
-proof
+  ("@binding:Library/jacobi.ml:194:4:JACOBI_RMUL:0", {miz|proof
   let a m n be num;
   cases;
   suppose a = 1 [case_hyp];
@@ -1786,10 +1760,9 @@ proof
 end;
 |miz}));;
 
-let JACOBI_LMUL = Miz3_inline.prove
+let JACOBI_LMUL = Miz3_inline.prove_block
  (`!a b n. jacobi(a * b,n) = jacobi(a,n) * jacobi(b,n)`,
-  ("@binding:Library/jacobi.ml:215:4:JACOBI_LMUL:0", {miz|forall a b n. jacobi (a * b,n) = jacobi (a,n) * jacobi (b,n)
-proof
+  ("@binding:Library/jacobi.ml:215:4:JACOBI_LMUL:0", {miz|proof
   let a b n be num;
   cases;
   suppose n = 0 [case_hyp];
@@ -2108,10 +2081,9 @@ proof
 end;
 |miz}));;
 
-let JACOBI_REXP = Miz3_inline.prove
+let JACOBI_REXP = Miz3_inline.prove_block
  (`!a n k. jacobi(a,n EXP k) = jacobi(a,n) pow k`,
-  ("@binding:Library/jacobi.ml:251:4:JACOBI_REXP:0", {miz|forall a n k. jacobi (a,n EXP k) = jacobi (a,n) pow k
-proof
+  ("@binding:Library/jacobi.ml:251:4:JACOBI_REXP:0", {miz|proof
   let a be num;
   let n be num;
   jacobi (a,n EXP 0) = jacobi (a,n) pow 0 [base] by ASM_REWRITE_TAC [EXP; JACOBI_RMUL; JACOBI_1; INT_POW];
@@ -2123,10 +2095,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let JACOBI_LEXP = Miz3_inline.prove
+let JACOBI_LEXP = Miz3_inline.prove_block
  (`!a n k. jacobi(a EXP k,n) = jacobi(a,n) pow k`,
-  ("@binding:Library/jacobi.ml:256:4:JACOBI_LEXP:0", {miz|forall a n k. jacobi (a EXP k,n) = jacobi (a,n) pow k
-proof
+  ("@binding:Library/jacobi.ml:256:4:JACOBI_LEXP:0", {miz|proof
   let a be num;
   let n be num;
   jacobi (a EXP 0,n) = jacobi (a,n) pow 0 [base] by ASM_REWRITE_TAC [EXP; JACOBI_LMUL; JACOBI_1; INT_POW];
@@ -2138,10 +2109,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let JACOBI_EXP_2 = Miz3_inline.prove
+let JACOBI_EXP_2 = Miz3_inline.prove_block
  (`!a k. jacobi(a,2 EXP k) = if k = 0 then &1 else &(a MOD 2)`,
-  ("@binding:Library/jacobi.ml:262:4:JACOBI_EXP_2:0", {miz|forall a k. jacobi (a,2 EXP k) = (if k = 0 then &1 else &(a MOD 2))
-proof
+  ("@binding:Library/jacobi.ml:262:4:JACOBI_EXP_2:0", {miz|proof
   let a k be num;
   &(a MOD 2) pow k = (if k = 0 then (&1 :int) else &(a MOD 2)) [sufficient]
   proof
@@ -2172,10 +2142,9 @@ proof
 qed by REWRITE_TAC [JACOBI_REXP; JACOBI_2], sufficient;
 |miz}));;
 
-let JACOBI_EXP_2_ALT = Miz3_inline.prove
+let JACOBI_EXP_2_ALT = Miz3_inline.prove_block
  (`!a k. jacobi(a,2 EXP k) = if k = 0 \/ ODD a then &1 else &0`,
-  ("@binding:Library/jacobi.ml:270:4:JACOBI_EXP_2_ALT:0", {miz|forall a k. jacobi (a,2 EXP k) = (if k = 0 \/ ODD a then &1 else &0)
-proof
+  ("@binding:Library/jacobi.ml:270:4:JACOBI_EXP_2_ALT:0", {miz|proof
   let a k be num;
   (if ODD a then (&1 :int) else &0) pow k =
   (if k = 0 \/ ODD a then (&1 :int) else &0) [sufficient]
@@ -2189,12 +2158,11 @@ proof
 qed by REWRITE_TAC [JACOBI_REXP; JACOBI_2_CASES], sufficient;
 |miz}));;
 
-let JACOBI_NPRODUCT_RIGHT = Miz3_inline.prove
+let JACOBI_NPRODUCT_RIGHT = Miz3_inline.prove_block
  (`!a (n:A->num) k.
         FINITE k
         ==> jacobi(a,nproduct k n) = iproduct k (\i. jacobi(a,n i))`,
-  ("@binding:Library/jacobi.ml:275:4:JACOBI_NPRODUCT_RIGHT:0", {miz|!(a:num) (n:A->num) (k:A->bool). (FINITE k ==> jacobi (a,nproduct k n) = iproduct k (\i. jacobi (a,n i)))
-proof
+  ("@binding:Library/jacobi.ml:275:4:JACOBI_NPRODUCT_RIGHT:0", {miz|proof
   let a be num;
   let n be A->num;
   jacobi (a,nproduct {} n) = iproduct {} (\i. jacobi (a,n i)) /\
@@ -2207,12 +2175,11 @@ proof
 qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
-let JACOBI_NPRODUCT_LEFT = Miz3_inline.prove
+let JACOBI_NPRODUCT_LEFT = Miz3_inline.prove_block
  (`!(a:A->num) n k.
         FINITE k
         ==> jacobi(nproduct k a,n) = iproduct k (\i. jacobi(a i,n))`,
-  ("@binding:Library/jacobi.ml:282:4:JACOBI_NPRODUCT_LEFT:0", {miz|!(a:A->num) (n:num) (k:A->bool). (FINITE k ==> jacobi (nproduct k a,n) = iproduct k (\i. jacobi (a i,n)))
-proof
+  ("@binding:Library/jacobi.ml:282:4:JACOBI_NPRODUCT_LEFT:0", {miz|proof
   let a be A->num;
   let n be num;
   jacobi (nproduct {} a,n) = iproduct {} (\i. jacobi (a i,n)) /\
@@ -2225,10 +2192,9 @@ proof
 qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 |miz}));;
 
-let JACOBI_CONG = Miz3_inline.prove
+let JACOBI_CONG = Miz3_inline.prove_block
  (`!a b n. (a == b) (mod n) ==> jacobi(a,n) = jacobi(b,n)`,
-  ("@binding:Library/jacobi.ml:289:4:JACOBI_CONG:0", {miz|forall a b n. (a == b) (mod n) ==> jacobi (a,n) = jacobi (b,n)
-proof
+  ("@binding:Library/jacobi.ml:289:4:JACOBI_CONG:0", {miz|proof
   let a b n be num;
   cases;
   suppose n = 0 [case_hyp];
@@ -2351,10 +2317,9 @@ proof
 end;
 |miz}));;
 
-let JACOBI_MOD_GEN = Miz3_inline.prove
+let JACOBI_MOD_GEN = Miz3_inline.prove_block
  (`!a m n. n divides m ==> jacobi(a MOD m,n) = jacobi(a,n)`,
-  ("@binding:Library/jacobi.ml:299:4:JACOBI_MOD_GEN:0", {miz|forall a m n. n divides m ==> jacobi (a MOD m,n) = jacobi (a,n)
-proof
+  ("@binding:Library/jacobi.ml:299:4:JACOBI_MOD_GEN:0", {miz|proof
   let a m n be num;
   assume n divides m [hyp];
   (a MOD m == a) (mod m) [sufficient2] by REWRITE_TAC [CONG_LMOD; CONG_REFL];
@@ -2372,12 +2337,10 @@ let JACOBI_MOD = Miz3_inline.prove
   ("@binding:Library/jacobi.ml:306:4:JACOBI_MOD:0", {miz|forall a n. jacobi (a MOD n,n) = jacobi (a,n) by SIMP_TAC [JACOBI_MOD_GEN; DIVIDES_REFL];
 |miz}));;
 
-let JACOBI_SQUARED = Miz3_inline.prove
+let JACOBI_SQUARED = Miz3_inline.prove_block
  (`(!a n. jacobi(a EXP 2,n) = if coprime(a,n) then &1 else &0) /\
    (!a n. jacobi(a,n EXP 2) = if coprime(a,n) then &1 else &0)`,
-  ("@binding:Library/jacobi.ml:310:4:JACOBI_SQUARED:0", {miz|(forall a n. jacobi (a EXP 2,n) = (if coprime (a,n) then &1 else &0)) /\
-(forall a n. jacobi (a,n EXP 2) = (if coprime (a,n) then &1 else &0))
-proof
+  ("@binding:Library/jacobi.ml:310:4:JACOBI_SQUARED:0", {miz|proof
   now [first]
     let a n be num;
     thus jacobi (a EXP 2,n) = (if coprime (a,n) then &1 else &0)
@@ -2445,10 +2408,9 @@ proof
 qed by REPEAT STRIP_TAC, first, second;
 |miz}));;
 
-let JACOBI_MINUS1 = Miz3_inline.prove
+let JACOBI_MINUS1 = Miz3_inline.prove_block
  (`!n. ODD n ==> jacobi(n - 1,n) = --(&1) pow ((n - 1) DIV 2)`,
-  ("@binding:Library/jacobi.ml:318:4:JACOBI_MINUS1:0", {miz|forall n. ODD n ==> jacobi (n - 1,n) = -- &1 pow ((n - 1) DIV 2)
-proof
+  ("@binding:Library/jacobi.ml:318:4:JACOBI_MINUS1:0", {miz|proof
   (ODD 0 ==> jacobi (0 - 1,0) = -- &1 pow ((0 - 1) DIV 2)) /\
   (ODD 1 ==> jacobi (1 - 1,1) = -- &1 pow ((1 - 1) DIV 2)) /\
   (forall p n.
@@ -2618,12 +2580,11 @@ proof
 qed by MATCH_MP_TAC PRIME_FACTOR_INDUCT, sufficient;
 |miz}));;
 
-let JACOBI_MINUS1_CASES = Miz3_inline.prove
+let JACOBI_MINUS1_CASES = Miz3_inline.prove_block
  (`!n. ODD n
        ==> jacobi(n - 1,n) =
            if (n == 1) (mod 4) then &1 else -- &1`,
-  ("@binding:Library/jacobi.ml:358:4:JACOBI_MINUS1_CASES:0", {miz|!(n:num). (ODD n ==> jacobi (n - 1,n) = (if (n == 1) (mod 4) then &1 else -- &1))
-proof
+  ("@binding:Library/jacobi.ml:358:4:JACOBI_MINUS1_CASES:0", {miz|proof
   forall n m.
       n = 2 * m + 1
       ==> -- (&1 :int) pow m =
@@ -2648,21 +2609,14 @@ proof
 qed by SIMP_TAC [JACOBI_MINUS1], sufficient;
 |miz}));;
 
-let JACOBI_GAUSS_LEMMA = Miz3_inline.prove
+let JACOBI_GAUSS_LEMMA = Miz3_inline.prove_block
  (`!a p. prime p /\ ~(p = 2)
          ==> jacobi(a,p) =
              if coprime(a,p)
              then --(&1) pow CARD {x | x IN 1 .. (p - 1) DIV 2 /\
                                        (p - 1) DIV 2 < (a * x) MOD p}
              else &0`,
-  ("@binding:Library/jacobi.ml:369:4:JACOBI_GAUSS_LEMMA:0", {miz|!(a:num) (p:num). (prime p /\ ~(p = 2)
-==> jacobi (a,p) =
-    (if coprime (a,p)
-     then -- &1 pow
-          CARD
-          {x | x IN 1..(p - 1) DIV 2 /\ (p - 1) DIV 2 < (a * x) MOD p}
-     else &0))
-proof
+  ("@binding:Library/jacobi.ml:369:4:JACOBI_GAUSS_LEMMA:0", {miz|proof
   let a p be num;
   assume prime p /\ ~(p = 2) [hyp];
   prime p [part] by MESON_TAC, hyp;
@@ -3805,15 +3759,11 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,4;
 |miz}));;
 
-let JACOBI_OF_2_CASES = Miz3_inline.prove
+let JACOBI_OF_2_CASES = Miz3_inline.prove_block
  (`!n. jacobi(2,n) =
        if EVEN n then &0
        else if (n == 1) (mod 8) \/ (n == 7) (mod 8) then &1 else --(&1)`,
-  ("@binding:Library/jacobi.ml:525:4:JACOBI_OF_2_CASES:0", {miz|!(n:num). (jacobi (2,n) =
-(if EVEN n
- then &0
- else if (n == 1) (mod 8) \/ (n == 7) (mod 8) then &1 else -- &1))
-proof
+  ("@binding:Library/jacobi.ml:525:4:JACOBI_OF_2_CASES:0", {miz|proof
   let n be num;
   (if EVEN n then (&0 :int) else -- &1 pow ((n EXP 2 - 1) DIV 8)) =
   (if EVEN n
@@ -7725,18 +7675,13 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 2 (COND_CASES_TAC),2,174;
 |miz}));;
 
-let JACOBI_RECIPROCITY = Miz3_inline.prove
+let JACOBI_RECIPROCITY = Miz3_inline.prove_block
  (`!m n. ODD m /\ ODD n
          ==> jacobi(n,m) =
              if coprime(m,n)
              then --(&1) pow ((m - 1) DIV 2 * (n - 1) DIV 2) * jacobi(m,n)
              else &0`,
-  ("@binding:Library/jacobi.ml:774:4:JACOBI_RECIPROCITY:0", {miz|!(m:num) (n:num). (ODD m /\ ODD n
-==> jacobi (n,m) =
-    (if coprime (m,n)
-     then -- &1 pow ((m - 1) DIV 2 * (n - 1) DIV 2) * jacobi (m,n)
-     else &0))
-proof
+  ("@binding:Library/jacobi.ml:774:4:JACOBI_RECIPROCITY:0", {miz|proof
   let m n be num;
   assume ODD m /\ ODD n [hyp];
   now [first]
@@ -7780,12 +7725,10 @@ proof
 qed by COND_CASES_TAC, hyp, first, second;
 |miz}));;
 
-let JACOBI_EQ_1 = Miz3_inline.prove
+let JACOBI_EQ_1 = Miz3_inline.prove_block
  (`!n a. coprime(a,n) /\ (?x. (x EXP 2 == a) (mod n))
          ==> jacobi(a,n) = &1`,
-  ("@binding:Library/jacobi.ml:792:4:JACOBI_EQ_1:0", {miz|!(n:num) (a:num). (coprime (a,n) /\ (exists x. (x EXP 2 == a) (mod n))
-==> jacobi (a,n) = &1)
-proof
+  ("@binding:Library/jacobi.ml:792:4:JACOBI_EQ_1:0", {miz|proof
   let n a be num;
   cases;
   suppose n = 0 [case_hyp];
@@ -7853,11 +7796,9 @@ proof
 end;
 |miz}));;
 
-let JACOBI_NE_MINUS1 = Miz3_inline.prove
+let JACOBI_NE_MINUS1 = Miz3_inline.prove_block
  (`!n a. (?x. (x EXP 2 == a) (mod n)) ==> ~(jacobi(a,n) = -- &1)`,
-  ("@binding:Library/jacobi.ml:805:4:JACOBI_NE_MINUS1:0", {miz|forall n a.
-    (exists x. (x EXP 2 == a) (mod n)) ==> ~(jacobi (a,n) = -- &1)
-proof
+  ("@binding:Library/jacobi.ml:805:4:JACOBI_NE_MINUS1:0", {miz|proof
   let n a be num;
   cases;
   suppose coprime (a,n) [case_hyp];
@@ -7888,11 +7829,9 @@ let INT_JACOBI_RABS = Miz3_inline.prove
   ("@binding:Library/jacobi.ml:825:4:INT_JACOBI_RABS:0", {miz|forall a n. int_jacobi (a,abs n) = int_jacobi (a,n) by REWRITE_TAC [int_jacobi; INT_ABS_ABS; INT_REM_RABS; INT_ABS_ZERO];
 |miz}));;
 
-let INT_JACOBI_NUMS = Miz3_inline.prove
+let INT_JACOBI_NUMS = Miz3_inline.prove_block
  (`!a n. int_jacobi(&a,&n) = if n = 0 /\ a = 1 then &0 else jacobi(a,n)`,
-  ("@binding:Library/jacobi.ml:829:4:INT_JACOBI_NUMS:0", {miz|forall a n.
-    int_jacobi (&a,&n) = (if n = 0 /\ a = 1 then &0 else jacobi (a,n))
-proof
+  ("@binding:Library/jacobi.ml:829:4:INT_JACOBI_NUMS:0", {miz|proof
   let a n be num;
   cases;
   suppose n = 0 [case_hyp];
@@ -7916,10 +7855,9 @@ proof
 end;
 |miz}));;
 
-let INT_JACOBI_BOUND = Miz3_inline.prove
+let INT_JACOBI_BOUND = Miz3_inline.prove_block
  (`!a n. abs(int_jacobi(a,n)) <= &1`,
-  ("@binding:Library/jacobi.ml:836:4:INT_JACOBI_BOUND:0", {miz|forall a n. abs (int_jacobi (a,n)) <= &1
-proof
+  ("@binding:Library/jacobi.ml:836:4:INT_JACOBI_BOUND:0", {miz|proof
   let a n be int;
   abs
   (if n = &0
@@ -7935,22 +7873,18 @@ proof
 qed by REWRITE_TAC [int_jacobi], sufficient;
 |miz}));;
 
-let INT_JACOBI_CASES = Miz3_inline.prove
+let INT_JACOBI_CASES = Miz3_inline.prove_block
  (`!a n. int_jacobi(a,n) = -- &1 \/
          int_jacobi(a,n) = &0 \/
          int_jacobi(a,n) = &1`,
-  ("@binding:Library/jacobi.ml:842:4:INT_JACOBI_CASES:0", {miz|!(a:int) (n:int). (int_jacobi (a,n) = -- &1 \/
-int_jacobi (a,n) = &0 \/
-int_jacobi (a,n) = &1)
-proof
+  ("@binding:Library/jacobi.ml:842:4:INT_JACOBI_CASES:0", {miz|proof
   let a n be int;
 qed by (REWRITE_TAC [int_jacobi] THEN REPEAT (then_ COND_CASES_TAC (ASM_REWRITE_TAC [JACOBI_CASES])));
 |miz}));;
 
-let INT_JACOBI_CONG = Miz3_inline.prove
+let INT_JACOBI_CONG = Miz3_inline.prove_block
  (`!a b n. (a == b) (mod n) ==> int_jacobi(a,n) = int_jacobi(b,n)`,
-  ("@binding:Library/jacobi.ml:850:4:INT_JACOBI_CONG:0", {miz|forall a b n. (a == b) (mod n) ==> int_jacobi (a,n) = int_jacobi (b,n)
-proof
+  ("@binding:Library/jacobi.ml:850:4:INT_JACOBI_CONG:0", {miz|proof
   let a b n be int;
   (a == b) (mod n)
   ==> (if n = &0
@@ -7977,10 +7911,9 @@ proof
 qed by REWRITE_TAC [int_jacobi], sufficient;
 |miz}));;
 
-let INT_JACOBI_REM_GEN = Miz3_inline.prove
+let INT_JACOBI_REM_GEN = Miz3_inline.prove_block
  (`!a m n. n divides m ==> int_jacobi(a rem m,n) = int_jacobi(a,n)`,
-  ("@binding:Library/jacobi.ml:856:4:INT_JACOBI_REM_GEN:0", {miz|forall a m n. n divides m ==> int_jacobi (a rem m,n) = int_jacobi (a,n)
-proof
+  ("@binding:Library/jacobi.ml:856:4:INT_JACOBI_REM_GEN:0", {miz|proof
   let a m n be int;
   assume n divides m [hyp];
   (a rem m == a) (mod m) [sufficient2] by REWRITE_TAC [INT_CONG_LREM; INT_CONG_REFL];
@@ -7998,12 +7931,10 @@ let INT_JACOBI_REM = Miz3_inline.prove
   ("@binding:Library/jacobi.ml:863:4:INT_JACOBI_REM:0", {miz|forall a n. int_jacobi (a rem n,n) = int_jacobi (a,n) by SIMP_TAC [INT_JACOBI_REM_GEN; INT_DIVIDES_REFL];
 |miz}));;
 
-let INT_JACOBI_1 = Miz3_inline.prove
+let INT_JACOBI_1 = Miz3_inline.prove_block
  (`(!n. int_jacobi(&1,n) = if n = &0 then &0 else &1) /\
    (!a. int_jacobi(a,&1) = &1)`,
-  ("@binding:Library/jacobi.ml:867:4:INT_JACOBI_1:0", {miz|(forall n. int_jacobi (&1,n) = (if n = &0 then &0 else &1)) /\
-(forall a. int_jacobi (a,&1) = &1)
-proof
+  ("@binding:Library/jacobi.ml:867:4:INT_JACOBI_1:0", {miz|proof
   (forall n.
        (if n = (&0 :int)
         then (&0 :int)
@@ -8053,12 +7984,10 @@ proof
 qed by REWRITE_TAC [int_jacobi], sufficient;
 |miz}));;
 
-let INT_JACOBI_0 = Miz3_inline.prove
+let INT_JACOBI_0 = Miz3_inline.prove_block
  (`(!n. int_jacobi(&0,n) = if abs n = &1 then &1 else &0) /\
    (!a. int_jacobi(a,&0) = &0)`,
-  ("@binding:Library/jacobi.ml:881:4:INT_JACOBI_0:0", {miz|(forall n. int_jacobi (&0,n) = (if abs n = &1 then &1 else &0)) /\
-(forall a. int_jacobi (a,&0) = &0)
-proof
+  ("@binding:Library/jacobi.ml:881:4:INT_JACOBI_0:0", {miz|proof
   now [first]
     let n be int;
     thus int_jacobi (&0,n) = (if abs n = &1 then &1 else &0)
@@ -8096,11 +8025,9 @@ proof
 qed by REPEAT STRIP_TAC, first, second2;
 |miz}));;
 
-let INT_JACOBI_RMUL = Miz3_inline.prove
+let INT_JACOBI_RMUL = Miz3_inline.prove_block
  (`!a m n. int_jacobi(a,m * n) = int_jacobi(a,m) * int_jacobi(a,n)`,
-  ("@binding:Library/jacobi.ml:890:4:INT_JACOBI_RMUL:0", {miz|forall a m n.
-    int_jacobi (a,m * n) = int_jacobi (a,m) * int_jacobi (a,n)
-proof
+  ("@binding:Library/jacobi.ml:890:4:INT_JACOBI_RMUL:0", {miz|proof
   let a m n be int;
   cases;
   suppose m = &0 [case_hyp];
@@ -8164,11 +8091,9 @@ proof
 end;
 |miz}));;
 
-let INT_JACOBI_LMUL = Miz3_inline.prove
+let INT_JACOBI_LMUL = Miz3_inline.prove_block
  (`!a b n. int_jacobi(a * b,n) = int_jacobi(a,n) * int_jacobi(b,n)`,
-  ("@binding:Library/jacobi.ml:904:4:INT_JACOBI_LMUL:0", {miz|forall a b n.
-    int_jacobi (a * b,n) = int_jacobi (a,n) * int_jacobi (b,n)
-proof
+  ("@binding:Library/jacobi.ml:904:4:INT_JACOBI_LMUL:0", {miz|proof
   let a b n be int;
   cases;
   suppose n = &0 [case_hyp];
@@ -8204,10 +8129,9 @@ proof
 end;
 |miz}));;
 
-let INT_JACOBI_RPOW = Miz3_inline.prove
+let INT_JACOBI_RPOW = Miz3_inline.prove_block
  (`!a n k. int_jacobi(a,n pow k) = int_jacobi(a,n) pow k`,
-  ("@binding:Library/jacobi.ml:914:4:INT_JACOBI_RPOW:0", {miz|forall a n k. int_jacobi (a,n pow k) = int_jacobi (a,n) pow k
-proof
+  ("@binding:Library/jacobi.ml:914:4:INT_JACOBI_RPOW:0", {miz|proof
   let a be int;
   let n be int;
   int_jacobi (a,n pow 0) = int_jacobi (a,n) pow 0 [base] by ASM_REWRITE_TAC [INT_JACOBI_RMUL; INT_JACOBI_1; INT_POW];
@@ -8219,13 +8143,10 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let INT_JACOBI_LPOW = Miz3_inline.prove
+let INT_JACOBI_LPOW = Miz3_inline.prove_block
  (`!a n k. int_jacobi(a pow k,n) =
            if n = &0 then &0 else int_jacobi(a,n) pow k`,
-  ("@binding:Library/jacobi.ml:919:4:INT_JACOBI_LPOW:0", {miz|forall a n k.
-    int_jacobi (a pow k,n) =
-    (if n = &0 then &0 else int_jacobi (a,n) pow k)
-proof
+  ("@binding:Library/jacobi.ml:919:4:INT_JACOBI_LPOW:0", {miz|proof
   let a be int;
   let n be int;
   int_jacobi (a pow 0,n) =
@@ -8248,10 +8169,9 @@ proof
 qed by INDUCT_TAC, base, step;
 |miz}));;
 
-let INT_JACOBI_2 = Miz3_inline.prove
+let INT_JACOBI_2 = Miz3_inline.prove_block
  (`!a. int_jacobi(a,&2) = a rem &2`,
-  ("@binding:Library/jacobi.ml:926:4:INT_JACOBI_2:0", {miz|forall a. int_jacobi (a,&2) = a rem &2
-proof
+  ("@binding:Library/jacobi.ml:926:4:INT_JACOBI_2:0", {miz|proof
   let a be int;
   int_jacobi (a rem &2,&2) = a rem &2 [sufficient]
   proof
@@ -8270,10 +8190,9 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM INT_JACOBI_REM], sufficient;
 |miz}));;
 
-let INT_JACOBI_POW_2 = Miz3_inline.prove
+let INT_JACOBI_POW_2 = Miz3_inline.prove_block
  (`!a k. int_jacobi(a,&2 pow k) = if k = 0 then &1 else a rem &2`,
-  ("@binding:Library/jacobi.ml:933:4:INT_JACOBI_POW_2:0", {miz|forall a k. int_jacobi (a,&2 pow k) = (if k = 0 then &1 else a rem &2)
-proof
+  ("@binding:Library/jacobi.ml:933:4:INT_JACOBI_POW_2:0", {miz|proof
   let a be int;
   let k be num;
   (a rem &2) pow k = (if k = 0 then &1 else a rem &2) [sufficient]
@@ -8303,10 +8222,9 @@ proof
 qed by REWRITE_TAC [INT_JACOBI_RPOW; INT_JACOBI_2], sufficient;
 |miz}));;
 
-let INT_JACOBI_EQ_0 = Miz3_inline.prove
+let INT_JACOBI_EQ_0 = Miz3_inline.prove_block
  (`!a n. int_jacobi(a,n) = &0 <=> coprime(a,n) ==> n = &0`,
-  ("@binding:Library/jacobi.ml:940:4:INT_JACOBI_EQ_0:0", {miz|forall a n. int_jacobi (a,n) = &0 <=> coprime (a,n) ==> n = &0
-proof
+  ("@binding:Library/jacobi.ml:940:4:INT_JACOBI_EQ_0:0", {miz|proof
   let a n be int;
   cases;
   suppose n = &0 [case_hyp];
@@ -8354,14 +8272,11 @@ proof
 end;
 |miz}));;
 
-let INT_JACOBI_MINUS1 = Miz3_inline.prove
+let INT_JACOBI_MINUS1 = Miz3_inline.prove_block
  (`!n. ~(&2 divides n)
        ==> int_jacobi(--(&1),n) =
            if (abs n == &1) (mod &4) then &1 else -- &1`,
-  ("@binding:Library/jacobi.ml:956:4:INT_JACOBI_MINUS1:0", {miz|!(n:int). (~(&2 divides n)
-==> int_jacobi (-- &1,n) =
-    (if (abs n == &1) (mod &4) then &1 else -- &1))
-proof
+  ("@binding:Library/jacobi.ml:956:4:INT_JACOBI_MINUS1:0", {miz|proof
   forall n.
       ~(&2 divides abs n)
       ==> int_jacobi (-- &1,abs n) =
@@ -8396,18 +8311,12 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM INT_JACOBI_RABS; GSYM INT_DIVIDES_RABS], sufficient;
 |miz}));;
 
-let INT_JACOBI_OF_2 = Miz3_inline.prove
+let INT_JACOBI_OF_2 = Miz3_inline.prove_block
  (`!n. int_jacobi(&2,n) =
        if &2 divides n then &0
        else if (abs n == &1) (mod &8) \/ (abs n == &7) (mod &8) then &1
        else --(&1)`,
-  ("@binding:Library/jacobi.ml:969:4:INT_JACOBI_OF_2:0", {miz|!(n:int). (int_jacobi (&2,n) =
-(if &2 divides n
- then &0
- else if (abs n == &1) (mod &8) \/ (abs n == &7) (mod &8)
-      then &1
-      else -- &1))
-proof
+  ("@binding:Library/jacobi.ml:969:4:INT_JACOBI_OF_2:0", {miz|proof
   forall n. int_jacobi (&2,&n) = jacobi (2,n) [sufficient3] by (SIMP_TAC [INT_JACOBI_NUMS] THEN CONV_TAC NUM_REDUCE_CONV);
   forall n.
       int_jacobi (&2,&n) =
@@ -8424,18 +8333,12 @@ proof
 qed by ONCE_REWRITE_TAC [GSYM INT_JACOBI_RABS; GSYM INT_DIVIDES_RABS], sufficient;
 |miz}));;
 
-let INT_JACOBI_LNEG = Miz3_inline.prove
+let INT_JACOBI_LNEG = Miz3_inline.prove_block
  (`!n. ~(&2 divides n)
        ==> int_jacobi(--a,n) =
            if (abs n == &1) (mod &4) then int_jacobi(a,n)
            else --(int_jacobi(a,n))`,
-  ("@binding:Library/jacobi.ml:979:4:INT_JACOBI_LNEG:0", {miz|parameter a be int;
-!(n:int). (~(&2 divides n)
-==> int_jacobi (--a,n) =
-    (if (abs n == &1) (mod &4)
-     then int_jacobi (a,n)
-     else --int_jacobi (a,n)))
-proof
+  ("@binding:Library/jacobi.ml:979:4:INT_JACOBI_LNEG:0", {miz|proof
   let n be int;
   assume ~(&2 divides n) [hyp];
   int_jacobi (-- &1 * a,n) =
@@ -8460,18 +8363,12 @@ proof
 qed by ONCE_REWRITE_TAC [INT_NEG_MINUS1], hyp, sufficient;
 |miz}));;
 
-let INT_JACOBI_SQUARED = Miz3_inline.prove
+let INT_JACOBI_SQUARED = Miz3_inline.prove_block
  (`(!a n. int_jacobi(a pow 2,n) =
           if coprime(a,n) /\ ~(n = &0) then &1 else &0) /\
    (!a n. int_jacobi(a,n pow 2) =
           if coprime(a,n) /\ ~(n = &0) then &1 else &0)`,
-  ("@binding:Library/jacobi.ml:988:4:INT_JACOBI_SQUARED:0", {miz|(forall a n.
-     int_jacobi (a pow 2,n) =
-     (if coprime (a,n) /\ ~(n = &0) then &1 else &0)) /\
-(forall a n.
-     int_jacobi (a,n pow 2) =
-     (if coprime (a,n) /\ ~(n = &0) then &1 else &0))
-proof
+  ("@binding:Library/jacobi.ml:988:4:INT_JACOBI_SQUARED:0", {miz|proof
   (forall a n.
        (if n = &0 then &0 else int_jacobi (a,n) pow 2) =
        (if coprime (a,n) /\ ~(n = &0) then &1 else &0)) /\

@@ -10930,7 +10930,8 @@ let FV_TERM1 = Miz3_inline.prove
     (FVT:term->num->bool) (s:term) UNION (FVT:term->num->bool) (t:term) [1] by FV_TAC [arith_term1; FVT_PAIR; FVT_NUMERAL];
 |miz}));;
 
-let arith_term,ARITH_TERM = OBJECTIFY_RTC ARITH_TERM1 "arith_term" TERM;;
+let arith_term,ARITH_TERM = (let miz3_definition,_ = OBJECTIFY_RTC ARITH_TERM1 "arith_term" TERM in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:443:15:ARITH_TERM:0" {miz|forall v n. holds v (arith_term n) <=> TERM (termval v n) by REWRITE_TAC [Miz3_import_facts.definition "arith_term"; HOLDS_FORMSUBST; MATCH_MP ARITH_RTC (ARITH_TERM1); termval; o_DEF; ARITH_EQ; valmod; ARITH_PAIR; TERMVAL_NUMERAL; (TERM)];
+|miz})));;
 
 let FV_TERM = Miz3_inline.prove
  (`!t. FV(arith_term t) = FVT t`,
@@ -10956,7 +10957,8 @@ let FV_FORM1 = Miz3_inline.prove
     (FVT:term->num->bool) (s:term) UNION (FVT:term->num->bool) (t:term) [1] by FV_TAC [arith_form1; FV_TERM; FVT_PAIR; FVT_NUMERAL];
 |miz}));;
 
-let arith_form,ARITH_FORM = OBJECTIFY_RTC ARITH_FORM1 "arith_form" FORM;;
+let arith_form,ARITH_FORM = (let miz3_definition,_ = OBJECTIFY_RTC ARITH_FORM1 "arith_form" FORM in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:456:15:ARITH_FORM:0" {miz|forall v n. holds v (arith_form n) <=> FORM (termval v n) by REWRITE_TAC [Miz3_import_facts.definition "arith_form"; HOLDS_FORMSUBST; MATCH_MP ARITH_RTC (ARITH_FORM1); termval; o_DEF; ARITH_EQ; valmod; ARITH_PAIR; TERMVAL_NUMERAL; (FORM)];
+|miz})));;
 
 let FV_FORM = Miz3_inline.prove
  (`!t. FV(arith_form t) = FVT t`,
@@ -10987,7 +10989,10 @@ let FV_FREETERM1 = Miz3_inline.prove
 |miz}));;
 
 let arith_freeterm,ARITH_FREETERM =
-  OBJECTIFY_RTCP ARITH_FREETERM1 "arith_freeterm" FREETERM;;
+  (let miz3_definition,_ = OBJECTIFY_RTCP ARITH_FREETERM1 "arith_freeterm" FREETERM in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:469:19:ARITH_FREETERM:0" {miz|forall v m n.
+    holds v (arith_freeterm m n) <=>
+    FREETERM (termval v m) (termval v n) by REWRITE_TAC [Miz3_import_facts.definition "arith_freeterm"; HOLDS_FORMSUBST; MATCH_MP ARITH_RTC_PARAMETRIZED (ARITH_FREETERM1); termval; o_DEF; ARITH_EQ; valmod; ARITH_PAIR; TERMVAL_NUMERAL; (FREETERM)];
+|miz})));;
 
 let FV_FREETERM = Miz3_inline.prove
  (`!s t. FV(arith_freeterm s t) = (FVT s) UNION (FVT t)`,
@@ -11019,7 +11024,10 @@ let FV_FREEFORM1 = Miz3_inline.prove
 |miz}));;
 
 let arith_freeform,ARITH_FREEFORM =
- OBJECTIFY_RTCP ARITH_FREEFORM1 "arith_freeform" FREEFORM;;
+ (let miz3_definition,_ = OBJECTIFY_RTCP ARITH_FREEFORM1 "arith_freeform" FREEFORM in (miz3_definition,(Miz3_inline.theorem "@binding:Arithmetic/arithprov.ml:483:19:ARITH_FREEFORM:0" {miz|forall v m n.
+    holds v (arith_freeform m n) <=>
+    FREEFORM (termval v m) (termval v n) by REWRITE_TAC [Miz3_import_facts.definition "arith_freeform"; HOLDS_FORMSUBST; MATCH_MP ARITH_RTC_PARAMETRIZED (ARITH_FREEFORM1); termval; o_DEF; ARITH_EQ; valmod; ARITH_PAIR; TERMVAL_NUMERAL; (FREEFORM)];
+|miz})));;
 
 let FV_FREEFORM = Miz3_inline.prove
  (`!s t. FV(arith_freeform s t) = (FVT s) UNION (FVT t)`,

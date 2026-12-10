@@ -6878,180 +6878,41 @@ qed by COND_CASES_TAC, hyp, first, second;
 
 let INDEX_TRIVIAL_BOUND = Miz3_inline.prove
  (`!n p. index p n <= n`,
-  ("@binding:Library/prime.ml:1409:4:INDEX_TRIVIAL_BOUND:0", {miz|!(n:num) (p:num). (index p n <= n)
+  ("@binding:Library/prime.ml:1409:4:INDEX_TRIVIAL_BOUND:0", {miz|forall n p. index p n <= n
 proof
   let n p be num;
   (p EXP n divides n <=> n = 0 \/ p = 1 \/ n <= index p n)
   ==> index p n <= n [sufficient]
   proof
-    ((((==>) :bool->bool->bool)
-      ((((=) :bool->bool->bool)
-        (((num_divides :num->num->bool)
-          ((((EXP) :num->num->num) (p :num)) (n :num))) (n :num)))
-       ((((\/) :bool->bool->bool)
-         ((((=) :num->num->bool) (n :num)) ((NUMERAL :num->num) (_0 :num))))
-        ((((\/) :bool->bool->bool)
-          ((((=) :num->num->bool) (p :num))
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-         ((((<=) :num->num->bool) (n :num))
-          ((((COND :bool->num->num->num)
-             ((((\/) :bool->bool->bool)
-               ((((<=) :num->num->bool) (p :num))
-                ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-              ((((=) :num->num->bool) (n :num))
-               ((NUMERAL :num->num) (_0 :num)))))
-            ((NUMERAL :num->num) (_0 :num)))
-           ((CARD :(num->bool)->num)
-            ((GSPEC :(num->bool)->num->bool)
-             (\(v :num).
-              (((?) :(num->bool)->bool)
-               (\(j :num).
-                ((((SETSPEC :num->bool->num->bool) (v :num))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (j :num)))
-                   (((num_divides :num->num->bool)
-                     ((((EXP) :num->num->num) (p :num)) (j :num)))
-                    (n :num)))) (j :num)))))))))))))
-     ((((<=) :num->num->bool)
-       ((((COND :bool->num->num->num)
-          ((((\/) :bool->bool->bool)
-            ((((<=) :num->num->bool) (p :num))
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-           ((((=) :num->num->bool) (n :num))
-            ((NUMERAL :num->num) (_0 :num)))))
-         ((NUMERAL :num->num) (_0 :num)))
-        ((CARD :(num->bool)->num)
-         ((GSPEC :(num->bool)->num->bool)
-          (\(v :num).
-           (((?) :(num->bool)->bool)
-            (\(j :num).
-             ((((SETSPEC :num->bool->num->bool) (v :num))
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (j :num)))
-                (((num_divides :num->num->bool)
-                  ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-              (j :num))))))))) (n :num))) [sufficient2]
+    (p EXP n divides n <=>
+     n = 0 \/
+     p = 1 \/
+     n <=
+     (if p <= 1 \/ n = 0 then 0 else CARD {j | 1 <= j /\ p EXP j divides n}))
+    ==> (if p <= 1 \/ n = 0
+         then 0
+         else CARD {j | 1 <= j /\ p EXP j divides n}) <=
+        n [sufficient2]
     proof
-      (p EXP n divides n <=> n = 0 \/ p = 1 \/ n <= 0) ==> 0 <= n [first] by REWRITE_TAC [LE_0];
-      now [second]
-        assume ~(p <= 1 \/ n = 0) [hyp2];
-        thus ((((==>) :bool->bool->bool)
-          ((((=) :bool->bool->bool)
-            (((num_divides :num->num->bool)
-              ((((EXP) :num->num->num) (p :num)) (n :num))) (n :num)))
-           ((((\/) :bool->bool->bool)
-             ((((=) :num->num->bool) (n :num)) ((NUMERAL :num->num) (_0 :num))))
-            ((((\/) :bool->bool->bool)
-              ((((=) :num->num->bool) (p :num))
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-             ((((<=) :num->num->bool) (n :num))
-              ((CARD :(num->bool)->num)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(j :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                        (j :num)))
-                      (((num_divides :num->num->bool)
-                        ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                    (j :num))))))))))))
-         ((((<=) :num->num->bool)
-           ((CARD :(num->bool)->num)
-            ((GSPEC :(num->bool)->num->bool)
-             (\(v :num).
-              (((?) :(num->bool)->bool)
-               (\(j :num).
-                ((((SETSPEC :num->bool->num->bool) (v :num))
-                  ((((/\) :bool->bool->bool)
-                    ((((<=) :num->num->bool)
-                      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                     (j :num)))
-                   (((num_divides :num->num->bool)
-                     ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                 (j :num)))))))) (n :num)))
+      cases;
+      suppose p <= 1 \/ n = 0 [case_hyp];
+      qed by (ASM_REWRITE_TAC [] THEN REWRITE_TAC [LE_0]), case_hyp;
+      suppose ~(p <= 1 \/ n = 0) [case_hyp2];
+        (p EXP n divides n <=>
+         n = 0 \/ p = 1 \/ n <= CARD {j | 1 <= j /\ p EXP j divides n})
+        ==> CARD {j | 1 <= j /\ p EXP j divides n} <= n [reduced]
         proof
           now [sufficient3]
-            assume 1 < p /\ ~(n = 0) [hyp3];
-            thus ((((==>) :bool->bool->bool)
-              ((((=) :bool->bool->bool)
-                (((num_divides :num->num->bool)
-                  ((((EXP) :num->num->num) (p :num)) (n :num))) (n :num)))
-               ((((\/) :bool->bool->bool)
-                 ((((=) :num->num->bool) (n :num)) ((NUMERAL :num->num) (_0 :num))))
-                ((((\/) :bool->bool->bool)
-                  ((((=) :num->num->bool) (p :num))
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-                 ((((<=) :num->num->bool) (n :num))
-                  ((CARD :(num->bool)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(j :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                            (j :num)))
-                          (((num_divides :num->num->bool)
-                            ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                        (j :num))))))))))))
-             ((((<=) :num->num->bool)
-               ((CARD :(num->bool)->num)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(j :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      ((((/\) :bool->bool->bool)
-                        ((((<=) :num->num->bool)
-                          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                         (j :num)))
-                       (((num_divides :num->num->bool)
-                         ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                     (j :num)))))))) (n :num)))
+            assume 1 < p /\ ~(n = 0) [hyp];
+            thus (p EXP n divides n <=>
+             n = 0 \/ p = 1 \/ n <= CARD {j | 1 <= j /\ p EXP j divides n})
+            ==> CARD {j | 1 <= j /\ p EXP j divides n} <= n
             proof
-              ((((==>) :bool->bool->bool)
-                ((((=) :bool->bool->bool)
-                  (((num_divides :num->num->bool)
-                    ((((EXP) :num->num->num) (p :num)) (n :num))) (n :num)))
-                 ((((<=) :num->num->bool) (n :num))
-                  ((CARD :(num->bool)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(j :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                            (j :num)))
-                          (((num_divides :num->num->bool)
-                            ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                        (j :num))))))))))
-               ((((<=) :num->num->bool)
-                 ((CARD :(num->bool)->num)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(j :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                           (j :num)))
-                         (((num_divides :num->num->bool)
-                           ((((EXP) :num->num->num) (p :num)) (j :num))) (n :num))))
-                       (j :num)))))))) (n :num))) [sufficient4]
+              (p EXP n divides n <=> n <= CARD {j | 1 <= j /\ p EXP j divides n})
+              ==> CARD {j | 1 <= j /\ p EXP j divides n} <= n [sufficient4]
               proof
                 now [sufficient5]
-                  assume n <= CARD {j | 1 <= j /\ p EXP j divides n} <=> p EXP n divides n [hyp4];
+                  assume n <= CARD {j | 1 <= j /\ p EXP j divides n} <=> p EXP n divides n [hyp2];
                   thus CARD {j | 1 <= j /\ p EXP j divides n} <= n
                   proof
                     ~(n <= CARD {j | 1 <= j /\ p EXP j divides n}) [sufficient6]
@@ -7065,26 +6926,24 @@ proof
                             exists n'. n < n' /\ n' <= p EXP n [sufficient10]
                             proof
                               take 2 EXP n;
-                              2 EXP n <= p EXP n [sufficient11]
-                              proof
-                                2 <= p [sufficient12] by ASM_ARITH_TAC, hyp3, hyp4;
-                              qed by MATCH_MP_TAC EXP_MONO_LE_IMP, sufficient12;
+                              2 <= p [sufficient12] by ASM_ARITH_TAC, hyp, hyp2;
+                              2 EXP n <= p EXP n [sufficient11] by MATCH_MP_TAC EXP_MONO_LE_IMP, sufficient12;
                             qed by REWRITE_TAC [LT_POW2_REFL], sufficient11;
                           qed by MATCH_MP_TAC LTE_TRANS, sufficient10;
-                        qed by ASM_REWRITE_TAC [NOT_LE], hyp3, hyp4, sufficient9;
-                      qed by DISCH_THEN ((o) MP_TAC (MATCH_MP DIVIDES_LE)), hyp3, hyp4, sufficient8;
-                    qed by ASM_REWRITE_TAC [], hyp3, hyp4, sufficient7;
-                  qed by MATCH_MP_TAC (ARITH_RULE (parse_term "~(m:num <= n) ==> n <= m")), sufficient6;
+                        qed by ASM_REWRITE_TAC [NOT_LE], hyp, hyp2, sufficient9;
+                      qed by DISCH_THEN ((o) MP_TAC (MATCH_MP DIVIDES_LE)), hyp, hyp2, sufficient8;
+                    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient7;
+                  qed by MATCH_MP_TAC (ARITH_RULE `~(m:num <= n) ==> n <= m`), sufficient6;
                 end;
-              qed by DISCH_THEN ((o) ASSUME_TAC SYM), hyp3, sufficient5;
-            qed by ASM_SIMP_TAC [ARITH_RULE (parse_term "1 < p ==> ~(p = 1)")], hyp3, sufficient4;
+              qed by DISCH_THEN ((o) ASSUME_TAC SYM), hyp, sufficient5;
+            qed by ASM_SIMP_TAC [ARITH_RULE `1 < p ==> ~(p = 1)`], hyp, sufficient4;
           end;
-        qed by RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM; NOT_LE]), hyp2, sufficient3;
-      end;
-    qed by COND_CASES_TAC, first, second;
+        qed by RULE_ASSUM_TAC (REWRITE_RULE [DE_MORGAN_THM; NOT_LE]), case_hyp2, sufficient3;
+      qed by REWRITE_TAC, case_hyp2, reduced;
+    end;
   qed by REWRITE_TAC [index_def], sufficient2;
 qed by MP_TAC
-  (ISPECL [parse_term "n:num"; parse_term "p:num"; parse_term "n:num"]
+  (ISPECL [`n:num`; `p:num`; `n:num`]
      PRIMEPOW_DIVIDES_INDEX), sufficient;
 |miz}));;
 
@@ -9891,290 +9750,40 @@ let PRIME_POWER_EXISTS_ALT = Miz3_inline.prove
 
 let PRIME_FACTORIZATION_ALT = Miz3_inline.prove
  (`!n. ~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n`,
-  ("@binding:Library/prime.ml:1740:4:PRIME_FACTORIZATION_ALT:0", {miz|!(n:num). (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+  ("@binding:Library/prime.ml:1740:4:PRIME_FACTORIZATION_ALT:0", {miz|forall n. ~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n
 proof
-  ((((/\) :bool->bool->bool)
-    ((((==>) :bool->bool->bool)
-      (((~) :bool->bool)
-       ((((=) :num->num->bool) ((NUMERAL :num->num) (_0 :num)))
-        ((NUMERAL :num->num) (_0 :num)))))
-     ((((=) :num->num->bool)
-       (((nproduct :(num->bool)->(num->num)->num)
-         ((GSPEC :(num->bool)->num->bool)
-          (\(v :num).
-           (((?) :(num->bool)->bool)
-            (\(p :num).
-             ((((SETSPEC :num->bool->num->bool) (v :num))
-               ((prime :num->bool) (p :num))) (p :num)))))))
-        (\(p :num).
-         ((((EXP) :num->num->num) (p :num))
-          (((index :num->num->num) (p :num))
-           ((NUMERAL :num->num) (_0 :num)))))))
-      ((NUMERAL :num->num) (_0 :num)))))
-   ((((/\) :bool->bool->bool)
-     ((((==>) :bool->bool->bool)
-       (((~) :bool->bool)
-        ((((=) :num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-         ((NUMERAL :num->num) (_0 :num)))))
-      ((((=) :num->num->bool)
-        (((nproduct :(num->bool)->(num->num)->num)
-          ((GSPEC :(num->bool)->num->bool)
-           (\(v :num).
-            (((?) :(num->bool)->bool)
-             (\(p :num).
-              ((((SETSPEC :num->bool->num->bool) (v :num))
-                ((prime :num->bool) (p :num))) (p :num)))))))
-         (\(p :num).
-          ((((EXP) :num->num->num) (p :num))
-           (((index :num->num->num) (p :num))
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))))
-       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-    ((((/\) :bool->bool->bool)
-      (((!) :(num->bool)->bool)
-       (\(p :num).
-        ((((==>) :bool->bool->bool) ((prime :num->bool) (p :num)))
-         ((((==>) :bool->bool->bool)
-           (((~) :bool->bool)
-            ((((=) :num->num->bool) (p :num))
-             ((NUMERAL :num->num) (_0 :num)))))
-          ((((=) :num->num->bool)
-            (((nproduct :(num->bool)->(num->num)->num)
-              ((GSPEC :(num->bool)->num->bool)
-               (\(v :num).
-                (((?) :(num->bool)->bool)
-                 (\(p :num).
-                  ((((SETSPEC :num->bool->num->bool) (v :num))
-                    ((prime :num->bool) (p :num))) (p :num)))))))
-             (\(p' :num).
-              ((((EXP) :num->num->num) (p' :num))
-               (((index :num->num->num) (p' :num)) (p :num))))))
-           (p :num)))))))
-     (((!) :(num->bool)->bool)
-      (\(m :num).
-       (((!) :(num->bool)->bool)
-        (\(n :num).
-         ((((==>) :bool->bool->bool)
-           ((((/\) :bool->bool->bool)
-             ((((==>) :bool->bool->bool)
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (m :num))
-                 ((NUMERAL :num->num) (_0 :num)))))
-              ((((=) :num->num->bool)
-                (((nproduct :(num->bool)->(num->num)->num)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((prime :num->bool) (p :num))) (p :num)))))))
-                 (\(p :num).
-                  ((((EXP) :num->num->num) (p :num))
-                   (((index :num->num->num) (p :num)) (m :num))))))
-               (m :num))))
-            ((((==>) :bool->bool->bool)
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num)))))
-             ((((=) :num->num->bool)
-               (((nproduct :(num->bool)->(num->num)->num)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       ((prime :num->bool) (p :num))) (p :num)))))))
-                (\(p :num).
-                 ((((EXP) :num->num->num) (p :num))
-                  (((index :num->num->num) (p :num)) (n :num))))))
-              (n :num)))))
-          ((((==>) :bool->bool->bool)
-            (((~) :bool->bool)
-             ((((=) :num->num->bool)
-               ((((*) :num->num->num) (m :num)) (n :num)))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((((=) :num->num->bool)
-             (((nproduct :(num->bool)->(num->num)->num)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     ((prime :num->bool) (p :num))) (p :num)))))))
-              (\(p :num).
-               ((((EXP) :num->num->num) (p :num))
-                (((index :num->num->num) (p :num))
-                 ((((*) :num->num->num) (m :num)) (n :num)))))))
-            ((((*) :num->num->num) (m :num)) (n :num)))))))))))) [sufficient]
+  (~(0 = 0) ==> nproduct {p | prime p} (\p. p EXP index p 0) = 0) /\
+  (~(1 = 0) ==> nproduct {p | prime p} (\p. p EXP index p 1) = 1) /\
+  (forall p.
+       prime p
+       ==> ~(p = 0)
+       ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
+  (forall m n.
+       (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+       (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+       ==> ~(m * n = 0)
+       ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient]
   proof
-    ((((/\) :bool->bool->bool)
-      ((((=) :num->num->bool)
-        (((nproduct :(num->bool)->(num->num)->num)
-          ((GSPEC :(num->bool)->num->bool)
-           (\(v :num).
-            (((?) :(num->bool)->bool)
-             (\(p :num).
-              ((((SETSPEC :num->bool->num->bool) (v :num))
-                ((prime :num->bool) (p :num))) (p :num)))))))
-         (\(p :num). ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))))
-       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
-     ((((/\) :bool->bool->bool)
-       (((!) :(num->bool)->bool)
-        (\(p :num).
-         ((((==>) :bool->bool->bool) ((prime :num->bool) (p :num)))
-          ((((==>) :bool->bool->bool)
-            (((~) :bool->bool)
-             ((((=) :num->num->bool) (p :num))
-              ((NUMERAL :num->num) (_0 :num)))))
-           ((((=) :num->num->bool)
-             (((nproduct :(num->bool)->(num->num)->num)
-               ((GSPEC :(num->bool)->num->bool)
-                (\(v :num).
-                 (((?) :(num->bool)->bool)
-                  (\(p :num).
-                   ((((SETSPEC :num->bool->num->bool) (v :num))
-                     ((prime :num->bool) (p :num))) (p :num)))))))
-              (\(p' :num).
-               ((((EXP) :num->num->num) (p' :num))
-                (((index :num->num->num) (p' :num)) (p :num)))))) (p :num)))))))
-      (((!) :(num->bool)->bool)
-       (\(m :num).
-        (((!) :(num->bool)->bool)
-         (\(n :num).
-          ((((==>) :bool->bool->bool)
-            ((((/\) :bool->bool->bool)
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (m :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((((=) :num->num->bool)
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((prime :num->bool) (p :num))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    (((index :num->num->num) (p :num)) (m :num))))))
-                (m :num))))
-             ((((==>) :bool->bool->bool)
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num)))))
-              ((((=) :num->num->bool)
-                (((nproduct :(num->bool)->(num->num)->num)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((prime :num->bool) (p :num))) (p :num)))))))
-                 (\(p :num).
-                  ((((EXP) :num->num->num) (p :num))
-                   (((index :num->num->num) (p :num)) (n :num))))))
-               (n :num)))))
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (m :num))
-                 ((NUMERAL :num->num) (_0 :num)))))
-              (((~) :bool->bool)
-               ((((=) :num->num->bool) (n :num))
-                ((NUMERAL :num->num) (_0 :num))))))
-            ((((=) :num->num->bool)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      ((prime :num->bool) (p :num))) (p :num)))))))
-               (\(p :num).
-                ((((EXP) :num->num->num) (p :num))
-                 (((index :num->num->num) (p :num))
-                  ((((*) :num->num->num) (m :num)) (n :num)))))))
-             ((((*) :num->num->num) (m :num)) (n :num))))))))))) [sufficient2]
+    nproduct {p | prime p} (\p. 1) = 1 /\
+    (forall p.
+         prime p
+         ==> ~(p = 0)
+         ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
+    (forall m n.
+         (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+         (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+         ==> ~(m = 0) /\ ~(n = 0)
+         ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient2]
     proof
-      ((((/\) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(p :num).
-          ((((==>) :bool->bool->bool) ((prime :num->bool) (p :num)))
-           ((((==>) :bool->bool->bool)
-             (((~) :bool->bool)
-              ((((=) :num->num->bool) (p :num))
-               ((NUMERAL :num->num) (_0 :num)))))
-            ((((=) :num->num->bool)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((GSPEC :(num->bool)->num->bool)
-                 (\(v :num).
-                  (((?) :(num->bool)->bool)
-                   (\(p :num).
-                    ((((SETSPEC :num->bool->num->bool) (v :num))
-                      ((prime :num->bool) (p :num))) (p :num)))))))
-               (\(p' :num).
-                ((((EXP) :num->num->num) (p' :num))
-                 (((index :num->num->num) (p' :num)) (p :num)))))) (p :num)))))))
-       (((!) :(num->bool)->bool)
-        (\(m :num).
-         (((!) :(num->bool)->bool)
-          (\(n :num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (m :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          ((prime :num->bool) (p :num))) (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     (((index :num->num->num) (p :num)) (m :num))))))
-                 (m :num))))
-              ((((==>) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (n :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               ((((=) :num->num->bool)
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((prime :num->bool) (p :num))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    (((index :num->num->num) (p :num)) (n :num))))))
-                (n :num)))))
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (m :num))
-                  ((NUMERAL :num->num) (_0 :num)))))
-               (((~) :bool->bool)
-                ((((=) :num->num->bool) (n :num))
-                 ((NUMERAL :num->num) (_0 :num))))))
-             ((((=) :num->num->bool)
-               (((nproduct :(num->bool)->(num->num)->num)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       ((prime :num->bool) (p :num))) (p :num)))))))
-                (\(p :num).
-                 ((((EXP) :num->num->num) (p :num))
-                  (((index :num->num->num) (p :num))
-                   ((((*) :num->num->num) (m :num)) (n :num)))))))
-              ((((*) :num->num->num) (m :num)) (n :num)))))))))) [sufficient3]
+      (forall p.
+           prime p
+           ==> ~(p = 0)
+           ==> nproduct {p | prime p} (\p'. p' EXP index p' p) = p) /\
+      (forall m n.
+           (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+           (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+           ==> ~(m = 0) /\ ~(n = 0)
+           ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n) [sufficient3]
       proof
         thus forall p.
             prime p
@@ -10184,545 +9793,70 @@ proof
           let p be num;
           assume prime p [hyp3];
           assume ~(p = 0) [hyp4];
-          nproduct {p | prime p} (\p'. p' EXP (if p = p' then 1 else 0)) = p [sufficient10]
-          proof
-            nproduct {p | prime p} (\p'. if p = p' then p' else 1) = p [sufficient11]
-            proof
-              nproduct {p | prime p} (\p'. if p' = p then p' else 1) = p [sufficient12] by ASM_SIMP_TAC
-                [IN_ELIM_THM;
-                REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
-                  (MATCH_MP ITERATE_DELTA MONOIDAL_MUL)], hyp3, hyp4;
-            qed by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [EQ_SYM_EQ], hyp3, hyp4, sufficient12;
-          qed by REWRITE_TAC [COND_RAND; EXP; EXP_1], sufficient11;
-        qed by ASM_SIMP_TAC [INDEX_PRIME], hyp3, hyp4, sufficient10;
-        thus (((!) :(num->bool)->bool)
-         (\(m :num).
-          (((!) :(num->bool)->bool)
-           (\(n :num).
-            ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (m :num))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           ((prime :num->bool) (p :num))) (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      (((index :num->num->num) (p :num)) (m :num))))))
-                  (m :num))))
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          ((prime :num->bool) (p :num))) (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     (((index :num->num->num) (p :num)) (n :num)))))) (n :num)))))
-             ((((==>) :bool->bool->bool)
-               ((((/\) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (m :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                (((~) :bool->bool)
-                 ((((=) :num->num->bool) (n :num))
-                  ((NUMERAL :num->num) (_0 :num))))))
-              ((((=) :num->num->bool)
-                (((nproduct :(num->bool)->(num->num)->num)
-                  ((GSPEC :(num->bool)->num->bool)
-                   (\(v :num).
-                    (((?) :(num->bool)->bool)
-                     (\(p :num).
-                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                        ((prime :num->bool) (p :num))) (p :num)))))))
-                 (\(p :num).
-                  ((((EXP) :num->num->num) (p :num))
-                   (((index :num->num->num) (p :num))
-                    ((((*) :num->num->num) (m :num)) (n :num)))))))
-               ((((*) :num->num->num) (m :num)) (n :num)))))))))
+          nproduct {p | prime p} (\p'. if p' = p then p' else 1) = p [sufficient13] by ASM_SIMP_TAC
+            [IN_ELIM_THM;
+            REWRITE_RULE [GSYM nproduct; NEUTRAL_MUL]
+              (MATCH_MP ITERATE_DELTA MONOIDAL_MUL)], hyp3;
+          nproduct {p | prime p} (\p'. if p = p' then p' else 1) = p [sufficient12] by GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [EQ_SYM_EQ], hyp3, hyp4, sufficient13;
+          nproduct {p | prime p} (\p'. p' EXP (if p = p' then 1 else 0)) = p [sufficient11] by REWRITE_TAC [COND_RAND; EXP; EXP_1], sufficient12;
+        qed by ASM_SIMP_TAC [INDEX_PRIME], hyp3, hyp4, sufficient11;
+        thus forall m n.
+            (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+            (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+            ==> ~(m = 0) /\ ~(n = 0)
+            ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
         proof
           let m n be num;
           now [sufficient4]
             assume ~(m = 0) [hyp];
             assume ~(n = 0) [hyp2];
-            thus ((((==>) :bool->bool->bool)
-              ((((/\) :bool->bool->bool)
-                ((((==>) :bool->bool->bool)
-                  (((~) :bool->bool)
-                   ((((=) :num->num->bool) (m :num))
-                    ((NUMERAL :num->num) (_0 :num)))))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           ((prime :num->bool) (p :num))) (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      (((index :num->num->num) (p :num)) (m :num)))))) (m :num))))
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((=) :num->num->bool) (n :num))
-                   ((NUMERAL :num->num) (_0 :num)))))
-                ((((=) :num->num->bool)
-                  (((nproduct :(num->bool)->(num->num)->num)
-                    ((GSPEC :(num->bool)->num->bool)
-                     (\(v :num).
-                      (((?) :(num->bool)->bool)
-                       (\(p :num).
-                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                          ((prime :num->bool) (p :num))) (p :num)))))))
-                   (\(p :num).
-                    ((((EXP) :num->num->num) (p :num))
-                     (((index :num->num->num) (p :num)) (n :num)))))) (n :num)))))
-             ((((=) :num->num->bool)
-               (((nproduct :(num->bool)->(num->num)->num)
-                 ((GSPEC :(num->bool)->num->bool)
-                  (\(v :num).
-                   (((?) :(num->bool)->bool)
-                    (\(p :num).
-                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                       ((prime :num->bool) (p :num))) (p :num)))))))
-                (\(p :num).
-                 ((((EXP) :num->num->num) (p :num))
-                  (((index :num->num->num) (p :num))
-                   ((((*) :num->num->num) (m :num)) (n :num)))))))
-              ((((*) :num->num->num) (m :num)) (n :num))))
+            thus (~(m = 0) ==> nproduct {p | prime p} (\p. p EXP index p m) = m) /\
+            (~(n = 0) ==> nproduct {p | prime p} (\p. p EXP index p n) = n)
+            ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n
             proof
-              ((((==>) :bool->bool->bool)
-                ((((/\) :bool->bool->bool)
-                  ((((=) :num->num->bool)
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            ((prime :num->bool) (p :num))) (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       (((index :num->num->num) (p :num)) (m :num)))))) (m :num)))
-                 ((((=) :num->num->bool)
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           ((prime :num->bool) (p :num))) (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      (((index :num->num->num) (p :num)) (n :num)))))) (n :num))))
-               ((((=) :num->num->bool)
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((prime :num->bool) (p :num))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    (((index :num->num->num) (p :num))
-                     ((((*) :num->num->num) (m :num)) (n :num)))))))
-                ((((*) :num->num->num) (m :num)) (n :num)))) [sufficient5]
+              nproduct {p | prime p} (\p. p EXP index p m) = m /\
+              nproduct {p | prime p} (\p. p EXP index p n) = n
+              ==> nproduct {p | prime p} (\p. p EXP index p (m * n)) = m * n [sufficient5]
               proof
-                ((((=) :num->num->bool)
-                  ((((*) :num->num->num)
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            ((prime :num->bool) (p :num))) (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       (((index :num->num->num) (p :num)) (m :num))))))
-                   (((nproduct :(num->bool)->(num->num)->num)
-                     ((GSPEC :(num->bool)->num->bool)
-                      (\(v :num).
-                       (((?) :(num->bool)->bool)
-                        (\(p :num).
-                         ((((SETSPEC :num->bool->num->bool) (v :num))
-                           ((prime :num->bool) (p :num))) (p :num)))))))
-                    (\(p :num).
-                     ((((EXP) :num->num->num) (p :num))
-                      (((index :num->num->num) (p :num)) (n :num)))))))
-                 (((nproduct :(num->bool)->(num->num)->num)
-                   ((GSPEC :(num->bool)->num->bool)
-                    (\(v :num).
-                     (((?) :(num->bool)->bool)
-                      (\(p :num).
-                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                         ((prime :num->bool) (p :num))) (p :num)))))))
-                  (\(p :num).
-                   ((((EXP) :num->num->num) (p :num))
-                    (((index :num->num->num) (p :num))
-                     ((((*) :num->num->num) (m :num)) (n :num))))))) [sufficient6]
+                nproduct {p | prime p} (\p. p EXP index p m) *
+                nproduct {p | prime p} (\p. p EXP index p n) =
+                nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient6]
                 proof
-                  ((((==>) :bool->bool->bool)
-                    ((((==>) :bool->bool->bool)
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((((support :(num->num->num)->(num->num)->(num->bool)->num->bool)
-                            ((*) :num->num->num))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             (((index :num->num->num) (p :num)) (m :num)))))
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool) (v :num))
-                                ((prime :num->bool) (p :num))) (p :num)))))))))
-                       ((FINITE :(num->bool)->bool)
-                        ((((support :(num->num->num)->(num->num)->(num->bool)->num->bool)
-                           ((*) :num->num->num))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            (((index :num->num->num) (p :num)) (n :num)))))
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((prime :num->bool) (p :num))) (p :num))))))))))
-                     ((((=) :num->num->bool)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((prime :num->bool) (p :num))) (p :num)))))))
-                        (\(x :num).
-                         ((((*) :num->num->num)
-                           ((\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              (((index :num->num->num) (p :num)) (m :num)))) (x :num)))
-                          ((\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             (((index :num->num->num) (p :num)) (n :num)))) (x :num))))))
-                      ((((*) :num->num->num)
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool) (v :num))
-                                ((prime :num->bool) (p :num))) (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           (((index :num->num->num) (p :num)) (m :num))))))
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((prime :num->bool) (p :num))) (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          (((index :num->num->num) (p :num)) (n :num)))))))))
-                   ((((=) :num->num->bool)
-                     ((((*) :num->num->num)
-                       (((nproduct :(num->bool)->(num->num)->num)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(p :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((prime :num->bool) (p :num))) (p :num)))))))
-                        (\(p :num).
-                         ((((EXP) :num->num->num) (p :num))
-                          (((index :num->num->num) (p :num)) (m :num))))))
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool) (v :num))
-                              ((prime :num->bool) (p :num))) (p :num)))))))
-                       (\(p :num).
-                        ((((EXP) :num->num->num) (p :num))
-                         (((index :num->num->num) (p :num)) (n :num)))))))
-                    (((nproduct :(num->bool)->(num->num)->num)
-                      ((GSPEC :(num->bool)->num->bool)
-                       (\(v :num).
-                        (((?) :(num->bool)->bool)
-                         (\(p :num).
-                          ((((SETSPEC :num->bool->num->bool) (v :num))
-                            ((prime :num->bool) (p :num))) (p :num)))))))
-                     (\(p :num).
-                      ((((EXP) :num->num->num) (p :num))
-                       (((index :num->num->num) (p :num))
-                        ((((*) :num->num->num) (m :num)) (n :num)))))))) [sufficient7]
+                  (FINITE (support (*) (\p. p EXP index p m) {p | prime p}) /\
+                   FINITE (support (*) (\p. p EXP index p n) {p | prime p})
+                   ==> nproduct {p | prime p}
+                       (\x. (\p. p EXP index p m) x * (\p. p EXP index p n) x) =
+                       nproduct {p | prime p} (\p. p EXP index p m) *
+                       nproduct {p | prime p} (\p. p EXP index p n))
+                  ==> nproduct {p | prime p} (\p. p EXP index p m) *
+                      nproduct {p | prime p} (\p. p EXP index p n) =
+                      nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient7]
                   proof
-                    ((((==>) :bool->bool->bool)
-                      ((((==>) :bool->bool->bool)
-                        ((((/\) :bool->bool->bool)
-                          ((FINITE :(num->bool)->bool)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(x :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((((/\) :bool->bool->bool)
-                                   ((((IN) :num->(num->bool)->bool) (x :num))
-                                    ((GSPEC :(num->bool)->num->bool)
-                                     (\(v :num).
-                                      (((?) :(num->bool)->bool)
-                                       (\(p :num).
-                                        ((((SETSPEC :num->bool->num->bool) (v :num))
-                                          ((prime :num->bool) (p :num))) (p :num))))))))
-                                  (((~) :bool->bool)
-                                   ((((=) :num->num->bool)
-                                     ((((EXP) :num->num->num) (x :num))
-                                      (((index :num->num->num) (x :num)) (m :num))))
-                                    ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                                (x :num))))))))
-                         ((FINITE :(num->bool)->bool)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(x :num).
-                              ((((SETSPEC :num->bool->num->bool) (v :num))
-                                ((((/\) :bool->bool->bool)
-                                  ((((IN) :num->(num->bool)->bool) (x :num))
-                                   ((GSPEC :(num->bool)->num->bool)
-                                    (\(v :num).
-                                     (((?) :(num->bool)->bool)
-                                      (\(p :num).
-                                       ((((SETSPEC :num->bool->num->bool) (v :num))
-                                         ((prime :num->bool) (p :num))) (p :num))))))))
-                                 (((~) :bool->bool)
-                                  ((((=) :num->num->bool)
-                                    ((((EXP) :num->num->num) (x :num))
-                                     (((index :num->num->num) (x :num)) (n :num))))
-                                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                               (x :num)))))))))
-                       ((((=) :num->num->bool)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((prime :num->bool) (p :num))) (p :num)))))))
-                          (\(x :num).
-                           ((((*) :num->num->num)
-                             ((((EXP) :num->num->num) (x :num))
-                              (((index :num->num->num) (x :num)) (m :num))))
-                            ((((EXP) :num->num->num) (x :num))
-                             (((index :num->num->num) (x :num)) (n :num)))))))
-                        ((((*) :num->num->num)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((prime :num->bool) (p :num))) (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             (((index :num->num->num) (p :num)) (m :num))))))
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((prime :num->bool) (p :num))) (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            (((index :num->num->num) (p :num)) (n :num)))))))))
-                     ((((=) :num->num->bool)
-                       ((((*) :num->num->num)
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((prime :num->bool) (p :num))) (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            (((index :num->num->num) (p :num)) (m :num))))))
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool) (v :num))
-                                ((prime :num->bool) (p :num))) (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           (((index :num->num->num) (p :num)) (n :num)))))))
-                      (((nproduct :(num->bool)->(num->num)->num)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(p :num).
-                            ((((SETSPEC :num->bool->num->bool) (v :num))
-                              ((prime :num->bool) (p :num))) (p :num)))))))
-                       (\(p :num).
-                        ((((EXP) :num->num->num) (p :num))
-                         (((index :num->num->num) (p :num))
-                          ((((*) :num->num->num) (m :num)) (n :num)))))))) [sufficient8]
+                    (FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
+                     FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)}
+                     ==> nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+                         nproduct {p | prime p} (\p. p EXP index p m) *
+                         nproduct {p | prime p} (\p. p EXP index p n))
+                    ==> nproduct {p | prime p} (\p. p EXP index p m) *
+                        nproduct {p | prime p} (\p. p EXP index p n) =
+                        nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient8]
                     proof
-                      ((((/\) :bool->bool->bool)
-                        ((FINITE :(num->bool)->bool)
-                         ((GSPEC :(num->bool)->num->bool)
-                          (\(v :num).
-                           (((?) :(num->bool)->bool)
-                            (\(x :num).
-                             ((((SETSPEC :num->bool->num->bool) (v :num))
-                               ((((/\) :bool->bool->bool)
-                                 ((((IN) :num->(num->bool)->bool) (x :num))
-                                  ((GSPEC :(num->bool)->num->bool)
-                                   (\(v :num).
-                                    (((?) :(num->bool)->bool)
-                                     (\(p :num).
-                                      ((((SETSPEC :num->bool->num->bool) (v :num))
-                                        ((prime :num->bool) (p :num))) (p :num))))))))
-                                (((~) :bool->bool)
-                                 ((((=) :num->num->bool)
-                                   ((((EXP) :num->num->num) (x :num))
-                                    (((index :num->num->num) (x :num)) (m :num))))
-                                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                              (x :num))))))))
-                       ((FINITE :(num->bool)->bool)
-                        ((GSPEC :(num->bool)->num->bool)
-                         (\(v :num).
-                          (((?) :(num->bool)->bool)
-                           (\(x :num).
-                            ((((SETSPEC :num->bool->num->bool) (v :num))
-                              ((((/\) :bool->bool->bool)
-                                ((((IN) :num->(num->bool)->bool) (x :num))
-                                 ((GSPEC :(num->bool)->num->bool)
-                                  (\(v :num).
-                                   (((?) :(num->bool)->bool)
-                                    (\(p :num).
-                                     ((((SETSPEC :num->bool->num->bool) (v :num))
-                                       ((prime :num->bool) (p :num))) (p :num))))))))
-                               (((~) :bool->bool)
-                                ((((=) :num->num->bool)
-                                  ((((EXP) :num->num->num) (x :num))
-                                   (((index :num->num->num) (x :num)) (n :num))))
-                                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))))
-                             (x :num)))))))) [first] by (ASM_REWRITE_TAC [IN_ELIM_THM; EXP_EQ_1; INDEX_EQ_0] THEN ASM_SIMP_TAC [DE_MORGAN_THM; CONJ_ASSOC; FINITE_SPECIAL_DIVISORS]), hyp, hyp2;
-                      ((((==>) :bool->bool->bool)
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((prime :num->bool) (p :num))) (p :num)))))))
-                           (\(x :num).
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (x :num))
-                               (((index :num->num->num) (x :num)) (m :num))))
-                             ((((EXP) :num->num->num) (x :num))
-                              (((index :num->num->num) (x :num)) (n :num)))))))
-                         ((((*) :num->num->num)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool) (v :num))
-                                   ((prime :num->bool) (p :num))) (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              (((index :num->num->num) (p :num)) (m :num))))))
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((prime :num->bool) (p :num))) (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             (((index :num->num->num) (p :num)) (n :num))))))))
-                       ((((=) :num->num->bool)
-                         ((((*) :num->num->num)
-                           (((nproduct :(num->bool)->(num->num)->num)
-                             ((GSPEC :(num->bool)->num->bool)
-                              (\(v :num).
-                               (((?) :(num->bool)->bool)
-                                (\(p :num).
-                                 ((((SETSPEC :num->bool->num->bool) (v :num))
-                                   ((prime :num->bool) (p :num))) (p :num)))))))
-                            (\(p :num).
-                             ((((EXP) :num->num->num) (p :num))
-                              (((index :num->num->num) (p :num)) (m :num))))))
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((prime :num->bool) (p :num))) (p :num)))))))
-                           (\(p :num).
-                            ((((EXP) :num->num->num) (p :num))
-                             (((index :num->num->num) (p :num)) (n :num)))))))
-                        (((nproduct :(num->bool)->(num->num)->num)
-                          ((GSPEC :(num->bool)->num->bool)
-                           (\(v :num).
-                            (((?) :(num->bool)->bool)
-                             (\(p :num).
-                              ((((SETSPEC :num->bool->num->bool) (v :num))
-                                ((prime :num->bool) (p :num))) (p :num)))))))
-                         (\(p :num).
-                          ((((EXP) :num->num->num) (p :num))
-                           (((index :num->num->num) (p :num))
-                            ((((*) :num->num->num) (m :num)) (n :num)))))))) [second]
+                      FINITE {x | x IN {p | prime p} /\ ~(x EXP index x m = 1)} /\
+                      FINITE {x | x IN {p | prime p} /\ ~(x EXP index x n = 1)} [first] by (ASM_REWRITE_TAC [IN_ELIM_THM; EXP_EQ_1; INDEX_EQ_0] THEN ASM_SIMP_TAC [DE_MORGAN_THM; CONJ_ASSOC; FINITE_SPECIAL_DIVISORS]), hyp, hyp2;
+                      nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+                      nproduct {p | prime p} (\p. p EXP index p m) *
+                      nproduct {p | prime p} (\p. p EXP index p n)
+                      ==> nproduct {p | prime p} (\p. p EXP index p m) *
+                          nproduct {p | prime p} (\p. p EXP index p n) =
+                          nproduct {p | prime p} (\p. p EXP index p (m * n)) [second]
                       proof
-                        ((((=) :num->num->bool)
-                          (((nproduct :(num->bool)->(num->num)->num)
-                            ((GSPEC :(num->bool)->num->bool)
-                             (\(v :num).
-                              (((?) :(num->bool)->bool)
-                               (\(p :num).
-                                ((((SETSPEC :num->bool->num->bool) (v :num))
-                                  ((prime :num->bool) (p :num))) (p :num)))))))
-                           (\(x :num).
-                            ((((*) :num->num->num)
-                              ((((EXP) :num->num->num) (x :num))
-                               (((index :num->num->num) (x :num)) (m :num))))
-                             ((((EXP) :num->num->num) (x :num))
-                              (((index :num->num->num) (x :num)) (n :num)))))))
-                         (((nproduct :(num->bool)->(num->num)->num)
-                           ((GSPEC :(num->bool)->num->bool)
-                            (\(v :num).
-                             (((?) :(num->bool)->bool)
-                              (\(p :num).
-                               ((((SETSPEC :num->bool->num->bool) (v :num))
-                                 ((prime :num->bool) (p :num))) (p :num)))))))
-                          (\(p :num).
-                           ((((EXP) :num->num->num) (p :num))
-                            (((index :num->num->num) (p :num))
-                             ((((*) :num->num->num) (m :num)) (n :num))))))) [sufficient9] by (MATCH_MP_TAC
-                          (REWRITE_RULE [GSYM nproduct] (MATCH_MP ITERATE_EQ MONOIDAL_MUL)) THEN ASM_SIMP_TAC [IN_ELIM_THM; INDEX_MUL; EXP_ADD]), hyp, hyp2;
+                        forall x.
+                            x IN {p | prime p}
+                            ==> (\x. x EXP index x m * x EXP index x n) x =
+                                (\p. p EXP index p (m * n)) x [sufficient10] by ASM_SIMP_TAC [IN_ELIM_THM; INDEX_MUL; EXP_ADD], hyp, hyp2;
+                        nproduct {p | prime p} (\x. x EXP index x m * x EXP index x n) =
+                        nproduct {p | prime p} (\p. p EXP index p (m * n)) [sufficient9] by MATCH_MP_TAC
+                          (REWRITE_RULE [GSYM nproduct] (MATCH_MP ITERATE_EQ MONOIDAL_MUL)), sufficient10;
                       qed by DISCH_THEN ((o) SUBST1_TAC SYM), hyp, hyp2, sufficient9;
                     qed by ANTS_TAC, hyp, hyp2, first, second;
                   qed by REWRITE_TAC [support; NEUTRAL_MUL], sufficient8;
@@ -10734,7 +9868,7 @@ proof
                               (REWRITE_RULE [GSYM nproduct]
                                  (MATCH_MP ITERATE_OP_GEN MONOIDAL_MUL)))) lhand) snd), hyp, hyp2, sufficient7;
               qed by MATCH_MP_TAC
-                (MESON [] (parse_term "x * y = z ==> x = m /\\ y = n ==> z = m * n")), hyp, hyp2, sufficient6;
+                (MESON [] `x * y = z ==> x = m /\ y = n ==> z = m * n`), sufficient6;
             qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
           end;
         qed by DISCH_THEN (fun th -> then_ STRIP_TAC (MP_TAC th)), sufficient4;

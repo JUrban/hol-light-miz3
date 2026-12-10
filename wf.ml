@@ -828,9 +828,8 @@ proof
     ==> (F:bool) [7]
     proof
       assume !(n:num).
-                 (x:num->A)
-                 (@(m:num). (x:num->A) (m:num) << (x:num->A) (n:num)) <<
-                 (x:num->A) (n:num) [8];
+             (x:num->A) (@(m:num). (x:num->A) (m:num) << (x:num->A) (n:num)) <<
+             (x:num->A) (n:num) [8];
       !(f:A->num) (g:A->num) (x':A).
           (!(z:A).
                (z:A) << (x':A) ==> (f:A->num) (z:A) = (g:A->num) (z:A))
@@ -880,8 +879,8 @@ proof
             let p be num;
             assume ?(p':num). (x:num->A) (p:num) = (x:num->A) (p':num) [14];
             assume !(z:A).
-                     (z:A) << (x:num->A) (p:num)
-                     ==> (f:A->num) (z:A) = (g:A->num) (z:A) [15];
+                       (z:A) << (x:num->A) (p:num)
+                       ==> (f:A->num) (z:A) = (g:A->num) (z:A) [15];
             (x:num->A)
             (@(m:num). (x:num->A) (m:num) << (x:num->A) (p:num)) <<
             (x:num->A) (p:num) [16]
@@ -990,9 +989,9 @@ proof
           ==> (F:bool) [29]
           proof
             assume !(n:num).
-                   ?(k:num).
-                   (f:A->num) ((x:num->A) (k:num)) <
-                   (f:A->num) ((x:num->A) (n:num)) [30];
+                       ?(k:num).
+                           (f:A->num) ((x:num->A) (k:num)) <
+                           (f:A->num) ((x:num->A) (n:num)) [30];
             ~((?(n:num) (i:num).
                    (n:num) = (f:A->num) ((x:num->A) (i:num))) =
               (?(n:num).
@@ -1005,24 +1004,24 @@ proof
                                   (f:A->num) ((x:num->A) (i:num)))))) [31]
               by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC []),2,4,8,25,30;
             (?(n:num).
-                 (\(n':num).
+                 (\(n:num).
                       ?(i:num).
-                          (n':num) = (f:A->num) ((x:num->A) (i:num)))
+                          (n:num) = (f:A->num) ((x:num->A) (i:num)))
                  (n:num)) =
             (?(n:num).
-                 (\(n':num).
+                 (\(n:num).
                       ?(i:num).
-                          (n':num) = (f:A->num) ((x:num->A) (i:num)))
+                          (n:num) = (f:A->num) ((x:num->A) (i:num)))
                  (n:num) /\
                  (!(m:num).
                       (m:num) < (n:num)
-                      ==> ~(\(n':num).
+                      ==> ~(\(n:num).
                                 ?(i:num).
-                                    (n':num) =
+                                    (n:num) =
                                     (f:A->num) ((x:num->A) (i:num)))
                            (m:num)))
             ==> (F:bool) [32]
-              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC []),2,4,8,25,30,31;
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),2,4,8,25,30,31;
           qed
             by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC (SPEC (parse_term "\\n:num. ?i:num. n = f(x(i):A)") num_WOP)),2,4,8,25,30,32;
         qed
@@ -1086,19 +1085,19 @@ proof
             (!(z:A).
                  (z:A) << (x':A)
                  ==> (f:A->num) (z:A) = (g:A->num) (z:A))
-            ==> (\(f':A->num) (y:A).
+            ==> (\(f:A->num) (y:A).
                      if ?(p:num). (y:A) = (x:num->A) (p:num)
                      then (SUC:num->num)
-                          ((f':A->num)
+                          ((f:A->num)
                           ((x:num->A)
                           (@(m:num). (x:num->A) (m:num) << (y:A))))
                      else 0)
                 (f:A->num)
                 (x':A) =
-                (\(f':A->num) (y:A).
+                (\(f:A->num) (y:A).
                      if ?(p:num). (y:A) = (x:num->A) (p:num)
                      then (SUC:num->num)
-                          ((f':A->num)
+                          ((f:A->num)
                           ((x:num->A)
                           (@(m:num). (x:num->A) (m:num) << (y:A))))
                      else 0)
@@ -1107,17 +1106,17 @@ proof
        ==> (?(f:A->num).
                 !(x':A).
                     (f:A->num) (x':A) =
-                    (\(f':A->num) (y:A).
+                    (\(f:A->num) (y:A).
                          if ?(p:num). (y:A) = (x:num->A) (p:num)
                          then (SUC:num->num)
-                              ((f':A->num)
+                              ((f:A->num)
                               ((x:num->A)
                               (@(m:num). (x:num->A) (m:num) << (y:A))))
                          else 0)
                     (f:A->num)
                     (x':A)))
       ==> (F:bool) [37]
-        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [NOT_IMP]),2,4,8,36;
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [NOT_IMP])),2,4,8,36;
       (F:bool) [38]
         by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
   ((o) MP_TAC
@@ -1248,7 +1247,7 @@ proof
       end;
     qed by DISCH_THEN (fun th -> then_ (ONCE_REWRITE_TAC [th]) (ASSUME_TAC (GSYM th))), hyp, part, part2, sufficient5;
   qed by MATCH_MP_TAC MONO_EXISTS, sufficient4;
-qed by SUBGOAL_THEN (parse_term "?f:A->B. !x. f x = @y. P f x y") MP_TAC, hyp, part, part2, first, second;
+qed by SUBGOAL_THEN `?f:A->B. !x. f x = @y. P f x y` MP_TAC, hyp, part, part2, first, second;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -1893,7 +1892,7 @@ proof
     proof
       (forall P.
            (exists x. P x) ==> (exists x. P x /\ (forall y. y << x ==> ~P y)))
-      ==> false [sufficient2] by (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "\\z:A. z = x \\/ z = y"))) THEN ASM_MESON_TAC []), hyp2, hyp3;
+      ==> false [sufficient2] by (DISCH_THEN ((o) MP_TAC (SPEC `\z:A. z = x \/ z = y`)) THEN ASM_MESON_TAC []), hyp2, hyp3;
     qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [WF])), hyp, hyp2, hyp3, sufficient2;
   end;
 qed by REPEAT STRIP_TAC, sufficient;
@@ -3315,15 +3314,18 @@ proof
                                                    (forall z. z << y ==> z << x)
                                                    ==> (P f' y <=> P g' y) /\ G f' y = G g' y)
                                           ==> terminates g' x [sufficient10] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient11;
-                                    qed by ONCE_REWRITE_TAC [TAUT (parse_term "a ==> b ==> c <=> b ==> a ==> c")], sufficient10;
+                                    qed by ONCE_REWRITE_TAC [TAUT `a ==> b ==> c <=> b ==> a ==> c`], sufficient10;
                                   qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM; IMP_CONJ], sufficient9;
                                 end;
                               qed by GEN_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient8;
                             end;
                           qed by GEN_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient7;
                         qed by SUBGOAL_THEN
-                          (parse_term
-                             "!f g x.\n           (!x y. P f x /\\ y << G (f:A->B) x ==> y << x) /\\\n           (!y:A. (!z:A. z << y ==> z << x)\n                  ==> (P f y = P g y) /\\ (G f y = G g y))\n               ==> terminates f x ==> terminates g x")
+                          `!f g x.
+                                   (!x y. P f x /\ y << G (f:A->B) x ==> y << x) /\
+                                   (!y:A. (!z:A. z << y ==> z << x)
+                                          ==> (P f y = P g y) /\ (G f y = G g y))
+                                       ==> terminates f x ==> terminates g x`
                           (fun th -> then_ (then_ EQ_TAC (MATCH_MP_TAC th)) (ASM_MESON_TAC [])), part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient6;
                         now [branch2]
                           assume terminates f x [hyp9];
@@ -3359,8 +3361,10 @@ proof
                                      ==> (P f y <=> P g y) /\ G f y = G g y)
                                 ==> while f x = while g x [sufficient12] by REWRITE_TAC [IMP_CONJ], sufficient13;
                           qed by SUBGOAL_THEN
-                            (parse_term
-                               "!x:A. terminates (f:A->B) x /\\\n              (!y:A. (!z:A. z << y ==> z << x)\n                     ==> (P f y <=> P g y) /\\ (G f y :A = G g y))\n              ==> (while f x :A = while g x)")
+                            `!x:A. terminates (f:A->B) x /\
+                                        (!y:A. (!z:A. z << y ==> z << x)
+                                               ==> (P f y <=> P g y) /\ (G f y :A = G g y))
+                                        ==> (while f x :A = while g x)`
                             (fun th -> then_ (MATCH_MP_TAC th) (ASM_MESON_TAC [])), part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp9, hyp10, sufficient12;
                         end;
                         now [branch3]
@@ -3390,16 +3394,16 @@ proof
                                 end;
                               qed by GEN_TAC, part, part2, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp11, hyp12, sufficient17;
                             qed by SUBGOAL_THEN
-                              (parse_term
-                                 "!f:A->B. (!x:A y:A. P f x /\\ y << G f x ==> y << x)\n         ==> !x. terminates f x ==> !y. y << while f x ==> y << x")
+                              `!f:A->B. (!x:A y:A. P f x /\ y << G f x ==> y << x)
+                                     ==> !x. terminates f x ==> !y. y << while f x ==> y << x`
                               (fun th -> ASM_MESON_TAC [th]), part, part2, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp11, hyp12, sufficient16;
                           qed by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp11, hyp12, sufficient15;
                         end;
                       qed by REPEAT STRIP_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, branch, branch2, branch3;
                     qed by MATCH_MP_TAC
                       (MESON []
-                         (parse_term
-                            "(a = b) /\\ (a /\\ b ==> (x = y) /\\ (f x = g x))\n      ==> ((if a then f x else d) = (if b then g y else d))")), sufficient5;
+                         `(a = b) /\ (a /\ b ==> (x = y) /\ (f x = g x))
+                          ==> ((if a then f x else d) = (if b then g y else d))`), sufficient5;
                   qed by FIRST_ASSUM ((o) MATCH_MP_TAC (MATCH_MP WF_REC)), part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient4;
                 end;
                 now [second2]
@@ -3438,13 +3442,11 @@ proof
                   qed by MATCH_MP_TAC MONO_EXISTS, sufficient19;
                 end;
               qed by SUBGOAL_THEN
-                (parse_term
-                   "?f:A->B. !x. f x = if terminates f x then H f (while f x :A) else anything")
+                `?f:A->B. !x. f x = if terminates f x then H f (while f x :A) else anything`
                 MP_TAC, part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, hyp6, first2, second2;
             end;
           qed by SUBGOAL_THEN
-            (parse_term
-               "?while. !f:A->B x:A. while f x = if P f x then while f (G f x) else x")
+            `?while. !f:A->B x:A. while f x = if P f x then while f (G f x) else x`
             ((o) STRIP_ASSUME_TAC GSYM), part, part2, part3, part4, hyp2, hyp3, hyp4, hyp5, first, second;
         end;
       qed by DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM), part, part2, part3, part4, sufficient3;
@@ -3452,8 +3454,8 @@ proof
   end;
 qed by CHOOSE_THEN MP_TAC
   (prove_inductive_relations_exist
-     (parse_term
-        "(!x:A. ~(P f x) ==> terminates f x) /\\\n      (!x. P (f:A->B) x /\\ terminates f (G f x) ==> terminates f x)")), part, part2, part3, part4, sufficient;
+     `(!x:A. ~(P f x) ==> terminates f x) /\
+      (!x. P (f:A->B) x /\ terminates f (G f x) ==> terminates f x)`), part, part2, part3, part4, sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
