@@ -70,7 +70,9 @@ let T_ = `T:bool` in
 
 (* For a term t, builds `t ==> t` *)
 let IMP_REFL =
-  let lem = TAUT `A ==> A` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:73:12:__miz3_local_2677:0" {miz|parameter A be bool;
+A ==> A by TAUT;
+|miz}) in
   fun t -> INST [t,A_] lem in
 
 (* Conversion version of [variant]:
@@ -137,7 +139,9 @@ let GEN_MAP_CONCLUSION = MAP_FORALL_BODY o MAP_CONCLUSION o MAP_FORALL_BODY in
  * possible improvement: apply the rewrite more locally
  *)
 let IMPLY_AND =
-  let IMPLY_AND_RDISTRIB = TAUT `(x ==> y /\ z) <=> (x==>y) /\(x==>z)` in
+  let IMPLY_AND_RDISTRIB = (Miz3_inline.theorem "@binding:impconv.ml:140:27:__miz3_local_4794:0" {miz|parameter y x z be bool;
+x ==> y /\ z <=> (x ==> y) /\ (x ==> z) by TAUT;
+|miz}) in
   PURE_REWRITE_RULE [GSYM AND_FORALL_THM;IMP_IMP;
     RIGHT_IMP_FORALL_THM;IMPLY_AND_RDISTRIB;GSYM CONJ_ASSOC] in
 
@@ -164,7 +168,9 @@ let thm_lt (th1:thm) th2 = th1 < th2 in
  * possible improvement: make a specific conversion,
  * define a MATCH_MP that also returns the instantiated variables *)
 let GMATCH_MP =
-  let swap = CONV_RULE (REWR_CONV (TAUT `(p==>q==>r) <=> (q==>p==>r)`)) in
+  let swap = CONV_RULE (REWR_CONV (Miz3_inline.theorem "@binding:impconv.ml:167:34:__miz3_local_5869:0" {miz|parameter q p r be bool;
+p ==> q ==> r <=> q ==> p ==> r by TAUT;
+|miz})) in
   fun th1 ->
     let vs,th1' = SPEC_VARS th1 in
     let hs,th1'' = UNDISCH_TERMS (PURE_REWRITE_RULE [IMP_CONJ] th1') in
@@ -512,8 +518,11 @@ let MKIMP_DISJ = MKIMP_common MONO_OR
 
 let MKIMP_IFF =
   let lem =
-    TAUT `((A ==> B) ==> (C ==> D)) /\ ((B ==> A) ==> (D ==> C)) ==> (A <=> B)
-      ==> (C <=> D)`
+    (Miz3_inline.theorem "@binding:impconv.ml:515:4:__miz3_local_17379:0" {miz|parameter A B C D be bool;
+((A ==> B) ==> C ==> D) /\ ((B ==> A) ==> D ==> C)
+==> (A <=> B)
+==> (C <=> D) by TAUT;
+|miz})
   in
   fun th1 th2 ->
     let ab,cd = dest_imp (concl th1) in
@@ -526,7 +535,9 @@ let MKIMP_IFF =
  *)
 let MKIMP_CONTRA_IFF =
   let lem =
-    TAUT `((A ==> B) ==> C) /\ ((B ==> A) ==> D) ==> (A <=> B) ==> C /\ D`
+    (Miz3_inline.theorem "@binding:impconv.ml:529:4:__miz3_local_17776:0" {miz|parameter A B C D be bool;
+((A ==> B) ==> C) /\ ((B ==> A) ==> D) ==> (A <=> B) ==> C /\ D by TAUT;
+|miz})
   in
   fun th1 th2 ->
     let ab,c = dest_imp (concl th1) and _,d = dest_imp (concl th2) in
@@ -534,7 +545,9 @@ let MKIMP_CONTRA_IFF =
     MP (INST [a,A_;b,B_;c,C_;d,D_] lem) (CONJ th1 th2)
 
 let MKIMPL_CONTRA_IFF =
-  let lem = TAUT `((A ==> B) ==> C) ==> (A <=> B) ==> C /\ (B ==> A)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:537:12:__miz3_local_18060:0" {miz|parameter C B A be bool;
+((A ==> B) ==> C) ==> (A <=> B) ==> C /\ (B ==> A) by TAUT;
+|miz}) in
   fun th ->
     let ab,c = dest_imp (concl th) in
     let a,b = dest_imp ab in
@@ -542,7 +555,9 @@ let MKIMPL_CONTRA_IFF =
 
 let MKIMPR_CONTRA_IFF =
   let lem =
-    TAUT `((B ==> A) ==> D) ==> (A <=> B) ==> (A ==> B) /\ D`
+    (Miz3_inline.theorem "@binding:impconv.ml:545:4:__miz3_local_18279:0" {miz|parameter A B D be bool;
+((B ==> A) ==> D) ==> (A <=> B) ==> (A ==> B) /\ D by TAUT;
+|miz})
   in
   fun th ->
     let ba,d = dest_imp (concl th) in
@@ -551,7 +566,9 @@ let MKIMPR_CONTRA_IFF =
 
 let MKIMP_CO_IFF =
   let lem =
-    TAUT `(C ==> A ==> B) /\ (D ==> B ==> A) ==> C /\ D ==> (A <=> B)`
+    (Miz3_inline.theorem "@binding:impconv.ml:554:4:__miz3_local_18495:0" {miz|parameter C D A B be bool;
+(C ==> A ==> B) /\ (D ==> B ==> A) ==> C /\ D ==> (A <=> B) by TAUT;
+|miz})
   in
   fun th1 th2 ->
     let c,ab = dest_imp (concl th1) and d,_ = dest_imp (concl th2) in
@@ -560,7 +577,9 @@ let MKIMP_CO_IFF =
 
 let MKIMPL_CO_IFF =
   let lem =
-    TAUT `(C ==> A ==> B) ==> C /\ (B ==> A) ==> (A <=> B)`
+    (Miz3_inline.theorem "@binding:impconv.ml:563:4:__miz3_local_18775:0" {miz|parameter C A B be bool;
+(C ==> A ==> B) ==> C /\ (B ==> A) ==> (A <=> B) by TAUT;
+|miz})
   in
   fun th ->
     let c,ab = dest_imp (concl th) in
@@ -568,7 +587,9 @@ let MKIMPL_CO_IFF =
     MP (INST [a,A_;b,B_;c,C_] lem) th
 
 let MKIMPR_CO_IFF =
-  let lem = TAUT `(D ==> B ==> A) ==> (A ==> B) /\ D ==> (A <=> B)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:571:12:__miz3_local_18986:0" {miz|parameter D A B be bool;
+(D ==> B ==> A) ==> (A ==> B) /\ D ==> (A <=> B) by TAUT;
+|miz}) in
   fun th ->
     let d,ba = dest_imp (concl th) in
     let b,a = dest_imp ba in
@@ -655,7 +676,9 @@ let MKIMP_EXISTS = MKIMP_QUANT MONO_EXISTS
  * since it is a consequence of [A].
  *)
 let MKIMP_IMP_CONTRA_CTXT =
-  let lem = TAUT `(B==>A) /\ (A==>B==>C==>D) ==> (A==>C) ==> (B==>D)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:658:12:__miz3_local_21652:0" {miz|parameter A C B D be bool;
+(B ==> A) /\ (A ==> B ==> C ==> D) ==> (A ==> C) ==> B ==> D by TAUT;
+|miz}) in
   fun th1 th2 ->
     let a,bcd = dest_imp (concl th2) in
     let b,cd = dest_imp bcd in
@@ -663,7 +686,9 @@ let MKIMP_IMP_CONTRA_CTXT =
     MP (INST [a,A_;b,B_;c,C_;d,D_] lem) (CONJ th1 th2)
 
 let MKIMP_IMP_CO_CTXT =
-  let lem = TAUT `(A==>B) /\ (A==>B==>D==>C) ==> (B==>D) ==> (A==>C)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:666:12:__miz3_local_21922:0" {miz|parameter B D A C be bool;
+(A ==> B) /\ (A ==> B ==> D ==> C) ==> (B ==> D) ==> A ==> C by TAUT;
+|miz}) in
   fun th1 th2 ->
     let a,bdc = dest_imp (concl th2) in
     let b,dc = dest_imp bdc in
@@ -675,7 +700,9 @@ let MKIMP_IMP_CO_CTXT =
  * since it is a consequence of [A].
  *)
 let MKIMPR_IMP_CTXT =
-  let lem = TAUT `(A==>C==>D) ==> (A==>C) ==> (A==>D)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:678:12:__miz3_local_22371:0" {miz|parameter C A D be bool;
+(A ==> C ==> D) ==> (A ==> C) ==> A ==> D by TAUT;
+|miz}) in
   fun th ->
     let a,cd = dest_imp (concl th) in
     let c,d = dest_imp cd in
@@ -686,7 +713,9 @@ let MKIMPR_IMP_CTXT =
  * i.e., similar to [MKIMP_CONJ] but allows to remove the contexts [A] and [B].
  *)
 let MKIMP_CONJ_CONTRA_CTXT =
-  let lem = TAUT `(C==>A==>B) /\ (A==>B==>C==>D) ==> (A/\C==>B/\D)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:689:12:__miz3_local_22755:0" {miz|parameter A C B D be bool;
+(C ==> A ==> B) /\ (A ==> B ==> C ==> D) ==> A /\ C ==> B /\ D by TAUT;
+|miz}) in
   fun th1 th2 ->
     let a,bcd = dest_imp (concl th2) in
     let b,cd = dest_imp bcd in
@@ -694,34 +723,44 @@ let MKIMP_CONJ_CONTRA_CTXT =
     MP (INST [a,A_;b,B_;c,C_;d,D_] lem) (CONJ th1 th2)
 
 let MKIMPL_CONJ_CONTRA_CTXT =
-  let lem = TAUT `(C==>A==>B) ==> (A/\C==>B/\C)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:697:12:__miz3_local_23029:0" {miz|parameter A B C be bool;
+(C ==> A ==> B) ==> A /\ C ==> B /\ C by TAUT;
+|miz}) in
   fun th ->
     let c,ab = dest_imp (concl th) in
     let a,b = dest_imp ab in
     MP (INST [a,A_;b,B_;c,C_] lem) th
 
 let MKIMPR_CONJ_CONTRA_CTXT =
-  let lem = TAUT `(A==>C==>D) ==> (A/\C==>A/\D)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:704:12:__miz3_local_23229:0" {miz|parameter C A D be bool;
+(A ==> C ==> D) ==> A /\ C ==> A /\ D by TAUT;
+|miz}) in
   fun th ->
     let a,cd = dest_imp (concl th) in
     let c,d = dest_imp cd in
     MP (INST [a,A_;c,C_;d,D_] lem) th
 
 let MKIMP_CONJ_CO_CTXT =
-  let lem = TAUT `(B==>A) /\ (B==>D==>C) ==> (B/\D==>A/\C)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:711:12:__miz3_local_23424:0" {miz|parameter B D A C be bool;
+(B ==> A) /\ (B ==> D ==> C) ==> B /\ D ==> A /\ C by TAUT;
+|miz}) in
   fun th1 th2 ->
     let b,a = dest_imp (concl th1) in
     let d,c = dest_imp (snd (dest_imp (concl th2))) in
     MP (INST [a,A_;b,B_;c,C_;d,D_] lem) (CONJ th1 th2)
 
 let MKIMPL_CONJ_CO_CTXT =
-  let lem = TAUT `(B==>A) ==> (B/\C==>A/\C)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:718:12:__miz3_local_23679:0" {miz|parameter B A C be bool;
+(B ==> A) ==> B /\ C ==> A /\ C by TAUT;
+|miz}) in
   fun th ->
     let b,a = dest_imp (concl th) in
     fun c -> MP (INST [a,A_;b,B_;c,C_] lem) th
 
 let MKIMPL_CONJ_CO2_CTXT =
-  let lem = TAUT `(C==>B==>A) ==> (B/\C==>A/\C)` in
+  let lem = (Miz3_inline.theorem "@binding:impconv.ml:724:12:__miz3_local_23851:0" {miz|parameter B A C be bool;
+(C ==> B ==> A) ==> B /\ C ==> A /\ C by TAUT;
+|miz}) in
   fun th ->
     let c,ba = dest_imp (concl th) in
     let b,a = dest_imp ba in
@@ -1343,7 +1382,9 @@ let IMPREWR_CTXCONV :thm list -> (atomic->annot_conv) with_context =
  * Adds existential quantifications for variables introduced by the rewrite.
  *)
 let rec REWR_IMPCONV_OF_CONV =
-  let IMP_SYM = REWR_RULE (TAUT `A==>B==>C <=> B==>A==>C`) in
+  let IMP_SYM = REWR_RULE (Miz3_inline.theorem "@binding:impconv.ml:1346:26:__miz3_local_47076:0" {miz|parameter B A C be bool;
+A ==> B ==> C <=> B ==> A ==> C by TAUT;
+|miz}) in
   let IMP_EXIST = GSYM LEFT_IMP_EXISTS_THM in
   let TRY_GEN v th = try GEN v th with Failure _ -> th in
   fun (c:(atomic -> annot_conv) with_context) ->
@@ -1713,7 +1754,9 @@ let DEEP_IMP_REWR_MCONV:thm list->(atomic->annot_mconv) with_context =
  * case.
  *)
 let rec REWR_IMPMCONV_OF_MCONV =
-  let IMP_SYM = REWR_RULE (TAUT `A==>B==>C <=> B==>A==>C`) in
+  let IMP_SYM = REWR_RULE (Miz3_inline.theorem "@binding:impconv.ml:1716:26:__miz3_local_60571:0" {miz|parameter B A C be bool;
+A ==> B ==> C <=> B ==> A ==> C by TAUT;
+|miz}) in
   let IMP_EXIST = GSYM LEFT_IMP_EXISTS_THM in
   let TRY_GEN v th = try GEN v th with Failure _ -> th in
   fun (c:(atomic -> annot_mconv) with_context) ->

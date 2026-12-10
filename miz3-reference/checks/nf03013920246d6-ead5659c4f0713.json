@@ -1,0 +1,27 @@
+{
+  "files": {
+    "Examples/multiwf.ml": "179b2eecde4ddfb58d2373af42ff3c92fbe2d291fe486ccf84664051377d4cee",
+    "Examples/reduct.ml": "d329c26781fb52d160f3fc012f18fb461583e96e9790de94a2bba82c5c495529",
+    "Library/analysis.ml": "ce91834190d24287c8682cdc63d0e2ab608a8bb977fe0f97e996b95ed7165571",
+    "Library/rstc.ml": "631d9ad39d4ea3cdcda15269d1f9306dc29dbd53f3c7c3800595f5ff8b18ae57",
+    "Library/wo.ml": "f8661319c34d4f09f2efae02ac2f3eabfcc0c33a33940de75fc2d1d1c3be746a",
+    "Logic/birkhoff.ml": "62bf8f63d843fc4dc1f2ae4b1a6e797b5a6bcf914b1d54a3f5711b78d853613f",
+    "Logic/canon.ml": "71f4e15096dc0576b1ba0cd557fff2663ac4caaf72d0bf4890e5d41c5e50a02f",
+    "Logic/fol_prop.ml": "cf1b31867f222b6f37b8a21f3c03f53870f7beaf3803b5235d446702bd140203",
+    "Logic/fole.ml": "64c6072848c4a50f138b8c8e5d367abed2c3c1f26de359418f5b782aebe6a32b",
+    "Logic/given.ml": "d1383d3ef1b36567c615cd61057ae5572a3a4a40cf499a2085f0b952bf1d6e67",
+    "Logic/givensem.ml": "01dfd5097a030a375a2c20c6e59eda5b0e9251c0ddd1b47ccae181c05d73e329",
+    "Logic/herbrand.ml": "9088a4486d8bf7c4b061fb14da908c937024df506088c884420aebd1237dc767",
+    "Logic/linear.ml": "e6ea21326bb1635f476ca0a33e90f2e07d15b2f861a0de39828117b846a37f21",
+    "Logic/positive.ml": "2b4e1442e72234066e0a2c3af9715904bf5cd33fb0375a5df6c15619cf2c3c54",
+    "Logic/resolution.ml": "4870b025a352185ec4960947e8388edcff415e347cf6fdbf0bd3cbbf4c2bc400",
+    "Logic/skolem.ml": "c47f8931311b91e51d8a96a84f4d5cf344bb776b3647747d85f4796e4d82ad7f",
+    "Logic/support.ml": "032be31382cbbd6bf186c9be207be5100faa2ee74ada9151ee5d35c18eff271c",
+    "Logic/trs.ml": "4ccdea40093eb9325047e5bca91811afcc6cd2dc2707ed4c3541adc1996462c9",
+    "Logic/unif.ml": "54d6cfc0fb7404d06eb6506bae5d9dbc7f81743fa17796af577a85e14536a6c0"
+  },
+  "loads": [
+    "Logic/make.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

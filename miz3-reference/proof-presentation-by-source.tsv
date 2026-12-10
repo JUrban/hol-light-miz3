@@ -167,7 +167,7 @@ RichterHilbertAxiomGeometry/HilbertAxiom_read.ml	156	0	0	0	1113	6323
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0	0	813	5561
 RichterHilbertAxiomGeometry/readable.ml	7	1	1	3	556	2984
-Rqe/asym.ml	127	53	51	1196	1529	114819
+Rqe/asym.ml	127	53	51	1196	1367	114819
 Rqe/basic.ml	2	0	0	0	177	177
 Rqe/condense_thms.ml	6	0	0	0	194	276
 Rqe/dedmatrix_thms.ml	13	5	4	29	408	17264
@@ -188,7 +188,7 @@ Rqe/rqe_tactics_ext.ml	1	0	0	0	177	177
 Rqe/signs.ml	1	0	0	0	334	334
 Rqe/signs_thms.ml	22	8	1	67	191	8578
 Rqe/testform_thms.ml	32	0	0	0	167	200
-Rqe/work_thms.ml	139	92	92	3801	13650	1090092
+Rqe/work_thms.ml	140	92	92	3801	10161	1090092
 TacticTrace/examples/conv.ml	3	0	0	0	62	82
 TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
@@ -218,6 +218,7 @@ cart.ml	90	10	2	49	177	18192
 class.ml	44	1	1	21	235	9308
 define.ml	33	26	16	120	4992	92694
 grobner.ml	4	4	1	20	1346	6488
+impconv.ml	21	0	0	0	83	115
 ind_defs.ml	1	1	1	5	1089	1089
 ind_types.ml	24	5	5	34	598	16783
 int.ml	494	30	24	258	235	29571

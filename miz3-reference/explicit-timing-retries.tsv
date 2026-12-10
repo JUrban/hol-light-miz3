@@ -1,3 +1,7 @@
 file	phase	original_seconds	retry_seconds	goal_digest	run_log
 miz3/Samples/other_mizs.ml	original	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/original.log
 miz3/Samples/other_mizs.ml	original	2	60	ddc132244ce22e7e4e38481afd8a27ca	runs/repair-wave-72-original-explicit-budgets/91698f8bfcf13706f880/original.log
+miz3/Samples/other_mizs.ml	independent	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/independent.log
+miz3/Samples/other_mizs.ml	independent	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-171-upstream-miz3-position-reader/source/independent.log
+undetermined among miz3/Samples/other_mizs.ml | miz3/Samples/robbins.ml	independent	2	60	ddc132244ce22e7e4e38481afd8a27ca	runs/repair-wave-171-upstream-miz3-position-reader/source/independent.log
+undetermined among miz3/Samples/other_mizs.ml | miz3/Samples/robbins.ml	independent	2	60	f2e229b4bb8b2f2958f3daa51b72b7c2	runs/repair-wave-171-upstream-miz3-position-reader/source/independent.log

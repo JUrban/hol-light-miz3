@@ -108,9 +108,9 @@ Complex/make	checked	Complex/make.ml	runs/repair-wave-69-frozen-shared-analysis/
 100/piseries	checked	100/piseries.ml	runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
 100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/|runs/repair-wave-93-current-presentations/4641328a8a3bfdc1e2c6/
 Multivariate/msum	pending	Multivariate/msum.ml	
-miz3/make-test	source load or importer failed	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/
+miz3/make-test	independent load failed	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-170-upstream-miz3-position-reader/source/|runs/repair-wave-171-upstream-miz3-position-reader/source/
 100/e_is_transcendental	pending	100/e_is_transcendental.ml	
-Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/
+Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
 100/bertrand-primerecip	pending	100/bertrand.ml|100/primerecip.ml	
 Library/grouptheory	pending	Library/grouptheory.ml	
 Examples/lucas_lehmer	pending	Examples/lucas_lehmer.ml	
@@ -622,3 +622,11 @@ core/bool.ml	checked	bool.ml	runs/repair-wave-124-historical-quoted-bootstrap/ae
 core/int.ml	checked	int.ml	runs/repair-wave-124-historical-quoted-bootstrap/aebee95ba3e743650be5/
 core/calc_int.ml	checked	calc_int.ml	runs/repair-wave-124-historical-quoted-bootstrap/d1942ba262b0f9d06406/
 core/lists.ml	partial	lists.ml	runs/repair-wave-124-historical-quoted-bootstrap/fbcd28980f0a2ab5c45b/
+core/grobner.ml	checked	grobner.ml	runs/repair-wave-164-core-original-inventory/5dbea156474469d31c3c/
+core/recursion.ml	checked	recursion.ml	runs/repair-wave-164-core-original-inventory/672f3a9a378e32c4cb9d/|runs/repair-wave-167-core-bootstrap-loads/672f3a9a378e32c4cb9d/
+core/define.ml	checked	define.ml	runs/repair-wave-164-core-original-inventory/82e3584fe3bc1ff95282/
+core/normalizer.ml	checked	normalizer.ml	runs/repair-wave-164-core-original-inventory/9dcd18fd21f3f0241802/
+core/canon.ml	checked	canon.ml	runs/repair-wave-164-core-original-inventory/a8d0afa33a5abe9f850d/
+core/quot.ml	checked	quot.ml	runs/repair-wave-164-core-original-inventory/bd0e2a9135855ba6a13b/
+core/calc_rat.ml	checked	calc_rat.ml	runs/repair-wave-164-core-original-inventory/c9987220cebdbbcf474f/
+core/impconv.ml	checked	impconv.ml	runs/repair-wave-164-core-original-inventory/e72287b7a31eb0bb14e2/|runs/repair-wave-167-core-bootstrap-loads/706d738aac83bf852946/

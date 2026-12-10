@@ -72360,12 +72360,21 @@ let HD_APPEND1 = prove_by_refinement(
   `!h i l1 l2.
   HD (APPEND l1 (CONS h l2)) = HD (APPEND l1 (CONS h (CONS i l2)))`,
 (* {{{ Proof *)
-[
-  STRIP_TAC THEN STRIP_TAC;
-  LIST_INDUCT_TAC;
-  ASM_REWRITE_TAC[HD;APPEND];
-  ASM_REWRITE_TAC[HD;APPEND];
-]);;
+[(Miz3_inline.tactic ("@binding:Rqe/work_thms.ml:1865:4:HD_APPEND1:0", {miz|!(h:?200953) i l1 l2. (HD (APPEND l1 (CONS h l2)) = HD (APPEND l1 (CONS h (CONS i l2))))
+proof
+  let h be ?200953;
+  let i be ?200953;
+  forall l2.
+      HD (APPEND [] (CONS h l2)) = HD (APPEND [] (CONS h (CONS i l2))) [base] by ASM_REWRITE_TAC [HD; APPEND];
+  now [step]
+    let h' be ?200953;
+    let t be (?200953)list;
+    thus forall l2.
+        HD (APPEND (CONS h' t) (CONS h l2)) =
+        HD (APPEND (CONS h' t) (CONS h (CONS i l2))) by ASM_REWRITE_TAC [HD; APPEND];
+  end;
+qed by LIST_INDUCT_TAC, base, step;
+|miz}))]);;
 (* }}} *)
 
 let ROL_APPEND_INSERT = prove_by_refinement(

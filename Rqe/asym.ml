@@ -7575,31 +7575,17 @@ let POLY_DIFF_LAST_LT = prove_by_refinement(
 proof
   let p be (real)list;
   assume nonconstant p [hyp];
-  LAST p * &(degree p) < &0 <=> LAST p < &0 [sufficient]
-  proof
-    &0 <= &(degree p) [first] by REAL_ARITH_TAC, hyp;
-    &0 <= &(degree p) ==> (LAST p * &(degree p) < &0 <=> LAST p < &0) [second]
+  &0 <= &(degree p) [fact] by REAL_ARITH_TAC, hyp;
+  LAST p * &(degree p) < &0 ==> LAST p < &0 [forward] by ASM_MESON_TAC ([REAL_MUL_LT] @ (!REAL_REWRITES)), hyp, fact;
+  now [backward]
+    assume LAST p < &0 [hyp2];
+    thus LAST p * &(degree p) < &0
     proof
-      assume &0 <= &(degree p) [hyp2];
-      LAST p * &(degree p) < &0 ==> LAST p < &0 [forward] by ASM_MESON_TAC ([REAL_MUL_LT] @ (!REAL_REWRITES)), hyp, hyp2;
-      now [backward]
-        assume LAST p < &0 [hyp3];
-        thus LAST p * &(degree p) < &0
-        proof
-          0 < degree p [first2] by ASM_MESON_TAC [NONCONSTANT_DEGREE], hyp, hyp2, hyp3;
-          0 < degree p ==> LAST p * &(degree p) < &0 [second2]
-          proof
-            assume 0 < degree p [hyp4];
-            &0 < &(degree p) [first3] by (REAL_SIMP_TAC THEN FIRST_ASSUM MATCH_ACCEPT_TAC), hyp, hyp2, hyp3, hyp4;
-            &0 < &(degree p) ==> LAST p * &(degree p) < &0 [second3]
-            proof
-              assume &0 < &(degree p) [hyp5];
-            qed by (MATCH_EQ_MP_TAC (GSYM REAL_MUL_LT) THEN ASM_REWRITE_TAC []), hyp, hyp2, hyp3, hyp4, hyp5;
-          qed by CLAIM (parse_term "&0 < &(degree p)"), hyp, hyp2, hyp3, hyp4, first3, second3;
-        qed by CLAIM (parse_term "0 < degree p"), hyp, hyp2, hyp3, first2, second2;
-      end;
-    qed by EQ_TAC, forward, backward;
-  qed by CLAIM (parse_term "&0 <= &(degree p)"), hyp, first, second;
+      0 < degree p [fact2] by ASM_MESON_TAC [NONCONSTANT_DEGREE], hyp, fact, hyp2;
+      &0 < &(degree p) [fact3] by (REAL_SIMP_TAC THEN FIRST_ASSUM MATCH_ACCEPT_TAC), hyp, fact, hyp2, fact2;
+    qed by (MATCH_EQ_MP_TAC (GSYM REAL_MUL_LT) THEN ASM_REWRITE_TAC []), hyp, fact, hyp2, fact2, fact3;
+  end;
+  LAST p * &(degree p) < &0 <=> LAST p < &0 [sufficient] by EQ_TAC, forward, backward;
 qed by ASM_SIMP_TAC [POLY_DIFF_LAST_LEM], hyp, sufficient;
 |miz}))]);;
 (* }}} *)
