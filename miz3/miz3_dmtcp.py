@@ -97,10 +97,10 @@ class DmtcpHOL:
                 [self.bin / 'dmtcp_restart', '--new-coordinator', '--coord-port', '0', image],
                 cwd=root, env=self.env, stdin=subprocess.DEVNULL, stdout=self.log,
                 stderr=subprocess.STDOUT)
-            self.send(f'let () = close_out (open_out {ml_string(resumed)});;')
             try:
+                self.send(f'let () = close_out (open_out {ml_string(resumed)});;')
                 await_file(resumed, self.process, timeout=180)
-            except RuntimeError:
+            except (OSError, RuntimeError):
                 self.retire(record)
                 raise
             print(f'Restarted HOL from {image} in {time.monotonic() - started:.2f} seconds', flush=True)
