@@ -1,0 +1,76 @@
+{
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "ordinary_transcript_sha256": "8a570621bef8c14d881727c239dcb7364732be24eb2c17ce16bc8ba685fa0ab4",
+  "proof_generators": [
+    {
+      "file": "ind_defs.ml",
+      "original_sha256": "99d136e17b8401b5662aaa1b4f0a94b9998340d52ae972438276b0eaead710d1",
+      "original_range": [
+        13797,
+        13809
+      ],
+      "enclosing_binding": "prove_monotonicity_hyps",
+      "literal_call": "prove(t,tac)",
+      "ordinary_signature": "# val miz3_generator_0 : thm -> thm = <fun>"
+    },
+    {
+      "file": "itab.ml",
+      "original_sha256": "61fc4ba736d467b103200ecf067df8088152b1221b9791c312b1b3cbef643ddf",
+      "original_range": [
+        2293,
+        2387
+      ],
+      "enclosing_binding": "UNIFY_REFL_TAC",
+      "literal_call": "prove(the_goal,\n          CONV_TAC (RAND_CONV (DEPTH_CONV BETA_CONV)) THEN\n          REFL_TAC)",
+      "ordinary_signature": "# val miz3_generator_1 : tactic = <fun>"
+    },
+    {
+      "file": "itab.ml",
+      "original_sha256": "61fc4ba736d467b103200ecf067df8088152b1221b9791c312b1b3cbef643ddf",
+      "original_range": [
+        5219,
+        5238
+      ],
+      "enclosing_binding": "ITAUT",
+      "literal_call": "prove(tm,ITAUT_TAC)",
+      "ordinary_signature": "# val miz3_generator_2 : term -> thm = <fun>"
+    },
+    {
+      "file": "metis.ml",
+      "original_sha256": "aba66d246b266f10a02c67faba0b05a460487bc160fd6631dc646ba3b1ae66e6",
+      "original_range": [
+        333605,
+        333628
+      ],
+      "enclosing_binding": "METIS",
+      "literal_call": "prove(tm,METIS_TAC ths)",
+      "ordinary_signature": "# val miz3_generator_3 : thm list -> term -> thm = <fun>"
+    },
+    {
+      "file": "thecops.ml",
+      "original_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+      "original_range": [
+        27273,
+        27299
+      ],
+      "enclosing_binding": "Leancop.LEANCOP",
+      "literal_call": "prove(tm, LEANCOP_TAC ths)",
+      "ordinary_signature": "# val miz3_generator_4 : thm list -> term -> thm = <fun>"
+    },
+    {
+      "file": "thecops.ml",
+      "original_sha256": "663e27e3fecaa4993b37a505eeb20bde20627d5dab13155db51373ff80e78a3a",
+      "original_range": [
+        54257,
+        54283
+      ],
+      "enclosing_binding": "Nanocop.NANOCOP",
+      "literal_call": "prove(tm, NANOCOP_TAC ths)",
+      "ordinary_signature": "# val miz3_generator_5 : thm list -> term -> thm = <fun>"
+    }
+  ],
+  "loader": "Pinned stock HOL Light startup and the listed original needs",
+  "reproduction_source": "core-proof-generators.ml",
+  "reproduction_sha256": "3df21b5b35c5e486ed4a50aca75d20dd5f212ba697d9534812da8600835d3189",
+  "ordinary_transcript": "core-proof-generators-ordinary.log.gz"
+}

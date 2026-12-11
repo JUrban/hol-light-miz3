@@ -1,0 +1,64 @@
+{
+  "archive": "ring-split/archives/64b45c3d38208597fbb1.zip",
+  "archive_sha256": "7df7b199ee12d87d01ca229c1488b40096901d4508c9e995cb8fcd51a97cd852",
+  "profile": {
+    "profile": "Library/ringtheory",
+    "roots": [
+      "Library/ringtheory.ml"
+    ],
+    "scope": "selected bindings",
+    "selected_target_positions": [
+      "@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0",
+      "@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0",
+      "@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0",
+      "@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "ordinary_shared_parent": true,
+    "shared_needs_in_order": [
+      "Library/binomial.ml",
+      "Library/pocklington.ml",
+      "Library/card.ml"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        22686,
+        23395
+      ],
+      "reader": [
+        22686,
+        23396
+      ]
+    },
+    "inventory_sha256": "3816d5aa297f1eac0822d761302af2787491cd3165140fd1887e6031aa11f996",
+    "source_prefix": {
+      "file": "Library/ringtheory.ml",
+      "through_binding": "@binding:Library/ringtheory.ml:10685:4:RING_LOCALIZATION_CARRIER:0",
+      "bytes": 464581,
+      "prefix_sha256": "a8620382f65b80e24f0c9bf160ae1ac013aa1c256ba2acbac32c648f88420537",
+      "source_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81"
+    }
+  },
+  "independently_checked_positions": {
+    "@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0": {
+      "original_sequent_md5": "fbc579178ba81c8a3193ee570cdcd5ca",
+      "proof_sha256": "889086dbfca0c3d2aa2dc1b1563be87c0245027618eb153cf999cc467e6713d8",
+      "branch_helper_occurrences": 113
+    },
+    "@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0": {
+      "original_sequent_md5": "c5b3628b3439a09ecff4aa98d88a4985",
+      "proof_sha256": "b483d8b282197fee5abdbf78d5a0fca5af27aec8683b47d866731ff1d7e82a59",
+      "branch_helper_occurrences": 113
+    },
+    "@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0": {
+      "original_sequent_md5": "e4ed2f1d50975882baf89425033cd1df",
+      "proof_sha256": "486e432c8a7ca59a867f51492d7c58f897fb59a9064d2d0b3b1148ceb70a286f",
+      "branch_helper_occurrences": 113
+    },
+    "@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0": {
+      "original_sequent_md5": "35fda4c35dfa4a557fbf45ac6778cb9b",
+      "proof_sha256": "5540639a1ee6f5e2428a0fc4e48f4c366abfb2e0d110e35a5949b8878c6abea3",
+      "branch_helper_occurrences": 113
+    }
+  }
+}

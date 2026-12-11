@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Library/symmetric_group.ml": "033d7483ead7592f42657461ecc2677477440ff159a1cba95636074053ea3e43"
+  },
+  "loads": [
+    "Library/symmetric_group.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

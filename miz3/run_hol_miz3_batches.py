@@ -210,7 +210,12 @@ with tempfile.TemporaryDirectory(prefix='library-batches-') as name:
             for archive in sorted(directory.glob('*.zip')):
                 with ZipFile(archive) as sealed:
                     meta=json.loads(sealed.read('profile.json'))
-                    if meta.get('source_commit')!=pin or meta.get('roots')!=[entry]:
+                    # A prefix replay through an upstream driver can carry
+                    # this same pinned entry and its exact original sequents.
+                    prefix=meta.get('ordinary_source_prefixes',{}).get(entry)
+                    same_file=meta.get('roots')==[entry] or (prefix and
+                        prefix.get('original_sha256')==sha256(stock(entry)).hexdigest())
+                    if meta.get('source_commit')!=pin or not same_file:
                         raise ValueError(f'Prior archive belongs to a different source: {archive}')
                     saved=dict(row.split('\t',1) for row in sealed.read('inventory.tsv').decode().splitlines())
                     for row in sealed.read('disk.tsv').decode().splitlines():

@@ -829,8 +829,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	timeout		runs/group-five-retries/9d7ebb2c3280dbf0b136/	480s
-@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	timeout		runs/repair-wave-296-progressive-group-theory/0008c8045f5daf854716/	150s
 @binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
 @binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
 @binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
@@ -888,6 +886,8 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/moretop.ml:706:4:SIMPLY_CONNECTED_CONVEX_DIFF_FINITE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:76:4:NONSURJECTIVE_DIFFERENTIABLE_SPHEREMAP_LOWDIM:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:827:4:ODD_MAP_HOMOTOPY_LEMMA:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
+@binding:Multivariate/topology.ml:10354:4:LIPSCHITZ_ON_SUP:0	timeout		runs/topology-batches/14b973e64b2aaed710b0/	150s
+@binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0	timeout		runs/topology-batches/14b973e64b2aaed710b0/	150s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s

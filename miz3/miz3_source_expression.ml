@@ -117,6 +117,10 @@ module Miz3_source_expression = struct
              built. Observe those results in place, before prove uses them. *)
           let pair={pair with pexp_desc=Pexp_tuple [goal;walk scope tactic]} in
           {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,pair])}
+      | Pexp_apply (fn,[Asttypes.Nolabel,rules])
+          when List.mem (fst(call fn [])) ["extend_basic_rewrites";"extend_basic_congs"] ->
+          (* These rule lists eagerly evaluate their theorem initializers. *)
+          {e with pexp_desc=Pexp_apply(fn,[Asttypes.Nolabel,walk_rules scope rules])}
       | Pexp_let(recursion,bindings,body) ->
           let after=ref scope and introduced_module=ref false in
           let rewrite b =
@@ -147,7 +151,13 @@ module Miz3_source_expression = struct
                 | Some (_::_ as deps) ->
                     let loc=e.pexp_loc in emit (local_name loc) loc deps e
                 | _ -> e)
-           | _ -> e) in
+           | _ -> e)
+    and walk_rules scope e = match e.pexp_desc with
+      | Pexp_construct (({txt=Longident.Lident "::";_} as head),
+            Some ({pexp_desc=Pexp_tuple [rule;rest];_} as pair)) ->
+          let pair={pair with pexp_desc=Pexp_tuple [walk scope rule;walk_rules scope rest]} in
+          {e with pexp_desc=Pexp_construct(head,Some pair)}
+      | _ -> e in
     walk Names.empty expr
 
   (* A value which syntactically returns a function cannot itself be

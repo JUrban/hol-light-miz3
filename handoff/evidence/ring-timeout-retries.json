@@ -1,0 +1,113 @@
+{
+  "archive": "ring-timeout-retries/archives/c27e7924c0f530d0e4a5.zip",
+  "archive_sha256": "7d2cd87f30f7fb4c938f79adc7199793781541d7121785754dbee37d2d5859eb",
+  "profile": {
+    "profile": "Library/ringtheory",
+    "roots": [
+      "Library/ringtheory.ml"
+    ],
+    "scope": "selected bindings",
+    "selected_target_positions": [
+      "@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0",
+      "@binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0",
+      "@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0",
+      "@binding:Library/ringtheory.ml:9858:4:RING_DIVIDES_PRIMEFACTS_INJECTION:0",
+      "@binding:Library/ringtheory.ml:13844:4:UFD_LOCALIZATION:0",
+      "@binding:Library/ringtheory.ml:14391:4:EUCLIDEAN_RING_EPIMORPHIC_IMAGE:0",
+      "@binding:Library/ringtheory.ml:19584:4:POLY_EXTEND_MUL:0",
+      "@binding:Library/ringtheory.ml:24881:4:POLY_DIVISION_GEN:0",
+      "@binding:Library/ringtheory.ml:27337:4:UFD_POLY_RING:0",
+      "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "ordinary_shared_parent": true,
+    "shared_needs_in_order": [
+      "Library/binomial.ml",
+      "Library/pocklington.ml",
+      "Library/card.ml"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        20501,
+        21380
+      ],
+      "reader": [
+        20501,
+        21381
+      ]
+    },
+    "inventory_sha256": "cf07ff050e1637c4c87508e711b7af55634b243e5ab24a772894743511deab53",
+    "complete_source_inventory": "Library/ringtheory.ml"
+  },
+  "results": {
+    "@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0": {
+      "original_sequent_md5": "9808b7cadbb95ec76129b443b25f686e",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "readable-structured",
+      "proof_sha256": "60170286ba8bd155f699a48bb6c9a049d1a1509f6ab6ce3611e85b8e7cfde6f1"
+    },
+    "@binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0": {
+      "original_sequent_md5": "7519eac1bb5b230d9d63c70b3d246981",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "f390afece07619d2d6dd77071c07cda4a0b3fb9d24d2f63203e394edbf07c4fb"
+    },
+    "@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0": {
+      "original_sequent_md5": "fedb42a273cbc6f4e346b344c91ac395",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "a745062ba44db5d3f64a3c257a865e26010b380212663ca5c31abd36a8ebfed1"
+    },
+    "@binding:Library/ringtheory.ml:9858:4:RING_DIVIDES_PRIMEFACTS_INJECTION:0": {
+      "original_sequent_md5": "d86f298c7b5aff0e7a393379c45175e3",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "7107ad2775fc762c45c0f06427bf54f6a73e3cf341a0e1629e7f8e83a41916df"
+    },
+    "@binding:Library/ringtheory.ml:13844:4:UFD_LOCALIZATION:0": {
+      "original_sequent_md5": "33d1203e7f5399d80bb227aec1b56e92",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "5f13732bd7f42545e1d3e9c1357d46575df54adc544bc3f77df81719126dac53"
+    },
+    "@binding:Library/ringtheory.ml:14391:4:EUCLIDEAN_RING_EPIMORPHIC_IMAGE:0": {
+      "original_sequent_md5": "9a699a42b37a24a720c78d4280fe1968",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "d38e0b45a39f1ab1a1f5cadf5c8fc4c2b5c7bc86c634ea1d04942bd36862120d"
+    },
+    "@binding:Library/ringtheory.ml:19584:4:POLY_EXTEND_MUL:0": {
+      "original_sequent_md5": "7ded86963c696d46d8362959721a3502",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "readable-structured",
+      "proof_sha256": "58e50bcb8a60f258a6a32c74c9d8f7a245fafa086f666521a2f7452e6659701a"
+    },
+    "@binding:Library/ringtheory.ml:24881:4:POLY_DIVISION_GEN:0": {
+      "original_sequent_md5": "7bd9a5f9a17ee1bc8987d14103dc3c86",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "",
+      "proof_sha256": "94b123d0bd190c457e26bb2e696f97b6d932d767e315b608b457d2939c28d369"
+    },
+    "@binding:Library/ringtheory.ml:27337:4:UFD_POLY_RING:0": {
+      "original_sequent_md5": "bc3b3bb988974ab5490a137950ca1edc",
+      "producer": "checked",
+      "independent_reader": "checked",
+      "diagnostic": "readable-structured",
+      "proof_sha256": "c24dda4a767b2cec6987071c866ca5ce0ede090eaa166a87e0eb6a7b9d791f2f"
+    },
+    "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0": {
+      "original_sequent_md5": "b47714ddfde72d2caa76de3c033cc143",
+      "producer": "timeout",
+      "independent_reader": null,
+      "diagnostic": "650s"
+    }
+  }
+}

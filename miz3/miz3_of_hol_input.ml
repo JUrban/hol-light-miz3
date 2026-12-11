@@ -35,7 +35,7 @@ module Miz3_hol_input = struct
   open Ast_helper
   open Asttypes
 
-  type layout = Single | Tuple | Fixed_list
+  type layout = Single | Tuple | Fixed_list | Split_list
   type binding = {rhs:expression; pattern:pattern; index:int; names:string list; layout:layout;
                   transcript:(expression * expression list) option;
                   local_deps:(string * Location.t) list; opens:Longident.t list}
@@ -91,6 +91,9 @@ module Miz3_hol_input = struct
             | _ -> [] in
           let layout,vs = match b.pvb_pat.ppat_desc with
             | Ppat_var n -> Single,[n]
+            | Ppat_tuple [front;{ppat_desc=Ppat_var last;_}]
+                when Option.is_some (list_vars front) ->
+                Split_list,Option.get (list_vars front) @ [last]
             | Ppat_tuple _ -> Tuple,tuple_vars b.pvb_pat
             | _ -> Fixed_list,Option.value (list_vars b.pvb_pat) ~default:[] in
           let names = List.map (fun v -> v.Location.txt) vs in
@@ -1137,8 +1140,17 @@ module Miz3_hol_input = struct
             conjuncts combined (int_of_string i)
         | _ when b.layout=Fixed_list -> conjuncts body b.index
         | _ -> None in
-      match projected with
-      | Some(i,g,t) ->
+      (* splitlist leaves the terminal theorem of an iterated rule intact.
+         In particular, its first result may itself be a conjunction. *)
+      let split_projection = match arguments body [] with
+        | "o",[split;step;{pexp_desc=Pexp_tuple [g;t];_}]
+            when b.layout=Split_list && arguments step []=("prove",[]) &&
+                 (match arguments split [] with
+                  | "splitlist",[pair] -> arguments pair []=("CONJ_PAIR",[])
+                  | _ -> false) -> Some(g,t)
+        | _ -> None in
+      match projected,split_projection with
+      | Some(i,g,t),_ ->
           let combined,subtree = proof ~scope ~printed g t in
           let select th = List.nth (CONJUNCTS th) i in
           let goal = concl(select(ASSUME combined)) in
@@ -1146,7 +1158,24 @@ module Miz3_hol_input = struct
           let label = "SUBGOAL_THEN (" ^ text (printed g) ^
             ") (fun th -> ACCEPT_TAC (List.nth (CONJUNCTS th) " ^ string_of_int i ^ "))" in
           Sketch("projection",finish(Prooftree(([],goal),(label,tac),[subtree])))
-      | None -> match arguments body [] with
+      | None,Some(g,t) ->
+          let combined,subtree=proof ~scope ~printed g t in
+          let project th =
+            let front,last=splitlist CONJ_PAIR th in
+            if List.length front+1<>List.length b.names then failwith "different splitlist result shape";
+            if b.index=List.length front then last else List.nth front b.index in
+          let goal=concl (project (ASSUME combined)) in
+          let forward=if b.index=List.length b.names-1 then "(snd (splitlist CONJ_PAIR th))"
+            else "(List.nth (fst (splitlist CONJ_PAIR th)) " ^ string_of_int b.index ^ ")" in
+          let rule="(fun th -> ACCEPT_TAC " ^ forward ^ ")" in
+          let label="SUBGOAL_THEN (" ^ text (printed g) ^ ") " ^ rule in
+          let tac=SUBGOAL_THEN combined (fun th -> ACCEPT_TAC (project th)) in
+          let proof=Prooftree(([],goal),(label,tac),[subtree]) in
+          let premise_rule s=if s=label then Some rule else None in
+          (match Miz3_readable.checked !check_reader (Miz3_readable.render ~premise_rule None) proof with
+           | Ok step -> Sketch("readable-structured",step)
+           | Result.Error _ -> tactic_sketch proof)
+      | None,None -> match arguments body [] with
     | "thm",[argument] -> (match arguments argument [] with
         | "parse_qproof",[{pexp_desc=Pexp_constant(Pconst_string(raw,_,_));_}]
           when String.starts_with ~prefix:";" raw ->

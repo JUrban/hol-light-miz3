@@ -1,0 +1,13 @@
+@binding:Library/modmul_group.ml:12:4:MULT_EQ_2:0	checked
+@binding:Library/modmul_group.ml:32:4:MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:64:4:FINITE_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:72:4:ORDER_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:81:4:HAS_SIZE_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:86:4:ABELIAN_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:92:4:TRIVIAL_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:108:4:GROUP_HOMOMORPHISM_PROD_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:124:4:GROUP_ISOMORPHISM_PROD_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:149:4:ISOMORPHIC_GROUP_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:178:4:GROUP_POW_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:187:4:GROUP_ELEMENT_ORDER_MODMUL_GROUP:0	checked
+@binding:Library/modmul_group.ml:204:4:CYCLIC_MODMUL_GROUP:0	checked

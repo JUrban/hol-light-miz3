@@ -1,0 +1,12 @@
+use_file_raise_failure := true;;
+needs "ind_defs.ml";;
+needs "itab.ml";;
+needs "metis.ml";;
+needs "thecops.ml";;
+let miz3_generator_0 = prove_monotonicity_hyps;;
+let miz3_generator_1 = UNIFY_REFL_TAC;;
+let miz3_generator_2 = ITAUT;;
+let miz3_generator_3 = METIS;;
+let miz3_generator_4 = Leancop.LEANCOP;;
+let miz3_generator_5 = Nanocop.NANOCOP;;
+print_endline "MIZ3_CORE_GENERATOR_SIGNATURES";;

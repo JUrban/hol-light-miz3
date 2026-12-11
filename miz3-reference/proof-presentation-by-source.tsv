@@ -170,12 +170,13 @@ Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
-Library/grouptheory.ml	1203	75	63	2525	718	986109
+Library/grouptheory.ml	1206	76	64	2660	720	986109
 Library/integer.ml	218	89	41	381	327	31502
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
 Library/jacobi.ml	57	4	4	167	1322	243852
 Library/matroids.ml	155	91	61	641	1121	61847
+Library/modmul_group.ml	13	2	2	29	1758	11927
 Library/multiplicative.ml	33	28	20	261	1848	72090
 Library/permutations.ml	140	79	59	684	1200	397133
 Library/pocklington.ml	200	145	110	1540	1729	38896
@@ -186,6 +187,7 @@ Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
 Library/ringtheory.ml	2035	152	136	4367	628	785550
 Library/rstc.ml	119	2	1	30	130	15590
+Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
 Library/word_automata.ml	18	16	4	122	2384	22686
@@ -221,7 +223,7 @@ Multivariate/metric.ml	414	29	26	612	607	81366
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
-Multivariate/topology.ml	787	49	32	867	295	70333
+Multivariate/topology.ml	1547	84	67	1596	573	142249
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

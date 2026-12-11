@@ -3,6 +3,9 @@
 import argparse
 from collections import defaultdict
 import csv
+import gzip
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -45,6 +48,26 @@ def evidence_rows(source, corpus, state=None):
     gaps = group(table(corpus, 'outstanding-profile-sequents.tsv'), lambda row: selector_file(row['selector']))
     source_errors = group(optional(corpus, 'source-exceptions.tsv'), lambda row: row['file'])
     generators = group(optional(corpus, 'proof-generators.tsv'), lambda row: row['file'])
+    evidence_path = REFERENCE + 'migration-evidence/'
+    generator_report = evidence_path + 'core-proof-generators.json'
+    if generator_report in source.NameToInfo:
+        report = json.loads(source.read(generator_report))
+        probe = evidence_path + report['reproduction_source']
+        transcript = evidence_path + report['ordinary_transcript']
+        if (report['source_commit'] != pin or
+                sha256(source.read(probe)).hexdigest() != report['reproduction_sha256'] or
+                sha256(gzip.decompress(source.read(transcript))).hexdigest() != report['ordinary_transcript_sha256']):
+            raise ValueError('Core proof generator evidence has a different revision or digest')
+        with ZipFile(BytesIO(source.read(REFERENCE + 'bootstrap.zip'))) as bootstrap:
+            original_files = set(bootstrap.namelist())
+            for record in report['proof_generators']:
+                file = record['file']
+                original = bootstrap.read(file) if file in original_files else source.read('hol-light/' + file)
+                start, stop = record['original_range']
+                if (sha256(original).hexdigest() != record['original_sha256'] or
+                        original[start:stop] != record['literal_call'].encode()):
+                    raise ValueError(f'Original proof generator call does not match at {file}:{start}')
+                generators[file].append(dict(record, reproduction_source=probe, ordinary_transcript=transcript))
     whole_file_errors = group(table(source, REFERENCE + 'source-load-failures.tsv'), lambda row: row['file'])
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
     presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
