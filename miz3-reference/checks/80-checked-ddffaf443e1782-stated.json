@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Formal_ineqs/arith/arith_num.hl": "d2d11ef468820ff9ff3d731b86e22408460030c261000226a0a3656b949ab46f",
+    "Formal_ineqs/arith/num_exp_theory.hl": "fea32c02788a32c83a4fd997abe2b71685ea0eb2254956a99c627349362e5c9f"
+  },
+  "loads": [
+    "Formal_ineqs/arith/num_exp_theory.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -36,89 +36,206 @@ let float = new_definition float_tm;;
 let arith_base_def = new_definition
   (mk_eq (`arith_base:num`, mk_small_numeral Arith_num.arith_base));;
 
-let arith_base_neq0 = prove
+let arith_base_neq0 = Miz3_inline.prove ~facts:["Float_theory.arith_base_def",arith_base_def]
   (`~(arith_base = 0)`,
-   REWRITE_TAC[arith_base_def] THEN ARITH_TAC);;
+   ("@binding:Formal_ineqs/arith/float_theory.hl:39:4:Float_theory.arith_base_neq0:0", {miz|~(arith_base = 0) by (REWRITE_TAC [Float_theory.arith_base_def] THEN ARITH_TAC);
+|miz}));;
 
-let float_alt = prove
+let float_alt = Miz3_inline.prove_block ~facts:["Float_theory.arith_base_def",arith_base_def; "Float_theory.arith_base_neq0",arith_base_neq0; "Float_theory.float",float]
   (`!s n e. float_num s n e = (if s then -- &1 else &1) * &n *
       if (min_exp <= e) then &arith_base pow (e - min_exp) else inv (&arith_base pow (min_exp - e))`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[float; num_exp; GSYM arith_base_def] THEN
-     REWRITE_TAC[GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_POW; REAL_MUL_LID] THEN
-     REWRITE_TAC[REAL_ARITH `(&n * b) / c = &n * (b / c)`] THEN
-     SIMP_TAC[arith_base_neq0; REAL_OF_NUM_EQ; REAL_DIV_POW2]);;
+   ("@binding:Formal_ineqs/arith/float_theory.hl:43:4:Float_theory.float_alt:0", {miz|proof
+  let s be bool;
+  let n e be num;
+  (if s then -- &1 else &1) *
+  &n *
+  &arith_base pow e / &arith_base pow min_exp =
+  (if s then -- &1 else &1) *
+  &n *
+  (if min_exp <= e
+   then &arith_base pow (e - min_exp)
+   else inv (&arith_base pow (min_exp - e))) [sufficient3] by SIMP_TAC [Float_theory.arith_base_neq0; REAL_OF_NUM_EQ; REAL_DIV_POW2];
+  (if s then -- &1 else &1) *
+  (&n * &arith_base pow e) / &arith_base pow min_exp =
+  (if s then -- &1 else &1) *
+  &n *
+  (if min_exp <= e
+   then &arith_base pow (e - min_exp)
+   else inv (&arith_base pow (min_exp - e))) [sufficient2] by REWRITE_TAC [REAL_ARITH `(&n * b) / c = &n * (b / c)`], sufficient3;
+  (if s then -- &1 else &1) *
+  &(n * arith_base EXP e) / &(1 * arith_base EXP min_exp) =
+  (if s then -- &1 else &1) *
+  &n *
+  (if min_exp <= e
+   then &arith_base pow (e - min_exp)
+   else inv (&arith_base pow (min_exp - e))) [sufficient] by REWRITE_TAC [GSYM REAL_OF_NUM_MUL; GSYM REAL_OF_NUM_POW; REAL_MUL_LID], sufficient2;
+qed by REWRITE_TAC
+  [Float_theory.float;
+  Num_exp_theory.num_exp;
+  GSYM Float_theory.arith_base_def], sufficient;
+|miz}));;
 
-let FLOAT_OF_NUM = (GEN_ALL o prove)(`&n = float_num F n min_exp`,
-                         REWRITE_TAC[float; num_exp; REAL_MUL_LID] THEN
-                           REWRITE_TAC[GSYM REAL_OF_NUM_MUL; REAL_MUL_LID; real_div] THEN
-                           SUBGOAL_THEN (mk_comb(`(~)`, mk_eq(mk_comb(`&`, mk_binop `EXP` base_const `min_exp`), `&0`))) ASSUME_TAC THENL
-                           [
-                             REWRITE_TAC[REAL_OF_NUM_EQ; EXP_EQ_0] THEN ARITH_TAC;
-                             ALL_TAC
-                           ] THEN
-                           ASM_SIMP_TAC[GSYM REAL_MUL_ASSOC; REAL_MUL_RINV; REAL_MUL_RID]);;
+let FLOAT_OF_NUM = (Miz3_inline.theorem ~facts:["Float_theory.float",float] "@binding:Formal_ineqs/arith/float_theory.hl:51:4:Float_theory.FLOAT_OF_NUM:0" {miz|forall n. &n = float_num false n min_exp
+proof
+  let n be num;
+  ~(&(200 EXP min_exp) = &0) [fact] by (REWRITE_TAC [REAL_OF_NUM_EQ; EXP_EQ_0] THEN ARITH_TAC);
+  &n = (&n * &(200 EXP min_exp)) * inv (&(200 EXP min_exp)) [sufficient2] by ASM_SIMP_TAC [GSYM REAL_MUL_ASSOC; REAL_MUL_RINV; REAL_MUL_RID], fact;
+  &n = &(n * 200 EXP min_exp) / &(1 * 200 EXP min_exp) [sufficient] by REWRITE_TAC [GSYM REAL_OF_NUM_MUL; REAL_MUL_LID; real_div], sufficient2;
+qed by REWRITE_TAC [Float_theory.float; Num_exp_theory.num_exp; REAL_MUL_LID], sufficient;
+|miz});;
 
-let FLOAT_NEG = prove(`!s n e. --float_num s n e = float_num (~s) n e`,
-   REWRITE_TAC[float] THEN REAL_ARITH_TAC);;
+let FLOAT_NEG = Miz3_inline.prove ~facts:["Float_theory.float",float](`!s n e. --float_num s n e = float_num (~s) n e`,
+   ("@binding:Formal_ineqs/arith/float_theory.hl:61:4:Float_theory.FLOAT_NEG:0", {miz|forall s n e. --float_num s n e = float_num (~s) n e by (REWRITE_TAC [Float_theory.float] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let FLOAT_NEG_F = (GSYM o REWRITE_RULE[] o SPEC `T`) FLOAT_NEG;;
-let FLOAT_NEG_T = (GSYM o REWRITE_RULE[] o SPEC `F`) FLOAT_NEG;;
+let FLOAT_NEG_F = (Miz3_inline.theorem ~facts:["Float_theory.FLOAT_NEG",FLOAT_NEG] "@binding:Formal_ineqs/arith/float_theory.hl:64:4:Float_theory.FLOAT_NEG_F:0" {miz|forall n e. float_num false n e = --float_num true n e by MESON_TAC, Float_theory.FLOAT_NEG;
+|miz});;
+let FLOAT_NEG_T = (Miz3_inline.theorem ~facts:["Float_theory.FLOAT_NEG",FLOAT_NEG] "@binding:Formal_ineqs/arith/float_theory.hl:65:4:Float_theory.FLOAT_NEG_T:0" {miz|forall n e. float_num true n e = --float_num false n e by MESON_TAC, Float_theory.FLOAT_NEG;
+|miz});;
 
-let FLOAT_F_POS = prove(`!n e. &0 <= float_num F n e`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[float; REAL_MUL_LID; real_div] THEN
-     MATCH_MP_TAC REAL_LE_MUL THEN
-     REWRITE_TAC[REAL_POS; REAL_LE_INV_EQ]);;
+let FLOAT_F_POS = Miz3_inline.prove_block ~facts:["Float_theory.float",float](`!n e. &0 <= float_num F n e`,
+   ("@binding:Formal_ineqs/arith/float_theory.hl:67:4:Float_theory.FLOAT_F_POS:0", {miz|proof
+  let n e be num;
+  &0 <= &(num_exp n e) /\ &0 <= inv (&(num_exp 1 min_exp)) [sufficient2] by REWRITE_TAC [REAL_POS; REAL_LE_INV_EQ];
+  &0 <= &(num_exp n e) * inv (&(num_exp 1 min_exp)) [sufficient] by MATCH_MP_TAC REAL_LE_MUL, sufficient2;
+qed by REWRITE_TAC [Float_theory.float; REAL_MUL_LID; real_div], sufficient;
+|miz}));;
 
-let FLOAT_T_NEG = prove(`!n e. float_num T n e <= &0`,
-                        REPEAT GEN_TAC THEN REWRITE_TAC[float; real_div] THEN
-                          REWRITE_TAC[REAL_ARITH `-- &1 * a * b <= &0 <=> &0 <= a * b`] THEN
-                          MATCH_MP_TAC REAL_LE_MUL THEN
-                          REWRITE_TAC[REAL_POS; REAL_LE_INV_EQ]);;
+let FLOAT_T_NEG = Miz3_inline.prove_block ~facts:["Float_theory.float",float](`!n e. float_num T n e <= &0`,
+                        ("@binding:Formal_ineqs/arith/float_theory.hl:72:4:Float_theory.FLOAT_T_NEG:0", {miz|proof
+  let n e be num;
+  &0 <= &(num_exp n e) /\ &0 <= inv (&(num_exp 1 min_exp)) [sufficient3] by REWRITE_TAC [REAL_POS; REAL_LE_INV_EQ];
+  &0 <= &(num_exp n e) * inv (&(num_exp 1 min_exp)) [sufficient2] by MATCH_MP_TAC REAL_LE_MUL, sufficient3;
+  -- &1 * &(num_exp n e) * inv (&(num_exp 1 min_exp)) <= &0 [sufficient] by REWRITE_TAC [REAL_ARITH `-- &1 * a * b <= &0 <=> &0 <= a * b`], sufficient2;
+qed by REWRITE_TAC [Float_theory.float; real_div], sufficient;
+|miz}));;
 
-let FLOAT_EQ_0 = prove(`!s n e. float_num s n e = &0 <=> n = 0`,
-                       REPEAT GEN_TAC THEN REWRITE_TAC[float; real_div] THEN
-                         REWRITE_TAC[REAL_ENTIRE] THEN
-                         EQ_TAC THENL
-                         [
-                           STRIP_TAC THEN POP_ASSUM MP_TAC THENL
-                             [
-                               COND_CASES_TAC THEN REAL_ARITH_TAC;
-                               REWRITE_TAC[REAL_OF_NUM_EQ; NUM_EXP_EQ_0];
-                               REWRITE_TAC[REAL_INV_EQ_0; REAL_OF_NUM_EQ; NUM_EXP_EQ_0] THEN
-                                 ARITH_TAC
-                             ];
+let FLOAT_EQ_0 = Miz3_inline.prove_block ~facts:["Float_theory.float",float](`!s n e. float_num s n e = &0 <=> n = 0`,
+                       ("@binding:Formal_ineqs/arith/float_theory.hl:78:4:Float_theory.FLOAT_EQ_0:0", {miz|proof
+  let s be bool;
+  let n e be num;
+  (if s then -- &1 else &1) = &0 \/
+  &(num_exp n e) = &0 \/
+  inv (&(num_exp 1 min_exp)) = &0
+  ==> n = 0 [forward]
+  proof
+    now [branch]
+      assume (if s then -- &1 else &1) = &0 [hyp];
+      thus n = 0
+      proof
+        (if s then -- &1 else &1) = &0 ==> n = 0 [sufficient3]
+        proof
+          cases;
+          suppose s [case_hyp];
+            -- &1 = &0 ==> n = 0 [reduced] by REAL_ARITH_TAC, case_hyp;
+          qed by REWRITE_TAC, case_hyp, reduced;
+          suppose ~s [case_hyp2];
+            &1 = &0 ==> n = 0 [reduced2] by REAL_ARITH_TAC, case_hyp2;
+          qed by REWRITE_TAC, case_hyp2, reduced2;
+        end;
+      qed by MATCH_MP_TAC, sufficient3, hyp;
+    end;
+    now [branch2]
+      assume &(num_exp n e) = &0 [hyp2];
+      thus n = 0
+      proof
+        &(num_exp n e) = &0 ==> n = 0 [sufficient4] by REWRITE_TAC [REAL_OF_NUM_EQ; Num_exp_theory.NUM_EXP_EQ_0];
+      qed by MATCH_MP_TAC, sufficient4, hyp2;
+    end;
+    now [branch3]
+      assume inv (&(num_exp 1 min_exp)) = &0 [hyp3];
+      thus n = 0
+      proof
+        inv (&(num_exp 1 min_exp)) = &0 ==> n = 0 [sufficient5] by (REWRITE_TAC [REAL_INV_EQ_0; REAL_OF_NUM_EQ; Num_exp_theory.NUM_EXP_EQ_0] THEN ARITH_TAC);
+      qed by MATCH_MP_TAC, sufficient5, hyp3;
+    end;
+  qed by STRIP_TAC, branch, branch2, branch3;
+  now [backward]
+    assume n = 0 [hyp4];
+    thus (if s then -- &1 else &1) = &0 \/
+    &(num_exp n e) = &0 \/
+    inv (&(num_exp 1 min_exp)) = &0
+    proof
+      &(num_exp n e) = &0 \/ inv (&(num_exp 1 min_exp)) = &0 [sufficient6] by (DISJ1_TAC THEN ASM_REWRITE_TAC [REAL_OF_NUM_EQ; Num_exp_theory.NUM_EXP_EQ_0]), hyp4;
+    qed by DISJ2_TAC, hyp4, sufficient6;
+  end;
+  (if s then -- &1 else &1) = &0 \/
+  &(num_exp n e) = &0 \/
+  inv (&(num_exp 1 min_exp)) = &0 <=>
+  n = 0 [sufficient2] by EQ_TAC, forward, backward;
+  (if s then -- &1 else &1) * &(num_exp n e) * inv (&(num_exp 1 min_exp)) =
+  &0 <=>
+  n = 0 [sufficient] by REWRITE_TAC [REAL_ENTIRE], sufficient2;
+qed by REWRITE_TAC [Float_theory.float; real_div], sufficient;
+|miz}));;
 
-                           DISCH_TAC THEN
-			     DISJ2_TAC THEN DISJ1_TAC THEN
-                             ASM_REWRITE_TAC[REAL_OF_NUM_EQ; NUM_EXP_EQ_0]
-                         ]);;
+let FLOAT_F_bound = (Miz3_inline.theorem ~facts:["Float_theory.float",float] "@binding:Formal_ineqs/arith/float_theory.hl:96:4:Float_theory.FLOAT_F_bound:0" {miz|forall n1 e1 n2 e2.
+    num_exp n1 e1 <= num_exp n2 e2
+    ==> float_num false n1 e1 <= float_num false n2 e2
+proof
+  let n1 e1 n2 e2 be num;
+  assume num_exp n1 e1 <= num_exp n2 e2 [hyp];
+  &(num_exp n1 e1) <= &(num_exp n2 e2) /\
+  &0 <= inv (&(num_exp 1 min_exp)) [sufficient2] by ASM_REWRITE_TAC [REAL_OF_NUM_LE; REAL_LE_INV_EQ; REAL_POS], hyp;
+  &(num_exp n1 e1) * inv (&(num_exp 1 min_exp)) <=
+  &(num_exp n2 e2) * inv (&(num_exp 1 min_exp)) [sufficient] by MATCH_MP_TAC REAL_LE_RMUL, sufficient2;
+qed by REWRITE_TAC [Float_theory.float; REAL_MUL_LID; real_div], sufficient;
+|miz});;
 
-let FLOAT_F_bound = (GEN_ALL o prove)(`num_exp n1 e1 <= num_exp n2 e2
-                                      ==> float_num F n1 e1 <= float_num F n2 e2`,
-   DISCH_TAC THEN
-     REWRITE_TAC[float; REAL_MUL_LID; real_div] THEN
-     MATCH_MP_TAC REAL_LE_RMUL THEN
-     ASM_REWRITE_TAC[REAL_OF_NUM_LE; REAL_LE_INV_EQ; REAL_POS]);;
-
-let FLOAT_T_bound = (GEN_ALL o prove)(`num_exp n1 e1 <= num_exp n2 e2
-                                        ==> float_num T n2 e2 <= float_num T n1 e1`,
-                      REWRITE_TAC[FLOAT_NEG_T; REAL_LE_NEG2; FLOAT_F_bound]);;
+let FLOAT_T_bound = (Miz3_inline.theorem ~facts:["Float_theory.FLOAT_F_bound",FLOAT_F_bound; "Float_theory.FLOAT_NEG_T",FLOAT_NEG_T] "@binding:Formal_ineqs/arith/float_theory.hl:103:4:Float_theory.FLOAT_T_bound:0" {miz|forall n2 e2 n1 e1.
+    num_exp n1 e1 <= num_exp n2 e2
+    ==> float_num true n2 e2 <= float_num true n1 e1
+proof
+  let n2 e2 n1 e1 be num;
+qed by REWRITE_TAC
+  [Float_theory.FLOAT_NEG_T; REAL_LE_NEG2; Float_theory.FLOAT_F_bound];
+|miz});;
 
 
-let FLOAT_INTERVAL_FT_IMP_0 = prove
+let FLOAT_INTERVAL_FT_IMP_0 = Miz3_inline.prove_block ~facts:["Float_theory.FLOAT_F_POS",FLOAT_F_POS; "Float_theory.FLOAT_T_NEG",FLOAT_T_NEG]
   (`interval_arith x (float_num F n1 e1, float_num T n2 e2) ==> x = &0`,
-   REWRITE_TAC[interval_arith] THEN STRIP_TAC THEN
-     REWRITE_TAC[GSYM REAL_LE_ANTISYM] THEN
-     CONJ_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THENL [
-       EXISTS_TAC `float_num T n2 e2` THEN ASM_REWRITE_TAC[FLOAT_T_NEG];
-       EXISTS_TAC `float_num F n1 e1` THEN ASM_REWRITE_TAC[FLOAT_F_POS]
-     ]);;
+   ("@binding:Formal_ineqs/arith/float_theory.hl:108:4:Float_theory.FLOAT_INTERVAL_FT_IMP_0:0", {miz|proof
+  float_num false n1 e1 <= x /\ x <= float_num true n2 e2 ==> x = &0 [sufficient]
+  proof
+    assume float_num false n1 e1 <= x /\ x <= float_num true n2 e2 [hyp];
+    x <= &0 /\ &0 <= x [sufficient2]
+    proof
+      thus x <= &0
+      proof
+        exists y. x <= y /\ y <= &0 [sufficient4]
+        proof
+          take float_num true n2 e2;
+        qed by ASM_REWRITE_TAC [Float_theory.FLOAT_T_NEG], hyp;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+      thus &0 <= x
+      proof
+        exists y. &0 <= y /\ y <= x [sufficient3]
+        proof
+          take float_num false n1 e1;
+        qed by ASM_REWRITE_TAC [Float_theory.FLOAT_F_POS], hyp;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient3;
+    end;
+  qed by REWRITE_TAC [GSYM REAL_LE_ANTISYM], sufficient2;
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz}));;
 
-let FLOAT_0 = prove(`!s e. float_num s 0 e = &0`, REWRITE_TAC[FLOAT_EQ_0]);;
+let FLOAT_0 = Miz3_inline.prove_block ~facts:["Float_theory.FLOAT_EQ_0",FLOAT_EQ_0](`!s e. float_num s 0 e = &0`, ("@binding:Formal_ineqs/arith/float_theory.hl:117:4:Float_theory.FLOAT_0:0", {miz|by REWRITE_TAC [Float_theory.FLOAT_EQ_0];
+|miz}));;
 
-let FLOAT_ABS = prove(`abs (float_num s n e) = float_num F n e`,
-   BOOL_CASES_TAC `s:bool` THEN
-     REWRITE_TAC[FLOAT_NEG_T; REAL_ABS_NEG; REAL_ABS_REFL; FLOAT_F_POS]);;
+let FLOAT_ABS = Miz3_inline.prove_block ~facts:["Float_theory.FLOAT_F_POS",FLOAT_F_POS; "Float_theory.FLOAT_NEG_T",FLOAT_NEG_T](`abs (float_num s n e) = float_num F n e`,
+   ("@binding:Formal_ineqs/arith/float_theory.hl:119:4:Float_theory.FLOAT_ABS:0", {miz|proof
+  abs (float_num true n e) = float_num false n e [first] by REWRITE_TAC
+    [Float_theory.FLOAT_NEG_T;
+    REAL_ABS_NEG;
+    REAL_ABS_REFL;
+    Float_theory.FLOAT_F_POS];
+  abs (float_num false n e) = float_num false n e [second] by REWRITE_TAC
+    [Float_theory.FLOAT_NEG_T;
+    REAL_ABS_NEG;
+    REAL_ABS_REFL;
+    Float_theory.FLOAT_F_POS];
+qed by BOOL_CASES_TAC `s:bool`, first, second;
+|miz}));;
 				  
 
 end;;

@@ -21,120 +21,387 @@ let TABLE = new_definition `!(f:num->A) k. TABLE f k = REVERSE (REVERSE_TABLE f 
 let l_seq = new_definition `l_seq n m = TABLE (\i. n + i) ((m + 1) - n)`;;
 
 (* lemmas *)
-let LENGTH_REVERSE_TABLE = prove(`!(f:num->A) n. LENGTH (REVERSE_TABLE f n) = n`,
-   GEN_TAC THEN INDUCT_TAC THEN ASM_REWRITE_TAC[REVERSE_TABLE; LENGTH]);;
+let LENGTH_REVERSE_TABLE = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE](`!(f:num->A) n. LENGTH (REVERSE_TABLE f n) = n`,
+   ("@binding:Formal_ineqs/list/more_list.hl:24:4:More_list.LENGTH_REVERSE_TABLE:0", {miz|proof
+  let f be num->A;
+  LENGTH (REVERSE_TABLE f 0) = 0 [base] by ASM_REWRITE_TAC [More_list.REVERSE_TABLE; LENGTH];
+  now [step]
+    let n be num;
+    assume LENGTH (REVERSE_TABLE f n) = n [hyp];
+    thus LENGTH (REVERSE_TABLE f (SUC n)) = SUC n by ASM_REWRITE_TAC [More_list.REVERSE_TABLE; LENGTH], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let LENGTH_REVERSE = prove(`!(l:(A)list). LENGTH (REVERSE l) = LENGTH l`,
-   MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[REVERSE] THEN
-     REPEAT STRIP_TAC THEN
-     ASM_REWRITE_TAC[LENGTH_APPEND; LENGTH] THEN
-     ARITH_TAC);;
+let LENGTH_REVERSE = Miz3_inline.prove_block(`!(l:(A)list). LENGTH (REVERSE l) = LENGTH l`,
+   ("@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0", {miz|proof
+  forall a0 (a1 :(A)list).
+      LENGTH (REVERSE (a1 :(A)list)) = LENGTH (a1 :(A)list)
+      ==> LENGTH (APPEND (REVERSE (a1 :(A)list)) [a0]) =
+          LENGTH (CONS a0 (a1 :(A)list)) [sufficient2]
+  proof
+    let a0 be A;
+    let a1 be (A)list;
+    assume LENGTH (REVERSE a1) = LENGTH a1 [hyp];
+    LENGTH a1 + SUC 0 = SUC (LENGTH a1) [sufficient3] by ARITH_TAC, hyp;
+  qed by ASM_REWRITE_TAC [LENGTH_APPEND; LENGTH], hyp, sufficient3;
+  LENGTH (REVERSE ([] :(A)list)) = LENGTH ([] :(A)list) /\
+  (forall a0 (a1 :(A)list).
+       LENGTH (REVERSE (a1 :(A)list)) = LENGTH (a1 :(A)list)
+       ==> LENGTH (REVERSE (CONS a0 (a1 :(A)list))) =
+           LENGTH (CONS a0 (a1 :(A)list))) [sufficient] by REWRITE_TAC [REVERSE], sufficient2;
+qed by MATCH_MP_TAC list_INDUCT, sufficient;
+|miz}));;
 
-let LENGTH_TABLE = prove(`!(f:num->A) n. LENGTH (TABLE f n) = n`,
-   REWRITE_TAC[TABLE; LENGTH_REVERSE; LENGTH_REVERSE_TABLE]);;
+let LENGTH_TABLE = Miz3_inline.prove_block ~facts:["More_list.LENGTH_REVERSE",LENGTH_REVERSE; "More_list.LENGTH_REVERSE_TABLE",LENGTH_REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. LENGTH (TABLE f n) = n`,
+   ("@binding:Formal_ineqs/list/more_list.hl:33:4:More_list.LENGTH_TABLE:0", {miz|by REWRITE_TAC
+  [More_list.TABLE; More_list.LENGTH_REVERSE; More_list.LENGTH_REVERSE_TABLE];
+|miz}));;
 
-let EL_TABLE = prove(`!(f:num->A) n i. i < n ==> EL i (TABLE f n) = f i`,
-   REPEAT GEN_TAC THEN SPEC_TAC (`n:num`, `n:num`) THEN
-     INDUCT_TAC THENL [ ARITH_TAC; ALL_TAC ] THEN
-     REWRITE_TAC[TABLE; REVERSE_TABLE; REVERSE; EL_APPEND] THEN
-     REWRITE_TAC[GSYM TABLE; LENGTH_TABLE] THEN
-     DISCH_TAC THEN COND_CASES_TAC THENL
-     [
-       FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[];
-       ALL_TAC
-     ] THEN
-     SUBGOAL_THEN `i = n:num` (fun th -> REWRITE_TAC[th]) THENL
-     [
-       POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN
-	 ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[ARITH_RULE `n - n = 0`; EL; HD]);;
+let EL_TABLE = Miz3_inline.prove_block ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n i. i < n ==> EL i (TABLE f n) = f i`,
+   ("@binding:Formal_ineqs/list/more_list.hl:36:4:More_list.EL_TABLE:0", {miz|proof
+  let f be num->A;
+  let n i be num;
+  i < 0 ==> EL i (TABLE f 0) = f i [base] by ARITH_TAC;
+  now [step]
+    let n be num;
+    assume i < n ==> EL i (TABLE f n) = f i [hyp];
+    thus i < SUC n ==> EL i (TABLE f (SUC n)) = f i
+    proof
+      i < SUC n
+      ==> (if i < n then EL i (TABLE f n) else EL (i - n) [f n]) = f i [sufficient3]
+      proof
+        assume i < SUC n [hyp2];
+        cases;
+        suppose i < n [case_hyp];
+          EL i (TABLE f n) = f i [reduced] by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, case_hyp, case_hyp;
+        qed by REWRITE_TAC, case_hyp, reduced;
+        suppose ~(i < n) [case_hyp2];
+          i = n [first]
+          proof
+            i < SUC n ==> ~(i < n) ==> i = n [sufficient5] by ARITH_TAC, hyp;
+            ~(i < n) ==> i = n [sufficient4] by MATCH_MP_TAC, sufficient5, hyp2;
+          qed by MATCH_MP_TAC, sufficient4, case_hyp2;
+          EL (n - n) [f n] = f n [second] by REWRITE_TAC [ARITH_RULE `n - n = 0`; EL; HD];
+          EL (i - n) [f n] = f i [reduced2] by SUBGOAL_THEN `i = n:num` (fun th -> REWRITE_TAC [th]), hyp, hyp2, case_hyp2, first, second;
+        qed by REWRITE_TAC, case_hyp2, reduced2;
+      end;
+      i < SUC n
+      ==> (if i < LENGTH (REVERSE (REVERSE_TABLE f n))
+           then EL i (REVERSE (REVERSE_TABLE f n))
+           else EL (i - LENGTH (REVERSE (REVERSE_TABLE f n))) [f n]) =
+          f i [sufficient2] by REWRITE_TAC [GSYM More_list.TABLE; More_list.LENGTH_TABLE], sufficient3;
+    qed by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE; EL_APPEND], sufficient2;
+  end;
+  forall n. i < n ==> EL i (TABLE f n) = f i [sufficient] by INDUCT_TAC, base, step;
+qed by SPEC_TAC (`n:num`, `n:num`), sufficient;
+|miz}));;
 
-let TABLE_0 = prove(`!(f:num->A). TABLE f 0 = []`,
-		    REWRITE_TAC[TABLE; REVERSE_TABLE; REVERSE]);;
+let TABLE_0 = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A). TABLE f 0 = []`,
+		    ("@binding:Formal_ineqs/list/more_list.hl:54:4:More_list.TABLE_0:0", {miz|by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
+|miz}));;
 
-let TABLE_SUC = prove(`!(f:num->A) n. TABLE f (SUC n) = APPEND (TABLE f n) [f n]`,
-   GEN_TAC THEN INDUCT_TAC THEN REWRITE_TAC[TABLE; REVERSE_TABLE; REVERSE]);;
+let TABLE_SUC = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE](`!(f:num->A) n. TABLE f (SUC n) = APPEND (TABLE f n) [f n]`,
+   ("@binding:Formal_ineqs/list/more_list.hl:57:4:More_list.TABLE_SUC:0", {miz|proof
+  let f be num->A;
+  (TABLE f (SUC 0) = APPEND (TABLE f 0) [f 0]) [base] by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
+  now [step]
+    let n be num;
+    thus (TABLE f (SUC (SUC n)) = APPEND (TABLE f (SUC n)) [f (SUC n)]) by REWRITE_TAC [More_list.TABLE; More_list.REVERSE_TABLE; REVERSE];
+  end;
+qed by INDUCT_TAC, base, step;
+|miz}));;
 
-let LIST_EL_EQ = prove(`!ul vl:(A)list. ul = vl <=> 
+let LIST_EL_EQ = Miz3_inline.prove_block(`!ul vl:(A)list. ul = vl <=> 
                (LENGTH ul = LENGTH vl /\ (!j. j < LENGTH ul ==> EL j ul = EL j vl))`,
-   REPEAT STRIP_TAC THEN
-     EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-     POP_ASSUM MP_TAC THEN POP_ASSUM MP_TAC THEN
-     SPEC_TAC (`vl:(A)list`, `vl:(A)list`) THEN SPEC_TAC (`ul:(A)list`, `ul:(A)list`) THEN
-     LIST_INDUCT_TAC THEN LIST_INDUCT_TAC THEN SIMP_TAC[LENGTH_EQ_NIL; EQ_SYM_EQ; LENGTH; ARITH_RULE `~(0 = SUC a)`] THEN
-     POP_ASSUM (fun th -> ALL_TAC) THEN
-     REWRITE_TAC[ARITH_RULE `SUC a = SUC b <=> a = b`] THEN
-     REPEAT STRIP_TAC THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `t':(A)list`) THEN
-     ASM_REWRITE_TAC[] THEN
-     ANTS_TAC THENL
-     [
-       REPEAT STRIP_TAC THEN
-	 FIRST_X_ASSUM (MP_TAC o SPEC `SUC j`) THEN
-	 ASM_REWRITE_TAC[ARITH_RULE `SUC a < SUC b <=> a < b`; EL; TL];
-       ALL_TAC
-     ] THEN
-     DISCH_TAC THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `0`) THEN
-     ASM_SIMP_TAC[ARITH_RULE `0 < SUC a`; EL; HD]);;
+   ("@binding:Formal_ineqs/list/more_list.hl:60:4:More_list.LIST_EL_EQ:0", {miz|proof
+  let ul vl be (A)list;
+  now [forward]
+    assume ul = vl [hyp];
+    thus LENGTH ul = LENGTH vl /\
+    (forall j. j < LENGTH ul ==> EL j ul = EL j vl) by ASM_REWRITE_TAC [], hyp;
+  end;
+  now [backward]
+    assume LENGTH ul = LENGTH vl /\
+    (forall j. j < LENGTH ul ==> EL j ul = EL j vl) [hyp2];
+    thus ul = vl
+    proof
+      forall vl.
+          LENGTH ([] :(A)list) = LENGTH vl
+          ==> (forall j.
+                   j < LENGTH ([] :(A)list) ==> EL j ([] :(A)list) = EL j vl)
+          ==> ([] :(A)list) = vl [base]
+      proof
+        LENGTH ([] :(A)list) = LENGTH ([] :(A)list)
+        ==> (forall j.
+                 j < LENGTH ([] :(A)list)
+                 ==> EL j ([] :(A)list) = EL j ([] :(A)list))
+        ==> ([] :(A)list) = ([] :(A)list) [base2] by SIMP_TAC
+          [LENGTH_EQ_NIL; EQ_SYM_EQ; LENGTH; ARITH_RULE `~(0 = SUC a)`];
+        now [step]
+          let h be A;
+          let t be (A)list;
+          thus LENGTH ([] :(A)list) = LENGTH (CONS h t)
+          ==> (forall j.
+                   j < LENGTH ([] :(A)list)
+                   ==> EL j ([] :(A)list) = EL j (CONS h t))
+          ==> ([] :(A)list) = CONS h t by SIMP_TAC
+            [LENGTH_EQ_NIL; EQ_SYM_EQ; LENGTH; ARITH_RULE `~(0 = SUC a)`];
+        end;
+      qed by LIST_INDUCT_TAC, base2, step;
+      now [step2]
+        let h be A;
+        let t be (A)list;
+        assume forall vl.
+            LENGTH t = LENGTH vl
+            ==> (forall j. j < LENGTH t ==> EL j t = EL j vl)
+            ==> t = vl [hyp4];
+        thus forall vl.
+            LENGTH (CONS h t) = LENGTH vl
+            ==> (forall j. j < LENGTH (CONS h t) ==> EL j (CONS h t) = EL j vl)
+            ==> CONS h t = vl
+        proof
+          LENGTH (CONS h t) = LENGTH ([] :(A)list)
+          ==> (forall j.
+                   j < LENGTH (CONS h t) ==> EL j (CONS h t) = EL j ([] :(A)list))
+          ==> CONS h t = ([] :(A)list) [base3] by SIMP_TAC
+            [LENGTH_EQ_NIL; EQ_SYM_EQ; LENGTH; ARITH_RULE `~(0 = SUC a)`];
+          now [step3]
+            let h' be A;
+            let t' be (A)list;
+            assume LENGTH (CONS h t) = LENGTH t'
+            ==> (forall j. j < LENGTH (CONS h t) ==> EL j (CONS h t) = EL j t')
+            ==> CONS h t = t' [hyp5];
+            thus LENGTH (CONS h t) = LENGTH (CONS h' t')
+            ==> (forall j.
+                     j < LENGTH (CONS h t) ==> EL j (CONS h t) = EL j (CONS h' t'))
+            ==> CONS h t = CONS h' t'
+            proof
+              LENGTH t = LENGTH t'
+              ==> (forall j.
+                       j < SUC (LENGTH t') ==> EL j (CONS h t) = EL j (CONS h' t'))
+              ==> CONS h t = CONS h' t' [sufficient7]
+              proof
+                assume LENGTH t = LENGTH t' [hyp6];
+                assume forall j. j < SUC (LENGTH t') ==> EL j (CONS h t) = EL j (CONS h' t') [hyp7];
+                LENGTH t = LENGTH t'
+                ==> (forall j. j < LENGTH t ==> EL j t = EL j t')
+                ==> t = t' [fact] by SPEC `t':(A)list`, hyp4;
+                forall j. j < LENGTH t' ==> EL j t = EL j t' [first]
+                proof
+                  let j be num;
+                  assume j < LENGTH t' [hyp8];
+                  SUC j < SUC (LENGTH t')
+                  ==> EL (SUC j) (CONS h t) = EL (SUC j) (CONS h' t') [fact2] by SPEC `SUC j`, hyp7;
+                  (SUC j < SUC (LENGTH t')
+                   ==> EL (SUC j) (CONS h t) = EL (SUC j) (CONS h' t'))
+                  ==> EL j t = EL j t' [sufficient10] by hyp8 from ASM_REWRITE_TAC [ARITH_RULE `SUC a < SUC b <=> a < b`; EL; TL];
+                qed by MATCH_MP_TAC, sufficient10, fact2;
+                t = t' ==> CONS h t = CONS h' t' [second]
+                proof
+                  assume t = t' [hyp9];
+                  0 < SUC (LENGTH t') ==> EL 0 (CONS h t) = EL 0 (CONS h' t') [fact3] by SPEC `0`, hyp7;
+                  (0 < SUC (LENGTH t') ==> EL 0 (CONS h t) = EL 0 (CONS h' t'))
+                  ==> CONS h t = CONS h' t' [sufficient11] by hyp9 from ASM_SIMP_TAC [ARITH_RULE `0 < SUC a`; EL; HD];
+                qed by MATCH_MP_TAC, sufficient11, fact3;
+                ((forall j. j < LENGTH t' ==> EL j t = EL j t') ==> t = t')
+                ==> CONS h t = CONS h' t' [sufficient9] by ANTS_TAC, hyp6, hyp7, first, second;
+                (LENGTH t = LENGTH t'
+                 ==> (forall j. j < LENGTH t ==> EL j t = EL j t')
+                 ==> t = t')
+                ==> CONS h t = CONS h' t' [sufficient8] by ASM_REWRITE_TAC [], hyp6, hyp7, sufficient9;
+              qed by MATCH_MP_TAC, sufficient8, fact;
+              SUC (LENGTH t) = SUC (LENGTH t')
+              ==> (forall j.
+                       j < SUC (LENGTH t') ==> EL j (CONS h t) = EL j (CONS h' t'))
+              ==> CONS h t = CONS h' t' [sufficient6] by REWRITE_TAC [ARITH_RULE `SUC a = SUC b <=> a = b`], sufficient7;
+              SUC (LENGTH t) = SUC (LENGTH t')
+              ==> (forall j.
+                       j < SUC (LENGTH t') ==> EL j (CONS h t) = EL j (CONS h' t'))
+              ==> CONS h t = CONS h' t' [sufficient5] by POP_ASSUM (fun th -> ALL_TAC), hyp4, hyp5, sufficient6;
+            qed by SIMP_TAC
+              [LENGTH_EQ_NIL; EQ_SYM_EQ; LENGTH; ARITH_RULE `~(0 = SUC a)`], hyp4, hyp5, sufficient5;
+          end;
+        qed by LIST_INDUCT_TAC, base3, step3;
+      end;
+      forall (ul :(A)list) vl.
+          LENGTH (ul :(A)list) = LENGTH vl
+          ==> (forall j.
+                   j < LENGTH (ul :(A)list) ==> EL j (ul :(A)list) = EL j vl)
+          ==> (ul :(A)list) = vl [sufficient4] by LIST_INDUCT_TAC, base, step2;
+      forall vl.
+          LENGTH ul = LENGTH vl
+          ==> (forall j. j < LENGTH ul ==> EL j ul = EL j vl)
+          ==> ul = vl [sufficient3] by SPEC_TAC (`ul:(A)list`, `ul:(A)list`), sufficient4;
+      LENGTH ul = LENGTH vl
+      ==> (forall j. j < LENGTH ul ==> EL j ul = EL j vl)
+      ==> ul = vl [sufficient2] by SPEC_TAC (`vl:(A)list`, `vl:(A)list`), sufficient3;
+      (forall j. j < LENGTH ul ==> EL j ul = EL j vl) ==> ul = vl [sufficient] by MATCH_MP_TAC, sufficient2, hyp2;
+    qed by MATCH_MP_TAC, sufficient, hyp2;
+  end;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
 
-let LENGTH_L_SEQ = prove(`LENGTH (l_seq n m) = (m + 1) - n`, REWRITE_TAC[l_seq; LENGTH_TABLE]);;
+let LENGTH_L_SEQ = Miz3_inline.prove_block ~facts:["More_list.LENGTH_TABLE",LENGTH_TABLE; "More_list.l_seq",l_seq](`LENGTH (l_seq n m) = (m + 1) - n`, ("@binding:Formal_ineqs/list/more_list.hl:84:4:More_list.LENGTH_L_SEQ:0", {miz|by REWRITE_TAC [More_list.l_seq; More_list.LENGTH_TABLE];
+|miz}));;
 
-let EL_L_SEQ = prove(`!i m n. i < (m + 1) - n ==> EL i (l_seq n m) = n + i`,
-  REWRITE_TAC[l_seq] THEN REPEAT STRIP_TAC THEN MATCH_MP_TAC EL_TABLE THEN ASM_REWRITE_TAC[]);;
+let EL_L_SEQ = Miz3_inline.prove_block ~facts:["More_list.EL_TABLE",EL_TABLE; "More_list.l_seq",l_seq](`!i m n. i < (m + 1) - n ==> EL i (l_seq n m) = n + i`,
+  ("@binding:Formal_ineqs/list/more_list.hl:86:4:More_list.EL_L_SEQ:0", {miz|proof
+  forall i m n.
+      i < (m + 1) - n ==> EL i (TABLE (\i. n + i) ((m + 1) - n)) = n + i [sufficient]
+  proof
+    let i m n be num;
+    assume i < (m + 1) - n [hyp];
+  qed by MATCH_MP_TAC More_list.EL_TABLE, hyp;
+qed by REWRITE_TAC [More_list.l_seq], sufficient;
+|miz}));;
   
-let L_SEQ_NIL = prove(`!n m. l_seq n m = [] <=> (m < n)`,
-  GEN_TAC THEN GEN_TAC THEN REWRITE_TAC[GSYM LENGTH_EQ_NIL; LENGTH_L_SEQ] THEN ARITH_TAC);;
+let L_SEQ_NIL = Miz3_inline.prove_block ~facts:["More_list.LENGTH_L_SEQ",LENGTH_L_SEQ](`!n m. l_seq n m = [] <=> (m < n)`,
+  ("@binding:Formal_ineqs/list/more_list.hl:89:4:More_list.L_SEQ_NIL:0", {miz|proof
+  let n be num;
+  let m be num;
+qed by (REWRITE_TAC [GSYM LENGTH_EQ_NIL; More_list.LENGTH_L_SEQ] THEN ARITH_TAC);
+|miz}));;
   
-let L_SEQ_NN = prove(`!n. l_seq n n = [n]`,
-  GEN_TAC THEN REWRITE_TAC[l_seq; ARITH_RULE `(n + 1) - n = 1`; ONE; TABLE; REVERSE_TABLE; REVERSE] THEN
-    REWRITE_TAC[APPEND; ADD_0]);;
+let L_SEQ_NN = Miz3_inline.prove_block ~facts:["More_list.REVERSE_TABLE",REVERSE_TABLE; "More_list.TABLE",TABLE; "More_list.l_seq",l_seq](`!n. l_seq n n = [n]`,
+  ("@binding:Formal_ineqs/list/more_list.hl:92:4:More_list.L_SEQ_NN:0", {miz|proof
+  let n be num;
+qed by REWRITE_TAC [More_list.l_seq; ARITH_RULE `(n + 1) - n = 1`; ONE; More_list.TABLE; More_list.REVERSE_TABLE; REVERSE; APPEND; ADD_0];
+|miz}));;
 
-let L_SEQ_CONS = prove(`!n m. n <= m ==> l_seq n m = CONS n (l_seq (n + 1) m)`,
-  REPEAT STRIP_TAC THEN
-    REWRITE_TAC[LIST_EL_EQ; LENGTH_L_SEQ; LENGTH] THEN CONJ_TAC THENL
-    [
-      ASM_ARITH_TAC;
-      ALL_TAC
-    ] THEN
-    INDUCT_TAC THENL
-    [
-      ASM_SIMP_TAC[EL_L_SEQ] THEN ASM_REWRITE_TAC[EL; HD] THEN ARITH_TAC;
-      DISCH_TAC THEN
-	ASM_SIMP_TAC[EL_L_SEQ] THEN ASM_REWRITE_TAC[EL; TL] THEN
-	MP_TAC (SPECL [`j:num`; `m:num`; `n + 1`] EL_L_SEQ) THEN ANTS_TAC THENL
-	[
-	  ASM_ARITH_TAC;
-	  ALL_TAC
-	] THEN
-	DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN ARITH_TAC
-    ]);;
+let L_SEQ_CONS = Miz3_inline.prove_block ~facts:["More_list.EL_L_SEQ",EL_L_SEQ; "More_list.LENGTH_L_SEQ",LENGTH_L_SEQ; "More_list.LIST_EL_EQ",LIST_EL_EQ](`!n m. n <= m ==> l_seq n m = CONS n (l_seq (n + 1) m)`,
+  ("@binding:Formal_ineqs/list/more_list.hl:96:4:More_list.L_SEQ_CONS:0", {miz|proof
+  let n m be num;
+  assume n <= m [hyp];
+  (m + 1) - n = SUC ((m + 1) - (n + 1)) /\
+  (forall j.
+       j < (m + 1) - n
+       ==> EL j (l_seq n m) = EL j (CONS n (l_seq (n + 1) m))) [sufficient]
+  proof
+    thus (m + 1) - n = SUC ((m + 1) - (n + 1)) by ASM_ARITH_TAC, hyp;
+    thus forall j.
+        j < (m + 1) - n
+        ==> EL j (l_seq n m) = EL j (CONS n (l_seq (n + 1) m))
+    proof
+      0 < (m + 1) - n ==> EL 0 (l_seq n m) = EL 0 (CONS n (l_seq (n + 1) m)) [base]
+      proof
+        0 < (m + 1) - n ==> n + 0 = EL 0 (CONS n (l_seq (n + 1) m)) [sufficient2] by (ASM_REWRITE_TAC [EL; HD] THEN ARITH_TAC), hyp;
+      qed by ASM_SIMP_TAC [More_list.EL_L_SEQ], hyp, sufficient2;
+      now [step]
+        let j be num;
+        assume j < (m + 1) - n ==> EL j (l_seq n m) = EL j (CONS n (l_seq (n + 1) m)) [hyp2];
+        thus SUC j < (m + 1) - n
+        ==> EL (SUC j) (l_seq n m) = EL (SUC j) (CONS n (l_seq (n + 1) m))
+        proof
+          assume SUC j < (m + 1) - n [hyp3];
+          j < (m + 1) - (n + 1) [first] by ASM_ARITH_TAC, hyp3;
+          EL j (l_seq (n + 1) m) = (n + 1) + j
+          ==> n + SUC j = EL j (l_seq (n + 1) m) [second] by (DISCH_THEN (fun th -> REWRITE_TAC [th]) THEN ARITH_TAC), hyp, hyp2, hyp3;
+          (j < (m + 1) - (n + 1) ==> EL j (l_seq (n + 1) m) = (n + 1) + j)
+          ==> n + SUC j = EL j (l_seq (n + 1) m) [sufficient5] by ANTS_TAC, hyp, hyp2, hyp3, first, second;
+          n + SUC j = EL j (l_seq (n + 1) m) [sufficient4] by MP_TAC
+            (SPECL [`j:num`; `m:num`; `n + 1`]
+               More_list.EL_L_SEQ), hyp, hyp2, hyp3, sufficient5;
+          n + SUC j = EL (SUC j) (CONS n (l_seq (n + 1) m)) [sufficient3] by ASM_REWRITE_TAC [EL; TL], hyp, hyp2, hyp3, sufficient4;
+        qed by ASM_SIMP_TAC [More_list.EL_L_SEQ], hyp, hyp2, hyp3, sufficient3;
+      end;
+    qed by INDUCT_TAC, base, step;
+  end;
+qed by REWRITE_TAC [More_list.LIST_EL_EQ; More_list.LENGTH_L_SEQ; LENGTH], sufficient;
+|miz}));;
 
 
-let LENGTH_BUTLAST = prove(`!l. LENGTH (BUTLAST l) = LENGTH l - 1`,
-   MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[BUTLAST; LENGTH; ARITH] THEN REPEAT STRIP_TAC THEN
-     COND_CASES_TAC THEN ASM_REWRITE_TAC[LENGTH; ARITH] THEN
-     POP_ASSUM MP_TAC THEN REWRITE_TAC[GSYM LENGTH_EQ_NIL] THEN
-     ARITH_TAC);;
+let LENGTH_BUTLAST = Miz3_inline.prove(`!l. LENGTH (BUTLAST l) = LENGTH l - 1`,
+   ("@binding:Formal_ineqs/list/more_list.hl:117:4:More_list.LENGTH_BUTLAST:0", {miz|!(l:(?143359)list). (LENGTH (BUTLAST l) = LENGTH l - 1)
+proof
+  forall a0 (a1 :(?143359)list).
+      LENGTH (BUTLAST (a1 :(?143359)list)) =
+      LENGTH (a1 :(?143359)list) - 1
+      ==> LENGTH
+          (if (a1 :(?143359)list) = []
+           then []
+           else CONS a0 (BUTLAST (a1 :(?143359)list))) =
+          SUC (LENGTH (a1 :(?143359)list)) - 1 [sufficient2]
+  proof
+    let a0 be ?143359;
+    let a1 be (?143359)list;
+    assume LENGTH (BUTLAST a1) = LENGTH a1 - 1 [hyp];
+    cases;
+    suppose (a1 = []) [case_hyp];
+    qed by ASM_REWRITE_TAC [LENGTH; ARITH], case_hyp;
+    suppose ~(a1 = []) [case_hyp2];
+      ~(a1 = []) ==> SUC (LENGTH a1 - 1) = SUC (LENGTH a1) - 1 [sufficient4] by (REWRITE_TAC [GSYM LENGTH_EQ_NIL] THEN ARITH_TAC), hyp;
+      SUC (LENGTH a1 - 1) = SUC (LENGTH a1) - 1 [sufficient3] by MATCH_MP_TAC, sufficient4, case_hyp2;
+      LENGTH (CONS a0 (BUTLAST a1)) = SUC (LENGTH a1) - 1 [reduced] by ASM_REWRITE_TAC [LENGTH; ARITH], hyp, case_hyp2, sufficient3;
+    qed by REWRITE_TAC, case_hyp2, reduced;
+  end;
+  LENGTH (BUTLAST ([] :(?143359)list)) = LENGTH ([] :(?143359)list) - 1 /\
+  (forall a0 (a1 :(?143359)list).
+       LENGTH (BUTLAST (a1 :(?143359)list)) =
+       LENGTH (a1 :(?143359)list) - 1
+       ==> LENGTH (BUTLAST (CONS a0 (a1 :(?143359)list))) =
+           LENGTH (CONS a0 (a1 :(?143359)list)) - 1) [sufficient] by REWRITE_TAC [BUTLAST; LENGTH; ARITH], sufficient2;
+qed by MATCH_MP_TAC list_INDUCT, sufficient;
+|miz}));;
 
-let EL_BUTLAST = prove(`!(l:(A)list) i. i < LENGTH l - 1 ==> EL i (BUTLAST l) = EL i l`,
-   MATCH_MP_TAC list_INDUCT THEN REWRITE_TAC[BUTLAST; LENGTH] THEN REPEAT STRIP_TAC THEN
-     COND_CASES_TAC THENL
-     [
-       UNDISCH_TAC `i < SUC (LENGTH (a1:(A)list)) - 1` THEN
-	 ASM_REWRITE_TAC[LENGTH] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[EL_CONS] THEN COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-     FIRST_X_ASSUM (MP_TAC o SPEC `i - 1`) THEN
-     ANTS_TAC THENL
-     [
-       ASM_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     REWRITE_TAC[]);;
+let EL_BUTLAST = Miz3_inline.prove_block(`!(l:(A)list) i. i < LENGTH l - 1 ==> EL i (BUTLAST l) = EL i l`,
+   ("@binding:Formal_ineqs/list/more_list.hl:123:4:More_list.EL_BUTLAST:0", {miz|proof
+  forall a0 (a1 :(A)list).
+      (forall i.
+           i < LENGTH (a1 :(A)list) - 1
+           ==> EL i (BUTLAST (a1 :(A)list)) = EL i (a1 :(A)list))
+      ==> (forall i.
+               i < SUC (LENGTH (a1 :(A)list)) - 1
+               ==> EL i
+                   (if (a1 :(A)list) = []
+                    then []
+                    else CONS a0 (BUTLAST (a1 :(A)list))) =
+                   EL i (CONS a0 (a1 :(A)list))) [sufficient2]
+  proof
+    let a0 be A;
+    let a1 be (A)list;
+    assume forall i. i < LENGTH a1 - 1 ==> EL i (BUTLAST a1) = EL i a1 [hyp];
+    let i be num;
+    assume i < SUC (LENGTH a1) - 1 [hyp2];
+    cases;
+    suppose (a1 = []) [case_hyp];
+      i < SUC (LENGTH a1) - 1 ==> EL i [] = EL i (CONS a0 a1) [sufficient3] by (ASM_REWRITE_TAC [LENGTH] THEN ARITH_TAC), hyp, case_hyp;
+      EL i [] = EL i (CONS a0 a1) [reduced] by MATCH_MP_TAC, sufficient3, hyp2;
+    qed by REWRITE_TAC, case_hyp, reduced;
+    suppose ~(a1 = []) [case_hyp2];
+      (if i = 0 then a0 else EL (i - 1) (BUTLAST a1)) =
+      (if i = 0 then a0 else EL (i - 1) a1) [sufficient4]
+      proof
+        cases;
+        suppose i = 0 [case_hyp3];
+        qed by REWRITE_TAC, case_hyp3;
+        suppose ~(i = 0) [case_hyp4];
+          i - 1 < LENGTH a1 - 1 ==> EL (i - 1) (BUTLAST a1) = EL (i - 1) a1 [fact] by SPEC `i - 1`, hyp;
+          i - 1 < LENGTH a1 - 1 [first] by ASM_ARITH_TAC, hyp2, case_hyp4;
+          EL (i - 1) (BUTLAST a1) = EL (i - 1) a1
+          ==> EL (i - 1) (BUTLAST a1) = EL (i - 1) a1 [second] by REWRITE_TAC [];
+          (i - 1 < LENGTH a1 - 1 ==> EL (i - 1) (BUTLAST a1) = EL (i - 1) a1)
+          ==> EL (i - 1) (BUTLAST a1) = EL (i - 1) a1 [sufficient6] by ANTS_TAC, hyp2, case_hyp2, case_hyp4, first, second;
+          EL (i - 1) (BUTLAST a1) = EL (i - 1) a1 [sufficient5] by MATCH_MP_TAC, sufficient6, fact;
+          EL (i - 1) (BUTLAST a1) = (if false then a0 else EL (i - 1) a1) [reduced3] by ASM_REWRITE_TAC [], hyp, hyp2, case_hyp2, case_hyp4, sufficient5;
+        qed by REWRITE_TAC, case_hyp4, reduced3;
+      end;
+      EL i (CONS a0 (BUTLAST a1)) = EL i (CONS a0 a1) [reduced2] by REWRITE_TAC [EL_CONS], sufficient4;
+    qed by REWRITE_TAC, case_hyp2, reduced2;
+  end;
+  (forall i.
+       i < LENGTH ([] :(A)list) - 1
+       ==> EL i (BUTLAST ([] :(A)list)) = EL i ([] :(A)list)) /\
+  (forall a0 (a1 :(A)list).
+       (forall i.
+            i < LENGTH (a1 :(A)list) - 1
+            ==> EL i (BUTLAST (a1 :(A)list)) = EL i (a1 :(A)list))
+       ==> (forall i.
+                i < LENGTH (CONS a0 (a1 :(A)list)) - 1
+                ==> EL i (BUTLAST (CONS a0 (a1 :(A)list))) =
+                    EL i (CONS a0 (a1 :(A)list)))) [sufficient] by REWRITE_TAC [BUTLAST; LENGTH], sufficient2;
+qed by MATCH_MP_TAC list_INDUCT, sufficient;
+|miz}));;
 
 end;;

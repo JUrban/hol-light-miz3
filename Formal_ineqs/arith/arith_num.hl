@@ -98,8 +98,9 @@ let num_const = mk_const(num_name, []);;
 let num_def_sym = SYM num_def;;
 
 (* |- NUM n = n *)
-let NUM_THM = prove(mk_eq(mk_comb(num_const, n_var_num), n_var_num),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+let NUM_THM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_comb(num_const, n_var_num), n_var_num),
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:101:4:Arith_num.NUM_THM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
 (* |- D_i(n) = i + D_0(n) *)
 let mk_bit_definition i =

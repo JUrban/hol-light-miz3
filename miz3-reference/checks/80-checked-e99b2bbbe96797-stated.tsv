@@ -1,0 +1,8 @@
+@binding:Tutorial/Real_analysis.ml:9:4:CHEB_INDUCT:0	checked
+@binding:Tutorial/Real_analysis.ml:16:4:CHEB_COS:0	checked
+@binding:Tutorial/Real_analysis.ml:25:4:CHEB_RIPPLE:0	checked
+@binding:Tutorial/Real_analysis.ml:50:0:__miz3_expression_50_0:0	checked
+@binding:Tutorial/Real_analysis.ml:52:4:CHEB_2N1:0	checked
+@binding:Tutorial/Real_analysis.ml:69:4:IVT_LEMMA1:0	checked
+@binding:Tutorial/Real_analysis.ml:74:4:IVT_LEMMA2:0	checked
+@binding:Tutorial/Real_analysis.ml:81:4:SARKOVSKII_TRIVIAL:0	checked

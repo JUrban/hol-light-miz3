@@ -37,8 +37,8 @@ let interval_gt = new_definition `interval_gt f (lo, hi) <=> f < lo`;;
 
 (********************************)
 (* Lemmas *)
-let CONST_INTERVAL = Miz3_inline.prove ~facts:["Interval_arith.interval_arith",interval_arith](`!x. interval_arith x (x,x)`,
-                           ("@binding:Formal_ineqs/arith/interval_arith.hl:40:4:Interval_arith.CONST_INTERVAL:0", {miz|forall x. interval_arith x (x,x) by REWRITE_TAC [Interval_arith.interval_arith; REAL_LE_REFL];
+let CONST_INTERVAL = Miz3_inline.prove_block ~facts:["Interval_arith.interval_arith",interval_arith](`!x. interval_arith x (x,x)`,
+                           ("@binding:Formal_ineqs/arith/interval_arith.hl:40:4:Interval_arith.CONST_INTERVAL:0", {miz|by REWRITE_TAC [Interval_arith.interval_arith; REAL_LE_REFL];
 |miz}));;
 
 let APPROX_INTERVAL = (Miz3_inline.theorem ~facts:["Interval_arith.interval_arith",interval_arith] "@binding:Formal_ineqs/arith/interval_arith.hl:43:4:Interval_arith.APPROX_INTERVAL:0" {miz|forall lo hi x a b.

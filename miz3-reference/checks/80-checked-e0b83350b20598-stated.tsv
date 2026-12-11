@@ -1,0 +1,14 @@
+@binding:Formal_ineqs/list/more_list.hl:24:4:More_list.LENGTH_REVERSE_TABLE:0	checked
+@binding:Formal_ineqs/list/more_list.hl:27:4:More_list.LENGTH_REVERSE:0	checked
+@binding:Formal_ineqs/list/more_list.hl:33:4:More_list.LENGTH_TABLE:0	checked
+@binding:Formal_ineqs/list/more_list.hl:36:4:More_list.EL_TABLE:0	checked
+@binding:Formal_ineqs/list/more_list.hl:54:4:More_list.TABLE_0:0	checked
+@binding:Formal_ineqs/list/more_list.hl:57:4:More_list.TABLE_SUC:0	checked
+@binding:Formal_ineqs/list/more_list.hl:60:4:More_list.LIST_EL_EQ:0	checked
+@binding:Formal_ineqs/list/more_list.hl:84:4:More_list.LENGTH_L_SEQ:0	checked
+@binding:Formal_ineqs/list/more_list.hl:86:4:More_list.EL_L_SEQ:0	checked
+@binding:Formal_ineqs/list/more_list.hl:89:4:More_list.L_SEQ_NIL:0	checked
+@binding:Formal_ineqs/list/more_list.hl:92:4:More_list.L_SEQ_NN:0	checked
+@binding:Formal_ineqs/list/more_list.hl:96:4:More_list.L_SEQ_CONS:0	checked
+@binding:Formal_ineqs/list/more_list.hl:117:4:More_list.LENGTH_BUTLAST:0	checked
+@binding:Formal_ineqs/list/more_list.hl:123:4:More_list.EL_BUTLAST:0	checked

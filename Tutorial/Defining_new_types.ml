@@ -543,10 +543,28 @@ let perpl,perpl_th =
 let line_lift_thm = lift_theorem line_tybij
  (PARDIR_REFL,PARDIR_SYM,PARDIR_TRANS) [perpl_th];;
 
-let LINE_AXIOM_1 = line_lift_thm DIRECTION_AXIOM_1;;
-let LINE_AXIOM_2 = line_lift_thm DIRECTION_AXIOM_2;;
-let LINE_AXIOM_3 = line_lift_thm DIRECTION_AXIOM_3;;
-let LINE_AXIOM_4 = line_lift_thm DIRECTION_AXIOM_4;;
+let LINE_AXIOM_1 = (Miz3_inline.theorem "@binding:Tutorial/Defining_new_types.ml:87:4:LINE_AXIOM_1:0" {miz|!p p'. (~(p = p')
+==> (exists l.
+         perpl p l /\
+         perpl p' l /\
+         (forall l'. perpl p l' /\ perpl p' l' ==> l' = l))) by line_lift_thm DIRECTION_AXIOM_1;
+|miz});;
+let LINE_AXIOM_2 = (Miz3_inline.theorem "@binding:Tutorial/Defining_new_types.ml:88:4:LINE_AXIOM_2:0" {miz|forall l l'. exists p. perpl p l /\ perpl p l' by line_lift_thm DIRECTION_AXIOM_2;
+|miz});;
+let LINE_AXIOM_3 = (Miz3_inline.theorem "@binding:Tutorial/Defining_new_types.ml:89:4:LINE_AXIOM_3:0" {miz|exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    ~(exists l. perpl p l /\ perpl p' l /\ perpl p'' l) by line_lift_thm DIRECTION_AXIOM_3;
+|miz});;
+let LINE_AXIOM_4 = (Miz3_inline.theorem "@binding:Tutorial/Defining_new_types.ml:90:4:LINE_AXIOM_4:0" {miz|!l. (exists p p' p''.
+    ~(p = p') /\
+    ~(p' = p'') /\
+    ~(p = p'') /\
+    perpl p l /\
+    perpl p' l /\
+    perpl p'' l) by line_lift_thm DIRECTION_AXIOM_4;
+|miz});;
 
 let point_tybij = new_type_definition "point" ("mk_point","dest_point")
  (prove(`?x:line. T`,REWRITE_TAC[]));;

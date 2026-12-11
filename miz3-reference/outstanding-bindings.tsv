@@ -1,8 +1,4 @@
 selector	producer	independent_checker	run	detail
-@binding:100/bertrand.ml:1401:4:PSI_LBOUND_3_5:0	timeout		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	360s
-@binding:100/bertrand.ml:1401:4:PSI_LBOUND_3_5:0	timeout		runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/	450s
-@binding:100/bertrand.ml:1917:4:THETA_LBOUND_1_2:0	timeout		runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/	360s
-@binding:100/bertrand.ml:1917:4:THETA_LBOUND_1_2:0	timeout		runs/repair-wave-230-bertrand-proof-justifications/53c821cbcbad541d4360/	450s
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
@@ -21,8 +17,6 @@ selector	producer	independent_checker	run	detail
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
-@binding:Formal_ineqs/arith/arith_num.hl:101:4:Arith_num.NUM_THM:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/e3a6fd440774d0ab720e/	Env.Error(_)
-@binding:Formal_ineqs/arith/arith_num.hl:96:4:Arith_num.num_def:0	source_failed		runs/repair-wave-210-formal-arithmetic-and-sections/e3a6fd440774d0ab720e/	Env.Error(_)
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
@@ -153,6 +147,10 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
+@binding:LP_arith/make.ml:4:0:__miz3_expression_4_0:0	timeout		runs/repair-wave-232-hol-lp-integer-certificates/cb22390371f026545b35/	450s
+@binding:LP_arith/make.ml:4:0:__miz3_expression_4_0:0	timeout		runs/repair-wave-246-lp-certificate-evidence/cb22390371f026545b35/	450s
+@binding:LP_arith/make.ml:7:0:__miz3_expression_7_0:0	timeout		runs/repair-wave-232-hol-lp-integer-certificates/cb22390371f026545b35/	450s
+@binding:LP_arith/make.ml:7:0:__miz3_expression_7_0:0	timeout		runs/repair-wave-246-lp-certificate-evidence/cb22390371f026545b35/	450s
 @binding:Multivariate/metric.ml:1006:4:DERIVED_SET_OF_UNIONS:0	checked	interrupted before independent receipt	runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	readable-structured,source-and-reader-grammar
 @binding:Multivariate/metric.ml:1015:4:DERIVED_SET_OF_TOPSPACE:0	checked	interrupted before independent receipt	runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	readable-structured,source-and-reader-grammar
 @binding:Multivariate/metric.ml:1027:4:DISCRETE_TOPOLOGY_UNIQUE_DERIVED_SET:0	checked	interrupted before independent receipt	runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	readable-structured,source-and-reader-grammar
@@ -597,7 +595,3 @@ selector	producer	independent_checker	run	detail
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:2726:4:INFERISIGN_NEG_POS_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s
 @binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Tutorial/Defining_new_types.ml:87:4:LINE_AXIOM_1:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
-@binding:Tutorial/Defining_new_types.ml:88:4:LINE_AXIOM_2:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
-@binding:Tutorial/Defining_new_types.ml:89:4:LINE_AXIOM_3:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")
-@binding:Tutorial/Defining_new_types.ml:90:4:LINE_AXIOM_4:0	source_failed		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	Failure("unsupported HOL theorem expression: line_lift_thm")

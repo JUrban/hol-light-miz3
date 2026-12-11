@@ -3,7 +3,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/arithmetic_geometric_mean.ml	5	0	0	0	2567	4990
 100/ballot.ml	24	18	11	221	1412	423948
 100/bernoulli.ml	33	3	2	37	1751	22441
-100/bertrand.ml	85	21	17	865	1362	161577
+100/bertrand.ml	87	23	19	986	1531	161577
 100/birthday.ml	9	9	7	143	3600	116516
 100/cantor.ml	10	9	4	37	1096	3757
 100/combinations.ml	2	0	0	0	153	1812
@@ -97,6 +97,8 @@ Examples/solovay.ml	18	3	1	43	562	93996
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/zolotarev.ml	13	3	3	154	1082	64939
+Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
+Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
 Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
@@ -104,6 +106,7 @@ Formal_ineqs/lib/ssrbool.hl	113	68	3	185	500	3808
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
 Formal_ineqs/lib/ssrfun.hl	56	11	8	72	260	8036
 Formal_ineqs/lib/ssrnat.hl	294	55	35	502	542	41416
+Formal_ineqs/list/more_list.hl	14	0	0	0	394	6263
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
@@ -125,6 +128,7 @@ Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104
 Jordan/real_ext.ml	77	0	0	0	200	460
 Jordan/real_ext_geom_series.ml	2	1	1	2	103	6524
 Jordan/tactics_ext2.ml	59	0	0	0	122	463
+LP_arith/make.ml	2	0	0	0	1463	1465
 Library/agm.ml	7	3	2	89	385	80216
 Library/analysis.ml	481	53	41	1657	533	189418
 Library/binary.ml	18	12	5	105	673	31586
@@ -221,14 +225,16 @@ TacticTrace/examples/tactic.ml	1	0	0	0	23	23
 Tutorial/Abstractions_and_quantifiers.ml	6	0	0	0	650	1250
 Tutorial/Changing_proof_style.ml	1	1	1	11	4665	4665
 Tutorial/Custom_tactics.ml	3	0	0	0	140	7317
-Tutorial/Defining_new_types.ml	17	7	1	19	230	5090
+Tutorial/Defining_new_types.ml	21	7	1	19	184	5090
 Tutorial/Embedding_of_logics_deep.ml	12	2	1	19	150	17187
 Tutorial/HOL_as_a_functional_programming_language.ml	11	0	0	0	1045	12458
 Tutorial/HOL_basics.ml	1	0	0	0	661	661
 Tutorial/Inductive_datatypes.ml	9	0	0	0	409	1657
 Tutorial/Inductive_definitions.ml	5	2	0	5	2976	4355
+Tutorial/Linking_external_tools.ml	10	0	0	0	140	1975
 Tutorial/Number_theory.ml	23	8	8	45	126	5082
 Tutorial/Propositional_logic.ml	2	0	0	0	550	1796
+Tutorial/Real_analysis.ml	8	0	0	0	607	6332
 Tutorial/Recursive_definitions.ml	5	1	1	6	2494	4451
 Tutorial/Semantics_of_programming_languages_deep.ml	8	0	0	0	171	10633
 Tutorial/Sets_and_functions.ml	6	1	0	1	587	1306

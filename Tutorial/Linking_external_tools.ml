@@ -83,11 +83,21 @@ let FACTOR_CONV tm =
   let tm' = hol_of_string(maximas s) in
   REAL_RING(mk_eq(tm,tm'));;
 
-FACTOR_CONV `&1234567890`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:86:0:__miz3_expression_86_0:0" {miz|&1234567890 = &2 * &3 pow 2 * &5 * &3607 * &3803 by FACTOR_CONV `&1234567890`;
+|miz});;
 
-FACTOR_CONV `x pow 6 - &1`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:88:0:__miz3_expression_88_0:0" {miz|parameter x be real;
+x pow 6 - &1 =
+(x - &1) * (x + &1) * (x pow 2 - x + &1) * (x pow 2 + x + &1) by FACTOR_CONV `x pow 6 - &1`;
+|miz});;
 
-FACTOR_CONV `r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:90:0:__miz3_expression_90_0:0" {miz|parameter x r be real;
+r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x =
+--(x *
+   (r * x - r + &1) *
+   (r pow 2 * x pow 2 - r pow 2 * x - r * x + r + &1)) by FACTOR_CONV
+  `r * (r * x * (&1 - x)) * (&1 - r * x * (&1 - x)) - x`;
+|miz});;
 
 let ANTIDERIV_CONV tm =
   let x,bod = dest_abs tm in
@@ -98,15 +108,19 @@ let ANTIDERIV_CONV tm =
   let th2 = REAL_RING(mk_eq(lhand(concl th1),bod)) in
   GEN x (GEN_REWRITE_RULE LAND_CONV [th2] th1);;
 
-ANTIDERIV_CONV `\x. (x + &5) pow 2 + &77 * x`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:101:0:__miz3_expression_101_0:0" {miz|!x. (((\x. x pow 3 / &3 + (&87 * x pow 2) / &2 + &25 * x) diffl
+ (x + &5) pow 2 + &77 * x)
+x) by ANTIDERIV_CONV `\x. (x + &5) pow 2 + &77 * x`;
+|miz});;
 
-ANTIDERIV_CONV `\x. sin(x) + x pow 11`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:103:0:__miz3_expression_103_0:0" {miz|forall x. ((\x. x pow 12 / &12 - cos x) diffl sin x + x pow 11) x by ANTIDERIV_CONV `\x. sin(x) + x pow 11`;
+|miz});;
 
 (**** This one fails as expected so we need more simplification later
 ANTIDERIV_CONV `\x. sin(x) pow 3`;;
  ****)
 
-let SIN_N_CLAUSES = prove
+let SIN_N_CLAUSES = Miz3_inline.prove_block
  (`(sin(&(NUMERAL(BIT0 n)) * x) =
     &2 * sin(&(NUMERAL n) * x) * cos(&(NUMERAL n) * x)) /\
    (sin(&(NUMERAL(BIT1 n)) * x) =
@@ -117,11 +131,37 @@ let SIN_N_CLAUSES = prove
    (cos(&(NUMERAL(BIT1 n)) * x) =
         cos(&(NUMERAL(BIT0 n)) * x) * cos(x) -
         sin(x) * sin(&(NUMERAL(BIT0 n)) * x))`,
-  REWRITE_TAC[REAL_MUL_2; REAL_POW_2] THEN
-  REWRITE_TAC[NUMERAL; BIT0; BIT1] THEN
-  REWRITE_TAC[ADD1; GSYM REAL_OF_NUM_ADD] THEN
-  REWRITE_TAC[REAL_ADD_RDISTRIB; SIN_ADD; COS_ADD; REAL_MUL_LID] THEN
-  CONV_TAC REAL_RING);;
+  ("@binding:Tutorial/Linking_external_tools.ml:109:4:SIN_N_CLAUSES:0", {miz|proof
+  sin ((&n + &n) * x) =
+  sin (&n * x) * cos (&n * x) + sin (&n * x) * cos (&n * x) /\
+  sin (((&n + &n) + &1) * x) =
+  sin ((&n + &n) * x) * cos x + sin x * cos ((&n + &n) * x) /\
+  cos ((&n + &n) * x) =
+  cos (&n * x) * cos (&n * x) - sin (&n * x) * sin (&n * x) /\
+  cos (((&n + &n) + &1) * x) =
+  cos ((&n + &n) * x) * cos x - sin x * sin ((&n + &n) * x) [sufficient3] by (REWRITE_TAC [REAL_ADD_RDISTRIB; SIN_ADD; COS_ADD; REAL_MUL_LID] THEN CONV_TAC REAL_RING);
+  sin (&(n + n) * x) =
+  sin (&n * x) * cos (&n * x) + sin (&n * x) * cos (&n * x) /\
+  sin (&(SUC (n + n)) * x) =
+  sin (&(n + n) * x) * cos x + sin x * cos (&(n + n) * x) /\
+  cos (&(n + n) * x) =
+  cos (&n * x) * cos (&n * x) - sin (&n * x) * sin (&n * x) /\
+  cos (&(SUC (n + n)) * x) =
+  cos (&(n + n) * x) * cos x - sin x * sin (&(n + n) * x) [sufficient2] by REWRITE_TAC [ADD1; GSYM REAL_OF_NUM_ADD], sufficient3;
+  sin (&(NUMERAL (BIT0 n)) * x) =
+  sin (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) +
+  sin (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) /\
+  sin (&(NUMERAL (BIT1 n)) * x) =
+  sin (&(NUMERAL (BIT0 n)) * x) * cos x +
+  sin x * cos (&(NUMERAL (BIT0 n)) * x) /\
+  cos (&(NUMERAL (BIT0 n)) * x) =
+  cos (&(NUMERAL n) * x) * cos (&(NUMERAL n) * x) -
+  sin (&(NUMERAL n) * x) * sin (&(NUMERAL n) * x) /\
+  cos (&(NUMERAL (BIT1 n)) * x) =
+  cos (&(NUMERAL (BIT0 n)) * x) * cos x -
+  sin x * sin (&(NUMERAL (BIT0 n)) * x) [sufficient] by REWRITE_TAC [NUMERAL; BIT0; BIT1], sufficient2;
+qed by REWRITE_TAC [REAL_MUL_2; REAL_POW_2], sufficient;
+|miz}));;
 
 let TRIG_IDENT_TAC x =
   REWRITE_TAC[SIN_N_CLAUSES; SIN_ADD; COS_ADD] THEN
@@ -137,13 +177,24 @@ let ANTIDERIV_CONV tm =
   let th2 = prove(mk_eq(lhand(concl th1),bod),TRIG_IDENT_TAC x) in
   GEN x (GEN_REWRITE_RULE LAND_CONV [th2] th1);;
 
-time ANTIDERIV_CONV `\x. sin(x) pow 3`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:140:0:__miz3_expression_140_0:0" {miz|forall x. ((\x. cos x pow 3 / &3 - cos x) diffl sin x pow 3) x by ANTIDERIV_CONV `\x. sin(x) pow 3`;
+|miz});;
 
-time ANTIDERIV_CONV `\x. sin(x) * sin(x) pow 5 * cos(x) pow 4 + cos(x)`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:142:0:__miz3_expression_142_0:0" {miz|!x. (((\x.
+      sin (&8 * x) / &2048 -
+      sin (&4 * x) / &256 -
+      sin (&2 * x) pow 5 / &320 +
+      sin x +
+      (&3 * x) / &256) diffl
+ sin x * sin x pow 5 * cos x pow 4 + cos x)
+x) by ANTIDERIV_CONV
+  `\x. sin(x) * sin(x) pow 5 * cos(x) pow 4 + cos(x)`;
+|miz});;
 
-let FCT1_WEAK = prove
+let FCT1_WEAK = Miz3_inline.prove_block
  (`(!x. (f diffl f'(x)) x) ==> !x. &0 <= x ==> defint(&0,x) f' (f x - f(&0))`,
-  MESON_TAC[FTC1]);;
+  ("@binding:Tutorial/Linking_external_tools.ml:144:4:FCT1_WEAK:0", {miz|by MESON_TAC [FTC1];
+|miz}));;
 
 let INTEGRAL_CONV tm =
   let th1 = MATCH_MP FCT1_WEAK (ANTIDERIV_CONV tm) in
@@ -151,4 +202,11 @@ let INTEGRAL_CONV tm =
    REWRITE_RULE[SIN_0; COS_0; REAL_MUL_LZERO; REAL_MUL_RZERO] o
    CONV_RULE REAL_RAT_REDUCE_CONV o BETA_RULE) th1;;
 
-INTEGRAL_CONV `\x. sin(x) pow 13`;;
+(Miz3_inline.theorem "@binding:Tutorial/Linking_external_tools.ml:154:0:__miz3_expression_154_0:0" {miz|!x. (&0 <= x
+==> defint (&0,x) (\x. sin x pow 13)
+    ((--(cos x pow 13 / &13) +
+      (&6 * cos x pow 11) / &11 - (&5 * cos x pow 9) / &3 +
+      (&20 * cos x pow 7) / &7 - &3 * cos x pow 5 +
+      &2 * cos x pow 3 - cos x) -
+     -- &1024 / &3003)) by INTEGRAL_CONV `\x. sin(x) pow 13`;
+|miz});;
