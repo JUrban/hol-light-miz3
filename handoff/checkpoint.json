@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 657,
-  "member_count": 11326,
+  "raw_archives": 669,
+  "member_count": 11342,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -101,6 +101,11 @@
       "file": "native-012.zip",
       "bytes": 393920,
       "sha256": "c244231dbeae04f1bec8b92a781b8bc41403e62bb4f9e47c0c90e730da9eb9c2"
+    },
+    {
+      "file": "native-013.zip",
+      "bytes": 1382010,
+      "sha256": "a792190f39dbf3e7afc8215e72e033c0a1e148e2f83e47f6594fd389767d6f0a"
     }
   ],
   "migration_checkpoint": {
@@ -119,5 +124,32 @@
         "independently_checked_positions": 45
       }
     }
-  }
+  },
+  "sealed_progress": [
+    {
+      "part": "native-013.zip",
+      "native_runs": {
+        "Multivariate/specialtopologies": {
+          "archives": 1,
+          "independently_checked_positions": 45
+        },
+        "source/RichterHilbertAxiomGeometry/from_topology.ml": {
+          "archives": 2,
+          "independently_checked_positions": 87
+        },
+        "source/Multivariate/topology.ml": {
+          "archives": 2,
+          "independently_checked_positions": 89
+        },
+        "Library/grouptheory": {
+          "archives": 3,
+          "independently_checked_positions": 141
+        },
+        "Library/ringtheory": {
+          "archives": 4,
+          "independently_checked_positions": 176
+        }
+      }
+    }
+  ]
 }
