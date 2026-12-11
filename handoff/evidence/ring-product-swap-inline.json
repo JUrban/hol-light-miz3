@@ -1,0 +1,16 @@
+{
+  "diagnostic_log_tail": "ring-product-swap-inline.log.gz",
+  "files": {
+    "Library/ringtheory.ml": "7cbeb0e8342f36d5f81d828772b40a828935c94f5c4b303a750ae74f20931d2a"
+  },
+  "first_repair_archive": "d33690df583f86d055ac.zip",
+  "first_repair_now_checked": "@binding:Library/ringtheory.ml:1179:4:RING_SUM_SWAP:0",
+  "first_reported_error": "Failure \"NO_TAC\"",
+  "loads": [
+    "Library/ringtheory.ml"
+  ],
+  "selector": "@binding:Library/ringtheory.ml:1792:4:RING_PRODUCT_SWAP:0",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "successful_inline_evaluations": 174,
+  "written_proof_sha256": "cef73403fee4e30cd7f199398defe716277cdef0f7cf264169cc3408400a0b7f"
+}

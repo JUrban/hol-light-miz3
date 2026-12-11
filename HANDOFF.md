@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 19,301 proofs across 335 files and has 272 complete-file receipts. It adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
+The latest source edition embeds 19,316 proofs across 335 files and has 273 complete-file receipts. It adds 15 group-theory proofs and a structured proof of `CARD_CYCLIC_SUBGROUP_ORDER`. The original `Library/grouptheory.ml` loading recipe returned after checking all 1,199 embedded original sequents. [Download the 19,316-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19316).
+
+The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
 The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression passed, and `Divstep/make.ml` returned all four rewritten target files. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position. [Download the migration edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19256).
 
