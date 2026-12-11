@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/digit_serial_methods.ml": "29c02001cc6f82e32b90764be4ba912cd08424ed9157fa894097fe9559049e51"
+  },
+  "loads": [
+    "Examples/digit_serial_methods.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

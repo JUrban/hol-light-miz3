@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Formal_ineqs/trig/series.hl": "b404441575dcb9b8a84a53d89fb8b2091a561cac2ee68294b21e1926b3523ec4"
+  },
+  "loads": [
+    "Formal_ineqs/trig/series.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 27,136 independently checked proofs across 361 original files and has 308 complete-file receipts. The rewritten field theory returned in its original loader with all 344 embedded sequents matched, including `FINITELY_GENERATED_EXTENSION_TRANS_EQ` and its two local lemmas. All 333 detected literal proof calls are covered. [Download the 27,136-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27136).
+The latest source edition embeds 27,143 independently checked proofs across 361 original files and has 315 complete-file receipts. The original topology loader returned after matching all 2,439 embedded sequents, including seven new proofs. An original real-analysis dependency load served 7 additional whole-file checks. [Download the 27,143-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27143).
+
+The 27,136-proof source edition embeds 27,136 independently checked proofs across 361 original files and has 308 complete-file receipts. The rewritten field theory returned in its original loader with all 344 embedded sequents matched, including `FINITELY_GENERATED_EXTENSION_TRANS_EQ` and its two local lemmas. All 333 detected literal proof calls are covered. [Download the 27,136-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27136).
 
 The 27,133-proof source edition embeds 27,133 independently checked proofs across 361 original files and has 308 complete-file receipts. The original Formal Inequalities driver returned the two rewritten Taylor theory files after matching 447 and 449 embedded sequents. This edition adds 895 Taylor proofs. The [completed driver receipt](handoff/evidence/taylor-rewritten-driver-complete.json) includes the four original load commands and the final transcript digest. [Download the 27,133-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27133).
 

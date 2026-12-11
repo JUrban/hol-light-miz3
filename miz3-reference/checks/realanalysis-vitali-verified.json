@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Examples/vitali.ml": "a2a915c92ec3ccf7827f4162a59da55fff393051b98c9d109f52d13340c04d9b"
+  },
+  "loads": [
+    "Examples/vitali.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

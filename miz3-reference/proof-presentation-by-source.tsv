@@ -238,7 +238,7 @@ Multivariate/metric.ml	1262	89	84	2057	788	276151
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
-Multivariate/topology.ml	2432	184	160	5112	824	424227
+Multivariate/topology.ml	2439	190	166	5592	832	424227
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

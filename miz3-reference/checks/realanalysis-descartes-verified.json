@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/descartes.ml": "00b889f03cf31d4f85c08ab2fa11d33696260be49949dd5acad7502f1034e501"
+  },
+  "loads": [
+    "100/descartes.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}
