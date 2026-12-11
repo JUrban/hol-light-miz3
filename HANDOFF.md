@@ -86,6 +86,8 @@ Checkpoint part `native-038.zip` adds the final 87 determinant checks in two bat
 
 Checkpoint part `native-039.zip` adds 160 independently checked geometric algebra proofs. The original Clifford and geometric algebra imports shared the `Multivariate/vectors.ml` load. All 11,675 checkpoint members passed a restore audit.
 
+Checkpoint part `native-040.zip` adds 94 from `Multivariate/paths.ml` after the original sequents matched the restored batch prefix. All 11,677 checkpoint members passed a restore audit.
+
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 
 The [Taylor driver inventory](handoff/evidence/taylor-original-driver.json) records 895 independently checked proofs across two compiled Taylor sources and the producer and reader outcomes for the other 50 captured positions. Reproduce the capture with the original driver and its ordered roots. The two ordinary roles share the original `Multivariate/realanalysis.ml` load.
