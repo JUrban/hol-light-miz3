@@ -353,38 +353,112 @@ Sections.begin_section "BoolIf";;
 (Sections.add_section_var (mk_var ("b", (`:bool`))));;
 
 (* Lemma if_same *)
-let if_same = Sections.section_proof []
-`(if b then vT else vT) = vT`
-[
-   ((((use_arg_then2 ("b", [])) (disch_tac [])) THEN (clear_assumption "b") THEN case THEN (simp_tac)) THEN (done_tac));
-];;
+let if_same = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:216:4:Ssrbool.if_same:0" {miz|parameter b be bool;
+parameter vT be A;
+(if (b:bool) then (vT:A) else (vT:A)) = (vT:A) [1]
+proof
+  (if (T:bool) then (vT:A) else (vT:A)) = (vT:A) [2]
+    by Ssreflect.simp_tac;
+  (if (F:bool) then (vT:A) else (vT:A)) = (vT:A) [3]
+    from Ssreflect.simp_tac;
+  !(b:bool). (if (b:bool) then (vT:A) else (vT:A)) = (vT:A) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+|miz});;
 
 (* Lemma if_neg *)
-let if_neg = Sections.section_proof []
-`(if ~b then vT else vF) = if b then vF else vT`
-[
-   ((((use_arg_then2 ("b", [])) (disch_tac [])) THEN (clear_assumption "b") THEN case THEN (simp_tac)) THEN (done_tac));
-];;
+let if_neg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:223:4:Ssrbool.if_neg:0" {miz|parameter b be bool;
+parameter vF vT be A;
+(if ~(b:bool) then (vT:A) else (vF:A)) =
+(if (b:bool) then (vF:A) else (vT:A)) [1]
+proof
+  (if ~(T:bool) then (vT:A) else (vF:A)) =
+  (if (T:bool) then (vF:A) else (vT:A)) [2] by Ssreflect.simp_tac;
+  (if ~(F:bool) then (vT:A) else (vF:A)) =
+  (if (F:bool) then (vF:A) else (vT:A)) [3] from Ssreflect.simp_tac;
+  !(b:bool).
+      (if ~(b:bool) then (vT:A) else (vF:A)) =
+      (if (b:bool) then (vF:A) else (vT:A)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+|miz});;
 
 (* Lemma fun_if *)
-let fun_if = Sections.section_proof []
-`f (if b then vT else vF) = if b then f vT else f vF`
-[
-   ((((use_arg_then2 ("b", [])) (disch_tac [])) THEN (clear_assumption "b") THEN case THEN (simp_tac)) THEN (done_tac));
-];;
+let fun_if = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:230:4:Ssrbool.fun_if:0" {miz|parameter b be bool;
+parameter vT vF be A;
+parameter f be A->B;
+(f:A->B) (if (b:bool) then (vT:A) else (vF:A)) =
+(if (b:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [1]
+proof
+  (f:A->B) (if (T:bool) then (vT:A) else (vF:A)) =
+  (if (T:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [2]
+    by Ssreflect.simp_tac;
+  (f:A->B) (if (F:bool) then (vT:A) else (vF:A)) =
+  (if (F:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [3]
+    from Ssreflect.simp_tac;
+  !(b:bool).
+      (f:A->B) (if (b:bool) then (vT:A) else (vF:A)) =
+      (if (b:bool) then (f:A->B) (vT:A) else (f:A->B) (vF:A)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+|miz});;
 
 (* Lemma if_arg *)
-let if_arg = Sections.section_proof ["fT";"fF";"x"]
-`(if b then (fT:A->B) else fF) x = if b then fT x else fF x`
-[
-   ((((use_arg_then2 ("b", [])) (disch_tac [])) THEN (clear_assumption "b") THEN case THEN (simp_tac)) THEN (done_tac));
-];;
+let if_arg = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:237:4:Ssrbool.if_arg:0" {miz|parameter b be bool;
+!(fT:A->B) (fF:A->B) (x:A).
+    (if (b:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
+    (if (b:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [1]
+proof
+  let fT fF be A->B;
+  let x be A;
+  (if (T:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
+  (if (T:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [2]
+    by Ssreflect.simp_tac;
+  (if (F:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
+  (if (F:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [3]
+    from Ssreflect.simp_tac;
+  !(b:bool).
+      (if (b:bool) then (fT:A->B) else (fF:A->B)) (x:A) =
+      (if (b:bool) then (fT:A->B) (x:A) else (fF:A->B) (x:A)) [4]
+    by MIZ3_HOL_BRANCHES [] 2 (exec_tactic "Ssreflect.case"),2,3;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (Ssreflect.use_arg_then2 ("b", []) (Ssreflect.disch_tac [])),4;
+|miz});;
 
 (* Finalization of the section BoolIf *)
-let if_same = Sections.finalize_theorem if_same;;
-let if_neg = Sections.finalize_theorem if_neg;;
-let fun_if = Sections.finalize_theorem fun_if;;
-let if_arg = Sections.finalize_theorem if_arg;;
+let if_same = (Miz3_inline.theorem ~facts:["Ssrbool.if_same",if_same] "@binding:Formal_ineqs/lib/ssrbool.hl:244:4:Ssrbool.if_same:0" {miz|!b (vT:A). ((if b then vT else vT) = vT)
+proof
+  let b be bool;
+  let vT be A;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:216:4:Ssrbool.if_same:0");
+|miz});;
+let if_neg = (Miz3_inline.theorem ~facts:["Ssrbool.if_neg",if_neg] "@binding:Formal_ineqs/lib/ssrbool.hl:245:4:Ssrbool.if_neg:0" {miz|!b (vF:A) vT. ((if ~b then vT else vF) = (if b then vF else vT))
+proof
+  let b be bool;
+  let vF be A;
+  let vT be A;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:223:4:Ssrbool.if_neg:0");
+|miz});;
+let fun_if = (Miz3_inline.theorem ~facts:["Ssrbool.fun_if",fun_if] "@binding:Formal_ineqs/lib/ssrbool.hl:246:4:Ssrbool.fun_if:0" {miz|!b vT (f:A->B) vF. (f (if b then vT else vF) = (if b then f vT else f vF))
+proof
+  let b be bool;
+  let vT be A;
+  let f be A->B;
+  let vF be A;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:230:4:Ssrbool.fun_if:0");
+|miz});;
+let if_arg = (Miz3_inline.theorem ~facts:["Ssrbool.if_arg",if_arg] "@binding:Formal_ineqs/lib/ssrbool.hl:247:4:Ssrbool.if_arg:0" {miz|!b (fT:A->B) fF x. ((if b then fT else fF) x = (if b then fT x else fF x))
+proof
+  let b be bool;
+qed by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrbool.hl:237:4:Ssrbool.if_arg:0");
+|miz});;
 Sections.end_section "BoolIf";;
 
 (* Lemma andTb *)

@@ -111,9 +111,9 @@ Multivariate/msum	checked	Multivariate/msum.ml	runs/corpus-main/ea108d52a909048a
 miz3/make-test	checked	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-170-upstream-miz3-position-reader/source/|runs/repair-wave-171-upstream-miz3-position-reader/source/|runs/repair-wave-172-upstream-miz3-position-reader/source/|runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-186-upstream-miz3-driver/195bfd40fdba3c1e9ae6/
 100/e_is_transcendental	selected bindings checked	100/e_is_transcendental.ml	runs/corpus-main/4bef13069110babad32a/|runs/repair-wave-206-100-e_is_transcendental/2fefd4da346eca827a94/|runs/repair-wave-208-100-e_is_transcendental/4bef13069110babad32a/
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
-100/bertrand-primerecip	pending	100/bertrand.ml|100/primerecip.ml	
+100/bertrand-primerecip	selected bindings partial	100/bertrand.ml|100/primerecip.ml	runs/repair-wave-218-canonical-number-theory/53c821cbcbad541d4360/
 Library/grouptheory	pending	Library/grouptheory.ml	
-Examples/lucas_lehmer	pending	Examples/lucas_lehmer.ml	
+Examples/lucas_lehmer	selected bindings checked	Examples/lucas_lehmer.ml	runs/repair-wave-218-canonical-number-theory/c3f51340e04785753116/
 Library/symmetric_group	pending	Library/symmetric_group.ml	
 Logic/make	partial	Logic/make.ml	runs/repair-wave-69-frozen-shared-analysis/7941d04f5e8500cc6f89/|runs/repair-wave-119-logic-reader-checkpoint/aed7f84b1bad43326e3a/|runs/repair-wave-142-Logic-original-driver-repairs/a52275372d3389c229e0/|runs/repair-wave-148-original-phrase-wf_finite_lemma/source-phrase/|runs/repair-wave-149-original-phrase-lex/source-phrase/|runs/repair-wave-150-original-phrase-prenex_right_existence/source-phrase/|runs/repair-wave-151-original-phrase-prenex_left_existence/source-phrase/|runs/repair-wave-152-Logic-rebound-definitions/aed1b053df256c48f66d/
 Examples/inverse_bug_puzzle_tac	selected bindings checked	Examples/inverse_bug_puzzle_tac.ml	runs/repair-wave-199-shared-determinants/c2ad0622d9a872fd9d1c/
@@ -223,21 +223,20 @@ source/Rqe/condense_thms.ml	loaded as dependency	Rqe/condense_thms.ml
 source/Formal_ineqs/arith_options.hl	selected bindings checked	Formal_ineqs/arith_options.hl	runs/repair-wave-209-formal-inequality-foundations/014dd5c4c2c6b47559a6/
 source/Jordan/real_ext_geom_series.ml	source load observed; binding coverage pending	Jordan/real_ext_geom_series.ml	
 source/Rqe/rewrites.ml	loaded as dependency	Rqe/rewrites.ml	
-source/Formal_ineqs/tests/log.hl	pending	Formal_ineqs/tests/log.hl	
+source/Formal_ineqs/tests/log.hl	selected bindings checked	Formal_ineqs/tests/log.hl	runs/repair-wave-228-lp-arithmetic-and-utilities/82512acab74998b54ecc/
 source/Rqe/num_calc_simp.ml	loaded as dependency	Rqe/num_calc_simp.ml	
 source/Tutorial/Tactics_and_tacticals.ml	checked	Tutorial/Tactics_and_tacticals.ml	runs/repair-wave-20-source-Tutorial-Tactics_and_tacticals.ml/890fd7d30f60009df671/
 source/Tutorial/Changing_proof_style.ml	checked	Tutorial/Changing_proof_style.ml	runs/repair-wave-154-first-tutorial-entries/3bb0730c764f1b8b94ce/
 source/Unity/aux_definitions.ml	loaded as dependency	Unity/aux_definitions.ml	
 source/miz3/Samples/tobias.ml	checked	miz3/Samples/tobias.ml	runs/repair-wave-37-native-samples/930cd561a8656ffa6e84/|runs/repair-wave-40-tobias/930cd561a8656ffa6e84/
 source/miz3/Samples/bug1.ml	upstream source error reproduced	miz3/Samples/bug1.ml	runs/repair-wave-37-native-samples/69f9bdb6cd2f5d73871f/|runs/repair-wave-38-original-sample-errors/69f9bdb6cd2f5d73871f/
-source/Formal_ineqs/misc/report.hl	pending	Formal_ineqs/misc/report.hl	
+source/Formal_ineqs/misc/report.hl	selected bindings checked	Formal_ineqs/misc/report.hl	runs/repair-wave-228-lp-arithmetic-and-utilities/584536f0311a4fe02198/
 source/Proofrecording/diffs/depgraph.ml	HOL implementation or alternate kernel	Proofrecording/diffs/depgraph.ml	
 source/Boyer_Moore/testset/list.ml	loaded as dependency	Boyer_Moore/testset/list.ml	
 source/LP_arith/lp_tests.ml	pending	LP_arith/lp_tests.ml	
 source/Rqe/timers.ml	loaded as dependency	Rqe/timers.ml	
 source/miz3/Samples/bug0.ml	upstream source error reproduced	miz3/Samples/bug0.ml	runs/repair-wave-37-native-samples/3931abed2f26ea376f44/|runs/repair-wave-38-original-sample-errors/3931abed2f26ea376f44/
 source/Tutorial/Recursive_definitions.ml	checked	Tutorial/Recursive_definitions.ml	runs/repair-wave-157-remaining-tutorial/e48ec5f050c468b90fa4/
-source/Arithmetic/pa.ml	pending	Arithmetic/pa.ml	
 source/Tutorial/Inductive_datatypes.ml	checked	Tutorial/Inductive_datatypes.ml	runs/repair-wave-154-first-tutorial-entries/74f562152ddbec8343fb/
 source/Formal_ineqs/misc/misc_functions.hl	loaded as dependency	Formal_ineqs/misc/misc_functions.hl	
 source/QBF/qbfr.ml	loaded as dependency	QBF/qbfr.ml	
@@ -281,7 +280,6 @@ source/miz3/Samples/icms.ml	checked	miz3/Samples/icms.ml	runs/repair-wave-37-nat
 source/Tutorial/HOL_as_a_functional_programming_language.ml	checked	Tutorial/HOL_as_a_functional_programming_language.ml	runs/repair-wave-157-remaining-tutorial/c4303f9e66337e2b1c5d/|runs/repair-wave-175-recursive-existence-tutorial/c4303f9e66337e2b1c5d/|runs/repair-wave-176-recursive-existence-tutorial/c4303f9e66337e2b1c5d/
 source/Library/iter.ml	checked	Library/iter.ml	runs/repair-wave-26-source-Library-iter.ml/b607102107ada8b2e5ae/
 source/Rqe/rqe_list.ml	loaded as dependency	Rqe/rqe_list.ml	
-source/GL/tests.ml	pending	GL/tests.ml	
 source/Complex/quelim_examples.ml	loaded as dependency	Complex/quelim_examples.ml	
 source/Rqe/testform_thms.ml	loaded as dependency	Rqe/testform_thms.ml	
 source/Minisat/minisat_parse.ml	loaded as dependency	Minisat/minisat_parse.ml	
@@ -292,7 +290,7 @@ source/Quaternions/qcalc.hl	pending	Quaternions/qcalc.hl
 source/IsabelleLight/support.ml	loaded as dependency	IsabelleLight/support.ml	
 source/Examples/update_database.ml	pending	Examples/update_database.ml	
 source/Jordan/num_ext_gcd.ml	source load observed; binding coverage pending	Jordan/num_ext_gcd.ml	
-source/LP_arith/make.ml	pending	LP_arith/make.ml	
+source/LP_arith/make.ml	source load or importer failed	LP_arith/make.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/cb22390371f026545b35/
 source/Mizarlight/miz2a.ml	loaded as dependency	Mizarlight/miz2a.ml	
 source/Boyer_Moore/definitions.ml	loaded as dependency	Boyer_Moore/definitions.ml	
 source/IEEE/ieee.hl	loaded as dependency	IEEE/ieee.hl	
@@ -353,7 +351,7 @@ source/Rqe/rol.ml	loaded as dependency	Rqe/rol.ml
 source/Boyer_Moore/shells.ml	loaded as dependency	Boyer_Moore/shells.ml	
 source/Unity/mk_comp_unity.ml	loaded as dependency	Unity/mk_comp_unity.ml	
 source/Proofrecording/diffs/bool.ml	HOL implementation or alternate kernel	Proofrecording/diffs/bool.ml	
-source/WZ/nonexamples.ml	pending	WZ/nonexamples.ml	
+source/WZ/nonexamples.ml	selected bindings checked	WZ/nonexamples.ml	runs/repair-wave-228-lp-arithmetic-and-utilities/76857fde8c5428bce595/
 source/Formal_ineqs/informal/informal_nat.hl	pending	Formal_ineqs/informal/informal_nat.hl	
 source/Boyer_Moore/clausal_form.ml	loaded as dependency	Boyer_Moore/clausal_form.ml	
 source/Library/frag.ml	checked	Library/frag.ml	runs/repair-wave-26-source-Library-frag.ml/3b78313266a7fc84a024/|runs/repair-wave-53-static-local-backfill/c660b8ce4459ccf4e7ed/
@@ -469,7 +467,7 @@ source/RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml	upstream theorem listi
 source/RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	checked equivalent source edition	RichterHilbertAxiomGeometry/miz3/FontHilbertAxiom.ml	runs/repair-wave-61-geometry-font-edition/ae4999bae9180f870d29/
 source/RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	loaded as dependency	RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	
 source/EC/excluderoots.ml	pending	EC/excluderoots.ml	
-source/Formal_ineqs/lib/ssrnat.hl	selected bindings partial	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/
+source/Formal_ineqs/lib/ssrnat.hl	selected bindings partial	Formal_ineqs/lib/ssrnat.hl	runs/repair-wave-210-formal-arithmetic-and-sections/64e7fbc93a027bb9781d/|runs/repair-wave-217-native-source-opens/b5eb02446e05f0541c59/|runs/repair-wave-222-lexical-source-constructors/b5eb02446e05f0541c59/|runs/repair-wave-227-ssreflect-section-bindings/b5eb02446e05f0541c59/
 source/Jordan/metric_spaces.ml	source load observed; binding coverage pending	Jordan/metric_spaces.ml	
 source/Tutorial/Number_theory.ml	checked	Tutorial/Number_theory.ml	runs/repair-wave-11-source-Tutorial-Number_theory.ml/396338f66c448632fe06/
 source/IEEE/float_thms.hl	loaded as dependency	IEEE/float_thms.hl	
@@ -477,12 +475,14 @@ source/Rqe/work_thms.ml	source load observed; binding coverage pending	Rqe/work_
 source/Formal_ineqs/arith/arith_float.hl	pending	Formal_ineqs/arith/arith_float.hl	
 source/Formal_ineqs/tests/test_utils.hl	pending	Formal_ineqs/tests/test_utils.hl	
 source/Formal_ineqs/tests/results.hl	pending	Formal_ineqs/tests/results.hl	
+source/Arithmetic/pa.ml	selected bindings checked	Arithmetic/make.ml|Arithmetic/pa.ml	runs/repair-wave-231-peano-and-modal-sources/069a2d7fba67b1d31c06/
 source/Formal_ineqs/arith/float_pow.hl	pending	Formal_ineqs/arith/float_pow.hl	
 source/Formal_ineqs/arith/more_float.hl	pending	Formal_ineqs/arith/more_float.hl	
 source/Formal_ineqs/list/list_float.hl	pending	Formal_ineqs/list/list_float.hl	
 source/Formal_ineqs/trig/poly_eval.hl	pending	Formal_ineqs/trig/poly_eval.hl	
 source/Formal_ineqs/trig/cos_bounds_eval.hl	pending	Formal_ineqs/trig/cos_bounds_eval.hl	
 source/Multivariate/misc.ml	source load observed; binding coverage pending	Multivariate/misc.ml	
+source/GL/tests.ml	pending	GL/make.ml|GL/tests.ml	
 source/Tutorial/Real_analysis.ml	pending	Tutorial/Real_analysis.ml	
 source/Tutorial/Linking_external_tools.ml	partial	Tutorial/Linking_external_tools.ml	runs/repair-wave-157-remaining-tutorial/0ef32db26b0f8472360b/
 source/Complex/complexnumbers.ml	loaded as dependency	Complex/complexnumbers.ml	

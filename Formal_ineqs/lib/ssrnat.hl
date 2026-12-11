@@ -1897,38 +1897,129 @@ let iter = define `iter (SUC n) f (x:A) = f (iter n f x) /\ iter 0 f x = x`;;
 let iteri = define `iteri (SUC n) f (x:A) = f n (iteri n f x) /\ iteri 0 f x = x`;;
 
 (* Lemma iterSr *)
-let iterSr = Sections.section_proof ["n";"f";"x"]
-`iter (SUC n) f (x : A) = iter n f (f x)`
-[
-   ((((use_arg_then2 ("n", [])) (disch_tac [])) THEN (clear_assumption "n") THEN elim) THEN ((repeat_tactic 1 9 (((use_arg_then2 ("iter", [iter]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (move ["n"]) THEN (((conv_thm_tac DISCH_THEN)(gsym_then (thm_tac (new_rewrite [] [])))))) THEN (done_tac));
-];;
+let iterSr = (Miz3_inline.theorem ~facts:["Ssrnat.iter",iter] "@binding:Formal_ineqs/lib/ssrnat.hl:1064:4:Ssrnat.iterSr:0" {miz|!n (f:A->A) x. (iter (SUC n) f x = iter n f (f x))
+proof
+  let n be num;
+  let f be A->A;
+  let x be A;
+  iter (SUC 0) f x = iter 0 f (f x) [first] by then_
+    (then_
+       (Ssreflect.repeat_tactic 1 9
+          (Ssreflect.use_arg_then2 ("iter", [Ssrnat.iter])
+             (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+       (Ssreflect.move ["n"]))
+    (Ssreflect.conv_thm_tac DISCH_THEN
+       (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))));
+  forall n.
+      iter (SUC n) f x = iter n f (f x)
+      ==> iter (SUC (SUC n)) f x = iter (SUC n) f (f x) [second]
+  proof
+    now [sufficient2]
+      let n be num;
+      thus f (f (iter n f x)) = f (f (iter n f x)) by Ssreflect.done_tac;
+    end;
+  qed by then_
+    (then_
+       (Ssreflect.repeat_tactic 1 9
+          (Ssreflect.use_arg_then2 ("iter", [Ssrnat.iter])
+             (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+       (Ssreflect.move ["n"]))
+    (Ssreflect.conv_thm_tac DISCH_THEN
+       (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))), sufficient2;
+  forall n. iter (SUC n) f x = iter n f (f x) [sufficient] by Ssreflect.elim, first, second;
+qed by Ssreflect.use_arg_then2 ("n", []) (Ssreflect.disch_tac []), sufficient;
+|miz});;
 
 (* Lemma iterS *)
-let iterS = Sections.section_proof ["n";"f";"x"]
-`iter (SUC n) f (x:A) = f (iter n f x)`
-[
-   ((((use_arg_then2 ("iter", [iter]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (done_tac));
-];;
+let iterS = (Miz3_inline.theorem ~facts:["Ssrnat.iter",iter] "@binding:Formal_ineqs/lib/ssrnat.hl:1071:4:Ssrnat.iterS:0" {miz|!n (f:A->A) x. (iter (SUC n) f x = f (iter n f x))
+proof
+  let n be num;
+  let f be A->A;
+  let x be A;
+qed by (Ssreflect.use_arg_then2 ("iter", [Ssrnat.iter])
+  (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg]) THEN Ssreflect.done_tac);
+|miz});;
 
 (* Lemma iter_add *)
-let iter_add = Sections.section_proof ["n";"m";"f";"x"]
-`iter (n + m) f (x:A) = iter n f (iter m f x)`
-[
-   ((((use_arg_then2 ("n", [])) (disch_tac [])) THEN (clear_assumption "n") THEN elim) THEN (((repeat_tactic 1 9 (((use_arg_then2 ("iter", [iter]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (((use_arg_then2 ("add0n", [add0n]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN ((TRY done_tac)) THEN (((use_arg_then2 ("addSn", [addSn]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg])))) THEN (move ["n"]) THEN (((conv_thm_tac DISCH_THEN)(gsym_then (thm_tac (new_rewrite [] [])))))) THEN (((use_arg_then2 ("iterS", [iterS]))(thm_tac (new_rewrite [] [])))) THEN (done_tac));
-];;
+let iter_add = (Miz3_inline.theorem ~facts:["Ssrnat.add0n",add0n; "Ssrnat.addSn",addSn; "Ssrnat.iter",iter; "Ssrnat.iterS",iterS] "@binding:Formal_ineqs/lib/ssrnat.hl:1078:4:Ssrnat.iter_add:0" {miz|!n m (f:A->A) x. (iter (n + m) f x = iter n f (iter m f x))
+proof
+  let n m be num;
+  let f be A->A;
+  let x be A;
+  iter (0 + m) f x = iter 0 f (iter m f x) [first] by then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (Ssreflect.repeat_tactic 1 9
+                   (Ssreflect.use_arg_then2 ("iter", [Ssrnat.iter])
+                      (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+                (Ssreflect.use_arg_then2 ("add0n", [Ssrnat.add0n])
+                   (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+             (TRY Ssreflect.done_tac))
+          (Ssreflect.use_arg_then2 ("addSn", [Ssrnat.addSn])
+             (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+       (Ssreflect.move ["n"]))
+    (Ssreflect.conv_thm_tac DISCH_THEN
+       (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] []))));
+  forall n.
+      iter (n + m) f x = iter n f (iter m f x)
+      ==> iter (SUC n + m) f x = iter (SUC n) f (iter m f x) [second]
+  proof
+    now [sufficient2]
+      let n be num;
+      thus iter (SUC (n + m)) f x = f (iter (n + m) f x)
+      proof
+        f (iter (n + m) f x) = f (iter (n + m) f x) [sufficient3] by Ssreflect.done_tac;
+      qed by Ssreflect.use_arg_then2
+        ("iterS",
+          [Miz3_import_facts.get
+             "@binding:Formal_ineqs/lib/ssrnat.hl:1071:4:Ssrnat.iterS:0"])
+        (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])), sufficient3;
+    end;
+  qed by then_
+    (then_
+       (then_
+          (then_
+             (then_
+                (Ssreflect.repeat_tactic 1 9
+                   (Ssreflect.use_arg_then2 ("iter", [Ssrnat.iter])
+                      (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+                (Ssreflect.use_arg_then2 ("add0n", [Ssrnat.add0n])
+                   (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+             (TRY Ssreflect.done_tac))
+          (Ssreflect.use_arg_then2 ("addSn", [Ssrnat.addSn])
+             (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg])))
+       (Ssreflect.move ["n"]))
+    (Ssreflect.conv_thm_tac DISCH_THEN
+       (Ssreflect.gsym_then (Ssreflect.thm_tac (Ssreflect.new_rewrite [] [])))), sufficient2;
+  forall n. iter (n + m) f x = iter n f (iter m f x) [sufficient] by Ssreflect.elim, first, second;
+qed by Ssreflect.use_arg_then2 ("n", []) (Ssreflect.disch_tac []), sufficient;
+|miz});;
 
 (* Lemma iteriS *)
-let iteriS = Sections.section_proof ["n";"f";"x"]
-`iteri (SUC n) f x = f n (iteri n f (x:A))`
-[
-   ((((use_arg_then2 ("iteri", [iteri]))(fun arg -> ONCE_REWRITE_TAC[get_arg_thm arg]))) THEN (done_tac));
-];;
+let iteriS = (Miz3_inline.theorem ~facts:["Ssrnat.iteri",iteri] "@binding:Formal_ineqs/lib/ssrnat.hl:1085:4:Ssrnat.iteriS:0" {miz|!n (f:num->A->A) x. (iteri (SUC n) f x = f n (iteri n f x))
+proof
+  let n be num;
+  let f be num->A->A;
+  let x be A;
+qed by (Ssreflect.use_arg_then2 ("iteri", [Ssrnat.iteri])
+  (fun arg -> ONCE_REWRITE_TAC [Ssreflect.get_arg_thm arg]) THEN Ssreflect.done_tac);
+|miz});;
 
 (* Finalization of the section Iteration *)
-let iterSr = Sections.finalize_theorem iterSr;;
-let iterS = Sections.finalize_theorem iterS;;
-let iter_add = Sections.finalize_theorem iter_add;;
-let iteriS = Sections.finalize_theorem iteriS;;
+let iterSr = (Miz3_inline.theorem ~facts:["Ssrnat.iterSr",iterSr] "@binding:Formal_ineqs/lib/ssrnat.hl:1092:4:Ssrnat.iterSr:0" {miz|!n (f:A->A) x. (iter (SUC n) f x = iter n f (f x)) by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrnat.hl:1064:4:Ssrnat.iterSr:0");
+|miz});;
+let iterS = (Miz3_inline.theorem ~facts:["Ssrnat.iterS",iterS] "@binding:Formal_ineqs/lib/ssrnat.hl:1093:4:Ssrnat.iterS:0" {miz|!n (f:A->A) x. (iter (SUC n) f x = f (iter n f x)) by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrnat.hl:1071:4:Ssrnat.iterS:0");
+|miz});;
+let iter_add = (Miz3_inline.theorem ~facts:["Ssrnat.iter_add",iter_add] "@binding:Formal_ineqs/lib/ssrnat.hl:1094:4:Ssrnat.iter_add:0" {miz|!n m (f:A->A) x. (iter (n + m) f x = iter n f (iter m f x)) by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrnat.hl:1078:4:Ssrnat.iter_add:0");
+|miz});;
+let iteriS = (Miz3_inline.theorem ~facts:["Ssrnat.iteriS",iteriS] "@binding:Formal_ineqs/lib/ssrnat.hl:1095:4:Ssrnat.iteriS:0" {miz|!n (f:num->A->A) x. (iteri (SUC n) f x = f n (iteri n f x)) by ACCEPT_TAC (Miz3_import_facts.get
+  "@binding:Formal_ineqs/lib/ssrnat.hl:1085:4:Ssrnat.iteriS:0");
+|miz});;
 Sections.end_section "Iteration";;
 
 (* Lemma mul0n *)
