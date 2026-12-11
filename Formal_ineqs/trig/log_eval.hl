@@ -49,107 +49,283 @@ let th_rule = UNDISCH_ALL o PURE_REWRITE_RULE[GSYM IMP_IMP] o SPEC_ALL;;
 (* Theorems          *)
 (* ----------------- *)
 
-let log_interval = (th_rule o prove)
-  (`interval_arith x (a, b) /\
-     &0 < a /\
-     lo <= log a /\
-     log b <= hi
-     ==> interval_arith (log x) (lo, hi)`,
-   REWRITE_TAC[interval_arith] THEN STRIP_TAC THEN
-     SUBGOAL_THEN `&0 < b /\ &0 < x` ASSUME_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-     CONJ_TAC THEN MATCH_MP_TAC REAL_LE_TRANS THENL [
-       EXISTS_TAC `log a` THEN ASM_SIMP_TAC[LOG_MONO_LE];
-       EXISTS_TAC `log b` THEN ASM_SIMP_TAC[LOG_MONO_LE]
-     ]);;
+let log_interval = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/trig/log_eval.hl:52:4:Log_eval.log_interval:0" {miz|parameter a b x lo hi be real;
+&0 < a
+==> log b <= hi
+==> lo <= log a
+==> interval_arith x (a,b)
+==> interval_arith (log x) (lo,hi)
+proof
+  (a <= x /\ x <= b) /\ &0 < a /\ lo <= log a /\ log b <= hi
+  ==> lo <= log x /\ log x <= hi [sufficient2]
+  proof
+    assume (a <= x /\ x <= b) /\ &0 < a /\ lo <= log a /\ log b <= hi [hyp];
+    a <= x [part] by MESON_TAC, hyp;
+    x <= b [part2] by MESON_TAC, hyp;
+    &0 < a [part3] by MESON_TAC, hyp;
+    lo <= log a [part4] by MESON_TAC, hyp;
+    log b <= hi [part5] by MESON_TAC, hyp;
+    &0 < b /\ &0 < x [fact] by ASM_ARITH_TAC, part, part2, part3;
+    thus lo <= log x
+    proof
+      exists y. lo <= y /\ y <= log x [sufficient4]
+      proof
+        take log a;
+      qed by ASM_SIMP_TAC [LOG_MONO_LE], part, part2, part3, part4, part5, fact;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    thus log x <= hi
+    proof
+      exists y. log x <= y /\ y <= hi [sufficient3]
+      proof
+        take log b;
+      qed by ASM_SIMP_TAC [LOG_MONO_LE], part, part2, part3, part4, part5, fact;
+    qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient3;
+  end;
+  interval_arith x (a,b) /\ &0 < a /\ lo <= log a /\ log b <= hi
+  ==> interval_arith (log x) (lo,hi) [sufficient] by REWRITE_TAC [Interval_arith.interval_arith], sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL), sufficient;
+|miz});;
 
 (* Argument reduction *)
 
-let log_reduce = prove
+let log_reduce = Miz3_inline.prove
   (`!x k. &0 < x ==> log x = log (&1 + (x / exp k - &1)) + k`,
-   REPEAT STRIP_TAC THEN REWRITE_TAC[REAL_ARITH `a + (b - a) = b`] THEN
-     ASM_SIMP_TAC[LOG_DIV; REAL_EXP_POS_LT; LOG_EXP] THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/log_eval.hl:67:4:Log_eval.log_reduce:0", {miz|forall x k. &0 < x ==> log x = log (&1 + x / exp k - &1) + k
+proof
+  let x k be real;
+  assume &0 < x [hyp];
+  log x = log (x / exp k) + k [sufficient] by (ASM_SIMP_TAC [LOG_DIV; REAL_EXP_POS_LT; LOG_EXP] THEN REAL_ARITH_TAC), hyp;
+qed by REWRITE_TAC [REAL_ARITH `a + (b - a) = b`], sufficient;
+|miz}));;
 
-let log_reduce_exp_high = prove
+let log_reduce_exp_high = Miz3_inline.prove ~facts:["Log_eval.log_reduce",log_reduce]
   (`t <= exp k /\ x / t <= r /\ r - &1 <= a /\ 
      &0 < x /\ &0 < t /\
      log (&1 + a) <= hi /\ hi + k <= high
      ==> log x <= high`,
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[log_reduce] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `hi + k` THEN
-     ASM_REWRITE_TAC[REAL_LE_RADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log (&1 + a)` THEN
-     ASM_REWRITE_TAC[] THEN
-     SUBGOAL_THEN `&0 < &1 + a /\ &0 < &1 + x / exp k - &1` ASSUME_TAC THENL [
-       CONJ_TAC THENL [
-	 SUBGOAL_THEN `&0 < r` MP_TAC THENL [
-	   MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `x / t` THEN
-	     ASM_SIMP_TAC[REAL_LT_DIV];
-	   ALL_TAC
-	 ] THEN
-	   ASM_ARITH_TAC;
-	 REWRITE_TAC[REAL_ARITH `a + b - a = b`] THEN
-	   ASM_SIMP_TAC[REAL_LT_DIV; REAL_EXP_POS_LT]
-       ];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[LOG_MONO_LE; REAL_LE_LADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `r - &1` THEN
-     ASM_REWRITE_TAC[real_sub; REAL_LE_RADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `x / t` THEN
-     ASM_SIMP_TAC[real_div; REAL_LE_LMUL_EQ] THEN
-     MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REWRITE_TAC[]);;
+   ("@binding:Formal_ineqs/trig/log_eval.hl:72:4:Log_eval.log_reduce_exp_high:0", {miz|parameter r t a hi k x high be real;
+t <= exp k /\
+x / t <= r /\
+r - &1 <= a /\
+&0 < x /\
+&0 < t /\
+log (&1 + a) <= hi /\
+hi + k <= high
+==> log x <= high
+proof
+  assume t <= exp k /\
+  x / t <= r /\
+  r - &1 <= a /\
+  &0 < x /\
+  &0 < t /\
+  log (&1 + a) <= hi /\
+  hi + k <= high [hyp];
+  exists y. log (&1 + x / exp k - &1) + k <= y /\ y <= high [sufficient2]
+  proof
+    take hi + k;
+    exists y. log (&1 + x / exp k - &1) <= y /\ y <= hi [sufficient4]
+    proof
+      take log (&1 + a);
+      &0 < &1 + a /\ &0 < &1 + x / exp k - &1 [fact]
+      proof
+        thus &0 < &1 + a
+        proof
+          &0 < r [first]
+          proof
+            exists y. &0 < y /\ y <= r [sufficient12]
+            proof
+              take x / t;
+            qed by ASM_SIMP_TAC [REAL_LT_DIV], hyp;
+          qed by MATCH_MP_TAC REAL_LTE_TRANS, sufficient12;
+          &0 < r ==> &0 < &1 + a [second] by ASM_ARITH_TAC, hyp;
+        qed by SUBGOAL_THEN `&0 < r` MP_TAC, hyp, first, second;
+        thus &0 < &1 + x / exp k - &1 by (REWRITE_TAC [REAL_ARITH `a + b - a = b`] THEN ASM_SIMP_TAC [REAL_LT_DIV; REAL_EXP_POS_LT]), hyp;
+      end;
+      exists y. x / exp k - &1 <= y /\ y <= a [sufficient7]
+      proof
+        take r - &1;
+        exists y. x / exp k <= y /\ y <= r [sufficient9]
+        proof
+          take x / t;
+          &0 < t /\ t <= exp k [sufficient11] by ASM_REWRITE_TAC [], hyp, fact;
+          inv (exp k) <= inv t [sufficient10] by MATCH_MP_TAC REAL_LE_INV2, sufficient11;
+        qed by ASM_SIMP_TAC [real_div; REAL_LE_LMUL_EQ], hyp, fact, sufficient10;
+        x / exp k <= r [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+      qed by ASM_REWRITE_TAC [real_sub; REAL_LE_RADD], hyp, fact, sufficient8;
+      x / exp k - &1 <= a [sufficient6] by MATCH_MP_TAC REAL_LE_TRANS, sufficient7;
+      log (&1 + x / exp k - &1) <= log (&1 + a) [sufficient5] by ASM_SIMP_TAC [LOG_MONO_LE; REAL_LE_LADD], hyp, fact, sufficient6;
+    qed by ASM_REWRITE_TAC [], hyp, sufficient5;
+    log (&1 + x / exp k - &1) <= hi [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+  qed by ASM_REWRITE_TAC [REAL_LE_RADD], hyp, sufficient3;
+  log (&1 + x / exp k - &1) + k <= high [sufficient] by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by ASM_SIMP_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/trig/log_eval.hl:67:4:Log_eval.log_reduce:0"], hyp, sufficient;
+|miz}));;
 
-let log_reduce_exp_low = prove
+let log_reduce_exp_low = Miz3_inline.prove ~facts:["Log_eval.log_reduce",log_reduce]
   (`exp k <= t /\ r <= x / t /\ a <= r - &1 /\ 
      &0 < x /\ -- &1 < a /\
      lo <= log (&1 + a) /\ low <= lo + k
      ==> low <= log x`,
-   REPEAT STRIP_TAC THEN ASM_SIMP_TAC[log_reduce] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `lo + k` THEN
-     ASM_REWRITE_TAC[REAL_LE_RADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log (&1 + a)` THEN
-     ASM_REWRITE_TAC[] THEN
-     SUBGOAL_THEN `&0 < &1 + a /\ &0 < &1 + x / exp k - &1` ASSUME_TAC THENL [
-       CONJ_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-	 REWRITE_TAC[REAL_ARITH `a + b - a = b`] THEN
-	 ASM_SIMP_TAC[REAL_LT_DIV; REAL_EXP_POS_LT];
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[LOG_MONO_LE; REAL_LE_LADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `r - &1` THEN
-     ASM_REWRITE_TAC[real_sub; REAL_LE_RADD] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `x / t` THEN
-     ASM_SIMP_TAC[real_div; REAL_LE_LMUL_EQ] THEN
-     MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REWRITE_TAC[REAL_EXP_POS_LT]);;
+   ("@binding:Formal_ineqs/trig/log_eval.hl:102:4:Log_eval.log_reduce_exp_low:0", {miz|parameter t r a lo k low x be real;
+exp k <= t /\
+r <= x / t /\
+a <= r - &1 /\
+&0 < x /\
+-- &1 < a /\
+lo <= log (&1 + a) /\
+low <= lo + k
+==> low <= log x
+proof
+  assume exp k <= t /\
+  r <= x / t /\
+  a <= r - &1 /\
+  &0 < x /\
+  -- &1 < a /\
+  lo <= log (&1 + a) /\
+  low <= lo + k [hyp];
+  exists y. low <= y /\ y <= log (&1 + x / exp k - &1) + k [sufficient2]
+  proof
+    take lo + k;
+    exists y. lo <= y /\ y <= log (&1 + x / exp k - &1) [sufficient4]
+    proof
+      take log (&1 + a);
+      &0 < &1 + a /\ &0 < &1 + x / exp k - &1 [fact]
+      proof
+        thus &0 < &1 + a by ASM_ARITH_TAC, hyp;
+        thus &0 < &1 + x / exp k - &1 by (REWRITE_TAC [REAL_ARITH `a + b - a = b`] THEN ASM_SIMP_TAC [REAL_LT_DIV; REAL_EXP_POS_LT]), hyp;
+      end;
+      exists y. a <= y /\ y <= x / exp k - &1 [sufficient7]
+      proof
+        take r - &1;
+        exists y. r <= y /\ y <= x / exp k [sufficient9]
+        proof
+          take x / t;
+          &0 < exp k /\ exp k <= t [sufficient11] by ASM_REWRITE_TAC [REAL_EXP_POS_LT], hyp, fact;
+          inv t <= inv (exp k) [sufficient10] by MATCH_MP_TAC REAL_LE_INV2, sufficient11;
+        qed by ASM_SIMP_TAC [real_div; REAL_LE_LMUL_EQ], hyp, fact, sufficient10;
+        r <= x / exp k [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+      qed by ASM_REWRITE_TAC [real_sub; REAL_LE_RADD], hyp, fact, sufficient8;
+      a <= x / exp k - &1 [sufficient6] by MATCH_MP_TAC REAL_LE_TRANS, sufficient7;
+      log (&1 + a) <= log (&1 + x / exp k - &1) [sufficient5] by ASM_SIMP_TAC [LOG_MONO_LE; REAL_LE_LADD], hyp, fact, sufficient6;
+    qed by ASM_REWRITE_TAC [], hyp, sufficient5;
+    lo <= log (&1 + x / exp k - &1) [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+  qed by ASM_REWRITE_TAC [REAL_LE_RADD], hyp, sufficient3;
+  low <= log (&1 + x / exp k - &1) + k [sufficient] by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by ASM_SIMP_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/trig/log_eval.hl:67:4:Log_eval.log_reduce:0"], hyp, sufficient;
+|miz}));;
 
-let log_reduce_simple_high = (th_rule o REWRITE_RULE[GSYM float1_eq] o prove)
-  (`t <= exp b /\ x / t <= r /\ r - &1 <= a /\ 
-     &0 < x /\ &0 < t /\
-     a + b <= high
-     ==> log x <= high`,
-   REPEAT STRIP_TAC THEN MATCH_MP_TAC (GEN_ALL log_reduce_exp_high) THEN
-     MAP_EVERY EXISTS_TAC [`r:real`; `t:real`; `a:real`; `a:real`; `b:real`] THEN
-     ASM_REWRITE_TAC[] THEN MATCH_MP_TAC LOG_LE_STRONG THEN
-     SUBGOAL_THEN `&0 < r` MP_TAC THENL [
-       MATCH_MP_TAC REAL_LTE_TRANS THEN EXISTS_TAC `x / t` THEN
-	 ASM_SIMP_TAC[REAL_LT_DIV];
-       ALL_TAC
-     ] THEN
-     ASM_ARITH_TAC);;
+let log_reduce_simple_high = (Miz3_inline.open_theorem 6 ~facts:["Log_eval.log_reduce_exp_high",log_reduce_exp_high] "@binding:Formal_ineqs/trig/log_eval.hl:125:4:Log_eval.log_reduce_simple_high:0" {miz|parameter r a t b x high be real;
+((((==>) :bool->bool->bool)
+  (((real_lt :real->real->bool)
+    ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+   (x :real)))
+ ((((==>) :bool->bool->bool)
+   (((real_lt :real->real->bool)
+     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))
+    (t :real)))
+  ((((==>) :bool->bool->bool)
+    (((real_le :real->real->bool)
+      (((real_sub :real->real->real) (r :real))
+       ((((float_num :bool->num->num->real) (F :bool))
+         ((D1 :num->num) (_0 :num))) ((D50 :num->num) (_0 :num)))))
+     (a :real)))
+   ((((==>) :bool->bool->bool)
+     (((real_le :real->real->bool)
+       (((real_div :real->real->real) (x :real)) (t :real))) (r :real)))
+    ((((==>) :bool->bool->bool)
+      (((real_le :real->real->bool)
+        (((real_add :real->real->real) (a :real)) (b :real)))
+       (high :real)))
+     ((((==>) :bool->bool->bool)
+       (((real_le :real->real->bool) (t :real))
+        ((exp :real->real) (b :real))))
+      (((real_le :real->real->bool) ((log :real->real) (x :real)))
+       (high :real))))))))
+proof
+  t <= exp b /\
+  x / t <= r /\
+  r - &1 <= a /\
+  &0 < x /\
+  &0 < t /\
+  a + b <= high
+  ==> log x <= high [sufficient]
+  proof
+    assume t <= exp b /\
+    x / t <= r /\
+    r - &1 <= a /\
+    &0 < x /\
+    &0 < t /\
+    a + b <= high [hyp];
+    t <= exp b [part] by MESON_TAC, hyp;
+    x / t <= r [part2] by MESON_TAC, hyp;
+    r - &1 <= a [part3] by MESON_TAC, hyp;
+    &0 < x [part4] by MESON_TAC, hyp;
+    &0 < t [part5] by MESON_TAC, hyp;
+    a + b <= high [part6] by MESON_TAC, hyp;
+    &0 < r [first]
+    proof
+      exists y. &0 < y /\ y <= r [sufficient6]
+      proof
+        take x / t;
+      qed by ASM_SIMP_TAC [REAL_LT_DIV], part, part2, part3, part4, part5, part6;
+    qed by MATCH_MP_TAC REAL_LTE_TRANS, sufficient6;
+    &0 < r ==> &0 < &1 + a [second] by ASM_ARITH_TAC, part, part2, part3, part4, part5, part6;
+    &0 < &1 + a [sufficient5] by SUBGOAL_THEN (parse_term "&0 < r") MP_TAC, part, part2, part3, part4, part5, part6, first, second;
+    log (&1 + a) <= a [sufficient4] by MATCH_MP_TAC LOG_LE_STRONG, sufficient5;
+    t <= exp b /\
+    x / t <= r /\
+    r - &1 <= a /\
+    &0 < x /\
+    &0 < t /\
+    log (&1 + a) <= a /\
+    a + b <= high [sufficient3] by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, sufficient4;
+    exists r t a hi k.
+        t <= exp k /\
+        x / t <= r /\
+        r - &1 <= a /\
+        &0 < x /\
+        &0 < t /\
+        log (&1 + a) <= hi /\
+        hi + k <= high [sufficient2] by MAP_EVERY EXISTS_TAC
+      [parse_term "r:real";
+      parse_term "t:real";
+      parse_term "a:real";
+      parse_term "a:real";
+      parse_term "b:real"], part, part2, part3, part4, part5, part6, sufficient3;
+  qed by MATCH_MP_TAC
+    (GEN_ALL
+       (Miz3_import_facts.get
+          "@binding:Formal_ineqs/trig/log_eval.hl:72:4:Log_eval.log_reduce_exp_high:0")), sufficient2;
+qed by MIZ3_HOL_POST_RULE 6 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL o REWRITE_RULE [GSYM More_float.float1_eq]), sufficient;
+|miz});;
 
-let log_reduce_simple_low = (th_rule o prove)
-  (`inv x <= t /\ log t <= r /\ 
-     low = --r /\ &0 < x
-       ==> low <= log x`,
-   REPEAT STRIP_TAC THEN ONCE_REWRITE_TAC[REAL_ARITH `a <= b <=> --b <= --a`] THEN
-     ASM_SIMP_TAC[GSYM LOG_INV; REAL_NEG_NEG] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `log t` THEN
-     SUBGOAL_THEN `&0 < inv x /\ &0 < t` ASSUME_TAC THENL [
-       MP_TAC (SPEC `x:real` REAL_LT_INV) THEN ASM_SIMP_TAC[] THEN
-	 ASM_ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     ASM_SIMP_TAC[LOG_MONO_LE]);;
+let log_reduce_simple_low = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/trig/log_eval.hl:140:4:Log_eval.log_reduce_simple_low:0" {miz|parameter t r low x be real;
+&0 < x ==> inv x <= t ==> log t <= r ==> low = --r ==> low <= log x
+proof
+  inv x <= t /\ log t <= r /\ low = --r /\ &0 < x ==> low <= log x [sufficient]
+  proof
+    assume inv x <= t /\ log t <= r /\ low = --r /\ &0 < x [hyp];
+    inv x <= t [part] by MESON_TAC, hyp;
+    log t <= r [part2] by MESON_TAC, hyp;
+    low = --r [part3] by MESON_TAC, hyp;
+    &0 < x [part4] by MESON_TAC, hyp;
+    exists y. log (inv x) <= y /\ y <= r [sufficient4]
+    proof
+      take log t;
+      &0 < inv x /\ &0 < t [fact]
+      proof
+        (&0 < x ==> &0 < inv x) ==> &0 < inv x /\ &0 < t [sufficient5] by (ASM_SIMP_TAC [] THEN ASM_ARITH_TAC), part, part2, part3, part4;
+      qed by MP_TAC (SPEC (parse_term "x:real") REAL_LT_INV), part, part2, part3, part4, sufficient5;
+    qed by ASM_SIMP_TAC [LOG_MONO_LE], part, part2, fact;
+    log (inv x) <= r [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    --log x <= --low [sufficient2] by ASM_SIMP_TAC [GSYM LOG_INV; REAL_NEG_NEG], part, part2, part3, part4, sufficient3;
+  qed by ONCE_REWRITE_TAC [REAL_ARITH (parse_term "a <= b <=> --b <= --a")], sufficient2;
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL), sufficient;
+|miz});;
 
 
 (* ----------------- *)

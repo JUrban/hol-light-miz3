@@ -1,0 +1,105 @@
+{
+  "archive": "eisenstein-eager/archives/38e6169906ce17203cc1.zip",
+  "archive_sha256": "05f285bef67b944066f9d16bb618e7341321ea54fd2eff838cbb2cd38ec5993c",
+  "profile": {
+    "profile": "Library/ringtheory",
+    "roots": [
+      "Library/ringtheory.ml"
+    ],
+    "scope": "selected bindings",
+    "selected_target_positions": [
+      "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "ordinary_shared_parent": true,
+    "shared_needs_in_order": [
+      "Library/binomial.ml",
+      "Library/pocklington.ml",
+      "Library/card.ml"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        27233,
+        28346
+      ],
+      "reader": [
+        27233,
+        28347
+      ]
+    },
+    "inventory_sha256": "aed09e3a95e993c885ec23415b0690157a3984ff282e5128ed4899be4116e18f",
+    "local_sites": [
+      [
+        "Library/ringtheory.ml",
+        1290646
+      ],
+      [
+        "Library/ringtheory.ml",
+        1291043
+      ]
+    ],
+    "source_prefix": {
+      "file": "Library/ringtheory.ml",
+      "through_binding": "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0",
+      "bytes": 1309984,
+      "prefix_sha256": "08e286434432454a7629574577b732f798c3260c3323959a30b974c3f077c808",
+      "source_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81"
+    }
+  },
+  "independently_checked_positions": {
+    "@binding:Library/ringtheory.ml:28602:30:__miz3_local_1290646:0": {
+      "original_sequent_md5": "ac565aa9fa4139494f63feee2b6a766b",
+      "proof_sha256": "53deccd76fadb41e0f54607be46044b07b54b74280b128f7755428f7db585016",
+      "original_byte_range": [
+        1290646,
+        1291016
+      ],
+      "rewritten_byte_range": [
+        16970649,
+        16971320
+      ],
+      "prerequisites": [],
+      "branch_helper_occurrences": 0
+    },
+    "@binding:Library/ringtheory.ml:28610:22:__miz3_local_1291043:0": {
+      "original_sequent_md5": "6ca4e0e18befefb323332a3f7fce5faf",
+      "proof_sha256": "0d0cdade33a5cee617bb9fd3d427710894e39d982fe3343d05e02f26b88b9e22",
+      "original_byte_range": [
+        1291043,
+        1296767
+      ],
+      "rewritten_byte_range": [
+        16971347,
+        17092605
+      ],
+      "prerequisites": [
+        "@binding:Library/ringtheory.ml:28602:30:__miz3_local_1290646:0"
+      ],
+      "branch_helper_occurrences": 58
+    },
+    "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0": {
+      "original_sequent_md5": "b47714ddfde72d2caa76de3c033cc143",
+      "proof_sha256": "941b9cf8537fe726d8e39eb0e3639868613ed4ac0e516e0174b3df2be8f9cba8",
+      "original_byte_range": [
+        1296774,
+        1309981
+      ],
+      "rewritten_byte_range": [
+        17092612,
+        17677564
+      ],
+      "prerequisites": [
+        "@binding:Library/ringtheory.ml:28602:30:__miz3_local_1290646:0",
+        "@binding:Library/ringtheory.ml:28610:22:__miz3_local_1291043:0"
+      ],
+      "branch_helper_occurrences": 148
+    }
+  },
+  "candidate_file_sha256": "ec0c447e79ea734525317870d57343b9a590c1e133310acb4dfcb6751007892c",
+  "original_inventory": {
+    "positions": 2161,
+    "independently_checked_proofs": 2049,
+    "declarations": 112,
+    "additional_local_proofs": 2
+  }
+}

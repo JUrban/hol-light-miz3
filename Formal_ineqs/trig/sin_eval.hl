@@ -40,18 +40,33 @@ prioritize_real();;
 
 let th_rule = UNDISCH_ALL o PURE_REWRITE_RULE[GSYM IMP_IMP];;
 
-let cos_pi2_eq_sin = prove(`cos (x - pi / &2) = sin x`,
-   REWRITE_TAC[SIN_COS; REAL_ARITH `pi / &2 - x = --(x - pi / &2)`; COS_NEG]);;
+let cos_pi2_eq_sin = Miz3_inline.prove(`cos (x - pi / &2) = sin x`,
+   ("@binding:Formal_ineqs/trig/sin_eval.hl:43:4:Sin_eval.cos_pi2_eq_sin:0", {miz|parameter x be real;
+cos (x - pi / &2) = sin x by REWRITE_TAC
+  [SIN_COS; REAL_ARITH `pi / &2 - x = --(x - pi / &2)`; COS_NEG];
+|miz}));;
 
-let sin_reduce_th = (th_rule o prove)(`interval_arith (cos (x - pi / &2)) (low, high)
-				      ==> interval_arith (sin x) (low, high)`,
-				      REWRITE_TAC[cos_pi2_eq_sin]);;
+let sin_reduce_th = (Miz3_inline.undisch_theorem ~facts:["Sin_eval.cos_pi2_eq_sin",cos_pi2_eq_sin] "@binding:Formal_ineqs/trig/sin_eval.hl:46:4:Sin_eval.sin_reduce_th:0" {miz|parameter x low high be real;
+interval_arith (cos (x - pi / &2)) (low,high)
+==> interval_arith (sin x) (low,high) by REWRITE_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/trig/sin_eval.hl:43:4:Sin_eval.cos_pi2_eq_sin:0"];
+|miz});;
 
-let translate_interval_const = (th_rule o prove)(`interval_arith x (a, b) /\
-						   interval_arith c (lo, hi) /\
-						   a1 <= a - hi /\ b - lo <= b1
-						   ==> interval_arith (x - c) (a1, b1)`,
-					   REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+let translate_interval_const = (Miz3_inline.open_theorem 4 "@binding:Formal_ineqs/trig/sin_eval.hl:50:4:Sin_eval.translate_interval_const:0" {miz|parameter a b lo hi x c a1 b1 be real;
+b - lo <= b1
+==> a1 <= a - hi
+==> interval_arith x (a,b)
+==> interval_arith c (lo,hi)
+==> interval_arith (x - c) (a1,b1)
+proof
+  interval_arith x (a,b) /\
+  interval_arith c (lo,hi) /\
+  a1 <= a - hi /\
+  b - lo <= b1
+  ==> interval_arith (x - c) (a1,b1) [sufficient] by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+qed by MIZ3_HOL_POST_RULE 4 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP]), sufficient;
+|miz});;
 
 
 (* Transforms |- interval_arith x (a,b) into |- interval_arith (x - pi / &2) (a1, b1) *)

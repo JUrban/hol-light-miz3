@@ -13,6 +13,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/cosine.ml	16	2	2	36	1017	19805
 100/cubic.ml	4	0	0	0	572	6338
 100/derangements.ml	35	3	3	227	112	194235
+100/desargues.ml	38	8	0	20	306	26702
 100/descartes.ml	21	8	8	314	15541	232934
 100/div3.ml	3	3	2	15	1460	4253
 100/divharmonic.ml	4	3	0	50	4167	18138
@@ -29,6 +30,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/leibniz.ml	10	2	2	115	2059	168401
 100/lhopital.ml	3	3	3	123	92714	109041
 100/liouville.ml	19	18	16	279	10353	58918
+100/pascal.ml	43	8	1	78	577	693317
 100/perfect.ml	16	14	13	199	3490	43009
 100/piseries.ml	84	75	65	2482	14179	608627
 100/primerecip.ml	7	0	0	0	2488	25171
@@ -131,12 +133,16 @@ Formal_ineqs/taylor/m_taylor.hl	1	0	0	0	863	863
 Formal_ineqs/taylor/m_taylor_arith.hl	31	0	0	0	272	458
 Formal_ineqs/taylor/theory/multivariate_taylor-compiled.hl	1	0	0	0	126	126
 Formal_ineqs/trig/atn.hl	27	1	1	22	274	13537
+Formal_ineqs/trig/cos_eval.hl	49	14	8	198	649	21811
+Formal_ineqs/trig/exp_eval.hl	9	1	1	7	1678	3883
 Formal_ineqs/trig/exp_log.hl	10	0	0	0	368	6672
+Formal_ineqs/trig/log_eval.hl	6	0	0	0	1376	3059
 Formal_ineqs/trig/matan.hl	8	4	3	44	12102	35271
 Formal_ineqs/trig/poly.hl	25	0	0	0	159	21517
 Formal_ineqs/trig/poly_eval.hl	2	0	0	0	464	469
 Formal_ineqs/trig/series.hl	59	9	9	294	2734	74753
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
+Formal_ineqs/trig/sin_eval.hl	3	0	0	0	233	467
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
@@ -189,7 +195,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	2035	152	136	4367	628	785550
+Library/ringtheory.ml	2039	156	140	4819	631	785550
 Library/rstc.ml	119	2	1	30	130	15590
 Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434

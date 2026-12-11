@@ -48,104 +48,340 @@ let th_rule = UNDISCH_ALL o PURE_REWRITE_RULE[GSYM IMP_IMP] o SPEC_ALL;;
 (* Theorems          *)
 (* ----------------- *)
 
-let exp_interval = (th_rule o prove)
-  (`interval_arith x (a, b) /\
-     lo <= exp a /\
-     exp b <= hi
-     ==> interval_arith (exp x) (lo, hi)`,
-   REWRITE_TAC[interval_arith] THEN REPEAT STRIP_TAC THENL [
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp a` THEN
-       ASM_REWRITE_TAC[REAL_EXP_MONO_LE];
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp b` THEN
-       ASM_REWRITE_TAC[REAL_EXP_MONO_LE]
-   ]);;
+let exp_interval = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/trig/exp_eval.hl:51:4:Exp_eval.exp_interval:0" {miz|parameter a b x lo hi be real;
+(real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real)
+==> (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real))
+==> (interval_arith:real->real#real->bool) (x:real) ((a:real),(b:real))
+==> (interval_arith:real->real#real->bool) ((exp:real->real) (x:real))
+    ((lo:real),(hi:real)) [1]
+proof
+  (real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real)
+  ==> (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real))
+  ==> (real_le:real->real->bool) (x:real) (b:real)
+  ==> (real_le:real->real->bool) (a:real) (x:real)
+  ==> (real_le:real->real->bool) (lo:real) ((exp:real->real) (x:real)) [2]
+  proof
+    assume (real_le:real->real->bool) ((exp:real->real) (b:real))
+           (hi:real) [3];
+    assume (real_le:real->real->bool) (lo:real)
+           ((exp:real->real) (a:real)) [4];
+    assume (real_le:real->real->bool) (x:real) (b:real) [5];
+    assume (real_le:real->real->bool) (a:real) (x:real) [6];
+    (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real)) /\
+    (real_le:real->real->bool) ((exp:real->real) (a:real))
+    ((exp:real->real) (x:real)) [7]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_EXP_MONO_LE]),6,5,4,3;
+    ?(y:real).
+    (real_le:real->real->bool) (lo:real) (y:real) /\
+    (real_le:real->real->bool) (y:real) ((exp:real->real) (x:real)) [8]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "exp a")),6,5,4,3,7;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),6,5,4,3,8;
+  (real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real)
+  ==> (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real))
+  ==> (real_le:real->real->bool) (x:real) (b:real)
+  ==> (real_le:real->real->bool) (a:real) (x:real)
+  ==> (real_le:real->real->bool) ((exp:real->real) (x:real)) (hi:real) [9]
+  proof
+    assume (real_le:real->real->bool) ((exp:real->real) (b:real))
+           (hi:real) [10];
+    assume (real_le:real->real->bool) (lo:real)
+           ((exp:real->real) (a:real)) [11];
+    assume (real_le:real->real->bool) (x:real) (b:real) [12];
+    assume (real_le:real->real->bool) (a:real) (x:real) [13];
+    (real_le:real->real->bool) ((exp:real->real) (x:real))
+    ((exp:real->real) (b:real)) /\
+    (real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real) [14]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_REWRITE_TAC [REAL_EXP_MONO_LE]),13,12,11,10;
+    ?(y:real).
+    (real_le:real->real->bool) ((exp:real->real) (x:real)) (y:real) /\
+    (real_le:real->real->bool) (y:real) (hi:real) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "exp b")),13,12,11,10,14;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),13,12,11,10,15;
+  ((real_le:real->real->bool) (a:real) (x:real) /\
+   (real_le:real->real->bool) (x:real) (b:real)) /\
+  (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real)) /\
+  (real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real)
+  ==> (real_le:real->real->bool) (lo:real) ((exp:real->real) (x:real)) /\
+      (real_le:real->real->bool) ((exp:real->real) (x:real)) (hi:real) [16]
+    by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,9;
+  (interval_arith:real->real#real->bool) (x:real) ((a:real),(b:real)) /\
+  (real_le:real->real->bool) (lo:real) ((exp:real->real) (a:real)) /\
+  (real_le:real->real->bool) ((exp:real->real) (b:real)) (hi:real)
+  ==> (interval_arith:real->real#real->bool)
+      ((exp:real->real) (x:real))
+      ((lo:real),(hi:real)) [17]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Interval_arith.interval_arith]),16;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (SUBGOAL_THEN (parse_term
+  "interval_arith x (a, b) /\\\n     lo <= exp a /\\\n     exp b <= hi\n     ==> interval_arith (exp x) (lo, hi)") (MIZ3_HOL_POST_RULE 3 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL))),17;
+|miz});;
 
-let bound_pos_low_trans = prove
+let bound_pos_low_trans = Miz3_inline.prove
   (`a <= e ==> 
      interval_arith r (&0, a) ==>
      r <= e`,
-   REWRITE_TAC[interval_arith] THEN REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/trig/exp_eval.hl:63:4:Exp_eval.bound_pos_low_trans:0", {miz|parameter a r e be real;
+a <= e ==> interval_arith r (&0,a) ==> r <= e by (REWRITE_TAC [Interval_arith.interval_arith] THEN REAL_ARITH_TAC);
+|miz}));;
 
-let bound_neg_low_trans = prove(`p1 - x * p2 <= e ==>
+let bound_neg_low_trans = Miz3_inline.prove(`p1 - x * p2 <= e ==>
 				  interval_arith a (&0, p1) /\
 				  interval_arith p2 (&0, b) /\
 				  &0 <= x /\
 				  x * b <= n /\
 				  r <= a - n
 				  ==> r <= e`, 
-   REWRITE_TAC[interval_arith] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `a - n:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `p1 - x * p2:real` THEN ASM_REWRITE_TAC[] THEN
-     REWRITE_TAC[real_sub] THEN MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[REAL_LE_NEG2] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `x * b:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/trig/exp_eval.hl:69:4:Exp_eval.bound_neg_low_trans:0", {miz|parameter p1 p2 x b a n r e be real;
+p1 - x * p2 <= e
+==> interval_arith a (&0,p1) /\
+    interval_arith p2 (&0,b) /\
+    &0 <= x /\
+    x * b <= n /\
+    r <= a - n
+==> r <= e
+proof
+  p1 - x * p2 <= e
+  ==> (&0 <= a /\ a <= p1) /\
+      (&0 <= p2 /\ p2 <= b) /\
+      &0 <= x /\
+      x * b <= n /\
+      r <= a - n
+  ==> r <= e [sufficient]
+  proof
+    assume p1 - x * p2 <= e [hyp];
+    assume (&0 <= a /\ a <= p1) /\
+    (&0 <= p2 /\ p2 <= b) /\
+    &0 <= x /\
+    x * b <= n /\
+    r <= a - n [hyp2];
+    exists y. r <= y /\ y <= e [sufficient2]
+    proof
+      take a - n;
+      exists y. a - n <= y /\ y <= e [sufficient4]
+      proof
+        take p1 - x * p2;
+        exists y. x * p2 <= y /\ y <= n [sufficient9]
+        proof
+          take x * b;
+          &0 <= x /\ x <= x /\ &0 <= p2 /\ p2 <= b [sufficient11] by ASM_REWRITE_TAC [REAL_LE_REFL], hyp, hyp2;
+          x * p2 <= x * b [sufficient10] by MATCH_MP_TAC REAL_LE_MUL2, sufficient11;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient10;
+        x * p2 <= n [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        a <= p1 /\ --n <= --(x * p2) [sufficient7] by ASM_REWRITE_TAC [REAL_LE_NEG2], hyp, hyp2, sufficient8;
+        a + --n <= p1 + --(x * p2) [sufficient6] by MATCH_MP_TAC REAL_LE_ADD2, sufficient7;
+        a - n <= p1 - x * p2 [sufficient5] by REWRITE_TAC [real_sub], sufficient6;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+      a - n <= e [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz}));;
 
-let bound_neg_high_trans = prove(`e <= p1 - x * p2 ==>
+let bound_neg_high_trans = Miz3_inline.prove(`e <= p1 - x * p2 ==>
 				   interval_arith p1 (&0, a) /\
 				   interval_arith b (&0, p2) /\
 				   &0 <= x /\
 				   n <= x * b /\
 				   a - n <= r
 				   ==> e <= r`, 
-   REWRITE_TAC[interval_arith] THEN REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `a - n:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `p1 - x * p2:real` THEN ASM_REWRITE_TAC[] THEN
-     REWRITE_TAC[real_sub] THEN MATCH_MP_TAC REAL_LE_ADD2 THEN ASM_REWRITE_TAC[REAL_LE_NEG2] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `x * b:real` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_MUL2 THEN ASM_REWRITE_TAC[REAL_LE_REFL]);;
+   ("@binding:Formal_ineqs/trig/exp_eval.hl:83:4:Exp_eval.bound_neg_high_trans:0", {miz|parameter p1 p2 x b a n e r be real;
+e <= p1 - x * p2
+==> interval_arith p1 (&0,a) /\
+    interval_arith b (&0,p2) /\
+    &0 <= x /\
+    n <= x * b /\
+    a - n <= r
+==> e <= r
+proof
+  e <= p1 - x * p2
+  ==> (&0 <= p1 /\ p1 <= a) /\
+      (&0 <= b /\ b <= p2) /\
+      &0 <= x /\
+      n <= x * b /\
+      a - n <= r
+  ==> e <= r [sufficient]
+  proof
+    assume e <= p1 - x * p2 [hyp];
+    assume (&0 <= p1 /\ p1 <= a) /\
+    (&0 <= b /\ b <= p2) /\
+    &0 <= x /\
+    n <= x * b /\
+    a - n <= r [hyp2];
+    exists y. e <= y /\ y <= r [sufficient2]
+    proof
+      take a - n;
+      exists y. e <= y /\ y <= a - n [sufficient4]
+      proof
+        take p1 - x * p2;
+        exists y. n <= y /\ y <= x * p2 [sufficient9]
+        proof
+          take x * b;
+          &0 <= x /\ x <= x /\ &0 <= b /\ b <= p2 [sufficient11] by ASM_REWRITE_TAC [REAL_LE_REFL], hyp, hyp2;
+          x * b <= x * p2 [sufficient10] by MATCH_MP_TAC REAL_LE_MUL2, sufficient11;
+        qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient10;
+        n <= x * p2 [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+        p1 <= a /\ --(x * p2) <= --n [sufficient7] by ASM_REWRITE_TAC [REAL_LE_NEG2], hyp, hyp2, sufficient8;
+        p1 + --(x * p2) <= a + --n [sufficient6] by MATCH_MP_TAC REAL_LE_ADD2, sufficient7;
+        p1 - x * p2 <= a - n [sufficient5] by REWRITE_TAC [real_sub], sufficient6;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient5;
+      e <= a - n [sufficient3] by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz}));;
 
 (* Argument reduction *)
 
-let exp_neg_low = (th_rule o prove)
-  (`r <= exp (-- float_num F n e) 
-   ==> r <= exp (float_num T n e)`,
-   REWRITE_TAC[FLOAT_NEG]);;
+let exp_neg_low = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/trig/exp_eval.hl:99:4:Exp_eval.exp_neg_low:0" {miz|parameter r be real;
+parameter n e be num;
+r <= exp (--float_num false n e) ==> r <= exp (float_num true n e) by REWRITE_TAC [Float_theory.FLOAT_NEG];
+|miz});;
 
-let exp_neg_high = (th_rule o prove)
-  (`exp (-- float_num F n e) <= r 
-   ==> exp (float_num T n e) <= r`,
-   REWRITE_TAC[FLOAT_NEG]);;
+let exp_neg_high = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/trig/exp_eval.hl:104:4:Exp_eval.exp_neg_high:0" {miz|parameter n e be num;
+parameter r be real;
+exp (--float_num false n e) <= r ==> exp (float_num true n e) <= r by REWRITE_TAC [Float_theory.FLOAT_NEG];
+|miz});;
 
-let exp_pos_high = (th_rule o prove)
-  (`&0 < t /\ t <= exp (--x) /\ inv t <= r 
-   ==> exp x <= r`,
-   REPEAT STRIP_TAC THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `inv t` THEN ASM_REWRITE_TAC[] THEN
-     GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM REAL_NEG_NEG] THEN
-     ONCE_REWRITE_TAC[REAL_EXP_NEG] THEN
-     MATCH_MP_TAC REAL_LE_INV2 THEN ASM_REWRITE_TAC[]);;
+let exp_pos_high = (Miz3_inline.open_theorem 3 "@binding:Formal_ineqs/trig/exp_eval.hl:109:4:Exp_eval.exp_pos_high:0" {miz|parameter t x r be real;
+&0 < t ==> inv t <= r ==> t <= exp (--x) ==> exp x <= r
+proof
+  &0 < t /\ t <= exp (--x) /\ inv t <= r ==> exp x <= r [sufficient]
+  proof
+    assume &0 < t /\ t <= exp (--x) /\ inv t <= r [hyp];
+    &0 < t [part] by MESON_TAC, hyp;
+    t <= exp (--x) [part2] by MESON_TAC, hyp;
+    inv t <= r [part3] by MESON_TAC, hyp;
+    exists y. exp x <= y /\ y <= r [sufficient2]
+    proof
+      take inv t;
+      &0 < t /\ t <= exp (--x) [sufficient6] by ASM_REWRITE_TAC [], part, part2;
+      inv (exp (--x)) <= inv t [sufficient5] by MATCH_MP_TAC REAL_LE_INV2, sufficient6;
+      exp (-- --x) <= inv t [sufficient4] by ONCE_REWRITE_TAC [REAL_EXP_NEG], sufficient5;
+      exp x <= inv t [sufficient3] by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_NEG_NEG], part, part2, part3, sufficient4;
+    qed by ASM_REWRITE_TAC [], part, part2, part3, sufficient3;
+  qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient2;
+qed by MIZ3_HOL_POST_RULE 3 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL), sufficient;
+|miz});;
 
-let exp_reduce_low = (th_rule o prove)
-  (`&0 < t /\ t = &k /\ y <= x / t /\ lo <= exp y /\ low <= lo pow k /\ &0 <= lo
-      ==> low <= exp x`,
-   REPEAT STRIP_TAC THEN
-     UNDISCH_TAC `t = &k` THEN DISCH_THEN (ASSUME_TAC o SYM) THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `lo pow k` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp (x / t) pow k` THEN
-     CONJ_TAC THENL [
-       MATCH_MP_TAC REAL_POW_LE2 THEN ASM_REWRITE_TAC[] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp y` THEN
-	 ASM_REWRITE_TAC[REAL_EXP_MONO_LE];
-       ASM_REWRITE_TAC[GSYM REAL_EXP_N; REAL_ARITH `a * b / a = b * (a / a)`] THEN
-	 SUBGOAL_THEN `~(t = &0)` ASSUME_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-	 ASM_SIMP_TAC[REAL_DIV_REFL; REAL_MUL_RID; REAL_LE_REFL]
-     ]);;
+let exp_reduce_low = (Miz3_inline.open_theorem 6 "@binding:Formal_ineqs/trig/exp_eval.hl:118:4:Exp_eval.exp_reduce_low:0" {miz|parameter lo y t low x be real;
+parameter k be num;
+&0 < t
+==> &0 <= lo
+==> y <= x / t
+==> low <= lo pow k
+==> lo <= exp y
+==> t = &k
+==> low <= exp x
+proof
+  &0 < t /\
+  t = &k /\
+  y <= x / t /\
+  lo <= exp y /\
+  low <= lo pow k /\
+  &0 <= lo
+  ==> low <= exp x [sufficient]
+  proof
+    assume &0 < t /\
+    t = &k /\
+    y <= x / t /\
+    lo <= exp y /\
+    low <= lo pow k /\
+    &0 <= lo [hyp];
+    &0 < t [part] by MESON_TAC, hyp;
+    t = &k [part2] by MESON_TAC, hyp;
+    y <= x / t [part3] by MESON_TAC, hyp;
+    lo <= exp y [part4] by MESON_TAC, hyp;
+    low <= lo pow k [part5] by MESON_TAC, hyp;
+    &0 <= lo [part6] by MESON_TAC, hyp;
+    now [sufficient3]
+      assume &k = t [hyp2];
+      thus low <= exp x
+      proof
+        exists y. low <= y /\ y <= exp x [sufficient4]
+        proof
+          take lo pow k;
+          exists y. lo pow k <= y /\ y <= exp x [sufficient6]
+          proof
+            take exp (x / t) pow k;
+            thus lo pow k <= exp (x / t) pow k
+            proof
+              exists y. lo <= y /\ y <= exp (x / t) [sufficient10]
+              proof
+                take exp y;
+              qed by ASM_REWRITE_TAC [REAL_EXP_MONO_LE], part, part3, part4, part5, part6, hyp2;
+              lo <= exp (x / t) [sufficient9] by MATCH_MP_TAC REAL_LE_TRANS, sufficient10;
+              &0 <= lo /\ lo <= exp (x / t) [sufficient8] by ASM_REWRITE_TAC [], part, part3, part4, part5, part6, hyp2, sufficient9;
+            qed by MATCH_MP_TAC REAL_POW_LE2, sufficient8;
+            thus exp (x / t) pow k <= exp x
+            proof
+              ~(t = &0) [fact] by ASM_ARITH_TAC, part, part3, part4, part5, part6, hyp2;
+              exp (x * t / t) <= exp x [sufficient7] by ASM_SIMP_TAC [REAL_DIV_REFL; REAL_MUL_RID; REAL_LE_REFL], part, part3, part4, part5, part6, hyp2, fact;
+            qed by ASM_REWRITE_TAC
+              [GSYM REAL_EXP_N; REAL_ARITH (parse_term "a * b / a = b * (a / a)")], part, part3, part4, part5, part6, hyp2, sufficient7;
+          end;
+          lo pow k <= exp x [sufficient5] by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+        qed by ASM_REWRITE_TAC [], part, part3, part4, part5, part6, hyp2, sufficient5;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    end;
+    t = &k ==> low <= exp x [sufficient2] by DISCH_THEN ((o) ASSUME_TAC SYM), part, part3, part4, part5, part6, sufficient3;
+  qed by MATCH_MP_TAC, sufficient2, part2;
+qed by MIZ3_HOL_POST_RULE 6 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL), sufficient;
+|miz});;
 
-let exp_reduce_high = (th_rule o prove)
-  (`&0 < t /\ t = &k /\ x / t <= y /\ exp y <= hi /\ hi pow k <= high
-      ==> exp x <= high`,
-   REPEAT STRIP_TAC THEN
-     UNDISCH_TAC `t = &k` THEN DISCH_THEN (ASSUME_TAC o SYM) THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `hi pow k` THEN ASM_REWRITE_TAC[] THEN
-     MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp (x / t) pow k` THEN
-     CONJ_TAC THENL [
-       ASM_REWRITE_TAC[GSYM REAL_EXP_N; REAL_ARITH `a * b / a = b * (a / a)`] THEN
-	 SUBGOAL_THEN `~(t = &0)` ASSUME_TAC THENL [ ASM_ARITH_TAC; ALL_TAC ] THEN
-	 ASM_SIMP_TAC[REAL_DIV_REFL; REAL_MUL_RID; REAL_LE_REFL];
-       MATCH_MP_TAC REAL_POW_LE2 THEN REWRITE_TAC[REAL_EXP_POS_LE] THEN
-	 MATCH_MP_TAC REAL_LE_TRANS THEN EXISTS_TAC `exp y` THEN
-	 ASM_REWRITE_TAC[REAL_EXP_MONO_LE]
-     ]);;
+let exp_reduce_high = (Miz3_inline.open_theorem 5 "@binding:Formal_ineqs/trig/exp_eval.hl:134:4:Exp_eval.exp_reduce_high:0" {miz|parameter y hi t x high be real;
+parameter k be num;
+&0 < t
+==> hi pow k <= high
+==> x / t <= y
+==> exp y <= hi
+==> t = &k
+==> exp x <= high
+proof
+  &0 < t /\ t = &k /\ x / t <= y /\ exp y <= hi /\ hi pow k <= high
+  ==> exp x <= high [sufficient]
+  proof
+    assume &0 < t /\ t = &k /\ x / t <= y /\ exp y <= hi /\ hi pow k <= high [hyp];
+    &0 < t [part] by MESON_TAC, hyp;
+    t = &k [part2] by MESON_TAC, hyp;
+    x / t <= y [part3] by MESON_TAC, hyp;
+    exp y <= hi [part4] by MESON_TAC, hyp;
+    hi pow k <= high [part5] by MESON_TAC, hyp;
+    now [sufficient3]
+      assume &k = t [hyp2];
+      thus exp x <= high
+      proof
+        exists y. exp x <= y /\ y <= high [sufficient4]
+        proof
+          take hi pow k;
+          exists y. exp x <= y /\ y <= hi pow k [sufficient6]
+          proof
+            take exp (x / t) pow k;
+            thus exp x <= exp (x / t) pow k
+            proof
+              ~(t = &0) [fact] by ASM_ARITH_TAC, part;
+              exp x <= exp (x * t / t) [sufficient10] by ASM_SIMP_TAC [REAL_DIV_REFL; REAL_MUL_RID; REAL_LE_REFL], part, part3, part4, part5, hyp2, fact;
+            qed by ASM_REWRITE_TAC
+              [GSYM REAL_EXP_N; REAL_ARITH (parse_term "a * b / a = b * (a / a)")], part, part3, part4, part5, hyp2, sufficient10;
+            thus exp (x / t) pow k <= hi pow k
+            proof
+              exists y. exp (x / t) <= y /\ y <= hi [sufficient9]
+              proof
+                take exp y;
+              qed by ASM_REWRITE_TAC [REAL_EXP_MONO_LE], part3, part4;
+              exp (x / t) <= hi [sufficient8] by MATCH_MP_TAC REAL_LE_TRANS, sufficient9;
+              &0 <= exp (x / t) /\ exp (x / t) <= hi [sufficient7] by REWRITE_TAC [REAL_EXP_POS_LE], sufficient8;
+            qed by MATCH_MP_TAC REAL_POW_LE2, sufficient7;
+          end;
+          exp x <= hi pow k [sufficient5] by MATCH_MP_TAC REAL_LE_TRANS, sufficient6;
+        qed by ASM_REWRITE_TAC [], part, part3, part4, part5, hyp2, sufficient5;
+      qed by MATCH_MP_TAC REAL_LE_TRANS, sufficient4;
+    end;
+    t = &k ==> exp x <= high [sufficient2] by DISCH_THEN ((o) ASSUME_TAC SYM), part, part3, part4, part5, sufficient3;
+  qed by MATCH_MP_TAC, sufficient2, part2;
+qed by MIZ3_HOL_POST_RULE 5 (UNDISCH_ALL o PURE_REWRITE_RULE [GSYM IMP_IMP] o SPEC_ALL), sufficient;
+|miz});;
 
 
 (* ----------------- *)

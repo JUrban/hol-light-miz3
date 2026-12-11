@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Formal_ineqs/trig/cos_eval.hl": "777b9e59a995e440b7561506ce91c7652e4cc012cc16243295afdec8fc5d64bb",
+    "Formal_ineqs/trig/sin_eval.hl": "2313e7417624615c853261dbc014733fd237c224d99edebd1f0aa5200fde342d"
+  },
+  "loads": [
+    "Formal_ineqs/trig/sin_eval.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

@@ -1,0 +1,15 @@
+@binding:Formal_ineqs/trig/exp_eval.hl:51:4:Exp_eval.exp_interval:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:63:4:Exp_eval.bound_pos_low_trans:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:69:4:Exp_eval.bound_neg_low_trans:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:83:4:Exp_eval.bound_neg_high_trans:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:99:4:Exp_eval.exp_neg_low:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:104:4:Exp_eval.exp_neg_high:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:109:4:Exp_eval.exp_pos_high:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:118:4:Exp_eval.exp_reduce_low:0	checked
+@binding:Formal_ineqs/trig/exp_eval.hl:134:4:Exp_eval.exp_reduce_high:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:52:4:Log_eval.log_interval:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:67:4:Log_eval.log_reduce:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:72:4:Log_eval.log_reduce_exp_high:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:102:4:Log_eval.log_reduce_exp_low:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:125:4:Log_eval.log_reduce_simple_high:0	checked
+@binding:Formal_ineqs/trig/log_eval.hl:140:4:Log_eval.log_reduce_simple_low:0	checked

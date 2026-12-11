@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 23,701 proofs across 351 files and has 291 complete-file receipts. The original loader returned `RichterHilbertAxiomGeometry/from_topology.ml` after matching 1,116 original sequents, including all three bindings with documented compatibility repairs. This edition also checks the rewritten `theorems.ml`, `Examples/complexpolygon.ml`, `100/ptolemy.ml` and `100/cosine.ml` in their original loading contexts. The release includes the coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 23,701-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23701).
+The latest source edition embeds 23,853 proofs across 357 files and has 297 complete-file receipts. It checks all 2,039 embedded ring sequents, including four localization bindings, plus 81 Desargues and Pascal proofs and 67 proofs across four trigonometric evaluation files. Desargues and Pascal shared the original `Multivariate/cross.ml` load. The release includes the coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 23,853-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23853).
+
+The 23,701-proof edition checked 1,116 original sequents in `RichterHilbertAxiomGeometry/from_topology.ml`, including all three bindings with documented compatibility repairs. It also checked the rewritten `theorems.ml`, `Examples/complexpolygon.ml`, `100/ptolemy.ml` and `100/cosine.ml` in their original loading contexts. [Download the 23,701-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23701).
 
 The 22,558-proof edition added 301 original sequents across the seven rewritten files returned by the Quaternions driver. The checks for `100/cayley_hamilton.ml` and `Multivariate/cvectors.ml` matched 16 and 205 original sequents and shared the original `Multivariate/complexes.ml` load. [Download the 22,558-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-22558).
 
@@ -34,6 +36,10 @@ Checkpoint part `native-022.zip` adds 282 independent checks, including all four
 
 Checkpoint part `native-024.zip` adds 112 independent checks from Richter, metric spaces and topology.
 
+Checkpoint part `native-025.zip` adds 464 independent checks, including `EISENSTEIN_IRREDUCIBILITY_GEN`, its two local lemmas, and 461 topology and metric-space proofs. All 11,527 checkpoint members passed a restore audit.
+
+Checkpoint part `native-026.zip` adds 495 independent checks, including the three Richter retries, 53 polyhedron bindings, and 439 topology and metric-space proofs. All 11,540 checkpoint members passed a restore audit.
+
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 
 The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Arith_num.ZERO_EQ_ZERO` in `Formal_ineqs/arith/arith_num.hl`. An ordinary HOL process loaded the entire regenerated module and compared all 61 embedded proofs with their original sequents. The native exporter regression passed, and `Divstep/make.ml` returned all four rewritten target files. The [edition audit](handoff/audit_edition.py) checks the source ZIP against the pinned Git tree and verifies the archived source text, original sequent and independent reader receipt for every embedded position. [Download the migration edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19256).
@@ -42,7 +48,20 @@ The migration edition embeds 19,256 proofs. It adds `Arith_num.DIV_BASE` and `Ar
 
 The group series attempted all 1,260 original binding positions. The [group inventory](handoff/evidence/group-inventory.json) records the five initial timeouts and their exact original sequent digests. The last of these, `SYLOW_THEOREM_COUNT_MOD`, now has a structured proof that cites its two independently checked local lemmas. The [Sylow receipt](handoff/evidence/sylow-eager.json) records the three proof digests, the exact source ranges, and the original loading context. The first ring source load stopped at `RING_SUM_SWAP`. A fresh producer and ordinary reader through that binding successfully checked a revised structured proof against the same full original sequent. The [ring source-load receipt](handoff/evidence/ring-sum-swap-inline.json) identifies the first edition that failed and the five native ring input archives that formed it.
 
-The four formerly unsupported ring localization bindings now have independent receipts. Nine of the ten initial ring timeouts also passed on retry. `EISENSTEIN_IRREDUCIBILITY_GEN` is the remaining ring theorem without an independent proof receipt from these runs. [Ring localization receipts](handoff/evidence/ring-localization.json) · [Ring timeout retries](handoff/evidence/ring-timeout-retries.json)
+The ring inventory now accounts for 2,049 independently checked proofs and 112 declarations across all 2,161 original positions. The complete candidate also places two checked local lemmas inside `EISENSTEIN_IRREDUCIBILITY_GEN`. The [Eisenstein receipt](handoff/evidence/eisenstein-eager.json) records the dependency order, original and rewritten source ranges, and the archive with all three original sequent digests. The proof text contains generated branch justifications. [Ring localization receipts](handoff/evidence/ring-localization.json) · [Ring timeout retries](handoff/evidence/ring-timeout-retries.json)
+
+Reproduce the Eisenstein checks against the original prefix with the restored parser spans and the same ordered needs.
+
+```bash
+ring='@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0'
+python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
+  --out "$STATE/eisenstein-reproduction" --profile Library/ringtheory \
+  --initial-need Library/binomial.ml --initial-need Library/pocklington.ml \
+  --initial-need Library/card.ml --jobs 1 --seconds 600 --load-seconds 28800 \
+  --spans "$STATE/batch-spans/Library-ringtheory.ml.tsv" --through-binding "$ring" \
+  --binding "$ring" --local-site Library/ringtheory.ml:1290646 \
+  --local-site Library/ringtheory.ml:1291043
+```
 
 Six core proof calls construct a theorem from a term supplied at runtime. The [core proof-generator evidence](handoff/evidence/core-proof-generators.json) records their pinned byte ranges and the ordinary HOL signatures of their enclosing functions. The [HOL probe](handoff/evidence/core-proof-generators.ml) reproduces the signature transcript.
 
@@ -73,7 +92,7 @@ python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
   --reuse-checked-from "$STATE/richter-prefix/archives"
 ```
 
-The resumed Richter series attempted all 1,317 original binding positions. It matched and reused all 894 checked prefix proofs and independently checked 384 further proofs, including all three repaired bindings. The [Richter inventory](handoff/evidence/richter-inventory.json) records the 36 declarations and three remaining timeouts.
+The [Richter inventory](handoff/evidence/richter-inventory.json) records all 1,317 original positions, including 36 declarations. The resumed series reused all 894 checked prefix proofs and independently checked 384 further proofs, including all three repaired bindings. All three timeouts passed on retry, bringing the independent proof count to 1,281. The [retry receipts](handoff/evidence/richter-three-retries.json) link each result to its original sequent and the compatibility recipe.
 
 ## Original handoff edition
 

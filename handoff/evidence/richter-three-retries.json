@@ -1,0 +1,91 @@
+{
+  "archive": "richter-three-retries/archives/d095f644eeecd7c73c5f.zip",
+  "archive_sha256": "f7936e608b8f0c8ddfc2512e18c89b4e0db405af3d542030c04a104daa898e33",
+  "profile": {
+    "profile": "source/RichterHilbertAxiomGeometry/from_topology.ml",
+    "roots": [
+      "RichterHilbertAxiomGeometry/from_topology.ml"
+    ],
+    "scope": "selected bindings",
+    "selected_target_positions": [
+      "@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0",
+      "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0",
+      "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0"
+    ],
+    "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+    "ordinary_shared_parent": true,
+    "shared_needs_in_order": [
+      "Library/card.ml",
+      "Multivariate/determinants.ml",
+      "RichterHilbertAxiomGeometry/Topology.ml"
+    ],
+    "ordinary_forks_parent_and_child_pid": {
+      "producer": [
+        27802,
+        29962
+      ],
+      "reader": [
+        27802,
+        29963
+      ]
+    },
+    "inventory_sha256": "bf6cfc8531b96e3e061efddbf029c7415b89ef7e18971f80add9263bcc7d275b",
+    "source_compatibility": {
+      "file": "RichterHilbertAxiomGeometry/from_topology.ml",
+      "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+      "original_sha256": "b2f9f925a844eb48730006e1e912f7f90b9d2358cc0ecef90df80c6af1bf53ef",
+      "repaired_sha256": "73be7ee7179811201d2df30fc7193fcfd777e6c5db75e938f4cdcb7f8c626ca6",
+      "edits": [
+        {
+          "range": [
+            510161,
+            510200
+          ],
+          "original": "IN_ELIM_THM; ABS_DROP; LIM_SEQUENTIALLY",
+          "replacement": "IN_ELIM_THM; NORM_1  ; LIM_SEQUENTIALLY",
+          "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:11015:4:BOUNDED_INCREASING_CONVERGENT:0"
+        },
+        {
+          "range": [
+            611958,
+            611997
+          ],
+          "original": "REWRITE_TAC[REAL_MUL_LNEG; REAL_NEGNEG]",
+          "replacement": "REWRITE_TAC[REAL_MUL_LNEG;REAL_NEG_NEG]",
+          "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13147:4:IMAGE_AFFINITY_INTERVAL:0"
+        },
+        {
+          "range": [
+            623025,
+            623133
+          ],
+          "original": "ASM_SIMP_TAC[MATRIX_SELF_ADJOINT; MATRIX_VECTOR_MUL_LINEAR;\n               MATRIX_OF_MATRIX_VECTOR_MUL] THEN",
+          "replacement": "ASM_SIMP_TAC[MATRIX_SELF_ADJOINT;symmetric_matrix;MATRIX_VECTOR_MUL_LINEAR;\nMATRIX_OF_MATRIX_VECTOR_MUL]THEN",
+          "selector": "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13356:4:SYMMETRIC_MATRIX_DIAGONALIZABLE_EXPLICIT:0"
+        }
+      ]
+    }
+  },
+  "independently_checked_positions": {
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0": {
+      "original_sequent_md5": "ef6545c85ca96f243c1c3e4369f9e3c6",
+      "proof_sha256": "266d6ee8b107df70db0aabc8c433b3d30a48ef4d5ece43af300fa54980e25a17",
+      "branch_helper_occurrences": 23
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0": {
+      "original_sequent_md5": "d73733c6c8272e131181f1e87ef019c3",
+      "proof_sha256": "9a8fd3356be48bffe42cc0a2c915c041e085d3e910cbb434c0d558b72e543b93",
+      "branch_helper_occurrences": 54
+    },
+    "@binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0": {
+      "original_sequent_md5": "c835bd829f199c5fa3d655fd1d4b97d3",
+      "proof_sha256": "cfb4c2fa98484ceca0ea2183ec166ed5084af02e161e81fffc60b3abdec53e7f",
+      "branch_helper_occurrences": 0
+    }
+  },
+  "original_inventory": {
+    "positions": 1317,
+    "independently_checked_proofs": 1281,
+    "declarations": 36
+  }
+}

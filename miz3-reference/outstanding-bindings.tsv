@@ -1,6 +1,8 @@
 selector	producer	independent_checker	run	detail
 @binding:100/descartes.ml:143:4:ARTHAN_LEMMA:0	timeout		runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/	400s
 @binding:100/feuerbach.ml:111:4:FEUERBACH:0	timeout		runs/repair-wave-215-geometry-entries/10bf1d1c5c9a36f6a3b0/	600s
+@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
+@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	timeout		runs/cross-archives/c076288c82f78b8db20e/	240s
 @binding:Divstep/divstep_bounds.ml:38:4:DIVSTEP_ENDTOEND_BITS_SIMPLE:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:11789:4:theorem_2:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Divstep/hull_light.ml:14045:4:theorem_1:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
@@ -829,10 +831,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
-@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
-@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unrecognized HOL binding pattern")
-@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0	source_failed		runs/8e5272ac6fe2215b6256/	Failure("unsupported HOL theorem expression: o")
 @binding:Library/ringtheory.ml:13844:4:UFD_LOCALIZATION:0	timeout		runs/46b81ed60bdd4a943ad2/	150s
 @binding:Library/ringtheory.ml:14391:4:EUCLIDEAN_RING_EPIMORPHIC_IMAGE:0	timeout		runs/46b81ed60bdd4a943ad2/	150s
 @binding:Library/ringtheory.ml:19584:4:POLY_EXTEND_MUL:0	timeout		runs/49a915b90a8ab6264e1d/	150s
@@ -958,8 +956,8 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/topology.ml:10387:4:LIPSCHITZ_ON_INF:0	timeout		runs/topology-batches/14b973e64b2aaed710b0/	150s
 @binding:RichterHilbertAxiomGeometry/from_topology.ml:13008:4:BASIS_COORDINATES_LIPSCHITZ:0	timeout		runs/repaired/0a1d44152de85f26055c/	180s
 @binding:RichterHilbertAxiomGeometry/from_topology.ml:13999:4:DET_OPEN_MAP:0	timeout		runs/repaired/0a1d44152de85f26055c/	180s
-@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	timeout		runs/richter-prefix/092d9a4146253f5bf435/	150s
 @binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	timeout		runs/repaired/b2cd37a391526730e63a/	180s
+@binding:RichterHilbertAxiomGeometry/from_topology.ml:5202:4:CLOSED_MAP_OPEN_SUPERSET_PREIMAGE_POINT:0	timeout		runs/richter-prefix/092d9a4146253f5bf435/	150s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Rqe/work_thms.ml:1899:4:INFERISIGN_POS_NEG_POS:0	timeout		runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/	1000s

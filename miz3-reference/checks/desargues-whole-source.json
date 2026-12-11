@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/desargues.ml": "0a87bcf2213d0302fe2660c0554f519791dedf06248bbe8fe525e41b0d6be8b1"
+  },
+  "loads": [
+    "100/desargues.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/cross.ml"
+}

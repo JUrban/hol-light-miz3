@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Formal_ineqs/trig/exp_eval.hl": "cceac2a25389c798466e41e6b91d1f7f1db43d90e10ab7762fdeddd2b92517c5",
+    "Formal_ineqs/trig/log_eval.hl": "91264faac3385bcc575c075d4ca7cc077332fb68d0f8930a33acaebd2dd8d793"
+  },
+  "loads": [
+    "Formal_ineqs/trig/log_eval.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
