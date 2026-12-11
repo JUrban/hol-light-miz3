@@ -544,7 +544,7 @@ source/Quaternions/qisom.hl	loaded as dependency	Quaternions/qisom.hl
 source/Multivariate/convex.ml	selected bindings partial	Multivariate/convex.ml	runs/convex-progressive/073694edf4dc2b9bd983/|runs/convex-progressive/179f4c809ad4e7189ce6/|runs/convex-progressive/28650b3bf1df2beeb3d8/|runs/convex-progressive/43f97f4a915bb637c0e7/|runs/convex-progressive/487abbd77de0c4bbadc5/|runs/convex-progressive/5ac42f6a988385b35a04/|runs/convex-progressive/5b6bd2a2c47254a706b8/|runs/convex-progressive/6c8808818c7448d18905/|runs/convex-progressive/85e6efd5caab9199a30a/|runs/convex-progressive/90162d922d6235d18a4b/|runs/convex-progressive/9bb0609db2d64248d1cf/|runs/convex-progressive/a0ae479767277eda8294/|runs/convex-progressive/a6a9fc88ba6a38cb54ea/|runs/convex-progressive/b2a54b769e203deb8b94/|runs/convex-progressive/bd9d0ebf4a489472c97d/|runs/convex-progressive/d072bf5580451ebf7743/|runs/convex-progressive/d530a6c58f64a90e7369/|runs/convex-progressive/d7e1e099d31cd0fcfcdd/|runs/convex-progressive/e555e1240a3ed78c9508/|runs/convex-progressive/f8104515238859cc14c9/
 source/Multivariate/wlog.ml	pending	Multivariate/wlog.ml	
 source/Multivariate/wlog_examples.ml	pending	Multivariate/wlog_examples.ml	
-source/Multivariate/complexes.ml	source load observed; binding coverage pending	Multivariate/complexes.ml	
+source/Multivariate/complexes.ml	selected bindings checked	Multivariate/complexes.ml	runs/cross-and-complexes/c56c0732928be8c7235c/
 source/Multivariate/paths.ml	source load observed; binding coverage pending	Multivariate/paths.ml	
 source/Multivariate/polytope.ml	source load observed; binding coverage pending	Multivariate/polytope.ml	
 source/Multivariate/degree.ml	source load observed; binding coverage pending	Multivariate/degree.ml	

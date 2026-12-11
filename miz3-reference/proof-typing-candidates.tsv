@@ -1014,6 +1014,7 @@ Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1794:4:LEADSTO_cor10:0	13	47	1
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:336:4:TARSKI_THEOREM:0	13	44	25
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:18639:4:POLY_RING_AS_SUBRING:0	13	42	23
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:1741:4:MATRIX_MUL_DIAGONAL:0	13	42	33
+Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:396:4:COMPLEX_CMUL:0	13	37	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1404:4:GEOM_MVBASIS_LID:0	13	31	3
 Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:1411:4:GEOM_MVBASIS_RID:0	13	31	3
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:24614:4:SETDIST_TRANSLATION:0	13	29	9
@@ -1789,6 +1790,7 @@ Library/ringtheory.ml	@binding:Library/ringtheory.ml:6024:4:SUBRING_OF_HOMOMORPH
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:6780:4:SUBRING_RING_IMAGE:0	0	22	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:7449:4:RING_ISOMORPHISMS_PROD_RING_SWAP:0	0	22	
+Multivariate/complexes.ml	@binding:Multivariate/complexes.ml:2106:4:CPRODUCT_CLAUSES:0	0	22	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5893:4:AFF_DIM_EQ_HYPERPLANE:0	0	22	
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:7812:4:POLAR_DUAL_UNIT_CBALL:0	0	22	
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1332:4:CDOT_LNEG:0	0	22	
