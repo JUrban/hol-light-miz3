@@ -2597,21 +2597,21 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let APPROACHABLE_LT_LE = Miz3_inline.prove
  (`!P f. (?d. &0 < d /\ !x. f(x) < d ==> P x) =
          (?d. &0 < d /\ !x. f(x) <= d ==> P x)`,
-  ("@binding:Multivariate/misc.ml:178:4:APPROACHABLE_LT_LE:0", {miz|!(P:?179502->bool) (f:?179502->real).
+  ("@binding:Multivariate/misc.ml:178:4:APPROACHABLE_LT_LE:0", {miz|!(P:?188083->bool) (f:?188083->real).
     (?(d:real).
          (real_lt:real->real->bool) ((real_of_num:num->real)0) (d:real) /\
-         (!(x:?179502).
+         (!(x:?188083).
               (real_lt:real->real->bool)
-              ((f:?179502->real) (x:?179502))
+              ((f:?188083->real) (x:?188083))
               (d:real)
-              ==> (P:?179502->bool) (x:?179502))) =
+              ==> (P:?188083->bool) (x:?188083))) =
     (?(d:real).
          (real_lt:real->real->bool) ((real_of_num:num->real)0) (d:real) /\
-         (!(x:?179502).
+         (!(x:?188083).
               (real_le:real->real->bool)
-              ((f:?179502->real) (x:?179502))
+              ((f:?188083->real) (x:?188083))
               (d:real)
-              ==> (P:?179502->bool) (x:?179502))) [1] by exec_tactic "let lemma =\n  prove\n    ((parse_term \"&0 < d ==> x <= d / &2 ==> x < d\"),\n      (then_ (SIMP_TAC [REAL_LE_RDIV_EQ; REAL_OF_NUM_LT; ARITH])\n         REAL_ARITH_TAC)) in\nMESON_TAC [REAL_LT_IMP_LE; lemma; REAL_HALF]";
+              ==> (P:?188083->bool) (x:?188083))) [1] by exec_tactic "let lemma =\n  prove\n    ((parse_term \"&0 < d ==> x <= d / &2 ==> x < d\"),\n      (then_ (SIMP_TAC [REAL_LE_RDIV_EQ; REAL_OF_NUM_LT; ARITH])\n         REAL_ARITH_TAC)) in\nMESON_TAC [REAL_LT_IMP_LE; lemma; REAL_HALF]";
 |miz}));;
 
 let REAL_LE_BETWEEN = Miz3_inline.prove
@@ -3626,21 +3626,11 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_IMP]),38;
 
 let HAS_SIZE_1_EXISTS = Miz3_inline.prove
  (`!s. s HAS_SIZE 1 <=> ?!x. x IN s`,
-  ("@binding:Multivariate/misc.ml:274:4:HAS_SIZE_1_EXISTS:0", {miz|!(s:?180141->bool).
-    ((s:?180141->bool) HAS_SIZE 1) =
-    (?!(x:?180141). (x:?180141) IN (s:?180141->bool)) [1]
+  ("@binding:Multivariate/misc.ml:274:4:HAS_SIZE_1_EXISTS:0", {miz|!(s:?188722->bool). (s HAS_SIZE 1 <=> (existsunique x. x IN s))
 proof
-  let s be ?180141->bool;
-  (?(a:?180141).
-       !(x:?180141).
-           ((x:?180141) IN (s:?180141->bool)) =
-           (x:?180141) =
-           (a:?180141)) =
-  (?!(x:?180141). (x:?180141) IN (s:?180141->bool)) [2] by MESON_TAC [];
-  (?(a:?180141). (s:?180141->bool) = {(a:?180141)}) =
-  (?!(x:?180141). (x:?180141) IN (s:?180141->bool)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; IN_SING]),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (CONV_TAC (LAND_CONV HAS_SIZE_CONV)),3;
+  let s be ?188722->bool;
+  (exists a. s = {a}) <=> (existsunique x. x IN s) [sufficient] by (REWRITE_TAC [EXTENSION; IN_SING] THEN MESON_TAC []);
+qed by CONV_TAC (LAND_CONV HAS_SIZE_CONV), sufficient;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -6939,48 +6929,22 @@ qed
 
 let FORALL_VECTORIZE = Miz3_inline.prove
  (`!P. (!x. P x) <=> (!x. P(vectorize x))`,
-  ("@binding:Multivariate/misc.ml:542:4:FORALL_VECTORIZE:0", {miz|!(P:?183504^(?183505,?183506)finite_prod->bool).
-    (!(x:?183504^(?183505,?183506)finite_prod).
-         (P:?183504^(?183505,?183506)finite_prod->bool)
-         (x:?183504^(?183505,?183506)finite_prod)) =
-    (!(x:?183504^?183506^?183505).
-         (P:?183504^(?183505,?183506)finite_prod->bool)
-         ((vectorize:?183504^?183506^?183505->?183504^(?183505,?183506)finite_prod)
-         (x:?183504^?183506^?183505))) [1] by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
+  ("@binding:Multivariate/misc.ml:542:4:FORALL_VECTORIZE:0", {miz|!(P:?192085^(?192086,?192087)finite_prod->bool). ((forall x. P x) <=> (forall x. P (vectorize x))) by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
 |miz}));;
 
 let FORALL_MATRIFY = Miz3_inline.prove
  (`!P. (!x. P x) <=> (!x. P(matrify x))`,
-  ("@binding:Multivariate/misc.ml:546:4:FORALL_MATRIFY:0", {miz|!(P:?183525^?183526^?183527->bool).
-    (!(x:?183525^?183526^?183527).
-         (P:?183525^?183526^?183527->bool) (x:?183525^?183526^?183527)) =
-    (!(x:?183525^(?183527,?183526)finite_prod).
-         (P:?183525^?183526^?183527->bool)
-         ((matrify:?183525^(?183527,?183526)finite_prod->?183525^?183526^?183527)
-         (x:?183525^(?183527,?183526)finite_prod))) [1] by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
+  ("@binding:Multivariate/misc.ml:546:4:FORALL_MATRIFY:0", {miz|!(P:?192106^?192107^?192108->bool). ((forall x. P x) <=> (forall x. P (matrify x))) by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
 |miz}));;
 
 let EXISTS_VECTORIZE = Miz3_inline.prove
  (`!P. (?x. P x) <=> (?x. P(vectorize x))`,
-  ("@binding:Multivariate/misc.ml:550:4:EXISTS_VECTORIZE:0", {miz|!(P:?183546^(?183547,?183548)finite_prod->bool).
-    (?(x:?183546^(?183547,?183548)finite_prod).
-         (P:?183546^(?183547,?183548)finite_prod->bool)
-         (x:?183546^(?183547,?183548)finite_prod)) =
-    (?(x:?183546^?183548^?183547).
-         (P:?183546^(?183547,?183548)finite_prod->bool)
-         ((vectorize:?183546^?183548^?183547->?183546^(?183547,?183548)finite_prod)
-         (x:?183546^?183548^?183547))) [1] by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
+  ("@binding:Multivariate/misc.ml:550:4:EXISTS_VECTORIZE:0", {miz|!(P:?192127^(?192128,?192129)finite_prod->bool). ((exists x. P x) <=> (exists x. P (vectorize x))) by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
 |miz}));;
 
 let EXISTS_MATRIFY = Miz3_inline.prove
  (`!P. (?x. P x) <=> (?x. P(matrify x))`,
-  ("@binding:Multivariate/misc.ml:554:4:EXISTS_MATRIFY:0", {miz|!(P:?183567^?183568^?183569->bool).
-    (?(x:?183567^?183568^?183569).
-         (P:?183567^?183568^?183569->bool) (x:?183567^?183568^?183569)) =
-    (?(x:?183567^(?183569,?183568)finite_prod).
-         (P:?183567^?183568^?183569->bool)
-         ((matrify:?183567^(?183569,?183568)finite_prod->?183567^?183568^?183569)
-         (x:?183567^(?183569,?183568)finite_prod))) [1] by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
+  ("@binding:Multivariate/misc.ml:554:4:EXISTS_MATRIFY:0", {miz|!(P:?192148^?192149^?192150->bool). ((exists x. P x) <=> (exists x. P (matrify x))) by MESON_TAC [MATRIFY_VECTORIZE; VECTORIZE_MATRIFY];
 |miz}));;
 
 let VECTORIZE_GSPEC = Miz3_inline.prove
@@ -7034,174 +6998,40 @@ let hull = new_definition
 
 let HULL_P = Miz3_inline.prove
  (`!P s. P s ==> (P hull s = s)`,
-  ("@binding:Multivariate/misc.ml:580:4:HULL_P:0", {miz|!(P:(?183705->bool)->bool) (s:?183705->bool).
-    (P:(?183705->bool)->bool) (s:?183705->bool)
-    ==> (P:(?183705->bool)->bool) hull (s:?183705->bool) =
-        (s:?183705->bool) [1]
-proof
-  !(P:(?183705->bool)->bool) (s:?183705->bool).
-      (P:(?183705->bool)->bool) (s:?183705->bool)
-      ==> (!(x:?183705).
-               (!(t:?183705->bool).
-                    (P:(?183705->bool)->bool) (t:?183705->bool) /\
-                    (s:?183705->bool) SUBSET (t:?183705->bool)
-                    ==> (x:?183705) IN (t:?183705->bool)) =
-               ((x:?183705) IN (s:?183705->bool))) [2]
-    by MESON_TAC [SUBSET];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; EXTENSION; IN_INTERS; IN_ELIM_THM]),2;
+  ("@binding:Multivariate/misc.ml:580:4:HULL_P:0", {miz|!(P:(?192286->bool)->bool) s. (P s ==> P hull s = s) by (REWRITE_TAC [hull; EXTENSION; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC [SUBSET]);
 |miz}));;
 
 let P_HULL = Miz3_inline.prove
  (`!P s. (!f. (!s. s IN f ==> P s) ==> P(INTERS f)) ==> P(P hull s)`,
-  ("@binding:Multivariate/misc.ml:585:4:P_HULL:0", {miz|!(P:(?183739->bool)->bool) (s:?183739->bool).
-    (!(f:(?183739->bool)->bool).
-         (!(s':?183739->bool).
-              (s':?183739->bool) IN (f:(?183739->bool)->bool)
-              ==> (P:(?183739->bool)->bool) (s':?183739->bool))
-         ==> (P:(?183739->bool)->bool)
-             ((INTERS:((?183739->bool)->bool)->?183739->bool)
-             (f:(?183739->bool)->bool)))
-    ==> (P:(?183739->bool)->bool)
-        ((P:(?183739->bool)->bool) hull (s:?183739->bool)) [1]
-proof
-  !(P:(?183739->bool)->bool) (s:?183739->bool).
-      (!(f:(?183739->bool)->bool).
-           (!(s':?183739->bool).
-                (s':?183739->bool) IN (f:(?183739->bool)->bool)
-                ==> (P:(?183739->bool)->bool) (s':?183739->bool))
-           ==> (P:(?183739->bool)->bool)
-               ((INTERS:((?183739->bool)->bool)->?183739->bool)
-               (f:(?183739->bool)->bool)))
-      ==> (P:(?183739->bool)->bool)
-          ((INTERS:((?183739->bool)->bool)->?183739->bool)
-          {(t:?183739->bool) | (P:(?183739->bool)->bool)
-                               (t:?183739->bool) /\
-                               (s:?183739->bool) SUBSET
-                               (t:?183739->bool)}) [2]
-    by SIMP_TAC [IN_ELIM_THM];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull]),2;
+  ("@binding:Multivariate/misc.ml:585:4:P_HULL:0", {miz|!(P:(?192320->bool)->bool) s. ((forall f. (forall s. s IN f ==> P s) ==> P (INTERS f))
+==> P (P hull s)) by (REWRITE_TAC [hull] THEN SIMP_TAC [IN_ELIM_THM]);
 |miz}));;
 
 let HULL_EQ = Miz3_inline.prove
  (`!P s. (!f. (!s. s IN f ==> P s) ==> P(INTERS f))
          ==> ((P hull s = s) <=> P s)`,
-  ("@binding:Multivariate/misc.ml:589:4:HULL_EQ:0", {miz|!(P:(?183777->bool)->bool) (s:?183777->bool).
-    (!(f:(?183777->bool)->bool).
-         (!(s':?183777->bool).
-              (s':?183777->bool) IN (f:(?183777->bool)->bool)
-              ==> (P:(?183777->bool)->bool) (s':?183777->bool))
-         ==> (P:(?183777->bool)->bool)
-             ((INTERS:((?183777->bool)->bool)->?183777->bool)
-             (f:(?183777->bool)->bool)))
-    ==> ((P:(?183777->bool)->bool) hull (s:?183777->bool) =
-         (s:?183777->bool)) =
-        (P:(?183777->bool)->bool) (s:?183777->bool) [1] by MESON_TAC [P_HULL; HULL_P];
+  ("@binding:Multivariate/misc.ml:589:4:HULL_EQ:0", {miz|!(P:(?192358->bool)->bool) s. ((forall f. (forall s. s IN f ==> P s) ==> P (INTERS f))
+==> (P hull s = s <=> P s)) by MESON_TAC [P_HULL; HULL_P];
 |miz}));;
 
 let HULL_HULL = Miz3_inline.prove
  (`!P s. P hull (P hull s) = P hull s`,
-  ("@binding:Multivariate/misc.ml:594:4:HULL_HULL:0", {miz|!(P:(?183799->bool)->bool) (s:?183799->bool).
-    (P:(?183799->bool)->bool) hull
-    ((P:(?183799->bool)->bool) hull (s:?183799->bool)) =
-    (P:(?183799->bool)->bool) hull (s:?183799->bool) [1]
-proof
-  !(P:(?183799->bool)->bool) (s:?183799->bool) (x:?183799).
-      (!(t:?183799->bool).
-           (P:(?183799->bool)->bool) (t:?183799->bool) /\
-           (!(x':?183799).
-                (!(t':?183799->bool).
-                     (P:(?183799->bool)->bool) (t':?183799->bool) /\
-                     (!(x'':?183799).
-                          (x'':?183799) IN (s:?183799->bool)
-                          ==> (x'':?183799) IN (t':?183799->bool))
-                     ==> (x':?183799) IN (t':?183799->bool))
-                ==> (x':?183799) IN (t:?183799->bool))
-           ==> (x:?183799) IN (t:?183799->bool)) =
-      (!(t:?183799->bool).
-           (P:(?183799->bool)->bool) (t:?183799->bool) /\
-           (!(x':?183799).
-                (x':?183799) IN (s:?183799->bool)
-                ==> (x':?183799) IN (t:?183799->bool))
-           ==> (x:?183799) IN (t:?183799->bool)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; EXTENSION; IN_INTERS; IN_ELIM_THM; SUBSET]),2;
+  ("@binding:Multivariate/misc.ml:594:4:HULL_HULL:0", {miz|!(P:(?192380->bool)->bool) s. (P hull (P hull s) = P hull s) by (REWRITE_TAC [hull; EXTENSION; IN_INTERS; IN_ELIM_THM; SUBSET] THEN MESON_TAC []);
 |miz}));;
 
 let HULL_SUBSET = Miz3_inline.prove
  (`!P s. s SUBSET (P hull s)`,
-  ("@binding:Multivariate/misc.ml:599:4:HULL_SUBSET:0", {miz|!(P:(?183814->bool)->bool) (s:?183814->bool).
-    (s:?183814->bool) SUBSET
-    (P:(?183814->bool)->bool) hull (s:?183814->bool) [1]
-proof
-  !(P:(?183814->bool)->bool) (s:?183814->bool) (x:?183814).
-      (x:?183814) IN (s:?183814->bool)
-      ==> (!(t:?183814->bool).
-               (P:(?183814->bool)->bool) (t:?183814->bool) /\
-               (!(x':?183814).
-                    (x':?183814) IN (s:?183814->bool)
-                    ==> (x':?183814) IN (t:?183814->bool))
-               ==> (x:?183814) IN (t:?183814->bool)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM]),2;
+  ("@binding:Multivariate/misc.ml:599:4:HULL_SUBSET:0", {miz|!(P:(?192395->bool)->bool) s. (s SUBSET P hull s) by (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC []);
 |miz}));;
 
 let HULL_MONO = Miz3_inline.prove
  (`!P s t. s SUBSET t ==> (P hull s) SUBSET (P hull t)`,
-   ("@binding:Multivariate/misc.ml:603:4:HULL_MONO:0", {miz|!(P:(?183841->bool)->bool) (s:?183841->bool) (t:?183841->bool).
-    (s:?183841->bool) SUBSET (t:?183841->bool)
-    ==> (P:(?183841->bool)->bool) hull (s:?183841->bool) SUBSET
-        (P:(?183841->bool)->bool) hull (t:?183841->bool) [1]
-proof
-  !(P:(?183841->bool)->bool) (s:?183841->bool) (t:?183841->bool).
-      (!(x:?183841).
-           (x:?183841) IN (s:?183841->bool)
-           ==> (x:?183841) IN (t:?183841->bool))
-      ==> (!(x:?183841).
-               (!(t':?183841->bool).
-                    (P:(?183841->bool)->bool) (t':?183841->bool) /\
-                    (!(x':?183841).
-                         (x':?183841) IN (s:?183841->bool)
-                         ==> (x':?183841) IN (t':?183841->bool))
-                    ==> (x:?183841) IN (t':?183841->bool))
-               ==> (!(t':?183841->bool).
-                        (P:(?183841->bool)->bool) (t':?183841->bool) /\
-                        (!(x':?183841).
-                             (x':?183841) IN (t:?183841->bool)
-                             ==> (x':?183841) IN (t':?183841->bool))
-                        ==> (x:?183841) IN (t':?183841->bool))) [2]
-    by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM]),2;
+   ("@binding:Multivariate/misc.ml:603:4:HULL_MONO:0", {miz|!(P:(?192422->bool)->bool) s t. (s SUBSET t ==> P hull s SUBSET P hull t) by (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC []);
 |miz}));;
 
 let HULL_ANTIMONO = Miz3_inline.prove
  (`!P Q s. P SUBSET Q ==> (Q hull s) SUBSET (P hull s)`,
-  ("@binding:Multivariate/misc.ml:607:4:HULL_ANTIMONO:0", {miz|!(P:(?183868->bool)->bool) (Q:(?183868->bool)->bool) (s:?183868->bool).
-    (P:(?183868->bool)->bool) SUBSET (Q:(?183868->bool)->bool)
-    ==> (Q:(?183868->bool)->bool) hull (s:?183868->bool) SUBSET
-        (P:(?183868->bool)->bool) hull (s:?183868->bool) [1]
-proof
-  !(P:(?183868->bool)->bool) (Q:(?183868->bool)->bool) (s:?183868->bool).
-      (!(x:?183868->bool).
-           (x:?183868->bool) IN (P:(?183868->bool)->bool)
-           ==> (x:?183868->bool) IN (Q:(?183868->bool)->bool))
-      ==> (!(x:?183868).
-               (!(t:?183868->bool).
-                    (Q:(?183868->bool)->bool) (t:?183868->bool) /\
-                    (!(x':?183868).
-                         (x':?183868) IN (s:?183868->bool)
-                         ==> (x':?183868) IN (t:?183868->bool))
-                    ==> (x:?183868) IN (t:?183868->bool))
-               ==> (!(t:?183868->bool).
-                        (P:(?183868->bool)->bool) (t:?183868->bool) /\
-                        (!(x':?183868).
-                             (x':?183868) IN (s:?183868->bool)
-                             ==> (x':?183868) IN (t:?183868->bool))
-                        ==> (x:?183868) IN (t:?183868->bool))) [2]
-    by MESON_TAC [IN];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; hull; IN_INTERS; IN_ELIM_THM]),2;
+  ("@binding:Multivariate/misc.ml:607:4:HULL_ANTIMONO:0", {miz|!(P:(?192449->bool)->bool) Q s. (P SUBSET Q ==> Q hull s SUBSET P hull s) by (REWRITE_TAC [SUBSET; hull; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC [IN]);
 |miz}));;
 
 let HULL_UNIV = Miz3_inline.prove
@@ -7211,172 +7041,43 @@ let HULL_UNIV = Miz3_inline.prove
 
 let HULL_MINIMAL = Miz3_inline.prove
  (`!P s t. s SUBSET t /\ P t ==> (P hull s) SUBSET t`,
-  ("@binding:Multivariate/misc.ml:615:4:HULL_MINIMAL:0", {miz|!(P:(?183908->bool)->bool) (s:?183908->bool) (t:?183908->bool).
-    (s:?183908->bool) SUBSET (t:?183908->bool) /\
-    (P:(?183908->bool)->bool) (t:?183908->bool)
-    ==> (P:(?183908->bool)->bool) hull (s:?183908->bool) SUBSET
-        (t:?183908->bool) [1]
-proof
-  !(P:(?183908->bool)->bool) (s:?183908->bool) (t:?183908->bool).
-      (!(x:?183908).
-           (x:?183908) IN (s:?183908->bool)
-           ==> (x:?183908) IN (t:?183908->bool)) /\
-      (P:(?183908->bool)->bool) (t:?183908->bool)
-      ==> (!(x:?183908).
-               (!(t':?183908->bool).
-                    (P:(?183908->bool)->bool) (t':?183908->bool) /\
-                    (!(x':?183908).
-                         (x':?183908) IN (s:?183908->bool)
-                         ==> (x':?183908) IN (t':?183908->bool))
-                    ==> (x:?183908) IN (t':?183908->bool))
-               ==> (x:?183908) IN (t:?183908->bool)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM]),2;
+  ("@binding:Multivariate/misc.ml:615:4:HULL_MINIMAL:0", {miz|!(P:(?192489->bool)->bool) s t. (s SUBSET t /\ P t ==> P hull s SUBSET t) by (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC []);
 |miz}));;
 
 let SUBSET_HULL = Miz3_inline.prove
  (`!P s t. P t ==> ((P hull s) SUBSET t <=> s SUBSET t)`,
-  ("@binding:Multivariate/misc.ml:619:4:SUBSET_HULL:0", {miz|!(P:(?183932->bool)->bool) (s:?183932->bool) (t:?183932->bool).
-    (P:(?183932->bool)->bool) (t:?183932->bool)
-    ==> ((P:(?183932->bool)->bool) hull (s:?183932->bool) SUBSET
-         (t:?183932->bool)) =
-        ((s:?183932->bool) SUBSET (t:?183932->bool)) [1]
-proof
-  !(P:(?183932->bool)->bool) (s:?183932->bool) (t:?183932->bool).
-      (P:(?183932->bool)->bool) (t:?183932->bool)
-      ==> (!(x:?183932).
-               (!(t':?183932->bool).
-                    (P:(?183932->bool)->bool) (t':?183932->bool) /\
-                    (!(x':?183932).
-                         (x':?183932) IN (s:?183932->bool)
-                         ==> (x':?183932) IN (t':?183932->bool))
-                    ==> (x:?183932) IN (t':?183932->bool))
-               ==> (x:?183932) IN (t:?183932->bool)) =
-          (!(x:?183932).
-               (x:?183932) IN (s:?183932->bool)
-               ==> (x:?183932) IN (t:?183932->bool)) [2] by MESON_TAC [];
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM]),2;
+  ("@binding:Multivariate/misc.ml:619:4:SUBSET_HULL:0", {miz|!(P:(?192513->bool)->bool) s t. (P t ==> (P hull s SUBSET t <=> s SUBSET t)) by (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM] THEN MESON_TAC []);
 |miz}));;
 
 let HULL_UNIQUE = Miz3_inline.prove
  (`!P s t. s SUBSET t /\ P t /\ (!t'. s SUBSET t' /\ P t' ==> t SUBSET t')
            ==> (P hull s = t)`,
-  ("@binding:Multivariate/misc.ml:623:4:HULL_UNIQUE:0", {miz|!(P:(?183979->bool)->bool) (s:?183979->bool) (t:?183979->bool).
-    (s:?183979->bool) SUBSET (t:?183979->bool) /\
-    (P:(?183979->bool)->bool) (t:?183979->bool) /\
-    (!(t':?183979->bool).
-         (s:?183979->bool) SUBSET (t':?183979->bool) /\
-         (P:(?183979->bool)->bool) (t':?183979->bool)
-         ==> (t:?183979->bool) SUBSET (t':?183979->bool))
-    ==> (P:(?183979->bool)->bool) hull (s:?183979->bool) =
-        (t:?183979->bool) [1]
+  ("@binding:Multivariate/misc.ml:623:4:HULL_UNIQUE:0", {miz|!(P:(?192560->bool)->bool) s t. (s SUBSET t /\ P t /\ (forall t'. s SUBSET t' /\ P t' ==> t SUBSET t')
+==> P hull s = t)
 proof
-  !(P:(?183979->bool)->bool) (s:?183979->bool) (t:?183979->bool).
-      (!(t':?183979->bool).
-           (s:?183979->bool) SUBSET (t':?183979->bool) /\
-           (P:(?183979->bool)->bool) (t':?183979->bool)
-           ==> (t:?183979->bool) SUBSET (t':?183979->bool))
-      ==> (P:(?183979->bool)->bool) (t:?183979->bool)
-      ==> (s:?183979->bool) SUBSET (t:?183979->bool)
-      ==> (P:(?183979->bool)->bool) hull (s:?183979->bool) =
-          (t:?183979->bool) [2]
-  proof
-    let P be (?183979->bool)->bool;
-    let s t be ?183979->bool;
-    assume !(t':?183979->bool).
-               (s:?183979->bool) SUBSET (t':?183979->bool) /\
-               (P:(?183979->bool)->bool) (t':?183979->bool)
-               ==> (t:?183979->bool) SUBSET (t':?183979->bool) [3];
-    assume (P:(?183979->bool)->bool) (t:?183979->bool) [4];
-    assume (s:?183979->bool) SUBSET (t:?183979->bool) [5];
-    (!(x:?183979).
-         (!(t':?183979->bool).
-              (P:(?183979->bool)->bool) (t':?183979->bool) /\
-              (!(x':?183979).
-                   (x':?183979) IN (s:?183979->bool)
-                   ==> (x':?183979) IN (t':?183979->bool))
-              ==> (x:?183979) IN (t':?183979->bool))
-         ==> (x:?183979) IN (t:?183979->bool)) /\
-    (!(x:?183979).
-         (x:?183979) IN (t:?183979->bool)
-         ==> (!(t':?183979->bool).
-                  (P:(?183979->bool)->bool) (t':?183979->bool) /\
-                  (!(x':?183979).
-                       (x':?183979) IN (s:?183979->bool)
-                       ==> (x':?183979) IN (t':?183979->bool))
-                  ==> (x:?183979) IN (t':?183979->bool))) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBSET_HULL; SUBSET]),5,4,3;
-    (P:(?183979->bool)->bool) hull (s:?183979->bool) SUBSET
-    (t:?183979->bool) /\
-    (t:?183979->bool) SUBSET
-    (P:(?183979->bool)->bool) hull (s:?183979->bool) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM]),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be (?192560->bool)->bool;
+  let s t be ?192560->bool;
+  assume s SUBSET t /\ P t /\ (forall t'. s SUBSET t' /\ P t' ==> t SUBSET t') [hyp];
+  P hull s SUBSET t /\ t SUBSET P hull s [sufficient] by (REWRITE_TAC [hull; SUBSET; IN_INTERS; IN_ELIM_THM] THEN ASM_MESON_TAC [SUBSET_HULL; SUBSET]), hyp;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
 |miz}));;
 
 let HULL_UNION_SUBSET = Miz3_inline.prove
  (`!P s t. (P hull s) UNION (P hull t) SUBSET (P hull (s UNION t))`,
-  ("@binding:Multivariate/misc.ml:630:4:HULL_UNION_SUBSET:0", {miz|!(P:(?184010->bool)->bool) (s:?184010->bool) (t:?184010->bool).
-    (P:(?184010->bool)->bool) hull (s:?184010->bool) UNION
-    (P:(?184010->bool)->bool) hull (t:?184010->bool) SUBSET
-    (P:(?184010->bool)->bool) hull
-    ((s:?184010->bool) UNION (t:?184010->bool)) [1] by SIMP_TAC [UNION_SUBSET; HULL_MONO; SUBSET_UNION];
+  ("@binding:Multivariate/misc.ml:630:4:HULL_UNION_SUBSET:0", {miz|!(P:(?192591->bool)->bool) s t. (P hull s UNION P hull t SUBSET P hull (s UNION t)) by SIMP_TAC [UNION_SUBSET; HULL_MONO; SUBSET_UNION];
 |miz}));;
 
 let HULL_UNION = Miz3_inline.prove
  (`!P s t. P hull (s UNION t) = P hull (P hull s UNION P hull t)`,
-  ("@binding:Multivariate/misc.ml:634:4:HULL_UNION:0", {miz|!(P:(?184044->bool)->bool) (s:?184044->bool) (t:?184044->bool).
-    (P:(?184044->bool)->bool) hull
-    ((s:?184044->bool) UNION (t:?184044->bool)) =
-    (P:(?184044->bool)->bool) hull
-    ((P:(?184044->bool)->bool) hull (s:?184044->bool) UNION
-     (P:(?184044->bool)->bool) hull (t:?184044->bool)) [1]
+  ("@binding:Multivariate/misc.ml:634:4:HULL_UNION:0", {miz|!(P:(?192625->bool)->bool) s t. (P hull (s UNION t) = P hull (P hull s UNION P hull t))
 proof
-  !(s:?184044->bool) (t:?184044->bool) (P:(?184044->bool)->bool).
-      (P:(?184044->bool)->bool) hull
-      ((s:?184044->bool) UNION (t:?184044->bool)) =
-      (P:(?184044->bool)->bool) hull
-      ((P:(?184044->bool)->bool) hull (s:?184044->bool) UNION
-       (P:(?184044->bool)->bool) hull (t:?184044->bool)) [2]
-  proof
-    let s t be ?184044->bool;
-    let P be (?184044->bool)->bool;
-    !(x:?184044->bool).
-    ((P:(?184044->bool)->bool) (x:?184044->bool) /\
-     (s:?184044->bool) SUBSET (x:?184044->bool) /\
-     (t:?184044->bool) SUBSET (x:?184044->bool)) =
-    ((P:(?184044->bool)->bool) (x:?184044->bool) /\
-     (P:(?184044->bool)->bool) hull (s:?184044->bool) SUBSET
-     (x:?184044->bool) /\
-     (P:(?184044->bool)->bool) hull (t:?184044->bool) SUBSET
-     (x:?184044->bool)) [3] by MESON_TAC [SUBSET_HULL];
-    {(t':?184044->bool) | (P:(?184044->bool)->bool) (t':?184044->bool) /\
-                          (s:?184044->bool) UNION (t:?184044->bool) SUBSET
-                          (t':?184044->bool)} =
-    {(t':?184044->bool) | (P:(?184044->bool)->bool) (t':?184044->bool) /\
-                          (P:(?184044->bool)->bool) hull
-                          (s:?184044->bool) UNION
-                          (P:(?184044->bool)->bool) hull
-                          (t:?184044->bool) SUBSET
-                          (t':?184044->bool)} [4]
-      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; UNION_SUBSET]),3;
-    (INTERS:((?184044->bool)->bool)->?184044->bool)
-    {(t':?184044->bool) | (P:(?184044->bool)->bool) (t':?184044->bool) /\
-                          (s:?184044->bool) UNION (t:?184044->bool) SUBSET
-                          (t':?184044->bool)} =
-    (INTERS:((?184044->bool)->bool)->?184044->bool)
-    {(t':?184044->bool) | (P:(?184044->bool)->bool) (t':?184044->bool) /\
-                          (P:(?184044->bool)->bool) hull
-                          (s:?184044->bool) UNION
-                          (P:(?184044->bool)->bool) hull
-                          (t:?184044->bool) SUBSET
-                          (t':?184044->bool)} [5]
-      by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),4;
-  qed by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [hull]),5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be (?192625->bool)->bool;
+  let s t be ?192625->bool;
+  {t' | P t' /\ s UNION t SUBSET t'} =
+  {t' | P t' /\ P hull s UNION P hull t SUBSET t'} [sufficient2] by (REWRITE_TAC [EXTENSION; IN_ELIM_THM; UNION_SUBSET] THEN MESON_TAC [SUBSET_HULL]);
+  INTERS {t' | P t' /\ s UNION t SUBSET t'} =
+  INTERS {t' | P t' /\ P hull s UNION P hull t SUBSET t'} [sufficient] by AP_TERM_TAC, sufficient2;
+qed by ONCE_REWRITE_TAC [hull], sufficient;
 |miz}));;
 
 let HULL_UNION_LEFT = Miz3_inline.prove
@@ -7460,97 +7161,23 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 
 let HULL_INSERT = Miz3_inline.prove
  (`!P a s. P hull (a INSERT s) = P hull (a INSERT P hull s)`,
-  ("@binding:Multivariate/misc.ml:654:4:HULL_INSERT:0", {miz|!(P:(?184151->bool)->bool) (a:?184151) (s:?184151->bool).
-    (P:(?184151->bool)->bool) hull
-    ((a:?184151) INSERT (s:?184151->bool)) =
-    (P:(?184151->bool)->bool) hull
-    ((a:?184151) INSERT
-     ((P:(?184151->bool)->bool) hull (s:?184151->bool))) [1]
+  ("@binding:Multivariate/misc.ml:654:4:HULL_INSERT:0", {miz|!(P:(?192732->bool)->bool) a s. (P hull (a INSERT s) = P hull (a INSERT (P hull s)))
 proof
-  !(P:(?184151->bool)->bool) (a:?184151) (s:?184151->bool).
-      (P:(?184151->bool)->bool) hull
-      ((P:(?184151->bool)->bool) hull {(a:?184151)} UNION
-       (P:(?184151->bool)->bool) hull (s:?184151->bool)) =
-      (P:(?184151->bool)->bool) hull
-      ((P:(?184151->bool)->bool) hull {(a:?184151)} UNION
-       (P:(?184151->bool)->bool) hull
-       ((P:(?184151->bool)->bool) hull (s:?184151->bool))) [2]
-    by REWRITE_TAC [HULL_HULL];
-  !(P:(?184151->bool)->bool) (a:?184151) (s:?184151->bool).
-      (P:(?184151->bool)->bool) hull
-      ({(a:?184151)} UNION (s:?184151->bool)) =
-      (P:(?184151->bool)->bool) hull
-      ({(a:?184151)} UNION
-       (P:(?184151->bool)->bool) hull (s:?184151->bool)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [HULL_UNION]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (ONCE_REWRITE_TAC [SET_RULE (parse_term "a INSERT s = {a} UNION s")]),3;
+  forall (P :(?192732->bool)->bool) a s.
+      (P :(?192732->bool)->bool) hull ({a} UNION s) =
+      (P :(?192732->bool)->bool) hull
+      ({a} UNION (P :(?192732->bool)->bool) hull s) [sufficient] by (ONCE_REWRITE_TAC [HULL_UNION] THEN REWRITE_TAC [HULL_HULL]);
+qed by ONCE_REWRITE_TAC [SET_RULE `a INSERT s = {a} UNION s`], sufficient;
 |miz}));;
 
 let HULL_REDUNDANT_EQ = Miz3_inline.prove
  (`!P a s. a IN (P hull s) <=> (P hull (a INSERT s) = P hull s)`,
-  ("@binding:Multivariate/misc.ml:659:4:HULL_REDUNDANT_EQ:0", {miz|!(P:(?184184->bool)->bool) (a:?184184) (s:?184184->bool).
-    ((a:?184184) IN (P:(?184184->bool)->bool) hull (s:?184184->bool)) =
-    (P:(?184184->bool)->bool) hull
-    ((a:?184184) INSERT (s:?184184->bool)) =
-    (P:(?184184->bool)->bool) hull (s:?184184->bool) [1]
-proof
-  (((!) :(((?184184->bool)->bool)->bool)->bool)
-   (\(P :(?184184->bool)->bool).
-    (((!) :(?184184->bool)->bool)
-     (\(a :?184184).
-      (((!) :((?184184->bool)->bool)->bool)
-       (\(s :?184184->bool).
-        ((((=) :bool->bool->bool)
-          ((((IN) :?184184->(?184184->bool)->bool) (a :?184184))
-           ((INTERS :((?184184->bool)->bool)->?184184->bool)
-            ((GSPEC :((?184184->bool)->bool)->(?184184->bool)->bool)
-             (\(v :?184184->bool).
-              (((?) :((?184184->bool)->bool)->bool)
-               (\(t :?184184->bool).
-                ((((SETSPEC :(?184184->bool)->bool->(?184184->bool)->bool)
-                   (v :?184184->bool))
-                  ((((/\) :bool->bool->bool)
-                    ((P :(?184184->bool)->bool) (t :?184184->bool)))
-                   ((((SUBSET) :(?184184->bool)->(?184184->bool)->bool)
-                     (s :?184184->bool)) (t :?184184->bool))))
-                 (t :?184184->bool)))))))))
-         ((((=) :(?184184->bool)->(?184184->bool)->bool)
-           ((INTERS :((?184184->bool)->bool)->?184184->bool)
-            ((GSPEC :((?184184->bool)->bool)->(?184184->bool)->bool)
-             (\(v :?184184->bool).
-              (((?) :((?184184->bool)->bool)->bool)
-               (\(t :?184184->bool).
-                ((((SETSPEC :(?184184->bool)->bool->(?184184->bool)->bool)
-                   (v :?184184->bool))
-                  ((((/\) :bool->bool->bool)
-                    ((P :(?184184->bool)->bool) (t :?184184->bool)))
-                   ((((SUBSET) :(?184184->bool)->(?184184->bool)->bool)
-                     ((((INSERT) :?184184->(?184184->bool)->?184184->bool)
-                       (a :?184184)) (s :?184184->bool)))
-                    (t :?184184->bool)))) (t :?184184->bool))))))))
-          ((INTERS :((?184184->bool)->bool)->?184184->bool)
-           ((GSPEC :((?184184->bool)->bool)->(?184184->bool)->bool)
-            (\(v :?184184->bool).
-             (((?) :((?184184->bool)->bool)->bool)
-              (\(t :?184184->bool).
-               ((((SETSPEC :(?184184->bool)->bool->(?184184->bool)->bool)
-                  (v :?184184->bool))
-                 ((((/\) :bool->bool->bool)
-                   ((P :(?184184->bool)->bool) (t :?184184->bool)))
-                  ((((SUBSET) :(?184184->bool)->(?184184->bool)->bool)
-                    (s :?184184->bool)) (t :?184184->bool))))
-                (t :?184184->bool))))))))))))))) [2] by SET_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull]),2;
+  ("@binding:Multivariate/misc.ml:659:4:HULL_REDUNDANT_EQ:0", {miz|!(P:(?192765->bool)->bool) a s. (a IN P hull s <=> P hull (a INSERT s) = P hull s) by (REWRITE_TAC [hull] THEN SET_TAC []);
 |miz}));;
 
 let HULL_REDUNDANT = Miz3_inline.prove
  (`!P a s. a IN (P hull s) ==> (P hull (a INSERT s) = P hull s)`,
-  ("@binding:Multivariate/misc.ml:663:4:HULL_REDUNDANT:0", {miz|!(P:(?184217->bool)->bool) (a:?184217) (s:?184217->bool).
-    (a:?184217) IN (P:(?184217->bool)->bool) hull (s:?184217->bool)
-    ==> (P:(?184217->bool)->bool) hull
-        ((a:?184217) INSERT (s:?184217->bool)) =
-        (P:(?184217->bool)->bool) hull (s:?184217->bool) [1] by REWRITE_TAC [HULL_REDUNDANT_EQ];
+  ("@binding:Multivariate/misc.ml:663:4:HULL_REDUNDANT:0", {miz|!(P:(?192798->bool)->bool) a s. (a IN P hull s ==> P hull (a INSERT s) = P hull s) by REWRITE_TAC [HULL_REDUNDANT_EQ];
 |miz}));;
 
 let HULL_INDUCT = Miz3_inline.prove
@@ -7629,72 +7256,21 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let HULL_INC = Miz3_inline.prove
  (`!P s x. x IN s ==> x IN P hull s`,
-  ("@binding:Multivariate/misc.ml:675:4:HULL_INC:0", {miz|!(P:(?184311->bool)->bool) (s:?184311->bool) (x:?184311).
-    (x:?184311) IN (s:?184311->bool)
-    ==> (x:?184311) IN (P:(?184311->bool)->bool) hull (s:?184311->bool) [1] by MESON_TAC [REWRITE_RULE [SUBSET] HULL_SUBSET];
+  ("@binding:Multivariate/misc.ml:675:4:HULL_INC:0", {miz|!(P:(?192892->bool)->bool) s x. (x IN s ==> x IN P hull s) by MESON_TAC [REWRITE_RULE [SUBSET] HULL_SUBSET];
 |miz}));;
 
 let HULL_IMAGE_SUBSET = Miz3_inline.prove
  (`!P f s. P(P hull s) /\ (!s. P s ==> P(IMAGE f s))
            ==> P hull (IMAGE f s) SUBSET (IMAGE f (P hull s))`,
-  ("@binding:Multivariate/misc.ml:679:4:HULL_IMAGE_SUBSET:0", {miz|!(P:(?184361->bool)->bool) (f:?184361->?184361) (s:?184361->bool).
-    (P:(?184361->bool)->bool)
-    ((P:(?184361->bool)->bool) hull (s:?184361->bool)) /\
-    (!(s':?184361->bool).
-         (P:(?184361->bool)->bool) (s':?184361->bool)
-         ==> (P:(?184361->bool)->bool)
-             ((IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-              (f:?184361->?184361)
-             (s':?184361->bool)))
-    ==> (P:(?184361->bool)->bool) hull
-        (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-        (f:?184361->?184361)
-        (s:?184361->bool) SUBSET
-        (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-        (f:?184361->?184361)
-        ((P:(?184361->bool)->bool) hull (s:?184361->bool)) [1]
+  ("@binding:Multivariate/misc.ml:679:4:HULL_IMAGE_SUBSET:0", {miz|!(P:(?192942->bool)->bool) f s. (P (P hull s) /\ (forall s. P s ==> P (IMAGE f s))
+==> P hull IMAGE f s SUBSET IMAGE f (P hull s))
 proof
-  !(f:?184361->?184361) (P:(?184361->bool)->bool) (s:?184361->bool).
-      (!(s':?184361->bool).
-           (P:(?184361->bool)->bool) (s':?184361->bool)
-           ==> (P:(?184361->bool)->bool)
-               ((IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-                (f:?184361->?184361)
-               (s':?184361->bool)))
-      ==> (P:(?184361->bool)->bool)
-          ((P:(?184361->bool)->bool) hull (s:?184361->bool))
-      ==> (P:(?184361->bool)->bool) hull
-          (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-          (f:?184361->?184361)
-          (s:?184361->bool) SUBSET
-          (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-          (f:?184361->?184361)
-          ((P:(?184361->bool)->bool) hull (s:?184361->bool)) [2]
-  proof
-    let f be ?184361->?184361;
-    let P be (?184361->bool)->bool;
-    let s be ?184361->bool;
-    assume !(s:?184361->bool).
-               (P:(?184361->bool)->bool) (s:?184361->bool)
-               ==> (P:(?184361->bool)->bool)
-                   ((IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-                    (f:?184361->?184361)
-                   (s:?184361->bool)) [3];
-    assume (P:(?184361->bool)->bool)
-           ((P:(?184361->bool)->bool) hull (s:?184361->bool)) [4];
-    (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-    (f:?184361->?184361)
-    (s:?184361->bool) SUBSET
-    (IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-    (f:?184361->?184361)
-    ((P:(?184361->bool)->bool) hull (s:?184361->bool)) /\
-    (P:(?184361->bool)->bool)
-    ((IMAGE:(?184361->?184361)->(?184361->bool)->?184361->bool)
-     (f:?184361->?184361)
-    ((P:(?184361->bool)->bool) hull (s:?184361->bool))) [5]
-      by MIZ3_HOL_CONTEXT [""; ""] (ASM_SIMP_TAC [IMAGE_SUBSET; HULL_SUBSET]),4,3;
-  qed by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC HULL_MINIMAL),4,3,5;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be (?192942->bool)->bool;
+  let f be ?192942->?192942;
+  let s be ?192942->bool;
+  assume P (P hull s) /\ (forall s. P s ==> P (IMAGE f s)) [hyp];
+  IMAGE f s SUBSET IMAGE f (P hull s) /\ P (IMAGE f (P hull s)) [sufficient] by ASM_SIMP_TAC [IMAGE_SUBSET; HULL_SUBSET], hyp;
+qed by MATCH_MP_TAC HULL_MINIMAL, sufficient;
 |miz}));;
 
 let HULL_IMAGE_GALOIS = Miz3_inline.prove
@@ -7702,150 +7278,25 @@ let HULL_IMAGE_GALOIS = Miz3_inline.prove
              (!s. P s ==> P(IMAGE f s)) /\ (!s. P s ==> P(IMAGE g s)) /\
              (!s t. s SUBSET IMAGE g t <=> IMAGE f s SUBSET t)
              ==> P hull (IMAGE f s) = IMAGE f (P hull s)`,
-  ("@binding:Multivariate/misc.ml:685:4:HULL_IMAGE_GALOIS:0", {miz|!(P:(?184459->bool)->bool) (f:?184459->?184459) (g:?184459->?184459) 
-    (s:?184459->bool).
-    (!(s':?184459->bool).
-         (P:(?184459->bool)->bool)
-         ((P:(?184459->bool)->bool) hull (s':?184459->bool))) /\
-    (!(s':?184459->bool).
-         (P:(?184459->bool)->bool) (s':?184459->bool)
-         ==> (P:(?184459->bool)->bool)
-             ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-              (f:?184459->?184459)
-             (s':?184459->bool))) /\
-    (!(s':?184459->bool).
-         (P:(?184459->bool)->bool) (s':?184459->bool)
-         ==> (P:(?184459->bool)->bool)
-             ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-              (g:?184459->?184459)
-             (s':?184459->bool))) /\
-    (!(s':?184459->bool) (t:?184459->bool).
-         ((s':?184459->bool) SUBSET
-          (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-          (g:?184459->?184459)
-          (t:?184459->bool)) =
-         ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-          (f:?184459->?184459)
-          (s':?184459->bool) SUBSET
-          (t:?184459->bool)))
-    ==> (P:(?184459->bool)->bool) hull
-        (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-        (f:?184459->?184459)
-        (s:?184459->bool) =
-        (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-        (f:?184459->?184459)
-        ((P:(?184459->bool)->bool) hull (s:?184459->bool)) [1]
+  ("@binding:Multivariate/misc.ml:685:4:HULL_IMAGE_GALOIS:0", {miz|!(P:(?193040->bool)->bool) f g s. ((forall s. P (P hull s)) /\
+(forall s. P s ==> P (IMAGE f s)) /\
+(forall s. P s ==> P (IMAGE g s)) /\
+(forall s t. s SUBSET IMAGE g t <=> IMAGE f s SUBSET t)
+==> P hull IMAGE f s = IMAGE f (P hull s))
 proof
-  !(g:?184459->?184459) (f:?184459->?184459) (P:(?184459->bool)->bool) 
-      (s:?184459->bool).
-      (!(s':?184459->bool) (t:?184459->bool).
-           ((s':?184459->bool) SUBSET
-            (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-            (g:?184459->?184459)
-            (t:?184459->bool)) =
-           ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-            (f:?184459->?184459)
-            (s':?184459->bool) SUBSET
-            (t:?184459->bool)))
-      ==> (!(s':?184459->bool).
-               (P:(?184459->bool)->bool) (s':?184459->bool)
-               ==> (P:(?184459->bool)->bool)
-                   ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                    (g:?184459->?184459)
-                   (s':?184459->bool)))
-      ==> (!(s':?184459->bool).
-               (P:(?184459->bool)->bool) (s':?184459->bool)
-               ==> (P:(?184459->bool)->bool)
-                   ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                    (f:?184459->?184459)
-                   (s':?184459->bool)))
-      ==> (!(s':?184459->bool).
-               (P:(?184459->bool)->bool)
-               ((P:(?184459->bool)->bool) hull (s':?184459->bool)))
-      ==> (P:(?184459->bool)->bool) hull
-          (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-          (f:?184459->?184459)
-          (s:?184459->bool) =
-          (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-          (f:?184459->?184459)
-          ((P:(?184459->bool)->bool) hull (s:?184459->bool)) [2]
-  proof
-    let g f be ?184459->?184459;
-    let P be (?184459->bool)->bool;
-    let s be ?184459->bool;
-    assume !(s:?184459->bool) (t:?184459->bool).
-               ((s:?184459->bool) SUBSET
-                (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                (g:?184459->?184459)
-                (t:?184459->bool)) =
-               ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                (f:?184459->?184459)
-                (s:?184459->bool) SUBSET
-                (t:?184459->bool)) [3];
-    assume !(s:?184459->bool).
-               (P:(?184459->bool)->bool) (s:?184459->bool)
-               ==> (P:(?184459->bool)->bool)
-                   ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                    (g:?184459->?184459)
-                   (s:?184459->bool)) [4];
-    assume !(s:?184459->bool).
-               (P:(?184459->bool)->bool) (s:?184459->bool)
-               ==> (P:(?184459->bool)->bool)
-                   ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-                    (f:?184459->?184459)
-                   (s:?184459->bool)) [5];
-    assume !(s:?184459->bool).
-               (P:(?184459->bool)->bool)
-               ((P:(?184459->bool)->bool) hull (s:?184459->bool)) [6];
-    (s:?184459->bool) SUBSET
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (g:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull
-     (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-     (f:?184459->?184459)
-     (s:?184459->bool)) /\
-    (P:(?184459->bool)->bool)
-    ((IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-     (g:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull
-     (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-     (f:?184459->?184459)
-     (s:?184459->bool))) [7]
-      by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ASM_SIMP_TAC [HULL_SUBSET]),6,5,4,3;
-    (P:(?184459->bool)->bool) hull (s:?184459->bool) SUBSET
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (g:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull
-     (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-     (f:?184459->?184459)
-     (s:?184459->bool)) [8]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC HULL_MINIMAL),6,5,4,3,7;
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull (s:?184459->bool)) SUBSET
-    (P:(?184459->bool)->bool) hull
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    (s:?184459->bool) [9]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th])),6,5,4,3,8;
-    (P:(?184459->bool)->bool) hull
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    (s:?184459->bool) SUBSET
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull (s:?184459->bool)) /\
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    ((P:(?184459->bool)->bool) hull (s:?184459->bool)) SUBSET
-    (P:(?184459->bool)->bool) hull
-    (IMAGE:(?184459->?184459)->(?184459->bool)->?184459->bool)
-    (f:?184459->?184459)
-    (s:?184459->bool) [10]
-      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_SIMP_TAC [HULL_IMAGE_SUBSET]),6,5,4,3,9;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),6,5,4,3,10;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P be (?193040->bool)->bool;
+  let f g be ?193040->?193040;
+  let s be ?193040->bool;
+  assume (forall s. P (P hull s)) /\
+  (forall s. P s ==> P (IMAGE f s)) /\
+  (forall s. P s ==> P (IMAGE g s)) /\
+  (forall s t. s SUBSET IMAGE g t <=> IMAGE f s SUBSET t) [hyp];
+  s SUBSET IMAGE g (P hull IMAGE f s) /\ P (IMAGE g (P hull IMAGE f s)) [sufficient4] by ASM_SIMP_TAC [HULL_SUBSET], hyp;
+  P hull s SUBSET IMAGE g (P hull IMAGE f s) [sufficient3] by MATCH_MP_TAC HULL_MINIMAL, sufficient4;
+  IMAGE f (P hull s) SUBSET P hull IMAGE f s [sufficient2] by FIRST_ASSUM (fun th -> GEN_REWRITE_TAC I [GSYM th]), hyp, sufficient3;
+  P hull IMAGE f s SUBSET IMAGE f (P hull s) /\
+  IMAGE f (P hull s) SUBSET P hull IMAGE f s [sufficient] by ASM_SIMP_TAC [HULL_IMAGE_SUBSET], hyp, sufficient2;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
 |miz}));;
 
 let HULL_IMAGE = Miz3_inline.prove
@@ -8017,18 +7468,8 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let IS_HULL = Miz3_inline.prove
  (`!P s. (!f. (!s. s IN f ==> P s) ==> P(INTERS f))
          ==> (P s <=> ?t. s = P hull t)`,
-  ("@binding:Multivariate/misc.ml:710:4:IS_HULL:0", {miz|!(P:(?184593->bool)->bool) (s:?184593->bool).
-    (!(f:(?184593->bool)->bool).
-         (!(s':?184593->bool).
-              (s':?184593->bool) IN (f:(?184593->bool)->bool)
-              ==> (P:(?184593->bool)->bool) (s':?184593->bool))
-         ==> (P:(?184593->bool)->bool)
-             ((INTERS:((?184593->bool)->bool)->?184593->bool)
-             (f:(?184593->bool)->bool)))
-    ==> (P:(?184593->bool)->bool) (s:?184593->bool) =
-        (?(t:?184593->bool).
-             (s:?184593->bool) =
-             (P:(?184593->bool)->bool) hull (t:?184593->bool)) [1] by MESON_TAC [HULL_P; P_HULL];
+  ("@binding:Multivariate/misc.ml:710:4:IS_HULL:0", {miz|!(P:(?193174->bool)->bool) s. ((forall f. (forall s. s IN f ==> P s) ==> P (INTERS f))
+==> (P s <=> (exists t. s = P hull t))) by MESON_TAC [HULL_P; P_HULL];
 |miz}));;
 
 let HULLS_EQ = Miz3_inline.prove
@@ -8036,73 +7477,28 @@ let HULLS_EQ = Miz3_inline.prove
         (!f. (!s. s IN f ==> P s) ==> P (INTERS f)) /\
         s SUBSET P hull t /\ t SUBSET P hull s
         ==> P hull s = P hull t`,
-  ("@binding:Multivariate/misc.ml:715:4:HULLS_EQ:0", {miz|!(P:(?184652->bool)->bool) (s:?184652->bool) (t:?184652->bool).
-    (!(f:(?184652->bool)->bool).
-         (!(s':?184652->bool).
-              (s':?184652->bool) IN (f:(?184652->bool)->bool)
-              ==> (P:(?184652->bool)->bool) (s':?184652->bool))
-         ==> (P:(?184652->bool)->bool)
-             ((INTERS:((?184652->bool)->bool)->?184652->bool)
-             (f:(?184652->bool)->bool))) /\
-    (s:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) /\
-    (t:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (s:?184652->bool)
-    ==> (P:(?184652->bool)->bool) hull (s:?184652->bool) =
-        (P:(?184652->bool)->bool) hull (t:?184652->bool) [1]
+  ("@binding:Multivariate/misc.ml:715:4:HULLS_EQ:0", {miz|!(P:(?193233->bool)->bool) s t. ((forall f. (forall s. s IN f ==> P s) ==> P (INTERS f)) /\
+s SUBSET P hull t /\
+t SUBSET P hull s
+==> P hull s = P hull t)
 proof
-  !(s:?184652->bool) (t:?184652->bool) (P:(?184652->bool)->bool).
-      (t:?184652->bool) SUBSET
-      (P:(?184652->bool)->bool) hull (s:?184652->bool)
-      ==> (s:?184652->bool) SUBSET
-          (P:(?184652->bool)->bool) hull (t:?184652->bool)
-      ==> (!(f:(?184652->bool)->bool).
-               (!(s':?184652->bool).
-                    (s':?184652->bool) IN (f:(?184652->bool)->bool)
-                    ==> (P:(?184652->bool)->bool) (s':?184652->bool))
-               ==> (P:(?184652->bool)->bool)
-                   ((INTERS:((?184652->bool)->bool)->?184652->bool)
-                   (f:(?184652->bool)->bool)))
-      ==> (P:(?184652->bool)->bool) hull (s:?184652->bool) =
-          (P:(?184652->bool)->bool) hull (t:?184652->bool) [2]
+  let P be (?193233->bool)->bool;
+  let s t be ?193233->bool;
+  assume (forall f. (forall s. s IN f ==> P s) ==> P (INTERS f)) /\
+  s SUBSET P hull t /\
+  t SUBSET P hull s [hyp];
+  P hull s SUBSET P hull t /\ P hull t SUBSET P hull s [sufficient]
   proof
-    let s t be ?184652->bool;
-    let P be (?184652->bool)->bool;
-    assume (t:?184652->bool) SUBSET
-           (P:(?184652->bool)->bool) hull (s:?184652->bool) [3];
-    assume (s:?184652->bool) SUBSET
-           (P:(?184652->bool)->bool) hull (t:?184652->bool) [4];
-    assume !(f:(?184652->bool)->bool).
-               (!(s:?184652->bool).
-                    (s:?184652->bool) IN (f:(?184652->bool)->bool)
-                    ==> (P:(?184652->bool)->bool) (s:?184652->bool))
-               ==> (P:(?184652->bool)->bool)
-                   ((INTERS:((?184652->bool)->bool)->?184652->bool)
-                   (f:(?184652->bool)->bool)) [5];
-    (s:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) /\
-    (P:(?184652->bool)->bool)
-    ((P:(?184652->bool)->bool) hull (t:?184652->bool)) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [P_HULL]),5,4,3;
-    (P:(?184652->bool)->bool) hull (s:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HULL_MINIMAL),5,4,3,6;
-    (t:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (s:?184652->bool) /\
-    (P:(?184652->bool)->bool)
-    ((P:(?184652->bool)->bool) hull (s:?184652->bool)) [8]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [P_HULL]),5,4,3;
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (s:?184652->bool) [9]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HULL_MINIMAL),5,4,3,8;
-    (P:(?184652->bool)->bool) hull (s:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) /\
-    (P:(?184652->bool)->bool) hull (t:?184652->bool) SUBSET
-    (P:(?184652->bool)->bool) hull (s:?184652->bool) [10]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),5,4,3,10;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+    thus P hull s SUBSET P hull t
+    proof
+      s SUBSET P hull t /\ P (P hull t) [sufficient3] by ASM_SIMP_TAC [P_HULL], hyp;
+    qed by MATCH_MP_TAC HULL_MINIMAL, sufficient3;
+    thus P hull t SUBSET P hull s
+    proof
+      t SUBSET P hull s /\ P (P hull s) [sufficient2] by ASM_SIMP_TAC [P_HULL], hyp;
+    qed by MATCH_MP_TAC HULL_MINIMAL, sufficient2;
+  end;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
 |miz}));;
 
 let HULL_P_AND_Q = Miz3_inline.prove
@@ -8110,208 +7506,59 @@ let HULL_P_AND_Q = Miz3_inline.prove
          (!f. (!s. s IN f ==> Q s) ==> Q(INTERS f)) /\
          (!s. Q s ==> Q(P hull s))
          ==> (\x. P x /\ Q x) hull s = P hull (Q hull s)`,
-  ("@binding:Multivariate/misc.ml:724:4:HULL_P_AND_Q:0", {miz|parameter s be ?184734->bool;
-!(P:(?184734->bool)->bool) (Q:(?184734->bool)->bool).
-    (!(f:(?184734->bool)->bool).
-         (!(s':?184734->bool).
-              (s':?184734->bool) IN (f:(?184734->bool)->bool)
-              ==> (P:(?184734->bool)->bool) (s':?184734->bool))
-         ==> (P:(?184734->bool)->bool)
-             ((INTERS:((?184734->bool)->bool)->?184734->bool)
-             (f:(?184734->bool)->bool))) /\
-    (!(f:(?184734->bool)->bool).
-         (!(s':?184734->bool).
-              (s':?184734->bool) IN (f:(?184734->bool)->bool)
-              ==> (Q:(?184734->bool)->bool) (s':?184734->bool))
-         ==> (Q:(?184734->bool)->bool)
-             ((INTERS:((?184734->bool)->bool)->?184734->bool)
-             (f:(?184734->bool)->bool))) /\
-    (!(s':?184734->bool).
-         (Q:(?184734->bool)->bool) (s':?184734->bool)
-         ==> (Q:(?184734->bool)->bool)
-             ((P:(?184734->bool)->bool) hull (s':?184734->bool)))
-    ==> (\(x:?184734->bool).
-             (P:(?184734->bool)->bool) (x:?184734->bool) /\
-             (Q:(?184734->bool)->bool) (x:?184734->bool)) hull
-        (s:?184734->bool) =
-        (P:(?184734->bool)->bool) hull
-        ((Q:(?184734->bool)->bool) hull (s:?184734->bool)) [1]
+  ("@binding:Multivariate/misc.ml:724:4:HULL_P_AND_Q:0", {miz|parameter s be ?193315->bool;
+forall P Q.
+    (forall f. (forall s. s IN f ==> P s) ==> P (INTERS f)) /\
+    (forall f. (forall s. s IN f ==> Q s) ==> Q (INTERS f)) /\
+    (forall s. Q s ==> Q (P hull s))
+    ==> (\x. P x /\ Q x) hull s = P hull (Q hull s)
 proof
-  !(P:(?184734->bool)->bool) (Q:(?184734->bool)->bool).
-      (!(s':?184734->bool).
-           (Q:(?184734->bool)->bool) (s':?184734->bool)
-           ==> (Q:(?184734->bool)->bool)
-               ((P:(?184734->bool)->bool) hull (s':?184734->bool)))
-      ==> (!(f:(?184734->bool)->bool).
-               (!(s':?184734->bool).
-                    (s':?184734->bool) IN (f:(?184734->bool)->bool)
-                    ==> (Q:(?184734->bool)->bool) (s':?184734->bool))
-               ==> (Q:(?184734->bool)->bool)
-                   ((INTERS:((?184734->bool)->bool)->?184734->bool)
-                   (f:(?184734->bool)->bool)))
-      ==> (!(f:(?184734->bool)->bool).
-               (!(s':?184734->bool).
-                    (s':?184734->bool) IN (f:(?184734->bool)->bool)
-                    ==> (P:(?184734->bool)->bool) (s':?184734->bool))
-               ==> (P:(?184734->bool)->bool)
-                   ((INTERS:((?184734->bool)->bool)->?184734->bool)
-                   (f:(?184734->bool)->bool)))
-      ==> (\(x:?184734->bool).
-               (P:(?184734->bool)->bool) (x:?184734->bool) /\
-               (Q:(?184734->bool)->bool) (x:?184734->bool)) hull
-          (s:?184734->bool) =
-          (P:(?184734->bool)->bool) hull
-          ((Q:(?184734->bool)->bool) hull (s:?184734->bool)) [2]
-  proof
-    let P Q be (?184734->bool)->bool;
-    assume !(s:?184734->bool).
-               (Q:(?184734->bool)->bool) (s:?184734->bool)
-               ==> (Q:(?184734->bool)->bool)
-                   ((P:(?184734->bool)->bool) hull (s:?184734->bool)) [3];
-    assume !(f:(?184734->bool)->bool).
-               (!(s:?184734->bool).
-                    (s:?184734->bool) IN (f:(?184734->bool)->bool)
-                    ==> (Q:(?184734->bool)->bool) (s:?184734->bool))
-               ==> (Q:(?184734->bool)->bool)
-                   ((INTERS:((?184734->bool)->bool)->?184734->bool)
-                   (f:(?184734->bool)->bool)) [4];
-    assume !(f:(?184734->bool)->bool).
-               (!(s:?184734->bool).
-                    (s:?184734->bool) IN (f:(?184734->bool)->bool)
-                    ==> (P:(?184734->bool)->bool) (s:?184734->bool))
-               ==> (P:(?184734->bool)->bool)
-                   ((INTERS:((?184734->bool)->bool)->?184734->bool)
-                   (f:(?184734->bool)->bool)) [5];
-    (s:?184734->bool) SUBSET
-    (P:(?184734->bool)->bool) hull
-    ((Q:(?184734->bool)->bool) hull (s:?184734->bool)) /\
-    (P:(?184734->bool)->bool)
-    ((P:(?184734->bool)->bool) hull
-     ((Q:(?184734->bool)->bool) hull (s:?184734->bool))) /\
-    (Q:(?184734->bool)->bool)
-    ((P:(?184734->bool)->bool) hull
-     ((Q:(?184734->bool)->bool) hull (s:?184734->bool))) [6]
-      by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [P_HULL; HULL_SUBSET; SUBSET_TRANS]),5,4,3;
-    (s:?184734->bool) SUBSET
-    (P:(?184734->bool)->bool) hull
-    ((Q:(?184734->bool)->bool) hull (s:?184734->bool)) /\
-    (\(x:?184734->bool).
-         (P:(?184734->bool)->bool) (x:?184734->bool) /\
-         (Q:(?184734->bool)->bool) (x:?184734->bool))
-    ((P:(?184734->bool)->bool) hull
-     ((Q:(?184734->bool)->bool) hull (s:?184734->bool))) /\
-    (!(t':?184734->bool).
-         (s:?184734->bool) SUBSET (t':?184734->bool) /\
-         (\(x:?184734->bool).
-              (P:(?184734->bool)->bool) (x:?184734->bool) /\
-              (Q:(?184734->bool)->bool) (x:?184734->bool))
-         (t':?184734->bool)
-         ==> (P:(?184734->bool)->bool) hull
-             ((Q:(?184734->bool)->bool) hull (s:?184734->bool)) SUBSET
-             (t':?184734->bool)) [7]
-      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC [HULL_INC; SUBSET_HULL]),5,4,3,6;
-  qed
-    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC HULL_UNIQUE),5,4,3,7;
-qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  let P Q be (?193315->bool)->bool;
+  assume (forall f. (forall s. s IN f ==> P s) ==> P (INTERS f)) /\
+  (forall f. (forall s. s IN f ==> Q s) ==> Q (INTERS f)) /\
+  (forall s. Q s ==> Q (P hull s)) [hyp];
+  s SUBSET P hull (Q hull s) /\
+  (\x. P x /\ Q x) (P hull (Q hull s)) /\
+  (forall t'.
+       s SUBSET t' /\ (\x. P x /\ Q x) t' ==> P hull (Q hull s) SUBSET t') [sufficient] by (ASM_SIMP_TAC [HULL_INC; SUBSET_HULL] THEN ASM_MESON_TAC [P_HULL; HULL_SUBSET; SUBSET_TRANS]), hyp;
+qed by MATCH_MP_TAC HULL_UNIQUE, sufficient;
 |miz}));;
 
 let HULL_UNIONS_SUBSET = Miz3_inline.prove
  (`!P f. UNIONS {P hull s | s IN f} SUBSET P hull (UNIONS f)`,
-  ("@binding:Multivariate/misc.ml:733:4:HULL_UNIONS_SUBSET:0", {miz|!(P:(?184771->bool)->bool) (f:(?184771->bool)->bool).
-    (UNIONS:((?184771->bool)->bool)->?184771->bool)
-    {(P:(?184771->bool)->bool) hull (s:?184771->bool) | 
-    (s:?184771->bool) IN
-    (f:(?184771->bool)->bool)} SUBSET
-    (P:(?184771->bool)->bool) hull
-    (UNIONS:((?184771->bool)->bool)->?184771->bool)
-    (f:(?184771->bool)->bool) [1]
+  ("@binding:Multivariate/misc.ml:733:4:HULL_UNIONS_SUBSET:0", {miz|!(P:(?193352->bool)->bool) f. (UNIONS {P hull s | s IN f} SUBSET P hull UNIONS f)
 proof
-  !(s:?184771->bool) (P:(?184771->bool)->bool) (f:(?184771->bool)->bool).
-      (s:?184771->bool) IN (f:(?184771->bool)->bool)
-      ==> (P:(?184771->bool)->bool) hull (s:?184771->bool) SUBSET
-          (P:(?184771->bool)->bool) hull
-          (UNIONS:((?184771->bool)->bool)->?184771->bool)
-          (f:(?184771->bool)->bool) [2]
+  forall P f (s :?193352->bool).
+      (s :?193352->bool) IN f
+      ==> P hull (s :?193352->bool) SUBSET P hull UNIONS f [sufficient]
   proof
-    let s be ?184771->bool;
-    let P f be (?184771->bool)->bool;
-    assume (s:?184771->bool) IN (f:(?184771->bool)->bool) [3];
-    (s:?184771->bool) SUBSET
-    (UNIONS:((?184771->bool)->bool)->?184771->bool)
-    (f:(?184771->bool)->bool) [4]
-      by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HULL_MONO),3,4;
-  !(P:(?184771->bool)->bool) (f:(?184771->bool)->bool) (s:?184771->bool).
-      (s:?184771->bool) IN (f:(?184771->bool)->bool)
-      ==> (P:(?184771->bool)->bool) hull (s:?184771->bool) SUBSET
-          (P:(?184771->bool)->bool) hull
-          (UNIONS:((?184771->bool)->bool)->?184771->bool)
-          (f:(?184771->bool)->bool) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [UNIONS_SUBSET; FORALL_IN_GSPEC]),5;
+    let P f be (?193352->bool)->bool;
+    let s be ?193352->bool;
+    assume s IN f [hyp];
+    s SUBSET UNIONS f [sufficient2] by ASM SET_TAC [], hyp;
+  qed by MATCH_MP_TAC HULL_MONO, sufficient2;
+qed by REWRITE_TAC [UNIONS_SUBSET; FORALL_IN_GSPEC], sufficient;
 |miz}));;
 
 let HULL_INTERS_SUBSET = Miz3_inline.prove
  (`!P f. P hull (INTERS f) SUBSET INTERS {P hull s | s IN f}`,
-  ("@binding:Multivariate/misc.ml:738:4:HULL_INTERS_SUBSET:0", {miz|!(P:(?184808->bool)->bool) (f:(?184808->bool)->bool).
-    (P:(?184808->bool)->bool) hull
-    (INTERS:((?184808->bool)->bool)->?184808->bool)
-    (f:(?184808->bool)->bool) SUBSET
-    (INTERS:((?184808->bool)->bool)->?184808->bool)
-    {(P:(?184808->bool)->bool) hull (s:?184808->bool) | 
-    (s:?184808->bool) IN
-    (f:(?184808->bool)->bool)} [1]
+  ("@binding:Multivariate/misc.ml:738:4:HULL_INTERS_SUBSET:0", {miz|!(P:(?193389->bool)->bool) f. (P hull INTERS f SUBSET INTERS {P hull s | s IN f})
 proof
-  !(f:(?184808->bool)->bool) (P:(?184808->bool)->bool) (s:?184808->bool).
-      (s:?184808->bool) IN (f:(?184808->bool)->bool)
-      ==> (P:(?184808->bool)->bool) hull
-          (INTERS:((?184808->bool)->bool)->?184808->bool)
-          (f:(?184808->bool)->bool) SUBSET
-          (P:(?184808->bool)->bool) hull (s:?184808->bool) [2]
+  forall P f (s :?193389->bool).
+      (s :?193389->bool) IN f
+      ==> P hull INTERS f SUBSET P hull (s :?193389->bool) [sufficient]
   proof
-    let f P be (?184808->bool)->bool;
-    let s be ?184808->bool;
-    assume (s:?184808->bool) IN (f:(?184808->bool)->bool) [3];
-    (INTERS:((?184808->bool)->bool)->?184808->bool)
-    (f:(?184808->bool)->bool) SUBSET
-    (s:?184808->bool) [4] by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC HULL_MONO),3,4;
-  !(P:(?184808->bool)->bool) (f:(?184808->bool)->bool) (s:?184808->bool).
-      (s:?184808->bool) IN (f:(?184808->bool)->bool)
-      ==> (P:(?184808->bool)->bool) hull
-          (INTERS:((?184808->bool)->bool)->?184808->bool)
-          (f:(?184808->bool)->bool) SUBSET
-          (P:(?184808->bool)->bool) hull (s:?184808->bool) [5]
-    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET_INTERS; FORALL_IN_GSPEC]),5;
+    let P f be (?193389->bool)->bool;
+    let s be ?193389->bool;
+    assume s IN f [hyp];
+    INTERS f SUBSET s [sufficient2] by ASM SET_TAC [], hyp;
+  qed by MATCH_MP_TAC HULL_MONO, sufficient2;
+qed by REWRITE_TAC [SUBSET_INTERS; FORALL_IN_GSPEC], sufficient;
 |miz}));;
 
 let HULL_INTER_SUBSET = Miz3_inline.prove
  (`!P s t. P hull (s INTER t) SUBSET (P hull s) INTER (P hull t)`,
-  ("@binding:Multivariate/misc.ml:743:4:HULL_INTER_SUBSET:0", {miz|!(P:(?184839->bool)->bool) (s:?184839->bool) (t:?184839->bool).
-    (P:(?184839->bool)->bool) hull
-    ((s:?184839->bool) INTER (t:?184839->bool)) SUBSET
-    (P:(?184839->bool)->bool) hull (s:?184839->bool) INTER
-    (P:(?184839->bool)->bool) hull (t:?184839->bool) [1]
-proof
-  !(P:(?184839->bool)->bool) (s:?184839->bool) (t:?184839->bool).
-      {(a:?184839) | !(t':?184839->bool).
-                         (P:(?184839->bool)->bool) (t':?184839->bool) /\
-                         (s:?184839->bool) INTER (t:?184839->bool) SUBSET
-                         (t':?184839->bool)
-                         ==> (a:?184839) IN (t':?184839->bool)} SUBSET
-      {(a:?184839) | !(t':?184839->bool).
-                         (P:(?184839->bool)->bool) (t':?184839->bool) /\
-                         (s:?184839->bool) SUBSET (t':?184839->bool)
-                         ==> (a:?184839) IN (t':?184839->bool)} INTER
-      {(a:?184839) | !(t':?184839->bool).
-                         (P:(?184839->bool)->bool) (t':?184839->bool) /\
-                         (t:?184839->bool) SUBSET (t':?184839->bool)
-                         ==> (a:?184839) IN (t':?184839->bool)} [2]
-    by SET_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [hull; INTERS_GSPEC]),2;
+  ("@binding:Multivariate/misc.ml:743:4:HULL_INTER_SUBSET:0", {miz|!(P:(?193420->bool)->bool) s t. (P hull (s INTER t) SUBSET P hull s INTER P hull t) by (REWRITE_TAC [hull; INTERS_GSPEC] THEN SET_TAC []);
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)
@@ -24494,96 +23741,33 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to; INTER_UNIV]),2;
 
 let RELATIVE_TO_IMP_SUBSET = Miz3_inline.prove
  (`!P s t. (P relative_to s) t ==> t SUBSET s`,
-  ("@binding:Multivariate/misc.ml:1355:4:RELATIVE_TO_IMP_SUBSET:0", {miz|!(P:(?196152->bool)->bool) (s:?196152->bool) (t:?196152->bool).
-    ((P:(?196152->bool)->bool) relative_to (s:?196152->bool))
-    (t:?196152->bool)
-    ==> (t:?196152->bool) SUBSET (s:?196152->bool) [1]
-proof
-  !(P:(?196152->bool)->bool) (s:?196152->bool) (t:?196152->bool).
-      (?(u:?196152->bool).
-           (P:(?196152->bool)->bool) (u:?196152->bool) /\
-           (s:?196152->bool) INTER (u:?196152->bool) =
-           (t:?196152->bool))
-      ==> (t:?196152->bool) SUBSET (s:?196152->bool) [2] by SET_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to]),2;
+  ("@binding:Multivariate/misc.ml:1355:4:RELATIVE_TO_IMP_SUBSET:0", {miz|!(P:(?204733->bool)->bool) s t. ((P relative_to s) t ==> t SUBSET s) by (REWRITE_TAC [relative_to] THEN SET_TAC []);
 |miz}));;
 
 let FORALL_RELATIVE_TO = Miz3_inline.prove
  (`(!s. (P relative_to u) s ==> Q s) <=>
    (!s. P s ==> Q(u INTER s))`,
-  ("@binding:Multivariate/misc.ml:1359:4:FORALL_RELATIVE_TO:0", {miz|parameter P Q be (?196180->bool)->bool;
-parameter u be ?196180->bool;
-(!(s:?196180->bool).
-     ((P:(?196180->bool)->bool) relative_to (u:?196180->bool))
-     (s:?196180->bool)
-     ==> (Q:(?196180->bool)->bool) (s:?196180->bool)) =
-(!(s:?196180->bool).
-     (P:(?196180->bool)->bool) (s:?196180->bool)
-     ==> (Q:(?196180->bool)->bool)
-         ((u:?196180->bool) INTER (s:?196180->bool))) [1]
-proof
-  (!(s:?196180->bool).
-       (?(u':?196180->bool).
-            (P:(?196180->bool)->bool) (u':?196180->bool) /\
-            (u:?196180->bool) INTER (u':?196180->bool) =
-            (s:?196180->bool))
-       ==> (Q:(?196180->bool)->bool) (s:?196180->bool)) =
-  (!(s:?196180->bool).
-       (P:(?196180->bool)->bool) (s:?196180->bool)
-       ==> (Q:(?196180->bool)->bool)
-           ((u:?196180->bool) INTER (s:?196180->bool))) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to]),2;
+  ("@binding:Multivariate/misc.ml:1359:4:FORALL_RELATIVE_TO:0", {miz|parameter P Q be (?204761->bool)->bool;
+parameter u be ?204761->bool;
+(forall s. (P relative_to u) s ==> Q s) <=>
+(forall s. P s ==> Q (u INTER s)) by (REWRITE_TAC [relative_to] THEN MESON_TAC []);
 |miz}));;
 
 let RELATIVE_TO_INC = Miz3_inline.prove
  (`!P u s. P s ==> (P relative_to u) (u INTER s)`,
-  ("@binding:Multivariate/misc.ml:1364:4:RELATIVE_TO_INC:0", {miz|!(P:(?196203->bool)->bool) (u:?196203->bool) (s:?196203->bool).
-    (P:(?196203->bool)->bool) (s:?196203->bool)
-    ==> ((P:(?196203->bool)->bool) relative_to (u:?196203->bool))
-        ((u:?196203->bool) INTER (s:?196203->bool)) [1]
-proof
-  !(P:(?196203->bool)->bool) (u:?196203->bool) (s:?196203->bool).
-      (P:(?196203->bool)->bool) (s:?196203->bool)
-      ==> (?(u':?196203->bool).
-               (P:(?196203->bool)->bool) (u':?196203->bool) /\
-               (u:?196203->bool) INTER (u':?196203->bool) =
-               (u:?196203->bool) INTER (s:?196203->bool)) [2]
-    by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to]),2;
+  ("@binding:Multivariate/misc.ml:1364:4:RELATIVE_TO_INC:0", {miz|!(P:(?204784->bool)->bool) u s. (P s ==> (P relative_to u) (u INTER s)) by (REWRITE_TAC [relative_to] THEN MESON_TAC []);
 |miz}));;
 
 let RELATIVE_TO = Miz3_inline.prove
  (`(P relative_to u) = {u INTER s | P s}`,
-  ("@binding:Multivariate/misc.ml:1368:4:RELATIVE_TO:0", {miz|parameter P be (?196226->bool)->bool;
-parameter u be ?196226->bool;
-(P:(?196226->bool)->bool) relative_to (u:?196226->bool) =
-{(u:?196226->bool) INTER (s:?196226->bool) | (P:(?196226->bool)->bool)
-                                             (s:?196226->bool)} [1]
+  ("@binding:Multivariate/misc.ml:1368:4:RELATIVE_TO:0", {miz|parameter P be (?204807->bool)->bool;
+parameter u be ?204807->bool;
+P relative_to u = {u INTER s | P s}
 proof
-  !(x:?196226->bool).
-      (?(u':?196226->bool).
-           (P:(?196226->bool)->bool) (u':?196226->bool) /\
-           (u:?196226->bool) INTER (u':?196226->bool) =
-           (x:?196226->bool)) =
-      (?(s:?196226->bool).
-           (P:(?196226->bool)->bool) (s:?196226->bool) /\
-           (!(x':?196226).
-                (x:?196226->bool) (x':?196226) =
-                ((u:?196226->bool) (x':?196226) /\
-                 (s:?196226->bool) (x':?196226)))) [2] by SET_TAC [];
-  !(x:?196226->bool).
-      ((x:?196226->bool) IN
-       (P:(?196226->bool)->bool) relative_to (u:?196226->bool)) =
-      (?(s:?196226->bool).
-           (P:(?196226->bool)->bool) (s:?196226->bool) /\
-           (!(x':?196226).
-                ((x':?196226) IN (x:?196226->bool)) =
-                ((x':?196226) IN (u:?196226->bool) /\
-                 (x':?196226) IN (s:?196226->bool)))) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to; IN]),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_INTER]),3;
+  forall x.
+      x IN P relative_to u <=>
+      (exists s. P s /\ (forall x'. x' IN x <=> x' IN u /\ x' IN s)) [sufficient] by (REWRITE_TAC [relative_to; IN] THEN SET_TAC []);
+qed by REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_INTER], sufficient;
 |miz}));;
 
 let RELATIVE_TO_RELATIVE_TO = Miz3_inline.prove
@@ -24738,32 +23922,10 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let RELATIVE_TO_MONO = Miz3_inline.prove
  (`!P Q.
      (!s. P s ==> Q s) ==> !u. (P relative_to u) s ==> (Q relative_to u) s`,
-  ("@binding:Multivariate/misc.ml:1401:4:RELATIVE_TO_MONO:0", {miz|parameter s be ?196451->bool;
-!(P:(?196451->bool)->bool) (Q:(?196451->bool)->bool).
-    (!(s':?196451->bool).
-         (P:(?196451->bool)->bool) (s':?196451->bool)
-         ==> (Q:(?196451->bool)->bool) (s':?196451->bool))
-    ==> (!(u:?196451->bool).
-             ((P:(?196451->bool)->bool) relative_to (u:?196451->bool))
-             (s:?196451->bool)
-             ==> ((Q:(?196451->bool)->bool) relative_to
-                  (u:?196451->bool))
-                 (s:?196451->bool)) [1]
-proof
-  !(P:(?196451->bool)->bool) (Q:(?196451->bool)->bool).
-      (!(s':?196451->bool).
-           (P:(?196451->bool)->bool) (s':?196451->bool)
-           ==> (Q:(?196451->bool)->bool) (s':?196451->bool))
-      ==> (!(u:?196451->bool).
-               (?(u':?196451->bool).
-                    (P:(?196451->bool)->bool) (u':?196451->bool) /\
-                    (u:?196451->bool) INTER (u':?196451->bool) =
-                    (s:?196451->bool))
-               ==> (?(u':?196451->bool).
-                        (Q:(?196451->bool)->bool) (u':?196451->bool) /\
-                        (u:?196451->bool) INTER (u':?196451->bool) =
-                        (s:?196451->bool))) [2] by MESON_TAC [];
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [relative_to]),2;
+  ("@binding:Multivariate/misc.ml:1401:4:RELATIVE_TO_MONO:0", {miz|parameter s be ?205032->bool;
+forall P Q.
+    (forall s. P s ==> Q s)
+    ==> (forall u. (P relative_to u) s ==> (Q relative_to u) s) by (REWRITE_TAC [relative_to] THEN MESON_TAC []);
 |miz}));;
 
 let RELATIVE_TO_SUBSET_INC = Miz3_inline.prove

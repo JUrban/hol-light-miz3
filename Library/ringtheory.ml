@@ -68,7 +68,7 @@ let ring_mul = new_definition
 let ring_sub = new_definition
  `ring_sub r x y = ring_add r x (ring_neg r y)`;;
 
-let RINGS_EQ = prove
+let RINGS_EQ = Miz3_inline.prove
  (`!r r':A ring.
         r = r' <=>
         ring_carrier r = ring_carrier r' /\
@@ -77,114 +77,252 @@ let RINGS_EQ = prove
         ring_neg r = ring_neg r' /\
         ring_add r = ring_add r' /\
         ring_mul r = ring_mul r'`,
-  REWRITE_TAC[GSYM PAIR_EQ] THEN
-  REWRITE_TAC[ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul] THEN
-  MESON_TAC[CONJUNCT1 ring_tybij]);;
+  ("@binding:Library/ringtheory.ml:71:4:RINGS_EQ:0", {miz|!(r:(A)ring) r'. (r = r' <=>
+ring_carrier r = ring_carrier r' /\
+ring_0 r = ring_0 r' /\
+ring_1 r = ring_1 r' /\
+ring_neg r = ring_neg r' /\
+ring_add r = ring_add r' /\
+ring_mul r = ring_mul r')
+proof
+  forall (r :(A)ring) r'.
+      (r :(A)ring) = r' <=>
+      ring_carrier (r :(A)ring),
+      ring_0 (r :(A)ring),
+      ring_1 (r :(A)ring),
+      ring_neg (r :(A)ring),
+      ring_add (r :(A)ring),
+      ring_mul (r :(A)ring) =
+      ring_carrier r',
+      ring_0 r',
+      ring_1 r',
+      ring_neg r',
+      ring_add r',
+      ring_mul r' [sufficient] by (REWRITE_TAC [ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul] THEN MESON_TAC [CONJUNCT1 ring_tybij]);
+qed by REWRITE_TAC [GSYM PAIR_EQ], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Ring properties and other elementary consequences.                        *)
 (* ------------------------------------------------------------------------- *)
 
-let RING_PROPERTIES = MATCH_MP
-  (MESON[] `(!x. f(g x) = x) /\ (!y. P y <=> g(f y) = y) ==> !x. P(g x)`)
-  ring_tybij;;
+let RING_PROPERTIES = (Miz3_inline.theorem "@binding:Library/ringtheory.ml:88:4:RING_PROPERTIES:0" {miz|!(a:(A)ring). (FST (SND (ring_operations a)) IN FST (ring_operations a) /\
+FST (SND (SND (ring_operations a))) IN FST (ring_operations a) /\
+(forall x.
+     x IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (ring_operations a)))) x IN
+         FST (ring_operations a)) /\
+(forall x y.
+     x IN FST (ring_operations a) /\ y IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (SND (ring_operations a))))) x y IN
+         FST (ring_operations a)) /\
+(forall x y.
+     x IN FST (ring_operations a) /\ y IN FST (ring_operations a)
+     ==> SND (SND (SND (SND (SND (ring_operations a))))) x y IN
+         FST (ring_operations a)) /\
+(forall x y.
+     x IN FST (ring_operations a) /\ y IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (SND (ring_operations a))))) x y =
+         FST (SND (SND (SND (SND (ring_operations a))))) y x) /\
+(forall x y z.
+     x IN FST (ring_operations a) /\
+     y IN FST (ring_operations a) /\
+     z IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (SND (ring_operations a))))) x
+         (FST (SND (SND (SND (SND (ring_operations a))))) y z) =
+         FST (SND (SND (SND (SND (ring_operations a)))))
+         (FST (SND (SND (SND (SND (ring_operations a))))) x y)
+         z) /\
+(forall x.
+     x IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (SND (ring_operations a)))))
+         (FST (SND (ring_operations a)))
+         x =
+         x) /\
+(forall x.
+     x IN FST (ring_operations a)
+     ==> FST (SND (SND (SND (SND (ring_operations a)))))
+         (FST (SND (SND (SND (ring_operations a)))) x)
+         x =
+         FST (SND (ring_operations a))) /\
+(forall x y.
+     x IN FST (ring_operations a) /\ y IN FST (ring_operations a)
+     ==> SND (SND (SND (SND (SND (ring_operations a))))) x y =
+         SND (SND (SND (SND (SND (ring_operations a))))) y x) /\
+(forall x y z.
+     x IN FST (ring_operations a) /\
+     y IN FST (ring_operations a) /\
+     z IN FST (ring_operations a)
+     ==> SND (SND (SND (SND (SND (ring_operations a))))) x
+         (SND (SND (SND (SND (SND (ring_operations a))))) y z) =
+         SND (SND (SND (SND (SND (ring_operations a)))))
+         (SND (SND (SND (SND (SND (ring_operations a))))) x y)
+         z) /\
+(forall x.
+     x IN FST (ring_operations a)
+     ==> SND (SND (SND (SND (SND (ring_operations a)))))
+         (FST (SND (SND (ring_operations a))))
+         x =
+         x) /\
+(forall x y z.
+     x IN FST (ring_operations a) /\
+     y IN FST (ring_operations a) /\
+     z IN FST (ring_operations a)
+     ==> SND (SND (SND (SND (SND (ring_operations a))))) x
+         (FST (SND (SND (SND (SND (ring_operations a))))) y z) =
+         FST (SND (SND (SND (SND (ring_operations a)))))
+         (SND (SND (SND (SND (SND (ring_operations a))))) x y)
+         (SND (SND (SND (SND (SND (ring_operations a))))) x z))) by MATCH_MP
+  (MESON []
+     `(!x. f(g x) = x) /\ (!y. P y <=> g(f y) = y) ==> !x. P(g x)`)
+  ring_tybij;
+|miz});;
 
-let RING_0 = prove
+let RING_0 = Miz3_inline.prove
  (`!r:A ring. ring_0 r IN ring_carrier r`,
-  REWRITE_TAC[ring_carrier; ring_0] THEN MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:92:4:RING_0:0", {miz|!(r:(A)ring). (ring_0 r IN ring_carrier r) by (REWRITE_TAC [ring_carrier; ring_0] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_1 = prove
+let RING_1 = Miz3_inline.prove
  (`!r:A ring. ring_1 r IN ring_carrier r`,
-  REWRITE_TAC[ring_carrier; ring_1] THEN MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:96:4:RING_1:0", {miz|!(r:(A)ring). (ring_1 r IN ring_carrier r) by (REWRITE_TAC [ring_carrier; ring_1] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_NEG = prove
+let RING_NEG = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_neg r x IN ring_carrier r`,
-  REWRITE_TAC[ring_neg; ring_carrier] THEN MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:100:4:RING_NEG:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_neg r x IN ring_carrier r) by (REWRITE_TAC [ring_neg; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD = prove
+let RING_ADD = Miz3_inline.prove
  (`!r x y:A. x IN ring_carrier r /\ y IN ring_carrier r
              ==> ring_add r x y IN ring_carrier r`,
-  REWRITE_TAC[ring_add; ring_carrier] THEN MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:104:4:RING_ADD:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_add r x y IN ring_carrier r) by (REWRITE_TAC [ring_add; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_SUB = prove
+let RING_SUB = Miz3_inline.prove
  (`!r x y:A. x IN ring_carrier r /\ y IN ring_carrier r
              ==> ring_sub r x y IN ring_carrier r`,
-  SIMP_TAC[ring_sub; RING_ADD; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:109:4:RING_SUB:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_sub r x y IN ring_carrier r) by SIMP_TAC [ring_sub; RING_ADD; RING_NEG];
+|miz}));;
 
-let RING_MUL = prove
+let RING_MUL = Miz3_inline.prove
  (`!r x y:A. x IN ring_carrier r /\ y IN ring_carrier r
              ==> ring_mul r x y IN ring_carrier r`,
-  REWRITE_TAC[ring_mul; ring_carrier] THEN MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:114:4:RING_MUL:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_mul r x y IN ring_carrier r) by (REWRITE_TAC [ring_mul; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_SYM = prove
+let RING_ADD_SYM = Miz3_inline.prove
  (`!r x y:A. x IN ring_carrier r /\ y IN ring_carrier r
              ==> ring_add r x y = ring_add r y x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_add; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:119:4:RING_ADD_SYM:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_add r x y = ring_add r y x)
+proof
+  let r be (A)ring;
+  let x y be A;
+qed by (REWRITE_TAC [ring_add; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_MUL_SYM = prove
+let RING_MUL_SYM = Miz3_inline.prove
  (`!r x y:A. x IN ring_carrier r /\ y IN ring_carrier r
              ==> ring_mul r x y = ring_mul r y x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_mul; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:125:4:RING_MUL_SYM:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> ring_mul r x y = ring_mul r y x)
+proof
+  let r be (A)ring;
+  let x y be A;
+qed by (REWRITE_TAC [ring_mul; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_ASSOC = prove
+let RING_ADD_ASSOC = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> ring_add r x (ring_add r y z) = ring_add r (ring_add r x y) z`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_add; ring_0; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:131:4:RING_ADD_ASSOC:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_add r x (ring_add r y z) = ring_add r (ring_add r x y) z)
+proof
+  let r be (A)ring;
+  let x y z be A;
+qed by (REWRITE_TAC [ring_add; ring_0; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_MUL_ASSOC = prove
+let RING_MUL_ASSOC = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> ring_mul r x (ring_mul r y z) = ring_mul r (ring_mul r x y) z`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_mul; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:138:4:RING_MUL_ASSOC:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_mul r x (ring_mul r y z) = ring_mul r (ring_mul r x y) z)
+proof
+  let r be (A)ring;
+  let x y z be A;
+qed by (REWRITE_TAC [ring_mul; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_LDISTRIB = prove
+let RING_ADD_LDISTRIB = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==>  ring_mul r x (ring_add r y z) =
              ring_add r (ring_mul r x y) (ring_mul r x z)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_add; ring_mul; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:145:4:RING_ADD_LDISTRIB:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_mul r x (ring_add r y z) =
+    ring_add r (ring_mul r x y) (ring_mul r x z))
+proof
+  let r be (A)ring;
+  let x y z be A;
+qed by (REWRITE_TAC [ring_add; ring_mul; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_RDISTRIB = prove
+let RING_ADD_RDISTRIB = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> ring_mul r (ring_add r x y) z =
             ring_add r (ring_mul r x z) (ring_mul r y z)`,
-  MESON_TAC[RING_MUL_SYM; RING_ADD; RING_ADD_LDISTRIB]);;
+  ("@binding:Library/ringtheory.ml:153:4:RING_ADD_RDISTRIB:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> ring_mul r (ring_add r x y) z =
+    ring_add r (ring_mul r x z) (ring_mul r y z)) by MESON_TAC [RING_MUL_SYM; RING_ADD; RING_ADD_LDISTRIB];
+|miz}));;
 
-let RING_ADD_LZERO = prove
+let RING_ADD_LZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_add r (ring_0 r) x = x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_add; ring_0; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:160:4:RING_ADD_LZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_add r (ring_0 r) x = x)
+proof
+  let r be (A)ring;
+  let x be A;
+qed by (REWRITE_TAC [ring_add; ring_0; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_RZERO = prove
+let RING_ADD_RZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_add r x (ring_0 r) = x`,
-  MESON_TAC[RING_ADD_SYM; RING_0; RING_ADD_LZERO]);;
+  ("@binding:Library/ringtheory.ml:165:4:RING_ADD_RZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_add r x (ring_0 r) = x) by MESON_TAC [RING_ADD_SYM; RING_0; RING_ADD_LZERO];
+|miz}));;
 
-let RING_MUL_LID = prove
+let RING_MUL_LID = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_mul r (ring_1 r) x = x`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_mul; ring_1; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:169:4:RING_MUL_LID:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_mul r (ring_1 r) x = x)
+proof
+  let r be (A)ring;
+  let x be A;
+qed by (REWRITE_TAC [ring_mul; ring_1; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_MUL_RID = prove
+let RING_MUL_RID = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_mul r x (ring_1 r) = x`,
-  MESON_TAC[RING_MUL_SYM; RING_1; RING_MUL_LID]);;
+  ("@binding:Library/ringtheory.ml:174:4:RING_MUL_RID:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_mul r x (ring_1 r) = x) by MESON_TAC [RING_MUL_SYM; RING_1; RING_MUL_LID];
+|miz}));;
 
-let RING_ADD_LNEG = prove
+let RING_ADD_LNEG = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_add r (ring_neg r x) x = ring_0 r`,
-  REWRITE_TAC[ring_add; ring_neg; ring_0; ring_carrier] THEN
-  MESON_TAC[RING_PROPERTIES]);;
+  ("@binding:Library/ringtheory.ml:178:4:RING_ADD_LNEG:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_add r (ring_neg r x) x = ring_0 r) by (REWRITE_TAC [ring_add; ring_neg; ring_0; ring_carrier] THEN MESON_TAC [RING_PROPERTIES]);
+|miz}));;
 
-let RING_ADD_RNEG = prove
+let RING_ADD_RNEG = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_add r x (ring_neg r x) = ring_0 r`,
-  MESON_TAC[RING_ADD_SYM; RING_NEG; RING_ADD_LNEG]);;
+  ("@binding:Library/ringtheory.ml:183:4:RING_ADD_RNEG:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_add r x (ring_neg r x) = ring_0 r) by MESON_TAC [RING_ADD_SYM; RING_NEG; RING_ADD_LNEG];
+|miz}));;
 
-let RING_ADD_AC = prove
+let RING_ADD_AC = Miz3_inline.prove
  (`!r:A ring.
         (!x y. x IN ring_carrier r /\ y IN ring_carrier r
                ==> ring_add r x y = ring_add r y x) /\
@@ -196,9 +334,18 @@ let RING_ADD_AC = prove
                  z IN ring_carrier r
                  ==> ring_add r x (ring_add r y z) =
                      ring_add r y (ring_add r x z))`,
-  MESON_TAC[RING_ADD_SYM; RING_ADD_ASSOC; RING_ADD]);;
+  ("@binding:Library/ringtheory.ml:187:4:RING_ADD_AC:0", {miz|!(r:(A)ring). ((forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r
+     ==> ring_add r x y = ring_add r y x) /\
+(forall x y z.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+     ==> ring_add r (ring_add r x y) z = ring_add r x (ring_add r y z)) /\
+(forall x y z.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+     ==> ring_add r x (ring_add r y z) = ring_add r y (ring_add r x z))) by MESON_TAC [RING_ADD_SYM; RING_ADD_ASSOC; RING_ADD];
+|miz}));;
 
-let RING_MUL_AC = prove
+let RING_MUL_AC = Miz3_inline.prove
  (`!r:A ring.
         (!x y. x IN ring_carrier r /\ y IN ring_carrier r
                ==> ring_mul r x y = ring_mul r y x) /\
@@ -210,113 +357,178 @@ let RING_MUL_AC = prove
                  z IN ring_carrier r
                  ==> ring_mul r x (ring_mul r y z) =
                      ring_mul r y (ring_mul r x z))`,
-  MESON_TAC[RING_MUL_SYM; RING_MUL_ASSOC; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:201:4:RING_MUL_AC:0", {miz|!(r:(A)ring). ((forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r
+     ==> ring_mul r x y = ring_mul r y x) /\
+(forall x y z.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+     ==> ring_mul r (ring_mul r x y) z = ring_mul r x (ring_mul r y z)) /\
+(forall x y z.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+     ==> ring_mul r x (ring_mul r y z) = ring_mul r y (ring_mul r x z))) by MESON_TAC [RING_MUL_SYM; RING_MUL_ASSOC; RING_MUL];
+|miz}));;
 
-let RING_ADD_LCANCEL = prove
+let RING_ADD_LCANCEL = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> (ring_add r x y = ring_add r x z <=> y = z)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THENL [ALL_TAC; MESON_TAC[]] THEN
-  DISCH_THEN(MP_TAC o AP_TERM `\y:A. ring_add r (ring_neg r x) y`) THEN
-  ASM_SIMP_TAC[RING_ADD_ASSOC; RING_NEG; RING_ADD_LNEG; RING_ADD_LZERO]);;
+  ("@binding:Library/ringtheory.ml:215:4:RING_ADD_LCANCEL:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> (ring_add r x y = ring_add r x z <=> y = z))
+proof
+  let r be (A)ring;
+  let x y z be A;
+  assume x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r [hyp];
+  ring_add r x y = ring_add r x z ==> y = z [forward]
+  proof
+    (\y. ring_add r (ring_neg r x) y) (ring_add r x y) =
+    (\y. ring_add r (ring_neg r x) y) (ring_add r x z)
+    ==> y = z [sufficient] by ASM_SIMP_TAC [RING_ADD_ASSOC; RING_NEG; RING_ADD_LNEG; RING_ADD_LZERO], hyp;
+  qed by DISCH_THEN
+    ((o) MP_TAC (AP_TERM `\y:A. ring_add r (ring_neg r x) y`)), hyp, sufficient;
+  y = z ==> ring_add r x y = ring_add r x z [backward] by MESON_TAC [], hyp;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_ADD_RCANCEL = prove
+let RING_ADD_RCANCEL = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
         ==> (ring_add r x z = ring_add r y z <=> x = y)`,
-  MESON_TAC[RING_ADD_SYM; RING_ADD_LCANCEL]);;
+  ("@binding:Library/ringtheory.ml:223:4:RING_ADD_RCANCEL:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r
+==> (ring_add r x z = ring_add r y z <=> x = y)) by MESON_TAC [RING_ADD_SYM; RING_ADD_LCANCEL];
+|miz}));;
 
-let RING_ADD_LCANCEL_IMP = prove
+let RING_ADD_LCANCEL_IMP = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r /\
         ring_add r x y = ring_add r x z
         ==> y = z`,
-  MESON_TAC[RING_ADD_LCANCEL]);;
+  ("@binding:Library/ringtheory.ml:229:4:RING_ADD_LCANCEL_IMP:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\
+y IN ring_carrier r /\
+z IN ring_carrier r /\
+ring_add r x y = ring_add r x z
+==> y = z) by MESON_TAC [RING_ADD_LCANCEL];
+|miz}));;
 
-let RING_ADD_RCANCEL_IMP = prove
+let RING_ADD_RCANCEL_IMP = Miz3_inline.prove
  (`!r x y z:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ z IN ring_carrier r /\
         ring_add r x z = ring_add r y z
         ==> x = y`,
-  MESON_TAC[RING_ADD_RCANCEL]);;
+  ("@binding:Library/ringtheory.ml:236:4:RING_ADD_RCANCEL_IMP:0", {miz|!(r:(A)ring) x y z. (x IN ring_carrier r /\
+y IN ring_carrier r /\
+z IN ring_carrier r /\
+ring_add r x z = ring_add r y z
+==> x = y) by MESON_TAC [RING_ADD_RCANCEL];
+|miz}));;
 
-let RING_ADD_EQ_RIGHT = prove
+let RING_ADD_EQ_RIGHT = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_add r x y = y <=> x = ring_0 r)`,
-  MESON_TAC[RING_ADD_RCANCEL; RING_NEG; RING_0; RING_ADD_LZERO]);;
+  ("@binding:Library/ringtheory.ml:243:4:RING_ADD_EQ_RIGHT:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_add r x y = y <=> x = ring_0 r)) by MESON_TAC [RING_ADD_RCANCEL; RING_NEG; RING_0; RING_ADD_LZERO];
+|miz}));;
 
-let RING_ADD_EQ_LEFT = prove
+let RING_ADD_EQ_LEFT = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_add r x y = x <=> y = ring_0 r)`,
-  MESON_TAC[RING_ADD_EQ_RIGHT; RING_ADD_SYM]);;
+  ("@binding:Library/ringtheory.ml:249:4:RING_ADD_EQ_LEFT:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_add r x y = x <=> y = ring_0 r)) by MESON_TAC [RING_ADD_EQ_RIGHT; RING_ADD_SYM];
+|miz}));;
 
-let RING_LZERO_UNIQUE = prove
+let RING_LZERO_UNIQUE = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = y
         ==> x = ring_0 r`,
-  MESON_TAC[RING_ADD_EQ_RIGHT]);;
+  ("@binding:Library/ringtheory.ml:255:4:RING_LZERO_UNIQUE:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = y
+==> x = ring_0 r) by MESON_TAC [RING_ADD_EQ_RIGHT];
+|miz}));;
 
-let RING_RZERO_UNIQUE = prove
+let RING_RZERO_UNIQUE = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = x
         ==> y = ring_0 r`,
-  MESON_TAC[RING_ADD_EQ_LEFT]);;
+  ("@binding:Library/ringtheory.ml:261:4:RING_RZERO_UNIQUE:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = x
+==> y = ring_0 r) by MESON_TAC [RING_ADD_EQ_LEFT];
+|miz}));;
 
-let RING_ADD_EQ_0 = prove
+let RING_ADD_EQ_0 = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_add r x y = ring_0 r <=> ring_neg r x = y)`,
-  MESON_TAC[RING_ADD_LCANCEL; RING_NEG; RING_0; RING_ADD_RNEG]);;
+  ("@binding:Library/ringtheory.ml:267:4:RING_ADD_EQ_0:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_add r x y = ring_0 r <=> ring_neg r x = y)) by MESON_TAC [RING_ADD_LCANCEL; RING_NEG; RING_0; RING_ADD_RNEG];
+|miz}));;
 
-let RING_LNEG_UNIQUE = prove
+let RING_LNEG_UNIQUE = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = ring_0 r
         ==> ring_neg r x = y`,
-  MESON_TAC[RING_ADD_EQ_0]);;
+  ("@binding:Library/ringtheory.ml:273:4:RING_LNEG_UNIQUE:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = ring_0 r
+==> ring_neg r x = y) by MESON_TAC [RING_ADD_EQ_0];
+|miz}));;
 
-let RING_RNEG_UNIQUE = prove
+let RING_RNEG_UNIQUE = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = ring_0 r
         ==> ring_neg r y = x`,
-  MESON_TAC[RING_ADD_EQ_0; RING_ADD_SYM]);;
+  ("@binding:Library/ringtheory.ml:279:4:RING_RNEG_UNIQUE:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r /\ ring_add r x y = ring_0 r
+==> ring_neg r y = x) by MESON_TAC [RING_ADD_EQ_0; RING_ADD_SYM];
+|miz}));;
 
-let RING_NEG_NEG = prove
+let RING_NEG_NEG = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_neg r (ring_neg r x) = x`,
-  ASM_MESON_TAC[RING_LNEG_UNIQUE; RING_NEG; RING_ADD_LNEG]);;
+  ("@binding:Library/ringtheory.ml:285:4:RING_NEG_NEG:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_neg r (ring_neg r x) = x) by ASM_MESON_TAC [RING_LNEG_UNIQUE; RING_NEG; RING_ADD_LNEG];
+|miz}));;
 
-let RING_NEG_EQ_SWAP = prove
+let RING_NEG_EQ_SWAP = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_neg r x = y <=> ring_neg r y = x)`,
-  MESON_TAC[RING_NEG_NEG]);;
+  ("@binding:Library/ringtheory.ml:289:4:RING_NEG_EQ_SWAP:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_neg r x = y <=> ring_neg r y = x)) by MESON_TAC [RING_NEG_NEG];
+|miz}));;
 
-let RING_NEG_EQ = prove
+let RING_NEG_EQ = Miz3_inline.prove
  (`!r x y:A.
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_neg r x = ring_neg r y <=> x = y)`,
-  MESON_TAC[RING_NEG_NEG]);;
+  ("@binding:Library/ringtheory.ml:295:4:RING_NEG_EQ:0", {miz|!(r:(A)ring) x y. (x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_neg r x = ring_neg r y <=> x = y)) by MESON_TAC [RING_NEG_NEG];
+|miz}));;
 
-let RING_NEG_0 = prove
+let RING_NEG_0 = Miz3_inline.prove
  (`!r:A ring. ring_neg r (ring_0 r) = ring_0 r`,
-  MESON_TAC[RING_LNEG_UNIQUE; RING_0; RING_ADD_RZERO]);;
+  ("@binding:Library/ringtheory.ml:301:4:RING_NEG_0:0", {miz|!(r:(A)ring). (ring_neg r (ring_0 r) = ring_0 r) by MESON_TAC [RING_LNEG_UNIQUE; RING_0; RING_ADD_RZERO];
+|miz}));;
 
-let RING_NEG_EQ_0 = prove
+let RING_NEG_EQ_0 = Miz3_inline.prove
  (`!r x:A.
         x IN ring_carrier r
         ==> (ring_neg r x = ring_0 r <=> x = ring_0 r)`,
-  MESON_TAC[RING_NEG_NEG; RING_NEG_0]);;
+  ("@binding:Library/ringtheory.ml:305:4:RING_NEG_EQ_0:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> (ring_neg r x = ring_0 r <=> x = ring_0 r)) by MESON_TAC [RING_NEG_NEG; RING_NEG_0];
+|miz}));;
 
-let RING_MUL_LZERO = prove
+let RING_MUL_LZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_mul r (ring_0 r) x = ring_0 r`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC(MESON[RING_LZERO_UNIQUE]
-   `(x:A) IN ring_carrier r /\ ring_add r x x = x ==> x = ring_0 r`) THEN
-  ASM_SIMP_TAC[GSYM RING_ADD_RDISTRIB; RING_0; RING_MUL; RING_ADD_LZERO]);;
+  ("@binding:Library/ringtheory.ml:311:4:RING_MUL_LZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_mul r (ring_0 r) x = ring_0 r)
+proof
+  let r be (A)ring;
+  let x be A;
+  assume x IN ring_carrier r [hyp];
+  ring_mul r (ring_0 r) x IN ring_carrier r /\
+  ring_add r (ring_mul r (ring_0 r) x) (ring_mul r (ring_0 r) x) =
+  ring_mul r (ring_0 r) x [sufficient] by ASM_SIMP_TAC [GSYM RING_ADD_RDISTRIB; RING_0; RING_MUL; RING_ADD_LZERO], hyp;
+qed by MATCH_MP_TAC
+  (MESON [RING_LZERO_UNIQUE]
+     `(x:A) IN ring_carrier r /\ ring_add r x x = x ==> x = ring_0 r`), sufficient;
+|miz}));;
 
-let RING_MUL_RZERO = prove
+let RING_MUL_RZERO = Miz3_inline.prove
  (`!r x:A. x IN ring_carrier r ==> ring_mul r x (ring_0 r) = ring_0 r`,
-  MESON_TAC[RING_MUL_LZERO; RING_MUL_SYM; RING_0]);;
+  ("@binding:Library/ringtheory.ml:317:4:RING_MUL_RZERO:0", {miz|!(r:(A)ring) x. (x IN ring_carrier r ==> ring_mul r x (ring_0 r) = ring_0 r) by MESON_TAC [RING_MUL_LZERO; RING_MUL_SYM; RING_0];
+|miz}));;
 
 let RING_MUL_LNEG = prove
  (`!r x y:A.

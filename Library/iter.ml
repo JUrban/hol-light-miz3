@@ -11,291 +11,95 @@ let ITER = define
 let ITER_POINTLESS = Miz3_inline.prove
   (`(!f. ITER 0 f = I) /\
     (!f n. ITER (SUC n) f = f o ITER n f)`,
-   ("@binding:Library/iter.ml:11:4:ITER_POINTLESS:0", {miz|(!(f:?154657->?154657).
-     (ITER:num->(?154657->?154657)->?154657->?154657) 0
-     (f:?154657->?154657) =
-     (I:?154657->?154657)) /\
-(!(f:?154680->?154680) (n:num).
-     (ITER:num->(?154680->?154680)->?154680->?154680)
-     ((SUC:num->num) (n:num))
-     (f:?154680->?154680) =
-     (f:?154680->?154680) o
-     (ITER:num->(?154680->?154680)->?154680->?154680) (n:num)
-     (f:?154680->?154680)) [1] by REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; ITER];
+   ("@binding:Library/iter.ml:11:4:ITER_POINTLESS:0", {miz|(forall (f :?173407->?173407). ITER 0 (f :?173407->?173407) = I) /\
+(forall (f :?173430->?173430) n.
+     ITER (SUC n) (f :?173430->?173430) =
+     (f :?173430->?173430) o ITER n (f :?173430->?173430)) by REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; ITER];
 |miz}));;
 
 let ITER_ALT = Miz3_inline.prove
   (`(!f x. ITER 0 f x = x) /\
     (!f n x. ITER (SUC n) f x = ITER n f (f x))`,
-   ("@binding:Library/iter.ml:16:4:ITER_ALT:0", {miz|(!(f:?154692->?154692) (x:?154692).
-     (ITER:num->(?154692->?154692)->?154692->?154692) 0
-     (f:?154692->?154692)
-     (x:?154692) =
-     (x:?154692)) /\
-(!(f:?154723->?154723) (n:num) (x:?154723).
-     (ITER:num->(?154723->?154723)->?154723->?154723)
-     ((SUC:num->num) (n:num))
-     (f:?154723->?154723)
-     (x:?154723) =
-     (ITER:num->(?154723->?154723)->?154723->?154723) (n:num)
-     (f:?154723->?154723)
-     ((f:?154723->?154723) (x:?154723))) [1]
+   ("@binding:Library/iter.ml:16:4:ITER_ALT:0", {miz|(forall (f :?173442->?173442) x. ITER 0 (f :?173442->?173442) x = x) /\
+(forall (f :?173473->?173473) n x.
+     ITER (SUC n) (f :?173473->?173473) x =
+     ITER n (f :?173473->?173473) ((f :?173473->?173473) x))
 proof
-  !(f:?154723->?154723) (n:num) (x:?154723).
-      (f:?154723->?154723)
-      ((ITER:num->(?154723->?154723)->?154723->?154723) (n:num)
-       (f:?154723->?154723)
-      (x:?154723)) =
-      (ITER:num->(?154723->?154723)->?154723->?154723) (n:num)
-      (f:?154723->?154723)
-      ((f:?154723->?154723) (x:?154723)) [2]
+  forall (f :?173473->?173473) n x.
+      (f :?173473->?173473) (ITER n (f :?173473->?173473) x) =
+      ITER n (f :?173473->?173473) ((f :?173473->?173473) x) [sufficient]
   proof
-    let f be ?154723->?154723;
-    !(x:?154723).
-        (f:?154723->?154723)
-        ((ITER:num->(?154723->?154723)->?154723->?154723) 0
-         (f:?154723->?154723)
-        (x:?154723)) =
-        (ITER:num->(?154723->?154723)->?154723->?154723) 0
-        (f:?154723->?154723)
-        ((f:?154723->?154723) (x:?154723)) [3] by ASM_REWRITE_TAC [ITER];
-    !(n:num).
-        (!(x:?154723).
-             (f:?154723->?154723)
-             ((ITER:num->(?154723->?154723)->?154723->?154723) (n:num)
-              (f:?154723->?154723)
-             (x:?154723)) =
-             (ITER:num->(?154723->?154723)->?154723->?154723) (n:num)
-             (f:?154723->?154723)
-             ((f:?154723->?154723) (x:?154723)))
-        ==> (!(x:?154723).
-                 (f:?154723->?154723)
-                 ((ITER:num->(?154723->?154723)->?154723->?154723)
-                  ((SUC:num->num) (n:num))
-                  (f:?154723->?154723)
-                 (x:?154723)) =
-                 (ITER:num->(?154723->?154723)->?154723->?154723)
-                 ((SUC:num->num) (n:num))
-                 (f:?154723->?154723)
-                 ((f:?154723->?154723) (x:?154723))) [4]
-    proof
+    let f be ?173473->?173473;
+    forall x. f (ITER 0 f x) = ITER 0 f (f x) [base] by ASM_REWRITE_TAC [ITER];
+    now [step]
       let n be num;
-      assume !(x:?154723).
-                 (f:?154723->?154723)
-                 ((ITER:num->(?154723->?154723)->?154723->?154723)
-                  (n:num)
-                  (f:?154723->?154723)
-                 (x:?154723)) =
-                 (ITER:num->(?154723->?154723)->?154723->?154723)
-                 (n:num)
-                 (f:?154723->?154723)
-                 ((f:?154723->?154723) (x:?154723)) [5];
-    qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ITER]),5;
-  qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),3,4;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ITER]),2;
+      assume forall x. f (ITER n f x) = ITER n f (f x) [hyp];
+      thus forall x. f (ITER (SUC n) f x) = ITER (SUC n) f (f x) by ASM_REWRITE_TAC [ITER], hyp;
+    end;
+  qed by INDUCT_TAC, base, step;
+qed by REWRITE_TAC [ITER], sufficient;
 |miz}));;
 
 let ITER_ALT_POINTLESS = Miz3_inline.prove
   (`(!f. ITER 0 f = I) /\
     (!f n. ITER (SUC n) f = ITER n f o f)`,
-   ("@binding:Library/iter.ml:22:4:ITER_ALT_POINTLESS:0", {miz|(!(f:?154737->?154737).
-     (ITER:num->(?154737->?154737)->?154737->?154737) 0
-     (f:?154737->?154737) =
-     (I:?154737->?154737)) /\
-(!(f:?154760->?154760) (n:num).
-     (ITER:num->(?154760->?154760)->?154760->?154760)
-     ((SUC:num->num) (n:num))
-     (f:?154760->?154760) =
-     (ITER:num->(?154760->?154760)->?154760->?154760) (n:num)
-     (f:?154760->?154760) o
-     (f:?154760->?154760)) [1] by REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; ITER_ALT];
+   ("@binding:Library/iter.ml:22:4:ITER_ALT_POINTLESS:0", {miz|(forall (f :?173487->?173487). ITER 0 (f :?173487->?173487) = I) /\
+(forall (f :?173510->?173510) n.
+     ITER (SUC n) (f :?173510->?173510) =
+     ITER n (f :?173510->?173510) o (f :?173510->?173510)) by REWRITE_TAC [FUN_EQ_THM; I_THM; o_THM; ITER_ALT];
 |miz}));;
 
 let ITER_1 = Miz3_inline.prove
  (`!f x. ITER 1 f x = f x`,
-  ("@binding:Library/iter.ml:27:4:ITER_1:0", {miz|!(f:?154778->?154778) (x:?154778).
-    (ITER:num->(?154778->?154778)->?154778->?154778) 1
-    (f:?154778->?154778)
-    (x:?154778) =
-    (f:?154778->?154778) (x:?154778) [1] by REWRITE_TAC [num_CONV (parse_term "1"); ITER];
+  ("@binding:Library/iter.ml:27:4:ITER_1:0", {miz|!(f:?173528->?173528) x. (ITER 1 f x = f x) by REWRITE_TAC [num_CONV `1`; ITER];
 |miz}));;
 
 let ITER_ADD = Miz3_inline.prove
   (`!f n m x. ITER n f (ITER m f x) = ITER (n + m) f x`,
-   ("@binding:Library/iter.ml:31:4:ITER_ADD:0", {miz|!(f:?154796->?154796) (n:num) (m:num) (x:?154796).
-    (ITER:num->(?154796->?154796)->?154796->?154796) (n:num)
-    (f:?154796->?154796)
-    ((ITER:num->(?154796->?154796)->?154796->?154796) (m:num)
-     (f:?154796->?154796)
-    (x:?154796)) =
-    (ITER:num->(?154796->?154796)->?154796->?154796)
-    ((n:num) + (m:num))
-    (f:?154796->?154796)
-    (x:?154796) [1]
+   ("@binding:Library/iter.ml:31:4:ITER_ADD:0", {miz|!(f:?173546->?173546) n m x. (ITER n f (ITER m f x) = ITER (n + m) f x)
 proof
-  let f be ?154796->?154796;
-  !(m:num) (x:?154796).
-      (ITER:num->(?154796->?154796)->?154796->?154796) 0
-      (f:?154796->?154796)
-      ((ITER:num->(?154796->?154796)->?154796->?154796) (m:num)
-       (f:?154796->?154796)
-      (x:?154796)) =
-      (ITER:num->(?154796->?154796)->?154796->?154796) (0 + (m:num))
-      (f:?154796->?154796)
-      (x:?154796) [2] by ASM_REWRITE_TAC [ITER; ADD];
-  !(n:num).
-      (!(m:num) (x:?154796).
-           (ITER:num->(?154796->?154796)->?154796->?154796) (n:num)
-           (f:?154796->?154796)
-           ((ITER:num->(?154796->?154796)->?154796->?154796) (m:num)
-            (f:?154796->?154796)
-           (x:?154796)) =
-           (ITER:num->(?154796->?154796)->?154796->?154796)
-           ((n:num) + (m:num))
-           (f:?154796->?154796)
-           (x:?154796))
-      ==> (!(m:num) (x:?154796).
-               (ITER:num->(?154796->?154796)->?154796->?154796)
-               ((SUC:num->num) (n:num))
-               (f:?154796->?154796)
-               ((ITER:num->(?154796->?154796)->?154796->?154796)
-                (m:num)
-                (f:?154796->?154796)
-               (x:?154796)) =
-               (ITER:num->(?154796->?154796)->?154796->?154796)
-               ((SUC:num->num) (n:num) + (m:num))
-               (f:?154796->?154796)
-               (x:?154796)) [3]
-  proof
+  let f be ?173546->?173546;
+  forall m x. ITER 0 f (ITER m f x) = ITER (0 + m) f x [base] by ASM_REWRITE_TAC [ITER; ADD];
+  now [step]
     let n be num;
-    assume !(m:num) (x:?154796).
-               (ITER:num->(?154796->?154796)->?154796->?154796) (n:num)
-               (f:?154796->?154796)
-               ((ITER:num->(?154796->?154796)->?154796->?154796)
-                (m:num)
-                (f:?154796->?154796)
-               (x:?154796)) =
-               (ITER:num->(?154796->?154796)->?154796->?154796)
-               ((n:num) + (m:num))
-               (f:?154796->?154796)
-               (x:?154796) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ITER; ADD]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume forall m x. ITER n f (ITER m f x) = ITER (n + m) f x [hyp];
+    thus forall m x. ITER (SUC n) f (ITER m f x) = ITER (SUC n + m) f x by ASM_REWRITE_TAC [ITER; ADD], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let ITER_ADD_POINTLESS = Miz3_inline.prove
  (`!m n. ITER (m + n) f = ITER m f o ITER n f`,
-  ("@binding:Library/iter.ml:35:4:ITER_ADD_POINTLESS:0", {miz|parameter f be ?154842->?154842;
-!(m:num) (n:num).
-    (ITER:num->(?154842->?154842)->?154842->?154842)
-    ((m:num) + (n:num))
-    (f:?154842->?154842) =
-    (ITER:num->(?154842->?154842)->?154842->?154842) (m:num)
-    (f:?154842->?154842) o
-    (ITER:num->(?154842->?154842)->?154842->?154842) (n:num)
-    (f:?154842->?154842) [1] by REWRITE_TAC [FUN_EQ_THM; o_THM; ITER_ADD];
+  ("@binding:Library/iter.ml:35:4:ITER_ADD_POINTLESS:0", {miz|parameter f be ?173592->?173592;
+forall m n. ITER (m + n) f = ITER m f o ITER n f by REWRITE_TAC [FUN_EQ_THM; o_THM; ITER_ADD];
 |miz}));;
 
 let ITER_MUL = Miz3_inline.prove
   (`!f n m x. ITER n (ITER m f) x = ITER (n * m) f x`,
-   ("@binding:Library/iter.ml:39:4:ITER_MUL:0", {miz|!(f:?154869->?154869) (n:num) (m:num) (x:?154869).
-    (ITER:num->(?154869->?154869)->?154869->?154869) (n:num)
-    ((ITER:num->(?154869->?154869)->?154869->?154869) (m:num)
-    (f:?154869->?154869))
-    (x:?154869) =
-    (ITER:num->(?154869->?154869)->?154869->?154869)
-    ((n:num) * (m:num))
-    (f:?154869->?154869)
-    (x:?154869) [1]
+   ("@binding:Library/iter.ml:39:4:ITER_MUL:0", {miz|!(f:?173619->?173619) n m x. (ITER n (ITER m f) x = ITER (n * m) f x)
 proof
-  let f be ?154869->?154869;
-  !(m:num) (x:?154869).
-      (ITER:num->(?154869->?154869)->?154869->?154869) 0
-      ((ITER:num->(?154869->?154869)->?154869->?154869) (m:num)
-      (f:?154869->?154869))
-      (x:?154869) =
-      (ITER:num->(?154869->?154869)->?154869->?154869) (0 * (m:num))
-      (f:?154869->?154869)
-      (x:?154869) [2] by ASM_REWRITE_TAC [ITER; MULT; ITER_ADD; ADD_AC];
-  !(n:num).
-      (!(m:num) (x:?154869).
-           (ITER:num->(?154869->?154869)->?154869->?154869) (n:num)
-           ((ITER:num->(?154869->?154869)->?154869->?154869) (m:num)
-           (f:?154869->?154869))
-           (x:?154869) =
-           (ITER:num->(?154869->?154869)->?154869->?154869)
-           ((n:num) * (m:num))
-           (f:?154869->?154869)
-           (x:?154869))
-      ==> (!(m:num) (x:?154869).
-               (ITER:num->(?154869->?154869)->?154869->?154869)
-               ((SUC:num->num) (n:num))
-               ((ITER:num->(?154869->?154869)->?154869->?154869)
-                (m:num)
-               (f:?154869->?154869))
-               (x:?154869) =
-               (ITER:num->(?154869->?154869)->?154869->?154869)
-               ((SUC:num->num) (n:num) * (m:num))
-               (f:?154869->?154869)
-               (x:?154869)) [3]
-  proof
+  let f be ?173619->?173619;
+  forall m x. ITER 0 (ITER m f) x = ITER (0 * m) f x [base] by ASM_REWRITE_TAC [ITER; MULT; ITER_ADD; ADD_AC];
+  now [step]
     let n be num;
-    assume !(m:num) (x:?154869).
-               (ITER:num->(?154869->?154869)->?154869->?154869) (n:num)
-               ((ITER:num->(?154869->?154869)->?154869->?154869)
-                (m:num)
-               (f:?154869->?154869))
-               (x:?154869) =
-               (ITER:num->(?154869->?154869)->?154869->?154869)
-               ((n:num) * (m:num))
-               (f:?154869->?154869)
-               (x:?154869) [4];
-  qed
-    by MIZ3_HOL_CONTEXT [""] (ASM_REWRITE_TAC [ITER; MULT; ITER_ADD; ADD_AC]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume forall m x. ITER n (ITER m f) x = ITER (n * m) f x [hyp];
+    thus forall m x. ITER (SUC n) (ITER m f) x = ITER (SUC n * m) f x by ASM_REWRITE_TAC [ITER; MULT; ITER_ADD; ADD_AC], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 let ITER_FIXPOINT = Miz3_inline.prove
   (`!f n x. f x = x ==> ITER n f x = x`,
-   ("@binding:Library/iter.ml:44:4:ITER_FIXPOINT:0", {miz|!(f:?154892->?154892) (n:num) (x:?154892).
-    (f:?154892->?154892) (x:?154892) = (x:?154892)
-    ==> (ITER:num->(?154892->?154892)->?154892->?154892) (n:num)
-        (f:?154892->?154892)
-        (x:?154892) =
-        (x:?154892) [1]
+   ("@binding:Library/iter.ml:44:4:ITER_FIXPOINT:0", {miz|!(f:?173642->?173642) n x. (f x = x ==> ITER n f x = x)
 proof
-  let f be ?154892->?154892;
-  !(x:?154892).
-      (f:?154892->?154892) (x:?154892) = (x:?154892)
-      ==> (ITER:num->(?154892->?154892)->?154892->?154892) 0
-          (f:?154892->?154892)
-          (x:?154892) =
-          (x:?154892) [2] by ASM_SIMP_TAC [ITER_ALT];
-  !(n:num).
-      (!(x:?154892).
-           (f:?154892->?154892) (x:?154892) = (x:?154892)
-           ==> (ITER:num->(?154892->?154892)->?154892->?154892) (n:num)
-               (f:?154892->?154892)
-               (x:?154892) =
-               (x:?154892))
-      ==> (!(x:?154892).
-               (f:?154892->?154892) (x:?154892) = (x:?154892)
-               ==> (ITER:num->(?154892->?154892)->?154892->?154892)
-                   ((SUC:num->num) (n:num))
-                   (f:?154892->?154892)
-                   (x:?154892) =
-                   (x:?154892)) [3]
-  proof
+  let f be ?173642->?173642;
+  forall x. f x = x ==> ITER 0 f x = x [base] by ASM_SIMP_TAC [ITER_ALT];
+  now [step]
     let n be num;
-    assume !(x:?154892).
-               (f:?154892->?154892) (x:?154892) = (x:?154892)
-               ==> (ITER:num->(?154892->?154892)->?154892->?154892)
-                   (n:num)
-                   (f:?154892->?154892)
-                   (x:?154892) =
-                   (x:?154892) [4];
-  qed by MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [ITER_ALT]),4;
-qed by MIZ3_HOL_BRANCHES [] 2 (INDUCT_TAC),2,3;
+    assume forall x. f x = x ==> ITER n f x = x [hyp];
+    thus forall x. f x = x ==> ITER (SUC n) f x = x by ASM_SIMP_TAC [ITER_ALT], hyp;
+  end;
+qed by INDUCT_TAC, base, step;
 |miz}));;
 
 (* ------------------------------------------------------------------------- *)

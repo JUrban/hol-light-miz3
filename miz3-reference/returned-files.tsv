@@ -32,7 +32,6 @@ Formal_ineqs/list/more_list.hl	80-checked-2851c78a75b1c8	Formal_ineqs/list/more_
 Formal_ineqs/trig/poly.hl	80-checked-d0f1422794e989-stated	Formal_ineqs/trig/poly.hl	991356e396ce190415b202c8f87520971ebcd600bb557dfbd7129566b6350c60	completed
 Jordan/jordan_curve_theorem.ml	80-checked-8a36ebb51d18d7-stated	Jordan/make.ml	809f23945c6695c4ed937cc9a5f87bbe2fe794a51007ee363eae14b3cd4e1f57	completed
 LP_arith/make.ml	80-checked-78755b84438b00	LP_arith/make.ml	8a27285c06e30c9826d4b2ec6f123ae7fab23bd964ee6125a8ea367fe6933909	completed
-Library/floor.ml	80-checked-0df6b49ee4e264-ec30557777	Library/integer.ml|Library/floor.ml	c3cb95f94b71849ffc4e31a554fe9f66727c46f3a7d7579e4bbcd70fbf9f4983	completed
 Library/integer.ml	80-checked-0df6b49ee4e264-ec30557777	Library/integer.ml|Library/floor.ml	9c1f47dde5f5e6eb4e32ce81e95ceeb8044f3201fb3bc142e78a3d6e716fe06e	completed
 Library/poly.ml	public-9676d63e-1-poly	Library/poly.ml	b9f17fce45c78f1dd9557a0fc7b0d2107c870b01f80b75a9491b0dcb75cc8b5a	completed
 Multivariate/msum.ml	public-9676d63e-2-msum	Multivariate/msum.ml	bb22661604792eda6db2440f88fce49fe963cbdb7dc92f023e4136cb5b1b63d4	completed

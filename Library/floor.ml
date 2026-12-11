@@ -1303,10 +1303,10 @@ let RATIONAL_INV_EQ = Miz3_inline.prove
 
 let RATIONAL_SUM = Miz3_inline.prove
  (`!s x. (!i. i IN s ==> rational(x i)) ==> rational(sum s x)`,
-  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?154166->bool) x. ((forall i. i IN s ==> rational (x i)) ==> rational (sum s x))
+  ("@binding:Library/floor.ml:263:4:RATIONAL_SUM:0", {miz|!(s:?183310->bool) x. ((forall i. i IN s ==> rational (x i)) ==> rational (sum s x))
 proof
-  let s be ?154166->bool;
-  let x be ?154166->real;
+  let s be ?183310->bool;
+  let x be ?183310->real;
   assume forall i. i IN s ==> rational (x i) [hyp];
   rational (&0) /\
   (forall x y. rational x /\ rational y ==> rational (x + y)) /\

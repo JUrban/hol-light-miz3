@@ -10,57 +10,30 @@ prioritize_num();;
 
 let NPRODUCT_SUPPORT = Miz3_inline.prove
  (`!f s. nproduct (support ( * ) f s) f = nproduct s f`,
-  ("@binding:Library/products.ml:11:4:NPRODUCT_SUPPORT:0", {miz|!(f:?202670->num) (s:?202670->bool). (nproduct (support (*) f s) f = nproduct s f) by REWRITE_TAC [nproduct; ITERATE_SUPPORT];
+  ("@binding:Library/products.ml:11:4:NPRODUCT_SUPPORT:0", {miz|!(f:?174432->num) s. (nproduct (support (*) f s) f = nproduct s f) by REWRITE_TAC [nproduct; ITERATE_SUPPORT];
 |miz}));;
 
 let NPRODUCT_UNION = Miz3_inline.prove
  (`!f s t. FINITE s /\ FINITE t /\ DISJOINT s t
            ==> (nproduct (s UNION t) f = nproduct s f * nproduct t f)`,
-  ("@binding:Library/products.ml:15:4:NPRODUCT_UNION:0", {miz|!(f:?202697->num) (s:?202697->bool) (t:?202697->bool). (FINITE s /\ FINITE t /\ DISJOINT s t
+  ("@binding:Library/products.ml:15:4:NPRODUCT_UNION:0", {miz|!(f:?174459->num) s t. (FINITE s /\ FINITE t /\ DISJOINT s t
 ==> nproduct (s UNION t) f = nproduct s f * nproduct t f) by SIMP_TAC [nproduct; ITERATE_UNION; MONOIDAL_MUL];
 |miz}));;
 
 let NPRODUCT_IMAGE = Miz3_inline.prove
  (`!f g s. (!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
            ==> (nproduct (IMAGE f s) g = nproduct s (g o f))`,
-  ("@binding:Library/products.ml:20:4:NPRODUCT_IMAGE:0", {miz|!(f:?202778->?202754) (g:?202754->num) (s:?202778->bool).
-    (!(x:?202778) (y:?202778).
-         (x:?202778) IN (s:?202778->bool) /\
-         (y:?202778) IN (s:?202778->bool) /\
-         (f:?202778->?202754) (x:?202778) =
-         (f:?202778->?202754) (y:?202778)
-         ==> (x:?202778) = (y:?202778))
-    ==> (nproduct:(?202754->bool)->(?202754->num)->num)
-        ((IMAGE:(?202778->?202754)->(?202778->bool)->?202754->bool)
-         (f:?202778->?202754)
-        (s:?202778->bool))
-        (g:?202754->num) =
-        (nproduct:(?202778->bool)->(?202778->num)->num)
-        (s:?202778->bool)
-        ((g:?202754->num) o (f:?202778->?202754)) [1]
+  ("@binding:Library/products.ml:20:4:NPRODUCT_IMAGE:0", {miz|!(f:?174540->?174516) g s. ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+==> nproduct (IMAGE f s) g = nproduct s (g o f))
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_MUL];
-  !(f:?202778->?202754) (g:?202754->num) (s:?202778->bool).
-      (!(x:?202778) (y:?202778).
-           (x:?202778) IN (s:?202778->bool) /\
-           (y:?202778) IN (s:?202778->bool) /\
-           (f:?202778->?202754) (x:?202778) =
-           (f:?202778->?202754) (y:?202778)
-           ==> (x:?202778) = (y:?202778))
-      ==> (iterate:(num->num->num)->(?202754->bool)->(?202754->num)->num)
-          ((*):num->num->num)
-          ((IMAGE:(?202778->?202754)->(?202778->bool)->?202754->bool)
-           (f:?202778->?202754)
-          (s:?202778->bool))
-          (g:?202754->num) =
-          (iterate:(num->num->num)->(?202778->bool)->(?202778->num)->num)
-          ((*):num->num->num)
-          (s:?202778->bool)
-          ((g:?202754->num) o (f:?202778->?202754)) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_IMAGE),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_MUL];
+  forall f (g :?174516->num) s.
+      (forall (x :?174540) y.
+           (x :?174540) IN s /\ y IN s /\ f (x :?174540) = f y
+           ==> (x :?174540) = y)
+      ==> iterate (*) (IMAGE f s) (g :?174516->num) =
+          iterate (*) s ((g :?174516->num) o f) [sufficient] by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
+qed by REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL], sufficient;
 |miz}));;
 
 let NPRODUCT_INJECTION = Miz3_inline.prove
@@ -68,47 +41,19 @@ let NPRODUCT_INJECTION = Miz3_inline.prove
            (!x. x IN s ==> p x IN s) /\
            (!x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
            ==> nproduct s (f o p) = nproduct s f`,
-  ("@binding:Library/products.ml:26:4:NPRODUCT_INJECTION:0", {miz|!(f:?202851->num) (p:?202851->?202851) (s:?202851->bool).
-    (FINITE:(?202851->bool)->bool) (s:?202851->bool) /\
-    (!(x:?202851).
-         (x:?202851) IN (s:?202851->bool)
-         ==> (p:?202851->?202851) (x:?202851) IN (s:?202851->bool)) /\
-    (!(x:?202851) (y:?202851).
-         (x:?202851) IN (s:?202851->bool) /\
-         (y:?202851) IN (s:?202851->bool) /\
-         (p:?202851->?202851) (x:?202851) =
-         (p:?202851->?202851) (y:?202851)
-         ==> (x:?202851) = (y:?202851))
-    ==> (nproduct:(?202851->bool)->(?202851->num)->num)
-        (s:?202851->bool)
-        ((f:?202851->num) o (p:?202851->?202851)) =
-        (nproduct:(?202851->bool)->(?202851->num)->num)
-        (s:?202851->bool)
-        (f:?202851->num) [1]
+  ("@binding:Library/products.ml:26:4:NPRODUCT_INJECTION:0", {miz|!(f:?174613->num) p s. (FINITE s /\
+(forall x. x IN s ==> p x IN s) /\
+(forall x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
+==> nproduct s (f o p) = nproduct s f)
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_MUL];
-  !(f:?202851->num) (p:?202851->?202851) (s:?202851->bool).
-      (FINITE:(?202851->bool)->bool) (s:?202851->bool) /\
-      (!(x:?202851).
-           (x:?202851) IN (s:?202851->bool)
-           ==> (p:?202851->?202851) (x:?202851) IN (s:?202851->bool)) /\
-      (!(x:?202851) (y:?202851).
-           (x:?202851) IN (s:?202851->bool) /\
-           (y:?202851) IN (s:?202851->bool) /\
-           (p:?202851->?202851) (x:?202851) =
-           (p:?202851->?202851) (y:?202851)
-           ==> (x:?202851) = (y:?202851))
-      ==> (iterate:(num->num->num)->(?202851->bool)->(?202851->num)->num)
-          ((*):num->num->num)
-          (s:?202851->bool)
-          ((f:?202851->num) o (p:?202851->?202851)) =
-          (iterate:(num->num->num)->(?202851->bool)->(?202851->num)->num)
-          ((*):num->num->num)
-          (s:?202851->bool)
-          (f:?202851->num) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_INJECTION),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_MUL];
+  forall (f :?174613->num) p s.
+      FINITE s /\
+      (forall x. x IN s ==> p x IN s) /\
+      (forall x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
+      ==> iterate (*) s ((f :?174613->num) o p) =
+          iterate (*) s (f :?174613->num) [sufficient] by MATCH_MP_TAC ITERATE_INJECTION, sufficient2;
+qed by REWRITE_TAC [nproduct], sufficient;
 |miz}));;
 
 let NPRODUCT_ADD_SPLIT = Miz3_inline.prove
@@ -134,20 +79,18 @@ let NPRODUCT_ADD_SPLIT = Miz3_inline.prove
 
 let NPRODUCT_POS_LT = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> 0 < f x) ==> 0 < nproduct s f`,
-  ("@binding:Library/products.ml:41:4:NPRODUCT_POS_LT:0", {miz|!(f:?202945->num) (s:?202945->bool). (FINITE s /\ (forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f)
+  ("@binding:Library/products.ml:41:4:NPRODUCT_POS_LT:0", {miz|!(f:?174707->num) s. (FINITE s /\ (forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f)
 proof
-  let f be ?202945->num;
+  let f be ?174707->num;
+  ((forall x. x IN {} ==> 0 < f x) ==> 0 < nproduct {} f) /\
+  (forall x s.
+       ((forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> 0 < f x')
+       ==> 0 < nproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [NPRODUCT_CLAUSES; ARITH; IN_INSERT; LT_MULT];
   forall s.
-      FINITE s ==> (forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f [sufficient]
-  proof
-    ((forall x. x IN {} ==> 0 < f x) ==> 0 < nproduct {} f) /\
-    (forall x s.
-         ((forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> 0 < f x')
-         ==> 0 < nproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [NPRODUCT_CLAUSES; ARITH; IN_INSERT; LT_MULT];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      FINITE s ==> (forall x. x IN s ==> 0 < f x) ==> 0 < nproduct s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -184,7 +127,7 @@ qed
 
 let NPRODUCT_SING = Miz3_inline.prove
  (`!f x. nproduct {x} f = f(x)`,
-  ("@binding:Library/products.ml:57:4:NPRODUCT_SING:0", {miz|!(f:?203050->num) (x:?203050). (nproduct {x} f = f x) by SIMP_TAC [NPRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; MULT_CLAUSES];
+  ("@binding:Library/products.ml:57:4:NPRODUCT_SING:0", {miz|!(f:?174812->num) x. (nproduct {x} f = f x) by SIMP_TAC [NPRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; MULT_CLAUSES];
 |miz}));;
 
 let NPRODUCT_SING_NUMSEG = Miz3_inline.prove
@@ -315,35 +258,13 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 
 let NPRODUCT_EQ = Miz3_inline.prove
  (`!f g s. (!x. x IN s ==> (f x = g x)) ==> nproduct s f = nproduct s g`,
-  ("@binding:Library/products.ml:74:4:NPRODUCT_EQ:0", {miz|!(f:?203166->num) (g:?203166->num) (s:?203166->bool).
-    (!(x:?203166).
-         (x:?203166) IN (s:?203166->bool)
-         ==> (f:?203166->num) (x:?203166) =
-             (g:?203166->num) (x:?203166))
-    ==> (nproduct:(?203166->bool)->(?203166->num)->num)
-        (s:?203166->bool)
-        (f:?203166->num) =
-        (nproduct:(?203166->bool)->(?203166->num)->num)
-        (s:?203166->bool)
-        (g:?203166->num) [1]
+  ("@binding:Library/products.ml:74:4:NPRODUCT_EQ:0", {miz|!(f:?174928->num) g s. ((forall x. x IN s ==> f x = g x) ==> nproduct s f = nproduct s g)
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by REWRITE_TAC [MONOIDAL_MUL];
-  !(f:?203166->num) (g:?203166->num) (s:?203166->bool).
-      (!(x:?203166).
-           (x:?203166) IN (s:?203166->bool)
-           ==> (f:?203166->num) (x:?203166) =
-               (g:?203166->num) (x:?203166))
-      ==> (iterate:(num->num->num)->(?203166->bool)->(?203166->num)->num)
-          ((*):num->num->num)
-          (s:?203166->bool)
-          (f:?203166->num) =
-          (iterate:(num->num->num)->(?203166->bool)->(?203166->num)->num)
-          ((*):num->num->num)
-          (s:?203166->bool)
-          (g:?203166->num) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_EQ),2;
-qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [nproduct]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_MUL];
+  forall (f :?174928->num) g s.
+      (forall x. x IN s ==> (f :?174928->num) x = g x)
+      ==> iterate (*) s (f :?174928->num) = iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_EQ, sufficient2;
+qed by REWRITE_TAC [nproduct], sufficient;
 |miz}));;
 
 let NPRODUCT_EQ_NUMSEG = Miz3_inline.prove
@@ -361,9 +282,9 @@ let NPRODUCT_EQ_NUMSEG = Miz3_inline.prove
 
 let NPRODUCT_EQ_0 = Miz3_inline.prove
  (`!f s. FINITE s ==> (nproduct s f = 0 <=> ?x. x IN s /\ f(x) = 0)`,
-  ("@binding:Library/products.ml:84:4:NPRODUCT_EQ_0:0", {miz|!(f:?203260->num) (s:?203260->bool). (FINITE s ==> (nproduct s f = 0 <=> (exists x. x IN s /\ f x = 0)))
+  ("@binding:Library/products.ml:84:4:NPRODUCT_EQ_0:0", {miz|!(f:?175022->num) s. (FINITE s ==> (nproduct s f = 0 <=> (exists x. x IN s /\ f x = 0)))
 proof
-  let f be ?203260->num;
+  let f be ?175022->num;
   (nproduct {} f = 0 <=> (exists x. x IN {} /\ f x = 0)) /\
   (forall x s.
        (nproduct s f = 0 <=> (exists x. x IN s /\ f x = 0)) /\
@@ -389,10 +310,10 @@ let NPRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
 let NPRODUCT_RESTRICT = Miz3_inline.prove
  (`!f s. FINITE s
          ==> nproduct s (\i. if i IN s then f i else 1) = nproduct s f`,
-  ("@binding:Library/products.ml:94:4:NPRODUCT_RESTRICT:0", {miz|!(f:?203330->num) (s:?203330->bool). (FINITE s ==> nproduct s (\i. if i IN s then f i else 1) = nproduct s f)
+  ("@binding:Library/products.ml:94:4:NPRODUCT_RESTRICT:0", {miz|!(f:?175092->num) s. (FINITE s ==> nproduct s (\i. if i IN s then f i else 1) = nproduct s f)
 proof
-  let f be ?203330->num;
-  let s be ?203330->bool;
+  let f be ?175092->num;
+  let s be ?175092->bool;
   assume FINITE s [hyp];
   forall x. x IN s ==> (\i. if i IN s then f i else 1) x = f x [sufficient] by ASM_SIMP_TAC [];
 qed by MATCH_MP_TAC NPRODUCT_EQ, sufficient;
@@ -430,26 +351,24 @@ qed
 let NPRODUCT_LE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> f(x) <= g(x))
          ==> nproduct s f <= nproduct s g`,
-  ("@binding:Library/products.ml:105:4:NPRODUCT_LE:0", {miz|parameter g be ?203410->num;
+  ("@binding:Library/products.ml:105:4:NPRODUCT_LE:0", {miz|parameter g be ?175172->num;
 forall f s.
     FINITE s /\ (forall x. x IN s ==> f x <= g x)
     ==> nproduct s f <= nproduct s g
 proof
-  let f be ?203410->num;
+  let f be ?175172->num;
+  ((forall x. x IN {} ==> f x <= g x) ==> nproduct {} f <= nproduct {} g) /\
+  (forall x s.
+       ((forall x. x IN s ==> f x <= g x)
+        ==> nproduct s f <= nproduct s g) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> f x' <= g x')
+       ==> nproduct (x INSERT s) f <= nproduct (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; NPRODUCT_CLAUSES; NOT_IN_EMPTY; LE_REFL] THEN MESON_TAC [LE_MULT2; LE_0]);
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> f x <= g x)
-      ==> nproduct s f <= nproduct s g [sufficient]
-  proof
-    ((forall x. x IN {} ==> f x <= g x) ==> nproduct {} f <= nproduct {} g) /\
-    (forall x s.
-         ((forall x. x IN s ==> f x <= g x)
-          ==> nproduct s f <= nproduct s g) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> f x' <= g x')
-         ==> nproduct (x INSERT s) f <= nproduct (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; NPRODUCT_CLAUSES; NOT_IN_EMPTY; LE_REFL] THEN MESON_TAC [LE_MULT2; LE_0]);
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> nproduct s f <= nproduct s g [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -503,64 +422,25 @@ let NPRODUCT_MUL_GEN = Miz3_inline.prove
  (`!f g s.
        FINITE {x | x IN s /\ ~(f x = 1)} /\ FINITE {x | x IN s /\ ~(g x = 1)}
        ==> nproduct s (\x. f x * g x) = nproduct s f * nproduct s g`,
-  ("@binding:Library/products.ml:127:4:NPRODUCT_MUL_GEN:0", {miz|!(f:?203615->num) (g:?203615->num) (s:?203615->bool).
-    (FINITE:(?203615->bool)->bool)
-    {(x:?203615) | (x:?203615) IN (s:?203615->bool) /\
-                   ~((f:?203615->num) (x:?203615) = 1)} /\
-    (FINITE:(?203615->bool)->bool)
-    {(x:?203615) | (x:?203615) IN (s:?203615->bool) /\
-                   ~((g:?203615->num) (x:?203615) = 1)}
-    ==> (nproduct:(?203615->bool)->(?203615->num)->num)
-        (s:?203615->bool)
-        (\(x:?203615).
-             (f:?203615->num) (x:?203615) *
-             (g:?203615->num) (x:?203615)) =
-        (nproduct:(?203615->bool)->(?203615->num)->num)
-        (s:?203615->bool)
-        (f:?203615->num) *
-        (nproduct:(?203615->bool)->(?203615->num)->num)
-        (s:?203615->bool)
-        (g:?203615->num) [1]
+  ("@binding:Library/products.ml:127:4:NPRODUCT_MUL_GEN:0", {miz|!(f:?175377->num) g s. (FINITE {x | x IN s /\ ~(f x = 1)} /\ FINITE {x | x IN s /\ ~(g x = 1)}
+==> nproduct s (\x. f x * g x) = nproduct s f * nproduct s g)
 proof
-  (monoidal:(num->num->num)->bool) ((*):num->num->num) [2]
-    by ACCEPT_TAC MONOIDAL_MUL;
-  !(f:?203615->num) (g:?203615->num) (s:?203615->bool).
-      (FINITE:(?203615->bool)->bool)
-      ((support:(num->num->num)->(?203615->num)->(?203615->bool)->?203615->bool)
-       ((*):num->num->num)
-       (f:?203615->num)
-      (s:?203615->bool)) /\
-      (FINITE:(?203615->bool)->bool)
-      ((support:(num->num->num)->(?203615->num)->(?203615->bool)->?203615->bool)
-       ((*):num->num->num)
-       (g:?203615->num)
-      (s:?203615->bool))
-      ==> (iterate:(num->num->num)->(?203615->bool)->(?203615->num)->num)
-          ((*):num->num->num)
-          (s:?203615->bool)
-          (\(x:?203615).
-               (f:?203615->num) (x:?203615) *
-               (g:?203615->num) (x:?203615)) =
-          (iterate:(num->num->num)->(?203615->bool)->(?203615->num)->num)
-          ((*):num->num->num)
-          (s:?203615->bool)
-          (f:?203615->num) *
-          (iterate:(num->num->num)->(?203615->bool)->(?203615->num)->num)
-          ((*):num->num->num)
-          (s:?203615->bool)
-          (g:?203615->num) [3]
-    by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC ITERATE_OP_GEN),2;
-qed
-  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [GSYM NEUTRAL_MUL; GSYM support; nproduct]),3;
+  (monoidal :(num->num->num)->bool) (*) [sufficient2] by ACCEPT_TAC MONOIDAL_MUL;
+  forall (f :?175377->num) g s.
+      FINITE (support (*) (f :?175377->num) s) /\
+      FINITE (support (*) g s)
+      ==> iterate (*) s (\x. (f :?175377->num) x * g x) =
+          iterate (*) s (f :?175377->num) * iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_OP_GEN, sufficient2;
+qed by REWRITE_TAC [GSYM NEUTRAL_MUL; GSYM support; nproduct], sufficient;
 |miz}));;
 
 let NPRODUCT_MUL = Miz3_inline.prove
  (`!f g s. FINITE s
            ==> nproduct s (\x. f x * g x) = nproduct s f * nproduct s g`,
-  ("@binding:Library/products.ml:134:4:NPRODUCT_MUL:0", {miz|!(f:?203654->num) (g:?203654->num) (s:?203654->bool). (FINITE s ==> nproduct s (\x. f x * g x) = nproduct s f * nproduct s g)
+  ("@binding:Library/products.ml:134:4:NPRODUCT_MUL:0", {miz|!(f:?175416->num) g s. (FINITE s ==> nproduct s (\x. f x * g x) = nproduct s f * nproduct s g)
 proof
-  let f be ?203654->num;
-  let g be ?203654->num;
+  let f be ?175416->num;
+  let g be ?175416->num;
   nproduct {} (\x. f x * g x) = nproduct {} f * nproduct {} g /\
   (forall x s.
        nproduct s (\x. f x * g x) = nproduct s f * nproduct s g /\
@@ -585,18 +465,18 @@ let NPRODUCT_MUL_NUMSEG = Miz3_inline.prove
 
 let NPRODUCT_CONST = Miz3_inline.prove
  (`!c s. FINITE s ==> nproduct s (\x. c) = c EXP (CARD s)`,
-  ("@binding:Library/products.ml:145:4:NPRODUCT_CONST:0", {miz|!(c:num) (s:?203729->bool). (FINITE s ==> nproduct s (\x. c) = c EXP CARD s)
+  ("@binding:Library/products.ml:145:4:NPRODUCT_CONST:0", {miz|!c (s:?175491->bool). (FINITE s ==> nproduct s (\x. c) = c EXP CARD s)
 proof
   let c be num;
-  (nproduct :(?203729->bool)->(?203729->num)->num) ({} :?203729->bool)
+  (nproduct :(?175491->bool)->(?175491->num)->num) ({} :?175491->bool)
   (\x. c) =
-  c EXP CARD ({} :?203729->bool) /\
+  c EXP CARD ({} :?175491->bool) /\
   (forall x s.
-       (nproduct :(?203729->bool)->(?203729->num)->num) s (\x. c) =
+       (nproduct :(?175491->bool)->(?175491->num)->num) s (\x. c) =
        c EXP CARD s /\
        ~(x IN s) /\
        FINITE s
-       ==> (nproduct :(?203729->bool)->(?203729->num)->num) (x INSERT s)
+       ==> (nproduct :(?175491->bool)->(?175491->num)->num) (x INSERT s)
            (\x. c) =
            c EXP CARD (x INSERT s)) [sufficient] by SIMP_TAC [NPRODUCT_CLAUSES; CARD_CLAUSES; EXP];
 qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
@@ -620,7 +500,7 @@ let NPRODUCT_CONST_NUMSEG_1 = Miz3_inline.prove
 
 let NPRODUCT_ONE = Miz3_inline.prove
  (`!s. nproduct s (\n. 1) = 1`,
-  ("@binding:Library/products.ml:158:4:NPRODUCT_ONE:0", {miz|!(s:?203798->bool). (nproduct s (\n. 1) = 1) by SIMP_TAC [NPRODUCT_EQ_1];
+  ("@binding:Library/products.ml:158:4:NPRODUCT_ONE:0", {miz|!(s:?175560->bool). (nproduct s (\n. 1) = 1) by SIMP_TAC [NPRODUCT_EQ_1];
 |miz}));;
 
 let NPRODUCT_CLOSED = Miz3_inline.prove
@@ -1375,7 +1255,7 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let NPRODUCT_DELETE = Miz3_inline.prove
  (`!f s a. FINITE s /\ a IN s
            ==> f(a) * nproduct(s DELETE a) f = nproduct s f`,
-  ("@binding:Library/products.ml:247:4:NPRODUCT_DELETE:0", {miz|!(f:?204431->num) (s:?204431->bool) (a:?204431). (FINITE s /\ a IN s ==> f a * nproduct (s DELETE a) f = nproduct s f) by SIMP_TAC [nproduct; ITERATE_DELETE; MONOIDAL_MUL];
+  ("@binding:Library/products.ml:247:4:NPRODUCT_DELETE:0", {miz|!(f:?176193->num) s a. (FINITE s /\ a IN s ==> f a * nproduct (s DELETE a) f = nproduct s f) by SIMP_TAC [nproduct; ITERATE_DELETE; MONOIDAL_MUL];
 |miz}));;
 
 let NPRODUCT_FACT = Miz3_inline.prove
@@ -1418,7 +1298,7 @@ let NPRODUCT_DELTA = Miz3_inline.prove
  (`!s a. nproduct s (\x. if x = a then b else 1) =
          (if a IN s then b else 1)`,
   ("@binding:Library/products.ml:257:4:NPRODUCT_DELTA:0", {miz|parameter b be num;
-!(s:?204491->bool) (a:?204491). (nproduct s (\x. if x = a then b else 1) = (if a IN s then b else 1)) by (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_MUL]);
+!(s:?176253->bool) a. (nproduct s (\x. if x = a then b else 1) = (if a IN s then b else 1)) by (REWRITE_TAC [nproduct; GSYM NEUTRAL_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_MUL]);
 |miz}));;
 
 let EXP_NSUM = Miz3_inline.prove
@@ -4305,173 +4185,46 @@ let th = Miz3_inline.prove
                 ==> nproduct(a..b) (\i. f(i)) = nproduct(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> nproduct {y | p y} (\i. f(i)) = nproduct {y | p y} g)`,
-    ("@binding:Library/products.ml:342:9:__miz3_local_14312:0", {miz|((((/\) :bool->bool->bool)
-  (((!) :((?205219->num)->bool)->bool)
-   (\(f :?205219->num).
-    (((!) :((?205219->num)->bool)->bool)
-     (\(g :?205219->num).
-      (((!) :((?205219->bool)->bool)->bool)
-       (\(s :?205219->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?205219->bool)->bool)
-           (\(x :?205219).
-            ((((==>) :bool->bool->bool)
-              ((((IN) :?205219->(?205219->bool)->bool) (x :?205219))
-               (s :?205219->bool)))
-             ((((=) :num->num->bool) ((f :?205219->num) (x :?205219)))
-              ((g :?205219->num) (x :?205219)))))))
-         ((((=) :num->num->bool)
-           (((nproduct :(?205219->bool)->(?205219->num)->num)
-             (s :?205219->bool))
-            (\(i :?205219). ((f :?205219->num) (i :?205219)))))
-          (((nproduct :(?205219->bool)->(?205219->num)->num)
-            (s :?205219->bool)) (g :?205219->num)))))))))))
- ((((/\) :bool->bool->bool)
-   (((!) :((num->num)->bool)->bool)
-    (\(f :num->num).
-     (((!) :((num->num)->bool)->bool)
-      (\(g :num->num).
-       (((!) :(num->bool)->bool)
-        (\(a :num).
-         (((!) :(num->bool)->bool)
-          (\(b :num).
-           ((((==>) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool) (a :num)) (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (b :num))))
-                ((((=) :num->num->bool) ((f :num->num) (i :num)))
-                 ((g :num->num) (i :num)))))))
-            ((((=) :num->num->bool)
-              (((nproduct :(num->bool)->(num->num)->num)
-                ((((..) :num->num->num->bool) (a :num)) (b :num)))
-               (\(i :num). ((f :num->num) (i :num)))))
-             (((nproduct :(num->bool)->(num->num)->num)
-               ((((..) :num->num->num->bool) (a :num)) (b :num)))
-              (g :num->num)))))))))))))
-  (((!) :((?205337->num)->bool)->bool)
-   (\(f :?205337->num).
-    (((!) :((?205337->num)->bool)->bool)
-     (\(g :?205337->num).
-      (((!) :((?205337->bool)->bool)->bool)
-       (\(p :?205337->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?205337->bool)->bool)
-           (\(x :?205337).
-            ((((==>) :bool->bool->bool)
-              ((p :?205337->bool) (x :?205337)))
-             ((((=) :num->num->bool) ((f :?205337->num) (x :?205337)))
-              ((g :?205337->num) (x :?205337)))))))
-         ((((=) :num->num->bool)
-           (((nproduct :(?205337->bool)->(?205337->num)->num)
-             ((GSPEC :(?205337->bool)->?205337->bool)
-              (\(v :?205337).
-               (((?) :(?205337->bool)->bool)
-                (\(y :?205337).
-                 ((((SETSPEC :?205337->bool->?205337->bool)
-                    (v :?205337)) ((p :?205337->bool) (y :?205337)))
-                  (y :?205337)))))))
-            (\(i :?205337). ((f :?205337->num) (i :?205337)))))
-          (((nproduct :(?205337->bool)->(?205337->num)->num)
-            ((GSPEC :(?205337->bool)->?205337->bool)
-             (\(v :?205337).
-              (((?) :(?205337->bool)->bool)
-               (\(y :?205337).
-                ((((SETSPEC :?205337->bool->?205337->bool)
-                   (v :?205337)) ((p :?205337->bool) (y :?205337)))
-                 (y :?205337))))))) (g :?205337->num)))))))))))) [1]
+    ("@binding:Library/products.ml:342:9:__miz3_local_14312:0", {miz|(forall f g s.
+     (forall (x :?176981).
+          (x :?176981) IN s ==> f (x :?176981) = g (x :?176981))
+     ==> nproduct s (\i. f i) = nproduct s g) /\
+(forall f g a b.
+     (forall i. a <= i /\ i <= b ==> f i = g i)
+     ==> nproduct (a..b) (\i. f i) = nproduct (a..b) g) /\
+(forall f g (p :?177099->bool).
+     (forall x. (p :?177099->bool) x ==> f x = g x)
+     ==> nproduct {y | (p :?177099->bool) y} (\i. f i) =
+         nproduct {y | (p :?177099->bool) y} g)
 proof
-  !(f:?205219->num) (g:?205219->num) (s:?205219->bool).
-      (!(x:?205219).
-           (x:?205219) IN (s:?205219->bool)
-           ==> (f:?205219->num) (x:?205219) =
-               (g:?205219->num) (x:?205219))
-      ==> (nproduct:(?205219->bool)->(?205219->num)->num)
-          (s:?205219->bool)
-          (\(i:?205219). (f:?205219->num) (i:?205219)) =
-          (nproduct:(?205219->bool)->(?205219->num)->num)
-          (s:?205219->bool)
-          (g:?205219->num) [2]
-  proof
-    let f g be ?205219->num;
-    let s be ?205219->bool;
-    assume !(x:?205219).
-               (x:?205219) IN (s:?205219->bool)
-               ==> (f:?205219->num) (x:?205219) =
-                   (g:?205219->num) (x:?205219) [3];
-    !(x:?205219).
-        (x:?205219) IN (s:?205219->bool)
-        ==> (\(i:?205219). (f:?205219->num) (i:?205219)) (x:?205219) =
-            (g:?205219->num) (x:?205219) [4]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),3,4;
-  !(f:num->num) (g:num->num) (a:num) (b:num).
-      (!(i:num).
-           (a:num) <= (i:num) /\ (i:num) <= (b:num)
-           ==> (f:num->num) (i:num) = (g:num->num) (i:num))
-      ==> (nproduct:(num->bool)->(num->num)->num) ((a:num)..(b:num))
-          (\(i:num). (f:num->num) (i:num)) =
-          (nproduct:(num->bool)->(num->num)->num) ((a:num)..(b:num))
-          (g:num->num) [5]
-  proof
+  now [branch]
+    let f g be ?176981->num;
+    let s be ?176981->bool;
+    assume forall x. x IN s ==> f x = g x [hyp];
+    thus nproduct s (\i. f i) = nproduct s g
+    proof
+      forall x. x IN s ==> (\i. f i) x = g x [sufficient] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp;
+    qed by MATCH_MP_TAC NPRODUCT_EQ, sufficient;
+  end;
+  now [branch2]
     let f g be num->num;
     let a b be num;
-    assume !(i:num).
-               (a:num) <= (i:num) /\ (i:num) <= (b:num)
-               ==> (f:num->num) (i:num) = (g:num->num) (i:num) [6];
-    !(x:num).
-        (x:num) IN (a:num)..(b:num)
-        ==> (\(i:num). (f:num->num) (i:num)) (x:num) =
-            (g:num->num) (x:num) [7]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),6,7;
-  (((!) :((?205337->num)->bool)->bool)
-   (\(f :?205337->num).
-    (((!) :((?205337->num)->bool)->bool)
-     (\(g :?205337->num).
-      (((!) :((?205337->bool)->bool)->bool)
-       (\(p :?205337->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?205337->bool)->bool)
-           (\(x :?205337).
-            ((((==>) :bool->bool->bool)
-              ((p :?205337->bool) (x :?205337)))
-             ((((=) :num->num->bool) ((f :?205337->num) (x :?205337)))
-              ((g :?205337->num) (x :?205337)))))))
-         ((((=) :num->num->bool)
-           (((nproduct :(?205337->bool)->(?205337->num)->num)
-             ((GSPEC :(?205337->bool)->?205337->bool)
-              (\(v :?205337).
-               (((?) :(?205337->bool)->bool)
-                (\(y :?205337).
-                 ((((SETSPEC :?205337->bool->?205337->bool)
-                    (v :?205337)) ((p :?205337->bool) (y :?205337)))
-                  (y :?205337)))))))
-            (\(i :?205337). ((f :?205337->num) (i :?205337)))))
-          (((nproduct :(?205337->bool)->(?205337->num)->num)
-            ((GSPEC :(?205337->bool)->?205337->bool)
-             (\(v :?205337).
-              (((?) :(?205337->bool)->bool)
-               (\(y :?205337).
-                ((((SETSPEC :?205337->bool->?205337->bool)
-                   (v :?205337)) ((p :?205337->bool) (y :?205337)))
-                 (y :?205337))))))) (g :?205337->num)))))))))) [8]
-  proof
-    let f g be ?205337->num;
-    let p be ?205337->bool;
-    assume !(x:?205337).
-               (p:?205337->bool) (x:?205337)
-               ==> (f:?205337->num) (x:?205337) =
-                   (g:?205337->num) (x:?205337) [9];
-    !(x:?205337).
-        (x:?205337) IN {(y:?205337) | (p:?205337->bool) (y:?205337)}
-        ==> (\(i:?205337). (f:?205337->num) (i:?205337)) (x:?205337) =
-            (g:?205337->num) (x:?205337) [10]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC NPRODUCT_EQ),9,10;
-qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+    assume forall i. a <= i /\ i <= b ==> f i = g i [hyp2];
+    thus nproduct (a..b) (\i. f i) = nproduct (a..b) g
+    proof
+      forall x. x IN a..b ==> (\i. f i) x = g x [sufficient2] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp2;
+    qed by MATCH_MP_TAC NPRODUCT_EQ, sufficient2;
+  end;
+  now [branch3]
+    let f g be ?177099->num;
+    let p be ?177099->bool;
+    assume forall x. p x ==> f x = g x [hyp3];
+    thus nproduct {y | p y} (\i. f i) = nproduct {y | p y} g
+    proof
+      forall x. x IN {y | p y} ==> (\i. f i) x = g x [sufficient3] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp3;
+    qed by MATCH_MP_TAC NPRODUCT_EQ, sufficient3;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
 |miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
@@ -4481,42 +4234,29 @@ qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
 
 let IPRODUCT_SUPPORT = Miz3_inline.prove
  (`!f s. iproduct (support ( * ) f s) f = iproduct s f`,
-  ("@binding:Library/products.ml:357:4:IPRODUCT_SUPPORT:0", {miz|!(f:?205361->int) (s:?205361->bool). (iproduct (support (*) f s) f = iproduct s f) by REWRITE_TAC [iproduct; ITERATE_SUPPORT];
+  ("@binding:Library/products.ml:357:4:IPRODUCT_SUPPORT:0", {miz|!(f:?177123->int) s. (iproduct (support (*) f s) f = iproduct s f) by REWRITE_TAC [iproduct; ITERATE_SUPPORT];
 |miz}));;
 
 let IPRODUCT_UNION = Miz3_inline.prove
  (`!f s t. FINITE s /\ FINITE t /\ DISJOINT s t
            ==> (iproduct (s UNION t) f = iproduct s f * iproduct t f)`,
-  ("@binding:Library/products.ml:361:4:IPRODUCT_UNION:0", {miz|!(f:?205388->int) (s:?205388->bool) (t:?205388->bool). (FINITE s /\ FINITE t /\ DISJOINT s t
+  ("@binding:Library/products.ml:361:4:IPRODUCT_UNION:0", {miz|!(f:?177150->int) s t. (FINITE s /\ FINITE t /\ DISJOINT s t
 ==> iproduct (s UNION t) f = iproduct s f * iproduct t f) by SIMP_TAC [iproduct; ITERATE_UNION; MONOIDAL_INT_MUL];
 |miz}));;
 
 let IPRODUCT_IMAGE = Miz3_inline.prove
  (`!f g s. (!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
            ==> (iproduct (IMAGE f s) g = iproduct s (g o f))`,
-  ("@binding:Library/products.ml:366:4:IPRODUCT_IMAGE:0", {miz|!(f:?205469->?205445) (g:?205445->int) (s:?205469->bool). ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+  ("@binding:Library/products.ml:366:4:IPRODUCT_IMAGE:0", {miz|!(f:?177231->?177207) g s. ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
 ==> iproduct (IMAGE f s) g = iproduct s (g o f))
 proof
-  forall (f:?205469->?205445) (g:?205445->int) (s:?205469->bool).
-      (forall (x:?205469) (y:?205469).
-           (x:?205469) IN (s:?205469->bool) /\
-           (y:?205469) IN (s:?205469->bool) /\
-           (f:?205469->?205445) (x:?205469) =
-           (f:?205469->?205445) (y:?205469)
-           ==> (x:?205469) = (y:?205469))
-      ==> (iterate:(int->int->int)->(?205445->bool)->(?205445->int)->int)
-          (*)
-          ((IMAGE:(?205469->?205445)->(?205469->bool)->?205445->bool)
-           (f:?205469->?205445)
-          (s:?205469->bool))
-          (g:?205445->int) =
-          (iterate:(int->int->int)->(?205469->bool)->(?205469->int)->int)
-          (*)
-          (s:?205469->bool)
-          ((g:?205445->int) o (f:?205469->?205445)) [sufficient]
-  proof
-    (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
-  qed by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
+  forall f (g :?177207->int) s.
+      (forall (x :?177231) y.
+           (x :?177231) IN s /\ y IN s /\ f (x :?177231) = f y
+           ==> (x :?177231) = y)
+      ==> iterate (*) (IMAGE f s) (g :?177207->int) =
+          iterate (*) s ((g :?177207->int) o f) [sufficient] by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
 qed by REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL], sufficient;
 |miz}));;
 
@@ -4525,33 +4265,18 @@ let IPRODUCT_INJECTION = Miz3_inline.prove
            (!x. x IN s ==> p x IN s) /\
            (!x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
            ==> iproduct s (f o p) = iproduct s f`,
-  ("@binding:Library/products.ml:372:4:IPRODUCT_INJECTION:0", {miz|!(f:?205542->int) (p:?205542->?205542) (s:?205542->bool). (FINITE s /\
+  ("@binding:Library/products.ml:372:4:IPRODUCT_INJECTION:0", {miz|!(f:?177304->int) p s. (FINITE s /\
 (forall x. x IN s ==> p x IN s) /\
 (forall x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
 ==> iproduct s (f o p) = iproduct s f)
 proof
-  forall (f:?205542->int) (p:?205542->?205542) (s:?205542->bool).
-      (FINITE:(?205542->bool)->bool) (s:?205542->bool) /\
-      (forall (x:?205542).
-           (x:?205542) IN (s:?205542->bool)
-           ==> (p:?205542->?205542) (x:?205542) IN (s:?205542->bool)) /\
-      (forall (x:?205542) (y:?205542).
-           (x:?205542) IN (s:?205542->bool) /\
-           (y:?205542) IN (s:?205542->bool) /\
-           (p:?205542->?205542) (x:?205542) =
-           (p:?205542->?205542) (y:?205542)
-           ==> (x:?205542) = (y:?205542))
-      ==> (iterate:(int->int->int)->(?205542->bool)->(?205542->int)->int)
-          (*)
-          (s:?205542->bool)
-          ((f:?205542->int) o (p:?205542->?205542)) =
-          (iterate:(int->int->int)->(?205542->bool)->(?205542->int)->int)
-          (*)
-          (s:?205542->bool)
-          (f:?205542->int) [sufficient]
-  proof
-    (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
-  qed by MATCH_MP_TAC ITERATE_INJECTION, sufficient2;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
+  forall (f :?177304->int) p s.
+      FINITE s /\
+      (forall x. x IN s ==> p x IN s) /\
+      (forall x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
+      ==> iterate (*) s ((f :?177304->int) o p) =
+          iterate (*) s (f :?177304->int) [sufficient] by MATCH_MP_TAC ITERATE_INJECTION, sufficient2;
 qed by REWRITE_TAC [iproduct], sufficient;
 |miz}));;
 
@@ -4579,22 +4304,20 @@ let IPRODUCT_ADD_SPLIT = Miz3_inline.prove
 
 let IPRODUCT_POS_LE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f x) ==> &0 <= iproduct s f`,
-  ("@binding:Library/products.ml:387:4:IPRODUCT_POS_LE:0", {miz|!(f:?205638->int) (s:?205638->bool). (FINITE s /\ (forall x. x IN s ==> &0 <= f x) ==> &0 <= iproduct s f)
+  ("@binding:Library/products.ml:387:4:IPRODUCT_POS_LE:0", {miz|!(f:?177400->int) s. (FINITE s /\ (forall x. x IN s ==> &0 <= f x) ==> &0 <= iproduct s f)
 proof
-  let f be ?205638->int;
+  let f be ?177400->int;
+  ((forall x. x IN {} ==> &0 <= f x) ==> &0 <= iproduct {} f) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x) ==> &0 <= iproduct s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x')
+       ==> &0 <= iproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [IPRODUCT_CLAUSES; INT_POS; IN_INSERT; INT_LE_MUL];
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> &0 <= f x)
-      ==> &0 <= iproduct s f [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x) ==> &0 <= iproduct {} f) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x) ==> &0 <= iproduct s f) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x')
-         ==> &0 <= iproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [IPRODUCT_CLAUSES; INT_POS; IN_INSERT; INT_LE_MUL];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> &0 <= iproduct s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -4612,20 +4335,18 @@ let IPRODUCT_POS_LE_NUMSEG = Miz3_inline.prove
 
 let IPRODUCT_POS_LT = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 < f x) ==> &0 < iproduct s f`,
-  ("@binding:Library/products.ml:397:4:IPRODUCT_POS_LT:0", {miz|!(f:?205721->int) (s:?205721->bool). (FINITE s /\ (forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f)
+  ("@binding:Library/products.ml:397:4:IPRODUCT_POS_LT:0", {miz|!(f:?177483->int) s. (FINITE s /\ (forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f)
 proof
-  let f be ?205721->int;
+  let f be ?177483->int;
+  ((forall x. x IN {} ==> &0 < f x) ==> &0 < iproduct {} f) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 < f x')
+       ==> &0 < iproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [IPRODUCT_CLAUSES; INT_LT_01; IN_INSERT; INT_LT_MUL];
   forall s.
-      FINITE s ==> (forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 < f x) ==> &0 < iproduct {} f) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 < f x')
-         ==> &0 < iproduct (x INSERT s) f) [sufficient2] by SIMP_TAC [IPRODUCT_CLAUSES; INT_LT_01; IN_INSERT; INT_LT_MUL];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      FINITE s ==> (forall x. x IN s ==> &0 < f x) ==> &0 < iproduct s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -4663,7 +4384,7 @@ qed
 
 let IPRODUCT_SING = Miz3_inline.prove
  (`!f x. iproduct {x} f = f(x)`,
-  ("@binding:Library/products.ml:413:4:IPRODUCT_SING:0", {miz|!(f:?205832->int) (x:?205832). (iproduct {x} f = f x) by SIMP_TAC [IPRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; INT_MUL_RID];
+  ("@binding:Library/products.ml:413:4:IPRODUCT_SING:0", {miz|!(f:?177594->int) x. (iproduct {x} f = f x) by SIMP_TAC [IPRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; INT_MUL_RID];
 |miz}));;
 
 let IPRODUCT_SING_NUMSEG = Miz3_inline.prove
@@ -4802,14 +4523,12 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 
 let IPRODUCT_EQ = Miz3_inline.prove
  (`!f g s. (!x. x IN s ==> (f x = g x)) ==> iproduct s f = iproduct s g`,
-  ("@binding:Library/products.ml:430:4:IPRODUCT_EQ:0", {miz|!(f:?205950->int) (g:?205950->int) (s:?205950->bool). ((forall x. x IN s ==> f x = g x) ==> iproduct s f = iproduct s g)
+  ("@binding:Library/products.ml:430:4:IPRODUCT_EQ:0", {miz|!(f:?177712->int) g s. ((forall x. x IN s ==> f x = g x) ==> iproduct s f = iproduct s g)
 proof
-  forall (f :?205950->int) g s.
-      (forall x. x IN s ==> (f :?205950->int) x = g x)
-      ==> iterate (*) s (f :?205950->int) = iterate (*) s g [sufficient]
-  proof
-    (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
-  qed by MATCH_MP_TAC ITERATE_EQ, sufficient2;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by REWRITE_TAC [MONOIDAL_INT_MUL];
+  forall (f :?177712->int) g s.
+      (forall x. x IN s ==> (f :?177712->int) x = g x)
+      ==> iterate (*) s (f :?177712->int) = iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_EQ, sufficient2;
 qed by REWRITE_TAC [iproduct], sufficient;
 |miz}));;
 
@@ -4828,9 +4547,9 @@ let IPRODUCT_EQ_NUMSEG = Miz3_inline.prove
 
 let IPRODUCT_EQ_0 = Miz3_inline.prove
  (`!f s. FINITE s ==> (iproduct s f = &0 <=> ?x. x IN s /\ f(x) = &0)`,
-  ("@binding:Library/products.ml:440:4:IPRODUCT_EQ_0:0", {miz|!(f:?206046->int) (s:?206046->bool). (FINITE s ==> (iproduct s f = &0 <=> (exists x. x IN s /\ f x = &0)))
+  ("@binding:Library/products.ml:440:4:IPRODUCT_EQ_0:0", {miz|!(f:?177808->int) s. (FINITE s ==> (iproduct s f = &0 <=> (exists x. x IN s /\ f x = &0)))
 proof
-  let f be ?206046->int;
+  let f be ?177808->int;
   (iproduct {} f = &0 <=> (exists x. x IN {} /\ f x = &0)) /\
   (forall x s.
        (iproduct s f = &0 <=> (exists x. x IN s /\ f x = &0)) /\
@@ -4862,10 +4581,10 @@ let IPRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
 let IPRODUCT_RESTRICT = Miz3_inline.prove
  (`!f s. FINITE s
          ==> iproduct s (\i. if i IN s then f i else &1) = iproduct s f`,
-  ("@binding:Library/products.ml:451:4:IPRODUCT_RESTRICT:0", {miz|!(f:?206122->int) (s:?206122->bool). (FINITE s ==> iproduct s (\i. if i IN s then f i else &1) = iproduct s f)
+  ("@binding:Library/products.ml:451:4:IPRODUCT_RESTRICT:0", {miz|!(f:?177884->int) s. (FINITE s ==> iproduct s (\i. if i IN s then f i else &1) = iproduct s f)
 proof
-  let f be ?206122->int;
-  let s be ?206122->bool;
+  let f be ?177884->int;
+  let s be ?177884->bool;
   assume FINITE s [hyp];
   forall x. x IN s ==> (\i. if i IN s then f i else &1) x = f x [sufficient] by ASM_SIMP_TAC [];
 qed by MATCH_MP_TAC IPRODUCT_EQ, sufficient;
@@ -4906,27 +4625,25 @@ qed
 let IPRODUCT_LE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f(x) /\ f(x) <= g(x))
          ==> iproduct s f <= iproduct s g`,
-  ("@binding:Library/products.ml:462:4:IPRODUCT_LE:0", {miz|parameter g be ?206214->int;
+  ("@binding:Library/products.ml:462:4:IPRODUCT_LE:0", {miz|parameter g be ?177976->int;
 forall f s.
     FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= g x)
     ==> iproduct s f <= iproduct s g
 proof
-  let f be ?206214->int;
+  let f be ?177976->int;
+  ((forall x. x IN {} ==> &0 <= f x /\ f x <= g x)
+   ==> iproduct {} f <= iproduct {} g) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x /\ f x <= g x)
+        ==> iproduct s f <= iproduct s g) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= g x')
+       ==> iproduct (x INSERT s) f <= iproduct (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; IPRODUCT_CLAUSES; NOT_IN_EMPTY; INT_LE_REFL] THEN MESON_TAC [INT_LE_MUL2; IPRODUCT_POS_LE]);
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> &0 <= f x /\ f x <= g x)
-      ==> iproduct s f <= iproduct s g [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x /\ f x <= g x)
-     ==> iproduct {} f <= iproduct {} g) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x /\ f x <= g x)
-          ==> iproduct s f <= iproduct s g) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= g x')
-         ==> iproduct (x INSERT s) f <= iproduct (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; IPRODUCT_CLAUSES; NOT_IN_EMPTY; INT_LE_REFL] THEN MESON_TAC [INT_LE_MUL2; IPRODUCT_POS_LE]);
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> iproduct s f <= iproduct s g [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -4987,36 +4704,26 @@ let IPRODUCT_MUL_GEN = Miz3_inline.prove
  (`!f g s.
        FINITE {x | x IN s /\ ~(f x = &1)} /\ FINITE {x | x IN s /\ ~(g x = &1)}
        ==> iproduct s (\x. f x * g x) = iproduct s f * iproduct s g`,
-  ("@binding:Library/products.ml:484:4:IPRODUCT_MUL_GEN:0", {miz|!(f:?206439->int) (g:?206439->int) (s:?206439->bool). (FINITE {x | x IN s /\ ~(f x = &1)} /\
+  ("@binding:Library/products.ml:484:4:IPRODUCT_MUL_GEN:0", {miz|!(f:?178201->int) g s. (FINITE {x | x IN s /\ ~(f x = &1)} /\
 FINITE {x | x IN s /\ ~(g x = &1)}
 ==> iproduct s (\x. f x * g x) = iproduct s f * iproduct s g)
 proof
-  forall f g s.
-      FINITE
-      ((support :(int->int->int)->(?206439->int)->(?206439->bool)->?206439->bool)
-       (*)
-       f
-      s) /\
-      FINITE
-      ((support :(int->int->int)->(?206439->int)->(?206439->bool)->?206439->bool)
-       (*)
-       g
-      s)
-      ==> iterate (*) s (\x. f x * g x) =
-          iterate (*) s f * iterate (*) s g [sufficient]
-  proof
-    (monoidal :(int->int->int)->bool) (*) [sufficient2] by ACCEPT_TAC MONOIDAL_INT_MUL;
-  qed by MATCH_MP_TAC ITERATE_OP_GEN, sufficient2;
+  (monoidal :(int->int->int)->bool) (*) [sufficient2] by ACCEPT_TAC MONOIDAL_INT_MUL;
+  forall (f :?178201->int) g s.
+      FINITE (support (*) (f :?178201->int) s) /\
+      FINITE (support (*) g s)
+      ==> iterate (*) s (\x. (f :?178201->int) x * g x) =
+          iterate (*) s (f :?178201->int) * iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_OP_GEN, sufficient2;
 qed by REWRITE_TAC [GSYM NEUTRAL_INT_MUL; GSYM support; iproduct], sufficient;
 |miz}));;
 
 let IPRODUCT_MUL = Miz3_inline.prove
  (`!f g s. FINITE s
            ==> iproduct s (\x. f x * g x) = iproduct s f * iproduct s g`,
-  ("@binding:Library/products.ml:491:4:IPRODUCT_MUL:0", {miz|!(f:?206478->int) (g:?206478->int) (s:?206478->bool). (FINITE s ==> iproduct s (\x. f x * g x) = iproduct s f * iproduct s g)
+  ("@binding:Library/products.ml:491:4:IPRODUCT_MUL:0", {miz|!(f:?178240->int) g s. (FINITE s ==> iproduct s (\x. f x * g x) = iproduct s f * iproduct s g)
 proof
-  let f be ?206478->int;
-  let g be ?206478->int;
+  let f be ?178240->int;
+  let g be ?178240->int;
   iproduct {} (\x. f x * g x) = iproduct {} f * iproduct {} g /\
   (forall x s.
        iproduct s (\x. f x * g x) = iproduct s f * iproduct s g /\
@@ -5044,18 +4751,18 @@ let IPRODUCT_MUL_NUMSEG = Miz3_inline.prove
 
 let IPRODUCT_CONST = Miz3_inline.prove
  (`!c s. FINITE s ==> iproduct s (\x. c) = c pow (CARD s)`,
-  ("@binding:Library/products.ml:502:4:IPRODUCT_CONST:0", {miz|!(c:int) (s:?206553->bool). (FINITE s ==> iproduct s (\x. c) = c pow CARD s)
+  ("@binding:Library/products.ml:502:4:IPRODUCT_CONST:0", {miz|!c (s:?178315->bool). (FINITE s ==> iproduct s (\x. c) = c pow CARD s)
 proof
   let c be int;
-  (iproduct :(?206553->bool)->(?206553->int)->int) ({} :?206553->bool)
+  (iproduct :(?178315->bool)->(?178315->int)->int) ({} :?178315->bool)
   (\x. c) =
-  c pow CARD ({} :?206553->bool) /\
+  c pow CARD ({} :?178315->bool) /\
   (forall x s.
-       (iproduct :(?206553->bool)->(?206553->int)->int) s (\x. c) =
+       (iproduct :(?178315->bool)->(?178315->int)->int) s (\x. c) =
        c pow CARD s /\
        ~(x IN s) /\
        FINITE s
-       ==> (iproduct :(?206553->bool)->(?206553->int)->int) (x INSERT s)
+       ==> (iproduct :(?178315->bool)->(?178315->int)->int) (x INSERT s)
            (\x. c) =
            c pow CARD (x INSERT s)) [sufficient] by SIMP_TAC [IPRODUCT_CLAUSES; CARD_CLAUSES; INT_POW];
 qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
@@ -5133,60 +4840,54 @@ let IPRODUCT_NEG_NUMSEG_1 = Miz3_inline.prove
 
 let IPRODUCT_ONE = Miz3_inline.prove
  (`!s. iproduct s (\n. &1) = &1`,
-  ("@binding:Library/products.ml:531:4:IPRODUCT_ONE:0", {miz|!(s:?206748->bool). (iproduct s (\n. &1) = &1) by SIMP_TAC [IPRODUCT_EQ_1];
+  ("@binding:Library/products.ml:531:4:IPRODUCT_ONE:0", {miz|!(s:?178510->bool). (iproduct s (\n. &1) = &1) by SIMP_TAC [IPRODUCT_EQ_1];
 |miz}));;
 
 let IPRODUCT_LE_1 = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f x /\ f x <= &1)
          ==> iproduct s f <= &1`,
-  ("@binding:Library/products.ml:535:4:IPRODUCT_LE_1:0", {miz|!(f:?206788->int) (s:?206788->bool). (FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+  ("@binding:Library/products.ml:535:4:IPRODUCT_LE_1:0", {miz|!(f:?178550->int) s. (FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
 ==> iproduct s f <= &1)
 proof
-  let f be ?206788->int;
+  let f be ?178550->int;
+  forall x s.
+      ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+       ==> iproduct s f <= &1) /\
+      ~(x IN s) /\
+      FINITE s
+      ==> (forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1)
+      ==> f x * iproduct s f <= &1 [sufficient3]
+  proof
+    let x be ?178550;
+    let s be ?178550->bool;
+    assume ((forall x. x IN s ==> &0 <= f x /\ f x <= &1) ==> iproduct s f <= &1) /\
+    ~(x IN s) /\
+    FINITE s [hyp];
+    assume forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1 [hyp2];
+    &0 <= f x /\ f x <= &1 /\ &0 <= iproduct s f /\ iproduct s f <= &1 [sufficient5] by ASM_SIMP_TAC [IPRODUCT_POS_LE], hyp, hyp2;
+    f x * iproduct s f <= &1 * &1 [sufficient4] by MATCH_MP_TAC INT_LE_MUL2, sufficient5;
+  qed by GEN_REWRITE_TAC RAND_CONV [GSYM INT_MUL_LID], hyp, hyp2, sufficient4;
+  ((forall x. x IN {} ==> &0 <= f x /\ f x <= &1)
+   ==> iproduct {} f <= &1) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+        ==> iproduct s f <= &1) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= &1)
+       ==> iproduct (x INSERT s) f <= &1) [sufficient2] by SIMP_TAC [IPRODUCT_CLAUSES; INT_LE_REFL; IN_INSERT], sufficient3;
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-      ==> iproduct s f <= &1 [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x /\ f x <= &1)
-     ==> iproduct {} f <= &1) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-          ==> iproduct s f <= &1) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= &1)
-         ==> iproduct (x INSERT s) f <= &1) [sufficient2]
-    proof
-      forall x s.
-          ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-           ==> iproduct s f <= &1) /\
-          ~(x IN s) /\
-          FINITE s
-          ==> (forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1)
-          ==> f x * iproduct s f <= &1 [sufficient3]
-      proof
-        let x be ?206788;
-        let s be ?206788->bool;
-        assume ((forall x. x IN s ==> &0 <= f x /\ f x <= &1) ==> iproduct s f <= &1) /\
-        ~(x IN s) /\
-        FINITE s [hyp];
-        assume forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1 [hyp2];
-        f x * iproduct s f <= &1 * &1 [sufficient4]
-        proof
-          &0 <= f x /\ f x <= &1 /\ &0 <= iproduct s f /\ iproduct s f <= &1 [sufficient5] by ASM_SIMP_TAC [IPRODUCT_POS_LE], hyp, hyp2;
-        qed by MATCH_MP_TAC INT_LE_MUL2, sufficient5;
-      qed by GEN_REWRITE_TAC RAND_CONV [GSYM INT_MUL_LID], hyp, hyp2, sufficient4;
-    qed by SIMP_TAC [IPRODUCT_CLAUSES; INT_LE_REFL; IN_INSERT], sufficient3;
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> iproduct s f <= &1 [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
 let IPRODUCT_ABS = Miz3_inline.prove
  (`!f s. FINITE s ==> iproduct s (\x. abs(f x)) = abs(iproduct s f)`,
-  ("@binding:Library/products.ml:544:4:IPRODUCT_ABS:0", {miz|!(f:?206822->int) (s:?206822->bool). (FINITE s ==> iproduct s (\x. abs (f x)) = abs (iproduct s f))
+  ("@binding:Library/products.ml:544:4:IPRODUCT_ABS:0", {miz|!(f:?178584->int) s. (FINITE s ==> iproduct s (\x. abs (f x)) = abs (iproduct s f))
 proof
-  let f be ?206822->int;
+  let f be ?178584->int;
   iproduct {} (\x. abs (f x)) = abs (iproduct {} f) /\
   (forall x s.
        iproduct s (\x. abs (f x)) = abs (iproduct s f) /\
@@ -5918,14 +5619,14 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 let IPRODUCT_DELETE = Miz3_inline.prove
  (`!f s a.
     FINITE s /\ a IN s ==> f(a) * iproduct(s DELETE a) f = iproduct s f`,
-  ("@binding:Library/products.ml:630:4:IPRODUCT_DELETE:0", {miz|!(f:?207433->int) (s:?207433->bool) (a:?207433). (FINITE s /\ a IN s ==> f a * iproduct (s DELETE a) f = iproduct s f) by SIMP_TAC [iproduct; ITERATE_DELETE; MONOIDAL_INT_MUL];
+  ("@binding:Library/products.ml:630:4:IPRODUCT_DELETE:0", {miz|!(f:?179195->int) s a. (FINITE s /\ a IN s ==> f a * iproduct (s DELETE a) f = iproduct s f) by SIMP_TAC [iproduct; ITERATE_DELETE; MONOIDAL_INT_MUL];
 |miz}));;
 
 let IPRODUCT_DELTA = Miz3_inline.prove
  (`!s a. iproduct s (\x. if x = a then b else &1) =
          (if a IN s then b else &1)`,
   ("@binding:Library/products.ml:635:4:IPRODUCT_DELTA:0", {miz|parameter b be int;
-!(s:?207474->bool) (a:?207474). (iproduct s (\x. if x = a then b else &1) = (if a IN s then b else &1)) by (REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_INT_MUL]);
+!(s:?179236->bool) a. (iproduct s (\x. if x = a then b else &1) = (if a IN s then b else &1)) by (REWRITE_TAC [iproduct; GSYM NEUTRAL_INT_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_INT_MUL]);
 |miz}));;
 
 let INT_POW_NSUM = Miz3_inline.prove
@@ -5975,173 +5676,46 @@ let th = Miz3_inline.prove
                 ==> iproduct(a..b) (\i. f(i)) = iproduct(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> iproduct {y | p y} (\i. f(i)) = iproduct {y | p y} g)`,
-    ("@binding:Library/products.ml:647:9:__miz3_local_26575:0", {miz|((((/\) :bool->bool->bool)
-  (((!) :((?207552->int)->bool)->bool)
-   (\(f :?207552->int).
-    (((!) :((?207552->int)->bool)->bool)
-     (\(g :?207552->int).
-      (((!) :((?207552->bool)->bool)->bool)
-       (\(s :?207552->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?207552->bool)->bool)
-           (\(x :?207552).
-            ((((==>) :bool->bool->bool)
-              ((((IN) :?207552->(?207552->bool)->bool) (x :?207552))
-               (s :?207552->bool)))
-             ((((=) :int->int->bool) ((f :?207552->int) (x :?207552)))
-              ((g :?207552->int) (x :?207552)))))))
-         ((((=) :int->int->bool)
-           (((iproduct :(?207552->bool)->(?207552->int)->int)
-             (s :?207552->bool))
-            (\(i :?207552). ((f :?207552->int) (i :?207552)))))
-          (((iproduct :(?207552->bool)->(?207552->int)->int)
-            (s :?207552->bool)) (g :?207552->int)))))))))))
- ((((/\) :bool->bool->bool)
-   (((!) :((num->int)->bool)->bool)
-    (\(f :num->int).
-     (((!) :((num->int)->bool)->bool)
-      (\(g :num->int).
-       (((!) :(num->bool)->bool)
-        (\(a :num).
-         (((!) :(num->bool)->bool)
-          (\(b :num).
-           ((((==>) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool) (a :num)) (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (b :num))))
-                ((((=) :int->int->bool) ((f :num->int) (i :num)))
-                 ((g :num->int) (i :num)))))))
-            ((((=) :int->int->bool)
-              (((iproduct :(num->bool)->(num->int)->int)
-                ((((..) :num->num->num->bool) (a :num)) (b :num)))
-               (\(i :num). ((f :num->int) (i :num)))))
-             (((iproduct :(num->bool)->(num->int)->int)
-               ((((..) :num->num->num->bool) (a :num)) (b :num)))
-              (g :num->int)))))))))))))
-  (((!) :((?207670->int)->bool)->bool)
-   (\(f :?207670->int).
-    (((!) :((?207670->int)->bool)->bool)
-     (\(g :?207670->int).
-      (((!) :((?207670->bool)->bool)->bool)
-       (\(p :?207670->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?207670->bool)->bool)
-           (\(x :?207670).
-            ((((==>) :bool->bool->bool)
-              ((p :?207670->bool) (x :?207670)))
-             ((((=) :int->int->bool) ((f :?207670->int) (x :?207670)))
-              ((g :?207670->int) (x :?207670)))))))
-         ((((=) :int->int->bool)
-           (((iproduct :(?207670->bool)->(?207670->int)->int)
-             ((GSPEC :(?207670->bool)->?207670->bool)
-              (\(v :?207670).
-               (((?) :(?207670->bool)->bool)
-                (\(y :?207670).
-                 ((((SETSPEC :?207670->bool->?207670->bool)
-                    (v :?207670)) ((p :?207670->bool) (y :?207670)))
-                  (y :?207670)))))))
-            (\(i :?207670). ((f :?207670->int) (i :?207670)))))
-          (((iproduct :(?207670->bool)->(?207670->int)->int)
-            ((GSPEC :(?207670->bool)->?207670->bool)
-             (\(v :?207670).
-              (((?) :(?207670->bool)->bool)
-               (\(y :?207670).
-                ((((SETSPEC :?207670->bool->?207670->bool)
-                   (v :?207670)) ((p :?207670->bool) (y :?207670)))
-                 (y :?207670))))))) (g :?207670->int)))))))))))) [1]
+    ("@binding:Library/products.ml:647:9:__miz3_local_26575:0", {miz|(forall f g s.
+     (forall (x :?179314).
+          (x :?179314) IN s ==> f (x :?179314) = g (x :?179314))
+     ==> iproduct s (\i. f i) = iproduct s g) /\
+(forall f g a b.
+     (forall i. a <= i /\ i <= b ==> f i = g i)
+     ==> iproduct (a..b) (\i. f i) = iproduct (a..b) g) /\
+(forall f g (p :?179432->bool).
+     (forall x. (p :?179432->bool) x ==> f x = g x)
+     ==> iproduct {y | (p :?179432->bool) y} (\i. f i) =
+         iproduct {y | (p :?179432->bool) y} g)
 proof
-  !(f:?207552->int) (g:?207552->int) (s:?207552->bool).
-      (!(x:?207552).
-           (x:?207552) IN (s:?207552->bool)
-           ==> (f:?207552->int) (x:?207552) =
-               (g:?207552->int) (x:?207552))
-      ==> (iproduct:(?207552->bool)->(?207552->int)->int)
-          (s:?207552->bool)
-          (\(i:?207552). (f:?207552->int) (i:?207552)) =
-          (iproduct:(?207552->bool)->(?207552->int)->int)
-          (s:?207552->bool)
-          (g:?207552->int) [2]
-  proof
-    let f g be ?207552->int;
-    let s be ?207552->bool;
-    assume !(x:?207552).
-               (x:?207552) IN (s:?207552->bool)
-               ==> (f:?207552->int) (x:?207552) =
-                   (g:?207552->int) (x:?207552) [3];
-    !(x:?207552).
-        (x:?207552) IN (s:?207552->bool)
-        ==> (\(i:?207552). (f:?207552->int) (i:?207552)) (x:?207552) =
-            (g:?207552->int) (x:?207552) [4]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),3,4;
-  !(f:num->int) (g:num->int) (a:num) (b:num).
-      (!(i:num).
-           (a:num) <= (i:num) /\ (i:num) <= (b:num)
-           ==> (f:num->int) (i:num) = (g:num->int) (i:num))
-      ==> (iproduct:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-          (\(i:num). (f:num->int) (i:num)) =
-          (iproduct:(num->bool)->(num->int)->int) ((a:num)..(b:num))
-          (g:num->int) [5]
-  proof
+  now [branch]
+    let f g be ?179314->int;
+    let s be ?179314->bool;
+    assume forall x. x IN s ==> f x = g x [hyp];
+    thus iproduct s (\i. f i) = iproduct s g
+    proof
+      forall x. x IN s ==> (\i. f i) x = g x [sufficient] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp;
+    qed by MATCH_MP_TAC IPRODUCT_EQ, sufficient;
+  end;
+  now [branch2]
     let f g be num->int;
     let a b be num;
-    assume !(i:num).
-               (a:num) <= (i:num) /\ (i:num) <= (b:num)
-               ==> (f:num->int) (i:num) = (g:num->int) (i:num) [6];
-    !(x:num).
-        (x:num) IN (a:num)..(b:num)
-        ==> (\(i:num). (f:num->int) (i:num)) (x:num) =
-            (g:num->int) (x:num) [7]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),6,7;
-  (((!) :((?207670->int)->bool)->bool)
-   (\(f :?207670->int).
-    (((!) :((?207670->int)->bool)->bool)
-     (\(g :?207670->int).
-      (((!) :((?207670->bool)->bool)->bool)
-       (\(p :?207670->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?207670->bool)->bool)
-           (\(x :?207670).
-            ((((==>) :bool->bool->bool)
-              ((p :?207670->bool) (x :?207670)))
-             ((((=) :int->int->bool) ((f :?207670->int) (x :?207670)))
-              ((g :?207670->int) (x :?207670)))))))
-         ((((=) :int->int->bool)
-           (((iproduct :(?207670->bool)->(?207670->int)->int)
-             ((GSPEC :(?207670->bool)->?207670->bool)
-              (\(v :?207670).
-               (((?) :(?207670->bool)->bool)
-                (\(y :?207670).
-                 ((((SETSPEC :?207670->bool->?207670->bool)
-                    (v :?207670)) ((p :?207670->bool) (y :?207670)))
-                  (y :?207670)))))))
-            (\(i :?207670). ((f :?207670->int) (i :?207670)))))
-          (((iproduct :(?207670->bool)->(?207670->int)->int)
-            ((GSPEC :(?207670->bool)->?207670->bool)
-             (\(v :?207670).
-              (((?) :(?207670->bool)->bool)
-               (\(y :?207670).
-                ((((SETSPEC :?207670->bool->?207670->bool)
-                   (v :?207670)) ((p :?207670->bool) (y :?207670)))
-                 (y :?207670))))))) (g :?207670->int)))))))))) [8]
-  proof
-    let f g be ?207670->int;
-    let p be ?207670->bool;
-    assume !(x:?207670).
-               (p:?207670->bool) (x:?207670)
-               ==> (f:?207670->int) (x:?207670) =
-                   (g:?207670->int) (x:?207670) [9];
-    !(x:?207670).
-        (x:?207670) IN {(y:?207670) | (p:?207670->bool) (y:?207670)}
-        ==> (\(i:?207670). (f:?207670->int) (i:?207670)) (x:?207670) =
-            (g:?207670->int) (x:?207670) [10]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC IPRODUCT_EQ),9,10;
-qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+    assume forall i. a <= i /\ i <= b ==> f i = g i [hyp2];
+    thus iproduct (a..b) (\i. f i) = iproduct (a..b) g
+    proof
+      forall x. x IN a..b ==> (\i. f i) x = g x [sufficient2] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp2;
+    qed by MATCH_MP_TAC IPRODUCT_EQ, sufficient2;
+  end;
+  now [branch3]
+    let f g be ?179432->int;
+    let p be ?179432->bool;
+    assume forall x. p x ==> f x = g x [hyp3];
+    thus iproduct {y | p y} (\i. f i) = iproduct {y | p y} g
+    proof
+      forall x. x IN {y | p y} ==> (\i. f i) x = g x [sufficient3] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp3;
+    qed by MATCH_MP_TAC IPRODUCT_EQ, sufficient3;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
 |miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
 
@@ -6153,42 +5727,31 @@ prioritize_real();;
 
 let PRODUCT_SUPPORT = Miz3_inline.prove
  (`!f s. product (support ( * ) f s) f = product s f`,
-  ("@binding:Library/products.ml:664:4:PRODUCT_SUPPORT:0", {miz|!(f:?207694->real) (s:?207694->bool). (product (support (*) f s) f = product s f) by REWRITE_TAC [product; ITERATE_SUPPORT];
+  ("@binding:Library/products.ml:664:4:PRODUCT_SUPPORT:0", {miz|!(f:?179456->real) s. (product (support (*) f s) f = product s f) by REWRITE_TAC [product; ITERATE_SUPPORT];
 |miz}));;
 
 let PRODUCT_UNION = Miz3_inline.prove
  (`!f s t. FINITE s /\ FINITE t /\ DISJOINT s t
            ==> (product (s UNION t) f = product s f * product t f)`,
-  ("@binding:Library/products.ml:668:4:PRODUCT_UNION:0", {miz|!(f:?207721->real) (s:?207721->bool) (t:?207721->bool). (FINITE s /\ FINITE t /\ DISJOINT s t
+  ("@binding:Library/products.ml:668:4:PRODUCT_UNION:0", {miz|!(f:?179483->real) s t. (FINITE s /\ FINITE t /\ DISJOINT s t
 ==> product (s UNION t) f = product s f * product t f) by SIMP_TAC [product; ITERATE_UNION; MONOIDAL_REAL_MUL];
 |miz}));;
 
 let PRODUCT_IMAGE = Miz3_inline.prove
  (`!f g s. (!x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
            ==> (product (IMAGE f s) g = product s (g o f))`,
-  ("@binding:Library/products.ml:673:4:PRODUCT_IMAGE:0", {miz|!(f:?207802->?207778) (g:?207778->real) (s:?207802->bool). ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
+  ("@binding:Library/products.ml:673:4:PRODUCT_IMAGE:0", {miz|!(f:?179564->?179540) g s. ((forall x y. x IN s /\ y IN s /\ f x = f y ==> x = y)
 ==> product (IMAGE f s) g = product s (g o f))
 proof
-  forall (f:?207802->?207778) (g:?207778->real) (s:?207802->bool).
-      (forall (x:?207802) (y:?207802).
-           (x:?207802) IN (s:?207802->bool) /\
-           (y:?207802) IN (s:?207802->bool) /\
-           (f:?207802->?207778) (x:?207802) =
-           (f:?207802->?207778) (y:?207802)
-           ==> (x:?207802) = (y:?207802))
-      ==> (iterate:(real->real->real)->(?207778->bool)->(?207778->real)->real)
-          (*)
-          ((IMAGE:(?207802->?207778)->(?207802->bool)->?207778->bool)
-           (f:?207802->?207778)
-          (s:?207802->bool))
-          (g:?207778->real) =
-          (iterate:(real->real->real)->(?207802->bool)->(?207802->real)->real)
-          (*)
-          (s:?207802->bool)
-          ((g:?207778->real) o (f:?207802->?207778)) [sufficient]
-  proof
-    monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
-  qed by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
+  monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
+  forall (f :?179564->?179540) g s.
+      (forall x y.
+           x IN s /\
+           y IN s /\
+           (f :?179564->?179540) x = (f :?179564->?179540) y
+           ==> x = y)
+      ==> iterate (*) (IMAGE (f :?179564->?179540) s) g =
+          iterate (*) s (g o (f :?179564->?179540)) [sufficient] by MATCH_MP_TAC ITERATE_IMAGE, sufficient2;
 qed by REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL], sufficient;
 |miz}));;
 
@@ -6197,33 +5760,22 @@ let PRODUCT_INJECTION = Miz3_inline.prove
            (!x. x IN s ==> p x IN s) /\
            (!x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
            ==> product s (f o p) = product s f`,
-  ("@binding:Library/products.ml:679:4:PRODUCT_INJECTION:0", {miz|!(f:?207875->real) (p:?207875->?207875) (s:?207875->bool). (FINITE s /\
+  ("@binding:Library/products.ml:679:4:PRODUCT_INJECTION:0", {miz|!(f:?179637->real) p s. (FINITE s /\
 (forall x. x IN s ==> p x IN s) /\
 (forall x y. x IN s /\ y IN s /\ p x = p y ==> x = y)
 ==> product s (f o p) = product s f)
 proof
-  forall (f:?207875->real) (p:?207875->?207875) (s:?207875->bool).
-      (FINITE:(?207875->bool)->bool) (s:?207875->bool) /\
-      (forall (x:?207875).
-           (x:?207875) IN (s:?207875->bool)
-           ==> (p:?207875->?207875) (x:?207875) IN (s:?207875->bool)) /\
-      (forall (x:?207875) (y:?207875).
-           (x:?207875) IN (s:?207875->bool) /\
-           (y:?207875) IN (s:?207875->bool) /\
-           (p:?207875->?207875) (x:?207875) =
-           (p:?207875->?207875) (y:?207875)
-           ==> (x:?207875) = (y:?207875))
-      ==> (iterate:(real->real->real)->(?207875->bool)->(?207875->real)->real)
-          (*)
-          (s:?207875->bool)
-          ((f:?207875->real) o (p:?207875->?207875)) =
-          (iterate:(real->real->real)->(?207875->bool)->(?207875->real)->real)
-          (*)
-          (s:?207875->bool)
-          (f:?207875->real) [sufficient]
-  proof
-    monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
-  qed by MATCH_MP_TAC ITERATE_INJECTION, sufficient2;
+  monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
+  forall f p (s :?179637->bool).
+      FINITE (s :?179637->bool) /\
+      (forall x. x IN (s :?179637->bool) ==> p x IN (s :?179637->bool)) /\
+      (forall x y.
+           x IN (s :?179637->bool) /\
+           y IN (s :?179637->bool) /\
+           p x = p y
+           ==> x = y)
+      ==> iterate (*) (s :?179637->bool) (f o p) =
+          iterate (*) (s :?179637->bool) f [sufficient] by MATCH_MP_TAC ITERATE_INJECTION, sufficient2;
 qed by REWRITE_TAC [product], sufficient;
 |miz}));;
 
@@ -6251,20 +5803,18 @@ let PRODUCT_ADD_SPLIT = Miz3_inline.prove
 
 let PRODUCT_POS_LE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f x) ==> &0 <= product s f`,
-  ("@binding:Library/products.ml:694:4:PRODUCT_POS_LE:0", {miz|!(f:?207971->real) (s:?207971->bool). (FINITE s /\ (forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f)
+  ("@binding:Library/products.ml:694:4:PRODUCT_POS_LE:0", {miz|!(f:?179733->real) s. (FINITE s /\ (forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f)
 proof
-  let f be ?207971->real;
+  let f be ?179733->real;
+  ((forall x. x IN {} ==> &0 <= f x) ==> &0 <= product {} f) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x')
+       ==> &0 <= product (x INSERT s) f) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; REAL_POS; IN_INSERT; REAL_LE_MUL];
   forall s.
-      FINITE s ==> (forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x) ==> &0 <= product {} f) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x')
-         ==> &0 <= product (x INSERT s) f) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; REAL_POS; IN_INSERT; REAL_LE_MUL];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      FINITE s ==> (forall x. x IN s ==> &0 <= f x) ==> &0 <= product s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -6282,20 +5832,18 @@ let PRODUCT_POS_LE_NUMSEG = Miz3_inline.prove
 
 let PRODUCT_POS_LT = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 < f x) ==> &0 < product s f`,
-  ("@binding:Library/products.ml:704:4:PRODUCT_POS_LT:0", {miz|!(f:?208054->real) (s:?208054->bool). (FINITE s /\ (forall x. x IN s ==> &0 < f x) ==> &0 < product s f)
+  ("@binding:Library/products.ml:704:4:PRODUCT_POS_LT:0", {miz|!(f:?179816->real) s. (FINITE s /\ (forall x. x IN s ==> &0 < f x) ==> &0 < product s f)
 proof
-  let f be ?208054->real;
+  let f be ?179816->real;
+  ((forall x. x IN {} ==> &0 < f x) ==> &0 < product {} f) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 < f x) ==> &0 < product s f) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 < f x')
+       ==> &0 < product (x INSERT s) f) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; REAL_LT_01; IN_INSERT; REAL_LT_MUL];
   forall s.
-      FINITE s ==> (forall x. x IN s ==> &0 < f x) ==> &0 < product s f [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 < f x) ==> &0 < product {} f) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 < f x) ==> &0 < product s f) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 < f x')
-         ==> &0 < product (x INSERT s) f) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; REAL_LT_01; IN_INSERT; REAL_LT_MUL];
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      FINITE s ==> (forall x. x IN s ==> &0 < f x) ==> &0 < product s f [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -6333,7 +5881,7 @@ qed
 
 let PRODUCT_SING = Miz3_inline.prove
  (`!f x. product {x} f = f(x)`,
-  ("@binding:Library/products.ml:720:4:PRODUCT_SING:0", {miz|!(f:?208165->real) (x:?208165). (product {x} f = f x) by SIMP_TAC [PRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; REAL_MUL_RID];
+  ("@binding:Library/products.ml:720:4:PRODUCT_SING:0", {miz|!(f:?179927->real) x. (product {x} f = f x) by SIMP_TAC [PRODUCT_CLAUSES; FINITE_RULES; NOT_IN_EMPTY; REAL_MUL_RID];
 |miz}));;
 
 let PRODUCT_SING_NUMSEG = Miz3_inline.prove
@@ -6480,15 +6028,13 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [NUMSEG_CLAUSES]),13;
 
 let PRODUCT_EQ = Miz3_inline.prove
  (`!f g s. (!x. x IN s ==> (f x = g x)) ==> product s f = product s g`,
-  ("@binding:Library/products.ml:737:4:PRODUCT_EQ:0", {miz|!(f:?208283->real) (g:?208283->real) (s:?208283->bool). ((forall x. x IN s ==> f x = g x) ==> product s f = product s g)
+  ("@binding:Library/products.ml:737:4:PRODUCT_EQ:0", {miz|!(f:?180045->real) g s. ((forall x. x IN s ==> f x = g x) ==> product s f = product s g)
 proof
+  monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
   forall f g s.
-      (forall (x :?208283).
-           (x :?208283) IN s ==> f (x :?208283) = g (x :?208283))
-      ==> iterate (*) s f = iterate (*) s g [sufficient]
-  proof
-    monoidal (*) [sufficient2] by REWRITE_TAC [MONOIDAL_REAL_MUL];
-  qed by MATCH_MP_TAC ITERATE_EQ, sufficient2;
+      (forall (x :?180045).
+           (x :?180045) IN s ==> f (x :?180045) = g (x :?180045))
+      ==> iterate (*) s f = iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_EQ, sufficient2;
 qed by REWRITE_TAC [product], sufficient;
 |miz}));;
 
@@ -6507,9 +6053,9 @@ let PRODUCT_EQ_NUMSEG = Miz3_inline.prove
 
 let PRODUCT_EQ_0 = Miz3_inline.prove
  (`!f s. FINITE s ==> (product s f = &0 <=> ?x. x IN s /\ f(x) = &0)`,
-  ("@binding:Library/products.ml:747:4:PRODUCT_EQ_0:0", {miz|!(f:?208379->real) (s:?208379->bool). (FINITE s ==> (product s f = &0 <=> (exists x. x IN s /\ f x = &0)))
+  ("@binding:Library/products.ml:747:4:PRODUCT_EQ_0:0", {miz|!(f:?180141->real) s. (FINITE s ==> (product s f = &0 <=> (exists x. x IN s /\ f x = &0)))
 proof
-  let f be ?208379->real;
+  let f be ?180141->real;
   (product {} f = &0 <=> (exists x. x IN {} /\ f x = &0)) /\
   (forall x s.
        (product s f = &0 <=> (exists x. x IN s /\ f x = &0)) /\
@@ -6541,10 +6087,10 @@ let PRODUCT_EQ_0_NUMSEG = Miz3_inline.prove
 let PRODUCT_RESTRICT = Miz3_inline.prove
  (`!f s. FINITE s
          ==> product s (\i. if i IN s then f i else &1) = product s f`,
-  ("@binding:Library/products.ml:758:4:PRODUCT_RESTRICT:0", {miz|!(f:?208455->real) (s:?208455->bool). (FINITE s ==> product s (\i. if i IN s then f i else &1) = product s f)
+  ("@binding:Library/products.ml:758:4:PRODUCT_RESTRICT:0", {miz|!(f:?180217->real) s. (FINITE s ==> product s (\i. if i IN s then f i else &1) = product s f)
 proof
-  let f be ?208455->real;
-  let s be ?208455->bool;
+  let f be ?180217->real;
+  let s be ?180217->bool;
   assume FINITE s [hyp];
   forall x. x IN s ==> (\i. if i IN s then f i else &1) x = f x [sufficient] by ASM_SIMP_TAC [];
 qed by MATCH_MP_TAC PRODUCT_EQ, sufficient;
@@ -6586,27 +6132,25 @@ qed
 let PRODUCT_LE = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f(x) /\ f(x) <= g(x))
          ==> product s f <= product s g`,
-  ("@binding:Library/products.ml:769:4:PRODUCT_LE:0", {miz|parameter g be ?208547->real;
+  ("@binding:Library/products.ml:769:4:PRODUCT_LE:0", {miz|parameter g be ?180309->real;
 forall f s.
     FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= g x)
     ==> product s f <= product s g
 proof
-  let f be ?208547->real;
+  let f be ?180309->real;
+  ((forall x. x IN {} ==> &0 <= f x /\ f x <= g x)
+   ==> product {} f <= product {} g) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x /\ f x <= g x)
+        ==> product s f <= product s g) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= g x')
+       ==> product (x INSERT s) f <= product (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; PRODUCT_CLAUSES; NOT_IN_EMPTY; REAL_LE_REFL] THEN MESON_TAC [REAL_LE_MUL2; PRODUCT_POS_LE]);
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> &0 <= f x /\ f x <= g x)
-      ==> product s f <= product s g [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x /\ f x <= g x)
-     ==> product {} f <= product {} g) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x /\ f x <= g x)
-          ==> product s f <= product s g) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= g x')
-         ==> product (x INSERT s) f <= product (x INSERT s) g) [sufficient2] by (SIMP_TAC [IN_INSERT; PRODUCT_CLAUSES; NOT_IN_EMPTY; REAL_LE_REFL] THEN MESON_TAC [REAL_LE_MUL2; PRODUCT_POS_LE]);
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> product s f <= product s g [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
@@ -6669,26 +6213,25 @@ let PRODUCT_MUL_GEN = Miz3_inline.prove
  (`!f g s.
        FINITE {x | x IN s /\ ~(f x = &1)} /\ FINITE {x | x IN s /\ ~(g x = &1)}
        ==> product s (\x. f x * g x) = product s f * product s g`,
-  ("@binding:Library/products.ml:791:4:PRODUCT_MUL_GEN:0", {miz|!(f:?208772->real) (g:?208772->real) (s:?208772->bool). (FINITE {x | x IN s /\ ~(f x = &1)} /\
+  ("@binding:Library/products.ml:791:4:PRODUCT_MUL_GEN:0", {miz|!(f:?180534->real) g s. (FINITE {x | x IN s /\ ~(f x = &1)} /\
 FINITE {x | x IN s /\ ~(g x = &1)}
 ==> product s (\x. f x * g x) = product s f * product s g)
 proof
-  forall f g s.
-      FINITE (support (*) f s) /\ FINITE (support (*) g s)
-      ==> iterate (*) s (\(x :?208772). f (x :?208772) * g (x :?208772)) =
-          iterate (*) s f * iterate (*) s g [sufficient]
-  proof
-    monoidal (*) [sufficient2] by ACCEPT_TAC MONOIDAL_REAL_MUL;
-  qed by MATCH_MP_TAC ITERATE_OP_GEN, sufficient2;
+  monoidal (*) [sufficient2] by ACCEPT_TAC MONOIDAL_REAL_MUL;
+  forall (f :?180534->real) g s.
+      FINITE (support (*) (f :?180534->real) s) /\
+      FINITE (support (*) g s)
+      ==> iterate (*) s (\x. (f :?180534->real) x * g x) =
+          iterate (*) s (f :?180534->real) * iterate (*) s g [sufficient] by MATCH_MP_TAC ITERATE_OP_GEN, sufficient2;
 qed by REWRITE_TAC [GSYM NEUTRAL_REAL_MUL; GSYM support; product], sufficient;
 |miz}));;
 
 let PRODUCT_MUL = Miz3_inline.prove
  (`!f g s. FINITE s ==> product s (\x. f x * g x) = product s f * product s g`,
-  ("@binding:Library/products.ml:798:4:PRODUCT_MUL:0", {miz|!(f:?208811->real) (g:?208811->real) (s:?208811->bool). (FINITE s ==> product s (\x. f x * g x) = product s f * product s g)
+  ("@binding:Library/products.ml:798:4:PRODUCT_MUL:0", {miz|!(f:?180573->real) g s. (FINITE s ==> product s (\x. f x * g x) = product s f * product s g)
 proof
-  let f be ?208811->real;
-  let g be ?208811->real;
+  let f be ?180573->real;
+  let g be ?180573->real;
   product {} (\x. f x * g x) = product {} f * product {} g /\
   (forall x s.
        product s (\x. f x * g x) = product s f * product s g /\
@@ -6716,18 +6259,18 @@ let PRODUCT_MUL_NUMSEG = Miz3_inline.prove
 
 let PRODUCT_CONST = Miz3_inline.prove
  (`!c s. FINITE s ==> product s (\x. c) = c pow (CARD s)`,
-  ("@binding:Library/products.ml:808:4:PRODUCT_CONST:0", {miz|!(c:real) (s:?208886->bool). (FINITE s ==> product s (\x. c) = c pow CARD s)
+  ("@binding:Library/products.ml:808:4:PRODUCT_CONST:0", {miz|!c (s:?180648->bool). (FINITE s ==> product s (\x. c) = c pow CARD s)
 proof
   let c be real;
-  (product :(?208886->bool)->(?208886->real)->real) ({} :?208886->bool)
+  (product :(?180648->bool)->(?180648->real)->real) ({} :?180648->bool)
   (\x. c) =
-  c pow CARD ({} :?208886->bool) /\
+  c pow CARD ({} :?180648->bool) /\
   (forall x s.
-       (product :(?208886->bool)->(?208886->real)->real) s (\x. c) =
+       (product :(?180648->bool)->(?180648->real)->real) s (\x. c) =
        c pow CARD s /\
        ~(x IN s) /\
        FINITE s
-       ==> (product :(?208886->bool)->(?208886->real)->real) (x INSERT s)
+       ==> (product :(?180648->bool)->(?180648->real)->real) (x INSERT s)
            (\x. c) =
            c pow CARD (x INSERT s)) [sufficient] by SIMP_TAC [PRODUCT_CLAUSES; CARD_CLAUSES; real_pow];
 qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
@@ -6805,9 +6348,9 @@ let PRODUCT_NEG_NUMSEG_1 = Miz3_inline.prove
 
 let PRODUCT_INV = Miz3_inline.prove
  (`!f s. FINITE s ==> product s (\x. inv(f x)) = inv(product s f)`,
-  ("@binding:Library/products.ml:836:4:PRODUCT_INV:0", {miz|!(f:?209091->real) (s:?209091->bool). (FINITE s ==> product s (\x. inv (f x)) = inv (product s f))
+  ("@binding:Library/products.ml:836:4:PRODUCT_INV:0", {miz|!(f:?180853->real) s. (FINITE s ==> product s (\x. inv (f x)) = inv (product s f))
 proof
-  let f be ?209091->real;
+  let f be ?180853->real;
   product {} (\x. inv (f x)) = inv (product {} f) /\
   (forall x s.
        product s (\x. inv (f x)) = inv (product s f) /\
@@ -6820,7 +6363,7 @@ qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient;
 
 let PRODUCT_DIV = Miz3_inline.prove
  (`!f g s. FINITE s ==> product s (\x. f x / g x) = product s f / product s g`,
-  ("@binding:Library/products.ml:841:4:PRODUCT_DIV:0", {miz|!(f:?209124->real) (g:?209124->real) (s:?209124->bool). (FINITE s ==> product s (\x. f x / g x) = product s f / product s g) by SIMP_TAC [real_div; PRODUCT_MUL; PRODUCT_INV];
+  ("@binding:Library/products.ml:841:4:PRODUCT_DIV:0", {miz|!(f:?180886->real) g s. (FINITE s ==> product s (\x. f x / g x) = product s f / product s g) by SIMP_TAC [real_div; PRODUCT_MUL; PRODUCT_INV];
 |miz}));;
 
 let PRODUCT_DIV_NUMSEG = Miz3_inline.prove
@@ -6840,59 +6383,53 @@ let PRODUCT_DIV_NUMSEG = Miz3_inline.prove
 
 let PRODUCT_ONE = Miz3_inline.prove
  (`!s. product s (\n. &1) = &1`,
-  ("@binding:Library/products.ml:850:4:PRODUCT_ONE:0", {miz|!(s:?209188->bool). (product s (\n. &1) = &1) by SIMP_TAC [PRODUCT_EQ_1];
+  ("@binding:Library/products.ml:850:4:PRODUCT_ONE:0", {miz|!(s:?180950->bool). (product s (\n. &1) = &1) by SIMP_TAC [PRODUCT_EQ_1];
 |miz}));;
 
 let PRODUCT_LE_1 = Miz3_inline.prove
  (`!f s. FINITE s /\ (!x. x IN s ==> &0 <= f x /\ f x <= &1)
          ==> product s f <= &1`,
-  ("@binding:Library/products.ml:854:4:PRODUCT_LE_1:0", {miz|!(f:?209228->real) (s:?209228->bool). (FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+  ("@binding:Library/products.ml:854:4:PRODUCT_LE_1:0", {miz|!(f:?180990->real) s. (FINITE s /\ (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
 ==> product s f <= &1)
 proof
-  let f be ?209228->real;
+  let f be ?180990->real;
+  forall x s.
+      ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+       ==> product s f <= &1) /\
+      ~(x IN s) /\
+      FINITE s
+      ==> (forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1)
+      ==> f x * product s f <= &1 [sufficient3]
+  proof
+    let x be ?180990;
+    let s be ?180990->bool;
+    assume ((forall x. x IN s ==> &0 <= f x /\ f x <= &1) ==> product s f <= &1) /\
+    ~(x IN s) /\
+    FINITE s [hyp];
+    assume forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1 [hyp2];
+    &0 <= f x /\ f x <= &1 /\ &0 <= product s f /\ product s f <= &1 [sufficient5] by ASM_SIMP_TAC [PRODUCT_POS_LE], hyp, hyp2;
+    f x * product s f <= &1 * &1 [sufficient4] by MATCH_MP_TAC REAL_LE_MUL2, sufficient5;
+  qed by GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID], hyp, hyp2, sufficient4;
+  ((forall x. x IN {} ==> &0 <= f x /\ f x <= &1) ==> product {} f <= &1) /\
+  (forall x s.
+       ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
+        ==> product s f <= &1) /\
+       ~(x IN s) /\
+       FINITE s
+       ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= &1)
+       ==> product (x INSERT s) f <= &1) [sufficient2] by SIMP_TAC [PRODUCT_CLAUSES; REAL_LE_REFL; IN_INSERT], sufficient3;
   forall s.
       FINITE s
       ==> (forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-      ==> product s f <= &1 [sufficient]
-  proof
-    ((forall x. x IN {} ==> &0 <= f x /\ f x <= &1) ==> product {} f <= &1) /\
-    (forall x s.
-         ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-          ==> product s f <= &1) /\
-         ~(x IN s) /\
-         FINITE s
-         ==> (forall x'. x' IN x INSERT s ==> &0 <= f x' /\ f x' <= &1)
-         ==> product (x INSERT s) f <= &1) [sufficient2]
-    proof
-      forall x s.
-          ((forall x. x IN s ==> &0 <= f x /\ f x <= &1)
-           ==> product s f <= &1) /\
-          ~(x IN s) /\
-          FINITE s
-          ==> (forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1)
-          ==> f x * product s f <= &1 [sufficient3]
-      proof
-        let x be ?209228;
-        let s be ?209228->bool;
-        assume ((forall x. x IN s ==> &0 <= f x /\ f x <= &1) ==> product s f <= &1) /\
-        ~(x IN s) /\
-        FINITE s [hyp];
-        assume forall x'. x' = x \/ x' IN s ==> &0 <= f x' /\ f x' <= &1 [hyp2];
-        f x * product s f <= &1 * &1 [sufficient4]
-        proof
-          &0 <= f x /\ f x <= &1 /\ &0 <= product s f /\ product s f <= &1 [sufficient5] by ASM_SIMP_TAC [PRODUCT_POS_LE], hyp, hyp2;
-        qed by MATCH_MP_TAC REAL_LE_MUL2, sufficient5;
-      qed by GEN_REWRITE_TAC RAND_CONV [GSYM REAL_MUL_LID], hyp, hyp2, sufficient4;
-    qed by SIMP_TAC [PRODUCT_CLAUSES; REAL_LE_REFL; IN_INSERT], sufficient3;
-  qed by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
+      ==> product s f <= &1 [sufficient] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient2;
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
 let PRODUCT_ABS = Miz3_inline.prove
  (`!f s. FINITE s ==> product s (\x. abs(f x)) = abs(product s f)`,
-  ("@binding:Library/products.ml:863:4:PRODUCT_ABS:0", {miz|!(f:?209262->real) (s:?209262->bool). (FINITE s ==> product s (\x. abs (f x)) = abs (product s f))
+  ("@binding:Library/products.ml:863:4:PRODUCT_ABS:0", {miz|!(f:?181024->real) s. (FINITE s ==> product s (\x. abs (f x)) = abs (product s f))
 proof
-  let f be ?209262->real;
+  let f be ?181024->real;
   product {} (\x. abs (f x)) = abs (product {} f) /\
   (forall x s.
        product s (\x. abs (f x)) = abs (product s f) /\
@@ -7643,14 +7180,14 @@ qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 
 let PRODUCT_DELETE = Miz3_inline.prove
  (`!f s a. FINITE s /\ a IN s ==> f(a) * product(s DELETE a) f = product s f`,
-  ("@binding:Library/products.ml:949:4:PRODUCT_DELETE:0", {miz|!(f:?209873->real) (s:?209873->bool) (a:?209873). (FINITE s /\ a IN s ==> f a * product (s DELETE a) f = product s f) by SIMP_TAC [product; ITERATE_DELETE; MONOIDAL_REAL_MUL];
+  ("@binding:Library/products.ml:949:4:PRODUCT_DELETE:0", {miz|!(f:?181635->real) s a. (FINITE s /\ a IN s ==> f a * product (s DELETE a) f = product s f) by SIMP_TAC [product; ITERATE_DELETE; MONOIDAL_REAL_MUL];
 |miz}));;
 
 let PRODUCT_DELTA = Miz3_inline.prove
  (`!s a. product s (\x. if x = a then b else &1) =
          (if a IN s then b else &1)`,
   ("@binding:Library/products.ml:953:4:PRODUCT_DELTA:0", {miz|parameter b be real;
-!(s:?209914->bool) (a:?209914). (product s (\x. if x = a then b else &1) = (if a IN s then b else &1)) by (REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_REAL_MUL]);
+!(s:?181676->bool) a. (product s (\x. if x = a then b else &1) = (if a IN s then b else &1)) by (REWRITE_TAC [product; GSYM NEUTRAL_REAL_MUL] THEN SIMP_TAC [ITERATE_DELTA; MONOIDAL_REAL_MUL]);
 |miz}));;
 
 let REAL_POW_NSUM = Miz3_inline.prove
@@ -7791,175 +7328,45 @@ let th = Miz3_inline.prove
                 ==> product(a..b) (\i. f(i)) = product(a..b) g) /\
      (!f g p.   (!x. p x ==> f x = g x)
                 ==> product {y | p y} (\i. f(i)) = product {y | p y} g)`,
-    ("@binding:Library/products.ml:974:9:__miz3_local_39634:0", {miz|((((/\) :bool->bool->bool)
-  (((!) :((?210028->real)->bool)->bool)
-   (\(f :?210028->real).
-    (((!) :((?210028->real)->bool)->bool)
-     (\(g :?210028->real).
-      (((!) :((?210028->bool)->bool)->bool)
-       (\(s :?210028->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?210028->bool)->bool)
-           (\(x :?210028).
-            ((((==>) :bool->bool->bool)
-              ((((IN) :?210028->(?210028->bool)->bool) (x :?210028))
-               (s :?210028->bool)))
-             ((((=) :real->real->bool)
-               ((f :?210028->real) (x :?210028)))
-              ((g :?210028->real) (x :?210028)))))))
-         ((((=) :real->real->bool)
-           (((product :(?210028->bool)->(?210028->real)->real)
-             (s :?210028->bool))
-            (\(i :?210028). ((f :?210028->real) (i :?210028)))))
-          (((product :(?210028->bool)->(?210028->real)->real)
-            (s :?210028->bool)) (g :?210028->real)))))))))))
- ((((/\) :bool->bool->bool)
-   (((!) :((num->real)->bool)->bool)
-    (\(f :num->real).
-     (((!) :((num->real)->bool)->bool)
-      (\(g :num->real).
-       (((!) :(num->bool)->bool)
-        (\(a :num).
-         (((!) :(num->bool)->bool)
-          (\(b :num).
-           ((((==>) :bool->bool->bool)
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool) (a :num)) (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (b :num))))
-                ((((=) :real->real->bool) ((f :num->real) (i :num)))
-                 ((g :num->real) (i :num)))))))
-            ((((=) :real->real->bool)
-              (((product :(num->bool)->(num->real)->real)
-                ((((..) :num->num->num->bool) (a :num)) (b :num)))
-               (\(i :num). ((f :num->real) (i :num)))))
-             (((product :(num->bool)->(num->real)->real)
-               ((((..) :num->num->num->bool) (a :num)) (b :num)))
-              (g :num->real)))))))))))))
-  (((!) :((?210146->real)->bool)->bool)
-   (\(f :?210146->real).
-    (((!) :((?210146->real)->bool)->bool)
-     (\(g :?210146->real).
-      (((!) :((?210146->bool)->bool)->bool)
-       (\(p :?210146->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?210146->bool)->bool)
-           (\(x :?210146).
-            ((((==>) :bool->bool->bool)
-              ((p :?210146->bool) (x :?210146)))
-             ((((=) :real->real->bool)
-               ((f :?210146->real) (x :?210146)))
-              ((g :?210146->real) (x :?210146)))))))
-         ((((=) :real->real->bool)
-           (((product :(?210146->bool)->(?210146->real)->real)
-             ((GSPEC :(?210146->bool)->?210146->bool)
-              (\(v :?210146).
-               (((?) :(?210146->bool)->bool)
-                (\(y :?210146).
-                 ((((SETSPEC :?210146->bool->?210146->bool)
-                    (v :?210146)) ((p :?210146->bool) (y :?210146)))
-                  (y :?210146)))))))
-            (\(i :?210146). ((f :?210146->real) (i :?210146)))))
-          (((product :(?210146->bool)->(?210146->real)->real)
-            ((GSPEC :(?210146->bool)->?210146->bool)
-             (\(v :?210146).
-              (((?) :(?210146->bool)->bool)
-               (\(y :?210146).
-                ((((SETSPEC :?210146->bool->?210146->bool)
-                   (v :?210146)) ((p :?210146->bool) (y :?210146)))
-                 (y :?210146))))))) (g :?210146->real)))))))))))) [1]
+    ("@binding:Library/products.ml:974:9:__miz3_local_39634:0", {miz|(forall f g s.
+     (forall (x :?181790).
+          (x :?181790) IN s ==> f (x :?181790) = g (x :?181790))
+     ==> product s (\i. f i) = product s g) /\
+(forall f g a b.
+     (forall i. a <= i /\ i <= b ==> f i = g i)
+     ==> product (a..b) (\i. f i) = product (a..b) g) /\
+(forall f g (p :?181908->bool).
+     (forall x. (p :?181908->bool) x ==> f x = g x)
+     ==> product {y | (p :?181908->bool) y} (\i. f i) =
+         product {y | (p :?181908->bool) y} g)
 proof
-  !(f:?210028->real) (g:?210028->real) (s:?210028->bool).
-      (!(x:?210028).
-           (x:?210028) IN (s:?210028->bool)
-           ==> (f:?210028->real) (x:?210028) =
-               (g:?210028->real) (x:?210028))
-      ==> (product:(?210028->bool)->(?210028->real)->real)
-          (s:?210028->bool)
-          (\(i:?210028). (f:?210028->real) (i:?210028)) =
-          (product:(?210028->bool)->(?210028->real)->real)
-          (s:?210028->bool)
-          (g:?210028->real) [2]
-  proof
-    let f g be ?210028->real;
-    let s be ?210028->bool;
-    assume !(x:?210028).
-               (x:?210028) IN (s:?210028->bool)
-               ==> (f:?210028->real) (x:?210028) =
-                   (g:?210028->real) (x:?210028) [3];
-    !(x:?210028).
-        (x:?210028) IN (s:?210028->bool)
-        ==> (\(i:?210028). (f:?210028->real) (i:?210028)) (x:?210028) =
-            (g:?210028->real) (x:?210028) [4]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),3;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),3,4;
-  !(f:num->real) (g:num->real) (a:num) (b:num).
-      (!(i:num).
-           (a:num) <= (i:num) /\ (i:num) <= (b:num)
-           ==> (f:num->real) (i:num) = (g:num->real) (i:num))
-      ==> (product:(num->bool)->(num->real)->real) ((a:num)..(b:num))
-          (\(i:num). (f:num->real) (i:num)) =
-          (product:(num->bool)->(num->real)->real) ((a:num)..(b:num))
-          (g:num->real) [5]
-  proof
+  now [branch]
+    let f g be ?181790->real;
+    let s be ?181790->bool;
+    assume forall x. x IN s ==> f x = g x [hyp];
+    thus product s (\i. f i) = product s g
+    proof
+      forall x. x IN s ==> (\i. f i) x = g x [sufficient] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp;
+    qed by MATCH_MP_TAC PRODUCT_EQ, sufficient;
+  end;
+  now [branch2]
     let f g be num->real;
     let a b be num;
-    assume !(i:num).
-               (a:num) <= (i:num) /\ (i:num) <= (b:num)
-               ==> (f:num->real) (i:num) = (g:num->real) (i:num) [6];
-    !(x:num).
-        (x:num) IN (a:num)..(b:num)
-        ==> (\(i:num). (f:num->real) (i:num)) (x:num) =
-            (g:num->real) (x:num) [7]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),6;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),6,7;
-  (((!) :((?210146->real)->bool)->bool)
-   (\(f :?210146->real).
-    (((!) :((?210146->real)->bool)->bool)
-     (\(g :?210146->real).
-      (((!) :((?210146->bool)->bool)->bool)
-       (\(p :?210146->bool).
-        ((((==>) :bool->bool->bool)
-          (((!) :(?210146->bool)->bool)
-           (\(x :?210146).
-            ((((==>) :bool->bool->bool)
-              ((p :?210146->bool) (x :?210146)))
-             ((((=) :real->real->bool)
-               ((f :?210146->real) (x :?210146)))
-              ((g :?210146->real) (x :?210146)))))))
-         ((((=) :real->real->bool)
-           (((product :(?210146->bool)->(?210146->real)->real)
-             ((GSPEC :(?210146->bool)->?210146->bool)
-              (\(v :?210146).
-               (((?) :(?210146->bool)->bool)
-                (\(y :?210146).
-                 ((((SETSPEC :?210146->bool->?210146->bool)
-                    (v :?210146)) ((p :?210146->bool) (y :?210146)))
-                  (y :?210146)))))))
-            (\(i :?210146). ((f :?210146->real) (i :?210146)))))
-          (((product :(?210146->bool)->(?210146->real)->real)
-            ((GSPEC :(?210146->bool)->?210146->bool)
-             (\(v :?210146).
-              (((?) :(?210146->bool)->bool)
-               (\(y :?210146).
-                ((((SETSPEC :?210146->bool->?210146->bool)
-                   (v :?210146)) ((p :?210146->bool) (y :?210146)))
-                 (y :?210146))))))) (g :?210146->real)))))))))) [8]
-  proof
-    let f g be ?210146->real;
-    let p be ?210146->bool;
-    assume !(x:?210146).
-               (p:?210146->bool) (x:?210146)
-               ==> (f:?210146->real) (x:?210146) =
-                   (g:?210146->real) (x:?210146) [9];
-    !(x:?210146).
-        (x:?210146) IN {(y:?210146) | (p:?210146->bool) (y:?210146)}
-        ==> (\(i:?210146). (f:?210146->real) (i:?210146)) (x:?210146) =
-            (g:?210146->real) (x:?210146) [10]
-      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""] (ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG])),9;
-  qed by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC PRODUCT_EQ),9,10;
-qed by MIZ3_HOL_BRANCHES [] 3 (REPEAT STRIP_TAC),2,5,8;
+    assume forall i. a <= i /\ i <= b ==> f i = g i [hyp2];
+    thus product (a..b) (\i. f i) = product (a..b) g
+    proof
+      forall x. x IN a..b ==> (\i. f i) x = g x [sufficient2] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp2;
+    qed by MATCH_MP_TAC PRODUCT_EQ, sufficient2;
+  end;
+  now [branch3]
+    let f g be ?181908->real;
+    let p be ?181908->bool;
+    assume forall x. p x ==> f x = g x [hyp3];
+    thus product {y | p y} (\i. f i) = product {y | p y} g
+    proof
+      forall x. x IN {y | p y} ==> (\i. f i) x = g x [sufficient3] by ASM_SIMP_TAC [IN_ELIM_THM; IN_NUMSEG], hyp3;
+    qed by MATCH_MP_TAC PRODUCT_EQ, sufficient3;
+  end;
+qed by REPEAT STRIP_TAC, branch, branch2, branch3;
 |miz})) in
     extend_basic_congs (map SPEC_ALL (CONJUNCTS th));;
