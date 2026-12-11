@@ -89,7 +89,7 @@ IEEE/make	checked	IEEE/make.ml	runs/corpus-main/8aaa01689d1ecfe54833/
 Examples/schnirelmann	checked	Examples/schnirelmann.ml	runs/corpus-main/ae00ee351ca3c7e3d48c/
 Examples/bitblast_generic	checked	Examples/bitblast_generic.ml	runs/corpus-main/180de86921243ed4933b/|runs/repair-wave-08-anonymous/180de86921243ed4933b/
 Examples/miller_rabin	checked	Examples/miller_rabin.ml	runs/corpus-main/c38d2a2b32ba61d68056/|runs/repair-wave-177-original-phrase-binom_top_step_real/source-phrase/|runs/repair-wave-179-miller-binomial-context/batch/
-Examples/bitblast	partial	Examples/bitblast.ml	runs/repair-wave-08-anonymous/acdc383bd059fe4f1164/
+Examples/bitblast	partial	Examples/bitblast.ml	runs/repair-wave-08-anonymous/acdc383bd059fe4f1164/|runs/repair-wave-191-bitblast-independent-checkpoint/dc483858c795b9ba805e/
 Library/jacobi	checked	Library/jacobi.ml	runs/corpus-main/1d03d8afaf0d4cd08255/
 100/realsuncountable	checked	100/realsuncountable.ml	runs/corpus-main/f191dc45470092447a60/|runs/repair-wave-137-100-realsuncountable-source-abbreviations/d53a2eae6f2f18da951b/
 Examples/zolotarev	checked	Examples/zolotarev.ml	runs/repair-wave-129-mathematics-jacobi/159535e071d3bf574874/
@@ -108,7 +108,7 @@ Complex/make	checked	Complex/make.ml	runs/repair-wave-69-frozen-shared-analysis/
 100/piseries	checked	100/piseries.ml	runs/repair-wave-58-shared-analysis/f83379527f140227141e/|runs/repair-wave-69-frozen-shared-analysis/f83379527f140227141e/|runs/repair-wave-75-100-piseries/bb96e2a864426fa45704/
 100/pythagoras	checked	100/pythagoras.ml	runs/repair-wave-43-small-developments/04b1ff6e968cfda13cc6/|runs/repair-wave-93-current-presentations/4641328a8a3bfdc1e2c6/
 Multivariate/msum	pending	Multivariate/msum.ml	
-miz3/make-test	selected bindings partial	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-170-upstream-miz3-position-reader/source/|runs/repair-wave-171-upstream-miz3-position-reader/source/|runs/repair-wave-172-upstream-miz3-position-reader/source/
+miz3/make-test	checked	miz3/make.ml|miz3/test.ml|miz3/test.ml	runs/repair-wave-158-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-160-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-161-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-170-upstream-miz3-position-reader/source/|runs/repair-wave-171-upstream-miz3-position-reader/source/|runs/repair-wave-172-upstream-miz3-position-reader/source/|runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/|runs/repair-wave-186-upstream-miz3-driver/195bfd40fdba3c1e9ae6/
 100/e_is_transcendental	pending	100/e_is_transcendental.ml	
 Rqe/make	partial	Rqe/make.ml	runs/repair-wave-69-frozen-shared-analysis/bc21ae9fa51ef7ee768c/|runs/repair-wave-86-rqe-testform/rqe-source-prefix/|runs/repair-wave-87-frozen-rqe/af88ac75387eea18b718/|runs/repair-wave-121-reader-checkpoint-87/216f5d6da11614a28749/|runs/repair-wave-153-rqe-remaining-reader/source/|runs/repair-wave-159-Rqe-make/bda83b88867e4a7223a6/|runs/repair-wave-162-rqe-local-claims/source-phrase/|runs/repair-wave-166-rqe-induction/source-phrase/
 100/bertrand-primerecip	pending	100/bertrand.ml|100/primerecip.ml	
@@ -121,7 +121,7 @@ RichterHilbertAxiomGeometry/inverse_bug_puzzle_read	pending	RichterHilbertAxiomG
 Examples/inverse_bug_puzzle_miz3	pending	Examples/inverse_bug_puzzle_miz3.ml	
 RichterHilbertAxiomGeometry/Topology	pending	RichterHilbertAxiomGeometry/Topology.ml	
 Library/modmul_group	pending	Library/modmul_group.ml	
-Divstep/make	pending	Divstep/make.ml	
+Divstep/make	partial	Divstep/make.ml	runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/|runs/repair-wave-190-divstep-independent-checkpoint/05db8f6adfe819581a24/
 Library/ringtheory	pending	Library/ringtheory.ml	
 Examples/solovay	pending	Examples/solovay.ml	
 Library/fieldtheory	pending	Library/fieldtheory.ml	
@@ -421,7 +421,7 @@ source/Model/semantics.ml	loaded as dependency	Model/semantics.ml
 source/IsabelleLight/meta_rules.ml	loaded as dependency	IsabelleLight/meta_rules.ml	
 source/Logic/birkhoff.ml	loaded as dependency	Logic/birkhoff.ml	
 source/Logic/skolem.ml	loaded as dependency	Logic/skolem.ml	
-source/Divstep/divstep.ml	pending	Divstep/divstep.ml	
+source/Divstep/divstep.ml	loaded as dependency	Divstep/divstep.ml	
 source/Jordan/float.ml	source load observed; binding coverage pending	Jordan/float.ml	
 source/Jordan/misc_defs_and_lemmas.ml	source load observed; binding coverage pending	Jordan/misc_defs_and_lemmas.ml	
 source/Formal_ineqs/lib/ssrfun.hl	pending	Formal_ineqs/lib/ssrfun.hl	
@@ -437,7 +437,7 @@ source/Tutorial/Sets_and_functions.ml	checked	Tutorial/Sets_and_functions.ml	run
 source/Formal_ineqs/tests/nat_test.hl	pending	Formal_ineqs/tests/nat_test.hl	
 source/pa_j/pa_j_3.07.ml	HOL implementation or alternate kernel	pa_j/pa_j_3.07.ml	
 source/Rqe/asym.ml	source load observed; binding coverage pending	Rqe/asym.ml	
-source/Divstep/idivstep.ml	pending	Divstep/idivstep.ml	
+source/Divstep/idivstep.ml	loaded as dependency	Divstep/idivstep.ml	
 source/Formal_ineqs/arith/num_exp_theory.hl	pending	Formal_ineqs/arith/num_exp_theory.hl	
 source/Formal_ineqs/lib/ssrbool.hl	pending	Formal_ineqs/lib/ssrbool.hl	
 source/Logic/unif.ml	loaded as dependency	Logic/unif.ml	
@@ -500,9 +500,9 @@ source/Rqe/examples.ml	source load timeout	Rqe/make.ml|Rqe/examples.ml	runs/repa
 source/Geometric_Algebra/geometricalgebra.ml	pending	Geometric_Algebra/geometricalgebra.ml	
 source/Tutorial/HOLs_number_systems.ml	pending	Tutorial/HOLs_number_systems.ml	
 source/Multivariate/determinants.ml	pending	Multivariate/determinants.ml	
-source/Divstep/hull_light.ml	pending	Divstep/hull_light.ml	
+source/Divstep/hull_light.ml	source load observed; binding coverage pending	Divstep/hull_light.ml	
 source/Jordan/jordan_curve_theorem.ml	source load observed; binding coverage pending	Jordan/jordan_curve_theorem.ml	
-source/Divstep/divstep_bounds.ml	pending	Divstep/divstep_bounds.ml	
+source/Divstep/divstep_bounds.ml	source load observed; binding coverage pending	Divstep/divstep_bounds.ml	
 source/Tutorial/Vectors.ml	pending	Tutorial/Vectors.ml	
 source/Tutorial/Defining_new_types.ml	pending	Tutorial/Defining_new_types.ml	
 source/Tutorial/Custom_tactics.ml	pending	Tutorial/Custom_tactics.ml	

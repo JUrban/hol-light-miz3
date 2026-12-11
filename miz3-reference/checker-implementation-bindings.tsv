@@ -1,0 +1,3 @@
+selector	observed_sequent_md5	upstream_commit	observed_binding_log
+@binding:miz3/miz3.ml:1540:4:miz3_beta_rewrite:0	86ac208ce3fbc9dddb7292b431d5660d	433477862bb90b328a593e012e09390e99b2439b	runs/repair-wave-163-upstream-miz3-driver/195bfd40fdba3c1e9ae6/original.log
+@binding:miz3/miz3.ml:1540:4:miz3_beta_rewrite:0	86ac208ce3fbc9dddb7292b431d5660d	433477862bb90b328a593e012e09390e99b2439b	runs/repair-wave-170-upstream-miz3-position-reader/source/original.log

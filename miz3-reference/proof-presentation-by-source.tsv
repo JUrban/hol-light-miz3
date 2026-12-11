@@ -54,7 +54,12 @@ Complex/fundamental.ml	21	18	17	492	15898	257240
 Complex/grobner_examples.ml	29	4	0	4	3384	47903
 Complex/quelim.ml	30	10	10	261	392	198681
 Complex/quelim_examples.ml	12	1	1	24	718	84036
+Divstep/divstep.ml	10	2	2	33	1315	25432
+Divstep/divstep_bounds.ml	3	1	1	12	975	13074
+Divstep/hull_light.ml	37	2	2	79	1757	608927
+Divstep/idivstep.ml	45	10	10	183	1368	130593
 Examples/bdd_examples.ml	3	0	0	0	743	749
+Examples/bitblast.ml	57	0	0	0	699	1935
 Examples/bitblast_generic.ml	43	0	0	0	485	1043
 Examples/bondy.ml	1	1	1	59	61228	61228
 Examples/combin.ml	18	11	1	22	499	8757

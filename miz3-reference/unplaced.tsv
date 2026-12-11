@@ -3,6 +3,7 @@
 @binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:1	repeat visit to @binding:miz3/Samples/forster.ml:210:4:FORSTER_PUZZLE_3:0
 @binding:miz3/Samples/forster.ml:315:4:FORSTER_PUZZLE_4:1	repeat visit to @binding:miz3/Samples/forster.ml:315:4:FORSTER_PUZZLE_4:0
 @binding:miz3/Samples/forster.ml:369:4:num_MONO_LT_SUC:1	repeat visit to @binding:miz3/Samples/forster.ml:369:4:num_MONO_LT_SUC:0
+@binding:miz3/Samples/forster.ml:376:4:FORSTER_PUZZLE_5:1	repeat visit to @binding:miz3/Samples/forster.ml:376:4:FORSTER_PUZZLE_5:0
 @binding:miz3/Samples/forster.ml:5:4:FORSTER_PUZZLE_1:1	repeat visit to @binding:miz3/Samples/forster.ml:5:4:FORSTER_PUZZLE_1:0
 @binding:miz3/Samples/icms.ml:108:4:IMO_2:1	repeat visit to @binding:miz3/Samples/icms.ml:108:4:IMO_2:0
 @binding:miz3/Samples/icms.ml:133:4:IMO_3:1	repeat visit to @binding:miz3/Samples/icms.ml:133:4:IMO_3:0
@@ -17,13 +18,17 @@
 @binding:miz3/Samples/irrat2.ml:38:4:SQRT_2_IRRATIONAL_1:1	repeat visit to @binding:miz3/Samples/irrat2.ml:38:4:SQRT_2_IRRATIONAL_1:0
 @binding:miz3/Samples/irrat2.ml:56:4:NSQRT_2_2:1	repeat visit to @binding:miz3/Samples/irrat2.ml:56:4:NSQRT_2_2:0
 @binding:miz3/Samples/irrat2.ml:92:4:SQRT_2_IRRATIONAL_2:1	repeat visit to @binding:miz3/Samples/irrat2.ml:92:4:SQRT_2_IRRATIONAL_2:0
+@binding:miz3/Samples/lagrange.ml:118:4:UNIONS_FINITE:1	repeat visit to @binding:miz3/Samples/lagrange.ml:118:4:UNIONS_FINITE:0
+@binding:miz3/Samples/lagrange.ml:137:4:CARD_UNIONS_EQUAL:1	repeat visit to @binding:miz3/Samples/lagrange.ml:137:4:CARD_UNIONS_EQUAL:0
 @binding:miz3/Samples/lagrange.ml:157:4:BIJECTION_CARD_EQ:1	repeat visit to @binding:miz3/Samples/lagrange.ml:157:4:BIJECTION_CARD_EQ:0
+@binding:miz3/Samples/lagrange.ml:169:4:LAGRANGE:1	repeat visit to @binding:miz3/Samples/lagrange.ml:169:4:LAGRANGE:0
 @binding:miz3/Samples/lagrange1.ml:20:4:GROUP_LAGRANGE_COSETS:1	repeat visit to @binding:miz3/Samples/lagrange1.ml:20:4:GROUP_LAGRANGE_COSETS:0
 @binding:miz3/Samples/lagrange1.ml:219:4:GROUP_LAGRANGE:1	repeat visit to @binding:miz3/Samples/lagrange1.ml:219:4:GROUP_LAGRANGE:0
 @binding:miz3/Samples/luxury.ml:112:4:num_INDUCTION_:1	repeat visit to @binding:miz3/Samples/luxury.ml:112:4:num_INDUCTION_:0
 @binding:miz3/Samples/luxury.ml:169:4:num_RECURSION_STD:1	repeat visit to @binding:miz3/Samples/luxury.ml:169:4:num_RECURSION_STD:0
 @binding:miz3/Samples/luxury.ml:3:4:SUC_INJ_1:1	repeat visit to @binding:miz3/Samples/luxury.ml:3:4:SUC_INJ_1:0
 @binding:miz3/Samples/luxury.ml:64:4:SUC_INJ_2:1	repeat visit to @binding:miz3/Samples/luxury.ml:64:4:SUC_INJ_2:0
+@binding:miz3/Samples/other_mizs.ml:104:4:PROJECTIVE_DUALITY:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:104:4:PROJECTIVE_DUALITY:0
 @binding:miz3/Samples/other_mizs.ml:214:4:Point_DISTINCT:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:214:4:Point_DISTINCT:0
 @binding:miz3/Samples/other_mizs.ml:216:4:Line_DISTINCT:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:216:4:Line_DISTINCT:0
 @binding:miz3/Samples/other_mizs.ml:233:4:ON_CLAUSES:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:233:4:ON_CLAUSES:0
@@ -42,7 +47,10 @@
 @binding:miz3/Samples/other_mizs.ml:344:4:DUAL_3:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:344:4:DUAL_3:0
 @binding:miz3/Samples/other_mizs.ml:365:4:DUAL_4:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:365:4:DUAL_4:0
 @binding:miz3/Samples/other_mizs.ml:400:4:NSQRT_2_4:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:400:4:NSQRT_2_4:0
+@binding:miz3/Samples/other_mizs.ml:64:4:LEMMA_1:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:64:4:LEMMA_1:0
+@binding:miz3/Samples/other_mizs.ml:79:4:LEMMA_2:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:79:4:LEMMA_2:0
 @binding:miz3/Samples/other_mizs.ml:7:4:KNASTER_TARSKI:1	repeat visit to @binding:miz3/Samples/other_mizs.ml:7:4:KNASTER_TARSKI:0
+@binding:miz3/Samples/robbins.ml:110:4:ROBBINS:1	repeat visit to @binding:miz3/Samples/robbins.ml:110:4:ROBBINS:0
 @binding:miz3/Samples/robbins.ml:7:4:ROBBINS:1	repeat visit to @binding:miz3/Samples/robbins.ml:7:4:ROBBINS:0
 @binding:miz3/Samples/sample.ml:3:0:__miz3_expression_3_0:1	repeat visit to @binding:miz3/Samples/sample.ml:3:0:__miz3_expression_3_0:0
 @binding:miz3/Samples/samples.ml:33:0:__miz3_expression_33_0:1	repeat visit to @binding:miz3/Samples/samples.ml:33:0:__miz3_expression_33_0:0

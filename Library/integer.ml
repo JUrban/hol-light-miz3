@@ -2816,20 +2816,12 @@ let INT_CONG_ADD_LCANCEL = Miz3_inline.prove
 
 let INT_CONG_ADD_LCANCEL_EQ_0 = Miz3_inline.prove
  (`!a n x y. (a + x == a) (mod n) <=> (x == &0) (mod n)`,
-  ("@binding:Library/integer.ml:707:4:INT_CONG_ADD_LCANCEL_EQ_0:0", {miz|!(a:int) (n:int) (x:int) (y:?148340).
-    ((int_add:int->int->int) (a:int) (x:int) == (a:int))
-    ((int_mod:int->int->int->bool) (n:int)) =
-    ((x:int) == (int_of_num:num->int)0)
-    ((int_mod:int->int->int->bool) (n:int)) [1] by INTEGER_TAC;
+  ("@binding:Library/integer.ml:707:4:INT_CONG_ADD_LCANCEL_EQ_0:0", {miz|!(a:int) n x (y:?149421). ((a + x == a) (mod n) <=> (x == &0) (mod n)) by INTEGER_TAC;
 |miz}));;
 
 let INT_CONG_ADD_RCANCEL_EQ_0 = Miz3_inline.prove
  (`!a n x y. (x + a == a) (mod n) <=> (x == &0) (mod n)`,
-  ("@binding:Library/integer.ml:711:4:INT_CONG_ADD_RCANCEL_EQ_0:0", {miz|!(a:int) (n:int) (x:int) (y:?148376).
-    ((int_add:int->int->int) (x:int) (a:int) == (a:int))
-    ((int_mod:int->int->int->bool) (n:int)) =
-    ((x:int) == (int_of_num:num->int)0)
-    ((int_mod:int->int->int->bool) (n:int)) [1] by INTEGER_TAC;
+  ("@binding:Library/integer.ml:711:4:INT_CONG_ADD_RCANCEL_EQ_0:0", {miz|!(a:int) n x (y:?149457). ((x + a == a) (mod n) <=> (x == &0) (mod n)) by INTEGER_TAC;
 |miz}));;
 
 let INT_CONG_INT_DIVIDES_MODULUS = Miz3_inline.prove
@@ -2883,9 +2875,7 @@ let INT_COPRIME_RREM = Miz3_inline.prove
 let INT_COPRIME_LREM = Miz3_inline.prove
  (`!a b. coprime(a rem n,n) <=> coprime(a,n)`,
   ("@binding:Library/integer.ml:739:4:INT_COPRIME_LREM:0", {miz|parameter n be int;
-!(a:int) (b:?148578).
-    (int_coprime:int#int->bool) ((a:int) rem (n:int),(n:int)) =
-    (int_coprime:int#int->bool) ((a:int),(n:int)) [1] by MESON_TAC [INT_COPRIME_RREM; INT_COPRIME_SYM];
+!a (b:?149659). (coprime (a rem n,n) <=> coprime (a,n)) by MESON_TAC [INT_COPRIME_RREM; INT_COPRIME_SYM];
 |miz}));;
 
 let INT_CONG_GCD_RIGHT = Miz3_inline.prove

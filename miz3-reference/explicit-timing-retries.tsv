@@ -10,3 +10,6 @@ miz3/Samples/forster.ml	independent	1	60	78c12c9ac893b27d45db40543398bdde	runs/r
 miz3/Samples/other_mizs.ml	independent	2	60	28a4f8738ea25188d64ef85e1982a072	runs/repair-wave-172-upstream-miz3-position-reader/source/independent.log
 miz3/Samples/other_mizs.ml	independent	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-172-upstream-miz3-position-reader/source/independent.log
 miz3/Samples/forster.ml	independent	1	60	78c12c9ac893b27d45db40543398bdde	runs/repair-wave-172-upstream-miz3-position-reader/source/independent.log
+miz3/Samples/other_mizs.ml	original	2	60	28a4f8738ea25188d64ef85e1982a072	runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/original.log
+miz3/Samples/other_mizs.ml	original	3	60	b5c58710c238717092085cadc133023c	runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/original.log
+miz3/Samples/robbins.ml	original	2	60	f2e229b4bb8b2f2958f3daa51b72b7c2	runs/repair-wave-182-upstream-miz3-driver/195bfd40fdba3c1e9ae6/original.log
