@@ -1588,6 +1588,15 @@ let miz3_definition_name th =
   let head,_=strip_comb (lhs (snd (strip_forall (concl th)))) in
   fst(dest_const head);;
 
+(* A source theorem transformation can open hypotheses after its inner proof.
+   Reclose exactly the antecedents of the recorded goal. SUBGOAL_THEN later
+   discharges the temporary assumption representing the proved intermediate. *)
+let MIZ3_HOL_POST_RULE count transform th ((_,w) as g) =
+  let rec close n goal =
+    if n = 0 then transform th else
+    let p,q = dest_imp goal in DISCH p (close (n - 1) q) in
+  MIZ3_HOL_RULE (close count w) g;;
+
 let MIZ3_HOL_DEFINITION name g =
   tryfind (fun th ->
     if hyp th<>[] || miz3_definition_name th<>name then failwith "other definition";

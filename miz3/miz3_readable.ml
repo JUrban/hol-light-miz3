@@ -192,7 +192,7 @@ module Miz3_readable = struct
 
   let render ?(closed_groups=Some(ref false)) ?(implicit_sets=Some(ref false)) ?(forward_facts=Some(ref false)) ?(named_instance=(fun _ -> None))
       ?(assumption_rule=(fun _ -> None)) ?(rewrite_names=(fun _ -> None)) ?(combined_rewrite=(fun _ _ -> None))
-      ?(format_tactic=Fun.id) share_premise tree =
+      ?(format_tactic=Fun.id) ?(premise_rule=(fun _ -> None)) share_premise tree =
     let cite tactic labs =
       let tactic=format_tactic tactic in match share_premise with
       | None -> cite tactic labs
@@ -383,7 +383,12 @@ module Miz3_readable = struct
             if not(aconv w (snd cg)) || difference asm (assumptions cg)<>[] then unsupported ();
             child,difference (assumptions cg) asm in
           split context (fst g) (List.map row children) in
-        match introduced_conjuncts g children with
+        (* A theorem rule following prove acts on the entire original fact.
+           Preserve that fact even when its proof is a single tactic. *)
+        match children,premise_rule s with
+        | [child],Some forward ->
+            let lines,lab=sub "sufficient" child in lines,By(cite forward [lab])
+        | _ -> match introduced_conjuncts g children with
         | Some(sequence,parts) ->
             let lines,inner=intros context sequence in
             lines,By(cite "MESON_TAC" (setify (labels inner parts)))

@@ -377,7 +377,7 @@ def recover_partial_producer(directory):
     return True
 
 
-def run(args, *, workers=None, after_profiles=None):
+def run(args, *, workers=None, after_profiles=None, after_profile=None):
     from miz3_native_positions import GEOMETRY_DRIVER, NATIVE_SUITE, TIMED_SAMPLES, native_reader, native_source, suite_budgets, suite_timing_setup, timing_setup
     root=args.root.resolve(); out=args.out.resolve(); out.mkdir(parents=True,exist_ok=True)
     closures={}
@@ -475,6 +475,8 @@ def run(args, *, workers=None, after_profiles=None):
     if entry_only and (not profiles or any(not roots for roots in profiles.values())):
         raise ValueError('Entry-only export requires an entry file in every selected profile')
     common_parent=getattr(args,'ordinary_shared_parent',False)
+    if after_profile is not None and (not common_parent or args.profiles_at_once != 1):
+        raise ValueError('Between-profile checking requires sequential profiles on a common ordinary parent')
     if after_profiles is not None and not common_parent:
         raise ValueError('Post-import source checking needs a common ordinary parent')
     tail=list(getattr(args,'additional_shared_need',[]))
@@ -816,8 +818,10 @@ def run(args, *, workers=None, after_profiles=None):
                 if not running: break
                 finished,_=wait(running,return_when=FIRST_COMPLETED)
                 for job in finished:
-                    del running[job]
+                    name = running.pop(job)
                     job.result()
+                    if after_profile is not None:
+                        after_profile(name, producer, fixed_runtime)
         if after_profiles is not None:
             after_profiles(producer, fixed_runtime)
     finally:

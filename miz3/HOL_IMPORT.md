@@ -572,6 +572,12 @@ A disk report can distinguish an interrupted reader from a proof that returned a
 
 Some proofs use a private OCaml binding of HOL type `term`, such as the base of a floating-point numeral. The module observer records the actual term when its original initializer returns. The exporter resolves a reference by compiler symbol and source position, including when a later local binding has the same spelling. A printed term can enter the written proof only if parsing it recovers that exact HOL term. The ordinary Miz3 reader then checks the complete theorem against the saved original sequent.
 
+### A theorem rule after a proof
+
+An OCaml initializer such as `(PURE_REWRITE_RULE[NUMERAL] o prove) (goal,tactic)` first proves the quoted statement and then rewrites its numerals. Keep the author's statement as a labeled intermediate claim and apply the rewrite to that fact in the final Miz3 justification. For a rule that also calls `UNDISCH_ALL`, use the original theorem's hypotheses when closing the written proof. Its independent reader restores those hypotheses and compares the full sequent. The regression exercises this in an OCaml environment captured before the importer was loaded.
+
+In `Formal_ineqs/arith/arith_float.hl`, the ordinary reader accepted the written proofs for `FLOAT_LT_TF_00`, `FLOAT_T_LT_0`, `FLOAT_F_GT_0`, `FLOAT_LE_FT_00`, `FLOAT_F_LE_0` and `FLOAT_T_GE_0`. The final justification cites the intermediate claim once.
+
 ### Retrying individual original proofs
 
 Use the full binding identifier from `inventory.tsv` to retry an original proof in a long article. Repeat `--binding` for several positions. The ordinary HOL load still evaluates the entire article in order. The exporter selects the requested positions and their proof prerequisites. For example, from the pinned checkout run

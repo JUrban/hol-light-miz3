@@ -160,6 +160,7 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
     declaration_sources = []
     prefix_positions = []
     inventories, accounted = defaultdict(set), set()
+    batch_targets = defaultdict(set)
     file_inventories = defaultdict(set)
     full_driver_inventories = set()
     load_evidence = defaultdict(set)
@@ -270,6 +271,11 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                                 {line.split('\t')[0] for line in rows('load-trace.tsv')}):
                             full_driver_inventories.add(profile)
                         inventories[profile].update(inventory.items())
+                        if meta.get('inventory_sha256') and meta.get('selected_target_positions'):
+                            # Batches may be archived in any order. Keep the original
+                            # sequent for every requested position across all batches.
+                            for ident in meta['selected_target_positions']:
+                                batch_targets[profile].add((ident,inventory[ident]))
                         sealed[profile].append((state,run))
                     if 'disk.tsv' in names:
                         if 'profile.json' in names and 'inventory.tsv' in names:
@@ -445,6 +451,8 @@ def pack(root, output, inputs, spans=None, replays=(), *, source_tree=None):
                 state='upstream source error reproduced'
             elif name in full_driver_inventories and gaps and inventories[name] & accounted:
                 state='partial'
+            elif batch_targets[name]:
+                state = 'selected bindings partial' if batch_targets[name]-accounted else 'selected bindings checked'
             elif observed:
                 state = observed[-1][0]
             else:

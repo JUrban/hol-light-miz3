@@ -43,6 +43,9 @@ module Miz3_hol_input = struct
   let files = Hashtbl.create 32
 
   let rec list_vars p = match p.ppat_desc with
+    (* An alias for the entire theorem list stays bound by the source pattern.
+       Only the individual theorem positions belong in its reconstructed RHS. *)
+    | Ppat_alias(inner,_) | Ppat_constraint(inner,_) -> list_vars inner
     | Ppat_construct({Location.txt=Longident.Lident "[]";_},None) -> Some []
     | Ppat_construct({Location.txt=Longident.Lident "::";_},
         Some([],{ppat_desc=Ppat_tuple [h;t];_})) ->
@@ -419,7 +422,7 @@ module Miz3_hol_input = struct
       | _ -> failwith "unexpected Miz3 evaluator result" in
     let env=List.fold_left add source ["Miz3_input_values";"Miz3_import_facts"] in
     let env=List.fold_left add_slot env ["exec_thm_out";"exec_tactic_out";
-      "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule"] in
+      "exec_thmtactic_out";"exec_thmlist_tactic_out";"exec_conv_out";"miz3_forward_rule";"MIZ3_HOL_POST_RULE"] in
     let previous= !check_reader and old_rules= !different_reader_rewrites in
     let initial=basic_rewrites () in
     different_reader_rewrites := initial!=reader_rewrites && initial<>reader_rewrites;
@@ -936,6 +939,12 @@ module Miz3_hol_input = struct
          with Env.Error _ | Not_found -> false)
     | _ -> false
 
+  let registered_premise premise = match premise.pexp_desc with
+    | Pexp_apply({pexp_desc=Pexp_ident {txt=Longident.Ldot(Longident.Lident "Miz3_import_facts",
+                 ("get" | "definition" | "basic_definition"));_};_},
+                 [Nolabel,{pexp_desc=Pexp_constant(Pconst_string _);_}]) -> true
+    | _ -> false
+
   let rec unary_theorem_rule expr = match arguments expr [] with
     | "o",[left;right] -> unary_theorem_rule left && unary_theorem_rule right
     | _,[] when (match expr.pexp_desc with Pexp_ident _ -> true | _ -> false) ->
@@ -946,7 +955,8 @@ module Miz3_hol_input = struct
            Ctype.is_equal env false [inferred] [model.Types.val_type]
          with Env.Error _ | Typecore.Error _ | Not_found -> false)
     | "GEN_REWRITE_RULE",[_;_]
-    | ("REWRITE_RULE" | "PURE_REWRITE_RULE" | "SIMP_RULE" | "SPEC" | "SPECL" |
+    | ("REWRITE_RULE" | "ONCE_REWRITE_RULE" | "PURE_REWRITE_RULE" | "PURE_ONCE_REWRITE_RULE" |
+       "SIMP_RULE" | "SPEC" | "SPECL" |
        "ISPEC" | "ISPECL" | "DISCH" | "CONV_RULE" | "GEN" | "GENL"),[_] ->
         (* A partial rule in a composition must already have type thm -> thm.
            Check the historical OCaml environment without evaluating the rule. *)
@@ -958,6 +968,14 @@ module Miz3_hol_input = struct
            Ctype.is_equal env false [inferred] [expected.Types.val_type]
          with Env.Error _ | Typecore.Error _ | Not_found -> false)
     | _ -> false
+
+  (* Split the normalizing theorem rules from the original author's prove call.
+     Each rule must already typecheck as thm -> thm in the historical scope. *)
+  let rec rules_before_prove expr = match arguments expr [] with
+    | "prove",[] -> Some []
+    | "o",[rule;tail] when unary_theorem_rule rule ->
+        Option.map (fun rules -> rule::rules) (rules_before_prove tail)
+    | _ -> None
 
   let import_rhs ?(section_hyps=[]) ~file ~occurrence ~stock b rhs =
     changed_fixity := different_fixity (syntax ()) !reader_syntax;
@@ -1259,12 +1277,7 @@ module Miz3_hol_input = struct
          | Ok step -> Sketch((if hyp stock=[] then "readable-direct" else "UNDISCH"),step)
          | Result.Error _ -> rule "rule composition" rhs)
     | "o",[left;right;premise] when unary_theorem_rule left && unary_theorem_rule right &&
-        (match premise.pexp_desc with
-         | Pexp_ident _ -> true
-         | Pexp_apply({pexp_desc=Pexp_ident {txt=Longident.Ldot(Longident.Lident "Miz3_import_facts",
-                      ("get" | "definition" | "basic_definition"));_};_},
-                      [Nolabel,{pexp_desc=Pexp_constant(Pconst_string _);_}]) -> true
-         | _ -> false) ->
+        (match premise.pexp_desc with Pexp_ident _ -> true | _ -> registered_premise premise) ->
         let name=text premise and goal=concl(DISCH_ALL stock) in
         let code="MESON_TAC [" ^ name ^ "]" in
         let candidate=Prooftree(([],goal),(code,exec_tactic code),[]) in
@@ -1276,6 +1289,32 @@ module Miz3_hol_input = struct
                | "o",[l;r] -> apply l (apply r arg)
                | _ -> call expr [arg] in
              rule "rule composition" (apply left (apply right premise)))
+    | "o",[rule;tail;{pexp_desc=Pexp_tuple [g;t];_}]
+        when b.layout=Single && unary_theorem_rule rule && Option.is_some(rules_before_prove tail) ->
+        let rules=rule::Option.get(rules_before_prove tail) in
+        let before,subproof=proof ~scope ~printed g t in
+        let goal=concl(DISCH_ALL stock) in
+        let result=if aconv before goal then tactic_sketch subproof else
+          let rec print_rule step = match arguments step [] with
+            | "o",[left;right] -> print_rule left ^ " o " ^ print_rule right
+            | _ -> text (printed step) in
+          let rules=String.concat " o " (List.map print_rule rules) in
+          let count=List.length(hyp stock) in
+          let forward=if count=0 then "(ACCEPT_TAC o (" ^ rules ^ "))" else
+            "MIZ3_HOL_POST_RULE " ^ string_of_int count ^ " (" ^ rules ^ ")" in
+          let backward="SUBGOAL_THEN (" ^ text(printed g) ^ ") (" ^ forward ^ ")" in
+          let tree=Prooftree(([],goal),(backward,exec_tactic backward),[subproof]) in
+          (* The preceding declarative claim supplies the proved theorem. It
+             need not be quoted again in the final justification. Keep the
+             real backward tactic in the tree for the upstream printer. *)
+          let premise_rule s=if s=backward then Some forward else None in
+          let render=Miz3_readable.render ~premise_rule None in
+          (match Miz3_readable.checked !check_reader render tree with
+           | Ok step -> Sketch("readable-structured",step)
+           | Result.Error _ -> tactic_sketch tree) in
+        (match result with
+         | Sketch(_,step) when hyp stock<>[] -> Sketch("UNDISCH",step)
+         | result -> result)
     | "funpow",[{pexp_desc=Pexp_constant(Pconst_integer(n,None));_};
                    {pexp_desc=Pexp_ident _;_};{pexp_desc=Pexp_ident _;_}]
         when Option.fold ~none:false ~some:(fun k -> k>=0) (int_of_string_opt n) ->
@@ -1302,6 +1341,11 @@ module Miz3_hol_input = struct
     | "o",[mapping;{pexp_desc=Pexp_ident {Location.txt=Longident.Lident "CONJUNCTS";_};_};_]
       when b.layout=Fixed_list && fst (arguments mapping [])="map" ->
         rule "mapped conjunction projection" (nth rhs b.index)
+    | _,_ when b.layout=Single &&
+        (match rhs.pexp_desc with
+         | Pexp_apply(fn,[Nolabel,premise]) when registered_premise premise -> unary_theorem_rule fn
+         | _ -> false) ->
+        rule "theorem transformation" rhs
     | _ when b.layout=Single && theorem_transformer b.names rhs ->
         rule "theorem transformation" rhs
     | (head,_) -> (match conversion_alias file rhs with

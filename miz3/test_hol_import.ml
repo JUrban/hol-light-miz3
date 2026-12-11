@@ -190,7 +190,11 @@ let test_miz3_hol_import () =
       let tactic=exec_thmtactic "miz3_forward_rule (SPEC `n:num`)" in
       let th=ASSUME `!x:num. P x` in
       if not(Miz3_readable.closes_by (tactic th) ([],`(P:num->bool) n`))
-      then failwith "forward inference in the original OCaml environment"));
+      then failwith "forward inference in the original OCaml environment";
+      let finish=exec_thmtactic "MIZ3_HOL_POST_RULE 1 (UNDISCH_ALL o PURE_REWRITE_RULE [AND_CLAUSES])" in
+      let th=TAUT `p ==> p /\ T` in
+      if not(Miz3_readable.closes_by (finish th) ([],`p ==> p`)) then
+        failwith "theorem transformation with an original hypothesis"));
   let quote=Miz3_hol_input.quoted_tactic in
   if quote "AP_TERM (parse_term \"dest_num\")"<>"AP_TERM `dest_num`" ||
      quote "SPECL [parse_term \"x:num\"; parse_term \"y:num\"]"<>"SPECL [`x:num`; `y:num`]" ||
