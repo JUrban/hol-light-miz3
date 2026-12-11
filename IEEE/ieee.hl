@@ -30,10 +30,11 @@ let is_valid_ieee_format = define
 let ieee_format_typbij = new_type_definition
   "ieee_format"
   ("mk_ieee_format", "dest_ieee_format")
-  (prove (`?(fmt:num#num#int#int). is_valid_ieee_format fmt`,
-          EXISTS_TAC `(2:num, 2:num, (&0):int, (&0):int)` THEN
-            REWRITE_TAC[is_valid_ieee_format] THEN
-            ARITH_TAC));;
+  (Miz3_inline.prove_block (`?(fmt:num#num#int#int). is_valid_ieee_format fmt`,
+          ("@binding:IEEE/ieee.hl:33:2:__miz3_local_1727:0", {miz|proof
+  take 2,2,(&0 :int),(&0 :int);
+qed by (REWRITE_TAC [is_valid_ieee_format] THEN ARITH_TAC);
+|miz})));;
 
 let ieee_r = define
   `ieee_r (fmt:ieee_format) = (FST (dest_ieee_format fmt))`;;

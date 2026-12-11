@@ -23,24 +23,14 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:1150:4:Arith_num.prod_lemma:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
-@binding:Formal_ineqs/arith/arith_num.hl:129:4:Arith_num.b0_def:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Failure("unsupported HOL theorem expression: ")
-@binding:Formal_ineqs/arith/arith_num.hl:1455:4:Arith_num.EVEN_B0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-structured
-@binding:Formal_ineqs/arith/arith_num.hl:1460:4:Arith_num.ODD_B0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
-@binding:Formal_ineqs/arith/arith_num.hl:161:4:Arith_num.B0_0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
-@binding:Formal_ineqs/arith/arith_num.hl:164:4:Arith_num.B0_EXPLICIT:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:244:4:Arith_num.DIV_BASE:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/arith/arith_num.hl:250:4:Arith_num.ZERO_EQ_ZERO:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Failure("unsupported HOL theorem expression: o")
 @binding:Formal_ineqs/arith/arith_num.hl:251:4:Arith_num.SYM_ZERO_EQ_ZERO:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:316:4:Arith_num.SUC_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
 @binding:Formal_ineqs/arith/arith_num.hl:335:4:Arith_num.SUC_MAX:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_suc_array
-@binding:Formal_ineqs/arith/arith_num.hl:368:4:Arith_num.EQ_B0_0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct
 @binding:Formal_ineqs/arith/arith_num.hl:416:4:Arith_num.PRE_B1_0:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value MUL_n_0 Hint: Did you mean MULT_0?
-@binding:Formal_ineqs/arith/arith_num.hl:420:4:Arith_num.PRE_B0_n0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	UNDISCH
 @binding:Formal_ineqs/arith/arith_num.hl:426:4:Arith_num.PRE_B0_n1:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:454:4:Arith_num.b1_pre_thm:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value th_pre_array
-@binding:Formal_ineqs/arith/arith_num.hl:500:4:Arith_num.gt0_b0:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-structured
-@binding:Formal_ineqs/arith/arith_num.hl:907:4:Arith_num.B0_SUC:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-structured
-@binding:Formal_ineqs/arith/arith_num.hl:911:4:Arith_num.B0_ADD:0	checked	errors=1,0,0	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-structured
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-257-private-floating-arithmetic/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-262-private-compiler-paths/06e43ae6b6edefcd3671/	Unbound value th_rule
 @binding:Formal_ineqs/arith/float_pow.hl:126:4:Float_pow.float_pow0_lo:0	source_failed		runs/repair-wave-265-composed-source-rules/aba4a4d81580b2c6225f/	Unbound value th_rule
@@ -844,9 +834,13 @@ selector	producer	independent_checker	run	detail
 @binding:Library/grouptheory.ml:10750:4:FINITELY_GENERATED_ABELIAN_SUBGROUP_EXPLICIT:0	timeout		runs/repair-wave-296-progressive-group-theory/500939f2b8482db635a5/	150s
 @binding:Library/grouptheory.ml:11127:4:MAXIMAL_SUBGROUP_EXISTS:0	timeout		runs/repair-wave-296-progressive-group-theory/500939f2b8482db635a5/	150s
 @binding:Library/grouptheory.ml:11189:4:MAXIMAL_NORMAL_SUBGROUP_EXISTS:0	timeout		runs/repair-wave-296-progressive-group-theory/500939f2b8482db635a5/	150s
+@binding:Library/grouptheory.ml:12028:4:SYLOW_THEOREM_COUNT_MOD:0	timeout		runs/repair-wave-296-progressive-group-theory/0008c8045f5daf854716/	150s
+@binding:Library/grouptheory.ml:13417:4:GROUP_HOMOMORPHISM_GROUP_SUM_GEN:0	timeout		runs/repair-wave-296-progressive-group-theory/ea6c7e431a0dfa8492d1/	150s
 @binding:Library/grouptheory.ml:1525:4:GROUP_PRODUCT_MUL:0	timeout		runs/repair-wave-296-progressive-group-theory/0a03e9a0e1c7903ecbbe/	150s
 @binding:Library/grouptheory.ml:4681:4:GROUP_DIRECT_LIMIT:0	timeout		runs/repair-wave-296-progressive-group-theory/8a32713ee1811531a52c/	150s
 @binding:Library/grouptheory.ml:6561:4:SCHREIER_TRANSVERSAL_LEMMA:0	timeout		runs/repair-wave-296-progressive-group-theory/abcdafaf059eccc135ed/	150s
+@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
+@binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0	timeout		runs/repair-wave-307-progressive-ring-theory/be8dd9ae57fe61fc5ecc/	150s
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7

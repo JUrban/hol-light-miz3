@@ -8039,97 +8039,514 @@ proof
 qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
 |miz})
 ) in
-prove(`
+Miz3_inline.prove(`
   !x:real y:real.
   divsteps_hinit_0_1 x y ==>
   divsteps_H1 (((&2753 / &4096) * x + (&0) * y) / divsteps_s pow 0) (((&0) * x + (&2753 / &4096) * y) / divsteps_s pow 0)
   `,
-  note `divsteps_s = &30902639 / &41749730` [divsteps_s] THEN
-  note `&0 < divsteps_s` [divsteps_s] THEN
-  REWRITE_TAC[divsteps_hinit_0_1] THEN
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[divsteps_H1] THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L0 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L1 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L2 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L3 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L4 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L5 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L6 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L7 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L8 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L9 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L10 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L11 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L12 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L13 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L14 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L15 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L16 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L17 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L18 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L19 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L20 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L21 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L22 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L23 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L24 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L25 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L26 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L27 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L28 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L29 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L30 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L31 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L32 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L33 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L34 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L35 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L36 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L37 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L38 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L39 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L40 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L41 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L42 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L43 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L44 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L45 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L46 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L47 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L48 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L49 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L50 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L51 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L52 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L53 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L54 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L55 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L56 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L57 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L58 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L59 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L60 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L61 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L62 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L63 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L64 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L65 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L66 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L67 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L68 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L69 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L70 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L71 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L72 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L73 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L74 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L75 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L76 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L77 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L78 THEN
-  specialize[`divsteps_s`;`x:real`;`y:real`]L79 THEN
-  ASM_SIMP_TAC[]
+  ("@binding:Divstep/hull_light.ml:2566:0:__miz3_local_131540:0", {miz|!x y. (divsteps_hinit_0_1 x y
+==> divsteps_H1 ((&2753 / &4096 * x + &0 * y) / divsteps_s pow 0)
+    ((&0 * x + &2753 / &4096 * y) / divsteps_s pow 0))
+proof
+  divsteps_s = &30902639 / &41749730 [fact] by (note `divsteps_s = &30902639 / &41749730` [divsteps_s] THEN FIRST_ASSUM ACCEPT_TAC);
+  &0 < divsteps_s [fact2] by (note `&0 < divsteps_s` [divsteps_s] THEN FIRST_ASSUM ACCEPT_TAC), fact;
+  forall x y.
+      &0 * x + -- &1 * y <= &0 /\
+      &1 * x + &0 * y <= &1 /\
+      -- &1 * x + &1 * y <= &0
+      ==> divsteps_H1 ((&2753 / &4096 * x + &0 * y) / divsteps_s pow 0)
+          ((&0 * x + &2753 / &4096 * y) / divsteps_s pow 0) [sufficient]
+  proof
+    let x y be real;
+    assume &0 * x + -- &1 * y <= &0 /\
+    &1 * x + &0 * y <= &1 /\
+    -- &1 * x + &1 * y <= &0 [hyp];
+    &0 * x + -- &1 * y <= &0 [part] by MESON_TAC, hyp;
+    &1 * x + &0 * y <= &1 [part2] by MESON_TAC, hyp;
+    -- &1 * x + &1 * y <= &0 [part3] by MESON_TAC, hyp;
+    -- &5865472 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &950272 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6035371 [fact3] by (exec_tactic "let L0 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:416:0:__miz3_local_17093:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L0" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3;
+    -- &439386112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &185892864 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &480443643 [fact4] by (exec_tactic "let L1 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:443:0:__miz3_local_18551:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L1" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3;
+    -- &49741824 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &27000832 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &57079641 [fact5] by (exec_tactic "let L2 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:470:0:__miz3_local_20033:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L2" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4;
+    -- &33521664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &25640960 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &41914863 [fact6] by (exec_tactic "let L3 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:497:0:__miz3_local_21497:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L3" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5;
+    -- &1867776 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1490944 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &2368161 [fact7] by (exec_tactic "let L4 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:524:0:__miz3_local_22946:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L4" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6;
+    -- &7634944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &7815168 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &10605687 [fact8] by (exec_tactic "let L5 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:551:0:__miz3_local_24384:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L5" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7;
+    -- &950272 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1130496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1407123 [fact9] by (exec_tactic "let L6 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:578:0:__miz3_local_25817:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L6" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8;
+    -- &438239232 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &539754496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &659132513 [fact10] by (exec_tactic "let L7 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:605:0:__miz3_local_27271:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L7" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9;
+    -- &13041664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &17039360 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20256657 [fact11] by (exec_tactic "let L8 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:632:0:__miz3_local_28749:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L8" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10;
+    -- &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &11943936 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &13225515 [fact12] by (exec_tactic "let L9 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:659:0:__miz3_local_30203:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L9" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11;
+    -- &897024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &2035712 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1977153 [fact13] by (exec_tactic "let L10 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:686:0:__miz3_local_31640:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L10" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12;
+    -- &1275904 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &4450304 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3928715 [fact14] by (exec_tactic "let L11 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:713:0:__miz3_local_33065:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L11" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13;
+    -- &2211840 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &9404416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &8039969 [fact15] by (exec_tactic "let L12 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:740:0:__miz3_local_34497:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L12" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14;
+    -- &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &38076416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &31944087 [fact16] by (exec_tactic "let L13 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:767:0:__miz3_local_35938:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L13" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15;
+    -- &1966080 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &55902208 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &42311631 [fact17] by (exec_tactic "let L14 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:794:0:__miz3_local_37390:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L14" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16;
+    &11730944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &156696576 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &110400449 [fact18] by (exec_tactic "let L15 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:821:0:__miz3_local_38844:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L15" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17;
+    &22740992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &117506048 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &77682557 [fact19] by (exec_tactic "let L16 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:848:0:__miz3_local_40294:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L16" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18;
+    &166330368 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &684523520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &441063407 [fact20] by (exec_tactic "let L17 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:875:0:__miz3_local_41753:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L17" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19;
+    &33882112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &135659520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &87245513 [fact21] by (exec_tactic "let L18 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:902:0:__miz3_local_43214:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L18" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20;
+    &50659328 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &175046656 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &111549985 [fact22] by (exec_tactic "let L19 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:929:0:__miz3_local_44665:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L19" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21;
+    &11010048 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &34930688 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &22163375 [fact23] by (exec_tactic "let L20 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:956:0:__miz3_local_46111:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L20" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22;
+    &145883136 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &455802880 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &288985723 [fact24] by (exec_tactic "let L21 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:983:0:__miz3_local_47559:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L21" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23;
+    &3457024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &10452992 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6651805 [fact25] by (exec_tactic "let L22 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1010:0:__miz3_local_49001:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L22" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24;
+    &58130432 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &162430976 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &104374325 [fact26] by (exec_tactic "let L23 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1037:0:__miz3_local_50434:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L23" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25;
+    &290521088 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &691929088 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &457690221 [fact27] by (exec_tactic "let L24 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1064:0:__miz3_local_51899:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L24" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26;
+    &14442496 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &29925376 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20669487 [fact28] by (exec_tactic "let L25 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1091:0:__miz3_local_53354:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L25" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27;
+    &19062784 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &37560320 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &26430931 [fact29] by (exec_tactic "let L26 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1118:0:__miz3_local_54791:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L26" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28;
+    &15433728 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &29458432 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &21015329 [fact30] by (exec_tactic "let L27 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1145:0:__miz3_local_56232:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L27" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29;
+    &5660672 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &8896512 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6951751 [fact31] by (exec_tactic "let L28 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1172:0:__miz3_local_57658:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L28" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30;
+    &373096448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &503644160 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &426281637 [fact32] by (exec_tactic "let L29 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1199:0:__miz3_local_59096:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L29" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31;
+    &5701632 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &7340032 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6407825 [fact33] by (exec_tactic "let L30 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1226:0:__miz3_local_60540:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L30" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32;
+    &46596096 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &51871744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &49963991 [fact34] by (exec_tactic "let L31 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1253:0:__miz3_local_61963:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L31" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33;
+    &84901888 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &79036416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &86789633 [fact35] by (exec_tactic "let L32 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1280:0:__miz3_local_63404:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L32" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34;
+    &134447104 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &97124352 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &131957561 [fact36] by (exec_tactic "let L33 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1307:0:__miz3_local_64848:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L33" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35;
+    &100401152 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &50266112 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &95584823 [fact37] by (exec_tactic "let L34 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1334:0:__miz3_local_66296:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L34" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36;
+    &64782336 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &27295744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &61112343 [fact38] by (exec_tactic "let L35 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1361:0:__miz3_local_67740:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L35" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37;
+    &12943360 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &4784128 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &12157023 [fact39] by (exec_tactic "let L36 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1388:0:__miz3_local_69169:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L36" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38;
+    &1012072448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &364183552 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &949861697 [fact40] by (exec_tactic "let L37 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1415:0:__miz3_local_70614:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L37" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39;
+    &3866624 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1310720 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3642043 [fact41] by (exec_tactic "let L38 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1442:0:__miz3_local_72057:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L38" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40;
+    &39124992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &2621440 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &38657149 [fact42] by (exec_tactic "let L39 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1469:0:__miz3_local_73470:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L39" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41;
+    &5865472 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &950272 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6035371 [fact43] by (exec_tactic "let L40 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1496:0:__miz3_local_74877:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L40" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42;
+    &439386112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &185892864 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &480443643 [fact44] by (exec_tactic "let L41 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1523:0:__miz3_local_76291:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L41" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43;
+    &49741824 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &27000832 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &57079641 [fact45] by (exec_tactic "let L42 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1550:0:__miz3_local_77731:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L42" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44;
+    &33521664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &25640960 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &41914863 [fact46] by (exec_tactic "let L43 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1577:0:__miz3_local_79153:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L43" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45;
+    &1867776 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1490944 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &2368161 [fact47] by (exec_tactic "let L44 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1604:0:__miz3_local_80560:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L44" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46;
+    &7634944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &7815168 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &10605687 [fact48] by (exec_tactic "let L45 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1631:0:__miz3_local_81954:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L45" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47;
+    &950272 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1130496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1407123 [fact49] by (exec_tactic "let L46 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1658:0:__miz3_local_83339:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L46" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48;
+    &438239232 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &539754496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &659132513 [fact50] by (exec_tactic "let L47 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1685:0:__miz3_local_84745:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L47" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49;
+    &13041664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &17039360 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20256657 [fact51] by (exec_tactic "let L48 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1712:0:__miz3_local_86179:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L48" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50;
+    &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &11943936 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &13225515 [fact52] by (exec_tactic "let L49 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1739:0:__miz3_local_87583:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L49" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51;
+    &897024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &2035712 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1977153 [fact53] by (exec_tactic "let L50 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1766:0:__miz3_local_88969:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L50" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52;
+    &1275904 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &4450304 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3928715 [fact54] by (exec_tactic "let L51 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1793:0:__miz3_local_90351:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L51" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53;
+    &2211840 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &9404416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &8039969 [fact55] by (exec_tactic "let L52 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1820:0:__miz3_local_91740:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L52" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54;
+    &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &38076416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &31944087 [fact56] by (exec_tactic "let L53 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1847:0:__miz3_local_93142:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L53" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55;
+    &1966080 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &55902208 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &42311631 [fact57] by (exec_tactic "let L54 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1874:0:__miz3_local_94559:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L54" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56;
+    -- &11730944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &156696576 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &110400449 [fact58] by (exec_tactic "let L55 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1901:0:__miz3_local_95993:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L55" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57;
+    -- &22740992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &117506048 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &77682557 [fact59] by (exec_tactic "let L56 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1928:0:__miz3_local_97445:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L56" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58;
+    -- &166330368 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &684523520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &441063407 [fact60] by (exec_tactic "let L57 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1955:0:__miz3_local_98902:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L57" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59;
+    -- &33882112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &135659520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &87245513 [fact61] by (exec_tactic "let L58 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:1982:0:__miz3_local_100361:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L58" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60;
+    -- &50659328 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &175046656 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &111549985 [fact62] by (exec_tactic "let L59 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2009:0:__miz3_local_101812:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L59" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61;
+    -- &11010048 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &34930688 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &22163375 [fact63] by (exec_tactic "let L60 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2036:0:__miz3_local_103260:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L60" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62;
+    -- &145883136 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &455802880 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &288985723 [fact64] by (exec_tactic "let L61 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2063:0:__miz3_local_104712:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L61" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63;
+    -- &3457024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &10452992 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6651805 [fact65] by (exec_tactic "let L62 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2090:0:__miz3_local_106156:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L62" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64;
+    -- &58130432 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &162430976 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &104374325 [fact66] by (exec_tactic "let L63 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2117:0:__miz3_local_107589:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L63" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65;
+    -- &290521088 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &691929088 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &457690221 [fact67] by (exec_tactic "let L64 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2144:0:__miz3_local_109054:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L64" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66;
+    -- &14442496 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &29925376 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20669487 [fact68] by (exec_tactic "let L65 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2171:0:__miz3_local_110513:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L65" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67;
+    -- &19062784 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &37560320 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &26430931 [fact69] by (exec_tactic "let L66 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2198:0:__miz3_local_111954:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L66" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68;
+    -- &15433728 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &29458432 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &21015329 [fact70] by (exec_tactic "let L67 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2225:0:__miz3_local_113391:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L67" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69;
+    -- &5660672 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &8896512 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6951751 [fact71] by (exec_tactic "let L68 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2252:0:__miz3_local_114813:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L68" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70;
+    -- &373096448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &503644160 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &426281637 [fact72] by (exec_tactic "let L69 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2279:0:__miz3_local_116247:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L69" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71;
+    -- &5701632 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &7340032 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6407825 [fact73] by (exec_tactic "let L70 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2306:0:__miz3_local_117687:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L70" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72;
+    -- &46596096 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &51871744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &49963991 [fact74] by (exec_tactic "let L71 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2333:0:__miz3_local_119106:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L71" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73;
+    -- &84901888 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &79036416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &86789633 [fact75] by (exec_tactic "let L72 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2360:0:__miz3_local_120542:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L72" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74;
+    -- &134447104 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &97124352 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &131957561 [fact76] by (exec_tactic "let L73 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2387:0:__miz3_local_121993:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L73" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75;
+    -- &100401152 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &50266112 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &95584823 [fact77] by (exec_tactic "let L74 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2414:0:__miz3_local_123452:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L74" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76;
+    -- &64782336 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &27295744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &61112343 [fact78] by (exec_tactic "let L75 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2441:0:__miz3_local_124905:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L75" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77;
+    -- &12943360 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &4784128 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &12157023 [fact79] by (exec_tactic "let L76 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2468:0:__miz3_local_126345:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L76" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77, fact78;
+    -- &1012072448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &364183552 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &949861697 [fact80] by (exec_tactic "let L77 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2495:0:__miz3_local_127801:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L77" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77, fact78, fact79;
+    -- &3866624 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1310720 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3642043 [fact81] by (exec_tactic "let L78 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2522:0:__miz3_local_129257:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L78" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77, fact78, fact79, fact80;
+    -- &39124992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &2621440 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &38657149 [fact82] by (exec_tactic "let L79 =\n  Miz3_import_facts.get\n    \"@binding:Divstep/hull_light.ml:2549:0:__miz3_local_130687:0\" in\nspecialize\n  [parse_term \"divsteps_s\"; parse_term \"x:real\"; parse_term \"y:real\"] L79" THEN FIRST_ASSUM ACCEPT_TAC), fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77, fact78, fact79, fact80, fact81;
+    -- &5865472 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &950272 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6035371 /\
+    -- &439386112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &185892864 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &480443643 /\
+    -- &49741824 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &27000832 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &57079641 /\
+    -- &33521664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &25640960 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &41914863 /\
+    -- &1867776 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1490944 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &2368161 /\
+    -- &7634944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &7815168 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &10605687 /\
+    -- &950272 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1130496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1407123 /\
+    -- &438239232 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &539754496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &659132513 /\
+    -- &13041664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &17039360 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20256657 /\
+    -- &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &11943936 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &13225515 /\
+    -- &897024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &2035712 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1977153 /\
+    -- &1275904 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &4450304 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3928715 /\
+    -- &2211840 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &9404416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &8039969 /\
+    -- &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &38076416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &31944087 /\
+    -- &1966080 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &55902208 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &42311631 /\
+    &11730944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &156696576 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &110400449 /\
+    &22740992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &117506048 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &77682557 /\
+    &166330368 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &684523520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &441063407 /\
+    &33882112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &135659520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &87245513 /\
+    &50659328 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &175046656 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &111549985 /\
+    &11010048 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &34930688 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &22163375 /\
+    &145883136 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &455802880 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &288985723 /\
+    &3457024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &10452992 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6651805 /\
+    &58130432 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &162430976 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &104374325 /\
+    &290521088 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &691929088 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &457690221 /\
+    &14442496 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &29925376 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20669487 /\
+    &19062784 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &37560320 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &26430931 /\
+    &15433728 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &29458432 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &21015329 /\
+    &5660672 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &8896512 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6951751 /\
+    &373096448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &503644160 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &426281637 /\
+    &5701632 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &7340032 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6407825 /\
+    &46596096 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &51871744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &49963991 /\
+    &84901888 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &79036416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &86789633 /\
+    &134447104 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &97124352 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &131957561 /\
+    &100401152 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &50266112 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &95584823 /\
+    &64782336 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &27295744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &61112343 /\
+    &12943360 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &4784128 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &12157023 /\
+    &1012072448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &364183552 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &949861697 /\
+    &3866624 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &1310720 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3642043 /\
+    &39124992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    -- &2621440 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &38657149 /\
+    &5865472 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &950272 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6035371 /\
+    &439386112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &185892864 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &480443643 /\
+    &49741824 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &27000832 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &57079641 /\
+    &33521664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &25640960 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &41914863 /\
+    &1867776 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1490944 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &2368161 /\
+    &7634944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &7815168 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &10605687 /\
+    &950272 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1130496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1407123 /\
+    &438239232 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &539754496 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &659132513 /\
+    &13041664 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &17039360 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20256657 /\
+    &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &11943936 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &13225515 /\
+    &897024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &2035712 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &1977153 /\
+    &1275904 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &4450304 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3928715 /\
+    &2211840 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &9404416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &8039969 /\
+    &7733248 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &38076416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &31944087 /\
+    &1966080 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &55902208 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &42311631 /\
+    -- &11730944 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &156696576 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &110400449 /\
+    -- &22740992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &117506048 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &77682557 /\
+    -- &166330368 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &684523520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &441063407 /\
+    -- &33882112 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &135659520 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &87245513 /\
+    -- &50659328 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &175046656 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &111549985 /\
+    -- &11010048 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &34930688 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &22163375 /\
+    -- &145883136 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &455802880 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &288985723 /\
+    -- &3457024 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &10452992 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6651805 /\
+    -- &58130432 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &162430976 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &104374325 /\
+    -- &290521088 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &691929088 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &457690221 /\
+    -- &14442496 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &29925376 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &20669487 /\
+    -- &19062784 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &37560320 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &26430931 /\
+    -- &15433728 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &29458432 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &21015329 /\
+    -- &5660672 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &8896512 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6951751 /\
+    -- &373096448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &503644160 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &426281637 /\
+    -- &5701632 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &7340032 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &6407825 /\
+    -- &46596096 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &51871744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &49963991 /\
+    -- &84901888 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &79036416 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &86789633 /\
+    -- &134447104 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &97124352 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &131957561 /\
+    -- &100401152 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &50266112 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &95584823 /\
+    -- &64782336 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &27295744 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &61112343 /\
+    -- &12943360 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &4784128 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &12157023 /\
+    -- &1012072448 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &364183552 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &949861697 /\
+    -- &3866624 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &1310720 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &3642043 /\
+    -- &39124992 * (&2753 / &4096 * x + &0 * y) / divsteps_s pow 0 +
+    &2621440 * (&0 * x + &2753 / &4096 * y) / divsteps_s pow 0 <=
+    &38657149 [sufficient2] by ASM_SIMP_TAC [], fact, fact2, part, part2, part3, fact3, fact4, fact5, fact6, fact7, fact8, fact9, fact10, fact11, fact12, fact13, fact14, fact15, fact16, fact17, fact18, fact19, fact20, fact21, fact22, fact23, fact24, fact25, fact26, fact27, fact28, fact29, fact30, fact31, fact32, fact33, fact34, fact35, fact36, fact37, fact38, fact39, fact40, fact41, fact42, fact43, fact44, fact45, fact46, fact47, fact48, fact49, fact50, fact51, fact52, fact53, fact54, fact55, fact56, fact57, fact58, fact59, fact60, fact61, fact62, fact63, fact64, fact65, fact66, fact67, fact68, fact69, fact70, fact71, fact72, fact73, fact74, fact75, fact76, fact77, fact78, fact79, fact80, fact81, fact82;
+  qed by REWRITE_TAC [divsteps_H1], sufficient2;
+qed by REWRITE_TAC [divsteps_hinit_0_1], sufficient;
+|miz})
   );;
 
 let init2stable_simple = Miz3_inline.prove(`

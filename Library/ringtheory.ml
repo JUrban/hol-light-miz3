@@ -33143,834 +33143,5128 @@ qed by (REWRITE_TAC [GSYM RING_OF_NUM_EQ_0] THEN ASM_MESON_TAC
   [RING_HOMOMORPHISM_RING_OF_NUM; RING_OF_NUM_CHAR; ring_homomorphism]), hyp;
 |miz}));;
 
-let RING_HOMOMORPHISM_SUM = prove
+let RING_HOMOMORPHISM_SUM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f
         ==> !(h:K->A) k.
                 FINITE k /\ (!i. i IN k ==> h i IN ring_carrier r)
                 ==> f(ring_sum r k h) = ring_sum r' k (f o h)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
-  STRIP_TAC THEN GEN_TAC THEN REWRITE_TAC[IMP_CONJ] THEN
-  MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  REWRITE_TAC[FORALL_IN_INSERT; FINITE_INSERT] THEN
-  ASM_SIMP_TAC[RING_SUM_CLAUSES; o_THM; RING_SUM]);;
+  ("@binding:Library/ringtheory.ml:5584:4:RING_HOMOMORPHISM_SUM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f
+==> (forall h (k :K->bool).
+         FINITE (k :K->bool) /\
+         (forall i. i IN (k :K->bool) ==> h i IN ring_carrier r)
+         ==> f (ring_sum r (k :K->bool) h) =
+             ring_sum r' (k :K->bool) (f o h)))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+  f (ring_0 r) = ring_0 r' /\
+  f (ring_1 r) = ring_1 r' /\
+  (forall x.
+       x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))
+  ==> (forall h (k :K->bool).
+           FINITE (k :K->bool) /\
+           (forall i. i IN (k :K->bool) ==> h i IN ring_carrier r)
+           ==> f (ring_sum r (k :K->bool) h) =
+               ring_sum r' (k :K->bool) (f o h)) [sufficient]
+  proof
+    assume (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+    f (ring_0 r) = ring_0 r' /\
+    f (ring_1 r) = ring_1 r' /\
+    (forall x.
+         x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp];
+    let h be K->A;
+    ((forall i. i IN {} ==> h i IN ring_carrier r)
+     ==> f (ring_sum r {} h) = ring_sum r' {} (f o h)) /\
+    (forall x k.
+         ((forall i. i IN k ==> h i IN ring_carrier r)
+          ==> f (ring_sum r k h) = ring_sum r' k (f o h)) /\
+         ~(x IN k) /\
+         FINITE k
+         ==> (forall i. i IN x INSERT k ==> h i IN ring_carrier r)
+         ==> f (ring_sum r (x INSERT k) h) =
+             ring_sum r' (x INSERT k) (f o h)) [sufficient3] by (REWRITE_TAC [FORALL_IN_INSERT; FINITE_INSERT] THEN ASM_SIMP_TAC [RING_SUM_CLAUSES; o_THM; RING_SUM]), hyp;
+    forall k.
+        FINITE k
+        ==> (forall i. i IN k ==> h i IN ring_carrier r)
+        ==> f (ring_sum r k h) = ring_sum r' k (f o h) [sufficient2] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient3;
+  qed by REWRITE_TAC [IMP_CONJ], sufficient2;
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_PRODUCT = prove
+let RING_HOMOMORPHISM_PRODUCT = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f
         ==> !(h:K->A) k.
                 FINITE k /\ (!i. i IN k ==> h i IN ring_carrier r)
                 ==> f(ring_product r k h) = ring_product r' k (f o h)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
-  STRIP_TAC THEN GEN_TAC THEN REWRITE_TAC[IMP_CONJ] THEN
-  MATCH_MP_TAC FINITE_INDUCT_STRONG THEN
-  REWRITE_TAC[FORALL_IN_INSERT; FINITE_INSERT] THEN
-  ASM_SIMP_TAC[RING_PRODUCT_CLAUSES; o_THM; RING_PRODUCT]);;
+  ("@binding:Library/ringtheory.ml:5597:4:RING_HOMOMORPHISM_PRODUCT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f
+==> (forall h (k :K->bool).
+         FINITE (k :K->bool) /\
+         (forall i. i IN (k :K->bool) ==> h i IN ring_carrier r)
+         ==> f (ring_product r (k :K->bool) h) =
+             ring_product r' (k :K->bool) (f o h)))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+  f (ring_0 r) = ring_0 r' /\
+  f (ring_1 r) = ring_1 r' /\
+  (forall x.
+       x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))
+  ==> (forall h (k :K->bool).
+           FINITE (k :K->bool) /\
+           (forall i. i IN (k :K->bool) ==> h i IN ring_carrier r)
+           ==> f (ring_product r (k :K->bool) h) =
+               ring_product r' (k :K->bool) (f o h)) [sufficient]
+  proof
+    assume (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+    f (ring_0 r) = ring_0 r' /\
+    f (ring_1 r) = ring_1 r' /\
+    (forall x.
+         x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp];
+    let h be K->A;
+    ((forall i. i IN {} ==> h i IN ring_carrier r)
+     ==> f (ring_product r {} h) = ring_product r' {} (f o h)) /\
+    (forall x k.
+         ((forall i. i IN k ==> h i IN ring_carrier r)
+          ==> f (ring_product r k h) = ring_product r' k (f o h)) /\
+         ~(x IN k) /\
+         FINITE k
+         ==> (forall i. i IN x INSERT k ==> h i IN ring_carrier r)
+         ==> f (ring_product r (x INSERT k) h) =
+             ring_product r' (x INSERT k) (f o h)) [sufficient3] by (REWRITE_TAC [FORALL_IN_INSERT; FINITE_INSERT] THEN ASM_SIMP_TAC [RING_PRODUCT_CLAUSES; o_THM; RING_PRODUCT]), hyp;
+    forall k.
+        FINITE k
+        ==> (forall i. i IN k ==> h i IN ring_carrier r)
+        ==> f (ring_product r k h) = ring_product r' k (f o h) [sufficient2] by MATCH_MP_TAC FINITE_INDUCT_STRONG, sufficient3;
+  qed by REWRITE_TAC [IMP_CONJ], sufficient2;
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_SUM = prove
+let RING_MONOMORPHISM_SUM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f
         ==> !(h:K->A) k.
                 (!i. i IN k ==> h i IN ring_carrier r)
                 ==> f(ring_sum r k h) = ring_sum r' k (f o h)`,
-  REWRITE_TAC[ring_monomorphism; INJECTIVE_ON_ALT] THEN REPEAT STRIP_TAC THEN
-  ONCE_REWRITE_TAC[GSYM RING_SUM_SUPPORT] THEN
-  FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP RING_HOMOMORPHISM_0) THEN
-  ASM_SIMP_TAC[o_THM; RING_0; TAUT `p /\ ~q <=> ~(p ==> q)`] THEN
-  REWRITE_TAC[NOT_IMP] THEN
-  ASM_CASES_TAC `FINITE {a | a IN k /\ ~((h:K->A) a = ring_0 r)}` THEN
-  ASM_SIMP_TAC[RING_HOMOMORPHISM_SUM; IN_ELIM_THM] THEN
-  MATCH_MP_TAC(MESON[RING_HOMOMORPHISM_0]
-   `ring_homomorphism(r,r') f /\ x = ring_0 r /\ y = ring_0 r'
-    ==> f x = y`) THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN MATCH_MP_TAC RING_SUM_TRIVIAL THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM INFINITE]) THEN
-  MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN REWRITE_TAC[o_THM] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN
-  MP_TAC(ISPEC `r:A ring` RING_0) THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5610:4:RING_MONOMORPHISM_SUM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f
+==> (forall h k.
+         (forall (i :K). (i :K) IN k ==> h (i :K) IN ring_carrier r)
+         ==> f (ring_sum r k h) = ring_sum r' k (f o h)))
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      (forall x y.
+           x IN ring_carrier (r :(A)ring) /\
+           y IN ring_carrier (r :(A)ring)
+           ==> (f x = f y <=> x = y))
+      ==> (forall h k.
+               (forall (i :K).
+                    (i :K) IN k ==> h (i :K) IN ring_carrier (r :(A)ring))
+               ==> f (ring_sum (r :(A)ring) k h) =
+                   ring_sum (r' :(B)ring) k (f o h)) [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume ring_homomorphism (r,r') f /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> (f x = f y <=> x = y)) [hyp];
+    ring_homomorphism (r,r') f [part] by MESON_TAC, hyp;
+    forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> (f x = f y <=> x = y) [part2] by MESON_TAC, hyp;
+    let h be K->A;
+    let k be K->bool;
+    assume forall i. i IN k ==> h i IN ring_carrier r [hyp2];
+    f (ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h) =
+    ring_sum r' {a | a IN k /\ ~(h a = ring_0 r)} (f o h) [sufficient5]
+    proof
+      cases;
+      suppose FINITE {a | a IN k /\ ~(h a = ring_0 r)} [case_hyp];
+      qed by ASM_SIMP_TAC [RING_HOMOMORPHISM_SUM; IN_ELIM_THM], part, hyp2, case_hyp;
+      suppose ~FINITE {a | a IN k /\ ~(h a = ring_0 r)} [case_hyp2];
+        ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h = ring_0 r /\
+        ring_sum r' {a | a IN k /\ ~(h a = ring_0 r)} (f o h) = ring_0 r' [sufficient7]
+        proof
+          thus ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h = ring_0 r
+          proof
+            now [sufficient18]
+              assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+              f (ring_0 r) = ring_0 r' /\
+              f (ring_1 r) = ring_1 r' /\
+              (forall x.
+                   x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp4];
+              thus {a | a IN k /\ ~(h a = ring_0 r)} =
+              {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                   h i IN ring_carrier r /\
+                   ~(h i = ring_0 r)} by (MP_TAC (ISPEC `r:A ring` RING_0) THEN ASM SET_TAC []), hyp4, part2, hyp2;
+            end;
+            {a | a IN k /\ ~(h a = ring_0 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_0 r)} [sufficient17] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), part, part2, hyp2, sufficient18;
+            INFINITE {a | a IN k /\ ~(h a = ring_0 r)} <=>
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_0 r)} [sufficient16] by AP_TERM_TAC, sufficient17;
+            INFINITE {a | a IN k /\ ~(h a = ring_0 r)}
+            ==> INFINITE
+                {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                     h i IN ring_carrier r /\
+                     ~(h i = ring_0 r)} [sufficient15] by MATCH_MP_TAC EQ_IMP, sufficient16;
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_0 r)} [sufficient14] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INFINITE])), part, part2, hyp2, case_hyp2, sufficient15;
+          qed by MATCH_MP_TAC RING_SUM_TRIVIAL, sufficient14;
+          thus ring_sum r' {a | a IN k /\ ~(h a = ring_0 r)} (f o h) = ring_0 r'
+          proof
+            now [sufficient13]
+              assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+              f (ring_0 r) = ring_0 r' /\
+              f (ring_1 r) = ring_1 r' /\
+              (forall x.
+                   x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp3];
+              thus {a | a IN k /\ ~(h a = ring_0 r)} =
+              {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                   f (h i) IN ring_carrier r' /\
+                   ~(f (h i) = ring_0 r')} by (MP_TAC (ISPEC `r:A ring` RING_0) THEN ASM SET_TAC []), hyp3, part2, hyp2;
+            end;
+            {a | a IN k /\ ~(h a = ring_0 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 f (h i) IN ring_carrier r' /\
+                 ~(f (h i) = ring_0 r')} [sufficient12] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), part, part2, hyp2, sufficient13;
+            {a | a IN k /\ ~(h a = ring_0 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_0 r')} [sufficient11] by REWRITE_TAC [o_THM], sufficient12;
+            INFINITE {a | a IN k /\ ~(h a = ring_0 r)} <=>
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_0 r')} [sufficient10] by AP_TERM_TAC, sufficient11;
+            INFINITE {a | a IN k /\ ~(h a = ring_0 r)}
+            ==> INFINITE
+                {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                     (f o h) i IN ring_carrier r' /\
+                     ~((f o h) i = ring_0 r')} [sufficient9] by MATCH_MP_TAC EQ_IMP, sufficient10;
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_0 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_0 r')} [sufficient8] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INFINITE])), part, part2, hyp2, case_hyp2, sufficient9;
+          qed by MATCH_MP_TAC RING_SUM_TRIVIAL, sufficient8;
+        end;
+        ring_homomorphism (r,r') f /\
+        ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h = ring_0 r /\
+        ring_sum r' {a | a IN k /\ ~(h a = ring_0 r)} (f o h) = ring_0 r' [sufficient6] by ASM_REWRITE_TAC [], part, part2, hyp2, case_hyp2, sufficient7;
+      qed by MATCH_MP_TAC
+        (MESON [RING_HOMOMORPHISM_0]
+           `ring_homomorphism(r,r') f /\ x = ring_0 r /\ y = ring_0 r'
+          ==> f x = y`), sufficient6;
+    end;
+    f (ring_sum r {a | ~(a IN k ==> h a = ring_0 r)} h) =
+    ring_sum r' {a | ~(a IN k ==> h a = ring_0 r)} (f o h) [sufficient4] by REWRITE_TAC [NOT_IMP], sufficient5;
+    f (ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h) =
+    ring_sum r' {a | a IN k /\ ~((f o h) a = f (ring_0 r))} (f o h) [sufficient3] by ASM_SIMP_TAC [o_THM; RING_0; TAUT `p /\ ~q <=> ~(p ==> q)`], part, part2, hyp2, sufficient4;
+    f (ring_sum r {a | a IN k /\ ~(h a = ring_0 r)} h) =
+    ring_sum r' {a | a IN k /\ ~((f o h) a = ring_0 r')} (f o h) [sufficient2] by FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP RING_HOMOMORPHISM_0)), part, part2, hyp2, sufficient3;
+  qed by ONCE_REWRITE_TAC [GSYM RING_SUM_SUPPORT], sufficient2;
+qed by REWRITE_TAC [ring_monomorphism; INJECTIVE_ON_ALT], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_PRODUCT = prove
+let RING_MONOMORPHISM_PRODUCT = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f
         ==> !(h:K->A) k.
                 (!i. i IN k ==> h i IN ring_carrier r)
                 ==> f(ring_product r k h) = ring_product r' k (f o h)`,
-  REWRITE_TAC[ring_monomorphism; INJECTIVE_ON_ALT] THEN REPEAT STRIP_TAC THEN
-  ONCE_REWRITE_TAC[GSYM RING_PRODUCT_SUPPORT] THEN
-  FIRST_ASSUM(SUBST1_TAC o SYM o MATCH_MP RING_HOMOMORPHISM_1) THEN
-  ASM_SIMP_TAC[o_THM; RING_1; TAUT `p /\ ~q <=> ~(p ==> q)`] THEN
-  REWRITE_TAC[NOT_IMP] THEN
-  ASM_CASES_TAC `FINITE {a | a IN k /\ ~((h:K->A) a = ring_1 r)}` THEN
-  ASM_SIMP_TAC[RING_HOMOMORPHISM_PRODUCT; IN_ELIM_THM] THEN
-  MATCH_MP_TAC(MESON[RING_HOMOMORPHISM_1]
-   `ring_homomorphism(r,r') f /\ x = ring_1 r /\ y = ring_1 r'
-    ==> f x = y`) THEN
-  ASM_REWRITE_TAC[] THEN CONJ_TAC THEN MATCH_MP_TAC RING_PRODUCT_TRIVIAL THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM INFINITE]) THEN
-  MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN REWRITE_TAC[o_THM] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN
-  MP_TAC(ISPEC `r:A ring` RING_1) THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5632:4:RING_MONOMORPHISM_PRODUCT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f
+==> (forall h k.
+         (forall (i :K). (i :K) IN k ==> h (i :K) IN ring_carrier r)
+         ==> f (ring_product r k h) = ring_product r' k (f o h)))
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      (forall x y.
+           x IN ring_carrier (r :(A)ring) /\
+           y IN ring_carrier (r :(A)ring)
+           ==> (f x = f y <=> x = y))
+      ==> (forall h k.
+               (forall (i :K).
+                    (i :K) IN k ==> h (i :K) IN ring_carrier (r :(A)ring))
+               ==> f (ring_product (r :(A)ring) k h) =
+                   ring_product (r' :(B)ring) k (f o h)) [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume ring_homomorphism (r,r') f /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> (f x = f y <=> x = y)) [hyp];
+    ring_homomorphism (r,r') f [part] by MESON_TAC, hyp;
+    forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> (f x = f y <=> x = y) [part2] by MESON_TAC, hyp;
+    let h be K->A;
+    let k be K->bool;
+    assume forall i. i IN k ==> h i IN ring_carrier r [hyp2];
+    f (ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h) =
+    ring_product r' {a | a IN k /\ ~(h a = ring_1 r)} (f o h) [sufficient5]
+    proof
+      cases;
+      suppose FINITE {a | a IN k /\ ~(h a = ring_1 r)} [case_hyp];
+      qed by ASM_SIMP_TAC [RING_HOMOMORPHISM_PRODUCT; IN_ELIM_THM], part, hyp2, case_hyp;
+      suppose ~FINITE {a | a IN k /\ ~(h a = ring_1 r)} [case_hyp2];
+        ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h = ring_1 r /\
+        ring_product r' {a | a IN k /\ ~(h a = ring_1 r)} (f o h) = ring_1 r' [sufficient7]
+        proof
+          thus ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h = ring_1 r
+          proof
+            now [sufficient18]
+              assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+              f (ring_0 r) = ring_0 r' /\
+              f (ring_1 r) = ring_1 r' /\
+              (forall x.
+                   x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp4];
+              thus {a | a IN k /\ ~(h a = ring_1 r)} =
+              {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                   h i IN ring_carrier r /\
+                   ~(h i = ring_1 r)} by (MP_TAC (ISPEC `r:A ring` RING_1) THEN ASM SET_TAC []), hyp4, part2, hyp2;
+            end;
+            {a | a IN k /\ ~(h a = ring_1 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_1 r)} [sufficient17] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), part, part2, hyp2, sufficient18;
+            INFINITE {a | a IN k /\ ~(h a = ring_1 r)} <=>
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_1 r)} [sufficient16] by AP_TERM_TAC, sufficient17;
+            INFINITE {a | a IN k /\ ~(h a = ring_1 r)}
+            ==> INFINITE
+                {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                     h i IN ring_carrier r /\
+                     ~(h i = ring_1 r)} [sufficient15] by MATCH_MP_TAC EQ_IMP, sufficient16;
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 h i IN ring_carrier r /\
+                 ~(h i = ring_1 r)} [sufficient14] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INFINITE])), part, part2, hyp2, case_hyp2, sufficient15;
+          qed by MATCH_MP_TAC RING_PRODUCT_TRIVIAL, sufficient14;
+          thus ring_product r' {a | a IN k /\ ~(h a = ring_1 r)} (f o h) = ring_1 r'
+          proof
+            now [sufficient13]
+              assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+              f (ring_0 r) = ring_0 r' /\
+              f (ring_1 r) = ring_1 r' /\
+              (forall x.
+                   x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp3];
+              thus {a | a IN k /\ ~(h a = ring_1 r)} =
+              {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                   f (h i) IN ring_carrier r' /\
+                   ~(f (h i) = ring_1 r')} by (MP_TAC (ISPEC `r:A ring` RING_1) THEN ASM SET_TAC []), hyp3, part2, hyp2;
+            end;
+            {a | a IN k /\ ~(h a = ring_1 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 f (h i) IN ring_carrier r' /\
+                 ~(f (h i) = ring_1 r')} [sufficient12] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), part, part2, hyp2, sufficient13;
+            {a | a IN k /\ ~(h a = ring_1 r)} =
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_1 r')} [sufficient11] by REWRITE_TAC [o_THM], sufficient12;
+            INFINITE {a | a IN k /\ ~(h a = ring_1 r)} <=>
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_1 r')} [sufficient10] by AP_TERM_TAC, sufficient11;
+            INFINITE {a | a IN k /\ ~(h a = ring_1 r)}
+            ==> INFINITE
+                {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                     (f o h) i IN ring_carrier r' /\
+                     ~((f o h) i = ring_1 r')} [sufficient9] by MATCH_MP_TAC EQ_IMP, sufficient10;
+            INFINITE
+            {i | i IN {a | a IN k /\ ~(h a = ring_1 r)} /\
+                 (f o h) i IN ring_carrier r' /\
+                 ~((f o h) i = ring_1 r')} [sufficient8] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM INFINITE])), part, part2, hyp2, case_hyp2, sufficient9;
+          qed by MATCH_MP_TAC RING_PRODUCT_TRIVIAL, sufficient8;
+        end;
+        ring_homomorphism (r,r') f /\
+        ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h = ring_1 r /\
+        ring_product r' {a | a IN k /\ ~(h a = ring_1 r)} (f o h) = ring_1 r' [sufficient6] by ASM_REWRITE_TAC [], part, part2, hyp2, case_hyp2, sufficient7;
+      qed by MATCH_MP_TAC
+        (MESON [RING_HOMOMORPHISM_1]
+           `ring_homomorphism(r,r') f /\ x = ring_1 r /\ y = ring_1 r'
+          ==> f x = y`), sufficient6;
+    end;
+    f (ring_product r {a | ~(a IN k ==> h a = ring_1 r)} h) =
+    ring_product r' {a | ~(a IN k ==> h a = ring_1 r)} (f o h) [sufficient4] by REWRITE_TAC [NOT_IMP], sufficient5;
+    f (ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h) =
+    ring_product r' {a | a IN k /\ ~((f o h) a = f (ring_1 r))} (f o h) [sufficient3] by ASM_SIMP_TAC [o_THM; RING_1; TAUT `p /\ ~q <=> ~(p ==> q)`], part, part2, hyp2, sufficient4;
+    f (ring_product r {a | a IN k /\ ~(h a = ring_1 r)} h) =
+    ring_product r' {a | a IN k /\ ~((f o h) a = ring_1 r')} (f o h) [sufficient2] by FIRST_ASSUM ((o) ((o) SUBST1_TAC SYM) (MATCH_MP RING_HOMOMORPHISM_1)), part, part2, hyp2, sufficient3;
+  qed by ONCE_REWRITE_TAC [GSYM RING_PRODUCT_SUPPORT], sufficient2;
+qed by REWRITE_TAC [ring_monomorphism; INJECTIVE_ON_ALT], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_SUM_GEN = prove
+let RING_MONOMORPHISM_SUM_GEN = Miz3_inline.prove
  (`!r r' (f:A->B) (h:K->A) k.
         ring_monomorphism(r,r') f
         ==> f(ring_sum r k h) =
             ring_sum r' {i | i IN k /\ h i IN ring_carrier r} (f o h)`,
-  REPEAT STRIP_TAC THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [GSYM RING_SUM_RESTRICT] THEN
-  ASM_SIMP_TAC[RING_MONOMORPHISM_SUM; IN_ELIM_THM]);;
+  ("@binding:Library/ringtheory.ml:5654:4:RING_MONOMORPHISM_SUM_GEN:0", {miz|!r (r':(B)ring) f (h:K->A) k. (ring_monomorphism (r,r') f
+==> f (ring_sum r k h) =
+    ring_sum r' {i | i IN k /\ h i IN ring_carrier r} (f o h))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let h be K->A;
+  let k be K->bool;
+  assume ring_monomorphism (r,r') f [hyp];
+qed by (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [GSYM RING_SUM_RESTRICT] THEN ASM_SIMP_TAC [RING_MONOMORPHISM_SUM; IN_ELIM_THM]), hyp;
+|miz}));;
 
-let RING_MONOMORPHISM_PRODUCT_GEN = prove
+let RING_MONOMORPHISM_PRODUCT_GEN = Miz3_inline.prove
  (`!r r' (f:A->B) (h:K->A) k.
         ring_monomorphism(r,r') f
         ==> f(ring_product r k h) =
             ring_product r' {i | i IN k /\ h i IN ring_carrier r} (f o h)`,
-  REPEAT STRIP_TAC THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV)
-   [GSYM RING_PRODUCT_RESTRICT] THEN
-  ASM_SIMP_TAC[RING_MONOMORPHISM_PRODUCT; IN_ELIM_THM]);;
+  ("@binding:Library/ringtheory.ml:5663:4:RING_MONOMORPHISM_PRODUCT_GEN:0", {miz|!r (r':(B)ring) f (h:K->A) k. (ring_monomorphism (r,r') f
+==> f (ring_product r k h) =
+    ring_product r' {i | i IN k /\ h i IN ring_carrier r} (f o h))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let h be K->A;
+  let k be K->bool;
+  assume ring_monomorphism (r,r') f [hyp];
+qed by (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [GSYM RING_PRODUCT_RESTRICT] THEN ASM_SIMP_TAC [RING_MONOMORPHISM_PRODUCT; IN_ELIM_THM]), hyp;
+|miz}));;
 
-let RING_HOMOMORPHISMS_EQ_FROM_SUBRING_GENERATED = prove
+let RING_HOMOMORPHISMS_EQ_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!(f:A->B) g r r' s.
         ring_homomorphism (r,r') f /\ ring_homomorphism (r,r') g /\
         (!x. x IN ring_carrier r /\ x IN s ==> f x = g x)
    ==> !x. x IN ring_carrier(subring_generated r s) ==> f x = g x`,
-  REWRITE_TAC[ring_homomorphism] THEN REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MATCH_MP_TAC SUBRING_GENERATED_INDUCT_STRONG THEN
-  ASM_SIMP_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5673:4:RING_HOMOMORPHISMS_EQ_FROM_SUBRING_GENERATED:0", {miz|!(f:A->B) g r r' s. (ring_homomorphism (r,r') f /\
+ring_homomorphism (r,r') g /\
+(forall x. x IN ring_carrier r /\ x IN s ==> f x = g x)
+==> (forall x. x IN ring_carrier (subring_generated r s) ==> f x = g x))
+proof
+  forall (f :A->B) g r r' s.
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      (IMAGE g (ring_carrier r) SUBSET ring_carrier r' /\
+       g (ring_0 r) = ring_0 r' /\
+       g (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r ==> g (ring_neg r x) = ring_neg r' (g x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> g (ring_add r x y) = ring_add r' (g x) (g y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> g (ring_mul r x y) = ring_mul r' (g x) (g y))) /\
+      (forall x. x IN ring_carrier r /\ x IN s ==> (f :A->B) x = g x)
+      ==> (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> (f :A->B) x = g x) [sufficient]
+  proof
+    let f g be A->B;
+    let r be (A)ring;
+    let r' be (B)ring;
+    let s be A->bool;
+    assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    (IMAGE g (ring_carrier r) SUBSET ring_carrier r' /\
+     g (ring_0 r) = ring_0 r' /\
+     g (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> g (ring_neg r x) = ring_neg r' (g x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> g (ring_add r x y) = ring_add r' (g x) (g y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> g (ring_mul r x y) = ring_mul r' (g x) (g y))) /\
+    (forall x. x IN ring_carrier r /\ x IN s ==> f x = g x) [hyp];
+    (forall x. x IN ring_carrier r /\ x IN s ==> f x = g x) /\
+    f (ring_0 r) = g (ring_0 r) /\
+    f (ring_1 r) = g (ring_1 r) /\
+    (forall x.
+         x IN ring_carrier r /\ f x = g x
+         ==> f (ring_neg r x) = g (ring_neg r x)) /\
+    (forall x y.
+         x IN ring_carrier r /\
+         y IN ring_carrier r /\
+         f x = g x /\
+         f y = g y
+         ==> f (ring_add r x y) = g (ring_add r x y)) /\
+    (forall x y.
+         x IN ring_carrier r /\
+         y IN ring_carrier r /\
+         f x = g x /\
+         f y = g y
+         ==> f (ring_mul r x y) = g (ring_mul r x y)) [sufficient2] by ASM_SIMP_TAC [], hyp;
+  qed by MATCH_MP_TAC SUBRING_GENERATED_INDUCT_STRONG, sufficient2;
+qed by REWRITE_TAC [ring_homomorphism], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_IMP_HOMOMORPHISM = prove
+let RING_MONOMORPHISM_IMP_HOMOMORPHISM = Miz3_inline.prove
  (`!(f:A->B) r r'. ring_monomorphism(r,r') f ==> ring_homomorphism(r,r') f`,
-  SIMP_TAC[ring_monomorphism]);;
+  ("@binding:Library/ringtheory.ml:5682:4:RING_MONOMORPHISM_IMP_HOMOMORPHISM:0", {miz|!(f:A->B) r r'. (ring_monomorphism (r,r') f ==> ring_homomorphism (r,r') f) by SIMP_TAC [ring_monomorphism];
+|miz}));;
 
-let RING_EPIMORPHISM_IMP_HOMOMORPHISM = prove
+let RING_EPIMORPHISM_IMP_HOMOMORPHISM = Miz3_inline.prove
  (`!(f:A->B) r r'. ring_epimorphism(r,r') f ==> ring_homomorphism(r,r') f`,
-  SIMP_TAC[ring_epimorphism]);;
+  ("@binding:Library/ringtheory.ml:5686:4:RING_EPIMORPHISM_IMP_HOMOMORPHISM:0", {miz|!(f:A->B) r r'. (ring_epimorphism (r,r') f ==> ring_homomorphism (r,r') f) by SIMP_TAC [ring_epimorphism];
+|miz}));;
 
-let RING_MONOMORPHISM_INJECTIVE_EQ = prove
+let RING_MONOMORPHISM_INJECTIVE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) x y.
         ring_monomorphism(r,r') f /\
         x IN ring_carrier r /\ y IN ring_carrier r
         ==> (f x = f y <=> x = y)`,
-  REWRITE_TAC[ring_monomorphism] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5690:4:RING_MONOMORPHISM_INJECTIVE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f x y. (ring_monomorphism (r,r') f /\
+x IN ring_carrier r /\
+y IN ring_carrier r
+==> (f x = f y <=> x = y)) by (REWRITE_TAC [ring_monomorphism] THEN MESON_TAC []);
+|miz}));;
 
-let RING_MONOMORPHISM_EQ_0 = prove
+let RING_MONOMORPHISM_EQ_0 = Miz3_inline.prove
  (`!r r' (f:A->B) x.
         ring_monomorphism(r,r') f /\
         x IN ring_carrier r
         ==> (f x = ring_0 r' <=> x = ring_0 r)`,
-  MESON_TAC[RING_MONOMORPHISM_INJECTIVE_EQ; RING_HOMOMORPHISM_0; RING_0;
-            RING_MONOMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:5697:4:RING_MONOMORPHISM_EQ_0:0", {miz|!(r:(A)ring) (r':(B)ring) f x. (ring_monomorphism (r,r') f /\ x IN ring_carrier r
+==> (f x = ring_0 r' <=> x = ring_0 r)) by MESON_TAC
+  [RING_MONOMORPHISM_INJECTIVE_EQ;
+  RING_HOMOMORPHISM_0;
+  RING_0;
+  RING_MONOMORPHISM_IMP_HOMOMORPHISM];
+|miz}));;
 
-let RING_HOMOMORPHISM_ID = prove
+let RING_HOMOMORPHISM_ID = Miz3_inline.prove
  (`!r:A ring. ring_homomorphism (r,r) (\x. x)`,
-  REWRITE_TAC[ring_homomorphism; IMAGE_ID; SUBSET_REFL]);;
+  ("@binding:Library/ringtheory.ml:5705:4:RING_HOMOMORPHISM_ID:0", {miz|!(r:(A)ring). (ring_homomorphism (r,r) (\x. x)) by REWRITE_TAC [ring_homomorphism; IMAGE_ID; SUBSET_REFL];
+|miz}));;
 
-let RING_HOMOMORPHISM_I = prove
+let RING_HOMOMORPHISM_I = Miz3_inline.prove
  (`!r:A ring. ring_homomorphism (r,r) I`,
-  REWRITE_TAC[RING_HOMOMORPHISM_ID; I_DEF]);;
+  ("@binding:Library/ringtheory.ml:5709:4:RING_HOMOMORPHISM_I:0", {miz|!(r:(A)ring). (ring_homomorphism (r,r) I) by REWRITE_TAC [RING_HOMOMORPHISM_ID; I_DEF];
+|miz}));;
 
-let RING_MONOMORPHISM_ID = prove
+let RING_MONOMORPHISM_ID = Miz3_inline.prove
  (`!r:A ring. ring_monomorphism (r,r) (\x. x)`,
-  SIMP_TAC[ring_monomorphism; RING_HOMOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5713:4:RING_MONOMORPHISM_ID:0", {miz|!(r:(A)ring). (ring_monomorphism (r,r) (\x. x)) by SIMP_TAC [ring_monomorphism; RING_HOMOMORPHISM_ID];
+|miz}));;
 
-let RING_MONOMORPHISM_I = prove
+let RING_MONOMORPHISM_I = Miz3_inline.prove
  (`!r:A ring. ring_monomorphism (r,r) I`,
-  REWRITE_TAC[RING_MONOMORPHISM_ID; I_DEF]);;
+  ("@binding:Library/ringtheory.ml:5717:4:RING_MONOMORPHISM_I:0", {miz|!(r:(A)ring). (ring_monomorphism (r,r) I) by REWRITE_TAC [RING_MONOMORPHISM_ID; I_DEF];
+|miz}));;
 
-let RING_EPIMORPHISM_ID = prove
+let RING_EPIMORPHISM_ID = Miz3_inline.prove
  (`!r:A ring. ring_epimorphism (r,r) (\x. x)`,
-  SIMP_TAC[ring_epimorphism; RING_HOMOMORPHISM_ID; IMAGE_ID]);;
+  ("@binding:Library/ringtheory.ml:5721:4:RING_EPIMORPHISM_ID:0", {miz|!(r:(A)ring). (ring_epimorphism (r,r) (\x. x)) by SIMP_TAC [ring_epimorphism; RING_HOMOMORPHISM_ID; IMAGE_ID];
+|miz}));;
 
-let RING_EPIMORPHISM_I = prove
+let RING_EPIMORPHISM_I = Miz3_inline.prove
  (`!r:A ring. ring_epimorphism (r,r) I`,
-  REWRITE_TAC[RING_EPIMORPHISM_ID; I_DEF]);;
+  ("@binding:Library/ringtheory.ml:5725:4:RING_EPIMORPHISM_I:0", {miz|!(r:(A)ring). (ring_epimorphism (r,r) I) by REWRITE_TAC [RING_EPIMORPHISM_ID; I_DEF];
+|miz}));;
 
-let RING_ISOMORPHISMS_ID = prove
+let RING_ISOMORPHISMS_ID = Miz3_inline.prove
  (`!r:A ring. ring_isomorphisms (r,r) ((\x. x),(\x. x))`,
-  REWRITE_TAC[ring_isomorphisms; RING_HOMOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5729:4:RING_ISOMORPHISMS_ID:0", {miz|!(r:(A)ring). (ring_isomorphisms (r,r) ((\x. x),(\x. x))) by REWRITE_TAC [ring_isomorphisms; RING_HOMOMORPHISM_ID];
+|miz}));;
 
-let RING_ISOMORPHISMS_I = prove
+let RING_ISOMORPHISMS_I = Miz3_inline.prove
  (`!r:A ring. ring_isomorphisms (r,r) (I,I)`,
-  REWRITE_TAC[RING_ISOMORPHISMS_ID; I_DEF]);;
+  ("@binding:Library/ringtheory.ml:5733:4:RING_ISOMORPHISMS_I:0", {miz|!(r:(A)ring). (ring_isomorphisms (r,r) (I,I)) by REWRITE_TAC [RING_ISOMORPHISMS_ID; I_DEF];
+|miz}));;
 
-let RING_ISOMORPHISM_ID = prove
+let RING_ISOMORPHISM_ID = Miz3_inline.prove
  (`!r:A ring. ring_isomorphism (r,r) (\x. x)`,
-  REWRITE_TAC[ring_isomorphism] THEN MESON_TAC[RING_ISOMORPHISMS_ID]);;
+  ("@binding:Library/ringtheory.ml:5737:4:RING_ISOMORPHISM_ID:0", {miz|!(r:(A)ring). (ring_isomorphism (r,r) (\x. x)) by (REWRITE_TAC [ring_isomorphism] THEN MESON_TAC [RING_ISOMORPHISMS_ID]);
+|miz}));;
 
-let RING_ISOMORPHISM_I = prove
+let RING_ISOMORPHISM_I = Miz3_inline.prove
  (`!r:A ring. ring_isomorphism (r,r) I`,
-  REWRITE_TAC[I_DEF; RING_ISOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5741:4:RING_ISOMORPHISM_I:0", {miz|!(r:(A)ring). (ring_isomorphism (r,r) I) by REWRITE_TAC [I_DEF; RING_ISOMORPHISM_ID];
+|miz}));;
 
-let RING_AUTOMORPHISM_ID = prove
+let RING_AUTOMORPHISM_ID = Miz3_inline.prove
  (`!r:A ring. ring_automorphism r (\x. x)`,
-  REWRITE_TAC[ring_automorphism; RING_ISOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5745:4:RING_AUTOMORPHISM_ID:0", {miz|!(r:(A)ring). (ring_automorphism r (\x. x)) by REWRITE_TAC [ring_automorphism; RING_ISOMORPHISM_ID];
+|miz}));;
 
-let RING_AUTOMORPHISM_I = prove
+let RING_AUTOMORPHISM_I = Miz3_inline.prove
  (`!r:A ring. ring_automorphism r I`,
-  REWRITE_TAC[ring_automorphism; RING_ISOMORPHISM_I]);;
+  ("@binding:Library/ringtheory.ml:5749:4:RING_AUTOMORPHISM_I:0", {miz|!(r:(A)ring). (ring_automorphism r I) by REWRITE_TAC [ring_automorphism; RING_ISOMORPHISM_I];
+|miz}));;
 
-let RING_HOMOMORPHISM_COMPOSE = prove
+let RING_HOMOMORPHISM_COMPOSE = Miz3_inline.prove
  (`!r1 r2 r3 (f:A->B) (g:B->C).
         ring_homomorphism(r1,r2) f /\ ring_homomorphism(r2,r3) g
         ==> ring_homomorphism(r1,r3) (g o f)`,
-  SIMP_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE; IMAGE_o; o_THM]);;
+  ("@binding:Library/ringtheory.ml:5753:4:RING_HOMOMORPHISM_COMPOSE:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) f g. (ring_homomorphism (r1,r2) f /\ ring_homomorphism (r2,r3) g
+==> ring_homomorphism (r1,r3) (g o f)) by SIMP_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE; IMAGE_o; o_THM];
+|miz}));;
 
-let RING_MONOMORPHISM_COMPOSE = prove
+let RING_MONOMORPHISM_COMPOSE = Miz3_inline.prove
  (`!r1 r2 r3 (f:A->B) (g:B->C).
         ring_monomorphism(r1,r2) f /\ ring_monomorphism(r2,r3) g
         ==> ring_monomorphism(r1,r3) (g o f)`,
-  REWRITE_TAC[ring_monomorphism; ring_homomorphism; INJECTIVE_ON_ALT] THEN
-  SIMP_TAC[SUBSET; FORALL_IN_IMAGE; IMAGE_o; o_THM]);;
+  ("@binding:Library/ringtheory.ml:5759:4:RING_MONOMORPHISM_COMPOSE:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) f g. (ring_monomorphism (r1,r2) f /\ ring_monomorphism (r2,r3) g
+==> ring_monomorphism (r1,r3) (g o f)) by (REWRITE_TAC [ring_monomorphism; ring_homomorphism; INJECTIVE_ON_ALT] THEN SIMP_TAC [SUBSET; FORALL_IN_IMAGE; IMAGE_o; o_THM]);
+|miz}));;
 
-let RING_MONOMORPHISM_COMPOSE_REV = prove
+let RING_MONOMORPHISM_COMPOSE_REV = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) A B C.
         ring_homomorphism(A,B) f /\ ring_homomorphism(B,C) g /\
         ring_monomorphism(A,C) (g o f)
         ==> ring_monomorphism(A,B) f`,
-  REWRITE_TAC[ring_monomorphism; o_THM] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5766:4:RING_MONOMORPHISM_COMPOSE_REV:0", {miz|!(f:A->B) (g:B->C) A B C. (ring_homomorphism (A,B) f /\
+ring_homomorphism (B,C) g /\
+ring_monomorphism (A,C) (g o f)
+==> ring_monomorphism (A,B) f) by (REWRITE_TAC [ring_monomorphism; o_THM] THEN MESON_TAC []);
+|miz}));;
 
-let RING_EPIMORPHISM_COMPOSE = prove
+let RING_EPIMORPHISM_COMPOSE = Miz3_inline.prove
  (`!r1 r2 r3 (f:A->B) (g:B->C).
         ring_epimorphism(r1,r2) f /\ ring_epimorphism(r2,r3) g
         ==> ring_epimorphism(r1,r3) (g o f)`,
-  SIMP_TAC[ring_epimorphism; IMAGE_o] THEN
-  MESON_TAC[RING_HOMOMORPHISM_COMPOSE]);;
+  ("@binding:Library/ringtheory.ml:5773:4:RING_EPIMORPHISM_COMPOSE:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) f g. (ring_epimorphism (r1,r2) f /\ ring_epimorphism (r2,r3) g
+==> ring_epimorphism (r1,r3) (g o f)) by (SIMP_TAC [ring_epimorphism; IMAGE_o] THEN MESON_TAC [RING_HOMOMORPHISM_COMPOSE]);
+|miz}));;
 
-let RING_EPIMORPHISM_COMPOSE_REV = prove
+let RING_EPIMORPHISM_COMPOSE_REV = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) A B C.
         ring_homomorphism(A,B) f /\ ring_homomorphism(B,C) g /\
         ring_epimorphism(A,C) (g o f)
         ==> ring_epimorphism(B,C) g`,
-  REWRITE_TAC[ring_epimorphism; ring_homomorphism; o_THM; IMAGE_o] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5780:4:RING_EPIMORPHISM_COMPOSE_REV:0", {miz|!(f:A->B) (g:B->C) A B C. (ring_homomorphism (A,B) f /\
+ring_homomorphism (B,C) g /\
+ring_epimorphism (A,C) (g o f)
+==> ring_epimorphism (B,C) g) by (REWRITE_TAC [ring_epimorphism; ring_homomorphism; o_THM; IMAGE_o] THEN SET_TAC []);
+|miz}));;
 
-let RING_MONOMORPHISM_LEFT_INVERTIBLE = prove
+let RING_MONOMORPHISM_LEFT_INVERTIBLE = Miz3_inline.prove
  (`!r r' (f:A->B) g.
         ring_homomorphism(r,r') f /\
         (!x. x IN ring_carrier r ==> g(f x) = x)
         ==> ring_monomorphism (r,r') f`,
-  REWRITE_TAC[INJECTIVE_ON_LEFT_INVERSE; ring_monomorphism] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5788:4:RING_MONOMORPHISM_LEFT_INVERTIBLE:0", {miz|!(r:(A)ring) (r':(B)ring) f g. (ring_homomorphism (r,r') f /\
+(forall x. x IN ring_carrier r ==> g (f x) = x)
+==> ring_monomorphism (r,r') f) by (REWRITE_TAC [INJECTIVE_ON_LEFT_INVERSE; ring_monomorphism] THEN MESON_TAC []);
+|miz}));;
 
-let RING_EPIMORPHISM_RIGHT_INVERTIBLE = prove
+let RING_EPIMORPHISM_RIGHT_INVERTIBLE = Miz3_inline.prove
  (`!r r' (f:A->B) g.
         ring_homomorphism(r,r') f /\
         ring_homomorphism(r',r) g /\
         (!x. x IN ring_carrier r ==> g(f x) = x)
         ==> ring_epimorphism (r',r) g`,
-  SIMP_TAC[ring_epimorphism] THEN REWRITE_TAC[ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5796:4:RING_EPIMORPHISM_RIGHT_INVERTIBLE:0", {miz|!(r:(A)ring) (r':(B)ring) f g. (ring_homomorphism (r,r') f /\
+ring_homomorphism (r',r) g /\
+(forall x. x IN ring_carrier r ==> g (f x) = x)
+==> ring_epimorphism (r',r) g)
+proof
+  forall (r :(A)ring) (r' :(B)ring) f g.
+      ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_homomorphism ((r' :(B)ring),(r :(A)ring)) g /\
+      (forall x. x IN ring_carrier (r :(A)ring) ==> g (f x) = x)
+      ==> IMAGE g (ring_carrier (r' :(B)ring)) =
+          ring_carrier (r :(A)ring) [sufficient] by (REWRITE_TAC [ring_homomorphism] THEN SET_TAC []);
+qed by SIMP_TAC [ring_epimorphism], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_INTO_SUBRING = prove
+let RING_HOMOMORPHISM_INTO_SUBRING = Miz3_inline.prove
  (`!r r' h (f:A->B).
         ring_homomorphism (r,r') f /\ IMAGE f (ring_carrier r) SUBSET h
         ==> ring_homomorphism (r,subring_generated r' h) f`,
-  REPEAT GEN_TAC THEN SIMP_TAC[ring_homomorphism; SUBRING_GENERATED] THEN
-  REWRITE_TAC[INTERS_GSPEC] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5805:4:RING_HOMOMORPHISM_INTO_SUBRING:0", {miz|!(r:(A)ring) (r':(B)ring) h f. (ring_homomorphism (r,r') f /\ IMAGE f (ring_carrier r) SUBSET h
+==> ring_homomorphism (r,subring_generated r' h) f)
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let h be B->bool;
+  let f be A->B;
+  (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+   f (ring_0 r) = ring_0 r' /\
+   f (ring_1 r) = ring_1 r' /\
+   (forall x.
+        x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+  IMAGE f (ring_carrier r) SUBSET h
+  ==> IMAGE f (ring_carrier r) SUBSET
+      INTERS {h' | h' subring_of r' /\ ring_carrier r' INTER h SUBSET h'} [sufficient] by (REWRITE_TAC [INTERS_GSPEC] THEN SET_TAC []);
+qed by SIMP_TAC [ring_homomorphism; SUBRING_GENERATED], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN = prove
+let RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN = Miz3_inline.prove
  (`!(f:A->B) r r' s.
       ring_homomorphism(r,subring_generated r' s) f <=>
       ring_homomorphism(r,r') f /\
       IMAGE f (ring_carrier r) SUBSET ring_carrier(subring_generated r' s)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_homomorphism] THEN
-  MP_TAC(ISPECL [`r':B ring`; `s:B->bool`]
-    RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN
-  REWRITE_TAC[SUBRING_GENERATED] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5812:4:RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN:0", {miz|!(f:A->B) (r:(A)ring) (r':(B)ring) (s:B->bool).
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),
+     (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+     (s:B->bool))
+    (f:A->B) =
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+     ((r:(A)ring),(r':(B)ring))
+     (f:A->B) /\
+     (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+     ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+     (ring_carrier:(B)ring->B->bool)
+     ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+     (s:B->bool))) [1]
+proof
+  let f be A->B;
+  let r be (A)ring;
+  let r' be (B)ring;
+  let s be B->bool;
+  (INTERS:((B->bool)->bool)->B->bool)
+  {(h:B->bool) | (h:B->bool) subring_of (r':(B)ring) /\
+                 (ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+                 (s:B->bool) SUBSET
+                 (h:B->bool)} SUBSET
+  (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+  ==> ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+       (INTERS:((B->bool)->bool)->B->bool)
+       {(h:B->bool) | (h:B->bool) subring_of (r':(B)ring) /\
+                      (ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+                      (s:B->bool) SUBSET
+                      (h:B->bool)} /\
+       (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+       (ring_0:(B)ring->B) (r':(B)ring) /\
+       (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+       (ring_1:(B)ring->B) (r':(B)ring) /\
+       (!(x:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+       (!(x:A) (y:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                ((f:A->B) (x:A))
+                ((f:A->B) (y:A))) /\
+       (!(x:A) (y:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B)
+                ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                ((f:A->B) (x:A))
+                ((f:A->B) (y:A)))) =
+      (((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+        (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+        (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+        (ring_0:(B)ring->B) (r':(B)ring) /\
+        (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+        (ring_1:(B)ring->B) (r':(B)ring) /\
+        (!(x:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                 (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+        (!(x:A) (y:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B)
+                 ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                 (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (x:A))
+                 ((f:A->B) (y:A))) /\
+        (!(x:A) (y:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B)
+                 ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                 (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (x:A))
+                 ((f:A->B) (y:A)))) /\
+       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+       (INTERS:((B->bool)->bool)->B->bool)
+       {(h:B->bool) | (h:B->bool) subring_of (r':(B)ring) /\
+                      (ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+                      (s:B->bool) SUBSET
+                      (h:B->bool)}) [2] by SET_TAC [];
+  (ring_carrier:(B)ring->B->bool)
+  ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+  (s:B->bool)) SUBSET
+  (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+  ==> ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+       (ring_carrier:(B)ring->B->bool)
+       ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+       (s:B->bool)) /\
+       (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+       (ring_0:(B)ring->B)
+       ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+       (s:B->bool)) /\
+       (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+       (ring_1:(B)ring->B)
+       ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+       (s:B->bool)) /\
+       (!(x:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                (ring_neg:(B)ring->B->B)
+                ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                 (r':(B)ring)
+                (s:B->bool))
+                ((f:A->B) (x:A))) /\
+       (!(x:A) (y:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (ring_add:(B)ring->B->B->B)
+                ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                 (r':(B)ring)
+                (s:B->bool))
+                ((f:A->B) (x:A))
+                ((f:A->B) (y:A))) /\
+       (!(x:A) (y:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (f:A->B)
+                ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (ring_mul:(B)ring->B->B->B)
+                ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                 (r':(B)ring)
+                (s:B->bool))
+                ((f:A->B) (x:A))
+                ((f:A->B) (y:A)))) =
+      (((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+        (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+        (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+        (ring_0:(B)ring->B) (r':(B)ring) /\
+        (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+        (ring_1:(B)ring->B) (r':(B)ring) /\
+        (!(x:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                 (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+        (!(x:A) (y:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B)
+                 ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                 (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (x:A))
+                 ((f:A->B) (y:A))) /\
+        (!(x:A) (y:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f:A->B)
+                 ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                 (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (x:A))
+                 ((f:A->B) (y:A)))) /\
+       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+       (ring_carrier:(B)ring->B->bool)
+       ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+       (s:B->bool))) [3]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBRING_GENERATED]),2;
+  ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+   ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+   (ring_carrier:(B)ring->B->bool)
+   ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+   (s:B->bool)) /\
+   (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+   (ring_0:(B)ring->B)
+   ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+   (s:B->bool)) /\
+   (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+   (ring_1:(B)ring->B)
+   ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+   (s:B->bool)) /\
+   (!(x:A).
+        (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+            (ring_neg:(B)ring->B->B)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+            (s:B->bool))
+            ((f:A->B) (x:A))) /\
+   (!(x:A) (y:A).
+        (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (f:A->B)
+            ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+            (ring_add:(B)ring->B->B->B)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+            (s:B->bool))
+            ((f:A->B) (x:A))
+            ((f:A->B) (y:A))) /\
+   (!(x:A) (y:A).
+        (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+        (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (f:A->B)
+            ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+            (ring_mul:(B)ring->B->B->B)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+            (s:B->bool))
+            ((f:A->B) (x:A))
+            ((f:A->B) (y:A)))) =
+  (((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+    (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+    (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+         (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+             (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+         (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         ==> (f:A->B)
+             ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+             (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+             ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+         (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+         (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         ==> (f:A->B)
+             ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+             (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+             ((f:A->B) (y:A)))) /\
+   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+   ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+   (ring_carrier:(B)ring->B->bool)
+   ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+   (s:B->bool))) [4] by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
+  (ISPECL [parse_term "r':B ring"; parse_term "s:B->bool"]
+     RING_CARRIER_SUBRING_GENERATED_SUBSET)),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_homomorphism]),4;
+|miz}));;
 
-let RING_HOMOMORPHISM_INTO_SUBRING_EQ = prove
+let RING_HOMOMORPHISM_INTO_SUBRING_EQ = Miz3_inline.prove
  (`!r r' h (f:A->B).
         h subring_of r'
         ==> (ring_homomorphism (r,subring_generated r' h) f <=>
              ring_homomorphism (r,r') f /\
              IMAGE f (ring_carrier r) SUBSET h)`,
-  SIMP_TAC[RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN;
-           CARRIER_SUBRING_GENERATED_SUBRING]);;
+  ("@binding:Library/ringtheory.ml:5822:4:RING_HOMOMORPHISM_INTO_SUBRING_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) h f. (h subring_of r'
+==> (ring_homomorphism (r,subring_generated r' h) f <=>
+     ring_homomorphism (r,r') f /\ IMAGE f (ring_carrier r) SUBSET h)) by SIMP_TAC
+  [RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN; CARRIER_SUBRING_GENERATED_SUBRING];
+|miz}));;
 
-let RING_HOMOMORPHISM_FROM_SUBRING_GENERATED = prove
+let RING_HOMOMORPHISM_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!(f:A->B) r r' s.
         ring_homomorphism (r,r') f
         ==> ring_homomorphism(subring_generated r s,r') f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_homomorphism] THEN
-  MP_TAC(ISPECL [`r:A ring`; `s:A->bool`]
-        RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN
-  SIMP_TAC[SUBSET; SUBRING_GENERATED; INTERS_GSPEC; FORALL_IN_IMAGE] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5831:4:RING_HOMOMORPHISM_FROM_SUBRING_GENERATED:0", {miz|!(f:A->B) r r' s. (ring_homomorphism (r,r') f
+==> ring_homomorphism (subring_generated r s,r') f)
+proof
+  let f be A->B;
+  let r be (A)ring;
+  let r' be (B)ring;
+  let s be A->bool;
+  ring_carrier (subring_generated r s) SUBSET ring_carrier r
+  ==> IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      f (ring_0 r) = ring_0 r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))
+  ==> IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+      ring_carrier r' /\
+      f (ring_0 (subring_generated r s)) = ring_0 r' /\
+      f (ring_1 (subring_generated r s)) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier (subring_generated r s)
+           ==> f (ring_neg (subring_generated r s) x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> f (ring_add (subring_generated r s) x y) =
+               ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> f (ring_mul (subring_generated r s) x y) =
+               ring_mul r' (f x) (f y)) [sufficient2] by SIMP_TAC [SUBSET; SUBRING_GENERATED; INTERS_GSPEC; FORALL_IN_IMAGE];
+  IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+  f (ring_0 r) = ring_0 r' /\
+  f (ring_1 r) = ring_1 r' /\
+  (forall x.
+       x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r
+       ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))
+  ==> IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+      ring_carrier r' /\
+      f (ring_0 (subring_generated r s)) = ring_0 r' /\
+      f (ring_1 (subring_generated r s)) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier (subring_generated r s)
+           ==> f (ring_neg (subring_generated r s) x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> f (ring_add (subring_generated r s) x y) =
+               ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> f (ring_mul (subring_generated r s) x y) =
+               ring_mul r' (f x) (f y)) [sufficient] by MP_TAC
+    (ISPECL [`r:A ring`; `s:A->bool`]
+       RING_CARRIER_SUBRING_GENERATED_SUBSET), sufficient2;
+qed by REWRITE_TAC [ring_homomorphism], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_FROM_SUBRING_GENERATED = prove
+let RING_MONOMORPHISM_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!(f:A->B) r r' s.
         ring_monomorphism (r,r') f
         ==> ring_monomorphism(subring_generated r s,r') f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_monomorphism] THEN
-  MATCH_MP_TAC MONO_AND THEN
-  REWRITE_TAC[RING_HOMOMORPHISM_FROM_SUBRING_GENERATED] THEN
-  MP_TAC(ISPECL [`r:A ring`; `s:A->bool`]
-    RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5841:4:RING_MONOMORPHISM_FROM_SUBRING_GENERATED:0", {miz|!(f:A->B) r r' s. (ring_monomorphism (r,r') f
+==> ring_monomorphism (subring_generated r s,r') f)
+proof
+  let f be A->B;
+  let r be (A)ring;
+  let r' be (B)ring;
+  let s be A->bool;
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+  ==> (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f x = f y
+           ==> x = y) [sufficient3] by (MP_TAC
+    (ISPECL [`r:A ring`; `s:A->bool`]
+       RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN SET_TAC []);
+  (ring_homomorphism (r,r') f
+   ==> ring_homomorphism (subring_generated r s,r') f) /\
+  ((forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+   ==> (forall x y.
+            x IN ring_carrier (subring_generated r s) /\
+            y IN ring_carrier (subring_generated r s) /\
+            f x = f y
+            ==> x = y)) [sufficient2] by REWRITE_TAC [RING_HOMOMORPHISM_FROM_SUBRING_GENERATED], sufficient3;
+  ring_homomorphism (r,r') f /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+  ==> ring_homomorphism (subring_generated r s,r') f /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f x = f y
+           ==> x = y) [sufficient] by MATCH_MP_TAC MONO_AND, sufficient2;
+qed by REWRITE_TAC [ring_monomorphism], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_INCLUSION = prove
+let RING_HOMOMORPHISM_INCLUSION = Miz3_inline.prove
  (`!r s:A->bool. ring_homomorphism(subring_generated r s,r) (\x. x)`,
-  SIMP_TAC[RING_HOMOMORPHISM_FROM_SUBRING_GENERATED;
-           RING_HOMOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5852:4:RING_HOMOMORPHISM_INCLUSION:0", {miz|!(r:(A)ring) s. (ring_homomorphism (subring_generated r s,r) (\x. x)) by SIMP_TAC [RING_HOMOMORPHISM_FROM_SUBRING_GENERATED; RING_HOMOMORPHISM_ID];
+|miz}));;
 
-let RING_MONOMORPHISM_INCLUSION = prove
+let RING_MONOMORPHISM_INCLUSION = Miz3_inline.prove
  (`!r s:A->bool. ring_monomorphism(subring_generated r s,r) (\x. x)`,
-  SIMP_TAC[RING_MONOMORPHISM_FROM_SUBRING_GENERATED;
-           RING_MONOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:5857:4:RING_MONOMORPHISM_INCLUSION:0", {miz|!(r:(A)ring) s. (ring_monomorphism (subring_generated r s,r) (\x. x)) by SIMP_TAC [RING_MONOMORPHISM_FROM_SUBRING_GENERATED; RING_MONOMORPHISM_ID];
+|miz}));;
 
-let RING_HOMOMORPHISM_BETWEEN_SUBRINGS = prove
+let RING_HOMOMORPHISM_BETWEEN_SUBRINGS = Miz3_inline.prove
  (`!r r' s t (f:A->B).
       ring_homomorphism(r,r') f /\ IMAGE f s SUBSET t
       ==> ring_homomorphism(subring_generated r s,subring_generated r' t) f`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN] THEN
-  ASM_SIMP_TAC[RING_HOMOMORPHISM_FROM_SUBRING_GENERATED] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-  ONCE_REWRITE_TAC[TAUT `p ==> q <=> p ==> p /\ q`] THEN
-  MATCH_MP_TAC SUBRING_GENERATED_INDUCT THEN RULE_ASSUM_TAC
-   (REWRITE_RULE[ring_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
-  MP_TAC(REWRITE_RULE[SUBSET] (ISPECL [`r:A ring`; `s:A->bool`]
-        RING_CARRIER_SUBRING_GENERATED_SUBSET)) THEN
-  ASM_SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN CONJ_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC(REWRITE_RULE[SUBSET] SUBRING_GENERATED_SUBSET_CARRIER) THEN
-    ASM SET_TAC[];
-    ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[RING_0; SUBRING_GENERATED]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[RING_1; SUBRING_GENERATED]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[RING_NEG; SUBRING_GENERATED]; ALL_TAC] THEN
-  CONJ_TAC THENL [ASM_MESON_TAC[RING_ADD; SUBRING_GENERATED]; ALL_TAC] THEN
-  ASM_MESON_TAC[RING_MUL; SUBRING_GENERATED]);;
+  ("@binding:Library/ringtheory.ml:5862:4:RING_HOMOMORPHISM_BETWEEN_SUBRINGS:0", {miz|!(r:(A)ring) (r':(B)ring) s t f. (ring_homomorphism (r,r') f /\ IMAGE f s SUBSET t
+==> ring_homomorphism (subring_generated r s,subring_generated r' t) f)
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let s be A->bool;
+  let t be B->bool;
+  let f be A->B;
+  assume ring_homomorphism (r,r') f /\ IMAGE f s SUBSET t [hyp];
+  ring_homomorphism (r,r') f [part] by MESON_TAC, hyp;
+  IMAGE f s SUBSET t [part2] by MESON_TAC, hyp;
+  now [sufficient6]
+    assume (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+    f (ring_0 r) = ring_0 r' /\
+    f (ring_1 r) = ring_1 r' /\
+    (forall x.
+         x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp2];
+    assume forall x. x IN s ==> f x IN t [hyp3];
+    thus (forall x.
+         x IN ring_carrier r /\ x IN s
+         ==> x IN ring_carrier (subring_generated r s) /\
+             f x IN ring_carrier (subring_generated r' t)) /\
+    (ring_0 r IN ring_carrier (subring_generated r s) /\
+     f (ring_0 r) IN ring_carrier (subring_generated r' t)) /\
+    (ring_1 r IN ring_carrier (subring_generated r s) /\
+     f (ring_1 r) IN ring_carrier (subring_generated r' t)) /\
+    (forall x.
+         x IN ring_carrier (subring_generated r s) /\
+         f x IN ring_carrier (subring_generated r' t)
+         ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+             f (ring_neg r x) IN ring_carrier (subring_generated r' t)) /\
+    (forall x y.
+         (x IN ring_carrier (subring_generated r s) /\
+          f x IN ring_carrier (subring_generated r' t)) /\
+         y IN ring_carrier (subring_generated r s) /\
+         f y IN ring_carrier (subring_generated r' t)
+         ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+             f (ring_add r x y) IN ring_carrier (subring_generated r' t)) /\
+    (forall x y.
+         (x IN ring_carrier (subring_generated r s) /\
+          f x IN ring_carrier (subring_generated r' t)) /\
+         y IN ring_carrier (subring_generated r s) /\
+         f y IN ring_carrier (subring_generated r' t)
+         ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+             f (ring_mul r x y) IN ring_carrier (subring_generated r' t))
+    proof
+      (forall x.
+           x IN ring_carrier r /\ x IN s
+           ==> x IN ring_carrier (subring_generated r s) /\
+               f x IN ring_carrier (subring_generated r' t)) /\
+      (ring_0 r IN ring_carrier (subring_generated r s) /\
+       ring_0 r' IN ring_carrier (subring_generated r' t)) /\
+      (ring_1 r IN ring_carrier (subring_generated r s) /\
+       ring_1 r' IN ring_carrier (subring_generated r' t)) /\
+      (forall x.
+           x IN ring_carrier (subring_generated r s) /\
+           f x IN ring_carrier (subring_generated r' t)
+           ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+               ring_neg r' (f x) IN ring_carrier (subring_generated r' t)) /\
+      (forall x y.
+           (x IN ring_carrier (subring_generated r s) /\
+            f x IN ring_carrier (subring_generated r' t)) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f y IN ring_carrier (subring_generated r' t)
+           ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+               ring_add r' (f x) (f y) IN
+               ring_carrier (subring_generated r' t)) /\
+      (forall x y.
+           (x IN ring_carrier (subring_generated r s) /\
+            f x IN ring_carrier (subring_generated r' t)) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f y IN ring_carrier (subring_generated r' t)
+           ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+               ring_mul r' (f x) (f y) IN
+               ring_carrier (subring_generated r' t)) [sufficient9]
+      proof
+        thus forall x.
+            x IN ring_carrier r /\ x IN s
+            ==> x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)
+        proof
+          now [first]
+            let x be A;
+            assume x IN ring_carrier r [hyp4];
+            assume x IN s [hyp5];
+            thus x IN ring_carrier (subring_generated r s)
+            proof
+              x IN ring_carrier r INTER s [sufficient10] by ASM SET_TAC [], hyp2, hyp3, hyp4, hyp5;
+            qed by MATCH_MP_TAC (REWRITE_RULE [SUBSET] SUBRING_GENERATED_SUBSET_CARRIER), sufficient10;
+          end;
+          now [second]
+            let x be A;
+            assume x IN ring_carrier r [hyp6];
+            assume x IN s [hyp7];
+            thus f x IN ring_carrier (subring_generated r' t)
+            proof
+              f x IN ring_carrier r' INTER t [sufficient11] by ASM SET_TAC [], hyp2, hyp3, hyp6, hyp7;
+            qed by MATCH_MP_TAC (REWRITE_RULE [SUBSET] SUBRING_GENERATED_SUBSET_CARRIER), sufficient11;
+          end;
+        qed by REPEAT STRIP_TAC, hyp2, hyp3, first, second;
+        thus (ring_0 r IN ring_carrier (subring_generated r s) /\
+         ring_0 r' IN ring_carrier (subring_generated r' t)) /\
+        (ring_1 r IN ring_carrier (subring_generated r s) /\
+         ring_1 r' IN ring_carrier (subring_generated r' t)) /\
+        (forall x.
+             x IN ring_carrier (subring_generated r s) /\
+             f x IN ring_carrier (subring_generated r' t)
+             ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                 ring_neg r' (f x) IN ring_carrier (subring_generated r' t)) /\
+        (forall x y.
+             (x IN ring_carrier (subring_generated r s) /\
+              f x IN ring_carrier (subring_generated r' t)) /\
+             y IN ring_carrier (subring_generated r s) /\
+             f y IN ring_carrier (subring_generated r' t)
+             ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                 ring_add r' (f x) (f y) IN
+                 ring_carrier (subring_generated r' t)) /\
+        (forall x y.
+             (x IN ring_carrier (subring_generated r s) /\
+              f x IN ring_carrier (subring_generated r' t)) /\
+             y IN ring_carrier (subring_generated r s) /\
+             f y IN ring_carrier (subring_generated r' t)
+             ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                 ring_mul r' (f x) (f y) IN
+                 ring_carrier (subring_generated r' t))
+        proof
+          thus ring_0 r IN ring_carrier (subring_generated r s) /\
+          ring_0 r' IN ring_carrier (subring_generated r' t) by ASM_MESON_TAC [RING_0; SUBRING_GENERATED], hyp2, hyp3;
+          thus (ring_1 r IN ring_carrier (subring_generated r s) /\
+           ring_1 r' IN ring_carrier (subring_generated r' t)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s) /\
+               f x IN ring_carrier (subring_generated r' t)
+               ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                   ring_neg r' (f x) IN ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                   ring_add r' (f x) (f y) IN
+                   ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                   ring_mul r' (f x) (f y) IN
+                   ring_carrier (subring_generated r' t))
+          proof
+            thus ring_1 r IN ring_carrier (subring_generated r s) /\
+            ring_1 r' IN ring_carrier (subring_generated r' t) by ASM_MESON_TAC [RING_1; SUBRING_GENERATED], hyp2, hyp3;
+            thus (forall x.
+                 x IN ring_carrier (subring_generated r s) /\
+                 f x IN ring_carrier (subring_generated r' t)
+                 ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                     ring_neg r' (f x) IN ring_carrier (subring_generated r' t)) /\
+            (forall x y.
+                 (x IN ring_carrier (subring_generated r s) /\
+                  f x IN ring_carrier (subring_generated r' t)) /\
+                 y IN ring_carrier (subring_generated r s) /\
+                 f y IN ring_carrier (subring_generated r' t)
+                 ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                     ring_add r' (f x) (f y) IN
+                     ring_carrier (subring_generated r' t)) /\
+            (forall x y.
+                 (x IN ring_carrier (subring_generated r s) /\
+                  f x IN ring_carrier (subring_generated r' t)) /\
+                 y IN ring_carrier (subring_generated r s) /\
+                 f y IN ring_carrier (subring_generated r' t)
+                 ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                     ring_mul r' (f x) (f y) IN
+                     ring_carrier (subring_generated r' t))
+            proof
+              thus forall x.
+                  x IN ring_carrier (subring_generated r s) /\
+                  f x IN ring_carrier (subring_generated r' t)
+                  ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                      ring_neg r' (f x) IN ring_carrier (subring_generated r' t) by ASM_MESON_TAC [RING_NEG; SUBRING_GENERATED], hyp2, hyp3;
+              thus (forall x y.
+                   (x IN ring_carrier (subring_generated r s) /\
+                    f x IN ring_carrier (subring_generated r' t)) /\
+                   y IN ring_carrier (subring_generated r s) /\
+                   f y IN ring_carrier (subring_generated r' t)
+                   ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                       ring_add r' (f x) (f y) IN
+                       ring_carrier (subring_generated r' t)) /\
+              (forall x y.
+                   (x IN ring_carrier (subring_generated r s) /\
+                    f x IN ring_carrier (subring_generated r' t)) /\
+                   y IN ring_carrier (subring_generated r s) /\
+                   f y IN ring_carrier (subring_generated r' t)
+                   ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                       ring_mul r' (f x) (f y) IN
+                       ring_carrier (subring_generated r' t))
+              proof
+                thus forall x y.
+                    (x IN ring_carrier (subring_generated r s) /\
+                     f x IN ring_carrier (subring_generated r' t)) /\
+                    y IN ring_carrier (subring_generated r s) /\
+                    f y IN ring_carrier (subring_generated r' t)
+                    ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                        ring_add r' (f x) (f y) IN
+                        ring_carrier (subring_generated r' t) by ASM_MESON_TAC [RING_ADD; SUBRING_GENERATED], hyp2, hyp3;
+                thus forall x y.
+                    (x IN ring_carrier (subring_generated r s) /\
+                     f x IN ring_carrier (subring_generated r' t)) /\
+                    y IN ring_carrier (subring_generated r s) /\
+                    f y IN ring_carrier (subring_generated r' t)
+                    ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                        ring_mul r' (f x) (f y) IN
+                        ring_carrier (subring_generated r' t) by ASM_MESON_TAC [RING_MUL; SUBRING_GENERATED], hyp2, hyp3;
+              end;
+            end;
+          end;
+        end;
+      end;
+      (forall x.
+           x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r)
+      ==> (forall x.
+               x IN ring_carrier r /\ x IN s
+               ==> x IN ring_carrier (subring_generated r s) /\
+                   f x IN ring_carrier (subring_generated r' t)) /\
+          (ring_0 r IN ring_carrier (subring_generated r s) /\
+           ring_0 r' IN ring_carrier (subring_generated r' t)) /\
+          (ring_1 r IN ring_carrier (subring_generated r s) /\
+           ring_1 r' IN ring_carrier (subring_generated r' t)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s) /\
+               f x IN ring_carrier (subring_generated r' t)
+               ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                   ring_neg r' (f x) IN ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                   ring_add r' (f x) (f y) IN
+                   ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                   ring_mul r' (f x) (f y) IN
+                   ring_carrier (subring_generated r' t)) [sufficient8] by DISCH_THEN (K ALL_TAC), hyp2, hyp3, sufficient9;
+      (forall x.
+           x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r)
+      ==> (forall x.
+               x IN ring_carrier r /\ x IN s
+               ==> x IN ring_carrier (subring_generated r s) /\
+                   f x IN ring_carrier (subring_generated r' t)) /\
+          (ring_0 r IN ring_carrier (subring_generated r s) /\
+           f (ring_0 r) IN ring_carrier (subring_generated r' t)) /\
+          (ring_1 r IN ring_carrier (subring_generated r s) /\
+           f (ring_1 r) IN ring_carrier (subring_generated r' t)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s) /\
+               f x IN ring_carrier (subring_generated r' t)
+               ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+                   f (ring_neg r x) IN ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+                   f (ring_add r x y) IN
+                   ring_carrier (subring_generated r' t)) /\
+          (forall x y.
+               (x IN ring_carrier (subring_generated r s) /\
+                f x IN ring_carrier (subring_generated r' t)) /\
+               y IN ring_carrier (subring_generated r s) /\
+               f y IN ring_carrier (subring_generated r' t)
+               ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+                   f (ring_mul r x y) IN
+                   ring_carrier (subring_generated r' t)) [sufficient7] by ASM_SIMP_TAC [], hyp2, hyp3, sufficient8;
+    qed by MP_TAC
+      (REWRITE_RULE [SUBSET]
+         (ISPECL [`r:A ring`; `s:A->bool`]
+            RING_CARRIER_SUBRING_GENERATED_SUBSET)), hyp2, hyp3, sufficient7;
+  end;
+  (forall x.
+       x IN ring_carrier r /\ x IN s
+       ==> x IN ring_carrier (subring_generated r s) /\
+           f x IN ring_carrier (subring_generated r' t)) /\
+  (ring_0 r IN ring_carrier (subring_generated r s) /\
+   f (ring_0 r) IN ring_carrier (subring_generated r' t)) /\
+  (ring_1 r IN ring_carrier (subring_generated r s) /\
+   f (ring_1 r) IN ring_carrier (subring_generated r' t)) /\
+  (forall x.
+       x IN ring_carrier (subring_generated r s) /\
+       f x IN ring_carrier (subring_generated r' t)
+       ==> ring_neg r x IN ring_carrier (subring_generated r s) /\
+           f (ring_neg r x) IN ring_carrier (subring_generated r' t)) /\
+  (forall x y.
+       (x IN ring_carrier (subring_generated r s) /\
+        f x IN ring_carrier (subring_generated r' t)) /\
+       y IN ring_carrier (subring_generated r s) /\
+       f y IN ring_carrier (subring_generated r' t)
+       ==> ring_add r x y IN ring_carrier (subring_generated r s) /\
+           f (ring_add r x y) IN ring_carrier (subring_generated r' t)) /\
+  (forall x y.
+       (x IN ring_carrier (subring_generated r s) /\
+        f x IN ring_carrier (subring_generated r' t)) /\
+       y IN ring_carrier (subring_generated r s) /\
+       f y IN ring_carrier (subring_generated r' t)
+       ==> ring_mul r x y IN ring_carrier (subring_generated r s) /\
+           f (ring_mul r x y) IN ring_carrier (subring_generated r' t)) [sufficient5] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism; SUBSET; FORALL_IN_IMAGE]), part, part2, sufficient6;
+  forall x.
+      x IN ring_carrier (subring_generated r s)
+      ==> x IN ring_carrier (subring_generated r s) /\
+          f x IN ring_carrier (subring_generated r' t) [sufficient4] by MATCH_MP_TAC SUBRING_GENERATED_INDUCT, sufficient5;
+  forall x.
+      x IN ring_carrier (subring_generated r s)
+      ==> f x IN ring_carrier (subring_generated r' t) [sufficient3] by ONCE_REWRITE_TAC [TAUT `p ==> q <=> p ==> p /\ q`], sufficient4;
+  IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+  ring_carrier (subring_generated r' t) [sufficient2] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE], sufficient3;
+  ring_homomorphism (subring_generated r s,r') f /\
+  IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+  ring_carrier (subring_generated r' t) [sufficient] by ASM_SIMP_TAC [RING_HOMOMORPHISM_FROM_SUBRING_GENERATED], part, part2, sufficient2;
+qed by REWRITE_TAC [RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_BETWEEN_SUBRINGS_ALT = prove
+let RING_HOMOMORPHISM_BETWEEN_SUBRINGS_ALT = Miz3_inline.prove
  (`!r s g h (f:A->B).
       ring_homomorphism(r,s) f /\ IMAGE f (ring_carrier r INTER g) SUBSET h
       ==> ring_homomorphism(subring_generated r g,subring_generated s h) f`,
-  MESON_TAC[SUBRING_GENERATED_RESTRICT;
-            RING_HOMOMORPHISM_BETWEEN_SUBRINGS]);;
+  ("@binding:Library/ringtheory.ml:5886:4:RING_HOMOMORPHISM_BETWEEN_SUBRINGS_ALT:0", {miz|!(r:(A)ring) (s:(B)ring) g h f. (ring_homomorphism (r,s) f /\ IMAGE f (ring_carrier r INTER g) SUBSET h
+==> ring_homomorphism (subring_generated r g,subring_generated s h) f) by MESON_TAC [SUBRING_GENERATED_RESTRICT; RING_HOMOMORPHISM_BETWEEN_SUBRINGS];
+|miz}));;
 
-let RING_MONOMORPHISM_INTO_SUBRING = prove
+let RING_MONOMORPHISM_INTO_SUBRING = Miz3_inline.prove
  (`!r r' s (f:A->B).
         ring_monomorphism (r,r') f /\ IMAGE f (ring_carrier r) SUBSET s
         ==> ring_monomorphism (r,subring_generated r' s) f`,
-  REWRITE_TAC[ring_monomorphism] THEN
-  MESON_TAC[RING_HOMOMORPHISM_INTO_SUBRING]);;
+  ("@binding:Library/ringtheory.ml:5893:4:RING_MONOMORPHISM_INTO_SUBRING:0", {miz|!(r:(A)ring) (r':(B)ring) s f. (ring_monomorphism (r,r') f /\ IMAGE f (ring_carrier r) SUBSET s
+==> ring_monomorphism (r,subring_generated r' s) f) by (REWRITE_TAC [ring_monomorphism] THEN MESON_TAC [RING_HOMOMORPHISM_INTO_SUBRING]);
+|miz}));;
 
-let RING_MONOMORPHISM_BETWEEN_SUBRINGS = prove
+let RING_MONOMORPHISM_BETWEEN_SUBRINGS = Miz3_inline.prove
  (`!r r' s t (f:A->B).
       ring_monomorphism(r,r') f /\ IMAGE f s SUBSET t
       ==> ring_monomorphism(subring_generated r s,subring_generated r' t) f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_monomorphism] THEN
-  SIMP_TAC[RING_HOMOMORPHISM_BETWEEN_SUBRINGS] THEN
-  MP_TAC(ISPECL [`r:A ring`; `s:A->bool`]
-    RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5900:4:RING_MONOMORPHISM_BETWEEN_SUBRINGS:0", {miz|!(r:(A)ring) (r':(B)ring) s t f. (ring_monomorphism (r,r') f /\ IMAGE f s SUBSET t
+==> ring_monomorphism (subring_generated r s,subring_generated r' t) f)
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let s be A->bool;
+  let t be B->bool;
+  let f be A->B;
+  (ring_homomorphism (r,r') f /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) /\
+  IMAGE f s SUBSET t
+  ==> (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f x = f y
+           ==> x = y) [sufficient2] by (MP_TAC
+    (ISPECL [`r:A ring`; `s:A->bool`]
+       RING_CARRIER_SUBRING_GENERATED_SUBSET) THEN SET_TAC []);
+  (ring_homomorphism (r,r') f /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) /\
+  IMAGE f s SUBSET t
+  ==> ring_homomorphism (subring_generated r s,subring_generated r' t) f /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s) /\
+           f x = f y
+           ==> x = y) [sufficient] by SIMP_TAC [RING_HOMOMORPHISM_BETWEEN_SUBRINGS], sufficient2;
+qed by REWRITE_TAC [ring_monomorphism], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_INTO_SUPERRING = prove
+let RING_MONOMORPHISM_INTO_SUPERRING = Miz3_inline.prove
  (`!r r' t (f:A->B).
         ring_monomorphism(r,subring_generated r' t) f
         ==> ring_monomorphism(r,r') f`,
-  REWRITE_TAC[ring_monomorphism; RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5910:4:RING_MONOMORPHISM_INTO_SUPERRING:0", {miz|!(r:(A)ring) (r':(B)ring) t f. (ring_monomorphism (r,subring_generated r' t) f
+==> ring_monomorphism (r,r') f) by (REWRITE_TAC [ring_monomorphism; RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN] THEN MESON_TAC []);
+|miz}));;
 
-let RING_SUM_SUBRING_GENERATED_GEN = prove
+let RING_SUM_SUBRING_GENERATED_GEN = Miz3_inline.prove
  (`!r s k (f:K->A).
       ring_sum (subring_generated r s) k f =
       ring_sum r {x | x IN k /\ f x IN ring_carrier(subring_generated r s)} f`,
-  REPEAT GEN_TAC THEN MATCH_ACCEPT_TAC
-   (REWRITE_RULE[o_DEF; ETA_AX] (MATCH_MP RING_MONOMORPHISM_SUM_GEN
-        (SPEC_ALL RING_MONOMORPHISM_INCLUSION))));;
+  ("@binding:Library/ringtheory.ml:5917:4:RING_SUM_SUBRING_GENERATED_GEN:0", {miz|!(r:(A)ring) s (k:K->bool) f. (ring_sum (subring_generated r s) k f =
+ring_sum r {x | x IN k /\ f x IN ring_carrier (subring_generated r s)}
+f)
+proof
+  let r be (A)ring;
+  let s be A->bool;
+  let k be K->bool;
+  let f be K->A;
+qed by MATCH_ACCEPT_TAC
+  (REWRITE_RULE [o_DEF; ETA_AX]
+     (MATCH_MP RING_MONOMORPHISM_SUM_GEN
+        (SPEC_ALL RING_MONOMORPHISM_INCLUSION)));
+|miz}));;
 
-let RING_SUM_SUBRING_GENERATED = prove
+let RING_SUM_SUBRING_GENERATED = Miz3_inline.prove
  (`!r s k (f:K->A).
         s subring_of r
         ==> ring_sum (subring_generated r s) k f =
             ring_sum r {x | x IN k /\ f x IN s} f`,
-  REWRITE_TAC[RING_SUM_SUBRING_GENERATED_GEN] THEN
-  SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING]);;
+  ("@binding:Library/ringtheory.ml:5925:4:RING_SUM_SUBRING_GENERATED:0", {miz|!(r:(A)ring) s (k:K->bool) f. (s subring_of r
+==> ring_sum (subring_generated r s) k f =
+    ring_sum r {x | x IN k /\ f x IN s} f) by (REWRITE_TAC [RING_SUM_SUBRING_GENERATED_GEN] THEN SIMP_TAC [CARRIER_SUBRING_GENERATED_SUBRING]);
+|miz}));;
 
-let RING_PRODUCT_SUBRING_GENERATED_GEN = prove
+let RING_PRODUCT_SUBRING_GENERATED_GEN = Miz3_inline.prove
  (`!r s k (f:K->A).
       ring_product (subring_generated r s) k f =
       ring_product r
         {x | x IN k /\ f x IN ring_carrier(subring_generated r s)} f`,
-  REPEAT GEN_TAC THEN MATCH_ACCEPT_TAC
-   (REWRITE_RULE[o_DEF; ETA_AX] (MATCH_MP RING_MONOMORPHISM_PRODUCT_GEN
-        (SPEC_ALL RING_MONOMORPHISM_INCLUSION))));;
+  ("@binding:Library/ringtheory.ml:5933:4:RING_PRODUCT_SUBRING_GENERATED_GEN:0", {miz|!(r:(A)ring) s (k:K->bool) f. (ring_product (subring_generated r s) k f =
+ring_product r
+{x | x IN k /\ f x IN ring_carrier (subring_generated r s)}
+f)
+proof
+  let r be (A)ring;
+  let s be A->bool;
+  let k be K->bool;
+  let f be K->A;
+qed by MATCH_ACCEPT_TAC
+  (REWRITE_RULE [o_DEF; ETA_AX]
+     (MATCH_MP RING_MONOMORPHISM_PRODUCT_GEN
+        (SPEC_ALL RING_MONOMORPHISM_INCLUSION)));
+|miz}));;
 
-let RING_PRODUCT_SUBRING_GENERATED = prove
+let RING_PRODUCT_SUBRING_GENERATED = Miz3_inline.prove
  (`!r s k (f:K->A).
         s subring_of r
         ==> ring_product (subring_generated r s) k f =
             ring_product r {x | x IN k /\ f x IN s} f`,
-  REWRITE_TAC[RING_PRODUCT_SUBRING_GENERATED_GEN] THEN
-  SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING]);;
+  ("@binding:Library/ringtheory.ml:5942:4:RING_PRODUCT_SUBRING_GENERATED:0", {miz|!(r:(A)ring) s (k:K->bool) f. (s subring_of r
+==> ring_product (subring_generated r s) k f =
+    ring_product r {x | x IN k /\ f x IN s} f) by (REWRITE_TAC [RING_PRODUCT_SUBRING_GENERATED_GEN] THEN SIMP_TAC [CARRIER_SUBRING_GENERATED_SUBRING]);
+|miz}));;
 
-let SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE = prove
+let SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) s.
         ring_homomorphism(r,r') f /\ s SUBSET ring_carrier r
         ==> ring_carrier (subring_generated r' (IMAGE f s)) =
             IMAGE f (ring_carrier(subring_generated r s))`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN CONJ_TAC THENL
-   [REWRITE_TAC[SUBSET] THEN MATCH_MP_TAC SUBRING_GENERATED_INDUCT THEN
-    REWRITE_TAC[FORALL_IN_IMAGE_2] THEN ONCE_REWRITE_TAC[IMP_CONJ_ALT] THEN
-    REWRITE_TAC[FORALL_IN_IMAGE] THEN
-    MP_TAC(REWRITE_RULE[SUBSET] (ISPECL [`r:A ring`; `s:A->bool`]
-        RING_CARRIER_SUBRING_GENERATED_SUBSET)) THEN
-    FIRST_X_ASSUM(MP_TAC o GSYM o GEN_REWRITE_RULE I [ring_homomorphism]) THEN
-    ASM_SIMP_TAC[SUBRING_GENERATED_INC; FUN_IN_IMAGE] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC FUN_IN_IMAGE THEN
-    ASM_MESON_TAC[SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD;
-                  RING_1; RING_MUL];
-    FIRST_ASSUM(MP_TAC o ISPECL [`s:A->bool`; `IMAGE (f:A->B) s`] o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ] RING_HOMOMORPHISM_BETWEEN_SUBRINGS)) THEN
-    SIMP_TAC[ring_homomorphism; SUBSET_REFL]]);;
+  ("@binding:Library/ringtheory.ml:5950:4:SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f s. (ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r
+==> ring_carrier (subring_generated r' (IMAGE f s)) =
+    IMAGE f (ring_carrier (subring_generated r s)))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let s be A->bool;
+  assume ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r [hyp];
+  ring_homomorphism (r,r') f [part] by MESON_TAC, hyp;
+  s SUBSET ring_carrier r [part2] by MESON_TAC, hyp;
+  ring_carrier (subring_generated r' (IMAGE f s)) SUBSET
+  IMAGE f (ring_carrier (subring_generated r s)) /\
+  IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+  ring_carrier (subring_generated r' (IMAGE f s)) [sufficient]
+  proof
+    thus ring_carrier (subring_generated r' (IMAGE f s)) SUBSET
+    IMAGE f (ring_carrier (subring_generated r s))
+    proof
+      now [branch]
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' [hyp2];
+        assume ring_0 r' = f (ring_0 r) [hyp3];
+        assume ring_1 r' = f (ring_1 r) [hyp4];
+        assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp5];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp6];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp7];
+        assume forall x.
+            x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r [hyp8];
+        thus f (ring_0 r) IN IMAGE f (ring_carrier (subring_generated r s))
+        proof
+          ring_0 r IN ring_carrier (subring_generated r s) [sufficient11] by ASM_MESON_TAC
+            [SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD; RING_1; RING_MUL], part2, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8;
+        qed by MATCH_MP_TAC FUN_IN_IMAGE, sufficient11;
+      end;
+      now [branch2]
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' [hyp9];
+        assume ring_0 r' = f (ring_0 r) [hyp10];
+        assume ring_1 r' = f (ring_1 r) [hyp11];
+        assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp12];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp13];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp14];
+        assume forall x.
+            x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r [hyp15];
+        thus f (ring_1 r) IN IMAGE f (ring_carrier (subring_generated r s))
+        proof
+          ring_1 r IN ring_carrier (subring_generated r s) [sufficient12] by ASM_MESON_TAC
+            [SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD; RING_1; RING_MUL], part2, hyp9, hyp10, hyp11, hyp12, hyp13, hyp14, hyp15;
+        qed by MATCH_MP_TAC FUN_IN_IMAGE, sufficient12;
+      end;
+      now [branch3]
+        let x be A;
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' [hyp16];
+        assume ring_0 r' = f (ring_0 r) [hyp17];
+        assume ring_1 r' = f (ring_1 r) [hyp18];
+        assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp19];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp20];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp21];
+        assume forall x.
+            x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r [hyp22];
+        assume x IN ring_carrier (subring_generated r s) [hyp23];
+        thus f (ring_neg r x) IN IMAGE f (ring_carrier (subring_generated r s))
+        proof
+          ring_neg r x IN ring_carrier (subring_generated r s) [sufficient13] by ASM_MESON_TAC
+            [SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD; RING_1; RING_MUL], part2, hyp16, hyp17, hyp18, hyp19, hyp20, hyp21, hyp22, hyp23;
+        qed by MATCH_MP_TAC FUN_IN_IMAGE, sufficient13;
+      end;
+      now [branch4]
+        let x y be A;
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' [hyp24];
+        assume ring_0 r' = f (ring_0 r) [hyp25];
+        assume ring_1 r' = f (ring_1 r) [hyp26];
+        assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp27];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp28];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp29];
+        assume forall x.
+            x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r [hyp30];
+        assume y IN ring_carrier (subring_generated r s) [hyp31];
+        assume x IN ring_carrier (subring_generated r s) [hyp32];
+        thus f (ring_add r x y) IN IMAGE f (ring_carrier (subring_generated r s))
+        proof
+          ring_add r x y IN ring_carrier (subring_generated r s) [sufficient14] by ASM_MESON_TAC
+            [SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD; RING_1; RING_MUL], part2, hyp24, hyp25, hyp26, hyp27, hyp28, hyp29, hyp30, hyp31, hyp32;
+        qed by MATCH_MP_TAC FUN_IN_IMAGE, sufficient14;
+      end;
+      now [branch5]
+        let x y be A;
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' [hyp33];
+        assume ring_0 r' = f (ring_0 r) [hyp34];
+        assume ring_1 r' = f (ring_1 r) [hyp35];
+        assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp36];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp37];
+        assume forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp38];
+        assume forall x.
+            x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r [hyp39];
+        assume y IN ring_carrier (subring_generated r s) [hyp40];
+        assume x IN ring_carrier (subring_generated r s) [hyp41];
+        thus f (ring_mul r x y) IN IMAGE f (ring_carrier (subring_generated r s))
+        proof
+          ring_mul r x y IN ring_carrier (subring_generated r s) [sufficient15] by ASM_MESON_TAC
+            [SUBRING_GENERATED; RING_0; RING_NEG; RING_ADD; RING_1; RING_MUL], part2, hyp33, hyp34, hyp35, hyp36, hyp37, hyp38, hyp39, hyp40, hyp41;
+        qed by MATCH_MP_TAC FUN_IN_IMAGE, sufficient15;
+      end;
+      IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      ring_0 r' = f (ring_0 r) /\
+      ring_1 r' = f (ring_1 r) /\
+      (forall x.
+           x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> ring_add r' (f x) (f y) = f (ring_add r x y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> ring_mul r' (f x) (f y) = f (ring_mul r x y))
+      ==> (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier r)
+      ==> f (ring_0 r) IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          f (ring_1 r) IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> f (ring_neg r x) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> f (ring_add r x y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> f (ring_mul r x y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) [sufficient10] by REPEAT STRIP_TAC, part2, branch, branch2, branch3, branch4, branch5;
+      IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      ring_0 r' = f (ring_0 r) /\
+      ring_1 r' = f (ring_1 r) /\
+      (forall x.
+           x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> ring_add r' (f x) (f y) = f (ring_add r x y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> ring_mul r' (f x) (f y) = f (ring_mul r x y))
+      ==> (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier r)
+      ==> (forall x.
+               x IN s
+               ==> f x IN ring_carrier r'
+               ==> f x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+          ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> ring_neg r' (f x) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> ring_add r' (f x) (f y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> ring_mul r' (f x) (f y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) [sufficient9] by ASM_SIMP_TAC [SUBRING_GENERATED_INC; FUN_IN_IMAGE], part2, sufficient10;
+      (forall x.
+           x IN ring_carrier (subring_generated r s) ==> x IN ring_carrier r)
+      ==> (forall x.
+               x IN s
+               ==> f x IN ring_carrier r'
+               ==> f x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+          ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+          (forall x.
+               x IN ring_carrier (subring_generated r s)
+               ==> ring_neg r' (f x) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> ring_add r' (f x) (f y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) /\
+          (forall x y.
+               y IN ring_carrier (subring_generated r s)
+               ==> x IN ring_carrier (subring_generated r s)
+               ==> ring_mul r' (f x) (f y) IN
+                   IMAGE f (ring_carrier (subring_generated r s))) [sufficient8] by FIRST_X_ASSUM
+        ((o) ((o) MP_TAC GSYM) (GEN_REWRITE_RULE I [ring_homomorphism])), part, part2, sufficient9;
+      (forall x.
+           x IN s
+           ==> f x IN ring_carrier r'
+           ==> f x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+      ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      (forall x.
+           x IN ring_carrier (subring_generated r s)
+           ==> ring_neg r' (f x) IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           y IN ring_carrier (subring_generated r s)
+           ==> x IN ring_carrier (subring_generated r s)
+           ==> ring_add r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           y IN ring_carrier (subring_generated r s)
+           ==> x IN ring_carrier (subring_generated r s)
+           ==> ring_mul r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) [sufficient7] by MP_TAC
+        (REWRITE_RULE [SUBSET]
+           (ISPECL [`r:A ring`; `s:A->bool`]
+              RING_CARRIER_SUBRING_GENERATED_SUBSET)), part, part2, sufficient8;
+      (forall x.
+           x IN IMAGE f s
+           ==> x IN ring_carrier r'
+           ==> x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+      ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      (forall x.
+           x IN IMAGE f (ring_carrier (subring_generated r s))
+           ==> ring_neg r' x IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           y IN ring_carrier (subring_generated r s)
+           ==> x IN ring_carrier (subring_generated r s)
+           ==> ring_add r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           y IN ring_carrier (subring_generated r s)
+           ==> x IN ring_carrier (subring_generated r s)
+           ==> ring_mul r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) [sufficient6] by REWRITE_TAC [FORALL_IN_IMAGE], sufficient7;
+      (forall x.
+           x IN ring_carrier r' /\ x IN IMAGE f s
+           ==> x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+      ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      (forall x.
+           x IN IMAGE f (ring_carrier (subring_generated r s))
+           ==> ring_neg r' x IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> ring_add r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           x IN ring_carrier (subring_generated r s) /\
+           y IN ring_carrier (subring_generated r s)
+           ==> ring_mul r' (f x) (f y) IN
+               IMAGE f (ring_carrier (subring_generated r s))) [sufficient5] by ONCE_REWRITE_TAC [IMP_CONJ_ALT], sufficient6;
+      (forall x.
+           x IN ring_carrier r' /\ x IN IMAGE f s
+           ==> x IN IMAGE f (ring_carrier (subring_generated r s))) /\
+      ring_0 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      ring_1 r' IN IMAGE f (ring_carrier (subring_generated r s)) /\
+      (forall x.
+           x IN IMAGE f (ring_carrier (subring_generated r s))
+           ==> ring_neg r' x IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           x IN IMAGE f (ring_carrier (subring_generated r s)) /\
+           y IN IMAGE f (ring_carrier (subring_generated r s))
+           ==> ring_add r' x y IN
+               IMAGE f (ring_carrier (subring_generated r s))) /\
+      (forall x y.
+           x IN IMAGE f (ring_carrier (subring_generated r s)) /\
+           y IN IMAGE f (ring_carrier (subring_generated r s))
+           ==> ring_mul r' x y IN
+               IMAGE f (ring_carrier (subring_generated r s))) [sufficient4] by REWRITE_TAC [FORALL_IN_IMAGE_2], sufficient5;
+      forall x.
+          x IN ring_carrier (subring_generated r' (IMAGE f s))
+          ==> x IN IMAGE f (ring_carrier (subring_generated r s)) [sufficient3] by MATCH_MP_TAC SUBRING_GENERATED_INDUCT, sufficient4;
+    qed by REWRITE_TAC [SUBSET], sufficient3;
+    thus IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+    ring_carrier (subring_generated r' (IMAGE f s))
+    proof
+      (IMAGE f s SUBSET IMAGE f s
+       ==> ring_homomorphism
+           (subring_generated r s,subring_generated r' (IMAGE f s))
+           f)
+      ==> IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+          ring_carrier (subring_generated r' (IMAGE f s)) [sufficient2] by SIMP_TAC [ring_homomorphism; SUBSET_REFL];
+    qed by FIRST_ASSUM
+      ((o)
+         ((o) MP_TAC
+            (ISPECL [`s:A->bool`; `IMAGE (f:A->B) s`]))
+         (MATCH_MP (REWRITE_RULE [IMP_CONJ] RING_HOMOMORPHISM_BETWEEN_SUBRINGS))), part, part2, sufficient2;
+  end;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}));;
 
-let RING_EPIMORPHISM_BETWEEN_SUBRINGS = prove
+let RING_EPIMORPHISM_BETWEEN_SUBRINGS = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f /\ s SUBSET ring_carrier r
         ==> ring_epimorphism(subring_generated r s,
                              subring_generated r' (IMAGE f s)) f`,
-  REWRITE_TAC[ring_epimorphism; RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN] THEN
-  SIMP_TAC[RING_HOMOMORPHISM_FROM_SUBRING_GENERATED] THEN
-  ASM_SIMP_TAC[SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE; SUBSET_REFL]);;
+  ("@binding:Library/ringtheory.ml:5970:4:RING_EPIMORPHISM_BETWEEN_SUBRINGS:0", {miz|parameter s be A->bool;
+!r (r':(B)ring) f. (ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r
+==> ring_epimorphism
+    (subring_generated r s,subring_generated r' (IMAGE f s))
+    f)
+proof
+  forall r (r' :(B)ring) f.
+      ring_homomorphism (r,(r' :(B)ring)) f /\ s SUBSET ring_carrier r
+      ==> (ring_homomorphism (subring_generated r s,(r' :(B)ring)) f /\
+           IMAGE f (ring_carrier (subring_generated r s)) SUBSET
+           ring_carrier (subring_generated (r' :(B)ring) (IMAGE f s))) /\
+          IMAGE f (ring_carrier (subring_generated r s)) =
+          ring_carrier (subring_generated (r' :(B)ring) (IMAGE f s)) [sufficient] by (SIMP_TAC [RING_HOMOMORPHISM_FROM_SUBRING_GENERATED] THEN ASM_SIMP_TAC [SUBRING_GENERATED_BY_HOMOMORPHIC_IMAGE; SUBSET_REFL]);
+qed by REWRITE_TAC [ring_epimorphism; RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM = prove
+let RING_ISOMORPHISM = Miz3_inline.prove
  (`!r r' f:A->B.
       ring_isomorphism (r,r') (f:A->B) <=>
       ring_homomorphism (r,r') f /\
       IMAGE f (ring_carrier r) = ring_carrier r' /\
       (!x y. x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
              ==> x = y)`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[ring_isomorphism; ring_isomorphisms; ring_homomorphism] THEN
-  REWRITE_TAC[INJECTIVE_ON_LEFT_INVERSE; RIGHT_AND_EXISTS_THM] THEN
-  AP_TERM_TAC THEN ABS_TAC THEN
-  EQ_TAC THEN STRIP_TAC THEN ASM_REWRITE_TAC[] THENL
-   [ASM SET_TAC[]; ALL_TAC] THEN
-  SUBST1_TAC(SYM(ASSUME
-    `IMAGE (f:A->B) (ring_carrier r) = ring_carrier r'`)) THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; FORALL_IN_IMAGE_2] THEN
-  ASM_SIMP_TAC[] THEN
-  ASM_MESON_TAC[RING_0; RING_ADD; RING_MUL; RING_1; RING_NEG]);;
+  ("@binding:Library/ringtheory.ml:5979:4:RING_ISOMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\
+IMAGE f (ring_carrier r) = ring_carrier r' /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  now [sufficient4]
+    let g be B->A;
+    thus (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+     g (ring_0 r') = ring_0 r /\
+     g (ring_1 r') = ring_1 r /\
+     (forall x.
+          x IN ring_carrier r' ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+     (forall x y.
+          x IN ring_carrier r' /\ y IN ring_carrier r'
+          ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+     (forall x y.
+          x IN ring_carrier r' /\ y IN ring_carrier r'
+          ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+    (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+    (forall y. y IN ring_carrier r' ==> f (g y) = y) <=>
+    (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    IMAGE f (ring_carrier r) = ring_carrier r' /\
+    (forall x. x IN ring_carrier r ==> g (f x) = x)
+    proof
+      now [forward]
+        assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+         f (ring_0 r) = ring_0 r' /\
+         f (ring_1 r) = ring_1 r' /\
+         (forall x.
+              x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+        (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+         g (ring_0 r') = ring_0 r /\
+         g (ring_1 r') = ring_1 r /\
+         (forall x.
+              x IN ring_carrier r' ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+         (forall x y.
+              x IN ring_carrier r' /\ y IN ring_carrier r'
+              ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+         (forall x y.
+              x IN ring_carrier r' /\ y IN ring_carrier r'
+              ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+        (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+        (forall y. y IN ring_carrier r' ==> f (g y) = y) [hyp];
+        IMAGE f (ring_carrier r) SUBSET ring_carrier r' [part] by MESON_TAC, hyp;
+        f (ring_0 r) = ring_0 r' [part2] by MESON_TAC, hyp;
+        f (ring_1 r) = ring_1 r' [part3] by MESON_TAC, hyp;
+        forall x. x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x) [part4] by MESON_TAC, hyp;
+        forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_add r x y) = ring_add r' (f x) (f y) [part5] by MESON_TAC, hyp;
+        forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_mul r x y) = ring_mul r' (f x) (f y) [part6] by MESON_TAC, hyp;
+        IMAGE g (ring_carrier r') SUBSET ring_carrier r [part7] by MESON_TAC, hyp;
+        g (ring_0 r') = ring_0 r [part8] by MESON_TAC, hyp;
+        g (ring_1 r') = ring_1 r [part9] by MESON_TAC, hyp;
+        forall x. x IN ring_carrier r' ==> g (ring_neg r' x) = ring_neg r (g x) [part10] by MESON_TAC, hyp;
+        forall x y.
+            x IN ring_carrier r' /\ y IN ring_carrier r'
+            ==> g (ring_add r' x y) = ring_add r (g x) (g y) [part11] by MESON_TAC, hyp;
+        forall x y.
+            x IN ring_carrier r' /\ y IN ring_carrier r'
+            ==> g (ring_mul r' x y) = ring_mul r (g x) (g y) [part12] by MESON_TAC, hyp;
+        forall x. x IN ring_carrier r ==> g (f x) = x [part13] by MESON_TAC, hyp;
+        forall y. y IN ring_carrier r' ==> f (g y) = y [part14] by MESON_TAC, hyp;
+        thus (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+         f (ring_0 r) = ring_0 r' /\
+         f (ring_1 r) = ring_1 r' /\
+         (forall x.
+              x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+        IMAGE f (ring_carrier r) = ring_carrier r' /\
+        (forall x. x IN ring_carrier r ==> g (f x) = x) by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), part, part2, part3, part4, part5, part6, part7, part8, part9, part10, part11, part12, part13, part14;
+      end;
+      now [backward]
+        assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+         f (ring_0 r) = ring_0 r' /\
+         f (ring_1 r) = ring_1 r' /\
+         (forall x.
+              x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+        IMAGE f (ring_carrier r) = ring_carrier r' /\
+        (forall x. x IN ring_carrier r ==> g (f x) = x) [hyp2];
+        IMAGE f (ring_carrier r) SUBSET ring_carrier r' [part15] by MESON_TAC, hyp2;
+        f (ring_0 r) = ring_0 r' [part16] by MESON_TAC, hyp2;
+        f (ring_1 r) = ring_1 r' [part17] by MESON_TAC, hyp2;
+        forall x. x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x) [part18] by MESON_TAC, hyp2;
+        forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_add r x y) = ring_add r' (f x) (f y) [part19] by MESON_TAC, hyp2;
+        forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_mul r x y) = ring_mul r' (f x) (f y) [part20] by MESON_TAC, hyp2;
+        IMAGE f (ring_carrier r) = ring_carrier r' [part21] by MESON_TAC, hyp2;
+        forall x. x IN ring_carrier r ==> g (f x) = x [part22] by MESON_TAC, hyp2;
+        thus (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+         f (ring_0 r) = ring_0 r' /\
+         f (ring_1 r) = ring_1 r' /\
+         (forall x.
+              x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+         (forall x y.
+              x IN ring_carrier r /\ y IN ring_carrier r
+              ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+        (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+         g (ring_0 r') = ring_0 r /\
+         g (ring_1 r') = ring_1 r /\
+         (forall x.
+              x IN ring_carrier r' ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+         (forall x y.
+              x IN ring_carrier r' /\ y IN ring_carrier r'
+              ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+         (forall x y.
+              x IN ring_carrier r' /\ y IN ring_carrier r'
+              ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+        (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+        (forall y. y IN ring_carrier r' ==> f (g y) = y)
+        proof
+          ((forall x. x IN ring_carrier r ==> g (f x) IN ring_carrier r) /\
+           g (ring_0 r') = ring_0 r /\
+           g (ring_1 r') = ring_1 r /\
+           (forall x.
+                x IN ring_carrier r
+                ==> g (ring_neg r' (f x)) = ring_neg r (g (f x))) /\
+           (forall x y.
+                x IN ring_carrier r /\ y IN ring_carrier r
+                ==> g (ring_add r' (f x) (f y)) = ring_add r (g (f x)) (g (f y))) /\
+           (forall x y.
+                x IN ring_carrier r /\ y IN ring_carrier r
+                ==> g (ring_mul r' (f x) (f y)) = ring_mul r (g (f x)) (g (f y)))) /\
+          (forall x. x IN ring_carrier r ==> f (g (f x)) = f x) [sufficient7] by (ASM_SIMP_TAC [] THEN ASM_MESON_TAC [RING_0; RING_ADD; RING_MUL; RING_1; RING_NEG]), part15, part16, part17, part18, part19, part20, part21, part22;
+          (IMAGE g (IMAGE f (ring_carrier r)) SUBSET ring_carrier r /\
+           g (ring_0 r') = ring_0 r /\
+           g (ring_1 r') = ring_1 r /\
+           (forall x.
+                x IN IMAGE f (ring_carrier r)
+                ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+           (forall x y.
+                x IN IMAGE f (ring_carrier r) /\ y IN IMAGE f (ring_carrier r)
+                ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+           (forall x y.
+                x IN IMAGE f (ring_carrier r) /\ y IN IMAGE f (ring_carrier r)
+                ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+          (forall y. y IN IMAGE f (ring_carrier r) ==> f (g y) = y) [sufficient6] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; FORALL_IN_IMAGE_2], sufficient7;
+          (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+           g (ring_0 r') = ring_0 r /\
+           g (ring_1 r') = ring_1 r /\
+           (forall x.
+                x IN ring_carrier r' ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+           (forall x y.
+                x IN ring_carrier r' /\ y IN ring_carrier r'
+                ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+           (forall x y.
+                x IN ring_carrier r' /\ y IN ring_carrier r'
+                ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+          (forall y. y IN ring_carrier r' ==> f (g y) = y) [sufficient5] by SUBST1_TAC
+            (SYM
+               (ASSUME `IMAGE (f:A->B) (ring_carrier r) = ring_carrier r'`)), part15, part16, part17, part18, part19, part20, part21, part22, sufficient6;
+        qed by ASM_REWRITE_TAC [], part15, part16, part17, part18, part19, part20, part21, part22, sufficient5;
+      end;
+    qed by EQ_TAC, forward, backward;
+  end;
+  (\g.
+       (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+       (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+        g (ring_0 r') = ring_0 r /\
+        g (ring_1 r') = ring_1 r /\
+        (forall x.
+             x IN ring_carrier r'
+             ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+       (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+       (forall y. y IN ring_carrier r' ==> f (g y) = y)) =
+  (\g.
+       (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+       IMAGE f (ring_carrier r) = ring_carrier r' /\
+       (forall x. x IN ring_carrier r ==> g (f x) = x)) [sufficient3] by ABS_TAC, sufficient4;
+  (exists g.
+       (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+       (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+        g (ring_0 r') = ring_0 r /\
+        g (ring_1 r') = ring_1 r /\
+        (forall x.
+             x IN ring_carrier r'
+             ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+       (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+       (forall y. y IN ring_carrier r' ==> f (g y) = y)) <=>
+  (exists g.
+       (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+       IMAGE f (ring_carrier r) = ring_carrier r' /\
+       (forall x. x IN ring_carrier r ==> g (f x) = x)) [sufficient2] by AP_TERM_TAC, sufficient3;
+  (exists g.
+       (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+       (IMAGE g (ring_carrier r') SUBSET ring_carrier r /\
+        g (ring_0 r') = ring_0 r /\
+        g (ring_1 r') = ring_1 r /\
+        (forall x.
+             x IN ring_carrier r'
+             ==> g (ring_neg r' x) = ring_neg r (g x)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_add r' x y) = ring_add r (g x) (g y)) /\
+        (forall x y.
+             x IN ring_carrier r' /\ y IN ring_carrier r'
+             ==> g (ring_mul r' x y) = ring_mul r (g x) (g y))) /\
+       (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+       (forall y. y IN ring_carrier r' ==> f (g y) = y)) <=>
+  (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+   f (ring_0 r) = ring_0 r' /\
+   f (ring_1 r) = ring_1 r' /\
+   (forall x.
+        x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r
+        ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+  IMAGE f (ring_carrier r) = ring_carrier r' /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [sufficient] by REWRITE_TAC [INJECTIVE_ON_LEFT_INVERSE; RIGHT_AND_EXISTS_THM], sufficient2;
+qed by REWRITE_TAC [ring_isomorphism; ring_isomorphisms; ring_homomorphism], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_SUBSET = prove
+let RING_ISOMORPHISM_SUBSET = Miz3_inline.prove
  (`!r r' f:A->B.
       ring_isomorphism (r,r') (f:A->B) <=>
       ring_homomorphism (r,r') f /\
       ring_carrier r' SUBSET IMAGE f (ring_carrier r) /\
       (!x y. x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
              ==> x = y)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[RING_ISOMORPHISM; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:5998:4:RING_ISOMORPHISM_SUBSET:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\
+ring_carrier r' SUBSET IMAGE f (ring_carrier r) /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+qed by (REWRITE_TAC [RING_ISOMORPHISM; ring_homomorphism] THEN SET_TAC []);
+|miz}));;
 
-let SUBRING_OF_HOMOMORPHIC_IMAGE = prove
+let SUBRING_OF_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) h.
         ring_homomorphism (r,r') f /\ h subring_of r
         ==> IMAGE f h subring_of r'`,
-  REWRITE_TAC[ring_homomorphism; subring_of] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6008:4:SUBRING_OF_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f h. (ring_homomorphism (r,r') f /\ h subring_of r
+==> IMAGE f h subring_of r') by (REWRITE_TAC [ring_homomorphism; subring_of] THEN SET_TAC []);
+|miz}));;
 
-let RING_IDEAL_EPIMORPHIC_IMAGE = prove
+let RING_IDEAL_EPIMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) j.
         ring_epimorphism (r,r') f /\ ring_ideal r j
         ==> ring_ideal r' (IMAGE f j)`,
-  REWRITE_TAC[ring_epimorphism; ring_homomorphism; ring_ideal] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN REPEAT GEN_TAC THEN
-  DISCH_THEN(STRIP_ASSUME_TAC o GSYM) THEN
-  ASM_REWRITE_TAC[FORALL_IN_IMAGE; RIGHT_FORALL_IMP_THM; IMP_CONJ] THEN
-  ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6014:4:RING_IDEAL_EPIMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f j. (ring_epimorphism (r,r') f /\ ring_ideal r j
+==> ring_ideal r' (IMAGE f j))
+proof
+  forall r r' (f :A->B) j.
+      (((forall x.
+             x IN ring_carrier r ==> (f :A->B) x IN ring_carrier r') /\
+        (f :A->B) (ring_0 r) = ring_0 r' /\
+        (f :A->B) (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r
+             ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_add r x y) =
+                 ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_mul r x y) =
+                 ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+       IMAGE (f :A->B) (ring_carrier r) = ring_carrier r') /\
+      (forall x. x IN j ==> x IN ring_carrier r) /\
+      ring_0 r IN j /\
+      (forall x. x IN j ==> ring_neg r x IN j) /\
+      (forall x y. x IN j /\ y IN j ==> ring_add r x y IN j) /\
+      (forall x y. x IN ring_carrier r /\ y IN j ==> ring_mul r x y IN j)
+      ==> (forall x. x IN j ==> (f :A->B) x IN ring_carrier r') /\
+          ring_0 r' IN IMAGE (f :A->B) j /\
+          (forall x.
+               x IN j ==> ring_neg r' ((f :A->B) x) IN IMAGE (f :A->B) j) /\
+          (forall x y.
+               x IN IMAGE (f :A->B) j /\ y IN IMAGE (f :A->B) j
+               ==> ring_add r' x y IN IMAGE (f :A->B) j) /\
+          (forall x y.
+               x IN ring_carrier r' /\ y IN IMAGE (f :A->B) j
+               ==> ring_mul r' x y IN IMAGE (f :A->B) j) [sufficient2]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    let j be A->bool;
+    now [sufficient3]
+      assume forall x. x IN ring_carrier r ==> f x IN ring_carrier r' [hyp];
+      assume ring_0 r' = f (ring_0 r) [hyp2];
+      assume ring_1 r' = f (ring_1 r) [hyp3];
+      assume forall x. x IN ring_carrier r ==> ring_neg r' (f x) = f (ring_neg r x) [hyp4];
+      assume forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> ring_add r' (f x) (f y) = f (ring_add r x y) [hyp5];
+      assume forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> ring_mul r' (f x) (f y) = f (ring_mul r x y) [hyp6];
+      assume ring_carrier r' = IMAGE f (ring_carrier r) [hyp7];
+      assume forall x. x IN j ==> x IN ring_carrier r [hyp8];
+      assume ring_0 r IN j [hyp9];
+      assume forall x. x IN j ==> ring_neg r x IN j [hyp10];
+      assume forall x y. x IN j /\ y IN j ==> ring_add r x y IN j [hyp11];
+      assume forall x y. x IN ring_carrier r /\ y IN j ==> ring_mul r x y IN j [hyp12];
+      thus (forall x. x IN j ==> f x IN ring_carrier r') /\
+      ring_0 r' IN IMAGE f j /\
+      (forall x. x IN j ==> ring_neg r' (f x) IN IMAGE f j) /\
+      (forall x y.
+           x IN IMAGE f j /\ y IN IMAGE f j ==> ring_add r' x y IN IMAGE f j) /\
+      (forall x y.
+           x IN ring_carrier r' /\ y IN IMAGE f j
+           ==> ring_mul r' x y IN IMAGE f j) by (ASM_REWRITE_TAC [FORALL_IN_IMAGE; RIGHT_FORALL_IMP_THM; IMP_CONJ] THEN ASM SET_TAC []), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10, hyp11, hyp12;
+    end;
+  qed by DISCH_THEN ((o) STRIP_ASSUME_TAC GSYM), sufficient3;
+  forall r r' (f :A->B) j.
+      ((IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+        (f :A->B) (ring_0 r) = ring_0 r' /\
+        (f :A->B) (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r
+             ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_add r x y) =
+                 ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_mul r x y) =
+                 ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+       IMAGE (f :A->B) (ring_carrier r) = ring_carrier r') /\
+      j SUBSET ring_carrier r /\
+      ring_0 r IN j /\
+      (forall x. x IN j ==> ring_neg r x IN j) /\
+      (forall x y. x IN j /\ y IN j ==> ring_add r x y IN j) /\
+      (forall x y. x IN ring_carrier r /\ y IN j ==> ring_mul r x y IN j)
+      ==> IMAGE (f :A->B) j SUBSET ring_carrier r' /\
+          ring_0 r' IN IMAGE (f :A->B) j /\
+          (forall x.
+               x IN IMAGE (f :A->B) j
+               ==> ring_neg r' x IN IMAGE (f :A->B) j) /\
+          (forall x y.
+               x IN IMAGE (f :A->B) j /\ y IN IMAGE (f :A->B) j
+               ==> ring_add r' x y IN IMAGE (f :A->B) j) /\
+          (forall x y.
+               x IN ring_carrier r' /\ y IN IMAGE (f :A->B) j
+               ==> ring_mul r' x y IN IMAGE (f :A->B) j) [sufficient] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE], sufficient2;
+qed by REWRITE_TAC [ring_epimorphism; ring_homomorphism; ring_ideal], sufficient;
+|miz}));;
 
-let SUBRING_OF_HOMOMORPHIC_PREIMAGE = prove
+let SUBRING_OF_HOMOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) h.
         ring_homomorphism(r,r') f /\ h subring_of r'
         ==> {x | x IN ring_carrier r /\ f x IN h} subring_of r`,
-  REWRITE_TAC[ring_homomorphism; subring_of; IN_ELIM_THM] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-  MESON_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6024:4:SUBRING_OF_HOMOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f h. (ring_homomorphism (r,r') f /\ h subring_of r'
+==> {x | x IN ring_carrier r /\ f x IN h} subring_of r)
+proof
+  forall r r' (f :A->B) h.
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      h SUBSET ring_carrier r' /\
+      ring_0 r' IN h /\
+      ring_1 r' IN h /\
+      (forall x. x IN h ==> ring_neg r' x IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_add r' x y IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_mul r' x y IN h)
+      ==> {x | x IN ring_carrier r /\ (f :A->B) x IN h} SUBSET
+          ring_carrier r /\
+          (ring_0 r IN ring_carrier r /\ (f :A->B) (ring_0 r) IN h) /\
+          (ring_1 r IN ring_carrier r /\ (f :A->B) (ring_1 r) IN h) /\
+          (forall x.
+               x IN ring_carrier r /\ (f :A->B) x IN h
+               ==> ring_neg r x IN ring_carrier r /\
+                   (f :A->B) (ring_neg r x) IN h) /\
+          (forall x y.
+               (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+               y IN ring_carrier r /\
+               (f :A->B) y IN h
+               ==> ring_add r x y IN ring_carrier r /\
+                   (f :A->B) (ring_add r x y) IN h) /\
+          (forall x y.
+               (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+               y IN ring_carrier r /\
+               (f :A->B) y IN h
+               ==> ring_mul r x y IN ring_carrier r /\
+                   (f :A->B) (ring_mul r x y) IN h) [sufficient] by (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC [RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);
+qed by REWRITE_TAC [ring_homomorphism; subring_of; IN_ELIM_THM], sufficient;
+|miz}));;
 
-let SUBRING_OF_EPIMORPHIC_PREIMAGE = prove
+let SUBRING_OF_EPIMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) h.
         ring_epimorphism(r,r') f /\ h subring_of r'
         ==> {x | x IN ring_carrier r /\ f x IN h} subring_of r /\
             IMAGE f {x | x IN ring_carrier r /\ f x IN h} = h`,
-  REWRITE_TAC[ring_epimorphism] THEN
-  REWRITE_TAC[ring_homomorphism; subring_of; IN_ELIM_THM] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-  REWRITE_TAC[EXTENSION; IN_ELIM_THM; IN_IMAGE] THEN
-  MESON_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6032:4:SUBRING_OF_EPIMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f h. (ring_epimorphism (r,r') f /\ h subring_of r'
+==> {x | x IN ring_carrier r /\ f x IN h} subring_of r /\
+    IMAGE f {x | x IN ring_carrier r /\ f x IN h} = h)
+proof
+  forall r r' (f :A->B) h.
+      (((forall x.
+             x IN ring_carrier r ==> (f :A->B) x IN ring_carrier r') /\
+        (f :A->B) (ring_0 r) = ring_0 r' /\
+        (f :A->B) (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r
+             ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_add r x y) =
+                 ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_mul r x y) =
+                 ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+       IMAGE (f :A->B) (ring_carrier r) = ring_carrier r') /\
+      (forall x. x IN h ==> x IN ring_carrier r') /\
+      ring_0 r' IN h /\
+      ring_1 r' IN h /\
+      (forall x. x IN h ==> ring_neg r' x IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_add r' x y IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_mul r' x y IN h)
+      ==> ((forall x.
+                x IN ring_carrier r /\ (f :A->B) x IN h
+                ==> x IN ring_carrier r) /\
+           (ring_0 r IN ring_carrier r /\ (f :A->B) (ring_0 r) IN h) /\
+           (ring_1 r IN ring_carrier r /\ (f :A->B) (ring_1 r) IN h) /\
+           (forall x.
+                x IN ring_carrier r /\ (f :A->B) x IN h
+                ==> ring_neg r x IN ring_carrier r /\
+                    (f :A->B) (ring_neg r x) IN h) /\
+           (forall x y.
+                (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+                y IN ring_carrier r /\
+                (f :A->B) y IN h
+                ==> ring_add r x y IN ring_carrier r /\
+                    (f :A->B) (ring_add r x y) IN h) /\
+           (forall x y.
+                (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+                y IN ring_carrier r /\
+                (f :A->B) y IN h
+                ==> ring_mul r x y IN ring_carrier r /\
+                    (f :A->B) (ring_mul r x y) IN h)) /\
+          IMAGE (f :A->B) {x | x IN ring_carrier r /\ (f :A->B) x IN h} =
+          h [sufficient3] by (REWRITE_TAC [EXTENSION; IN_ELIM_THM; IN_IMAGE] THEN MESON_TAC [RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);
+  forall r r' (f :A->B) h.
+      ((IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+        (f :A->B) (ring_0 r) = ring_0 r' /\
+        (f :A->B) (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r
+             ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_add r x y) =
+                 ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> (f :A->B) (ring_mul r x y) =
+                 ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+       IMAGE (f :A->B) (ring_carrier r) = ring_carrier r') /\
+      h SUBSET ring_carrier r' /\
+      ring_0 r' IN h /\
+      ring_1 r' IN h /\
+      (forall x. x IN h ==> ring_neg r' x IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_add r' x y IN h) /\
+      (forall x y. x IN h /\ y IN h ==> ring_mul r' x y IN h)
+      ==> ({x | x IN ring_carrier r /\ (f :A->B) x IN h} SUBSET
+           ring_carrier r /\
+           (ring_0 r IN ring_carrier r /\ (f :A->B) (ring_0 r) IN h) /\
+           (ring_1 r IN ring_carrier r /\ (f :A->B) (ring_1 r) IN h) /\
+           (forall x.
+                x IN ring_carrier r /\ (f :A->B) x IN h
+                ==> ring_neg r x IN ring_carrier r /\
+                    (f :A->B) (ring_neg r x) IN h) /\
+           (forall x y.
+                (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+                y IN ring_carrier r /\
+                (f :A->B) y IN h
+                ==> ring_add r x y IN ring_carrier r /\
+                    (f :A->B) (ring_add r x y) IN h) /\
+           (forall x y.
+                (x IN ring_carrier r /\ (f :A->B) x IN h) /\
+                y IN ring_carrier r /\
+                (f :A->B) y IN h
+                ==> ring_mul r x y IN ring_carrier r /\
+                    (f :A->B) (ring_mul r x y) IN h)) /\
+          IMAGE (f :A->B) {x | x IN ring_carrier r /\ (f :A->B) x IN h} =
+          h [sufficient2] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM], sufficient3;
+  forall (r :(A)ring) (r' :(B)ring) f h.
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       IMAGE f (ring_carrier (r :(A)ring)) = ring_carrier (r' :(B)ring)) /\
+      h subring_of (r' :(B)ring)
+      ==> {x | x IN ring_carrier (r :(A)ring) /\ f x IN h} subring_of
+          (r :(A)ring) /\
+          IMAGE f {x | x IN ring_carrier (r :(A)ring) /\ f x IN h} = h [sufficient] by REWRITE_TAC [ring_homomorphism; subring_of; IN_ELIM_THM], sufficient2;
+qed by REWRITE_TAC [ring_epimorphism], sufficient;
+|miz}));;
 
-let SUBRING_OF_HOMOMORPHIC_EQUALITIES = prove
+let SUBRING_OF_HOMOMORPHIC_EQUALITIES = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f /\ ring_homomorphism(r,r') g
         ==> {x | x IN ring_carrier r /\ f x = g x} subring_of r`,
-  REWRITE_TAC[ring_homomorphism; subring_of; IN_ELIM_THM] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-  MESON_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6043:4:SUBRING_OF_HOMOMORPHIC_EQUALITIES:0", {miz|parameter g be A->B;
+forall r r' f.
+    ring_homomorphism (r,r') f /\ ring_homomorphism (r,r') g
+    ==> {x | x IN ring_carrier r /\ f x = g x} subring_of r
+proof
+  forall r r' f.
+      (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+       f (ring_0 r) = ring_0 r' /\
+       f (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+      IMAGE g (ring_carrier r) SUBSET ring_carrier r' /\
+      g (ring_0 r) = ring_0 r' /\
+      g (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r ==> g (ring_neg r x) = ring_neg r' (g x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> g (ring_add r x y) = ring_add r' (g x) (g y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> g (ring_mul r x y) = ring_mul r' (g x) (g y))
+      ==> {x | x IN ring_carrier r /\ f x = g x} SUBSET ring_carrier r /\
+          (ring_0 r IN ring_carrier r /\ f (ring_0 r) = g (ring_0 r)) /\
+          (ring_1 r IN ring_carrier r /\ f (ring_1 r) = g (ring_1 r)) /\
+          (forall x.
+               x IN ring_carrier r /\ f x = g x
+               ==> ring_neg r x IN ring_carrier r /\
+                   f (ring_neg r x) = g (ring_neg r x)) /\
+          (forall x y.
+               (x IN ring_carrier r /\ f x = g x) /\
+               y IN ring_carrier r /\
+               f y = g y
+               ==> ring_add r x y IN ring_carrier r /\
+                   f (ring_add r x y) = g (ring_add r x y)) /\
+          (forall x y.
+               (x IN ring_carrier r /\ f x = g x) /\
+               y IN ring_carrier r /\
+               f y = g y
+               ==> ring_mul r x y IN ring_carrier r /\
+                   f (ring_mul r x y) = g (ring_mul r x y)) [sufficient] by (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC [RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);
+qed by REWRITE_TAC [ring_homomorphism; subring_of; IN_ELIM_THM], sufficient;
+|miz}));;
 
-let SUBRING_OF_FIXPOINTS = prove
+let SUBRING_OF_FIXPOINTS = Miz3_inline.prove
  (`!r (f:A->A).
         ring_endomorphism r f
         ==> {x | x IN ring_carrier r /\ f x = x} subring_of r`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_EQUALITIES THEN
-  ASM_MESON_TAC[RING_HOMOMORPHISM_ID; ring_endomorphism]);;
+  ("@binding:Library/ringtheory.ml:6051:4:SUBRING_OF_FIXPOINTS:0", {miz|!(r:(A)ring) f. (ring_endomorphism r f
+==> {x | x IN ring_carrier r /\ f x = x} subring_of r)
+proof
+  let r be (A)ring;
+  let f be A->A;
+  assume ring_endomorphism r f [hyp];
+  exists r'.
+      ring_homomorphism (r,r') f /\ ring_homomorphism (r,r') (\x. x) [sufficient] by ASM_MESON_TAC [RING_HOMOMORPHISM_ID; ring_endomorphism], hyp;
+qed by MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_EQUALITIES, sufficient;
+|miz}));;
 
-let RING_IDEAL_HOMOMORPHIC_PREIMAGE = prove
+let RING_IDEAL_HOMOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) j.
         ring_homomorphism(r,r') f /\ ring_ideal r' j
         ==> ring_ideal r {x | x IN ring_carrier r /\ f x IN j}`,
-  REWRITE_TAC[ring_homomorphism; ring_ideal; IN_ELIM_THM] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN
-  MESON_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6058:4:RING_IDEAL_HOMOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f j. (ring_homomorphism (r,r') f /\ ring_ideal r' j
+==> ring_ideal r {x | x IN ring_carrier r /\ f x IN j})
+proof
+  forall r r' (f :A->B) j.
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      j SUBSET ring_carrier r' /\
+      ring_0 r' IN j /\
+      (forall x. x IN j ==> ring_neg r' x IN j) /\
+      (forall x y. x IN j /\ y IN j ==> ring_add r' x y IN j) /\
+      (forall x y.
+           x IN ring_carrier r' /\ y IN j ==> ring_mul r' x y IN j)
+      ==> {x | x IN ring_carrier r /\ (f :A->B) x IN j} SUBSET
+          ring_carrier r /\
+          (ring_0 r IN ring_carrier r /\ (f :A->B) (ring_0 r) IN j) /\
+          (forall x.
+               x IN ring_carrier r /\ (f :A->B) x IN j
+               ==> ring_neg r x IN ring_carrier r /\
+                   (f :A->B) (ring_neg r x) IN j) /\
+          (forall x y.
+               (x IN ring_carrier r /\ (f :A->B) x IN j) /\
+               y IN ring_carrier r /\
+               (f :A->B) y IN j
+               ==> ring_add r x y IN ring_carrier r /\
+                   (f :A->B) (ring_add r x y) IN j) /\
+          (forall x y.
+               x IN ring_carrier r /\
+               y IN ring_carrier r /\
+               (f :A->B) y IN j
+               ==> ring_mul r x y IN ring_carrier r /\
+                   (f :A->B) (ring_mul r x y) IN j) [sufficient] by (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN MESON_TAC [RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);
+qed by REWRITE_TAC [ring_homomorphism; ring_ideal; IN_ELIM_THM], sufficient;
+|miz}));;
 
-let IDEAL_GENERATED_BY_HOMOMORPHIC_IMAGE = prove
+let IDEAL_GENERATED_BY_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) s.
       ring_homomorphism(r,r') f /\ s SUBSET ring_carrier r
       ==> IMAGE f (ideal_generated r s) SUBSET ideal_generated r' (IMAGE f s)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC(SET_RULE
-   `u SUBSET {x | x IN ring_carrier r  /\ f x IN t}
-    ==> IMAGE f u SUBSET t`) THEN
-  MATCH_MP_TAC IDEAL_GENERATED_MINIMAL THEN CONJ_TAC THENL
-   [MATCH_MP_TAC(SET_RULE
-     `s SUBSET u /\ IMAGE f s SUBSET t
-      ==> s SUBSET {x | x IN u /\ f x IN t}`) THEN
-    ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC IDEAL_GENERATED_SUBSET_CARRIER_SUBSET THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN ASM SET_TAC[];
-    MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE THEN
-    ASM_MESON_TAC[RING_IDEAL_IDEAL_GENERATED]]);;
+  ("@binding:Library/ringtheory.ml:6066:4:IDEAL_GENERATED_BY_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f s. (ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r
+==> IMAGE f (ideal_generated r s) SUBSET ideal_generated r' (IMAGE f s))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let s be A->bool;
+  assume ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r [hyp];
+  s SUBSET
+  {x | x IN ring_carrier r /\ f x IN ideal_generated r' (IMAGE f s)} /\
+  ring_ideal r
+  {x | x IN ring_carrier r /\ f x IN ideal_generated r' (IMAGE f s)} [sufficient2]
+  proof
+    thus s SUBSET
+    {x | x IN ring_carrier r /\ f x IN ideal_generated r' (IMAGE f s)}
+    proof
+      now [sufficient7]
+        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+        f (ring_0 r) = ring_0 r' /\
+        f (ring_1 r) = ring_1 r' /\
+        (forall x.
+             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+        (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r
+             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp2];
+        thus IMAGE f s SUBSET ring_carrier r' by ASM SET_TAC [], hyp2, hyp;
+      end;
+      IMAGE f s SUBSET ring_carrier r' [sufficient6] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), hyp, sufficient7;
+      IMAGE f s SUBSET ideal_generated r' (IMAGE f s) [sufficient5] by MATCH_MP_TAC IDEAL_GENERATED_SUBSET_CARRIER_SUBSET, sufficient6;
+      s SUBSET ring_carrier r /\
+      IMAGE f s SUBSET ideal_generated r' (IMAGE f s) [sufficient4] by ASM_REWRITE_TAC [], hyp, sufficient5;
+    qed by MATCH_MP_TAC
+      (SET_RULE
+         `s SUBSET u /\ IMAGE f s SUBSET t
+          ==> s SUBSET {x | x IN u /\ f x IN t}`), sufficient4;
+    thus ring_ideal r
+    {x | x IN ring_carrier r /\ f x IN ideal_generated r' (IMAGE f s)}
+    proof
+      exists r''.
+          ring_homomorphism (r,r'') f /\
+          ring_ideal r'' (ideal_generated r' (IMAGE f s)) [sufficient3] by ASM_MESON_TAC [RING_IDEAL_IDEAL_GENERATED], hyp;
+    qed by MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE, sufficient3;
+  end;
+  ideal_generated r s SUBSET
+  {x | x IN ring_carrier r /\ f x IN ideal_generated r' (IMAGE f s)} [sufficient] by MATCH_MP_TAC IDEAL_GENERATED_MINIMAL, sufficient2;
+qed by MATCH_MP_TAC
+  (SET_RULE
+     `u SUBSET {x | x IN ring_carrier r  /\ f x IN t}
+    ==> IMAGE f u SUBSET t`), sufficient;
+|miz}));;
 
-let IDEAL_GENERATED_BY_EPIMORPHIC_IMAGE = prove
+let IDEAL_GENERATED_BY_EPIMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) s.
         ring_epimorphism(r,r') f /\ s SUBSET ring_carrier r
         ==> ideal_generated r' (IMAGE f s) = IMAGE f (ideal_generated r s)`,
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN
-  ASM_SIMP_TAC[IDEAL_GENERATED_BY_HOMOMORPHIC_IMAGE;
-               RING_EPIMORPHISM_IMP_HOMOMORPHISM] THEN
-  MATCH_MP_TAC IDEAL_GENERATED_MINIMAL THEN
-  ASM_SIMP_TAC[IDEAL_GENERATED_SUBSET_CARRIER_SUBSET; IMAGE_SUBSET] THEN
-  ASM_MESON_TAC[RING_IDEAL_IDEAL_GENERATED; RING_IDEAL_EPIMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6083:4:IDEAL_GENERATED_BY_EPIMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f s. (ring_epimorphism (r,r') f /\ s SUBSET ring_carrier r
+==> ideal_generated r' (IMAGE f s) = IMAGE f (ideal_generated r s))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let s be A->bool;
+  assume ring_epimorphism (r,r') f /\ s SUBSET ring_carrier r [hyp];
+  ring_ideal r' (IMAGE f (ideal_generated r s)) [sufficient4] by ASM_MESON_TAC [RING_IDEAL_IDEAL_GENERATED; RING_IDEAL_EPIMORPHIC_IMAGE], hyp;
+  IMAGE f s SUBSET IMAGE f (ideal_generated r s) /\
+  ring_ideal r' (IMAGE f (ideal_generated r s)) [sufficient3] by ASM_SIMP_TAC [IDEAL_GENERATED_SUBSET_CARRIER_SUBSET; IMAGE_SUBSET], hyp, sufficient4;
+  ideal_generated r' (IMAGE f s) SUBSET IMAGE f (ideal_generated r s) [sufficient2] by MATCH_MP_TAC IDEAL_GENERATED_MINIMAL, sufficient3;
+  ideal_generated r' (IMAGE f s) SUBSET IMAGE f (ideal_generated r s) /\
+  IMAGE f (ideal_generated r s) SUBSET ideal_generated r' (IMAGE f s) [sufficient] by ASM_SIMP_TAC
+    [IDEAL_GENERATED_BY_HOMOMORPHIC_IMAGE; RING_EPIMORPHISM_IMP_HOMOMORPHISM], hyp, sufficient2;
+qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_EPIMORPHISM = prove
+let RING_MONOMORPHISM_EPIMORPHISM = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_monomorphism (r,r') f /\ ring_epimorphism (r,r') f <=>
         ring_isomorphism (r,r') f`,
-  REWRITE_TAC[RING_ISOMORPHISM; ring_monomorphism; ring_epimorphism] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6094:4:RING_MONOMORPHISM_EPIMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f /\ ring_epimorphism (r,r') f <=>
+ring_isomorphism (r,r') f) by (REWRITE_TAC [RING_ISOMORPHISM; ring_monomorphism; ring_epimorphism] THEN MESON_TAC []);
+|miz}));;
 
-let SUBRING_MONOMORPHISM_EPIMORPHISM = prove
+let SUBRING_MONOMORPHISM_EPIMORPHISM = Miz3_inline.prove
  (`!r r' s (f:A->B).
         ring_monomorphism(r,r') f /\
         ring_epimorphism(r,subring_generated r' s) f <=>
         ring_isomorphism(r,subring_generated r' s) f`,
-  MESON_TAC[RING_MONOMORPHISM_EPIMORPHISM; RING_MONOMORPHISM_INTO_SUPERRING;
-            RING_HOMOMORPHISM_INTO_SUBRING; ring_monomorphism;
-            ring_epimorphism]);;
+  ("@binding:Library/ringtheory.ml:6101:4:SUBRING_MONOMORPHISM_EPIMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) (s:B->bool) (f:A->B).
+    ((ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+     ((r:(A)ring),(r':(B)ring))
+     (f:A->B) /\
+     (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+     ((r:(A)ring),
+      (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+      (s:B->bool))
+     (f:A->B)) =
+    (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),
+     (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+     (s:B->bool))
+    (f:A->B) [1] by MESON_TAC
+  [RING_MONOMORPHISM_EPIMORPHISM;
+  RING_MONOMORPHISM_INTO_SUPERRING;
+  RING_HOMOMORPHISM_INTO_SUBRING;
+  ring_monomorphism;
+  ring_epimorphism];
+|miz}));;
 
-let RING_ISOMORPHISM_EPIMORPHISM = prove
+let RING_ISOMORPHISM_EPIMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_isomorphism (r,r') f <=>
         ring_epimorphism (r,r') f /\
         (!x y. x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
                ==> x = y)`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM;
-              ring_monomorphism; ring_epimorphism] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6110:4:RING_ISOMORPHISM_EPIMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_epimorphism (r,r') f /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) by (REWRITE_TAC
+  [GSYM RING_MONOMORPHISM_EPIMORPHISM; ring_monomorphism; ring_epimorphism] THEN MESON_TAC []);
+|miz}));;
 
-let RING_ISOMORPHISM_MONOMORPHISM = prove
+let RING_ISOMORPHISM_MONOMORPHISM = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_isomorphism (r,r') f <=>
         ring_monomorphism (r,r') f /\
         IMAGE f (ring_carrier r) = ring_carrier r'`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[ring_monomorphism; ring_epimorphism] THEN
-  MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6120:4:RING_ISOMORPHISM_MONOMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_monomorphism (r,r') f /\
+IMAGE f (ring_carrier r) = ring_carrier r')
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_epimorphism ((r :(A)ring),(r' :(B)ring)) f <=>
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      IMAGE f (ring_carrier (r :(A)ring)) = ring_carrier (r' :(B)ring) [sufficient] by (REWRITE_TAC [ring_monomorphism; ring_epimorphism] THEN MESON_TAC []);
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_MONOMORPHISM_ALT = prove
+let RING_ISOMORPHISM_MONOMORPHISM_ALT = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_isomorphism (r,r') f <=>
         ring_monomorphism (r,r') f /\
         ring_carrier r' SUBSET IMAGE f (ring_carrier r)`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[ring_monomorphism; ring_epimorphism] THEN
-  REWRITE_TAC[ring_homomorphism] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6129:4:RING_ISOMORPHISM_MONOMORPHISM_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_monomorphism (r,r') f /\
+ring_carrier r' SUBSET IMAGE f (ring_carrier r))
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       (forall x y.
+            x IN ring_carrier (r :(A)ring) /\
+            y IN ring_carrier (r :(A)ring) /\
+            f x = f y
+            ==> x = y)) /\
+      ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      IMAGE f (ring_carrier (r :(A)ring)) = ring_carrier (r' :(B)ring) <=>
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       (forall x y.
+            x IN ring_carrier (r :(A)ring) /\
+            y IN ring_carrier (r :(A)ring) /\
+            f x = f y
+            ==> x = y)) /\
+      ring_carrier (r' :(B)ring) SUBSET
+      IMAGE f (ring_carrier (r :(A)ring)) [sufficient2] by (REWRITE_TAC [ring_homomorphism] THEN SET_TAC []);
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_epimorphism ((r :(A)ring),(r' :(B)ring)) f <=>
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_carrier (r' :(B)ring) SUBSET
+      IMAGE f (ring_carrier (r :(A)ring)) [sufficient] by REWRITE_TAC [ring_monomorphism; ring_epimorphism], sufficient2;
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_IMP_MONOMORPHISM = prove
+let RING_ISOMORPHISM_IMP_MONOMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_isomorphism (r,r') f ==> ring_monomorphism (r,r') f`,
-  SIMP_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:6138:4:RING_ISOMORPHISM_IMP_MONOMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f ==> ring_monomorphism (r,r') f) by SIMP_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM];
+|miz}));;
 
-let RING_ISOMORPHISM_IMP_EPIMORPHISM = prove
+let RING_ISOMORPHISM_IMP_EPIMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_isomorphism (r,r') f ==> ring_epimorphism (r,r') f`,
-  SIMP_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:6143:4:RING_ISOMORPHISM_IMP_EPIMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f ==> ring_epimorphism (r,r') f) by SIMP_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM];
+|miz}));;
 
-let RING_ISOMORPHISM_IMP_HOMOMORPHISM = prove
+let RING_ISOMORPHISM_IMP_HOMOMORPHISM = Miz3_inline.prove
  (`!(f:A->B) r r'. ring_isomorphism(r,r') f ==> ring_homomorphism(r,r') f`,
-  SIMP_TAC[RING_ISOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:6148:4:RING_ISOMORPHISM_IMP_HOMOMORPHISM:0", {miz|!(f:A->B) r r'. (ring_isomorphism (r,r') f ==> ring_homomorphism (r,r') f) by SIMP_TAC [RING_ISOMORPHISM];
+|miz}));;
 
-let RING_AUTOMORPHISM_IMP_ENDOMORPHISM = prove
+let RING_AUTOMORPHISM_IMP_ENDOMORPHISM = Miz3_inline.prove
  (`!r (f:A->A). ring_automorphism r f ==> ring_endomorphism r f`,
-  REWRITE_TAC[ring_automorphism; ring_endomorphism] THEN
-  REWRITE_TAC[RING_ISOMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:6152:4:RING_AUTOMORPHISM_IMP_ENDOMORPHISM:0", {miz|!(r:(A)ring) f. (ring_automorphism r f ==> ring_endomorphism r f) by REWRITE_TAC [ring_automorphism; ring_endomorphism; RING_ISOMORPHISM_IMP_HOMOMORPHISM];
+|miz}));;
 
-let RING_ISOMORPHISMS_ISOMORPHISM = prove
+let RING_ISOMORPHISMS_ISOMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B) g.
         ring_isomorphisms (r,r') (f,g) <=>
         ring_isomorphism (r,r') f /\
         ring_isomorphism (r',r) g /\
         (!x. x IN ring_carrier r ==> g (f x) = x) /\
         (!y. y IN ring_carrier r' ==> f (g y) = y)`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL
-   [MESON_TAC[ring_isomorphisms; RING_ISOMORPHISMS_IMP_ISOMORPHISM;
-              RING_ISOMORPHISMS_IMP_ISOMORPHISM_ALT];
-    SIMP_TAC[ring_isomorphisms] THEN
-    MESON_TAC[RING_ISOMORPHISM_IMP_HOMOMORPHISM]]);;
+  ("@binding:Library/ringtheory.ml:6157:4:RING_ISOMORPHISMS_ISOMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f g. (ring_isomorphisms (r,r') (f,g) <=>
+ring_isomorphism (r,r') f /\
+ring_isomorphism (r',r) g /\
+(forall x. x IN ring_carrier r ==> g (f x) = x) /\
+(forall y. y IN ring_carrier r' ==> f (g y) = y))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let g be B->A;
+  ring_isomorphisms (r,r') (f,g)
+  ==> ring_isomorphism (r,r') f /\
+      ring_isomorphism (r',r) g /\
+      (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+      (forall y. y IN ring_carrier r' ==> f (g y) = y) [forward] by MESON_TAC
+    [ring_isomorphisms;
+    RING_ISOMORPHISMS_IMP_ISOMORPHISM;
+    RING_ISOMORPHISMS_IMP_ISOMORPHISM_ALT];
+  ring_isomorphism (r,r') f /\
+  ring_isomorphism (r',r) g /\
+  (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+  (forall y. y IN ring_carrier r' ==> f (g y) = y)
+  ==> ring_isomorphisms (r,r') (f,g) [backward] by (SIMP_TAC [ring_isomorphisms] THEN MESON_TAC [RING_ISOMORPHISM_IMP_HOMOMORPHISM]);
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_ISOMORPHISM_EQ_MONOMORPHISM_FINITE = prove
+let RING_ISOMORPHISM_EQ_MONOMORPHISM_FINITE = Miz3_inline.prove
  (`!r r' (f:A->B).
         FINITE(ring_carrier r) /\ FINITE(ring_carrier r') /\
         CARD(ring_carrier r) = CARD(ring_carrier r')
         ==> (ring_isomorphism(r,r') f <=> ring_monomorphism(r,r') f)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THEN
-  REWRITE_TAC[RING_ISOMORPHISM_IMP_MONOMORPHISM] THEN
-  SIMP_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  SIMP_TAC[ring_monomorphism; ring_epimorphism] THEN
-  REWRITE_TAC[ring_homomorphism] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN MP_TAC(ISPECL
-   [`ring_carrier r:A->bool`; `ring_carrier r':B->bool`; `f:A->B`]
-        SURJECTIVE_IFF_INJECTIVE_GEN) THEN
-  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6170:4:RING_ISOMORPHISM_EQ_MONOMORPHISM_FINITE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (FINITE (ring_carrier r) /\
+FINITE (ring_carrier r') /\
+CARD (ring_carrier r) = CARD (ring_carrier r')
+==> (ring_isomorphism (r,r') f <=> ring_monomorphism (r,r') f))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  assume FINITE (ring_carrier r) /\
+  FINITE (ring_carrier r') /\
+  CARD (ring_carrier r) = CARD (ring_carrier r') [hyp];
+  ring_isomorphism (r,r') f ==> ring_monomorphism (r,r') f [forward] by REWRITE_TAC [RING_ISOMORPHISM_IMP_MONOMORPHISM];
+  ring_monomorphism (r,r') f ==> ring_isomorphism (r,r') f [backward]
+  proof
+    now [sufficient4]
+      assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      f (ring_0 r) = ring_0 r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp2];
+      thus (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+      ==> IMAGE f (ring_carrier r) = ring_carrier r'
+      proof
+        (FINITE (ring_carrier r) /\
+         FINITE (ring_carrier r') /\
+         CARD (ring_carrier r) = CARD (ring_carrier r') /\
+         IMAGE f (ring_carrier r) SUBSET ring_carrier r'
+         ==> ((forall y.
+                   y IN ring_carrier r'
+                   ==> (exists x. x IN ring_carrier r /\ f x = y)) <=>
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+                   ==> x = y)))
+        ==> (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+                 ==> x = y)
+        ==> IMAGE f (ring_carrier r) = ring_carrier r' [sufficient5] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp, hyp2;
+      qed by MP_TAC
+        (ISPECL
+           [`ring_carrier r:A->bool`;
+           `ring_carrier r':B->bool`;
+           `f:A->B`] SURJECTIVE_IFF_INJECTIVE_GEN), hyp, hyp2, sufficient5;
+    end;
+    (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+    ==> IMAGE f (ring_carrier r) = ring_carrier r' [sufficient3] by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), hyp, sufficient4;
+    ring_homomorphism (r,r') f /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+    ==> IMAGE f (ring_carrier r) = ring_carrier r' [sufficient2] by REWRITE_TAC [ring_homomorphism], sufficient3;
+    ring_monomorphism (r,r') f ==> ring_epimorphism (r,r') f [sufficient] by SIMP_TAC [ring_monomorphism; ring_epimorphism], hyp, sufficient2;
+  qed by SIMP_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], hyp, sufficient;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_ISOMORPHISM_EQ_EPIMORPHISM_FINITE = prove
+let RING_ISOMORPHISM_EQ_EPIMORPHISM_FINITE = Miz3_inline.prove
  (`!r r' (f:A->B).
         FINITE(ring_carrier r) /\ FINITE(ring_carrier r') /\
         CARD(ring_carrier r) = CARD(ring_carrier r')
         ==> (ring_isomorphism(r,r') f <=> ring_epimorphism(r,r') f)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THEN
-  REWRITE_TAC[RING_ISOMORPHISM_IMP_EPIMORPHISM] THEN
-  SIMP_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  SIMP_TAC[ring_monomorphism; ring_epimorphism] THEN
-  REWRITE_TAC[ring_homomorphism] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN MP_TAC(ISPECL
-   [`ring_carrier r:A->bool`; `ring_carrier r':B->bool`; `f:A->B`]
-        SURJECTIVE_IFF_INJECTIVE_GEN) THEN
-  ASM_REWRITE_TAC[] THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6185:4:RING_ISOMORPHISM_EQ_EPIMORPHISM_FINITE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (FINITE (ring_carrier r) /\
+FINITE (ring_carrier r') /\
+CARD (ring_carrier r) = CARD (ring_carrier r')
+==> (ring_isomorphism (r,r') f <=> ring_epimorphism (r,r') f))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  assume FINITE (ring_carrier r) /\
+  FINITE (ring_carrier r') /\
+  CARD (ring_carrier r) = CARD (ring_carrier r') [hyp];
+  ring_isomorphism (r,r') f ==> ring_epimorphism (r,r') f [forward] by REWRITE_TAC [RING_ISOMORPHISM_IMP_EPIMORPHISM];
+  ring_epimorphism (r,r') f ==> ring_isomorphism (r,r') f [backward]
+  proof
+    now [sufficient4]
+      assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      f (ring_0 r) = ring_0 r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp2];
+      thus IMAGE f (ring_carrier r) = ring_carrier r'
+      ==> (forall x y.
+               x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+               ==> x = y)
+      proof
+        (FINITE (ring_carrier r) /\
+         FINITE (ring_carrier r') /\
+         CARD (ring_carrier r) = CARD (ring_carrier r') /\
+         IMAGE f (ring_carrier r) SUBSET ring_carrier r'
+         ==> ((forall y.
+                   y IN ring_carrier r'
+                   ==> (exists x. x IN ring_carrier r /\ f x = y)) <=>
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+                   ==> x = y)))
+        ==> IMAGE f (ring_carrier r) = ring_carrier r'
+        ==> (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+                 ==> x = y) [sufficient5] by (ASM_REWRITE_TAC [] THEN ASM SET_TAC []), hyp, hyp2;
+      qed by MP_TAC
+        (ISPECL
+           [`ring_carrier r:A->bool`;
+           `ring_carrier r':B->bool`;
+           `f:A->B`] SURJECTIVE_IFF_INJECTIVE_GEN), hyp, hyp2, sufficient5;
+    end;
+    (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    IMAGE f (ring_carrier r) = ring_carrier r'
+    ==> (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+             ==> x = y) [sufficient3] by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), hyp, sufficient4;
+    ring_homomorphism (r,r') f /\
+    IMAGE f (ring_carrier r) = ring_carrier r'
+    ==> (forall x y.
+             x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y
+             ==> x = y) [sufficient2] by REWRITE_TAC [ring_homomorphism], sufficient3;
+    ring_epimorphism (r,r') f ==> ring_monomorphism (r,r') f [sufficient] by SIMP_TAC [ring_monomorphism; ring_epimorphism], hyp, sufficient2;
+  qed by SIMP_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], hyp, sufficient;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_ISOMORPHISMS_BETWEEN_SUBRINGS = prove
+let RING_ISOMORPHISMS_BETWEEN_SUBRINGS = Miz3_inline.prove
  (`!r r' g h (f:A->B) f'.
       ring_isomorphisms(r,r') (f,f') /\
       IMAGE f g SUBSET h /\ IMAGE f' h SUBSET g
       ==> ring_isomorphisms (subring_generated r g,subring_generated r' h)
                              (f,f')`,
-  SIMP_TAC[ring_isomorphisms; RING_HOMOMORPHISM_BETWEEN_SUBRINGS] THEN
-  MESON_TAC[SUBSET; RING_CARRIER_SUBRING_GENERATED_SUBSET]);;
+  ("@binding:Library/ringtheory.ml:6200:4:RING_ISOMORPHISMS_BETWEEN_SUBRINGS:0", {miz|!(r:(A)ring) (r':(B)ring) g h f f'. (ring_isomorphisms (r,r') (f,f') /\
+IMAGE f g SUBSET h /\
+IMAGE f' h SUBSET g
+==> ring_isomorphisms (subring_generated r g,subring_generated r' h)
+    (f,f')) by (SIMP_TAC [ring_isomorphisms; RING_HOMOMORPHISM_BETWEEN_SUBRINGS] THEN MESON_TAC [SUBSET; RING_CARRIER_SUBRING_GENERATED_SUBSET]);
+|miz}));;
 
-let RING_ISOMORPHISMS_BETWEEN_SUBRINGS_ALT = prove
+let RING_ISOMORPHISMS_BETWEEN_SUBRINGS_ALT = Miz3_inline.prove
  (`!r s g h (f:A->B) f'.
       ring_isomorphisms(r,s) (f,f') /\
       IMAGE f (ring_carrier r INTER g) SUBSET h /\
       IMAGE f' (ring_carrier s INTER h) SUBSET g
       ==> ring_isomorphisms (subring_generated r g,subring_generated s h)
                              (f,f')`,
-  SIMP_TAC[ring_isomorphisms; RING_HOMOMORPHISM_BETWEEN_SUBRINGS_ALT] THEN
-  MESON_TAC[SUBSET; RING_CARRIER_SUBRING_GENERATED_SUBSET]);;
+  ("@binding:Library/ringtheory.ml:6209:4:RING_ISOMORPHISMS_BETWEEN_SUBRINGS_ALT:0", {miz|!(r:(A)ring) (s:(B)ring) g h f f'. (ring_isomorphisms (r,s) (f,f') /\
+IMAGE f (ring_carrier r INTER g) SUBSET h /\
+IMAGE f' (ring_carrier s INTER h) SUBSET g
+==> ring_isomorphisms (subring_generated r g,subring_generated s h)
+    (f,f')) by (SIMP_TAC [ring_isomorphisms; RING_HOMOMORPHISM_BETWEEN_SUBRINGS_ALT] THEN MESON_TAC [SUBSET; RING_CARRIER_SUBRING_GENERATED_SUBSET]);
+|miz}));;
 
-let RING_ISOMORPHISM_BETWEEN_SUBRINGS = prove
+let RING_ISOMORPHISM_BETWEEN_SUBRINGS = Miz3_inline.prove
  (`!r r' g h (f:A->B).
       ring_isomorphism(r,r') f /\ g SUBSET ring_carrier r /\ IMAGE f g = h
       ==> ring_isomorphism(subring_generated r g,subring_generated r' h) f`,
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC ASSUME_TAC) THEN
-  REWRITE_TAC[ring_isomorphism] THEN MATCH_MP_TAC MONO_EXISTS THEN
-  X_GEN_TAC `f':B->A` THEN
-  REWRITE_TAC[ring_isomorphisms] THEN REPEAT STRIP_TAC THENL
-   [ASM_SIMP_TAC[RING_HOMOMORPHISM_BETWEEN_SUBRINGS; SUBSET_REFL];
-    ALL_TAC;
-    ASM_MESON_TAC[RING_CARRIER_SUBRING_GENERATED_SUBSET; SUBSET];
-    ASM_MESON_TAC[RING_CARRIER_SUBRING_GENERATED_SUBSET; SUBSET]] THEN
-  GEN_REWRITE_TAC (LAND_CONV o LAND_CONV) [SUBRING_GENERATED_RESTRICT] THEN
-  MATCH_MP_TAC RING_HOMOMORPHISM_BETWEEN_SUBRINGS THEN
-  ASM_REWRITE_TAC[] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN
-  ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6219:4:RING_ISOMORPHISM_BETWEEN_SUBRINGS:0", {miz|!(r:(A)ring) (r':(B)ring) (g:A->bool) (h:B->bool) (f:A->B).
+    (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (g:A->bool) SUBSET (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (g:A->bool) =
+    (h:B->bool)
+    ==> (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+        ((subring_generated:(A)ring->(A->bool)->(A)ring) (r:(A)ring)
+         (g:A->bool),
+         (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+         (h:B->bool))
+        (f:A->B) [1]
+proof
+  !(r:(A)ring) (g:A->bool) (r':(B)ring) (h:B->bool) (f:A->B).
+      (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B) /\
+      (g:A->bool) SUBSET (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (g:A->bool) =
+      (h:B->bool)
+      ==> (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+          ((subring_generated:(A)ring->(A->bool)->(A)ring) (r:(A)ring)
+           (g:A->bool),
+           (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+           (h:B->bool))
+          (f:A->B) [2]
+  proof
+    let r be (A)ring;
+    let g be A->bool;
+    let r' be (B)ring;
+    let h be B->bool;
+    let f be A->B;
+    (g:A->bool) SUBSET (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (g:A->bool) = (h:B->bool)
+    ==> (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((subring_generated:(A)ring->(A->bool)->(A)ring) (r:(A)ring) (g:A->bool),
+    (subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring) (h:B->bool))
+    (f:A->B) [3]
+    proof
+      assume (g:A->bool) SUBSET
+             (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (g:A->bool) =
+             (h:B->bool) [4];
+      !(f':B->A).
+          (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+          ((r:(A)ring),(r':(B)ring))
+          ((f:A->B),(f':B->A))
+          ==> (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+              ((subring_generated:(A)ring->(A->bool)->(A)ring)
+               (r:(A)ring)
+               (g:A->bool),
+               (subring_generated:(B)ring->(B->bool)->(B)ring)
+               (r':(B)ring)
+               (h:B->bool))
+              ((f:A->B),(f':B->A)) [5]
+      proof
+        let f' be B->A;
+        (!(y:B).
+             (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+             ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+        ==> (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f':B->A) ((f:A->B) (x:A)) = (x:A))
+        ==> (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+            ((r':(B)ring),(r:(A)ring))
+            (f':B->A)
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B)
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((subring_generated:(A)ring->(A->bool)->(A)ring)
+             (r:(A)ring)
+             (g:A->bool),
+             (subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+             (h:B->bool))
+            (f:A->B) [6]
+        proof
+          assume !(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [7];
+          assume !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [8];
+          assume (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                 ((r':(B)ring),(r:(A)ring))
+                 (f':B->A) [9];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [10];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_HOMOMORPHISM_BETWEEN_SUBRINGS; SUBSET_REFL]),4,10,9,8,7;
+        (!(y:B).
+             (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+             ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+        ==> (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f':B->A) ((f:A->B) (x:A)) = (x:A))
+        ==> (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+            ((r':(B)ring),(r:(A)ring))
+            (f':B->A)
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B)
+        ==> (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+             (h:B->bool),
+             (subring_generated:(A)ring->(A->bool)->(A)ring)
+             (r:(A)ring)
+             (g:A->bool))
+            (f':B->A) [11]
+        proof
+          assume !(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [12];
+          assume !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [13];
+          assume (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                 ((r':(B)ring),(r:(A)ring))
+                 (f':B->A) [14];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [15];
+          (!(y:B).
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+          ==> (!(x:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f':B->A) ((f:A->B) (x:A)) = (x:A))
+          ==> (IMAGE:(B->A)->(B->bool)->A->bool) (f':B->A)
+              ((ring_carrier:(B)ring->B->bool) (r':(B)ring)) SUBSET
+              (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (f':B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+              (ring_0:(A)ring->A) (r:(A)ring) /\
+              (f':B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+              (ring_1:(A)ring->A) (r:(A)ring) /\
+              (!(x:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                   ==> (f':B->A)
+                       ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                       (ring_neg:(A)ring->A->A) (r:(A)ring)
+                       ((f':B->A) (x:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                   (y:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                   ==> (f':B->A)
+                       ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                       ((f':B->A) (x:B))
+                       ((f':B->A) (y:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                   (y:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                   ==> (f':B->A)
+                       ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                       ((f':B->A) (x:B))
+                       ((f':B->A) (y:B)))
+          ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+              ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+              (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+              (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+              (ring_0:(B)ring->B) (r':(B)ring) /\
+              (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+              (ring_1:(B)ring->B) (r':(B)ring) /\
+              (!(x:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                       (ring_neg:(B)ring->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))) /\
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A))) /\
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A)))
+          ==> (IMAGE:(B->A)->(B->bool)->A->bool) (f':B->A)
+              ((ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+               (h:B->bool)) SUBSET
+              (g:A->bool) [16]
+          proof
+            assume !(y:B).
+                       (y:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                       ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [17];
+            assume !(x:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [18];
+            assume (IMAGE:(B->A)->(B->bool)->A->bool) (f':B->A)
+                   ((ring_carrier:(B)ring->B->bool) (r':(B)ring)) SUBSET
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (f':B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+                   (ring_0:(A)ring->A) (r:(A)ring) /\
+                   (f':B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+                   (ring_1:(A)ring->A) (r:(A)ring) /\
+                   (!(x:B).
+                        (x:B) IN
+                        (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                        ==> (f':B->A)
+                            ((ring_neg:(B)ring->B->B) (r':(B)ring)
+                            (x:B)) =
+                            (ring_neg:(A)ring->A->A) (r:(A)ring)
+                            ((f':B->A) (x:B))) /\
+                   (!(x:B) (y:B).
+                        (x:B) IN
+                        (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                        (y:B) IN
+                        (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                        ==> (f':B->A)
+                            ((ring_add:(B)ring->B->B->B) (r':(B)ring)
+                             (x:B)
+                            (y:B)) =
+                            (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            ((f':B->A) (x:B))
+                            ((f':B->A) (y:B))) /\
+                   (!(x:B) (y:B).
+                        (x:B) IN
+                        (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                        (y:B) IN
+                        (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                        ==> (f':B->A)
+                            ((ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                             (x:B)
+                            (y:B)) =
+                            (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                            ((f':B->A) (x:B))
+                            ((f':B->A) (y:B))) [19];
+            assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                   (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                   (ring_0:(B)ring->B) (r':(B)ring) /\
+                   (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                   (ring_1:(B)ring->B) (r':(B)ring) /\
+                   (!(x:A).
+                        (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        ==> (f:A->B)
+                            ((ring_neg:(A)ring->A->A) (r:(A)ring)
+                            (x:A)) =
+                            (ring_neg:(B)ring->B->B) (r':(B)ring)
+                            ((f:A->B) (x:A))) /\
+                   (!(x:A) (y:A).
+                        (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        ==> (f:A->B)
+                            ((ring_add:(A)ring->A->A->A) (r:(A)ring)
+                             (x:A)
+                            (y:A)) =
+                            (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                            ((f:A->B) (x:A))
+                            ((f:A->B) (y:A))) /\
+                   (!(x:A) (y:A).
+                        (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (y:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                        ==> (f:A->B)
+                            ((ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                             (x:A)
+                            (y:A)) =
+                            (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                            ((f:A->B) (x:A))
+                            ((f:A->B) (y:A))) [20];
+          qed
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),4,20,19,18,17;
+          (IMAGE:(B->A)->(B->bool)->A->bool) (f':B->A)
+          ((ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+           (h:B->bool)) SUBSET
+          (g:A->bool) [21]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism])),4,15,14,13,12,16;
+          (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+          ((r':(B)ring),(r:(A)ring))
+          (f':B->A) /\
+          (IMAGE:(B->A)->(B->bool)->A->bool) (f':B->A)
+          ((ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+           (h:B->bool)) SUBSET
+          (g:A->bool) [22]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,15,14,13,12,21;
+          (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+          ((subring_generated:(B)ring->(B->bool)->(B)ring) (r':(B)ring)
+           ((ring_carrier:(B)ring->B->bool) (r':(B)ring) INTER
+            (h:B->bool)),
+           (subring_generated:(A)ring->(A->bool)->(A)ring) (r:(A)ring)
+           (g:A->bool))
+          (f':B->A) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_HOMOMORPHISM_BETWEEN_SUBRINGS),4,15,14,13,12,22;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV LAND_CONV) [SUBRING_GENERATED_RESTRICT]),4,15,14,13,12,23;
+        !(x:A).
+            (x:A) IN
+            (ring_carrier:(A)ring->A->bool)
+            ((subring_generated:(A)ring->(A->bool)->(A)ring)
+             (r:(A)ring)
+            (g:A->bool))
+            ==> (!(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+            ==> (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A))
+            ==> (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                ((r':(B)ring),(r:(A)ring))
+                (f':B->A)
+            ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                ((r:(A)ring),(r':(B)ring))
+                (f:A->B)
+            ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [24]
+        proof
+          let x be A;
+          assume (x:A) IN
+                 (ring_carrier:(A)ring->A->bool)
+                 ((subring_generated:(A)ring->(A->bool)->(A)ring)
+                  (r:(A)ring)
+                 (g:A->bool)) [25];
+          assume !(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [26];
+          assume !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [27];
+          assume (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                 ((r':(B)ring),(r:(A)ring))
+                 (f':B->A) [28];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [29];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RING_CARRIER_SUBRING_GENERATED_SUBSET; SUBSET]),4,29,28,27,26,25;
+        !(y:B).
+            (y:B) IN
+            (ring_carrier:(B)ring->B->bool)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+            (h:B->bool))
+            ==> (!(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+            ==> (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A))
+            ==> (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                ((r':(B)ring),(r:(A)ring))
+                (f':B->A)
+            ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                ((r:(A)ring),(r':(B)ring))
+                (f:A->B)
+            ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [30]
+        proof
+          let y be B;
+          assume (y:B) IN
+                 (ring_carrier:(B)ring->B->bool)
+                 ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                  (r':(B)ring)
+                 (h:B->bool)) [31];
+          assume !(y:B).
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (f:A->B) ((f':B->A) (y:B)) = (y:B) [32];
+          assume !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f':B->A) ((f:A->B) (x:A)) = (x:A) [33];
+          assume (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+                 ((r':(B)ring),(r:(A)ring))
+                 (f':B->A) [34];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [35];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RING_CARRIER_SUBRING_GENERATED_SUBSET; SUBSET]),4,35,34,33,32,31;
+        (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) /\
+        (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+        ((r':(B)ring),(r:(A)ring))
+        (f':B->A) /\
+        (!(x:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> (f':B->A) ((f:A->B) (x:A)) = (x:A)) /\
+        (!(y:B).
+             (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+             ==> (f:A->B) ((f':B->A) (y:B)) = (y:B))
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((subring_generated:(A)ring->(A->bool)->(A)ring)
+             (r:(A)ring)
+             (g:A->bool),
+             (subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+             (h:B->bool))
+            (f:A->B) /\
+            (ring_homomorphism:(B)ring#(A)ring->(B->A)->bool)
+            ((subring_generated:(B)ring->(B->bool)->(B)ring)
+             (r':(B)ring)
+             (h:B->bool),
+             (subring_generated:(A)ring->(A->bool)->(A)ring)
+             (r:(A)ring)
+             (g:A->bool))
+            (f':B->A) /\
+            (!(x:A).
+                 (x:A) IN
+                 (ring_carrier:(A)ring->A->bool)
+                 ((subring_generated:(A)ring->(A->bool)->(A)ring)
+                  (r:(A)ring)
+                 (g:A->bool))
+                 ==> (f':B->A) ((f:A->B) (x:A)) = (x:A)) /\
+            (!(y:B).
+                 (y:B) IN
+                 (ring_carrier:(B)ring->B->bool)
+                 ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                  (r':(B)ring)
+                 (h:B->bool))
+                 ==> (f:A->B) ((f':B->A) (y:B)) = (y:B)) [36]
+          by MIZ3_HOL_BRANCHES [""] 4 (REPEAT STRIP_TAC),4,6,11,24,30;
+      qed
+        by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ring_isomorphisms]),4,36;
+      !(g':B->A).
+          (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+          ((r:(A)ring),(r':(B)ring))
+          ((f:A->B),(g':B->A))
+          ==> (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+              ((subring_generated:(A)ring->(A->bool)->(A)ring)
+               (r:(A)ring)
+               (g:A->bool),
+               (subring_generated:(B)ring->(B->bool)->(B)ring)
+               (r':(B)ring)
+               (h:B->bool))
+              ((f:A->B),(g':B->A)) [37]
+        by MIZ3_HOL_BRANCHES [""] 1 (X_GEN_TAC (parse_term "f':B->A")),4,5;
+      (?(g:B->A).
+           (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+           ((r:(A)ring),(r':(B)ring))
+           ((f:A->B),(g:B->A)))
+      ==> (?(g':B->A).
+               (ring_isomorphisms:(A)ring#(B)ring->(A->B)#(B->A)->bool)
+               ((subring_generated:(A)ring->(A->bool)->(A)ring)
+                (r:(A)ring)
+                (g:A->bool),
+                (subring_generated:(B)ring->(B->bool)->(B)ring)
+                (r':(B)ring)
+                (h:B->bool))
+               ((f:A->B),(g':B->A))) [38]
+        by MIZ3_HOL_BRANCHES [""] 1 (MATCH_MP_TAC MONO_EXISTS),4,37;
+    qed
+      by MIZ3_HOL_BRANCHES [""] 1 (REWRITE_TAC [ring_isomorphism]),4,38;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (CONJUNCTS_THEN2 MP_TAC ASSUME_TAC)),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let RING_ISOMORPHISMS_COMPOSE = prove
+let RING_ISOMORPHISMS_COMPOSE = Miz3_inline.prove
  (`!r1 r2 r3 (f1:A->B) (f2:B->C) g1 g2.
         ring_isomorphisms(r1,r2) (f1,g1) /\ ring_isomorphisms(r2,r3) (f2,g2)
         ==> ring_isomorphisms(r1,r3) (f2 o f1,g1 o g2)`,
-  SIMP_TAC[ring_isomorphisms; ring_homomorphism;
-           SUBSET; FORALL_IN_IMAGE; IMAGE_o; o_THM]);;
+  ("@binding:Library/ringtheory.ml:6237:4:RING_ISOMORPHISMS_COMPOSE:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) f1 f2 g1 g2. (ring_isomorphisms (r1,r2) (f1,g1) /\ ring_isomorphisms (r2,r3) (f2,g2)
+==> ring_isomorphisms (r1,r3) (f2 o f1,g1 o g2)) by SIMP_TAC
+  [ring_isomorphisms;
+  ring_homomorphism;
+  SUBSET;
+  FORALL_IN_IMAGE;
+  IMAGE_o;
+  o_THM];
+|miz}));;
 
-let RING_ISOMORPHISM_COMPOSE = prove
+let RING_ISOMORPHISM_COMPOSE = Miz3_inline.prove
  (`!r1 r2 r3 (f:A->B) (g:B->C).
         ring_isomorphism(r1,r2) f /\ ring_isomorphism(r2,r3) g
         ==> ring_isomorphism(r1,r3) (g o f)`,
-  REWRITE_TAC[ring_isomorphism] THEN MESON_TAC[RING_ISOMORPHISMS_COMPOSE]);;
+  ("@binding:Library/ringtheory.ml:6244:4:RING_ISOMORPHISM_COMPOSE:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) f g. (ring_isomorphism (r1,r2) f /\ ring_isomorphism (r2,r3) g
+==> ring_isomorphism (r1,r3) (g o f)) by (REWRITE_TAC [ring_isomorphism] THEN MESON_TAC [RING_ISOMORPHISMS_COMPOSE]);
+|miz}));;
 
-let RING_ISOMORPHISM_COMPOSE_REV = prove
+let RING_ISOMORPHISM_COMPOSE_REV = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) A B C.
         ring_homomorphism(A,B) f /\ ring_homomorphism(B,C) g /\
         ring_isomorphism(A,C) (g o f)
         ==> ring_monomorphism(A,B) f /\ ring_epimorphism(B,C) g`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  MESON_TAC[RING_MONOMORPHISM_COMPOSE_REV; RING_EPIMORPHISM_COMPOSE_REV]);;
+  ("@binding:Library/ringtheory.ml:6250:4:RING_ISOMORPHISM_COMPOSE_REV:0", {miz|!(f:A->B) (g:B->C) A B C. (ring_homomorphism (A,B) f /\
+ring_homomorphism (B,C) g /\
+ring_isomorphism (A,C) (g o f)
+==> ring_monomorphism (A,B) f /\ ring_epimorphism (B,C) g) by (REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN MESON_TAC [RING_MONOMORPHISM_COMPOSE_REV; RING_EPIMORPHISM_COMPOSE_REV]);
+|miz}));;
 
-let RING_EPIMORPHISM_ISOMORPHISM_COMPOSE_REV = prove
+let RING_EPIMORPHISM_ISOMORPHISM_COMPOSE_REV = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) A B C.
         ring_epimorphism (A,B) f /\
         ring_homomorphism (B,C) g /\
         ring_isomorphism (A,C) (g o f)
         ==> ring_isomorphism (A,B) f /\ ring_isomorphism (B,C) g`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[RING_ISOMORPHISM_COMPOSE_REV; ring_epimorphism;
-                  RING_MONOMORPHISM_EPIMORPHISM];
-    REWRITE_TAC[ring_isomorphism; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `f':B->A` THEN DISCH_TAC THEN
-    REWRITE_TAC[GSYM ring_isomorphism] THEN
-    MATCH_MP_TAC RING_ISOMORPHISM_EQ THEN
-    EXISTS_TAC `(g:B->C) o f o (f':B->A)` THEN CONJ_TAC THENL
-     [REWRITE_TAC[o_ASSOC] THEN MATCH_MP_TAC RING_ISOMORPHISM_COMPOSE THEN
-      ASM_MESON_TAC[RING_ISOMORPHISMS_SYM; ring_isomorphism];
-      RULE_ASSUM_TAC(REWRITE_RULE
-       [ring_isomorphisms; ring_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
-      ASM_SIMP_TAC[o_THM]]]);;
+  ("@binding:Library/ringtheory.ml:6258:4:RING_EPIMORPHISM_ISOMORPHISM_COMPOSE_REV:0", {miz|!(f:A->B) (g:B->C) A B C. (ring_epimorphism (A,B) f /\
+ring_homomorphism (B,C) g /\
+ring_isomorphism (A,C) (g o f)
+==> ring_isomorphism (A,B) f /\ ring_isomorphism (B,C) g)
+proof
+  let f be A->B;
+  let g be B->C;
+  let A be (A)ring;
+  let B be (B)ring;
+  let C be (C)ring;
+  assume ring_epimorphism (A,B) f /\
+  ring_homomorphism (B,C) g /\
+  ring_isomorphism (A,C) (g o f) [hyp];
+  ring_isomorphism (A,B) f /\
+  (ring_isomorphism (A,B) f ==> ring_isomorphism (B,C) g) [sufficient]
+  proof
+    thus ring_isomorphism (A,B) f by ASM_MESON_TAC
+      [RING_ISOMORPHISM_COMPOSE_REV;
+      ring_epimorphism;
+      RING_MONOMORPHISM_EPIMORPHISM], hyp;
+    thus ring_isomorphism (A,B) f ==> ring_isomorphism (B,C) g
+    proof
+      now [sufficient3]
+        let f' be B->A;
+        thus ring_isomorphisms (A,B) (f,f')
+        ==> (exists g'. ring_isomorphisms (B,C) (g,g'))
+        proof
+          assume ring_isomorphisms (A,B) (f,f') [hyp2];
+          exists f.
+              ring_isomorphism (B,C) f /\
+              (forall x. x IN ring_carrier B ==> g x = f x) [sufficient5]
+          proof
+            take g o f o f';
+            thus ring_isomorphism (B,C) (g o f o f')
+            proof
+              exists r2.
+                  ring_isomorphism (B,r2) f' /\ ring_isomorphism (r2,C) (g o f) [sufficient8] by ASM_MESON_TAC [RING_ISOMORPHISMS_SYM; ring_isomorphism], hyp, hyp2;
+              ring_isomorphism (B,C) ((g o f) o f') [sufficient7] by MATCH_MP_TAC RING_ISOMORPHISM_COMPOSE, sufficient8;
+            qed by REWRITE_TAC [o_ASSOC], sufficient7;
+            thus forall x. x IN ring_carrier B ==> g x = (g o f o f') x
+            proof
+              now [sufficient6]
+                assume ((forall x. x IN ring_carrier A ==> f x IN ring_carrier B) /\
+                 f (ring_0 A) = ring_0 B /\
+                 f (ring_1 A) = ring_1 B /\
+                 (forall x.
+                      x IN ring_carrier A ==> f (ring_neg A x) = ring_neg B (f x)) /\
+                 (forall x y.
+                      x IN ring_carrier A /\ y IN ring_carrier A
+                      ==> f (ring_add A x y) = ring_add B (f x) (f y)) /\
+                 (forall x y.
+                      x IN ring_carrier A /\ y IN ring_carrier A
+                      ==> f (ring_mul A x y) = ring_mul B (f x) (f y))) /\
+                ((forall x. x IN ring_carrier B ==> f' x IN ring_carrier A) /\
+                 f' (ring_0 B) = ring_0 A /\
+                 f' (ring_1 B) = ring_1 A /\
+                 (forall x.
+                      x IN ring_carrier B ==> f' (ring_neg B x) = ring_neg A (f' x)) /\
+                 (forall x y.
+                      x IN ring_carrier B /\ y IN ring_carrier B
+                      ==> f' (ring_add B x y) = ring_add A (f' x) (f' y)) /\
+                 (forall x y.
+                      x IN ring_carrier B /\ y IN ring_carrier B
+                      ==> f' (ring_mul B x y) = ring_mul A (f' x) (f' y))) /\
+                (forall x. x IN ring_carrier A ==> f' (f x) = x) /\
+                (forall y. y IN ring_carrier B ==> f (f' y) = y) [hyp4];
+                thus forall x. x IN ring_carrier B ==> g x = (g o f o f') x by ASM_SIMP_TAC [o_THM], hyp4;
+              end;
+            qed by RULE_ASSUM_TAC
+              (REWRITE_RULE
+                 [ring_isomorphisms; ring_homomorphism; SUBSET; FORALL_IN_IMAGE]), hyp, hyp2, sufficient6;
+          end;
+          ring_isomorphism (B,C) g [sufficient4] by MATCH_MP_TAC RING_ISOMORPHISM_EQ, sufficient5;
+        qed by REWRITE_TAC [GSYM ring_isomorphism], sufficient4;
+      end;
+      forall g'.
+          ring_isomorphisms (A,B) (f,g')
+          ==> (exists g'. ring_isomorphisms (B,C) (g,g')) [sufficient2] by X_GEN_TAC `f':B->A`, hyp, sufficient3;
+    qed by REWRITE_TAC [ring_isomorphism; LEFT_IMP_EXISTS_THM], sufficient2;
+  end;
+qed by MATCH_MP_TAC (TAUT `p /\ (p ==> q) ==> p /\ q`), sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_ISOMORPHISM_COMPOSE_REV = prove
+let RING_MONOMORPHISM_ISOMORPHISM_COMPOSE_REV = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) A B C.
         ring_homomorphism (A,B) f /\
         ring_monomorphism (B,C) g /\
         ring_isomorphism (A,C) (g o f)
         ==> ring_isomorphism (A,B) f /\ ring_isomorphism (B,C) g`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MATCH_MP_TAC(TAUT `q /\ (q ==> p) ==> p /\ q`) THEN CONJ_TAC THENL
-   [ASM_MESON_TAC[RING_ISOMORPHISM_COMPOSE_REV; ring_monomorphism;
-                  RING_MONOMORPHISM_EPIMORPHISM];
-    REWRITE_TAC[ring_isomorphism; LEFT_IMP_EXISTS_THM] THEN
-    X_GEN_TAC `g':C->B` THEN DISCH_TAC THEN
-    REWRITE_TAC[GSYM ring_isomorphism] THEN
-    MATCH_MP_TAC RING_ISOMORPHISM_EQ THEN
-    EXISTS_TAC `(g':C->B) o g o (f:A->B)` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC RING_ISOMORPHISM_COMPOSE THEN
-      ASM_MESON_TAC[RING_ISOMORPHISMS_SYM; ring_isomorphism];
-      RULE_ASSUM_TAC(REWRITE_RULE
-       [ring_isomorphisms; ring_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
-      ASM_SIMP_TAC[o_THM]]]);;
+  ("@binding:Library/ringtheory.ml:6279:4:RING_MONOMORPHISM_ISOMORPHISM_COMPOSE_REV:0", {miz|!(f:A->B) (g:B->C) A B C. (ring_homomorphism (A,B) f /\
+ring_monomorphism (B,C) g /\
+ring_isomorphism (A,C) (g o f)
+==> ring_isomorphism (A,B) f /\ ring_isomorphism (B,C) g)
+proof
+  let f be A->B;
+  let g be B->C;
+  let A be (A)ring;
+  let B be (B)ring;
+  let C be (C)ring;
+  assume ring_homomorphism (A,B) f /\
+  ring_monomorphism (B,C) g /\
+  ring_isomorphism (A,C) (g o f) [hyp];
+  ring_isomorphism (B,C) g /\
+  (ring_isomorphism (B,C) g ==> ring_isomorphism (A,B) f) [sufficient]
+  proof
+    thus ring_isomorphism (B,C) g by ASM_MESON_TAC
+      [RING_ISOMORPHISM_COMPOSE_REV;
+      ring_monomorphism;
+      RING_MONOMORPHISM_EPIMORPHISM], hyp;
+    thus ring_isomorphism (B,C) g ==> ring_isomorphism (A,B) f
+    proof
+      now [sufficient3]
+        let g' be C->B;
+        thus ring_isomorphisms (B,C) (g,g')
+        ==> (exists g. ring_isomorphisms (A,B) (f,g))
+        proof
+          assume ring_isomorphisms (B,C) (g,g') [hyp2];
+          exists f'.
+              ring_isomorphism (A,B) f' /\
+              (forall x. x IN ring_carrier A ==> f x = f' x) [sufficient5]
+          proof
+            take g' o g o f;
+            thus ring_isomorphism (A,B) (g' o g o f)
+            proof
+              exists r2.
+                  ring_isomorphism (A,r2) (g o f) /\ ring_isomorphism (r2,B) g' [sufficient7] by ASM_MESON_TAC [RING_ISOMORPHISMS_SYM; ring_isomorphism], hyp, hyp2;
+            qed by MATCH_MP_TAC RING_ISOMORPHISM_COMPOSE, sufficient7;
+            thus forall x. x IN ring_carrier A ==> f x = (g' o g o f) x
+            proof
+              now [sufficient6]
+                assume (forall x. x IN ring_carrier A ==> f x IN ring_carrier B) /\
+                f (ring_0 A) = ring_0 B /\
+                f (ring_1 A) = ring_1 B /\
+                (forall x. x IN ring_carrier A ==> f (ring_neg A x) = ring_neg B (f x)) /\
+                (forall x y.
+                     x IN ring_carrier A /\ y IN ring_carrier A
+                     ==> f (ring_add A x y) = ring_add B (f x) (f y)) /\
+                (forall x y.
+                     x IN ring_carrier A /\ y IN ring_carrier A
+                     ==> f (ring_mul A x y) = ring_mul B (f x) (f y)) [hyp3];
+                assume ((forall x. x IN ring_carrier B ==> g x IN ring_carrier C) /\
+                 g (ring_0 B) = ring_0 C /\
+                 g (ring_1 B) = ring_1 C /\
+                 (forall x.
+                      x IN ring_carrier B ==> g (ring_neg B x) = ring_neg C (g x)) /\
+                 (forall x y.
+                      x IN ring_carrier B /\ y IN ring_carrier B
+                      ==> g (ring_add B x y) = ring_add C (g x) (g y)) /\
+                 (forall x y.
+                      x IN ring_carrier B /\ y IN ring_carrier B
+                      ==> g (ring_mul B x y) = ring_mul C (g x) (g y))) /\
+                ((forall x. x IN ring_carrier C ==> g' x IN ring_carrier B) /\
+                 g' (ring_0 C) = ring_0 B /\
+                 g' (ring_1 C) = ring_1 B /\
+                 (forall x.
+                      x IN ring_carrier C ==> g' (ring_neg C x) = ring_neg B (g' x)) /\
+                 (forall x y.
+                      x IN ring_carrier C /\ y IN ring_carrier C
+                      ==> g' (ring_add C x y) = ring_add B (g' x) (g' y)) /\
+                 (forall x y.
+                      x IN ring_carrier C /\ y IN ring_carrier C
+                      ==> g' (ring_mul C x y) = ring_mul B (g' x) (g' y))) /\
+                (forall x. x IN ring_carrier B ==> g' (g x) = x) /\
+                (forall y. y IN ring_carrier C ==> g (g' y) = y) [hyp4];
+                thus forall x. x IN ring_carrier A ==> f x = (g' o g o f) x by ASM_SIMP_TAC [o_THM], hyp3, hyp4;
+              end;
+            qed by RULE_ASSUM_TAC
+              (REWRITE_RULE
+                 [ring_isomorphisms; ring_homomorphism; SUBSET; FORALL_IN_IMAGE]), hyp, hyp2, sufficient6;
+          end;
+          ring_isomorphism (A,B) f [sufficient4] by MATCH_MP_TAC RING_ISOMORPHISM_EQ, sufficient5;
+        qed by REWRITE_TAC [GSYM ring_isomorphism], sufficient4;
+      end;
+      forall g'.
+          ring_isomorphisms (B,C) (g,g')
+          ==> (exists g. ring_isomorphisms (A,B) (f,g)) [sufficient2] by X_GEN_TAC `g':C->B`, hyp, sufficient3;
+    qed by REWRITE_TAC [ring_isomorphism; LEFT_IMP_EXISTS_THM], sufficient2;
+  end;
+qed by MATCH_MP_TAC (TAUT `q /\ (q ==> p) ==> p /\ q`), sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_INVERSE = prove
+let RING_ISOMORPHISM_INVERSE = Miz3_inline.prove
  (`!(f:A->B) g r r'.
         ring_isomorphism(r,r') f /\
         (!x. x IN ring_carrier r ==> g(f x) = x)
         ==> ring_isomorphism(r',r) g`,
-  REWRITE_TAC[ring_isomorphism; ring_isomorphisms; ring_homomorphism] THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN REPEAT STRIP_TAC THEN
-  EXISTS_TAC `f:A->B` THEN ASM_SIMP_TAC[] THEN
-  SUBGOAL_THEN
-   `!y. y IN ring_carrier r' ==> (g:B->A) y IN ring_carrier r`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!y. y IN ring_carrier r' ==> (f:A->B)(g y) = y`
-  ASSUME_TAC THENL [ASM_MESON_TAC[]; ALL_TAC] THEN
-  ASM_MESON_TAC[RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6300:4:RING_ISOMORPHISM_INVERSE:0", {miz|!(f:A->B) (g:B->A) (r:(A)ring) (r':(B)ring).
+    (ring_isomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (!(x:A).
+         (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+         ==> (g:B->A) ((f:A->B) (x:A)) = (x:A))
+    ==> (ring_isomorphism:(B)ring#(A)ring->(B->A)->bool)
+        ((r':(B)ring),(r:(A)ring))
+        (g:B->A) [1]
+proof
+  !(g':B->A) (g:B->A) (f:A->B) (r':(B)ring) (r:(A)ring).
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           ==> (g:B->A) ((f:A->B) (x:A)) = (x:A))
+      ==> (!(y:B).
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (f:A->B) ((g':B->A) (y:B)) = (y:B))
+      ==> (!(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (g':B->A) ((f:A->B) (x:A)) = (x:A))
+      ==> (!(x:B) (y:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                   (y:B)) =
+                   (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B))
+                   ((g':B->A) (y:B)))
+      ==> (!(x:B) (y:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                   (y:B)) =
+                   (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B))
+                   ((g':B->A) (y:B)))
+      ==> (!(x:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                   (ring_neg:(A)ring->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B)))
+      ==> (g':B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+          (ring_1:(A)ring->A) (r:(A)ring)
+      ==> (g':B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+          (ring_0:(A)ring->A) (r:(A)ring)
+      ==> (!(x:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A) (x:B) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+      ==> (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A)))
+      ==> (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A)))
+      ==> (!(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                   (ring_neg:(B)ring->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A)))
+      ==> (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+          (ring_1:(B)ring->B) (r':(B)ring)
+      ==> (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+          (ring_0:(B)ring->B) (r':(B)ring)
+      ==> (!(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B) (x:A) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring))
+      ==> (?(g':A->B).
+               ((!(x:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A) (x:B) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+                (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+                (ring_0:(A)ring->A) (r:(A)ring) /\
+                (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+                (ring_1:(A)ring->A) (r:(A)ring) /\
+                (!(x:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                         (ring_neg:(A)ring->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B)))) /\
+               ((!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B) (x:A) IN
+                         (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+                (g':A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                (ring_0:(B)ring->B) (r':(B)ring) /\
+                (g':A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                (ring_1:(B)ring->B) (r':(B)ring) /\
+                (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                         (ring_neg:(B)ring->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A)))) /\
+               (!(x:B).
+                    (x:B) IN
+                    (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                    ==> (g':A->B) ((g:B->A) (x:B)) = (x:B)) /\
+               (!(y:A).
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    ==> (g:B->A) ((g':A->B) (y:A)) = (y:A))) [2]
+  proof
+    let g' g be B->A;
+    let f be A->B;
+    let r' be (B)ring;
+    let r be (A)ring;
+    assume !(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (g:B->A) ((f:A->B) (x:A)) = (x:A) [3];
+    assume !(y:B).
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (f:A->B) ((g':B->A) (y:B)) = (y:B) [4];
+    assume !(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (g':B->A) ((f:A->B) (x:A)) = (x:A) [5];
+    assume !(x:B) (y:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                   (y:B)) =
+                   (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B))
+                   ((g':B->A) (y:B)) [6];
+    assume !(x:B) (y:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+               (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                   (y:B)) =
+                   (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B))
+                   ((g':B->A) (y:B)) [7];
+    assume !(x:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A)
+                   ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                   (ring_neg:(A)ring->A->A) (r:(A)ring)
+                   ((g':B->A) (x:B)) [8];
+    assume (g':B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+           (ring_1:(A)ring->A) (r:(A)ring) [9];
+    assume (g':B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+           (ring_0:(A)ring->A) (r:(A)ring) [10];
+    assume !(x:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (g':B->A) (x:B) IN
+                   (ring_carrier:(A)ring->A->bool) (r:(A)ring) [11];
+    assume !(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A)) [12];
+    assume !(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A)) [13];
+    assume !(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                   (ring_neg:(B)ring->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A)) [14];
+    assume (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+           (ring_1:(B)ring->B) (r':(B)ring) [15];
+    assume (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+           (ring_0:(B)ring->B) (r':(B)ring) [16];
+    assume !(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B) (x:A) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring) [17];
+    !(y:B).
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) (y:B) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [18]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3;
+    (!(y:B).
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) (y:B) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+    ==> ((!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) (x:B) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+    (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+    (ring_0:(A)ring->A) (r:(A)ring) /\
+    (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+    (ring_1:(A)ring->A) (r:(A)ring) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+        (ring_neg:(A)ring->A->A) (r:(A)ring) ((g:B->A) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+        (ring_add:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+        ((g:B->A) (y:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+        (ring_mul:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+        ((g:B->A) (y:B)))) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (f:A->B) ((g:B->A) (x:B)) = (x:B)) [19]
+    proof
+      assume !(y:B).
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A) (y:B) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) [20];
+      !(y:B).
+          (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+          ==> (f:A->B) ((g:B->A) (y:B)) = (y:B) [21]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC []),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,20;
+      (!(y:B).
+           (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+           ==> (f:A->B) ((g:B->A) (y:B)) = (y:B))
+      ==> ((!(x:B).
+                (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (g:B->A) (x:B) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+           (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+           (ring_0:(A)ring->A) (r:(A)ring) /\
+           (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+           (ring_1:(A)ring->A) (r:(A)ring) /\
+           (!(x:B).
+                (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (g:B->A)
+                    ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                    (ring_neg:(A)ring->A->A) (r:(A)ring)
+                    ((g:B->A) (x:B))) /\
+           (!(x:B) (y:B).
+                (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (g:B->A)
+                    ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                    (y:B)) =
+                    (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                    ((g:B->A) (x:B))
+                    ((g:B->A) (y:B))) /\
+           (!(x:B) (y:B).
+                (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (g:B->A)
+                    ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                    (y:B)) =
+                    (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                    ((g:B->A) (x:B))
+                    ((g:B->A) (y:B)))) /\
+          (!(x:B).
+               (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+               ==> (f:A->B) ((g:B->A) (x:B)) = (x:B)) [22]
+      proof
+        assume !(y:B).
+                   (y:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                   ==> (f:A->B) ((g:B->A) (y:B)) = (y:B) [23];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL]),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,20,23;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!y. y IN ring_carrier r' ==> (f:A->B)(g y) = y")
+  ASSUME_TAC),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,20,21,22;
+    ((!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) (x:B) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+    (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+    (ring_0:(A)ring->A) (r:(A)ring) /\
+    (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+    (ring_1:(A)ring->A) (r:(A)ring) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+    (ring_neg:(A)ring->A->A) (r:(A)ring) ((g:B->A) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+    ((g:B->A) (y:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+    (ring_mul:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+    ((g:B->A) (y:B)))) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (f:A->B) ((g:B->A) (x:B)) = (x:B)) [24] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!y. y IN ring_carrier r' ==> (g:B->A) y IN ring_carrier r")
+  ASSUME_TAC),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,18,19;
+    ((!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) (x:B) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+    (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+    (ring_0:(A)ring->A) (r:(A)ring) /\
+    (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+    (ring_1:(A)ring->A) (r:(A)ring) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+    (ring_neg:(A)ring->A->A) (r:(A)ring) ((g:B->A) (x:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+    (ring_add:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+    ((g:B->A) (y:B))) /\
+    (!(x:B) (y:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (g:B->A) ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B)) =
+    (ring_mul:(A)ring->A->A->A) (r:(A)ring) ((g:B->A) (x:B))
+    ((g:B->A) (y:B)))) /\
+    ((!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) (x:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+    (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+    (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A)))) /\
+    (!(x:B).
+    (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+    ==> (f:A->B) ((g:B->A) (x:B)) = (x:B)) /\
+    (!(y:A).
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (g:B->A) ((f:A->B) (y:A)) = (y:A)) [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,24;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:A->B")),17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,25;
+  !(f:A->B) (g:B->A) (r:(A)ring) (r':(B)ring).
+      (?(g:B->A).
+           ((!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B) (x:A) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+            (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+            (ring_0:(B)ring->B) (r':(B)ring) /\
+            (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+            (ring_1:(B)ring->B) (r':(B)ring) /\
+            (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                     (ring_neg:(B)ring->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))) /\
+           ((!(x:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A) (x:B) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+            (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+            (ring_0:(A)ring->A) (r:(A)ring) /\
+            (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+            (ring_1:(A)ring->A) (r:(A)ring) /\
+            (!(x:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                     (ring_neg:(A)ring->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B)))) /\
+           (!(x:A).
+                (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                ==> (g:B->A) ((f:A->B) (x:A)) = (x:A)) /\
+           (!(y:B).
+                (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (f:A->B) ((g:B->A) (y:B)) = (y:B))) /\
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           ==> (g:B->A) ((f:A->B) (x:A)) = (x:A))
+      ==> (?(g':A->B).
+               ((!(x:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A) (x:B) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring)) /\
+                (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+                (ring_0:(A)ring->A) (r:(A)ring) /\
+                (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+                (ring_1:(A)ring->A) (r:(A)ring) /\
+                (!(x:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                         (ring_neg:(A)ring->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B)))) /\
+               ((!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B) (x:A) IN
+                         (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+                (g':A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                (ring_0:(B)ring->B) (r':(B)ring) /\
+                (g':A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                (ring_1:(B)ring->B) (r':(B)ring) /\
+                (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                         (ring_neg:(B)ring->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A)))) /\
+               (!(x:B).
+                    (x:B) IN
+                    (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                    ==> (g':A->B) ((g:B->A) (x:B)) = (x:B)) /\
+               (!(y:A).
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    ==> (g:B->A) ((g':A->B) (y:A)) = (y:A))) [26]
+    by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+  !(f:A->B) (g:B->A) (r:(A)ring) (r':(B)ring).
+      (?(g:B->A).
+           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+            (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+            (ring_0:(B)ring->B) (r':(B)ring) /\
+            (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+            (ring_1:(B)ring->B) (r':(B)ring) /\
+            (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                     (ring_neg:(B)ring->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))) /\
+           ((IMAGE:(B->A)->(B->bool)->A->bool) (g:B->A)
+            ((ring_carrier:(B)ring->B->bool) (r':(B)ring)) SUBSET
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+            (ring_0:(A)ring->A) (r:(A)ring) /\
+            (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+            (ring_1:(A)ring->A) (r:(A)ring) /\
+            (!(x:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                     (ring_neg:(A)ring->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B)))) /\
+           (!(x:A).
+                (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                ==> (g:B->A) ((f:A->B) (x:A)) = (x:A)) /\
+           (!(y:B).
+                (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (f:A->B) ((g:B->A) (y:B)) = (y:B))) /\
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           ==> (g:B->A) ((f:A->B) (x:A)) = (x:A))
+      ==> (?(g':A->B).
+               ((IMAGE:(B->A)->(B->bool)->A->bool) (g:B->A)
+                ((ring_carrier:(B)ring->B->bool) (r':(B)ring)) SUBSET
+                (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+                (ring_0:(A)ring->A) (r:(A)ring) /\
+                (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+                (ring_1:(A)ring->A) (r:(A)ring) /\
+                (!(x:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                         (ring_neg:(A)ring->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B))) /\
+                (!(x:B) (y:B).
+                     (x:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                     (y:B) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                     ==> (g:B->A)
+                         ((ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                         (y:B)) =
+                         (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                         ((g:B->A) (x:B))
+                         ((g:B->A) (y:B)))) /\
+               ((IMAGE:(A->B)->(A->bool)->B->bool) (g':A->B)
+                ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+                (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                (g':A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                (ring_0:(B)ring->B) (r':(B)ring) /\
+                (g':A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                (ring_1:(B)ring->B) (r':(B)ring) /\
+                (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                         (ring_neg:(B)ring->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (g':A->B)
+                         ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                         ((g':A->B) (x:A))
+                         ((g':A->B) (y:A)))) /\
+               (!(x:B).
+                    (x:B) IN
+                    (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                    ==> (g':A->B) ((g:B->A) (x:B)) = (x:B)) /\
+               (!(y:A).
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                    ==> (g:B->A) ((g':A->B) (y:A)) = (y:A))) [27]
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE]),26;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_isomorphism; ring_isomorphisms; ring_homomorphism]),27;
+|miz}));;
 
-let RING_HOMOMORPHISM_FROM_TRIVIAL_RING = prove
+let RING_HOMOMORPHISM_FROM_TRIVIAL_RING = Miz3_inline.prove
  (`!(f:A->B) r r'.
         trivial_ring r
         ==> (ring_homomorphism(r,r') f <=>
              trivial_ring r' /\ IMAGE f (ring_carrier r) = {ring_0 r'})`,
-  REPEAT GEN_TAC THEN
-  GEN_REWRITE_TAC LAND_CONV [trivial_ring] THEN DISCH_TAC THEN EQ_TAC THENL
-   [ASM_SIMP_TAC[ring_homomorphism; TRIVIAL_RING_10] THEN
-    MP_TAC(ISPEC `r:A ring` RING_1) THEN ASM SET_TAC[];
-    SIMP_TAC[trivial_ring; RING_HOMOMORPHISM] THEN
-    STRIP_TAC THEN FIRST_X_ASSUM(ASSUME_TAC o MATCH_MP
-     (SET_RULE `IMAGE f s = {a} ==> !x. x IN s ==> f x = a`)) THEN
-    ASM_SIMP_TAC[RING_0; RING_1; RING_ADD; RING_MUL;
-                 RING_ADD_LZERO; RING_MUL_LZERO] THEN
-    MP_TAC(ISPEC `r':B ring` RING_0) THEN
-    MP_TAC(ISPEC `r':B ring` RING_1) THEN ASM SET_TAC[]]);;
+  ("@binding:Library/ringtheory.ml:6316:4:RING_HOMOMORPHISM_FROM_TRIVIAL_RING:0", {miz|!(f:A->B) (r:(A)ring) (r':(B)ring).
+    (trivial_ring:(A)ring->bool) (r:(A)ring)
+    ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) =
+        ((trivial_ring:(B)ring->bool) (r':(B)ring) /\
+         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+         ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+         {(ring_0:(B)ring->B) (r':(B)ring)}) [1]
+proof
+  let f be A->B;
+  let r be (A)ring;
+  let r' be (B)ring;
+  (ring_carrier:(A)ring->A->bool) (r:(A)ring) =
+  {(ring_0:(A)ring->A) (r:(A)ring)}
+  ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B) =
+      ((trivial_ring:(B)ring->bool) (r':(B)ring) /\
+       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+       {(ring_0:(B)ring->B) (r':(B)ring)}) [2]
+  proof
+    assume (ring_carrier:(A)ring->A->bool) (r:(A)ring) =
+           {(ring_0:(A)ring->A) (r:(A)ring)} [3];
+    (ring_1:(A)ring->A) (r:(A)ring) IN
+    (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    {(ring_0:(A)ring->A) (r:(A)ring)} SUBSET
+    (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+    (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+       (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)} /\
+    (y:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)} /\
+    (y:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A)))
+    ==> (ring_1:(B)ring->B) (r':(B)ring) = (ring_0:(B)ring->B) (r':(B)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    {(ring_0:(A)ring->A) (r:(A)ring)} =
+    {(ring_0:(B)ring->B) (r':(B)ring)} [4]
+      by MIZ3_HOL_CONTEXT [""] (ASM SET_TAC []),3;
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) {(ring_0:(A)ring->A) (r:(A)ring)} SUBSET
+    (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) = (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) = (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+    (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)} /\
+    (y:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN {(ring_0:(A)ring->A) (r:(A)ring)} /\
+    (y:A) IN {(ring_0:(A)ring->A) (r:(A)ring)}
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A)))
+    ==> (ring_1:(B)ring->B) (r':(B)ring) = (ring_0:(B)ring->B) (r':(B)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    {(ring_0:(A)ring->A) (r:(A)ring)} =
+    {(ring_0:(B)ring->B) (r':(B)ring)} [5]
+      by MIZ3_HOL_BRANCHES [""] 1 (MP_TAC (ISPEC (parse_term "r:A ring") RING_1)),3,4;
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (trivial_ring:(B)ring->bool) (r':(B)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+    {(ring_0:(B)ring->B) (r':(B)ring)} [6]
+      by MIZ3_HOL_BRANCHES [""] 1 (ASM_SIMP_TAC [ring_homomorphism; TRIVIAL_RING_10]),3,5;
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+    {(ring_0:(B)ring->B) (r':(B)ring)}
+    ==> (ring_carrier:(B)ring->B->bool) (r':(B)ring) =
+    {(ring_0:(B)ring->B) (r':(B)ring)}
+    ==> {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+    {(ring_0:(B)ring->B) (r':(B)ring)} /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A))) [7]
+    proof
+      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+             ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+             {(ring_0:(B)ring->B) (r':(B)ring)} [8];
+      assume (ring_carrier:(B)ring->B->bool) (r':(B)ring) =
+             {(ring_0:(B)ring->B) (r':(B)ring)} [9];
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+           ==> (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring))
+      ==> {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+          {(ring_0:(B)ring->B) (r':(B)ring)} /\
+          (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+          (ring_1:(B)ring->B) (r':(B)ring) /\
+          (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A))) /\
+          (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+               ==> (f:A->B)
+                   ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                   (y:A)) =
+                   (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   ((f:A->B) (y:A))) [10]
+      proof
+        assume !(x:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B) (x:A) =
+                       (ring_0:(B)ring->B) (r':(B)ring) [11];
+        (ring_1:(B)ring->B) (r':(B)ring) IN
+        (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+        ==> (ring_0:(B)ring->B) (r':(B)ring) IN
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+        ==> {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+            {(ring_0:(B)ring->B) (r':(B)ring)} /\
+            (ring_0:(B)ring->B) (r':(B)ring) =
+            (ring_1:(B)ring->B) (r':(B)ring) [12]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),3,9,11;
+        (ring_0:(B)ring->B) (r':(B)ring) IN
+        (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+        ==> {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+            {(ring_0:(B)ring->B) (r':(B)ring)} /\
+            (ring_0:(B)ring->B) (r':(B)ring) =
+            (ring_1:(B)ring->B) (r':(B)ring) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "r':B ring") RING_1)),3,9,11,12;
+        {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+        {(ring_0:(B)ring->B) (r':(B)ring)} /\
+        (ring_0:(B)ring->B) (r':(B)ring) =
+        (ring_1:(B)ring->B) (r':(B)ring) [14]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC (ISPEC (parse_term "r':B ring") RING_0)),3,9,11,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ASM_SIMP_TAC
+  [RING_0; RING_1; RING_ADD; RING_MUL; RING_ADD_LZERO; RING_MUL_LZERO]),3,9,11,14;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) ASSUME_TAC
+     (MATCH_MP
+        (SET_RULE (parse_term "IMAGE f s = {a} ==> !x. x IN s ==> f x = a"))))),3,9,8,10;
+    (ring_carrier:(B)ring->B->bool) (r':(B)ring) =
+    {(ring_0:(B)ring->B) (r':(B)ring)} /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+    {(ring_0:(B)ring->B) (r':(B)ring)}
+    ==> {(ring_0:(B)ring->B) (r':(B)ring)} SUBSET
+    {(ring_0:(B)ring->B) (r':(B)ring)} /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A))) [15]
+      by MIZ3_HOL_BRANCHES [""] 1 (STRIP_TAC),3,7;
+    (trivial_ring:(B)ring->bool) (r':(B)ring) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+    {(ring_0:(B)ring->B) (r':(B)ring)}
+    ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) [16]
+      by MIZ3_HOL_BRANCHES [""] 1 (SIMP_TAC [trivial_ring; RING_HOMOMORPHISM]),3,15;
+  qed by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),3,6,16;
+qed
+  by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [trivial_ring]),2;
+|miz}));;
 
-let RING_MONOMORPHISM_FROM_TRIVIAL_RING = prove
+let RING_MONOMORPHISM_FROM_TRIVIAL_RING = Miz3_inline.prove
  (`!(f:A->B) r r'.
         trivial_ring r
         ==> (ring_monomorphism (r,r') f <=> ring_homomorphism (r,r') f)`,
-  REWRITE_TAC[ring_monomorphism; trivial_ring] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6333:4:RING_MONOMORPHISM_FROM_TRIVIAL_RING:0", {miz|!(f:A->B) r r'. (trivial_ring r
+==> (ring_monomorphism (r,r') f <=> ring_homomorphism (r,r') f)) by (REWRITE_TAC [ring_monomorphism; trivial_ring] THEN SET_TAC []);
+|miz}));;
 
-let RING_MONOMORPHISM_TO_TRIVIAL_RING = prove
+let RING_MONOMORPHISM_TO_TRIVIAL_RING = Miz3_inline.prove
  (`!(f:A->B) r r'.
         trivial_ring r'
         ==> (ring_monomorphism (r,r') f <=>
              ring_homomorphism (r,r') f /\ trivial_ring r)`,
-  SIMP_TAC[ring_monomorphism; trivial_ring; ring_homomorphism] THEN
-  REPEAT GEN_TAC THEN MP_TAC(ISPEC `r:A ring` RING_0) THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6339:4:RING_MONOMORPHISM_TO_TRIVIAL_RING:0", {miz|!(f:A->B) r r'. (trivial_ring r'
+==> (ring_monomorphism (r,r') f <=>
+     ring_homomorphism (r,r') f /\ trivial_ring r))
+proof
+  forall (f :A->B) r r'.
+      ring_carrier r' = {ring_0 r'}
+      ==> ((IMAGE (f :A->B) (ring_carrier r) SUBSET {ring_0 r'} /\
+            (f :A->B) (ring_0 r) = ring_0 r' /\
+            (f :A->B) (ring_1 r) = ring_1 r' /\
+            (forall x.
+                 x IN ring_carrier r
+                 ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_add r x y) =
+                     ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_mul r x y) =
+                     ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+           (forall x y.
+                x IN ring_carrier r /\
+                y IN ring_carrier r /\
+                (f :A->B) x = (f :A->B) y
+                ==> x = y) <=>
+           (IMAGE (f :A->B) (ring_carrier r) SUBSET {ring_0 r'} /\
+            (f :A->B) (ring_0 r) = ring_0 r' /\
+            (f :A->B) (ring_1 r) = ring_1 r' /\
+            (forall x.
+                 x IN ring_carrier r
+                 ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_add r x y) =
+                     ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_mul r x y) =
+                     ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+           ring_carrier r = {ring_0 r}) [sufficient]
+  proof
+    let f be A->B;
+    let r be (A)ring;
+    let r' be (B)ring;
+  qed by (MP_TAC (ISPEC `r:A ring` RING_0) THEN SET_TAC []);
+qed by SIMP_TAC [ring_monomorphism; trivial_ring; ring_homomorphism], sufficient;
+|miz}));;
 
-let RING_EPIMORPHISM_FROM_TRIVIAL_RING = prove
+let RING_EPIMORPHISM_FROM_TRIVIAL_RING = Miz3_inline.prove
  (`!(f:A->B) r r'.
         trivial_ring r
         ==> (ring_epimorphism (r,r') f <=>
              ring_homomorphism (r,r') f /\ trivial_ring r')`,
-  SIMP_TAC[ring_epimorphism; trivial_ring; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6347:4:RING_EPIMORPHISM_FROM_TRIVIAL_RING:0", {miz|!(f:A->B) r r'. (trivial_ring r
+==> (ring_epimorphism (r,r') f <=>
+     ring_homomorphism (r,r') f /\ trivial_ring r')) by (SIMP_TAC [ring_epimorphism; trivial_ring; ring_homomorphism] THEN SET_TAC []);
+|miz}));;
 
-let RING_EPIMORPHISM_TO_TRIVIAL_RING = prove
+let RING_EPIMORPHISM_TO_TRIVIAL_RING = Miz3_inline.prove
  (`!(f:A->B) r r'.
         trivial_ring r'
         ==> (ring_epimorphism (r,r') f <=>
              ring_homomorphism (r,r') f)`,
-  REWRITE_TAC[ring_epimorphism; trivial_ring; ring_homomorphism] THEN
-  REPEAT GEN_TAC THEN
-  MAP_EVERY(MP_TAC o C ISPEC RING_0) [`r:A ring`; `r':B ring`] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6355:4:RING_EPIMORPHISM_TO_TRIVIAL_RING:0", {miz|!(f:A->B) r r'. (trivial_ring r'
+==> (ring_epimorphism (r,r') f <=> ring_homomorphism (r,r') f))
+proof
+  forall (f :A->B) r r'.
+      ring_carrier r' = {ring_0 r'}
+      ==> ((IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+            (f :A->B) (ring_0 r) = ring_0 r' /\
+            (f :A->B) (ring_1 r) = ring_1 r' /\
+            (forall x.
+                 x IN ring_carrier r
+                 ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_add r x y) =
+                     ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+            (forall x y.
+                 x IN ring_carrier r /\ y IN ring_carrier r
+                 ==> (f :A->B) (ring_mul r x y) =
+                     ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+           IMAGE (f :A->B) (ring_carrier r) = ring_carrier r' <=>
+           IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+           (f :A->B) (ring_0 r) = ring_0 r' /\
+           (f :A->B) (ring_1 r) = ring_1 r' /\
+           (forall x.
+                x IN ring_carrier r
+                ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+           (forall x y.
+                x IN ring_carrier r /\ y IN ring_carrier r
+                ==> (f :A->B) (ring_add r x y) =
+                    ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+           (forall x y.
+                x IN ring_carrier r /\ y IN ring_carrier r
+                ==> (f :A->B) (ring_mul r x y) =
+                    ring_mul r' ((f :A->B) x) ((f :A->B) y))) [sufficient]
+  proof
+    let f be A->B;
+    let r be (A)ring;
+    let r' be (B)ring;
+  qed by (MAP_EVERY ((o) MP_TAC (C ISPEC RING_0))
+    [`r:A ring`; `r':B ring`] THEN SET_TAC []);
+qed by REWRITE_TAC [ring_epimorphism; trivial_ring; ring_homomorphism], sufficient;
+|miz}));;
 
-let TRIVIAL_RING_MONOMORPHIC_PREIMAGE = prove
+let TRIVIAL_RING_MONOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_monomorphism (r,r') f /\ trivial_ring r' ==> trivial_ring r`,
-  MESON_TAC[RING_MONOMORPHISM_TO_TRIVIAL_RING]);;
+  ("@binding:Library/ringtheory.ml:6365:4:TRIVIAL_RING_MONOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f /\ trivial_ring r' ==> trivial_ring r) by MESON_TAC [RING_MONOMORPHISM_TO_TRIVIAL_RING];
+|miz}));;
 
-let TRIVIAL_RING_HOMOMORPHIC_IMAGE = prove
+let TRIVIAL_RING_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_homomorphism(r,r') f /\ trivial_ring r ==> trivial_ring r'`,
-  REWRITE_TAC[ring_homomorphism; TRIVIAL_RING_10] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6370:4:TRIVIAL_RING_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f /\ trivial_ring r ==> trivial_ring r') by (REWRITE_TAC [ring_homomorphism; TRIVIAL_RING_10] THEN MESON_TAC []);
+|miz}));;
 
-let TRIVIAL_RING_MONOMORPHIC_IMAGE_EQ = prove
+let TRIVIAL_RING_MONOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_monomorphism (r,r') f
         ==> (trivial_ring r <=> trivial_ring r')`,
-  MESON_TAC[TRIVIAL_RING_MONOMORPHIC_PREIMAGE;
-            TRIVIAL_RING_HOMOMORPHIC_IMAGE;
-            RING_MONOMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:6375:4:TRIVIAL_RING_MONOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f ==> (trivial_ring r <=> trivial_ring r')) by MESON_TAC
+  [TRIVIAL_RING_MONOMORPHIC_PREIMAGE;
+  TRIVIAL_RING_HOMOMORPHIC_IMAGE;
+  RING_MONOMORPHISM_IMP_HOMOMORPHISM];
+|miz}));;
 
-let RING_NILPOTENT_HOMOMORPHIC_IMAGE = prove
+let RING_NILPOTENT_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) a.
         ring_homomorphism (r,r') f /\ ring_nilpotent r a
         ==> ring_nilpotent r' (f a)`,
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  REWRITE_TAC[ring_nilpotent; RIGHT_AND_EXISTS_THM] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `n:num` THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN ASM SET_TAC[];
-    ASM_MESON_TAC[RING_HOMOMORPHISM_POW; RING_HOMOMORPHISM_0]]);;
+  ("@binding:Library/ringtheory.ml:6383:4:RING_NILPOTENT_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f a. (ring_homomorphism (r,r') f /\ ring_nilpotent r a
+==> ring_nilpotent r' (f a))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let a be A;
+  now [sufficient]
+    assume ring_homomorphism (r,r') f [hyp];
+    thus ring_nilpotent r a ==> ring_nilpotent r' (f a)
+    proof
+      forall n.
+          a IN ring_carrier r /\ ~(n = 0) /\ ring_pow r a n = ring_0 r
+          ==> f a IN ring_carrier r' /\
+              ~(n = 0) /\
+              ring_pow r' (f a) n = ring_0 r' [sufficient3]
+      proof
+        let n be num;
+        assume a IN ring_carrier r /\ ~(n = 0) /\ ring_pow r a n = ring_0 r [hyp2];
+        f a IN ring_carrier r' /\ ring_pow r' (f a) n = ring_0 r' [sufficient4]
+        proof
+          thus f a IN ring_carrier r'
+          proof
+            now [sufficient5]
+              assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+              f (ring_0 r) = ring_0 r' /\
+              f (ring_1 r) = ring_1 r' /\
+              (forall x.
+                   x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r
+                   ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp3];
+              thus f a IN ring_carrier r' by ASM SET_TAC [], hyp3, hyp2;
+            end;
+          qed by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), hyp, hyp2, sufficient5;
+          thus ring_pow r' (f a) n = ring_0 r' by ASM_MESON_TAC [RING_HOMOMORPHISM_POW; RING_HOMOMORPHISM_0], hyp, hyp2;
+        end;
+      qed by ASM_REWRITE_TAC [], hyp, hyp2, sufficient4;
+      (exists n.
+           a IN ring_carrier r /\ ~(n = 0) /\ ring_pow r a n = ring_0 r)
+      ==> (exists n.
+               f a IN ring_carrier r' /\
+               ~(n = 0) /\
+               ring_pow r' (f a) n = ring_0 r') [sufficient2] by MATCH_MP_TAC MONO_EXISTS, sufficient3;
+    qed by REWRITE_TAC [ring_nilpotent; RIGHT_AND_EXISTS_THM], sufficient2;
+  end;
+qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
+|miz}));;
 
-let RING_NILPOTENT_MONOMORPHIC_IMAGE_EQ = prove
+let RING_NILPOTENT_MONOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) a.
         ring_monomorphism(r,r') f /\ a IN ring_carrier r
         ==> (ring_nilpotent r' (f a) <=> ring_nilpotent r a)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_nilpotent] THEN BINOP_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[ring_monomorphism; ring_homomorphism]) THEN
-    ASM SET_TAC[];
-    FIRST_ASSUM(fun th ->
-        ASM_SIMP_TAC[GSYM(MATCH_MP RING_HOMOMORPHISM_POW
-          (MATCH_MP RING_MONOMORPHISM_IMP_HOMOMORPHISM th))]) THEN
-    ASM_MESON_TAC[RING_MONOMORPHISM_EQ_0; RING_POW]]);;
+  ("@binding:Library/ringtheory.ml:6394:4:RING_NILPOTENT_MONOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B) (a:A).
+    (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (ring_nilpotent:(B)ring->B->bool) (r':(B)ring) ((f:A->B) (a:A)) =
+        (ring_nilpotent:(A)ring->A->bool) (r:(A)ring) (a:A) [1]
+proof
+  !(r':(B)ring) (f:A->B) (r:(A)ring) (a:A).
+      (a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      ==> (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+          ((r:(A)ring),(r':(B)ring))
+          (f:A->B)
+      ==> (ring_nilpotent:(B)ring->B->bool) (r':(B)ring)
+          ((f:A->B) (a:A)) =
+          (ring_nilpotent:(A)ring->A->bool) (r:(A)ring) (a:A) [2]
+  proof
+    let r' be (B)ring;
+    let f be A->B;
+    let r be (A)ring;
+    let a be A;
+    assume (a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [3];
+    assume (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) [4];
+    (a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+    (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+    (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+        (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+        (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+        ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+        (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+        ((f:A->B) (y:A)))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) = (f:A->B) (y:A)
+    ==> (x:A) = (y:A))
+    ==> ((f:A->B) (a:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)) =
+    ((a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [5]
+    proof
+      assume (a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [6];
+      assume ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+              ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+              (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+              (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+              (ring_0:(B)ring->B) (r':(B)ring) /\
+              (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+              (ring_1:(B)ring->B) (r':(B)ring) /\
+              (!(x:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                       (ring_neg:(B)ring->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))) /\
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A))) /\
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A)))) /\
+             (!(x:A) (y:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (f:A->B) (x:A) = (f:A->B) (y:A)
+                  ==> (x:A) = (y:A)) [7];
+    qed by MIZ3_HOL_CONTEXT [""; ""] (ASM SET_TAC []),7,6;
+    ((f:A->B) (a:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)) =
+    ((a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)) [8]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ring_monomorphism; ring_homomorphism])),4,3,5;
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (f:A->B) ((ring_pow:(A)ring->A->num->A) (r:(A)ring) (a:A) (n:num)) =
+    (ring_0:(B)ring->B) (r':(B)ring)) =
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (ring_pow:(A)ring->A->num->A) (r:(A)ring) (a:A) (n:num) =
+    (ring_0:(A)ring->A) (r:(A)ring)) [9]
+      by MIZ3_HOL_CONTEXT [""; ""] (ASM_MESON_TAC [RING_MONOMORPHISM_EQ_0; RING_POW]),4,3;
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (ring_pow:(B)ring->B->num->B) (r':(B)ring) ((f:A->B) (a:A)) (n:num) =
+    (ring_0:(B)ring->B) (r':(B)ring)) =
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (ring_pow:(A)ring->A->num->A) (r:(A)ring) (a:A) (n:num) =
+    (ring_0:(A)ring->A) (r:(A)ring)) [10] by MIZ3_HOL_BRANCHES [""; ""] 1 (FIRST_ASSUM
+  (fun th ->
+     ASM_SIMP_TAC
+       [GSYM
+          (MATCH_MP RING_HOMOMORPHISM_POW
+             (MATCH_MP RING_MONOMORPHISM_IMP_HOMOMORPHISM th))])),4,3,9;
+    ((f:A->B) (a:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (ring_pow:(B)ring->B->num->B) (r':(B)ring) ((f:A->B) (a:A)) (n:num) =
+    (ring_0:(B)ring->B) (r':(B)ring))) =
+    ((a:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (?(n:num).
+    ~((n:num) = 0) /\
+    (ring_pow:(A)ring->A->num->A) (r:(A)ring) (a:A) (n:num) =
+    (ring_0:(A)ring->A) (r:(A)ring))) [11]
+      by MIZ3_HOL_BRANCHES [""; ""] 2 (BINOP_TAC),4,3,8,10;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ring_nilpotent]),4,3,11;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let RING_CHAR_MONOMORPHIC_IMAGE = prove
+let RING_CHAR_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f ==> ring_char r = ring_char r'`,
-  REWRITE_TAC[RING_CHAR_UNIQUE; GSYM RING_OF_NUM_EQ_0] THEN
-  MESON_TAC[RING_MONOMORPHISM_EQ_0; RING_HOMOMORPHISM_RING_OF_NUM;
-            RING_OF_NUM; ring_monomorphism]);;
+  ("@binding:Library/ringtheory.ml:6406:4:RING_CHAR_MONOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f ==> ring_char r = ring_char r')
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f
+      ==> (forall n.
+               ring_of_num (r :(A)ring) n = ring_0 (r :(A)ring) <=>
+               ring_of_num (r' :(B)ring) n = ring_0 (r' :(B)ring)) [sufficient] by MESON_TAC
+    [RING_MONOMORPHISM_EQ_0;
+    RING_HOMOMORPHISM_RING_OF_NUM;
+    RING_OF_NUM;
+    ring_monomorphism];
+qed by REWRITE_TAC [RING_CHAR_UNIQUE; GSYM RING_OF_NUM_EQ_0], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Relation of isomorphism.                                                  *)
@@ -33981,36 +38275,131 @@ parse_as_infix("isomorphic_ring",(12, "right"));;
 let isomorphic_ring = new_definition
  `r isomorphic_ring r' <=> ?f:A->B. ring_isomorphism (r,r') f`;;
 
-let RING_ISOMORPHISM_IMP_ISOMORPHIC = prove
+let RING_ISOMORPHISM_IMP_ISOMORPHIC = Miz3_inline.prove
  (`!r r' f:A->B. ring_isomorphism (r,r') f ==> r isomorphic_ring r'`,
-  REWRITE_TAC[isomorphic_ring] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6422:4:RING_ISOMORPHISM_IMP_ISOMORPHIC:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f ==> r isomorphic_ring r') by (REWRITE_TAC [isomorphic_ring] THEN MESON_TAC []);
+|miz}));;
 
-let ISOMORPHIC_RING_REFL = prove
+let ISOMORPHIC_RING_REFL = Miz3_inline.prove
  (`!r:A ring. r isomorphic_ring r`,
-  GEN_TAC THEN REWRITE_TAC[isomorphic_ring] THEN EXISTS_TAC `\x:A. x` THEN
-  REWRITE_TAC[RING_ISOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:6426:4:ISOMORPHIC_RING_REFL:0", {miz|!(r:(A)ring). (r isomorphic_ring r)
+proof
+  let r be (A)ring;
+  exists f. ring_isomorphism (r,r) f [sufficient]
+  proof
+    take \(x :A). (x :A);
+  qed by REWRITE_TAC [RING_ISOMORPHISM_ID];
+qed by REWRITE_TAC [isomorphic_ring], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_EQ = prove
+let ISOMORPHIC_RING_EQ = Miz3_inline.prove
  (`!r r':A ring. r = r' ==> r isomorphic_ring r'`,
-  MESON_TAC[ISOMORPHIC_RING_REFL]);;
+  ("@binding:Library/ringtheory.ml:6431:4:ISOMORPHIC_RING_EQ:0", {miz|!(r:(A)ring) r'. (r = r' ==> r isomorphic_ring r') by MESON_TAC [ISOMORPHIC_RING_REFL];
+|miz}));;
 
-let ISOMORPHIC_RING_SYM = prove
+let ISOMORPHIC_RING_SYM = Miz3_inline.prove
  (`!(r:A ring) (r':B ring). r isomorphic_ring r' <=> r' isomorphic_ring r`,
-  REWRITE_TAC[isomorphic_ring; ring_isomorphism] THEN
-  MESON_TAC[RING_ISOMORPHISMS_SYM]);;
+  ("@binding:Library/ringtheory.ml:6435:4:ISOMORPHIC_RING_SYM:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r' <=> r' isomorphic_ring r) by (REWRITE_TAC [isomorphic_ring; ring_isomorphism] THEN MESON_TAC [RING_ISOMORPHISMS_SYM]);
+|miz}));;
 
-let ISOMORPHIC_RING_TRANS = prove
+let ISOMORPHIC_RING_TRANS = Miz3_inline.prove
  (`!(r1:A ring) (r2:B ring) (r3:C ring).
         r1 isomorphic_ring r2 /\ r2 isomorphic_ring r3
         ==> r1 isomorphic_ring r3`,
-  REWRITE_TAC[isomorphic_ring] THEN MESON_TAC[RING_ISOMORPHISM_COMPOSE]);;
+  ("@binding:Library/ringtheory.ml:6440:4:ISOMORPHIC_RING_TRANS:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring). (r1 isomorphic_ring r2 /\ r2 isomorphic_ring r3
+==> r1 isomorphic_ring r3) by (REWRITE_TAC [isomorphic_ring] THEN MESON_TAC [RING_ISOMORPHISM_COMPOSE]);
+|miz}));;
 
-let ISOMORPHIC_RING_TRIVIALITY = prove
+let ISOMORPHIC_RING_TRIVIALITY = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r' ==> (trivial_ring r <=> trivial_ring r')`,
-  REWRITE_TAC[isomorphic_ring; TRIVIAL_RING; ring_isomorphism;
-              ring_isomorphisms; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6446:4:ISOMORPHIC_RING_TRIVIALITY:0", {miz|!(r:(A)ring) (r':(B)ring).
+    (r:(A)ring) isomorphic_ring (r':(B)ring)
+    ==> (trivial_ring:(A)ring->bool) (r:(A)ring) =
+        (trivial_ring:(B)ring->bool) (r':(B)ring) [1]
+proof
+  !(r:(A)ring) (r':(B)ring).
+      (?(f:A->B) (g:B->A).
+           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+            (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+            (ring_0:(B)ring->B) (r':(B)ring) /\
+            (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+            (ring_1:(B)ring->B) (r':(B)ring) /\
+            (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                     (ring_neg:(B)ring->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))) /\
+           ((IMAGE:(B->A)->(B->bool)->A->bool) (g:B->A)
+            ((ring_carrier:(B)ring->B->bool) (r':(B)ring)) SUBSET
+            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (g:B->A) ((ring_0:(B)ring->B) (r':(B)ring)) =
+            (ring_0:(A)ring->A) (r:(A)ring) /\
+            (g:B->A) ((ring_1:(B)ring->B) (r':(B)ring)) =
+            (ring_1:(A)ring->A) (r:(A)ring) /\
+            (!(x:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_neg:(B)ring->B->B) (r':(B)ring) (x:B)) =
+                     (ring_neg:(A)ring->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B))) /\
+            (!(x:B) (y:B).
+                 (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                 ==> (g:B->A)
+                     ((ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B)
+                     (y:B)) =
+                     (ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                     ((g:B->A) (x:B))
+                     ((g:B->A) (y:B)))) /\
+           (!(x:A).
+                (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                ==> (g:B->A) ((f:A->B) (x:A)) = (x:A)) /\
+           (!(y:B).
+                (y:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+                ==> (f:A->B) ((g:B->A) (y:B)) = (y:B)))
+      ==> (?(a:A).
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring) = {(a:A)}) =
+          (?(a:B).
+               (ring_carrier:(B)ring->B->bool) (r':(B)ring) = {(a:B)}) [2]
+    by SET_TAC [];
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC
+  [isomorphic_ring;
+  TRIVIAL_RING;
+  ring_isomorphism;
+  ring_isomorphisms;
+  ring_homomorphism]),2;
+|miz}));;
 
 let ISOMORPHIC_TO_TRIVIAL_RING = prove
  (`(!(r:A ring) (r':B ring).
@@ -34034,99 +38423,230 @@ let ISOMORPHIC_TO_TRIVIAL_RING = prove
   REWRITE_TAC[lemma] THEN ONCE_REWRITE_TAC[ISOMORPHIC_RING_SYM] THEN
   REWRITE_TAC[lemma]);;
 
-let ISOMORPHIC_TRIVIAL_RINGS = prove
+let ISOMORPHIC_TRIVIAL_RINGS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         trivial_ring r /\ trivial_ring r'
         ==> r isomorphic_ring r'`,
-  MESON_TAC[ISOMORPHIC_TO_TRIVIAL_RING]);;
+  ("@binding:Library/ringtheory.ml:6475:4:ISOMORPHIC_TRIVIAL_RINGS:0", {miz|!(r:(A)ring) (r':(B)ring). (trivial_ring r /\ trivial_ring r' ==> r isomorphic_ring r') by MESON_TAC [ISOMORPHIC_TO_TRIVIAL_RING];
+|miz}));;
 
-let ISOMORPHIC_RING_SINGLETON_RING = prove
+let ISOMORPHIC_RING_SINGLETON_RING = Miz3_inline.prove
  (`(!(r:A ring) (b:B).
         r isomorphic_ring singleton_ring b <=> trivial_ring r) /\
    (!a:A (r:B ring).
         singleton_ring a isomorphic_ring r <=> trivial_ring r)`,
-  MESON_TAC[ISOMORPHIC_TO_TRIVIAL_RING; TRIVIAL_RING_SINGLETON_RING]);;
+  ("@binding:Library/ringtheory.ml:6481:4:ISOMORPHIC_RING_SINGLETON_RING:0", {miz|(forall (r :(A)ring) (b :B).
+     (r :(A)ring) isomorphic_ring singleton_ring (b :B) <=>
+     trivial_ring (r :(A)ring)) /\
+(forall (a :A) (r :(B)ring).
+     singleton_ring (a :A) isomorphic_ring (r :(B)ring) <=>
+     trivial_ring (r :(B)ring)) by MESON_TAC [ISOMORPHIC_TO_TRIVIAL_RING; TRIVIAL_RING_SINGLETON_RING];
+|miz}));;
 
-let CARD_LE_RING_MONOMORPHIC_IMAGE = prove
+let CARD_LE_RING_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f ==> ring_carrier r <=_c ring_carrier r'`,
-  REWRITE_TAC[ring_monomorphism; le_c; ring_homomorphism] THEN
-  REPEAT STRIP_TAC THEN EXISTS_TAC `f:A->B` THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6488:4:CARD_LE_RING_MONOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f ==> ring_carrier r <=_c ring_carrier r')
+proof
+  forall r r' (f :A->B).
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      (forall x y.
+           x IN ring_carrier r /\
+           y IN ring_carrier r /\
+           (f :A->B) x = (f :A->B) y
+           ==> x = y)
+      ==> (exists (f :A->B).
+               (forall x.
+                    x IN ring_carrier r
+                    ==> (f :A->B) x IN ring_carrier r') /\
+               (forall x y.
+                    x IN ring_carrier r /\
+                    y IN ring_carrier r /\
+                    (f :A->B) x = (f :A->B) y
+                    ==> x = y)) [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [hyp];
+  qed by (EXISTS_TAC `f:A->B` THEN ASM SET_TAC []), hyp;
+qed by REWRITE_TAC [ring_monomorphism; le_c; ring_homomorphism], sufficient;
+|miz}));;
 
-let CARD_LE_RING_EPIMORPHIC_IMAGE = prove
+let CARD_LE_RING_EPIMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_epimorphism(r,r') f ==> ring_carrier r' <=_c ring_carrier r`,
-  REWRITE_TAC[ring_epimorphism; LE_C; ring_homomorphism] THEN
-  REPEAT STRIP_TAC THEN EXISTS_TAC `f:A->B` THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6494:4:CARD_LE_RING_EPIMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_epimorphism (r,r') f ==> ring_carrier r' <=_c ring_carrier r)
+proof
+  forall r r' (f :A->B).
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      IMAGE (f :A->B) (ring_carrier r) = ring_carrier r'
+      ==> (exists g.
+               forall x.
+                   x IN ring_carrier r'
+                   ==> (exists y. y IN ring_carrier r /\ g y = x)) [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    IMAGE f (ring_carrier r) = ring_carrier r' [hyp];
+    take f;
+  qed by ASM SET_TAC [], hyp;
+qed by REWRITE_TAC [ring_epimorphism; LE_C; ring_homomorphism], sufficient;
+|miz}));;
 
-let CARD_EQ_RING_ISOMORPHIC_IMAGE = prove
+let CARD_EQ_RING_ISOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_isomorphism(r,r') f ==> ring_carrier r =_c ring_carrier r'`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM; GSYM CARD_LE_ANTISYM] THEN
-  MESON_TAC[CARD_LE_RING_MONOMORPHIC_IMAGE; CARD_LE_RING_EPIMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6500:4:CARD_EQ_RING_ISOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f ==> ring_carrier r =_c ring_carrier r')
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_epimorphism ((r :(A)ring),(r' :(B)ring)) f
+      ==> ring_carrier (r :(A)ring) <=_c ring_carrier (r' :(B)ring) /\
+          ring_carrier (r' :(B)ring) <=_c ring_carrier (r :(A)ring) [sufficient] by MESON_TAC [CARD_LE_RING_MONOMORPHIC_IMAGE; CARD_LE_RING_EPIMORPHIC_IMAGE];
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM; GSYM CARD_LE_ANTISYM], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_CARD_EQ = prove
+let ISOMORPHIC_RING_CARD_EQ = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r' ==> ring_carrier r =_c ring_carrier r'`,
-  REWRITE_TAC[isomorphic_ring; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[CARD_EQ_RING_ISOMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6506:4:ISOMORPHIC_RING_CARD_EQ:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r' ==> ring_carrier r =_c ring_carrier r') by REWRITE_TAC [isomorphic_ring; LEFT_IMP_EXISTS_THM; CARD_EQ_RING_ISOMORPHIC_IMAGE];
+|miz}));;
 
-let ISOMORPHIC_RING_FINITENESS = prove
+let ISOMORPHIC_RING_FINITENESS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r'
         ==> (FINITE(ring_carrier r) <=> FINITE(ring_carrier r'))`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o MATCH_MP ISOMORPHIC_RING_CARD_EQ) THEN
-  REWRITE_TAC[CARD_FINITE_CONG]);;
+  ("@binding:Library/ringtheory.ml:6512:4:ISOMORPHIC_RING_FINITENESS:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r'
+==> (FINITE (ring_carrier r) <=> FINITE (ring_carrier r')))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP ISOMORPHIC_RING_CARD_EQ)) THEN REWRITE_TAC [CARD_FINITE_CONG]);
+|miz}));;
 
-let ISOMORPHIC_RING_INFINITENESS = prove
+let ISOMORPHIC_RING_INFINITENESS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r'
         ==> (INFINITE(ring_carrier r) <=> INFINITE(ring_carrier r'))`,
-  REWRITE_TAC[INFINITE; TAUT `(~p <=> ~q) <=> (p <=> q)`] THEN
-  REWRITE_TAC[ISOMORPHIC_RING_FINITENESS]);;
+  ("@binding:Library/ringtheory.ml:6520:4:ISOMORPHIC_RING_INFINITENESS:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r'
+==> (INFINITE (ring_carrier r) <=> INFINITE (ring_carrier r'))) by REWRITE_TAC [INFINITE; TAUT `(~p <=> ~q) <=> (p <=> q)`; ISOMORPHIC_RING_FINITENESS];
+|miz}));;
 
-let FINITE_RING_MONOMORPHIC_PREIMAGE = prove
+let FINITE_RING_MONOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f /\ FINITE(ring_carrier r')
         ==> FINITE(ring_carrier r)`,
-  MESON_TAC[CARD_LE_FINITE; CARD_LE_RING_MONOMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6527:4:FINITE_RING_MONOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f /\ FINITE (ring_carrier r')
+==> FINITE (ring_carrier r)) by MESON_TAC [CARD_LE_FINITE; CARD_LE_RING_MONOMORPHIC_IMAGE];
+|miz}));;
 
-let FINITE_RING_EPIMORPHIC_IMAGE = prove
+let FINITE_RING_EPIMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_epimorphism(r,r') f /\ FINITE(ring_carrier r)
         ==> FINITE(ring_carrier r')`,
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] CARD_LE_FINITE) THEN
-  ASM_MESON_TAC[CARD_LE_RING_EPIMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6533:4:FINITE_RING_EPIMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_epimorphism (r,r') f /\ FINITE (ring_carrier r)
+==> FINITE (ring_carrier r'))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  now [sufficient]
+    assume ring_epimorphism (r,r') f [hyp];
+    thus FINITE (ring_carrier r) ==> FINITE (ring_carrier r')
+    proof
+      ring_carrier r' <=_c ring_carrier r [sufficient2] by ASM_MESON_TAC [CARD_LE_RING_EPIMORPHIC_IMAGE], hyp;
+    qed by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] CARD_LE_FINITE), sufficient2;
+  end;
+qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
+|miz}));;
 
-let CARD_EQ_RING_MONOMORPHIC_IMAGE = prove
+let CARD_EQ_RING_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f
         ==> IMAGE f (ring_carrier r) =_c ring_carrier r`,
-  REWRITE_TAC[ring_monomorphism] THEN MESON_TAC[CARD_EQ_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6541:4:CARD_EQ_RING_MONOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f
+==> IMAGE f (ring_carrier r) =_c ring_carrier r) by (REWRITE_TAC [ring_monomorphism] THEN MESON_TAC [CARD_EQ_IMAGE]);
+|miz}));;
 
-let ISOMORPHIC_RING_SIZE = prove
+let ISOMORPHIC_RING_SIZE = Miz3_inline.prove
  (`!(r:A ring) (r':B ring) n.
         r isomorphic_ring r'
         ==> (ring_carrier r HAS_SIZE n <=> ring_carrier r' HAS_SIZE n)`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(MP_TAC o MATCH_MP ISOMORPHIC_RING_CARD_EQ) THEN
-  REWRITE_TAC[CARD_HAS_SIZE_CONG]);;
+  ("@binding:Library/ringtheory.ml:6547:4:ISOMORPHIC_RING_SIZE:0", {miz|!(r:(A)ring) (r':(B)ring) n. (r isomorphic_ring r'
+==> (ring_carrier r HAS_SIZE n <=> ring_carrier r' HAS_SIZE n))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let n be num;
+qed by (DISCH_THEN ((o) MP_TAC (MATCH_MP ISOMORPHIC_RING_CARD_EQ)) THEN REWRITE_TAC [CARD_HAS_SIZE_CONG]);
+|miz}));;
 
-let ISOMORPHIC_RING_CARD = prove
+let ISOMORPHIC_RING_CARD = Miz3_inline.prove
  (`!(G:A ring) (H:B ring).
         G isomorphic_ring H /\
         (FINITE(ring_carrier G) \/ FINITE(ring_carrier H))
         ==> CARD(ring_carrier G) = CARD(ring_carrier H)`,
-  MESON_TAC[ISOMORPHIC_RING_SIZE; HAS_SIZE;
-            ISOMORPHIC_RING_FINITENESS]);;
+  ("@binding:Library/ringtheory.ml:6555:4:ISOMORPHIC_RING_CARD:0", {miz|!(G:(A)ring) (H:(B)ring). (G isomorphic_ring H /\
+(FINITE (ring_carrier G) \/ FINITE (ring_carrier H))
+==> CARD (ring_carrier G) = CARD (ring_carrier H)) by MESON_TAC [ISOMORPHIC_RING_SIZE; HAS_SIZE; ISOMORPHIC_RING_FINITENESS];
+|miz}));;
 
-let ISOMORPHIC_RING_CHAR = prove
+let ISOMORPHIC_RING_CHAR = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r' ==> ring_char r = ring_char r'`,
-  REWRITE_TAC[isomorphic_ring] THEN
-  MESON_TAC[RING_ISOMORPHISM_IMP_MONOMORPHISM; RING_CHAR_MONOMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:6563:4:ISOMORPHIC_RING_CHAR:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r' ==> ring_char r = ring_char r') by (REWRITE_TAC [isomorphic_ring] THEN MESON_TAC [RING_ISOMORPHISM_IMP_MONOMORPHISM; RING_CHAR_MONOMORPHIC_IMAGE]);
+|miz}));;
 
 let ISOMORPHIC_TRANSPORT_OF_RING = prove
  (`!(f:A->B) r.
@@ -34178,28 +38698,92 @@ let ISOMORPHIC_TRANSPORT_OF_RING = prove
     ASM_SIMP_TAC[ring_homomorphism; RING_0; RING_1; SUBSET; FORALL_IN_IMAGE;
                  RING_NEG; RING_ADD; RING_MUL]]);;
 
-let ISOMORPHIC_COPY_OF_RING = prove
+let ISOMORPHIC_COPY_OF_RING = Miz3_inline.prove
  (`!(r:A ring) (s:B->bool).
         (?r'. ring_carrier r' = s /\ r isomorphic_ring r') <=>
         ring_carrier r =_c s`,
-  REPEAT GEN_TAC THEN EQ_TAC THENL
-   [MESON_TAC[ISOMORPHIC_RING_CARD_EQ; CARD_EQ_TRANS];
-    REWRITE_TAC[EQ_C_BIJECTIONS; LEFT_IMP_EXISTS_THM]] THEN
-  MAP_EVERY X_GEN_TAC [`f:A->B`; `g:B->A`] THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`f:A->B`; `r:A ring`] ISOMORPHIC_TRANSPORT_OF_RING) THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[]; MATCH_MP_TAC MONO_EXISTS] THEN
-  REWRITE_TAC[isomorphic_ring] THEN REPEAT STRIP_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[]] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[RING_ISOMORPHISM]) THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6619:4:ISOMORPHIC_COPY_OF_RING:0", {miz|!(r:(A)ring) (s:B->bool). ((exists r'. ring_carrier r' = s /\ r isomorphic_ring r') <=>
+ring_carrier r =_c s)
+proof
+  let r be (A)ring;
+  let s be B->bool;
+  (exists r'. ring_carrier r' = s /\ r isomorphic_ring r')
+  ==> ring_carrier r =_c s [forward] by MESON_TAC [ISOMORPHIC_RING_CARD_EQ; CARD_EQ_TRANS];
+  ring_carrier r =_c s
+  ==> (exists r'. ring_carrier r' = s /\ r isomorphic_ring r') [backward]
+  proof
+    forall f g.
+        (forall x. x IN ring_carrier r ==> f x IN s /\ g (f x) = x) /\
+        (forall y. y IN s ==> g y IN ring_carrier r /\ f (g y) = y)
+        ==> (exists r'. ring_carrier r' = s /\ r isomorphic_ring r') [sufficient]
+    proof
+      let f be A->B;
+      let g be B->A;
+      assume (forall x. x IN ring_carrier r ==> f x IN s /\ g (f x) = x) /\
+      (forall y. y IN s ==> g y IN ring_carrier r /\ f (g y) = y) [hyp];
+      forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y [first] by ASM_MESON_TAC [], hyp;
+      (exists r'. ring_isomorphism (r,r') f)
+      ==> (exists r'. ring_carrier r' = s /\ r isomorphic_ring r') [second]
+      proof
+        now [first2]
+          let r' be (B)ring;
+          assume ring_isomorphism (r,r') f [hyp2];
+          thus ring_carrier r' = s
+          proof
+            now [sufficient5]
+              assume ring_homomorphism (r,r') f /\
+              IMAGE f (ring_carrier r) = ring_carrier r' /\
+              (forall x y.
+                   x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [hyp3];
+              thus ring_carrier r' = s by ASM SET_TAC [], hyp, hyp3;
+            end;
+          qed by RULE_ASSUM_TAC (REWRITE_RULE [RING_ISOMORPHISM]), hyp, hyp2, sufficient5;
+        end;
+        now [second2]
+          let r' be (B)ring;
+          assume ring_isomorphism (r,r') f [hyp4];
+          thus exists f. ring_isomorphism (r,r') f by ASM_MESON_TAC [], hyp, hyp4;
+        end;
+        forall r'.
+            ring_isomorphism (r,r') f
+            ==> ring_carrier r' = s /\ (exists f. ring_isomorphism (r,r') f) [sufficient4] by REPEAT STRIP_TAC, hyp, first2, second2;
+        forall r'.
+            ring_isomorphism (r,r') f
+            ==> ring_carrier r' = s /\ r isomorphic_ring r' [sufficient3] by REWRITE_TAC [isomorphic_ring], sufficient4;
+      qed by MATCH_MP_TAC MONO_EXISTS, sufficient3;
+      ((forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)
+       ==> (exists r'. ring_isomorphism (r,r') f))
+      ==> (exists r'. ring_carrier r' = s /\ r isomorphic_ring r') [sufficient2] by ANTS_TAC, hyp, first, second;
+    qed by MP_TAC
+      (ISPECL [`f:A->B`; `r:A ring`]
+         ISOMORPHIC_TRANSPORT_OF_RING), hyp, sufficient2;
+  qed by REWRITE_TAC [EQ_C_BIJECTIONS; LEFT_IMP_EXISTS_THM], sufficient;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let ISOMORPHIC_SUBCOPY_OF_RING = prove
+let ISOMORPHIC_SUBCOPY_OF_RING = Miz3_inline.prove
  (`!(r:A ring) (s:B->bool).
         ring_carrier r <=_c s
         ==> ?r':B ring. ring_carrier r' SUBSET s /\ r isomorphic_ring r'`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[CARD_LE_EQ_SUBSET] THEN
-  DISCH_THEN(X_CHOOSE_THEN `u:B->bool` STRIP_ASSUME_TAC) THEN
-  MP_TAC(ISPECL [`r:A ring`; `u:B->bool`] ISOMORPHIC_COPY_OF_RING) THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6633:4:ISOMORPHIC_SUBCOPY_OF_RING:0", {miz|!(r:(A)ring) (s:B->bool). (ring_carrier r <=_c s
+==> (exists r'. ring_carrier r' SUBSET s /\ r isomorphic_ring r'))
+proof
+  let r be (A)ring;
+  let s be B->bool;
+  now [sufficient2]
+    let u be B->bool;
+    assume u SUBSET s [hyp];
+    assume ring_carrier r =_c u [hyp2];
+    thus exists r'. ring_carrier r' SUBSET s /\ r isomorphic_ring r' by (MP_TAC
+      (ISPECL [`r:A ring`; `u:B->bool`]
+         ISOMORPHIC_COPY_OF_RING) THEN ASM_MESON_TAC []), hyp, hyp2;
+  end;
+  (exists u. u SUBSET s /\ ring_carrier r =_c u)
+  ==> (exists r'. ring_carrier r' SUBSET s /\ r isomorphic_ring r') [sufficient] by DISCH_THEN (X_CHOOSE_THEN `u:B->bool` STRIP_ASSUME_TAC), sufficient2;
+qed by REWRITE_TAC [CARD_LE_EQ_SUBSET], sufficient;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Kernels and images of homomorphisms.                                      *)
@@ -34212,87 +38796,445 @@ let ring_kernel = new_definition
 let ring_image = new_definition
  `ring_image (r:A ring,r':B ring) (f:A->B) = IMAGE f (ring_carrier r)`;;
 
-let RING_KERNEL_0 = prove
+let RING_KERNEL_0 = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f
         ==> ring_0 r IN ring_kernel (r,r') f`,
-  SIMP_TAC[ring_homomorphism; ring_kernel; IN_ELIM_THM; RING_0]);;
+  ("@binding:Library/ringtheory.ml:6653:4:RING_KERNEL_0:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f ==> ring_0 r IN ring_kernel (r,r') f) by SIMP_TAC [ring_homomorphism; ring_kernel; IN_ELIM_THM; RING_0];
+|miz}));;
 
-let RING_KERNEL_NONEMPTY = prove
+let RING_KERNEL_NONEMPTY = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f ==> ~(ring_kernel (r,r') f = {})`,
-  MESON_TAC[RING_KERNEL_0; NOT_IN_EMPTY]);;
+  ("@binding:Library/ringtheory.ml:6659:4:RING_KERNEL_NONEMPTY:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f ==> ~(ring_kernel (r,r') f = {})) by MESON_TAC [RING_KERNEL_0; NOT_IN_EMPTY];
+|miz}));;
 
-let RING_KERNEL_SUBSET_CARRIER = prove
+let RING_KERNEL_SUBSET_CARRIER = Miz3_inline.prove
  (`!r r' (f:A->B). ring_kernel (r,r') f SUBSET ring_carrier r`,
-  REWRITE_TAC[ring_kernel; SUBSET_RESTRICT]);;
+  ("@binding:Library/ringtheory.ml:6664:4:RING_KERNEL_SUBSET_CARRIER:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_kernel (r,r') f SUBSET ring_carrier r) by REWRITE_TAC [ring_kernel; SUBSET_RESTRICT];
+|miz}));;
 
-let RING_MONOMORPHISM = prove
+let RING_MONOMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f <=>
         ring_homomorphism(r,r') f /\
         ring_kernel (r,r') f = {ring_0 r}`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_monomorphism] THEN
-  REWRITE_TAC[TAUT `(p /\ q <=> p /\ r) <=> p ==> (q <=> r)`] THEN
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE] THEN
-  REPEAT STRIP_TAC THEN REWRITE_TAC[GSYM SUBSET_ANTISYM_EQ; SING_SUBSET] THEN
-  ASM_REWRITE_TAC[SUBSET; IN_SING; ring_kernel; IN_ELIM_THM; RING_0] THEN
-  EQ_TAC THEN DISCH_TAC THENL
-   [X_GEN_TAC `x:A` THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`x:A`; `ring_0 r:A`]) THEN
-    ASM_SIMP_TAC[RING_0];
-    MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `ring_sub r x y:A`) THEN
-    ASM_SIMP_TAC[ring_sub; RING_ADD; RING_NEG] THEN
-    REWRITE_TAC[GSYM ring_sub] THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) RING_SUB_EQ_0 o
-      rand o lhand o snd) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-    DISCH_THEN MATCH_MP_TAC THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) RING_SUB_EQ_0 o snd) THEN
-    ASM_SIMP_TAC[]]);;
+  ("@binding:Library/ringtheory.ml:6668:4:RING_MONOMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B).
+    (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+     ((r:(A)ring),(r':(B)ring))
+     (f:A->B) /\
+     (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+     ((r:(A)ring),(r':(B)ring))
+     (f:A->B) =
+     {(ring_0:(A)ring->A) (r:(A)ring)}) [1]
+proof
+  !(r':(B)ring) (f:A->B) (r:(A)ring).
+      (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B) =
+      ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+       ((r:(A)ring),(r':(B)ring))
+       (f:A->B) /\
+       (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+       ((r:(A)ring),(r':(B)ring))
+       (f:A->B) =
+       {(ring_0:(A)ring->A) (r:(A)ring)}) [2]
+  proof
+    let r' be (B)ring;
+    let f be A->B;
+    let r be (A)ring;
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A)))
+    ==> (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+       (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+       ((f:A->B) (y:A)))
+    ==> (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+       (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A)))
+    ==> (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+    (ring_1:(B)ring->B) (r':(B)ring)
+    ==> (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+    (ring_0:(B)ring->B) (r':(B)ring)
+    ==> (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) (x:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring))
+    ==> (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) = (f:A->B) (y:A)
+    ==> (x:A) = (y:A)) =
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    {(ring_0:(A)ring->A) (r:(A)ring)} [3]
+    proof
+      assume !(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)) [4];
+      assume !(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)) [5];
+      assume !(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                     (ring_neg:(B)ring->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A)) [6];
+      assume (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+             (ring_1:(B)ring->B) (r':(B)ring) [7];
+      assume (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+             (ring_0:(B)ring->B) (r':(B)ring) [8];
+      assume !(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B) (x:A) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring) [9];
+      (!(x:A) (y:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (f:A->B) (x:A) = (f:A->B) (y:A)
+           ==> (x:A) = (y:A))
+      ==> (!(x:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+               ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring)) [10]
+      proof
+        assume !(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (f:A->B) (x:A) = (f:A->B) (y:A)
+                   ==> (x:A) = (y:A) [11];
+        !(x:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+            ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring) [12]
+        proof
+          let x be A;
+          (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring) [13]
+          proof
+            assume (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring) [14];
+            assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [15];
+            ((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (ring_0:(A)ring->A) (r:(A)ring) IN
+             (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (f:A->B) (x:A) =
+             (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring))
+             ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring) [16]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_0]),9,8,7,6,5,4,15,14;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "ring_0 r:A"]))),9,8,7,6,5,4,11,15,14,16;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,11,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x:A")),9,8,7,6,5,4,11,12;
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+           ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring))
+      ==> (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (f:A->B) (x:A) = (f:A->B) (y:A)
+               ==> (x:A) = (y:A)) [17]
+      proof
+        assume !(x:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+                   ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring) [18];
+        !(x:A) (y:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (x:A) = (f:A->B) (y:A)
+            ==> (x:A) = (y:A) [19]
+        proof
+          let x y be A;
+          (f:A->B) (x:A) = (f:A->B) (y:A)
+          ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (x:A) = (y:A) [20]
+          proof
+            assume (f:A->B) (x:A) = (f:A->B) (y:A) [21];
+            assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [22];
+            assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [23];
+            ((f:A->B) (y:A) IN
+             (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+             (f:A->B) (y:A) IN
+             (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+             ==> ((ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                  ((f:A->B) (y:A))
+                  ((f:A->B) (y:A)) =
+                  (ring_0:(B)ring->B) (r':(B)ring)) =
+                 (f:A->B) (y:A) =
+                 (f:A->B) (y:A))
+            ==> (ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                ((f:A->B) (y:A))
+                ((f:A->B) (y:A)) =
+                (ring_0:(B)ring->B) (r':(B)ring) [24]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),9,8,7,6,5,4,23,22,21;
+            (ring_sub:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (y:A))
+            ((f:A->B) (y:A)) =
+            (ring_0:(B)ring->B) (r':(B)ring) [25]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) RING_SUB_EQ_0)) snd)),9,8,7,6,5,4,23,22,21,24;
+            ((ring_sub:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (y:A))
+             ((f:A->B) (y:A)) =
+             (ring_0:(B)ring->B) (r':(B)ring)
+             ==> (x:A) = (y:A))
+            ==> (x:A) = (y:A) [26]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),9,8,7,6,5,4,23,22,21,25;
+            ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+             (ring_0:(A)ring->A) (r:(A)ring)) =
+            (x:A) =
+            (y:A)
+            ==> ((ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (y:A))
+                 ((f:A->B) (y:A)) =
+                 (ring_0:(B)ring->B) (r':(B)ring)
+                 ==> (ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A) =
+                     (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (y:A) [27]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),9,8,7,6,5,4,23,22,21,26;
+            ((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+             ==> ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+                  (ring_0:(A)ring->A) (r:(A)ring)) =
+                 (x:A) =
+                 (y:A))
+            ==> ((ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (y:A))
+                 ((f:A->B) (y:A)) =
+                 (ring_0:(B)ring->B) (r':(B)ring)
+                 ==> (ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A) =
+                     (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (y:A) [28]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,23,22,21,27;
+            ((ring_sub:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (y:A))
+             ((f:A->B) (y:A)) =
+             (ring_0:(B)ring->B) (r':(B)ring)
+             ==> (ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+                 (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (y:A) [29] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o)
+     ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) RING_SUB_EQ_0)) rand)
+        lhand) snd)),9,8,7,6,5,4,23,22,21,28;
+            ((ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (y:A))
+             ((ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (y:A))) =
+             (ring_0:(B)ring->B) (r':(B)ring)
+             ==> (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                 ((ring_neg:(A)ring->A->A) (r:(A)ring) (y:A)) =
+                 (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (y:A) [30]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM ring_sub]),9,8,7,6,5,4,23,22,21,29;
+            ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) IN
+             (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+             (f:A->B)
+             ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+             (ring_0:(B)ring->B) (r':(B)ring)
+             ==> (ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) =
+                 (ring_0:(A)ring->A) (r:(A)ring))
+            ==> (x:A) = (y:A) [31]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ring_sub; RING_ADD; RING_NEG]),9,8,7,6,5,4,23,22,21,30;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "ring_sub r x y:A")))),9,8,7,6,5,4,18,23,22,21,31;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,18,20;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "x:A"; parse_term "y:A"]),9,8,7,6,5,4,18,19;
+      (!(x:A) (y:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (f:A->B) (x:A) = (f:A->B) (y:A)
+           ==> (x:A) = (y:A)) =
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)
+           ==> (x:A) = (ring_0:(A)ring->A) (r:(A)ring)) [32]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (EQ_TAC),9,8,7,6,5,4,10,17;
+      (!(x:A) (y:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+           (f:A->B) (x:A) = (f:A->B) (y:A)
+           ==> (x:A) = (y:A)) =
+      ((ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+       ((r:(A)ring),(r':(B)ring))
+       (f:A->B) SUBSET
+       {(ring_0:(A)ring->A) (r:(A)ring)} /\
+       (ring_0:(A)ring->A) (r:(A)ring) IN
+       (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+       ((r:(A)ring),(r':(B)ring))
+       (f:A->B)) [33]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; IN_SING; ring_kernel; IN_ELIM_THM; RING_0]),9,8,7,6,5,4,32;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ; SING_SUBSET]),9,8,7,6,5,4,33;
+    (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) (x:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+    (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) = (ring_0:(B)ring->B) (r':(B)ring) /\
+    (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) = (ring_1:(B)ring->B) (r':(B)ring) /\
+    (!(x:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+    (ring_neg:(B)ring->B->B) (r':(B)ring) ((f:A->B) (x:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_add:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A))) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (f:A->B) ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+    ((f:A->B) (y:A)))
+    ==> (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) = (f:A->B) (y:A)
+    ==> (x:A) = (y:A)) =
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    {(ring_0:(A)ring->A) (r:(A)ring)} [34]
+      by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),3;
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) = (f:A->B) (y:A)
+    ==> (x:A) = (y:A)) =
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    {(ring_0:(A)ring->A) (r:(A)ring)} [35]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE]),34;
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (!(x:A) (y:A).
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) = (f:A->B) (y:A)
+    ==> (x:A) = (y:A))) =
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    {(ring_0:(A)ring->A) (r:(A)ring)}) [36]
+      by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [TAUT (parse_term "(p /\\ q <=> p /\\ r) <=> p ==> (q <=> r)")]),35;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_monomorphism]),36;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let RING_MONOMORPHISM_ALT = prove
+let RING_MONOMORPHISM_ALT = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f <=>
         ring_homomorphism(r,r') f /\
         !x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[RING_MONOMORPHISM; ring_kernel] THEN
-  MP_TAC(ISPEC `r:A ring` RING_0) THEN
-  REWRITE_TAC[ring_homomorphism] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6693:4:RING_MONOMORPHISM_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\
+(forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  ring_0 r IN ring_carrier r
+  ==> (ring_homomorphism (r,r') f /\
+       {x | x IN ring_carrier r /\ f x = ring_0 r'} = {ring_0 r} <=>
+       ring_homomorphism (r,r') f /\
+       (forall x.
+            x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r)) [sufficient2] by (REWRITE_TAC [ring_homomorphism] THEN SET_TAC []);
+  ring_homomorphism (r,r') f /\
+  {x | x IN ring_carrier r /\ f x = ring_0 r'} = {ring_0 r} <=>
+  ring_homomorphism (r,r') f /\
+  (forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r) [sufficient] by MP_TAC (ISPEC `r:A ring` RING_0), sufficient2;
+qed by REWRITE_TAC [RING_MONOMORPHISM; ring_kernel], sufficient;
+|miz}));;
 
-let RING_MONOMORPHISM_ALT_EQ = prove
+let RING_MONOMORPHISM_ALT_EQ = Miz3_inline.prove
  (`!r r' f:A->B.
         ring_monomorphism (r,r') f <=>
         ring_homomorphism (r,r') f /\
         !x. x IN ring_carrier r ==> (f x = ring_0 r' <=> x = ring_0 r)`,
-  MESON_TAC[RING_MONOMORPHISM_ALT; ring_homomorphism]);;
+  ("@binding:Library/ringtheory.ml:6702:4:RING_MONOMORPHISM_ALT_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B).
+    (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) =
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+     ((r:(A)ring),(r':(B)ring))
+     (f:A->B) /\
+     (!(x:A).
+          (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> ((f:A->B) (x:A) = (ring_0:(B)ring->B) (r':(B)ring)) =
+              (x:A) =
+              (ring_0:(A)ring->A) (r:(A)ring))) [1] by MESON_TAC [RING_MONOMORPHISM_ALT; ring_homomorphism];
+|miz}));;
 
-let RING_EPIMORPHISM = prove
+let RING_EPIMORPHISM = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_epimorphism(r,r') f <=>
         ring_homomorphism(r,r') f /\
         ring_image (r,r') f = ring_carrier r'`,
-  REWRITE_TAC[ring_epimorphism; ring_image] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6709:4:RING_EPIMORPHISM:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_epimorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\ ring_image (r,r') f = ring_carrier r') by REWRITE_TAC [ring_epimorphism; ring_image];
+|miz}));;
 
-let RING_EPIMORPHISM_ALT = prove
+let RING_EPIMORPHISM_ALT = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_epimorphism(r,r') f <=>
         ring_homomorphism(r,r') f /\
         ring_carrier r' SUBSET ring_image (r,r') f`,
-  REWRITE_TAC[RING_EPIMORPHISM; ring_homomorphism; ring_image] THEN
-  MESON_TAC[SUBSET_ANTISYM_EQ]);;
+  ("@binding:Library/ringtheory.ml:6716:4:RING_EPIMORPHISM_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_epimorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\
+ring_carrier r' SUBSET ring_image (r,r') f) by (REWRITE_TAC [RING_EPIMORPHISM; ring_homomorphism; ring_image] THEN MESON_TAC [SUBSET_ANTISYM_EQ]);
+|miz}));;
 
-let RING_ISOMORPHISM_RING_KERNEL_RING_IMAGE = prove
+let RING_ISOMORPHISM_RING_KERNEL_RING_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_isomorphism (r,r') f <=>
         ring_homomorphism(r,r') f /\
         ring_kernel (r,r') f = {ring_0 r} /\
         ring_image (r,r') f = ring_carrier r'`,
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[RING_MONOMORPHISM; RING_EPIMORPHISM] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6724:4:RING_ISOMORPHISM_RING_KERNEL_RING_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+ring_homomorphism (r,r') f /\
+ring_kernel (r,r') f = {ring_0 r} /\
+ring_image (r,r') f = ring_carrier r')
+proof
+  forall (r :(A)ring) (r' :(B)ring) f.
+      ring_monomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_epimorphism ((r :(A)ring),(r' :(B)ring)) f <=>
+      ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      ring_kernel ((r :(A)ring),(r' :(B)ring)) f = {ring_0 (r :(A)ring)} /\
+      ring_image ((r :(A)ring),(r' :(B)ring)) f =
+      ring_carrier (r' :(B)ring) [sufficient] by (REWRITE_TAC [RING_MONOMORPHISM; RING_EPIMORPHISM] THEN MESON_TAC []);
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_ALT = prove
+let RING_ISOMORPHISM_ALT = Miz3_inline.prove
  (`!r r' (f:A->B).
       ring_isomorphism (r,r') f <=>
       IMAGE f (ring_carrier r) = ring_carrier r' /\
@@ -34302,191 +39244,1076 @@ let RING_ISOMORPHISM_ALT = prove
       (!x y. x IN ring_carrier r /\ y IN ring_carrier r
              ==> f(ring_mul r x y) = ring_mul r' (f x) (f y)) /\
       (!x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r)`,
-  REPEAT GEN_TAC THEN ASM_CASES_TAC `ring_homomorphism (r,r') (f:A->B)` THENL
-   [ALL_TAC;
-    ASM_REWRITE_TAC[RING_ISOMORPHISM] THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE RAND_CONV [RING_HOMOMORPHISM]) THEN
-    MESON_TAC[SUBSET_REFL]] THEN
-  ASM_REWRITE_TAC[RING_ISOMORPHISM_RING_KERNEL_RING_IMAGE;
-                  ring_kernel; ring_image] THEN
-  RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN
-  MP_TAC(ISPEC `r:A ring` RING_0) THEN ASM SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6733:4:RING_ISOMORPHISM_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_isomorphism (r,r') f <=>
+IMAGE f (ring_carrier r) = ring_carrier r' /\
+f (ring_1 r) = ring_1 r' /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r
+     ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+(forall x y.
+     x IN ring_carrier r /\ y IN ring_carrier r
+     ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) /\
+(forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  cases;
+  suppose ring_homomorphism (r,r') f [case_hyp];
+    now [sufficient2]
+      assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      f (ring_0 r) = ring_0 r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp];
+      thus {x | x IN ring_carrier r /\ f x = ring_0 r'} = {ring_0 r} /\
+      IMAGE f (ring_carrier r) = ring_carrier r' <=>
+      IMAGE f (ring_carrier r) = ring_carrier r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) /\
+      (forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r) by (MP_TAC (ISPEC `r:A ring` RING_0) THEN ASM SET_TAC []), hyp;
+    end;
+    {x | x IN ring_carrier r /\ f x = ring_0 r'} = {ring_0 r} /\
+    IMAGE f (ring_carrier r) = ring_carrier r' <=>
+    IMAGE f (ring_carrier r) = ring_carrier r' /\
+    f (ring_1 r) = ring_1 r' /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) /\
+    (forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r) [sufficient] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), case_hyp, sufficient2;
+  qed by ASM_REWRITE_TAC
+    [RING_ISOMORPHISM_RING_KERNEL_RING_IMAGE; ring_kernel; ring_image], case_hyp, sufficient;
+  suppose ~ring_homomorphism (r,r') f [case_hyp2];
+    ~(IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)))
+    ==> ~(IMAGE f (ring_carrier r) = ring_carrier r' /\
+          f (ring_1 r) = ring_1 r' /\
+          (forall x y.
+               x IN ring_carrier r /\ y IN ring_carrier r
+               ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+          (forall x y.
+               x IN ring_carrier r /\ y IN ring_carrier r
+               ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) /\
+          (forall x.
+               x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r)) [sufficient4] by MESON_TAC [SUBSET_REFL];
+    ~(IMAGE f (ring_carrier r) = ring_carrier r' /\
+      f (ring_1 r) = ring_1 r' /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) /\
+      (forall x. x IN ring_carrier r /\ f x = ring_0 r' ==> x = ring_0 r)) [sufficient3] by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE RAND_CONV [RING_HOMOMORPHISM])), case_hyp2, sufficient4;
+  qed by ASM_REWRITE_TAC [RING_ISOMORPHISM], case_hyp2, sufficient3;
+end;
+|miz}));;
 
-let CARD_EQ_RING_IMAGE_KERNEL = prove
+let CARD_EQ_RING_IMAGE_KERNEL = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f
         ==> ring_image(r,r') f *_c ring_kernel(r,r') f =_c ring_carrier r`,
-  REWRITE_TAC[ring_homomorphism; ring_image; SUBSET; FORALL_IN_IMAGE] THEN
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC CARD_EQ_IMAGE_MUL_FIBRES THEN
-  X_GEN_TAC `x:A` THEN DISCH_TAC THEN TRANS_TAC CARD_EQ_TRANS
-   `IMAGE (ring_add r x) (ring_kernel(r,r') (f:A->B))` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC CARD_EQ_REFL_IMP;
-    MATCH_MP_TAC CARD_EQ_IMAGE THEN REWRITE_TAC[ring_kernel; IN_ELIM_THM] THEN
-    ASM_MESON_TAC[RING_ADD_LCANCEL_IMP]] THEN
-  MATCH_MP_TAC(SET_RULE
-   `!g. IMAGE f s SUBSET t /\ IMAGE g t SUBSET s /\ (!y. y IN t ==> f(g y) = y)
-        ==> t = IMAGE f s`) THEN
-  EXISTS_TAC `ring_add r (ring_neg r x:A)` THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; ring_kernel] THEN
-  ASM_SIMP_TAC[RING_ADD; RING_NEG; RING_ADD_RZERO; RING_ADD_LZERO;
-               RING_ADD_LNEG; RING_ADD_ASSOC; RING_ADD_RNEG]);;
+  ("@binding:Library/ringtheory.ml:6753:4:CARD_EQ_RING_IMAGE_KERNEL:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f
+==> ring_image (r,r') f *_c ring_kernel (r,r') f =_c ring_carrier r)
+proof
+  forall r r' (f :A->B).
+      (forall x. x IN ring_carrier r ==> (f :A->B) x IN ring_carrier r') /\
+      (f :A->B) (ring_0 r) = ring_0 r' /\
+      (f :A->B) (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B) (ring_add r x y) =
+               ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B) (ring_mul r x y) =
+               ring_mul r' ((f :A->B) x) ((f :A->B) y))
+      ==> IMAGE (f :A->B) (ring_carrier r) *_c
+          ring_kernel (r,r') (f :A->B) =_c
+          ring_carrier r [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume (forall x. x IN ring_carrier r ==> f x IN ring_carrier r') /\
+    f (ring_0 r) = ring_0 r' /\
+    f (ring_1 r) = ring_1 r' /\
+    (forall x.
+         x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+    (forall x y.
+         x IN ring_carrier r /\ y IN ring_carrier r
+         ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp];
+    forall x.
+        x IN ring_carrier r
+        ==> {z | z IN ring_carrier r /\ f z = f x} =_c ring_kernel (r,r') f [sufficient2]
+    proof
+      let x be A;
+      assume x IN ring_carrier r [hyp2];
+      {z | z IN ring_carrier r /\ f z = f x} =_c
+      IMAGE (ring_add r x) (ring_kernel (r,r') f) /\
+      IMAGE (ring_add r x) (ring_kernel (r,r') f) =_c ring_kernel (r,r') f [sufficient3]
+      proof
+        thus {z | z IN ring_carrier r /\ f z = f x} =_c
+        IMAGE (ring_add r x) (ring_kernel (r,r') f)
+        proof
+          exists g.
+              IMAGE (ring_add r x) (ring_kernel (r,r') f) SUBSET
+              {z | z IN ring_carrier r /\ f z = f x} /\
+              IMAGE g {z | z IN ring_carrier r /\ f z = f x} SUBSET
+              ring_kernel (r,r') f /\
+              (forall y.
+                   y IN {z | z IN ring_carrier r /\ f z = f x}
+                   ==> ring_add r x (g y) = y) [sufficient6]
+          proof
+            take ring_add r (ring_neg r x);
+            (forall x'.
+                 x' IN ring_carrier r /\ f x' = ring_0 r'
+                 ==> ring_add r x x' IN ring_carrier r /\ f (ring_add r x x') = f x) /\
+            (forall x'.
+                 x' IN ring_carrier r /\ f x' = f x
+                 ==> ring_add r (ring_neg r x) x' IN ring_carrier r /\
+                     f (ring_add r (ring_neg r x) x') = ring_0 r') /\
+            (forall y.
+                 y IN ring_carrier r /\ f y = f x
+                 ==> ring_add r x (ring_add r (ring_neg r x) y) = y) [sufficient7] by ASM_SIMP_TAC
+              [RING_ADD;
+              RING_NEG;
+              RING_ADD_RZERO;
+              RING_ADD_LZERO;
+              RING_ADD_LNEG;
+              RING_ADD_ASSOC;
+              RING_ADD_RNEG], hyp, hyp2;
+          qed by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; ring_kernel], sufficient7;
+          {z | z IN ring_carrier r /\ f z = f x} =
+          IMAGE (ring_add r x) (ring_kernel (r,r') f) [sufficient5] by MATCH_MP_TAC
+            (SET_RULE
+               `!g. IMAGE f s SUBSET t /\ IMAGE g t SUBSET s /\ (!y. y IN t ==> f(g y) = y)
+                  ==> t = IMAGE f s`), sufficient6;
+        qed by MATCH_MP_TAC CARD_EQ_REFL_IMP, sufficient5;
+        thus IMAGE (ring_add r x) (ring_kernel (r,r') f) =_c ring_kernel (r,r') f
+        proof
+          forall x' y.
+              x' IN ring_kernel (r,r') f /\
+              y IN ring_kernel (r,r') f /\
+              ring_add r x x' = ring_add r x y
+              ==> x' = y [sufficient4] by (REWRITE_TAC [ring_kernel; IN_ELIM_THM] THEN ASM_MESON_TAC [RING_ADD_LCANCEL_IMP]), hyp, hyp2;
+        qed by MATCH_MP_TAC CARD_EQ_IMAGE, sufficient4;
+      end;
+    qed by TRANS_TAC CARD_EQ_TRANS
+      `IMAGE (ring_add r x) (ring_kernel(r,r') (f:A->B))`, hyp, hyp2, sufficient3;
+  qed by MATCH_MP_TAC CARD_EQ_IMAGE_MUL_FIBRES, sufficient2;
+qed by REWRITE_TAC [ring_homomorphism; ring_image; SUBSET; FORALL_IN_IMAGE], sufficient;
+|miz}));;
 
-let RING_IDEAL_RING_KERNEL = prove
+let RING_IDEAL_RING_KERNEL = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f ==> ring_ideal r (ring_kernel (r,r') f)`,
-  SIMP_TAC[ring_homomorphism; ring_ideal; ring_kernel; IN_ELIM_THM; SUBSET;
-           FORALL_IN_IMAGE; RING_ADD_LZERO; RING_0; RING_ADD;
-           RING_NEG_0; RING_NEG; RING_MUL_RZERO; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6773:4:RING_IDEAL_RING_KERNEL:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f ==> ring_ideal r (ring_kernel (r,r') f)) by SIMP_TAC
+  [ring_homomorphism;
+  ring_ideal;
+  ring_kernel;
+  IN_ELIM_THM;
+  SUBSET;
+  FORALL_IN_IMAGE;
+  RING_ADD_LZERO;
+  RING_0;
+  RING_ADD;
+  RING_NEG_0;
+  RING_NEG;
+  RING_MUL_RZERO;
+  RING_MUL];
+|miz}));;
 
-let SUBRING_RING_IMAGE = prove
+let SUBRING_RING_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism(r,r') f ==> (ring_image (r,r') f) subring_of r'`,
-  SIMP_TAC[ring_homomorphism; subring_of; ring_image; SUBSET;
-           FORALL_IN_IMAGE; FORALL_IN_IMAGE_2; IN_IMAGE] THEN
-  MESON_TAC[RING_ADD; RING_NEG; RING_0; RING_1; RING_MUL]);;
+  ("@binding:Library/ringtheory.ml:6780:4:SUBRING_RING_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f ==> ring_image (r,r') f subring_of r')
+proof
+  forall r r' (f :A->B).
+      (forall x. x IN ring_carrier r ==> (f :A->B) x IN ring_carrier r') /\
+      (f :A->B) (ring_0 r) = ring_0 r' /\
+      (f :A->B) (ring_1 r) = ring_1 r' /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B) (ring_add r x y) =
+               ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B) (ring_mul r x y) =
+               ring_mul r' ((f :A->B) x) ((f :A->B) y))
+      ==> (forall x.
+               (exists x'. x = (f :A->B) x' /\ x' IN ring_carrier r)
+               ==> x IN ring_carrier r') /\
+          (exists x. ring_0 r' = (f :A->B) x /\ x IN ring_carrier r) /\
+          (exists x. ring_1 r' = (f :A->B) x /\ x IN ring_carrier r) /\
+          (forall x.
+               (exists x'. x = (f :A->B) x' /\ x' IN ring_carrier r)
+               ==> (exists x'.
+                        ring_neg r' x = (f :A->B) x' /\
+                        x' IN ring_carrier r)) /\
+          (forall x y.
+               (exists x'. x = (f :A->B) x' /\ x' IN ring_carrier r) /\
+               (exists x. y = (f :A->B) x /\ x IN ring_carrier r)
+               ==> (exists x'.
+                        ring_add r' x y = (f :A->B) x' /\
+                        x' IN ring_carrier r)) /\
+          (forall x y.
+               (exists x'. x = (f :A->B) x' /\ x' IN ring_carrier r) /\
+               (exists x. y = (f :A->B) x /\ x IN ring_carrier r)
+               ==> (exists x'.
+                        ring_mul r' x y = (f :A->B) x' /\
+                        x' IN ring_carrier r)) [sufficient] by MESON_TAC [RING_ADD; RING_NEG; RING_0; RING_1; RING_MUL];
+qed by SIMP_TAC
+  [ring_homomorphism;
+  subring_of;
+  ring_image;
+  SUBSET;
+  FORALL_IN_IMAGE;
+  FORALL_IN_IMAGE_2;
+  IN_IMAGE], sufficient;
+|miz}));;
 
-let RING_KERNEL_TO_SUBRING_GENERATED = prove
+let RING_KERNEL_TO_SUBRING_GENERATED = Miz3_inline.prove
  (`!r r' s (f:A->B).
         ring_kernel (r,subring_generated r' s) f = ring_kernel(r,r') f`,
-  REWRITE_TAC[ring_kernel; SUBRING_GENERATED]);;
+  ("@binding:Library/ringtheory.ml:6787:4:RING_KERNEL_TO_SUBRING_GENERATED:0", {miz|!(r:(A)ring) (r':(B)ring) s f. (ring_kernel (r,subring_generated r' s) f = ring_kernel (r,r') f) by REWRITE_TAC [ring_kernel; SUBRING_GENERATED];
+|miz}));;
 
-let RING_IMAGE_TO_SUBRING_GENERATED = prove
+let RING_IMAGE_TO_SUBRING_GENERATED = Miz3_inline.prove
  (`!r r' s (f:A->B).
         ring_image (r,subring_generated r' s) f = ring_image(r,r') f`,
-  REWRITE_TAC[ring_image]);;
+  ("@binding:Library/ringtheory.ml:6792:4:RING_IMAGE_TO_SUBRING_GENERATED:0", {miz|!(r:(A)ring) (r':(B)ring) s f. (ring_image (r,subring_generated r' s) f = ring_image (r,r') f) by REWRITE_TAC [ring_image];
+|miz}));;
 
-let RING_KERNEL_FROM_SUBRING_GENERATED = prove
+let RING_KERNEL_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!r r' s f:A->B.
         s subring_of r
         ==> ring_kernel(subring_generated r s,r') f =
             ring_kernel(r,r') f INTER s`,
-  SIMP_TAC[ring_kernel; CARRIER_SUBRING_GENERATED_SUBRING] THEN
-  REWRITE_TAC[subring_of] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6797:4:RING_KERNEL_FROM_SUBRING_GENERATED:0", {miz|!(r:(A)ring) (r':(B)ring) s f. (s subring_of r
+==> ring_kernel (subring_generated r s,r') f =
+    ring_kernel (r,r') f INTER s)
+proof
+  forall r r' s (f :A->B).
+      s subring_of r
+      ==> {x | x IN s /\ (f :A->B) x = ring_0 r'} =
+          {x | x IN ring_carrier r /\ (f :A->B) x = ring_0 r'} INTER s [sufficient] by (REWRITE_TAC [subring_of] THEN SET_TAC []);
+qed by SIMP_TAC [ring_kernel; CARRIER_SUBRING_GENERATED_SUBRING], sufficient;
+|miz}));;
 
-let RING_IMAGE_FROM_SUBRING_GENERATED = prove
+let RING_IMAGE_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!r r' s f:A->B.
         s subring_of r
         ==> ring_image(subring_generated r s,r') f =
             ring_image(r,r') f INTER IMAGE f s`,
-  SIMP_TAC[ring_image; CARRIER_SUBRING_GENERATED_SUBRING] THEN
-  REWRITE_TAC[subring_of] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6805:4:RING_IMAGE_FROM_SUBRING_GENERATED:0", {miz|!(r:(A)ring) (r':(B)ring) s f. (s subring_of r
+==> ring_image (subring_generated r s,r') f =
+    ring_image (r,r') f INTER IMAGE f s)
+proof
+  forall r s (f :A->B).
+      s subring_of r
+      ==> IMAGE (f :A->B) s =
+          IMAGE (f :A->B) (ring_carrier r) INTER IMAGE (f :A->B) s [sufficient] by (REWRITE_TAC [subring_of] THEN SET_TAC []);
+qed by SIMP_TAC [ring_image; CARRIER_SUBRING_GENERATED_SUBRING], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_ONTO_IMAGE = prove
+let RING_ISOMORPHISM_ONTO_IMAGE = Miz3_inline.prove
  (`!(f:A->B) r r'.
         ring_isomorphism(r,subring_generated r' (ring_image (r,r') f)) f <=>
         ring_monomorphism(r,r') f`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[ring_monomorphism; ring_epimorphism] THEN
-  REWRITE_TAC[RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN] THEN
-  ASM_CASES_TAC `ring_homomorphism (r,r') (f:A->B)` THEN
-  ASM_REWRITE_TAC[] THEN
-  ASM_SIMP_TAC[CARRIER_SUBRING_GENERATED_SUBRING; SUBRING_RING_IMAGE] THEN
-  REWRITE_TAC[ring_image; SUBSET_REFL]);;
+  ("@binding:Library/ringtheory.ml:6813:4:RING_ISOMORPHISM_ONTO_IMAGE:0", {miz|!(f:A->B) r r'. (ring_isomorphism (r,subring_generated r' (ring_image (r,r') f)) f <=>
+ring_monomorphism (r,r') f)
+proof
+  let f be A->B;
+  let r be (A)ring;
+  let r' be (B)ring;
+  ((ring_homomorphism (r,r') f /\
+    IMAGE f (ring_carrier r) SUBSET
+    ring_carrier (subring_generated r' (ring_image (r,r') f))) /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) /\
+  (ring_homomorphism (r,r') f /\
+   IMAGE f (ring_carrier r) SUBSET
+   ring_carrier (subring_generated r' (ring_image (r,r') f))) /\
+  IMAGE f (ring_carrier r) =
+  ring_carrier (subring_generated r' (ring_image (r,r') f)) <=>
+  ring_homomorphism (r,r') f /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [sufficient3]
+  proof
+    cases;
+    suppose ring_homomorphism (r,r') f [case_hyp];
+      (IMAGE f (ring_carrier r) SUBSET
+       ring_carrier (subring_generated r' (ring_image (r,r') f)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) /\
+      IMAGE f (ring_carrier r) SUBSET
+      ring_carrier (subring_generated r' (ring_image (r,r') f)) /\
+      IMAGE f (ring_carrier r) =
+      ring_carrier (subring_generated r' (ring_image (r,r') f)) <=>
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [sufficient4] by (ASM_SIMP_TAC [CARRIER_SUBRING_GENERATED_SUBRING; SUBRING_RING_IMAGE] THEN REWRITE_TAC [ring_image; SUBSET_REFL]), case_hyp;
+    qed by ASM_REWRITE_TAC [], case_hyp, sufficient4;
+    suppose ~ring_homomorphism (r,r') f [case_hyp2];
+    qed by ASM_REWRITE_TAC [], case_hyp2;
+  end;
+  (ring_homomorphism (r,subring_generated r' (ring_image (r,r') f)) f /\
+   (forall x y.
+        x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y)) /\
+  ring_homomorphism (r,subring_generated r' (ring_image (r,r') f)) f /\
+  IMAGE f (ring_carrier r) =
+  ring_carrier (subring_generated r' (ring_image (r,r') f)) <=>
+  ring_homomorphism (r,r') f /\
+  (forall x y.
+       x IN ring_carrier r /\ y IN ring_carrier r /\ f x = f y ==> x = y) [sufficient2] by REWRITE_TAC [RING_HOMOMORPHISM_INTO_SUBRING_EQ_GEN], sufficient3;
+  ring_monomorphism (r,subring_generated r' (ring_image (r,r') f)) f /\
+  ring_epimorphism (r,subring_generated r' (ring_image (r,r') f)) f <=>
+  ring_monomorphism (r,r') f [sufficient] by REWRITE_TAC [ring_monomorphism; ring_epimorphism], sufficient2;
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let SUBRING_IMP_MONOMORPHIC_PROPERTY = prove
+let SUBRING_IMP_MONOMORPHIC_PROPERTY = Miz3_inline.prove
  (`!P Q.
         (!r r'. r isomorphic_ring r' ==> (P r <=> Q r')) /\
         (!r s. Q r ==> Q(subring_generated r s))
         ==> !r r' (f:A->B). ring_monomorphism(r,r') f /\ Q r' ==> P r`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(MP_TAC o
-    GEN_REWRITE_RULE I [GSYM RING_ISOMORPHISM_ONTO_IMAGE]) THEN
-  DISCH_THEN(MP_TAC o MATCH_MP RING_ISOMORPHISM_IMP_ISOMORPHIC) THEN
-  DISCH_THEN(ANTE_RES_THEN SUBST1_TAC) THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6825:4:SUBRING_IMP_MONOMORPHIC_PROPERTY:0", {miz|!(P:(A)ring->bool) (Q:(B)ring->bool). ((forall r r'. r isomorphic_ring r' ==> (P r <=> Q r')) /\
+(forall r s. Q r ==> Q (subring_generated r s))
+==> (forall r r' f. ring_monomorphism (r,r') f /\ Q r' ==> P r))
+proof
+  let P be (A)ring->bool;
+  let Q be (B)ring->bool;
+  assume (forall r r'. r isomorphic_ring r' ==> (P r <=> Q r')) /\
+  (forall r s. Q r ==> Q (subring_generated r s)) [hyp];
+  forall r r'. r isomorphic_ring r' ==> (P r <=> Q r') [part] by MESON_TAC, hyp;
+  forall r s. Q r ==> Q (subring_generated r s) [part2] by MESON_TAC, hyp;
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  assume ring_monomorphism (r,r') f /\ Q r' [hyp2];
+  ring_monomorphism (r,r') f [part3] by MESON_TAC, hyp2;
+  Q r' [part4] by MESON_TAC, hyp2;
+  Q (subring_generated r' (ring_image (r,r') f)) [sufficient3] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, part4, part4;
+  r isomorphic_ring subring_generated r' (ring_image (r,r') f) ==> P r [sufficient2] by DISCH_THEN (ANTE_RES_THEN SUBST1_TAC), part, part2, part3, part4, sufficient3;
+  ring_isomorphism (r,subring_generated r' (ring_image (r,r') f)) f
+  ==> P r [sufficient] by DISCH_THEN ((o) MP_TAC (MATCH_MP RING_ISOMORPHISM_IMP_ISOMORPHIC)), part, part2, part3, part4, sufficient2;
+qed by FIRST_ASSUM
+  ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM RING_ISOMORPHISM_ONTO_IMAGE])), part, part2, part3, part4, sufficient;
+|miz}));;
 
-let RING_KERNEL_FROM_TRIVIAL_RING = prove
+let RING_KERNEL_FROM_TRIVIAL_RING = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism (r,r') f /\ trivial_ring r
         ==> ring_kernel (r,r') f = ring_carrier r`,
-  REWRITE_TAC[trivial_ring; ring_kernel; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6837:4:RING_KERNEL_FROM_TRIVIAL_RING:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f /\ trivial_ring r
+==> ring_kernel (r,r') f = ring_carrier r) by (REWRITE_TAC [trivial_ring; ring_kernel; ring_homomorphism] THEN SET_TAC []);
+|miz}));;
 
-let RING_IMAGE_FROM_TRIVIAL_RING = prove
+let RING_IMAGE_FROM_TRIVIAL_RING = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism (r,r') f /\ trivial_ring r
         ==> ring_image (r,r') f = {ring_0 r'}`,
-  REWRITE_TAC[trivial_ring; ring_image; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6844:4:RING_IMAGE_FROM_TRIVIAL_RING:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f /\ trivial_ring r
+==> ring_image (r,r') f = {ring_0 r'}) by (REWRITE_TAC [trivial_ring; ring_image; ring_homomorphism] THEN SET_TAC []);
+|miz}));;
 
-let RING_KERNEL_TO_TRIVIAL_RING = prove
+let RING_KERNEL_TO_TRIVIAL_RING = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism (r,r') f /\ trivial_ring r'
         ==> ring_kernel (r,r') f = ring_carrier r`,
-  REWRITE_TAC[trivial_ring; ring_kernel; ring_homomorphism] THEN
-  SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6851:4:RING_KERNEL_TO_TRIVIAL_RING:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f /\ trivial_ring r'
+==> ring_kernel (r,r') f = ring_carrier r) by (REWRITE_TAC [trivial_ring; ring_kernel; ring_homomorphism] THEN SET_TAC []);
+|miz}));;
 
-let RING_IMAGE_TO_TRIVIAL_RING = prove
+let RING_IMAGE_TO_TRIVIAL_RING = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_homomorphism (r,r') f /\ trivial_ring r'
         ==> ring_image (r,r') f = ring_carrier r'`,
-  REWRITE_TAC[trivial_ring; ring_image; ring_homomorphism] THEN
-  REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBSET_ANTISYM THEN
-  ASM_REWRITE_TAC[] THEN REWRITE_TAC[SING_SUBSET; IN_IMAGE] THEN
-  ASM_MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:6858:4:RING_IMAGE_TO_TRIVIAL_RING:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_homomorphism (r,r') f /\ trivial_ring r'
+==> ring_image (r,r') f = ring_carrier r')
+proof
+  forall r r' (f :A->B).
+      (IMAGE (f :A->B) (ring_carrier r) SUBSET ring_carrier r' /\
+       (f :A->B) (ring_0 r) = ring_0 r' /\
+       (f :A->B) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (f :A->B) (ring_neg r x) = ring_neg r' ((f :A->B) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_add r x y) =
+                ring_add r' ((f :A->B) x) ((f :A->B) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (f :A->B) (ring_mul r x y) =
+                ring_mul r' ((f :A->B) x) ((f :A->B) y))) /\
+      ring_carrier r' = {ring_0 r'}
+      ==> IMAGE (f :A->B) (ring_carrier r) = ring_carrier r' [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume (IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+     f (ring_0 r) = ring_0 r' /\
+     f (ring_1 r) = ring_1 r' /\
+     (forall x.
+          x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+     (forall x y.
+          x IN ring_carrier r /\ y IN ring_carrier r
+          ==> f (ring_mul r x y) = ring_mul r' (f x) (f y))) /\
+    ring_carrier r' = {ring_0 r'} [hyp];
+    {ring_0 r'} SUBSET IMAGE f (ring_carrier r) [sufficient3] by (REWRITE_TAC [SING_SUBSET; IN_IMAGE] THEN ASM_MESON_TAC [RING_0]), hyp;
+    IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+    ring_carrier r' SUBSET IMAGE f (ring_carrier r) [sufficient2] by ASM_REWRITE_TAC [], hyp, sufficient3;
+  qed by MATCH_MP_TAC SUBSET_ANTISYM, sufficient2;
+qed by REWRITE_TAC [trivial_ring; ring_image; ring_homomorphism], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_PREIMAGE_IMAGE_GEN = prove
+let RING_HOMOMORPHISM_PREIMAGE_IMAGE_GEN = Miz3_inline.prove
  (`!r r' (f:A->B) s.
         ring_homomorphism(r,r') f /\ s SUBSET ring_carrier r
         ==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} =
             ring_setadd r s (ring_kernel(r,r') f)`,
-  REPEAT STRIP_TAC THEN
-  REWRITE_TAC[EXTENSION; ring_kernel; IN_ELIM_THM; ring_setadd] THEN
-  X_GEN_TAC `z:A` THEN EQ_TAC THENL
-   [STRIP_TAC THEN
-    FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [IN_IMAGE]) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN  X_GEN_TAC `x:A` THEN STRIP_TAC THEN
-    SUBGOAL_THEN `(x:A) IN ring_carrier r` ASSUME_TAC THENL
-     [ASM SET_TAC[]; ASM_REWRITE_TAC[]] THEN
-    EXISTS_TAC `ring_sub r z x:A` THEN ASM_SIMP_TAC[RING_SUB] THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP RING_HOMOMORPHISM_SUB) THEN
-    ASM_SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN CONJ_TAC THENL
-     [MATCH_MP_TAC RING_SUB_REFL THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN ASM SET_TAC[];
-      TRANS_TAC EQ_TRANS `ring_add r (ring_sub r z x) x:A` THEN CONJ_TAC THENL
-       [ALL_TAC; ASM_MESON_TAC[RING_ADD_SYM; RING_SUB]] THEN
-      ASM_SIMP_TAC[ring_sub; GSYM RING_ADD_ASSOC; RING_NEG] THEN
-      ASM_SIMP_TAC[RING_ADD_LNEG; RING_ADD_RZERO]];
-    REWRITE_TAC[IN_IMAGE; RIGHT_AND_EXISTS_THM] THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `x:A` THEN
-    DISCH_THEN(X_CHOOSE_THEN `y:A` STRIP_ASSUME_TAC) THEN
-    SUBGOAL_THEN `(x:A) IN ring_carrier r` ASSUME_TAC THENL
-     [ASM SET_TAC[]; ASM_SIMP_TAC[RING_ADD]] THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP RING_HOMOMORPHISM_ADD) THEN
-    DISCH_THEN(K ALL_TAC) THEN RULE_ASSUM_TAC
-     (REWRITE_RULE[ring_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
-    ASM_SIMP_TAC[RING_ADD_RZERO]]);;
+  ("@binding:Library/ringtheory.ml:6867:4:RING_HOMOMORPHISM_PREIMAGE_IMAGE_GEN:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B) (s:A->bool).
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (s:A->bool) SUBSET (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN
+                 (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                 (s:A->bool)} =
+        (ring_setadd:(A)ring->(A->bool)->(A->bool)->A->bool)
+        (r:(A)ring)
+        (s:A->bool)
+        ((ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+         ((r:(A)ring),(r':(B)ring))
+        (f:A->B)) [1]
+proof
+  !(s:A->bool) (r:(A)ring) (r':(B)ring) (f:A->B).
+      (s:A->bool) SUBSET (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+          ((r:(A)ring),(r':(B)ring))
+          (f:A->B)
+      ==> {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (f:A->B) (x:A) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   (s:A->bool)} =
+          (ring_setadd:(A)ring->(A->bool)->(A->bool)->A->bool)
+          (r:(A)ring)
+          (s:A->bool)
+          ((ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+           ((r:(A)ring),(r':(B)ring))
+          (f:A->B)) [2]
+  proof
+    let s be A->bool;
+    let r be (A)ring;
+    let r' be (B)ring;
+    let f be A->B;
+    assume (s:A->bool) SUBSET
+           (ring_carrier:(A)ring->A->bool) (r:(A)ring) [3];
+    assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) [4];
+    !(z:A).
+    ((z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (z:A) IN
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) =
+    (?(x':A) (y:A).
+    ((x':A) IN (s:A->bool) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+    (z:A) = (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A)) [5]
+    proof
+      let z be A;
+      (f:A->B) (z:A) IN
+      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)
+      ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+      ==> (?(x':A) (y:A).
+               ((x':A) IN (s:A->bool) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+               (z:A) =
+               (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A)) [6]
+      proof
+        assume (f:A->B) (z:A) IN
+               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [7];
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [8];
+        !(x:A).
+            (f:A->B) (z:A) = (f:A->B) (x:A) /\ (x:A) IN (s:A->bool)
+            ==> (?(y:A).
+                     ((x:A) IN (s:A->bool) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                     (z:A) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) [9]
+        proof
+          let x be A;
+          (x:A) IN (s:A->bool)
+          ==> (f:A->B) (z:A) = (f:A->B) (x:A)
+          ==> (?(y:A).
+                   ((x:A) IN (s:A->bool) /\
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                   (z:A) =
+                   (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) [10]
+          proof
+            assume (x:A) IN (s:A->bool) [11];
+            assume (f:A->B) (z:A) = (f:A->B) (x:A) [12];
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [13]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),4,3,8,12,11;
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (?(y:A).
+                     ((x:A) IN (s:A->bool) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                     (z:A) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) [14]
+            proof
+              assume (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) [15];
+              (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              ==> (x:A) IN (s:A->bool)
+              ==> (f:A->B) (z:A) = (f:A->B) (x:A)
+              ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              ==> (s:A->bool) SUBSET
+                  (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+              ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                  ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+                  (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                  (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                  (ring_0:(B)ring->B) (r':(B)ring) /\
+                  (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                  (ring_1:(B)ring->B) (r':(B)ring) /\
+                  (!(x:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                           (ring_neg:(B)ring->B->B) (r':(B)ring)
+                           ((f:A->B) (x:A))) /\
+                  (!(x:A) (y:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                       (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_add:(A)ring->A->A->A) (r:(A)ring)
+                            (x:A)
+                           (y:A)) =
+                           (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                           ((f:A->B) (x:A))
+                           ((f:A->B) (y:A))) /\
+                  (!(x:A) (y:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                       (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                            (x:A)
+                           (y:A)) =
+                           (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                           ((f:A->B) (x:A))
+                           ((f:A->B) (y:A)))
+              ==> (f:A->B) (x:A) IN
+                  (ring_carrier:(B)ring->B->bool) (r':(B)ring) [16]
+              proof
+                assume (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) [17];
+                assume (x:A) IN (s:A->bool) [18];
+                assume (f:A->B) (z:A) = (f:A->B) (x:A) [19];
+                assume (z:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) [20];
+                assume (s:A->bool) SUBSET
+                       (ring_carrier:(A)ring->A->bool) (r:(A)ring) [21];
+                assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) SUBSET
+                       (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                       (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                       (ring_0:(B)ring->B) (r':(B)ring) /\
+                       (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                       (ring_1:(B)ring->B) (r':(B)ring) /\
+                       (!(x:A).
+                            (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                            ==> (f:A->B)
+                                ((ring_neg:(A)ring->A->A) (r:(A)ring)
+                                (x:A)) =
+                                (ring_neg:(B)ring->B->B) (r':(B)ring)
+                                ((f:A->B) (x:A))) /\
+                       (!(x:A) (y:A).
+                            (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                            (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                            ==> (f:A->B)
+                                ((ring_add:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                (y:A)) =
+                                (ring_add:(B)ring->B->B->B)
+                                (r':(B)ring)
+                                ((f:A->B) (x:A))
+                                ((f:A->B) (y:A))) /\
+                       (!(x:A) (y:A).
+                            (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                            (y:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                            ==> (f:A->B)
+                                ((ring_mul:(A)ring->A->A->A)
+                                 (r:(A)ring)
+                                 (x:A)
+                                (y:A)) =
+                                (ring_mul:(B)ring->B->B->B)
+                                (r':(B)ring)
+                                ((f:A->B) (x:A))
+                                ((f:A->B) (y:A))) [22];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),22,21,20,19,18,17;
+              (f:A->B) (x:A) IN
+              (ring_carrier:(B)ring->B->bool) (r':(B)ring) [23]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism])),4,3,8,12,11,15,16;
+              (ring_sub:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+              ((f:A->B) (x:A)) =
+              (ring_0:(B)ring->B) (r':(B)ring) [24]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_SUB_REFL),4,3,8,12,11,15,23;
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (z:A)
+              ((ring_add:(A)ring->A->A->A) (r:(A)ring)
+               ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A))
+              (x:A)) [25]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_ADD_LNEG; RING_ADD_RZERO]),4,3,8,12,11,15;
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A))
+              (x:A) [26]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ring_sub; GSYM RING_ADD_ASSOC; RING_NEG]),4,3,8,12,11,15,25;
+              (ring_add:(A)ring->A->A->A) (r:(A)ring)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A))
+              (x:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [27]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [RING_ADD_SYM; RING_SUB]),4,3,8,12,11,15;
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A))
+              (x:A) /\
+              (ring_add:(A)ring->A->A->A) (r:(A)ring)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A))
+              (x:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [28]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,8,12,11,15,26,27;
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [29]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (TRANS_TAC EQ_TRANS (parse_term "ring_add r (ring_sub r z x) x:A")),4,3,8,12,11,15,28;
+              (ring_sub:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A))
+              ((f:A->B) (x:A)) =
+              (ring_0:(B)ring->B) (r':(B)ring) /\
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [30]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),4,3,8,12,11,15,24,29;
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A)))
+              ==> (ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                  ((f:A->B) (x:A))
+                  ((f:A->B) (x:A)) =
+                  (ring_0:(B)ring->B) (r':(B)ring) /\
+                  (z:A) =
+                  (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [31]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,3,8,12,11,15,30;
+              (!(x:A) (y:A).
+                   (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_sub:(B)ring->B->B->B) (r':(B)ring)
+                       ((f:A->B) (x:A))
+                       ((f:A->B) (y:A)))
+              ==> (f:A->B)
+                  ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) =
+                  (ring_0:(B)ring->B) (r':(B)ring) /\
+                  (z:A) =
+                  (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                  ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [32]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC []),4,3,8,12,11,15,31;
+              (f:A->B)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) =
+              (ring_0:(B)ring->B) (r':(B)ring) /\
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [33]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP RING_HOMOMORPHISM_SUB))),4,3,8,12,11,15,32;
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A) IN
+               (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (f:A->B)
+               ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) =
+               (ring_0:(B)ring->B) (r':(B)ring)) /\
+              (z:A) =
+              (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+              ((ring_sub:(A)ring->A->A->A) (r:(A)ring) (z:A) (x:A)) [34]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_SUB]),4,3,8,12,11,15,33;
+              ?(y:A).
+                  ((y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                   (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                  (z:A) =
+                  (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) [35]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "ring_sub r z x:A")),4,3,8,12,11,15,34;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),4,3,8,12,11,15,35;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:A) IN ring_carrier r") ASSUME_TAC),4,3,8,12,11,13,14;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (STRIP_TAC),4,3,8,10;
+        !(x':A).
+            (f:A->B) (z:A) = (f:A->B) (x':A) /\ (x':A) IN (s:A->bool)
+            ==> (?(y:A).
+                     ((x':A) IN (s:A->bool) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                     (z:A) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A)
+                     (y:A)) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (X_GEN_TAC (parse_term "x:A")),4,3,8,9;
+        (?(x:A).
+             (f:A->B) (z:A) = (f:A->B) (x:A) /\ (x:A) IN (s:A->bool))
+        ==> (?(x':A) (y:A).
+                 ((x':A) IN (s:A->bool) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                  (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+                 (z:A) =
+                 (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A)) [37]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,8,36;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [IN_IMAGE]))),4,3,8,7,37;
+      (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+      (f:A->B) (z:A) IN
+      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)
+      ==> (?(x':A) (y:A).
+               ((x':A) IN (s:A->bool) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+               (z:A) =
+               (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A)) [38]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (STRIP_TAC),4,3,6;
+      !(x:A).
+          (?(y:A).
+               ((x:A) IN (s:A->bool) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+               (z:A) =
+               (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A))
+          ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (f:A->B) (z:A) = (f:A->B) (x:A) /\
+              (x:A) IN (s:A->bool) [39]
+      proof
+        let x be A;
+        !(y:A).
+            (z:A) = (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+            ==> (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)
+            ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (x:A) IN (s:A->bool)
+            ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (f:A->B) (z:A) = (f:A->B) (x:A) /\
+                (x:A) IN (s:A->bool) [40]
+        proof
+          let y be A;
+          assume (z:A) =
+                 (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A) [41];
+          assume (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring) [42];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [43];
+          assume (x:A) IN (s:A->bool) [44];
+          (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [45]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM SET_TAC []),4,3,44,43,42,41;
+          (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (f:A->B) (z:A) = (f:A->B) (x:A) /\
+              (x:A) IN (s:A->bool) [46]
+          proof
+            assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [47];
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (z:A) =
+                (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)
+            ==> (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)
+            ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+            ==> (x:A) IN (s:A->bool)
+            ==> (!(x:A).
+                     (x:A) IN (s:A->bool)
+                     ==> (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r:(A)ring))
+            ==> (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f:A->B) (x:A) IN
+                         (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+                (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                (ring_0:(B)ring->B) (r':(B)ring) /\
+                (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                (ring_1:(B)ring->B) (r':(B)ring) /\
+                (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f:A->B)
+                         ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                         (ring_neg:(B)ring->B->B) (r':(B)ring)
+                         ((f:A->B) (x:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f:A->B)
+                         ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                         ((f:A->B) (x:A))
+                         ((f:A->B) (y:A))) /\
+                (!(x:A) (y:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                     ==> (f:A->B)
+                         ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                         (y:A)) =
+                         (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                         ((f:A->B) (x:A))
+                         ((f:A->B) (y:A)))
+            ==> (f:A->B)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (f:A->B) (x:A) [48]
+            proof
+              assume (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) [49];
+              assume (z:A) =
+                     (ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A) [50];
+              assume (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring) [51];
+              assume (y:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) [52];
+              assume (x:A) IN (s:A->bool) [53];
+              assume !(x:A).
+                         (x:A) IN (s:A->bool)
+                         ==> (x:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r:(A)ring) [54];
+              assume (!(x:A).
+                          (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                          ==> (f:A->B) (x:A) IN
+                              (ring_carrier:(B)ring->B->bool)
+                              (r':(B)ring)) /\
+                     (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                     (ring_0:(B)ring->B) (r':(B)ring) /\
+                     (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                     (ring_1:(B)ring->B) (r':(B)ring) /\
+                     (!(x:A).
+                          (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                          ==> (f:A->B)
+                              ((ring_neg:(A)ring->A->A) (r:(A)ring)
+                              (x:A)) =
+                              (ring_neg:(B)ring->B->B) (r':(B)ring)
+                              ((f:A->B) (x:A))) /\
+                     (!(x:A) (y:A).
+                          (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                          ==> (f:A->B)
+                              ((ring_add:(A)ring->A->A->A) (r:(A)ring)
+                               (x:A)
+                              (y:A)) =
+                              (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                              ((f:A->B) (x:A))
+                              ((f:A->B) (y:A))) /\
+                     (!(x:A) (y:A).
+                          (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                          (y:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                          ==> (f:A->B)
+                              ((ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                               (x:A)
+                              (y:A)) =
+                              (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                              ((f:A->B) (x:A))
+                              ((f:A->B) (y:A))) [55];
+            qed
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_ADD_RZERO]),55,54,53,52,51,50,49;
+            (f:A->B)
+            ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+            (f:A->B) (x:A) [56]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism; SUBSET; FORALL_IN_IMAGE])),4,3,44,43,42,41,47,48;
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))
+            ==> (f:A->B)
+                ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A) (y:A)) =
+                (f:A->B) (x:A) [57]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),4,3,44,43,42,41,47,56;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_ADD]),4,3,44,43,42,41,47,56;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:A) IN ring_carrier r") ASSUME_TAC),4,3,44,43,42,41,45,46;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:A") STRIP_ASSUME_TAC)),4,3,40;
+      !(x':A).
+          (?(y:A).
+               ((x':A) IN (s:A->bool) /\
+                (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+               (z:A) =
+               (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A))
+          ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+              (f:A->B) (z:A) = (f:A->B) (x':A) /\
+              (x':A) IN (s:A->bool) [58]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "x:A")),4,3,39;
+      (?(x':A) (y:A).
+           ((x':A) IN (s:A->bool) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+           (z:A) = (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A))
+      ==> (?(x:A).
+               (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+               (f:A->B) (z:A) = (f:A->B) (x:A) /\
+               (x:A) IN (s:A->bool)) [59]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),4,3,58;
+      (?(x':A) (y:A).
+           ((x':A) IN (s:A->bool) /\
+            (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+           (z:A) = (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A))
+      ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+          (f:A->B) (z:A) IN
+          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) [60]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [IN_IMAGE; RIGHT_AND_EXISTS_THM]),4,3,59;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),4,3,38,60;
+    !(x:A).
+    ((x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (x:A) IN
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool)) =
+    (?(x':A) (y:A).
+    ((x':A) IN (s:A->bool) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (f:A->B) (y:A) = (ring_0:(B)ring->B) (r':(B)ring)) /\
+    (x:A) = (ring_add:(A)ring->A->A->A) (r:(A)ring) (x':A) (y:A)) [61]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (X_GEN_TAC (parse_term "z:A")),4,3,5;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXTENSION; ring_kernel; IN_ELIM_THM; ring_setadd]),4,3,61;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let RING_HOMOMORPHISM_IMAGE_PREIMAGE = prove
+let RING_HOMOMORPHISM_IMAGE_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) t.
         ring_homomorphism(r,r') f
         ==> IMAGE f {x | x IN ring_carrier r /\ f x IN t} =
             t INTER (ring_image(r,r') f)`,
-  REWRITE_TAC[ring_homomorphism; ring_image] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6899:4:RING_HOMOMORPHISM_IMAGE_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f t. (ring_homomorphism (r,r') f
+==> IMAGE f {x | x IN ring_carrier r /\ f x IN t} =
+    t INTER ring_image (r,r') f) by (REWRITE_TAC [ring_homomorphism; ring_image] THEN SET_TAC []);
+|miz}));;
 
-let RING_HOMOMORPHISM_PREIMAGE_IMAGE = prove
+let RING_HOMOMORPHISM_PREIMAGE_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) s.
         ring_homomorphism(r,r') f /\
         ring_kernel(r,r') f SUBSET s /\
         (ring_ideal r s \/ s subring_of r)
         ==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} = s`,
-  REPEAT GEN_TAC THEN
-  DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
-  W(MP_TAC o PART_MATCH (lhand o rand)
-    RING_HOMOMORPHISM_PREIMAGE_IMAGE_GEN o lhand o snd) THEN
-  ANTS_TAC THENL
-   [ASM_MESON_TAC[ring_ideal; subring_of]; DISCH_THEN SUBST1_TAC] THEN
-  ASM_SIMP_TAC[RING_SETADD_RSUBSET_EQ; RING_KERNEL_NONEMPTY;
-               RING_KERNEL_SUBSET_CARRIER]);;
+  ("@binding:Library/ringtheory.ml:6906:4:RING_HOMOMORPHISM_PREIMAGE_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f s. (ring_homomorphism (r,r') f /\
+ring_kernel (r,r') f SUBSET s /\
+(ring_ideal r s \/ s subring_of r)
+==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} = s)
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let s be A->bool;
+  assume ring_homomorphism (r,r') f /\
+  ring_kernel (r,r') f SUBSET s /\
+  (ring_ideal r s \/ s subring_of r) [hyp];
+  ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r [first] by ASM_MESON_TAC [ring_ideal; subring_of], hyp;
+  {x | x IN ring_carrier r /\ f x IN IMAGE f s} =
+  ring_setadd r s (ring_kernel (r,r') f)
+  ==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} = s [second] by (DISCH_THEN SUBST1_TAC THEN ASM_SIMP_TAC
+    [RING_SETADD_RSUBSET_EQ; RING_KERNEL_NONEMPTY; RING_KERNEL_SUBSET_CARRIER]), hyp;
+  (ring_homomorphism (r,r') f /\ s SUBSET ring_carrier r
+   ==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} =
+       ring_setadd r s (ring_kernel (r,r') f))
+  ==> {x | x IN ring_carrier r /\ f x IN IMAGE f s} = s [sufficient] by ANTS_TAC, hyp, first, second;
+qed by W
+  ((o)
+     ((o)
+        ((o) MP_TAC
+           (PART_MATCH ((o) lhand rand) RING_HOMOMORPHISM_PREIMAGE_IMAGE_GEN))
+        lhand) snd), hyp, sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_IMAGE_PREIMAGE_EQ = prove
+let RING_HOMOMORPHISM_IMAGE_PREIMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) t.
         ring_homomorphism(r,r') f /\ t SUBSET ring_image(r,r') f
         ==> IMAGE f {x | x IN ring_carrier r /\ f x IN t} = t`,
-  SIMP_TAC[RING_HOMOMORPHISM_IMAGE_PREIMAGE] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:6921:4:RING_HOMOMORPHISM_IMAGE_PREIMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f t. (ring_homomorphism (r,r') f /\ t SUBSET ring_image (r,r') f
+==> IMAGE f {x | x IN ring_carrier r /\ f x IN t} = t) by (SIMP_TAC [RING_HOMOMORPHISM_IMAGE_PREIMAGE] THEN SET_TAC []);
+|miz}));;
 
-let RING_EPIMORPHISM_IDEAL_CORRESPONDENCE = prove
+let RING_EPIMORPHISM_IDEAL_CORRESPONDENCE = Miz3_inline.prove
  (`!r r' (f:A->B) k.
         ring_epimorphism(r,r') f
         ==> (ring_ideal r' k <=>
@@ -34494,18 +40321,241 @@ let RING_EPIMORPHISM_IDEAL_CORRESPONDENCE = prove
                  ring_kernel(r,r') f SUBSET j /\
                  {x | x IN ring_carrier r /\ f x IN k} = j /\
                  IMAGE f j = k)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM) THEN
-  EQ_TAC THEN DISCH_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[RING_IDEAL_EPIMORPHIC_IMAGE]] THEN
-  EXISTS_TAC `{x | x IN ring_carrier r /\ (f:A->B) x IN k}` THEN
-  REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-   [MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE THEN ASM_MESON_TAC[];
-    ASM_SIMP_TAC[ring_kernel; SUBSET; IN_ELIM_THM; IN_RING_IDEAL_0];
-    RULE_ASSUM_TAC(REWRITE_RULE
-     [RING_EPIMORPHISM; ring_image; ring_ideal]) THEN ASM SET_TAC[]]);;
+  ("@binding:Library/ringtheory.ml:6927:4:RING_EPIMORPHISM_IDEAL_CORRESPONDENCE:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B) (k:B->bool).
+    (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring) (k:B->bool) =
+        (?(j:A->bool).
+             (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+             (j:A->bool) /\
+             (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+             ((r:(A)ring),(r':(B)ring))
+             (f:A->B) SUBSET
+             (j:A->bool) /\
+             {(x:A) | (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (f:A->B) (x:A) IN (k:B->bool)} =
+             (j:A->bool) /\
+             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (j:A->bool) =
+             (k:B->bool)) [1]
+proof
+  !(r':(B)ring) (r:(A)ring) (f:A->B) (k:B->bool).
+      (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B)
+      ==> (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring)
+          (k:B->bool) =
+          (?(j:A->bool).
+               (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+               (j:A->bool) /\
+               (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+               ((r:(A)ring),(r':(B)ring))
+               (f:A->B) SUBSET
+               (j:A->bool) /\
+               {(x:A) | (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (f:A->B) (x:A) IN (k:B->bool)} =
+               (j:A->bool) /\
+               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (j:A->bool) =
+               (k:B->bool)) [2]
+  proof
+    let r' be (B)ring;
+    let r be (A)ring;
+    let f be A->B;
+    let k be B->bool;
+    assume (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) [3];
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring) (k:B->bool) =
+    (?(j:A->bool).
+    (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring) (j:A->bool) /\
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) SUBSET
+    (j:A->bool) /\
+    {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (x:A) IN (k:B->bool)} =
+    (j:A->bool) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (j:A->bool) =
+    (k:B->bool)) [4]
+    proof
+      assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+             ((r:(A)ring),(r':(B)ring))
+             (f:A->B) [5];
+      (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring) (k:B->bool)
+      ==> (?(j:A->bool).
+               (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+               (j:A->bool) /\
+               (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+               ((r:(A)ring),(r':(B)ring))
+               (f:A->B) SUBSET
+               (j:A->bool) /\
+               {(x:A) | (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (f:A->B) (x:A) IN (k:B->bool)} =
+               (j:A->bool) /\
+               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (j:A->bool) =
+               (k:B->bool)) [6]
+      proof
+        assume (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring)
+               (k:B->bool) [7];
+        ?(r':(B)ring).
+            (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B) /\
+            (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring)
+            (k:B->bool) [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),3,5,7;
+        (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE),3,5,7,8;
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} [10]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [ring_kernel; SUBSET; IN_ELIM_THM; IN_RING_IDEAL_0]),3,5,7;
+        (k:B->bool) SUBSET (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+        (ring_0:(B)ring->B) (r':(B)ring) IN (k:B->bool) /\
+        (!(x:B).
+             (x:B) IN (k:B->bool)
+             ==> (ring_neg:(B)ring->B->B) (r':(B)ring) (x:B) IN
+                 (k:B->bool)) /\
+        (!(x:B) (y:B).
+             (x:B) IN (k:B->bool) /\ (y:B) IN (k:B->bool)
+             ==> (ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B) IN
+                 (k:B->bool)) /\
+        (!(x:B) (y:B).
+             (x:B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+             (y:B) IN (k:B->bool)
+             ==> (ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B) IN
+                 (k:B->bool))
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B)
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B) /\
+            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+        ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            {(x:A) | (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (f:A->B) (x:A) IN (k:B->bool)} =
+            (k:B->bool) [11]
+        proof
+          assume (k:B->bool) SUBSET
+                 (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (ring_0:(B)ring->B) (r':(B)ring) IN (k:B->bool) /\
+                 (!(x:B).
+                      (x:B) IN (k:B->bool)
+                      ==> (ring_neg:(B)ring->B->B) (r':(B)ring) (x:B) IN
+                          (k:B->bool)) /\
+                 (!(x:B) (y:B).
+                      (x:B) IN (k:B->bool) /\ (y:B) IN (k:B->bool)
+                      ==> (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                          (y:B) IN
+                          (k:B->bool)) /\
+                 (!(x:B) (y:B).
+                      (x:B) IN
+                      (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                      (y:B) IN (k:B->bool)
+                      ==> (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                          (y:B) IN
+                          (k:B->bool)) [12];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [13];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) /\
+                 (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                 ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+                 (ring_carrier:(B)ring->B->bool) (r':(B)ring) [14];
+        qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),14,13,12;
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} =
+        (k:B->bool) [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RING_EPIMORPHISM; ring_image; ring_ideal])),3,5,7,11;
+        (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} /\
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} /\
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} =
+        (k:B->bool) [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),3,5,7,9,10,15;
+        (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} /\
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} /\
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} =
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} /\
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (k:B->bool)} =
+        (k:B->bool) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC []),3,5,7,16;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "{x | x IN ring_carrier r /\\ (f:A->B) x IN k}")),3,5,7,17;
+      (?(j:A->bool).
+           (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+           (j:A->bool) /\
+           (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) SUBSET
+           (j:A->bool) /\
+           {(x:A) | (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (f:A->B) (x:A) IN (k:B->bool)} =
+           (j:A->bool) /\
+           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (j:A->bool) =
+           (k:B->bool))
+      ==> (ring_ideal:(B)ring->(B->bool)->bool) (r':(B)ring)
+          (k:B->bool) [18]
+      proof
+        assume ?(j:A->bool).
+                   (ring_ideal:(A)ring->(A->bool)->bool) (r:(A)ring)
+                   (j:A->bool) /\
+                   (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+                   ((r:(A)ring),(r':(B)ring))
+                   (f:A->B) SUBSET
+                   (j:A->bool) /\
+                   {(x:A) | (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                            (f:A->B) (x:A) IN (k:B->bool)} =
+                   (j:A->bool) /\
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   (j:A->bool) =
+                   (k:B->bool) [19];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [RING_IDEAL_EPIMORPHIC_IMAGE]),3,5,19;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),3,5,6,18;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM))),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let RING_EPIMORPHISM_SUBRING_CORRESPONDENCE = prove
+let RING_EPIMORPHISM_SUBRING_CORRESPONDENCE = Miz3_inline.prove
  (`!r r' (f:A->B) t.
         ring_epimorphism(r,r') f
         ==> (t subring_of r' <=>
@@ -34513,323 +40563,2187 @@ let RING_EPIMORPHISM_SUBRING_CORRESPONDENCE = prove
                  ring_kernel(r,r') f SUBSET s /\
                  {x | x IN ring_carrier r /\ f x IN t} = s /\
                  IMAGE f s = t)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM) THEN
-  EQ_TAC THEN DISCH_TAC THENL
-   [ALL_TAC; ASM_MESON_TAC[SUBRING_OF_HOMOMORPHIC_IMAGE]] THEN
-  EXISTS_TAC `{x | x IN ring_carrier r /\ (f:A->B) x IN t}` THEN
-  REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-  [MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_PREIMAGE THEN ASM_MESON_TAC[];
-   ASM_SIMP_TAC[ring_kernel; SUBSET; IN_ELIM_THM; IN_SUBRING_0];
-   RULE_ASSUM_TAC(REWRITE_RULE
-    [RING_EPIMORPHISM; ring_image; subring_of]) THEN ASM SET_TAC[]]);;
+  ("@binding:Library/ringtheory.ml:6946:4:RING_EPIMORPHISM_SUBRING_CORRESPONDENCE:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B) (t:B->bool).
+    (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> ((t:B->bool) subring_of (r':(B)ring)) =
+        (?(s:A->bool).
+             (s:A->bool) subring_of (r:(A)ring) /\
+             (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+             ((r:(A)ring),(r':(B)ring))
+             (f:A->B) SUBSET
+             (s:A->bool) /\
+             {(x:A) | (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (f:A->B) (x:A) IN (t:B->bool)} =
+             (s:A->bool) /\
+             (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) =
+             (t:B->bool)) [1]
+proof
+  !(r':(B)ring) (r:(A)ring) (f:A->B) (t:B->bool).
+      (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B)
+      ==> ((t:B->bool) subring_of (r':(B)ring)) =
+          (?(s:A->bool).
+               (s:A->bool) subring_of (r:(A)ring) /\
+               (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+               ((r:(A)ring),(r':(B)ring))
+               (f:A->B) SUBSET
+               (s:A->bool) /\
+               {(x:A) | (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (f:A->B) (x:A) IN (t:B->bool)} =
+               (s:A->bool) /\
+               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) =
+               (t:B->bool)) [2]
+  proof
+    let r' be (B)ring;
+    let r be (A)ring;
+    let f be A->B;
+    let t be B->bool;
+    assume (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) [3];
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> ((t:B->bool) subring_of (r':(B)ring)) =
+    (?(s:A->bool).
+    (s:A->bool) subring_of (r:(A)ring) /\
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) SUBSET
+    (s:A->bool) /\
+    {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+            (f:A->B) (x:A) IN (t:B->bool)} =
+    (s:A->bool) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) =
+    (t:B->bool)) [4]
+    proof
+      assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+             ((r:(A)ring),(r':(B)ring))
+             (f:A->B) [5];
+      (t:B->bool) subring_of (r':(B)ring)
+      ==> (?(s:A->bool).
+               (s:A->bool) subring_of (r:(A)ring) /\
+               (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+               ((r:(A)ring),(r':(B)ring))
+               (f:A->B) SUBSET
+               (s:A->bool) /\
+               {(x:A) | (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                        (f:A->B) (x:A) IN (t:B->bool)} =
+               (s:A->bool) /\
+               (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) =
+               (t:B->bool)) [6]
+      proof
+        assume (t:B->bool) subring_of (r':(B)ring) [7];
+        ?(r':(B)ring).
+            (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B) /\
+            (t:B->bool) subring_of (r':(B)ring) [8]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC []),3,5,7;
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} subring_of
+        (r:(A)ring) [9]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_PREIMAGE),3,5,7,8;
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} [10]
+          by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_SIMP_TAC [ring_kernel; SUBSET; IN_ELIM_THM; IN_SUBRING_0]),3,5,7;
+        (t:B->bool) SUBSET (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+        (ring_0:(B)ring->B) (r':(B)ring) IN (t:B->bool) /\
+        (ring_1:(B)ring->B) (r':(B)ring) IN (t:B->bool) /\
+        (!(x:B).
+             (x:B) IN (t:B->bool)
+             ==> (ring_neg:(B)ring->B->B) (r':(B)ring) (x:B) IN
+                 (t:B->bool)) /\
+        (!(x:B) (y:B).
+             (x:B) IN (t:B->bool) /\ (y:B) IN (t:B->bool)
+             ==> (ring_add:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B) IN
+                 (t:B->bool)) /\
+        (!(x:B) (y:B).
+             (x:B) IN (t:B->bool) /\ (y:B) IN (t:B->bool)
+             ==> (ring_mul:(B)ring->B->B->B) (r':(B)ring) (x:B) (y:B) IN
+                 (t:B->bool))
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B)
+        ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+            ((r:(A)ring),(r':(B)ring))
+            (f:A->B) /\
+            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring)
+        ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+            {(x:A) | (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                     (f:A->B) (x:A) IN (t:B->bool)} =
+            (t:B->bool) [11]
+        proof
+          assume (t:B->bool) SUBSET
+                 (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (ring_0:(B)ring->B) (r':(B)ring) IN (t:B->bool) /\
+                 (ring_1:(B)ring->B) (r':(B)ring) IN (t:B->bool) /\
+                 (!(x:B).
+                      (x:B) IN (t:B->bool)
+                      ==> (ring_neg:(B)ring->B->B) (r':(B)ring) (x:B) IN
+                          (t:B->bool)) /\
+                 (!(x:B) (y:B).
+                      (x:B) IN (t:B->bool) /\ (y:B) IN (t:B->bool)
+                      ==> (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                          (y:B) IN
+                          (t:B->bool)) /\
+                 (!(x:B) (y:B).
+                      (x:B) IN (t:B->bool) /\ (y:B) IN (t:B->bool)
+                      ==> (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          (x:B)
+                          (y:B) IN
+                          (t:B->bool)) [12];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) [13];
+          assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                 ((r:(A)ring),(r':(B)ring))
+                 (f:A->B) /\
+                 (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                 ((ring_carrier:(A)ring->A->bool) (r:(A)ring)) =
+                 (ring_carrier:(B)ring->B->bool) (r':(B)ring) [14];
+        qed by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM SET_TAC []),14,13,12;
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} =
+        (t:B->bool) [15]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [RING_EPIMORPHISM; ring_image; subring_of])),3,5,7,11;
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} subring_of
+        (r:(A)ring) /\
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} /\
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} =
+        (t:B->bool) [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 3 (REPEAT CONJ_TAC),3,5,7,9,10,15;
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} subring_of
+        (r:(A)ring) /\
+        (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+        ((r:(A)ring),(r':(B)ring))
+        (f:A->B) SUBSET
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} /\
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} =
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} /\
+        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+        {(x:A) | (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (f:A->B) (x:A) IN (t:B->bool)} =
+        (t:B->bool) [17]
+          by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (REWRITE_TAC []),3,5,7,16;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (EXISTS_TAC (parse_term "{x | x IN ring_carrier r /\\ (f:A->B) x IN t}")),3,5,7,17;
+      (?(s:A->bool).
+           (s:A->bool) subring_of (r:(A)ring) /\
+           (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+           ((r:(A)ring),(r':(B)ring))
+           (f:A->B) SUBSET
+           (s:A->bool) /\
+           {(x:A) | (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                    (f:A->B) (x:A) IN (t:B->bool)} =
+           (s:A->bool) /\
+           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B) (s:A->bool) =
+           (t:B->bool))
+      ==> (t:B->bool) subring_of (r':(B)ring) [18]
+      proof
+        assume ?(s:A->bool).
+                   (s:A->bool) subring_of (r:(A)ring) /\
+                   (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+                   ((r:(A)ring),(r':(B)ring))
+                   (f:A->B) SUBSET
+                   (s:A->bool) /\
+                   {(x:A) | (x:A) IN
+                            (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                            (f:A->B) (x:A) IN (t:B->bool)} =
+                   (s:A->bool) /\
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   (s:A->bool) =
+                   (t:B->bool) [19];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""] (ASM_MESON_TAC [SUBRING_OF_HOMOMORPHIC_IMAGE]),3,5,19;
+    qed by MIZ3_HOL_BRANCHES [""; ""] 2 (EQ_TAC),3,5,6,18;
+  qed
+    by MIZ3_HOL_BRANCHES [""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM))),3,4;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let RING_EPIMORPHISM_IDEAL_CORRESPONDENCE_ALT = prove
+let RING_EPIMORPHISM_IDEAL_CORRESPONDENCE_ALT = Miz3_inline.prove
  (`!r r' (f:A->B) j.
         ring_epimorphism(r,r') f
         ==> (ring_ideal r j /\ ring_kernel(r,r') f SUBSET j <=>
              ?k. ring_ideal r' k /\
                  {x | x IN ring_carrier r /\ f x IN k} = j /\
                  IMAGE f j = k)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM) THEN
-  EQ_TAC THENL
-   [STRIP_TAC THEN EXISTS_TAC `IMAGE (f:A->B) j` THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[RING_IDEAL_EPIMORPHIC_IMAGE]; ASM_REWRITE_TAC[]] THEN
-    MATCH_MP_TAC(SET_RULE
-     `j SUBSET s /\ (!x y. x IN j /\ y IN s /\ f x = f y ==> y IN j)
-      ==> {x | x IN s /\ f x IN IMAGE f j} = j`) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_IDEAL_IMP_SUBSET) THEN
-    ASM_REWRITE_TAC[] THEN RULE_ASSUM_TAC(REWRITE_RULE[SUBSET]) THEN
-    MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `y:A = ring_add r (ring_sub r y x) x` SUBST1_TAC THENL
-     [ASM_SIMP_TAC[ring_sub; GSYM RING_ADD_ASSOC; RING_NEG;
-                   RING_ADD_LNEG; RING_ADD_RZERO];
-      MATCH_MP_TAC IN_RING_IDEAL_ADD THEN ASM_REWRITE_TAC[] THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_SIMP_TAC[ring_kernel; IN_ELIM_THM; RING_SUB] THEN
-      FIRST_ASSUM(fun th ->
-        ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_SUB th]) THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) RING_SUB_EQ_0 o snd) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN ASM SET_TAC[]];
-    DISCH_THEN(X_CHOOSE_THEN `k:B->bool` STRIP_ASSUME_TAC) THEN
-    EXPAND_TAC "j" THEN CONJ_TAC THENL
-     [MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE THEN ASM_MESON_TAC[];
-      REWRITE_TAC[SUBSET; ring_kernel; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[IN_RING_IDEAL_0]]]);;
+  ("@binding:Library/ringtheory.ml:6965:4:RING_EPIMORPHISM_IDEAL_CORRESPONDENCE_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f j. (ring_epimorphism (r,r') f
+==> (ring_ideal r j /\ ring_kernel (r,r') f SUBSET j <=>
+     (exists k.
+          ring_ideal r' k /\
+          {x | x IN ring_carrier r /\ f x IN k} = j /\
+          IMAGE f j = k)))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let j be A->bool;
+  assume ring_epimorphism (r,r') f [hyp];
+  now [sufficient]
+    assume ring_homomorphism (r,r') f [hyp2];
+    thus ring_ideal r j /\ ring_kernel (r,r') f SUBSET j <=>
+    (exists k.
+         ring_ideal r' k /\
+         {x | x IN ring_carrier r /\ f x IN k} = j /\
+         IMAGE f j = k)
+    proof
+      now [forward]
+        assume ring_ideal r j /\ ring_kernel (r,r') f SUBSET j [hyp3];
+        ring_ideal r j [part] by MESON_TAC, hyp3;
+        ring_kernel (r,r') f SUBSET j [part2] by MESON_TAC, hyp3;
+        thus exists k.
+            ring_ideal r' k /\
+            {x | x IN ring_carrier r /\ f x IN k} = j /\
+            IMAGE f j = k
+        proof
+          take IMAGE f j;
+          thus ring_ideal r' (IMAGE f j) by ASM_MESON_TAC [RING_IDEAL_EPIMORPHIC_IMAGE], hyp, hyp2, part, part2;
+          thus {x | x IN ring_carrier r /\ f x IN IMAGE f j} = j /\
+          IMAGE f j = IMAGE f j
+          proof
+            now [sufficient4]
+              assume j SUBSET ring_carrier r [hyp4];
+              thus j SUBSET ring_carrier r /\
+              (forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j)
+              proof
+                now [sufficient6]
+                  assume forall x. x IN ring_kernel (r,r') f ==> x IN j [hyp5];
+                  assume forall x. x IN j ==> x IN ring_carrier r [hyp6];
+                  thus forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j
+                  proof
+                    let x y be A;
+                    assume x IN j /\ y IN ring_carrier r /\ f x = f y [hyp7];
+                    x IN j [part3] by MESON_TAC, hyp7;
+                    y IN ring_carrier r [part4] by MESON_TAC, hyp7;
+                    f x = f y [part5] by MESON_TAC, hyp7;
+                    y = ring_add r (ring_sub r y x) x [first] by ASM_SIMP_TAC
+                      [ring_sub; GSYM RING_ADD_ASSOC; RING_NEG; RING_ADD_LNEG; RING_ADD_RZERO], hyp, hyp2, part, hyp5, hyp6, part3, part4, part5;
+                    ring_add r (ring_sub r y x) x IN j [second]
+                    proof
+                      now [sufficient15]
+                        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+                        f (ring_0 r) = ring_0 r' /\
+                        f (ring_1 r) = ring_1 r' /\
+                        (forall x.
+                             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+                        (forall x y.
+                             x IN ring_carrier r /\ y IN ring_carrier r
+                             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+                        (forall x y.
+                             x IN ring_carrier r /\ y IN ring_carrier r
+                             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp8];
+                        thus f y IN ring_carrier r' by ASM SET_TAC [], hyp, hyp8, part, hyp6, part3, part4, part5;
+                      end;
+                      f y IN ring_carrier r' [sufficient14] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient15;
+                      (f y IN ring_carrier r' ==> ring_sub r' (f y) (f y) = ring_0 r')
+                      ==> ring_sub r' (f y) (f y) = ring_0 r' [sufficient13] by DISCH_THEN MATCH_MP_TAC, hyp, hyp2, part, hyp6, part3, part4, part5, sufficient14;
+                      (f y IN ring_carrier r' /\ f y IN ring_carrier r'
+                       ==> (ring_sub r' (f y) (f y) = ring_0 r' <=> f y = f y))
+                      ==> ring_sub r' (f y) (f y) = ring_0 r' [sufficient12] by ASM_REWRITE_TAC [], hyp, hyp2, part, hyp6, part3, part4, part5, sufficient13;
+                      ring_sub r' (f y) (f y) = ring_0 r' [sufficient11] by W ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) RING_SUB_EQ_0)) snd), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient12;
+                      f (ring_sub r y x) = ring_0 r' [sufficient10] by FIRST_ASSUM (fun th -> ASM_SIMP_TAC [MATCH_MP RING_HOMOMORPHISM_SUB th]), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient11;
+                      ring_sub r y x IN ring_kernel (r,r') f [sufficient9] by ASM_SIMP_TAC [ring_kernel; IN_ELIM_THM; RING_SUB], hyp, hyp2, part, hyp6, part3, part4, part5, sufficient10;
+                      ring_sub r y x IN j [sufficient8] by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, sufficient9;
+                      ring_ideal r j /\ ring_sub r y x IN j /\ x IN j [sufficient7] by ASM_REWRITE_TAC [], hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, sufficient8;
+                    qed by MATCH_MP_TAC IN_RING_IDEAL_ADD, sufficient7;
+                  qed by SUBGOAL_THEN `y:A = ring_add r (ring_sub r y x) x` SUBST1_TAC, hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, first, second;
+                end;
+                forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j [sufficient5] by RULE_ASSUM_TAC (REWRITE_RULE [SUBSET]), hyp, hyp2, part, part2, hyp4, sufficient6;
+              qed by ASM_REWRITE_TAC [], hyp, hyp2, part, part2, hyp4, sufficient5;
+            end;
+            j SUBSET ring_carrier r /\
+            (forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j) [sufficient3] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP RING_IDEAL_IMP_SUBSET)), hyp, hyp2, part, part2, sufficient4;
+            {x | x IN ring_carrier r /\ f x IN IMAGE f j} = j [sufficient2] by MATCH_MP_TAC
+              (SET_RULE
+                 `j SUBSET s /\ (!x y. x IN j /\ y IN s /\ f x = f y ==> y IN j)
+                  ==> {x | x IN s /\ f x IN IMAGE f j} = j`), sufficient3;
+          qed by ASM_REWRITE_TAC [], hyp, hyp2, part, part2, sufficient2;
+        end;
+      end;
+      (exists k.
+           ring_ideal r' k /\
+           {x | x IN ring_carrier r /\ f x IN k} = j /\
+           IMAGE f j = k)
+      ==> ring_ideal r j /\ ring_kernel (r,r') f SUBSET j [backward]
+      proof
+        now [sufficient16]
+          let k be B->bool;
+          assume ring_ideal r' k [hyp9];
+          assume {x | x IN ring_carrier r /\ f x IN k} = j [hyp10];
+          assume IMAGE f j = k [hyp11];
+          thus ring_ideal r j /\ ring_kernel (r,r') f SUBSET j
+          proof
+            ring_ideal r {x | x IN ring_carrier r /\ f x IN k} /\
+            ring_kernel (r,r') f SUBSET {x | x IN ring_carrier r /\ f x IN k} [sufficient17]
+            proof
+              thus ring_ideal r {x | x IN ring_carrier r /\ f x IN k}
+              proof
+                exists r'. ring_homomorphism (r,r') f /\ ring_ideal r' k [sufficient18] by ASM_MESON_TAC [], hyp, hyp2, hyp9, hyp10, hyp11;
+              qed by MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE, sufficient18;
+              thus ring_kernel (r,r') f SUBSET {x | x IN ring_carrier r /\ f x IN k} by (REWRITE_TAC [SUBSET; ring_kernel; IN_ELIM_THM] THEN ASM_MESON_TAC [IN_RING_IDEAL_0]), hyp, hyp2, hyp9, hyp10, hyp11;
+            end;
+          qed by EXPAND_TAC "j", hyp, hyp2, hyp9, hyp10, hyp11, sufficient17;
+        end;
+      qed by DISCH_THEN (X_CHOOSE_THEN `k:B->bool` STRIP_ASSUME_TAC), hyp, hyp2, sufficient16;
+    qed by EQ_TAC, forward, backward;
+  end;
+qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM)), hyp, sufficient;
+|miz}));;
 
-let RING_EPIMORPHISM_SUBRING_CORRESPONDENCE_ALT = prove
+let RING_EPIMORPHISM_SUBRING_CORRESPONDENCE_ALT = Miz3_inline.prove
  (`!r r' (f:A->B) j.
         ring_epimorphism(r,r') f
         ==> (j subring_of r /\ ring_kernel(r,r') f SUBSET j <=>
              ?k. k subring_of r' /\
                  {x | x IN ring_carrier r /\ f x IN k} = j /\
                  IMAGE f j = k)`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM) THEN
-  EQ_TAC THENL
-   [STRIP_TAC THEN EXISTS_TAC `IMAGE (f:A->B) j` THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[SUBRING_OF_HOMOMORPHIC_IMAGE]; ASM_REWRITE_TAC[]] THEN
-    MATCH_MP_TAC(SET_RULE
-     `j SUBSET s /\ (!x y. x IN j /\ y IN s /\ f x = f y ==> y IN j)
-      ==> {x | x IN s /\ f x IN IMAGE f j} = j`) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP SUBRING_OF_IMP_SUBSET) THEN
-    ASM_REWRITE_TAC[] THEN RULE_ASSUM_TAC(REWRITE_RULE[SUBSET]) THEN
-    MAP_EVERY X_GEN_TAC [`x:A`; `y:A`] THEN STRIP_TAC THEN
-    SUBGOAL_THEN `y:A = ring_add r (ring_sub r y x) x` SUBST1_TAC THENL
-     [ASM_SIMP_TAC[ring_sub; GSYM RING_ADD_ASSOC; RING_NEG;
-                   RING_ADD_LNEG; RING_ADD_RZERO];
-      MATCH_MP_TAC IN_SUBRING_ADD THEN ASM_REWRITE_TAC[] THEN
-      FIRST_X_ASSUM MATCH_MP_TAC THEN
-      ASM_SIMP_TAC[ring_kernel; IN_ELIM_THM; RING_SUB] THEN
-      FIRST_ASSUM(fun th ->
-        ASM_SIMP_TAC[MATCH_MP RING_HOMOMORPHISM_SUB th]) THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) RING_SUB_EQ_0 o snd) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN MATCH_MP_TAC THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[ring_homomorphism]) THEN ASM SET_TAC[]];
-    DISCH_THEN(X_CHOOSE_THEN `k:B->bool` STRIP_ASSUME_TAC) THEN
-    EXPAND_TAC "j" THEN CONJ_TAC THENL
-     [MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_PREIMAGE THEN ASM_MESON_TAC[];
-      REWRITE_TAC[SUBSET; ring_kernel; IN_ELIM_THM] THEN
-      ASM_MESON_TAC[IN_SUBRING_0]]]);;
+  ("@binding:Library/ringtheory.ml:7000:4:RING_EPIMORPHISM_SUBRING_CORRESPONDENCE_ALT:0", {miz|!(r:(A)ring) (r':(B)ring) f j. (ring_epimorphism (r,r') f
+==> (j subring_of r /\ ring_kernel (r,r') f SUBSET j <=>
+     (exists k.
+          k subring_of r' /\
+          {x | x IN ring_carrier r /\ f x IN k} = j /\
+          IMAGE f j = k)))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let j be A->bool;
+  assume ring_epimorphism (r,r') f [hyp];
+  now [sufficient]
+    assume ring_homomorphism (r,r') f [hyp2];
+    thus j subring_of r /\ ring_kernel (r,r') f SUBSET j <=>
+    (exists k.
+         k subring_of r' /\
+         {x | x IN ring_carrier r /\ f x IN k} = j /\
+         IMAGE f j = k)
+    proof
+      now [forward]
+        assume j subring_of r /\ ring_kernel (r,r') f SUBSET j [hyp3];
+        j subring_of r [part] by MESON_TAC, hyp3;
+        ring_kernel (r,r') f SUBSET j [part2] by MESON_TAC, hyp3;
+        thus exists k.
+            k subring_of r' /\
+            {x | x IN ring_carrier r /\ f x IN k} = j /\
+            IMAGE f j = k
+        proof
+          take IMAGE f j;
+          thus IMAGE f j subring_of r' by ASM_MESON_TAC [SUBRING_OF_HOMOMORPHIC_IMAGE], hyp, hyp2, part, part2;
+          thus {x | x IN ring_carrier r /\ f x IN IMAGE f j} = j /\
+          IMAGE f j = IMAGE f j
+          proof
+            now [sufficient4]
+              assume j SUBSET ring_carrier r [hyp4];
+              thus j SUBSET ring_carrier r /\
+              (forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j)
+              proof
+                now [sufficient6]
+                  assume forall x. x IN ring_kernel (r,r') f ==> x IN j [hyp5];
+                  assume forall x. x IN j ==> x IN ring_carrier r [hyp6];
+                  thus forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j
+                  proof
+                    let x y be A;
+                    assume x IN j /\ y IN ring_carrier r /\ f x = f y [hyp7];
+                    x IN j [part3] by MESON_TAC, hyp7;
+                    y IN ring_carrier r [part4] by MESON_TAC, hyp7;
+                    f x = f y [part5] by MESON_TAC, hyp7;
+                    y = ring_add r (ring_sub r y x) x [first] by ASM_SIMP_TAC
+                      [ring_sub; GSYM RING_ADD_ASSOC; RING_NEG; RING_ADD_LNEG; RING_ADD_RZERO], hyp, hyp2, part, hyp5, hyp6, part3, part4, part5;
+                    ring_add r (ring_sub r y x) x IN j [second]
+                    proof
+                      now [sufficient15]
+                        assume IMAGE f (ring_carrier r) SUBSET ring_carrier r' /\
+                        f (ring_0 r) = ring_0 r' /\
+                        f (ring_1 r) = ring_1 r' /\
+                        (forall x.
+                             x IN ring_carrier r ==> f (ring_neg r x) = ring_neg r' (f x)) /\
+                        (forall x y.
+                             x IN ring_carrier r /\ y IN ring_carrier r
+                             ==> f (ring_add r x y) = ring_add r' (f x) (f y)) /\
+                        (forall x y.
+                             x IN ring_carrier r /\ y IN ring_carrier r
+                             ==> f (ring_mul r x y) = ring_mul r' (f x) (f y)) [hyp8];
+                        thus f y IN ring_carrier r' by ASM SET_TAC [], hyp, hyp8, part, hyp6, part3, part4, part5;
+                      end;
+                      f y IN ring_carrier r' [sufficient14] by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism]), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient15;
+                      (f y IN ring_carrier r' ==> ring_sub r' (f y) (f y) = ring_0 r')
+                      ==> ring_sub r' (f y) (f y) = ring_0 r' [sufficient13] by DISCH_THEN MATCH_MP_TAC, hyp, hyp2, part, hyp6, part3, part4, part5, sufficient14;
+                      (f y IN ring_carrier r' /\ f y IN ring_carrier r'
+                       ==> (ring_sub r' (f y) (f y) = ring_0 r' <=> f y = f y))
+                      ==> ring_sub r' (f y) (f y) = ring_0 r' [sufficient12] by ASM_REWRITE_TAC [], hyp, hyp2, part, hyp6, part3, part4, part5, sufficient13;
+                      ring_sub r' (f y) (f y) = ring_0 r' [sufficient11] by W ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) RING_SUB_EQ_0)) snd), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient12;
+                      f (ring_sub r y x) = ring_0 r' [sufficient10] by FIRST_ASSUM (fun th -> ASM_SIMP_TAC [MATCH_MP RING_HOMOMORPHISM_SUB th]), hyp, hyp2, part, hyp6, part3, part4, part5, sufficient11;
+                      ring_sub r y x IN ring_kernel (r,r') f [sufficient9] by ASM_SIMP_TAC [ring_kernel; IN_ELIM_THM; RING_SUB], hyp, hyp2, part, hyp6, part3, part4, part5, sufficient10;
+                      ring_sub r y x IN j [sufficient8] by FIRST_X_ASSUM MATCH_MP_TAC, hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, sufficient9;
+                      j subring_of r /\ ring_sub r y x IN j /\ x IN j [sufficient7] by ASM_REWRITE_TAC [], hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, sufficient8;
+                    qed by MATCH_MP_TAC IN_SUBRING_ADD, sufficient7;
+                  qed by SUBGOAL_THEN `y:A = ring_add r (ring_sub r y x) x` SUBST1_TAC, hyp, hyp2, part, hyp5, hyp6, part3, part4, part5, first, second;
+                end;
+                forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j [sufficient5] by RULE_ASSUM_TAC (REWRITE_RULE [SUBSET]), hyp, hyp2, part, part2, hyp4, sufficient6;
+              qed by ASM_REWRITE_TAC [], hyp, hyp2, part, part2, hyp4, sufficient5;
+            end;
+            j SUBSET ring_carrier r /\
+            (forall x y. x IN j /\ y IN ring_carrier r /\ f x = f y ==> y IN j) [sufficient3] by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP SUBRING_OF_IMP_SUBSET)), hyp, hyp2, part, part2, sufficient4;
+            {x | x IN ring_carrier r /\ f x IN IMAGE f j} = j [sufficient2] by MATCH_MP_TAC
+              (SET_RULE
+                 `j SUBSET s /\ (!x y. x IN j /\ y IN s /\ f x = f y ==> y IN j)
+                  ==> {x | x IN s /\ f x IN IMAGE f j} = j`), sufficient3;
+          qed by ASM_REWRITE_TAC [], hyp, hyp2, part, part2, sufficient2;
+        end;
+      end;
+      (exists k.
+           k subring_of r' /\
+           {x | x IN ring_carrier r /\ f x IN k} = j /\
+           IMAGE f j = k)
+      ==> j subring_of r /\ ring_kernel (r,r') f SUBSET j [backward]
+      proof
+        now [sufficient16]
+          let k be B->bool;
+          assume k subring_of r' [hyp9];
+          assume {x | x IN ring_carrier r /\ f x IN k} = j [hyp10];
+          assume IMAGE f j = k [hyp11];
+          thus j subring_of r /\ ring_kernel (r,r') f SUBSET j
+          proof
+            {x | x IN ring_carrier r /\ f x IN k} subring_of r /\
+            ring_kernel (r,r') f SUBSET {x | x IN ring_carrier r /\ f x IN k} [sufficient17]
+            proof
+              thus {x | x IN ring_carrier r /\ f x IN k} subring_of r
+              proof
+                exists r'. ring_homomorphism (r,r') f /\ k subring_of r' [sufficient18] by ASM_MESON_TAC [], hyp, hyp2, hyp9, hyp10, hyp11;
+              qed by MATCH_MP_TAC SUBRING_OF_HOMOMORPHIC_PREIMAGE, sufficient18;
+              thus ring_kernel (r,r') f SUBSET {x | x IN ring_carrier r /\ f x IN k} by (REWRITE_TAC [SUBSET; ring_kernel; IN_ELIM_THM] THEN ASM_MESON_TAC [IN_SUBRING_0]), hyp, hyp2, hyp9, hyp10, hyp11;
+            end;
+          qed by EXPAND_TAC "j", hyp, hyp2, hyp9, hyp10, hyp11, sufficient17;
+        end;
+      qed by DISCH_THEN (X_CHOOSE_THEN `k:B->bool` STRIP_ASSUME_TAC), hyp, hyp2, sufficient16;
+    qed by EQ_TAC, forward, backward;
+  end;
+qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP RING_EPIMORPHISM_IMP_HOMOMORPHISM)), hyp, sufficient;
+|miz}));;
 
-let RING_IDEAL_ISOMORPHIC_IMAGE_EQ = prove
+let RING_IDEAL_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) j.
         ring_isomorphism(r,r') f /\ j SUBSET ring_carrier r
         ==> (ring_ideal r' (IMAGE f j) <=> ring_ideal r j)`,
-  REPEAT STRIP_TAC THEN EQ_TAC THENL
-   [DISCH_TAC;
-    ASM_MESON_TAC[RING_ISOMORPHISM_IMP_EPIMORPHISM;
-                  RING_IDEAL_EPIMORPHIC_IMAGE]] THEN
-  SUBGOAL_THEN
-   `j = {x | x IN ring_carrier r /\ (f:A->B) x IN IMAGE f j}`
-  SUBST1_TAC THENL
-   [RULE_ASSUM_TAC(REWRITE_RULE[ring_isomorphism; ring_isomorphisms]) THEN
-    ASM SET_TAC[];
-    MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE THEN
-    ASM_MESON_TAC[RING_ISOMORPHISM_IMP_HOMOMORPHISM]]);;
+  ("@binding:Library/ringtheory.ml:7035:4:RING_IDEAL_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f j. (ring_isomorphism (r,r') f /\ j SUBSET ring_carrier r
+==> (ring_ideal r' (IMAGE f j) <=> ring_ideal r j))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let j be A->bool;
+  assume ring_isomorphism (r,r') f /\ j SUBSET ring_carrier r [hyp];
+  now [forward]
+    assume ring_ideal r' (IMAGE f j) [hyp2];
+    thus ring_ideal r j
+    proof
+      j = {x | x IN ring_carrier r /\ f x IN IMAGE f j} [first]
+      proof
+        now [sufficient]
+          assume exists g.
+              ring_homomorphism (r,r') f /\
+              ring_homomorphism (r',r) g /\
+              (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+              (forall y. y IN ring_carrier r' ==> f (g y) = y) [hyp3];
+          thus j = {x | x IN ring_carrier r /\ f x IN IMAGE f j} by ASM SET_TAC [], hyp3, hyp, hyp2;
+        end;
+      qed by RULE_ASSUM_TAC (REWRITE_RULE [ring_isomorphism; ring_isomorphisms]), hyp, hyp2, sufficient;
+      ring_ideal r {x | x IN ring_carrier r /\ f x IN IMAGE f j} [second]
+      proof
+        exists r'. ring_homomorphism (r,r') f /\ ring_ideal r' (IMAGE f j) [sufficient2] by ASM_MESON_TAC [RING_ISOMORPHISM_IMP_HOMOMORPHISM], hyp, hyp2;
+      qed by MATCH_MP_TAC RING_IDEAL_HOMOMORPHIC_PREIMAGE, sufficient2;
+    qed by SUBGOAL_THEN
+      `j = {x | x IN ring_carrier r /\ (f:A->B) x IN IMAGE f j}`
+      SUBST1_TAC, hyp, hyp2, first, second;
+  end;
+  ring_ideal r j ==> ring_ideal r' (IMAGE f j) [backward] by ASM_MESON_TAC [RING_ISOMORPHISM_IMP_EPIMORPHISM; RING_IDEAL_EPIMORPHIC_IMAGE], hyp;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let RING_DIVIDES_HOMOMORPHIC_IMAGE = prove
+let RING_DIVIDES_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) x y.
         ring_homomorphism(r,r') f /\ ring_divides r x y
         ==> ring_divides r' (f x) (f y)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_divides] THEN
-  DISCH_THEN(REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC) THEN
-  FIRST_X_ASSUM(X_CHOOSE_THEN `z:A` STRIP_ASSUME_TAC) THEN
-  RULE_ASSUM_TAC(REWRITE_RULE
-   [ring_homomorphism; SUBSET; FORALL_IN_IMAGE]) THEN
-  ASM_MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7051:4:RING_DIVIDES_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) (f:A->B) (x:A) (y:A).
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (ring_divides:(A)ring->A->A->bool) (r:(A)ring) (x:A) (y:A)
+    ==> (ring_divides:(B)ring->B->B->bool) (r':(B)ring)
+        ((f:A->B) (x:A))
+        ((f:A->B) (y:A)) [1]
+proof
+  !(r:(A)ring) (r':(B)ring) (x:A) (y:A) (f:A->B).
+      (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r:(A)ring),(r':(B)ring))
+      (f:A->B) /\
+      (ring_divides:(A)ring->A->A->bool) (r:(A)ring) (x:A) (y:A)
+      ==> (ring_divides:(B)ring->B->B->bool) (r':(B)ring)
+          ((f:A->B) (x:A))
+          ((f:A->B) (y:A)) [2]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    let x y be A;
+    let f be A->B;
+    (?(x':A).
+    (x':A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) = (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (x':A))
+    ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+    ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r:(A)ring),(r':(B)ring))
+    (f:A->B)
+    ==> (f:A->B) (x:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) (y:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (?(x':B).
+    (x':B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) (y:A) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A)) (x':B)) [3]
+    proof
+      assume ?(x':A).
+                 (x':A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) =
+                 (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (x':A) [4];
+      assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [5];
+      assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [6];
+      assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+             ((r:(A)ring),(r':(B)ring))
+             (f:A->B) [7];
+      !(z:A).
+          (y:A) = (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (z:A)
+          ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+          ==> (f:A->B) (x:A) IN
+              (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+              (f:A->B) (y:A) IN
+              (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+              (?(x':B).
+                   (x':B) IN
+                   (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                   (f:A->B) (y:A) =
+                   (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                   ((f:A->B) (x:A))
+                   (x':B)) [8]
+      proof
+        let z be A;
+        assume (y:A) =
+               (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (z:A) [9];
+        assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [10];
+        (y:A) = (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (z:A)
+        ==> (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+        ==> (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B) (x:A) IN
+                     (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+            (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+            (ring_0:(B)ring->B) (r':(B)ring) /\
+            (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+            (ring_1:(B)ring->B) (r':(B)ring) /\
+            (!(x:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                     (ring_neg:(B)ring->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_add:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A))) /\
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))
+        ==> (f:A->B) (x:A) IN
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+            (f:A->B) (y:A) IN
+            (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+            (?(x':B).
+                 (x':B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+                 (f:A->B) (y:A) =
+                 (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                 ((f:A->B) (x:A))
+                 (x':B)) [11]
+        proof
+          assume (y:A) =
+                 (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (z:A) [12];
+          assume (z:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [13];
+          assume (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [14];
+          assume (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) [15];
+          assume (!(x:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      ==> (f:A->B) (x:A) IN
+                          (ring_carrier:(B)ring->B->bool) (r':(B)ring)) /\
+                 (f:A->B) ((ring_0:(A)ring->A) (r:(A)ring)) =
+                 (ring_0:(B)ring->B) (r':(B)ring) /\
+                 (f:A->B) ((ring_1:(A)ring->A) (r:(A)ring)) =
+                 (ring_1:(B)ring->B) (r':(B)ring) /\
+                 (!(x:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      ==> (f:A->B)
+                          ((ring_neg:(A)ring->A->A) (r:(A)ring) (x:A)) =
+                          (ring_neg:(B)ring->B->B) (r':(B)ring)
+                          ((f:A->B) (x:A))) /\
+                 (!(x:A) (y:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      ==> (f:A->B)
+                          ((ring_add:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                          (y:A)) =
+                          (ring_add:(B)ring->B->B->B) (r':(B)ring)
+                          ((f:A->B) (x:A))
+                          ((f:A->B) (y:A))) /\
+                 (!(x:A) (y:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r:(A)ring)
+                      ==> (f:A->B)
+                          ((ring_mul:(A)ring->A->A->A) (r:(A)ring)
+                           (x:A)
+                          (y:A)) =
+                          (ring_mul:(B)ring->B->B->B) (r':(B)ring)
+                          ((f:A->B) (x:A))
+                          ((f:A->B) (y:A))) [16];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_MESON_TAC []),16,15,14,13,12;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism; SUBSET; FORALL_IN_IMAGE])),7,6,5,10,9,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_X_ASSUM (X_CHOOSE_THEN (parse_term "z:A") STRIP_ASSUME_TAC)),7,6,5,4,8;
+    (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool) ((r:(A)ring),(r':(B)ring))
+    (f:A->B) /\
+    (x:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (?(x':A).
+    (x':A) IN (ring_carrier:(A)ring->A->bool) (r:(A)ring) /\
+    (y:A) = (ring_mul:(A)ring->A->A->A) (r:(A)ring) (x:A) (x':A))
+    ==> (f:A->B) (x:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) (y:A) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (?(x':B).
+    (x':B) IN (ring_carrier:(B)ring->B->bool) (r':(B)ring) /\
+    (f:A->B) (y:A) =
+    (ring_mul:(B)ring->B->B->B) (r':(B)ring) ((f:A->B) (x:A)) (x':B)) [17]
+      by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (REPEAT_TCL CONJUNCTS_THEN ASSUME_TAC)),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_divides]),17;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let RING_ASSOCIATES_HOMOMORPHIC_IMAGE = prove
+let RING_ASSOCIATES_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) x y.
         ring_homomorphism(r,r') f /\ ring_associates r x y
         ==> ring_associates r' (f x) (f y)`,
-  REWRITE_TAC[ring_associates] THEN
-  MESON_TAC[RING_DIVIDES_HOMOMORPHIC_IMAGE]);;
+  ("@binding:Library/ringtheory.ml:7062:4:RING_ASSOCIATES_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f x y. (ring_homomorphism (r,r') f /\ ring_associates r x y
+==> ring_associates r' (f x) (f y)) by (REWRITE_TAC [ring_associates] THEN MESON_TAC [RING_DIVIDES_HOMOMORPHIC_IMAGE]);
+|miz}));;
 
-let RING_UNIT_HOMOMORPHIC_IMAGE = prove
+let RING_UNIT_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) u.
         ring_homomorphism(r,r') f /\ ring_unit r u ==> ring_unit r' (f u)`,
-  REWRITE_TAC[RING_UNIT_DIVIDES] THEN
-  MESON_TAC[RING_DIVIDES_HOMOMORPHIC_IMAGE; ring_homomorphism]);;
+  ("@binding:Library/ringtheory.ml:7069:4:RING_UNIT_HOMOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f u. (ring_homomorphism (r,r') f /\ ring_unit r u ==> ring_unit r' (f u)) by (REWRITE_TAC [RING_UNIT_DIVIDES] THEN MESON_TAC [RING_DIVIDES_HOMOMORPHIC_IMAGE; ring_homomorphism]);
+|miz}));;
 
-let RING_DIVIDES_ISOMORPHIC_IMAGE_EQ = prove
+let RING_DIVIDES_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) x y.
         ring_isomorphism(r,r') f /\ x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_divides r' (f x) (f y) <=> ring_divides r x y)`,
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-  REWRITE_TAC[ring_isomorphism; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[RING_ISOMORPHISMS_ISOMORPHISM] THEN
-  ASM_MESON_TAC[RING_DIVIDES_HOMOMORPHIC_IMAGE;
-                RING_ISOMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:7075:4:RING_DIVIDES_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f x y. (ring_isomorphism (r,r') f /\ x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_divides r' (f x) (f y) <=> ring_divides r x y))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let x y be A;
+  now [sufficient]
+    assume x IN ring_carrier r [hyp];
+    assume y IN ring_carrier r [hyp2];
+    thus ring_isomorphism (r,r') f
+    ==> (ring_divides r' (f x) (f y) <=> ring_divides r x y)
+    proof
+      forall g.
+          ring_isomorphisms (r,r') (f,g)
+          ==> (ring_divides r' (f x) (f y) <=> ring_divides r x y) [sufficient2] by (REWRITE_TAC [RING_ISOMORPHISMS_ISOMORPHISM] THEN ASM_MESON_TAC
+        [RING_DIVIDES_HOMOMORPHIC_IMAGE; RING_ISOMORPHISM_IMP_HOMOMORPHISM]), hyp, hyp2;
+    qed by REWRITE_TAC [ring_isomorphism; LEFT_IMP_EXISTS_THM], sufficient2;
+  end;
+qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC), sufficient;
+|miz}));;
 
-let RING_ASSOCIATES_ISOMORPHIC_IMAGE_EQ = prove
+let RING_ASSOCIATES_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) x y.
         ring_isomorphism(r,r') f /\ x IN ring_carrier r /\ y IN ring_carrier r
         ==> (ring_associates r' (f x) (f y) <=> ring_associates r x y)`,
-  REWRITE_TAC[ring_associates] THEN
-  MESON_TAC[RING_DIVIDES_ISOMORPHIC_IMAGE_EQ]);;
+  ("@binding:Library/ringtheory.ml:7085:4:RING_ASSOCIATES_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f x y. (ring_isomorphism (r,r') f /\ x IN ring_carrier r /\ y IN ring_carrier r
+==> (ring_associates r' (f x) (f y) <=> ring_associates r x y)) by (REWRITE_TAC [ring_associates] THEN MESON_TAC [RING_DIVIDES_ISOMORPHIC_IMAGE_EQ]);
+|miz}));;
 
-let RING_UNIT_ISOMORPHIC_IMAGE_EQ = prove
+let RING_UNIT_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) u.
         ring_isomorphism(r,r') f /\ u IN ring_carrier r
         ==> (ring_unit r' (f u) <=> ring_unit r u)`,
-  REWRITE_TAC[RING_UNIT_DIVIDES] THEN
-  MESON_TAC[RING_DIVIDES_ISOMORPHIC_IMAGE_EQ; ring_homomorphism;
-            RING_1; RING_ISOMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:7092:4:RING_UNIT_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f u. (ring_isomorphism (r,r') f /\ u IN ring_carrier r
+==> (ring_unit r' (f u) <=> ring_unit r u))
+proof
+  forall (r :(A)ring) (r' :(B)ring) f u.
+      ring_isomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+      u IN ring_carrier (r :(A)ring)
+      ==> (ring_divides (r' :(B)ring) (f u) (ring_1 (r' :(B)ring)) <=>
+           ring_divides (r :(A)ring) u (ring_1 (r :(A)ring))) [sufficient] by MESON_TAC
+    [RING_DIVIDES_ISOMORPHIC_IMAGE_EQ;
+    ring_homomorphism;
+    RING_1;
+    RING_ISOMORPHISM_IMP_HOMOMORPHISM];
+qed by REWRITE_TAC [RING_UNIT_DIVIDES], sufficient;
+|miz}));;
 
-let RING_ZERODIVISOR_MONOMORPHIC_IMAGE = prove
+let RING_ZERODIVISOR_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) a.
         ring_monomorphism(r,r') f /\ ring_zerodivisor r a
         ==> ring_zerodivisor r' (f a)`,
-  REPEAT GEN_TAC THEN REWRITE_TAC[RING_MONOMORPHISM_ALT_EQ] THEN
-  DISCH_THEN(CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC) THEN
-  REWRITE_TAC[ring_zerodivisor] THEN DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC
-   (X_CHOOSE_THEN `b:A` STRIP_ASSUME_TAC)) THEN
-  FIRST_ASSUM(MP_TAC o CONJUNCT1 o GEN_REWRITE_RULE I [ring_homomorphism]) THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN DISCH_TAC THEN ASM_SIMP_TAC[] THEN
-  EXISTS_TAC `(f:A->B) b` THEN ASM_SIMP_TAC[] THEN
-  ASM_MESON_TAC[ring_homomorphism]);;
+  ("@binding:Library/ringtheory.ml:7100:4:RING_ZERODIVISOR_MONOMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f a. (ring_monomorphism (r,r') f /\ ring_zerodivisor r a
+==> ring_zerodivisor r' (f a))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let a be A;
+  now [sufficient2]
+    assume ring_homomorphism (r,r') f [hyp];
+    assume forall x. x IN ring_carrier r ==> (f x = ring_0 r' <=> x = ring_0 r) [hyp2];
+    thus ring_zerodivisor r a ==> ring_zerodivisor r' (f a)
+    proof
+      now [sufficient4]
+        let b be A;
+        assume a IN ring_carrier r [hyp3];
+        assume b IN ring_carrier r [hyp4];
+        assume ~(b = ring_0 r) [hyp5];
+        assume ring_mul r a b = ring_0 r [hyp6];
+        thus f a IN ring_carrier r' /\
+        (exists x.
+             x IN ring_carrier r' /\
+             ~(x = ring_0 r') /\
+             ring_mul r' (f a) x = ring_0 r')
+        proof
+          (forall x. x IN ring_carrier r ==> f x IN ring_carrier r')
+          ==> f a IN ring_carrier r' /\
+              (exists x.
+                   x IN ring_carrier r' /\
+                   ~(x = ring_0 r') /\
+                   ring_mul r' (f a) x = ring_0 r') [sufficient6]
+          proof
+            assume forall x. x IN ring_carrier r ==> f x IN ring_carrier r' [hyp7];
+            exists x.
+                x IN ring_carrier r' /\
+                ~(x = ring_0 r') /\
+                ring_mul r' (f a) x = ring_0 r' [sufficient7]
+            proof
+              take f b;
+            qed by (ASM_SIMP_TAC [] THEN ASM_MESON_TAC [ring_homomorphism]), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7;
+          qed by ASM_SIMP_TAC [], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient7;
+          IMAGE f (ring_carrier r) SUBSET ring_carrier r'
+          ==> f a IN ring_carrier r' /\
+              (exists x.
+                   x IN ring_carrier r' /\
+                   ~(x = ring_0 r') /\
+                   ring_mul r' (f a) x = ring_0 r') [sufficient5] by REWRITE_TAC [SUBSET; FORALL_IN_IMAGE], sufficient6;
+        qed by FIRST_ASSUM
+          ((o) ((o) MP_TAC CONJUNCT1) (GEN_REWRITE_RULE I [ring_homomorphism])), hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient5;
+      end;
+      a IN ring_carrier r /\
+      (exists x.
+           x IN ring_carrier r /\
+           ~(x = ring_0 r) /\
+           ring_mul r a x = ring_0 r)
+      ==> f a IN ring_carrier r' /\
+          (exists x.
+               x IN ring_carrier r' /\
+               ~(x = ring_0 r') /\
+               ring_mul r' (f a) x = ring_0 r') [sufficient3] by DISCH_THEN
+        (CONJUNCTS_THEN2 ASSUME_TAC
+           (X_CHOOSE_THEN `b:A` STRIP_ASSUME_TAC)), hyp, hyp2, sufficient4;
+    qed by REWRITE_TAC [ring_zerodivisor], sufficient3;
+  end;
+  (ring_homomorphism (r,r') f /\
+   (forall x. x IN ring_carrier r ==> (f x = ring_0 r' <=> x = ring_0 r))) /\
+  ring_zerodivisor r a
+  ==> ring_zerodivisor r' (f a) [sufficient] by DISCH_THEN (CONJUNCTS_THEN2 STRIP_ASSUME_TAC MP_TAC), sufficient2;
+qed by REWRITE_TAC [RING_MONOMORPHISM_ALT_EQ], sufficient;
+|miz}));;
 
-let RING_ZERODIVISOR_ISOMORPHIC_IMAGE_EQ = prove
+let RING_ZERODIVISOR_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) a.
         ring_isomorphism(r,r') f /\ a IN ring_carrier r
         ==> (ring_zerodivisor r' (f a) <=> ring_zerodivisor r a)`,
-  REPEAT GEN_TAC THEN DISCH_THEN(CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC) THEN
-  REWRITE_TAC[ring_isomorphism; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[RING_ISOMORPHISMS_ISOMORPHISM] THEN
-  ASM_MESON_TAC[RING_ZERODIVISOR_MONOMORPHIC_IMAGE;
-                RING_ISOMORPHISM_IMP_MONOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:7113:4:RING_ZERODIVISOR_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f a. (ring_isomorphism (r,r') f /\ a IN ring_carrier r
+==> (ring_zerodivisor r' (f a) <=> ring_zerodivisor r a))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let a be A;
+  now [sufficient]
+    assume a IN ring_carrier r [hyp];
+    thus ring_isomorphism (r,r') f
+    ==> (ring_zerodivisor r' (f a) <=> ring_zerodivisor r a)
+    proof
+      forall g.
+          ring_isomorphism (r,r') f /\
+          ring_isomorphism (r',r) g /\
+          (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+          (forall y. y IN ring_carrier r' ==> f (g y) = y)
+          ==> (ring_zerodivisor r' (f a) <=> ring_zerodivisor r a) [sufficient3] by ASM_MESON_TAC
+        [RING_ZERODIVISOR_MONOMORPHIC_IMAGE; RING_ISOMORPHISM_IMP_MONOMORPHISM], hyp;
+      forall g.
+          ring_isomorphisms (r,r') (f,g)
+          ==> (ring_zerodivisor r' (f a) <=> ring_zerodivisor r a) [sufficient2] by REWRITE_TAC [RING_ISOMORPHISMS_ISOMORPHISM], sufficient3;
+    qed by REWRITE_TAC [ring_isomorphism; LEFT_IMP_EXISTS_THM], sufficient2;
+  end;
+qed by DISCH_THEN (CONJUNCTS_THEN2 MP_TAC STRIP_ASSUME_TAC), sufficient;
+|miz}));;
 
-let RING_REGULAR_ISOMORPHIC_IMAGE_EQ = prove
+let RING_REGULAR_ISOMORPHIC_IMAGE_EQ = Miz3_inline.prove
  (`!r r' (f:A->B) a.
         ring_isomorphism(r,r') f /\ a IN ring_carrier r
         ==> (ring_regular r' (f a) <=> ring_regular r a)`,
-  REPEAT STRIP_TAC THEN REWRITE_TAC[ring_regular] THEN BINOP_TAC THENL
-   [FIRST_ASSUM(MP_TAC o MATCH_MP RING_ISOMORPHISM_IMP_HOMOMORPHISM) THEN
-    REWRITE_TAC[ring_homomorphism] THEN ASM SET_TAC[];
-    ASM_MESON_TAC[RING_ZERODIVISOR_ISOMORPHIC_IMAGE_EQ]]);;
+  ("@binding:Library/ringtheory.ml:7123:4:RING_REGULAR_ISOMORPHIC_IMAGE_EQ:0", {miz|!(r:(A)ring) (r':(B)ring) f a. (ring_isomorphism (r,r') f /\ a IN ring_carrier r
+==> (ring_regular r' (f a) <=> ring_regular r a))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  let a be A;
+  assume ring_isomorphism (r,r') f /\ a IN ring_carrier r [hyp];
+  ring_isomorphism (r,r') f [part] by MESON_TAC, hyp;
+  a IN ring_carrier r [part2] by MESON_TAC, hyp;
+  f a IN ring_carrier r' <=> a IN ring_carrier r [first]
+  proof
+    ring_homomorphism (r,r') f [fact] by MATCH_MP RING_ISOMORPHISM_IMP_HOMOMORPHISM, part;
+    ring_homomorphism (r,r') f
+    ==> (f a IN ring_carrier r' <=> a IN ring_carrier r) [sufficient2] by (REWRITE_TAC [ring_homomorphism] THEN ASM SET_TAC []), part, part2;
+  qed by MATCH_MP_TAC, sufficient2, fact;
+  ~ring_zerodivisor r' (f a) <=> ~ring_zerodivisor r a [second] by ASM_MESON_TAC [RING_ZERODIVISOR_ISOMORPHIC_IMAGE_EQ], part, part2;
+  f a IN ring_carrier r' /\ ~ring_zerodivisor r' (f a) <=>
+  a IN ring_carrier r /\ ~ring_zerodivisor r a [sufficient] by BINOP_TAC, part, part2, first, second;
+qed by REWRITE_TAC [ring_regular], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_INTEGRAL_DOMAINNESS = prove
+let ISOMORPHIC_RING_INTEGRAL_DOMAINNESS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
          r isomorphic_ring r' ==> (integral_domain r <=> integral_domain r')`,
-  let lemma = prove
-   (`!(r:A ring) (r':B ring).
-        r isomorphic_ring r' ==> integral_domain r ==> integral_domain r'`,
-    REPEAT GEN_TAC THEN REWRITE_TAC[integral_domain; GSYM TRIVIAL_RING_10] THEN
-    DISCH_TAC THEN STRIP_TAC THEN CONJ_TAC THENL
-     [ASM_MESON_TAC[ISOMORPHIC_RING_TRIVIALITY]; ALL_TAC] THEN
-    FIRST_X_ASSUM(X_CHOOSE_TAC `f:A->B` o REWRITE_RULE[isomorphic_ring]) THEN
-    SUBGOAL_THEN `ring_carrier r' = IMAGE (f:A->B) (ring_carrier r)`
-    SUBST1_TAC THENL [ASM_MESON_TAC[RING_ISOMORPHISM]; ALL_TAC] THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE] THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP RING_ISOMORPHISM_IMP_MONOMORPHISM) THEN
-    ASM_SIMP_TAC[RING_MONOMORPHISM_ALT_EQ; ring_homomorphism;
-                 SUBSET; FORALL_IN_IMAGE] THEN
-    REPEAT STRIP_TAC THEN FIRST_X_ASSUM MATCH_MP_TAC THEN
-    ASM_MESON_TAC[RING_MUL]) in
-  REPEAT STRIP_TAC THEN EQ_TAC THEN MATCH_MP_TAC lemma THEN
-  ASM_REWRITE_TAC[] THEN ONCE_REWRITE_TAC[ISOMORPHIC_RING_SYM] THEN
-  ASM_REWRITE_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7132:4:ISOMORPHIC_RING_INTEGRAL_DOMAINNESS:0", {miz|!(r:(A)ring) (r':(B)ring).
+    (r:(A)ring) isomorphic_ring (r':(B)ring)
+    ==> (integral_domain:(A)ring->bool) (r:(A)ring) =
+        (integral_domain:(B)ring->bool) (r':(B)ring) [1]
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  assume (r:(A)ring) isomorphic_ring (r':(B)ring) [2];
+  (integral_domain:(A)ring->bool) (r:(A)ring)
+  ==> (integral_domain:(B)ring->bool) (r':(B)ring) [3]
+    by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"!(r:A ring) (r':B ring).\\n        r isomorphic_ring r' ==> integral_domain r ==> integral_domain r'\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (thenl_\n                           (then_\n                              (then_\n                                 (thenl_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (then_ (REPEAT GEN_TAC)\n                                                (REWRITE_TAC\n                                                   [integral_domain;\n                                                   GSYM TRIVIAL_RING_10]))\n                                             DISCH_TAC) STRIP_TAC) CONJ_TAC)\n                                    [ASM_MESON_TAC\n                                       [ISOMORPHIC_RING_TRIVIALITY];\n                                    ALL_TAC])\n                                 (FIRST_X_ASSUM\n                                    ((o) (X_CHOOSE_TAC (parse_term \"f:A->B\"))\n                                       (REWRITE_RULE [isomorphic_ring]))))\n                              (SUBGOAL_THEN\n                                 (parse_term\n                                    \"ring_carrier r' = IMAGE (f:A->B) (ring_carrier r)\")\n                                 SUBST1_TAC))\n                           [ASM_MESON_TAC [RING_ISOMORPHISM]; ALL_TAC])\n                        (REWRITE_TAC\n                           [IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE]))\n                     (FIRST_ASSUM\n                        ((o) MP_TAC\n                           (MATCH_MP RING_ISOMORPHISM_IMP_MONOMORPHISM))))\n                  (ASM_SIMP_TAC\n                     [RING_MONOMORPHISM_ALT_EQ;\n                     ring_homomorphism;\n                     SUBSET;\n                     FORALL_IN_IMAGE])) (REPEAT STRIP_TAC))\n            (FIRST_X_ASSUM MATCH_MP_TAC)) (ASM_MESON_TAC [RING_MUL]))) in\nMATCH_MP_TAC lemma"),2,2;
+  (r':(B)ring) isomorphic_ring (r:(A)ring) [4]
+    by MIZ3_HOL_BRANCHES [""] 1 (ONCE_REWRITE_TAC [ISOMORPHIC_RING_SYM]),2,2;
+  (integral_domain:(B)ring->bool) (r':(B)ring)
+  ==> (integral_domain:(A)ring->bool) (r:(A)ring) [5]
+    by MIZ3_HOL_BRANCHES [""] 1 (exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"!(r:A ring) (r':B ring).\\n        r isomorphic_ring r' ==> integral_domain r ==> integral_domain r'\"),\n      (then_\n         (then_\n            (then_\n               (then_\n                  (then_\n                     (then_\n                        (thenl_\n                           (then_\n                              (then_\n                                 (thenl_\n                                    (then_\n                                       (then_\n                                          (then_\n                                             (then_ (REPEAT GEN_TAC)\n                                                (REWRITE_TAC\n                                                   [integral_domain;\n                                                   GSYM TRIVIAL_RING_10]))\n                                             DISCH_TAC) STRIP_TAC) CONJ_TAC)\n                                    [ASM_MESON_TAC\n                                       [ISOMORPHIC_RING_TRIVIALITY];\n                                    ALL_TAC])\n                                 (FIRST_X_ASSUM\n                                    ((o) (X_CHOOSE_TAC (parse_term \"f:A->B\"))\n                                       (REWRITE_RULE [isomorphic_ring]))))\n                              (SUBGOAL_THEN\n                                 (parse_term\n                                    \"ring_carrier r' = IMAGE (f:A->B) (ring_carrier r)\")\n                                 SUBST1_TAC))\n                           [ASM_MESON_TAC [RING_ISOMORPHISM]; ALL_TAC])\n                        (REWRITE_TAC\n                           [IMP_CONJ; RIGHT_FORALL_IMP_THM; FORALL_IN_IMAGE]))\n                     (FIRST_ASSUM\n                        ((o) MP_TAC\n                           (MATCH_MP RING_ISOMORPHISM_IMP_MONOMORPHISM))))\n                  (ASM_SIMP_TAC\n                     [RING_MONOMORPHISM_ALT_EQ;\n                     ring_homomorphism;\n                     SUBSET;\n                     FORALL_IN_IMAGE])) (REPEAT STRIP_TAC))\n            (FIRST_X_ASSUM MATCH_MP_TAC)) (ASM_MESON_TAC [RING_MUL]))) in\nMATCH_MP_TAC lemma"),2,4;
+qed by MIZ3_HOL_BRANCHES [""] 2 (EQ_TAC),2,3,5;
+|miz}));;
 
-let INTEGRAL_DOMAIN_MONOMORPHIC_PREIMAGE = prove
+let INTEGRAL_DOMAIN_MONOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
         ring_monomorphism(r,r') f /\ integral_domain r' ==> integral_domain r`,
-  MATCH_MP_TAC SUBRING_IMP_MONOMORPHIC_PROPERTY THEN
-  REWRITE_TAC[INTEGRAL_DOMAIN_SUBRING_GENERATED] THEN
-  REWRITE_TAC[ISOMORPHIC_RING_INTEGRAL_DOMAINNESS]);;
+  ("@binding:Library/ringtheory.ml:7154:4:INTEGRAL_DOMAIN_MONOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_monomorphism (r,r') f /\ integral_domain r' ==> integral_domain r)
+proof
+  (forall (r :(A)ring) (r' :(B)ring).
+       (r :(A)ring) isomorphic_ring (r' :(B)ring)
+       ==> (integral_domain (r :(A)ring) <=>
+            integral_domain (r' :(B)ring))) /\
+  (forall (r :(B)ring) s.
+       integral_domain (r :(B)ring)
+       ==> integral_domain (subring_generated (r :(B)ring) s)) [sufficient] by REWRITE_TAC [INTEGRAL_DOMAIN_SUBRING_GENERATED; ISOMORPHIC_RING_INTEGRAL_DOMAINNESS];
+qed by MATCH_MP_TAC SUBRING_IMP_MONOMORPHIC_PROPERTY, sufficient;
+|miz}));;
 
-let FIELD_EPIMORPHIC_IMAGE = prove
+let FIELD_EPIMORPHIC_IMAGE = Miz3_inline.prove
  (`!r r' (f:A->B).
       ring_epimorphism(r,r') f /\ field r /\ ~(trivial_ring r') ==> field r'`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[FIELD_EQ_ALL_UNITS; GSYM TRIVIAL_RING_10] THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN FIRST_ASSUM
-   (SUBST1_TAC o SYM o CONJUNCT2 o REWRITE_RULE[ring_epimorphism]) THEN
-  REWRITE_TAC[IMP_CONJ; FORALL_IN_IMAGE] THEN
-  X_GEN_TAC `x:A` THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC RING_UNIT_HOMOMORPHIC_IMAGE THEN EXISTS_TAC `r:A ring` THEN
-  ASM_SIMP_TAC[RING_EPIMORPHISM_IMP_HOMOMORPHISM] THEN
-  FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-  ASM_MESON_TAC[RING_HOMOMORPHISM_0; RING_EPIMORPHISM_IMP_HOMOMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:7161:4:FIELD_EPIMORPHIC_IMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f. (ring_epimorphism (r,r') f /\ field r /\ ~trivial_ring r' ==> field r')
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let f be A->B;
+  ring_epimorphism (r,r') f /\
+  (~trivial_ring r /\
+   (forall x. x IN ring_carrier r /\ ~(x = ring_0 r) ==> ring_unit r x)) /\
+  ~trivial_ring r'
+  ==> ~trivial_ring r' /\
+      (forall x.
+           x IN ring_carrier r' /\ ~(x = ring_0 r') ==> ring_unit r' x) [sufficient]
+  proof
+    assume ring_epimorphism (r,r') f /\
+    (~trivial_ring r /\
+     (forall x. x IN ring_carrier r /\ ~(x = ring_0 r) ==> ring_unit r x)) /\
+    ~trivial_ring r' [hyp];
+    ring_epimorphism (r,r') f [part] by MESON_TAC, hyp;
+    ~trivial_ring r [part2] by MESON_TAC, hyp;
+    forall x. x IN ring_carrier r /\ ~(x = ring_0 r) ==> ring_unit r x [part3] by MESON_TAC, hyp;
+    ~trivial_ring r' [part4] by MESON_TAC, hyp;
+    forall x.
+        x IN ring_carrier r ==> ~(f x = ring_0 r') ==> ring_unit r' (f x) [sufficient4]
+    proof
+      let x be A;
+      assume x IN ring_carrier r [hyp2];
+      assume ~(f x = ring_0 r') [hyp3];
+      x IN ring_carrier r /\ ~(x = ring_0 r) [sufficient8] by (ASM_REWRITE_TAC [] THEN ASM_MESON_TAC [RING_HOMOMORPHISM_0; RING_EPIMORPHISM_IMP_HOMOMORPHISM]), part, part2, part4, hyp2, hyp3;
+      ring_unit r x [sufficient7] by FIRST_X_ASSUM MATCH_MP_TAC, part, part2, part3, part4, hyp2, hyp3, sufficient8;
+      ring_homomorphism (r,r') f /\ ring_unit r x [sufficient6] by ASM_SIMP_TAC [RING_EPIMORPHISM_IMP_HOMOMORPHISM], part, part2, part3, part4, hyp2, hyp3, sufficient7;
+      exists r. ring_homomorphism (r,r') f /\ ring_unit r x [sufficient5] by EXISTS_TAC `r:A ring`, part, part2, part3, part4, hyp2, hyp3, sufficient6;
+    qed by MATCH_MP_TAC RING_UNIT_HOMOMORPHIC_IMAGE, sufficient5;
+    forall x.
+        x IN IMAGE f (ring_carrier r) /\ ~(x = ring_0 r')
+        ==> ring_unit r' x [sufficient3] by REWRITE_TAC [IMP_CONJ; FORALL_IN_IMAGE], sufficient4;
+    forall x. x IN ring_carrier r' /\ ~(x = ring_0 r') ==> ring_unit r' x [sufficient2] by FIRST_ASSUM
+      ((o) ((o) ((o) SUBST1_TAC SYM) CONJUNCT2) (REWRITE_RULE [ring_epimorphism])), part, part2, part3, part4, sufficient3;
+  qed by ASM_REWRITE_TAC [], part, part2, part3, part4, sufficient2;
+qed by REWRITE_TAC [FIELD_EQ_ALL_UNITS; GSYM TRIVIAL_RING_10], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_FIELDNESS = prove
+let ISOMORPHIC_RING_FIELDNESS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         r isomorphic_ring r' ==> (field r <=> field r')`,
-  REPEAT STRIP_TAC THEN
-  ASM_CASES_TAC `~(trivial_ring(r:A ring)) /\ ~(trivial_ring(r':B ring))` THENL
-   [FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [isomorphic_ring]);
-    ASM_MESON_TAC[ISOMORPHIC_RING_TRIVIALITY; FIELD_IMP_NONTRIVIAL_RING]] THEN
-  REWRITE_TAC[ring_isomorphism; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[RING_ISOMORPHISMS_ISOMORPHISM] THEN
-  REPEAT STRIP_TAC THEN
-  ASM_MESON_TAC[FIELD_EPIMORPHIC_IMAGE; RING_ISOMORPHISM_IMP_EPIMORPHISM]);;
+  ("@binding:Library/ringtheory.ml:7175:4:ISOMORPHIC_RING_FIELDNESS:0", {miz|!(r:(A)ring) (r':(B)ring). (r isomorphic_ring r' ==> (field r <=> field r'))
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  assume r isomorphic_ring r' [hyp];
+  cases;
+  suppose ~trivial_ring r /\ ~trivial_ring r' [case_hyp];
+    forall f g.
+        ring_isomorphism (r,r') f /\
+        ring_isomorphism (r',r) g /\
+        (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+        (forall y. y IN ring_carrier r' ==> f (g y) = y)
+        ==> (field r <=> field r') [sufficient3]
+    proof
+      let f be A->B;
+      let g be B->A;
+      assume ring_isomorphism (r,r') f /\
+      ring_isomorphism (r',r) g /\
+      (forall x. x IN ring_carrier r ==> g (f x) = x) /\
+      (forall y. y IN ring_carrier r' ==> f (g y) = y) [hyp2];
+    qed by ASM_MESON_TAC [FIELD_EPIMORPHIC_IMAGE; RING_ISOMORPHISM_IMP_EPIMORPHISM], case_hyp, hyp2;
+    forall f g. ring_isomorphisms (r,r') (f,g) ==> (field r <=> field r') [sufficient2] by REWRITE_TAC [RING_ISOMORPHISMS_ISOMORPHISM], sufficient3;
+    (exists f. ring_isomorphism (r,r') f) ==> (field r <=> field r') [sufficient] by REWRITE_TAC [ring_isomorphism; LEFT_IMP_EXISTS_THM], sufficient2;
+  qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [isomorphic_ring])), hyp, case_hyp, sufficient;
+  suppose ~(~trivial_ring r /\ ~trivial_ring r') [case_hyp2];
+  qed by ASM_MESON_TAC [ISOMORPHIC_RING_TRIVIALITY; FIELD_IMP_NONTRIVIAL_RING], hyp, case_hyp2;
+end;
+|miz}));;
 
-let RING_HOMOMORPHISM_EPIMORPHISM_FACTOR = prove
+let RING_HOMOMORPHISM_EPIMORPHISM_FACTOR = Miz3_inline.prove
  (`!r1 r2 r3 (f:A->B) (g:A->C).
         ring_epimorphism(r1,r2) f /\ ring_homomorphism(r1,r3) g /\
         ring_kernel(r1,r2) f SUBSET ring_kernel(r1,r3) g
         ==> ?h. ring_homomorphism(r2,r3) h /\
                 !x. x IN ring_carrier r1 ==> h(f x) = g x`,
-  let hom_f th = MP_TAC(ISPECL [`r1:A ring`; `r2:B ring`; `f:A->B`] th) THEN
-                 ASM_REWRITE_TAC[]
-  and hom_g th = MP_TAC(ISPECL [`r1:A ring`; `r3:C ring`; `g:A->C`] th) THEN
-                 ASM_REWRITE_TAC[] in
-  REPEAT GEN_TAC THEN REWRITE_TAC[ring_epimorphism] THEN STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o REWRITE_RULE[SUBSET; FORALL_IN_IMAGE] o CONJUNCT1 o
-    GEN_REWRITE_RULE I [ring_homomorphism]) THEN SUBGOAL_THEN
-   `(!x:A. x IN ring_carrier r1 ==> (f:A->B) x IN ring_carrier r2)`
-   ASSUME_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x y:A. x IN ring_carrier r1 /\ y IN ring_carrier r1 /\
-            (f:A->B) x = f y ==> (g:A->C) x = g y`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN `(f:A->B)(ring_sub r1 x y) = ring_0 r2` ASSUME_TAC THENL
-     [MP_TAC(ISPECL [`r1:A ring`; `r2:B ring`; `f:A->B`]
-        RING_HOMOMORPHISM_SUB) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(MP_TAC o SPECL [`x:A`; `y:A`]) THEN
-      ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-      ASM_REWRITE_TAC[] THEN MATCH_MP_TAC RING_SUB_REFL THEN ASM_SIMP_TAC[];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `ring_sub r1 (x:A) y IN ring_kernel(r1:A ring,r2:B ring) (f:A->B)`
-    ASSUME_TAC THENL
-     [REWRITE_TAC[ring_kernel; IN_ELIM_THM] THEN ASM_SIMP_TAC[RING_SUB];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `ring_sub r1 (x:A) y IN ring_kernel(r1:A ring,r3:C ring) (g:A->C)`
-    MP_TAC THENL [ASM SET_TAC[]; ALL_TAC] THEN
-    REWRITE_TAC[ring_kernel; IN_ELIM_THM] THEN STRIP_TAC THEN
-    MP_TAC(ISPECL [`r1:A ring`; `r3:C ring`; `g:A->C`]
-      RING_HOMOMORPHISM_SUB) THEN
-    ASM_REWRITE_TAC[] THEN DISCH_THEN(MP_TAC o SPECL [`x:A`; `y:A`]) THEN
-    ANTS_TAC THENL [ASM_REWRITE_TAC[]; ALL_TAC] THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(fun th -> MP_TAC(SYM th)) THEN
-    ASM_SIMP_TAC[RING_SUB_EQ_0];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `?h:B->C. !x:A. x IN ring_carrier r1 ==> (g:A->C) x = h((f:A->B) x)`
-  MP_TAC THENL
-   [REWRITE_TAC[GSYM FUNCTION_FACTORS_LEFT_GEN] THEN
-    FIRST_X_ASSUM ACCEPT_TAC;
-    ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_THEN `h:B->C` (ASSUME_TAC o GSYM)) THEN
-  EXISTS_TAC `h:B->C` THEN CONJ_TAC THENL
-   [ALL_TAC; FIRST_ASSUM ACCEPT_TAC] THEN
-  REWRITE_TAC[ring_homomorphism] THEN
-  UNDISCH_TAC `IMAGE (f:A->B) (ring_carrier r1) = ring_carrier r2` THEN
-  DISCH_THEN(fun th -> REWRITE_TAC[SYM th]) THEN
-  REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-  REPEAT CONJ_TAC THENL
-   [X_GEN_TAC `x:A` THEN DISCH_TAC THEN ASM_SIMP_TAC[];
-    SUBGOAL_THEN `ring_0 (r2:B ring) = (f:A->B)(ring_0 r1)` SUBST1_TAC THENL
-     [CONV_TAC SYM_CONV THEN hom_f RING_HOMOMORPHISM_0;
-      ASM_SIMP_TAC[RING_0] THEN hom_g RING_HOMOMORPHISM_0];
-    SUBGOAL_THEN `ring_1 (r2:B ring) = (f:A->B)(ring_1 r1)` SUBST1_TAC THENL
-     [CONV_TAC SYM_CONV THEN hom_f RING_HOMOMORPHISM_1;
-      ASM_SIMP_TAC[RING_1] THEN hom_g RING_HOMOMORPHISM_1];
-    X_GEN_TAC `x:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `ring_neg r2 ((f:A->B) x) = f(ring_neg r1 x)` SUBST1_TAC
-    THENL
-     [CONV_TAC SYM_CONV THEN hom_f RING_HOMOMORPHISM_NEG THEN
-      DISCH_THEN(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[];
-      ASM_SIMP_TAC[RING_NEG] THEN hom_g RING_HOMOMORPHISM_NEG THEN
-      DISCH_THEN(MP_TAC o SPEC `x:A`) THEN ASM_REWRITE_TAC[]];
-    X_GEN_TAC `x1:A` THEN DISCH_TAC THEN X_GEN_TAC `x2:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `ring_add r2 ((f:A->B) x1) (f x2) = f(ring_add r1 x1 x2)`
-     SUBST1_TAC THENL [CONV_TAC SYM_CONV THEN hom_f RING_HOMOMORPHISM_ADD THEN
-      DISCH_THEN(MP_TAC o SPECL [`x1:A`; `x2:A`]) THEN ASM_REWRITE_TAC[];
-      ASM_SIMP_TAC[RING_ADD] THEN hom_g RING_HOMOMORPHISM_ADD THEN
-      DISCH_THEN(MP_TAC o SPECL [`x1:A`; `x2:A`]) THEN ASM_REWRITE_TAC[]];
-    X_GEN_TAC `x1:A` THEN DISCH_TAC THEN X_GEN_TAC `x2:A` THEN DISCH_TAC THEN
-    SUBGOAL_THEN `ring_mul r2 ((f:A->B) x1) (f x2) = f(ring_mul r1 x1 x2)`
-    SUBST1_TAC THENL
-     [CONV_TAC SYM_CONV THEN hom_f RING_HOMOMORPHISM_MUL THEN
-      DISCH_THEN(MP_TAC o SPECL [`x1:A`; `x2:A`]) THEN ASM_REWRITE_TAC[];
-      ASM_SIMP_TAC[RING_MUL] THEN hom_g RING_HOMOMORPHISM_MUL THEN
-      DISCH_THEN(MP_TAC o SPECL [`x1:A`; `x2:A`]) THEN ASM_REWRITE_TAC[]]]);;
+  ("@binding:Library/ringtheory.ml:7187:4:RING_HOMOMORPHISM_EPIMORPHISM_FACTOR:0", {miz|!(r1:(A)ring) (r2:(B)ring) (r3:(C)ring) (f:A->B) (g:A->C).
+    (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B) /\
+    (ring_homomorphism:(A)ring#(C)ring->(A->C)->bool)
+    ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C) /\
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+    ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B) SUBSET
+    (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool)
+    ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C)
+    ==> (?(h:B->C).
+             (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+             ((r2:(B)ring),(r3:(C)ring))
+             (h:B->C) /\
+             (!(x:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [1]
+proof
+  !(r2:(B)ring) (r3:(C)ring) (r1:(A)ring) (f:A->B) (g:A->C).
+      (ring_epimorphism:(A)ring#(B)ring->(A->B)->bool)
+      ((r1:(A)ring),(r2:(B)ring))
+      (f:A->B) /\
+      (ring_homomorphism:(A)ring#(C)ring->(A->C)->bool)
+      ((r1:(A)ring),(r3:(C)ring))
+      (g:A->C) /\
+      (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+      ((r1:(A)ring),(r2:(B)ring))
+      (f:A->B) SUBSET
+      (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool)
+      ((r1:(A)ring),(r3:(C)ring))
+      (g:A->C)
+      ==> (?(h:B->C).
+               (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+               ((r2:(B)ring),(r3:(C)ring))
+               (h:B->C) /\
+               (!(x:A).
+                    (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                    ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [2]
+  proof
+    let r2 be (B)ring;
+    let r3 be (C)ring;
+    let r1 be (A)ring;
+    let f be A->B;
+    let g be A->C;
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B) SUBSET
+    (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool) ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C)
+    ==> (ring_homomorphism:(A)ring#(C)ring->(A->C)->bool)
+    ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C)
+    ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) =
+    (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+    ==> (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B)
+    ==> (?(h:B->C).
+    (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+    ((r2:(B)ring),(r3:(C)ring))
+    (h:B->C) /\
+    (!(x:A).
+        (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+        ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [3]
+    proof
+      assume (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+             ((r1:(A)ring),(r2:(B)ring))
+             (f:A->B) SUBSET
+             (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool)
+             ((r1:(A)ring),(r3:(C)ring))
+             (g:A->C) [4];
+      assume (ring_homomorphism:(A)ring#(C)ring->(A->C)->bool)
+             ((r1:(A)ring),(r3:(C)ring))
+             (g:A->C) [5];
+      assume (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+             ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) =
+             (ring_carrier:(B)ring->B->bool) (r2:(B)ring) [6];
+      assume (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+             ((r1:(A)ring),(r2:(B)ring))
+             (f:A->B) [7];
+      (!(x:A).
+           (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+           ==> (g:A->C) (x:A) IN
+               (ring_carrier:(C)ring->C->bool) (r3:(C)ring))
+      ==> (?(h:B->C).
+               (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+               ((r2:(B)ring),(r3:(C)ring))
+               (h:B->C) /\
+               (!(x:A).
+                    (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                    ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [8]
+      proof
+        assume !(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (g:A->C) (x:A) IN
+                       (ring_carrier:(C)ring->C->bool) (r3:(C)ring) [9];
+        !(x:A).
+            (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+            ==> (f:A->B) (x:A) IN
+                (ring_carrier:(B)ring->B->bool) (r2:(B)ring) [10]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM SET_TAC []),7,6,5,4,9;
+        (!(x:A).
+             (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+             ==> (f:A->B) (x:A) IN
+                 (ring_carrier:(B)ring->B->bool) (r2:(B)ring))
+        ==> (?(h:B->C).
+                 (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                 ((r2:(B)ring),(r3:(C)ring))
+                 (h:B->C) /\
+                 (!(x:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                      ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [11]
+        proof
+          assume !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                     ==> (f:A->B) (x:A) IN
+                         (ring_carrier:(B)ring->B->bool) (r2:(B)ring) [12];
+          !(x:A) (y:A).
+              (f:A->B) (x:A) = (f:A->B) (y:A)
+              ==> (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+              ==> (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+              ==> (g:A->C) (x:A) = (g:A->C) (y:A) [13]
+          proof
+            let x y be A;
+            assume (f:A->B) (x:A) = (f:A->B) (y:A) [14];
+            assume (y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [15];
+            assume (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [16];
+            (f:A->B) (y:A) IN
+            (ring_carrier:(B)ring->B->bool) (r2:(B)ring) [17]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),7,6,5,4,9,12,16,15,14;
+            (ring_sub:(B)ring->B->B->B) (r2:(B)ring) ((f:A->B) (y:A))
+            ((f:A->B) (y:A)) =
+            (ring_0:(B)ring->B) (r2:(B)ring) [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_SUB_REFL),7,6,5,4,9,12,16,15,14,17;
+            (f:A->B)
+            ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+            (ring_sub:(B)ring->B->B->B) (r2:(B)ring) ((f:A->B) (y:A))
+            ((f:A->B) (y:A))
+            ==> (f:A->B)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(B)ring->B) (r2:(B)ring) [19]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),7,6,5,4,9,12,16,15,14,18;
+            ((x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+             (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+             ==> (f:A->B)
+                 ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                 (ring_sub:(B)ring->B->B->B) (r2:(B)ring)
+                 ((f:A->B) (x:A))
+                 ((f:A->B) (y:A)))
+            ==> (f:A->B)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(B)ring->B) (r2:(B)ring) [20]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,9,12,16,15,14,19;
+            (!(x:A) (y:A).
+                 (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                 (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                 ==> (f:A->B)
+                     ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_sub:(B)ring->B->B->B) (r2:(B)ring)
+                     ((f:A->B) (x:A))
+                     ((f:A->B) (y:A)))
+            ==> (f:A->B)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(B)ring->B) (r2:(B)ring) [21]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:A"]))),7,6,5,4,9,12,16,15,14,20;
+            ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+             ((r1:(A)ring),(r2:(B)ring))
+             (f:A->B)
+             ==> (!(x:A) (y:A).
+                      (x:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                      (y:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                      ==> (f:A->B)
+                          ((ring_sub:(A)ring->A->A->A) (r1:(A)ring)
+                           (x:A)
+                          (y:A)) =
+                          (ring_sub:(B)ring->B->B->B) (r2:(B)ring)
+                          ((f:A->B) (x:A))
+                          ((f:A->B) (y:A))))
+            ==> (f:A->B)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(B)ring->B) (r2:(B)ring) [22]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,9,12,16,15,14,21;
+            (f:A->B)
+            ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+            (ring_0:(B)ring->B) (r2:(B)ring) [23] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "r1:A ring"; parse_term "r2:B ring"; parse_term "f:A->B"]
+     RING_HOMOMORPHISM_SUB)),7,6,5,4,9,12,16,15,14,22;
+            (f:A->B)
+            ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+            (ring_0:(B)ring->B) (r2:(B)ring)
+            ==> (g:A->C) (x:A) = (g:A->C) (y:A) [24]
+            proof
+              assume (f:A->B)
+                     ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                     (y:A)) =
+                     (ring_0:(B)ring->B) (r2:(B)ring) [25];
+              (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+              (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+              (f:A->B)
+              ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+              (ring_0:(B)ring->B) (r2:(B)ring) [26]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_SUB]),7,6,5,4,9,12,16,15,14,25;
+              (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+              (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+              ((r1:(A)ring),(r2:(B)ring))
+              (f:A->B) [27]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ring_kernel; IN_ELIM_THM]),7,6,5,4,9,12,16,15,14,25,26;
+              (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+              (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+              ((r1:(A)ring),(r2:(B)ring))
+              (f:A->B)
+              ==> (g:A->C) (x:A) = (g:A->C) (y:A) [28]
+              proof
+                assume (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                       (y:A) IN
+                       (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool)
+                       ((r1:(A)ring),(r2:(B)ring))
+                       (f:A->B) [29];
+                (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+                (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool)
+                ((r1:(A)ring),(r3:(C)ring))
+                (g:A->C) [30]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),7,6,5,4,9,12,16,15,14,25,29;
+                (g:A->C)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(C)ring->C) (r3:(C)ring)
+                ==> (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                    (y:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                ==> (g:A->C) (x:A) = (g:A->C) (y:A) [31]
+                proof
+                  assume (g:A->C)
+                         ((ring_sub:(A)ring->A->A->A) (r1:(A)ring)
+                          (x:A)
+                         (y:A)) =
+                         (ring_0:(C)ring->C) (r3:(C)ring) [32];
+                  assume (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                         (y:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [33];
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                  (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [34]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,6,5,4,9,12,16,15,14,25,29,33,32;
+                  (ring_sub:(C)ring->C->C->C) (r3:(C)ring)
+                  ((g:A->C) (x:A))
+                  ((g:A->C) (y:A)) =
+                  (ring_0:(C)ring->C) (r3:(C)ring)
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [35]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [RING_SUB_EQ_0]),7,6,5,4,9,12,16,15,14,25,29,33,32;
+                  (ring_0:(C)ring->C) (r3:(C)ring) =
+                  (ring_sub:(C)ring->C->C->C) (r3:(C)ring)
+                  ((g:A->C) (x:A))
+                  ((g:A->C) (y:A))
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [36]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> MP_TAC (SYM th))),7,6,5,4,9,12,16,15,14,25,29,33,32,35;
+                  (g:A->C)
+                  ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                  (y:A)) =
+                  (ring_sub:(C)ring->C->C->C) (r3:(C)ring)
+                  ((g:A->C) (x:A))
+                  ((g:A->C) (y:A))
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [37]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,9,12,16,15,14,25,29,33,32,36;
+                  ((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                   (y:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (g:A->C)
+                       ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A)
+                       (y:A)) =
+                       (ring_sub:(C)ring->C->C->C) (r3:(C)ring)
+                       ((g:A->C) (x:A))
+                       ((g:A->C) (y:A)))
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [38]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),7,6,5,4,9,12,16,15,14,25,29,33,32,34,37;
+                  (!(x:A) (y:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (g:A->C)
+                           ((ring_sub:(A)ring->A->A->A) (r1:(A)ring)
+                            (x:A)
+                           (y:A)) =
+                           (ring_sub:(C)ring->C->C->C) (r3:(C)ring)
+                           ((g:A->C) (x:A))
+                           ((g:A->C) (y:A)))
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [39]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x:A"; parse_term "y:A"]))),7,6,5,4,9,12,16,15,14,25,29,33,32,38;
+                  ((ring_homomorphism:(A)ring#(C)ring->(A->C)->bool)
+                   ((r1:(A)ring),(r3:(C)ring))
+                   (g:A->C)
+                   ==> (!(x:A) (y:A).
+                            (x:A) IN
+                            (ring_carrier:(A)ring->A->bool)
+                            (r1:(A)ring) /\
+                            (y:A) IN
+                            (ring_carrier:(A)ring->A->bool)
+                            (r1:(A)ring)
+                            ==> (g:A->C)
+                                ((ring_sub:(A)ring->A->A->A)
+                                 (r1:(A)ring)
+                                 (x:A)
+                                (y:A)) =
+                                (ring_sub:(C)ring->C->C->C)
+                                (r3:(C)ring)
+                                ((g:A->C) (x:A))
+                                ((g:A->C) (y:A))))
+                  ==> (g:A->C) (x:A) = (g:A->C) (y:A) [40]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),7,6,5,4,9,12,16,15,14,25,29,33,32,39;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "r1:A ring"; parse_term "r3:C ring"; parse_term "g:A->C"]
+     RING_HOMOMORPHISM_SUB)),7,6,5,4,9,12,16,15,14,25,29,33,32,40;
+                (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+                (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                (g:A->C)
+                ((ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A)) =
+                (ring_0:(C)ring->C) (r3:(C)ring)
+                ==> (g:A->C) (x:A) = (g:A->C) (y:A) [41]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),7,6,5,4,9,12,16,15,14,25,29,31;
+                (ring_sub:(A)ring->A->A->A) (r1:(A)ring) (x:A) (y:A) IN
+                (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool)
+                ((r1:(A)ring),(r3:(C)ring))
+                (g:A->C)
+                ==> (g:A->C) (x:A) = (g:A->C) (y:A) [42]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ring_kernel; IN_ELIM_THM]),7,6,5,4,9,12,16,15,14,25,29,41;
+              qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "ring_sub r1 (x:A) y IN ring_kernel(r1:A ring,r3:C ring) (g:A->C)")
+  MP_TAC),7,6,5,4,9,12,16,15,14,25,29,30,42;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "ring_sub r1 (x:A) y IN ring_kernel(r1:A ring,r2:B ring) (f:A->B)")
+  ASSUME_TAC),7,6,5,4,9,12,16,15,14,25,27,28;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(f:A->B)(ring_sub r1 x y) = ring_0 r2") ASSUME_TAC),7,6,5,4,9,12,16,15,14,23,24;
+          !(x:A) (y:A).
+              (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+              (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+              (f:A->B) (x:A) = (f:A->B) (y:A)
+              ==> (g:A->C) (x:A) = (g:A->C) (y:A) [43]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),7,6,5,4,9,12,13;
+          (!(x:A) (y:A).
+               (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+               (y:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+               (f:A->B) (x:A) = (f:A->B) (y:A)
+               ==> (g:A->C) (x:A) = (g:A->C) (y:A))
+          ==> (?(h:B->C).
+                   (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                   ((r2:(B)ring),(r3:(C)ring))
+                   (h:B->C) /\
+                   (!(x:A).
+                        (x:A) IN
+                        (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                        ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [44]
+          proof
+            assume !(x:A) (y:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (y:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (f:A->B) (x:A) = (f:A->B) (y:A)
+                       ==> (g:A->C) (x:A) = (g:A->C) (y:A) [45];
+            ?(h:B->C).
+                !(x:A).
+                    (x:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                    ==> (g:A->C) (x:A) = (h:B->C) ((f:A->B) (x:A)) [46]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM FUNCTION_FACTORS_LEFT_GEN]),7,6,5,4,9,12,45,45;
+            !(h:B->C).
+                (!(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                     ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))
+                ==> (?(h:B->C).
+                         (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                         ((r2:(B)ring),(r3:(C)ring))
+                         (h:B->C) /\
+                         (!(x:A).
+                              (x:A) IN
+                              (ring_carrier:(A)ring->A->bool)
+                              (r1:(A)ring)
+                              ==> (h:B->C) ((f:A->B) (x:A)) =
+                                  (g:A->C) (x:A))) [47]
+            proof
+              let h be B->C;
+              assume !(x:A).
+                         (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                         ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A) [48];
+              !(x:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (h:B->C) ((f:A->B) (x:A)) IN
+                      (ring_carrier:(C)ring->C->bool) (r3:(C)ring) [49]
+              proof
+                let x be A;
+                (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                ==> (h:B->C) ((f:A->B) (x:A)) IN
+                    (ring_carrier:(C)ring->C->bool) (r3:(C)ring) [50]
+                proof
+                  assume (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [51];
+                qed
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),7,5,4,9,12,45,48,51;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,50;
+              (f:A->B) ((ring_0:(A)ring->A) (r1:(A)ring)) =
+              (ring_0:(B)ring->B) (r2:(B)ring) [52]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_f RING_HOMOMORPHISM_0"),7,5,4,9,12,45,48;
+              (ring_0:(B)ring->B) (r2:(B)ring) =
+              (f:A->B) ((ring_0:(A)ring->A) (r1:(A)ring)) [53]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,4,9,12,45,48,52;
+              (g:A->C) ((ring_0:(A)ring->A) (r1:(A)ring)) =
+              (ring_0:(C)ring->C) (r3:(C)ring) [54]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_g RING_HOMOMORPHISM_0"),7,5,4,9,12,45,48;
+              (h:B->C) ((f:A->B) ((ring_0:(A)ring->A) (r1:(A)ring))) =
+              (ring_0:(C)ring->C) (r3:(C)ring) [55]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_0]),7,5,4,9,12,45,48,54;
+              (h:B->C) ((ring_0:(B)ring->B) (r2:(B)ring)) =
+              (ring_0:(C)ring->C) (r3:(C)ring) [56] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "ring_0 (r2:B ring) = (f:A->B)(ring_0 r1)")
+  SUBST1_TAC),7,5,4,9,12,45,48,53,55;
+              (f:A->B) ((ring_1:(A)ring->A) (r1:(A)ring)) =
+              (ring_1:(B)ring->B) (r2:(B)ring) [57]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_f RING_HOMOMORPHISM_1"),7,5,4,9,12,45,48;
+              (ring_1:(B)ring->B) (r2:(B)ring) =
+              (f:A->B) ((ring_1:(A)ring->A) (r1:(A)ring)) [58]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,4,9,12,45,48,57;
+              (g:A->C) ((ring_1:(A)ring->A) (r1:(A)ring)) =
+              (ring_1:(C)ring->C) (r3:(C)ring) [59]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_g RING_HOMOMORPHISM_1"),7,5,4,9,12,45,48;
+              (h:B->C) ((f:A->B) ((ring_1:(A)ring->A) (r1:(A)ring))) =
+              (ring_1:(C)ring->C) (r3:(C)ring) [60]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_1]),7,5,4,9,12,45,48,59;
+              (h:B->C) ((ring_1:(B)ring->B) (r2:(B)ring)) =
+              (ring_1:(C)ring->C) (r3:(C)ring) [61] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "ring_1 (r2:B ring) = (f:A->B)(ring_1 r1)")
+  SUBST1_TAC),7,5,4,9,12,45,48,58,60;
+              !(x:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (h:B->C)
+                      ((ring_neg:(B)ring->B->B) (r2:(B)ring)
+                      ((f:A->B) (x:A))) =
+                      (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                      ((h:B->C) ((f:A->B) (x:A))) [62]
+              proof
+                let x be A;
+                (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                ==> (h:B->C)
+                    ((ring_neg:(B)ring->B->B) (r2:(B)ring)
+                    ((f:A->B) (x:A))) =
+                    (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                    ((h:B->C) ((f:A->B) (x:A))) [63]
+                proof
+                  assume (x:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [64];
+                  ((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (f:A->B)
+                       ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                       (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                       ((f:A->B) (x:A)))
+                  ==> (f:A->B)
+                      ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                      (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                      ((f:A->B) (x:A)) [65]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,64;
+                  (!(x:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_neg:(A)ring->A->A) (r1:(A)ring)
+                           (x:A)) =
+                           (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                           ((f:A->B) (x:A)))
+                  ==> (f:A->B)
+                      ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                      (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                      ((f:A->B) (x:A)) [66]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:A")))),7,5,4,9,12,45,48,64,65;
+                  (f:A->B)
+                  ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                  (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                  ((f:A->B) (x:A)) [67]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_f RING_HOMOMORPHISM_NEG"),7,5,4,9,12,45,48,64,66;
+                  (ring_neg:(B)ring->B->B) (r2:(B)ring)
+                  ((f:A->B) (x:A)) =
+                  (f:A->B)
+                  ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) [68]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,4,9,12,45,48,64,67;
+                  ((x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (g:A->C)
+                       ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                       (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                       ((g:A->C) (x:A)))
+                  ==> (g:A->C)
+                      ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                      (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                      ((g:A->C) (x:A)) [69]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,64;
+                  (!(x:A).
+                       (x:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (g:A->C)
+                           ((ring_neg:(A)ring->A->A) (r1:(A)ring)
+                           (x:A)) =
+                           (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                           ((g:A->C) (x:A)))
+                  ==> (g:A->C)
+                      ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                      (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                      ((g:A->C) (x:A)) [70]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:A")))),7,5,4,9,12,45,48,64,69;
+                  (g:A->C)
+                  ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A)) =
+                  (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                  ((g:A->C) (x:A)) [71]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_g RING_HOMOMORPHISM_NEG"),7,5,4,9,12,45,48,64,70;
+                  (h:B->C)
+                  ((f:A->B)
+                  ((ring_neg:(A)ring->A->A) (r1:(A)ring) (x:A))) =
+                  (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                  ((h:B->C) ((f:A->B) (x:A))) [72]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_NEG]),7,5,4,9,12,45,48,64,71;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "ring_neg r2 ((f:A->B) x) = f(ring_neg r1 x)")
+  SUBST1_TAC),7,5,4,9,12,45,48,64,68,72;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,63;
+              !(x1:A).
+                  (x1:A) IN
+                  (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (!(x':A).
+                           (x':A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (h:B->C)
+                               ((ring_add:(B)ring->B->B->B)
+                                (r2:(B)ring)
+                                ((f:A->B) (x1:A))
+                               ((f:A->B) (x':A))) =
+                               (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                               ((h:B->C) ((f:A->B) (x1:A)))
+                               ((h:B->C) ((f:A->B) (x':A)))) [73]
+              proof
+                let x1 be A;
+                (x1:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                ==> (!(x':A).
+                         (x':A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                         ==> (h:B->C)
+                             ((ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                              ((f:A->B) (x1:A))
+                             ((f:A->B) (x':A))) =
+                             (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                             ((h:B->C) ((f:A->B) (x1:A)))
+                             ((h:B->C) ((f:A->B) (x':A)))) [74]
+                proof
+                  assume (x1:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [75];
+                  !(x2:A).
+                      (x2:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                      ==> (h:B->C)
+                          ((ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                           ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A))) =
+                          (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                          ((h:B->C) ((f:A->B) (x1:A)))
+                          ((h:B->C) ((f:A->B) (x2:A))) [76]
+                  proof
+                    let x2 be A;
+                    (x2:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                    ==> (h:B->C)
+                        ((ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                         ((f:A->B) (x1:A))
+                        ((f:A->B) (x2:A))) =
+                        (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                        ((h:B->C) ((f:A->B) (x1:A)))
+                        ((h:B->C) ((f:A->B) (x2:A))) [77]
+                    proof
+                      assume (x2:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r1:(A)ring) [78];
+                      ((x1:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (x2:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                            (x1:A)
+                           (x2:A)) =
+                           (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                           ((f:A->B) (x1:A))
+                           ((f:A->B) (x2:A)))
+                      ==> (f:A->B)
+                          ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                          ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A)) [79]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,75,78;
+                      (!(x:A) (y:A).
+                           (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                           (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (f:A->B)
+                               ((ring_add:(A)ring->A->A->A)
+                                (r1:(A)ring)
+                                (x:A)
+                               (y:A)) =
+                               (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                               ((f:A->B) (x:A))
+                               ((f:A->B) (y:A)))
+                      ==> (f:A->B)
+                          ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                          ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A)) [80]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x1:A"; parse_term "x2:A"]))),7,5,4,9,12,45,48,75,78,79;
+                      (f:A->B)
+                      ((ring_add:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) =
+                      (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                      ((f:A->B) (x1:A))
+                      ((f:A->B) (x2:A)) [81]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_f RING_HOMOMORPHISM_ADD"),7,5,4,9,12,45,48,75,78,80;
+                      (ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                      ((f:A->B) (x1:A))
+                      ((f:A->B) (x2:A)) =
+                      (f:A->B)
+                      ((ring_add:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) [82]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,4,9,12,45,48,75,78,81;
+                      ((x1:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (x2:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (g:A->C)
+                           ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                            (x1:A)
+                           (x2:A)) =
+                           (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                           ((g:A->C) (x1:A))
+                           ((g:A->C) (x2:A)))
+                      ==> (g:A->C)
+                          ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                          ((g:A->C) (x1:A))
+                          ((g:A->C) (x2:A)) [83]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,75,78;
+                      (!(x:A) (y:A).
+                           (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                           (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (g:A->C)
+                               ((ring_add:(A)ring->A->A->A)
+                                (r1:(A)ring)
+                                (x:A)
+                               (y:A)) =
+                               (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                               ((g:A->C) (x:A))
+                               ((g:A->C) (y:A)))
+                      ==> (g:A->C)
+                          ((ring_add:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                          ((g:A->C) (x1:A))
+                          ((g:A->C) (x2:A)) [84]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x1:A"; parse_term "x2:A"]))),7,5,4,9,12,45,48,75,78,83;
+                      (g:A->C)
+                      ((ring_add:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) =
+                      (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                      ((g:A->C) (x1:A))
+                      ((g:A->C) (x2:A)) [85]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_g RING_HOMOMORPHISM_ADD"),7,5,4,9,12,45,48,75,78,84;
+                      (h:B->C)
+                      ((f:A->B)
+                      ((ring_add:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A))) =
+                      (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                      ((h:B->C) ((f:A->B) (x1:A)))
+                      ((h:B->C) ((f:A->B) (x2:A))) [86]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_ADD]),7,5,4,9,12,45,48,75,78,85;
+                    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "ring_add r2 ((f:A->B) x1) (f x2) = f(ring_add r1 x1 x2)")
+  SUBST1_TAC),7,5,4,9,12,45,48,75,78,82,86;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,75,77;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x2:A")),7,5,4,9,12,45,48,75,76;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,74;
+              !(x:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (!(x':A).
+                           (x':A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (h:B->C)
+                               ((ring_add:(B)ring->B->B->B)
+                                (r2:(B)ring)
+                                ((f:A->B) (x:A))
+                               ((f:A->B) (x':A))) =
+                               (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                               ((h:B->C) ((f:A->B) (x:A)))
+                               ((h:B->C) ((f:A->B) (x':A)))) [87]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x1:A")),7,5,4,9,12,45,48,73;
+              !(x1:A).
+                  (x1:A) IN
+                  (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (!(x':A).
+                           (x':A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (h:B->C)
+                               ((ring_mul:(B)ring->B->B->B)
+                                (r2:(B)ring)
+                                ((f:A->B) (x1:A))
+                               ((f:A->B) (x':A))) =
+                               (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                               ((h:B->C) ((f:A->B) (x1:A)))
+                               ((h:B->C) ((f:A->B) (x':A)))) [88]
+              proof
+                let x1 be A;
+                (x1:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                ==> (!(x':A).
+                         (x':A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                         ==> (h:B->C)
+                             ((ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                              ((f:A->B) (x1:A))
+                             ((f:A->B) (x':A))) =
+                             (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                             ((h:B->C) ((f:A->B) (x1:A)))
+                             ((h:B->C) ((f:A->B) (x':A)))) [89]
+                proof
+                  assume (x1:A) IN
+                         (ring_carrier:(A)ring->A->bool) (r1:(A)ring) [90];
+                  !(x2:A).
+                      (x2:A) IN
+                      (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                      ==> (h:B->C)
+                          ((ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                           ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A))) =
+                          (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                          ((h:B->C) ((f:A->B) (x1:A)))
+                          ((h:B->C) ((f:A->B) (x2:A))) [91]
+                  proof
+                    let x2 be A;
+                    (x2:A) IN
+                    (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                    ==> (h:B->C)
+                        ((ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                         ((f:A->B) (x1:A))
+                        ((f:A->B) (x2:A))) =
+                        (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                        ((h:B->C) ((f:A->B) (x1:A)))
+                        ((h:B->C) ((f:A->B) (x2:A))) [92]
+                    proof
+                      assume (x2:A) IN
+                             (ring_carrier:(A)ring->A->bool)
+                             (r1:(A)ring) [93];
+                      ((x1:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (x2:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (f:A->B)
+                           ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                            (x1:A)
+                           (x2:A)) =
+                           (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                           ((f:A->B) (x1:A))
+                           ((f:A->B) (x2:A)))
+                      ==> (f:A->B)
+                          ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                          ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A)) [94]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,90,93;
+                      (!(x:A) (y:A).
+                           (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                           (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (f:A->B)
+                               ((ring_mul:(A)ring->A->A->A)
+                                (r1:(A)ring)
+                                (x:A)
+                               (y:A)) =
+                               (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                               ((f:A->B) (x:A))
+                               ((f:A->B) (y:A)))
+                      ==> (f:A->B)
+                          ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                          ((f:A->B) (x1:A))
+                          ((f:A->B) (x2:A)) [95]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x1:A"; parse_term "x2:A"]))),7,5,4,9,12,45,48,90,93,94;
+                      (f:A->B)
+                      ((ring_mul:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) =
+                      (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                      ((f:A->B) (x1:A))
+                      ((f:A->B) (x2:A)) [96]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_f RING_HOMOMORPHISM_MUL"),7,5,4,9,12,45,48,90,93,95;
+                      (ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                      ((f:A->B) (x1:A))
+                      ((f:A->B) (x2:A)) =
+                      (f:A->B)
+                      ((ring_mul:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) [97]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (CONV_TAC SYM_CONV),7,5,4,9,12,45,48,90,93,96;
+                      ((x1:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                       (x2:A) IN
+                       (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                       ==> (g:A->C)
+                           ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                            (x1:A)
+                           (x2:A)) =
+                           (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                           ((g:A->C) (x1:A))
+                           ((g:A->C) (x2:A)))
+                      ==> (g:A->C)
+                          ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                          ((g:A->C) (x1:A))
+                          ((g:A->C) (x2:A)) [98]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),7,5,4,9,12,45,48,90,93;
+                      (!(x:A) (y:A).
+                           (x:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring) /\
+                           (y:A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (g:A->C)
+                               ((ring_mul:(A)ring->A->A->A)
+                                (r1:(A)ring)
+                                (x:A)
+                               (y:A)) =
+                               (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                               ((g:A->C) (x:A))
+                               ((g:A->C) (y:A)))
+                      ==> (g:A->C)
+                          ((ring_mul:(A)ring->A->A->A) (r1:(A)ring)
+                           (x1:A)
+                          (x2:A)) =
+                          (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                          ((g:A->C) (x1:A))
+                          ((g:A->C) (x2:A)) [99]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPECL [parse_term "x1:A"; parse_term "x2:A"]))),7,5,4,9,12,45,48,90,93,98;
+                      (g:A->C)
+                      ((ring_mul:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A)) =
+                      (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                      ((g:A->C) (x1:A))
+                      ((g:A->C) (x2:A)) [100]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let hom_f th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r2:B ring\";\n          parse_term \"f:A->B\"] th)) (ASM_REWRITE_TAC [])\nand hom_g th =\n  then_\n    (MP_TAC\n       (ISPECL\n          [parse_term \"r1:A ring\";\n          parse_term \"r3:C ring\";\n          parse_term \"g:A->C\"] th)) (ASM_REWRITE_TAC []) in\nhom_g RING_HOMOMORPHISM_MUL"),7,5,4,9,12,45,48,90,93,99;
+                      (h:B->C)
+                      ((f:A->B)
+                      ((ring_mul:(A)ring->A->A->A) (r1:(A)ring) (x1:A)
+                      (x2:A))) =
+                      (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                      ((h:B->C) ((f:A->B) (x1:A)))
+                      ((h:B->C) ((f:A->B) (x2:A))) [101]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [RING_MUL]),7,5,4,9,12,45,48,90,93,100;
+                    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "ring_mul r2 ((f:A->B) x1) (f x2) = f(ring_mul r1 x1 x2)")
+  SUBST1_TAC),7,5,4,9,12,45,48,90,93,97,101;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,90,92;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x2:A")),7,5,4,9,12,45,48,90,91;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),7,5,4,9,12,45,48,89;
+              !(x:A).
+                  (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                  ==> (!(x':A).
+                           (x':A) IN
+                           (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                           ==> (h:B->C)
+                               ((ring_mul:(B)ring->B->B->B)
+                                (r2:(B)ring)
+                                ((f:A->B) (x:A))
+                               ((f:A->B) (x':A))) =
+                               (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                               ((h:B->C) ((f:A->B) (x:A)))
+                               ((h:B->C) ((f:A->B) (x':A)))) [102]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "x1:A")),7,5,4,9,12,45,48,88;
+              (!(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (h:B->C) ((f:A->B) (x:A)) IN
+                       (ring_carrier:(C)ring->C->bool) (r3:(C)ring)) /\
+              (h:B->C) ((ring_0:(B)ring->B) (r2:(B)ring)) =
+              (ring_0:(C)ring->C) (r3:(C)ring) /\
+              (h:B->C) ((ring_1:(B)ring->B) (r2:(B)ring)) =
+              (ring_1:(C)ring->C) (r3:(C)ring) /\
+              (!(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (h:B->C)
+                       ((ring_neg:(B)ring->B->B) (r2:(B)ring)
+                       ((f:A->B) (x:A))) =
+                       (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                       ((h:B->C) ((f:A->B) (x:A)))) /\
+              (!(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (!(x':A).
+                            (x':A) IN
+                            (ring_carrier:(A)ring->A->bool)
+                            (r1:(A)ring)
+                            ==> (h:B->C)
+                                ((ring_add:(B)ring->B->B->B)
+                                 (r2:(B)ring)
+                                 ((f:A->B) (x:A))
+                                ((f:A->B) (x':A))) =
+                                (ring_add:(C)ring->C->C->C)
+                                (r3:(C)ring)
+                                ((h:B->C) ((f:A->B) (x:A)))
+                                ((h:B->C) ((f:A->B) (x':A))))) /\
+              (!(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (!(x':A).
+                            (x':A) IN
+                            (ring_carrier:(A)ring->A->bool)
+                            (r1:(A)ring)
+                            ==> (h:B->C)
+                                ((ring_mul:(B)ring->B->B->B)
+                                 (r2:(B)ring)
+                                 ((f:A->B) (x:A))
+                                ((f:A->B) (x':A))) =
+                                (ring_mul:(C)ring->C->C->C)
+                                (r3:(C)ring)
+                                ((h:B->C) ((f:A->B) (x:A)))
+                                ((h:B->C) ((f:A->B) (x':A))))) [103]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 6 (REPEAT CONJ_TAC),7,5,4,9,12,45,48,49,56,61,62,87,102;
+              (IMAGE:(B->C)->(B->bool)->C->bool) (h:B->C)
+              ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+              ((ring_carrier:(A)ring->A->bool) (r1:(A)ring))) SUBSET
+              (ring_carrier:(C)ring->C->bool) (r3:(C)ring) /\
+              (h:B->C) ((ring_0:(B)ring->B) (r2:(B)ring)) =
+              (ring_0:(C)ring->C) (r3:(C)ring) /\
+              (h:B->C) ((ring_1:(B)ring->B) (r2:(B)ring)) =
+              (ring_1:(C)ring->C) (r3:(C)ring) /\
+              (!(x:B).
+                   (x:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r1:(A)ring))
+                   ==> (h:B->C)
+                       ((ring_neg:(B)ring->B->B) (r2:(B)ring) (x:B)) =
+                       (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) /\
+                   (y:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r1:(A)ring))
+                   ==> (h:B->C)
+                       ((ring_add:(B)ring->B->B->B) (r2:(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))
+                       ((h:B->C) (y:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) /\
+                   (y:B) IN
+                   (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (r1:(A)ring))
+                   ==> (h:B->C)
+                       ((ring_mul:(B)ring->B->B->B) (r2:(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))
+                       ((h:B->C) (y:B))) [104]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IMP_CONJ; RIGHT_FORALL_IMP_THM]),7,5,4,9,12,45,48,103;
+              (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+              ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) =
+              (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+              ==> (IMAGE:(B->C)->(B->bool)->C->bool) (h:B->C)
+                  ((ring_carrier:(B)ring->B->bool) (r2:(B)ring)) SUBSET
+                  (ring_carrier:(C)ring->C->bool) (r3:(C)ring) /\
+                  (h:B->C) ((ring_0:(B)ring->B) (r2:(B)ring)) =
+                  (ring_0:(C)ring->C) (r3:(C)ring) /\
+                  (h:B->C) ((ring_1:(B)ring->B) (r2:(B)ring)) =
+                  (ring_1:(C)ring->C) (r3:(C)ring) /\
+                  (!(x:B).
+                       (x:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                       ==> (h:B->C)
+                           ((ring_neg:(B)ring->B->B) (r2:(B)ring)
+                           (x:B)) =
+                           (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                           ((h:B->C) (x:B))) /\
+                  (!(x:B) (y:B).
+                       (x:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r2:(B)ring) /\
+                       (y:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                       ==> (h:B->C)
+                           ((ring_add:(B)ring->B->B->B) (r2:(B)ring)
+                            (x:B)
+                           (y:B)) =
+                           (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                           ((h:B->C) (x:B))
+                           ((h:B->C) (y:B))) /\
+                  (!(x:B) (y:B).
+                       (x:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r2:(B)ring) /\
+                       (y:B) IN
+                       (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                       ==> (h:B->C)
+                           ((ring_mul:(B)ring->B->B->B) (r2:(B)ring)
+                            (x:B)
+                           (y:B)) =
+                           (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                           ((h:B->C) (x:B))
+                           ((h:B->C) (y:B))) [105]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> REWRITE_TAC [SYM th])),7,5,4,9,12,45,48,104;
+              (IMAGE:(B->C)->(B->bool)->C->bool) (h:B->C)
+              ((ring_carrier:(B)ring->B->bool) (r2:(B)ring)) SUBSET
+              (ring_carrier:(C)ring->C->bool) (r3:(C)ring) /\
+              (h:B->C) ((ring_0:(B)ring->B) (r2:(B)ring)) =
+              (ring_0:(C)ring->C) (r3:(C)ring) /\
+              (h:B->C) ((ring_1:(B)ring->B) (r2:(B)ring)) =
+              (ring_1:(C)ring->C) (r3:(C)ring) /\
+              (!(x:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                   ==> (h:B->C)
+                       ((ring_neg:(B)ring->B->B) (r2:(B)ring) (x:B)) =
+                       (ring_neg:(C)ring->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r2:(B)ring) /\
+                   (y:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                   ==> (h:B->C)
+                       ((ring_add:(B)ring->B->B->B) (r2:(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_add:(C)ring->C->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))
+                       ((h:B->C) (y:B))) /\
+              (!(x:B) (y:B).
+                   (x:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r2:(B)ring) /\
+                   (y:B) IN
+                   (ring_carrier:(B)ring->B->bool) (r2:(B)ring)
+                   ==> (h:B->C)
+                       ((ring_mul:(B)ring->B->B->B) (r2:(B)ring) (x:B)
+                       (y:B)) =
+                       (ring_mul:(C)ring->C->C->C) (r3:(C)ring)
+                       ((h:B->C) (x:B))
+                       ((h:B->C) (y:B))) [106]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "IMAGE (f:A->B) (ring_carrier r1) = ring_carrier r2")),7,6,5,4,9,12,45,48,105;
+              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+              ((r2:(B)ring),(r3:(C)ring))
+              (h:B->C) [107]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ring_homomorphism]),7,6,5,4,9,12,45,48,106;
+              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+              ((r2:(B)ring),(r3:(C)ring))
+              (h:B->C) /\
+              (!(x:A).
+                   (x:A) IN
+                   (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                   ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A)) [108]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),7,6,5,4,9,12,45,48,107,48;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "h:B->C")),7,6,5,4,9,12,45,48,108;
+            (?(h:B->C).
+                 !(x:A).
+                     (x:A) IN
+                     (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                     ==> (g:A->C) (x:A) = (h:B->C) ((f:A->B) (x:A)))
+            ==> (?(h:B->C).
+                     (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                     ((r2:(B)ring),(r3:(C)ring))
+                     (h:B->C) /\
+                     (!(x:A).
+                          (x:A) IN
+                          (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+                          ==> (h:B->C) ((f:A->B) (x:A)) =
+                              (g:A->C) (x:A))) [109]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "h:B->C") ((o) ASSUME_TAC GSYM))),7,6,5,4,9,12,45,47;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?h:B->C. !x:A. x IN ring_carrier r1 ==> (g:A->C) x = h((f:A->B) x)")
+  MP_TAC),7,6,5,4,9,12,45,46,109;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x y:A. x IN ring_carrier r1 /\\ y IN ring_carrier r1 /\\\n            (f:A->B) x = f y ==> (g:A->C) x = g y")
+  ASSUME_TAC),7,6,5,4,9,12,43,44;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!x:A. x IN ring_carrier r1 ==> (f:A->B) x IN ring_carrier r2)")
+  ASSUME_TAC),7,6,5,4,9,10,11;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o)
+     ((o) ((o) ASSUME_TAC (REWRITE_RULE [SUBSET; FORALL_IN_IMAGE])) CONJUNCT1)
+     (GEN_REWRITE_RULE I [ring_homomorphism]))),7,6,5,4,8;
+    ((ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+    ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B) /\
+    (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+    ((ring_carrier:(A)ring->A->bool) (r1:(A)ring)) =
+    (ring_carrier:(B)ring->B->bool) (r2:(B)ring)) /\
+    (ring_homomorphism:(A)ring#(C)ring->(A->C)->bool) ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C) /\
+    (ring_kernel:(A)ring#(B)ring->(A->B)->A->bool) ((r1:(A)ring),(r2:(B)ring))
+    (f:A->B) SUBSET
+    (ring_kernel:(A)ring#(C)ring->(A->C)->A->bool) ((r1:(A)ring),(r3:(C)ring))
+    (g:A->C)
+    ==> (?(h:B->C).
+    (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+    ((r2:(B)ring),(r3:(C)ring))
+    (h:B->C) /\
+    (!(x:A).
+        (x:A) IN (ring_carrier:(A)ring->A->bool) (r1:(A)ring)
+        ==> (h:B->C) ((f:A->B) (x:A)) = (g:A->C) (x:A))) [110]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_epimorphism]),110;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Direct products of rings, binary and general.                             *)
@@ -34844,7 +42758,7 @@ let prod_ring = new_definition
               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))`;;
 
-let PROD_RING = prove
+let PROD_RING = Miz3_inline.prove
  (`(!(r:A ring) (r':B ring).
         ring_carrier (prod_ring r r') =
         (ring_carrier r) CROSS (ring_carrier r')) /\
@@ -34861,185 +42775,1958 @@ let PROD_RING = prove
    (!(r:A ring) (r':B ring).
         ring_mul (prod_ring r r') =
           \(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')`,
-  REWRITE_TAC[AND_FORALL_THM] THEN REPEAT GEN_TAC THEN
-  MP_TAC(fst(EQ_IMP_RULE
-   (ISPEC(rand(rand(snd(strip_forall(concl prod_ring)))))
-   (CONJUNCT2 ring_tybij)))) THEN
-  REWRITE_TAC[GSYM prod_ring] THEN ANTS_TAC THENL
-   [REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; PAIR_EQ] THEN
-    SIMP_TAC[RING_ADD_LDISTRIB; RING_ADD_LZERO; RING_ADD_LNEG; RING_MUL_LID;
-             RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL] THEN
-    SIMP_TAC[RING_MUL_AC; RING_ADD_AC; RING_ADD; RING_MUL];
-    DISCH_TAC THEN
-    ASM_REWRITE_TAC[ring_carrier; ring_0; ring_1; ring_neg;
-                    ring_add; ring_mul]]);;
+  ("@binding:Library/ringtheory.ml:7285:4:PROD_RING:0", {miz|(forall (r :(A)ring) (r' :(B)ring).
+     ring_carrier (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     ring_carrier (r :(A)ring) CROSS ring_carrier (r' :(B)ring)) /\
+(forall (r :(A)ring) (r' :(B)ring).
+     ring_0 (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     ring_0 (r :(A)ring),ring_0 (r' :(B)ring)) /\
+(forall (r :(A)ring) (r' :(B)ring).
+     ring_1 (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     ring_1 (r :(A)ring),ring_1 (r' :(B)ring)) /\
+(forall (r :(A)ring) (r' :(B)ring).
+     ring_neg (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     (\(x,x'). ring_neg (r :(A)ring) x,ring_neg (r' :(B)ring) x')) /\
+(forall (r :(A)ring) (r' :(B)ring).
+     ring_add (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     (\(x,x') (y,y').
+          ring_add (r :(A)ring) x y,ring_add (r' :(B)ring) x' y')) /\
+(forall (r :(A)ring) (r' :(B)ring).
+     ring_mul (prod_ring (r :(A)ring) (r' :(B)ring)) =
+     (\(x,x') (y,y').
+          ring_mul (r :(A)ring) x y,ring_mul (r' :(B)ring) x' y'))
+proof
+  forall (r :(A)ring) (r' :(B)ring).
+      ring_carrier (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      ring_carrier (r :(A)ring) CROSS ring_carrier (r' :(B)ring) /\
+      ring_0 (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      ring_0 (r :(A)ring),ring_0 (r' :(B)ring) /\
+      ring_1 (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      ring_1 (r :(A)ring),ring_1 (r' :(B)ring) /\
+      ring_neg (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      (\(x,x'). ring_neg (r :(A)ring) x,ring_neg (r' :(B)ring) x') /\
+      ring_add (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      (\(x,x') (y,y').
+           ring_add (r :(A)ring) x y,ring_add (r' :(B)ring) x' y') /\
+      ring_mul (prod_ring (r :(A)ring) (r' :(B)ring)) =
+      (\(x,x') (y,y').
+           ring_mul (r :(A)ring) x y,ring_mul (r' :(B)ring) x' y') [sufficient]
+  proof
+    let r be (A)ring;
+    let r' be (B)ring;
+    ring_0 r,ring_0 r' IN ring_carrier r CROSS ring_carrier r' /\
+    ring_1 r,ring_1 r' IN ring_carrier r CROSS ring_carrier r' /\
+    (forall x.
+         x IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x'). ring_neg r x,ring_neg r' x') x IN
+             ring_carrier r CROSS ring_carrier r') /\
+    (forall x y.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y IN
+             ring_carrier r CROSS ring_carrier r') /\
+    (forall x y.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y IN
+             ring_carrier r CROSS ring_carrier r') /\
+    (forall x y.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y =
+             (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y x) /\
+    (forall x y z.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r' /\
+         z IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x
+             ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y z) =
+             (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+             ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y)
+             z) /\
+    (forall x.
+         x IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(y,y'). ring_add r (ring_0 r) y,ring_add r' (ring_0 r') y')
+             x =
+             x) /\
+    (forall x.
+         x IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+             ((\(x,x'). ring_neg r x,ring_neg r' x') x)
+             x =
+             ring_0 r,ring_0 r') /\
+    (forall x y.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y =
+             (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') y x) /\
+    (forall x y z.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r' /\
+         z IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x
+             ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') y z) =
+             (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')
+             ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y)
+             z) /\
+    (forall x.
+         x IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(y,y'). ring_mul r (ring_1 r) y,ring_mul r' (ring_1 r') y')
+             x =
+             x) /\
+    (forall x y z.
+         x IN ring_carrier r CROSS ring_carrier r' /\
+         y IN ring_carrier r CROSS ring_carrier r' /\
+         z IN ring_carrier r CROSS ring_carrier r'
+         ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x
+             ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y z) =
+             (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+             ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y)
+             ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x z)) [first]
+    proof
+      (ring_0 r IN ring_carrier r /\ ring_0 r' IN ring_carrier r') /\
+      (ring_1 r IN ring_carrier r /\ ring_1 r' IN ring_carrier r') /\
+      (forall p1 p2.
+           p1 IN ring_carrier r /\ p2 IN ring_carrier r'
+           ==> ring_neg r p1 IN ring_carrier r /\
+               ring_neg r' p2 IN ring_carrier r') /\
+      (forall p1 p2 p1' p2'.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           p1' IN ring_carrier r /\
+           p2' IN ring_carrier r'
+           ==> ring_add r p1 p1' IN ring_carrier r /\
+               ring_add r' p2 p2' IN ring_carrier r') /\
+      (forall p1 p2 p1' p2'.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           p1' IN ring_carrier r /\
+           p2' IN ring_carrier r'
+           ==> ring_mul r p1 p1' IN ring_carrier r /\
+               ring_mul r' p2 p2' IN ring_carrier r') /\
+      (forall p1 p2 p1' p2'.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           p1' IN ring_carrier r /\
+           p2' IN ring_carrier r'
+           ==> ring_add r p1 p1' = ring_add r p1' p1 /\
+               ring_add r' p2 p2' = ring_add r' p2' p2) /\
+      (forall p1 p2 p1' p2' p1'' p2''.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           (p1' IN ring_carrier r /\ p2' IN ring_carrier r') /\
+           p1'' IN ring_carrier r /\
+           p2'' IN ring_carrier r'
+           ==> ring_add r p1 (ring_add r p1' p1'') =
+               ring_add r (ring_add r p1 p1') p1'' /\
+               ring_add r' p2 (ring_add r' p2' p2'') =
+               ring_add r' (ring_add r' p2 p2') p2'') /\
+      (forall p1 p2.
+           p1 IN ring_carrier r /\ p2 IN ring_carrier r'
+           ==> ring_add r (ring_0 r) p1 = p1 /\
+               ring_add r' (ring_0 r') p2 = p2) /\
+      (forall p1 p2.
+           p1 IN ring_carrier r /\ p2 IN ring_carrier r'
+           ==> ring_add r (ring_neg r p1) p1 = ring_0 r /\
+               ring_add r' (ring_neg r' p2) p2 = ring_0 r') /\
+      (forall p1 p2 p1' p2'.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           p1' IN ring_carrier r /\
+           p2' IN ring_carrier r'
+           ==> ring_mul r p1 p1' = ring_mul r p1' p1 /\
+               ring_mul r' p2 p2' = ring_mul r' p2' p2) /\
+      (forall p1 p2 p1' p2' p1'' p2''.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           (p1' IN ring_carrier r /\ p2' IN ring_carrier r') /\
+           p1'' IN ring_carrier r /\
+           p2'' IN ring_carrier r'
+           ==> ring_mul r p1 (ring_mul r p1' p1'') =
+               ring_mul r (ring_mul r p1 p1') p1'' /\
+               ring_mul r' p2 (ring_mul r' p2' p2'') =
+               ring_mul r' (ring_mul r' p2 p2') p2'') /\
+      (forall p1 p2.
+           p1 IN ring_carrier r /\ p2 IN ring_carrier r'
+           ==> ring_mul r (ring_1 r) p1 = p1 /\
+               ring_mul r' (ring_1 r') p2 = p2) /\
+      (forall p1 p2 p1' p2' p1'' p2''.
+           (p1 IN ring_carrier r /\ p2 IN ring_carrier r') /\
+           (p1' IN ring_carrier r /\ p2' IN ring_carrier r') /\
+           p1'' IN ring_carrier r /\
+           p2'' IN ring_carrier r'
+           ==> ring_mul r p1 (ring_add r p1' p1'') =
+               ring_add r (ring_mul r p1 p1') (ring_mul r p1 p1'') /\
+               ring_mul r' p2 (ring_add r' p2' p2'') =
+               ring_add r' (ring_mul r' p2 p2') (ring_mul r' p2 p2'')) [sufficient4] by SIMP_TAC [RING_ADD_LDISTRIB; RING_ADD_LZERO; RING_ADD_LNEG; RING_MUL_LID; RING_0; RING_1; RING_NEG; RING_ADD; RING_MUL; RING_MUL_AC; RING_ADD_AC];
+    qed by REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; PAIR_EQ], sufficient4;
+    ring_operations (prod_ring r r') =
+    ring_carrier r CROSS ring_carrier r',
+    (ring_0 r,ring_0 r'),
+    (ring_1 r,ring_1 r'),
+    (\(x,x'). ring_neg r x,ring_neg r' x'),
+    (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+    (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')
+    ==> ring_carrier (prod_ring r r') =
+        ring_carrier r CROSS ring_carrier r' /\
+        ring_0 (prod_ring r r') = ring_0 r,ring_0 r' /\
+        ring_1 (prod_ring r r') = ring_1 r,ring_1 r' /\
+        ring_neg (prod_ring r r') = (\(x,x'). ring_neg r x,ring_neg r' x') /\
+        ring_add (prod_ring r r') =
+        (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') /\
+        ring_mul (prod_ring r r') =
+        (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') [second]
+    proof
+      assume ring_operations (prod_ring r r') =
+      ring_carrier r CROSS ring_carrier r',
+      (ring_0 r,ring_0 r'),
+      (ring_1 r,ring_1 r'),
+      (\(x,x'). ring_neg r x,ring_neg r' x'),
+      (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+      (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') [hyp];
+    qed by ASM_REWRITE_TAC [ring_carrier; ring_0; ring_1; ring_neg; ring_add; ring_mul], hyp;
+    (ring_0 r,ring_0 r' IN ring_carrier r CROSS ring_carrier r' /\
+     ring_1 r,ring_1 r' IN ring_carrier r CROSS ring_carrier r' /\
+     (forall x.
+          x IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x'). ring_neg r x,ring_neg r' x') x IN
+              ring_carrier r CROSS ring_carrier r') /\
+     (forall x y.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y IN
+              ring_carrier r CROSS ring_carrier r') /\
+     (forall x y.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y IN
+              ring_carrier r CROSS ring_carrier r') /\
+     (forall x y.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y =
+              (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y x) /\
+     (forall x y z.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r' /\
+          z IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x
+              ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y z) =
+              (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+              ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') x y)
+              z) /\
+     (forall x.
+          x IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(y,y'). ring_add r (ring_0 r) y,ring_add r' (ring_0 r') y')
+              x =
+              x) /\
+     (forall x.
+          x IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+              ((\(x,x'). ring_neg r x,ring_neg r' x') x)
+              x =
+              ring_0 r,ring_0 r') /\
+     (forall x y.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y =
+              (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') y x) /\
+     (forall x y z.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r' /\
+          z IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x
+              ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') y z) =
+              (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')
+              ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y)
+              z) /\
+     (forall x.
+          x IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(y,y'). ring_mul r (ring_1 r) y,ring_mul r' (ring_1 r') y')
+              x =
+              x) /\
+     (forall x y z.
+          x IN ring_carrier r CROSS ring_carrier r' /\
+          y IN ring_carrier r CROSS ring_carrier r' /\
+          z IN ring_carrier r CROSS ring_carrier r'
+          ==> (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x
+              ((\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') y z) =
+              (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y')
+              ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x y)
+              ((\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') x z))
+     ==> ring_operations (prod_ring r r') =
+         ring_carrier r CROSS ring_carrier r',
+         (ring_0 r,ring_0 r'),
+         (ring_1 r,ring_1 r'),
+         (\(x,x'). ring_neg r x,ring_neg r' x'),
+         (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+         (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+    ==> ring_carrier (prod_ring r r') =
+        ring_carrier r CROSS ring_carrier r' /\
+        ring_0 (prod_ring r r') = ring_0 r,ring_0 r' /\
+        ring_1 (prod_ring r r') = ring_1 r,ring_1 r' /\
+        ring_neg (prod_ring r r') = (\(x,x'). ring_neg r x,ring_neg r' x') /\
+        ring_add (prod_ring r r') =
+        (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') /\
+        ring_mul (prod_ring r r') =
+        (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') [sufficient3] by ANTS_TAC, first, second;
+    (FST
+     (SND
+     (ring_carrier r CROSS ring_carrier r',
+      (ring_0 r,ring_0 r'),
+      (ring_1 r,ring_1 r'),
+      (\(x,x'). ring_neg r x,ring_neg r' x'),
+      (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+      (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))) IN
+     FST
+     (ring_carrier r CROSS ring_carrier r',
+      (ring_0 r,ring_0 r'),
+      (ring_1 r,ring_1 r'),
+      (\(x,x'). ring_neg r x,ring_neg r' x'),
+      (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+      (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+     FST
+     (SND
+     (SND
+     (ring_carrier r CROSS ring_carrier r',
+      (ring_0 r,ring_0 r'),
+      (ring_1 r,ring_1 r'),
+      (\(x,x'). ring_neg r x,ring_neg r' x'),
+      (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+      (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')))) IN
+     FST
+     (ring_carrier r CROSS ring_carrier r',
+      (ring_0 r,ring_0 r'),
+      (ring_1 r,ring_1 r'),
+      (\(x,x'). ring_neg r x,ring_neg r' x'),
+      (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+      (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+     (forall x.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')))))
+              x IN
+              FST
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))) /\
+     (forall x y.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              y IN
+              FST
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))) /\
+     (forall x y.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              y IN
+              FST
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))) /\
+     (forall x y.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              y =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              y
+              x) /\
+     (forall x y z.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          z IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               y
+              z) =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               x
+              y)
+              z) /\
+     (forall x.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (FST
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))
+              x =
+              x) /\
+     (forall x.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (FST
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')))))
+              x)
+              x =
+              FST
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')))) /\
+     (forall x y.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              y =
+              SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              y
+              x) /\
+     (forall x y z.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          z IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               y
+              z) =
+              SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               x
+              y)
+              z) /\
+     (forall x.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (FST
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')))))
+              x =
+              x) /\
+     (forall x y z.
+          x IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          y IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y')) /\
+          z IN
+          FST
+          (ring_carrier r CROSS ring_carrier r',
+           (ring_0 r,ring_0 r'),
+           (ring_1 r,ring_1 r'),
+           (\(x,x'). ring_neg r x,ring_neg r' x'),
+           (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+           (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+          ==> SND
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              x
+              (FST
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               y
+              z) =
+              FST
+              (SND
+              (SND
+              (SND
+              (SND
+              (ring_carrier r CROSS ring_carrier r',
+               (ring_0 r,ring_0 r'),
+               (ring_1 r,ring_1 r'),
+               (\(x,x'). ring_neg r x,ring_neg r' x'),
+               (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+               (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               x
+              y)
+              (SND
+               (SND
+               (SND
+               (SND
+               (SND
+               (ring_carrier r CROSS ring_carrier r',
+                (ring_0 r,ring_0 r'),
+                (ring_1 r,ring_1 r'),
+                (\(x,x'). ring_neg r x,ring_neg r' x'),
+                (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+                (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))))))
+               x
+              z))
+     ==> ring_operations
+         (ring
+         (ring_carrier r CROSS ring_carrier r',
+          (ring_0 r,ring_0 r'),
+          (ring_1 r,ring_1 r'),
+          (\(x,x'). ring_neg r x,ring_neg r' x'),
+          (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+          (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))) =
+         ring_carrier r CROSS ring_carrier r',
+         (ring_0 r,ring_0 r'),
+         (ring_1 r,ring_1 r'),
+         (\(x,x'). ring_neg r x,ring_neg r' x'),
+         (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y'),
+         (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y'))
+    ==> ring_carrier (prod_ring r r') =
+        ring_carrier r CROSS ring_carrier r' /\
+        ring_0 (prod_ring r r') = ring_0 r,ring_0 r' /\
+        ring_1 (prod_ring r r') = ring_1 r,ring_1 r' /\
+        ring_neg (prod_ring r r') = (\(x,x'). ring_neg r x,ring_neg r' x') /\
+        ring_add (prod_ring r r') =
+        (\(x,x') (y,y'). ring_add r x y,ring_add r' x' y') /\
+        ring_mul (prod_ring r r') =
+        (\(x,x') (y,y'). ring_mul r x y,ring_mul r' x' y') [sufficient2] by REWRITE_TAC [GSYM prod_ring], sufficient3;
+  qed by MP_TAC
+    (fst
+       (EQ_IMP_RULE
+          (ISPEC (rand (rand (snd (strip_forall (concl prod_ring)))))
+             (CONJUNCT2 ring_tybij)))), sufficient2;
+qed by REWRITE_TAC [AND_FORALL_THM], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_PAIRWISE = prove
+let RING_HOMOMORPHISM_PAIRWISE = Miz3_inline.prove
  (`!(f:A->B#C) r r' K.
         ring_homomorphism(r,prod_ring r' K) f <=>
         ring_homomorphism(r,r') (FST o f) /\
         ring_homomorphism(r,K) (SND o f)`,
-  REWRITE_TAC[ring_homomorphism; PROD_RING] THEN
-  REWRITE_TAC[FORALL_PAIR_FUN_THM; SUBSET; FORALL_IN_IMAGE] THEN
-  REWRITE_TAC[o_DEF; IN_CROSS; PAIR_EQ] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7315:4:RING_HOMOMORPHISM_PAIRWISE:0", {miz|!(f:A->B#C) r r' K. (ring_homomorphism (r,prod_ring r' K) f <=>
+ring_homomorphism (r,r') (FST o f) /\ ring_homomorphism (r,K) (SND o f))
+proof
+  forall (g :A->B) (h :A->C) r r' K.
+      (forall x.
+           x IN ring_carrier r
+           ==> (g :A->B) x,(h :A->C) x IN
+               ring_carrier r' CROSS ring_carrier K) /\
+      (g :A->B) (ring_0 r),(h :A->C) (ring_0 r) = ring_0 r',ring_0 K /\
+      (g :A->B) (ring_1 r),(h :A->C) (ring_1 r) = ring_1 r',ring_1 K /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (g :A->B) (ring_neg r x),(h :A->C) (ring_neg r x) =
+               ring_neg r' ((g :A->B) x),ring_neg K ((h :A->C) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (g :A->B) (ring_add r x y),(h :A->C) (ring_add r x y) =
+               ring_add r' ((g :A->B) x) ((g :A->B) y),
+               ring_add K ((h :A->C) x) ((h :A->C) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (g :A->B) (ring_mul r x y),(h :A->C) (ring_mul r x y) =
+               ring_mul r' ((g :A->B) x) ((g :A->B) y),
+               ring_mul K ((h :A->C) x) ((h :A->C) y)) <=>
+      ((forall x.
+            x IN ring_carrier r
+            ==> (FST o (\a. (g :A->B) a,(h :A->C) a)) x IN
+                ring_carrier r') /\
+       (FST o (\a. (g :A->B) a,(h :A->C) a)) (ring_0 r) = ring_0 r' /\
+       (FST o (\a. (g :A->B) a,(h :A->C) a)) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (FST o (\a. (g :A->B) a,(h :A->C) a)) (ring_neg r x) =
+                ring_neg r' ((FST o (\a. (g :A->B) a,(h :A->C) a)) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (FST o (\a. (g :A->B) a,(h :A->C) a)) (ring_add r x y) =
+                ring_add r' ((FST o (\a. (g :A->B) a,(h :A->C) a)) x)
+                ((FST o (\a. (g :A->B) a,(h :A->C) a)) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (FST o (\a. (g :A->B) a,(h :A->C) a)) (ring_mul r x y) =
+                ring_mul r' ((FST o (\a. (g :A->B) a,(h :A->C) a)) x)
+                ((FST o (\a. (g :A->B) a,(h :A->C) a)) y))) /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (SND o (\a. (g :A->B) a,(h :A->C) a)) x IN ring_carrier K) /\
+      (SND o (\a. (g :A->B) a,(h :A->C) a)) (ring_0 r) = ring_0 K /\
+      (SND o (\a. (g :A->B) a,(h :A->C) a)) (ring_1 r) = ring_1 K /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (SND o (\a. (g :A->B) a,(h :A->C) a)) (ring_neg r x) =
+               ring_neg K ((SND o (\a. (g :A->B) a,(h :A->C) a)) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (SND o (\a. (g :A->B) a,(h :A->C) a)) (ring_add r x y) =
+               ring_add K ((SND o (\a. (g :A->B) a,(h :A->C) a)) x)
+               ((SND o (\a. (g :A->B) a,(h :A->C) a)) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (SND o (\a. (g :A->B) a,(h :A->C) a)) (ring_mul r x y) =
+               ring_mul K ((SND o (\a. (g :A->B) a,(h :A->C) a)) x)
+               ((SND o (\a. (g :A->B) a,(h :A->C) a)) y)) [sufficient2] by (REWRITE_TAC [o_DEF; IN_CROSS; PAIR_EQ] THEN MESON_TAC []);
+  forall (f :A->B#C) r r' K.
+      IMAGE (f :A->B#C) (ring_carrier r) SUBSET
+      ring_carrier r' CROSS ring_carrier K /\
+      (f :A->B#C) (ring_0 r) = ring_0 r',ring_0 K /\
+      (f :A->B#C) (ring_1 r) = ring_1 r',ring_1 K /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (f :A->B#C) (ring_neg r x) =
+               (\(x,x'). ring_neg r' x,ring_neg K x') ((f :A->B#C) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B#C) (ring_add r x y) =
+               (\(x,x') (y,y'). ring_add r' x y,ring_add K x' y')
+               ((f :A->B#C) x)
+               ((f :A->B#C) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (f :A->B#C) (ring_mul r x y) =
+               (\(x,x') (y,y'). ring_mul r' x y,ring_mul K x' y')
+               ((f :A->B#C) x)
+               ((f :A->B#C) y)) <=>
+      (IMAGE (FST o (f :A->B#C)) (ring_carrier r) SUBSET ring_carrier r' /\
+       (FST o (f :A->B#C)) (ring_0 r) = ring_0 r' /\
+       (FST o (f :A->B#C)) (ring_1 r) = ring_1 r' /\
+       (forall x.
+            x IN ring_carrier r
+            ==> (FST o (f :A->B#C)) (ring_neg r x) =
+                ring_neg r' ((FST o (f :A->B#C)) x)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (FST o (f :A->B#C)) (ring_add r x y) =
+                ring_add r' ((FST o (f :A->B#C)) x)
+                ((FST o (f :A->B#C)) y)) /\
+       (forall x y.
+            x IN ring_carrier r /\ y IN ring_carrier r
+            ==> (FST o (f :A->B#C)) (ring_mul r x y) =
+                ring_mul r' ((FST o (f :A->B#C)) x)
+                ((FST o (f :A->B#C)) y))) /\
+      IMAGE (SND o (f :A->B#C)) (ring_carrier r) SUBSET ring_carrier K /\
+      (SND o (f :A->B#C)) (ring_0 r) = ring_0 K /\
+      (SND o (f :A->B#C)) (ring_1 r) = ring_1 K /\
+      (forall x.
+           x IN ring_carrier r
+           ==> (SND o (f :A->B#C)) (ring_neg r x) =
+               ring_neg K ((SND o (f :A->B#C)) x)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (SND o (f :A->B#C)) (ring_add r x y) =
+               ring_add K ((SND o (f :A->B#C)) x) ((SND o (f :A->B#C)) y)) /\
+      (forall x y.
+           x IN ring_carrier r /\ y IN ring_carrier r
+           ==> (SND o (f :A->B#C)) (ring_mul r x y) =
+               ring_mul K ((SND o (f :A->B#C)) x) ((SND o (f :A->B#C)) y)) [sufficient] by REWRITE_TAC [FORALL_PAIR_FUN_THM; SUBSET; FORALL_IN_IMAGE], sufficient2;
+qed by REWRITE_TAC [ring_homomorphism; PROD_RING], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_PAIRED = prove
+let RING_HOMOMORPHISM_PAIRED = Miz3_inline.prove
  (`!(f:A->B) (g:A->C) r r' K.
         ring_homomorphism(r,prod_ring r' K) (\x. f x,g x) <=>
         ring_homomorphism(r,r') f /\
         ring_homomorphism(r,K) g`,
-  REWRITE_TAC[RING_HOMOMORPHISM_PAIRWISE; o_DEF; ETA_AX]);;
+  ("@binding:Library/ringtheory.ml:7324:4:RING_HOMOMORPHISM_PAIRED:0", {miz|!(f:A->B) (g:A->C) r r' K. (ring_homomorphism (r,prod_ring r' K) (\x. f x,g x) <=>
+ring_homomorphism (r,r') f /\ ring_homomorphism (r,K) g) by REWRITE_TAC [RING_HOMOMORPHISM_PAIRWISE; o_DEF; ETA_AX];
+|miz}));;
 
-let RING_HOMOMORPHISM_DIAG = prove
+let RING_HOMOMORPHISM_DIAG = Miz3_inline.prove
  (`!r:A ring.
         ring_homomorphism(r,prod_ring r r) (\x. x,x)`,
-  REWRITE_TAC[RING_HOMOMORPHISM_PAIRED; RING_HOMOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:7331:4:RING_HOMOMORPHISM_DIAG:0", {miz|!(r:(A)ring). (ring_homomorphism (r,prod_ring r r) (\x. x,x)) by REWRITE_TAC [RING_HOMOMORPHISM_PAIRED; RING_HOMOMORPHISM_ID];
+|miz}));;
 
-let RING_MONOMORPHISM_DIAG = prove
+let RING_MONOMORPHISM_DIAG = Miz3_inline.prove
  (`!r:A ring.
         ring_monomorphism(r,prod_ring r r) (\x. x,x)`,
-  REWRITE_TAC[ring_monomorphism; RING_HOMOMORPHISM_DIAG] THEN
-  SIMP_TAC[PAIR_EQ]);;
+  ("@binding:Library/ringtheory.ml:7336:4:RING_MONOMORPHISM_DIAG:0", {miz|!(r:(A)ring). (ring_monomorphism (r,prod_ring r r) (\x. x,x)) by (REWRITE_TAC [ring_monomorphism; RING_HOMOMORPHISM_DIAG] THEN SIMP_TAC [PAIR_EQ]);
+|miz}));;
 
-let RING_HOMOMORPHISM_PAIRED2 = prove
+let RING_HOMOMORPHISM_PAIRED2 = Miz3_inline.prove
  (`!(f:A->B) (g:C->D) r r' r'' r'''.
         ring_homomorphism(prod_ring r r'',prod_ring r' r''')
                 (\(x,y). f x,g y) <=>
         ring_homomorphism(r,r') f /\ ring_homomorphism(r'',r''') g`,
-  REWRITE_TAC[ring_homomorphism; PROD_RING; SUBSET; FORALL_IN_IMAGE] THEN
-  REWRITE_TAC[PROD_RING; FORALL_PAIR_THM; IN_CROSS; PAIR_EQ] THEN
-  MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7342:4:RING_HOMOMORPHISM_PAIRED2:0", {miz|!(f:A->B) (g:C->D) r r' r'' r'''. (ring_homomorphism (prod_ring r r'',prod_ring r' r''') (\(x,y). f x,g y) <=>
+ring_homomorphism (r,r') f /\ ring_homomorphism (r'',r''') g)
+proof
+  (((!) :((A->B)->bool)->bool)
+   (\(f :A->B).
+    (((!) :((C->D)->bool)->bool)
+     (\(g :C->D).
+      (((!) :((A)ring->bool)->bool)
+       (\(r :(A)ring).
+        (((!) :((B)ring->bool)->bool)
+         (\(r' :(B)ring).
+          (((!) :((C)ring->bool)->bool)
+           (\(r'' :(C)ring).
+            (((!) :((D)ring->bool)->bool)
+             (\(r''' :(D)ring).
+              ((((=) :bool->bool->bool)
+                ((((/\) :bool->bool->bool)
+                  (((!) :(A#C->bool)->bool)
+                   (\(x :A#C).
+                    ((((==>) :bool->bool->bool)
+                      ((((IN) :A#C->(A#C->bool)->bool) (x :A#C))
+                       ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                         ((ring_carrier :(A)ring->A->bool) (r :(A)ring)))
+                        ((ring_carrier :(C)ring->C->bool) (r'' :(C)ring)))))
+                     ((((IN) :B#D->(B#D->bool)->bool)
+                       (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                         (\(f' :A#C->B#D).
+                          (((!) :(A->bool)->bool)
+                           (\(x :A).
+                            (((!) :(C->bool)->bool)
+                             (\(y :C).
+                              (((GEQ :B#D->B#D->bool)
+                                ((f' :A#C->B#D)
+                                 ((((,) :A->C->A#C) (x :A)) (y :C))))
+                               ((((,) :B->D->B#D) ((f :A->B) (x :A)))
+                                ((g :C->D) (y :C)))))))))) (x :A#C)))
+                      ((((CROSS) :(B->bool)->(D->bool)->B#D->bool)
+                        ((ring_carrier :(B)ring->B->bool) (r' :(B)ring)))
+                       ((ring_carrier :(D)ring->D->bool) (r''' :(D)ring))))))))
+                 ((((/\) :bool->bool->bool)
+                   ((((=) :B#D->B#D->bool)
+                     ((((,) :B->D->B#D)
+                       ((f :A->B) ((ring_0 :(A)ring->A) (r :(A)ring))))
+                      ((g :C->D) ((ring_0 :(C)ring->C) (r'' :(C)ring)))))
+                    ((((,) :B->D->B#D)
+                      ((ring_0 :(B)ring->B) (r' :(B)ring)))
+                     ((ring_0 :(D)ring->D) (r''' :(D)ring)))))
+                  ((((/\) :bool->bool->bool)
+                    ((((=) :B#D->B#D->bool)
+                      ((((,) :B->D->B#D)
+                        ((f :A->B) ((ring_1 :(A)ring->A) (r :(A)ring))))
+                       ((g :C->D) ((ring_1 :(C)ring->C) (r'' :(C)ring)))))
+                     ((((,) :B->D->B#D)
+                       ((ring_1 :(B)ring->B) (r' :(B)ring)))
+                      ((ring_1 :(D)ring->D) (r''' :(D)ring)))))
+                   ((((/\) :bool->bool->bool)
+                     (((!) :(A#C->bool)->bool)
+                      (\(x :A#C).
+                       ((((==>) :bool->bool->bool)
+                         ((((IN) :A#C->(A#C->bool)->bool) (x :A#C))
+                          ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                            ((ring_carrier :(A)ring->A->bool)
+                             (r :(A)ring)))
+                           ((ring_carrier :(C)ring->C->bool)
+                            (r'' :(C)ring)))))
+                        ((((=) :B#D->B#D->bool)
+                          (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                            (\(f' :A#C->B#D).
+                             (((!) :(A->bool)->bool)
+                              (\(x :A).
+                               (((!) :(C->bool)->bool)
+                                (\(y :C).
+                                 (((GEQ :B#D->B#D->bool)
+                                   ((f' :A#C->B#D)
+                                    ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                  ((((,) :B->D->B#D) ((f :A->B) (x :A)))
+                                   ((g :C->D) (y :C))))))))))
+                           (((GABS :((A#C->A#C)->bool)->A#C->A#C)
+                             (\(f :A#C->A#C).
+                              (((!) :(A->bool)->bool)
+                               (\(x :A).
+                                (((!) :(C->bool)->bool)
+                                 (\(x' :C).
+                                  (((GEQ :A#C->A#C->bool)
+                                    ((f :A#C->A#C)
+                                     ((((,) :A->C->A#C) (x :A)) (x' :C))))
+                                   ((((,) :A->C->A#C)
+                                     (((ring_neg :(A)ring->A->A)
+                                       (r :(A)ring)) (x :A)))
+                                    (((ring_neg :(C)ring->C->C)
+                                      (r'' :(C)ring)) (x' :C))))))))))
+                            (x :A#C))))
+                         (((GABS :((B#D->B#D)->bool)->B#D->B#D)
+                           (\(f :B#D->B#D).
+                            (((!) :(B->bool)->bool)
+                             (\(x :B).
+                              (((!) :(D->bool)->bool)
+                               (\(x' :D).
+                                (((GEQ :B#D->B#D->bool)
+                                  ((f :B#D->B#D)
+                                   ((((,) :B->D->B#D) (x :B)) (x' :D))))
+                                 ((((,) :B->D->B#D)
+                                   (((ring_neg :(B)ring->B->B)
+                                     (r' :(B)ring)) (x :B)))
+                                  (((ring_neg :(D)ring->D->D)
+                                    (r''' :(D)ring)) (x' :D))))))))))
+                          (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                            (\(f' :A#C->B#D).
+                             (((!) :(A->bool)->bool)
+                              (\(x :A).
+                               (((!) :(C->bool)->bool)
+                                (\(y :C).
+                                 (((GEQ :B#D->B#D->bool)
+                                   ((f' :A#C->B#D)
+                                    ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                  ((((,) :B->D->B#D) ((f :A->B) (x :A)))
+                                   ((g :C->D) (y :C)))))))))) (x :A#C))))))))
+                    ((((/\) :bool->bool->bool)
+                      (((!) :(A#C->bool)->bool)
+                       (\(x :A#C).
+                        (((!) :(A#C->bool)->bool)
+                         (\(y :A#C).
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              ((((IN) :A#C->(A#C->bool)->bool) (x :A#C))
+                               ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                                 ((ring_carrier :(A)ring->A->bool)
+                                  (r :(A)ring)))
+                                ((ring_carrier :(C)ring->C->bool)
+                                 (r'' :(C)ring)))))
+                             ((((IN) :A#C->(A#C->bool)->bool) (y :A#C))
+                              ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                                ((ring_carrier :(A)ring->A->bool)
+                                 (r :(A)ring)))
+                               ((ring_carrier :(C)ring->C->bool)
+                                (r'' :(C)ring))))))
+                           ((((=) :B#D->B#D->bool)
+                             (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                               (\(f' :A#C->B#D).
+                                (((!) :(A->bool)->bool)
+                                 (\(x :A).
+                                  (((!) :(C->bool)->bool)
+                                   (\(y :C).
+                                    (((GEQ :B#D->B#D->bool)
+                                      ((f' :A#C->B#D)
+                                       ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                     ((((,) :B->D->B#D)
+                                       ((f :A->B) (x :A)))
+                                      ((g :C->D) (y :C))))))))))
+                              ((((GABS :((A#C->A#C->A#C)->bool)->A#C->A#C->A#C)
+                                 (\(f :A#C->A#C->A#C).
+                                  (((!) :(A->bool)->bool)
+                                   (\(x :A).
+                                    (((!) :(C->bool)->bool)
+                                     (\(x' :C).
+                                      (((GEQ :(A#C->A#C)->(A#C->A#C)->bool)
+                                        ((f :A#C->A#C->A#C)
+                                         ((((,) :A->C->A#C) (x :A))
+                                          (x' :C))))
+                                       ((GABS :((A#C->A#C)->bool)->A#C->A#C)
+                                        (\(f :A#C->A#C).
+                                         (((!) :(A->bool)->bool)
+                                          (\(y :A).
+                                           (((!) :(C->bool)->bool)
+                                            (\(y' :C).
+                                             (((GEQ :A#C->A#C->bool)
+                                               ((f :A#C->A#C)
+                                                ((((,) :A->C->A#C)
+                                                  (y :A)) (y' :C))))
+                                              ((((,) :A->C->A#C)
+                                                ((((ring_add :(A)ring->A->A->A)
+                                                   (r :(A)ring)) (x :A))
+                                                 (y :A)))
+                                               ((((ring_add :(C)ring->C->C->C)
+                                                  (r'' :(C)ring))
+                                                 (x' :C)) (y' :C)))))))))))))))))
+                                (x :A#C)) (y :A#C))))
+                            ((((GABS :((B#D->B#D->B#D)->bool)->B#D->B#D->B#D)
+                               (\(f :B#D->B#D->B#D).
+                                (((!) :(B->bool)->bool)
+                                 (\(x :B).
+                                  (((!) :(D->bool)->bool)
+                                   (\(x' :D).
+                                    (((GEQ :(B#D->B#D)->(B#D->B#D)->bool)
+                                      ((f :B#D->B#D->B#D)
+                                       ((((,) :B->D->B#D) (x :B))
+                                        (x' :D))))
+                                     ((GABS :((B#D->B#D)->bool)->B#D->B#D)
+                                      (\(f :B#D->B#D).
+                                       (((!) :(B->bool)->bool)
+                                        (\(y :B).
+                                         (((!) :(D->bool)->bool)
+                                          (\(y' :D).
+                                           (((GEQ :B#D->B#D->bool)
+                                             ((f :B#D->B#D)
+                                              ((((,) :B->D->B#D) (y :B))
+                                               (y' :D))))
+                                            ((((,) :B->D->B#D)
+                                              ((((ring_add :(B)ring->B->B->B)
+                                                 (r' :(B)ring)) (x :B))
+                                               (y :B)))
+                                             ((((ring_add :(D)ring->D->D->D)
+                                                (r''' :(D)ring)) (x' :D))
+                                              (y' :D)))))))))))))))))
+                              (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                                (\(f' :A#C->B#D).
+                                 (((!) :(A->bool)->bool)
+                                  (\(x :A).
+                                   (((!) :(C->bool)->bool)
+                                    (\(y :C).
+                                     (((GEQ :B#D->B#D->bool)
+                                       ((f' :A#C->B#D)
+                                        ((((,) :A->C->A#C) (x :A))
+                                         (y :C))))
+                                      ((((,) :B->D->B#D)
+                                        ((f :A->B) (x :A)))
+                                       ((g :C->D) (y :C))))))))))
+                               (x :A#C)))
+                             (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                               (\(f' :A#C->B#D).
+                                (((!) :(A->bool)->bool)
+                                 (\(x :A).
+                                  (((!) :(C->bool)->bool)
+                                   (\(y :C).
+                                    (((GEQ :B#D->B#D->bool)
+                                      ((f' :A#C->B#D)
+                                       ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                     ((((,) :B->D->B#D)
+                                       ((f :A->B) (x :A)))
+                                      ((g :C->D) (y :C))))))))))
+                              (y :A#C))))))))))
+                     (((!) :(A#C->bool)->bool)
+                      (\(x :A#C).
+                       (((!) :(A#C->bool)->bool)
+                        (\(y :A#C).
+                         ((((==>) :bool->bool->bool)
+                           ((((/\) :bool->bool->bool)
+                             ((((IN) :A#C->(A#C->bool)->bool) (x :A#C))
+                              ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                                ((ring_carrier :(A)ring->A->bool)
+                                 (r :(A)ring)))
+                               ((ring_carrier :(C)ring->C->bool)
+                                (r'' :(C)ring)))))
+                            ((((IN) :A#C->(A#C->bool)->bool) (y :A#C))
+                             ((((CROSS) :(A->bool)->(C->bool)->A#C->bool)
+                               ((ring_carrier :(A)ring->A->bool)
+                                (r :(A)ring)))
+                              ((ring_carrier :(C)ring->C->bool)
+                               (r'' :(C)ring))))))
+                          ((((=) :B#D->B#D->bool)
+                            (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                              (\(f' :A#C->B#D).
+                               (((!) :(A->bool)->bool)
+                                (\(x :A).
+                                 (((!) :(C->bool)->bool)
+                                  (\(y :C).
+                                   (((GEQ :B#D->B#D->bool)
+                                     ((f' :A#C->B#D)
+                                      ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                    ((((,) :B->D->B#D)
+                                      ((f :A->B) (x :A)))
+                                     ((g :C->D) (y :C))))))))))
+                             ((((GABS :((A#C->A#C->A#C)->bool)->A#C->A#C->A#C)
+                                (\(f :A#C->A#C->A#C).
+                                 (((!) :(A->bool)->bool)
+                                  (\(x :A).
+                                   (((!) :(C->bool)->bool)
+                                    (\(x' :C).
+                                     (((GEQ :(A#C->A#C)->(A#C->A#C)->bool)
+                                       ((f :A#C->A#C->A#C)
+                                        ((((,) :A->C->A#C) (x :A))
+                                         (x' :C))))
+                                      ((GABS :((A#C->A#C)->bool)->A#C->A#C)
+                                       (\(f :A#C->A#C).
+                                        (((!) :(A->bool)->bool)
+                                         (\(y :A).
+                                          (((!) :(C->bool)->bool)
+                                           (\(y' :C).
+                                            (((GEQ :A#C->A#C->bool)
+                                              ((f :A#C->A#C)
+                                               ((((,) :A->C->A#C) (y :A))
+                                                (y' :C))))
+                                             ((((,) :A->C->A#C)
+                                               ((((ring_mul :(A)ring->A->A->A)
+                                                  (r :(A)ring)) (x :A))
+                                                (y :A)))
+                                              ((((ring_mul :(C)ring->C->C->C)
+                                                 (r'' :(C)ring)) (x' :C))
+                                               (y' :C)))))))))))))))))
+                               (x :A#C)) (y :A#C))))
+                           ((((GABS :((B#D->B#D->B#D)->bool)->B#D->B#D->B#D)
+                              (\(f :B#D->B#D->B#D).
+                               (((!) :(B->bool)->bool)
+                                (\(x :B).
+                                 (((!) :(D->bool)->bool)
+                                  (\(x' :D).
+                                   (((GEQ :(B#D->B#D)->(B#D->B#D)->bool)
+                                     ((f :B#D->B#D->B#D)
+                                      ((((,) :B->D->B#D) (x :B)) (x' :D))))
+                                    ((GABS :((B#D->B#D)->bool)->B#D->B#D)
+                                     (\(f :B#D->B#D).
+                                      (((!) :(B->bool)->bool)
+                                       (\(y :B).
+                                        (((!) :(D->bool)->bool)
+                                         (\(y' :D).
+                                          (((GEQ :B#D->B#D->bool)
+                                            ((f :B#D->B#D)
+                                             ((((,) :B->D->B#D) (y :B))
+                                              (y' :D))))
+                                           ((((,) :B->D->B#D)
+                                             ((((ring_mul :(B)ring->B->B->B)
+                                                (r' :(B)ring)) (x :B))
+                                              (y :B)))
+                                            ((((ring_mul :(D)ring->D->D->D)
+                                               (r''' :(D)ring)) (x' :D))
+                                             (y' :D)))))))))))))))))
+                             (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                               (\(f' :A#C->B#D).
+                                (((!) :(A->bool)->bool)
+                                 (\(x :A).
+                                  (((!) :(C->bool)->bool)
+                                   (\(y :C).
+                                    (((GEQ :B#D->B#D->bool)
+                                      ((f' :A#C->B#D)
+                                       ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                     ((((,) :B->D->B#D)
+                                       ((f :A->B) (x :A)))
+                                      ((g :C->D) (y :C))))))))))
+                              (x :A#C)))
+                            (((GABS :((A#C->B#D)->bool)->A#C->B#D)
+                              (\(f' :A#C->B#D).
+                               (((!) :(A->bool)->bool)
+                                (\(x :A).
+                                 (((!) :(C->bool)->bool)
+                                  (\(y :C).
+                                   (((GEQ :B#D->B#D->bool)
+                                     ((f' :A#C->B#D)
+                                      ((((,) :A->C->A#C) (x :A)) (y :C))))
+                                    ((((,) :B->D->B#D)
+                                      ((f :A->B) (x :A)))
+                                     ((g :C->D) (y :C)))))))))) (y :A#C)))))))))))))))
+               ((((/\) :bool->bool->bool)
+                 ((((/\) :bool->bool->bool)
+                   (((!) :(A->bool)->bool)
+                    (\(x :A).
+                     ((((==>) :bool->bool->bool)
+                       ((((IN) :A->(A->bool)->bool) (x :A))
+                        ((ring_carrier :(A)ring->A->bool) (r :(A)ring))))
+                      ((((IN) :B->(B->bool)->bool) ((f :A->B) (x :A)))
+                       ((ring_carrier :(B)ring->B->bool) (r' :(B)ring)))))))
+                  ((((/\) :bool->bool->bool)
+                    ((((=) :B->B->bool)
+                      ((f :A->B) ((ring_0 :(A)ring->A) (r :(A)ring))))
+                     ((ring_0 :(B)ring->B) (r' :(B)ring))))
+                   ((((/\) :bool->bool->bool)
+                     ((((=) :B->B->bool)
+                       ((f :A->B) ((ring_1 :(A)ring->A) (r :(A)ring))))
+                      ((ring_1 :(B)ring->B) (r' :(B)ring))))
+                    ((((/\) :bool->bool->bool)
+                      (((!) :(A->bool)->bool)
+                       (\(x :A).
+                        ((((==>) :bool->bool->bool)
+                          ((((IN) :A->(A->bool)->bool) (x :A))
+                           ((ring_carrier :(A)ring->A->bool)
+                            (r :(A)ring))))
+                         ((((=) :B->B->bool)
+                           ((f :A->B)
+                            (((ring_neg :(A)ring->A->A) (r :(A)ring))
+                             (x :A))))
+                          (((ring_neg :(B)ring->B->B) (r' :(B)ring))
+                           ((f :A->B) (x :A))))))))
+                     ((((/\) :bool->bool->bool)
+                       (((!) :(A->bool)->bool)
+                        (\(x :A).
+                         (((!) :(A->bool)->bool)
+                          (\(y :A).
+                           ((((==>) :bool->bool->bool)
+                             ((((/\) :bool->bool->bool)
+                               ((((IN) :A->(A->bool)->bool) (x :A))
+                                ((ring_carrier :(A)ring->A->bool)
+                                 (r :(A)ring))))
+                              ((((IN) :A->(A->bool)->bool) (y :A))
+                               ((ring_carrier :(A)ring->A->bool)
+                                (r :(A)ring)))))
+                            ((((=) :B->B->bool)
+                              ((f :A->B)
+                               ((((ring_add :(A)ring->A->A->A)
+                                  (r :(A)ring)) (x :A)) (y :A))))
+                             ((((ring_add :(B)ring->B->B->B)
+                                (r' :(B)ring)) ((f :A->B) (x :A)))
+                              ((f :A->B) (y :A))))))))))
+                      (((!) :(A->bool)->bool)
+                       (\(x :A).
+                        (((!) :(A->bool)->bool)
+                         (\(y :A).
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              ((((IN) :A->(A->bool)->bool) (x :A))
+                               ((ring_carrier :(A)ring->A->bool)
+                                (r :(A)ring))))
+                             ((((IN) :A->(A->bool)->bool) (y :A))
+                              ((ring_carrier :(A)ring->A->bool)
+                               (r :(A)ring)))))
+                           ((((=) :B->B->bool)
+                             ((f :A->B)
+                              ((((ring_mul :(A)ring->A->A->A)
+                                 (r :(A)ring)) (x :A)) (y :A))))
+                            ((((ring_mul :(B)ring->B->B->B)
+                               (r' :(B)ring)) ((f :A->B) (x :A)))
+                             ((f :A->B) (y :A)))))))))))))))
+                ((((/\) :bool->bool->bool)
+                  (((!) :(C->bool)->bool)
+                   (\(x :C).
+                    ((((==>) :bool->bool->bool)
+                      ((((IN) :C->(C->bool)->bool) (x :C))
+                       ((ring_carrier :(C)ring->C->bool) (r'' :(C)ring))))
+                     ((((IN) :D->(D->bool)->bool) ((g :C->D) (x :C)))
+                      ((ring_carrier :(D)ring->D->bool) (r''' :(D)ring)))))))
+                 ((((/\) :bool->bool->bool)
+                   ((((=) :D->D->bool)
+                     ((g :C->D) ((ring_0 :(C)ring->C) (r'' :(C)ring))))
+                    ((ring_0 :(D)ring->D) (r''' :(D)ring))))
+                  ((((/\) :bool->bool->bool)
+                    ((((=) :D->D->bool)
+                      ((g :C->D) ((ring_1 :(C)ring->C) (r'' :(C)ring))))
+                     ((ring_1 :(D)ring->D) (r''' :(D)ring))))
+                   ((((/\) :bool->bool->bool)
+                     (((!) :(C->bool)->bool)
+                      (\(x :C).
+                       ((((==>) :bool->bool->bool)
+                         ((((IN) :C->(C->bool)->bool) (x :C))
+                          ((ring_carrier :(C)ring->C->bool)
+                           (r'' :(C)ring))))
+                        ((((=) :D->D->bool)
+                          ((g :C->D)
+                           (((ring_neg :(C)ring->C->C) (r'' :(C)ring))
+                            (x :C))))
+                         (((ring_neg :(D)ring->D->D) (r''' :(D)ring))
+                          ((g :C->D) (x :C))))))))
+                    ((((/\) :bool->bool->bool)
+                      (((!) :(C->bool)->bool)
+                       (\(x :C).
+                        (((!) :(C->bool)->bool)
+                         (\(y :C).
+                          ((((==>) :bool->bool->bool)
+                            ((((/\) :bool->bool->bool)
+                              ((((IN) :C->(C->bool)->bool) (x :C))
+                               ((ring_carrier :(C)ring->C->bool)
+                                (r'' :(C)ring))))
+                             ((((IN) :C->(C->bool)->bool) (y :C))
+                              ((ring_carrier :(C)ring->C->bool)
+                               (r'' :(C)ring)))))
+                           ((((=) :D->D->bool)
+                             ((g :C->D)
+                              ((((ring_add :(C)ring->C->C->C)
+                                 (r'' :(C)ring)) (x :C)) (y :C))))
+                            ((((ring_add :(D)ring->D->D->D)
+                               (r''' :(D)ring)) ((g :C->D) (x :C)))
+                             ((g :C->D) (y :C))))))))))
+                     (((!) :(C->bool)->bool)
+                      (\(x :C).
+                       (((!) :(C->bool)->bool)
+                        (\(y :C).
+                         ((((==>) :bool->bool->bool)
+                           ((((/\) :bool->bool->bool)
+                             ((((IN) :C->(C->bool)->bool) (x :C))
+                              ((ring_carrier :(C)ring->C->bool)
+                               (r'' :(C)ring))))
+                            ((((IN) :C->(C->bool)->bool) (y :C))
+                             ((ring_carrier :(C)ring->C->bool)
+                              (r'' :(C)ring)))))
+                          ((((=) :D->D->bool)
+                            ((g :C->D)
+                             ((((ring_mul :(C)ring->C->C->C)
+                                (r'' :(C)ring)) (x :C)) (y :C))))
+                           ((((ring_mul :(D)ring->D->D->D)
+                              (r''' :(D)ring)) ((g :C->D) (x :C)))
+                            ((g :C->D) (y :C)))))))))))))))))))))))))))) [sufficient] by (REWRITE_TAC [PROD_RING; FORALL_PAIR_THM; IN_CROSS; PAIR_EQ] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_homomorphism; PROD_RING; SUBSET; FORALL_IN_IMAGE], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISMS_PAIRED2 = prove
+let RING_ISOMORPHISMS_PAIRED2 = Miz3_inline.prove
  (`!(f:A->B) (g:C->D) f' g' r r' r'' r'''.
         ring_isomorphisms(prod_ring r r'',prod_ring r' r''')
                 ((\(x,y). f x,g y),(\(x,y). f' x,g' y)) <=>
         ring_isomorphisms(r,r') (f,f') /\
         ring_isomorphisms(r'',r''') (g,g')`,
-  REWRITE_TAC[ring_isomorphisms; RING_HOMOMORPHISM_PAIRED2] THEN
-  REWRITE_TAC[PROD_RING; FORALL_IN_CROSS; PAIR_EQ] THEN
-  MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7351:4:RING_ISOMORPHISMS_PAIRED2:0", {miz|!(f:A->B) (g:C->D) f' g' r r' r'' r'''. (ring_isomorphisms (prod_ring r r'',prod_ring r' r''')
+((\(x,y). f x,g y),(\(x,y). f' x,g' y)) <=>
+ring_isomorphisms (r,r') (f,f') /\ ring_isomorphisms (r'',r''') (g,g'))
+proof
+  forall f g f' g' (r :(A)ring) (r' :(B)ring) (r'' :(C)ring) (r''' :(D)ring).
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g) /\
+      (ring_homomorphism ((r' :(B)ring),(r :(A)ring)) f' /\
+       ring_homomorphism ((r''' :(D)ring),(r'' :(C)ring)) g') /\
+      (forall x.
+           x IN ring_carrier (prod_ring (r :(A)ring) (r'' :(C)ring))
+           ==> (\(x,y). f' x,g' y) ((\(x,y). f x,g y) x) = x) /\
+      (forall y.
+           y IN ring_carrier (prod_ring (r' :(B)ring) (r''' :(D)ring))
+           ==> (\(x,y). f x,g y) ((\(x,y). f' x,g' y) y) = y) <=>
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       ring_homomorphism ((r' :(B)ring),(r :(A)ring)) f' /\
+       (forall x. x IN ring_carrier (r :(A)ring) ==> f' (f x) = x) /\
+       (forall y. y IN ring_carrier (r' :(B)ring) ==> f (f' y) = y)) /\
+      ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g /\
+      ring_homomorphism ((r''' :(D)ring),(r'' :(C)ring)) g' /\
+      (forall x. x IN ring_carrier (r'' :(C)ring) ==> g' (g x) = x) /\
+      (forall y. y IN ring_carrier (r''' :(D)ring) ==> g (g' y) = y) [sufficient] by (REWRITE_TAC [PROD_RING; FORALL_IN_CROSS; PAIR_EQ] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_isomorphisms; RING_HOMOMORPHISM_PAIRED2], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_PAIRED2 = prove
+let RING_ISOMORPHISM_PAIRED2 = Miz3_inline.prove
  (`!(f:A->B) (g:C->D) r r' r'' r'''.
         ring_isomorphism(prod_ring r r'',prod_ring r' r''')
                 (\(x,y). f x,g y) <=>
         ring_isomorphism(r,r') f /\ ring_isomorphism(r'',r''') g`,
-  REWRITE_TAC[RING_ISOMORPHISM; RING_HOMOMORPHISM_PAIRED2] THEN
-  REWRITE_TAC[PROD_RING; FORALL_PAIR_THM; IN_CROSS; IMAGE_PAIRED_CROSS] THEN
-  REWRITE_TAC[CROSS_EQ; IMAGE_EQ_EMPTY; RING_CARRIER_NONEMPTY; PAIR_EQ] THEN
-  MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7361:4:RING_ISOMORPHISM_PAIRED2:0", {miz|!(f:A->B) (g:C->D) r r' r'' r'''. (ring_isomorphism (prod_ring r r'',prod_ring r' r''') (\(x,y). f x,g y) <=>
+ring_isomorphism (r,r') f /\ ring_isomorphism (r'',r''') g)
+proof
+  forall f g (r :(A)ring) (r' :(B)ring) (r'' :(C)ring) (r''' :(D)ring).
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g) /\
+      IMAGE f (ring_carrier (r :(A)ring)) CROSS
+      IMAGE g (ring_carrier (r'' :(C)ring)) =
+      ring_carrier (r' :(B)ring) CROSS ring_carrier (r''' :(D)ring) /\
+      (forall p1 p2 p1' p2'.
+           (p1 IN ring_carrier (r :(A)ring) /\
+            p2 IN ring_carrier (r'' :(C)ring)) /\
+           (p1' IN ring_carrier (r :(A)ring) /\
+            p2' IN ring_carrier (r'' :(C)ring)) /\
+           f p1,g p2 = f p1',g p2'
+           ==> p1,p2 = p1',p2') <=>
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       IMAGE f (ring_carrier (r :(A)ring)) = ring_carrier (r' :(B)ring) /\
+       (forall x y.
+            x IN ring_carrier (r :(A)ring) /\
+            y IN ring_carrier (r :(A)ring) /\
+            f x = f y
+            ==> x = y)) /\
+      ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g /\
+      IMAGE g (ring_carrier (r'' :(C)ring)) =
+      ring_carrier (r''' :(D)ring) /\
+      (forall x y.
+           x IN ring_carrier (r'' :(C)ring) /\
+           y IN ring_carrier (r'' :(C)ring) /\
+           g x = g y
+           ==> x = y) [sufficient2] by (REWRITE_TAC [CROSS_EQ; IMAGE_EQ_EMPTY; RING_CARRIER_NONEMPTY; PAIR_EQ] THEN MESON_TAC [RING_0]);
+  forall f g (r :(A)ring) (r' :(B)ring) (r'' :(C)ring) (r''' :(D)ring).
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g) /\
+      IMAGE (\(x,y). f x,g y)
+      (ring_carrier (prod_ring (r :(A)ring) (r'' :(C)ring))) =
+      ring_carrier (prod_ring (r' :(B)ring) (r''' :(D)ring)) /\
+      (forall x y.
+           x IN ring_carrier (prod_ring (r :(A)ring) (r'' :(C)ring)) /\
+           y IN ring_carrier (prod_ring (r :(A)ring) (r'' :(C)ring)) /\
+           (\(x,y). f x,g y) x = (\(x,y). f x,g y) y
+           ==> x = y) <=>
+      (ring_homomorphism ((r :(A)ring),(r' :(B)ring)) f /\
+       IMAGE f (ring_carrier (r :(A)ring)) = ring_carrier (r' :(B)ring) /\
+       (forall x y.
+            x IN ring_carrier (r :(A)ring) /\
+            y IN ring_carrier (r :(A)ring) /\
+            f x = f y
+            ==> x = y)) /\
+      ring_homomorphism ((r'' :(C)ring),(r''' :(D)ring)) g /\
+      IMAGE g (ring_carrier (r'' :(C)ring)) =
+      ring_carrier (r''' :(D)ring) /\
+      (forall x y.
+           x IN ring_carrier (r'' :(C)ring) /\
+           y IN ring_carrier (r'' :(C)ring) /\
+           g x = g y
+           ==> x = y) [sufficient] by REWRITE_TAC [PROD_RING; FORALL_PAIR_THM; IN_CROSS; IMAGE_PAIRED_CROSS], sufficient2;
+qed by REWRITE_TAC [RING_ISOMORPHISM; RING_HOMOMORPHISM_PAIRED2], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_PROD_RINGS = prove
+let ISOMORPHIC_RING_PROD_RINGS = Miz3_inline.prove
  (`!(r:A ring) (r':B ring) (s:C ring) (s':D ring).
         r isomorphic_ring r' /\ s isomorphic_ring s'
         ==> (prod_ring r s) isomorphic_ring (prod_ring r' s')`,
-  REWRITE_TAC[isomorphic_ring; ring_isomorphism; RIGHT_AND_EXISTS_THM] THEN
-  REWRITE_TAC[LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[GSYM RING_ISOMORPHISMS_PAIRED2] THEN MESON_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7371:4:ISOMORPHIC_RING_PROD_RINGS:0", {miz|!(r:(A)ring) (r':(B)ring) (s:(C)ring) (s':(D)ring). (r isomorphic_ring r' /\ s isomorphic_ring s'
+==> prod_ring r s isomorphic_ring prod_ring r' s')
+proof
+  forall (r :(A)ring) (r' :(B)ring) (s :(C)ring) (s' :(D)ring) f g f' g'.
+      ring_isomorphisms ((r :(A)ring),(r' :(B)ring)) (f',g') /\
+      ring_isomorphisms ((s :(C)ring),(s' :(D)ring)) (f,g)
+      ==> (exists f g.
+               ring_isomorphisms
+               (prod_ring (r :(A)ring) (s :(C)ring),
+                prod_ring (r' :(B)ring) (s' :(D)ring))
+               (f,g)) [sufficient2] by (REWRITE_TAC [GSYM RING_ISOMORPHISMS_PAIRED2] THEN MESON_TAC []);
+  forall (r :(A)ring) (r' :(B)ring) (s :(C)ring) (s' :(D)ring).
+      (exists f g.
+           (exists f g.
+                ring_isomorphisms ((r :(A)ring),(r' :(B)ring)) (f,g)) /\
+           ring_isomorphisms ((s :(C)ring),(s' :(D)ring)) (f,g))
+      ==> (exists f g.
+               ring_isomorphisms
+               (prod_ring (r :(A)ring) (s :(C)ring),
+                prod_ring (r' :(B)ring) (s' :(D)ring))
+               (f,g)) [sufficient] by REWRITE_TAC [LEFT_AND_EXISTS_THM; LEFT_IMP_EXISTS_THM], sufficient2;
+qed by REWRITE_TAC [isomorphic_ring; ring_isomorphism; RIGHT_AND_EXISTS_THM], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_OF_FST = prove
+let RING_HOMOMORPHISM_OF_FST = Miz3_inline.prove
  (`!(f:A->C) A (B:B ring) C.
         ring_homomorphism (prod_ring A B,C) (f o FST) <=>
         ring_homomorphism (A,C) f`,
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING] THEN
-  REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7379:4:RING_HOMOMORPHISM_OF_FST:0", {miz|!(f:A->C) A (B:(B)ring) C. (ring_homomorphism (prod_ring A B,C) (f o FST) <=>
+ring_homomorphism (A,C) f)
+proof
+  forall (f :A->C) A B C.
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> ((f :A->C) o FST) (x :A#B) IN ring_carrier C) /\
+      ((f :A->C) o FST) (ring_0 A,ring_0 B) = ring_0 C /\
+      ((f :A->C) o FST) (ring_1 A,ring_1 B) = ring_1 C /\
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> ((f :A->C) o FST)
+               ((\(x,x'). ring_neg A x,ring_neg B x') (x :A#B)) =
+               ring_neg C (((f :A->C) o FST) (x :A#B))) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> ((f :A->C) o FST)
+               ((\(x,x') (y,y'). ring_add A x y,ring_add B x' y')
+                (x :A#B)
+               y) =
+               ring_add C (((f :A->C) o FST) (x :A#B))
+               (((f :A->C) o FST) y)) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> ((f :A->C) o FST)
+               ((\(x,x') (y,y'). ring_mul A x y,ring_mul B x' y')
+                (x :A#B)
+               y) =
+               ring_mul C (((f :A->C) o FST) (x :A#B))
+               (((f :A->C) o FST) y)) <=>
+      (forall x. x IN ring_carrier A ==> (f :A->C) x IN ring_carrier C) /\
+      (f :A->C) (ring_0 A) = ring_0 C /\
+      (f :A->C) (ring_1 A) = ring_1 C /\
+      (forall x.
+           x IN ring_carrier A
+           ==> (f :A->C) (ring_neg A x) = ring_neg C ((f :A->C) x)) /\
+      (forall x y.
+           x IN ring_carrier A /\ y IN ring_carrier A
+           ==> (f :A->C) (ring_add A x y) =
+               ring_add C ((f :A->C) x) ((f :A->C) y)) /\
+      (forall x y.
+           x IN ring_carrier A /\ y IN ring_carrier A
+           ==> (f :A->C) (ring_mul A x y) =
+               ring_mul C ((f :A->C) x) ((f :A->C) y)) [sufficient] by (REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_OF_SND = prove
+let RING_HOMOMORPHISM_OF_SND = Miz3_inline.prove
  (`!(f:B->C) (A:A ring) B C.
         ring_homomorphism (prod_ring A B,C) (f o SND) <=>
         ring_homomorphism (B,C) f`,
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING] THEN
-  REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7386:4:RING_HOMOMORPHISM_OF_SND:0", {miz|!(f:B->C) (A:(A)ring) B C. (ring_homomorphism (prod_ring A B,C) (f o SND) <=>
+ring_homomorphism (B,C) f)
+proof
+  forall f A B (C :(C)ring).
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> (f o SND) (x :A#B) IN ring_carrier (C :(C)ring)) /\
+      (f o SND) (ring_0 A,ring_0 B) = ring_0 (C :(C)ring) /\
+      (f o SND) (ring_1 A,ring_1 B) = ring_1 (C :(C)ring) /\
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> (f o SND) ((\(x,x'). ring_neg A x,ring_neg B x') (x :A#B)) =
+               ring_neg (C :(C)ring) ((f o SND) (x :A#B))) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> (f o SND)
+               ((\(x,x') (y,y'). ring_add A x y,ring_add B x' y')
+                (x :A#B)
+               y) =
+               ring_add (C :(C)ring) ((f o SND) (x :A#B)) ((f o SND) y)) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> (f o SND)
+               ((\(x,x') (y,y'). ring_mul A x y,ring_mul B x' y')
+                (x :A#B)
+               y) =
+               ring_mul (C :(C)ring) ((f o SND) (x :A#B)) ((f o SND) y)) <=>
+      (forall x.
+           x IN ring_carrier B ==> f x IN ring_carrier (C :(C)ring)) /\
+      f (ring_0 B) = ring_0 (C :(C)ring) /\
+      f (ring_1 B) = ring_1 (C :(C)ring) /\
+      (forall x.
+           x IN ring_carrier B
+           ==> f (ring_neg B x) = ring_neg (C :(C)ring) (f x)) /\
+      (forall x y.
+           x IN ring_carrier B /\ y IN ring_carrier B
+           ==> f (ring_add B x y) = ring_add (C :(C)ring) (f x) (f y)) /\
+      (forall x y.
+           x IN ring_carrier B /\ y IN ring_carrier B
+           ==> f (ring_mul B x y) = ring_mul (C :(C)ring) (f x) (f y)) [sufficient] by (REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING], sufficient;
+|miz}));;
 
-let RING_EPIMORPHISM_OF_FST = prove
+let RING_EPIMORPHISM_OF_FST = Miz3_inline.prove
  (`!(f:A->C) A (B:B ring) C.
         ring_epimorphism (prod_ring A B,C) (f o FST) <=>
         ring_epimorphism (A,C) f`,
-  REWRITE_TAC[ring_epimorphism; RING_HOMOMORPHISM_OF_FST] THEN
-  REWRITE_TAC[PROD_RING; IMAGE_o; IMAGE_FST_CROSS; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7393:4:RING_EPIMORPHISM_OF_FST:0", {miz|!(f:A->C) A (B:(B)ring) C. (ring_epimorphism (prod_ring A B,C) (f o FST) <=>
+ring_epimorphism (A,C) f) by REWRITE_TAC [ring_epimorphism; RING_HOMOMORPHISM_OF_FST; PROD_RING; IMAGE_o; IMAGE_FST_CROSS; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let RING_EPIMORPHISM_OF_SND = prove
+let RING_EPIMORPHISM_OF_SND = Miz3_inline.prove
  (`!(f:B->C) A (B:B ring) C.
         ring_epimorphism (prod_ring A B,C) (f o SND) <=>
         ring_epimorphism (B,C) f`,
-  REWRITE_TAC[ring_epimorphism; RING_HOMOMORPHISM_OF_SND] THEN
-  REWRITE_TAC[PROD_RING; IMAGE_o; IMAGE_SND_CROSS; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7400:4:RING_EPIMORPHISM_OF_SND:0", {miz|!(f:B->C) (A:(?243717)ring) B C. (ring_epimorphism (prod_ring A B,C) (f o SND) <=>
+ring_epimorphism (B,C) f) by REWRITE_TAC [ring_epimorphism; RING_HOMOMORPHISM_OF_SND; PROD_RING; IMAGE_o; IMAGE_SND_CROSS; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let RING_HOMOMORPHISM_FST = prove
+let RING_HOMOMORPHISM_FST = Miz3_inline.prove
  (`!(A:A ring) (B:B ring). ring_homomorphism (prod_ring A B,A) FST`,
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING] THEN
-  REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7407:4:RING_HOMOMORPHISM_FST:0", {miz|!(A:(A)ring) (B:(B)ring). (ring_homomorphism (prod_ring A B,A) FST)
+proof
+  forall A B.
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> FST (x :A#B) IN ring_carrier A) /\
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> FST ((\(x,x'). ring_neg A x,ring_neg B x') (x :A#B)) =
+               ring_neg A (FST (x :A#B))) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> FST
+               ((\(x,x') (y,y'). ring_add A x y,ring_add B x' y')
+                (x :A#B)
+               y) =
+               ring_add A (FST (x :A#B)) (FST y)) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> FST
+               ((\(x,x') (y,y'). ring_mul A x y,ring_mul B x' y')
+                (x :A#B)
+               y) =
+               ring_mul A (FST (x :A#B)) (FST y)) [sufficient] by (REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING], sufficient;
+|miz}));;
 
-let RING_HOMOMORPHISM_SND = prove
+let RING_HOMOMORPHISM_SND = Miz3_inline.prove
  (`!(A:A ring) (B:B ring). ring_homomorphism (prod_ring A B,B) SND`,
-  REWRITE_TAC[ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING] THEN
-  REWRITE_TAC[FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC[RING_0]);;
+  ("@binding:Library/ringtheory.ml:7412:4:RING_HOMOMORPHISM_SND:0", {miz|!(A:(A)ring) (B:(B)ring). (ring_homomorphism (prod_ring A B,B) SND)
+proof
+  forall A B.
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> SND (x :A#B) IN ring_carrier B) /\
+      (forall (x :A#B).
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B
+           ==> SND ((\(x,x'). ring_neg A x,ring_neg B x') (x :A#B)) =
+               ring_neg B (SND (x :A#B))) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> SND
+               ((\(x,x') (y,y'). ring_add A x y,ring_add B x' y')
+                (x :A#B)
+               y) =
+               ring_add B (SND (x :A#B)) (SND y)) /\
+      (forall (x :A#B) y.
+           (x :A#B) IN ring_carrier A CROSS ring_carrier B /\
+           y IN ring_carrier A CROSS ring_carrier B
+           ==> SND
+               ((\(x,x') (y,y'). ring_mul A x y,ring_mul B x' y')
+                (x :A#B)
+               y) =
+               ring_mul B (SND (x :A#B)) (SND y)) [sufficient] by (REWRITE_TAC [FORALL_PAIR_THM; IN_CROSS; o_DEF] THEN MESON_TAC [RING_0]);
+qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE; PROD_RING], sufficient;
+|miz}));;
 
-let RING_EPIMORPHISM_FST = prove
+let RING_EPIMORPHISM_FST = Miz3_inline.prove
  (`!(A:A ring) (B:B ring). ring_epimorphism (prod_ring A B,A) FST`,
-  REWRITE_TAC[ring_epimorphism; RING_HOMOMORPHISM_FST] THEN
-  REWRITE_TAC[PROD_RING; IMAGE_o; IMAGE_FST_CROSS; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7417:4:RING_EPIMORPHISM_FST:0", {miz|!(A:(A)ring) (B:(B)ring). (ring_epimorphism (prod_ring A B,A) FST) by REWRITE_TAC [ring_epimorphism; RING_HOMOMORPHISM_FST; PROD_RING; IMAGE_o; IMAGE_FST_CROSS; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let RING_EPIMORPHISM_SND = prove
+let RING_EPIMORPHISM_SND = Miz3_inline.prove
  (`!(A:A ring) (B:B ring). ring_epimorphism (prod_ring A B,B) SND`,
-  REWRITE_TAC[ring_epimorphism; RING_HOMOMORPHISM_SND] THEN
-  REWRITE_TAC[PROD_RING; IMAGE_o; IMAGE_SND_CROSS; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7422:4:RING_EPIMORPHISM_SND:0", {miz|!(A:(A)ring) (B:(B)ring). (ring_epimorphism (prod_ring A B,B) SND) by REWRITE_TAC [ring_epimorphism; RING_HOMOMORPHISM_SND; PROD_RING; IMAGE_o; IMAGE_SND_CROSS; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let RING_ISOMORPHISM_FST = prove
+let RING_ISOMORPHISM_FST = Miz3_inline.prove
  (`!(G:A ring) (H:B ring).
         ring_isomorphism (prod_ring G H,G) FST <=> trivial_ring H`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[RING_EPIMORPHISM_FST] THEN
-  REWRITE_TAC[ring_monomorphism; RING_HOMOMORPHISM_FST] THEN
-  SIMP_TAC[FORALL_PAIR_THM; PROD_RING; IN_CROSS; PAIR_EQ] THEN
-  REWRITE_TAC[TRIVIAL_RING_ALT] THEN
-  MP_TAC(ISPEC `G:A ring` RING_CARRIER_NONEMPTY) THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7427:4:RING_ISOMORPHISM_FST:0", {miz|!(G:(A)ring) (H:(B)ring). (ring_isomorphism (prod_ring G H,G) FST <=> trivial_ring H)
+proof
+  let G be (A)ring;
+  let H be (B)ring;
+  (forall p1 p2 p1' p2'.
+       (p1 IN ring_carrier G /\ p2 IN ring_carrier H) /\
+       (p1' IN ring_carrier G /\ p2' IN ring_carrier H) /\
+       p1 = p1'
+       ==> p2 = p2') <=>
+  (exists a. ring_carrier H SUBSET {a}) [sufficient5] by (MP_TAC (ISPEC `G:A ring` RING_CARRIER_NONEMPTY) THEN SET_TAC []);
+  (forall p1 p2 p1' p2'.
+       (p1 IN ring_carrier G /\ p2 IN ring_carrier H) /\
+       (p1' IN ring_carrier G /\ p2' IN ring_carrier H) /\
+       p1 = p1'
+       ==> p2 = p2') <=>
+  trivial_ring H [sufficient4] by REWRITE_TAC [TRIVIAL_RING_ALT], sufficient5;
+  (forall x y.
+       x IN ring_carrier (prod_ring G H) /\
+       y IN ring_carrier (prod_ring G H) /\
+       FST x = FST y
+       ==> x = y) <=>
+  trivial_ring H [sufficient3] by SIMP_TAC [FORALL_PAIR_THM; PROD_RING; IN_CROSS; PAIR_EQ], sufficient4;
+  ring_monomorphism (prod_ring G H,G) FST <=> trivial_ring H [sufficient2] by REWRITE_TAC [ring_monomorphism; RING_HOMOMORPHISM_FST], sufficient3;
+  ring_monomorphism (prod_ring G H,G) FST /\
+  ring_epimorphism (prod_ring G H,G) FST <=>
+  trivial_ring H [sufficient] by REWRITE_TAC [RING_EPIMORPHISM_FST], sufficient2;
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISM_SND = prove
+let RING_ISOMORPHISM_SND = Miz3_inline.prove
  (`!(G:A ring) (H:B ring).
         ring_isomorphism (prod_ring G H,H) SND <=> trivial_ring G`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[GSYM RING_MONOMORPHISM_EPIMORPHISM] THEN
-  REWRITE_TAC[RING_EPIMORPHISM_SND] THEN
-  REWRITE_TAC[ring_monomorphism; RING_HOMOMORPHISM_SND] THEN
-  SIMP_TAC[FORALL_PAIR_THM; PROD_RING; IN_CROSS; PAIR_EQ] THEN
-  REWRITE_TAC[TRIVIAL_RING_ALT] THEN
-  MP_TAC(ISPEC `H:B ring` RING_CARRIER_NONEMPTY) THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7438:4:RING_ISOMORPHISM_SND:0", {miz|!(G:(A)ring) (H:(B)ring). (ring_isomorphism (prod_ring G H,H) SND <=> trivial_ring G)
+proof
+  let G be (A)ring;
+  let H be (B)ring;
+  (forall p1 p2 p1' p2'.
+       (p1 IN ring_carrier G /\ p2 IN ring_carrier H) /\
+       (p1' IN ring_carrier G /\ p2' IN ring_carrier H) /\
+       p2 = p2'
+       ==> p1 = p1') <=>
+  (exists a. ring_carrier G SUBSET {a}) [sufficient5] by (MP_TAC (ISPEC `H:B ring` RING_CARRIER_NONEMPTY) THEN SET_TAC []);
+  (forall p1 p2 p1' p2'.
+       (p1 IN ring_carrier G /\ p2 IN ring_carrier H) /\
+       (p1' IN ring_carrier G /\ p2' IN ring_carrier H) /\
+       p2 = p2'
+       ==> p1 = p1') <=>
+  trivial_ring G [sufficient4] by REWRITE_TAC [TRIVIAL_RING_ALT], sufficient5;
+  (forall x y.
+       x IN ring_carrier (prod_ring G H) /\
+       y IN ring_carrier (prod_ring G H) /\
+       SND x = SND y
+       ==> x = y) <=>
+  trivial_ring G [sufficient3] by SIMP_TAC [FORALL_PAIR_THM; PROD_RING; IN_CROSS; PAIR_EQ], sufficient4;
+  ring_monomorphism (prod_ring G H,H) SND <=> trivial_ring G [sufficient2] by REWRITE_TAC [ring_monomorphism; RING_HOMOMORPHISM_SND], sufficient3;
+  ring_monomorphism (prod_ring G H,H) SND /\
+  ring_epimorphism (prod_ring G H,H) SND <=>
+  trivial_ring G [sufficient] by REWRITE_TAC [RING_EPIMORPHISM_SND], sufficient2;
+qed by REWRITE_TAC [GSYM RING_MONOMORPHISM_EPIMORPHISM], sufficient;
+|miz}));;
 
-let RING_ISOMORPHISMS_PROD_RING_SWAP = prove
+let RING_ISOMORPHISMS_PROD_RING_SWAP = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         ring_isomorphisms (prod_ring r r',prod_ring r' r)
                            ((\(x,y). y,x),(\(y,x). x,y))`,
-  REWRITE_TAC[ring_isomorphisms; FORALL_PAIR_THM] THEN
-  REWRITE_TAC[RING_HOMOMORPHISM_PAIRWISE; o_DEF; LAMBDA_PAIR] THEN
-  REWRITE_TAC[REWRITE_RULE[o_DEF] RING_HOMOMORPHISM_OF_FST;
-              REWRITE_RULE[o_DEF] RING_HOMOMORPHISM_OF_SND] THEN
-  REWRITE_TAC[RING_HOMOMORPHISM_ID]);;
+  ("@binding:Library/ringtheory.ml:7449:4:RING_ISOMORPHISMS_PROD_RING_SWAP:0", {miz|!(r:(A)ring) (r':(B)ring). (ring_isomorphisms (prod_ring r r',prod_ring r' r)
+((\(x,y). y,x),(\(y,x). x,y)))
+proof
+  forall (r :(A)ring) (r' :(B)ring).
+      (ring_homomorphism
+       (prod_ring (r :(A)ring) (r' :(B)ring),(r' :(B)ring))
+       (\x. SND x) /\
+       ring_homomorphism
+       (prod_ring (r :(A)ring) (r' :(B)ring),(r :(A)ring))
+       (\x. FST x)) /\
+      ring_homomorphism
+      (prod_ring (r' :(B)ring) (r :(A)ring),(r :(A)ring))
+      (\x. SND x) /\
+      ring_homomorphism
+      (prod_ring (r' :(B)ring) (r :(A)ring),(r' :(B)ring))
+      (\x. FST x) [sufficient2] by REWRITE_TAC [REWRITE_RULE [o_DEF] RING_HOMOMORPHISM_OF_FST; REWRITE_RULE [o_DEF] RING_HOMOMORPHISM_OF_SND; RING_HOMOMORPHISM_ID];
+  forall (r :(A)ring) (r' :(B)ring).
+      ring_homomorphism
+      (prod_ring (r :(A)ring) (r' :(B)ring),
+       prod_ring (r' :(B)ring) (r :(A)ring))
+      (\(x,y). y,x) /\
+      ring_homomorphism
+      (prod_ring (r' :(B)ring) (r :(A)ring),
+       prod_ring (r :(A)ring) (r' :(B)ring))
+      (\(y,x). x,y) [sufficient] by REWRITE_TAC [RING_HOMOMORPHISM_PAIRWISE; o_DEF; LAMBDA_PAIR], sufficient2;
+qed by REWRITE_TAC [ring_isomorphisms; FORALL_PAIR_THM], sufficient;
+|miz}));;
 
-let ISOMORPHIC_RING_PROD_RING_SYM = prove
+let ISOMORPHIC_RING_PROD_RING_SYM = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         prod_ring r r' isomorphic_ring prod_ring r' r`,
-  REWRITE_TAC[isomorphic_ring; ring_isomorphism] THEN
-  MESON_TAC[RING_ISOMORPHISMS_PROD_RING_SWAP]);;
+  ("@binding:Library/ringtheory.ml:7459:4:ISOMORPHIC_RING_PROD_RING_SYM:0", {miz|!(r:(A)ring) (r':(B)ring). (prod_ring r r' isomorphic_ring prod_ring r' r) by (REWRITE_TAC [isomorphic_ring; ring_isomorphism] THEN MESON_TAC [RING_ISOMORPHISMS_PROD_RING_SWAP]);
+|miz}));;
 
-let ISOMORPHIC_RING_PROD_RING_SWAP_LEFT = prove
+let ISOMORPHIC_RING_PROD_RING_SWAP_LEFT = Miz3_inline.prove
  (`!(r:A ring) (r':B ring) (K:C ring).
         prod_ring r r' isomorphic_ring K <=>
         prod_ring r' r isomorphic_ring K`,
-  REPEAT GEN_TAC THEN EQ_TAC THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] ISOMORPHIC_RING_TRANS) THEN
-  REWRITE_TAC[ISOMORPHIC_RING_PROD_RING_SYM]);;
+  ("@binding:Library/ringtheory.ml:7465:4:ISOMORPHIC_RING_PROD_RING_SWAP_LEFT:0", {miz|!(r:(A)ring) (r':(B)ring) (K:(C)ring). (prod_ring r r' isomorphic_ring K <=> prod_ring r' r isomorphic_ring K)
+proof
+  let r be (A)ring;
+  let r' be (B)ring;
+  let K be (C)ring;
+  prod_ring r r' isomorphic_ring K ==> prod_ring r' r isomorphic_ring K [forward]
+  proof
+    prod_ring r' r isomorphic_ring prod_ring r r' [sufficient] by REWRITE_TAC [ISOMORPHIC_RING_PROD_RING_SYM];
+  qed by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] ISOMORPHIC_RING_TRANS), sufficient;
+  prod_ring r' r isomorphic_ring K ==> prod_ring r r' isomorphic_ring K [backward]
+  proof
+    prod_ring r r' isomorphic_ring prod_ring r' r [sufficient2] by REWRITE_TAC [ISOMORPHIC_RING_PROD_RING_SYM];
+  qed by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] ISOMORPHIC_RING_TRANS), sufficient2;
+qed by EQ_TAC, forward, backward;
+|miz}));;
 
-let ISOMORPHIC_RING_PROD_RING_SWAP_RIGHT = prove
+let ISOMORPHIC_RING_PROD_RING_SWAP_RIGHT = Miz3_inline.prove
  (`!(r:A ring) (r':B ring) (K:C ring).
         r isomorphic_ring prod_ring r' K <=>
         r isomorphic_ring prod_ring K r'`,
-  ONCE_REWRITE_TAC[ISOMORPHIC_RING_SYM] THEN
-  REWRITE_TAC[ISOMORPHIC_RING_PROD_RING_SWAP_LEFT]);;
+  ("@binding:Library/ringtheory.ml:7473:4:ISOMORPHIC_RING_PROD_RING_SWAP_RIGHT:0", {miz|!(r:(A)ring) (r':(B)ring) (K:(C)ring). (r isomorphic_ring prod_ring r' K <=> r isomorphic_ring prod_ring K r') by (ONCE_REWRITE_TAC [ISOMORPHIC_RING_SYM] THEN REWRITE_TAC [ISOMORPHIC_RING_PROD_RING_SWAP_LEFT]);
+|miz}));;
 
-let ISOMORPHIC_PROD_TRIVIAL_RING = prove
+let ISOMORPHIC_PROD_TRIVIAL_RING = Miz3_inline.prove
  (`(!(G:A ring) (H:B ring).
         trivial_ring G ==> (prod_ring G H isomorphic_ring H)) /\
    (!(G:A ring) (H:B ring).
@@ -35048,38 +44735,145 @@ let ISOMORPHIC_PROD_TRIVIAL_RING = prove
         trivial_ring G ==> (H isomorphic_ring prod_ring G H)) /\
    (!(G:A ring) (H:B ring).
         trivial_ring H ==> (G isomorphic_ring prod_ring G H))`,
-  let lemma = prove
-   (`!(G:A ring) (H:B ring).
-        trivial_ring G ==> (prod_ring G H isomorphic_ring H)`,
-    REPEAT STRIP_TAC THEN REWRITE_TAC[isomorphic_ring] THEN
-    EXISTS_TAC `SND:A#B->B` THEN ASM_REWRITE_TAC[RING_ISOMORPHISM_SND]) in
-  GEN_REWRITE_TAC I [CONJ_ASSOC] THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV) [ISOMORPHIC_RING_SYM] THEN
-  REWRITE_TAC[] THEN
-  GEN_REWRITE_TAC (RAND_CONV o ONCE_DEPTH_CONV)
-   [ISOMORPHIC_RING_PROD_RING_SWAP_LEFT] THEN
-  REWRITE_TAC[lemma]);;
+  ("@binding:Library/ringtheory.ml:7480:4:ISOMORPHIC_PROD_TRIVIAL_RING:0", {miz|(!(G:(A)ring) (H:(B)ring).
+     (trivial_ring:(A)ring->bool) (G:(A)ring)
+     ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+         (H:(B)ring) isomorphic_ring
+         (H:(B)ring)) /\
+(!(G:(A)ring) (H:(B)ring).
+     (trivial_ring:(B)ring->bool) (H:(B)ring)
+     ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+         (H:(B)ring) isomorphic_ring
+         (G:(A)ring)) /\
+(!(G:(A)ring) (H:(B)ring).
+     (trivial_ring:(A)ring->bool) (G:(A)ring)
+     ==> (H:(B)ring) isomorphic_ring
+         (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+         (H:(B)ring)) /\
+(!(G:(A)ring) (H:(B)ring).
+     (trivial_ring:(B)ring->bool) (H:(B)ring)
+     ==> (G:(A)ring) isomorphic_ring
+         (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+         (H:(B)ring)) [1]
+proof
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(A)ring->bool) (G:(A)ring)
+       ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring) isomorphic_ring
+           (H:(B)ring)) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(B)ring->bool) (H:(B)ring)
+       ==> (prod_ring:(B)ring->(A)ring->(B#A)ring) (H:(B)ring)
+           (G:(A)ring) isomorphic_ring
+           (G:(A)ring)) [2]
+    by exec_tactic "let lemma =\n  prove\n    ((parse_term\n        \"!(G:A ring) (H:B ring).\\n        trivial_ring G ==> (prod_ring G H isomorphic_ring H)\"),\n      (then_\n         (then_ (then_ (REPEAT STRIP_TAC) (REWRITE_TAC [isomorphic_ring]))\n            (EXISTS_TAC (parse_term \"SND:A#B->B\")))\n         (ASM_REWRITE_TAC [RING_ISOMORPHISM_SND]))) in\nREWRITE_TAC [lemma]";
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(A)ring->bool) (G:(A)ring)
+       ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring) isomorphic_ring
+           (H:(B)ring)) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(B)ring->bool) (H:(B)ring)
+       ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring) isomorphic_ring
+           (G:(A)ring)) [3] by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV)
+  [ISOMORPHIC_RING_PROD_RING_SWAP_LEFT]),2;
+  ((!(G:(A)ring) (H:(B)ring).
+        (trivial_ring:(A)ring->bool) (G:(A)ring)
+        ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+            (H:(B)ring) isomorphic_ring
+            (H:(B)ring)) /\
+   (!(G:(A)ring) (H:(B)ring).
+        (trivial_ring:(B)ring->bool) (H:(B)ring)
+        ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+            (H:(B)ring) isomorphic_ring
+            (G:(A)ring))) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(A)ring->bool) (G:(A)ring)
+       ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring) isomorphic_ring
+           (H:(B)ring)) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(B)ring->bool) (H:(B)ring)
+       ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring) isomorphic_ring
+           (G:(A)ring)) [4] by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC []),3;
+  ((!(G:(A)ring) (H:(B)ring).
+        (trivial_ring:(A)ring->bool) (G:(A)ring)
+        ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+            (H:(B)ring) isomorphic_ring
+            (H:(B)ring)) /\
+   (!(G:(A)ring) (H:(B)ring).
+        (trivial_ring:(B)ring->bool) (H:(B)ring)
+        ==> (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+            (H:(B)ring) isomorphic_ring
+            (G:(A)ring))) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(A)ring->bool) (G:(A)ring)
+       ==> (H:(B)ring) isomorphic_ring
+           (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring)) /\
+  (!(G:(A)ring) (H:(B)ring).
+       (trivial_ring:(B)ring->bool) (H:(B)ring)
+       ==> (G:(A)ring) isomorphic_ring
+           (prod_ring:(A)ring->(B)ring->(A#B)ring) (G:(A)ring)
+           (H:(B)ring)) [5]
+    by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC ((o) RAND_CONV ONCE_DEPTH_CONV) [ISOMORPHIC_RING_SYM]),4;
+qed by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [CONJ_ASSOC]),5;
+|miz}));;
 
-let TRIVIAL_PROD_RING = prove
+let TRIVIAL_PROD_RING = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         trivial_ring(prod_ring r r') <=>
         trivial_ring r /\ trivial_ring r'`,
-  REWRITE_TAC[TRIVIAL_RING_SUBSET; PROD_RING; GSYM CROSS_SING] THEN
-  REWRITE_TAC[SUBSET_CROSS; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7501:4:TRIVIAL_PROD_RING:0", {miz|!(r:(A)ring) (r':(B)ring). (trivial_ring (prod_ring r r') <=> trivial_ring r /\ trivial_ring r') by REWRITE_TAC [TRIVIAL_RING_SUBSET; PROD_RING; GSYM CROSS_SING; SUBSET_CROSS; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let FINITE_PROD_RING = prove
+let FINITE_PROD_RING = Miz3_inline.prove
  (`!(r:A ring) (r':B ring).
         FINITE(ring_carrier(prod_ring r r')) <=>
         FINITE(ring_carrier r) /\ FINITE(ring_carrier r')`,
-  REWRITE_TAC[PROD_RING; FINITE_CROSS_EQ; RING_CARRIER_NONEMPTY]);;
+  ("@binding:Library/ringtheory.ml:7508:4:FINITE_PROD_RING:0", {miz|!(r:(A)ring) (r':(B)ring). (FINITE (ring_carrier (prod_ring r r')) <=>
+FINITE (ring_carrier r) /\ FINITE (ring_carrier r')) by REWRITE_TAC [PROD_RING; FINITE_CROSS_EQ; RING_CARRIER_NONEMPTY];
+|miz}));;
 
-let CROSS_SUBRING_OF_PROD_RING = prove
+let CROSS_SUBRING_OF_PROD_RING = Miz3_inline.prove
  (`!(r1:A ring) (r2:B ring) s1 s2.
         (s1 CROSS s2) subring_of (prod_ring r1 r2) <=>
         s1 subring_of r1 /\ s2 subring_of r2`,
-  REPEAT GEN_TAC THEN
-  REWRITE_TAC[subring_of; FORALL_PAIR_THM; PROD_RING; IN_CROSS] THEN
-  REWRITE_TAC[SUBSET_CROSS] THEN SET_TAC[]);;
+  ("@binding:Library/ringtheory.ml:7514:4:CROSS_SUBRING_OF_PROD_RING:0", {miz|!(r1:(A)ring) (r2:(B)ring) s1 s2. (s1 CROSS s2 subring_of prod_ring r1 r2 <=>
+s1 subring_of r1 /\ s2 subring_of r2)
+proof
+  let r1 be (A)ring;
+  let r2 be (B)ring;
+  let s1 be A->bool;
+  let s2 be B->bool;
+  s1 CROSS s2 SUBSET ring_carrier r1 CROSS ring_carrier r2 /\
+  (ring_0 r1 IN s1 /\ ring_0 r2 IN s2) /\
+  (ring_1 r1 IN s1 /\ ring_1 r2 IN s2) /\
+  (forall p1 p2.
+       p1 IN s1 /\ p2 IN s2
+       ==> ring_neg r1 p1 IN s1 /\ ring_neg r2 p2 IN s2) /\
+  (forall p1 p2 p1' p2'.
+       (p1 IN s1 /\ p2 IN s2) /\ p1' IN s1 /\ p2' IN s2
+       ==> ring_add r1 p1 p1' IN s1 /\ ring_add r2 p2 p2' IN s2) /\
+  (forall p1 p2 p1' p2'.
+       (p1 IN s1 /\ p2 IN s2) /\ p1' IN s1 /\ p2' IN s2
+       ==> ring_mul r1 p1 p1' IN s1 /\ ring_mul r2 p2 p2' IN s2) <=>
+  (s1 SUBSET ring_carrier r1 /\
+   ring_0 r1 IN s1 /\
+   ring_1 r1 IN s1 /\
+   (forall x. x IN s1 ==> ring_neg r1 x IN s1) /\
+   (forall x y. x IN s1 /\ y IN s1 ==> ring_add r1 x y IN s1) /\
+   (forall x y. x IN s1 /\ y IN s1 ==> ring_mul r1 x y IN s1)) /\
+  s2 SUBSET ring_carrier r2 /\
+  ring_0 r2 IN s2 /\
+  ring_1 r2 IN s2 /\
+  (forall x. x IN s2 ==> ring_neg r2 x IN s2) /\
+  (forall x y. x IN s2 /\ y IN s2 ==> ring_add r2 x y IN s2) /\
+  (forall x y. x IN s2 /\ y IN s2 ==> ring_mul r2 x y IN s2) [sufficient] by (REWRITE_TAC [SUBSET_CROSS] THEN SET_TAC []);
+qed by REWRITE_TAC [subring_of; FORALL_PAIR_THM; PROD_RING; IN_CROSS], sufficient;
+|miz}));;
 
 let PROD_RING_SUBRING_GENERATED = prove
  (`!(r1:A ring) (r2:B ring) s1 s2.
