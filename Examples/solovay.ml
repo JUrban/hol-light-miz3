@@ -726,2041 +726,737 @@ let SOLOVAY_PROFORMA_EQ = Miz3_inline.prove
                  vs)`,
   ("@binding:Examples/solovay.ml:163:4:SOLOVAY_PROFORMA_EQ:0", {miz|parameter P be (real)list->(real^N)list->bool;
 parameter vs be (real^N)list;
-(!(w:real^N).
-     (P:(real)list->(real^N)list->bool)
-     ((MAP:(real^N->real)->(real^N)list->(real)list)
-      (((dot):real^N->real^N->real) (w:real^N))
-     ((CONS:real^N->(real^N)list->(real^N)list) (w:real^N)
-     (vs:(real^N)list)))
-     (vs:(real^N)list)) =
-(!(u:real^N).
-     (ALL:(real^N->bool)->(real^N)list->bool)
-     ((orthogonal:real^N->real^N->bool) (u:real^N))
-     (vs:(real^N)list)
-     ==> (!(as:(real)list).
-              (LENGTH:(real)list->num) (as:(real)list) =
-              (LENGTH:(real^N)list->num) (vs:(real^N)list)
-              ==> (P:(real)list->(real^N)list->bool)
-                  ((CONS:real->(real)list->(real)list)
-                   ((real_add:real->real->real)
-                    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                     ((vec:num->real^N) 0) dot
-                     (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                     ((vec:num->real^N) 0))
-                   ((u:real^N) dot (u:real^N)))
-                  ((MAP:(real^N->real)->(real^N)list->(real)list)
-                   (((dot):real^N->real^N->real)
-                   ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                    (\(a:real) (v:real^N) (s:real^N).
-                         (vector_add:real^N->real^N->real^N)
-                         ((a:real) % (v:real^N))
-                         (s:real^N))
-                    (as:(real)list)
-                    (vs:(real^N)list)
-                   ((vec:num->real^N) 0)))
-                  (vs:(real^N)list)))
-                  (vs:(real^N)list))) [1]
+(!w. P (MAP ((dot) w) (CONS w vs)) vs) =
+(!u.
+     ALL (orthogonal u) vs
+     ==> (!as.
+              LENGTH as = LENGTH vs
+              ==> P
+                  (CONS
+                   (real_add
+                    (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                     (vec 0) dot
+                     ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                     (vec 0))
+                   (u dot u))
+                  (MAP
+                   ((dot)
+                   (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                   (vec 0)))
+                  vs))
+                  vs)) [1]
 proof
-  !(u:real^N).
-      (\(u:real^N).
-           !(as:(real)list).
-               (ALL:(real^N->bool)->(real^N)list->bool)
-               ((orthogonal:real^N->real^N->bool) (u:real^N))
-               (vs:(real^N)list) /\
-               (LENGTH:(real)list->num) (as:(real)list) =
-               (LENGTH:(real^N)list->num) (vs:(real^N)list)
-               ==> (P:(real)list->(real^N)list->bool)
-                   ((MAP:(real^N->real)->(real^N)list->(real)list)
-                    (((dot):real^N->real^N->real)
-                    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                    (u:real^N)))
-                   ((CONS:real^N->(real^N)list->(real^N)list)
-                    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                    (u:real^N))
-                   (vs:(real^N)list)))
-                   (vs:(real^N)list))
-      (u:real^N) =
-      (\(u:real^N).
-           (ALL:(real^N->bool)->(real^N)list->bool)
-           ((orthogonal:real^N->real^N->bool) (u:real^N))
-           (vs:(real^N)list)
-           ==> (!(as:(real)list).
-                    (LENGTH:(real)list->num) (as:(real)list) =
-                    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                    ==> (P:(real)list->(real^N)list->bool)
-                        ((CONS:real->(real)list->(real)list)
-                         ((real_add:real->real->real)
-                          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0) dot
-                           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0))
-                         ((u:real^N) dot (u:real^N)))
-                        ((MAP:(real^N->real)->(real^N)list->(real)list)
-                         (((dot):real^N->real^N->real)
-                         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                          (\(a:real) (v:real^N) (s:real^N).
-                               (vector_add:real^N->real^N->real^N)
-                               ((a:real) % (v:real^N))
-                               (s:real^N))
-                          (as:(real)list)
-                          (vs:(real^N)list)
-                         ((vec:num->real^N) 0)))
-                        (vs:(real^N)list)))
-                        (vs:(real^N)list)))
-      (u:real^N) [2]
+  !u.
+      (\u.
+           !as.
+               ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+               ==> P
+                   (MAP
+                    ((dot)
+                    (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+                   (CONS
+                    (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+                   vs))
+                   vs)
+      u =
+      (\u.
+           ALL (orthogonal u) vs
+           ==> (!as.
+                    LENGTH as = LENGTH vs
+                    ==> P
+                        (CONS
+                         (real_add
+                          (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0) dot
+                           ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0))
+                         (u dot u))
+                        (MAP
+                         ((dot)
+                         (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                         (vec 0)))
+                        vs))
+                        vs))
+      u [2]
   proof
     let u be real^N;
-    !(as:(real)list).
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list) /\
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-       ((MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        (u:real^N)))
-       ((CONS:real^N->(real^N)list->(real^N)list)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        (u:real^N))
-       (vs:(real^N)list)))
-       (vs:(real^N)list))
-    (as:(real)list) =
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list)
-    ==> (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-       ((CONS:real->(real)list->(real)list)
-        ((real_add:real->real->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0) dot
-          (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)))
-       ((MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-       (vs:(real^N)list)))
-       (vs:(real^N)list))
-    (as:(real)list) [3]
+    !as.
+    (\as.
+    ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+    ==> P
+       (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+       (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+       vs)
+    as =
+    (\as.
+    ALL (orthogonal u) vs
+    ==> LENGTH as = LENGTH vs
+    ==> P
+       (CONS
+        (real_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+          ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u))
+       (MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+       vs))
+       vs)
+    as [3]
     proof
       let as be (real)list;
-      (LENGTH:(real)list->num) (as:(real)list) =
-      (LENGTH:(real^N)list->num) (vs:(real^N)list)
-      ==> (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          (vs:(real^N)list)
-      ==> (P:(real)list->(real^N)list->bool)
-          ((MAP:(real^N->real)->(real^N)list->(real)list)
-           (((dot):real^N->real^N->real)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           (u:real^N)))
-          ((CONS:real^N->(real^N)list->(real^N)list)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           (u:real^N))
-          (vs:(real^N)list)))
-          (vs:(real^N)list) =
-          (P:(real)list->(real^N)list->bool)
-          ((CONS:real->(real)list->(real)list)
-           ((real_add:real->real->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0) dot
-             (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0))
-           ((u:real^N) dot (u:real^N)))
-          ((MAP:(real^N->real)->(real^N)list->(real)list)
-           (((dot):real^N->real^N->real)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           ((vec:num->real^N) 0)))
-          (vs:(real^N)list)))
-          (vs:(real^N)list) [4]
+      LENGTH as = LENGTH vs
+      ==> ALL (orthogonal u) vs
+      ==> P
+          (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+          (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+          vs =
+          P
+          (CONS
+           (real_add
+            (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+             ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+           (u dot u))
+          (MAP
+           ((dot)
+           (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+          vs))
+          vs [4]
       proof
-        assume (LENGTH:(real)list->num) (as:(real)list) =
-               (LENGTH:(real^N)list->num) (vs:(real^N)list) [5];
-        assume (ALL:(real^N->bool)->(real^N)list->bool)
-               ((orthogonal:real^N->real^N->bool) (u:real^N))
-               (vs:(real^N)list) [6];
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        ((orthogonal:real^N->real^N->bool) (u:real^N))
-        []
-        ==> (u:real^N) dot
-            (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            []
-            []
-            ((vec:num->real^N) 0) =
-            (real_of_num:num->real)0 [7]
+        assume LENGTH as = LENGTH vs [5];
+        assume ALL (orthogonal u) vs [6];
+        ALL (orthogonal u) []
+        ==> u dot ITLIST2 (\a v s. vector_add (a % v) s) [] [] (vec 0) =
+            (real_of_num 0) [7]
           from REWRITE_TAC [ALL; ITLIST2; DOT_RZERO; SUC_INJ];
-        (LENGTH:(real)list->num) [] = (LENGTH:(real^N)list->num) [] /\
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        ((orthogonal:real^N->real^N->bool) (u:real^N))
-        []
-        ==> (u:real^N) dot
-            (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            []
-            []
-            ((vec:num->real^N) 0) =
-            (real_of_num:num->real)0 [8]
+        LENGTH ([] :(real)list) = LENGTH ([] :(real^N)list) /\
+        ALL (orthogonal u) ([] :(real^N)list)
+        ==> u dot
+            ITLIST2 (\a v s. vector_add (a % v) s) ([] :(real)list)
+            ([] :(real^N)list)
+            (vec 0) =
+            (real_of_num 0) [8]
           by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [LENGTH; NOT_SUC]),7;
-        !(h:real^N) (t:(real^N)list).
-            ((LENGTH:(real)list->num) [] =
-             (LENGTH:(real^N)list->num) (t:(real^N)list) /\
-             (ALL:(real^N->bool)->(real^N)list->bool)
-             ((orthogonal:real^N->real^N->bool) (u:real^N))
-             (t:(real^N)list)
-             ==> (u:real^N) dot
-                 (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                 (\(a:real) (v:real^N) (s:real^N).
-                      (vector_add:real^N->real^N->real^N)
-                      ((a:real) % (v:real^N))
-                      (s:real^N))
-                 []
-                 (t:(real^N)list)
-                 ((vec:num->real^N) 0) =
-                 (real_of_num:num->real)0)
-            ==> (LENGTH:(real)list->num) [] =
-                (LENGTH:(real^N)list->num)
-                ((CONS:real^N->(real^N)list->(real^N)list) (h:real^N)
-                (t:(real^N)list)) /\
-                (ALL:(real^N->bool)->(real^N)list->bool)
-                ((orthogonal:real^N->real^N->bool) (u:real^N))
-                ((CONS:real^N->(real^N)list->(real^N)list) (h:real^N)
-                (t:(real^N)list))
-            ==> (u:real^N) dot
-                (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                (\(a:real) (v:real^N) (s:real^N).
-                     (vector_add:real^N->real^N->real^N)
-                     ((a:real) % (v:real^N))
-                     (s:real^N))
-                []
-                ((CONS:real^N->(real^N)list->(real^N)list) (h:real^N)
-                (t:(real^N)list))
-                ((vec:num->real^N) 0) =
-                (real_of_num:num->real)0 [9]
+        !h t.
+            (LENGTH ([] :(real)list) = LENGTH t /\ ALL (orthogonal u) t
+             ==> u dot
+                 ITLIST2 (\a v s. vector_add (a % v) s)
+                 ([] :(real)list)
+                 t
+                 (vec 0) =
+                 (real_of_num 0))
+            ==> LENGTH ([] :(real)list) = LENGTH (CONS h t) /\
+                ALL (orthogonal u) (CONS h t)
+            ==> u dot
+                ITLIST2 (\a v s. vector_add (a % v) s) ([] :(real)list)
+                (CONS h t)
+                (vec 0) =
+                (real_of_num 0) [9]
         proof
           let h be real^N;
           let t be (real^N)list;
-          assume (LENGTH:(real)list->num) [] =
-                 (LENGTH:(real^N)list->num) (t:(real^N)list) /\
-                 (ALL:(real^N->bool)->(real^N)list->bool)
-                 ((orthogonal:real^N->real^N->bool) (u:real^N))
-                 (t:(real^N)list)
-                 ==> (u:real^N) dot
-                     (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     []
-                     (t:(real^N)list)
-                     ((vec:num->real^N) 0) =
-                     (real_of_num:num->real)0 [10];
+          assume LENGTH ([] :(real)list) = LENGTH t /\
+                 ALL (orthogonal u) t
+                 ==> u dot
+                     ITLIST2 (\a v s. vector_add (a % v) s)
+                     ([] :(real)list)
+                     t
+                     (vec 0) =
+                     (real_of_num 0) [10];
         qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LENGTH; NOT_SUC]),10;
-        !(h:real) (t:(real)list).
-            (!(vs:(real^N)list).
-                 (LENGTH:(real)list->num) (t:(real)list) =
-                 (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-                 (ALL:(real^N->bool)->(real^N)list->bool)
-                 ((orthogonal:real^N->real^N->bool) (u:real^N))
-                 (vs:(real^N)list)
-                 ==> (u:real^N) dot
-                     (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (t:(real)list)
-                     (vs:(real^N)list)
-                     ((vec:num->real^N) 0) =
-                     (real_of_num:num->real)0)
-            ==> (LENGTH:(real)list->num)
-                ((CONS:real->(real)list->(real)list) (h:real)
-                (t:(real)list)) =
-                (LENGTH:(real^N)list->num) [] /\
-                (ALL:(real^N->bool)->(real^N)list->bool)
-                ((orthogonal:real^N->real^N->bool) (u:real^N))
-                []
-            ==> (u:real^N) dot
-                (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                (\(a:real) (v:real^N) (s:real^N).
-                     (vector_add:real^N->real^N->real^N)
-                     ((a:real) % (v:real^N))
-                     (s:real^N))
-                ((CONS:real->(real)list->(real)list) (h:real)
-                (t:(real)list))
-                []
-                ((vec:num->real^N) 0) =
-                (real_of_num:num->real)0 [11]
+        !h t.
+            (!vs.
+                 LENGTH t = LENGTH vs /\ ALL (orthogonal u) vs
+                 ==> u dot
+                     ITLIST2 (\a v s. vector_add (a % v) s) t vs
+                     (vec 0) =
+                     (real_of_num 0))
+            ==> LENGTH (CONS h t) = LENGTH ([] :(real^N)list) /\
+                ALL (orthogonal u) ([] :(real^N)list)
+            ==> u dot
+                ITLIST2 (\a v s. vector_add (a % v) s) (CONS h t)
+                ([] :(real^N)list)
+                (vec 0) =
+                (real_of_num 0) [11]
         proof
           let h be real;
           let t be (real)list;
-          assume !(vs:(real^N)list).
-                     (LENGTH:(real)list->num) (t:(real)list) =
-                     (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-                     (ALL:(real^N->bool)->(real^N)list->bool)
-                     ((orthogonal:real^N->real^N->bool) (u:real^N))
-                     (vs:(real^N)list)
-                     ==> (u:real^N) dot
-                         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                         (\(a:real) (v:real^N) (s:real^N).
-                              (vector_add:real^N->real^N->real^N)
-                              ((a:real) % (v:real^N))
-                              (s:real^N))
-                         (t:(real)list)
-                         (vs:(real^N)list)
-                         ((vec:num->real^N) 0) =
-                         (real_of_num:num->real)0 [12];
+          assume !vs.
+                     LENGTH t = LENGTH vs /\ ALL (orthogonal u) vs
+                     ==> u dot
+                         ITLIST2 (\a v s. vector_add (a % v) s) t vs
+                         (vec 0) =
+                         (real_of_num 0) [12];
         qed by MIZ3_HOL_CONTEXT [""] (REWRITE_TAC [LENGTH; NOT_SUC]),12;
-        !(h:real) (t:(real)list) (h':real^N) (t':(real^N)list).
-            ((LENGTH:(real)list->num)
-             ((CONS:real->(real)list->(real)list) (h:real)
-             (t:(real)list)) =
-             (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-             (ALL:(real^N->bool)->(real^N)list->bool)
-             ((orthogonal:real^N->real^N->bool) (u:real^N))
-             (t':(real^N)list)
-             ==> (u:real^N) dot
-                 (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                 (\(a:real) (v:real^N) (s:real^N).
-                      (vector_add:real^N->real^N->real^N)
-                      ((a:real) % (v:real^N))
-                      (s:real^N))
-                 ((CONS:real->(real)list->(real)list) (h:real)
-                 (t:(real)list))
-                 (t':(real^N)list)
-                 ((vec:num->real^N) 0) =
-                 (real_of_num:num->real)0)
-            ==> (!(vs:(real^N)list).
-                     (LENGTH:(real)list->num) (t:(real)list) =
-                     (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-                     (ALL:(real^N->bool)->(real^N)list->bool)
-                     ((orthogonal:real^N->real^N->bool) (u:real^N))
-                     (vs:(real^N)list)
-                     ==> (u:real^N) dot
-                         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                         (\(a:real) (v:real^N) (s:real^N).
-                              (vector_add:real^N->real^N->real^N)
-                              ((a:real) % (v:real^N))
-                              (s:real^N))
-                         (t:(real)list)
-                         (vs:(real^N)list)
-                         ((vec:num->real^N) 0) =
-                         (real_of_num:num->real)0)
-            ==> (LENGTH:(real)list->num)
-                ((CONS:real->(real)list->(real)list) (h:real)
-                (t:(real)list)) =
-                (LENGTH:(real^N)list->num)
-                ((CONS:real^N->(real^N)list->(real^N)list) (h':real^N)
-                (t':(real^N)list)) /\
-                (ALL:(real^N->bool)->(real^N)list->bool)
-                ((orthogonal:real^N->real^N->bool) (u:real^N))
-                ((CONS:real^N->(real^N)list->(real^N)list) (h':real^N)
-                (t':(real^N)list))
-            ==> (u:real^N) dot
-                (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                (\(a:real) (v:real^N) (s:real^N).
-                     (vector_add:real^N->real^N->real^N)
-                     ((a:real) % (v:real^N))
-                     (s:real^N))
-                ((CONS:real->(real)list->(real)list) (h:real)
-                (t:(real)list))
-                ((CONS:real^N->(real^N)list->(real^N)list) (h':real^N)
-                (t':(real^N)list))
-                ((vec:num->real^N) 0) =
-                (real_of_num:num->real)0 [13]
+        !h t h' t'.
+            (LENGTH (CONS h t) = LENGTH t' /\ ALL (orthogonal u) t'
+             ==> u dot
+                 ITLIST2 (\a v s. vector_add (a % v) s) (CONS h t) t'
+                 (vec 0) =
+                 (real_of_num 0))
+            ==> (!vs.
+                     LENGTH t = LENGTH vs /\ ALL (orthogonal u) vs
+                     ==> u dot
+                         ITLIST2 (\a v s. vector_add (a % v) s) t vs
+                         (vec 0) =
+                         (real_of_num 0))
+            ==> LENGTH (CONS h t) = LENGTH (CONS h' t') /\
+                ALL (orthogonal u) (CONS h' t')
+            ==> u dot
+                ITLIST2 (\a v s. vector_add (a % v) s) (CONS h t)
+                (CONS h' t')
+                (vec 0) =
+                (real_of_num 0) [13]
         proof
           let h be real;
           let t be (real)list;
           let h' be real^N;
           let t' be (real^N)list;
-          assume (LENGTH:(real)list->num)
-                 ((CONS:real->(real)list->(real)list) (h:real)
-                 (t:(real)list)) =
-                 (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-                 (ALL:(real^N->bool)->(real^N)list->bool)
-                 ((orthogonal:real^N->real^N->bool) (u:real^N))
-                 (t':(real^N)list)
-                 ==> (u:real^N) dot
-                     (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     ((CONS:real->(real)list->(real)list) (h:real)
-                     (t:(real)list))
-                     (t':(real^N)list)
-                     ((vec:num->real^N) 0) =
-                     (real_of_num:num->real)0 [14];
-          assume !(vs:(real^N)list).
-                     (LENGTH:(real)list->num) (t:(real)list) =
-                     (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-                     (ALL:(real^N->bool)->(real^N)list->bool)
-                     ((orthogonal:real^N->real^N->bool) (u:real^N))
-                     (vs:(real^N)list)
-                     ==> (u:real^N) dot
-                         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                         (\(a:real) (v:real^N) (s:real^N).
-                              (vector_add:real^N->real^N->real^N)
-                              ((a:real) % (v:real^N))
-                              (s:real^N))
-                         (t:(real)list)
-                         (vs:(real^N)list)
-                         ((vec:num->real^N) 0) =
-                         (real_of_num:num->real)0 [15];
-          (LENGTH:(real)list->num) (t:(real)list) =
-          (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-          (u:real^N) dot (h':real^N) = (real_of_num:num->real)0 /\
-          (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          (t':(real^N)list)
-          ==> (real_mul:real->real->real) (h:real)
-              ((real_of_num:num->real)0) =
-              (real_of_num:num->real)0 [16]
+          assume LENGTH (CONS h t) = LENGTH t' /\ ALL (orthogonal u) t'
+                 ==> u dot
+                     ITLIST2 (\a v s. vector_add (a % v) s) (CONS h t)
+                     t'
+                     (vec 0) =
+                     (real_of_num 0) [14];
+          assume !vs.
+                     LENGTH t = LENGTH vs /\ ALL (orthogonal u) vs
+                     ==> u dot
+                         ITLIST2 (\a v s. vector_add (a % v) s) t vs
+                         (vec 0) =
+                         (real_of_num 0) [15];
+          LENGTH t = LENGTH t' /\
+          u dot h' = (real_of_num 0) /\
+          ALL (orthogonal u) t'
+          ==> real_mul h (real_of_num 0) = (real_of_num 0) [16]
             by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [REAL_MUL_RZERO]),15,14;
-          (LENGTH:(real)list->num) (t:(real)list) =
-          (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-          (orthogonal:real^N->real^N->bool) (u:real^N) (h':real^N) /\
-          (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          (t':(real^N)list)
-          ==> (real_mul:real->real->real) (h:real)
-              ((u:real^N) dot (h':real^N)) =
-              (real_of_num:num->real)0 [17]
+          LENGTH t = LENGTH t' /\
+          orthogonal u h' /\
+          ALL (orthogonal u) t'
+          ==> real_mul h (u dot h') = (real_of_num 0) [17]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (SIMP_TAC [orthogonal]),15,14,16;
-          (LENGTH:(real)list->num) (t:(real)list) =
-          (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-          (orthogonal:real^N->real^N->bool) (u:real^N) (h':real^N) /\
-          (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          (t':(real^N)list)
-          ==> (real_add:real->real->real)
-              ((u:real^N) dot (h:real) % (h':real^N))
-              ((real_of_num:num->real)0) =
-              (real_of_num:num->real)0 [18]
+          LENGTH t = LENGTH t' /\
+          orthogonal u h' /\
+          ALL (orthogonal u) t'
+          ==> real_add (u dot h % h') (real_of_num 0) = (real_of_num 0) [18]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ADD_RID; DOT_RMUL]),15,14,17;
-          (LENGTH:(real)list->num) (t:(real)list) =
-          (LENGTH:(real^N)list->num) (t':(real^N)list) /\
-          (orthogonal:real^N->real^N->bool) (u:real^N) (h':real^N) /\
-          (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          (t':(real^N)list)
-          ==> (u:real^N) dot
-              (vector_add:real^N->real^N->real^N)
-              ((h:real) % (h':real^N))
-              ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-               (\(a:real) (v:real^N) (s:real^N).
-                    (vector_add:real^N->real^N->real^N)
-                    ((a:real) % (v:real^N))
-                    (s:real^N))
-               (t:(real)list)
-               (t':(real^N)list)
-              ((vec:num->real^N) 0)) =
-              (real_of_num:num->real)0 [19]
+          LENGTH t = LENGTH t' /\
+          orthogonal u h' /\
+          ALL (orthogonal u) t'
+          ==> u dot
+              vector_add (h % h')
+              (ITLIST2 (\a v s. vector_add (a % v) s) t t' (vec 0)) =
+              (real_of_num 0) [19]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_SIMP_TAC [DOT_RADD]),15,14,18;
-          (SUC:num->num) ((LENGTH:(real)list->num) (t:(real)list)) =
-          (SUC:num->num) ((LENGTH:(real^N)list->num) (t':(real^N)list)) /\
-          (ALL:(real^N->bool)->(real^N)list->bool)
-          ((orthogonal:real^N->real^N->bool) (u:real^N))
-          ((CONS:real^N->(real^N)list->(real^N)list) (h':real^N)
-          (t':(real^N)list))
-          ==> (u:real^N) dot
-              (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              ((CONS:real->(real)list->(real)list) (h:real)
-              (t:(real)list))
-              ((CONS:real^N->(real^N)list->(real^N)list) (h':real^N)
-              (t':(real^N)list))
-              ((vec:num->real^N) 0) =
-              (real_of_num:num->real)0 [20]
+          SUC (LENGTH t) = SUC (LENGTH t') /\
+          ALL (orthogonal u) (CONS h' t')
+          ==> u dot
+              ITLIST2 (\a v s. vector_add (a % v) s) (CONS h t)
+              (CONS h' t')
+              (vec 0) =
+              (real_of_num 0) [20]
             by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [ALL; ITLIST2; DOT_RZERO; SUC_INJ]),15,14,19;
         qed
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [LENGTH; NOT_SUC]),15,14,20;
-        !(as:(real)list) (vs:(real^N)list).
-            (LENGTH:(real)list->num) (as:(real)list) =
-            (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-            (ALL:(real^N->bool)->(real^N)list->bool)
-            ((orthogonal:real^N->real^N->bool) (u:real^N))
-            (vs:(real^N)list)
-            ==> (u:real^N) dot
-                (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                (\(a:real) (v:real^N) (s:real^N).
-                     (vector_add:real^N->real^N->real^N)
-                     ((a:real) % (v:real^N))
-                     (s:real^N))
-                (as:(real)list)
-                (vs:(real^N)list)
-                ((vec:num->real^N) 0) =
-                (real_of_num:num->real)0 [21]
+        !as vs.
+            LENGTH as = LENGTH vs /\ ALL (orthogonal u) vs
+            ==> u dot
+                ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+                (real_of_num 0) [21]
           by MIZ3_HOL_BRANCHES [] 4 (REPEAT LIST_INDUCT_TAC),8,9,11,13;
-        !(vs:(real^N)list).
-            (LENGTH:(real)list->num) (as:(real)list) =
-            (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-            (ALL:(real^N->bool)->(real^N)list->bool)
-            ((orthogonal:real^N->real^N->bool) (u:real^N))
-            (vs:(real^N)list)
-            ==> (u:real^N) dot
-                (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                (\(a:real) (v:real^N) (s:real^N).
-                     (vector_add:real^N->real^N->real^N)
-                     ((a:real) % (v:real^N))
-                     (s:real^N))
-                (as:(real)list)
-                (vs:(real^N)list)
-                ((vec:num->real^N) 0) =
-                (real_of_num:num->real)0 [22]
+        !vs.
+            LENGTH as = LENGTH vs /\ ALL (orthogonal u) vs
+            ==> u dot
+                ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+                (real_of_num 0) [22]
           by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "as:(real)list"), (parse_term "as:(real)list"))),21;
-        (LENGTH:(real)list->num) (as:(real)list) =
-        (LENGTH:(real^N)list->num) (vs:(real^N)list) /\
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        ((orthogonal:real^N->real^N->bool) (u:real^N))
-        (vs:(real^N)list)
-        ==> (u:real^N) dot
-            (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-            ((vec:num->real^N) 0) =
-            (real_of_num:num->real)0 [23]
+        LENGTH as = LENGTH vs /\ ALL (orthogonal u) vs
+        ==> u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+            (real_of_num 0) [23]
           by MIZ3_HOL_BRANCHES [] 1 (SPEC_TAC ((parse_term "vs:(real^N)list"), (parse_term "vs:(real^N)list"))),22;
-        (u:real^N) dot
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        ((vec:num->real^N) 0) =
-        (real_of_num:num->real)0 [24]
+        u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+        (real_of_num 0) [24]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM_LIST ((o) MP_TAC (end_itlist CONJ))),6,5,23;
-        !(x:real^N).
-            (MEM:real^N->(real^N)list->bool) (x:real^N)
-            (vs:(real^N)list) /\
-            (orthogonal:real^N->real^N->bool) (u:real^N) (x:real^N)
-            ==> (u:real^N) dot (x:real^N) = (real_of_num:num->real)0 [25]
+        !x. MEM x vs /\ orthogonal u x ==> u dot x = (real_of_num 0) [25]
           by MIZ3_HOL_CONTEXT [""; ""] (SIMP_TAC [orthogonal]),6,5;
-        (!(x:real^N).
-             (MEM:real^N->(real^N)list->bool) (x:real^N)
-             (vs:(real^N)list) /\
-             (orthogonal:real^N->real^N->bool) (u:real^N) (x:real^N)
-             ==> (\(x:real^N).
-                      (u:real^N) dot (x:real^N) =
-                      (real_of_num:num->real)0)
-                 (x:real^N)) /\
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        ((orthogonal:real^N->real^N->bool) (u:real^N))
-        (vs:(real^N)list) [26]
+        (!x.
+             MEM x vs /\ orthogonal u x
+             ==> (\x. u dot x = (real_of_num 0)) x) /\
+        ALL (orthogonal u) vs [26]
           by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC [])),6,5,25;
-        ?(P:real^N->bool).
-            (!(x:real^N).
-                 (MEM:real^N->(real^N)list->bool) (x:real^N)
-                 (vs:(real^N)list) /\
-                 (P:real^N->bool) (x:real^N)
-                 ==> (\(x:real^N).
-                          (u:real^N) dot (x:real^N) =
-                          (real_of_num:num->real)0)
-                     (x:real^N)) /\
-            (ALL:(real^N->bool)->(real^N)list->bool) (P:real^N->bool)
-            (vs:(real^N)list) [27]
+        ?P.
+            (!x. MEM x vs /\ P x ==> (\x. u dot x = (real_of_num 0)) x) /\
+            ALL P vs [27]
           by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (EXISTS_TAC (parse_term "orthogonal (u:real^N)"))),6,5,26;
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        (\(x:real^N).
-             (u:real^N) dot (x:real^N) = (real_of_num:num->real)0)
-        (vs:(real^N)list) [28]
+        ALL (\x. u dot x = (real_of_num 0)) vs [28]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC ALL_IMP),6,5,27;
-        (ALL:(real^N->bool)->(real^N)list->bool)
-        (\(x:real^N).
-             (\(x:real^N).
-                  (real_add:real->real->real)
-                  ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                   (\(a:real) (v:real^N) (s:real^N).
-                        (vector_add:real^N->real^N->real^N)
-                        ((a:real) % (v:real^N))
-                        (s:real^N))
-                   (as:(real)list)
-                   (vs:(real^N)list)
-                   ((vec:num->real^N) 0) dot
-                   (x:real^N))
-                  ((u:real^N) dot (x:real^N)))
-             (x:real^N) =
-             (\(x:real^N).
-                  (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                  (\(a:real) (v:real^N) (s:real^N).
-                       (vector_add:real^N->real^N->real^N)
-                       ((a:real) % (v:real^N))
-                       (s:real^N))
-                  (as:(real)list)
-                  (vs:(real^N)list)
-                  ((vec:num->real^N) 0) dot
-                  (x:real^N))
-             (x:real^N))
-        (vs:(real^N)list) [29]
+        ALL
+        (\x.
+             (\x.
+                  real_add
+                  (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+                   x)
+                  (u dot x))
+             x =
+             (\x.
+                  ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+                  x)
+             x)
+        vs [29]
           by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a + b = a) <=> (b = &0)")])),6,5,28;
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (real_add:real->real->real)
-             ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              (as:(real)list)
-              (vs:(real^N)list)
-              ((vec:num->real^N) 0) dot
-              (x:real^N))
-             ((u:real^N) dot (x:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0) dot
-             (x:real^N))
-        (vs:(real^N)list) [30]
+        MAP
+        (\x.
+             real_add
+             (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+              x)
+             (u dot x))
+        vs =
+        MAP
+        (\x.
+             ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot x)
+        vs [30]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (MATCH_MP_TAC MAP_EQ),6,5,29;
-        (u:real^N) dot
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        ((vec:num->real^N) 0) =
-        (real_of_num:num->real)0 /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (real_add:real->real->real)
-             ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              (as:(real)list)
-              (vs:(real^N)list)
-              ((vec:num->real^N) 0) dot
-              (x:real^N))
-             ((u:real^N) dot (x:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0) dot
-             (x:real^N))
-        (vs:(real^N)list) [31]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),6,5,24,30;
-        (u:real^N) dot
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        ((vec:num->real^N) 0) =
-        (real_of_num:num->real)0 /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              (as:(real)list)
-              (vs:(real^N)list)
-             ((vec:num->real^N) 0))
-             (u:real^N) dot
-             (x:real^N))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (\(x:real^N).
-             (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0) dot
-             (x:real^N))
-        (vs:(real^N)list) [32]
+        u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+        (real_of_num 0) /\
+        MAP
+        (\x.
+             real_add
+             (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+              x)
+             (u dot x))
+        vs =
+        MAP
+        (\x.
+             ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot x)
+        vs [31] by MIZ3_HOL_BRANCHES [""; ""] 2 (CONJ_TAC),6,5,24,30;
+        u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+        (real_of_num 0) /\
+        MAP
+        (\x.
+             vector_add
+             (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+             u dot
+             x)
+        vs =
+        MAP
+        (\x.
+             ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot x)
+        vs [32]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [DOT_LADD]),6,5,31;
-        (u:real^N) dot
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        ((vec:num->real^N) 0) =
-        (real_of_num:num->real)0 /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        (u:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-        (vs:(real^N)list) [33]
+        u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) =
+        (real_of_num 0) /\
+        MAP
+        ((dot)
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u))
+        vs =
+        MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs [33]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV BINOP_CONV) LAND_CONV) [GSYM ETA_AX]),6,5,32;
-        (real_add:real->real->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0) dot
-         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        ((real_add:real->real->real)
-         ((real_mul:real->real->real) ((real_of_num:num->real)2)
-         ((u:real^N) dot
-          (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0)))
-        ((u:real^N) dot (u:real^N))) =
-        (real_add:real->real->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0) dot
-         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)) /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        (u:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-        (vs:(real^N)list) [34]
+        real_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+         ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (real_add
+         (real_mul (real_of_num 2)
+         (u dot ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        (u dot u)) =
+        real_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+         ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u) /\
+        MAP
+        ((dot)
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u))
+        vs =
+        MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs [34]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_ARITH (parse_term "(a + &2 * b + c = a + c) <=> (b = &0)")]),6,5,33;
-        (vector_add:real^N->real^N->real^N)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0))
-        (u:real^N) dot
-        (vector_add:real^N->real^N->real^N)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0))
-        (u:real^N) =
-        (real_add:real->real->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0) dot
-         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)) /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        (u:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-        (vs:(real^N)list) [35]
+        vector_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u dot
+        vector_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u =
+        real_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+         ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u) /\
+        MAP
+        ((dot)
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u))
+        vs =
+        MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs [35]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC
   [VECTOR_ARITH
      (parse_term "(a + u) dot (a + u) = a dot a + &2 * (u dot a) + u dot u")]),6,5,34;
-        (vector_add:real^N->real^N->real^N)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0))
-        (u:real^N) dot
-        (vector_add:real^N->real^N->real^N)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0))
-        (u:real^N) =
-        (real_add:real->real->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-         ((vec:num->real^N) 0) dot
-         (vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-         ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)) /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        (u:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((vector_add:real^N->real^N->real^N)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        ((vec:num->real^N) 0)))
-        (vs:(real^N)list) [36]
+        vector_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u dot
+        vector_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u =
+        real_add
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+         (vec 0) dot
+         vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+         (vec 0))
+        (u dot u) /\
+        MAP
+        ((dot)
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        u))
+        vs =
+        MAP
+        ((dot)
+        (vector_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (vec 0)))
+        vs [36]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [VECTOR_ADD_RID]),6,5,35;
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        (u:real^N) dot
-        (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-        (\(a:real) (v:real^N) (s:real^N).
-             (vector_add:real^N->real^N->real^N)
-             ((a:real) % (v:real^N))
-             (s:real^N))
-        (as:(real)list)
-        (vs:(real^N)list)
-        (u:real^N) =
-        (real_add:real->real->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0) dot
-         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)) /\
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        (u:real^N)))
-        (vs:(real^N)list) =
-        (MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-        (vs:(real^N)list) [37]
+        ITLIST2 (\a v s. vector_add (a % v) s) as vs u dot
+        ITLIST2 (\a v s. vector_add (a % v) s) as vs u =
+        real_add
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+         ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u) /\
+        MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)) vs =
+        MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs [37]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (ONCE_REWRITE_TAC [ITLIST2_0_LEMMA]),6,5,36;
-        (CONS:real->(real)list->(real)list)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         (u:real^N) dot
-         (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-         (u:real^N))
-        ((MAP:(real^N->real)->(real^N)list->(real)list)
-         (((dot):real^N->real^N->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         (u:real^N)))
-        (vs:(real^N)list)) =
-        (CONS:real->(real)list->(real)list)
-        ((real_add:real->real->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0) dot
-          (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)))
-        ((MAP:(real^N->real)->(real^N)list->(real)list)
-         (((dot):real^N->real^N->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0)))
-        (vs:(real^N)list)) [38]
+        CONS
+        (ITLIST2 (\a v s. vector_add (a % v) s) as vs u dot
+         ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+        (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+        vs) =
+        CONS
+        (real_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+          ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u))
+        (MAP
+         ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs) [38]
           by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [CONS_11]),6,5,37;
-        (vs:(real^N)list) = (vs:(real^N)list) [39]
+        vs = vs [39]
           by MIZ3_HOL_CONTEXT [""; ""] (REWRITE_TAC [CONS_11]),6,5;
-        (P:(real)list->(real^N)list->bool)
-        ((CONS:real->(real)list->(real)list)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          (u:real^N) dot
-          (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          (u:real^N))
-        ((MAP:(real^N->real)->(real^N)list->(real)list)
-         (((dot):real^N->real^N->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         (u:real^N)))
-        (vs:(real^N)list)))
-        (vs:(real^N)list) =
-        (P:(real)list->(real^N)list->bool)
-        ((CONS:real->(real)list->(real)list)
-         ((real_add:real->real->real)
-          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-           (\(a:real) (v:real^N) (s:real^N).
-                (vector_add:real^N->real^N->real^N)
-                ((a:real) % (v:real^N))
-                (s:real^N))
-           (as:(real)list)
-           (vs:(real^N)list)
-           ((vec:num->real^N) 0) dot
-           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-           (\(a:real) (v:real^N) (s:real^N).
-                (vector_add:real^N->real^N->real^N)
-                ((a:real) % (v:real^N))
-                (s:real^N))
-           (as:(real)list)
-           (vs:(real^N)list)
-           ((vec:num->real^N) 0))
-         ((u:real^N) dot (u:real^N)))
-        ((MAP:(real^N->real)->(real^N)list->(real)list)
-         (((dot):real^N->real^N->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0)))
-        (vs:(real^N)list)))
-        (vs:(real^N)list) [40]
-          by MIZ3_HOL_BRANCHES [""; ""] 2 (BINOP_TAC),6,5,38,39;
+        P
+        (CONS
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs u dot
+          ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+        (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+        vs))
+        vs =
+        P
+        (CONS
+         (real_add
+          (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+           ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+         (u dot u))
+        (MAP
+         ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs))
+        vs [40] by MIZ3_HOL_BRANCHES [""; ""] 2 (BINOP_TAC),6,5,38,39;
       qed by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [MAP]),6,5,40;
-      (ALL:(real^N->bool)->(real^N)list->bool)
-      ((orthogonal:real^N->real^N->bool) (u:real^N))
-      (vs:(real^N)list) /\
-      (LENGTH:(real)list->num) (as:(real)list) =
-      (LENGTH:(real^N)list->num) (vs:(real^N)list)
-      ==> (P:(real)list->(real^N)list->bool)
-          ((MAP:(real^N->real)->(real^N)list->(real)list)
-           (((dot):real^N->real^N->real)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           (u:real^N)))
-          ((CONS:real^N->(real^N)list->(real^N)list)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           (u:real^N))
-          (vs:(real^N)list)))
-          (vs:(real^N)list) =
-          (P:(real)list->(real^N)list->bool)
-          ((CONS:real->(real)list->(real)list)
-           ((real_add:real->real->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0) dot
-             (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-             ((vec:num->real^N) 0))
-           ((u:real^N) dot (u:real^N)))
-          ((MAP:(real^N->real)->(real^N)list->(real)list)
-           (((dot):real^N->real^N->real)
-           ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-            (\(a:real) (v:real^N) (s:real^N).
-                 (vector_add:real^N->real^N->real^N)
-                 ((a:real) % (v:real^N))
-                 (s:real^N))
-            (as:(real)list)
-            (vs:(real^N)list)
-           ((vec:num->real^N) 0)))
-          (vs:(real^N)list)))
-          (vs:(real^N)list) [41] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
-      ((ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list) /\
-       (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-       ==> (P:(real)list->(real^N)list->bool)
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N)))
-           ((CONS:real^N->(real^N)list->(real^N)list)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N))
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) =
-      ((ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list) /\
-       (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-       ==> (P:(real)list->(real^N)list->bool)
-           ((CONS:real->(real)list->(real)list)
-            ((real_add:real->real->real)
-             ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              (as:(real)list)
-              (vs:(real^N)list)
-              ((vec:num->real^N) 0) dot
-              (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-              (\(a:real) (v:real^N) (s:real^N).
-                   (vector_add:real^N->real^N->real^N)
-                   ((a:real) % (v:real^N))
-                   (s:real^N))
-              (as:(real)list)
-              (vs:(real^N)list)
-              ((vec:num->real^N) 0))
-            ((u:real^N) dot (u:real^N)))
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            ((vec:num->real^N) 0)))
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) [42]
+      ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+      ==> P
+          (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+          (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+          vs =
+          P
+          (CONS
+           (real_add
+            (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+             ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+           (u dot u))
+          (MAP
+           ((dot)
+           (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+          vs))
+          vs [41] by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),4;
+      (ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+       ==> P
+           (MAP
+            ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+           (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+           vs) =
+      (ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+       ==> P
+           (CONS
+            (real_add
+             (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+              ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+            (u dot u))
+           (MAP
+            ((dot)
+            (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+           vs))
+           vs) [42]
         by MIZ3_HOL_BRANCHES [] 1 (MATCH_MP_TAC (TAUT (parse_term "(a ==> (b = c)) ==> (a ==> b <=> a ==> c)"))),41;
     qed
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_IMP])),42;
-    !(x:(real)list).
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list) /\
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-       ((MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        (u:real^N)))
-       ((CONS:real^N->(real^N)list->(real^N)list)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        (u:real^N))
-       (vs:(real^N)list)))
-       (vs:(real^N)list))
-    (x:(real)list) =
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list)
-    ==> (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-       ((CONS:real->(real)list->(real)list)
-        ((real_add:real->real->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0) dot
-          (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-          ((vec:num->real^N) 0))
-        ((u:real^N) dot (u:real^N)))
-       ((MAP:(real^N->real)->(real^N)list->(real)list)
-        (((dot):real^N->real^N->real)
-        ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-         (\(a:real) (v:real^N) (s:real^N).
-              (vector_add:real^N->real^N->real^N)
-              ((a:real) % (v:real^N))
-              (s:real^N))
-         (as:(real)list)
-         (vs:(real^N)list)
-        ((vec:num->real^N) 0)))
-       (vs:(real^N)list)))
-       (vs:(real^N)list))
-    (x:(real)list) [43]
+    !x.
+    (\as.
+    ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+    ==> P
+       (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+       (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+       vs)
+    x =
+    (\as.
+    ALL (orthogonal u) vs
+    ==> LENGTH as = LENGTH vs
+    ==> P
+       (CONS
+        (real_add
+         (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+          ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+        (u dot u))
+       (MAP
+        ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+       vs))
+       vs)
+    x [43]
       by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "as:(real)list"))),3;
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list) /\
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-    ((MAP:(real^N->real)->(real^N)list->(real)list)
-    (((dot):real^N->real^N->real)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N)))
-    ((CONS:real^N->(real^N)list->(real^N)list)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N))
-    (vs:(real^N)list)))
-    (vs:(real^N)list)) =
-    (\(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list)
-    ==> (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-    ((CONS:real->(real)list->(real)list)
-    ((real_add:real->real->real)
-     ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-      (\(a:real) (v:real^N) (s:real^N).
-           (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-           (s:real^N))
-      (as:(real)list)
-      (vs:(real^N)list)
-      ((vec:num->real^N) 0) dot
-      (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-      (\(a:real) (v:real^N) (s:real^N).
-           (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-           (s:real^N))
-      (as:(real)list)
-      (vs:(real^N)list)
-      ((vec:num->real^N) 0))
-    ((u:real^N) dot (u:real^N)))
-    ((MAP:(real^N->real)->(real^N)list->(real)list)
-    (((dot):real^N->real^N->real)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    ((vec:num->real^N) 0)))
-    (vs:(real^N)list)))
-    (vs:(real^N)list)) [44]
+    (\as.
+    ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+    ==> P
+    (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+    (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+    vs) =
+    (\as.
+    ALL (orthogonal u) vs
+    ==> LENGTH as = LENGTH vs
+    ==> P
+    (CONS
+    (real_add
+     (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+      ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+    (u dot u))
+    (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+    vs))
+    vs) [44]
       by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [FUN_EQ_THM]),43;
-    (!(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list) /\
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-    ((MAP:(real^N->real)->(real^N)list->(real)list)
-    (((dot):real^N->real^N->real)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N)))
-    ((CONS:real^N->(real^N)list->(real^N)list)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N))
-    (vs:(real^N)list)))
-    (vs:(real^N)list)) =
-    (!(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list)
-    ==> (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-    ((CONS:real->(real)list->(real)list)
-    ((real_add:real->real->real)
-     ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-      (\(a:real) (v:real^N) (s:real^N).
-           (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-           (s:real^N))
-      (as:(real)list)
-      (vs:(real^N)list)
-      ((vec:num->real^N) 0) dot
-      (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-      (\(a:real) (v:real^N) (s:real^N).
-           (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-           (s:real^N))
-      (as:(real)list)
-      (vs:(real^N)list)
-      ((vec:num->real^N) 0))
-    ((u:real^N) dot (u:real^N)))
-    ((MAP:(real^N->real)->(real^N)list->(real)list)
-    (((dot):real^N->real^N->real)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    ((vec:num->real^N) 0)))
-    (vs:(real^N)list)))
-    (vs:(real^N)list)) [45] by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),44;
-    (!(as:(real)list).
-    (ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list) /\
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-    ((MAP:(real^N->real)->(real^N)list->(real)list)
-    (((dot):real^N->real^N->real)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N)))
-    ((CONS:real^N->(real^N)list->(real^N)list)
-    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-     (\(a:real) (v:real^N) (s:real^N).
-          (vector_add:real^N->real^N->real^N) ((a:real) % (v:real^N))
-          (s:real^N))
-     (as:(real)list)
-     (vs:(real^N)list)
-    (u:real^N))
-    (vs:(real^N)list)))
-    (vs:(real^N)list)) =
-    ((ALL:(real^N->bool)->(real^N)list->bool)
-    ((orthogonal:real^N->real^N->bool) (u:real^N))
-    (vs:(real^N)list)
-    ==> (!(as:(real)list).
-    (LENGTH:(real)list->num) (as:(real)list) =
-    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-    ==> (P:(real)list->(real^N)list->bool)
-        ((CONS:real->(real)list->(real)list)
-         ((real_add:real->real->real)
-          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-           (\(a:real) (v:real^N) (s:real^N).
-                (vector_add:real^N->real^N->real^N)
-                ((a:real) % (v:real^N))
-                (s:real^N))
-           (as:(real)list)
-           (vs:(real^N)list)
-           ((vec:num->real^N) 0) dot
-           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-           (\(a:real) (v:real^N) (s:real^N).
-                (vector_add:real^N->real^N->real^N)
-                ((a:real) % (v:real^N))
-                (s:real^N))
-           (as:(real)list)
-           (vs:(real^N)list)
-           ((vec:num->real^N) 0))
-         ((u:real^N) dot (u:real^N)))
-        ((MAP:(real^N->real)->(real^N)list->(real)list)
-         (((dot):real^N->real^N->real)
-         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-          (\(a:real) (v:real^N) (s:real^N).
-               (vector_add:real^N->real^N->real^N)
-               ((a:real) % (v:real^N))
-               (s:real^N))
-          (as:(real)list)
-          (vs:(real^N)list)
-         ((vec:num->real^N) 0)))
-        (vs:(real^N)list)))
-        (vs:(real^N)list))) [46]
+    (!as.
+    ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+    ==> P
+    (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+    (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+    vs) =
+    (!as.
+    ALL (orthogonal u) vs
+    ==> LENGTH as = LENGTH vs
+    ==> P
+    (CONS
+    (real_add
+     (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+      ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+    (u dot u))
+    (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+    vs))
+    vs) [45] by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),44;
+    (!as.
+    ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+    ==> P
+    (MAP ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+    (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+    vs) =
+    (ALL (orthogonal u) vs
+    ==> (!as.
+    LENGTH as = LENGTH vs
+    ==> P
+        (CONS
+         (real_add
+          (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0) dot
+           ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0))
+         (u dot u))
+        (MAP
+         ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs (vec 0)))
+        vs))
+        vs)) [46]
       by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [RIGHT_IMP_FORALL_THM]),45;
   qed
     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [])),46;
-  !(x:real^N).
-      (\(u:real^N).
-           !(as:(real)list).
-               (ALL:(real^N->bool)->(real^N)list->bool)
-               ((orthogonal:real^N->real^N->bool) (u:real^N))
-               (vs:(real^N)list) /\
-               (LENGTH:(real)list->num) (as:(real)list) =
-               (LENGTH:(real^N)list->num) (vs:(real^N)list)
-               ==> (P:(real)list->(real^N)list->bool)
-                   ((MAP:(real^N->real)->(real^N)list->(real)list)
-                    (((dot):real^N->real^N->real)
-                    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                    (u:real^N)))
-                   ((CONS:real^N->(real^N)list->(real^N)list)
-                    ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                     (\(a:real) (v:real^N) (s:real^N).
-                          (vector_add:real^N->real^N->real^N)
-                          ((a:real) % (v:real^N))
-                          (s:real^N))
-                     (as:(real)list)
-                     (vs:(real^N)list)
-                    (u:real^N))
-                   (vs:(real^N)list)))
-                   (vs:(real^N)list))
-      (x:real^N) =
-      (\(u:real^N).
-           (ALL:(real^N->bool)->(real^N)list->bool)
-           ((orthogonal:real^N->real^N->bool) (u:real^N))
-           (vs:(real^N)list)
-           ==> (!(as:(real)list).
-                    (LENGTH:(real)list->num) (as:(real)list) =
-                    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                    ==> (P:(real)list->(real^N)list->bool)
-                        ((CONS:real->(real)list->(real)list)
-                         ((real_add:real->real->real)
-                          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0) dot
-                           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0))
-                         ((u:real^N) dot (u:real^N)))
-                        ((MAP:(real^N->real)->(real^N)list->(real)list)
-                         (((dot):real^N->real^N->real)
-                         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                          (\(a:real) (v:real^N) (s:real^N).
-                               (vector_add:real^N->real^N->real^N)
-                               ((a:real) % (v:real^N))
-                               (s:real^N))
-                          (as:(real)list)
-                          (vs:(real^N)list)
-                         ((vec:num->real^N) 0)))
-                        (vs:(real^N)list)))
-                        (vs:(real^N)list)))
-      (x:real^N) [47]
+  !x.
+      (\u.
+           !as.
+               ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+               ==> P
+                   (MAP
+                    ((dot)
+                    (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+                   (CONS
+                    (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+                   vs))
+                   vs)
+      x =
+      (\u.
+           ALL (orthogonal u) vs
+           ==> (!as.
+                    LENGTH as = LENGTH vs
+                    ==> P
+                        (CONS
+                         (real_add
+                          (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0) dot
+                           ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0))
+                         (u dot u))
+                        (MAP
+                         ((dot)
+                         (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                         (vec 0)))
+                        vs))
+                        vs))
+      x [47]
     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (X_GEN_TAC (parse_term "u:real^N"))),2;
-  (\(u:real^N).
-       !(as:(real)list).
-           (ALL:(real^N->bool)->(real^N)list->bool)
-           ((orthogonal:real^N->real^N->bool) (u:real^N))
-           (vs:(real^N)list) /\
-           (LENGTH:(real)list->num) (as:(real)list) =
-           (LENGTH:(real^N)list->num) (vs:(real^N)list)
-           ==> (P:(real)list->(real^N)list->bool)
-               ((MAP:(real^N->real)->(real^N)list->(real)list)
-                (((dot):real^N->real^N->real)
-                ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                 (\(a:real) (v:real^N) (s:real^N).
-                      (vector_add:real^N->real^N->real^N)
-                      ((a:real) % (v:real^N))
-                      (s:real^N))
-                 (as:(real)list)
-                 (vs:(real^N)list)
-                (u:real^N)))
-               ((CONS:real^N->(real^N)list->(real^N)list)
-                ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                 (\(a:real) (v:real^N) (s:real^N).
-                      (vector_add:real^N->real^N->real^N)
-                      ((a:real) % (v:real^N))
-                      (s:real^N))
-                 (as:(real)list)
-                 (vs:(real^N)list)
-                (u:real^N))
-               (vs:(real^N)list)))
-               (vs:(real^N)list)) =
-  (\(u:real^N).
-       (ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list)
-       ==> (!(as:(real)list).
-                (LENGTH:(real)list->num) (as:(real)list) =
-                (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                ==> (P:(real)list->(real^N)list->bool)
-                    ((CONS:real->(real)list->(real)list)
-                     ((real_add:real->real->real)
-                      ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0) dot
-                       (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0))
-                     ((u:real^N) dot (u:real^N)))
-                    ((MAP:(real^N->real)->(real^N)list->(real)list)
-                     (((dot):real^N->real^N->real)
-                     ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                      (\(a:real) (v:real^N) (s:real^N).
-                           (vector_add:real^N->real^N->real^N)
-                           ((a:real) % (v:real^N))
-                           (s:real^N))
-                      (as:(real)list)
-                      (vs:(real^N)list)
-                     ((vec:num->real^N) 0)))
-                    (vs:(real^N)list)))
-                    (vs:(real^N)list))) [48]
+  (\u.
+       !as.
+           ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+           ==> P
+               (MAP
+                ((dot)
+                (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+               (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+               vs))
+               vs) =
+  (\u.
+       ALL (orthogonal u) vs
+       ==> (!as.
+                LENGTH as = LENGTH vs
+                ==> P
+                    (CONS
+                     (real_add
+                      (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0) dot
+                       ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0))
+                     (u dot u))
+                    (MAP
+                     ((dot)
+                     (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                     (vec 0)))
+                    vs))
+                    vs)) [48]
     by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC I [FUN_EQ_THM]),47;
-  (!(u:real^N) (as:(real)list).
-       (ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list) /\
-       (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-       ==> (P:(real)list->(real^N)list->bool)
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N)))
-           ((CONS:real^N->(real^N)list->(real^N)list)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N))
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) =
-  (!(u:real^N).
-       (ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list)
-       ==> (!(as:(real)list).
-                (LENGTH:(real)list->num) (as:(real)list) =
-                (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                ==> (P:(real)list->(real^N)list->bool)
-                    ((CONS:real->(real)list->(real)list)
-                     ((real_add:real->real->real)
-                      ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0) dot
-                       (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0))
-                     ((u:real^N) dot (u:real^N)))
-                    ((MAP:(real^N->real)->(real^N)list->(real)list)
-                     (((dot):real^N->real^N->real)
-                     ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                      (\(a:real) (v:real^N) (s:real^N).
-                           (vector_add:real^N->real^N->real^N)
-                           ((a:real) % (v:real^N))
-                           (s:real^N))
-                      (as:(real)list)
-                      (vs:(real^N)list)
-                     ((vec:num->real^N) 0)))
-                    (vs:(real^N)list)))
-                    (vs:(real^N)list))) [49]
-    by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),48;
-  (!(as:(real)list) (u:real^N).
-       (ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list) /\
-       (LENGTH:(real)list->num) (as:(real)list) =
-       (LENGTH:(real^N)list->num) (vs:(real^N)list)
-       ==> (P:(real)list->(real^N)list->bool)
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N)))
-           ((CONS:real^N->(real^N)list->(real^N)list)
-            ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-             (\(a:real) (v:real^N) (s:real^N).
-                  (vector_add:real^N->real^N->real^N)
-                  ((a:real) % (v:real^N))
-                  (s:real^N))
-             (as:(real)list)
-             (vs:(real^N)list)
-            (u:real^N))
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) =
-  (!(u:real^N).
-       (ALL:(real^N->bool)->(real^N)list->bool)
-       ((orthogonal:real^N->real^N->bool) (u:real^N))
-       (vs:(real^N)list)
-       ==> (!(as:(real)list).
-                (LENGTH:(real)list->num) (as:(real)list) =
-                (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                ==> (P:(real)list->(real^N)list->bool)
-                    ((CONS:real->(real)list->(real)list)
-                     ((real_add:real->real->real)
-                      ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0) dot
-                       (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                       (\(a:real) (v:real^N) (s:real^N).
-                            (vector_add:real^N->real^N->real^N)
-                            ((a:real) % (v:real^N))
-                            (s:real^N))
-                       (as:(real)list)
-                       (vs:(real^N)list)
-                       ((vec:num->real^N) 0))
-                     ((u:real^N) dot (u:real^N)))
-                    ((MAP:(real^N->real)->(real^N)list->(real)list)
-                     (((dot):real^N->real^N->real)
-                     ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                      (\(a:real) (v:real^N) (s:real^N).
-                           (vector_add:real^N->real^N->real^N)
-                           ((a:real) % (v:real^N))
-                           (s:real^N))
-                      (as:(real)list)
-                      (vs:(real^N)list)
-                     ((vec:num->real^N) 0)))
-                    (vs:(real^N)list)))
-                    (vs:(real^N)list))) [50]
+  (!u as.
+       ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+       ==> P
+           (MAP
+            ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+           (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+           vs) =
+  (!u.
+       ALL (orthogonal u) vs
+       ==> (!as.
+                LENGTH as = LENGTH vs
+                ==> P
+                    (CONS
+                     (real_add
+                      (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0) dot
+                       ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0))
+                     (u dot u))
+                    (MAP
+                     ((dot)
+                     (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                     (vec 0)))
+                    vs))
+                    vs)) [49] by MIZ3_HOL_BRANCHES [] 1 (AP_TERM_TAC),48;
+  (!as u.
+       ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+       ==> P
+           (MAP
+            ((dot) (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+           (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u) vs))
+           vs) =
+  (!u.
+       ALL (orthogonal u) vs
+       ==> (!as.
+                LENGTH as = LENGTH vs
+                ==> P
+                    (CONS
+                     (real_add
+                      (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0) dot
+                       ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                       (vec 0))
+                     (u dot u))
+                    (MAP
+                     ((dot)
+                     (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                     (vec 0)))
+                    vs))
+                    vs)) [50]
     by MIZ3_HOL_BRANCHES [] 1 (GEN_REWRITE_TAC LAND_CONV [SWAP_FORALL_THM]),49;
-  (!(vs:(real^N)list).
-       (!(w:real^N).
-            (P:(real)list->(real^N)list->bool)
-            ((MAP:(real^N->real)->(real^N)list->(real)list)
-             (((dot):real^N->real^N->real) (w:real^N))
-            ((CONS:real^N->(real^N)list->(real^N)list) (w:real^N)
-            (vs:(real^N)list)))
-            (vs:(real^N)list)) =
-       (!(as:(real)list) (u:real^N).
-            (ALL:(real^N->bool)->(real^N)list->bool)
-            ((orthogonal:real^N->real^N->bool) (u:real^N))
-            (vs:(real^N)list) /\
-            (LENGTH:(real)list->num) (as:(real)list) =
-            (LENGTH:(real^N)list->num) (vs:(real^N)list)
-            ==> (P:(real)list->(real^N)list->bool)
-                ((MAP:(real^N->real)->(real^N)list->(real)list)
-                 (((dot):real^N->real^N->real)
-                 ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                  (\(a:real) (v:real^N) (s:real^N).
-                       (vector_add:real^N->real^N->real^N)
-                       ((a:real) % (v:real^N))
-                       (s:real^N))
-                  (as:(real)list)
-                  (vs:(real^N)list)
-                 (u:real^N)))
-                ((CONS:real^N->(real^N)list->(real^N)list)
-                 ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                  (\(a:real) (v:real^N) (s:real^N).
-                       (vector_add:real^N->real^N->real^N)
-                       ((a:real) % (v:real^N))
-                       (s:real^N))
-                  (as:(real)list)
-                  (vs:(real^N)list)
-                 (u:real^N))
-                (vs:(real^N)list)))
-                (vs:(real^N)list)))
-  ==> (!(w:real^N).
-           (P:(real)list->(real^N)list->bool)
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real) (w:real^N))
-           ((CONS:real^N->(real^N)list->(real^N)list) (w:real^N)
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) =
-      (!(u:real^N).
-           (ALL:(real^N->bool)->(real^N)list->bool)
-           ((orthogonal:real^N->real^N->bool) (u:real^N))
-           (vs:(real^N)list)
-           ==> (!(as:(real)list).
-                    (LENGTH:(real)list->num) (as:(real)list) =
-                    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                    ==> (P:(real)list->(real^N)list->bool)
-                        ((CONS:real->(real)list->(real)list)
-                         ((real_add:real->real->real)
-                          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0) dot
-                           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0))
-                         ((u:real^N) dot (u:real^N)))
-                        ((MAP:(real^N->real)->(real^N)list->(real)list)
-                         (((dot):real^N->real^N->real)
-                         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                          (\(a:real) (v:real^N) (s:real^N).
-                               (vector_add:real^N->real^N->real^N)
-                               ((a:real) % (v:real^N))
-                               (s:real^N))
-                          (as:(real)list)
-                          (vs:(real^N)list)
-                         ((vec:num->real^N) 0)))
-                        (vs:(real^N)list)))
-                        (vs:(real^N)list))) [51]
+  (!vs.
+       (!w. P (MAP ((dot) w) (CONS w vs)) vs) =
+       (!as u.
+            ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+            ==> P
+                (MAP
+                 ((dot)
+                 (ITLIST2 (\a v s. vector_add (a % v) s) as vs u))
+                (CONS (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+                vs))
+                vs))
+  ==> (!w. P (MAP ((dot) w) (CONS w vs)) vs) =
+      (!u.
+           ALL (orthogonal u) vs
+           ==> (!as.
+                    LENGTH as = LENGTH vs
+                    ==> P
+                        (CONS
+                         (real_add
+                          (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0) dot
+                           ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0))
+                         (u dot u))
+                        (MAP
+                         ((dot)
+                         (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                         (vec 0)))
+                        vs))
+                        vs)) [51]
     by MIZ3_HOL_BRANCHES [] 1 (DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th])),50;
-  (!(vs:(real^N)list).
-       (!(w:real^N).
-            (\(w:real^N) (vs:(real^N)list).
-                 (P:(real)list->(real^N)list->bool)
-                 ((MAP:(real^N->real)->(real^N)list->(real)list)
-                  (((dot):real^N->real^N->real) (w:real^N))
-                 ((CONS:real^N->(real^N)list->(real^N)list) (w:real^N)
-                 (vs:(real^N)list)))
-                 (vs:(real^N)list))
-            (w:real^N)
-            (vs:(real^N)list)) =
-       (!(as:(real)list) (u:real^N).
-            (ALL:(real^N->bool)->(real^N)list->bool)
-            ((orthogonal:real^N->real^N->bool) (u:real^N))
-            (vs:(real^N)list) /\
-            (LENGTH:(real)list->num) (as:(real)list) =
-            (LENGTH:(real^N)list->num) (vs:(real^N)list)
-            ==> (\(w:real^N) (vs:(real^N)list).
-                     (P:(real)list->(real^N)list->bool)
-                     ((MAP:(real^N->real)->(real^N)list->(real)list)
-                      (((dot):real^N->real^N->real) (w:real^N))
-                     ((CONS:real^N->(real^N)list->(real^N)list)
-                      (w:real^N)
-                     (vs:(real^N)list)))
-                     (vs:(real^N)list))
-                ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                 (\(a:real) (v:real^N) (s:real^N).
-                      (vector_add:real^N->real^N->real^N)
-                      ((a:real) % (v:real^N))
-                      (s:real^N))
-                 (as:(real)list)
-                 (vs:(real^N)list)
-                (u:real^N))
-                (vs:(real^N)list)))
-  ==> (!(w:real^N).
-           (P:(real)list->(real^N)list->bool)
-           ((MAP:(real^N->real)->(real^N)list->(real)list)
-            (((dot):real^N->real^N->real) (w:real^N))
-           ((CONS:real^N->(real^N)list->(real^N)list) (w:real^N)
-           (vs:(real^N)list)))
-           (vs:(real^N)list)) =
-      (!(u:real^N).
-           (ALL:(real^N->bool)->(real^N)list->bool)
-           ((orthogonal:real^N->real^N->bool) (u:real^N))
-           (vs:(real^N)list)
-           ==> (!(as:(real)list).
-                    (LENGTH:(real)list->num) (as:(real)list) =
-                    (LENGTH:(real^N)list->num) (vs:(real^N)list)
-                    ==> (P:(real)list->(real^N)list->bool)
-                        ((CONS:real->(real)list->(real)list)
-                         ((real_add:real->real->real)
-                          ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0) dot
-                           (ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                           (\(a:real) (v:real^N) (s:real^N).
-                                (vector_add:real^N->real^N->real^N)
-                                ((a:real) % (v:real^N))
-                                (s:real^N))
-                           (as:(real)list)
-                           (vs:(real^N)list)
-                           ((vec:num->real^N) 0))
-                         ((u:real^N) dot (u:real^N)))
-                        ((MAP:(real^N->real)->(real^N)list->(real)list)
-                         (((dot):real^N->real^N->real)
-                         ((ITLIST2:(real->real^N->real^N->real^N)->(real)list->(real^N)list->real^N->real^N)
-                          (\(a:real) (v:real^N) (s:real^N).
-                               (vector_add:real^N->real^N->real^N)
-                               ((a:real) % (v:real^N))
-                               (s:real^N))
-                          (as:(real)list)
-                          (vs:(real^N)list)
-                         ((vec:num->real^N) 0)))
-                        (vs:(real^N)list)))
-                        (vs:(real^N)list))) [52]
+  (!vs.
+       (!w. (\w vs. P (MAP ((dot) w) (CONS w vs)) vs) w vs) =
+       (!as u.
+            ALL (orthogonal u) vs /\ LENGTH as = LENGTH vs
+            ==> (\w vs. P (MAP ((dot) w) (CONS w vs)) vs)
+                (ITLIST2 (\a v s. vector_add (a % v) s) as vs u)
+                vs))
+  ==> (!w. P (MAP ((dot) w) (CONS w vs)) vs) =
+      (!u.
+           ALL (orthogonal u) vs
+           ==> (!as.
+                    LENGTH as = LENGTH vs
+                    ==> P
+                        (CONS
+                         (real_add
+                          (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0) dot
+                           ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                           (vec 0))
+                         (u dot u))
+                        (MAP
+                         ((dot)
+                         (ITLIST2 (\a v s. vector_add (a % v) s) as vs
+                         (vec 0)))
+                        vs))
+                        vs)) [52]
     by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [])),51;
 qed by MIZ3_HOL_BRANCHES [] 1 (MP_TAC
   (ISPEC
@@ -3008,30 +1704,19 @@ needs "Examples/sos.ml";;
 
 let EXAMPLE_1 = Miz3_inline.prove
  (`!x y:real^N. x dot y <= norm x * norm y`,
-  ("@binding:Examples/solovay.ml:326:4:EXAMPLE_1:0", {miz|!(x:real^N) (y:real^N).
-    (real_le:real->real->bool) ((x:real^N) dot (y:real^N))
-    ((real_mul:real->real->real)
-     ((vector_norm:real^N->real) (x:real^N))
-    ((vector_norm:real^N->real) (y:real^N))) [1]
+  ("@binding:Examples/solovay.ml:326:4:EXAMPLE_1:0", {miz|!(x:real^N) y. (x dot y <= norm x * norm y)
 proof
-  !(c:real) (h:real) (c':real) (x':real) (x'':real).
-      (real_le:real->real->bool) ((real_of_num:num->real)0) (c':real) /\
-      (real_le:real->real->bool) ((real_of_num:num->real)0) (c:real) /\
-      (real_le:real->real->bool) ((real_of_num:num->real)0) (x'':real) /\
-      (real_pow:real->num->real) (x'':real) 2 =
-      (real_add:real->real->real)
-      ((real_mul:real->real->real) (h:real)
-      ((real_mul:real->real->real) (h:real) (c':real)))
-      (c:real) /\
-      (real_le:real->real->bool) ((real_of_num:num->real)0) (x':real) /\
-      (real_pow:real->num->real) (x':real) 2 = (c':real)
-      ==> (real_le:real->real->bool)
-          ((real_mul:real->real->real) (h:real) (c':real))
-          ((real_mul:real->real->real) (x':real) (x'':real)) [2]
-  proof
+  now [sufficient]
     let c h c' x' x'' be real;
-  qed by CONV_TAC REAL_SOS;
-qed by MIZ3_HOL_BRANCHES [] 1 (SOLOVAY_VECTOR_TAC),2;
+    thus &0 <= c' /\
+    &0 <= c /\
+    &0 <= x'' /\
+    x'' pow 2 = h * h * c' + c /\
+    &0 <= x' /\
+    x' pow 2 = c'
+    ==> h * c' <= x' * x'' by CONV_TAC REAL_SOS;
+  end;
+qed by SOLOVAY_VECTOR_TAC, sufficient;
 |miz}));;
 
 let EXAMPLE_2 = Miz3_inline.prove
@@ -3201,11 +1886,58 @@ qed by MIZ3_HOL_BRANCHES [] 1 (SOLOVAY_VECTOR_TAC),2;
 (* Even richer set of quantifier alternations.                               *)
 (* ------------------------------------------------------------------------- *)
 
-let EXAMPLE_10 = prove
+let EXAMPLE_10 = Miz3_inline.prove
  (`!x:real^N y.
         x dot y > &0
         ==> ?u. &0 < u /\
                 !v. &0 < v /\ v <= u ==> norm(v % y - x) < norm x`,
-  SOLOVAY_VECTOR_TAC THEN
-  W(fun (asl,w) -> MAP_EVERY (fun v -> SPEC_TAC(v,v)) (frees w)) THEN
-  CONV_TAC REAL_QELIM_CONV);;
+  ("@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0", {miz|!(x :real^N) y.
+    real_gt ((x :real^N) dot y) (real_of_num 0)
+    ==> (?u.
+             real_lt (real_of_num 0) u /\
+             (!v.
+                  real_lt (real_of_num 0) v /\ real_le v u
+                  ==> real_lt
+                      (vector_norm (vector_sub (v % y) (x :real^N)))
+                      (vector_norm (x :real^N)))) [1]
+proof
+  !c h c'.
+      real_le (real_of_num 0) c' /\
+      real_le (real_of_num 0) c /\
+      real_lt (real_of_num 0) (real_mul h c')
+      ==> (?u.
+               real_lt (real_of_num 0) u /\
+               (!v.
+                    real_lt (real_of_num 0) v /\ real_le v u
+                    ==> real_lt
+                        (real_sub
+                         (real_mul v
+                         (real_sub
+                          (real_mul v
+                          (real_add (real_mul h (real_mul h c')) c))
+                         (real_mul h c')))
+                        (real_sub (real_mul v (real_mul h c')) c'))
+                        c')) [2]
+  proof
+    let c h c' be real;
+    !c' h c.
+    real_le (real_of_num 0) c' /\
+    real_le (real_of_num 0) c /\
+    real_lt (real_of_num 0) (real_mul h c')
+    ==> (?u.
+       real_lt (real_of_num 0) u /\
+       (!v.
+            real_lt (real_of_num 0) v /\ real_le v u
+            ==> real_lt
+                (real_sub
+                 (real_mul v
+                 (real_sub
+                  (real_mul v
+                  (real_add (real_mul h (real_mul h c')) c))
+                 (real_mul h c')))
+                (real_sub (real_mul v (real_mul h c')) c'))
+                c')) [3] by CONV_TAC REAL_QELIM_CONV;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (W (fun (asl, w) -> MAP_EVERY (fun v -> SPEC_TAC (v, v)) (frees w))),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (SOLOVAY_VECTOR_TAC),2;
+|miz}));;

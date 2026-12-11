@@ -115,7 +115,7 @@ Examples/pseudoprime.ml	42	8	8	725	1348	191806
 Examples/reduct.ml	32	28	12	172	1694	51454
 Examples/safetyliveness.ml	3	3	1	11	1217	10281
 Examples/schnirelmann.ml	32	6	4	202	705	188899
-Examples/solovay.ml	18	3	1	43	562	93996
+Examples/solovay.ml	19	3	1	44	562	29215
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/sylvester_gallai.ml	3	0	0	0	4790	49815

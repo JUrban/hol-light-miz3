@@ -8677,7 +8677,7 @@ Examples/solovay.ml	15102	15203	EXAMPLE_4	checked call	@binding:Examples/solovay
 Examples/solovay.ml	15223	15318	EXAMPLE_5	checked call	@binding:Examples/solovay.ml:346:4:EXAMPLE_5:0	25174c6b789dc6f3d5ee3e816b24eac97cd3185f5038246bb48b2d59131b041d
 Examples/solovay.ml	16490	16571	EXAMPLE_7	checked call	@binding:Examples/solovay.ml:382:4:EXAMPLE_7:0	52dd073950ae863adc2897446b64dc724846046a8a7d1f6d11f6ac133992b89a
 Examples/solovay.ml	17026	17229	EXAMPLE_9	checked call	@binding:Examples/solovay.ml:399:4:EXAMPLE_9:0	101c557465db097d64a66449136a4ebef1eae2f0dcd26b901c1df8b2d3593c0b
-Examples/solovay.ml	17491	17751	EXAMPLE_10	original call retained		2ec6e449a912d4e8204400dcdb2dc89f9eb3ec9792d345a6201dc9c7bcc87309
+Examples/solovay.ml	17491	17751	EXAMPLE_10	checked call	@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	2ec6e449a912d4e8204400dcdb2dc89f9eb3ec9792d345a6201dc9c7bcc87309
 Examples/sos.ml	56666	56907	INT_SOS/atom_CONV/pth	checked call	@binding:Examples/sos.ml:1006:14:__miz3_local_56666:0	8d149697d2550d708b3634a703408b4000b0245e5829a0bbfd148081d1e4a427
 Examples/sos.ml	67648	67670	PURE_SOS	original call retained		ed98416f3afb57c485bfc3b63578cda0d1d025b51c2707c6db8ccc5938efaeb4
 Examples/ste.ml	2411	2453	QLE_REFL	checked call	@binding:Examples/ste.ml:53:4:QLE_REFL:0	39a8a948521f5de74d688e001739b4820ea4c9427f2f2308e7cd4e49064c494a

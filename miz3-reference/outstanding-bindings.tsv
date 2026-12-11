@@ -25,8 +25,6 @@ selector	producer	independent_checker	run	detail
 @binding:Divstep/hull_light.ml:9533:4:theorem5:0	timeout		runs/repair-wave-156-Divstep-source-inventory/1353cab8906da1dc7213/	400s
 @binding:Examples/bitblast.ml:485:0:__miz3_expression_485_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
 @binding:Examples/bitblast.ml:502:0:__miz3_expression_502_0:0	timeout		runs/corpus-main/acdc383bd059fe4f1164/	1800s
-@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/0fee539ca652021988d7/	400s
-@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	timeout		runs/repair-wave-157-remaining-tutorial/3595c3db9699862ed3ac/	400s
 @binding:Examples/sylvester_gallai.ml:11:4:SYLVESTER_GALLAI_LEMMA:0	timeout		runs/repair-wave-215-geometry-entries/ed55c94c5132f16e4dd4/	600s
 @binding:Formal_ineqs/arith/arith_num.hl:1111:4:Arith_num.MUL_B0_t:0	source_failed		runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	Unbound value b0_const Hint: Did you mean f_const, is_const, mk_const or t_const?
 @binding:Formal_ineqs/arith/arith_num.hl:1115:4:Arith_num.MUL_t_B0:0	checked	Failure("a parameter preamble belongs to one theorem")	runs/repair-wave-338-formal-natural-arithmetic/e752b6709b5673b7561a/	readable-direct

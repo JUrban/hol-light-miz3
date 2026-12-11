@@ -2115,8 +2115,6 @@ source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometri
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:963:4:SCALARINNER_LZERO:0	12401edfb6774b0bd1633274103fda1c
 source/Geometric_Algebra/geometricalgebra.ml	@binding:Geometric_Algebra/geometricalgebra.ml:964:4:SCALARINNER_RZERO:0	f23c97608f0e04caece2638ff090c708
 source/Tutorial/HOLs_number_systems.ml	@binding:Tutorial/HOLs_number_systems.ml:8:0:__miz3_expression_8_0:0	bd8d2f151f8a309e08edb64226982d9e
-source/Tutorial/Defining_new_types.ml	@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	f1c39baab88e5b0ce49bd162f76a2e90
-source/Tutorial/Custom_tactics.ml	@binding:Examples/solovay.ml:409:4:EXAMPLE_10:0	f1c39baab88e5b0ce49bd162f76a2e90
 source/Tutorial/Custom_tactics.ml	@binding:Tutorial/Custom_tactics.ml:95:4:KOCHEN_SPECKER_LEMMA:0	455144a3228a40ad4a3ab6cdea268382
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	387032c3b97e868b7a5a31c09292adba
 source/Multivariate/metric.ml	@binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	57255642283fae3b723c7ad7e27cb168
