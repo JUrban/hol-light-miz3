@@ -1,8 +1,7 @@
 {
   "files": {
     "Examples/bitblast_generic.ml": "870e763d9ba15bb618ca3b1c429de2b6bc10812e5bd537baded7af82c4d9ccab",
-    "Library/word_automata.ml": "4fab5f9e55c00d1f886b54204ad5d90eebec481f08deb06b1b908430bb6202b0",
-    "Library/words.ml": "a5b12b9b92d26c58a5cd8c4d5e1fc906ececea7cf749a69febc558a9f8509782"
+    "Library/word_automata.ml": "4fab5f9e55c00d1f886b54204ad5d90eebec481f08deb06b1b908430bb6202b0"
   },
   "loads": [
     "Examples/bitblast_generic.ml"

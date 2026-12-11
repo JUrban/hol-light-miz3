@@ -2049,189 +2049,60 @@ proof
   proof
     let x be num->real;
   qed by (REWRITE_TAC [IN_SPAN_IMAGE_BASIS; IN_ELIM_THM; IN_NUMSEG] THEN SIMP_TAC [LAMBDA_BETA]), hyp;
-  (((!) :((num->real)->bool)->bool)
-   (\(x :num->real).
-    ((((==>) :bool->bool->bool)
-      ((((IN) :(num->real)->((num->real)->bool)->bool) (x :num->real))
-       ((GSPEC :((num->real)->bool)->(num->real)->bool)
-        (\(v :num->real).
-         (((?) :((num->real)->bool)->bool)
-          (\(x :num->real).
-           ((((SETSPEC :(num->real)->bool->(num->real)->bool)
-              (v :num->real))
-             (((!) :(num->bool)->bool)
-              (\(i :num).
-               ((((==>) :bool->bool->bool)
-                 (((~) :bool->bool)
-                  ((((IN) :num->(num->bool)->bool) (i :num))
-                   ((((..) :num->num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (n :num)))))
-                ((((=) :real->real->bool) ((x :num->real) (i :num)))
-                 ((real_of_num :num->real)
-                  ((NUMERAL :num->num) (_0 :num)))))))) (x :num->real))))))))
-     ((((=) :(num->real)->(num->real)->bool)
-       (\(i :num).
-        ((((COND :bool->real->real->real)
-           ((((/\) :bool->bool->bool)
-             ((((<=) :num->num->bool)
-               ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-              (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-          (((($) :real^N->num->real)
-            (((lambda) :(num->real)->real^N)
-             (\(i :num).
-              ((((COND :bool->real->real->real)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (n :num))))
-                ((x :num->real) (i :num)))
-               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-           (i :num)))
-         ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-      (x :num->real))))) [branch3]
+  forall x.
+      x IN {x | forall i. ~(i IN 1..n) ==> x i = &0}
+      ==> (\i.
+               if 1 <= i /\ i <= n
+               then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                    i
+               else &0) =
+          x [branch3]
   proof
-    (((!) :((num->real)->bool)->bool)
-     (\(x :num->real).
-      ((((==>) :bool->bool->bool)
-        (((!) :(num->bool)->bool)
-         (\(i :num).
-          ((((==>) :bool->bool->bool)
-            (((~) :bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num)))))
-           ((((=) :real->real->bool) ((x :num->real) (i :num)))
-            ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))))
-       ((((=) :(num->real)->(num->real)->bool)
-         (\(i :num).
-          ((((COND :bool->real->real->real)
-             ((((/\) :bool->bool->bool)
-               ((((<=) :num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-            (((($) :real^N->num->real)
-              (((lambda) :(num->real)->real^N)
-               (\(i :num).
-                ((((COND :bool->real->real->real)
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                      (i :num)))
-                    ((((<=) :num->num->bool) (i :num)) (n :num))))
-                  ((x :num->real) (i :num)))
-                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-             (i :num)))
-           ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num))))))
-        (x :num->real))))) [sufficient6]
+    forall x.
+        (forall i. ~(1 <= i /\ i <= n) ==> x i = &0)
+        ==> (\i.
+                 if 1 <= i /\ i <= n
+                 then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                      i
+                 else &0) =
+            x [sufficient6]
     proof
       let x be num->real;
       assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [hyp2];
       now [sufficient8]
         let i be num;
-        thus ((((=) :real->real->bool)
-          ((\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real)
-                (((lambda) :(num->real)->real^N)
-                 (\(i :num).
-                  ((((COND :bool->real->real->real)
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                        (i :num)))
-                      ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    ((x :num->real) (i :num)))
-                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-               (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-           (i :num))) ((x :num->real) (i :num)))
+        thus (\i.
+             if 1 <= i /\ i <= n
+             then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i
+             else &0)
+        i =
+        x i
         proof
-          ((((=) :real->real->bool)
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real)
-                (((lambda) :(num->real)->real^N)
-                 (\(i :num).
-                  ((((COND :bool->real->real->real)
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                        (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    ((x :num->real) (i :num)))
-                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-               (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-           ((x :num->real) (i :num))) [sufficient9]
+          (if 1 <= i /\ i <= n
+           then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i
+           else &0) =
+          x i [sufficient9]
           proof
             cases;
             suppose 1 <= i /\ i <= n [case_hyp3];
               i <= dimindex (:N) [first] by ASM_ARITH_TAC, hyp, case_hyp3;
-              ((((==>) :bool->bool->bool)
-                ((((<=) :num->num->bool) (i :num))
-                 ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-               ((((=) :real->real->bool)
-                 (((($) :real^N->num->real)
-                   (((lambda) :(num->real)->real^N)
-                    (\(i :num).
-                     ((((COND :bool->real->real->real)
-                        ((((/\) :bool->bool->bool)
-                          ((((<=) :num->num->bool)
-                            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                           (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-                       ((x :num->real) (i :num)))
-                      ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-                  (i :num))) ((x :num->real) (i :num)))) [second] by ASM_SIMP_TAC [LAMBDA_BETA], case_hyp3;
-              ((((=) :real->real->bool)
-                (((($) :real^N->num->real)
-                  (((lambda) :(num->real)->real^N)
-                   (\(i :num).
-                    ((((COND :bool->real->real->real)
-                       ((((/\) :bool->bool->bool)
-                         ((((<=) :num->num->bool)
-                           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                          (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-                      ((x :num->real) (i :num)))
-                     ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-                 (i :num))) ((x :num->real) (i :num))) [reduced] by SUBGOAL_THEN `i <= dimindex(:N)` MP_TAC, hyp, hyp2, case_hyp3, first, second;
+              i <= dimindex (:N)
+              ==> ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i = x i [second] by ASM_SIMP_TAC [LAMBDA_BETA], case_hyp3;
+              ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i = x i [reduced] by SUBGOAL_THEN `i <= dimindex(:N)` MP_TAC, hyp, hyp2, case_hyp3, first, second;
             qed by REWRITE_TAC, case_hyp3, reduced;
             suppose ~(1 <= i /\ i <= n) [case_hyp4];
             qed by ASM_SIMP_TAC [], hyp2, case_hyp4;
           end;
         qed by REWRITE_TAC [], sufficient9;
       end;
-      (((!) :(num->bool)->bool)
-       (\(x' :num).
-        ((((=) :real->real->bool)
-          ((\(i :num).
-            ((((COND :bool->real->real->real)
-               ((((/\) :bool->bool->bool)
-                 ((((<=) :num->num->bool)
-                   ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                  (i :num))) ((((<=) :num->num->bool) (i :num)) (n :num))))
-              (((($) :real^N->num->real)
-                (((lambda) :(num->real)->real^N)
-                 (\(i :num).
-                  ((((COND :bool->real->real->real)
-                     ((((/\) :bool->bool->bool)
-                       ((((<=) :num->num->bool)
-                         ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                        (i :num)))
-                      ((((<=) :num->num->bool) (i :num)) (n :num))))
-                    ((x :num->real) (i :num)))
-                   ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-               (i :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))
-           (x' :num))) ((x :num->real) (x' :num))))) [sufficient7] by X_GEN_TAC `i:num`, hyp, hyp2, sufficient8;
+      forall x'.
+          (\i.
+               if 1 <= i /\ i <= n
+               then ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                    i
+               else &0)
+          x' =
+          x x' [sufficient7] by X_GEN_TAC `i:num`, hyp, hyp2, sufficient8;
     qed by GEN_REWRITE_TAC I [FUN_EQ_THM], hyp, hyp2, sufficient7;
   qed by REWRITE_TAC [IN_ELIM_THM; IN_NUMSEG], sufficient6;
   forall (y :real^N).
@@ -2861,29 +2732,10 @@ proof
     let x be num->real;
     assume forall i. ~(1 <= i /\ i <= n) ==> x i = &0 [hyp2];
     assume sum (1..n) (\i. x i pow 2) = &1 [hyp3];
-    thus ((((=) :real->real->bool)
-      (((sum :(num->bool)->(num->real)->real)
-        ((((..) :num->num->num->bool)
-          ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-         ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-       (\(i :num).
-        (((real_pow :real->num->real)
-          (((($) :real^N->num->real)
-            (((lambda) :(num->real)->real^N)
-             (\(i :num).
-              ((((COND :bool->real->real->real)
-                 ((((/\) :bool->bool->bool)
-                   ((((<=) :num->num->bool)
-                     ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                    (i :num)))
-                  ((((<=) :num->num->bool) (i :num)) (n :num))))
-                ((x :num->real) (i :num)))
-               ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-           (i :num)))
-         ((NUMERAL :num->num)
-          ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-     ((real_of_num :num->real)
-      ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))))
+    thus sum (1..dimindex (:N))
+    (\i.
+         ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i pow 2) =
+    &1
     proof
       now [sufficient14]
         let x' be num;
@@ -2899,108 +2751,28 @@ proof
       (forall x.
            (1 <= x /\ x <= dimindex (:N)) /\ ~(1 <= x /\ x <= n)
            ==> &0 pow 2 = &0) [sufficient12] by REWRITE_TAC [LE_REFL], sufficient13;
-      ((((/\) :bool->bool->bool)
-        ((FINITE :(num->bool)->bool)
-         ((((..) :num->num->num->bool)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num))))
-       ((((/\) :bool->bool->bool)
-         ((((SUBSET) :(num->bool)->(num->bool)->bool)
-           ((((..) :num->num->num->bool)
-             ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-        ((((/\) :bool->bool->bool)
-          (((!) :(num->bool)->bool)
-           (\(x' :num).
-            ((((==>) :bool->bool->bool)
-              ((((IN) :num->(num->bool)->bool) (x' :num))
-               ((((..) :num->num->num->bool)
-                 ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                (n :num))))
-             ((((=) :real->real->bool)
-               ((\(i :num).
-                 (((real_pow :real->num->real)
-                   (((($) :real^N->num->real)
-                     (((lambda) :(num->real)->real^N)
-                      (\(i :num).
-                       ((((COND :bool->real->real->real)
-                          ((((/\) :bool->bool->bool)
-                            ((((<=) :num->num->bool)
-                              ((NUMERAL :num->num)
-                               ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                           ((((<=) :num->num->bool) (i :num)) (n :num))))
-                         ((x :num->real) (i :num)))
-                        ((real_of_num :num->real)
-                         ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-                  ((NUMERAL :num->num)
-                   ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-                (x' :num)))
-              ((\(i :num).
-                (((real_pow :real->num->real) ((x :num->real) (i :num)))
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-               (x' :num)))))))
-         (((!) :(num->bool)->bool)
-          (\(x' :num).
-           ((((==>) :bool->bool->bool)
-             ((((/\) :bool->bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x' :num))
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 ((dimindex :(N->bool)->num) (UNIV :N->bool)))))
-              (((~) :bool->bool)
-               ((((IN) :num->(num->bool)->bool) (x' :num))
-                ((((..) :num->num->num->bool)
-                  ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                 (n :num))))))
-            ((((=) :real->real->bool)
-              ((\(i :num).
-                (((real_pow :real->num->real)
-                  (((($) :real^N->num->real)
-                    (((lambda) :(num->real)->real^N)
-                     (\(i :num).
-                      ((((COND :bool->real->real->real)
-                         ((((/\) :bool->bool->bool)
-                           ((((<=) :num->num->bool)
-                             ((NUMERAL :num->num)
-                              ((BIT1 :num->num) (_0 :num)))) (i :num)))
-                          ((((<=) :num->num->bool) (i :num)) (n :num))))
-                        ((x :num->real) (i :num)))
-                       ((real_of_num :num->real)
-                        ((NUMERAL :num->num) (_0 :num))))))) (i :num)))
-                 ((NUMERAL :num->num)
-                  ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))
-               (x' :num)))
-             ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))))) [sufficient11] by ASM_SIMP_TAC [FINITE_NUMSEG; SUBSET_NUMSEG; IN_NUMSEG; LAMBDA_BETA], hyp, fact, hyp2, sufficient12;
-      ((((=) :real->real->bool)
-        (((sum :(num->bool)->(num->real)->real)
-          ((((..) :num->num->num->bool)
-            ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-           ((dimindex :(N->bool)->num) (UNIV :N->bool))))
-         (\(i :num).
-          (((real_pow :real->num->real)
-            (((($) :real^N->num->real)
-              (((lambda) :(num->real)->real^N)
-               (\(i :num).
-                ((((COND :bool->real->real->real)
-                   ((((/\) :bool->bool->bool)
-                     ((((<=) :num->num->bool)
-                       ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num))))
-                      (i :num)))
-                    ((((<=) :num->num->bool) (i :num)) (n :num))))
-                  ((x :num->real) (i :num)))
-                 ((real_of_num :num->real) ((NUMERAL :num->num) (_0 :num)))))))
-             (i :num)))
-           ((NUMERAL :num->num)
-            ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num))))))))
-       (((sum :(num->bool)->(num->real)->real)
-         ((((..) :num->num->num->bool)
-           ((NUMERAL :num->num) ((BIT1 :num->num) (_0 :num)))) (n :num)))
-        (\(i :num).
-         (((real_pow :real->num->real) ((x :num->real) (i :num)))
-          ((NUMERAL :num->num)
-           ((BIT0 :num->num) ((BIT1 :num->num) (_0 :num)))))))) [sufficient10] by MATCH_MP_TAC SUM_EQ_SUPERSET, sufficient11;
+      FINITE (1..n) /\
+      1..n SUBSET 1..dimindex (:N) /\
+      (forall x'.
+           x' IN 1..n
+           ==> (\i.
+                    ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                    i pow
+                    2)
+               x' =
+               (\i. x i pow 2) x') /\
+      (forall x'.
+           x' IN 1..dimindex (:N) /\ ~(x' IN 1..n)
+           ==> (\i.
+                    ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$
+                    i pow
+                    2)
+               x' =
+               &0) [sufficient11] by ASM_SIMP_TAC [FINITE_NUMSEG; SUBSET_NUMSEG; IN_NUMSEG; LAMBDA_BETA], hyp, fact, hyp2, sufficient12;
+      sum (1..dimindex (:N))
+      (\i.
+           ((lambda i. if 1 <= i /\ i <= n then x i else &0) :real^N)$i pow 2) =
+      sum (1..n) (\i. x i pow 2) [sufficient10] by MATCH_MP_TAC SUM_EQ_SUPERSET, sufficient11;
     qed by FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC RAND_CONV [GSYM th]), hyp, fact, hyp2, hyp3, sufficient10;
   end;
   now [second]

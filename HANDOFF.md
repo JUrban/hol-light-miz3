@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 31,311 independently checked proofs across 372 original files and has 328 complete-file receipts. It adds 23 proofs. The original loading contexts returned the rewritten files after checking 810 embedded sequents in `Library/words.ml`, 9 embedded sequents in `EC/excluderoots.ml`. [Download the 31,311-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31311).
+The latest source edition embeds 31,311 independently checked proofs across 372 original files and has 328 complete-file receipts. It adds 0 proofs. The original loading contexts returned the rewritten files after checking 2,443 embedded sequents in `Multivariate/topology.ml`. [Download the 31,311-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31311-topology-binders).
+
+The prior source edition embeds 31,311 independently checked proofs across 372 original files and has 328 complete-file receipts. It adds 23 proofs. The original loading contexts returned the rewritten files after checking 810 embedded sequents in `Library/words.ml`, 9 embedded sequents in `EC/excluderoots.ml`. [Download the 31,311-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31311).
 
 The prior source edition embeds 31,288 independently checked proofs across 371 original files and has 327 complete-file receipts. It adds 341 proofs. The original loading contexts returned the rewritten files after checking 341 embedded sequents in `Autoformalization/fourier_transform.ml`. [Download the 31,288-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-31288).
 
