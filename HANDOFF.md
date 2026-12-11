@@ -4,13 +4,17 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 19,320 proofs across 335 files and has 273 complete-file receipts. The original `Library/grouptheory.ml` loading recipe returned after checking all 1,203 embedded original sequents. This edition adds `GROUP_PRODUCT_MUL`, `GROUP_DIRECT_LIMIT`, `SCHREIER_TRANSVERSAL_LEMMA` and `FOUR_LEMMA_MONO`. [Download the 19,320-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19320).
+The latest source edition embeds 20,909 proofs across 336 files and has 275 complete-file receipts. The original loaders returned all of `Library/ringtheory.ml` and `Multivariate/topology.ml` after matching 1,709 and 787 embedded original sequents, respectively. [Download the 20,909-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-20909).
+
+The 19,320-proof edition checked all 1,203 embedded original sequents in `Library/grouptheory.ml`. It added `GROUP_PRODUCT_MUL`, `GROUP_DIRECT_LIMIT`, `SCHREIER_TRANSVERSAL_LEMMA` and `FOUR_LEMMA_MONO`. [Download the 19,320-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19320).
 
 The 19,316-proof edition added 15 group-theory proofs and a structured proof of `CARD_CYCLIC_SUBGROUP_ORDER`. [Download the 19,316-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19316).
 
 Checkpoint part `native-016.zip` adds 26 native archives with 926 independent proof-text checks from algebra, topology and geometry. These include four group-theory retries and exact-sequent repairs for `RING_SUM_SWAP` and `RING_PRODUCT_SWAP`. It also restores 16 historical runtime modules by SHA-256. The [runtime recovery report](handoff/evidence/runtime-recovery-19316.json) identifies 883 outstanding attempts with their recorded producer runtime restored and records the 18 attempts where the producer manifest or some module bytes are still missing.
 
 Checkpoint part `native-017.zip` adds 18 native archives with 813 independent checks, including the two Sylow lemmas, 302 Quaternions positions and 67 trigonometric evaluation positions. The source-edition ledger records whole-file verification separately.
+
+Checkpoint part `native-018.zip` adds nine native archives with 445 independent checks. The [complete ring inventory](handoff/evidence/ring-inventory.json) accounts for all 2,161 original positions with 2,035 independent proofs, 112 declarations, ten timeouts and four unsupported binding shapes.
 
 The preceding edition adds 45 proofs in `Multivariate/specialtopologies.ml`. The original loading recipe returned the regenerated file after checking all 45 original sequents. [Download the 19,301-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-19301).
 

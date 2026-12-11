@@ -1,0 +1,107 @@
+{
+  "archive_directory": "work/repair-wave-307-progressive-ring-theory/archives",
+  "batch_size": 48,
+  "initial_needs": [
+    "Library/binomial.ml",
+    "Library/pocklington.ml",
+    "Library/card.ml"
+  ],
+  "original_bytes": 1348491,
+  "outstanding": {
+    "@binding:Library/ringtheory.ml:10489:24:RING_LOCALIZATION_NEG:0": {
+      "archive": "8e5272ac6fe2215b6256.zip",
+      "diagnostic": "Failure(\"unrecognized HOL binding pattern\")",
+      "original_sequent_md5": "c5b3628b3439a09ecff4aa98d88a4985",
+      "status": "source_failed"
+    },
+    "@binding:Library/ringtheory.ml:10489:47:RING_LOCALIZATION_ADD:0": {
+      "archive": "8e5272ac6fe2215b6256.zip",
+      "diagnostic": "Failure(\"unrecognized HOL binding pattern\")",
+      "original_sequent_md5": "e4ed2f1d50975882baf89425033cd1df",
+      "status": "source_failed"
+    },
+    "@binding:Library/ringtheory.ml:10489:5:RING_LOCALIZATION:0": {
+      "archive": "8e5272ac6fe2215b6256.zip",
+      "diagnostic": "Failure(\"unrecognized HOL binding pattern\")",
+      "original_sequent_md5": "fbc579178ba81c8a3193ee570cdcd5ca",
+      "status": "source_failed"
+    },
+    "@binding:Library/ringtheory.ml:10490:4:RING_LOCALIZATION_MUL:0": {
+      "archive": "8e5272ac6fe2215b6256.zip",
+      "diagnostic": "Failure(\"unsupported HOL theorem expression: o\")",
+      "original_sequent_md5": "35fda4c35dfa4a557fbf45ac6778cb9b",
+      "status": "source_failed"
+    },
+    "@binding:Library/ringtheory.ml:13844:4:UFD_LOCALIZATION:0": {
+      "archive": "46b81ed60bdd4a943ad2.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "33d1203e7f5399d80bb227aec1b56e92",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:14391:4:EUCLIDEAN_RING_EPIMORPHIC_IMAGE:0": {
+      "archive": "46b81ed60bdd4a943ad2.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "9a699a42b37a24a720c78d4280fe1968",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:19584:4:POLY_EXTEND_MUL:0": {
+      "archive": "49a915b90a8ab6264e1d.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "7ded86963c696d46d8362959721a3502",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:24881:4:POLY_DIVISION_GEN:0": {
+      "archive": "35ab94710e04f9a2bd75.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "7bd9a5f9a17ee1bc8987d14103dc3c86",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:27337:4:UFD_POLY_RING:0": {
+      "archive": "732969b99bb402a23cb3.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "bc3b3bb988974ab5490a137950ca1edc",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:28590:4:EISENSTEIN_IRREDUCIBILITY_GEN:0": {
+      "archive": "732969b99bb402a23cb3.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "b47714ddfde72d2caa76de3c033cc143",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:6453:4:ISOMORPHIC_TO_TRIVIAL_RING:0": {
+      "archive": "be8dd9ae57fe61fc5ecc.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "9808b7cadbb95ec76129b443b25f686e",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:6569:4:ISOMORPHIC_TRANSPORT_OF_RING:0": {
+      "archive": "be8dd9ae57fe61fc5ecc.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "7519eac1bb5b230d9d63c70b3d246981",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:8242:4:RING_DIRECT_LIMIT:0": {
+      "archive": "331ad418abea95ea07a5.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "fedb42a273cbc6f4e346b344c91ac395",
+      "status": "timeout"
+    },
+    "@binding:Library/ringtheory.ml:9858:4:RING_DIVIDES_PRIMEFACTS_INJECTION:0": {
+      "archive": "5d78ab3d812244fadfd9.zip",
+      "diagnostic": "150s",
+      "original_sequent_md5": "d86f298c7b5aff0e7a393379c45175e3",
+      "status": "timeout"
+    }
+  },
+  "parsed_literal_calls": 2065,
+  "proof_workers": 1,
+  "source": "Library/ringtheory.ml",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "source_sha256": "6068758e6b8429205bf9a80d62eea612627dda2c665675d564b717db84c06f81",
+  "status_counts": {
+    "checked": 2035,
+    "declaration": 112,
+    "source_failed": 4,
+    "timeout": 10
+  }
+}

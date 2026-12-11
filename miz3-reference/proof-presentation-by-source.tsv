@@ -184,7 +184,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	907	42	37	556	353	191418
+Library/ringtheory.ml	1709	113	105	3168	576	785550
 Library/rstc.ml	119	2	1	30	130	15590
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798
@@ -221,6 +221,7 @@ Multivariate/metric.ml	414	29	26	612	607	81366
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
+Multivariate/topology.ml	787	49	32	867	295	70333
 Multivariate/vectors.ml	1166	718	348	4169	1060	154446
 Ntrie/ntrie.ml	13	11	3	33	2721	8492
 Permutation/morelist.ml	28	25	21	114	3473	12439

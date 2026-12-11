@@ -1,0 +1,27 @@
+{
+  "tag": "miz3-migration-20909",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 20909,
+  "files_with_proofs": 336,
+  "complete_file_receipts": 275,
+  "positions_with_original_inventory": 19840,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 31925969,
+      "sha256": "51447ebf238e0488fe120d7e24ce3c18d698f7def6267d9e70ed74db0a402db0"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 106228964,
+      "sha256": "f15eeb19c82d55df99e5f8ee393f841be8ddc1285340c7ae2e5f5f95eb3e29ea"
+    },
+    "hol-light-miz3-original-file-coverage-20909.csv": {
+      "bytes": 78628,
+      "sha256": "97d290f20afb17b928096c66046c16a481a1e07251a236e80fd15379333cd786"
+    }
+  }
+}
