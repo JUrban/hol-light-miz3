@@ -31,6 +31,28 @@ def optional(archive, member):
     return table(archive, member) if member in archive.NameToInfo else ()
 
 
+def parser_source_role(source, file, scan):
+    if scan['parser_status'] != 'parse issue':
+        return None
+    if file.startswith('pa_j/pa_j_') or file == 'Mizarlight/pa_f.ml':
+        role = 'OCaml grammar extension'
+        markers = (b'open Pcaml;', b'\nEXTEND\n')
+    elif file == 'RichterHilbertAxiomGeometry/thmFontHilbertAxiom.ml':
+        role = 'Miz3 command and theorem template'
+        markers = (b'ocaml\n', b'Theorem/Proof templates:\n', b'let  = theorem `;')
+    else:
+        return None
+    member = 'hol-light/' + file
+    contents = source.read(member)
+    if sha256(contents).hexdigest() != scan['original_sha256']:
+        raise ValueError(f'Source role evidence must use the original bytes in {file}')
+    witnesses = []
+    for marker in markers:
+        start = contents.index(marker)
+        witnesses.append(dict(original_range=[start, start + len(marker)], text=marker.decode()))
+    return dict(role=role, source_member=member, witnesses=witnesses)
+
+
 def archived_generator(source, corpus, member, pin, coverage, retained_calls, state):
     record = json.loads(source.read(member))
     file = record['file']
@@ -152,6 +174,7 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Retained proof call count disagrees for {file}')
         yield dict(source_commit=pin, file=file, coverage=counts, inventory=native[file],
                    proof_presentation=presentations.get(file), parser=scan,
+                   parser_source_role=parser_source_role(source, file, scan),
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],

@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 26,177 independently checked proofs across 359 original files and has 305 complete-file receipts. The original ring theory loader matched all 2,062 embedded sequents, including eleven additional local proofs. The remaining literal proof call is inside the runtime generator `MONOMIAL_RULE`; the evidence index links it to the original source and loader transcript. [Download the 26,177-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26177).
+The latest source edition embeds 26,238 independently checked proofs across 360 original files and has 306 complete-file receipts. The original loader for `Examples/padics.ml` matched all 61 embedded sequents and returned the complete file. The evidence index records source excerpts and byte ranges for 16 OCaml grammar extensions and one Miz3 template that the HOL proof-call scanner cannot parse. [Download the 26,238-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26238).
+
+The 26,177-proof source edition embeds 26,177 independently checked proofs across 359 original files and has 305 complete-file receipts. The original ring theory loader matched all 2,062 embedded sequents, including eleven additional local proofs. The remaining literal proof call is inside the runtime generator `MONOMIAL_RULE`; the evidence index links it to the original source and loader transcript. [Download the 26,177-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26177).
 
 The 26,166-proof source edition embeds 26,166 independently checked proofs across 359 original files and has 305 complete-file receipts. The original loader for `Library/fieldtheory.ml` matched all 341 embedded sequents and returned the complete file. It retains `FINITELY_GENERATED_EXTENSION_TRANS_EQ` and its two local proofs after the outer proof timed out at 180 seconds. [Download the 26,166-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-26166).
 

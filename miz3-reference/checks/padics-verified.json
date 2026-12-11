@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Examples/padics.ml": "ea9a32ee0f33a6ed48a5caf854585eba3537789f427cd500943e0516898996c0"
+  },
+  "loads": [
+    "Examples/padics.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}
