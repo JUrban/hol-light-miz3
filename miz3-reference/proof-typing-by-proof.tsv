@@ -165,6 +165,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:15071:4:STARLIKE_COMPACT_
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4401:4:INFIN_HD_POS_LEM:0	5071	33
 Rqe/work_thms.ml	@binding:Rqe/work_thms.ml:4643:4:INFIN_HD_NEG_LEM:0	5071	33
 Examples/lucas_lehmer.ml	@binding:Examples/lucas_lehmer.ml:81:4:LUCAS_LEHMER:0	5067	45
+100/minkowski.ml	@binding:100/minkowski.ml:69:4:BLICHFELDT:0	5049	52
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2487:4:HADAMARD_INEQUALITY_ROW:0	5011	70
 Library/calc_real.ml	@binding:Library/calc_real.ml:191:4:REALCALC_INV_LEMMA:0	4994	28
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:18601:4:VECTOR_VARIATION_COMPOSE_INCREASING:0	4989	34
@@ -5019,6 +5020,7 @@ Model/modelset.ml	@binding:Model/modelset.ml:741:4:ABSTRACT_IN_FUNSPACE:0	131	10
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:1201:4:IRRATIONAL_BETWEEN:0	131	11
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:929:4:HOMEOMORPHIC_MAPS_EUCLIDEAN_SPACE_EUCLIDEAN:0	131	15
 100/birthday.ml	@binding:100/birthday.ml:167:4:HAS_SIZE_DIFF:0	130	6
+100/minkowski.ml	@binding:100/minkowski.ml:11:4:LEMMA:0	130	24
 100/quartic.ml	@binding:100/quartic.ml:104:4:QUARTIC_1:0	130	16
 Arithmetic/fol.ml	@binding:Arithmetic/fol.ml:540:4:HOLDS_QSUBST:0	130	16
 Formal_ineqs/taylor/theory/taylor_interval-compiled.hl	@binding:Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:468:4:Taylor_interval.derivative_compose_abs_neg:0	130	10
@@ -7015,6 +7017,7 @@ Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:5616:4:DIM_EQ_SPAN:0	51
 Multivariate/vectors.ml	@binding:Multivariate/vectors.ml:6226:4:LINEAR_SURJECTIVE_RIGHT_INVERSE_EQ:0	51	6
 RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	@binding:RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml:368:4:FlatNormal_THM:0	51	10
 ind_defs.ml	@binding:ind_defs.ml:37:12:__miz3_local_1838:0	51	5
+100/minkowski.ml	@binding:100/minkowski.ml:246:4:MINKOWSKI_COMPACT:0	50	3
 Autoformalization/carleson.ml	@binding:Autoformalization/carleson.ml:53255:4:GHHAT_INTERVAL_LIMIT:0	50	25
 Complex/complex_transc.ml	@binding:Complex/complex_transc.ml:314:4:CLOG_MUL:0	50	13
 Examples/combin.ml	@binding:Examples/combin.ml:117:4:Kxy_PREDN:0	50	7
@@ -11983,6 +11986,7 @@ theorems.ml	@binding:theorems.ml:337:4:LEFT_FORALL_IMP_THM:0	10	3
 100/desargues.ml	@binding:100/desargues.ml:66:4:DIRECTION_AXIOM_3:0	9	1
 100/four_squares.ml	@binding:100/four_squares.ml:17:4:INVOLUTION_IMAGE:0	9	4
 100/liouville.ml	@binding:100/liouville.ml:22:4:REAL_INTEGER_EQ_0:0	9	5
+100/minkowski.ml	@binding:100/minkowski.ml:184:4:MINKOWSKI:0	9	2
 100/pascal.ml	@binding:100/pascal.ml:66:4:DIRECTION_AXIOM_3:0	9	1
 100/pick.ml	@binding:100/pick.ml:148:4:FINITE_BOUNDED_INTEGER_POINTS:0	9	2
 100/piseries.ml	@binding:100/piseries.ml:2699:4:EULER_HARMONIC_SUM:0	9	6
@@ -18346,6 +18350,7 @@ wf.ml	@binding:wf.ml:226:4:WF_LEX:0	2	2
 100/four_squares.ml	@binding:100/four_squares.ml:443:4:REAL_NUM_ROUND:0	1	1
 100/four_squares.ml	@binding:100/four_squares.ml:889:4:LAGRANGE_NUM:0	1	1
 100/fta.ml	@binding:100/fta.ml:92:4:FTA:0	1	1
+100/heron.ml	@binding:100/heron.ml:26:4:HERON:0	1	1
 100/leibniz.ml	@binding:100/leibniz.ml:48:4:SUMMABLE_ALTERNATING:0	1	1
 100/pascal.ml	@binding:100/pascal.ml:11:4:NORMAL_EXISTS:0	1	1
 100/perfect.ml	@binding:100/perfect.ml:86:4:SIGMA_0:0	1	1

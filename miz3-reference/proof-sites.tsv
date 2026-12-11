@@ -844,7 +844,7 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/green.ml	230145	232327	GREEN_AREA_ALT	original call retained		fb26886288f47c0a4f245100e09f5326ddf7174e64dccdbadde59509e590c60a
 100/green.ml	232592	237590	GREEN_AREA_ABS	original call retained		94d47d9683e0e051e76ffca4283f110a1c131d3ccce459645cafd831b88042fc
 100/green.ml	237699	242707	GREEN_AREA_ABS_ALT	original call retained		0b5e3a8f5ee7b70223592cc5381296488f12088ac50236ca0657f2cf7684c544
-100/heron.ml	1139	1836	HERON	original call retained		76daa1b8b05bce228a03e4a54e985ff56d985f65cba682ec13a49e5ddfe9744e
+100/heron.ml	1139	1836	HERON	checked call	@binding:100/heron.ml:26:4:HERON:0	76daa1b8b05bce228a03e4a54e985ff56d985f65cba682ec13a49e5ddfe9744e
 100/inclusion_exclusion.ml	509	805	SUBSET_INSERT_EXISTS	checked call	@binding:100/inclusion_exclusion.ml:9:4:SUBSET_INSERT_EXISTS:0	6387bb38c94c50eb76da4f50ae50a6180cb5b9e3810720e338d865a0e60abadd
 100/inclusion_exclusion.ml	839	1056	FINITE_SUBSETS_RESTRICT	checked call	@binding:100/inclusion_exclusion.ml:16:4:FINITE_SUBSETS_RESTRICT:0	83f59797f642710b3c1dcbc0f911a69d98297028d332119af2a85299a73f809e
 100/inclusion_exclusion.ml	1511	7347	INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED	checked call	@binding:100/inclusion_exclusion.ml:28:4:INCLUSION_EXCLUSION_REAL_RESTRICTED_INDEXED:0	fa64b5f635d77702a92857bbd9619df6c4264d91ccbdbd48d1b78d4c5225f6dd
@@ -963,10 +963,10 @@ file	original_start	original_end	enclosing_bindings	placement	selectors	original
 100/liouville.ml	16150	16416	LIOUVILLE_PSUM_LT	checked call	@binding:100/liouville.ml:327:4:LIOUVILLE_PSUM_LT:0	7166fe1ce35818af56ebad84d908ed18b8cd4910e4db19b5daa8ddc5d4311644
 100/liouville.ml	16445	17058	LIOVILLE_PSUM_DIFF	checked call	@binding:100/liouville.ml:333:4:LIOVILLE_PSUM_DIFF:0	229c89bb2b8f32afcc32c4d6cab4d27d1d34cbb19c59082fb2986ea229021760
 100/liouville.ml	17334	20195	TRANSCENDENTAL_LIOUVILLE	checked call	@binding:100/liouville.ml:351:4:TRANSCENDENTAL_LIOUVILLE:0	b115c83bc3e14fd60acc2947d5c422f269c31339994cdaa72d6ebdcd2683313e
-100/minkowski.ml	529	3093	LEMMA	original call retained		4b87570fea0fba1299caf8c6c95645464473e9ed532887aa5b5c4f51859b3d6d
-100/minkowski.ml	3355	8973	BLICHFELDT	original call retained		80a27d357fd48851b0343751acfd75d2278f52eed2ea9dae54ee97b5c0e2d23c
-100/minkowski.ml	9234	11913	MINKOWSKI	original call retained		080ea2ba9abd3cb0db4a1870f8f1390ecda0ab7a2fa2d0f62ba4eb4560334d0a
-100/minkowski.ml	12182	16283	MINKOWSKI_COMPACT	original call retained		64872435f826ee23363fd6be3d03d5fcf2dedf54ad909bb4354f63a230d1259b
+100/minkowski.ml	529	3093	LEMMA	checked call	@binding:100/minkowski.ml:11:4:LEMMA:0	4b87570fea0fba1299caf8c6c95645464473e9ed532887aa5b5c4f51859b3d6d
+100/minkowski.ml	3355	8973	BLICHFELDT	checked call	@binding:100/minkowski.ml:69:4:BLICHFELDT:0	80a27d357fd48851b0343751acfd75d2278f52eed2ea9dae54ee97b5c0e2d23c
+100/minkowski.ml	9234	11913	MINKOWSKI	checked call	@binding:100/minkowski.ml:184:4:MINKOWSKI:0	080ea2ba9abd3cb0db4a1870f8f1390ecda0ab7a2fa2d0f62ba4eb4560334d0a
+100/minkowski.ml	12182	16283	MINKOWSKI_COMPACT	checked call	@binding:100/minkowski.ml:246:4:MINKOWSKI_COMPACT:0	64872435f826ee23363fd6be3d03d5fcf2dedf54ad909bb4354f63a230d1259b
 100/morley.ml	648	1096	REFLECT2D_COMPOSE	original call retained		3141c87784ca13c9441d0a785654ab2588db188679a03e56ce13186c1a910f1c
 100/morley.ml	1797	2317	REFLECT_ACROSS_COMPOSE	original call retained		68dcce620e4cccf3382fe4e418cf599099ec062532bb96797babfe4ca7653a6f
 100/morley.ml	2356	2734	REFLECT_ACROSS_COMPOSE_ANGLE	original call retained		52b542a728c6345ba4aca2c713a6dd8c1229b306967b3bc2ba3efbce94f5eb56

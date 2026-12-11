@@ -126,6 +126,7 @@ Functionspaces/cfunspace.ml	309	5361	100
 Library/frag.ml	39	5355	61
 Multivariate/clifford.ml	64	5343	80
 100/leibniz.ml	10	5293	38
+100/minkowski.ml	4	5238	59
 Unity/mk_state_logic.ml	114	5230	29
 Examples/lucas_lehmer.ml	18	5080	45
 wf.ml	29	5006	47
@@ -336,6 +337,7 @@ Tutorial/Custom_tactics.ml	3	3	1
 100/ptolemy.ml	3	2	1
 Examples/borsuk.ml	1	2	1
 100/cubic.ml	4	1	1
+100/heron.ml	1	1	1
 Formal_ineqs/lib/ipow.hl	58	1	1
 Rqe/condense_thms.ml	6	1	1
 Rqe/list_rewrites.ml	1	1	1
@@ -349,11 +351,9 @@ bool.ml	1	1	1
 100/dirichlet.ml	0	0	0
 100/fourier.ml	0	0	0
 100/green.ml	0	0	0
-100/heron.ml	0	0	0
 100/independence.ml	0	0	0
 100/isoperimetric.ml	0	0	0
 100/isosceles.ml	0	0	0
-100/minkowski.ml	0	0	0
 100/morley.ml	0	0	0
 100/platonic.ml	0	0	0
 100/pnt.ml	0	0	0

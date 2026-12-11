@@ -25,12 +25,14 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/friendship.ml	20	18	14	578	5417	168513
 100/fta.ml	9	8	4	112	2951	85278
 100/gcd.ml	3	1	1	11	166	9070
+100/heron.ml	1	0	0	0	6445	6445
 100/inclusion_exclusion.ml	15	14	13	208	10442	320428
 100/konigsberg.ml	8	7	4	95	2785	97093
 100/lagrange.ml	2	2	1	183	1664	217180
 100/leibniz.ml	10	2	2	115	2059	168401
 100/lhopital.ml	3	3	3	123	92714	109041
 100/liouville.ml	19	18	16	279	10353	58918
+100/minkowski.ml	4	1	1	96	14159	168730
 100/pascal.ml	44	8	1	78	315	693317
 100/perfect.ml	16	14	13	199	3490	43009
 100/pick.ml	40	5	5	455	4652	896930

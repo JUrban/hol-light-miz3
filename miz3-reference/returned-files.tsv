@@ -11,6 +11,8 @@ file	run	load_files	released_sha256	run_status
 100/feuerbach.ml	extension-feuerbach-inline	100/feuerbach.ml	e751e02640891b0fcb36bb1d3c70f726c877ca6bdc38d1ec76b38798907953ea	completed
 100/friendship.ml	extension-friendship-visible-edition-inline	100/friendship.ml	80012c81d88f7a38b0df5392a72dce477c61fcdd5fccc1ac97c301398d67761a	completed
 100/fta.ml	extension-fta-inline	100/fta.ml	a34a790e483cfe7b641549de6da6cb3df21fc893e0d80a444b73771a50a7fac4	completed
+100/heron.ml	extension-heron-inline	100/heron.ml	b07a907254b86410ea706e469e86917fa93f50a25777bed43148bf9895071617	completed
+100/minkowski.ml	extension-minkowski-inline	100/minkowski.ml	e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913	completed
 100/pascal.ml	extension-pascal-inline	100/pascal.ml	fcc9f80873327af03dd068799bdeb1f9e2595227f16b219b9d1441e1ea921895	completed
 100/pick.ml	extension-pick-inline	100/pick.ml	24a6e281fbd32294236b84b6059efa8ce003dbc2d8868201a62b36ac178b5604	completed
 100/polyhedron.ml	extension-polyhedron-inline	100/polyhedron.ml	57b704fa05f8b37652880f6ddf4145e3f1ec9d86b27651c168ae8b239aec6a55	completed

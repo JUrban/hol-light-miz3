@@ -148,8 +148,8 @@ Multivariate/cvectors	selected bindings checked	Multivariate/cvectors.ml	runs/cv
 Quaternions/make	selected bindings checked	Quaternions/make.ml	runs/quaternions/1281530de4b439e6b1bf/
 Geometric_Algebra/make	pending	Geometric_Algebra/make.ml	
 100/cubedissection	pending	100/cubedissection.ml	
-100/heron	pending	100/heron.ml	
-100/minkowski	pending	100/minkowski.ml	
+100/heron	selected bindings checked	100/heron.ml	runs/geometry-measure/55a0a7b2adb5d03a3fe1/
+100/minkowski	selected bindings checked	100/minkowski.ml	runs/geometry-measure/f535b1d5c48adb36b40b/
 100/ptolemy	selected bindings checked	100/ptolemy.ml	runs/inputs/2e6d8e450ce1c09370aa/
 Examples/complexpolygon	selected bindings checked	Examples/complexpolygon.ml	runs/inputs/12b1df8dab2adf79c7cd/
 100/cosine	selected bindings checked	100/cosine.ml	runs/inputs/38d8335c6f83a172f961/
@@ -159,7 +159,7 @@ Examples/mangoldt	pending	Examples/mangoldt.ml
 Multivariate/make	pending	Multivariate/make.ml	
 Autoformalization/three_squares	pending	Autoformalization/three_squares.ml	
 Examples/vitali	selected bindings checked	Examples/vitali.ml	runs/repair-wave-213-shared-realanalysis/686176803b4e4c788edb/
-100/circle	selected bindings checked	100/circle.ml	runs/circle-archives/0167877ea04d3de85789/
+100/circle	selected bindings checked	100/circle.ml	runs/circle-archives/0167877ea04d3de85789/|runs/geometry-measure/0167877ea04d3de85789/
 Examples/digit_serial_methods	selected bindings checked	Examples/digit_serial_methods.ml	runs/repair-wave-213-shared-realanalysis/72dfb32c3f6d7b34c437/|runs/repair-wave-264-parameterized-theorem-rules/23f4b4494448b24359a7/
 100/descartes	selected bindings partial	100/descartes.ml	runs/repair-wave-213-shared-realanalysis/138a28988b712f1738fc/
 Multivariate/geom	selected bindings partial	Multivariate/geom.ml	runs/repair-wave-264-parameterized-theorem-rules/b66a354765c31c6e69bc/

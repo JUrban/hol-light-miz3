@@ -1,0 +1,10 @@
+{
+  "files": {
+    "100/minkowski.ml": "e46c2ae67eca7adb07950d127965922966dfc8ec25b53acd7f1424cd002a0913"
+  },
+  "loads": [
+    "100/minkowski.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/measure.ml"
+}

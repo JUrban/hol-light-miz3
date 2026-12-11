@@ -1,0 +1,22 @@
+{
+  "archive": "jordan-refinement-retries/archives/3adcba940375a114fd0d.zip",
+  "archive_sha256": "30df78e4d682d33b7236ff3de4a3b4fff31cfc1a8f65f7c6027f9561c456e3b9",
+  "corpus_transcript": "runs/jordan-refinement-retries/3adcba940375a114fd0d/original.log",
+  "enclosing_binding": "GCD_CONV",
+  "file": "Jordan/num_ext_gcd.ml",
+  "literal_call": "prove(parse_term(\"GCD \"^(string_of_num a)^\" \"^(string_of_num b)^\" = \"^\n                (string_of_num g)),\n                (MATCH_MP_TAC gcd_certificate)\n                THEN (EXISTS_TAC (mk_numeral r1))\n                THEN (EXISTS_TAC (mk_numeral s1))\n                THEN (EXISTS_TAC (mk_numeral r1'))\n                THEN (EXISTS_TAC (mk_numeral s1'))\n                THEN (EXISTS_TAC (mk_numeral a'))\n                THEN (EXISTS_TAC (mk_numeral b'))\n                THEN (ARITH_TAC))",
+  "ordinary_signature": "val GCD_CONV : term -> term -> thm = <fun>",
+  "original_range": [
+    5944,
+    6433
+  ],
+  "original_sha256": "0ec50360f5036742f19ee90b0ea35fbf11d03329bf1b89bbd2372e6df7afc00b",
+  "reproduction_phrases": [
+    "needs \"Jordan/make.ml\";;",
+    "GCD_CONV `66` `144`;;"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "transcript_line": 3876,
+  "transcript_member": "original.log",
+  "transcript_sha256": "e068146c5bdac3c43599c71cf66402b0a2ae2586c5862455bbcc952eb069cfea"
+}

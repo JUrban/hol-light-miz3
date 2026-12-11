@@ -1123,6 +1123,7 @@ Complex/cpoly.ml	@binding:Complex/cpoly.ml:879:4:POLY_ROOTS_FINITE_SET:0	15	16	4
 Library/poly.ml	@binding:Library/poly.ml:1185:4:POLY_ROOTS_FINITE_SET:0	15	15	4
 Arithmetic/tarski.ml	@binding:Arithmetic/tarski.ml:304:4:HOLDS_FIXPOINT:0	14	111	1
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:6766:4:POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT:0	14	102	222
+100/minkowski.ml	@binding:100/minkowski.ml:11:4:LEMMA:0	14	95	100
 Library/words.ml	@binding:Library/words.ml:5435:4:WORD_MUL_EXPAND_ALT:0	14	68	84
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:1835:4:LEADSTO_cor12:0	14	65	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23958:4:RECTIFIABLE_PATH_SUBPATH_EQ:0	14	62	73
@@ -1212,6 +1213,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4537:4:AFF_DIM_EQ_AFFINE_
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:634:4:LEADSTO_thm12:0	12	33	1
 Logic/linear.ml	@binding:Logic/linear.ml:551:4:ALL2_BUTLAST:0	12	32	10
 100/circle.ml	@binding:100/circle.ml:12:4:AREA_UNIT_CBALL:0	12	31	3
+100/minkowski.ml	@binding:100/minkowski.ml:69:4:BLICHFELDT:0	12	31	1455
 Library/fieldtheory.ml	@binding:Library/fieldtheory.ml:4716:4:ALGEBRAICALLY_INDEPENDENT_TRANS:0	12	31	127
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:192:4:COMP_ENSURES_cor0:0	12	31	1
 Unity/mk_comp_unity.ml	@binding:Unity/mk_comp_unity.ml:208:4:COMP_ENSURES_cor1:0	12	31	1
@@ -1886,6 +1888,7 @@ Library/grouptheory.ml	@binding:Library/grouptheory.ml:5207:4:GROUP_ACTIONS_EQ_O
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6439:4:COMPACT_IN_ABSOLUTE:0	0	51	
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2966:4:ORTHOGONAL_TRANSFORMATION_1_GEN:0	0	48	
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:30361:4:TOTALLY_BOUNDED_IN_PROD_METRIC:0	0	48	
+100/minkowski.ml	@binding:100/minkowski.ml:246:4:MINKOWSKI_COMPACT:0	0	47	
 Library/grouptheory.ml	@binding:Library/grouptheory.ml:3596:4:GROUP_ISOMORPHISMS_CONJUGATION:0	0	47	
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:19527:4:CARD_EQ_FUNDAMENTAL_GROUPS_BASEPOINTS:0	0	47	
 Library/ringtheory.ml	@binding:Library/ringtheory.ml:4135:4:RING_IDEAL_QUOTIENT_RMUL:0	0	46	
