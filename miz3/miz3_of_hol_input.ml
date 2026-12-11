@@ -1475,7 +1475,7 @@ module Miz3_hol_input = struct
     | head,_ when Miz3_source_expression.rule head -> rule "rule" rhs
     | _ when List.mem (fst (arguments (result_body rhs) []))
         ["INT_OF_REAL_THM";"MATCH_MP";"GSYM";"REWRITE_RULE";"ITAUT";"TAUT";"INT_ARITH";"HAS_SIZE_DIMINDEX_RULE";
-         "EQ_MP";"SPEC";"SPECL";"ISPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
+         "EQ_MP";"SPEC";"SPECL";"ISPEC";"ISPECL";"DISCH_ALL";"MK_ABS";"SYM";"GENL";"end_itlist";"CONJUNCT1";"CONJUNCT2";"CONV_RULE";"SPEC_ALL";
          "distinctness";"injectivity";"cases";"prove_cases_thm";"prove_constructors_distinct";"prove_constructors_injective";"derive_strong_induction";"PROVER9";"HOL_RULE";"MTAUT";"PRED_TAUT";"compute_year_doomsday";"compute_cumdays";"CONJ";"GEN_ALL";"ARITH_RULE";"REAL_ARITH"] -> rule "rule" rhs
     | _,[] when b.layout=Single &&
         (match body.pexp_desc with Pexp_ident _ -> true | _ -> false) ->

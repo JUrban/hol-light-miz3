@@ -37,7 +37,7 @@ module Miz3_readable = struct
       if accepts candidate then rest,shorter candidate best else kept,best)
       (vs,ordinary) (List.rev vs) in best
   let let_groups groups = List.map (fun vs ->
-    "let " ^ String.concat " " (List.map name vs) ^ " be " ^
+    "let " ^ String.concat " " (List.map miz3_declaration_name vs) ^ " be " ^
     string_of_type(type_of(List.hd vs)) ^ ";") groups
 
   (* Each let consumes the next universal quantifier in the thesis. Group
@@ -250,7 +250,7 @@ module Miz3_readable = struct
         let a,ws=tryfind match_fact new_facts in
         let l=label "given_fact" in
         let start=if ws=[] then "" else "consider " ^
-          String.concat " " (List.map name ws) ^ " such that " in
+          String.concat " " (List.map miz3_declaration_name ws) ^ " such that " in
         (lines@[start ^ claim a ^ " [" ^ l ^ "] by MESON_TAC, " ^ given_label ^ ";"],
          (a,l)::c,ws@used,a::facts) in
       let lines,c,used,facts=List.fold_left choose ([premise],c,[],[]) (conjuncts given) in
@@ -422,7 +422,7 @@ module Miz3_readable = struct
             if not(aconv w (vsubst [rhs,v] (snd cg))) then unsupported ();
             let def=label "definition" and fold=label "fold" in
             let implicit=match implicit_sets with Some used -> used:=true; true | None -> false in
-            let set="set " ^ name v ^ " = " ^ claim rhs ^ (if implicit then ";" else " [" ^ def ^ "];") in
+            let set="set " ^ miz3_declaration_name v ^ " = " ^ claim rhs ^ (if implicit then ";" else " [" ^ def ^ "];") in
             let folded_fact=claim folded ^ " [" ^ fold ^ (if implicit then "] by REFL_TAC;" else "] by SYM, " ^ def ^ ";") in
             let derive (lines,inner) fact =
               if List.exists (fun (t,_) -> aconv t fact) inner then lines,inner else
@@ -672,7 +672,7 @@ module Miz3_readable = struct
     let head=header(snd g) in
     let source=assertion head (lines,last) in
     let params=List.concat_map (fun vs ->
-      ["parameter " ^ String.concat " " (List.map name vs) ^ " be " ^
+      ["parameter " ^ String.concat " " (List.map miz3_declaration_name vs) ^ " be " ^
        string_of_type(type_of(List.hd vs)) ^ ";"]) (miz3_group_vars(frees(snd g))) in
     String.concat "\n" (params@source) ^ "\n"
   let generate tree = render None tree

@@ -165,11 +165,20 @@ let unident' s =
     then ["",Resword "(",""; "",Ident s,""; "",Resword ")",""]
     else ["",Ident s,""];;
 
+let miz3_declaration_name v =
+  let name=fst(dest_var v) in
+  if mem name mizar_words then "(" ^ name ^ ")" else name;;
+
 (* The same keyword introduces a Miz3 variable or a HOL let-expression.
    Only the former has the grammar "let <names> be <type>". Preserve the
    HOL token until the HOL parser receives the term. *)
 let lex2 s =
-  let rec declaration names = function
+  let unreserve = function
+    | ((_,Resword "(",_) as left)::(x,Resword word,y)::
+      ((_,Resword ")",_) as right)::rest when mem word mizar_words ->
+        left::(x,Ident word,y)::right::rest
+    | toks -> toks in
+  let rec declaration names toks = match unreserve toks with
     | ((_,Resword "be",_) as be)::rest when names<>[] -> Some(List.rev names,be,rest)
     | ((_,Ident _,_) as tok)::rest -> declaration (tok::names) rest
     | ((_,Resword "(",_) as left)::((_,Ident _,_) as op)::
@@ -177,7 +186,7 @@ let lex2 s =
     | (x,Resword w,y)::rest when mem w mizar_words ->
         declaration ((x,Ident w,y)::names) rest
     | _ -> None in
-  let rec mark = function
+  let rec mark toks = match unreserve toks with
     | ((_,Ident "parameter",_) as tok)::rest ->
         (match declaration [] rest with
          | Some(names,be,more) -> tok::(names @ (be::mark more))
@@ -1238,7 +1247,7 @@ let string_of_term1,miz3_compact_term1 =
 let string_of_type1 = print_to_string1 pp_print_type;;
 
 let string_of_substep prefix substep =
-  let string_of_vars tl = implode (map (fun v -> " "^fst (dest_var v)) tl) in
+  let string_of_vars tl = implode (map (fun v -> " "^miz3_declaration_name v) tl) in
   let string_of_labs l = implode (map (fun s -> " ["^s^"]") l) in
   let print_claim indent tm =
     let text=miz3_compact_term1 prefix indent tm in

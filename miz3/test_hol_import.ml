@@ -3,6 +3,7 @@ needs "miz3/miz3_of_hol_input.ml";;
 needs "miz3/miz3_hol_recheck.ml";;
 
 let miz3_numeric_ring_source = NUM_RING `!n:num. (n+1) EXP 2 = n EXP 2 + 2*n + 1`;;
+let miz3_specialized_subset = ISPEC `(:num)` SUBSET_REFL;;
 let miz3_test_note tm rules =
   SUBGOAL_THEN tm ASSUME_TAC THENL [MESON_TAC rules; ALL_TAC];;
 let miz3_test_derive tm rules =
@@ -332,6 +333,14 @@ let test_miz3_hol_import () =
     (thm_of_string "let (**) be A->A->A; thus (**) = (**) by REFL_TAC;");
   exact "parenthesized operator in a Miz3 parameter" (REFL op)
     (thm_of_string "parameter (**) be A->A->A; (**) = (**) by REFL_TAC;");
+  let keyword=mk_var("be",`:num`) in
+  let declaration=string_of_substep "" (Let [keyword]) in
+  if not(contains declaration "let (be) be num;") then
+    failwith ("ambiguous declaration of a Miz3 keyword: " ^ declaration);
+  exact "parenthesized keyword in a Miz3 declaration" (GEN keyword (REFL keyword))
+    (thm_of_string (declaration ^ "thus (be) = (be) by REFL_TAC;"));
+  exact "parenthesized keyword in a Miz3 parameter" (REFL keyword)
+    (thm_of_string "parameter (be) be num; (be) = (be) by REFL_TAC;");
   let ty=mk_vartype "?92037" in
   let reserved=mk_var("set",ty) in
   let both=mk_forall(reserved,mk_eq(reserved,reserved)) in
@@ -666,6 +675,7 @@ qed by REWRITE_TAC [SUBSET; IN_INTERS], sufficient;|} in
     ["miz3_conjunction_fold",miz3_conjunction_fold;
      "miz3_local_conjunction_fold",miz3_local_conjunction_fold;
      "miz3_normalized_left",miz3_normalized_left;
+     "miz3_specialized_subset",miz3_specialized_subset;
      "miz3_normalized_right",miz3_normalized_right;
      "miz3_vacuous_projection",miz3_vacuous_projection;
      "miz3_ground_projection",miz3_ground_projection];
