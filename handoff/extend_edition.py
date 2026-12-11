@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Extend an audited source edition with whole-file-checked source candidates."""
+import argparse
+from collections import defaultdict
+import gzip
+from hashlib import md5, sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import shutil
+import sys
+from zipfile import ZIP_DEFLATED, ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'miz3'))
+from audit_edition import audit
+from index_remaining_files import evidence_rows, selector_file
+from package_hol_miz3_corpus import pack
+from release_miz3_sources import release
+from restore_source_receipts import REFERENCE, restore
+
+
+SOURCE = 'hol-light-miz3-source-release.zip'
+CORPUS = 'hol-light-miz3-checked-corpus.zip'
+
+
+def correspondence(data):
+    by_file = defaultdict(list)
+    for line in data.splitlines():
+        row = json.loads(line)
+        by_file[row['file']].append(row)
+    return by_file
+
+
+def proof_keys(rows):
+    return {row['selector'] for row in rows}
+
+
+def read_sequents(data):
+    with ZipFile(BytesIO(data)) as archive:
+        return {name: archive.read(name) for name in archive.namelist()}
+
+
+def store_file(tree, file, data):
+    destination = tree / file
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(data)
+
+
+def update_prerequisites(reference, generated, selectors):
+    old = reference / 'prerequisites'
+    new = generated / 'miz3-reference' / 'prerequisites'
+    by_binding = old / 'by-binding.tsv'
+    table = [line for line in by_binding.read_text().splitlines() if line.split('\t', 1)[0] not in selectors]
+    needed = set()
+    for line in (new / 'by-binding.tsv').read_text().splitlines():
+        selector, *dependencies = line.split('\t')
+        if selector in selectors:
+            table.append(line)
+            needed.update(dependencies)
+    order_file = old / 'order.txt'
+    order = dict.fromkeys(order_file.read_text().splitlines())
+    for selector in (new / 'order.txt').read_text().splitlines():
+        if selector not in needed:
+            continue
+        stem = md5(selector.encode()).hexdigest()
+        for path in new.glob(stem + '.*'):
+            target = old / path.name
+            if target.is_file() and path.suffix == '.sequent' and target.read_bytes() != path.read_bytes():
+                raise ValueError(f'Original prerequisite sequent differs at {selector}')
+            if selector not in order:
+                shutil.copyfile(path, target)
+        order[selector] = None
+    if not needed <= order.keys():
+        raise ValueError('Update omits an archived core prerequisite')
+    by_binding.write_text(''.join(line + '\n' for line in table))
+    order_file.write_text(''.join(selector + '\n' for selector in order))
+
+
+def extend(stock, previous, output, updates, native_inputs, spans, proof_calls, state=None):
+    output.mkdir(parents=True, exist_ok=False)
+    receipts = output / 'checks'
+    receipts.mkdir()
+    tree = output / 'tree'
+    reference = tree / 'miz3-reference'
+    reference.mkdir(parents=True)
+    updates_by_file = {}
+    candidates = {}
+    checks = {}
+    with ZipFile(previous / SOURCE) as published:
+        restore(published, receipts)
+        old = correspondence(published.read(REFERENCE + 'correspondence.jsonl'))
+        original_sequents = read_sequents(published.read(REFERENCE + 'original-sequents.zip'))
+        pin = published.read(REFERENCE + 'revision.txt')
+        for member in published.namelist():
+            if member.startswith((REFERENCE + 'prerequisites/', REFERENCE + 'migration-evidence/')):
+                store_file(tree, member.removeprefix('hol-light/'), published.read(member))
+        (reference / 'revision.txt').write_bytes(pin)
+        for file, generated, receipt in updates:
+            if file in updates_by_file or file.startswith('/') or '..' in Path(file).parts:
+                raise ValueError(f'Invalid or repeated source update: {file}')
+            generated, receipt = generated.resolve(), receipt.resolve()
+            index = generated / 'miz3-reference'
+            if generated not in candidates:
+                if (index / 'revision.txt').read_bytes() != pin:
+                    raise ValueError(f'Original revision differs in {generated}')
+                candidates[generated] = (correspondence((index / 'correspondence.jsonl').read_bytes()),
+                                         read_sequents((index / 'original-sequents.zip').read_bytes()))
+            if receipt not in checks:
+                spec = json.loads((receipt / 'verification.json').read_text())
+                if spec['source_commit'] != pin.decode().strip():
+                    raise ValueError(f'Original revision differs in {receipt}')
+                returned = dict(line.split('\t', 1) for line in (receipt / 'returned-files.tsv').read_text().splitlines())
+                checked = dict(line.split('\t', 1) for line in (receipt / 'embedded.tsv').read_text().splitlines())
+                destination = receipts / f'extension-{receipt.parent.name}-{receipt.name}'
+                destination.mkdir()
+                for name in ('verification.json', 'embedded.tsv', 'returned-files.tsv', 'runtime.tsv', 'verified.ok'):
+                    if (receipt / name).is_file():
+                        shutil.copyfile(receipt / name, destination / name)
+                checks[receipt] = spec, returned, checked
+            spec, returned, checked = checks[receipt]
+            index_rows, sequents = candidates[generated]
+            rows = index_rows.get(file, ())
+            selectors = proof_keys(rows)
+            earlier = proof_keys(old.get(file, ()))
+            if not rows or len(selectors) != len(rows) or not earlier <= selectors:
+                raise ValueError(f'Update drops an existing checked source position in {file}')
+            data = (generated / file).read_bytes()
+            if returned.get(file) != sha256(data).hexdigest() or returned[file] != spec['files'].get(file):
+                raise ValueError(f'No byte-exact original-context return for {file}')
+            if any(checked.get(selector) != 'checked' for selector in selectors):
+                raise ValueError(f'Missing rewritten source proof check in {file}')
+            for selector in selectors:
+                member = md5(selector.encode()).hexdigest() + '.sequent'
+                if selector in earlier and original_sequents[member] != sequents[member]:
+                    raise ValueError(f'Original sequent differs at {selector}')
+                original_sequents[member] = sequents[member]
+            update_prerequisites(reference, generated, selectors)
+            updates_by_file[file] = rows
+            store_file(tree, file, data)
+
+        all_rows = []
+        for file in sorted(old.keys() | updates_by_file.keys()):
+            if file in updates_by_file:
+                all_rows.extend(updates_by_file[file])
+            else:
+                all_rows.extend(old[file])
+                store_file(tree, file, published.read('hol-light/' + file))
+        selected = proof_keys(all_rows)
+        for name in ('unplaced.tsv', 'repeated-source-visits.tsv'):
+            old_lines = published.read(REFERENCE + name).decode().splitlines()
+            lines = [line for line in old_lines if line.split('\t', 1)[0] not in selected]
+            for generated in candidates:
+                for line in (generated / 'miz3-reference' / name).read_text().splitlines():
+                    selector = line.split('\t', 1)[0]
+                    if selector not in selected and selector_file(selector) in updates_by_file:
+                        lines.append(line)
+            (reference / name).write_text(''.join(line + '\n' for line in dict.fromkeys(lines)))
+
+    (reference / 'correspondence.jsonl').write_text(''.join(json.dumps(row, sort_keys=True) + '\n' for row in all_rows))
+    with ZipFile(reference / 'original-sequents.zip', 'w', ZIP_DEFLATED) as archive:
+        for selector in sorted(selected):
+            member = md5(selector.encode()).hexdigest() + '.sequent'
+            archive.writestr(member, original_sequents[member])
+    count = len(all_rows)
+    print(f'{count} selected proofs, {count - sum(map(len, old.values()))} added', flush=True)
+    pack(stock, output / CORPUS, [previous / CORPUS, *native_inputs], spans, source_tree=tree)
+    release(stock, tree, output / SOURCE, sorted(receipts.iterdir()), output / CORPUS, proof_calls)
+    with ZipFile(output / SOURCE) as source, ZipFile(output / CORPUS) as corpus:
+        result = audit(stock, source, corpus)
+        if count != result['source_positions']:
+            raise ValueError('The audited proof count differs from the selected positions')
+        (output / f'hol-light-miz3-original-file-coverage-{count}.csv').write_bytes(source.read(REFERENCE + 'original-file-coverage.csv'))
+        files = set()
+        with gzip.open(output / f'hol-light-miz3-file-evidence-{count}.jsonl.gz', 'wt') as report:
+            for row in evidence_rows(source, corpus, state):
+                files.add(row['file'])
+                report.write(json.dumps(row, sort_keys=True) + '\n')
+        if len(files) != result['original_files']:
+            raise ValueError('The evidence ledger omits original sources')
+    (output / 'audit.json').write_text(json.dumps(result, indent=2) + '\n')
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stock', required=True, type=Path)
+    parser.add_argument('--previous', required=True, type=Path, help='directory containing the previous source and corpus ZIPs')
+    parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--spans', required=True, type=Path)
+    parser.add_argument('--proof-calls', required=True, type=Path)
+    parser.add_argument('--state', type=Path)
+    parser.add_argument('--update', action='append', nargs=3, required=True, metavar=('FILE', 'CANDIDATE', 'RECEIPT'))
+    parser.add_argument('--native', action='append', default=[], type=Path)
+    args = parser.parse_args()
+    updated = [(file, Path(candidate), Path(receipt)) for file, candidate, receipt in args.update]
+    print(extend(args.stock, args.previous, args.out, updated, args.native, args.spans, args.proof_calls, args.state))

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Geometric_Algebra/geometricalgebra.ml": "ecfe45f2fed8f4d4bdf0d1581ee4641fb4af35fa7092669f7744fdfd3a52a463",
+    "Multivariate/clifford.ml": "a91a55cb2e19711629b422cc256955a3b682cbc22562611948cefdba038ee2cf"
+  },
+  "loads": [
+    "Geometric_Algebra/geometricalgebra.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

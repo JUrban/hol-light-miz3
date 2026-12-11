@@ -300,6 +300,74 @@ selector	producer	independent_checker	run	detail
 @binding:Formal_ineqs/verifier/m_verifier.hl:744:4:M_verifier.M_CELL_CONVEX_PASS_LEMMA:0	source_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	Env.Error(_)
 @binding:Formal_ineqs/verifier/m_verifier.hl:836:4:M_verifier.ITLIST_DISJ_EXISTS:0	check_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	header=true errors=0,1,0
 @binding:Formal_ineqs/verifier/m_verifier.hl:854:4:M_verifier.ONE_POINT_INTERVAL:0	check_failed		runs/repair-wave-213-shared-realanalysis/5b9ee2da6977a33d6f9a/	header=true errors=0,1,0
+@binding:Geometric_Algebra/geometricalgebra.ml:1219:4:OUTER_GEOM_MVBASIS_LASSOC:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=true errors=0,18,0
+@binding:Geometric_Algebra/geometricalgebra.ml:1270:4:OUTER_GEOM_MVBASIS_RASSOC:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=true errors=0,18,0
+@binding:Geometric_Algebra/geometricalgebra.ml:169:4:HAS_PSEUDO_SIZE_0:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
+@binding:Geometric_Algebra/geometricalgebra.ml:170:4:HAS_PSEUDO_SIZE_1:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
+@binding:Geometric_Algebra/geometricalgebra.ml:171:4:HAS_PSEUDO_SIZE_2:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
+@binding:Geometric_Algebra/geometricalgebra.ml:172:4:HAS_PSEUDO_SIZE_3:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
+@binding:Geometric_Algebra/geometricalgebra.ml:173:4:HAS_PSEUDO_SIZE_4:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: define_pseudo_finite_type")
+@binding:Geometric_Algebra/geometricalgebra.ml:18:4:GEOM_MBASIS_LID:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=false errors=5,0,0
+@binding:Geometric_Algebra/geometricalgebra.ml:25:4:GEOM_MBASIS_RID:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=false errors=5,0,0
+@binding:Geometric_Algebra/geometricalgebra.ml:32:4:GEOM_MBASIS_SKEWSYM:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=false errors=15,0,0
+@binding:Geometric_Algebra/geometricalgebra.ml:42:4:GEOM_MBASIS_REFL:0	check_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	header=false errors=1,0,0
+@binding:Geometric_Algebra/geometricalgebra.ml:52:4:G_P_Q_R_WITH_G_N:0	timeout		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	360s
+@binding:Geometric_Algebra/geometricalgebra.ml:700:4:PRODUCTGA_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:701:4:PRODUCTGA_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:702:4:PRODUCTGA_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:703:4:PRODUCTGA_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:704:4:PRODUCTGA_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:705:4:PRODUCTGA_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:706:4:PRODUCTGA_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:707:4:PRODUCTGA_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:766:4:GEOMGA_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:767:4:GEOMGA_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:768:4:GEOMGA_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:769:4:GEOMGA_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:770:4:GEOMGA_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:771:4:GEOMGA_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:772:4:GEOMGA_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:773:4:GEOMGA_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:825:4:OUTERGA_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:826:4:OUTERGA_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:827:4:OUTERGA_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:828:4:OUTERGA_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:829:4:OUTERGA_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:830:4:OUTERGA_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:831:4:OUTERGA_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:832:4:OUTERGA_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:915:4:INNERGA_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:916:4:INNERGA_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:917:4:INNERGA_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:918:4:INNERGA_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:919:4:INNERGA_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:920:4:INNERGA_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:921:4:INNERGA_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:922:4:INNERGA_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:929:4:LCINNER_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:930:4:LCINNER_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:931:4:LCINNER_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:932:4:LCINNER_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:933:4:LCINNER_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:934:4:LCINNER_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:935:4:LCINNER_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:936:4:LCINNER_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:943:4:RCINNER_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:944:4:RCINNER_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:945:4:RCINNER_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:946:4:RCINNER_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:947:4:RCINNER_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:948:4:RCINNER_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:949:4:RCINNER_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:950:4:RCINNER_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:957:4:SCALARINNER_LADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:958:4:SCALARINNER_RADD:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:959:4:SCALARINNER_LMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:960:4:SCALARINNER_RMUL:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:961:4:SCALARINNER_LNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:962:4:SCALARINNER_RNEG:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:963:4:SCALARINNER_LZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
+@binding:Geometric_Algebra/geometricalgebra.ml:964:4:SCALARINNER_RZERO:0	source_failed		runs/geometric-algebra/9aa9c85a91ac1553dbc1/	Failure("unsupported HOL theorem expression: o")
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1044:4:dot_euclid:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,2,0
 @binding:Jordan/metric_spaces.ml:1147:4:dot_scale:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,1,0
@@ -430,6 +498,38 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
+@binding:Multivariate/clifford.ml:392:4:PRODUCT_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:393:4:PRODUCT_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:394:4:PRODUCT_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:395:4:PRODUCT_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:396:4:PRODUCT_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:397:4:PRODUCT_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:398:4:PRODUCT_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:399:4:PRODUCT_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:459:4:GEOM_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:460:4:GEOM_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:461:4:GEOM_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:462:4:GEOM_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:463:4:GEOM_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:464:4:GEOM_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:465:4:GEOM_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:466:4:GEOM_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:527:4:OUTER_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:528:4:OUTER_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:529:4:OUTER_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:530:4:OUTER_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:531:4:OUTER_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:532:4:OUTER_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:533:4:OUTER_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:534:4:OUTER_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:576:4:INNER_LADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:577:4:INNER_RADD:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:578:4:INNER_LMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:579:4:INNER_RMUL:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:580:4:INNER_LNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:581:4:INNER_RNEG:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:582:4:INNER_LZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/clifford.ml:583:4:INNER_RZERO:0	source_failed		runs/geometric-algebra/e753295c16b08b9c1379/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/convex.ml:12154:4:RAY_TO_RELATIVE_FRONTIER:0	timeout		runs/convex-progressive/28650b3bf1df2beeb3d8/	180s
 @binding:Multivariate/convex.ml:15592:4:INVERSE_LIPSCHITZ_CONVEX_SPHERICAL_PROJECTION_EXPLICIT:0	timeout		runs/convex-progressive/43f97f4a915bb637c0e7/	180s
 @binding:Multivariate/convex.ml:16232:4:AFF_DIM_BALL:0	check_failed		runs/convex-progressive/43f97f4a915bb637c0e7/	header=true errors=0,1,0
@@ -439,16 +539,16 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
-@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-snapshot/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
 @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-progressive/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
-@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-snapshot/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
 @binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
-@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-progressive/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
 @binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
 @binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s

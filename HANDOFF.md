@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 29,577 independently checked proofs across 363 original files and has 317 complete-file receipts. It adds 2,434 proofs. The original loading contexts returned the rewritten files after checking 2,448 embedded sequents in `Multivariate/metric.ml`, 2,443 embedded sequents in `Multivariate/topology.ml`, 273 embedded sequents in `Multivariate/cvectors.ml`, 319 embedded sequents in `Multivariate/determinants.ml`, 913 embedded sequents in `Multivariate/convex.ml`. [Download the 29,577-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29577).
+The latest source edition embeds 29,854 independently checked proofs across 366 original files and has 320 complete-file receipts. It adds 277 proofs. The original loading contexts returned the rewritten files after checking 64 embedded sequents in `Multivariate/clifford.ml`, 160 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`, 53 embedded sequents in `100/polyhedron.ml`. [Download the 29,854-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29854).
+
+The prior source edition embeds 29,577 independently checked proofs across 363 original files and has 317 complete-file receipts. It adds 2,434 proofs. The original loading contexts returned the rewritten files after checking 2,448 embedded sequents in `Multivariate/metric.ml`, 2,443 embedded sequents in `Multivariate/topology.ml`, 273 embedded sequents in `Multivariate/cvectors.ml`, 319 embedded sequents in `Multivariate/determinants.ml`, 913 embedded sequents in `Multivariate/convex.ml`. [Download the 29,577-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29577).
 
 The prior source edition embeds 27,143 independently checked proofs across 361 original files and has 315 complete-file receipts. The original topology loader returned after matching all 2,439 embedded sequents, including seven new proofs. An original real-analysis dependency load served 7 additional whole-file checks. [Download the 27,143-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-27143).
 
@@ -224,7 +226,7 @@ The two expected names are `ARITHMETIC_PROGRESSION_LEMMA` and `ARITHMETIC_PROGRE
 ## 3. Reproduce the group and ring batches
 
 - The latest group source contains 1,207 independently checked proofs. Its original loader returned the entire rewritten file.
-- The latest ring source contains 2,051 independently checked proofs. Its original loader returned the entire rewritten file.
+- The latest ring source contains 2,062 independently checked proofs. Its original loader returned the entire rewritten file.
 
 ```bash
 python3 "$TRANSFER/handoff/resume.py" batch group --root "$STOCK" --state "$STATE" --plan
@@ -273,6 +275,10 @@ python3 "$STOCK/miz3/verify_miz3_sources.py" --host "$STOCK" --runtime "$STOCK" 
 2. Use `miz3/build_miz3_sources.py` with `--root "$STOCK"`, a fresh `--out`, the restored `work/spans.tsv`, the published checked corpus and the new native corpus directories in that order. For a new local selector refresh `Miz3_source_spans.write` in the original context. Inspect every row in `miz3-reference/unplaced.tsv` and reconcile duplicate visits to the same source position.
 3. Read rewritten files with `miz3/verify_miz3_sources.py` using their actual original loading driver. Retain `verification.json`, `embedded.tsv`, `returned-files.tsv` and the complete-file digest for the edition being published. Carry forward a complete-file receipt only when its digest still matches. Bootstrap core files have a different checking path, described in the import manual.
 4. Use `miz3/package_hol_miz3_corpus.py` and `miz3/release_miz3_sources.py` for a checked corpus and full source release. The historical assembly recipes and file-check receipts are under the restored `work/` directory. The tag linked below is the byte-exact starting edition and preserves earlier checked compact renderings.
+
+`handoff/extend_edition.py` assembles an update from a previously published source and corpus pair. Supply `--update FILE CANDIDATE RECEIPT` for each changed source. `CANDIDATE` is the output of `build_miz3_sources.py`. `RECEIPT` is the whole-file check directory for those exact bytes. Pass the new archive directories with `--native`, the pinned parser inputs with `--spans` and `--proof-calls`, and the restored checkpoint directory with `--state` to verify recorded runtime modules. The helper rebuilds and audits both ZIPs and emits the all-file CSV and evidence ledger.
+
+The [geometric algebra spans](handoff/evidence/geometric-algebra-local-spans.tsv) identify two eager local proofs in `define_pseudo_finite_type`. Append those rows to the pinned spans before building the Clifford and geometric algebra candidates from `$STATE/geometric-algebra`. Check both rewritten files through `Geometric_Algebra/geometricalgebra.ml` and pass their shared receipt to `--update` for both files.
 5. Report the union of original ranges replaced, the count and original MB of files touched, and the count of whole rewritten files reloaded. Track readability separately. Some checked bodies retain `MIZ3_HOL_BRANCHES`. Inspect representative proofs after exporter changes. Publish revised code, coverage CSV, source ZIP, proof ZIP and SHA-256 digests together.
 
 [Importer and checker manual](miz3/HOL_IMPORT.md) · [Complete-file ledger](miz3-reference/sources.tsv) · [Profile ledger](miz3-reference/profiles.tsv) · [Checkpoint inventory](handoff/checkpoint.json) · [Original file coverage](handoff/original-files.csv)

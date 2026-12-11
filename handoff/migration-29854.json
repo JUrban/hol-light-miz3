@@ -1,0 +1,37 @@
+{
+  "tag": "miz3-migration-29854",
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "original_files": 677,
+  "source_positions": 29854,
+  "files_with_proofs": 366,
+  "complete_file_receipts": 320,
+  "positions_with_original_inventory": 28785,
+  "original_call_digests": 41537,
+  "ocaml": "4.14.1",
+  "camlp5": "8.02.01",
+  "zarith": "1.14",
+  "native_import_regression": "passed",
+  "updated_sources": {
+    "Multivariate/clifford.ml": 64,
+    "Geometric_Algebra/geometricalgebra.ml": 160,
+    "100/polyhedron.ml": 53
+  },
+  "assets": {
+    "hol-light-miz3-source-release.zip": {
+      "bytes": 43224026,
+      "sha256": "3847f8eaec3d2ed519856231fb5a9d877328a3b318f2862fec2d85eadb7a31b8"
+    },
+    "hol-light-miz3-checked-corpus.zip": {
+      "bytes": 135551876,
+      "sha256": "0eb435fc0b314ba135643e07657428de9114c9ac26398de0da983622598566b7"
+    },
+    "hol-light-miz3-original-file-coverage-29854.csv": {
+      "bytes": 78806,
+      "sha256": "9f028e7be9e242263e3829e13b35bdc1dfac90369c6041323ccb020f56894481"
+    },
+    "hol-light-miz3-file-evidence-29854.jsonl.gz": {
+      "bytes": 1345417,
+      "sha256": "ce61a2e070b4c203e635cea17134d168975a08fdf799bfc35a37cc1cdabd5e44"
+    }
+  }
+}
