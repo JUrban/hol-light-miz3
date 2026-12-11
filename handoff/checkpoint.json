@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1079,
-  "member_count": 11857,
+  "raw_archives": 1085,
+  "member_count": 11863,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -341,6 +341,11 @@
       "file": "native-060.zip",
       "bytes": 310022,
       "sha256": "3492a7164e7b16fb9fde993d5137f46ffa3dfdc67d57e749842ba54307a58d45"
+    },
+    {
+      "file": "native-061.zip",
+      "bytes": 541699,
+      "sha256": "9823da20eed18d3417227eb35725e28a9bb922d80f20c018445a2d68f9989f1c"
     }
   ],
   "migration_checkpoint": {
@@ -1318,6 +1323,31 @@
         "Autoformalization/fifteen_theorem": {
           "archives": 1,
           "independently_checked_positions": 43
+        }
+      }
+    },
+    {
+      "part": "native-061.zip",
+      "native_runs": {
+        "Autoformalization/fifteen_theorem": {
+          "archives": 1,
+          "independently_checked_positions": 35
+        },
+        "Examples/solovay": {
+          "archives": 1,
+          "independently_checked_positions": 19
+        },
+        "100/feuerbach": {
+          "archives": 1,
+          "independently_checked_positions": 4
+        },
+        "Multivariate/tarski": {
+          "archives": 1,
+          "independently_checked_positions": 11
+        },
+        "source/Multivariate/measure.ml": {
+          "archives": 2,
+          "independently_checked_positions": 95
         }
       }
     }
