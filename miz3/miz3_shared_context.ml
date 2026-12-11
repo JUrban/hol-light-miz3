@@ -6,8 +6,8 @@ module Miz3_shared_context = struct
 
   let initial_calls count file =
     let path=file_on_path !load_path file in
-    let ch=open_in_bin path in
-    let phrases=Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
+      let ch=Stdlib.open_in_bin path in
+      let phrases=Fun.protect ~finally:(fun () -> Stdlib.close_in ch) (fun () ->
       let buf=Lexing.from_channel ch in
       Location.init buf path; Miz3_source_expression.read_source buf) in
     let rec take n rest =
@@ -28,9 +28,9 @@ module Miz3_shared_context = struct
     origin
 
   let tracked_sources filename =
-    let sources=Hashtbl.create 1024 and ch=open_in filename in
-    Fun.protect ~finally:(fun () -> close_in ch) (fun () ->
-      try while true do Hashtbl.replace sources (input_line ch) () done with End_of_file -> ());
+    let sources=Hashtbl.create 1024 and ch=Stdlib.open_in filename in
+    Fun.protect ~finally:(fun () -> Stdlib.close_in ch) (fun () ->
+      try while true do Hashtbl.replace sources (Stdlib.input_line ch) () done with End_of_file -> ());
     sources
 
   let prepare ?tracked ?(then_needs=[]) ?(uncaptured=[]) files need receipt =
@@ -75,8 +75,8 @@ module Miz3_shared_context = struct
     let elapsed=List.fold_left (fun total (_,_,seconds) -> total+.seconds) 0. witnesses in
     List.iter (fun (file,initial) ->
       if chain file<>initial then failwith ("Shared dependency changed entry parsing: " ^ file)) before;
-    let ch=open_out_bin receipt in
-    Fun.protect ~finally:(fun () -> close_out ch) (fun () ->
+    let ch=Stdlib.open_out_bin receipt in
+    Fun.protect ~finally:(fun () -> Stdlib.close_out ch) (fun () ->
       List.iter (fun (file,route) ->
         let _,(_,digest,tree)=List.hd route in
         Printf.fprintf ch "%s\t%s\t%s\t%s\t%s\t%.3f" file (Digest.to_hex digest)
@@ -85,5 +85,5 @@ module Miz3_shared_context = struct
           Printf.fprintf ch "\t%s:%s:%s" name (Digest.to_hex source) (Digest.to_hex parsed)) route;
         if then_needs<>[] then List.iter (fun (name,digest,seconds) ->
           Printf.fprintf ch "\t%s:%s:%.3f" name (Digest.to_hex digest) seconds) witnesses;
-        output_char ch '\n') before)
+        Stdlib.output_char ch '\n') before)
 end;;

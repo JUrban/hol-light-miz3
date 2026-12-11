@@ -4,8 +4,8 @@
   "base_commit": "60ea90417c2f1c8600e1d5c5ea5eb976a7a6fb10",
   "checked_positions": 19254,
   "files_with_positions": 334,
-  "raw_archives": 1092,
-  "member_count": 11882,
+  "raw_archives": 1098,
+  "member_count": 11890,
   "queues": [
     "continue-readable-sweep.py",
     "repair-wave-275-elliptic-curve-driver/run-articles.py",
@@ -356,6 +356,11 @@
       "file": "native-063.zip",
       "bytes": 2105364,
       "sha256": "d7fa655bc2e4986dfa5ac85c3189e29a4ab56a2edcf2caa9eea03dabe5b26141"
+    },
+    {
+      "file": "native-064.zip",
+      "bytes": 893443,
+      "sha256": "bfae629ed9f8c50b59eb68cd01bb04576c7e10db24868622dddc6bb722a5f315"
     }
   ],
   "migration_checkpoint": {
@@ -1392,6 +1397,27 @@
         "source/Multivariate/wlog.ml": {
           "archives": 1,
           "independently_checked_positions": 19
+        }
+      }
+    },
+    {
+      "part": "native-064.zip",
+      "native_runs": {
+        "source/Multivariate/wlog_examples.ml": {
+          "archives": 1,
+          "independently_checked_positions": 27
+        },
+        "Examples/inverse_bug_puzzle_miz3": {
+          "archives": 1,
+          "independently_checked_positions": 28
+        },
+        "source/Tutorial/all.ml": {
+          "archives": 2,
+          "independently_checked_positions": 0
+        },
+        "Multivariate/lpspaces": {
+          "archives": 2,
+          "independently_checked_positions": 10
         }
       }
     }

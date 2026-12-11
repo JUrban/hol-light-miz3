@@ -96,11 +96,11 @@ class WarmHOL:
         if self.dmtcp is not None:
             # The normal launcher reports a virtual PID under DMTCP. The
             # external supervisor needs the Linux PID and process group.
-            source = ('let () = let channel = open_in "/proc/self/stat" in '
-                      'let stat = input_line channel in close_in channel; '
-                      f'let channel = open_out {ml_string(pidfile)} in '
-                      'output_string channel (String.sub stat 0 (String.index stat \' \')); '
-                      'close_out channel;;\n' + source)
+            source = ('let () = let channel = Stdlib.open_in "/proc/self/stat" in '
+                      'let stat = Stdlib.input_line channel in Stdlib.close_in channel; '
+                      f'let channel = Stdlib.open_out {ml_string(pidfile)} in '
+                      'Stdlib.output_string channel (String.sub stat 0 (String.index stat \' \')); '
+                      'Stdlib.close_out channel;;\n' + source)
         if self.solver_scratch:
             scratch = directory.resolve() / (tag + '-solver-files')
             scratch.mkdir(exist_ok=True)
