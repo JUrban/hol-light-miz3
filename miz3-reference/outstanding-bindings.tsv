@@ -684,9 +684,6 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/integration.ml:7793:4:MONOTONE_CONVERGENCE_INTERVAL:0	timeout		runs/integration-progressive/dd84b5a4da4020fd7095/	180s
 @binding:Multivariate/integration.ml:9346:4:OPERATIVE_LIFTED_SETVARIATION:0	timeout		runs/integration-progressive/4477cf74575da005743f/	180s
 @binding:Multivariate/integration.ml:9918:4:BOUNDED_SETVARIATION_ABSOLUTELY_INTEGRABLE_INTERVAL:0	timeout		runs/integration-progressive/55376aa5ace9f6a647e8/	180s
-@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
-@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
-@binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/metric.ml:24222:4:TIETZE_EXTENSION_CLOSED_REAL_INTERVAL:0	timeout		runs/metric-progressive/048f4fdf4ec260fc811e/	150s
 @binding:Multivariate/metric.ml:32728:4:MDIAMETER_CLOSURE:0	timeout		runs/metric-progressive/0a6e16940ee9e42ee801/	150s
 @binding:Multivariate/metric.ml:36359:4:MCOMPLETE_DYADIC_APPROXIMATION:0	timeout		runs/metric-progressive/69320b012bd2e13ac2fe/	150s

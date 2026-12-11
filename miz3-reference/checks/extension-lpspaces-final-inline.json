@@ -1,0 +1,10 @@
+{
+  "files": {
+    "Multivariate/lpspaces.ml": "9d82c2ecd4f7e6f6f31c4cf4820c8a690ba392294102050912b0b839590389a4"
+  },
+  "loads": [
+    "Multivariate/lpspaces.ml"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b",
+  "shared_first_need": "Multivariate/realanalysis.ml"
+}

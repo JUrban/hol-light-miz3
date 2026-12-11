@@ -254,7 +254,7 @@ Multivariate/cvectors.ml	273	7	5	96	158	170850
 Multivariate/determinants.ml	319	22	21	612	601	181106
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/integration.ml	863	116	101	5239	1514	740481
-Multivariate/lpspaces.ml	49	3	3	37	1256	18728
+Multivariate/lpspaces.ml	59	8	8	454	1627	212690
 Multivariate/metric.ml	2454	227	218	10185	1030	1146099
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458

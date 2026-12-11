@@ -1635,16 +1635,6 @@ Multivariate/geom	@binding:Multivariate/geom.ml:1075:4:SETDIST_POINT_LINE:0	d092
 Multivariate/geom	@binding:Multivariate/geom.ml:1110:4:AREA_TRIANGLE_SIN:0	221923b3610bebbde891996e0a4283aa
 Multivariate/geom	@binding:Multivariate/geom.ml:1136:4:ANGLE_TRIANGLE_LAW:0	699e2007b7c093b4e389f713c36b43ca
 Multivariate/geom	@binding:Multivariate/geom.ml:1247:4:VECTOR_ANGLE_TRIANGLE_LAW:0	1a03717e42047777035ad00b328c678a
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1224:4:LSPACE_SUMMABLE:0	93336c8b9e71dc1f1a339fcaea9ad080
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1266:4:RIESZ_FISCHER:0	3a77619a42d51770caedcc333ed6ca00
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	d1e6cb8afcba9d76b7a4994b014753d6
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0	232d718589fe5d2bcc943aec93794a63
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1486:4:LSPACE_APPROXIMATE_BOUNDED:0	c3196fde4069c9119fa791f299d61281
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1561:4:LSPACE_APPROXIMATE_CONTINUOUS:0	9b96654733d555f53d9d4d1fa428be46
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:1659:4:LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION:0	0720b7b495263795910eff6ed81a780d
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	3537d32b9457c65323fae6cdbea7b543
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	88695acaa3817a506fe04f01e309ea2c
-Multivariate/lpspaces	@binding:Multivariate/lpspaces.ml:970:4:LSPACE_SUMMABLE_UNIV:0	368fa862c89981a6c65c7f3319780b4f
 Functionspaces/make	@binding:Functionspaces/L2.ml:42:4:FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL:0	49548fc118f273a240d49f2b4be8fd27
 Functionspaces/make	@binding:Functionspaces/L2.ml:90:4:RINPROD_ALMOST_ZERO:0	96f5cf8331009d2867cb4eb6cd738f5a
 Functionspaces/make	@binding:Functionspaces/cfunspace.ml:1018:4:LINCOP_SMUL_CLAUSES:0	4e283d9076859acf45258ab496295018

@@ -187,13 +187,13 @@ Functionspaces/L2.ml	13	2250	42
 Examples/harmonicsum.ml	2	2138	30
 cart.ml	92	2120	57
 Examples/ste.ml	11	2064	36
+Multivariate/lpspaces.ml	59	2017	65
 Quaternions/qanal.hl	58	1880	32
 Permutation/permuted.ml	24	1846	45
 100/e_is_transcendental.ml	175	1773	69
 Library/symmetric_group.ml	25	1702	35
 Examples/bondy.ml	1	1605	39
 Ntrie/ntrie.ml	13	1548	24
-Multivariate/lpspaces.ml	49	1535	60
 GL/decid.ml	9	1513	20
 Examples/cong.ml	20	1470	24
 100/chords.ml	4	1405	23

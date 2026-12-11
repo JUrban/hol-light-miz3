@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 37,709 independently checked proofs across 387 original files and has 346 complete-file receipts. It adds 958 proofs. The original loading contexts returned the rewritten files after checking 958 embedded sequents in `100/transcendence.ml`. [Download the 37,709-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37709).
+The latest source edition embeds 37,719 independently checked proofs across 387 original files and has 346 complete-file receipts. It adds 10 proofs. The original loading contexts returned the rewritten files after checking 59 embedded sequents in `Multivariate/lpspaces.ml`. [Download the 37,719-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37719).
+
+The prior source edition embeds 37,709 independently checked proofs across 387 original files and has 346 complete-file receipts. It adds 958 proofs. The original loading contexts returned the rewritten files after checking 958 embedded sequents in `100/transcendence.ml`. [Download the 37,709-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-37709).
 
 The prior source edition embeds 36,751 independently checked proofs across 386 original files and has 345 complete-file receipts. It adds 19 proofs. The original loading contexts returned the rewritten files after checking 19 embedded sequents in `Multivariate/wlog.ml`. [Download the 36,751-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-36751).
 

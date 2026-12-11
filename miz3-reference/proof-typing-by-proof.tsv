@@ -3556,6 +3556,7 @@ Library/card.ml	@binding:Library/card.ml:594:4:WF_CARD_LT:0	259	15
 Library/transc.ml	@binding:Library/transc.ml:194:4:TERMDIFF_LEMMA1:0	259	9
 Logic/prenex.ml	@binding:Logic/prenex.ml:562:4:PRENEX_LEMMA_EXISTS:0	259	16
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:16479:4:CONTINUOUS_MIDPOINT_CONVEX:0	259	45
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0	259	16
 Unity/mk_leadsto.ml	@binding:Unity/mk_leadsto.ml:98:4:LEADSTO_thm2a:0	259	14
 Examples/doomsday.ml	@binding:Examples/doomsday.ml:340:4:WITHIN_CENTURY:0	258	7
 Examples/gcdrecurrence.ml	@binding:Examples/gcdrecurrence.ml:110:4:GCD_MERSENNE:0	258	15
@@ -6601,6 +6602,8 @@ Library/words.ml	@binding:Library/words.ml:3120:4:WORD_ROL_SHIFTS:0	63	8
 Library/words.ml	@binding:Library/words.ml:5987:4:WORD_CTZ_IMP:0	63	7
 Logic/linear.ml	@binding:Logic/linear.ml:146:4:LPRESPROOF_MONO:0	63	13
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:11235:4:HAS_INTEGRAL_COMPONENTWISE:0	63	22
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	63	3
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	63	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:4290:4:CARD_EQ_SEGMENT:0	63	20
 Multivariate/tarski.ml	@binding:Multivariate/tarski.ml:102:4:TARSKI_AXIOM_7_EUCLIDEAN:0	63	4
 Multivariate/topology.ml	@binding:Multivariate/topology.ml:13872:4:IMAGE_STRETCH_INTERVAL:0	63	17
@@ -7663,6 +7666,7 @@ Library/words.ml	@binding:Library/words.ml:5311:4:BIT_WORD_MASK:0	38	9
 Library/words.ml	@binding:Library/words.ml:899:4:BIT_WORD_BITVAL:0	38	7
 Model/modelset.ml	@binding:Model/modelset.ml:749:4:FUNSPACE_INHABITED:0	38	7
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:2191:4:CONVEX_ON_COMPOSE_LINEAR:0	38	3
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1486:4:LSPACE_APPROXIMATE_BOUNDED:0	38	5
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:27702:4:K_SPACE_AS_QUOTIENT_EXPLICIT:0	38	1
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:5070:4:CONTINUOUS_MAP_COMPONENT_INJECTION:0	38	3
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:2160:4:SUSLIN_MONO:0	38	8
@@ -9485,6 +9489,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:4865:4:HOMEOMORPHIC_AFFIN
 Multivariate/cvectors.ml	@binding:Multivariate/cvectors.ml:1341:4:CDOT_RNEG:0	19	2
 Multivariate/determinants.ml	@binding:Multivariate/determinants.ml:2734:4:ORTHOGONAL_MATRIX_MUL:0	19	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:1610:4:TAGGED_DIVISION_OF_ALT:0	19	1
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1561:4:LSPACE_APPROXIMATE_CONTINUOUS:0	19	8
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:29527:4:CONTRACTIBLE_SPACE_EMPTY:0	19	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:6451:4:COMPACT_IN_SUBSPACE:0	19	1
 Multivariate/misc.ml	@binding:Multivariate/misc.ml:432:4:IS_REALINTERVAL_SING:0	19	6
@@ -9673,6 +9678,7 @@ Multivariate/convex.ml	@binding:Multivariate/convex.ml:13264:4:HAUSDIST_SUMS:0	1
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:5096:4:AFF_DIM_PCROSS:0	18	4
 Multivariate/convex.ml	@binding:Multivariate/convex.ml:6998:4:SEPARATING_HYPERPLANE_AFFINE_AFFINE:0	18	2
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:386:4:HOELDER_INEQUALITY:0	18	2
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:970:4:LSPACE_SUMMABLE_UNIV:0	18	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:23554:4:NORMAL_SPACE_ALT:0	18	1
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:20244:4:HOMOTOPIC_WITH_IMP_PATH_COMPONENT:0	18	3
 Multivariate/paths.ml	@binding:Multivariate/paths.ml:54:4:PATH_IN_EUCLIDEAN:0	18	2
@@ -11909,6 +11915,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:19767:4:HAS_BOU
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:23275:4:ABSOLUTELY_CONTINUOUS_LIPSCHITZ_COMPOSE:0	10	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3725:4:HAS_INTEGRAL_DROP_LE:0	10	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:7069:4:HAS_INTEGRAL_STRADDLE_NULL:0	10	2
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1266:4:RIESZ_FISCHER:0	10	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:228:4:LSPACE_INTEGRABLE_PRODUCT:0	10	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:12638:4:DISCRETE_METRIC:0	10	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:13828:4:CONNECTED_SPACE_QUOTIENT_MAP_IMAGE:0	10	2
@@ -13339,6 +13346,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:24404:4:PATH_LE
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:25738:4:PATH_LENGTH_DIFFERENTIABLE:0	7	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3763:4:HAS_INTEGRAL_DROP_POS:0	7	1
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:3792:4:HAS_INTEGRAL_DROP_NEG:0	7	1
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	7	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10103:4:LINDELOF_SPACE_CONTINUOUS_MAP_IMAGE:0	7	3
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10480:1:__miz3_local_477487:0	7	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:11720:4:MBALL_EQ_EMPTY:0	7	2
@@ -15174,6 +15182,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:8954:4:HAS_BOUN
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9303:4:BOUNDED_SET_VARIATION_ON_PASTECART:0	4	2
 Multivariate/integration.ml	@binding:Multivariate/integration.ml:9856:4:ABSOLUTELY_INTEGRABLE_BOUNDED_SETVARIATION:0	4	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:118:4:LSPACE_VSUM:0	4	1
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1659:4:LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION:0	4	2
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:216:4:LSPACE_BOUNDED_MEASURABLE_SIMPLE:0	4	2
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:885:4:LPRODUCT_L2LIM:0	4	2
 Multivariate/metric.ml	@binding:Multivariate/metric.ml:10564:4:EVENTUALLY_IMP_WITHIN:0	4	2
@@ -23738,6 +23747,7 @@ Multivariate/integration.ml	@binding:Multivariate/integration.ml:9904:4:lemma:0	
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:103:4:LSPACE_SUB:0	1	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:109:4:LSPACE_IMP_INTEGRABLE:0	1	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:113:4:LSPACE_NORM:0	1	1
+Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:1224:4:LSPACE_SUMMABLE:0	1	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:252:4:LSPACE_1:0	1	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:304:4:LNORM_0:0	1	1
 Multivariate/lpspaces.ml	@binding:Multivariate/lpspaces.ml:330:4:LNORM_NEG:0	1	1

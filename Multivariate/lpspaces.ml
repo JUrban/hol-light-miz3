@@ -366,79 +366,737 @@ proof
 qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let LSPACE_MAX = prove
+let LSPACE_MAX = Miz3_inline.prove
  (`!s p k f:real^M->real^N g:real^M->real^N.
       f IN lspace s p /\ g IN lspace s p /\ &0 < p
       ==> ((\x. lambda i. max (f x$i) (g x$i)):real^M->real^N) IN lspace s p`,
-  REWRITE_TAC[lspace; IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[MEASURABLE_ON_MAX] THEN
-  MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE THEN
-  EXISTS_TAC
-   `\x. lift(&(dimindex(:N)) rpow p *
-             max (norm((f:real^M->real^N) x) rpow p)
-                 (norm((g:real^M->real^N) x) rpow p))` THEN
-  ASM_SIMP_TAC[MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM;
-               MEASURABLE_ON_MAX] THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC INTEGRABLE_CMUL THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_MAX_1 THEN
-    CONJ_TAC THEN MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE THEN
-    ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-    REWRITE_TAC[IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP] THEN
-    SIMP_TAC[RPOW_POS_LE; NORM_POS_LE];
-    X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-    ASM_SIMP_TAC[REAL_MAX_RPOW; NORM_POS_LE; REAL_LT_IMP_LE] THEN
-    REWRITE_TAC[GSYM RPOW_MUL; NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM] THEN
-    REWRITE_TAC[LIFT_DROP] THEN MATCH_MP_TAC RPOW_LE2 THEN
-    ASM_SIMP_TAC[REAL_LT_IMP_LE; NORM_POS_LE] THEN
-    W(MP_TAC o PART_MATCH lhand NORM_LE_L1 o lhand o snd) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-    GEN_REWRITE_TAC
-      (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM CARD_NUMSEG_1] THEN
-    MATCH_MP_TAC SUM_BOUND THEN
-    SIMP_TAC[FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-     `abs(x) <= y /\ abs(x') <= y' ==> abs(max x x') <= max y y'`) THEN
-    ASM_SIMP_TAC[COMPONENT_LE_NORM]]);;
+  ("@binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0", {miz|!s p (k :?1828358) f g.
+    f IN (lspace s p :(real^M->real^N)->bool) /\
+    g IN (lspace s p :(real^M->real^N)->bool) /\
+    real_lt (real_of_num 0) p
+    ==> (\x. lambda i. real_max (f x$i) (g x$i)) IN
+        (lspace s p :(real^M->real^N)->bool) [1]
+proof
+  !p f g s.
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               lift (vector_norm (g (x :real^M) :real^N) rpow p)) integrable_on
+          s
+      ==> g measurable_on s
+      ==> (\(x :real^M).
+               lift (vector_norm (f (x :real^M) :real^N) rpow p)) integrable_on
+          s
+      ==> f measurable_on s
+      ==> (\(x :real^M).
+               ((lambda i.
+                     real_max ((f (x :real^M) :real^N)$i)
+                     ((g (x :real^M) :real^N)$i)) :real^N)) measurable_on
+          s [2]
+  proof
+    let p be real;
+    let f g be real^M->real^N;
+    let s be real^M->bool;
+    assume real_lt (real_of_num 0) p [3];
+    assume (\x. lift (vector_norm (g x) rpow p)) integrable_on s [4];
+    assume g measurable_on s [5];
+    assume (\x. lift (vector_norm (f x) rpow p)) integrable_on s [6];
+    assume f measurable_on s [7];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [MEASURABLE_ON_MAX]),7,6,5,4,3;
+  !f g p s.
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real) (g (x :real^M)) rpow p)) integrable_on
+          s
+      ==> g measurable_on s
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real) (f (x :real^M)) rpow p)) integrable_on
+          s
+      ==> f measurable_on s
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real)
+                (lambda i.
+                     real_max (f (x :real^M)$i) (g (x :real^M)$i)) rpow
+                p)) integrable_on
+          s [8]
+  proof
+    let f g be real^M->real^N;
+    let p be real;
+    let s be real^M->bool;
+    assume real_lt (real_of_num 0) p [9];
+    assume (\x. lift (vector_norm (g x) rpow p)) integrable_on s [10];
+    assume g measurable_on s [11];
+    assume (\x. lift (vector_norm (f x) rpow p)) integrable_on s [12];
+    assume f measurable_on s [13];
+    !x. x IN s ==> real_le (real_of_num 0) (vector_norm (f x) rpow p) [14]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE]),13,12,11,10,9;
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (vector_norm (f x) rpow p)$i)) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,14;
+    !x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) (lift (vector_norm (f x) rpow p)$i) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,12,11,10,9,15;
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (vector_norm (f x) rpow p)) x$i)) /\
+    (\x. lift (vector_norm (f x) rpow p)) integrable_on s [17]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),13,12,11,10,9,16;
+    (\x. lift (vector_norm (f x) rpow p)) absolutely_integrable_on s [18]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,17;
+    !x. x IN s ==> real_le (real_of_num 0) (vector_norm (g x) rpow p) [19]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE]),13,12,11,10,9;
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (vector_norm (g x) rpow p)$i)) [20]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,19;
+    !x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) (lift (vector_norm (g x) rpow p)$i) [21]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,12,11,10,9,20;
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (vector_norm (g x) rpow p)) x$i)) /\
+    (\x. lift (vector_norm (g x) rpow p)) integrable_on s [22]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),13,12,11,10,9,21;
+    (\x. lift (vector_norm (g x) rpow p)) absolutely_integrable_on s [23]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,22;
+    (\x. lift (vector_norm (f x) rpow p)) absolutely_integrable_on s /\
+    (\x. lift (vector_norm (g x) rpow p)) absolutely_integrable_on s [24]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,18,23;
+    (\x. lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) absolutely_integrable_on
+    s [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_MAX_1),13,12,11,10,9,24;
+    (\x. lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) integrable_on
+    s [26]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,25;
+    (\x.
+    (real_of_num (dimindex (:N))) rpow p %
+    lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) integrable_on
+    s [27]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_CMUL),13,12,11,10,9,26;
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p)))) integrable_on
+    s [28]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_CMUL]),13,12,11,10,9,27;
+    !x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    (lift
+    ((vector_norm :real^N->real) (lambda i. real_max (f x$i) (g x$i)) rpow
+    p)))
+    (drop
+    (lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p))))) [29]
+    proof
+      let x be real^M;
+      x IN s
+      ==> real_le
+          (vector_norm
+          (lift
+          ((vector_norm :real^N->real)
+           (lambda i. real_max (f x$i) (g x$i)) rpow
+           p)))
+          (drop
+          (lift
+          (real_mul ((real_of_num (dimindex (:N))) rpow p)
+          (real_max ((vector_norm :real^N->real) (f x) rpow p)
+          ((vector_norm :real^N->real) (g x) rpow p))))) [30]
+      proof
+        assume x IN s [31];
+        !x'.
+            x' <= dimindex (:N)
+            ==> 1 <= x'
+            ==> real_le (real_abs (real_max (f x$x') (g x$x')))
+                (real_max (vector_norm (f x)) (vector_norm (g x))) [32]
+        proof
+          let x' be num;
+          assume x' <= dimindex (:N) [33];
+          assume 1 <= x' [34];
+          real_le (real_abs (f x$x')) (vector_norm (f x)) /\
+          real_le (real_abs (g x$x')) (vector_norm (g x)) [35]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [COMPONENT_LE_NORM]),13,12,11,10,9,31,34,33;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "abs(x) <= y /\\ abs(x') <= y' ==> abs(max x x') <= max y y'"))),13,12,11,10,9,31,34,33,35;
+        !x'.
+            1 <= x' /\ x' <= dimindex (:N)
+            ==> real_le (real_abs (real_max (f x$x') (g x$x')))
+                (real_max (vector_norm (f x)) (vector_norm (g x))) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),13,12,11,10,9,31,32;
+        FINITE (1..dimindex (:N)) /\
+        (!x'.
+             x' IN 1..dimindex (:N)
+             ==> real_le
+                 ((\i.
+                       real_abs
+                       (((lambda i. real_max (f x$i) (g x$i)) :real^N)$
+                        i))
+                 x')
+                 (real_max (vector_norm (f x)) (vector_norm (g x)))) [37]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA])),13,12,11,10,9,31,36;
+        real_le
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_max (f x$i) (g x$i)) :real^N)$i)))
+        (real_mul (real_of_num (CARD (1..dimindex (:N))))
+        (real_max (vector_norm (f x)) (vector_norm (g x)))) [38]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_BOUND),13,12,11,10,9,31,37;
+        real_le
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_max (f x$i) (g x$i)) :real^N)$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max (vector_norm (f x)) (vector_norm (g x)))) [39] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV)
+  [GSYM CARD_NUMSEG_1]),13,12,11,10,9,31,38;
+        real_le
+        (vector_norm ((lambda i. real_max (f x$i) (g x$i)) :real^N))
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_max (f x$i) (g x$i)) :real^N)$i)))
+        ==> real_le
+            (vector_norm
+            ((lambda i. real_max (f x$i) (g x$i)) :real^N))
+            (real_mul (real_of_num (dimindex (:N)))
+            (real_max (vector_norm (f x)) (vector_norm (g x)))) [40]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS)),13,12,11,10,9,31,39;
+        real_le
+        ((vector_norm :real^N->real)
+        (lambda i. real_max (f x$i) (g x$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max ((vector_norm :real^N->real) (f x))
+        ((vector_norm :real^N->real) (g x)))) [41]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand NORM_LE_L1)) lhand) snd)),13,12,11,10,9,31,40;
+        real_le (real_of_num 0)
+        ((vector_norm :real^N->real)
+        (lambda i. real_max (f x$i) (g x$i))) /\
+        real_le
+        ((vector_norm :real^N->real)
+        (lambda i. real_max (f x$i) (g x$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max ((vector_norm :real^N->real) (f x))
+        ((vector_norm :real^N->real) (g x)))) /\
+        real_le (real_of_num 0) p [42]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_IMP_LE; NORM_POS_LE]),13,12,11,10,9,31,41;
+        real_le
+        ((vector_norm :real^N->real)
+         (lambda i. real_max (f x$i) (g x$i)) rpow
+         p)
+        (real_mul (real_of_num (dimindex (:N)))
+         (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x))) rpow
+         p) [43]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),13,12,11,10,9,31,42;
+        real_le
+        ((vector_norm :real^N->real)
+         (lambda i. real_max (f x$i) (g x$i)) rpow
+         p)
+        (drop
+        (lift
+        (real_mul (real_of_num (dimindex (:N)))
+         (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x))) rpow
+         p))) [44]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP]),13,12,11,10,9,31,43;
+        real_le
+        (vector_norm
+        (lift
+        ((vector_norm :real^N->real)
+         (lambda i. real_max (f x$i) (g x$i)) rpow
+         p)))
+        (drop
+        (lift
+        (real_mul ((real_of_num (dimindex (:N))) rpow p)
+        (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x)) rpow
+         p)))) [45]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM RPOW_MUL; NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM]),13,12,11,10,9,31,44;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MAX_RPOW; NORM_POS_LE; REAL_LT_IMP_LE]),13,12,11,10,9,31,45;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,11,10,9,30;
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    (lift
+    ((vector_norm :real^N->real) (lambda i. real_max (f x$i) (g x$i)) rpow
+    p)))
+    (drop
+    (lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))))) [46]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,28,29;
+    (\x.
+    lift
+    ((vector_norm :real^N->real) (lambda i. real_max (f x$i) (g x$i)) rpow
+    p)) measurable_on
+    s /\
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    ((\x.
+         lift
+         ((vector_norm :real^N->real)
+          (lambda i. real_max (f x$i) (g x$i)) rpow
+          p))
+    x))
+    (drop
+    ((\x.
+         lift
+         (real_mul ((real_of_num (dimindex (:N))) rpow p)
+         (real_max ((vector_norm :real^N->real) (f x) rpow p)
+         ((vector_norm :real^N->real) (g x) rpow p))))
+    x))) [47]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM; MEASURABLE_ON_MAX])),13,12,11,10,9,46;
+    ?g'.
+    (\x.
+    lift
+    ((vector_norm :real^N->real) (lambda i. real_max (f x$i) (g x$i)) rpow
+    p)) measurable_on
+    s /\
+    g' integrable_on s /\
+    (!x.
+    x IN s
+    ==> real_le
+       (vector_norm
+       ((\x.
+             lift
+             ((vector_norm :real^N->real)
+              (lambda i. real_max (f x$i) (g x$i)) rpow
+              p))
+       x))
+       (drop (g' x))) [48]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\x. lift(&(dimindex(:N)) rpow p *\n             max (norm((f:real^M->real^N) x) rpow p)\n                 (norm((g:real^M->real^N) x) rpow p))"))),13,12,11,10,9,47;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,48;
+  !s p f g.
+      (f measurable_on s /\
+       (\(x :real^M).
+            lift (vector_norm (f (x :real^M) :real^N) rpow p)) integrable_on
+       s) /\
+      (g measurable_on s /\
+       (\(x :real^M).
+            lift (vector_norm (g (x :real^M) :real^N) rpow p)) integrable_on
+       s) /\
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               ((lambda i.
+                     real_max ((f (x :real^M) :real^N)$i)
+                     ((g (x :real^M) :real^N)$i)) :real^N)) measurable_on
+          s /\
+          (\(x :real^M).
+               lift
+               (vector_norm
+                ((lambda i.
+                      real_max ((f (x :real^M) :real^N)$i)
+                      ((g (x :real^M) :real^N)$i)) :real^N) rpow
+                p)) integrable_on
+          s [49] by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,8;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),49;
+|miz}));;
 
-let LSPACE_MIN = prove
+let LSPACE_MIN = Miz3_inline.prove
  (`!s p k f:real^M->real^N g:real^M->real^N.
       f IN lspace s p /\ g IN lspace s p /\ &0 < p
       ==> ((\x. lambda i. min (f x$i) (g x$i)):real^M->real^N) IN lspace s p`,
-  REWRITE_TAC[lspace; IN_ELIM_THM] THEN REPEAT STRIP_TAC THEN
-  ASM_SIMP_TAC[MEASURABLE_ON_MIN] THEN
-  MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE THEN
-  EXISTS_TAC
-   `\x. lift(&(dimindex(:N)) rpow p *
-             max (norm((f:real^M->real^N) x) rpow p)
-                 (norm((g:real^M->real^N) x) rpow p))` THEN
-  ASM_SIMP_TAC[MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM;
-               MEASURABLE_ON_MIN] THEN
-  CONJ_TAC THENL
-   [REWRITE_TAC[LIFT_CMUL] THEN MATCH_MP_TAC INTEGRABLE_CMUL THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE THEN
-    MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_MAX_1 THEN
-    CONJ_TAC THEN MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE THEN
-    ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[IMP_CONJ; RIGHT_FORALL_IMP_THM] THEN
-    REWRITE_TAC[IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP] THEN
-    SIMP_TAC[RPOW_POS_LE; NORM_POS_LE];
-    X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-    ASM_SIMP_TAC[REAL_MAX_RPOW; NORM_POS_LE; REAL_LT_IMP_LE] THEN
-    REWRITE_TAC[GSYM RPOW_MUL; NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM] THEN
-    REWRITE_TAC[LIFT_DROP] THEN MATCH_MP_TAC RPOW_LE2 THEN
-    ASM_SIMP_TAC[REAL_LT_IMP_LE; NORM_POS_LE] THEN
-    W(MP_TAC o PART_MATCH lhand NORM_LE_L1 o lhand o snd) THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-    GEN_REWRITE_TAC
-      (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM CARD_NUMSEG_1] THEN
-    MATCH_MP_TAC SUM_BOUND THEN
-    SIMP_TAC[FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA] THEN
-    REPEAT STRIP_TAC THEN MATCH_MP_TAC(REAL_ARITH
-     `abs(x) <= y /\ abs(x') <= y' ==> abs(min x x') <= max y y'`) THEN
-    ASM_SIMP_TAC[COMPONENT_LE_NORM]]);;
+  ("@binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0", {miz|!s p (k :?1828489) f g.
+    f IN (lspace s p :(real^M->real^N)->bool) /\
+    g IN (lspace s p :(real^M->real^N)->bool) /\
+    real_lt (real_of_num 0) p
+    ==> (\x. lambda i. real_min (f x$i) (g x$i)) IN
+        (lspace s p :(real^M->real^N)->bool) [1]
+proof
+  !p f g s.
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               lift (vector_norm (g (x :real^M) :real^N) rpow p)) integrable_on
+          s
+      ==> g measurable_on s
+      ==> (\(x :real^M).
+               lift (vector_norm (f (x :real^M) :real^N) rpow p)) integrable_on
+          s
+      ==> f measurable_on s
+      ==> (\(x :real^M).
+               ((lambda i.
+                     real_min ((f (x :real^M) :real^N)$i)
+                     ((g (x :real^M) :real^N)$i)) :real^N)) measurable_on
+          s [2]
+  proof
+    let p be real;
+    let f g be real^M->real^N;
+    let s be real^M->bool;
+    assume real_lt (real_of_num 0) p [3];
+    assume (\x. lift (vector_norm (g x) rpow p)) integrable_on s [4];
+    assume g measurable_on s [5];
+    assume (\x. lift (vector_norm (f x) rpow p)) integrable_on s [6];
+    assume f measurable_on s [7];
+  qed
+    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC [MEASURABLE_ON_MIN]),7,6,5,4,3;
+  !f g p s.
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real) (g (x :real^M)) rpow p)) integrable_on
+          s
+      ==> g measurable_on s
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real) (f (x :real^M)) rpow p)) integrable_on
+          s
+      ==> f measurable_on s
+      ==> (\(x :real^M).
+               lift
+               ((vector_norm :real^N->real)
+                (lambda i.
+                     real_min (f (x :real^M)$i) (g (x :real^M)$i)) rpow
+                p)) integrable_on
+          s [8]
+  proof
+    let f g be real^M->real^N;
+    let p be real;
+    let s be real^M->bool;
+    assume real_lt (real_of_num 0) p [9];
+    assume (\x. lift (vector_norm (g x) rpow p)) integrable_on s [10];
+    assume g measurable_on s [11];
+    assume (\x. lift (vector_norm (f x) rpow p)) integrable_on s [12];
+    assume f measurable_on s [13];
+    !x. x IN s ==> real_le (real_of_num 0) (vector_norm (f x) rpow p) [14]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE]),13,12,11,10,9;
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (vector_norm (f x) rpow p)$i)) [15]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,14;
+    !x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) (lift (vector_norm (f x) rpow p)$i) [16]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,12,11,10,9,15;
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (vector_norm (f x) rpow p)) x$i)) /\
+    (\x. lift (vector_norm (f x) rpow p)) integrable_on s [17]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),13,12,11,10,9,16;
+    (\x. lift (vector_norm (f x) rpow p)) absolutely_integrable_on s [18]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,17;
+    !x. x IN s ==> real_le (real_of_num 0) (vector_norm (g x) rpow p) [19]
+      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SIMP_TAC [RPOW_POS_LE; NORM_POS_LE]),13,12,11,10,9;
+    !x.
+    x IN s
+    ==> (!i.
+       1 <= i
+       ==> i <= dimindex (:1)
+       ==> real_le (real_of_num 0) (lift (vector_norm (g x) rpow p)$i)) [20]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_IMP; DIMINDEX_1; FORALL_1; GSYM drop; LIFT_DROP]),13,12,11,10,9,19;
+    !x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) (lift (vector_norm (g x) rpow p)$i) [21]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),13,12,11,10,9,20;
+    (!x i.
+    x IN s /\ 1 <= i /\ i <= dimindex (:1)
+    ==> real_le (real_of_num 0) ((\x. lift (vector_norm (g x) rpow p)) x$i)) /\
+    (\x. lift (vector_norm (g x) rpow p)) integrable_on s [22]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),13,12,11,10,9,21;
+    (\x. lift (vector_norm (g x) rpow p)) absolutely_integrable_on s [23]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC NONNEGATIVE_ABSOLUTELY_INTEGRABLE),13,12,11,10,9,22;
+    (\x. lift (vector_norm (f x) rpow p)) absolutely_integrable_on s /\
+    (\x. lift (vector_norm (g x) rpow p)) absolutely_integrable_on s [24]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,18,23;
+    (\x. lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) absolutely_integrable_on
+    s [25]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_MAX_1),13,12,11,10,9,24;
+    (\x. lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) integrable_on
+    s [26]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ABSOLUTELY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,25;
+    (\x.
+    (real_of_num (dimindex (:N))) rpow p %
+    lift (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p))) integrable_on
+    s [27]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_CMUL),13,12,11,10,9,26;
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max (vector_norm (f x) rpow p) (vector_norm (g x) rpow p)))) integrable_on
+    s [28]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_CMUL]),13,12,11,10,9,27;
+    !x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    (lift
+    ((vector_norm :real^N->real) (lambda i. real_min (f x$i) (g x$i)) rpow
+    p)))
+    (drop
+    (lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p))))) [29]
+    proof
+      let x be real^M;
+      x IN s
+      ==> real_le
+          (vector_norm
+          (lift
+          ((vector_norm :real^N->real)
+           (lambda i. real_min (f x$i) (g x$i)) rpow
+           p)))
+          (drop
+          (lift
+          (real_mul ((real_of_num (dimindex (:N))) rpow p)
+          (real_max ((vector_norm :real^N->real) (f x) rpow p)
+          ((vector_norm :real^N->real) (g x) rpow p))))) [30]
+      proof
+        assume x IN s [31];
+        !x'.
+            x' <= dimindex (:N)
+            ==> 1 <= x'
+            ==> real_le (real_abs (real_min (f x$x') (g x$x')))
+                (real_max (vector_norm (f x)) (vector_norm (g x))) [32]
+        proof
+          let x' be num;
+          assume x' <= dimindex (:N) [33];
+          assume 1 <= x' [34];
+          real_le (real_abs (f x$x')) (vector_norm (f x)) /\
+          real_le (real_abs (g x$x')) (vector_norm (g x)) [35]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [COMPONENT_LE_NORM]),13,12,11,10,9,31,34,33;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term
+        "abs(x) <= y /\\ abs(x') <= y' ==> abs(min x x') <= max y y'"))),13,12,11,10,9,31,34,33,35;
+        !x'.
+            1 <= x' /\ x' <= dimindex (:N)
+            ==> real_le (real_abs (real_min (f x$x') (g x$x')))
+                (real_max (vector_norm (f x)) (vector_norm (g x))) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),13,12,11,10,9,31,32;
+        FINITE (1..dimindex (:N)) /\
+        (!x'.
+             x' IN 1..dimindex (:N)
+             ==> real_le
+                 ((\i.
+                       real_abs
+                       (((lambda i. real_min (f x$i) (g x$i)) :real^N)$
+                        i))
+                 x')
+                 (real_max (vector_norm (f x)) (vector_norm (g x)))) [37]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA])),13,12,11,10,9,31,36;
+        real_le
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_min (f x$i) (g x$i)) :real^N)$i)))
+        (real_mul (real_of_num (CARD (1..dimindex (:N))))
+        (real_max (vector_norm (f x)) (vector_norm (g x)))) [38]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_BOUND),13,12,11,10,9,31,37;
+        real_le
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_min (f x$i) (g x$i)) :real^N)$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max (vector_norm (f x)) (vector_norm (g x)))) [39] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV)
+  [GSYM CARD_NUMSEG_1]),13,12,11,10,9,31,38;
+        real_le
+        (vector_norm ((lambda i. real_min (f x$i) (g x$i)) :real^N))
+        (sum (1..dimindex (:N))
+        (\i.
+             real_abs
+             (((lambda i. real_min (f x$i) (g x$i)) :real^N)$i)))
+        ==> real_le
+            (vector_norm
+            ((lambda i. real_min (f x$i) (g x$i)) :real^N))
+            (real_mul (real_of_num (dimindex (:N)))
+            (real_max (vector_norm (f x)) (vector_norm (g x)))) [40]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS)),13,12,11,10,9,31,39;
+        real_le
+        ((vector_norm :real^N->real)
+        (lambda i. real_min (f x$i) (g x$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max ((vector_norm :real^N->real) (f x))
+        ((vector_norm :real^N->real) (g x)))) [41]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand NORM_LE_L1)) lhand) snd)),13,12,11,10,9,31,40;
+        real_le (real_of_num 0)
+        ((vector_norm :real^N->real)
+        (lambda i. real_min (f x$i) (g x$i))) /\
+        real_le
+        ((vector_norm :real^N->real)
+        (lambda i. real_min (f x$i) (g x$i)))
+        (real_mul (real_of_num (dimindex (:N)))
+        (real_max ((vector_norm :real^N->real) (f x))
+        ((vector_norm :real^N->real) (g x)))) /\
+        real_le (real_of_num 0) p [42]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_LT_IMP_LE; NORM_POS_LE]),13,12,11,10,9,31,41;
+        real_le
+        ((vector_norm :real^N->real)
+         (lambda i. real_min (f x$i) (g x$i)) rpow
+         p)
+        (real_mul (real_of_num (dimindex (:N)))
+         (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x))) rpow
+         p) [43]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),13,12,11,10,9,31,42;
+        real_le
+        ((vector_norm :real^N->real)
+         (lambda i. real_min (f x$i) (g x$i)) rpow
+         p)
+        (drop
+        (lift
+        (real_mul (real_of_num (dimindex (:N)))
+         (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x))) rpow
+         p))) [44]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP]),13,12,11,10,9,31,43;
+        real_le
+        (vector_norm
+        (lift
+        ((vector_norm :real^N->real)
+         (lambda i. real_min (f x$i) (g x$i)) rpow
+         p)))
+        (drop
+        (lift
+        (real_mul ((real_of_num (dimindex (:N))) rpow p)
+        (real_max ((vector_norm :real^N->real) (f x))
+         ((vector_norm :real^N->real) (g x)) rpow
+         p)))) [45]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM RPOW_MUL; NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM]),13,12,11,10,9,31,44;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MAX_RPOW; NORM_POS_LE; REAL_LT_IMP_LE]),13,12,11,10,9,31,45;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_TAC),13,12,11,10,9,30;
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    (lift
+    ((vector_norm :real^N->real) (lambda i. real_min (f x$i) (g x$i)) rpow
+    p)))
+    (drop
+    (lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))))) [46]
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC),13,12,11,10,9,28,29;
+    (\x.
+    lift
+    ((vector_norm :real^N->real) (lambda i. real_min (f x$i) (g x$i)) rpow
+    p)) measurable_on
+    s /\
+    (\x.
+    lift
+    (real_mul ((real_of_num (dimindex (:N))) rpow p)
+    (real_max ((vector_norm :real^N->real) (f x) rpow p)
+    ((vector_norm :real^N->real) (g x) rpow p)))) integrable_on
+    s /\
+    (!x.
+    x IN s
+    ==> real_le
+    (vector_norm
+    ((\x.
+         lift
+         ((vector_norm :real^N->real)
+          (lambda i. real_min (f x$i) (g x$i)) rpow
+          p))
+    x))
+    (drop
+    ((\x.
+         lift
+         (real_mul ((real_of_num (dimindex (:N))) rpow p)
+         (real_max ((vector_norm :real^N->real) (f x) rpow p)
+         ((vector_norm :real^N->real) (g x) rpow p))))
+    x))) [47]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM; MEASURABLE_ON_MIN])),13,12,11,10,9,46;
+    ?g'.
+    (\x.
+    lift
+    ((vector_norm :real^N->real) (lambda i. real_min (f x$i) (g x$i)) rpow
+    p)) measurable_on
+    s /\
+    g' integrable_on s /\
+    (!x.
+    x IN s
+    ==> real_le
+       (vector_norm
+       ((\x.
+             lift
+             ((vector_norm :real^N->real)
+              (lambda i. real_min (f x$i) (g x$i)) rpow
+              p))
+       x))
+       (drop (g' x))) [48]
+      by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\x. lift(&(dimindex(:N)) rpow p *\n             max (norm((f:real^M->real^N) x) rpow p)\n                 (norm((g:real^M->real^N) x) rpow p))"))),13,12,11,10,9,47;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE),13,12,11,10,9,48;
+  !s p f g.
+      (f measurable_on s /\
+       (\(x :real^M).
+            lift (vector_norm (f (x :real^M) :real^N) rpow p)) integrable_on
+       s) /\
+      (g measurable_on s /\
+       (\(x :real^M).
+            lift (vector_norm (g (x :real^M) :real^N) rpow p)) integrable_on
+       s) /\
+      real_lt (real_of_num 0) p
+      ==> (\(x :real^M).
+               ((lambda i.
+                     real_min ((f (x :real^M) :real^N)$i)
+                     ((g (x :real^M) :real^N)$i)) :real^N)) measurable_on
+          s /\
+          (\(x :real^M).
+               lift
+               (vector_norm
+                ((lambda i.
+                      real_min ((f (x :real^M) :real^N)$i)
+                      ((g (x :real^M) :real^N)$i)) :real^N) rpow
+                p)) integrable_on
+          s [49] by MIZ3_HOL_BRANCHES [] 2 (REPEAT STRIP_TAC),2,8;
+qed by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),49;
+|miz}));;
 
 let LSPACE_BOUNDED_MEASURABLE = Miz3_inline.prove
  (`!s p f:real^M->real^N g:real^M->real^P.
@@ -1807,99 +2465,585 @@ proof
 qed by FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP LSPACE_INTEGRABLE_PRODUCT)), hyp, sufficient;
 |miz}));;
 
-let LNORM_TRIANGLE = prove
+let LNORM_TRIANGLE = Miz3_inline.prove
  (`!s p f:real^M->real^N g:real^M->real^N.
         f IN lspace s p /\ g IN lspace s p /\ &1 <= p
         ==> lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g`,
-  REPEAT STRIP_TAC THEN ASM_CASES_TAC `p = &1` THENL
-   [FIRST_X_ASSUM SUBST_ALL_TAC THEN
-    ASM_SIMP_TAC[lnorm;
-      MESON[RPOW_POW; REAL_POW_1; REAL_INV_1] `x rpow (inv(&1)) = x`;
-      GSYM DROP_ADD; GSYM INTEGRAL_ADD; LSPACE_IMP_INTEGRABLE] THEN
-    MATCH_MP_TAC INTEGRAL_DROP_LE_MEASURABLE THEN
-    ASM_SIMP_TAC[LSPACE_IMP_INTEGRABLE; INTEGRABLE_ADD] THEN
-    REWRITE_TAC[RPOW_POW; REAL_POW_1; LIFT_DROP; DROP_ADD] THEN
-    REWRITE_TAC[NORM_POS_LE; NORM_TRIANGLE] THEN
-    MATCH_MP_TAC MEASURABLE_ON_NORM THEN MATCH_MP_TAC MEASURABLE_ON_ADD THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[lspace; IN_ELIM_THM]) THEN
-    ASM_REWRITE_TAC[];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `&1 < p` ASSUME_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-  SUBGOAL_THEN `&0 <= lnorm s p (\x. (f:real^M->real^N) x + g x)` MP_TAC THENL
-   [ASM_SIMP_TAC[LNORM_POS_LE; LSPACE_ADD; REAL_ARITH `&1 <= p ==> &0 <= p`];
-    GEN_REWRITE_TAC LAND_CONV [REAL_ARITH `&0 <= x <=> x = &0 \/ &0 < x`] THEN
-    STRIP_TAC THEN ASM_SIMP_TAC[LNORM_POS_LE; REAL_LE_ADD]] THEN
-  MATCH_MP_TAC REAL_LE_LCANCEL_IMP THEN
-  EXISTS_TAC `lnorm s p (\x. (f:real^M->real^N) x + g x) rpow (p - &1)` THEN
-  ASM_SIMP_TAC[RPOW_POS_LT] THEN
-  GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [GSYM REAL_POW_1] THEN
-  ASM_SIMP_TAC[GSYM RPOW_POW; GSYM RPOW_ADD] THEN
-  ASM_SIMP_TAC[LSPACE_ADD; LNORM_RPOW; REAL_ARITH `p - &1 + &1 = p`;
-               REAL_ARITH `&1 <= p ==> &0 <= p /\ ~(p = &0)`] THEN
-  CONV_TAC(LAND_CONV(SUBS_CONV[REAL_ARITH `p = &1 + (p - &1)`])) THEN
-  ASM_SIMP_TAC[RPOW_ADD_ALT; NORM_POS_LE; REAL_ARITH
-   `&1 <= p ==> &1 + p - &1 = &0 ==> p - &1 = &0`] THEN
-  REWRITE_TAC[RPOW_POW; REAL_POW_1] THEN
-  MP_TAC(ISPECL
-   [`s:real^M->bool`; `p:real`; `p / (p - &1)`;
-    `\x. lift(norm((g:real^M->real^N) x))`;
-    `\x. lift(norm((f:real^M->real^N)(x) + g(x)) rpow (p - &1))`]
-        HOELDER_INEQUALITY_FULL) THEN
-  MP_TAC(ISPECL
-   [`s:real^M->bool`; `p:real`; `p / (p - &1)`;
-    `\x. lift(norm((f:real^M->real^N) x))`;
-    `\x. lift(norm((f:real^M->real^N)(x) + g(x)) rpow (p - &1))`]
-        HOELDER_INEQUALITY_FULL) THEN
-  ASM_SIMP_TAC[LSPACE_NORM; REAL_LT_DIV; REAL_SUB_LT;
-               REAL_ARITH `&1 < p ==> &0 < p`;
-               REAL_FIELD `&1 < p ==> inv(p) + inv(p / (p - &1)) = &1`] THEN
-  MATCH_MP_TAC(TAUT
-    `p /\ (q ==> r ==> s) ==> (p ==> q) ==> (p ==> r) ==> s`) THEN
-  CONJ_TAC THENL
-   [SIMP_TAC[lspace; IN_ELIM_THM; NORM_LIFT; REAL_ABS_NORM; REAL_ABS_RPOW;
-             RPOW_RPOW; NORM_POS_LE] THEN
-    ASM_SIMP_TAC[REAL_FIELD `&1 < p ==> (p - &1) * p / (p - &1) = p`] THEN
-    ASM_SIMP_TAC[LSPACE_IMP_INTEGRABLE; LSPACE_ADD;
-                 REAL_ARITH `&1 < p ==> &0 <= p`] THEN
-    MATCH_MP_TAC MEASURABLE_ON_LIFT_RPOW THEN
-    CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-    SUBGOAL_THEN `((\x. f x + g x):real^M->real^N) IN lspace s p` MP_TAC THENL
-     [ASM_SIMP_TAC[LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`];
-      SIMP_TAC[lspace; IN_ELIM_THM; MEASURABLE_ON_NORM]];
-    ALL_TAC] THEN
-  REWRITE_TAC[NORM_LIFT; REAL_ABS_NORM; LNORM_NORM; REAL_ABS_RPOW] THEN
-  MATCH_MP_TAC(TAUT
-   `(p1 /\ p2 ==> b1 /\ b2 ==> c) ==> p1 /\ b1 ==> p2 /\ b2 ==> c`) THEN
-  STRIP_TAC THEN DISCH_THEN(MP_TAC o MATCH_MP REAL_LE_ADD2) THEN
-  ASM_SIMP_TAC[GSYM DROP_ADD; GSYM INTEGRAL_ADD] THEN
-  SUBGOAL_THEN
-   `lnorm s (p / (p - &1)) (\x. lift(norm (f x + g x) rpow (p - &1))) =
-    lnorm s p (\x. (f:real^M->real^N) x + g x) rpow (p - &1)`
-  SUBST1_TAC THENL
-   [REWRITE_TAC[lnorm] THEN
-    ASM_SIMP_TAC[RPOW_RPOW; INTEGRAL_DROP_POS; LIFT_DROP; NORM_POS_LE;
-                 NORM_LIFT; REAL_ABS_NORM; REAL_ABS_RPOW] THEN
-    ASM_SIMP_TAC[REAL_FIELD `&1 < p ==> (p - &1) * p / (p - &1) = p`] THEN
-    REWRITE_TAC[REAL_INV_DIV] THEN REWRITE_TAC[real_div] THEN
-    ONCE_REWRITE_TAC[REAL_MUL_SYM] THEN MATCH_MP_TAC(GSYM RPOW_RPOW) THEN
-    MATCH_MP_TAC INTEGRAL_DROP_POS THEN
-    ASM_SIMP_TAC[LIFT_DROP; RPOW_POS_LE; NORM_POS_LE; LSPACE_IMP_INTEGRABLE;
-                 LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`];
-    ALL_TAC] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `i2 <= i1 ==> i1 <= f * y + g * y ==> i2 <= y * (f + g)`) THEN
-  MATCH_MP_TAC INTEGRAL_DROP_LE_MEASURABLE THEN
-  ASM_SIMP_TAC[INTEGRABLE_ADD] THEN CONJ_TAC THENL
-   [MATCH_MP_TAC MEASURABLE_ON_LIFT_MUL THEN CONJ_TAC THENL
-     [ALL_TAC;
-      MATCH_MP_TAC MEASURABLE_ON_LIFT_RPOW THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC]] THEN
-    (SUBGOAL_THEN `((\x. f x + g x):real^M->real^N) IN lspace s p` MP_TAC THENL
-      [ASM_SIMP_TAC[LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`];
-       SIMP_TAC[lspace; IN_ELIM_THM; MEASURABLE_ON_NORM]]);
-    REWRITE_TAC[GSYM REAL_ADD_RDISTRIB; LIFT_DROP; DROP_ADD] THEN
-    SIMP_TAC[NORM_TRIANGLE; REAL_LE_RMUL; NORM_POS_LE; RPOW_POS_LE;
-             REAL_LE_MUL]]);;
+  ("@binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0", {miz|!s p (f:real^M->real^N) g. (f IN lspace s p /\ g IN lspace s p /\ &1 <= p
+==> lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g)
+proof
+  let s be real^M->bool;
+  let p be real;
+  let f g be real^M->real^N;
+  assume f IN lspace s p /\ g IN lspace s p /\ &1 <= p [hyp];
+  f IN lspace s p [part] by MESON_TAC, hyp;
+  g IN lspace s p [part2] by MESON_TAC, hyp;
+  &1 <= p [part3] by MESON_TAC, hyp;
+  cases;
+  suppose p = &1 [case_hyp];
+    now [sufficient]
+      assume f IN lspace s (&1) [hyp2];
+      assume g IN lspace s (&1) [hyp3];
+      assume &1 <= &1 [hyp4];
+      thus lnorm s (&1) (\x. f x + g x) <= lnorm s (&1) f + lnorm s (&1) g
+      proof
+        now [sufficient9]
+          assume f measurable_on s /\ (\x. lift (norm (f x) rpow &1)) integrable_on s [hyp5];
+          assume g measurable_on s /\ (\x. lift (norm (g x) rpow &1)) integrable_on s [hyp6];
+          thus f measurable_on s /\ g measurable_on s by ASM_REWRITE_TAC [], hyp5, hyp6;
+        end;
+        f measurable_on s /\ g measurable_on s [sufficient8] by RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM]), hyp2, hyp3, hyp4, sufficient9;
+        (\x. f x + g x) measurable_on s [sufficient7] by MATCH_MP_TAC MEASURABLE_ON_ADD, sufficient8;
+        (\x. lift (norm (f x + g x))) measurable_on s [sufficient6] by MATCH_MP_TAC MEASURABLE_ON_NORM, sufficient7;
+        (\x. lift (norm (f x + g x))) measurable_on s /\
+        (forall x.
+             x IN s
+             ==> &0 <= norm (f x + g x) /\
+                 norm (f x + g x) <= norm (f x) + norm (g x)) [sufficient5] by REWRITE_TAC [NORM_POS_LE; NORM_TRIANGLE], sufficient6;
+        (\x. lift (norm (f x + g x) rpow &1)) measurable_on s /\
+        (forall x.
+             x IN s
+             ==> &0 <= drop (lift (norm (f x + g x) rpow &1)) /\
+                 drop (lift (norm (f x + g x) rpow &1)) <=
+                 drop (lift (norm (f x) rpow &1) + lift (norm (g x) rpow &1))) [sufficient4] by REWRITE_TAC [RPOW_POW; REAL_POW_1; LIFT_DROP; DROP_ADD], sufficient5;
+        (\x. lift (norm (f x + g x) rpow &1)) measurable_on s /\
+        (\x. lift (norm (f x) rpow &1) + lift (norm (g x) rpow &1)) integrable_on
+        s /\
+        (forall x.
+             x IN s
+             ==> &0 <= drop ((\x. lift (norm (f x + g x) rpow &1)) x) /\
+                 drop ((\x. lift (norm (f x + g x) rpow &1)) x) <=
+                 drop
+                 ((\x. lift (norm (f x) rpow &1) + lift (norm (g x) rpow &1))
+                 x)) [sufficient3] by ASM_SIMP_TAC [LSPACE_IMP_INTEGRABLE; INTEGRABLE_ADD], hyp2, hyp3, hyp4, sufficient4;
+        drop (integral s (\x. lift (norm (f x + g x) rpow &1))) <=
+        drop
+        (integral s
+        (\x. lift (norm (f x) rpow &1) + lift (norm (g x) rpow &1))) [sufficient2] by MATCH_MP_TAC INTEGRAL_DROP_LE_MEASURABLE, sufficient3;
+      qed by ASM_SIMP_TAC
+        [lnorm;
+        MESON [RPOW_POW; REAL_POW_1; REAL_INV_1]
+          `x rpow (inv(&1)) = x`;
+        GSYM DROP_ADD;
+        GSYM INTEGRAL_ADD;
+        LSPACE_IMP_INTEGRABLE], hyp2, hyp3, hyp4, sufficient2;
+    end;
+  qed by FIRST_X_ASSUM SUBST_ALL_TAC, part, part2, part3, case_hyp, sufficient;
+  suppose ~(p = &1) [case_hyp2];
+    &1 < p [fact] by ASM_REAL_ARITH_TAC, part3, case_hyp2;
+    &0 <= lnorm s p (\x. f x + g x) [first] by ASM_SIMP_TAC
+      [LNORM_POS_LE; LSPACE_ADD; REAL_ARITH `&1 <= p ==> &0 <= p`], part, part2, part3;
+    &0 <= lnorm s p (\x. f x + g x)
+    ==> lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g [second]
+    proof
+      now [first2]
+        assume lnorm s p (\x. f x + g x) = &0 [hyp7];
+        thus lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g by ASM_SIMP_TAC [LNORM_POS_LE; REAL_LE_ADD], part, part2, part3, case_hyp2, fact, hyp7;
+      end;
+      now [second2]
+        assume &0 < lnorm s p (\x. f x + g x) [hyp8];
+        thus lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g
+        proof
+          exists x.
+              &0 < x /\
+              x * lnorm s p (\x. f x + g x) <= x * (lnorm s p f + lnorm s p g) [sufficient11]
+          proof
+            take lnorm s p (\x. f x + g x) rpow (p - &1);
+            (\x. lift (norm (f x + g x) rpow (p - &1))) IN lspace s (p / (p - &1)) /\
+            ((\x.
+                  lift
+                  (norm (lift (norm (f x))) *
+                   norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+             s /\
+             drop
+             (integral s
+             (\x.
+                  lift
+                  (norm (lift (norm (f x))) *
+                   norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+             lnorm s p (\x. lift (norm (f x))) *
+             lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+             ==> (\x.
+                      lift
+                      (norm (lift (norm (g x))) *
+                       norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+                 s /\
+                 drop
+                 (integral s
+                 (\x.
+                      lift
+                      (norm (lift (norm (g x))) *
+                       norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+                 lnorm s p (\x. lift (norm (g x))) *
+                 lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+             ==> drop
+                 (integral s
+                 (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                 lnorm s p (\x. f x + g x) rpow (p - &1) *
+                 (lnorm s p f + lnorm s p g)) [sufficient22]
+            proof
+              thus (\x. lift (norm (f x + g x) rpow (p - &1))) IN lspace s (p / (p - &1))
+              proof
+                (\x. lift (norm (f x + g x))) measurable_on s /\ &0 < p - &1 [sufficient44]
+                proof
+                  thus (\x. lift (norm (f x + g x))) measurable_on s
+                  proof
+                    (\x. f x + g x) IN lspace s p [first4] by ASM_SIMP_TAC [LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`], part, part2, part3, case_hyp2, fact, hyp8;
+                    (\x. f x + g x) IN lspace s p
+                    ==> (\x. lift (norm (f x + g x))) measurable_on s [second4] by SIMP_TAC [lspace; IN_ELIM_THM; MEASURABLE_ON_NORM];
+                  qed by SUBGOAL_THEN `((\x. f x + g x):real^M->real^N) IN lspace s p`
+                    MP_TAC, part, part2, part3, case_hyp2, fact, hyp8, first4, second4;
+                  thus &0 < p - &1 by ASM_REAL_ARITH_TAC, part, part2, part3, case_hyp2, fact, hyp8;
+                end;
+                (\x. lift (norm (f x + g x) rpow (p - &1))) measurable_on s [sufficient43] by MATCH_MP_TAC MEASURABLE_ON_LIFT_RPOW, sufficient44;
+                (\x. lift (norm (f x + g x) rpow (p - &1))) measurable_on s /\
+                (\x. lift (norm (f x + g x) rpow p)) integrable_on s [sufficient42] by ASM_SIMP_TAC
+                  [LSPACE_IMP_INTEGRABLE;
+                  LSPACE_ADD;
+                  REAL_ARITH `&1 < p ==> &0 <= p`], part, part2, part3, case_hyp2, fact, hyp8, sufficient43;
+                (\x. lift (norm (f x + g x) rpow (p - &1))) measurable_on s /\
+                (\x. lift (norm (f x + g x) rpow ((p - &1) * p / (p - &1)))) integrable_on
+                s [sufficient41] by ASM_SIMP_TAC
+                  [REAL_FIELD `&1 < p ==> (p - &1) * p / (p - &1) = p`], part, part2, part3, case_hyp2, fact, hyp8, sufficient42;
+              qed by SIMP_TAC
+                [lspace;
+                IN_ELIM_THM;
+                NORM_LIFT;
+                REAL_ABS_NORM;
+                REAL_ABS_RPOW;
+                RPOW_RPOW;
+                NORM_POS_LE], part, part2, part3, case_hyp2, fact, hyp8, sufficient41;
+              thus (\x.
+                   lift
+                   (norm (lift (norm (f x))) *
+                    norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+              s /\
+              drop
+              (integral s
+              (\x.
+                   lift
+                   (norm (lift (norm (f x))) *
+                    norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+              lnorm s p (\x. lift (norm (f x))) *
+              lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+              ==> (\x.
+                       lift
+                       (norm (lift (norm (g x))) *
+                        norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+                  s /\
+                  drop
+                  (integral s
+                  (\x.
+                       lift
+                       (norm (lift (norm (g x))) *
+                        norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+                  lnorm s p (\x. lift (norm (g x))) *
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+              ==> drop
+                  (integral s
+                  (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                  lnorm s p (\x. f x + g x) rpow (p - &1) *
+                  (lnorm s p f + lnorm s p g)
+              proof
+                (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                s /\
+                (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                s
+                ==> drop
+                    (integral s
+                    (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1)))) <=
+                    lnorm s p f *
+                    lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))) /\
+                    drop
+                    (integral s
+                    (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) <=
+                    lnorm s p g *
+                    lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+                ==> drop
+                    (integral s
+                    (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                    lnorm s p (\x. f x + g x) rpow (p - &1) *
+                    (lnorm s p f + lnorm s p g) [sufficient24]
+                proof
+                  assume (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                  s /\
+                  (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                  s [hyp9];
+                  (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                  s [part4] by MESON_TAC, hyp9;
+                  (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                  s [part5] by MESON_TAC, hyp9;
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))) =
+                  lnorm s p (\x. f x + g x) rpow (p - &1) [first3]
+                  proof
+                    (\x. lift (norm (f x + g x) rpow p)) integrable_on s /\
+                    (forall x.
+                         x IN s ==> &0 <= drop ((\x. lift (norm (f x + g x) rpow p)) x)) [sufficient34] by ASM_SIMP_TAC
+                      [LIFT_DROP;
+                      RPOW_POS_LE;
+                      NORM_POS_LE;
+                      LSPACE_IMP_INTEGRABLE;
+                      LSPACE_ADD;
+                      REAL_ARITH `&1 < p ==> &0 <= p`], part, part2, part3, case_hyp2, fact, hyp8, part4, part5;
+                    &0 <= drop (integral s (\x. lift (norm (f x + g x) rpow p))) [sufficient33] by MATCH_MP_TAC INTEGRAL_DROP_POS, sufficient34;
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    (inv p * (p - &1)) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient32] by MATCH_MP_TAC (GSYM RPOW_RPOW), sufficient33;
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    ((p - &1) * inv p) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient31] by ONCE_REWRITE_TAC [REAL_MUL_SYM], sufficient32;
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    ((p - &1) / p) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient30] by REWRITE_TAC [real_div], sufficient31;
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv (p / (p - &1)) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient29] by REWRITE_TAC [REAL_INV_DIV], sufficient30;
+                    drop
+                    (integral s
+                    (\x. lift (norm (f x + g x) rpow ((p - &1) * p / (p - &1))))) rpow
+                    inv (p / (p - &1)) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient28] by ASM_SIMP_TAC
+                      [REAL_FIELD `&1 < p ==> (p - &1) * p / (p - &1) = p`], part, part2, part3, case_hyp2, fact, hyp8, part4, part5, sufficient29;
+                    drop
+                    (integral s
+                    (\x.
+                         lift
+                         (norm (lift (norm (f x + g x) rpow (p - &1))) rpow (p / (p - &1))))) rpow
+                    inv (p / (p - &1)) =
+                    drop (integral s (\x. lift (norm (f x + g x) rpow p))) rpow
+                    inv p rpow
+                    (p - &1) [sufficient27] by ASM_SIMP_TAC
+                      [RPOW_RPOW;
+                      INTEGRAL_DROP_POS;
+                      LIFT_DROP;
+                      NORM_POS_LE;
+                      NORM_LIFT;
+                      REAL_ABS_NORM;
+                      REAL_ABS_RPOW], part, part2, part3, case_hyp2, fact, hyp8, part4, part5, sufficient28;
+                  qed by REWRITE_TAC [lnorm], sufficient27;
+                  drop
+                  (integral s
+                  (\x.
+                       lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                       lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) <=
+                  lnorm s p f * lnorm s p (\x. f x + g x) rpow (p - &1) +
+                  lnorm s p g * lnorm s p (\x. f x + g x) rpow (p - &1)
+                  ==> drop
+                      (integral s
+                      (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                      lnorm s p (\x. f x + g x) rpow (p - &1) *
+                      (lnorm s p f + lnorm s p g) [second3]
+                  proof
+                    (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) measurable_on
+                    s /\
+                    (forall x.
+                         x IN s
+                         ==> &0 <=
+                             drop
+                             (lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) /\
+                             drop
+                             (lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) <=
+                             drop
+                             (lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                              lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) [sufficient37]
+                    proof
+                      thus (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) measurable_on
+                      s
+                      proof
+                        (\x. lift (norm (f x + g x))) measurable_on s /\
+                        (\x. lift (norm (f x + g x) rpow (p - &1))) measurable_on s [sufficient39]
+                        proof
+                          thus (\x. lift (norm (f x + g x))) measurable_on s by thenl_
+                            (SUBGOAL_THEN
+                               `((\x. f x + g x):real^M->real^N) IN lspace s p` MP_TAC)
+                            [ASM_SIMP_TAC [LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`];
+                            SIMP_TAC [lspace; IN_ELIM_THM; MEASURABLE_ON_NORM]], part, part2, part3, case_hyp2, fact, hyp8, part4, part5;
+                          thus (\x. lift (norm (f x + g x) rpow (p - &1))) measurable_on s
+                          proof
+                            (\x. lift (norm (f x + g x))) measurable_on s /\ &0 < p - &1 [sufficient40]
+                            proof
+                              thus (\x. lift (norm (f x + g x))) measurable_on s by thenl_
+                                (SUBGOAL_THEN
+                                   `((\x. f x + g x):real^M->real^N) IN lspace s p` MP_TAC)
+                                [ASM_SIMP_TAC [LSPACE_ADD; REAL_ARITH `&1 < p ==> &0 <= p`];
+                                SIMP_TAC [lspace; IN_ELIM_THM; MEASURABLE_ON_NORM]], part, part2, part3, case_hyp2, fact, hyp8, part4, part5;
+                              thus &0 < p - &1 by ASM_REAL_ARITH_TAC, part, part2, part3, case_hyp2, fact, hyp8, part4, part5;
+                            end;
+                          qed by MATCH_MP_TAC MEASURABLE_ON_LIFT_RPOW, sufficient40;
+                        end;
+                      qed by MATCH_MP_TAC MEASURABLE_ON_LIFT_MUL, sufficient39;
+                      thus forall x.
+                          x IN s
+                          ==> &0 <=
+                              drop (lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) /\
+                              drop (lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) <=
+                              drop
+                              (lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                               lift (norm (g x) * norm (f x + g x) rpow (p - &1)))
+                      proof
+                        forall x.
+                            x IN s
+                            ==> &0 <= norm (f x + g x) * norm (f x + g x) rpow (p - &1) /\
+                                norm (f x + g x) * norm (f x + g x) rpow (p - &1) <=
+                                (norm (f x) + norm (g x)) * norm (f x + g x) rpow (p - &1) [sufficient38] by SIMP_TAC [NORM_TRIANGLE; REAL_LE_RMUL; NORM_POS_LE; RPOW_POS_LE; REAL_LE_MUL];
+                      qed by REWRITE_TAC [GSYM REAL_ADD_RDISTRIB; LIFT_DROP; DROP_ADD], sufficient38;
+                    end;
+                    (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1))) measurable_on
+                    s /\
+                    (\x.
+                         lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                         lift (norm (g x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                    s /\
+                    (forall x.
+                         x IN s
+                         ==> &0 <=
+                             drop
+                             ((\x.
+                                   lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))
+                             x) /\
+                             drop
+                             ((\x.
+                                   lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))
+                             x) <=
+                             drop
+                             ((\x.
+                                   lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                                   lift (norm (g x) * norm (f x + g x) rpow (p - &1)))
+                             x)) [sufficient36] by ASM_SIMP_TAC [INTEGRABLE_ADD], part, part2, part3, case_hyp2, fact, hyp8, part4, part5, sufficient37;
+                    drop
+                    (integral s
+                    (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                    drop
+                    (integral s
+                    (\x.
+                         lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                         lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) [sufficient35] by MATCH_MP_TAC INTEGRAL_DROP_LE_MEASURABLE, sufficient36;
+                  qed by MATCH_MP_TAC
+                    (REAL_ARITH
+                       `i2 <= i1 ==> i1 <= f * y + g * y ==> i2 <= y * (f + g)`), sufficient35;
+                  drop
+                  (integral s
+                  (\x.
+                       lift (norm (f x) * norm (f x + g x) rpow (p - &1)) +
+                       lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) <=
+                  lnorm s p f *
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))) +
+                  lnorm s p g *
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+                  ==> drop
+                      (integral s
+                      (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                      lnorm s p (\x. f x + g x) rpow (p - &1) *
+                      (lnorm s p f + lnorm s p g) [sufficient26] by SUBGOAL_THEN
+                    `lnorm s (p / (p - &1)) (\x. lift(norm (f x + g x) rpow (p - &1))) =
+                      lnorm s p (\x. (f:real^M->real^N) x + g x) rpow (p - &1)`
+                    SUBST1_TAC, part, part2, part3, case_hyp2, fact, hyp8, part4, part5, first3, second3;
+                  drop
+                  (integral s (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1)))) +
+                  drop
+                  (integral s (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) <=
+                  lnorm s p f *
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))) +
+                  lnorm s p g *
+                  lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+                  ==> drop
+                      (integral s
+                      (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                      lnorm s p (\x. f x + g x) rpow (p - &1) *
+                      (lnorm s p f + lnorm s p g) [sufficient25] by ASM_SIMP_TAC [GSYM DROP_ADD; GSYM INTEGRAL_ADD], part, part2, part3, case_hyp2, fact, hyp8, part4, part5, sufficient26;
+                qed by DISCH_THEN ((o) MP_TAC (MATCH_MP REAL_LE_ADD2)), part, part2, part3, case_hyp2, fact, hyp8, part4, part5, sufficient25;
+                (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                s /\
+                drop
+                (integral s (\x. lift (norm (f x) * norm (f x + g x) rpow (p - &1)))) <=
+                lnorm s p f *
+                lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+                ==> (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1))) integrable_on
+                    s /\
+                    drop
+                    (integral s
+                    (\x. lift (norm (g x) * norm (f x + g x) rpow (p - &1)))) <=
+                    lnorm s p g *
+                    lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1)))
+                ==> drop
+                    (integral s
+                    (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                    lnorm s p (\x. f x + g x) rpow (p - &1) *
+                    (lnorm s p f + lnorm s p g) [sufficient23] by MATCH_MP_TAC
+                  (TAUT
+                     `(p1 /\ p2 ==> b1 /\ b2 ==> c) ==> p1 /\ b1 ==> p2 /\ b2 ==> c`), sufficient24;
+              qed by REWRITE_TAC [NORM_LIFT; REAL_ABS_NORM; LNORM_NORM; REAL_ABS_RPOW], sufficient23;
+            end;
+            ((\x. lift (norm (f x + g x) rpow (p - &1))) IN lspace s (p / (p - &1))
+             ==> (\x.
+                      lift
+                      (norm (lift (norm (f x))) *
+                       norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+                 s /\
+                 drop
+                 (integral s
+                 (\x.
+                      lift
+                      (norm (lift (norm (f x))) *
+                       norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+                 lnorm s p (\x. lift (norm (f x))) *
+                 lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))))
+            ==> ((\x. lift (norm (f x + g x) rpow (p - &1))) IN
+                 lspace s (p / (p - &1))
+                 ==> (\x.
+                          lift
+                          (norm (lift (norm (g x))) *
+                           norm (lift (norm (f x + g x) rpow (p - &1))))) integrable_on
+                     s /\
+                     drop
+                     (integral s
+                     (\x.
+                          lift
+                          (norm (lift (norm (g x))) *
+                           norm (lift (norm (f x + g x) rpow (p - &1)))))) <=
+                     lnorm s p (\x. lift (norm (g x))) *
+                     lnorm s (p / (p - &1))
+                     (\x. lift (norm (f x + g x) rpow (p - &1))))
+            ==> drop
+                (integral s
+                (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                lnorm s p (\x. f x + g x) rpow (p - &1) *
+                (lnorm s p f + lnorm s p g) [sufficient21] by MATCH_MP_TAC
+              (TAUT
+                 `p /\ (q ==> r ==> s) ==> (p ==> q) ==> (p ==> r) ==> s`), sufficient22;
+            (&0 < p /\
+             &0 < p / (p - &1) /\
+             inv p + inv (p / (p - &1)) = &1 /\
+             (\x. lift (norm (f x))) IN lspace s p /\
+             (\x. lift (norm (f x + g x) rpow (p - &1))) IN lspace s (p / (p - &1))
+             ==> (\x.
+                      lift
+                      (norm ((\x. lift (norm (f x))) x) *
+                       norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x))) integrable_on
+                 s /\
+                 drop
+                 (integral s
+                 (\x.
+                      lift
+                      (norm ((\x. lift (norm (f x))) x) *
+                       norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x)))) <=
+                 lnorm s p (\x. lift (norm (f x))) *
+                 lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))))
+            ==> (&0 < p /\
+                 &0 < p / (p - &1) /\
+                 inv p + inv (p / (p - &1)) = &1 /\
+                 (\x. lift (norm (g x))) IN lspace s p /\
+                 (\x. lift (norm (f x + g x) rpow (p - &1))) IN
+                 lspace s (p / (p - &1))
+                 ==> (\x.
+                          lift
+                          (norm ((\x. lift (norm (g x))) x) *
+                           norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x))) integrable_on
+                     s /\
+                     drop
+                     (integral s
+                     (\x.
+                          lift
+                          (norm ((\x. lift (norm (g x))) x) *
+                           norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x)))) <=
+                     lnorm s p (\x. lift (norm (g x))) *
+                     lnorm s (p / (p - &1))
+                     (\x. lift (norm (f x + g x) rpow (p - &1))))
+            ==> drop
+                (integral s
+                (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                lnorm s p (\x. f x + g x) rpow (p - &1) *
+                (lnorm s p f + lnorm s p g) [sufficient20] by ASM_SIMP_TAC
+              [LSPACE_NORM;
+              REAL_LT_DIV;
+              REAL_SUB_LT;
+              REAL_ARITH `&1 < p ==> &0 < p`;
+              REAL_FIELD `&1 < p ==> inv(p) + inv(p / (p - &1)) = &1`], part, part2, part3, case_hyp2, fact, hyp8, sufficient21;
+            (&0 < p /\
+             &0 < p / (p - &1) /\
+             inv p + inv (p / (p - &1)) = &1 /\
+             (\x. lift (norm (g x))) IN lspace s p /\
+             (\x. lift (norm (f x + g x) rpow (p - &1))) IN lspace s (p / (p - &1))
+             ==> (\x.
+                      lift
+                      (norm ((\x. lift (norm (g x))) x) *
+                       norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x))) integrable_on
+                 s /\
+                 drop
+                 (integral s
+                 (\x.
+                      lift
+                      (norm ((\x. lift (norm (g x))) x) *
+                       norm ((\x. lift (norm (f x + g x) rpow (p - &1))) x)))) <=
+                 lnorm s p (\x. lift (norm (g x))) *
+                 lnorm s (p / (p - &1)) (\x. lift (norm (f x + g x) rpow (p - &1))))
+            ==> drop
+                (integral s
+                (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+                lnorm s p (\x. f x + g x) rpow (p - &1) *
+                (lnorm s p f + lnorm s p g) [sufficient19] by MP_TAC
+              (ISPECL
+                 [`s:real^M->bool`;
+                 `p:real`;
+                 `p / (p - &1)`;
+                 `\x. lift(norm((f:real^M->real^N) x))`;
+                 `\x. lift(norm((f:real^M->real^N)(x) + g(x)) rpow (p - &1))`]
+                 HOELDER_INEQUALITY_FULL), part, part2, part3, case_hyp2, fact, hyp8, sufficient20;
+            drop
+            (integral s
+            (\x. lift (norm (f x + g x) * norm (f x + g x) rpow (p - &1)))) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient18] by MP_TAC
+              (ISPECL
+                 [`s:real^M->bool`;
+                 `p:real`;
+                 `p / (p - &1)`;
+                 `\x. lift(norm((g:real^M->real^N) x))`;
+                 `\x. lift(norm((f:real^M->real^N)(x) + g(x)) rpow (p - &1))`]
+                 HOELDER_INEQUALITY_FULL), part, part2, part3, case_hyp2, fact, hyp8, sufficient19;
+            drop
+            (integral s
+            (\x. lift (norm (f x + g x) rpow &1 * norm (f x + g x) rpow (p - &1)))) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient17] by REWRITE_TAC [RPOW_POW; REAL_POW_1], sufficient18;
+            drop (integral s (\x. lift (norm (f x + g x) rpow (&1 + p - &1)))) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient16] by ASM_SIMP_TAC
+              [RPOW_ADD_ALT;
+              NORM_POS_LE;
+              REAL_ARITH `&1 <= p ==> &1 + p - &1 = &0 ==> p - &1 = &0`], part, part2, part3, case_hyp2, fact, hyp8, sufficient17;
+            drop (integral s (\x. lift (norm (f x + g x) rpow p))) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient15] by CONV_TAC
+              (LAND_CONV (SUBS_CONV [REAL_ARITH `p = &1 + (p - &1)`])), part, part2, part3, case_hyp2, fact, hyp8, sufficient16;
+            lnorm s p (\x. f x + g x) rpow (p - &1 + &1) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient14] by ASM_SIMP_TAC
+              [LSPACE_ADD;
+              LNORM_RPOW;
+              REAL_ARITH `p - &1 + &1 = p`;
+              REAL_ARITH `&1 <= p ==> &0 <= p /\ ~(p = &0)`], part, part2, part3, case_hyp2, fact, hyp8, sufficient15;
+            lnorm s p (\x. f x + g x) rpow (p - &1) *
+            lnorm s p (\x. f x + g x) pow 1 <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient13] by ASM_SIMP_TAC [GSYM RPOW_POW; GSYM RPOW_ADD], part, part2, part3, case_hyp2, fact, hyp8, sufficient14;
+            lnorm s p (\x. f x + g x) rpow (p - &1) * lnorm s p (\x. f x + g x) <=
+            lnorm s p (\x. f x + g x) rpow (p - &1) * (lnorm s p f + lnorm s p g) [sufficient12] by GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [GSYM REAL_POW_1], part, part2, part3, case_hyp2, fact, hyp8, sufficient13;
+          qed by ASM_SIMP_TAC [RPOW_POS_LT], part, part2, part3, case_hyp2, fact, hyp8, sufficient12;
+        qed by MATCH_MP_TAC REAL_LE_LCANCEL_IMP, sufficient11;
+      end;
+      lnorm s p (\x. f x + g x) = &0 \/ &0 < lnorm s p (\x. f x + g x)
+      ==> lnorm s p (\x. f x + g x) <= lnorm s p f + lnorm s p g [sufficient10] by STRIP_TAC, part, part2, part3, case_hyp2, fact, first2, second2;
+    qed by GEN_REWRITE_TAC LAND_CONV
+      [REAL_ARITH `&0 <= x <=> x = &0 \/ &0 < x`], part, part2, part3, case_hyp2, fact, sufficient10;
+  qed by SUBGOAL_THEN `&0 <= lnorm s p (\x. (f:real^M->real^N) x + g x)`
+    MP_TAC, part, part2, part3, case_hyp2, fact, first, second;
+end;
+|miz}));;
 
 let VSUM_LNORM = Miz3_inline.prove
  (`!s p f:A->real^M->real^N t.
@@ -3450,7 +4594,7 @@ qed by SUBGOAL_THEN
 (* Completeness (Riesz-Fischer).                                             *)
 (* ------------------------------------------------------------------------- *)
 
-let LSPACE_SUMMABLE_UNIV = prove
+let LSPACE_SUMMABLE_UNIV = Miz3_inline.prove
  (`!f:num->real^M->real^N p s.
         &1 <= p /\
         (!i. f i IN lspace s p) /\
@@ -3460,251 +4604,3277 @@ let LSPACE_SUMMABLE_UNIV = prove
                                   (\n. lnorm s p (\x. vsum (0..n) (\i. f i x) -
                                                       g(x)) < e)
                                   sequentially`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [GSYM REAL_SUMS_INFSUM]) THEN
-  ABBREV_TAC `M = real_infsum (:num) (\i. lnorm s p (f i:real^M->real^N))` THEN
-  DISCH_TAC THEN
-  ABBREV_TAC
-   `g = \n x:real^M. vsum(0..n) (\i. lift(norm(f i x:real^N)))` THEN
-  SUBGOAL_THEN `!n:num. lnorm s p (g n:real^M->real^1) <= M` ASSUME_TAC THENL
-   [GEN_TAC THEN EXPAND_TAC "g" THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) VSUM_LNORM o lhand o snd) THEN
-    ASM_SIMP_TAC[FINITE_NUMSEG; LSPACE_NORM; ETA_AX] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-    REWRITE_TAC[LNORM_NORM] THEN EXPAND_TAC "M" THEN
-    GEN_REWRITE_TAC (LAND_CONV o LAND_CONV) [SET_RULE `s = UNIV INTER s`] THEN
-    REWRITE_TAC[ETA_AX] THEN MATCH_MP_TAC REAL_PARTIAL_SUMS_LE_INFSUM THEN
-    ASM_SIMP_TAC[LNORM_POS_LE];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!n:num. (g n:real^M->real^1) IN lspace s p` ASSUME_TAC THENL
-   [GEN_TAC THEN EXPAND_TAC "g" THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC LSPACE_VSUM THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; REWRITE_TAC[FINITE_NUMSEG]] THEN
-    ASM_SIMP_TAC[LSPACE_NORM; ETA_AX];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!n:num x:real^M. &0 <= drop(g n x)` ASSUME_TAC THENL
-   [REPEAT GEN_TAC THEN EXPAND_TAC "g" THEN
-    SIMP_TAC[DROP_VSUM; FINITE_NUMSEG; LIFT_DROP] THEN
-    MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN
-    REWRITE_TAC[o_DEF; LIFT_DROP; NORM_POS_LE];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL [`\i:num x:real^M. lift(drop(g i x) rpow p)`; `s:real^M->bool`]
-        BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING) THEN
-  REWRITE_TAC[LIFT_DROP] THEN ANTS_TAC THENL
-   [MATCH_MP_TAC(TAUT `b /\ a /\ c ==> a /\ b /\ c`) THEN CONJ_TAC THENL
-     [REPEAT STRIP_TAC THEN EXPAND_TAC "g" THEN
-      SIMP_TAC[DROP_VSUM; FINITE_NUMSEG] THEN
-      MATCH_MP_TAC RPOW_LE2 THEN REPEAT CONJ_TAC THENL
-       [MATCH_MP_TAC SUM_POS_LE_NUMSEG THEN
-        REWRITE_TAC[o_DEF; LIFT_DROP; NORM_POS_LE];
-        SIMP_TAC[SUM_CLAUSES_NUMSEG; LE_0; REAL_LE_ADDR] THEN
-        REWRITE_TAC[o_DEF; LIFT_DROP; NORM_POS_LE];
-        ASM_REAL_ARITH_TAC];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `!k x. drop((g:num->real^M->real^1) k x) = norm(g k x)`
-     (fun th -> REWRITE_TAC[th])
-    THENL
-     [REPEAT GEN_TAC THEN REWRITE_TAC[NORM_REAL; GSYM drop] THEN
-      ASM_REWRITE_TAC[real_abs];
-      ALL_TAC] THEN
-    ASM_SIMP_TAC[LSPACE_IMP_INTEGRABLE; ETA_AX] THEN
-    REWRITE_TAC[bounded] THEN EXISTS_TAC `M rpow p` THEN
-      REWRITE_TAC[FORALL_IN_GSPEC] THEN X_GEN_TAC `n:num` THEN
-      DISCH_THEN(K ALL_TAC) THEN
-    ASM_SIMP_TAC[INTEGRAL_LNORM_RPOW; ETA_AX;
-                 REAL_ARITH `&1 <= p ==> ~(p = &0)`] THEN
-    REWRITE_TAC[NORM_LIFT; REAL_ABS_RPOW] THEN
-    MATCH_MP_TAC RPOW_LE2 THEN
-    ASM_SIMP_TAC[REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `&0 <= x /\ x <= a ==> &0 <= abs x /\ abs x <= a`) THEN
-    ASM_SIMP_TAC[LNORM_POS_LE];
-    ALL_TAC] THEN
-  REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  MAP_EVERY X_GEN_TAC [`hp:real^M->real^1`; `k:real^M->bool`] THEN
-  STRIP_TAC THEN
-  ABBREV_TAC `h:real^M->real^1 = \x. lift(drop(hp x) rpow (inv p))` THEN
-  SUBGOAL_THEN
-   `!x. x IN s DIFF k ==> ((\i. g i x) --> ((h:real^M->real^1) x)) sequentially`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-    MP_TAC(ISPECL
-     [`lift o (\x. x rpow (inv p)) o drop`;
-      `sequentially`; `\i. lift(drop((g:num->real^M->real^1) i x) rpow p)`;
-      `(hp:real^M->real^1) x`]
-        LIM_CONTINUOUS_FUNCTION) THEN
-    ASM_SIMP_TAC[] THEN ANTS_TAC THENL
-     [GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-      REWRITE_TAC[GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL] THEN
-      MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW THEN
-      REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC;
-      ALL_TAC] THEN
-    EXPAND_TAC "h" THEN REWRITE_TAC[o_DEF; LIFT_DROP] THEN
-    ASM_SIMP_TAC[RPOW_RPOW; REAL_MUL_RINV;
-                 REAL_ARITH `&1 <= p ==> ~(p = &0)`] THEN
-    REWRITE_TAC[RPOW_POW; REAL_POW_1; LIFT_DROP; ETA_AX];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x. x IN s DIFF k ==> summable (:num) (\i. (f:num->real^M->real^N) i x)`
-  MP_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC SERIES_LIFT_ABSCONV_IMP_CONV THEN
-    REWRITE_TAC[summable] THEN EXISTS_TAC `(h:real^M->real^1) x` THEN
-    REWRITE_TAC[sums; INTER_UNIV] THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[FUN_EQ_THM]) THEN
-    ASM_SIMP_TAC[];
-    ALL_TAC] THEN
-  REWRITE_TAC[summable] THEN
-  GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM] THEN
-  REWRITE_TAC[SKOLEM_THM] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `l:real^M->real^N` THEN
-  DISCH_TAC THEN
-  SUBGOAL_THEN
-   `!n x. x IN s DIFF k
-          ==> norm(vsum (0..n) (\i. (f:num->real^M->real^N) i x)) <= drop(h x)`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC VSUM_NORM_TRIANGLE THEN
-    REWRITE_TAC[FINITE_NUMSEG] THEN
-    GEN_REWRITE_TAC LAND_CONV [GSYM LIFT_DROP] THEN
-    SIMP_TAC[LIFT_SUM; FINITE_NUMSEG] THEN
-    MATCH_MP_TAC(ISPEC `sequentially` LIM_DROP_LBOUND) THEN
-    EXISTS_TAC `\n. vsum (0..n)
-                   (\i. lift(norm((f:num->real^M->real^N) i x)))` THEN
-    REWRITE_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN CONJ_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[FUN_EQ_THM]) THEN ASM_SIMP_TAC[IN_DIFF];
-      REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN EXISTS_TAC `n:num` THEN
-      X_GEN_TAC `m:num` THEN DISCH_TAC THEN
-      SIMP_TAC[DROP_VSUM; FINITE_NUMSEG; o_DEF; LIFT_DROP] THEN
-      MATCH_MP_TAC SUM_SUBSET_SIMPLE THEN
-      REWRITE_TAC[SUBSET; IN_NUMSEG; NORM_POS_LE; FINITE_NUMSEG] THEN
-      UNDISCH_TAC `n:num <= m` THEN ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN
-   `!x. x IN s DIFF k ==> norm((l:real^M->real^N) x) <= drop(h x)`
-  ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC(ISPEC `sequentially` LIM_NORM_UBOUND) THEN
-    EXISTS_TAC `\n. vsum ((:num) INTER (0..n))
-                         (\i. (f:num->real^M->real^N) i x)` THEN
-    ASM_SIMP_TAC[IN_DIFF; GSYM sums; TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-    MATCH_MP_TAC ALWAYS_EVENTUALLY THEN ASM_SIMP_TAC[INTER_UNIV];
-    ALL_TAC] THEN
-  MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
-   [REWRITE_TAC[lspace; IN_ELIM_THM] THEN
-    MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
-     [MATCH_MP_TAC MEASURABLE_ON_LIMIT THEN
-      EXISTS_TAC `\n x. vsum (0..n) (\i. (f:num->real^M->real^N) i x)` THEN
-      EXISTS_TAC `k:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
-      ONCE_REWRITE_TAC[SET_RULE `0..n = UNIV INTER (0..n)`] THEN
-      ASM_REWRITE_TAC[GSYM sums] THEN GEN_TAC THEN
-      REWRITE_TAC[INTER_UNIV] THEN MATCH_MP_TAC MEASURABLE_ON_VSUM THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[lspace; IN_ELIM_THM]) THEN
-      ASM_REWRITE_TAC[FINITE_NUMSEG];
-      DISCH_TAC] THEN
-    MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE THEN
-    EXISTS_TAC
-     `\x. if x IN k then lift(norm(l x:real^N) rpow p)
-          else (hp:real^M->real^1) x` THEN
-    ASM_SIMP_TAC[MEASURABLE_ON_LIFT_RPOW; MEASURABLE_ON_NORM; ETA_AX;
-                 REAL_ARITH `&1 <= p ==> &0 < p`] THEN
-    CONJ_TAC THENL
-     [UNDISCH_TAC `(hp:real^M->real^1) integrable_on s` THEN
-      MATCH_MP_TAC INTEGRABLE_SPIKE THEN
-      EXISTS_TAC `k:real^M->bool` THEN ASM_SIMP_TAC[IN_DIFF];
-      REWRITE_TAC[NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM] THEN
-      GEN_TAC THEN DISCH_TAC THEN COND_CASES_TAC THEN
-      REWRITE_TAC[LIFT_DROP; REAL_LE_REFL] THEN
-      MATCH_MP_TAC REAL_LE_TRANS THEN
-      EXISTS_TAC `drop(h(x:real^M)) rpow p` THEN CONJ_TAC THENL
-       [MATCH_MP_TAC RPOW_LE2 THEN ASM_SIMP_TAC[NORM_POS_LE; IN_DIFF] THEN
-        ASM_REAL_ARITH_TAC;
-        EXPAND_TAC "h" THEN REWRITE_TAC[LIFT_DROP] THEN
-        MATCH_MP_TAC(REAL_ARITH `x = y pow 1 ==> x <= y`) THEN
-        MATCH_MP_TAC EQ_TRANS THEN
-        EXISTS_TAC `drop(hp(x:real^M)) rpow (inv p * p)` THEN CONJ_TAC THENL
-         [MATCH_MP_TAC RPOW_RPOW THEN
-          MATCH_MP_TAC(ISPEC `sequentially` LIM_DROP_LBOUND) THEN
-          EXISTS_TAC `\k. lift(drop((g:num->real^M->real^1) k x) rpow p)` THEN
-          ASM_SIMP_TAC[IN_DIFF; TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-          ASM_SIMP_TAC[LIFT_DROP; RPOW_POS_LE; EVENTUALLY_TRUE];
-          ASM_SIMP_TAC[REAL_MUL_LINV; REAL_ARITH `&1 <= p ==> ~(p = &0)`] THEN
-          REWRITE_TAC[RPOW_POW]]]];
-    DISCH_TAC] THEN
-  SUBGOAL_THEN `!x:real^M. x IN s DIFF k ==> &0 <= drop(h x)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[REAL_LE_TRANS; NORM_POS_LE]; ALL_TAC] THEN
-  SUBGOAL_THEN `!x:real^M. x IN s DIFF k ==> &0 <= drop(hp x)` ASSUME_TAC THENL
-   [REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC(ISPEC `sequentially` LIM_DROP_LBOUND) THEN
-    EXISTS_TAC `\k. lift(drop((g:num->real^M->real^1) k x) rpow p)` THEN
-    ASM_SIMP_TAC[TRIVIAL_LIMIT_SEQUENTIALLY; LIFT_DROP; RPOW_POS_LE] THEN
-    REWRITE_TAC[EVENTUALLY_TRUE];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`\n x. lift(norm(vsum (0..n) (\i. (f:num->real^M->real^N) i x) - l x)
-                    rpow p)`;
-    `(\x. vec 0):real^M->real^1`;
-    `\x:real^M. &2 rpow p % lift(drop(h x) rpow p)`;
-    `s DIFF k:real^M->bool`]
-   DOMINATED_CONVERGENCE) THEN
-  REWRITE_TAC[lnorm; INTEGRAL_0; REAL_INTEGRAL_0; INTEGRABLE_0] THEN
-  ANTS_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [X_GEN_TAC `n:num` THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_IMP] INTEGRABLE_SPIKE_SET) THEN
-      EXISTS_TAC `s:real^M->bool` THEN CONJ_TAC THENL
-       [FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-        MATCH_MP_TAC LSPACE_IMP_INTEGRABLE THEN
-        MATCH_MP_TAC LSPACE_SUB THEN ASM_REWRITE_TAC[ETA_AX] THEN
-        CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-        MATCH_MP_TAC LSPACE_VSUM THEN
-        ASM_REWRITE_TAC[FINITE_NUMSEG] THEN ASM_REAL_ARITH_TAC];
-      MATCH_MP_TAC INTEGRABLE_CMUL THEN EXPAND_TAC "h" THEN
-      REWRITE_TAC[LIFT_DROP] THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_IMP] INTEGRABLE_SPIKE) THEN
-      EXISTS_TAC `hp:real^M->real^1` THEN
-      EXISTS_TAC `{}:real^M->bool` THEN
-      ASM_SIMP_TAC[DIFF_EMPTY; NEGLIGIBLE_EMPTY; RPOW_RPOW] THEN
-      ASM_SIMP_TAC[REAL_MUL_LINV; REAL_ARITH `&1 <= p ==> ~(p = &0)`] THEN
-      REWRITE_TAC[LIFT_DROP; RPOW_POW; REAL_POW_1] THEN
-      UNDISCH_TAC `(hp:real^M->real^1) integrable_on s` THEN
-      MATCH_MP_TAC INTEGRABLE_SPIKE_SET THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-      REWRITE_TAC[DROP_CMUL; GSYM RPOW_MUL; LIFT_DROP] THEN
-      REPEAT STRIP_TAC THEN REWRITE_TAC[NORM_REAL; GSYM drop] THEN
-      REWRITE_TAC[REAL_ABS_NORM; LIFT_DROP; REAL_ABS_RPOW] THEN
-      MATCH_MP_TAC RPOW_LE2 THEN REWRITE_TAC[NORM_POS_LE] THEN
-      CONJ_TAC THENL [ALL_TAC; ASM_REAL_ARITH_TAC] THEN
-      MATCH_MP_TAC(NORM_ARITH
-       `norm(x:real^N) <= a /\ norm(y) <= a ==> norm(x - y) <= &2 * a`) THEN
-      ASM_SIMP_TAC[];
-      X_GEN_TAC `x:real^M` THEN STRIP_TAC THEN
-      MATCH_MP_TAC LIM_NULL_RPOW THEN
-      CONJ_TAC THENL [REWRITE_TAC[o_DEF]; ASM_REAL_ARITH_TAC] THEN
-      REWRITE_TAC[GSYM LIM_NULL_NORM] THEN REWRITE_TAC[GSYM LIM_NULL] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[sums; INTER_UNIV]) THEN
-      ASM_SIMP_TAC[]];
-    GEN_REWRITE_TAC (LAND_CONV o RATOR_CONV o LAND_CONV o ABS_CONV)
-     [GSYM LIFT_DROP] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ; o_DEF] LIM_NULL_RPOW)) THEN
-    DISCH_THEN(MP_TAC o SPEC `inv p:real`) THEN
-    ASM_REWRITE_TAC[REAL_LT_INV_EQ] THEN
-    ANTS_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    REWRITE_TAC[tendsto; DIST_0; NORM_REAL; GSYM drop; LIFT_DROP] THEN
-    MATCH_MP_TAC MONO_FORALL THEN GEN_TAC THEN
-    MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN
-    SUBGOAL_THEN
-     `!f:real^M->real^1. integral (s DIFF k) f = integral s f`
-    MP_TAC THENL [ALL_TAC; SIMP_TAC[REAL_ARITH `abs(x) < e ==> x < e`]] THEN
-    GEN_TAC THEN MATCH_MP_TAC INTEGRAL_SPIKE_SET THEN
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-      NEGLIGIBLE_SUBSET)) THEN SET_TAC[]]);;
+  ("@binding:Multivariate/lpspaces.ml:970:4:LSPACE_SUMMABLE_UNIV:0", {miz|!(f :num->real^M->real^N) p s.
+    real_le (real_of_num 1) p /\
+    (!i. (f :num->real^M->real^N) i IN lspace s p) /\
+    real_summable (:num) (\i. lnorm s p ((f :num->real^M->real^N) i))
+    ==> (?g.
+             g IN lspace s p /\
+             (!e.
+                  real_lt (real_of_num 0) e
+                  ==> eventually
+                      (\n.
+                           real_lt
+                           (lnorm s p
+                           (\x.
+                                vector_sub
+                                (vsum (0..n)
+                                (\i. (f :num->real^M->real^N) i x))
+                                (g x)))
+                           e)
+                      sequentially)) [1]
+proof
+  !s p (f :num->real^M->real^N).
+      real_summable (:num) (\i. lnorm s p ((f :num->real^M->real^N) i))
+      ==> (!i. (f :num->real^M->real^N) i IN lspace s p)
+      ==> real_le (real_of_num 1) p
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> eventually
+                        (\n.
+                             real_lt
+                             (lnorm s p
+                             (\x.
+                                  vector_sub
+                                  (vsum (0..n)
+                                  (\i. (f :num->real^M->real^N) i x))
+                                  (g x)))
+                             e)
+                        sequentially)) [2]
+  proof
+    let s be real^M->bool;
+    let p be real;
+    let f be num->real^M->real^N;
+    assume real_summable (:num) (\i. lnorm s p (f i)) [3];
+    assume !i. f i IN lspace s p [4];
+    assume real_le (real_of_num 1) p [5];
+    !M.
+    real_infsum (:num) (\i. lnorm s p (f i)) = M
+    ==> ((\i. lnorm s p (f i)) real_sums M) (:num)
+    ==> (?g.
+       g IN lspace s p /\
+       (!e.
+            real_lt (real_of_num 0) e
+            ==> eventually
+                (\n.
+                     real_lt
+                     (lnorm s p
+                     (\x. vector_sub (vsum (0..n) (\i. f i x)) (g x)))
+                     e)
+                sequentially)) [6]
+    proof
+      let M be real;
+      assume real_infsum (:num) (\i. lnorm s p (f i)) = M [7];
+      ((\i. lnorm s p (f i)) real_sums M) (:num)
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> eventually
+                        (\n.
+                             real_lt
+                             (lnorm s p
+                             (\x.
+                                  vector_sub (vsum (0..n) (\i. f i x))
+                                  (g x)))
+                             e)
+                        sequentially)) [8]
+      proof
+        assume ((\i. lnorm s p (f i)) real_sums M) (:num) [9];
+        !g.
+            (\n x. vsum (0..n) (\i. lift (vector_norm (f i x)))) = g
+            ==> (?g.
+                     g IN lspace s p /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> eventually
+                              (\n.
+                                   real_lt
+                                   (lnorm s p
+                                   (\x.
+                                        vector_sub
+                                        (vsum (0..n) (\i. f i x))
+                                        (g x)))
+                                   e)
+                              sequentially)) [10]
+        proof
+          let g be num->real^M->real^1;
+          assume (\n x. vsum (0..n) (\i. lift (vector_norm (f i x)))) =
+                 g [11];
+          !n. real_le (lnorm s p (g n)) M [12]
+          proof
+            let n be num;
+            (!i.
+                 i IN (:num)
+                 ==> real_le (real_of_num 0) ((\i. lnorm s p (f i)) i)) /\
+            real_summable (:num) (\i. lnorm s p (f i)) [13]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LNORM_POS_LE])),5,4,3,7,9,11;
+            real_le (sum ((:num) INTER (0..n)) (\i. lnorm s p (f i)))
+            (real_infsum (:num) (\i. lnorm s p (f i))) [14]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_PARTIAL_SUMS_LE_INFSUM),5,4,3,7,9,11,13;
+            real_le
+            (sum ((:num) INTER (0..n)) (\i. lnorm s p (\x. f i x)))
+            (real_infsum (:num) (\i. lnorm s p (f i))) [15]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ETA_AX]),5,4,3,7,9,11,14;
+            real_le (sum (0..n) (\i. lnorm s p (\x. f i x)))
+            (real_infsum (:num) (\i. lnorm s p (f i))) [16] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV LAND_CONV)
+  [SET_RULE (parse_term "s = UNIV INTER s")]),5,4,3,7,9,11,15;
+            real_le (sum (0..n) (\i. lnorm s p (\x. f i x))) M [17]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "M"),5,4,3,7,9,11,16;
+            real_le
+            (sum (0..n)
+            (\i. lnorm s p (\x. lift (vector_norm (f i x)))))
+            M [18]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LNORM_NORM]),5,4,3,7,9,11,17;
+            real_le
+            (lnorm s p
+            (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))))
+            (sum (0..n)
+            (\i. lnorm s p (\x. lift (vector_norm (f i x)))))
+            ==> real_le
+                (lnorm s p
+                (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))))
+                M [19]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS)),5,4,3,7,9,11,18;
+            (real_le (real_of_num 1) p /\
+             FINITE (0..n) /\
+             (!i.
+                  i IN 0..n
+                  ==> (\i x. lift (vector_norm (f i x))) i IN
+                      lspace s p)
+             ==> real_le
+                 (lnorm s p
+                 (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))))
+                 (sum (0..n)
+                 (\i. lnorm s p ((\i x. lift (vector_norm (f i x))) i))))
+            ==> real_le
+                (lnorm s p
+                (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))))
+                M [20]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_NUMSEG; LSPACE_NORM; ETA_AX])),5,4,3,7,9,11,19;
+            real_le
+            (lnorm s p
+            (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))))
+            M [21]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (W ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) VSUM_LNORM)) lhand) snd)),5,4,3,7,9,11,20;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "g"),5,4,3,7,9,11,21;
+          (!n. real_le (lnorm s p (g n)) M)
+          ==> (?g.
+                   g IN lspace s p /\
+                   (!e.
+                        real_lt (real_of_num 0) e
+                        ==> eventually
+                            (\n.
+                                 real_lt
+                                 (lnorm s p
+                                 (\x.
+                                      vector_sub
+                                      (vsum (0..n) (\i. f i x))
+                                      (g x)))
+                                 e)
+                            sequentially)) [22]
+          proof
+            assume !n. real_le (lnorm s p (g n)) M [23];
+            !n. g n IN lspace s p [24]
+            proof
+              let n be num;
+              real_lt (real_of_num 0) p [25]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23;
+              !i.
+                  i IN 0..n
+                  ==> (\x. lift (vector_norm (f i x))) IN lspace s p [26]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LSPACE_NORM; ETA_AX]),5,4,3,7,9,11,23;
+              FINITE (0..n) /\
+              (!i.
+                   i IN 0..n
+                   ==> (\i x. lift (vector_norm (f i x))) i IN
+                       lspace s p) [27]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_NUMSEG])),5,4,3,7,9,11,23,26;
+              real_lt (real_of_num 0) p /\
+              FINITE (0..n) /\
+              (!i.
+                   i IN 0..n
+                   ==> (\i x. lift (vector_norm (f i x))) i IN
+                       lspace s p) [28]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC)),5,4,3,7,9,11,23,25,27;
+              (\x. vsum (0..n) (\i. lift (vector_norm (f i x)))) IN
+              lspace s p [29]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LSPACE_VSUM),5,4,3,7,9,11,23,28;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "g"),5,4,3,7,9,11,23,29;
+            (!n. g n IN lspace s p)
+            ==> (?g.
+                     g IN lspace s p /\
+                     (!e.
+                          real_lt (real_of_num 0) e
+                          ==> eventually
+                              (\n.
+                                   real_lt
+                                   (lnorm s p
+                                   (\x.
+                                        vector_sub
+                                        (vsum (0..n) (\i. f i x))
+                                        (g x)))
+                                   e)
+                              sequentially)) [30]
+            proof
+              assume !n. g n IN lspace s p [31];
+              !n x. real_le (real_of_num 0) (drop (g n x)) [32]
+              proof
+                let n be num;
+                let x be real^M;
+                !p.
+                    0 <= p /\ p <= n
+                    ==> real_le (real_of_num 0)
+                        ((drop o (\i. lift (vector_norm (f i x)))) p) [33]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [o_DEF; LIFT_DROP; NORM_POS_LE]),5,4,3,7,9,11,23,31;
+                real_le (real_of_num 0)
+                (sum (0..n) (drop o (\i. lift (vector_norm (f i x))))) [34]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_POS_LE_NUMSEG),5,4,3,7,9,11,23,31,33;
+                real_le (real_of_num 0)
+                (drop (vsum (0..n) (\i. lift (vector_norm (f i x))))) [35]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [DROP_VSUM; FINITE_NUMSEG; LIFT_DROP]),5,4,3,7,9,11,23,31,34;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "g"),5,4,3,7,9,11,23,31,35;
+              (!n x. real_le (real_of_num 0) (drop (g n x)))
+              ==> (?g.
+                       g IN lspace s p /\
+                       (!e.
+                            real_lt (real_of_num 0) e
+                            ==> eventually
+                                (\n.
+                                     real_lt
+                                     (lnorm s p
+                                     (\x.
+                                          vector_sub
+                                          (vsum (0..n) (\i. f i x))
+                                          (g x)))
+                                     e)
+                                sequentially)) [36]
+              proof
+                assume !n x. real_le (real_of_num 0) (drop (g n x)) [37];
+                !k x.
+                    x IN s
+                    ==> real_le (drop (g k x) rpow p)
+                        (drop (g (SUC k) x) rpow p) [38]
+                proof
+                  let k be num;
+                  let x be real^M;
+                  assume x IN s [39];
+                  !p.
+                      0 <= p /\ p <= k
+                      ==> real_le (real_of_num 0)
+                          ((drop o (\i. lift (vector_norm (f i x)))) p) [40]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [o_DEF; LIFT_DROP; NORM_POS_LE]),5,4,3,7,9,11,23,31,37,39;
+                  real_le (real_of_num 0)
+                  (sum (0..k)
+                  (drop o (\i. lift (vector_norm (f i x))))) [41]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_POS_LE_NUMSEG),5,4,3,7,9,11,23,31,37,39,40;
+                  real_le (real_of_num 0)
+                  ((drop o (\i. lift (vector_norm (f i x)))) (SUC k)) [42]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [o_DEF; LIFT_DROP; NORM_POS_LE]),5,4,3,7,9,11,23,31,37,39;
+                  real_le
+                  (sum (0..k)
+                  (drop o (\i. lift (vector_norm (f i x)))))
+                  (sum (0..SUC k)
+                  (drop o (\i. lift (vector_norm (f i x))))) [43]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [SUM_CLAUSES_NUMSEG; LE_0; REAL_LE_ADDR]),5,4,3,7,9,11,23,31,37,39,42;
+                  real_le (real_of_num 0) p [44]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,39;
+                  real_le (real_of_num 0)
+                  (sum (0..k)
+                  (drop o (\i. lift (vector_norm (f i x))))) /\
+                  real_le
+                  (sum (0..k)
+                  (drop o (\i. lift (vector_norm (f i x)))))
+                  (sum (0..SUC k)
+                  (drop o (\i. lift (vector_norm (f i x))))) /\
+                  real_le (real_of_num 0) p [45]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 3 (REPEAT CONJ_TAC),5,4,3,7,9,11,23,31,37,39,41,43,44;
+                  real_le
+                  (sum (0..k) (drop o (\i. lift (vector_norm (f i x)))) rpow
+                   p)
+                  (sum (0..SUC k)
+                   (drop o (\i. lift (vector_norm (f i x)))) rpow
+                   p) [46]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),5,4,3,7,9,11,23,31,37,39,45;
+                  real_le
+                  (drop (vsum (0..k) (\i. lift (vector_norm (f i x)))) rpow
+                   p)
+                  (drop
+                   (vsum (0..SUC k) (\i. lift (vector_norm (f i x)))) rpow
+                   p) [47]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [DROP_VSUM; FINITE_NUMSEG]),5,4,3,7,9,11,23,31,37,39,46;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "g"),5,4,3,7,9,11,23,31,37,39,47;
+                !k x. drop (g k x) = vector_norm (g k x) [48]
+                proof
+                  let k be num;
+                  let x be real^M;
+                  drop (g k x) = real_abs (drop (g k x)) [49]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [real_abs]),5,4,3,7,9,11,23,31,37;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_REAL; GSYM drop]),5,4,3,7,9,11,23,31,37,49;
+                !n.
+                    n IN (:num)
+                    ==> real_le
+                        (vector_norm
+                        (integral s
+                        (\x. lift (vector_norm (g n x) rpow p))))
+                        (M rpow p) [50]
+                proof
+                  let n be num;
+                  real_le (real_of_num 0) (lnorm s p (g n)) /\
+                  real_le (lnorm s p (g n)) M [51]
+                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LNORM_POS_LE]),5,4,3,7,9,11,23,31,37;
+                  real_le (real_of_num 0) (real_abs (lnorm s p (g n))) /\
+                  real_le (real_abs (lnorm s p (g n))) M [52]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "&0 <= x /\\ x <= a ==> &0 <= abs x /\\ abs x <= a"))),5,4,3,7,9,11,23,31,37,51;
+                  real_le (real_of_num 0) (real_abs (lnorm s p (g n))) /\
+                  real_le (real_abs (lnorm s p (g n))) M /\
+                  real_le (real_of_num 0) p [53]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")]),5,4,3,7,9,11,23,31,37,52;
+                  real_le (real_abs (lnorm s p (g n)) rpow p)
+                  (M rpow p) [54]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),5,4,3,7,9,11,23,31,37,53;
+                  real_le (vector_norm (lift (lnorm s p (g n) rpow p)))
+                  (M rpow p) [55]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW]),5,4,3,7,9,11,23,31,37,54;
+                  real_le
+                  (vector_norm
+                  (integral s (\x. lift (vector_norm (g n x) rpow p))))
+                  (M rpow p) [56]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [INTEGRAL_LNORM_RPOW;
+  ETA_AX;
+  REAL_ARITH (parse_term "&1 <= p ==> ~(p = &0)")]),5,4,3,7,9,11,23,31,37,55;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,4,3,7,9,11,23,31,37,56;
+                !k.
+                    k IN (:num)
+                    ==> real_le
+                        (vector_norm
+                        (integral s
+                        (\x. lift (vector_norm (g k x) rpow p))))
+                        (M rpow p) [57]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "n:num")),5,4,3,7,9,11,23,31,37,50;
+                !x.
+                    x IN
+                    {integral s (\x. lift (vector_norm (g k x) rpow p)) | 
+                    k IN
+                    (:num)}
+                    ==> real_le (vector_norm x) (M rpow p) [58]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_IN_GSPEC]),5,4,3,7,9,11,23,31,37,57;
+                ?a.
+                    !x.
+                        x IN
+                        {integral s
+                         (\x. lift (vector_norm (g k x) rpow p)) | 
+                        k IN
+                        (:num)}
+                        ==> real_le (vector_norm x) a [59]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "M rpow p")),5,4,3,7,9,11,23,31,37,58;
+                bounded
+                {integral s (\x. lift (vector_norm (g k x) rpow p)) | 
+                k IN
+                (:num)} [60]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [bounded]),5,4,3,7,9,11,23,31,37,59;
+                (!k.
+                     (\x. lift (vector_norm (g k x) rpow p)) integrable_on
+                     s) /\
+                bounded
+                {integral s (\x. lift (vector_norm (g k x) rpow p)) | 
+                k IN
+                (:num)} [61]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [LSPACE_IMP_INTEGRABLE; ETA_AX]),5,4,3,7,9,11,23,31,37,60;
+                (!k. (\x. lift (drop (g k x) rpow p)) integrable_on s) /\
+                bounded
+                {integral s (\x. lift (drop (g k x) rpow p)) | 
+                k IN
+                (:num)} [62] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!k x. drop((g:num->real^M->real^1) k x) = norm(g k x)")
+  (fun th -> REWRITE_TAC [th])),5,4,3,7,9,11,23,31,37,48,61;
+                (!k x.
+                     x IN s
+                     ==> real_le (drop (g k x) rpow p)
+                         (drop (g (SUC k) x) rpow p)) /\
+                (!k. (\x. lift (drop (g k x) rpow p)) integrable_on s) /\
+                bounded
+                {integral s (\x. lift (drop (g k x) rpow p)) | 
+                k IN
+                (:num)} [63]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,38,62;
+                (!k. (\x. lift (drop (g k x) rpow p)) integrable_on s) /\
+                (!k x.
+                     x IN s
+                     ==> real_le (drop (g k x) rpow p)
+                         (drop (g (SUC k) x) rpow p)) /\
+                bounded
+                {integral s (\x. lift (drop (g k x) rpow p)) | 
+                k IN
+                (:num)} [64]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "b /\\ a /\\ c ==> a /\\ b /\\ c"))),5,4,3,7,9,11,23,31,37,63;
+                !k hp.
+                    negligible k /\
+                    (!x.
+                         x IN s DIFF k
+                         ==> ((\k. lift (drop (g k x) rpow p)) -->
+                              hp x)
+                             sequentially) /\
+                    hp integrable_on s /\
+                    ((\k. integral s (\x. lift (drop (g k x) rpow p))) -->
+                     integral s hp)
+                    sequentially
+                    ==> (?g.
+                             g IN lspace s p /\
+                             (!e.
+                                  real_lt (real_of_num 0) e
+                                  ==> eventually
+                                      (\n.
+                                           real_lt
+                                           (lnorm s p
+                                           (\x.
+                                                vector_sub
+                                                (vsum (0..n)
+                                                (\i. f i x))
+                                                (g x)))
+                                           e)
+                                      sequentially)) [65]
+                proof
+                  let k be real^M->bool;
+                  let hp be real^M->real^1;
+                  ((\k. integral s (\x. lift (drop (g k x) rpow p))) -->
+                   integral s hp)
+                  sequentially
+                  ==> hp integrable_on s
+                  ==> (!x.
+                           x IN s DIFF k
+                           ==> ((\k. lift (drop (g k x) rpow p)) -->
+                                hp x)
+                               sequentially)
+                  ==> negligible k
+                  ==> (?g.
+                           g IN lspace s p /\
+                           (!e.
+                                real_lt (real_of_num 0) e
+                                ==> eventually
+                                    (\n.
+                                         real_lt
+                                         (lnorm s p
+                                         (\x.
+                                              vector_sub
+                                              (vsum (0..n) (\i. f i x))
+                                              (g x)))
+                                         e)
+                                    sequentially)) [66]
+                  proof
+                    assume ((\k.
+                                 integral s
+                                 (\x. lift (drop (g k x) rpow p))) -->
+                            integral s hp)
+                           sequentially [67];
+                    assume hp integrable_on s [68];
+                    assume !x.
+                               x IN s DIFF k
+                               ==> ((\k. lift (drop (g k x) rpow p)) -->
+                                    hp x)
+                                   sequentially [69];
+                    assume negligible k [70];
+                    !h.
+                        (\x. lift (drop (hp x) rpow real_inv p)) = h
+                        ==> (?g.
+                                 g IN lspace s p /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\n.
+                                               real_lt
+                                               (lnorm s p
+                                               (\x.
+                                                    vector_sub
+                                                    (vsum (0..n)
+                                                    (\i. f i x))
+                                                    (g x)))
+                                               e)
+                                          sequentially)) [71]
+                    proof
+                      let h be real^M->real^1;
+                      assume (\x. lift (drop (hp x) rpow real_inv p)) =
+                             h [72];
+                      !x.
+                          x IN s DIFF k
+                          ==> ((\i. g i x) --> h x) sequentially [73]
+                      proof
+                        let x be real^M;
+                        x IN s DIFF k
+                        ==> ((\i. g i x) --> h x) sequentially [74]
+                        proof
+                          assume x IN s DIFF k [75];
+                          drop (hp x) = (real_of_num 0)
+                          ==> real_le (real_of_num 0) p [76]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75;
+                          drop (hp x) = (real_of_num 0)
+                          ==> real_le (real_of_num 0) (real_inv p) [77]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_INV_EQ]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,76;
+                          (\x. x rpow real_inv p) real_continuous
+                          atreal (drop (hp x)) [78]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,77;
+                          lift o (\x. x rpow real_inv p) o drop continuous
+                          at (lift (drop (hp x))) [79]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,78;
+                          lift o (\x. x rpow real_inv p) o drop continuous
+                          at (hp x) [80]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,79;
+                          ((\x'.
+                                lift
+                                (drop (g x' x) rpow (real_of_num 1))) -->
+                           lift (drop (hp x) rpow real_inv p))
+                          sequentially
+                          ==> ((\i. g i x) -->
+                               lift (drop (hp x) rpow real_inv p))
+                              sequentially [81]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [RPOW_POW; REAL_POW_1; LIFT_DROP; ETA_AX]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75;
+                          ((\x'.
+                                lift
+                                (drop (g x' x) rpow p rpow real_inv p)) -->
+                           lift (drop (hp x) rpow real_inv p))
+                          sequentially
+                          ==> ((\i. g i x) -->
+                               lift (drop (hp x) rpow real_inv p))
+                              sequentially [82]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [RPOW_RPOW; REAL_MUL_RINV; REAL_ARITH (parse_term "&1 <= p ==> ~(p = &0)")]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,81;
+                          ((\x'.
+                                (lift o (\x. x rpow real_inv p) o drop)
+                                (lift (drop (g x' x) rpow p))) -->
+                           (lift o (\x. x rpow real_inv p) o drop)
+                           (hp x))
+                          sequentially
+                          ==> ((\i. g i x) -->
+                               lift (drop (hp x) rpow real_inv p))
+                              sequentially [83]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_DEF; LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,82;
+                          ((\x'.
+                                (lift o (\x. x rpow real_inv p) o drop)
+                                (lift (drop (g x' x) rpow p))) -->
+                           (lift o (\x. x rpow real_inv p) o drop)
+                           (hp x))
+                          sequentially
+                          ==> ((\i. g i x) --> h x) sequentially [84]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "h"),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,83;
+                          (lift o (\x. x rpow real_inv p) o drop continuous
+                           at (hp x)
+                           ==> ((\x'.
+                                     (lift o
+                                      (\x. x rpow real_inv p) o
+                                      drop)
+                                     (lift (drop (g x' x) rpow p))) -->
+                                (lift o (\x. x rpow real_inv p) o drop)
+                                (hp x))
+                               sequentially)
+                          ==> ((\i. g i x) --> h x) sequentially [85]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,80,84;
+                          (lift o (\x. x rpow real_inv p) o drop continuous
+                           at (hp x) /\
+                           ((\i. lift (drop (g i x) rpow p)) --> hp x)
+                           sequentially
+                           ==> ((\x'.
+                                     (lift o
+                                      (\x. x rpow real_inv p) o
+                                      drop)
+                                     ((\i. lift (drop (g i x) rpow p))
+                                     x')) -->
+                                (lift o (\x. x rpow real_inv p) o drop)
+                                (hp x))
+                               sequentially)
+                          ==> ((\i. g i x) --> h x) sequentially [86]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,85;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "lift o (\\x. x rpow (inv p)) o drop";
+     parse_term "sequentially";
+     parse_term "\\i. lift(drop((g:num->real^M->real^1) i x) rpow p)";
+     parse_term "(hp:real^M->real^1) x"] LIM_CONTINUOUS_FUNCTION)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,75,86;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,74;
+                      (!x.
+                           x IN s DIFF k
+                           ==> ((\i. g i x) --> h x) sequentially)
+                      ==> (?g.
+                               g IN lspace s p /\
+                               (!e.
+                                    real_lt (real_of_num 0) e
+                                    ==> eventually
+                                        (\n.
+                                             real_lt
+                                             (lnorm s p
+                                             (\x.
+                                                  vector_sub
+                                                  (vsum (0..n)
+                                                  (\i. f i x))
+                                                  (g x)))
+                                             e)
+                                        sequentially)) [87]
+                      proof
+                        assume !x.
+                                   x IN s DIFF k
+                                   ==> ((\i. g i x) --> h x)
+                                       sequentially [88];
+                        !x.
+                            x IN s DIFF k
+                            ==> summable (:num) (\i. f i x) [89]
+                        proof
+                          let x be real^M;
+                          assume x IN s DIFF k [90];
+                          x IN s DIFF k
+                          ==> (!x.
+                                   x IN s DIFF k
+                                   ==> ((\i. g i x) --> h x)
+                                       sequentially)
+                          ==> (!x.
+                                   lift (drop (hp x) rpow real_inv p) =
+                                   h x)
+                          ==> ((\k.
+                                    integral s
+                                    (\x. lift (drop (g k x) rpow p))) -->
+                               integral s hp)
+                              sequentially
+                          ==> hp integrable_on s
+                          ==> (!x.
+                                   x IN s DIFF k
+                                   ==> ((\k.
+                                             lift (drop (g k x) rpow p)) -->
+                                        hp x)
+                                       sequentially)
+                          ==> negligible k
+                          ==> (!n x.
+                                   real_le (real_of_num 0)
+                                   (drop (g n x)))
+                          ==> (!n. g n IN lspace s p)
+                          ==> (!n. real_le (lnorm s p (g n)) M)
+                          ==> (!x x'.
+                                   vsum (0..x)
+                                   (\i. lift (vector_norm (f i x'))) =
+                                   g x x')
+                          ==> ((\n.
+                                    vsum (0..n)
+                                    (\n. lift (vector_norm (f n x)))) -->
+                               h x)
+                              sequentially [91]
+                          proof
+                            assume x IN s DIFF k [92];
+                            assume !x.
+                                       x IN s DIFF k
+                                       ==> ((\i. g i x) --> h x)
+                                           sequentially [93];
+                            assume !x.
+                                       lift
+                                       (drop (hp x) rpow real_inv p) =
+                                       h x [94];
+                            assume ((\k.
+                                         integral s
+                                         (\x.
+                                              lift
+                                              (drop (g k x) rpow p))) -->
+                                    integral s hp)
+                                   sequentially [95];
+                            assume hp integrable_on s [96];
+                            assume !x.
+                                       x IN s DIFF k
+                                       ==> ((\k.
+                                                 lift
+                                                 (drop (g k x) rpow p)) -->
+                                            hp x)
+                                           sequentially [97];
+                            assume negligible k [98];
+                            assume !n x.
+                                       real_le (real_of_num 0)
+                                       (drop (g n x)) [99];
+                            assume !n. g n IN lspace s p [100];
+                            assume !n. real_le (lnorm s p (g n)) M [101];
+                            assume !x x'.
+                                       vsum (0..x)
+                                       (\i.
+                                            lift (vector_norm (f i x'))) =
+                                       g x x' [102];
+                          qed
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),5,4,3,7,9,102,101,100,99,98,97,96,95,94,93,92;
+                          ((\n.
+                                vsum (0..n)
+                                (\n. lift (vector_norm (f n x)))) -->
+                           h x)
+                          sequentially [103]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [FUN_EQ_THM])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,90,91;
+                          ((\n. lift (vector_norm (f n x))) sums h x)
+                          (:num) [104]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [sums; INTER_UNIV]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,90,103;
+                          ?l.
+                              ((\n. lift (vector_norm (f n x))) sums l)
+                              (:num) [105]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(h:real^M->real^1) x")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,90,104;
+                          summable (:num)
+                          (\n. lift (vector_norm ((\i. f i x) n))) [106]
+                            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [summable])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,90,105;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SERIES_LIFT_ABSCONV_IMP_CONV),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,90,106;
+                        !l.
+                            (!x.
+                                 x IN s DIFF k
+                                 ==> ((\i. f i x) sums l x) (:num))
+                            ==> l IN lspace s p /\
+                                (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\n.
+                                              real_lt
+                                              (lnorm s p
+                                              (\x.
+                                                   vector_sub
+                                                   (vsum (0..n)
+                                                   (\i. f i x))
+                                                   (l x)))
+                                              e)
+                                         sequentially) [107]
+                        proof
+                          let l be real^M->real^N;
+                          (!x.
+                               x IN s DIFF k
+                               ==> ((\i. f i x) sums l x) (:num))
+                          ==> l IN lspace s p /\
+                              (!e.
+                                   real_lt (real_of_num 0) e
+                                   ==> eventually
+                                       (\n.
+                                            real_lt
+                                            (lnorm s p
+                                            (\x.
+                                                 vector_sub
+                                                 (vsum (0..n)
+                                                 (\i. f i x))
+                                                 (l x)))
+                                            e)
+                                       sequentially) [108]
+                          proof
+                            assume !x.
+                                       x IN s DIFF k
+                                       ==> ((\i. f i x) sums l x)
+                                           (:num) [109];
+                            !n x.
+                                x IN s DIFF k
+                                ==> real_le
+                                    (vector_norm
+                                    (vsum (0..n) (\i. f i x)))
+                                    (drop (h x)) [110]
+                            proof
+                              let n be num;
+                              let x be real^M;
+                              assume x IN s DIFF k [111];
+                              x IN s DIFF k
+                              ==> (!x.
+                                       x IN s DIFF k
+                                       ==> ((\i. f i x) sums l x)
+                                           (:num))
+                              ==> (!x.
+                                       x IN s DIFF k
+                                       ==> ((\i. g i x) --> h x)
+                                           sequentially)
+                              ==> (!x.
+                                       lift
+                                       (drop (hp x) rpow real_inv p) =
+                                       h x)
+                              ==> ((\k.
+                                        integral s
+                                        (\x.
+                                             lift (drop (g k x) rpow p))) -->
+                                   integral s hp)
+                                  sequentially
+                              ==> hp integrable_on s
+                              ==> (!x.
+                                       x IN s DIFF k
+                                       ==> ((\k.
+                                                 lift
+                                                 (drop (g k x) rpow p)) -->
+                                            hp x)
+                                           sequentially)
+                              ==> negligible k
+                              ==> (!n x.
+                                       real_le (real_of_num 0)
+                                       (drop (g n x)))
+                              ==> (!n. g n IN lspace s p)
+                              ==> (!n. real_le (lnorm s p (g n)) M)
+                              ==> (!x x'.
+                                       vsum (0..x)
+                                       (\i.
+                                            lift (vector_norm (f i x'))) =
+                                       g x x')
+                              ==> ((\n.
+                                        vsum (0..n)
+                                        (\i.
+                                             lift (vector_norm (f i x)))) -->
+                                   h x)
+                                  sequentially [112]
+                              proof
+                                assume x IN s DIFF k [113];
+                                assume !x.
+                                           x IN s DIFF k
+                                           ==> ((\i. f i x) sums l x)
+                                               (:num) [114];
+                                assume !x.
+                                           x IN s DIFF k
+                                           ==> ((\i. g i x) --> h x)
+                                               sequentially [115];
+                                assume !x.
+                                           lift
+                                           (drop (hp x) rpow
+                                            real_inv p) =
+                                           h x [116];
+                                assume ((\k.
+                                             integral s
+                                             (\x.
+                                                  lift
+                                                  (drop (g k x) rpow p))) -->
+                                        integral s hp)
+                                       sequentially [117];
+                                assume hp integrable_on s [118];
+                                assume !x.
+                                           x IN s DIFF k
+                                           ==> ((\k.
+                                                     lift
+                                                     (drop (g k x) rpow
+                                                      p)) -->
+                                                hp x)
+                                               sequentially [119];
+                                assume negligible k [120];
+                                assume !n x.
+                                           real_le (real_of_num 0)
+                                           (drop (g n x)) [121];
+                                assume !n. g n IN lspace s p [122];
+                                assume !n. real_le (lnorm s p (g n)) M [123];
+                                assume !x x'.
+                                           vsum (0..x)
+                                           (\i.
+                                                lift
+                                                (vector_norm (f i x'))) =
+                                           g x x' [124];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [IN_DIFF]),5,4,3,7,9,124,123,122,121,120,119,118,117,116,115,114,113;
+                              ((\n.
+                                    vsum (0..n)
+                                    (\i. lift (vector_norm (f i x)))) -->
+                               h x)
+                              sequentially [125]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [FUN_EQ_THM])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,112;
+                              !m.
+                                  n <= m
+                                  ==> real_le
+                                      (drop
+                                      (vsum (0..n)
+                                      (lift o
+                                       (\a. vector_norm (f a x)))))
+                                      (drop
+                                      (vsum (0..m)
+                                      (\i. lift (vector_norm (f i x))))) [126]
+                              proof
+                                let m be num;
+                                n <= m
+                                ==> real_le
+                                    (drop
+                                    (vsum (0..n)
+                                    (lift o (\a. vector_norm (f a x)))))
+                                    (drop
+                                    (vsum (0..m)
+                                    (\i. lift (vector_norm (f i x))))) [127]
+                                proof
+                                  assume n <= m [128];
+                                  n <= m
+                                  ==> (!x.
+                                           0 <= x /\ x <= n
+                                           ==> 0 <= x /\ x <= m) [129]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111;
+                                  !x.
+                                      0 <= x /\ x <= n
+                                      ==> 0 <= x /\ x <= m [130]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "n:num <= m")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,128,129;
+                                  FINITE (0..m) /\
+                                  0..n SUBSET 0..m /\
+                                  (!x'.
+                                       x' IN (0..m) DIFF (0..n)
+                                       ==> real_le (real_of_num 0)
+                                           ((\x'. vector_norm (f x' x))
+                                           x')) [131]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IN_NUMSEG; NORM_POS_LE; FINITE_NUMSEG])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,128,130;
+                                  real_le
+                                  (sum (0..n)
+                                  (\x'. vector_norm (f x' x)))
+                                  (sum (0..m)
+                                  (\x'. vector_norm (f x' x))) [132]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUM_SUBSET_SIMPLE),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,128,131;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [DROP_VSUM; FINITE_NUMSEG; o_DEF; LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,128,132;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,127;
+                              !n'.
+                                  n <= n'
+                                  ==> real_le
+                                      (drop
+                                      (vsum (0..n)
+                                      (lift o
+                                       (\a. vector_norm (f a x)))))
+                                      (drop
+                                      (vsum (0..n')
+                                      (\i. lift (vector_norm (f i x))))) [133]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "m:num")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,126;
+                              ?N.
+                                  !n'.
+                                      N <= n'
+                                      ==> real_le
+                                          (drop
+                                          (vsum (0..n)
+                                          (lift o
+                                           (\a. vector_norm (f a x)))))
+                                          (drop
+                                          (vsum (0..n')
+                                          (\i.
+                                               lift
+                                               (vector_norm (f i x))))) [134]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "n:num")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,133;
+                              eventually
+                              (\x'.
+                                   real_le
+                                   (drop
+                                   (vsum (0..n)
+                                   (lift o (\a. vector_norm (f a x)))))
+                                   (drop
+                                   (vsum (0..x')
+                                   (\i. lift (vector_norm (f i x))))))
+                              sequentially [135]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [EVENTUALLY_SEQUENTIALLY]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,134;
+                              ((\n.
+                                    vsum (0..n)
+                                    (\i. lift (vector_norm (f i x)))) -->
+                               h x)
+                              sequentially /\
+                              eventually
+                              (\x'.
+                                   real_le
+                                   (drop
+                                   (vsum (0..n)
+                                   (lift o (\a. vector_norm (f a x)))))
+                                   (drop
+                                   (vsum (0..x')
+                                   (\i. lift (vector_norm (f i x))))))
+                              sequentially [136]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,125,135;
+                              ((\n.
+                                    vsum (0..n)
+                                    (\i. lift (vector_norm (f i x)))) -->
+                               h x)
+                              sequentially /\
+                              ~trivial_limit sequentially /\
+                              eventually
+                              (\x'.
+                                   real_le
+                                   (drop
+                                   (vsum (0..n)
+                                   (lift o (\a. vector_norm (f a x)))))
+                                   (drop
+                                   ((\n.
+                                         vsum (0..n)
+                                         (\i.
+                                              lift
+                                              (vector_norm (f i x))))
+                                   x')))
+                              sequentially [137]
+                                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [TRIVIAL_LIMIT_SEQUENTIALLY])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,136;
+                              ?f'.
+                                  (f' --> h x) sequentially /\
+                                  ~trivial_limit sequentially /\
+                                  eventually
+                                  (\x'.
+                                       real_le
+                                       (drop
+                                       (vsum (0..n)
+                                       (lift o
+                                        (\a. vector_norm (f a x)))))
+                                       (drop (f' x')))
+                                  sequentially [138]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\n. vsum (0..n)\n                   (\\i. lift(norm((f:num->real^M->real^N) i x)))")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,137;
+                              real_le
+                              (drop
+                              (vsum (0..n)
+                              (lift o (\a. vector_norm (f a x)))))
+                              (drop (h x)) [139]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_DROP_LBOUND)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,138;
+                              real_le
+                              (drop
+                              (lift
+                              (sum (0..n) (\a. vector_norm (f a x)))))
+                              (drop (h x)) [140]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [LIFT_SUM; FINITE_NUMSEG]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,139;
+                              real_le
+                              (sum (0..n) (\a. vector_norm (f a x)))
+                              (drop (h x)) [141]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [GSYM LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,140;
+                              FINITE (0..n) /\
+                              real_le
+                              (sum (0..n)
+                              (\a. vector_norm ((\i. f i x) a)))
+                              (drop (h x)) [142]
+                                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_NUMSEG])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,141;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC VSUM_NORM_TRIANGLE),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,111,142;
+                            (!n x.
+                                 x IN s DIFF k
+                                 ==> real_le
+                                     (vector_norm
+                                     (vsum (0..n) (\i. f i x)))
+                                     (drop (h x)))
+                            ==> l IN lspace s p /\
+                                (!e.
+                                     real_lt (real_of_num 0) e
+                                     ==> eventually
+                                         (\n.
+                                              real_lt
+                                              (lnorm s p
+                                              (\x.
+                                                   vector_sub
+                                                   (vsum (0..n)
+                                                   (\i. f i x))
+                                                   (l x)))
+                                              e)
+                                         sequentially) [143]
+                            proof
+                              assume !n x.
+                                         x IN s DIFF k
+                                         ==> real_le
+                                             (vector_norm
+                                             (vsum (0..n) (\i. f i x)))
+                                             (drop (h x)) [144];
+                              !x.
+                                  x IN s DIFF k
+                                  ==> real_le (vector_norm (l x))
+                                      (drop (h x)) [145]
+                              proof
+                                let x be real^M;
+                                assume x IN s DIFF k [146];
+                                !x'.
+                                    (\x'.
+                                         real_le
+                                         (vector_norm
+                                         (vsum ((:num) INTER (0..x'))
+                                         (\i. f i x)))
+                                         (drop (h x)))
+                                    x' [147]
+                                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [INTER_UNIV])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,146;
+                                eventually
+                                (\x'.
+                                     real_le
+                                     (vector_norm
+                                     (vsum ((:num) INTER (0..x'))
+                                     (\i. f i x)))
+                                     (drop (h x)))
+                                sequentially [148]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALWAYS_EVENTUALLY),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,146,147;
+                                ~trivial_limit sequentially /\
+                                ((\n.
+                                      vsum ((:num) INTER (0..n))
+                                      (\i. f i x)) -->
+                                 l x)
+                                sequentially /\
+                                eventually
+                                (\x'.
+                                     real_le
+                                     (vector_norm
+                                     ((\n.
+                                           vsum ((:num) INTER (0..n))
+                                           (\i. f i x))
+                                     x'))
+                                     (drop (h x)))
+                                sequentially [149]
+                                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_DIFF; GSYM sums; TRIVIAL_LIMIT_SEQUENTIALLY])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,146,148;
+                                ?f.
+                                    ~trivial_limit sequentially /\
+                                    (f --> l x) sequentially /\
+                                    eventually
+                                    (\x'.
+                                         real_le (vector_norm (f x'))
+                                         (drop (h x)))
+                                    sequentially [150]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\n. vsum ((:num) INTER (0..n))\n                         (\\i. (f:num->real^M->real^N) i x)")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,146,149;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_NORM_UBOUND)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,146,150;
+                              (!x.
+                                   x IN s DIFF k
+                                   ==> real_le (vector_norm (l x))
+                                       (drop (h x)))
+                              ==> l IN lspace s p /\
+                                  (!e.
+                                       real_lt (real_of_num 0) e
+                                       ==> eventually
+                                           (\n.
+                                                real_lt
+                                                (lnorm s p
+                                                (\x.
+                                                     vector_sub
+                                                     (vsum (0..n)
+                                                     (\i. f i x))
+                                                     (l x)))
+                                                e)
+                                           sequentially) [151]
+                              proof
+                                assume !x.
+                                           x IN s DIFF k
+                                           ==> real_le
+                                               (vector_norm (l x))
+                                               (drop (h x)) [152];
+                                !n.
+                                    (\x.
+                                         vsum ((:num) INTER (0..n))
+                                         (\i. f i x)) measurable_on
+                                    s [153]
+                                proof
+                                  let n be num;
+                                  (!x.
+                                       x IN s DIFF k
+                                       ==> real_le (vector_norm (l x))
+                                           (drop (h x)))
+                                  ==> (!n x.
+                                           x IN s DIFF k
+                                           ==> real_le
+                                               (vector_norm
+                                               (vsum (0..n)
+                                               (\i. f i x)))
+                                               (drop (h x)))
+                                  ==> (!x.
+                                           x IN s DIFF k
+                                           ==> ((\i. f i x) sums l x)
+                                               (:num))
+                                  ==> (!x.
+                                           x IN s DIFF k
+                                           ==> ((\i. g i x) --> h x)
+                                               sequentially)
+                                  ==> (\x.
+                                           lift
+                                           (drop (hp x) rpow
+                                            real_inv p)) =
+                                      h
+                                  ==> ((\k.
+                                            integral s
+                                            (\x.
+                                                 lift
+                                                 (drop (g k x) rpow p))) -->
+                                       integral s hp)
+                                      sequentially
+                                  ==> hp integrable_on s
+                                  ==> (!x.
+                                           x IN s DIFF k
+                                           ==> ((\k.
+                                                     lift
+                                                     (drop (g k x) rpow
+                                                      p)) -->
+                                                hp x)
+                                               sequentially)
+                                  ==> negligible k
+                                  ==> (!n x.
+                                           real_le (real_of_num 0)
+                                           (drop (g n x)))
+                                  ==> (!n.
+                                           g n measurable_on s /\
+                                           (\x.
+                                                lift
+                                                (vector_norm (g n x) rpow
+                                                 p)) integrable_on
+                                           s)
+                                  ==> (!n. real_le (lnorm s p (g n)) M)
+                                  ==> (\n x.
+                                           vsum (0..n)
+                                           (\i.
+                                                lift
+                                                (vector_norm (f i x)))) =
+                                      g
+                                  ==> ((\i. lnorm s p (f i)) real_sums
+                                       M)
+                                      (:num)
+                                  ==> real_infsum (:num)
+                                      (\i. lnorm s p (f i)) =
+                                      M
+                                  ==> real_summable (:num)
+                                      (\i. lnorm s p (f i))
+                                  ==> (!i.
+                                           f i measurable_on s /\
+                                           (\x.
+                                                lift
+                                                (vector_norm (f i x) rpow
+                                                 p)) integrable_on
+                                           s)
+                                  ==> FINITE (0..n) /\
+                                      (!i.
+                                           i IN 0..n
+                                           ==> f i measurable_on s) [154]
+                                  proof
+                                    assume !x.
+                                               x IN s DIFF k
+                                               ==> real_le
+                                                   (vector_norm (l x))
+                                                   (drop (h x)) [155];
+                                    assume !n x.
+                                               x IN s DIFF k
+                                               ==> real_le
+                                                   (vector_norm
+                                                   (vsum (0..n)
+                                                   (\i. f i x)))
+                                                   (drop (h x)) [156];
+                                    assume !x.
+                                               x IN s DIFF k
+                                               ==> ((\i. f i x) sums
+                                                    l x)
+                                                   (:num) [157];
+                                    assume !x.
+                                               x IN s DIFF k
+                                               ==> ((\i. g i x) -->
+                                                    h x)
+                                                   sequentially [158];
+                                    assume (\x.
+                                                lift
+                                                (drop (hp x) rpow
+                                                 real_inv p)) =
+                                           h [159];
+                                    assume ((\k.
+                                                 integral s
+                                                 (\x.
+                                                      lift
+                                                      (drop (g k x) rpow
+                                                       p))) -->
+                                            integral s hp)
+                                           sequentially [160];
+                                    assume hp integrable_on s [161];
+                                    assume !x.
+                                               x IN s DIFF k
+                                               ==> ((\k.
+                                                         lift
+                                                         (drop (g k x) rpow
+                                                          p)) -->
+                                                    hp x)
+                                                   sequentially [162];
+                                    assume negligible k [163];
+                                    assume !n x.
+                                               real_le (real_of_num 0)
+                                               (drop (g n x)) [164];
+                                    assume !n.
+                                               g n measurable_on s /\
+                                               (\x.
+                                                    lift
+                                                    (vector_norm
+                                                     (g n x) rpow
+                                                     p)) integrable_on
+                                               s [165];
+                                    assume !n.
+                                               real_le
+                                               (lnorm s p (g n))
+                                               M [166];
+                                    assume (\n x.
+                                                vsum (0..n)
+                                                (\i.
+                                                     lift
+                                                     (vector_norm
+                                                     (f i x)))) =
+                                           g [167];
+                                    assume ((\i. lnorm s p (f i)) real_sums
+                                            M)
+                                           (:num) [168];
+                                    assume real_infsum (:num)
+                                           (\i. lnorm s p (f i)) =
+                                           M [169];
+                                    assume real_summable (:num)
+                                           (\i. lnorm s p (f i)) [170];
+                                    assume !i.
+                                               f i measurable_on s /\
+                                               (\x.
+                                                    lift
+                                                    (vector_norm
+                                                     (f i x) rpow
+                                                     p)) integrable_on
+                                               s [171];
+                                  qed
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [FINITE_NUMSEG]),5,171,170,169,168,167,166,165,164,163,162,161,160,159,158,157,156,155;
+                                  FINITE (0..n) /\
+                                  (!i.
+                                       i IN 0..n
+                                       ==> f i measurable_on s) [172]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,154;
+                                  (\x. vsum (0..n) (\i. f i x)) measurable_on
+                                  s [173]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_ON_VSUM),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,172;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTER_UNIV]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,173;
+                                (!n.
+                                     (\x.
+                                          vsum ((:num) INTER (0..n))
+                                          (\i. f i x)) measurable_on
+                                     s) /\
+                                (!x.
+                                     x IN s DIFF k
+                                     ==> ((\n.
+                                               vsum
+                                               ((:num) INTER (0..n))
+                                               (\i. f i x)) -->
+                                          l x)
+                                         sequentially) [174]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [GSYM sums]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,153;
+                                (!n.
+                                     (\x. vsum (0..n) (\i. f i x)) measurable_on
+                                     s) /\
+                                (!x.
+                                     x IN s DIFF k
+                                     ==> ((\n. vsum (0..n) (\i. f i x)) -->
+                                          l x)
+                                         sequentially) [175]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [SET_RULE (parse_term "0..n = UNIV INTER (0..n)")]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,174;
+                                (!n.
+                                     (\n x. vsum (0..n) (\i. f i x)) n measurable_on
+                                     s) /\
+                                negligible k /\
+                                (!x.
+                                     x IN s DIFF k
+                                     ==> ((\n.
+                                               (\n x.
+                                                    vsum (0..n)
+                                                    (\i. f i x))
+                                               n
+                                               x) -->
+                                          l x)
+                                         sequentially) [176]
+                                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,175;
+                                ?k.
+                                    (!n.
+                                         (\n x.
+                                              vsum (0..n) (\i. f i x))
+                                         n measurable_on
+                                         s) /\
+                                    negligible k /\
+                                    (!x.
+                                         x IN s DIFF k
+                                         ==> ((\n.
+                                                   (\n x.
+                                                        vsum (0..n)
+                                                        (\i. f i x))
+                                                   n
+                                                   x) -->
+                                              l x)
+                                             sequentially) [177]
+                                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:real^M->bool"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,176;
+                                ?f k.
+                                    (!n. f n measurable_on s) /\
+                                    negligible k /\
+                                    (!x.
+                                         x IN s DIFF k
+                                         ==> ((\n. f n x) --> l x)
+                                             sequentially) [178]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term "\\n x. vsum (0..n) (\\i. (f:num->real^M->real^N) i x)")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,177;
+                                l measurable_on s [179]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_ON_LIMIT),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,178;
+                                l measurable_on s
+                                ==> (\x.
+                                         lift
+                                         (vector_norm (l x) rpow p)) integrable_on
+                                    s [180]
+                                proof
+                                  assume l measurable_on s [181];
+                                  negligible k /\
+                                  (!x.
+                                       x IN s DIFF k
+                                       ==> (\x.
+                                                if x IN k
+                                                then lift
+                                                     (vector_norm (l x) rpow
+                                                      p)
+                                                else hp x)
+                                           x =
+                                           hp x) [182]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [IN_DIFF])),5,4,3,7,9,11,23,31,37,70,69,67,72,88,109,144,152,181;
+                                  ?s'.
+                                      negligible s' /\
+                                      (!x.
+                                           x IN s DIFF s'
+                                           ==> (\x.
+                                                    if x IN k
+                                                    then lift
+                                                         (vector_norm
+                                                          (l x) rpow
+                                                          p)
+                                                    else hp x)
+                                               x =
+                                               hp x) [183]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:real^M->bool"))),5,4,3,7,9,11,23,31,37,70,69,67,72,88,109,144,152,181,182;
+                                  hp integrable_on s
+                                  ==> (\x.
+                                           if x IN k
+                                           then lift
+                                                (vector_norm (l x) rpow
+                                                 p)
+                                           else hp x) integrable_on
+                                      s [184]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE),5,4,3,7,9,11,23,31,37,70,69,67,72,88,109,144,152,181,183;
+                                  (\x.
+                                       if x IN k
+                                       then lift
+                                            (vector_norm (l x) rpow p)
+                                       else hp x) integrable_on
+                                  s [185]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(hp:real^M->real^1) integrable_on s")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,184;
+                                  !x.
+                                      x IN s
+                                      ==> real_le
+                                          (vector_norm (l x) rpow p)
+                                          (drop
+                                          (if x IN k
+                                           then lift
+                                                (vector_norm (l x) rpow
+                                                 p)
+                                           else hp x)) [186]
+                                  proof
+                                    let x be real^M;
+                                    x IN s
+                                    ==> real_le
+                                        (vector_norm (l x) rpow p)
+                                        (drop
+                                        (if x IN k
+                                         then lift
+                                              (vector_norm (l x) rpow
+                                               p)
+                                         else hp x)) [187]
+                                    proof
+                                      assume x IN s [188];
+                                      x IN k
+                                      ==> real_le
+                                          (vector_norm (l x) rpow p)
+                                          (drop
+                                          (lift
+                                          (vector_norm (l x) rpow p))) [189]
+                                      proof
+                                        assume x IN k [190];
+                                      qed
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [LIFT_DROP; REAL_LE_REFL]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,190;
+                                      ~(x IN k)
+                                      ==> real_le
+                                          (vector_norm (l x) rpow p)
+                                          (drop (hp x)) [191]
+                                      proof
+                                        assume ~(x IN k) [192];
+                                        real_le (real_of_num 0) p [193]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192;
+                                        real_le (real_of_num 0)
+                                        (vector_norm (l x)) /\
+                                        real_le (vector_norm (l x))
+                                        (drop (h x)) /\
+                                        real_le (real_of_num 0) p [194]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_POS_LE; IN_DIFF]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,193;
+                                        real_le
+                                        (vector_norm (l x) rpow p)
+                                        (drop (h x) rpow p) [195]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,194;
+                                        eventually
+                                        (\x'.
+                                             real_le (real_of_num 0)
+                                             (drop
+                                             (lift
+                                             (drop (g x' x) rpow p))))
+                                        sequentially [196]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LIFT_DROP; RPOW_POS_LE; EVENTUALLY_TRUE]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192;
+                                        ((\k.
+                                              lift
+                                              (drop (g k x) rpow p)) -->
+                                         hp x)
+                                        sequentially /\
+                                        ~trivial_limit sequentially /\
+                                        eventually
+                                        (\x'.
+                                             real_le (real_of_num 0)
+                                             (drop
+                                             ((\k.
+                                                   lift
+                                                   (drop (g k x) rpow
+                                                    p))
+                                             x')))
+                                        sequentially [197]
+                                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [IN_DIFF; TRIVIAL_LIMIT_SEQUENTIALLY])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,196;
+                                        ?f.
+                                            (f --> hp x) sequentially /\
+                                            ~trivial_limit sequentially /\
+                                            eventually
+                                            (\x.
+                                                 real_le
+                                                 (real_of_num 0)
+                                                 (drop (f x)))
+                                            sequentially [198]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\k. lift(drop((g:num->real^M->real^1) k x) rpow p)")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,197;
+                                        real_le (real_of_num 0)
+                                        (drop (hp x)) [199]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_DROP_LBOUND)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,198;
+                                        drop (hp x) rpow
+                                        real_inv p rpow
+                                        p =
+                                        drop (hp x) rpow
+                                        real_mul (real_inv p) p [200]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_RPOW),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,199;
+                                        drop (hp x) rpow
+                                        (real_of_num 1) =
+                                        real_pow (drop (hp x)) 1 [201]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [RPOW_POW]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192;
+                                        drop (hp x) rpow
+                                        real_mul (real_inv p) p =
+                                        real_pow (drop (hp x)) 1 [202]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MUL_LINV; REAL_ARITH (parse_term "&1 <= p ==> ~(p = &0)")]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,201;
+                                        drop (hp x) rpow
+                                        real_inv p rpow
+                                        p =
+                                        drop (hp x) rpow
+                                        real_mul (real_inv p) p /\
+                                        drop (hp x) rpow
+                                        real_mul (real_inv p) p =
+                                        real_pow (drop (hp x)) 1 [203]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,200,202;
+                                        ?y.
+                                            drop (hp x) rpow
+                                            real_inv p rpow
+                                            p =
+                                            y /\
+                                            y =
+                                            real_pow (drop (hp x)) 1 [204]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop(hp(x:real^M)) rpow (inv p * p)")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,203;
+                                        drop (hp x) rpow
+                                        real_inv p rpow
+                                        p =
+                                        real_pow (drop (hp x)) 1 [205]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC EQ_TRANS),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,204;
+                                        real_le
+                                        (drop (hp x) rpow
+                                         real_inv p rpow
+                                         p)
+                                        (drop (hp x)) [206]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "x = y pow 1 ==> x <= y"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,205;
+                                        real_le
+                                        (drop
+                                         (lift
+                                         (drop (hp x) rpow real_inv p)) rpow
+                                         p)
+                                        (drop (hp x)) [207]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,206;
+                                        real_le (drop (h x) rpow p)
+                                        (drop (hp x)) [208]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "h"),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,207;
+                                        real_le
+                                        (vector_norm (l x) rpow p)
+                                        (drop (h x) rpow p) /\
+                                        real_le (drop (h x) rpow p)
+                                        (drop (hp x)) [209]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,195,208;
+                                        ?y.
+                                            real_le
+                                            (vector_norm (l x) rpow p)
+                                            y /\
+                                            real_le y (drop (hp x)) [210]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "drop(h(x:real^M)) rpow p")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,209;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_LE_TRANS),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,192,210;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (COND_CASES_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,188,189,191;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,187;
+                                  !x.
+                                      x IN s
+                                      ==> real_le
+                                          (vector_norm
+                                          (lift
+                                          (vector_norm (l x) rpow p)))
+                                          (drop
+                                          (if x IN k
+                                           then lift
+                                                (vector_norm (l x) rpow
+                                                 p)
+                                           else hp x)) [211]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,186;
+                                  (\x.
+                                       if x IN k
+                                       then lift
+                                            (vector_norm (l x) rpow p)
+                                       else hp x) integrable_on
+                                  s /\
+                                  (!x.
+                                       x IN s
+                                       ==> real_le
+                                           (vector_norm
+                                           (lift
+                                           (vector_norm (l x) rpow p)))
+                                           (drop
+                                           (if x IN k
+                                            then lift
+                                                 (vector_norm (l x) rpow
+                                                  p)
+                                            else hp x))) [212]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,185,211;
+                                  (\x. lift (vector_norm (l x) rpow p)) measurable_on
+                                  s /\
+                                  (\x.
+                                       if x IN k
+                                       then lift
+                                            (vector_norm (l x) rpow p)
+                                       else hp x) integrable_on
+                                  s /\
+                                  (!x.
+                                       x IN s
+                                       ==> real_le
+                                           (vector_norm
+                                           ((\x.
+                                                 lift
+                                                 (vector_norm (l x) rpow
+                                                  p))
+                                           x))
+                                           (drop
+                                           ((\x.
+                                                 if x IN k
+                                                 then lift
+                                                      (vector_norm
+                                                       (l x) rpow
+                                                       p)
+                                                 else hp x)
+                                           x))) [213]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [MEASURABLE_ON_LIFT_RPOW;
+  MEASURABLE_ON_NORM;
+  ETA_AX;
+  REAL_ARITH (parse_term "&1 <= p ==> &0 < p")])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,212;
+                                  ?g.
+                                      (\x.
+                                           lift
+                                           (vector_norm (l x) rpow p)) measurable_on
+                                      s /\
+                                      g integrable_on s /\
+                                      (!x.
+                                           x IN s
+                                           ==> real_le
+                                               (vector_norm
+                                               ((\x.
+                                                     lift
+                                                     (vector_norm (l x) rpow
+                                                      p))
+                                               x))
+                                               (drop (g x))) [214]
+                                    by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term
+     "\\x. if x IN k then lift(norm(l x:real^N) rpow p)\n          else (hp:real^M->real^1) x"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,213;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_BOUNDED_BY_INTEGRABLE_IMP_INTEGRABLE),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,181,214;
+                                l measurable_on s /\
+                                (l measurable_on s
+                                 ==> (\x.
+                                          lift
+                                          (vector_norm (l x) rpow p)) integrable_on
+                                     s) [215]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,179,180;
+                                l measurable_on s /\
+                                (\x. lift (vector_norm (l x) rpow p)) integrable_on
+                                s [216]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "a /\\ (a ==> b) ==> a /\\ b"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,215;
+                                l IN lspace s p [217]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,216;
+                                l IN lspace s p
+                                ==> (!e.
+                                         real_lt (real_of_num 0) e
+                                         ==> eventually
+                                             (\n.
+                                                  real_lt
+                                                  (lnorm s p
+                                                  (\x.
+                                                       vector_sub
+                                                       (vsum (0..n)
+                                                       (\i. f i x))
+                                                       (l x)))
+                                                  e)
+                                             sequentially) [218]
+                                proof
+                                  assume l IN lspace s p [219];
+                                  !x.
+                                      x IN s DIFF k
+                                      ==> real_le (real_of_num 0)
+                                          (drop (h x)) [220]
+                                    by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [REAL_LE_TRANS; NORM_POS_LE]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219;
+                                  (!x.
+                                       x IN s DIFF k
+                                       ==> real_le (real_of_num 0)
+                                           (drop (h x)))
+                                  ==> (!e.
+                                           real_lt (real_of_num 0) e
+                                           ==> eventually
+                                               (\n.
+                                                    real_lt
+                                                    (lnorm s p
+                                                    (\x.
+                                                         vector_sub
+                                                         (vsum (0..n)
+                                                         (\i. f i x))
+                                                         (l x)))
+                                                    e)
+                                               sequentially) [221]
+                                  proof
+                                    assume !x.
+                                               x IN s DIFF k
+                                               ==> real_le
+                                                   (real_of_num 0)
+                                                   (drop (h x)) [222];
+                                    !x.
+                                        x IN s DIFF k
+                                        ==> real_le (real_of_num 0)
+                                            (drop (hp x)) [223]
+                                    proof
+                                      let x be real^M;
+                                      assume x IN s DIFF k [224];
+                                      eventually (\x. T) sequentially [225]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [EVENTUALLY_TRUE]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,224;
+                                      ((\k. lift (drop (g k x) rpow p)) -->
+                                       hp x)
+                                      sequentially /\
+                                      ~trivial_limit sequentially /\
+                                      eventually
+                                      (\x'.
+                                           real_le (real_of_num 0)
+                                           (drop
+                                           ((\k.
+                                                 lift
+                                                 (drop (g k x) rpow p))
+                                           x')))
+                                      sequentially [226]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TRIVIAL_LIMIT_SEQUENTIALLY; LIFT_DROP; RPOW_POS_LE])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,224,225;
+                                      ?f.
+                                          (f --> hp x) sequentially /\
+                                          ~trivial_limit sequentially /\
+                                          eventually
+                                          (\x.
+                                               real_le (real_of_num 0)
+                                               (drop (f x)))
+                                          sequentially [227]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\k. lift(drop((g:num->real^M->real^1) k x) rpow p)")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,224,226;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_DROP_LBOUND)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,224,227;
+                                    (!x.
+                                         x IN s DIFF k
+                                         ==> real_le (real_of_num 0)
+                                             (drop (hp x)))
+                                    ==> (!e.
+                                             real_lt (real_of_num 0) e
+                                             ==> eventually
+                                                 (\n.
+                                                      real_lt
+                                                      (lnorm s p
+                                                      (\x.
+                                                           vector_sub
+                                                           (vsum (0..n)
+                                                           (\i. f i x))
+                                                           (l x)))
+                                                      e)
+                                                 sequentially) [228]
+                                    proof
+                                      assume !x.
+                                                 x IN s DIFF k
+                                                 ==> real_le
+                                                     (real_of_num 0)
+                                                     (drop (hp x)) [229];
+                                      !n.
+                                          (\x.
+                                               lift
+                                               (vector_norm
+                                                (vector_sub
+                                                 (vsum (0..n)
+                                                 (\i. f i x))
+                                                (l x)) rpow
+                                                p)) integrable_on
+                                          s DIFF k [230]
+                                      proof
+                                        let n be num;
+                                        s DIFF (s DIFF k) UNION
+                                        s DIFF k DIFF s SUBSET
+                                        k [231]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),5,4,3,7,9,11,23,31,37,69,68,67,72,88,109,144,152,219,222,229;
+                                        negligible
+                                        (s DIFF (s DIFF k) UNION
+                                         s DIFF k DIFF s) [232]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,231;
+                                        real_le (real_of_num 0) p [233]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229;
+                                        real_lt (real_of_num 0) p [234]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229;
+                                        real_lt (real_of_num 0) p /\
+                                        FINITE (0..n) /\
+                                        (!i.
+                                             i IN 0..n
+                                             ==> f i IN lspace s p) [235]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITE_NUMSEG]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,234;
+                                        (\x. vsum (0..n) (\i. f i x)) IN
+                                        lspace s p [236]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LSPACE_VSUM),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,235;
+                                        real_le (real_of_num 0) p /\
+                                        (\x. vsum (0..n) (\i. f i x)) IN
+                                        lspace s p [237]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,233,236;
+                                        real_le (real_of_num 0) p /\
+                                        (\x. vsum (0..n) (\i. f i x)) IN
+                                        lspace s p /\
+                                        l IN lspace s p [238]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ETA_AX]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,237;
+                                        (\x.
+                                             vector_sub
+                                             (vsum (0..n) (\i. f i x))
+                                             (l x)) IN
+                                        lspace s p [239]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LSPACE_SUB),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,238;
+                                        (\x.
+                                             lift
+                                             (vector_norm
+                                              (vector_sub
+                                               (vsum (0..n)
+                                               (\i. f i x))
+                                              (l x)) rpow
+                                              p)) integrable_on
+                                        s [240]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LSPACE_IMP_INTEGRABLE),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,239;
+                                        negligible
+                                        (s DIFF (s DIFF k) UNION
+                                         s DIFF k DIFF s) /\
+                                        (\x.
+                                             lift
+                                             (vector_norm
+                                              (vector_sub
+                                               (vsum (0..n)
+                                               (\i. f i x))
+                                              (l x)) rpow
+                                              p)) integrable_on
+                                        s [241]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,232,240;
+                                        ?s'.
+                                            negligible
+                                            (s' DIFF (s DIFF k) UNION
+                                             s DIFF k DIFF s') /\
+                                            (\x.
+                                                 lift
+                                                 (vector_norm
+                                                  (vector_sub
+                                                   (vsum (0..n)
+                                                   (\i. f i x))
+                                                  (l x)) rpow
+                                                  p)) integrable_on
+                                            s' [242]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "s:real^M->bool")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,241;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_IMP] INTEGRABLE_SPIKE_SET)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,242;
+                                      !k'.
+                                          (\x.
+                                               lift
+                                               (vector_norm
+                                                (vector_sub
+                                                 (vsum (0..k')
+                                                 (\i. f i x))
+                                                (l x)) rpow
+                                                p)) integrable_on
+                                          s DIFF k [243]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "n:num")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,230;
+                                      s DIFF (s DIFF k) UNION
+                                      s DIFF k DIFF s SUBSET
+                                      k [244]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),5,4,3,7,9,11,23,31,37,69,67,72,88,109,144,152,219,222,229;
+                                      negligible
+                                      (s DIFF (s DIFF k) UNION
+                                       s DIFF k DIFF s) [245]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),5,4,3,7,9,11,23,31,37,70,69,67,72,88,109,144,152,219,222,229,244;
+                                      hp integrable_on s
+                                      ==> hp integrable_on s DIFF k [246]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),5,4,3,7,9,11,23,31,37,70,69,67,72,88,109,144,152,219,222,229,245;
+                                      hp integrable_on s DIFF k [247]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC (parse_term "(hp:real^M->real^1) integrable_on s")),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,246;
+                                      (!x.
+                                           x IN s DIFF k
+                                           ==> lift
+                                               (drop (hp x) rpow
+                                                (real_of_num 1)) =
+                                               hp x) /\
+                                      hp integrable_on s DIFF k [248]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP; RPOW_POW; REAL_POW_1]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,247;
+                                      (!x.
+                                           x IN s DIFF k
+                                           ==> lift
+                                               (drop (hp x) rpow
+                                                real_mul (real_inv p) p) =
+                                               hp x) /\
+                                      hp integrable_on s DIFF k [249]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_MUL_LINV; REAL_ARITH (parse_term "&1 <= p ==> ~(p = &0)")]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,248;
+                                      ((negligible :(real^M->bool)->bool)
+                                       {} /\
+                                       (!x.
+                                            x IN s DIFF k DIFF {}
+                                            ==> (\x.
+                                                     lift
+                                                     (drop (hp x) rpow
+                                                      real_inv p rpow
+                                                      p))
+                                                x =
+                                                hp x)) /\
+                                      hp integrable_on s DIFF k [250]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [DIFF_EMPTY; NEGLIGIBLE_EMPTY; RPOW_RPOW])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,249;
+                                      ?s'.
+                                          (negligible s' /\
+                                           (!x.
+                                                x IN s DIFF k DIFF s'
+                                                ==> (\x.
+                                                         lift
+                                                         (drop (hp x) rpow
+                                                          real_inv p rpow
+                                                          p))
+                                                    x =
+                                                    hp x)) /\
+                                          hp integrable_on s DIFF k [251]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "{}:real^M->bool"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,250;
+                                      ?f s'.
+                                          (negligible s' /\
+                                           (!x.
+                                                x IN s DIFF k DIFF s'
+                                                ==> (\x.
+                                                         lift
+                                                         (drop (hp x) rpow
+                                                          real_inv p rpow
+                                                          p))
+                                                    x =
+                                                    f x)) /\
+                                          f integrable_on s DIFF k [252]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "hp:real^M->real^1"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,251;
+                                      (\x.
+                                           lift
+                                           (drop (hp x) rpow
+                                            real_inv p rpow
+                                            p)) integrable_on
+                                      s DIFF k [253]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_IMP] INTEGRABLE_SPIKE)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,252;
+                                      (\x.
+                                           lift
+                                           (drop
+                                            (lift
+                                            (drop (hp x) rpow
+                                             real_inv p)) rpow
+                                            p)) integrable_on
+                                      s DIFF k [254]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,253;
+                                      (\x. lift (drop (h x) rpow p)) integrable_on
+                                      s DIFF k [255]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "h"),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,254;
+                                      (\x.
+                                           (real_of_num 2) rpow p %
+                                           lift (drop (h x) rpow p)) integrable_on
+                                      s DIFF k [256]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_CMUL),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,255;
+                                      !k' x.
+                                          x IN s DIFF k
+                                          ==> real_le
+                                              (vector_norm
+                                              (lift
+                                              (vector_norm
+                                               (vector_sub
+                                                (vsum (0..k')
+                                                (\i. f i x))
+                                               (l x)) rpow
+                                               p)))
+                                              (real_mul (real_of_num 2)
+                                               (drop (h x)) rpow
+                                               p) [257]
+                                      proof
+                                        let k' be num;
+                                        let x be real^M;
+                                        assume x IN s DIFF k [258];
+                                        real_le
+                                        (vector_norm
+                                        (vsum (0..k') (\i. f i x)))
+                                        (drop (h x)) /\
+                                        real_le (vector_norm (l x))
+                                        (drop (h x)) [259]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258;
+                                        real_le
+                                        (vector_norm
+                                        (vector_sub
+                                         (vsum (0..k') (\i. f i x))
+                                        (l x)))
+                                        (real_mul (real_of_num 2)
+                                        (drop (h x))) [260]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (NORM_ARITH
+     (parse_term
+        "norm(x:real^N) <= a /\\ norm(y) <= a ==> norm(x - y) <= &2 * a"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,259;
+                                        real_le (real_of_num 0) p [261]
+                                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258;
+                                        real_le
+                                        (vector_norm
+                                        (vector_sub
+                                         (vsum (0..k') (\i. f i x))
+                                        (l x)))
+                                        (real_mul (real_of_num 2)
+                                        (drop (h x))) /\
+                                        real_le (real_of_num 0) p [262]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,260,261;
+                                        real_le (real_of_num 0)
+                                        (vector_norm
+                                        (vector_sub
+                                         (vsum (0..k') (\i. f i x))
+                                        (l x))) /\
+                                        real_le
+                                        (vector_norm
+                                        (vector_sub
+                                         (vsum (0..k') (\i. f i x))
+                                        (l x)))
+                                        (real_mul (real_of_num 2)
+                                        (drop (h x))) /\
+                                        real_le (real_of_num 0) p [263]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_POS_LE]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,262;
+                                        real_le
+                                        (vector_norm
+                                         (vector_sub
+                                          (vsum (0..k') (\i. f i x))
+                                         (l x)) rpow
+                                         p)
+                                        (real_mul (real_of_num 2)
+                                         (drop (h x)) rpow
+                                         p) [264]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,263;
+                                        real_le
+                                        (real_abs
+                                        (drop
+                                        (lift
+                                        (vector_norm
+                                         (vector_sub
+                                          (vsum (0..k') (\i. f i x))
+                                         (l x)) rpow
+                                         p))))
+                                        (real_mul (real_of_num 2)
+                                         (drop (h x)) rpow
+                                         p) [265]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_ABS_NORM; LIFT_DROP; REAL_ABS_RPOW]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,264;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_REAL; GSYM drop]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,258,265;
+                                      !k' x.
+                                          x IN s DIFF k
+                                          ==> real_le
+                                              (vector_norm
+                                              (lift
+                                              (vector_norm
+                                               (vector_sub
+                                                (vsum (0..k')
+                                                (\i. f i x))
+                                               (l x)) rpow
+                                               p)))
+                                              (real_mul (real_of_num 2)
+                                               (drop (h x)) rpow
+                                               p) [266]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,257;
+                                      !k' x.
+                                          x IN s DIFF k
+                                          ==> real_le
+                                              (vector_norm
+                                              (lift
+                                              (vector_norm
+                                               (vector_sub
+                                                (vsum (0..k')
+                                                (\i. f i x))
+                                               (l x)) rpow
+                                               p)))
+                                              (drop
+                                              ((real_of_num 2) rpow p %
+                                               lift (drop (h x) rpow p))) [267]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [DROP_CMUL; GSYM RPOW_MUL; LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,266;
+                                      !x.
+                                          x IN s DIFF k
+                                          ==> ((\k.
+                                                    lift
+                                                    (vector_norm
+                                                     (vector_sub
+                                                      (vsum (0..k)
+                                                      (\i. f i x))
+                                                     (l x)) rpow
+                                                     p)) -->
+                                               vec 0)
+                                              sequentially [268]
+                                      proof
+                                        let x be real^M;
+                                        x IN s DIFF k
+                                        ==> ((\k.
+                                                  lift
+                                                  (vector_norm
+                                                   (vector_sub
+                                                    (vsum (0..k)
+                                                    (\i. f i x))
+                                                   (l x)) rpow
+                                                   p)) -->
+                                             vec 0)
+                                            sequentially [269]
+                                        proof
+                                          assume x IN s DIFF k [270];
+                                          x IN s DIFF k
+                                          ==> (!x.
+                                                   x IN s DIFF k
+                                                   ==> real_le
+                                                       (real_of_num 0)
+                                                       (drop (hp x)))
+                                          ==> (!x.
+                                                   x IN s DIFF k
+                                                   ==> real_le
+                                                       (real_of_num 0)
+                                                       (drop (h x)))
+                                          ==> l IN lspace s p
+                                          ==> (!x.
+                                                   x IN s DIFF k
+                                                   ==> real_le
+                                                       (vector_norm
+                                                       (l x))
+                                                       (drop (h x)))
+                                          ==> (!n x.
+                                                   x IN s DIFF k
+                                                   ==> real_le
+                                                       (vector_norm
+                                                       (vsum (0..n)
+                                                       (\i. f i x)))
+                                                       (drop (h x)))
+                                          ==> (!x.
+                                                   x IN s DIFF k
+                                                   ==> ((\n.
+                                                             vsum
+                                                             (0..n)
+                                                             (\i.
+                                                              f i x)) -->
+                                                        l x)
+                                                       sequentially)
+                                          ==> ((\x'.
+                                                    vsum (0..x')
+                                                    (\i. f i x)) -->
+                                               l x)
+                                              sequentially [271]
+                                          proof
+                                            assume x IN s DIFF k [272];
+                                            assume !x.
+                                                       x IN s DIFF k
+                                                       ==> real_le
+                                                           (real_of_num 0)
+                                                           (drop
+                                                           (hp x)) [273];
+                                            assume !x.
+                                                       x IN s DIFF k
+                                                       ==> real_le
+                                                           (real_of_num 0)
+                                                           (drop (h x)) [274];
+                                            assume l IN lspace s p [275];
+                                            assume !x.
+                                                       x IN s DIFF k
+                                                       ==> real_le
+                                                           (vector_norm
+                                                           (l x))
+                                                           (drop (h x)) [276];
+                                            assume !n x.
+                                                       x IN s DIFF k
+                                                       ==> real_le
+                                                           (vector_norm
+                                                           (vsum (0..n)
+                                                           (\i. f i x)))
+                                                           (drop (h x)) [277];
+                                            assume !x.
+                                                       x IN s DIFF k
+                                                       ==> ((\n.
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x)) -->
+                                                            l x)
+                                                           sequentially [278];
+                                          qed
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC []),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,278,277,276,275,274,273,272;
+                                          ((\x'.
+                                                vsum (0..x')
+                                                (\i. f i x)) -->
+                                           l x)
+                                          sequentially [279]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [sums; INTER_UNIV])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,271;
+                                          ((\x'.
+                                                vector_sub
+                                                (vsum (0..x')
+                                                (\i. f i x))
+                                                (l x)) -->
+                                           vec 0)
+                                          sequentially [280]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM LIM_NULL]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,279;
+                                          ((\x'.
+                                                lift
+                                                (vector_norm
+                                                (vector_sub
+                                                 (vsum (0..x')
+                                                 (\i. f i x))
+                                                (l x)))) -->
+                                           vec 0)
+                                          sequentially [281]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM LIM_NULL_NORM]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,280;
+                                          (lift o
+                                           (\k.
+                                                vector_norm
+                                                (vector_sub
+                                                 (vsum (0..k)
+                                                 (\i. f i x))
+                                                (l x))) -->
+                                           vec 0)
+                                          sequentially [282]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_DEF]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,281;
+                                          real_lt (real_of_num 0) p [283]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270;
+                                          (lift o
+                                           (\k.
+                                                vector_norm
+                                                (vector_sub
+                                                 (vsum (0..k)
+                                                 (\i. f i x))
+                                                (l x))) -->
+                                           vec 0)
+                                          sequentially /\
+                                          real_lt (real_of_num 0) p [284]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,282,283;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_NULL_RPOW),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,270,284;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,269;
+                                      (!k'.
+                                           (\x.
+                                                lift
+                                                (vector_norm
+                                                 (vector_sub
+                                                  (vsum (0..k')
+                                                  (\i. f i x))
+                                                 (l x)) rpow
+                                                 p)) integrable_on
+                                           s DIFF k) /\
+                                      (\x.
+                                           (real_of_num 2) rpow p %
+                                           lift (drop (h x) rpow p)) integrable_on
+                                      s DIFF k /\
+                                      (!k' x.
+                                           x IN s DIFF k
+                                           ==> real_le
+                                               (vector_norm
+                                               (lift
+                                               (vector_norm
+                                                (vector_sub
+                                                 (vsum (0..k')
+                                                 (\i. f i x))
+                                                (l x)) rpow
+                                                p)))
+                                               (drop
+                                               ((real_of_num 2) rpow p %
+                                                lift
+                                                (drop (h x) rpow p)))) /\
+                                      (!x.
+                                           x IN s DIFF k
+                                           ==> ((\k.
+                                                     lift
+                                                     (vector_norm
+                                                      (vector_sub
+                                                       (vsum (0..k)
+                                                       (\i. f i x))
+                                                      (l x)) rpow
+                                                      p)) -->
+                                                vec 0)
+                                               sequentially) [285]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,243,256,267,268;
+                                      real_lt (real_of_num 0) p [286]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229;
+                                      !e.
+                                          (real_lt (real_of_num 0) e
+                                           ==> eventually
+                                               (\x.
+                                                    real_lt
+                                                    (real_abs
+                                                    (drop
+                                                     (integral
+                                                      (s DIFF k)
+                                                     (\x'.
+                                                          lift
+                                                          (vector_norm
+                                                           (vector_sub
+                                                            (vsum
+                                                             (0..x)
+                                                            (\i.
+                                                              f i x'))
+                                                           (l x')) rpow
+                                                           p))) rpow
+                                                     real_inv p))
+                                                    e)
+                                               sequentially)
+                                          ==> real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\n.
+                                                   real_lt
+                                                   (drop
+                                                    (integral s
+                                                    (\x.
+                                                         lift
+                                                         (vector_norm
+                                                          (vector_sub
+                                                           (vsum (0..n)
+                                                           (\i. f i x))
+                                                          (l x)) rpow
+                                                          p))) rpow
+                                                    real_inv p)
+                                                   e)
+                                              sequentially [287]
+                                      proof
+                                        let e be real;
+                                        !(f' :real^M->real^1).
+                                            integral (s DIFF k)
+                                            (f' :real^M->real^1) =
+                                            integral s
+                                            (f' :real^M->real^1) [288]
+                                        proof
+                                          let f' be real^M->real^1;
+                                          s DIFF k DIFF s UNION
+                                          s DIFF (s DIFF k) SUBSET
+                                          k [289]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),5,4,3,7,9,11,23,31,37,69,68,67,72,88,109,144,152,219,222,229;
+                                          negligible
+                                          (s DIFF k DIFF s UNION
+                                           s DIFF (s DIFF k)) [290]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,289;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_SPIKE_SET),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,290;
+                                        !(f :real^M->real^1).
+                                            integral (s DIFF k)
+                                            (f :real^M->real^1) =
+                                            integral s
+                                            (f :real^M->real^1) [291]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,288;
+                                        (!(f :real^M->real^1).
+                                             integral (s DIFF k)
+                                             (f :real^M->real^1) =
+                                             integral s
+                                             (f :real^M->real^1))
+                                        ==> (!x.
+                                                 (\x.
+                                                      real_lt
+                                                      (real_abs
+                                                      (drop
+                                                       (integral
+                                                        (s DIFF k)
+                                                       (\x'.
+                                                            lift
+                                                            (vector_norm
+                                                             (vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..x)
+                                                              (\i.
+                                                              f i x'))
+                                                             (l x')) rpow
+                                                             p))) rpow
+                                                       real_inv p))
+                                                      e)
+                                                 x
+                                                 ==> (\n.
+                                                          real_lt
+                                                          (drop
+                                                           (integral s
+                                                           (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                           real_inv p)
+                                                          e)
+                                                     x) [292]
+                                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SIMP_TAC [REAL_ARITH (parse_term "abs(x) < e ==> x < e")])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229;
+                                        !x.
+                                            (\x.
+                                                 real_lt
+                                                 (real_abs
+                                                 (drop
+                                                  (integral (s DIFF k)
+                                                  (\x'.
+                                                       lift
+                                                       (vector_norm
+                                                        (vector_sub
+                                                         (vsum (0..x)
+                                                         (\i. f i x'))
+                                                        (l x')) rpow
+                                                        p))) rpow
+                                                  real_inv p))
+                                                 e)
+                                            x
+                                            ==> (\n.
+                                                     real_lt
+                                                     (drop
+                                                      (integral s
+                                                      (\x.
+                                                           lift
+                                                           (vector_norm
+                                                            (vector_sub
+                                                             (vsum
+                                                              (0..n)
+                                                             (\i.
+                                                              f i x))
+                                                            (l x)) rpow
+                                                            p))) rpow
+                                                      real_inv p)
+                                                     e)
+                                                x [293]
+                                          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!f:real^M->real^1. integral (s DIFF k) f = integral s f")
+  MP_TAC)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,291,292;
+                                        eventually
+                                        (\x.
+                                             real_lt
+                                             (real_abs
+                                             (drop
+                                              (integral (s DIFF k)
+                                              (\x'.
+                                                   lift
+                                                   (vector_norm
+                                                    (vector_sub
+                                                     (vsum (0..x)
+                                                     (\i. f i x'))
+                                                    (l x')) rpow
+                                                    p))) rpow
+                                              real_inv p))
+                                             e)
+                                        sequentially
+                                        ==> eventually
+                                            (\n.
+                                                 real_lt
+                                                 (drop
+                                                  (integral s
+                                                  (\x.
+                                                       lift
+                                                       (vector_norm
+                                                        (vector_sub
+                                                         (vsum (0..n)
+                                                         (\i. f i x))
+                                                        (l x)) rpow
+                                                        p))) rpow
+                                                  real_inv p)
+                                                 e)
+                                            sequentially [294]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,293;
+                                        (real_lt (real_of_num 0) e
+                                         ==> real_lt (real_of_num 0) e) /\
+                                        (eventually
+                                         (\x.
+                                              real_lt
+                                              (real_abs
+                                              (drop
+                                               (integral (s DIFF k)
+                                               (\x'.
+                                                    lift
+                                                    (vector_norm
+                                                     (vector_sub
+                                                      (vsum (0..x)
+                                                      (\i. f i x'))
+                                                     (l x')) rpow
+                                                     p))) rpow
+                                               real_inv p))
+                                              e)
+                                         sequentially
+                                         ==> eventually
+                                             (\n.
+                                                  real_lt
+                                                  (drop
+                                                   (integral s
+                                                   (\x.
+                                                        lift
+                                                        (vector_norm
+                                                         (vector_sub
+                                                          (vsum (0..n)
+                                                          (\i. f i x))
+                                                         (l x)) rpow
+                                                         p))) rpow
+                                                   real_inv p)
+                                                  e)
+                                             sequentially) [295]
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC []),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,294;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_IMP),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,295;
+                                      (!e.
+                                           real_lt (real_of_num 0) e
+                                           ==> eventually
+                                               (\x.
+                                                    real_lt
+                                                    (real_abs
+                                                    (drop
+                                                     (integral
+                                                      (s DIFF k)
+                                                     (\x'.
+                                                          lift
+                                                          (vector_norm
+                                                           (vector_sub
+                                                            (vsum
+                                                             (0..x)
+                                                            (\i.
+                                                              f i x'))
+                                                           (l x')) rpow
+                                                           p))) rpow
+                                                     real_inv p))
+                                                    e)
+                                               sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [296]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_FORALL),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,287;
+                                      ((\i.
+                                            lift
+                                            (drop
+                                             (integral (s DIFF k)
+                                             (\x.
+                                                  lift
+                                                  (vector_norm
+                                                   (vector_sub
+                                                    (vsum (0..i)
+                                                    (\i. f i x))
+                                                   (l x)) rpow
+                                                   p))) rpow
+                                             real_inv p)) -->
+                                       vec 0)
+                                      sequentially
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [297]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [tendsto; DIST_0; NORM_REAL; GSYM drop; LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,296;
+                                      (real_lt (real_of_num 0) p
+                                       ==> ((\i.
+                                                 lift
+                                                 (drop
+                                                  (integral (s DIFF k)
+                                                  (\x.
+                                                       lift
+                                                       (vector_norm
+                                                        (vector_sub
+                                                         (vsum (0..i)
+                                                         (\i. f i x))
+                                                        (l x)) rpow
+                                                        p))) rpow
+                                                  real_inv p)) -->
+                                            vec 0)
+                                           sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [298]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,286,297;
+                                      (real_lt (real_of_num 0)
+                                       (real_inv p)
+                                       ==> ((\i.
+                                                 lift
+                                                 (drop
+                                                  (integral (s DIFF k)
+                                                  (\x.
+                                                       lift
+                                                       (vector_norm
+                                                        (vector_sub
+                                                         (vsum (0..i)
+                                                         (\i. f i x))
+                                                        (l x)) rpow
+                                                        p))) rpow
+                                                  real_inv p)) -->
+                                            vec 0)
+                                           sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [299]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_LT_INV_EQ]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,298;
+                                      (!p'.
+                                           real_lt (real_of_num 0) p'
+                                           ==> ((\i.
+                                                     lift
+                                                     (drop
+                                                      (integral
+                                                       (s DIFF k)
+                                                      (\x.
+                                                           lift
+                                                           (vector_norm
+                                                            (vector_sub
+                                                             (vsum
+                                                              (0..i)
+                                                             (\i.
+                                                              f i x))
+                                                            (l x)) rpow
+                                                            p))) rpow
+                                                      p')) -->
+                                                vec 0)
+                                               sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [300]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "inv p:real")))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,299;
+                                      ((\k'.
+                                            lift
+                                            (drop
+                                            (integral (s DIFF k)
+                                            (\x.
+                                                 lift
+                                                 (vector_norm
+                                                  (vector_sub
+                                                   (vsum (0..k')
+                                                   (\i. f i x))
+                                                  (l x)) rpow
+                                                  p))))) -->
+                                       vec 0)
+                                      sequentially
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [301]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ; o_DEF] LIM_NULL_RPOW)))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,300;
+                                      ((\k'.
+                                            integral (s DIFF k)
+                                            (\x.
+                                                 lift
+                                                 (vector_norm
+                                                  (vector_sub
+                                                   (vsum (0..k')
+                                                   (\i. f i x))
+                                                  (l x)) rpow
+                                                  p))) -->
+                                       vec 0)
+                                      sequentially
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [302]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) ((o) ((o) LAND_CONV RATOR_CONV) LAND_CONV) ABS_CONV)
+  [GSYM LIFT_DROP]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,301;
+                                      ((!k'.
+                                            (\x.
+                                                 lift
+                                                 (vector_norm
+                                                  (vector_sub
+                                                   (vsum (0..k')
+                                                   (\i. f i x))
+                                                  (l x)) rpow
+                                                  p)) integrable_on
+                                            s DIFF k) /\
+                                       (\x.
+                                            (real_of_num 2) rpow p %
+                                            lift (drop (h x) rpow p)) integrable_on
+                                       s DIFF k /\
+                                       (!k' x.
+                                            x IN s DIFF k
+                                            ==> real_le
+                                                (vector_norm
+                                                (lift
+                                                (vector_norm
+                                                 (vector_sub
+                                                  (vsum (0..k')
+                                                  (\i. f i x))
+                                                 (l x)) rpow
+                                                 p)))
+                                                (drop
+                                                ((real_of_num 2) rpow p %
+                                                 lift
+                                                 (drop (h x) rpow p)))) /\
+                                       (!x.
+                                            x IN s DIFF k
+                                            ==> ((\k.
+                                                      lift
+                                                      (vector_norm
+                                                       (vector_sub
+                                                        (vsum (0..k)
+                                                        (\i. f i x))
+                                                       (l x)) rpow
+                                                       p)) -->
+                                                 vec 0)
+                                                sequentially)
+                                       ==> ((\k'.
+                                                 integral (s DIFF k)
+                                                 (\x.
+                                                      lift
+                                                      (vector_norm
+                                                       (vector_sub
+                                                        (vsum (0..k')
+                                                        (\i. f i x))
+                                                       (l x)) rpow
+                                                       p))) -->
+                                            vec 0)
+                                           sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (drop
+                                                         (integral s
+                                                         (\x.
+                                                              lift
+                                                              (vector_norm
+                                                              (
+                                                              vector_sub
+                                                              (
+                                                              vsum
+                                                              (0..n)
+                                                              (\i.
+                                                              f i x))
+                                                              (l x)) rpow
+                                                              p))) rpow
+                                                         real_inv p)
+                                                        e)
+                                                   sequentially) [303]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,285,302;
+                                      ((!k'.
+                                            (\n x.
+                                                 lift
+                                                 (vector_norm
+                                                  (vector_sub
+                                                   (vsum (0..n)
+                                                   (\i. f i x))
+                                                  (l x)) rpow
+                                                  p))
+                                            k' integrable_on
+                                            s DIFF k) /\
+                                       (\x.
+                                            (real_of_num 2) rpow p %
+                                            lift (drop (h x) rpow p)) integrable_on
+                                       s DIFF k /\
+                                       (!k' x.
+                                            x IN s DIFF k
+                                            ==> real_le
+                                                (vector_norm
+                                                ((\n x.
+                                                      lift
+                                                      (vector_norm
+                                                       (vector_sub
+                                                        (vsum (0..n)
+                                                        (\i. f i x))
+                                                       (l x)) rpow
+                                                       p))
+                                                 k'
+                                                x))
+                                                (drop
+                                                ((\x.
+                                                      (real_of_num 2) rpow
+                                                      p %
+                                                      lift
+                                                      (drop (h x) rpow
+                                                       p))
+                                                x))) /\
+                                       (!x.
+                                            x IN s DIFF k
+                                            ==> ((\k.
+                                                      (\n x.
+                                                           lift
+                                                           (vector_norm
+                                                            (vector_sub
+                                                             (vsum
+                                                              (0..n)
+                                                             (\i.
+                                                              f i x))
+                                                            (l x)) rpow
+                                                            p))
+                                                      k
+                                                      x) -->
+                                                 (\x. (vec 0 :real^1))
+                                                 x)
+                                                sequentially)
+                                       ==> (\x. (vec 0 :real^1)) integrable_on
+                                           s DIFF k /\
+                                           ((\k'.
+                                                 integral (s DIFF k)
+                                                 ((\n x.
+                                                       lift
+                                                       (vector_norm
+                                                        (vector_sub
+                                                         (vsum (0..n)
+                                                         (\i. f i x))
+                                                        (l x)) rpow
+                                                        p))
+                                                 k')) -->
+                                            integral (s DIFF k)
+                                            (\x. (vec 0 :real^1)))
+                                           sequentially)
+                                      ==> (!e.
+                                               real_lt (real_of_num 0)
+                                               e
+                                               ==> eventually
+                                                   (\n.
+                                                        real_lt
+                                                        (lnorm s p
+                                                        (\x.
+                                                             vector_sub
+                                                             (vsum
+                                                              (0..n)
+                                                             (\i.
+                                                              f i x))
+                                                             (l x)))
+                                                        e)
+                                                   sequentially) [304]
+                                        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [lnorm; INTEGRAL_0; REAL_INTEGRAL_0; INTEGRABLE_0])),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,303;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "\\n x. lift(norm(vsum (0..n) (\\i. (f:num->real^M->real^N) i x) - l x)\n                    rpow p)";
+     parse_term "(\\x. vec 0):real^M->real^1";
+     parse_term "\\x:real^M. &2 rpow p % lift(drop(h x) rpow p)";
+     parse_term "s DIFF k:real^M->bool"] DOMINATED_CONVERGENCE)),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,229,304;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:real^M. x IN s DIFF k ==> &0 <= drop(hp x)")
+  ASSUME_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,222,223,228;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!x:real^M. x IN s DIFF k ==> &0 <= drop(h x)")
+  ASSUME_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,219,220,221;
+                                l IN lspace s p /\
+                                (l IN lspace s p
+                                 ==> (!e.
+                                          real_lt (real_of_num 0) e
+                                          ==> eventually
+                                              (\n.
+                                                   real_lt
+                                                   (lnorm s p
+                                                   (\x.
+                                                        vector_sub
+                                                        (vsum (0..n)
+                                                        (\i. f i x))
+                                                        (l x)))
+                                                   e)
+                                              sequentially)) [305]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,217,218;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "a /\\ (a ==> b) ==> a /\\ b"))),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,152,305;
+                            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "!x. x IN s DIFF k ==> norm((l:real^M->real^N) x) <= drop(h x)")
+  ASSUME_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,144,145,151;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n x. x IN s DIFF k\n          ==> norm(vsum (0..n) (\\i. (f:num->real^M->real^N) i x)) <= drop(h x)")
+  ASSUME_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,109,110,143;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,108;
+                        (?l.
+                             !x.
+                                 x IN s DIFF k
+                                 ==> ((\i. f i x) sums l x) (:num))
+                        ==> (?g.
+                                 g IN lspace s p /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\n.
+                                               real_lt
+                                               (lnorm s p
+                                               (\x.
+                                                    vector_sub
+                                                    (vsum (0..n)
+                                                    (\i. f i x))
+                                                    (g x)))
+                                               e)
+                                          sequentially)) [306]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,107;
+                        (!x.
+                             ?l.
+                                 x IN s DIFF k
+                                 ==> ((\i. f i x) sums l) (:num))
+                        ==> (?g.
+                                 g IN lspace s p /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\n.
+                                               real_lt
+                                               (lnorm s p
+                                               (\x.
+                                                    vector_sub
+                                                    (vsum (0..n)
+                                                    (\i. f i x))
+                                                    (g x)))
+                                               e)
+                                          sequentially)) [307]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,306;
+                        (!x.
+                             x IN s DIFF k
+                             ==> (?l. ((\i. f i x) sums l) (:num)))
+                        ==> (?g.
+                                 g IN lspace s p /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\n.
+                                               real_lt
+                                               (lnorm s p
+                                               (\x.
+                                                    vector_sub
+                                                    (vsum (0..n)
+                                                    (\i. f i x))
+                                                    (g x)))
+                                               e)
+                                          sequentially)) [308]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [RIGHT_IMP_EXISTS_THM]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,307;
+                        (!x.
+                             x IN s DIFF k
+                             ==> summable (:num) (\i. f i x))
+                        ==> (?g.
+                                 g IN lspace s p /\
+                                 (!e.
+                                      real_lt (real_of_num 0) e
+                                      ==> eventually
+                                          (\n.
+                                               real_lt
+                                               (lnorm s p
+                                               (\x.
+                                                    vector_sub
+                                                    (vsum (0..n)
+                                                    (\i. f i x))
+                                                    (g x)))
+                                               e)
+                                          sequentially)) [309]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [summable]),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,308;
+                      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN s DIFF k ==> summable (:num) (\\i. (f:num->real^M->real^N) i x)")
+  MP_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,88,89,309;
+                    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN s DIFF k ==> ((\\i. g i x) --> ((h:real^M->real^1) x)) sequentially")
+  ASSUME_TAC),5,4,3,7,9,11,23,31,37,70,69,68,67,72,73,87;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term "h:real^M->real^1 = \\x. lift(drop(hp x) rpow (inv p))")),5,4,3,7,9,11,23,31,37,70,69,68,67,71;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,7,9,11,23,31,37,66;
+                !g' k.
+                    negligible k /\
+                    (!x.
+                         x IN s DIFF k
+                         ==> ((\k. lift (drop (g k x) rpow p)) -->
+                              g' x)
+                             sequentially) /\
+                    g' integrable_on s /\
+                    ((\k. integral s (\x. lift (drop (g k x) rpow p))) -->
+                     integral s g')
+                    sequentially
+                    ==> (?g.
+                             g IN lspace s p /\
+                             (!e.
+                                  real_lt (real_of_num 0) e
+                                  ==> eventually
+                                      (\n.
+                                           real_lt
+                                           (lnorm s p
+                                           (\x.
+                                                vector_sub
+                                                (vsum (0..n)
+                                                (\i. f i x))
+                                                (g x)))
+                                           e)
+                                      sequentially)) [310]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC
+  [parse_term "hp:real^M->real^1"; parse_term "k:real^M->bool"]),5,4,3,7,9,11,23,31,37,65;
+                (?g' k.
+                     negligible k /\
+                     (!x.
+                          x IN s DIFF k
+                          ==> ((\k. lift (drop (g k x) rpow p)) -->
+                               g' x)
+                              sequentially) /\
+                     g' integrable_on s /\
+                     ((\k. integral s (\x. lift (drop (g k x) rpow p))) -->
+                      integral s g')
+                     sequentially)
+                ==> (?g.
+                         g IN lspace s p /\
+                         (!e.
+                              real_lt (real_of_num 0) e
+                              ==> eventually
+                                  (\n.
+                                       real_lt
+                                       (lnorm s p
+                                       (\x.
+                                            vector_sub
+                                            (vsum (0..n) (\i. f i x))
+                                            (g x)))
+                                       e)
+                                  sequentially)) [311]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LEFT_IMP_EXISTS_THM]),5,4,3,7,9,11,23,31,37,310;
+                ((!k. (\x. lift (drop (g k x) rpow p)) integrable_on s) /\
+                 (!k x.
+                      x IN s
+                      ==> real_le (drop (g k x) rpow p)
+                          (drop (g (SUC k) x) rpow p)) /\
+                 bounded
+                 {integral s (\x. lift (drop (g k x) rpow p)) | 
+                 k IN
+                 (:num)}
+                 ==> (?g' k.
+                          negligible k /\
+                          (!x.
+                               x IN s DIFF k
+                               ==> ((\k. lift (drop (g k x) rpow p)) -->
+                                    g' x)
+                                   sequentially) /\
+                          g' integrable_on s /\
+                          ((\k.
+                                integral s
+                                (\x. lift (drop (g k x) rpow p))) -->
+                           integral s g')
+                          sequentially))
+                ==> (?g.
+                         g IN lspace s p /\
+                         (!e.
+                              real_lt (real_of_num 0) e
+                              ==> eventually
+                                  (\n.
+                                       real_lt
+                                       (lnorm s p
+                                       (\x.
+                                            vector_sub
+                                            (vsum (0..n) (\i. f i x))
+                                            (g x)))
+                                       e)
+                                  sequentially)) [312]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,9,11,23,31,37,64,311;
+                ((!k.
+                      (\i x. lift (drop (g i x) rpow p)) k integrable_on
+                      s) /\
+                 (!k x.
+                      x IN s
+                      ==> real_le
+                          (drop
+                          ((\i x. lift (drop (g i x) rpow p)) k x))
+                          (drop
+                          ((\i x. lift (drop (g i x) rpow p)) (SUC k)
+                          x))) /\
+                 bounded
+                 {integral s ((\i x. lift (drop (g i x) rpow p)) k) | 
+                 k IN
+                 (:num)}
+                 ==> (?g' k.
+                          negligible k /\
+                          (!x.
+                               x IN s DIFF k
+                               ==> ((\k.
+                                         (\i x.
+                                              lift
+                                              (drop (g i x) rpow p))
+                                         k
+                                         x) -->
+                                    g' x)
+                                   sequentially) /\
+                          g' integrable_on s /\
+                          ((\k.
+                                integral s
+                                ((\i x. lift (drop (g i x) rpow p)) k)) -->
+                           integral s g')
+                          sequentially))
+                ==> (?g.
+                         g IN lspace s p /\
+                         (!e.
+                              real_lt (real_of_num 0) e
+                              ==> eventually
+                                  (\n.
+                                       real_lt
+                                       (lnorm s p
+                                       (\x.
+                                            vector_sub
+                                            (vsum (0..n) (\i. f i x))
+                                            (g x)))
+                                       e)
+                                  sequentially)) [313]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LIFT_DROP])),5,4,3,7,9,11,23,31,37,312;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\i:num x:real^M. lift(drop(g i x) rpow p)";
+     parse_term "s:real^M->bool"] BEPPO_LEVI_MONOTONE_CONVERGENCE_INCREASING)),5,4,3,7,9,11,23,31,37,313;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num x:real^M. &0 <= drop(g n x)") ASSUME_TAC),5,4,3,7,9,11,23,31,32,36;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. (g n:real^M->real^1) IN lspace s p")
+  ASSUME_TAC),5,4,3,7,9,11,23,24,30;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n:num. lnorm s p (g n:real^M->real^1) <= M")
+  ASSUME_TAC),5,4,3,7,9,11,12,22;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term "g = \\n x:real^M. vsum(0..n) (\\i. lift(norm(f i x:real^N)))")),5,4,3,7,9,10;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,8;
+    ((\i. lnorm s p (f i)) real_sums real_infsum (:num) (\i. lnorm s p (f i)))
+    (:num)
+    ==> (?g.
+    g IN lspace s p /\
+    (!e.
+        real_lt (real_of_num 0) e
+        ==> eventually
+            (\n.
+                 real_lt
+                 (lnorm s p
+                 (\x. vector_sub (vsum (0..n) (\i. f i x)) (g x)))
+                 e)
+            sequentially)) [314]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (ABBREV_TAC
+  (parse_term "M = real_infsum (:num) (\\i. lnorm s p (f i:real^M->real^N))")),5,4,3,6;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [GSYM REAL_SUMS_INFSUM]))),5,4,3,314;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
-let LSPACE_SUMMABLE = prove
+let LSPACE_SUMMABLE = Miz3_inline.prove
  (`!f:num->real^M->real^N p s t.
         &1 <= p /\
         (!i. i IN t ==> f i IN lspace s p) /\
@@ -3712,41 +7882,351 @@ let LSPACE_SUMMABLE = prove
         ==> ?g. g IN lspace s p /\
                 ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x))
                  ---> &0) sequentially`,
-  REPEAT GEN_TAC THEN ONCE_REWRITE_TAC[GSYM REAL_SUMMABLE_RESTRICT] THEN
-  REWRITE_TAC[] THEN STRIP_TAC THEN
-  MP_TAC(ISPECL
-    [`(\n:num x. if n IN t then f n x else vec 0):num->real^M->real^N`;
-     `p:real`; `s:real^M->bool`] LSPACE_SUMMABLE_UNIV) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [X_GEN_TAC `i:num` THEN ASM_CASES_TAC `(i:num) IN t` THEN
-      ASM_SIMP_TAC[LSPACE_0; ETA_AX; REAL_ARITH `&1 <= p ==> ~(p = &0)`];
-      FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [real_summable]) THEN
-      REWRITE_TAC[real_summable] THEN MATCH_MP_TAC MONO_EXISTS THEN
-      GEN_TAC THEN MATCH_MP_TAC EQ_IMP THEN
-      AP_THM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      REWRITE_TAC[FUN_EQ_THM] THEN GEN_TAC THEN COND_CASES_TAC THEN
-      ASM_SIMP_TAC[ETA_AX; LNORM_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`]];
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `g:real^M->real^N` THEN
-    ASM_CASES_TAC `(g:real^M->real^N) IN lspace s p` THEN
-    ASM_REWRITE_TAC[tendsto_real] THEN
-    MATCH_MP_TAC MONO_FORALL THEN GEN_TAC THEN
-    MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] EVENTUALLY_MONO) THEN
-    X_GEN_TAC `n:num` THEN REWRITE_TAC[REAL_SUB_RZERO] THEN
-    MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x = y ==> x < e ==> abs y < e`) THEN
-    CONJ_TAC THENL
-     [MATCH_MP_TAC LNORM_POS_LE THEN MATCH_MP_TAC LSPACE_SUB THEN
-      ASM_SIMP_TAC[REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-      MATCH_MP_TAC LSPACE_VSUM THEN
-      ASM_SIMP_TAC[FINITE_NUMSEG; REAL_ARITH `&1 <= p ==> &0 < p`] THEN
-      X_GEN_TAC `i:num` THEN ASM_CASES_TAC `(i:num) IN t` THEN
-      ASM_SIMP_TAC[ETA_AX; LSPACE_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`];
-      AP_TERM_TAC THEN REWRITE_TAC[FUN_EQ_THM] THEN
-      X_GEN_TAC `x:real^M` THEN REWRITE_TAC[GSYM VSUM_RESTRICT_SET] THEN
-      REWRITE_TAC[SET_RULE `s INTER t = {x | x IN t /\ x IN s}`]]]);;
+  ("@binding:Multivariate/lpspaces.ml:1224:4:LSPACE_SUMMABLE:0", {miz|!(f:num->real^M->real^N) p s t. (&1 <= p /\
+(forall i. i IN t ==> f i IN lspace s p) /\
+real_summable t (\i. lnorm s p (f i))
+==> (exists g.
+         g IN lspace s p /\
+         ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+          &0)
+         sequentially))
+proof
+  let f be num->real^M->real^N;
+  let p be real;
+  let s be real^M->bool;
+  let t be num->bool;
+  &1 <= p /\
+  (forall i. i IN t ==> f i IN lspace s p) /\
+  real_summable (:num) (\n. if n IN t then lnorm s p (f n) else &0)
+  ==> (exists g.
+           g IN lspace s p /\
+           ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+            &0)
+           sequentially) [sufficient2]
+  proof
+    assume &1 <= p /\
+    (forall i. i IN t ==> f i IN lspace s p) /\
+    real_summable (:num) (\n. if n IN t then lnorm s p (f n) else &0) [hyp];
+    &1 <= p [part] by MESON_TAC, hyp;
+    forall i. i IN t ==> f i IN lspace s p [part2] by MESON_TAC, hyp;
+    real_summable (:num) (\n. if n IN t then lnorm s p (f n) else &0) [part3] by MESON_TAC, hyp;
+    (forall i. (\x. if i IN t then f i x else vec 0) IN lspace s p) /\
+    real_summable (:num)
+    (\i. lnorm s p (\x. if i IN t then f i x else vec 0)) [first]
+    proof
+      thus forall i. (\x. if i IN t then f i x else vec 0) IN lspace s p
+      proof
+        let i be num;
+        cases;
+        suppose i IN t [case_hyp3];
+        qed by ASM_SIMP_TAC
+          [LSPACE_0; ETA_AX; REAL_ARITH `&1 <= p ==> ~(p = &0)`], part2, case_hyp3;
+        suppose ~(i IN t) [case_hyp4];
+        qed by ASM_SIMP_TAC
+          [LSPACE_0; ETA_AX; REAL_ARITH `&1 <= p ==> ~(p = &0)`], part, case_hyp4;
+      end;
+      thus real_summable (:num)
+      (\i. lnorm s p (\x. if i IN t then f i x else vec 0))
+      proof
+        forall l.
+            ((\n. if n IN t then lnorm s p (f n) else &0) real_sums l) (:num)
+            ==> ((\i. lnorm s p (\x. if i IN t then f i x else vec 0)) real_sums
+                 l)
+                (:num) [sufficient7]
+        proof
+          let l be real;
+          forall x.
+              (if x IN t then lnorm s p (f x) else &0) =
+              lnorm s p (\x'. if x IN t then f x x' else vec 0) [sufficient12]
+          proof
+            let x be num;
+            cases;
+            suppose x IN t [case_hyp];
+            qed by ASM_SIMP_TAC
+              [ETA_AX; LNORM_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`], case_hyp;
+            suppose ~(x IN t) [case_hyp2];
+            qed by ASM_SIMP_TAC
+              [ETA_AX; LNORM_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`], part, case_hyp2;
+          end;
+          (\n. if n IN t then lnorm s p (f n) else &0) =
+          (\i. lnorm s p (\x. if i IN t then f i x else vec 0)) [sufficient11] by REWRITE_TAC [FUN_EQ_THM], sufficient12;
+          (real_sums) (\n. if n IN t then lnorm s p (f n) else &0) =
+          (real_sums) (\i. lnorm s p (\x. if i IN t then f i x else vec 0)) [sufficient10] by AP_TERM_TAC, sufficient11;
+          ((\n. if n IN t then lnorm s p (f n) else &0) real_sums l) =
+          ((\i. lnorm s p (\x. if i IN t then f i x else vec 0)) real_sums l) [sufficient9] by AP_THM_TAC, part, part2, sufficient10;
+          ((\n. if n IN t then lnorm s p (f n) else &0) real_sums l) (:num) <=>
+          ((\i. lnorm s p (\x. if i IN t then f i x else vec 0)) real_sums l)
+          (:num) [sufficient8] by AP_THM_TAC, part, part2, sufficient9;
+        qed by MATCH_MP_TAC EQ_IMP, sufficient8;
+        (exists l.
+             ((\n. if n IN t then lnorm s p (f n) else &0) real_sums l) (:num))
+        ==> (exists l.
+                 ((\i. lnorm s p (\x. if i IN t then f i x else vec 0)) real_sums
+                  l)
+                 (:num)) [sufficient6] by MATCH_MP_TAC MONO_EXISTS, sufficient7;
+        (exists l.
+             ((\n. if n IN t then lnorm s p (f n) else &0) real_sums l) (:num))
+        ==> real_summable (:num)
+            (\i. lnorm s p (\x. if i IN t then f i x else vec 0)) [sufficient5] by REWRITE_TAC [real_summable], sufficient6;
+      qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [real_summable])), part, part2, part3, sufficient5;
+    end;
+    (exists g.
+         g IN lspace s p /\
+         (forall e.
+              &0 < e
+              ==> eventually
+                  (\n.
+                       lnorm s p
+                       (\x.
+                            vsum (0..n)
+                            (\i. if i IN t then f i x else vec 0) -
+                            g x) <
+                       e)
+                  sequentially))
+    ==> (exists g.
+             g IN lspace s p /\
+             ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+              &0)
+             sequentially) [second]
+    proof
+      forall g.
+          g IN lspace s p /\
+          (forall e.
+               &0 < e
+               ==> eventually
+                   (\n.
+                        lnorm s p
+                        (\x.
+                             vsum (0..n)
+                             (\i. if i IN t then f i x else vec 0) -
+                             g x) <
+                        e)
+                   sequentially)
+          ==> g IN lspace s p /\
+              ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+               &0)
+              sequentially [sufficient13]
+      proof
+        let g be real^M->real^N;
+        cases;
+        suppose g IN lspace s p [case_hyp5];
+          forall e.
+              (&0 < e
+               ==> eventually
+                   (\n.
+                        lnorm s p
+                        (\x.
+                             vsum (0..n) (\i. if i IN t then f i x else vec 0) -
+                             g x) <
+                        e)
+                   sequentially)
+              ==> &0 < e
+              ==> eventually
+                  (\x.
+                       abs
+                       (lnorm s p
+                        (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                        &0) <
+                       e)
+                  sequentially [sufficient15]
+          proof
+            let e be real;
+            now [sufficient19]
+              let n be num;
+              thus (\n.
+                   lnorm s p
+                   (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) <
+                   e)
+              n
+              ==> (\x.
+                       abs
+                       (lnorm s p (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                        &0) <
+                       e)
+                  n
+              proof
+                &0 <=
+                lnorm s p (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) /\
+                lnorm s p (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) =
+                lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x) [sufficient21]
+                proof
+                  thus &0 <=
+                  lnorm s p (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x)
+                  proof
+                    forall i.
+                        i IN 0..n ==> (\x. if i IN t then f i x else vec 0) IN lspace s p [sufficient28]
+                    proof
+                      let i be num;
+                      cases;
+                      suppose i IN t [case_hyp6];
+                      qed by ASM_SIMP_TAC
+                        [ETA_AX; LSPACE_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`], part2, case_hyp6;
+                      suppose ~(i IN t) [case_hyp7];
+                      qed by ASM_SIMP_TAC
+                        [ETA_AX; LSPACE_0; REAL_ARITH `&1 <= p ==> ~(p = &0)`], part, case_hyp7;
+                    end;
+                    &0 < p /\
+                    FINITE (0..n) /\
+                    (forall i.
+                         i IN 0..n
+                         ==> (\i x. if i IN t then f i x else vec 0) i IN lspace s p) [sufficient27] by ASM_SIMP_TAC [FINITE_NUMSEG; REAL_ARITH `&1 <= p ==> &0 < p`], part, part2, part3, case_hyp5, sufficient28;
+                    (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0)) IN lspace s p [sufficient26] by MATCH_MP_TAC LSPACE_VSUM, sufficient27;
+                    &0 <= p /\
+                    (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0)) IN lspace s p /\
+                    g IN lspace s p [sufficient25] by ASM_SIMP_TAC [REAL_ARITH `&1 <= p ==> &0 <= p`], part, part2, part3, case_hyp5, sufficient26;
+                    (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) IN
+                    lspace s p [sufficient24] by MATCH_MP_TAC LSPACE_SUB, sufficient25;
+                  qed by MATCH_MP_TAC LNORM_POS_LE, sufficient24;
+                  thus lnorm s p (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) =
+                  lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)
+                  proof
+                    forall x.
+                        vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x =
+                        vsum (t INTER (0..n)) (\i. f i x) - g x [sufficient23]
+                    proof
+                      let x be real^M;
+                    qed by REWRITE_TAC [GSYM VSUM_RESTRICT_SET; SET_RULE `s INTER t = {x | x IN t /\ x IN s}`];
+                    (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) =
+                    (\x. vsum (t INTER (0..n)) (\i. f i x) - g x) [sufficient22] by REWRITE_TAC [FUN_EQ_THM], sufficient23;
+                  qed by AP_TERM_TAC, sufficient22;
+                end;
+                lnorm s p (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) <
+                e
+                ==> abs (lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) < e [sufficient20] by MATCH_MP_TAC
+                  (REAL_ARITH `&0 <= x /\ x = y ==> x < e ==> abs y < e`), sufficient21;
+              qed by REWRITE_TAC [REAL_SUB_RZERO], sufficient20;
+            end;
+            forall x.
+                (\n.
+                     lnorm s p
+                     (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) <
+                     e)
+                x
+                ==> (\x.
+                         abs
+                         (lnorm s p
+                          (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                          &0) <
+                         e)
+                    x [sufficient18] by X_GEN_TAC `n:num`, part, part2, part3, case_hyp5, sufficient19;
+            eventually
+            (\n.
+                 lnorm s p
+                 (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) <
+                 e)
+            sequentially
+            ==> eventually
+                (\x.
+                     abs
+                     (lnorm s p (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                      &0) <
+                     e)
+                sequentially [sufficient17] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] EVENTUALLY_MONO), sufficient18;
+            (&0 < e ==> &0 < e) /\
+            (eventually
+             (\n.
+                  lnorm s p
+                  (\x. vsum (0..n) (\i. if i IN t then f i x else vec 0) - g x) <
+                  e)
+             sequentially
+             ==> eventually
+                 (\x.
+                      abs
+                      (lnorm s p (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                       &0) <
+                      e)
+                 sequentially) [sufficient16] by REWRITE_TAC [], sufficient17;
+          qed by MATCH_MP_TAC MONO_IMP, sufficient16;
+          (forall e.
+               &0 < e
+               ==> eventually
+                   (\n.
+                        lnorm s p
+                        (\x.
+                             vsum (0..n) (\i. if i IN t then f i x else vec 0) -
+                             g x) <
+                        e)
+                   sequentially)
+          ==> (forall e.
+                   &0 < e
+                   ==> eventually
+                       (\x.
+                            abs
+                            (lnorm s p
+                             (\x'. vsum (t INTER (0..x)) (\i. f i x') - g x') -
+                             &0) <
+                            e)
+                       sequentially) [sufficient14] by MATCH_MP_TAC MONO_FORALL, sufficient15;
+        qed by ASM_REWRITE_TAC [tendsto_real], part, part2, part3, case_hyp5, sufficient14;
+        suppose ~(g IN lspace s p) [case_hyp8];
+        qed by ASM_REWRITE_TAC [tendsto_real], case_hyp8;
+      end;
+    qed by MATCH_MP_TAC MONO_EXISTS, sufficient13;
+    ((forall i. (\x. if i IN t then f i x else vec 0) IN lspace s p) /\
+     real_summable (:num)
+     (\i. lnorm s p (\x. if i IN t then f i x else vec 0))
+     ==> (exists g.
+              g IN lspace s p /\
+              (forall e.
+                   &0 < e
+                   ==> eventually
+                       (\n.
+                            lnorm s p
+                            (\x.
+                                 vsum (0..n)
+                                 (\i. if i IN t then f i x else vec 0) -
+                                 g x) <
+                            e)
+                       sequentially)))
+    ==> (exists g.
+             g IN lspace s p /\
+             ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+              &0)
+             sequentially) [sufficient4] by ANTS_TAC, part, part2, part3, first, second;
+    (&1 <= p /\
+     (forall i. (\n x. if n IN t then f n x else vec 0) i IN lspace s p) /\
+     real_summable (:num)
+     (\i. lnorm s p ((\n x. if n IN t then f n x else vec 0) i))
+     ==> (exists g.
+              g IN lspace s p /\
+              (forall e.
+                   &0 < e
+                   ==> eventually
+                       (\n.
+                            lnorm s p
+                            (\x.
+                                 vsum (0..n)
+                                 (\i.
+                                      (\n x.
+                                           if n IN t then f n x else vec 0)
+                                      i
+                                      x) -
+                                 g x) <
+                            e)
+                       sequentially)))
+    ==> (exists g.
+             g IN lspace s p /\
+             ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+              &0)
+             sequentially) [sufficient3] by ASM_REWRITE_TAC [], part, part2, part3, sufficient4;
+  qed by MP_TAC
+    (ISPECL
+       [`(\n:num x. if n IN t then f n x else vec 0):num->real^M->real^N`;
+       `p:real`;
+       `s:real^M->bool`] LSPACE_SUMMABLE_UNIV), part, part2, part3, sufficient3;
+  &1 <= p /\
+  (forall i. i IN t ==> f i IN lspace s p) /\
+  real_summable (:num)
+  (\n. if n IN t then (\i. lnorm s p (f i)) n else &0)
+  ==> (exists g.
+           g IN lspace s p /\
+           ((\n. lnorm s p (\x. vsum (t INTER (0..n)) (\i. f i x) - g x)) --->
+            &0)
+           sequentially) [sufficient] by REWRITE_TAC [], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM REAL_SUMMABLE_RESTRICT], sufficient;
+|miz}));;
 
-let RIESZ_FISCHER = prove
+let RIESZ_FISCHER = Miz3_inline.prove
  (`!f:num->real^M->real^N p s.
         &1 <= p /\ (!n. (f n) IN lspace s p) /\
         (!e. &0 < e
@@ -3756,79 +8236,1013 @@ let RIESZ_FISCHER = prove
                 !e. &0 < e
                     ==> ?N. !n. n >= N
                                 ==> lnorm s p (\x. f n x - g x) < e`,
-  REPEAT STRIP_TAC THEN
-  SUBGOAL_THEN
-   `?k:num->num.
-        (!n. k n < k (SUC n)) /\
-        (!n. lnorm s p ((\x. f (k(SUC n)) x - f (k n) x):real^M->real^N)
-             < inv(&2 pow n))`
-  STRIP_ASSUME_TAC THENL
-   [FIRST_X_ASSUM(MP_TAC o GEN `n:num` o SPEC `inv(&2 pow n)`) THEN
-    REWRITE_TAC[REAL_LT_INV_EQ; REAL_LT_POW2; SKOLEM_THM] THEN
-    DISCH_THEN(X_CHOOSE_TAC `N:num->num`) THEN
-    MP_TAC(prove_recursive_functions_exist num_RECURSION
-     `k 0 = N 0 /\
-      !n. k(SUC n) = MAX (k n + 1) (MAX (N n) (N(SUC n)))`) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN REPEAT STRIP_TAC THEN
-    ASM_REWRITE_TAC[ARITH_RULE `n < MAX (n + 1) m`] THEN
-    FIRST_X_ASSUM MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-    CONJ_TAC THENL [ARITH_TAC; SPEC_TAC(`n:num`,`n:num`)] THEN
-    INDUCT_TAC THEN ASM_REWRITE_TAC[] THEN ARITH_TAC;
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`\n x. f (k(SUC n)) x - (f:num->real^M->real^N) (k n) x`;
-    `p:real`; `s:real^M->bool`] LSPACE_SUMMABLE_UNIV) THEN
-  ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-   [ASM_SIMP_TAC[LSPACE_SUB; ETA_AX; REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-    MATCH_MP_TAC REAL_SUMMABLE_COMPARISON THEN
-    EXISTS_TAC `\n. inv(&2) pow n` THEN CONJ_TAC THENL
-     [MATCH_MP_TAC REAL_SUMMABLE_GP THEN CONV_TAC REAL_RAT_REDUCE_CONV;
-      EXISTS_TAC `0` THEN X_GEN_TAC `n:num` THEN DISCH_THEN(K ALL_TAC) THEN
-      REWRITE_TAC[GSYM REAL_INV_POW] THEN
-      MATCH_MP_TAC(REAL_ARITH `&0 <= x /\ x < y ==> abs x <= y`) THEN
-      ASM_SIMP_TAC[LNORM_POS_LE; LSPACE_SUB; ETA_AX;
-                   REAL_ARITH `&1 <= p ==> &0 <= p`]];
-    DISCH_THEN(X_CHOOSE_THEN `g:real^M->real^N` MP_TAC) THEN
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "*")) THEN
-    EXISTS_TAC `\x. (g:real^M->real^N) x + f (k 0:num) x` THEN
-    ASM_SIMP_TAC[LSPACE_ADD; ETA_AX; REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-    X_GEN_TAC `e:real` THEN DISCH_TAC THEN
-    REMOVE_THEN "*" (MP_TAC o SPEC `e / &2`) THEN
-    ASM_REWRITE_TAC[REAL_HALF; EVENTUALLY_SEQUENTIALLY] THEN
-    REWRITE_TAC[ADD1; VSUM_DIFFS_ALT; LE_0] THEN
-    DISCH_THEN(X_CHOOSE_THEN `N1:num` (LABEL_TAC "+")) THEN
-    FIRST_X_ASSUM(MP_TAC o SPEC `e / &2`) THEN
-    ASM_REWRITE_TAC[REAL_HALF; GE] THEN
-    DISCH_THEN(X_CHOOSE_TAC `N2:num`) THEN
-    EXISTS_TAC `MAX N1 N2` THEN X_GEN_TAC `n:num` THEN
-    REWRITE_TAC[ARITH_RULE `MAX N1 N2 <= n <=> N1 <= n /\ N2 <= n`] THEN
-    STRIP_TAC THEN REMOVE_THEN "+" (MP_TAC o SPEC `n:num`) THEN
-    FIRST_X_ASSUM(MP_TAC o SPECL [`k(n + 1):num`; `n:num`]) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [MATCH_MP_TAC LE_TRANS THEN EXISTS_TAC `n + 1` THEN
-      CONJ_TAC THENL [ASM_ARITH_TAC; SPEC_TAC(`n + 1`,`m:num`)] THEN
-      INDUCT_TAC THEN REWRITE_TAC[LE_0] THEN
-      MATCH_MP_TAC(ARITH_RULE
-       `m <= k m /\ k m < k(SUC m) ==> SUC m <= k(SUC m)`) THEN
-      ASM_REWRITE_TAC[];
-      REPEAT DISCH_TAC THEN
-      ONCE_REWRITE_TAC[VECTOR_ARITH
-       `f n x - (g x + f (k 0) x):real^N =
-        (f (k (n + 1)) x - f (k 0) x - g x) +
-        --(f (k (n + 1)) x - f n x)`] THEN
-      W(MP_TAC o PART_MATCH (lhand o rand) LNORM_TRIANGLE o lhand o snd) THEN
-      ASM_SIMP_TAC[LSPACE_SUB; LSPACE_NEG; ETA_AX;
-                    REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-      MATCH_MP_TAC(REAL_ARITH
-       `x < e / &2 /\ y < e / &2 ==> z <= x + y ==> z < e`) THEN
-      ASM_SIMP_TAC[LNORM_NEG; LSPACE_SUB; ETA_AX;
-                   REAL_ARITH `&1 <= p ==> &0 <= p`]]]);;
+  ("@binding:Multivariate/lpspaces.ml:1266:4:RIESZ_FISCHER:0", {miz|!(f :num->real^M->real^N) p s.
+    real_le (real_of_num 1) p /\
+    (!n. (f :num->real^M->real^N) n IN lspace s p) /\
+    (!e.
+         real_lt (real_of_num 0) e
+         ==> (?N.
+                  !m n.
+                      m >= N /\ n >= N
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub
+                               ((f :num->real^M->real^N) m x)
+                               ((f :num->real^M->real^N) n x)))
+                          e))
+    ==> (?g.
+             g IN lspace s p /\
+             (!e.
+                  real_lt (real_of_num 0) e
+                  ==> (?N.
+                           !n.
+                               n >= N
+                               ==> real_lt
+                                   (lnorm s p
+                                   (\x.
+                                        vector_sub
+                                        ((f :num->real^M->real^N) n x)
+                                        (g x)))
+                                   e))) [1]
+proof
+  !s p (f :num->real^M->real^N).
+      (!e.
+           real_lt (real_of_num 0) e
+           ==> (?N.
+                    !m n.
+                        m >= N /\ n >= N
+                        ==> real_lt
+                            (lnorm s p
+                            (\x.
+                                 vector_sub
+                                 ((f :num->real^M->real^N) m x)
+                                 ((f :num->real^M->real^N) n x)))
+                            e))
+      ==> (!n. (f :num->real^M->real^N) n IN lspace s p)
+      ==> real_le (real_of_num 1) p
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n.
+                                 n >= N
+                                 ==> real_lt
+                                     (lnorm s p
+                                     (\x.
+                                          vector_sub
+                                          ((f :num->real^M->real^N) n
+                                          x)
+                                          (g x)))
+                                     e))) [2]
+  proof
+    let s be real^M->bool;
+    let p be real;
+    let f be num->real^M->real^N;
+    assume !e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !m n.
+                            m >= N /\ n >= N
+                            ==> real_lt
+                                (lnorm s p
+                                (\x. vector_sub (f m x) (f n x)))
+                                e) [3];
+    assume !n. f n IN lspace s p [4];
+    assume real_le (real_of_num 1) p [5];
+    !N.
+    (!n m n'.
+    m >= N n /\ n' >= N n
+    ==> real_lt (lnorm s p (\x. vector_sub (f m x) (f n' x)))
+       (real_inv (real_pow (real_of_num 2) n)))
+    ==> (?k.
+       (!n. k n < k (SUC n)) /\
+       (!n.
+            real_lt
+            (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+            (real_inv (real_pow (real_of_num 2) n)))) [6]
+    proof
+      let N be num->num;
+      assume !n m n'.
+                 m >= N n /\ n' >= N n
+                 ==> real_lt
+                     (lnorm s p (\x. vector_sub (f m x) (f n' x)))
+                     (real_inv (real_pow (real_of_num 2) n)) [7];
+      !k n.
+          (!n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n))))
+          ==> k 0 = N 0
+          ==> k n < k (SUC n) [8]
+      proof
+        let k be num->num;
+        let n be num;
+        assume !n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n))) [9];
+        assume k 0 = N 0 [10];
+      qed
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_REWRITE_TAC [ARITH_RULE (parse_term "n < MAX (n + 1) m")]),5,4,7,10,9;
+      !k n.
+          (!n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n))))
+          ==> k 0 = N 0
+          ==> real_lt
+              (lnorm s p
+              (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+              (real_inv (real_pow (real_of_num 2) n)) [11]
+      proof
+        let k be num->num;
+        let n be num;
+        assume !n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n))) [12];
+        assume k 0 = N 0 [13];
+        MAX (k n + 1) (MAX (N n) (N (SUC n))) >= N n [14]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),5,4,13,12;
+        N 0 >= N 0 [15]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""] (ARITH_TAC),5,4,13,12;
+        k 0 >= N 0 [16]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,13,12,15;
+        !n. k n >= N n ==> k (SUC n) >= N (SUC n) [17]
+        proof
+          let n be num;
+          assume k n >= N n [18];
+          MAX (k n + 1) (MAX (N n) (N (SUC n))) >= N (SUC n) [19]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ARITH_TAC),5,4,13,12,18;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,13,12,18,19;
+        !n. k n >= N n [20]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (INDUCT_TAC),5,4,13,12,16,17;
+        k n >= N n [21]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "n:num"), (parse_term "n:num"))),5,4,13,12,20;
+        MAX (k n + 1) (MAX (N n) (N (SUC n))) >= N n /\ k n >= N n [22]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 2 (CONJ_TAC),5,4,13,12,14,21;
+        real_lt
+        (lnorm s p
+        (\x.
+             vector_sub (f (MAX (k n + 1) (MAX (N n) (N (SUC n)))) x)
+             (f (k n) x)))
+        (real_inv (real_pow (real_of_num 2) n)) [23]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM MATCH_MP_TAC),5,4,7,13,12,22;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [ARITH_RULE (parse_term "n < MAX (n + 1) m")]),5,4,7,13,12,23;
+      !k.
+          k 0 = N 0 /\
+          (!n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n))))
+          ==> (!n. k n < k (SUC n)) /\
+              (!n.
+                   real_lt
+                   (lnorm s p
+                   (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+                   (real_inv (real_pow (real_of_num 2) n))) [24]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (REPEAT STRIP_TAC),5,4,7,8,11;
+      (?k.
+           k 0 = N 0 /\
+           (!n. k (SUC n) = MAX (k n + 1) (MAX (N n) (N (SUC n)))))
+      ==> (?k.
+               (!n. k n < k (SUC n)) /\
+               (!n.
+                    real_lt
+                    (lnorm s p
+                    (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+                    (real_inv (real_pow (real_of_num 2) n)))) [25]
+        by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),5,4,7,24;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (MP_TAC
+  (prove_recursive_functions_exist num_RECURSION
+     (parse_term
+        "k 0 = N 0 /\\\n      !n. k(SUC n) = MAX (k n + 1) (MAX (N n) (N(SUC n)))"))),5,4,7,25;
+    (?N.
+    !n m n'.
+    m >= N n /\ n' >= N n
+    ==> real_lt (lnorm s p (\x. vector_sub (f m x) (f n' x)))
+       (real_inv (real_pow (real_of_num 2) n)))
+    ==> (?k.
+    (!n. k n < k (SUC n)) /\
+    (!n.
+        real_lt
+        (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+        (real_inv (real_pow (real_of_num 2) n)))) [26]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "N:num->num"))),5,4,6;
+    (!n.
+    real_lt (real_of_num 0) (real_inv (real_pow (real_of_num 2) n))
+    ==> (?N.
+        !m n'.
+            m >= N /\ n' >= N
+            ==> real_lt (lnorm s p (\x. vector_sub (f m x) (f n' x)))
+                (real_inv (real_pow (real_of_num 2) n))))
+    ==> (?k.
+    (!n. k n < k (SUC n)) /\
+    (!n.
+        real_lt
+        (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+        (real_inv (real_pow (real_of_num 2) n)))) [27]
+      by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [REAL_LT_INV_EQ; REAL_LT_POW2; SKOLEM_THM]),5,4,26;
+    ?k.
+    (!n. k n < k (SUC n)) /\
+    (!n.
+    real_lt (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+    (real_inv (real_pow (real_of_num 2) n))) [28] by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) ((o) MP_TAC (GEN (parse_term "n:num")))
+     (SPEC (parse_term "inv(&2 pow n)")))),5,4,3,27;
+    !k.
+    (!n.
+    real_lt (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+    (real_inv (real_pow (real_of_num 2) n)))
+    ==> (!n. k n < k (SUC n))
+    ==> (?g.
+       g IN lspace s p /\
+       (!e.
+            real_lt (real_of_num 0) e
+            ==> (?N.
+                     !n.
+                         n >= N
+                         ==> real_lt
+                             (lnorm s p (\x. vector_sub (f n x) (g x)))
+                             e))) [29]
+    proof
+      let k be num->num;
+      assume !n.
+                 real_lt
+                 (lnorm s p
+                 (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+                 (real_inv (real_pow (real_of_num 2) n)) [30];
+      assume !n. k n < k (SUC n) [31];
+      real_lt (real_abs (real_inv (real_of_num 2))) (real_of_num 1) [32]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (CONV_TAC REAL_RAT_REDUCE_CONV),5,4,3,31,30;
+      real_summable (:num) (\n. real_pow (real_inv (real_of_num 2)) n) [33]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_SUMMABLE_GP),5,4,3,31,30,32;
+      !n.
+          n >= 0 /\ n IN (:num)
+          ==> real_le
+              (real_abs
+              ((\i.
+                    lnorm s p
+                    (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)))
+              n))
+              ((\n. real_pow (real_inv (real_of_num 2)) n) n) [34]
+      proof
+        let n be num;
+        real_le (real_of_num 0)
+        (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x))) /\
+        real_lt
+        (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x)))
+        (real_inv (real_pow (real_of_num 2) n)) [35] by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [LNORM_POS_LE;
+  LSPACE_SUB;
+  ETA_AX;
+  REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")]),5,4,3,31,30;
+        real_le
+        (real_abs
+        (lnorm s p (\x. vector_sub (f (k (SUC n)) x) (f (k n) x))))
+        (real_inv (real_pow (real_of_num 2) n)) [36]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REAL_ARITH (parse_term "&0 <= x /\\ x < y ==> abs x <= y"))),5,4,3,31,30,35;
+        real_le
+        (real_abs
+        ((\i. lnorm s p (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)))
+        n))
+        ((\n. real_pow (real_inv (real_of_num 2)) n) n) [37]
+          by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_INV_POW])),5,4,3,31,30,36;
+      qed
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC))),5,4,3,31,30,37;
+      ?N.
+          !n.
+              n >= N /\ n IN (:num)
+              ==> real_le
+                  (real_abs
+                  ((\i.
+                        lnorm s p
+                        (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)))
+                  n))
+                  ((\n. real_pow (real_inv (real_of_num 2)) n) n) [38]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "0"))),5,4,3,31,30,34;
+      real_summable (:num) (\n. real_pow (real_inv (real_of_num 2)) n) /\
+      (?N.
+           !n.
+               n >= N /\ n IN (:num)
+               ==> real_le
+                   (real_abs
+                   ((\i.
+                         lnorm s p
+                         (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)))
+                   n))
+                   ((\n. real_pow (real_inv (real_of_num 2)) n) n)) [39]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (CONJ_TAC)),5,4,3,31,30,33,38;
+      ?g.
+          real_summable (:num) g /\
+          (?N.
+               !n.
+                   n >= N /\ n IN (:num)
+                   ==> real_le
+                       (real_abs
+                       ((\i.
+                             lnorm s p
+                             (\x.
+                                  vector_sub (f (k (SUC i)) x)
+                                  (f (k i) x)))
+                       n))
+                       (g n)) [40]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\n. inv(&2) pow n"))),5,4,3,31,30,39;
+      real_summable (:num)
+      (\i. lnorm s p (\x. vector_sub (f (k (SUC i)) x) (f (k i) x))) [41]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_SUMMABLE_COMPARISON),5,4,3,31,30,40;
+      (!i.
+           (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)) IN lspace s p) /\
+      real_summable (:num)
+      (\i. lnorm s p (\x. vector_sub (f (k (SUC i)) x) (f (k i) x))) [42]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [LSPACE_SUB; ETA_AX; REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")]),5,4,3,31,30,41;
+      !g.
+          g IN lspace s p /\
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> eventually
+                   (\n.
+                        real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_sub
+                             (vsum (0..n)
+                             (\i.
+                                  vector_sub (f (k (SUC i)) x)
+                                  (f (k i) x)))
+                             (g x)))
+                        e)
+                   sequentially)
+          ==> (?g.
+                   g IN lspace s p /\
+                   (!e.
+                        real_lt (real_of_num 0) e
+                        ==> (?N.
+                                 !n.
+                                     n >= N
+                                     ==> real_lt
+                                         (lnorm s p
+                                         (\x. vector_sub (f n x) (g x)))
+                                         e))) [43]
+      proof
+        let g be real^M->real^N;
+        (!e.
+             real_lt (real_of_num 0) e
+             ==> eventually
+                 (\n.
+                      real_lt
+                      (lnorm s p
+                      (\x.
+                           vector_sub
+                           (vsum (0..n)
+                           (\i.
+                                vector_sub (f (k (SUC i)) x)
+                                (f (k i) x)))
+                           (g x)))
+                      e)
+                 sequentially)
+        ==> g IN lspace s p
+        ==> (?g.
+                 g IN lspace s p /\
+                 (!e.
+                      real_lt (real_of_num 0) e
+                      ==> (?N.
+                               !n.
+                                   n >= N
+                                   ==> real_lt
+                                       (lnorm s p
+                                       (\x. vector_sub (f n x) (g x)))
+                                       e))) [44]
+        proof
+          assume !e.
+                     real_lt (real_of_num 0) e
+                     ==> eventually
+                         (\n.
+                              real_lt
+                              (lnorm s p
+                              (\x.
+                                   vector_sub
+                                   (vsum (0..n)
+                                   (\i.
+                                        vector_sub (f (k (SUC i)) x)
+                                        (f (k i) x)))
+                                   (g x)))
+                              e)
+                         sequentially [45];
+          assume g IN lspace s p [46];
+          !e.
+              real_lt (real_of_num 0) e
+              ==> (?N.
+                       !n.
+                           n >= N
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub (f n x)
+                                    (vector_add (g x) (f (k 0) x))))
+                               e) [47]
+          proof
+            let e be real;
+            real_lt (real_of_num 0) e
+            ==> (?N.
+                     !n.
+                         n >= N
+                         ==> real_lt
+                             (lnorm s p
+                             (\x.
+                                  vector_sub (f n x)
+                                  (vector_add (g x) (f (k 0) x))))
+                             e) [48]
+            proof
+              assume real_lt (real_of_num 0) e [49];
+              !N1.
+                  (!n.
+                       N1 <= n
+                       ==> real_lt
+                           (lnorm s p
+                           (\x.
+                                vector_sub
+                                (vector_sub (f (k (n + 1)) x)
+                                (f (k 0) x))
+                                (g x)))
+                           (real_div e (real_of_num 2)))
+                  ==> (?N.
+                           !n.
+                               n >= N
+                               ==> real_lt
+                                   (lnorm s p
+                                   (\x.
+                                        vector_sub (f n x)
+                                        (vector_add (g x) (f (k 0) x))))
+                                   e) [50]
+              proof
+                let N1 be num;
+                assume !n.
+                           N1 <= n
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub
+                                    (vector_sub (f (k (n + 1)) x)
+                                    (f (k 0) x))
+                                    (g x)))
+                               (real_div e (real_of_num 2)) [51];
+                !N2.
+                    (!m n.
+                         N2 <= m /\ N2 <= n
+                         ==> real_lt
+                             (lnorm s p
+                             (\x. vector_sub (f m x) (f n x)))
+                             (real_div e (real_of_num 2)))
+                    ==> (?N.
+                             !n.
+                                 N <= n
+                                 ==> real_lt
+                                     (lnorm s p
+                                     (\x.
+                                          vector_sub (f n x)
+                                          (vector_add (g x)
+                                          (f (k 0) x))))
+                                     e) [52]
+                proof
+                  let N2 be num;
+                  assume !m n.
+                             N2 <= m /\ N2 <= n
+                             ==> real_lt
+                                 (lnorm s p
+                                 (\x. vector_sub (f m x) (f n x)))
+                                 (real_div e (real_of_num 2)) [53];
+                  !n.
+                      MAX N1 N2 <= n
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [54]
+                  proof
+                    let n be num;
+                    N2 <= n
+                    ==> N1 <= n
+                    ==> real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_sub (f n x)
+                             (vector_add (g x) (f (k 0) x))))
+                        e [55]
+                    proof
+                      assume N2 <= n [56];
+                      assume N1 <= n [57];
+                      N2 <= n + 1 [58]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_ARITH_TAC),5,4,31,30,46,49,57,56;
+                      0 <= k 0 [59]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (REWRITE_TAC [LE_0]),5,4,31,30,46,49,57,56;
+                      !m. m <= k m ==> SUC m <= k (SUC m) [60]
+                      proof
+                        let m be num;
+                        assume m <= k m [61];
+                        m <= k m /\ k m < k (SUC m) [62]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,31,30,46,49,57,56,61;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (ARITH_RULE
+     (parse_term "m <= k m /\\ k m < k(SUC m) ==> SUC m <= k(SUC m)"))),5,4,31,30,46,49,57,56,61,62;
+                      !m. m <= k m [63]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (INDUCT_TAC),5,4,31,30,46,49,57,56,59,60;
+                      n + 1 <= k (n + 1) [64]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "n + 1"), (parse_term "m:num"))),5,4,31,30,46,49,57,56,63;
+                      N2 <= n + 1 /\ n + 1 <= k (n + 1) [65]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,31,30,46,49,57,56,58,64;
+                      ?n'. N2 <= n' /\ n' <= k (n + 1) [66]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "n + 1")),5,4,31,30,46,49,57,56,65;
+                      N2 <= k (n + 1) [67]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LE_TRANS),5,4,31,30,46,49,57,56,66;
+                      real_lt
+                      (lnorm s p
+                      (\x.
+                           vector_sub
+                           (vector_sub (f (k (n + 1)) x) (f (k 0) x))
+                           (g x)))
+                      (real_div e (real_of_num 2))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x. vector_sub (f (k (n + 1)) x) (f n x)))
+                          (real_div e (real_of_num 2))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [68]
+                      proof
+                        assume real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub
+                                    (vector_sub (f (k (n + 1)) x)
+                                    (f (k 0) x))
+                                    (g x)))
+                               (real_div e (real_of_num 2)) [69];
+                        assume real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub (f (k (n + 1)) x)
+                                    (f n x)))
+                               (real_div e (real_of_num 2)) [70];
+                        real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_sub
+                             (vector_sub (f (k (n + 1)) x) (f (k 0) x))
+                             (g x)))
+                        (real_div e (real_of_num 2)) /\
+                        real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_neg
+                             (vector_sub (f (k (n + 1)) x) (f n x))))
+                        (real_div e (real_of_num 2)) [71]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC
+  [LNORM_NEG;
+  LSPACE_SUB;
+  ETA_AX;
+  REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")]),5,4,31,30,46,49,57,56,70,69;
+                        real_le
+                        (lnorm s p
+                        (\x.
+                             vector_add
+                             (vector_sub
+                              (vector_sub (f (k (n + 1)) x)
+                              (f (k 0) x))
+                             (g x))
+                             (vector_neg
+                             (vector_sub (f (k (n + 1)) x) (f n x)))))
+                        (real_add
+                         (lnorm s p
+                         (\x.
+                              vector_sub
+                              (vector_sub (f (k (n + 1)) x)
+                              (f (k 0) x))
+                              (g x)))
+                        (lnorm s p
+                        (\x.
+                             vector_neg
+                             (vector_sub (f (k (n + 1)) x) (f n x)))))
+                        ==> real_lt
+                            (lnorm s p
+                            (\x.
+                                 vector_add
+                                 (vector_sub
+                                  (vector_sub (f (k (n + 1)) x)
+                                  (f (k 0) x))
+                                 (g x))
+                                 (vector_neg
+                                 (vector_sub (f (k (n + 1)) x) (f n x)))))
+                            e [72]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (REAL_ARITH
+     (parse_term "x < e / &2 /\\ y < e / &2 ==> z <= x + y ==> z < e"))),5,4,31,30,46,49,57,56,70,69,71;
+                        ((\x.
+                              vector_sub
+                              (vector_sub (f (k (n + 1)) x)
+                              (f (k 0) x))
+                              (g x)) IN
+                         lspace s p /\
+                         (\x.
+                              vector_neg
+                              (vector_sub (f (k (n + 1)) x) (f n x))) IN
+                         lspace s p /\
+                         real_le (real_of_num 1) p
+                         ==> real_le
+                             (lnorm s p
+                             (\x.
+                                  vector_add
+                                  (vector_sub
+                                   (vector_sub (f (k (n + 1)) x)
+                                   (f (k 0) x))
+                                  (g x))
+                                  (vector_neg
+                                  (vector_sub (f (k (n + 1)) x)
+                                  (f n x)))))
+                             (real_add
+                              (lnorm s p
+                              (\x.
+                                   vector_sub
+                                   (vector_sub (f (k (n + 1)) x)
+                                   (f (k 0) x))
+                                   (g x)))
+                             (lnorm s p
+                             (\x.
+                                  vector_neg
+                                  (vector_sub (f (k (n + 1)) x)
+                                  (f n x))))))
+                        ==> real_lt
+                            (lnorm s p
+                            (\x.
+                                 vector_add
+                                 (vector_sub
+                                  (vector_sub (f (k (n + 1)) x)
+                                  (f (k 0) x))
+                                 (g x))
+                                 (vector_neg
+                                 (vector_sub (f (k (n + 1)) x) (f n x)))))
+                            e [73]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [LSPACE_SUB;
+  LSPACE_NEG;
+  ETA_AX;
+  REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")]),5,4,31,30,46,49,57,56,70,69,72;
+                        real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_add
+                             (vector_sub
+                              (vector_sub (f (k (n + 1)) x)
+                              (f (k 0) x))
+                             (g x))
+                             (vector_neg
+                             (vector_sub (f (k (n + 1)) x) (f n x)))))
+                        e [74] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) LNORM_TRIANGLE)) lhand)
+     snd)),5,4,31,30,46,49,57,56,70,69,73;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC
+  [VECTOR_ARITH
+     (parse_term
+        "f n x - (g x + f (k 0) x):real^N =\n        (f (k (n + 1)) x - f (k 0) x - g x) +\n        --(f (k (n + 1)) x - f n x)")]),5,4,31,30,46,49,57,56,70,69,74;
+                      real_lt
+                      (lnorm s p
+                      (\x. vector_sub (f (k (n + 1)) x) (f n x)))
+                      (real_div e (real_of_num 2))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub
+                               (vector_sub (f (k (n + 1)) x)
+                               (f (k 0) x))
+                               (g x)))
+                          (real_div e (real_of_num 2))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [75]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT DISCH_TAC),5,4,31,30,46,49,57,56,68;
+                      (N2 <= k (n + 1)
+                       ==> real_lt
+                           (lnorm s p
+                           (\x. vector_sub (f (k (n + 1)) x) (f n x)))
+                           (real_div e (real_of_num 2)))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub
+                               (vector_sub (f (k (n + 1)) x)
+                               (f (k 0) x))
+                               (g x)))
+                          (real_div e (real_of_num 2))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [76]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,31,30,46,49,57,56,67,75;
+                      (N2 <= k (n + 1) /\ N2 <= n
+                       ==> real_lt
+                           (lnorm s p
+                           (\x. vector_sub (f (k (n + 1)) x) (f n x)))
+                           (real_div e (real_of_num 2)))
+                      ==> (N1 <= n
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub
+                                    (vector_sub (f (k (n + 1)) x)
+                                    (f (k 0) x))
+                                    (g x)))
+                               (real_div e (real_of_num 2)))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [77]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,31,30,46,49,57,56,76;
+                      (N1 <= n
+                       ==> real_lt
+                           (lnorm s p
+                           (\x.
+                                vector_sub
+                                (vector_sub (f (k (n + 1)) x)
+                                (f (k 0) x))
+                                (g x)))
+                           (real_div e (real_of_num 2)))
+                      ==> real_lt
+                          (lnorm s p
+                          (\x.
+                               vector_sub (f n x)
+                               (vector_add (g x) (f (k 0) x))))
+                          e [78]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MP_TAC (SPECL [parse_term "k(n + 1):num"; parse_term "n:num"]))),5,4,31,30,46,49,53,57,56,77;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"; ""; ""; ""] 1 (REMOVE_THEN "+" ((o) MP_TAC (SPEC (parse_term "n:num")))),5,4,31,30,46,49,51,53,57,56,78;
+                    N1 <= n /\ N2 <= n
+                    ==> real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_sub (f n x)
+                             (vector_add (g x) (f (k 0) x))))
+                        e [79]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"; ""] 1 (STRIP_TAC),5,4,31,30,46,49,51,53,55;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"; ""] 1 (REWRITE_TAC
+  [ARITH_RULE (parse_term "MAX N1 N2 <= n <=> N1 <= n /\\ N2 <= n")]),5,4,31,30,46,49,51,53,79;
+                qed
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"; ""] 1 (EXISTS_TAC (parse_term "MAX N1 N2")),5,4,31,30,46,49,51,53,54;
+                (?N.
+                     !m n.
+                         N <= m /\ N <= n
+                         ==> real_lt
+                             (lnorm s p
+                             (\x. vector_sub (f m x) (f n x)))
+                             (real_div e (real_of_num 2)))
+                ==> (?N.
+                         !n.
+                             N <= n
+                             ==> real_lt
+                                 (lnorm s p
+                                 (\x.
+                                      vector_sub (f n x)
+                                      (vector_add (g x) (f (k 0) x))))
+                                 e) [80]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "N2:num"))),5,4,31,30,46,49,51,52;
+                (real_lt (real_of_num 0) (real_div e (real_of_num 2))
+                 ==> (?N.
+                          !m n.
+                              m >= N /\ n >= N
+                              ==> real_lt
+                                  (lnorm s p
+                                  (\x. vector_sub (f m x) (f n x)))
+                                  (real_div e (real_of_num 2))))
+                ==> (?N.
+                         !n.
+                             n >= N
+                             ==> real_lt
+                                 (lnorm s p
+                                 (\x.
+                                      vector_sub (f n x)
+                                      (vector_add (g x) (f (k 0) x))))
+                                 e) [81]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "+"] 1 (ASM_REWRITE_TAC [REAL_HALF; GE]),5,4,31,30,46,49,51,80;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; "+"] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "e / &2")))),5,4,3,31,30,46,49,51,81;
+              (?N.
+                   !n.
+                       N <= n
+                       ==> real_lt
+                           (lnorm s p
+                           (\x.
+                                vector_sub
+                                (vector_sub (f (k (n + 1)) x)
+                                (f (k 0) x))
+                                (g x)))
+                           (real_div e (real_of_num 2)))
+              ==> (?N.
+                       !n.
+                           n >= N
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub (f n x)
+                                    (vector_add (g x) (f (k 0) x))))
+                               e) [82]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "N1:num") (LABEL_TAC "+"))),5,4,3,31,30,46,49,50;
+              (?N.
+                   !n.
+                       N <= n
+                       ==> real_lt
+                           (lnorm s p
+                           (\x.
+                                vector_sub
+                                (vsum (0..n)
+                                (\i.
+                                     vector_sub (f (k (SUC i)) x)
+                                     (f (k i) x)))
+                                (g x)))
+                           (real_div e (real_of_num 2)))
+              ==> (?N.
+                       !n.
+                           n >= N
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub (f n x)
+                                    (vector_add (g x) (f (k 0) x))))
+                               e) [83]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [ADD1; VSUM_DIFFS_ALT; LE_0]),5,4,3,31,30,46,49,82;
+              (real_lt (real_of_num 0) (real_div e (real_of_num 2))
+               ==> eventually
+                   (\n.
+                        real_lt
+                        (lnorm s p
+                        (\x.
+                             vector_sub
+                             (vsum (0..n)
+                             (\i.
+                                  vector_sub (f (k (SUC i)) x)
+                                  (f (k i) x)))
+                             (g x)))
+                        (real_div e (real_of_num 2)))
+                   sequentially)
+              ==> (?N.
+                       !n.
+                           n >= N
+                           ==> real_lt
+                               (lnorm s p
+                               (\x.
+                                    vector_sub (f n x)
+                                    (vector_add (g x) (f (k 0) x))))
+                               e) [84]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [REAL_HALF; EVENTUALLY_SEQUENTIALLY]),5,4,3,31,30,46,49,83;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "*"; ""] 1 (REMOVE_THEN "*" ((o) MP_TAC (SPEC (parse_term "e / &2")))),5,4,3,31,30,46,45,49,84;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "*"] 1 (DISCH_TAC),5,4,3,31,30,46,45,48;
+          (\x. vector_add (g x) (f (k 0) x)) IN lspace s p /\
+          (!e.
+               real_lt (real_of_num 0) e
+               ==> (?N.
+                        !n.
+                            n >= N
+                            ==> real_lt
+                                (lnorm s p
+                                (\x.
+                                     vector_sub (f n x)
+                                     ((\x.
+                                           vector_add (g x) (f (k 0) x))
+                                     x)))
+                                e)) [85]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "*"] 1 (ASM_SIMP_TAC
+  [LSPACE_ADD; ETA_AX; REAL_ARITH (parse_term "&1 <= p ==> &0 <= p")])),5,4,3,31,30,46,45,47;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; "*"] 1 (EXISTS_TAC (parse_term "\\x. (g:real^M->real^N) x + f (k 0:num) x")),5,4,3,31,30,46,45,85;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC (LABEL_TAC "*"))),5,4,3,31,30,44;
+      (?g.
+           g IN lspace s p /\
+           (!e.
+                real_lt (real_of_num 0) e
+                ==> eventually
+                    (\n.
+                         real_lt
+                         (lnorm s p
+                         (\x.
+                              vector_sub
+                              (vsum (0..n)
+                              (\i.
+                                   vector_sub (f (k (SUC i)) x)
+                                   (f (k i) x)))
+                              (g x)))
+                         e)
+                    sequentially))
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n.
+                                 n >= N
+                                 ==> real_lt
+                                     (lnorm s p
+                                     (\x. vector_sub (f n x) (g x)))
+                                     e))) [86]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "g:real^M->real^N") MP_TAC)),5,4,3,31,30,43;
+      ((!i.
+            (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)) IN
+            lspace s p) /\
+       real_summable (:num)
+       (\i. lnorm s p (\x. vector_sub (f (k (SUC i)) x) (f (k i) x)))
+       ==> (?g.
+                g IN lspace s p /\
+                (!e.
+                     real_lt (real_of_num 0) e
+                     ==> eventually
+                         (\n.
+                              real_lt
+                              (lnorm s p
+                              (\x.
+                                   vector_sub
+                                   (vsum (0..n)
+                                   (\i.
+                                        vector_sub (f (k (SUC i)) x)
+                                        (f (k i) x)))
+                                   (g x)))
+                              e)
+                         sequentially)))
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n.
+                                 n >= N
+                                 ==> real_lt
+                                     (lnorm s p
+                                     (\x. vector_sub (f n x) (g x)))
+                                     e))) [87]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,31,30,42,86;
+      (real_le (real_of_num 1) p /\
+       (!i.
+            (\n x. vector_sub (f (k (SUC n)) x) (f (k n) x)) i IN
+            lspace s p) /\
+       real_summable (:num)
+       (\i.
+            lnorm s p
+            ((\n x. vector_sub (f (k (SUC n)) x) (f (k n) x)) i))
+       ==> (?g.
+                g IN lspace s p /\
+                (!e.
+                     real_lt (real_of_num 0) e
+                     ==> eventually
+                         (\n.
+                              real_lt
+                              (lnorm s p
+                              (\x.
+                                   vector_sub
+                                   (vsum (0..n)
+                                   (\i.
+                                        (\n x.
+                                             vector_sub
+                                             (f (k (SUC n)) x)
+                                             (f (k n) x))
+                                        i
+                                        x))
+                                   (g x)))
+                              e)
+                         sequentially)))
+      ==> (?g.
+               g IN lspace s p /\
+               (!e.
+                    real_lt (real_of_num 0) e
+                    ==> (?N.
+                             !n.
+                                 n >= N
+                                 ==> real_lt
+                                     (lnorm s p
+                                     (\x. vector_sub (f n x) (g x)))
+                                     e))) [88]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [])),5,4,3,31,30,87;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\n x. f (k(SUC n)) x - (f:num->real^M->real^N) (k n) x";
+     parse_term "p:real";
+     parse_term "s:real^M->bool"] LSPACE_SUMMABLE_UNIV)),5,4,3,31,30,88;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "?k:num->num.\n        (!n. k n < k (SUC n)) /\\\n        (!n. lnorm s p ((\\x. f (k(SUC n)) x - f (k n) x):real^M->real^N)\n             < inv(&2 pow n))")
+  STRIP_ASSUME_TAC),5,4,3,28,29;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* A sort of dominated convergence theorem for L_p spaces.                   *)
 (* ------------------------------------------------------------------------- *)
 
-let LSPACE_DOMINATED_CONVERGENCE = prove
+let LSPACE_DOMINATED_CONVERGENCE = Miz3_inline.prove
  (`!f:num->real^M->real^N g h:real^M->real^N s p k.
         &0 < p /\
         (!n. (f n) IN lspace s p) /\ h IN lspace s p /\
@@ -3837,370 +9251,2461 @@ let LSPACE_DOMINATED_CONVERGENCE = prove
         (!x. x IN s DIFF k ==> ((\n. f n x) --> g(x)) sequentially)
         ==> g IN lspace s p /\
             ((\n. lnorm s p (\x. f n x - g x)) ---> &0) sequentially`,
-  REPEAT GEN_TAC THEN STRIP_TAC THEN
-  MP_TAC(ISPECL
-   [`\n x. lift(norm((f:num->real^M->real^N) n x) rpow p)`;
-    `\x. lift(norm((g:real^M->real^N) x) rpow p)`;
-    `\x. lift(norm((h:real^M->real^N) x) rpow p)`;
-    `s DIFF k:real^M->bool`] DOMINATED_CONVERGENCE) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [X_GEN_TAC `k:num` THEN
-      FIRST_ASSUM(MP_TAC o MATCH_MP LSPACE_IMP_INTEGRABLE o SPEC `k:num`) THEN
-      MATCH_MP_TAC INTEGRABLE_SPIKE_SET THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-      FIRST_ASSUM(MP_TAC o MATCH_MP LSPACE_IMP_INTEGRABLE) THEN
-      MATCH_MP_TAC INTEGRABLE_SPIKE_SET THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-      MAP_EVERY X_GEN_TAC [`k:num`; `x:real^M`] THEN
-      REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-      REWRITE_TAC[NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP] THEN
-      MATCH_MP_TAC RPOW_LE2 THEN ASM_SIMP_TAC[NORM_POS_LE; REAL_LT_IMP_LE];
-      X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `x:real^M`) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(MP_TAC o ISPEC
-       `(lift o (\x. x rpow p) o  drop) o (lift o (norm:real^N->real))` o
-         MATCH_MP(REWRITE_RULE[IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION)) THEN
-      ASM_SIMP_TAC[o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM] THEN
-      REWRITE_TAC[o_THM; LIFT_DROP] THEN DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC CONTINUOUS_AT_COMPOSE THEN
-      REWRITE_TAC[CONTINUOUS_AT_LIFT_NORM] THEN
-      GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-      REWRITE_TAC[GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL] THEN
-      MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW THEN
-      REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC];
-    STRIP_TAC] THEN
-  MATCH_MP_TAC(TAUT `a /\ (a ==> b) ==> a /\ b`) THEN CONJ_TAC THENL
-   [REWRITE_TAC[lspace; IN_ELIM_THM] THEN CONJ_TAC THENL
-     [MATCH_MP_TAC MEASURABLE_ON_LIMIT THEN
-      EXISTS_TAC `f:num->real^M->real^N` THEN
-      EXISTS_TAC `k:real^M->bool` THEN ASM_REWRITE_TAC[] THEN
-      RULE_ASSUM_TAC(REWRITE_RULE[lspace; IN_ELIM_THM]) THEN ASM_REWRITE_TAC[];
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE
-       [TAUT `a ==> b ==> c <=> b ==> a ==> c`] INTEGRABLE_SPIKE_SET)) THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-        NEGLIGIBLE_SUBSET)) THEN SET_TAC[]];
-    DISCH_TAC] THEN
-  SUBGOAL_THEN
-   `!x. x IN s DIFF k
-        ==> norm((g:real^M->real^N) x) <= norm((h:real^M->real^N) x)`
-  ASSUME_TAC THENL
-   [X_GEN_TAC `x:real^M` THEN STRIP_TAC THEN
-    MATCH_MP_TAC(ISPEC `sequentially` LIM_NORM_UBOUND) THEN
-    EXISTS_TAC `\n. (f:num->real^M->real^N) n x` THEN
-    ASM_SIMP_TAC[TRIVIAL_LIMIT_SEQUENTIALLY] THEN
-    MATCH_MP_TAC ALWAYS_EVENTUALLY THEN
-    RULE_ASSUM_TAC(REWRITE_RULE[IN_DIFF]) THEN ASM_SIMP_TAC[];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`\n x. lift(norm((f:num->real^M->real^N) n x - g x) rpow p)`;
-    `(\x. vec 0):real^M->real^1`;
-    `\x. lift(norm(&2 % (h:real^M->real^N) x) rpow p)`;
-    `s DIFF k:real^M->bool`] DOMINATED_CONVERGENCE) THEN
-  REWRITE_TAC[] THEN ANTS_TAC THENL
-   [REPEAT CONJ_TAC THENL
-     [X_GEN_TAC `k:num` THEN
-      SUBGOAL_THEN `(\x. (f:num->real^M->real^N) k x - g x) IN lspace s p`
-      MP_TAC THENL
-       [ASM_SIMP_TAC[LSPACE_SUB; REAL_LT_IMP_LE; ETA_AX]; ALL_TAC] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP LSPACE_IMP_INTEGRABLE) THEN
-      REWRITE_TAC[] THEN MATCH_MP_TAC INTEGRABLE_SPIKE_SET THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-      REWRITE_TAC[NORM_MUL; RPOW_MUL; LIFT_CMUL] THEN
-      MATCH_MP_TAC INTEGRABLE_CMUL THEN
-      UNDISCH_TAC `(h:real^M->real^N) IN lspace s p` THEN
-      DISCH_THEN(MP_TAC o MATCH_MP LSPACE_IMP_INTEGRABLE) THEN
-      MATCH_MP_TAC INTEGRABLE_SPIKE_SET THEN
-      FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[];
-      MAP_EVERY X_GEN_TAC [`k:num`; `x:real^M`] THEN
-      REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-      REWRITE_TAC[NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP] THEN
-      MATCH_MP_TAC RPOW_LE2 THEN ASM_SIMP_TAC[NORM_POS_LE; REAL_LT_IMP_LE] THEN
-      MATCH_MP_TAC(NORM_ARITH
-        `norm(x:real^N) <= norm(z) /\ norm(y) <= norm z
-         ==> norm(x - y) <= norm(&2 % z:real^N)`) THEN
-      ASM_SIMP_TAC[IN_DIFF];
-      X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-      UNDISCH_TAC
-       `!x. x IN s DIFF k
-            ==> ((\n. (f:num->real^M->real^N) n x) --> g x) sequentially` THEN
-      DISCH_THEN(MP_TAC o SPEC `x:real^M`) THEN ASM_REWRITE_TAC[] THEN
-      GEN_REWRITE_TAC LAND_CONV [LIM_NULL] THEN
-      DISCH_THEN(MP_TAC o ISPEC
-       `(lift o (\x. x rpow p) o  drop) o (lift o (norm:real^N->real))` o
-         MATCH_MP(REWRITE_RULE[IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION)) THEN
-      ASM_SIMP_TAC[o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM] THEN
-      ASM_SIMP_TAC[NORM_0; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_DROP; LIFT_NUM] THEN
-      DISCH_THEN MATCH_MP_TAC THEN
-      MATCH_MP_TAC CONTINUOUS_AT_COMPOSE THEN
-      REWRITE_TAC[CONTINUOUS_AT_LIFT_NORM] THEN
-      GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-      REWRITE_TAC[GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL] THEN
-      MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW THEN
-      REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC];
-    DISCH_THEN(MP_TAC o CONJUNCT2)] THEN
-  REWRITE_TAC[INTEGRAL_0; TENDSTO_REAL; lnorm; o_DEF; LIFT_DROP; LIFT_NUM] THEN
-  DISCH_THEN(MP_TAC o ISPEC `lift o (\x. x rpow inv p) o  drop` o
-     MATCH_MP(REWRITE_RULE[IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION)) THEN
-  ASM_SIMP_TAC[o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM] THEN
-  ASM_SIMP_TAC[REAL_INV_EQ_0; REAL_LT_IMP_NZ; LIFT_NUM] THEN ANTS_TAC THENL
-   [GEN_REWRITE_TAC (RAND_CONV o RAND_CONV) [GSYM LIFT_DROP] THEN
-    REWRITE_TAC[GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL] THEN
-    MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW THEN
-    REWRITE_TAC[REAL_LE_INV_EQ] THEN ASM_REAL_ARITH_TAC;
-    ALL_TAC] THEN
-  MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ] LIM_TRANSFORM) THEN
-  MATCH_MP_TAC LIM_EVENTUALLY THEN MATCH_MP_TAC ALWAYS_EVENTUALLY THEN
-  X_GEN_TAC `k:num` THEN REWRITE_TAC[VECTOR_SUB_EQ] THEN
-  AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN AP_TERM_TAC THEN
-  MATCH_MP_TAC INTEGRAL_SPIKE_SET THEN
-  FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REWRITE_RULE[IMP_CONJ]
-          NEGLIGIBLE_SUBSET)) THEN SET_TAC[]);;
+  ("@binding:Multivariate/lpspaces.ml:1348:4:LSPACE_DOMINATED_CONVERGENCE:0", {miz|!(f :num->real^M->real^N) g (h :real^M->real^N) s p k.
+    real_lt (real_of_num 0) p /\
+    (!n. (f :num->real^M->real^N) n IN lspace s p) /\
+    (h :real^M->real^N) IN lspace s p /\
+    (!n x.
+         x IN s
+         ==> real_le (vector_norm ((f :num->real^M->real^N) n x))
+             (vector_norm ((h :real^M->real^N) x))) /\
+    negligible k /\
+    (!x.
+         x IN s DIFF k
+         ==> ((\n. (f :num->real^M->real^N) n x) --> g x) sequentially)
+    ==> g IN lspace s p /\
+        ((\n.
+              lnorm s p
+              (\x. vector_sub ((f :num->real^M->real^N) n x) (g x))) --->
+         (real_of_num 0))
+        sequentially [1]
+proof
+  !(h :real^M->real^N) g k s p (f :num->real^M->real^N).
+      real_lt (real_of_num 0) p /\
+      (!n. (f :num->real^M->real^N) n IN lspace s p) /\
+      (h :real^M->real^N) IN lspace s p /\
+      (!n x.
+           x IN s
+           ==> real_le (vector_norm ((f :num->real^M->real^N) n x))
+               (vector_norm ((h :real^M->real^N) x))) /\
+      negligible k /\
+      (!x.
+           x IN s DIFF k
+           ==> ((\n. (f :num->real^M->real^N) n x) --> g x)
+               sequentially)
+      ==> g IN lspace s p /\
+          ((\n.
+                lnorm s p
+                (\x. vector_sub ((f :num->real^M->real^N) n x) (g x))) --->
+           (real_of_num 0))
+          sequentially [2]
+  proof
+    let h g be real^M->real^N;
+    let k s be real^M->bool;
+    let p be real;
+    let f be num->real^M->real^N;
+    (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially)
+    ==> negligible k
+    ==> (!n x. x IN s ==> real_le (vector_norm (f n x)) (vector_norm (h x)))
+    ==> h IN lspace s p
+    ==> (!n. f n IN lspace s p)
+    ==> real_lt (real_of_num 0) p
+    ==> g IN lspace s p /\
+    ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) ---> (real_of_num 0))
+    sequentially [3]
+    proof
+      assume !x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially [4];
+      assume negligible k [5];
+      assume !n x.
+                 x IN s
+                 ==> real_le (vector_norm (f n x)) (vector_norm (h x)) [6];
+      assume h IN lspace s p [7];
+      assume !n. f n IN lspace s p [8];
+      assume real_lt (real_of_num 0) p [9];
+      !k'.
+          (\x. lift (vector_norm (f k' x) rpow p)) integrable_on
+          s DIFF k [10]
+      proof
+        let k be num;
+        s DIFF (s DIFF (k :real^M->bool)) UNION s DIFF (k :real^M->bool) DIFF s SUBSET (k :real^M->bool) [11]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,4;
+        negligible (s DIFF (s DIFF (k :real^M->bool)) UNION s DIFF (k :real^M->bool) DIFF s) [12]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),9,8,7,6,5,4,11;
+        (\x. lift (vector_norm (f k x) rpow p)) integrable_on s
+        ==> (\x. lift (vector_norm (f k x) rpow p)) integrable_on
+            s DIFF (k :real^M->bool) [13]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,12;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (MATCH_MP LSPACE_IMP_INTEGRABLE))
+     (SPEC (parse_term "k:num")))),9,8,7,6,5,4,13;
+      s DIFF (s DIFF k) UNION s DIFF k DIFF s SUBSET k [14]
+        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,4;
+      negligible (s DIFF (s DIFF k) UNION s DIFF k DIFF s) [15]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),9,8,7,6,5,4,14;
+      (\x. lift (vector_norm (h x) rpow p)) integrable_on s
+      ==> (\x. lift (vector_norm (h x) rpow p)) integrable_on s DIFF k [16]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,15;
+      (\x. lift (vector_norm (h x) rpow p)) integrable_on s DIFF k [17]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (MATCH_MP LSPACE_IMP_INTEGRABLE))),9,8,7,6,5,4,16;
+      !k' x.
+          x IN s DIFF k
+          ==> real_le
+              (vector_norm (lift (vector_norm (f k' x) rpow p)))
+              (drop (lift (vector_norm (h x) rpow p))) [18]
+      proof
+        let k be num;
+        let x be real^M;
+        ~((x:real^M) IN (k:real^M->bool))
+        ==> (x:real^M) IN (s:real^M->bool)
+        ==> (real_le:real->real->bool)
+            ((vector_norm:real^1->real)
+            ((lift:real->real^1)
+            ((vector_norm:real^N->real)
+             ((f:num->real^M->real^N) (k:num) (x:real^M)) rpow
+             (p:real))))
+            ((drop:real^1->real)
+            ((lift:real->real^1)
+            ((vector_norm:real^N->real) ((h:real^M->real^N) (x:real^M)) rpow
+             (p:real)))) [19]
+        proof
+          assume ~(x IN (k :real^M->bool)) [20];
+          assume x IN s [21];
+          real_le (real_of_num 0) (vector_norm (f k x)) /\
+          real_le (vector_norm (f k x)) (vector_norm (h x)) /\
+          real_le (real_of_num 0) p [22]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [NORM_POS_LE; REAL_LT_IMP_LE]),9,8,7,6,5,4,21,20;
+          real_le (vector_norm (f k x) rpow p)
+          (vector_norm (h x) rpow p) [23]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),9,8,7,6,5,4,21,20,22;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP]),9,8,7,6,5,4,21,20,23;
+        (x:real^M) IN (s:real^M->bool) /\
+        ~((x:real^M) IN (k:real^M->bool))
+        ==> (real_le:real->real->bool)
+            ((vector_norm:real^1->real)
+            ((lift:real->real^1)
+            ((vector_norm:real^N->real)
+             ((f:num->real^M->real^N) (k:num) (x:real^M)) rpow
+             (p:real))))
+            ((drop:real^1->real)
+            ((lift:real->real^1)
+            ((vector_norm:real^N->real) ((h:real^M->real^N) (x:real^M)) rpow
+             (p:real)))) [24]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,19;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF]),9,8,7,6,5,4,24;
+      !x.
+          x IN s DIFF k
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [25]
+      proof
+        let x be real^M;
+        x IN s DIFF k
+        ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+             lift (vector_norm (g x) rpow p))
+            sequentially [26]
+        proof
+          assume x IN s DIFF k [27];
+          drop ((lift o vector_norm) (g x)) = (real_of_num 0)
+          ==> real_le (real_of_num 0) p [28]
+            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),9,8,7,6,5,27;
+          (\k. k rpow p) real_continuous
+          atreal (drop ((lift o vector_norm) (g x))) [29]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW),9,8,7,6,5,27,28;
+          lift o (\k. k rpow p) o drop continuous
+          at (lift (drop ((lift o vector_norm) (g x)))) [30]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL]),9,8,7,6,5,27,29;
+          lift o (\k. k rpow p) o drop continuous
+          at ((lift o vector_norm) (g x)) [31]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM LIFT_DROP]),9,8,7,6,5,27,30;
+          lift o vector_norm continuous at (g x) /\
+          lift o (\k. k rpow p) o drop continuous
+          at ((lift o vector_norm) (g x)) [32]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_AT_LIFT_NORM]),9,8,7,6,5,27,31;
+          (lift o (\k. k rpow p) o drop) o lift o vector_norm continuous
+          at (g x) [33]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_AT_COMPOSE),9,8,7,6,5,27,32;
+          ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+           at (g x)
+           ==> ((\x'. lift (vector_norm (f x' x) rpow p)) -->
+                lift (vector_norm (g x) rpow p))
+               sequentially)
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [34]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),9,8,7,6,5,27,33;
+          ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+           at (g x)
+           ==> ((\x'. lift (drop (lift (vector_norm (f x' x))) rpow p)) -->
+                lift (drop (lift (vector_norm (g x))) rpow p))
+               sequentially)
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [35]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [o_THM; LIFT_DROP]),9,8,7,6,5,27,34;
+          ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+           at (g x)
+           ==> ((\x'.
+                     ((lift o (\x. x rpow p) o drop) o
+                      lift o
+                      vector_norm)
+                     ((\n. f n x) x')) -->
+                ((lift o (\x. x rpow p) o drop) o lift o vector_norm)
+                (g x))
+               sequentially)
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [36]
+            by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM])),9,8,7,6,5,27,35;
+          ((\n. f n x) --> g x) sequentially
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [37]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o)
+     ((o) MP_TAC
+        (ISPEC
+           (parse_term
+              "(lift o (\\x. x rpow p) o  drop) o (lift o (norm:real^N->real))")))
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION)))),9,8,7,6,5,27,36;
+          (x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially)
+          ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+               lift (vector_norm (g x) rpow p))
+              sequentially [38]
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,27,37;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPEC (parse_term "x:real^M")))),9,8,7,6,5,4,27,38;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,4,26;
+      (!k'.
+           (\x. lift (vector_norm (f k' x) rpow p)) integrable_on
+           s DIFF k) /\
+      (\x. lift (vector_norm (h x) rpow p)) integrable_on s DIFF k /\
+      (!k' x.
+           x IN s DIFF k
+           ==> real_le
+               (vector_norm (lift (vector_norm (f k' x) rpow p)))
+               (drop (lift (vector_norm (h x) rpow p)))) /\
+      (!x.
+           x IN s DIFF k
+           ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+                lift (vector_norm (g x) rpow p))
+               sequentially) [39]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),9,8,7,6,5,4,10,17,18,25;
+      ((\k'.
+            integral (s DIFF k)
+            (\x. lift (vector_norm (f k' x) rpow p))) -->
+       integral (s DIFF k) (\x. lift (vector_norm (g x) rpow p)))
+      sequentially
+      ==> (\x. lift (vector_norm (g x) rpow p)) integrable_on s DIFF k
+      ==> g IN lspace s p /\
+          ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+           (real_of_num 0))
+          sequentially [40]
+      proof
+        assume ((\k'.
+                     integral (s DIFF k)
+                     (\x. lift (vector_norm (f k' x) rpow p))) -->
+                integral (s DIFF k)
+                (\x. lift (vector_norm (g x) rpow p)))
+               sequentially [41];
+        assume (\x. lift (vector_norm (g x) rpow p)) integrable_on
+               s DIFF k [42];
+        ((\k'.
+              integral (s DIFF k)
+              (\x. lift (vector_norm (f k' x) rpow p))) -->
+         integral (s DIFF k) (\x. lift (vector_norm (g x) rpow p)))
+        sequentially
+        ==> (\x. lift (vector_norm (g x) rpow p)) integrable_on
+            s DIFF k
+        ==> (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially)
+        ==> negligible k
+        ==> (!n x.
+                 x IN s
+                 ==> real_le (vector_norm (f n x)) (vector_norm (h x)))
+        ==> h measurable_on s /\
+            (\x. lift (vector_norm (h x) rpow p)) integrable_on s
+        ==> (!n.
+                 f n measurable_on s /\
+                 (\x. lift (vector_norm (f n x) rpow p)) integrable_on
+                 s)
+        ==> (!n. f n measurable_on s) [43]
+        proof
+          assume ((\k'.
+                       integral (s DIFF k)
+                       (\x. lift (vector_norm (f k' x) rpow p))) -->
+                  integral (s DIFF k)
+                  (\x. lift (vector_norm (g x) rpow p)))
+                 sequentially [44];
+          assume (\x. lift (vector_norm (g x) rpow p)) integrable_on
+                 s DIFF k [45];
+          assume !x.
+                     x IN s DIFF k
+                     ==> ((\n. f n x) --> g x) sequentially [46];
+          assume negligible k [47];
+          assume !n x.
+                     x IN s
+                     ==> real_le (vector_norm (f n x))
+                         (vector_norm (h x)) [48];
+          assume h measurable_on s /\
+                 (\x. lift (vector_norm (h x) rpow p)) integrable_on s [49];
+          assume !n.
+                     f n measurable_on s /\
+                     (\x. lift (vector_norm (f n x) rpow p)) integrable_on
+                     s [50];
+        qed
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),9,50,49,48,47,46,45,44;
+        !n. f n measurable_on s [51]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM])),9,8,7,6,5,4,42,41,43;
+        (!n. f n measurable_on s) /\
+        negligible k /\
+        (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially) [52]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,4,42,41,51;
+        ?k.
+            (!n. f n measurable_on s) /\
+            negligible k /\
+            (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially) [53]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "k:real^M->bool")),9,8,7,6,5,4,42,41,52;
+        ?f k.
+            (!n. f n measurable_on s) /\
+            negligible k /\
+            (!x. x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially) [54]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "f:num->real^M->real^N")),9,8,7,6,5,4,42,41,53;
+        g measurable_on s [55]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MEASURABLE_ON_LIMIT),9,8,7,6,5,4,42,41,54;
+        s DIFF k DIFF s UNION s DIFF (s DIFF k) SUBSET k [56]
+          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""] (SET_TAC []),9,8,7,6,4,41;
+        negligible (s DIFF k DIFF s UNION s DIFF (s DIFF k)) [57]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] NEGLIGIBLE_SUBSET)))),9,8,7,6,5,4,41,56;
+        (\x. lift (vector_norm (g x) rpow p)) integrable_on s [58] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC
+     (MATCH_MP
+        (REWRITE_RULE [TAUT (parse_term "a ==> b ==> c <=> b ==> a ==> c")]
+           INTEGRABLE_SPIKE_SET)))),9,8,7,6,5,4,42,41,57;
+        g measurable_on s /\
+        (\x. lift (vector_norm (g x) rpow p)) integrable_on s [59]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,42,41,55,58;
+        g IN lspace s p [60]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [lspace; IN_ELIM_THM]),9,8,7,6,5,4,42,41,59;
+        g IN lspace s p
+        ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+             (real_of_num 0))
+            sequentially [61]
+        proof
+          assume g IN lspace s p [62];
+          !x.
+              x IN s DIFF k
+              ==> real_le (vector_norm (g x)) (vector_norm (h x)) [63]
+          proof
+            let x be real^M;
+            x IN s DIFF k
+            ==> real_le (vector_norm (g x)) (vector_norm (h x)) [64]
+            proof
+              assume x IN s DIFF k [65];
+              x IN s /\ ~(x IN k)
+              ==> g IN lspace s p
+              ==> ((\k'.
+                        integral (s DIFF k)
+                        (\x. lift (vector_norm (f k' x) rpow p))) -->
+                   integral (s DIFF k)
+                   (\x. lift (vector_norm (g x) rpow p)))
+                  sequentially
+              ==> (\x. lift (vector_norm (g x) rpow p)) integrable_on
+                  s DIFF k
+              ==> (!x.
+                       x IN s /\ ~(x IN k)
+                       ==> ((\n. f n x) --> g x) sequentially)
+              ==> (!x'.
+                       (\x'.
+                            real_le (vector_norm (f x' x))
+                            (vector_norm (h x)))
+                       x') [66]
+              proof
+                assume x IN s /\ ~(x IN k) [67];
+                assume g IN lspace s p [68];
+                assume ((\k'.
+                             integral (s DIFF k)
+                             (\x. lift (vector_norm (f k' x) rpow p))) -->
+                        integral (s DIFF k)
+                        (\x. lift (vector_norm (g x) rpow p)))
+                       sequentially [69];
+                assume (\x. lift (vector_norm (g x) rpow p)) integrable_on
+                       s DIFF k [70];
+                assume !x.
+                           x IN s /\ ~(x IN k)
+                           ==> ((\n. f n x) --> g x) sequentially [71];
+              qed
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [])),9,8,7,6,5,71,70,69,68,67;
+              !x'.
+                  (\x'.
+                       real_le (vector_norm (f x' x))
+                       (vector_norm (h x)))
+                  x' [72]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [IN_DIFF]))),9,8,7,6,5,4,42,41,62,65,66;
+              eventually
+              (\x'. real_le (vector_norm (f x' x)) (vector_norm (h x)))
+              sequentially [73]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALWAYS_EVENTUALLY),9,8,7,6,5,4,42,41,62,65,72;
+              ~trivial_limit sequentially /\
+              ((\n. f n x) --> g x) sequentially /\
+              eventually
+              (\x'.
+                   real_le (vector_norm ((\n. f n x) x'))
+                   (vector_norm (h x)))
+              sequentially [74]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TRIVIAL_LIMIT_SEQUENTIALLY])),9,8,7,6,5,4,42,41,62,65,73;
+              ?f.
+                  ~trivial_limit sequentially /\
+                  (f --> g x) sequentially /\
+                  eventually
+                  (\x'.
+                       real_le (vector_norm (f x')) (vector_norm (h x)))
+                  sequentially [75]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "\\n. (f:num->real^M->real^N) n x")),9,8,7,6,5,4,42,41,62,65,74;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (ISPEC (parse_term "sequentially") LIM_NORM_UBOUND)),9,8,7,6,5,4,42,41,62,65,75;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,42,41,62,64;
+          (!x.
+               x IN s DIFF k
+               ==> real_le (vector_norm (g x)) (vector_norm (h x)))
+          ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+               (real_of_num 0))
+              sequentially [76]
+          proof
+            assume !x.
+                       x IN s DIFF k
+                       ==> real_le (vector_norm (g x))
+                           (vector_norm (h x)) [77];
+            !k'.
+                (\x.
+                     lift
+                     (vector_norm (vector_sub (f k' x) (g x)) rpow p)) integrable_on
+                s DIFF k [78]
+            proof
+              let k be num;
+              (\x. vector_sub (f k x) (g x)) IN lspace s p [79]
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [LSPACE_SUB; REAL_LT_IMP_LE; ETA_AX]),9,8,7,6,5,4,42,41,62,77;
+              (\x.
+                   lift (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
+              s
+              ==> (\x.
+                       lift
+                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
+                  s DIFF (k :real^M->bool) [80]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_SPIKE_SET),9,8,7,6,5,4,42,41,62,77,15;
+              (\x.
+                   lift
+                   (vector_norm ((\x. vector_sub (f k x) (g x)) x) rpow
+                    p)) integrable_on
+              s
+              ==> (\x.
+                       lift
+                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
+                  s DIFF (k :real^M->bool) [81]
+                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),9,8,7,6,5,4,42,41,62,77,80;
+              (\x. vector_sub (f k x) (g x)) IN lspace s p
+              ==> (\x.
+                       lift
+                       (vector_norm (vector_sub (f k x) (g x)) rpow p)) integrable_on
+                  s DIFF (k :real^M->bool) [82]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (MATCH_MP LSPACE_IMP_INTEGRABLE))),9,8,7,6,5,4,42,41,62,77,81;
+            qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "(\\x. (f:num->real^M->real^N) k x - g x) IN lspace s p")
+  MP_TAC),9,8,7,6,5,4,42,41,62,77,79,82;
+            (\x.
+                 real_abs (real_of_num 2) rpow p %
+                 lift (vector_norm (h x) rpow p)) integrable_on
+            s DIFF k [83]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRABLE_CMUL),9,8,7,6,5,4,42,41,62,77,17;
+            (\x. lift (vector_norm ((real_of_num 2) % h x) rpow p)) integrable_on
+            s DIFF k [84]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_MUL; RPOW_MUL; LIFT_CMUL]),9,8,7,6,5,4,42,41,62,77,83;
+            !k' x.
+                x IN s DIFF k
+                ==> real_le
+                    (vector_norm
+                    (lift
+                    (vector_norm (vector_sub (f k' x) (g x)) rpow p)))
+                    (drop
+                    (lift (vector_norm ((real_of_num 2) % h x) rpow p))) [85]
+            proof
+              let k be num;
+              let x be real^M;
+              ~((x:real^M) IN (k:real^M->bool))
+              ==> (x:real^M) IN (s:real^M->bool)
+              ==> (real_le:real->real->bool)
+                  ((vector_norm:real^1->real)
+                  ((lift:real->real^1)
+                  ((vector_norm:real^N->real)
+                   ((vector_sub:real^N->real^N->real^N)
+                    ((f:num->real^M->real^N) (k:num) (x:real^M))
+                   ((g:real^M->real^N) (x:real^M))) rpow
+                   (p:real))))
+                  ((drop:real^1->real)
+                  ((lift:real->real^1)
+                  ((vector_norm:real^N->real)
+                   (((real_of_num:num->real) 2) %
+                    (h:real^M->real^N) (x:real^M)) rpow
+                   (p:real)))) [86]
+              proof
+                assume ~(x IN (k :real^M->bool)) [87];
+                assume x IN s [88];
+                real_le (vector_norm (f k x)) (vector_norm (h x)) /\
+                real_le (vector_norm (g x)) (vector_norm (h x)) [89]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [IN_DIFF]),9,8,7,6,5,4,42,41,62,77,88,87;
+                real_le (vector_norm (vector_sub (f k x) (g x)))
+                (vector_norm ((real_of_num 2) % h x)) [90]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (NORM_ARITH
+     (parse_term
+        "norm(x:real^N) <= norm(z) /\\ norm(y) <= norm z\n         ==> norm(x - y) <= norm(&2 % z:real^N)"))),9,8,7,6,5,4,42,41,62,77,88,87,89;
+                real_le (real_of_num 0)
+                (vector_norm (vector_sub (f k x) (g x))) /\
+                real_le (vector_norm (vector_sub (f k x) (g x)))
+                (vector_norm ((real_of_num 2) % h x)) /\
+                real_le (real_of_num 0) p [91]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_POS_LE; REAL_LT_IMP_LE]),9,8,7,6,5,4,42,41,62,77,88,87,90;
+                real_le (vector_norm (vector_sub (f k x) (g x)) rpow p)
+                (vector_norm ((real_of_num 2) % h x) rpow p) [92]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RPOW_LE2),9,8,7,6,5,4,42,41,62,77,88,87,91;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NORM_LIFT; REAL_ABS_RPOW; REAL_ABS_NORM; LIFT_DROP]),9,8,7,6,5,4,42,41,62,77,88,87,92;
+              (x:real^M) IN (s:real^M->bool) /\
+              ~((x:real^M) IN (k:real^M->bool))
+              ==> (real_le:real->real->bool)
+                  ((vector_norm:real^1->real)
+                  ((lift:real->real^1)
+                  ((vector_norm:real^N->real)
+                   ((vector_sub:real^N->real^N->real^N)
+                    ((f:num->real^M->real^N) (k:num) (x:real^M))
+                   ((g:real^M->real^N) (x:real^M))) rpow
+                   (p:real))))
+                  ((drop:real^1->real)
+                  ((lift:real->real^1)
+                  ((vector_norm:real^N->real)
+                   (((real_of_num:num->real) 2) %
+                    (h:real^M->real^N) (x:real^M)) rpow
+                   (p:real)))) [93]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,42,41,62,77,86;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_DIFF]),9,8,7,6,5,4,42,41,62,77,93;
+            !x.
+                x IN s DIFF k
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [94]
+            proof
+              let x be real^M;
+              x IN s DIFF k
+              ==> ((\k.
+                        lift
+                        (vector_norm (vector_sub (f k x) (g x)) rpow p)) -->
+                   vec 0)
+                  sequentially [95]
+              proof
+                assume x IN s DIFF k [96];
+                drop ((lift o (vector_norm :real^N->real)) (vec 0)) =
+                (real_of_num 0)
+                ==> real_le (real_of_num 0) p [97]
+                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),9,8,7,6,5,42,41,62,77,96;
+                (\k. k rpow p) real_continuous
+                atreal
+                (drop ((lift o (vector_norm :real^N->real)) (vec 0))) [98]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW),9,8,7,6,5,42,41,62,77,96,97;
+                lift o (\k. k rpow p) o drop continuous
+                at
+                (lift
+                (drop ((lift o (vector_norm :real^N->real)) (vec 0)))) [99]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL]),9,8,7,6,5,42,41,62,77,96,98;
+                lift o (\k. k rpow p) o drop continuous
+                at ((lift o (vector_norm :real^N->real)) (vec 0)) [100]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM LIFT_DROP]),9,8,7,6,5,42,41,62,77,96,99;
+                lift o (vector_norm :real^N->real) continuous
+                at (vec 0) /\
+                lift o (\k. k rpow p) o drop continuous
+                at ((lift o (vector_norm :real^N->real)) (vec 0)) [101]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTINUOUS_AT_LIFT_NORM]),9,8,7,6,5,42,41,62,77,96,100;
+                (lift o (\k. k rpow p) o drop) o
+                lift o
+                (vector_norm :real^N->real) continuous
+                at (vec 0) [102]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC CONTINUOUS_AT_COMPOSE),9,8,7,6,5,42,41,62,77,96,101;
+                ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+                 at (vec 0 :real^N)
+                 ==> ((\x'.
+                           lift
+                           (vector_norm (vector_sub (f x' x) (g x)) rpow
+                            p)) -->
+                      vec 0)
+                     sequentially)
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [103]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),9,8,7,6,5,42,41,62,77,96,102;
+                ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+                 at (vec 0 :real^N)
+                 ==> ((\x'.
+                           lift
+                           (drop
+                            (lift
+                            (vector_norm (vector_sub (f x' x) (g x)))) rpow
+                            p)) -->
+                      lift
+                      (drop (lift (vector_norm (vec 0 :real^N))) rpow
+                       p))
+                     sequentially)
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [104]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [NORM_0; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_DROP; LIFT_NUM]),9,8,7,6,5,42,41,62,77,96,103;
+                ((lift o (\x. x rpow p) o drop) o lift o vector_norm continuous
+                 at (vec 0 :real^N)
+                 ==> ((\x'.
+                           ((lift o (\x. x rpow p) o drop) o
+                            lift o
+                            vector_norm)
+                           ((\x'. vector_sub ((\n. f n x) x') (g x))
+                           x')) -->
+                      ((lift o (\x. x rpow p) o drop) o
+                       lift o
+                       vector_norm)
+                      (vec 0 :real^N))
+                     sequentially)
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [105]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM])),9,8,7,6,5,42,41,62,77,96,104;
+                ((\x'. vector_sub ((\n. f n x) x') (g x)) --> vec 0)
+                sequentially
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [106]
+                  by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o)
+     ((o) MP_TAC
+        (ISPEC
+           (parse_term
+              "(lift o (\\x. x rpow p) o  drop) o (lift o (norm:real^N->real))")))
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION))))),9,8,7,6,5,42,41,62,77,96,105;
+                ((\n. f n x) --> g x) sequentially
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [107]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC LAND_CONV [LIM_NULL]),9,8,7,6,5,42,41,62,77,96,106;
+                (x IN s DIFF k ==> ((\n. f n x) --> g x) sequentially)
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [108]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),9,8,7,6,5,42,41,62,77,96,107;
+                (!x.
+                     x IN s DIFF k
+                     ==> ((\n. f n x) --> g x) sequentially)
+                ==> ((\k.
+                          lift
+                          (vector_norm (vector_sub (f k x) (g x)) rpow
+                           p)) -->
+                     vec 0)
+                    sequentially [109]
+                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC (SPEC (parse_term "x:real^M")))),9,8,7,6,5,42,41,62,77,96,108;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (UNDISCH_TAC
+  (parse_term
+     "!x. x IN s DIFF k\n            ==> ((\\n. (f:num->real^M->real^N) n x) --> g x) sequentially")),9,8,7,6,5,4,42,41,62,77,96,109;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),9,8,7,6,5,4,42,41,62,77,95;
+            (!k'.
+                 (\x.
+                      lift
+                      (vector_norm (vector_sub (f k' x) (g x)) rpow p)) integrable_on
+                 s DIFF k) /\
+            (\x. lift (vector_norm ((real_of_num 2) % h x) rpow p)) integrable_on
+            s DIFF k /\
+            (!k' x.
+                 x IN s DIFF k
+                 ==> real_le
+                     (vector_norm
+                     (lift
+                     (vector_norm (vector_sub (f k' x) (g x)) rpow p)))
+                     (drop
+                     (lift
+                     (vector_norm ((real_of_num 2) % h x) rpow p)))) /\
+            (!x.
+                 x IN s DIFF k
+                 ==> ((\k.
+                           lift
+                           (vector_norm (vector_sub (f k x) (g x)) rpow
+                            p)) -->
+                      vec 0)
+                     sequentially) [110]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),9,8,7,6,5,4,42,41,62,77,78,84,85,94;
+            drop (vec 0) = (real_of_num 0)
+            ==> real_le (real_of_num 0) p [111]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REAL_ARITH_TAC),9,8,7,6,5,4,42,41,62,77;
+            drop (vec 0) = (real_of_num 0)
+            ==> real_le (real_of_num 0) (real_inv p) [112]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REAL_LE_INV_EQ]),9,8,7,6,5,4,42,41,62,77,111;
+            (\x. x rpow real_inv p) real_continuous
+            atreal (drop (vec 0)) [113]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC REAL_CONTINUOUS_AT_RPOW),9,8,7,6,5,4,42,41,62,77,112;
+            lift o (\x. x rpow real_inv p) o drop continuous
+            at (lift (drop (vec 0))) [114]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [GSYM REAL_CONTINUOUS_CONTINUOUS_ATREAL]),9,8,7,6,5,4,42,41,62,77,113;
+            lift o (\x. x rpow real_inv p) o drop continuous at (vec 0) [115]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (GEN_REWRITE_TAC ((o) RAND_CONV RAND_CONV) [GSYM LIFT_DROP]),9,8,7,6,5,4,42,41,62,77,114;
+            !k'.
+                (\x.
+                     (\x.
+                          vector_sub
+                          ((\x.
+                                lift
+                                (drop
+                                 (integral (s DIFF k)
+                                 (\x'.
+                                      lift
+                                      (vector_norm
+                                       (vector_sub (f x x') (g x')) rpow
+                                       p))) rpow
+                                 real_inv p))
+                          x)
+                          ((\x.
+                                lift
+                                (drop
+                                 (integral s
+                                 (\x'.
+                                      lift
+                                      (vector_norm
+                                       (vector_sub (f x x') (g x')) rpow
+                                       p))) rpow
+                                 real_inv p))
+                          x))
+                     x =
+                     vec 0)
+                k' [116]
+            proof
+              let k be num;
+              (integral:(real^M->bool)->(real^M->real^1)->real^1)
+              ((s:real^M->bool) DIFF (k:real^M->bool))
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real))) =
+              (integral:(real^M->bool)->(real^M->real^1)->real^1)
+              (s:real^M->bool)
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real))) [117]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC INTEGRAL_SPIKE_SET),9,8,7,6,5,4,42,41,62,77,57;
+              (drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               ((s:real^M->bool) DIFF (k:real^M->bool))
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real)))) =
+              (drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               (s:real^M->bool)
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real)))) [118]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,117;
+              ((rpow):real->real->real)
+              ((drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               ((s:real^M->bool) DIFF (k:real^M->bool))
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real))))) =
+              ((rpow):real->real->real)
+              ((drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               (s:real^M->bool)
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real))))) [119]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,118;
+              (drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               ((s:real^M->bool) DIFF (k:real^M->bool))
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real)))) rpow
+              (real_inv:real->real) (p:real) =
+              (drop:real^1->real)
+              ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+               (s:real^M->bool)
+              (\(x:real^M).
+                   (lift:real->real^1)
+                   ((vector_norm:real^N->real)
+                    ((vector_sub:real^N->real^N->real^N)
+                     ((f:num->real^M->real^N) (k:num) (x:real^M))
+                    ((g:real^M->real^N) (x:real^M))) rpow
+                    (p:real)))) rpow
+              (real_inv:real->real) (p:real) [120]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_THM_TAC),9,8,7,6,5,4,42,41,62,77,119;
+              (lift:real->real^1)
+              ((drop:real^1->real)
+               ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+                ((s:real^M->bool) DIFF (k:real^M->bool))
+               (\(x:real^M).
+                    (lift:real->real^1)
+                    ((vector_norm:real^N->real)
+                     ((vector_sub:real^N->real^N->real^N)
+                      ((f:num->real^M->real^N) (k:num) (x:real^M))
+                     ((g:real^M->real^N) (x:real^M))) rpow
+                     (p:real)))) rpow
+               (real_inv:real->real) (p:real)) =
+              (lift:real->real^1)
+              ((drop:real^1->real)
+               ((integral:(real^M->bool)->(real^M->real^1)->real^1)
+                (s:real^M->bool)
+               (\(x:real^M).
+                    (lift:real->real^1)
+                    ((vector_norm:real^N->real)
+                     ((vector_sub:real^N->real^N->real^N)
+                      ((f:num->real^M->real^N) (k:num) (x:real^M))
+                     ((g:real^M->real^N) (x:real^M))) rpow
+                     (p:real)))) rpow
+               (real_inv:real->real) (p:real)) [121]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (AP_TERM_TAC),9,8,7,6,5,4,42,41,62,77,120;
+            qed
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [VECTOR_SUB_EQ])),9,8,7,6,5,4,42,41,62,77,121;
+            !x.
+                (\x.
+                     (\x.
+                          vector_sub
+                          ((\x.
+                                lift
+                                (drop
+                                 (integral (s DIFF k)
+                                 (\x'.
+                                      lift
+                                      (vector_norm
+                                       (vector_sub (f x x') (g x')) rpow
+                                       p))) rpow
+                                 real_inv p))
+                          x)
+                          ((\x.
+                                lift
+                                (drop
+                                 (integral s
+                                 (\x'.
+                                      lift
+                                      (vector_norm
+                                       (vector_sub (f x x') (g x')) rpow
+                                       p))) rpow
+                                 real_inv p))
+                          x))
+                     x =
+                     vec 0)
+                x [122]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "k:num"))),9,8,7,6,5,4,42,41,62,77,116;
+            eventually
+            (\x.
+                 (\x.
+                      vector_sub
+                      ((\x.
+                            lift
+                            (drop
+                             (integral (s DIFF k)
+                             (\x'.
+                                  lift
+                                  (vector_norm
+                                   (vector_sub (f x x') (g x')) rpow
+                                   p))) rpow
+                             real_inv p))
+                      x)
+                      ((\x.
+                            lift
+                            (drop
+                             (integral s
+                             (\x'.
+                                  lift
+                                  (vector_norm
+                                   (vector_sub (f x x') (g x')) rpow
+                                   p))) rpow
+                             real_inv p))
+                      x))
+                 x =
+                 vec 0)
+            sequentially [123]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALWAYS_EVENTUALLY)),9,8,7,6,5,4,42,41,62,77,122;
+            ((\x.
+                  vector_sub
+                  ((\x.
+                        lift
+                        (drop
+                         (integral (s DIFF k)
+                         (\x'.
+                              lift
+                              (vector_norm (vector_sub (f x x') (g x')) rpow
+                               p))) rpow
+                         real_inv p))
+                  x)
+                  ((\x.
+                        lift
+                        (drop
+                         (integral s
+                         (\x'.
+                              lift
+                              (vector_norm (vector_sub (f x x') (g x')) rpow
+                               p))) rpow
+                         real_inv p))
+                  x)) -->
+             vec 0)
+            sequentially [124]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC LIM_EVENTUALLY)),9,8,7,6,5,4,42,41,62,77,123;
+            ((\x.
+                  lift
+                  (drop
+                   (integral (s DIFF k)
+                   (\x'.
+                        lift
+                        (vector_norm (vector_sub (f x x') (g x')) rpow
+                         p))) rpow
+                   real_inv p)) -->
+             vec 0)
+            sequentially
+            ==> ((\x.
+                      lift
+                      (drop
+                       (integral s
+                       (\x'.
+                            lift
+                            (vector_norm (vector_sub (f x x') (g x')) rpow
+                             p))) rpow
+                       real_inv p)) -->
+                 vec 0)
+                sequentially [125]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ] LIM_TRANSFORM)),9,8,7,6,5,4,42,41,62,77,124;
+            (lift o (\x. x rpow real_inv p) o drop continuous
+             at (vec 0)
+             ==> ((\x.
+                       lift
+                       (drop
+                        (integral (s DIFF k)
+                        (\x'.
+                             lift
+                             (vector_norm (vector_sub (f x x') (g x')) rpow
+                              p))) rpow
+                        real_inv p)) -->
+                  vec 0)
+                 sequentially)
+            ==> ((\x.
+                      lift
+                      (drop
+                       (integral s
+                       (\x'.
+                            lift
+                            (vector_norm (vector_sub (f x x') (g x')) rpow
+                             p))) rpow
+                       real_inv p)) -->
+                 vec 0)
+                sequentially [126]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),9,8,7,6,5,4,42,41,62,77,115,125;
+            (lift o (\x. x rpow real_inv p) o drop continuous
+             at (vec 0)
+             ==> ((\x.
+                       lift
+                       (drop
+                        (integral (s DIFF k)
+                        (\x'.
+                             lift
+                             (vector_norm (vector_sub (f x x') (g x')) rpow
+                              p))) rpow
+                        real_inv p)) -->
+                  lift
+                  (if real_inv p = (real_of_num 0)
+                   then (real_of_num 1)
+                   else (real_of_num 0)))
+                 sequentially)
+            ==> ((\x.
+                      lift
+                      (drop
+                       (integral s
+                       (\x'.
+                            lift
+                            (vector_norm (vector_sub (f x x') (g x')) rpow
+                             p))) rpow
+                       real_inv p)) -->
+                 vec 0)
+                sequentially [127]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [REAL_INV_EQ_0; REAL_LT_IMP_NZ; LIFT_NUM]),9,8,7,6,5,4,42,41,62,77,126;
+            (lift o (\x. x rpow real_inv p) o drop continuous
+             at (vec 0)
+             ==> ((\x.
+                       (lift o (\x. x rpow real_inv p) o drop)
+                       ((\k'.
+                             integral (s DIFF k)
+                             (\x.
+                                  lift
+                                  (vector_norm
+                                   (vector_sub (f k' x) (g x)) rpow
+                                   p)))
+                       x)) -->
+                  (lift o (\x. x rpow real_inv p) o drop) (vec 0))
+                 sequentially)
+            ==> ((\x.
+                      lift
+                      (drop
+                       (integral s
+                       (\x'.
+                            lift
+                            (vector_norm (vector_sub (f x x') (g x')) rpow
+                             p))) rpow
+                       real_inv p)) -->
+                 vec 0)
+                sequentially [128]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [o_THM; DROP_VEC; RPOW_ZERO; REAL_LT_IMP_NZ; LIFT_NUM])),9,8,7,6,5,4,42,41,62,77,127;
+            ((\k'.
+                  integral (s DIFF k)
+                  (\x.
+                       lift
+                       (vector_norm (vector_sub (f k' x) (g x)) rpow p))) -->
+             vec 0)
+            sequentially
+            ==> ((\x.
+                      lift
+                      (drop
+                       (integral s
+                       (\x'.
+                            lift
+                            (vector_norm (vector_sub (f x x') (g x')) rpow
+                             p))) rpow
+                       real_inv p)) -->
+                 vec 0)
+                sequentially [129]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (ISPEC (parse_term "lift o (\\x. x rpow inv p) o  drop")))
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ_ALT] LIM_CONTINUOUS_FUNCTION)))),9,8,7,6,5,4,42,41,62,77,128;
+            ((\k'.
+                  integral (s DIFF k)
+                  (\x.
+                       lift
+                       (vector_norm (vector_sub (f k' x) (g x)) rpow p))) -->
+             integral (s DIFF k) (\x. vec 0))
+            sequentially
+            ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+                 (real_of_num 0))
+                sequentially [130]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [INTEGRAL_0; TENDSTO_REAL; lnorm; o_DEF; LIFT_DROP; LIFT_NUM]),9,8,7,6,5,4,42,41,62,77,129;
+            (\x. (vec 0 :real^1)) integrable_on s DIFF k /\
+            ((\k'.
+                  integral (s DIFF k)
+                  (\x.
+                       lift
+                       (vector_norm (vector_sub (f k' x) (g x)) rpow p))) -->
+             integral (s DIFF k) (\x. (vec 0 :real^1)))
+            sequentially
+            ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+                 (real_of_num 0))
+                sequentially [131]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN ((o) MP_TAC CONJUNCT2)),9,8,7,6,5,4,42,41,62,77,130;
+            ((!k'.
+                  (\x.
+                       lift
+                       (vector_norm (vector_sub (f k' x) (g x)) rpow p)) integrable_on
+                  s DIFF k) /\
+             (\x. lift (vector_norm ((real_of_num 2) % h x) rpow p)) integrable_on
+             s DIFF k /\
+             (!k' x.
+                  x IN s DIFF k
+                  ==> real_le
+                      (vector_norm
+                      (lift
+                      (vector_norm (vector_sub (f k' x) (g x)) rpow p)))
+                      (drop
+                      (lift
+                      (vector_norm ((real_of_num 2) % h x) rpow p)))) /\
+             (!x.
+                  x IN s DIFF k
+                  ==> ((\k.
+                            lift
+                            (vector_norm (vector_sub (f k x) (g x)) rpow
+                             p)) -->
+                       (vec 0 :real^1))
+                      sequentially)
+             ==> (\x. (vec 0 :real^1)) integrable_on s DIFF k /\
+                 ((\k'.
+                       integral (s DIFF k)
+                       (\x.
+                            lift
+                            (vector_norm (vector_sub (f k' x) (g x)) rpow
+                             p))) -->
+                  integral (s DIFF k) (\x. (vec 0 :real^1)))
+                 sequentially)
+            ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+                 (real_of_num 0))
+                sequentially [132]
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),9,8,7,6,5,4,42,41,62,77,110,131;
+            ((!k'.
+                  (\n x.
+                       lift
+                       (vector_norm (vector_sub (f n x) (g x)) rpow p))
+                  k' integrable_on
+                  s DIFF k) /\
+             (\x. lift (vector_norm ((real_of_num 2) % h x) rpow p)) integrable_on
+             s DIFF k /\
+             (!k' x.
+                  x IN s DIFF k
+                  ==> real_le
+                      (vector_norm
+                      ((\n x.
+                            lift
+                            (vector_norm (vector_sub (f n x) (g x)) rpow
+                             p))
+                       k'
+                      x))
+                      (drop
+                      ((\x.
+                            lift
+                            (vector_norm ((real_of_num 2) % h x) rpow
+                             p))
+                      x))) /\
+             (!x.
+                  x IN s DIFF k
+                  ==> ((\k.
+                            (\n x.
+                                 lift
+                                 (vector_norm
+                                  (vector_sub (f n x) (g x)) rpow
+                                  p))
+                            k
+                            x) -->
+                       (\x. (vec 0 :real^1)) x)
+                      sequentially)
+             ==> (\x. (vec 0 :real^1)) integrable_on s DIFF k /\
+                 ((\k'.
+                       integral (s DIFF k)
+                       ((\n x.
+                             lift
+                             (vector_norm (vector_sub (f n x) (g x)) rpow
+                              p))
+                       k')) -->
+                  integral (s DIFF k) (\x. (vec 0 :real^1)))
+                 sequentially)
+            ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+                 (real_of_num 0))
+                sequentially [133]
+              by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),9,8,7,6,5,4,42,41,62,77,132;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term
+        "\\n x. lift(norm((f:num->real^M->real^N) n x - g x) rpow p)";
+     parse_term "(\\x. vec 0):real^M->real^1";
+     parse_term "\\x. lift(norm(&2 % (h:real^M->real^N) x) rpow p)";
+     parse_term "s DIFF k:real^M->bool"] DOMINATED_CONVERGENCE)),9,8,7,6,5,4,42,41,62,77,133;
+        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!x. x IN s DIFF k\n        ==> norm((g:real^M->real^N) x) <= norm((h:real^M->real^N) x)")
+  ASSUME_TAC),9,8,7,6,5,4,42,41,62,63,76;
+        g IN lspace s p /\
+        (g IN lspace s p
+         ==> ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+              (real_of_num 0))
+             sequentially) [134]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),9,8,7,6,5,4,42,41,60,61;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC (TAUT (parse_term "a /\\ (a ==> b) ==> a /\\ b"))),9,8,7,6,5,4,42,41,134;
+      (\x. lift (vector_norm (g x) rpow p)) integrable_on s DIFF k /\
+      ((\k'.
+            integral (s DIFF k)
+            (\x. lift (vector_norm (f k' x) rpow p))) -->
+       integral (s DIFF k) (\x. lift (vector_norm (g x) rpow p)))
+      sequentially
+      ==> g IN lspace s p /\
+          ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+           (real_of_num 0))
+          sequentially [135]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),9,8,7,6,5,4,40;
+      ((!k'.
+            (\x. lift (vector_norm (f k' x) rpow p)) integrable_on
+            s DIFF k) /\
+       (\x. lift (vector_norm (h x) rpow p)) integrable_on s DIFF k /\
+       (!k' x.
+            x IN s DIFF k
+            ==> real_le
+                (vector_norm (lift (vector_norm (f k' x) rpow p)))
+                (drop (lift (vector_norm (h x) rpow p)))) /\
+       (!x.
+            x IN s DIFF k
+            ==> ((\k. lift (vector_norm (f k x) rpow p)) -->
+                 lift (vector_norm (g x) rpow p))
+                sequentially)
+       ==> (\x. lift (vector_norm (g x) rpow p)) integrable_on s DIFF k /\
+           ((\k'.
+                 integral (s DIFF k)
+                 (\x. lift (vector_norm (f k' x) rpow p))) -->
+            integral (s DIFF k) (\x. lift (vector_norm (g x) rpow p)))
+           sequentially)
+      ==> g IN lspace s p /\
+          ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+           (real_of_num 0))
+          sequentially [136]
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),9,8,7,6,5,4,39,135;
+      ((!k'.
+            (\n x. lift (vector_norm (f n x) rpow p)) k' integrable_on
+            s DIFF k) /\
+       (\x. lift (vector_norm (h x) rpow p)) integrable_on s DIFF k /\
+       (!k' x.
+            x IN s DIFF k
+            ==> real_le
+                (vector_norm
+                ((\n x. lift (vector_norm (f n x) rpow p)) k' x))
+                (drop ((\x. lift (vector_norm (h x) rpow p)) x))) /\
+       (!x.
+            x IN s DIFF k
+            ==> ((\k. (\n x. lift (vector_norm (f n x) rpow p)) k x) -->
+                 (\x. lift (vector_norm (g x) rpow p)) x)
+                sequentially)
+       ==> (\x. lift (vector_norm (g x) rpow p)) integrable_on s DIFF k /\
+           ((\k'.
+                 integral (s DIFF k)
+                 ((\n x. lift (vector_norm (f n x) rpow p)) k')) -->
+            integral (s DIFF k) (\x. lift (vector_norm (g x) rpow p)))
+           sequentially)
+      ==> g IN lspace s p /\
+          ((\n. lnorm s p (\x. vector_sub (f n x) (g x))) --->
+           (real_of_num 0))
+          sequentially [137]
+        by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [])),9,8,7,6,5,4,136;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "\\n x. lift(norm((f:num->real^M->real^N) n x) rpow p)";
+     parse_term "\\x. lift(norm((g:real^M->real^N) x) rpow p)";
+     parse_term "\\x. lift(norm((h:real^M->real^N) x) rpow p)";
+     parse_term "s DIFF k:real^M->bool"] DOMINATED_CONVERGENCE)),9,8,7,6,5,4,137;
+  qed by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
 (* ------------------------------------------------------------------------- *)
 (* Approximation of functions in L_p by bounded ones and continuous ones,    *)
 (* and (for bounded domain sets) by purely polynomial ones.                  *)
 (* ------------------------------------------------------------------------- *)
 
-let LSPACE_APPROXIMATE_BOUNDED = prove
+let LSPACE_APPROXIMATE_BOUNDED = Miz3_inline.prove
  (`!f:real^M->real^N s p e.
         &0 < p /\ measurable s /\ f IN lspace s p /\ &0 < e
         ==> ?g. g IN lspace s p /\
                 bounded (IMAGE g s) /\
                 lnorm s p (\x. f x - g x) < e`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL
-   [`(\n x. (lambda i. max (--(&n)) (min (&n) ((f:real^M->real^N)(x)$i))))
+  ("@binding:Multivariate/lpspaces.ml:1486:4:LSPACE_APPROXIMATE_BOUNDED:0", {miz|!(f:real^M->real^N) s p e. (&0 < p /\ measurable s /\ f IN lspace s p /\ &0 < e
+==> (exists g.
+         g IN lspace s p /\
+         bounded (IMAGE g s) /\
+         lnorm s p (\x. f x - g x) < e))
+proof
+  let f be real^M->real^N;
+  let s be real^M->bool;
+  let p e be real;
+  assume &0 < p /\ measurable s /\ f IN lspace s p /\ &0 < e [hyp];
+  forall n x.
+      x IN s
+      ==> (norm :real^N->real) (lambda i. max (-- &n) (min (&n) (f x$i))) <=
+          (norm :real^N->real) (f x) [branch]
+  proof
+    let n be num;
+    let x be real^M;
+    assume x IN s [hyp2];
+    forall i.
+        1 <= i /\ i <= dimindex (:N)
+        ==> abs (((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)$i) <=
+            abs (f x$i) [sufficient4] by (SIMP_TAC [LAMBDA_BETA] THEN REAL_ARITH_TAC), hyp, hyp2;
+  qed by MATCH_MP_TAC NORM_LE_COMPONENTWISE, sufficient4;
+  forall x.
+      x IN s DIFF {}
+      ==> ((\n. lambda i. max (-- &n) (min (&n) (f x$i))) --> f x)
+          sequentially [branch2]
+  proof
+    let x be real^M;
+    x IN s
+    ==> ((\n. lambda i. max (-- &n) (min (&n) (f x$i))) --> f x)
+        sequentially [sufficient5]
+    proof
+      assume x IN s [hyp3];
+      now [sufficient10]
+        let N be num;
+        thus sup (IMAGE (\i. abs (f x$i)) (1..dimindex (:N))) <= &N
+        ==> (forall n'.
+                 N <= n' ==> (lambda i. max (-- &n') (min (&n') (f x$i))) = f x)
+        proof
+          (forall x'. 1 <= x' /\ x' <= dimindex (:N) ==> abs (f x$x') <= &N)
+          ==> (forall n'.
+                   N <= n'
+                   ==> (forall i.
+                            1 <= i /\ i <= dimindex (:N)
+                            ==> max (-- &n') (min (&n') (f x$i)) = f x$i)) [sufficient12]
+          proof
+            assume forall x'. 1 <= x' /\ x' <= dimindex (:N) ==> abs (f x$x') <= &N [hyp4];
+            now [sufficient13]
+              let n be num;
+              thus N <= n
+              ==> (forall i.
+                       1 <= i /\ i <= dimindex (:N)
+                       ==> max (-- &n) (min (&n) (f x$i)) = f x$i)
+              proof
+                assume N <= n [hyp5];
+                let i be num;
+                assume 1 <= i /\ i <= dimindex (:N) [hyp6];
+                abs (f x$i) <= &n [sufficient14] by ASM_MESON_TAC [REAL_OF_NUM_LE; REAL_LE_TRANS], hyp, hyp3, hyp4, hyp5, hyp6;
+              qed by MATCH_MP_TAC
+                (REAL_ARITH `abs(x) <= n ==> max (--n) (min n x) = x`), sufficient14;
+            end;
+          qed by X_GEN_TAC `n:num`, hyp, hyp3, hyp4, sufficient13;
+          (forall x'.
+               x' IN IMAGE (\i. abs (f x$i)) (1..dimindex (:N)) ==> x' <= &N)
+          ==> (forall n'.
+                   N <= n' ==> (lambda i. max (-- &n') (min (&n') (f x$i))) = f x) [sufficient11] by SIMP_TAC [FORALL_IN_IMAGE; IN_NUMSEG; CART_EQ; LAMBDA_BETA], hyp, hyp3, sufficient12;
+        qed by SIMP_TAC
+          [REAL_SUP_LE_FINITE;
+          FINITE_NUMSEG;
+          NUMSEG_EMPTY;
+          NOT_LT;
+          DIMINDEX_GE_1;
+          FINITE_IMAGE;
+          IMAGE_EQ_EMPTY], hyp, hyp3, sufficient11;
+      end;
+      forall n.
+          sup (IMAGE (\i. abs (f x$i)) (1..dimindex (:N))) <= &n
+          ==> (forall n'.
+                   n <= n'
+                   ==> (lambda i. max (-- &n') (min (&n') (f x$i))) = f x) [sufficient9] by X_GEN_TAC `N:num`, hyp, hyp3, sufficient10;
+      (exists n. sup (IMAGE (\i. abs (f x$i)) (1..dimindex (:N))) <= &n)
+      ==> (exists N.
+               forall n.
+                   N <= n
+                   ==> (lambda i. max (-- &n) (min (&n) (f x$i))) = f x) [sufficient8] by MATCH_MP_TAC MONO_EXISTS, sufficient9;
+      exists N.
+          forall n.
+              N <= n ==> (lambda i. max (-- &n) (min (&n) (f x$i))) = f x [sufficient7] by MP_TAC
+        (ISPEC
+           `sup(IMAGE (\i. abs((f:real^M->real^N) x$i)) (1..dimindex(:N)))`
+           REAL_ARCH_SIMPLE), hyp, hyp3, sufficient8;
+      eventually
+      (\x'. (\n. lambda i. max (-- &n) (min (&n) (f x$i))) x' = f x)
+      sequentially [sufficient6] by REWRITE_TAC [EVENTUALLY_SEQUENTIALLY], sufficient7;
+    qed by MATCH_MP_TAC LIM_EVENTUALLY, sufficient6;
+  qed by REWRITE_TAC [DIFF_EMPTY], sufficient5;
+  forall n.
+      (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+      (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [branch3]
+  proof
+    let n be num;
+    (\x.
+         lambda i.
+             max (--(vec n :real^N)$i)
+             (((lambda i. min (f x$i) ((vec n :real^N)$i)) :real^N)$i)) =
+    (\x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) [sufficient25] by (SIMP_TAC
+      [FUN_EQ_THM; CART_EQ; LAMBDA_BETA; VEC_COMPONENT; VECTOR_NEG_COMPONENT] THEN REAL_ARITH_TAC), hyp;
+    (\x.
+         lambda i.
+             max (--(vec n :real^N)$i)
+             (((lambda i. min (f x$i) ((vec n :real^N)$i)) :real^N)$i)) IN
+    (lspace s p :(real^M->real^N)->bool)
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace s p :(real^M->real^N)->bool) [sufficient24] by MATCH_MP_TAC (MESON [] `x = y ==> x IN s ==> y IN s`), sufficient25;
+    (&0 < p
+     ==> (\x.
+              lambda i.
+                  max ((\x. --(vec n :real^N)) x$i)
+                  ((\x.
+                        ((lambda i. min (f x$i) ((vec n :real^N)$i)) :real^N))
+                   x$
+                   i)) IN
+         (lspace s p :(real^M->real^N)->bool))
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace s p :(real^M->real^N)->bool) [sufficient23] by ASM_REWRITE_TAC [], hyp, sufficient24;
+    (\x. --(vec :num->real^N) n) IN
+    (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p /\
+    (\x. lambda i. min (f x$i) ((vec :num->real^N) n$i)) IN
+    (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient22] by DISCH_THEN
+      ((o) MP_TAC
+         (MATCH_MP
+            (REWRITE_RULE
+               [TAUT `a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`]
+               LSPACE_MAX))), hyp, sufficient23;
+    (measurable s
+     ==> (\x. --(vec :num->real^N) n) IN
+         (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p)
+    ==> (\x. lambda i. min (f x$i) ((vec :num->real^N) n$i)) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient21] by ASM_REWRITE_TAC [IMP_IMP], hyp, sufficient22;
+    (\x. lambda i. min (f x$i) ((vec :num->real^N) n$i)) IN
+    (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient20] by MP_TAC
+      (ISPECL
+         [`s:real^M->bool`;
+         `p:real`;
+         `--vec n:real^N`] LSPACE_CONST), hyp, sufficient21;
+    (&0 < p
+     ==> (\x. lambda i. min (f x$i) ((\x. (vec :num->real^N) n) x$i)) IN
+         (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p)
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient19] by ASM_REWRITE_TAC [], hyp, sufficient20;
+    f IN (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p /\
+    (\x. vec n) IN
+    (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient18] by DISCH_THEN
+      ((o) MP_TAC
+         (MATCH_MP
+            (REWRITE_RULE
+               [TAUT `a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`]
+               LSPACE_MIN))), hyp, sufficient19;
+    f IN (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. vec n) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient17] by REWRITE_TAC [IMP_IMP], sufficient18;
+    (\x. vec n) IN
+    (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient16] by MATCH_MP_TAC, sufficient17, hyp;
+    (measurable s
+     ==> (\x. vec n) IN
+         (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p)
+    ==> (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+        (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [sufficient15] by ASM_REWRITE_TAC [], hyp, sufficient16;
+  qed by MP_TAC
+    (ISPECL
+       [`s:real^M->bool`;
+       `p:real`;
+       `vec n:real^N`] LSPACE_CONST), hyp, sufficient15;
+  (forall n.
+       (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+       (lspace s p :(real^M->real^N)->bool)) /\
+  ((\n. lnorm s p (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x)) --->
+   &0)
+  sequentially
+  ==> (exists g.
+           g IN (lspace s p :(real^M->real^N)->bool) /\
+           bounded (IMAGE g s) /\
+           lnorm s p (\x. f x - g x) < e) [branch4]
+  proof
+    now [sufficient26]
+      assume forall n.
+          (\x. lambda i. max (-- &n) (min (&n) (f x$i))) IN
+          (lspace :(real^M->bool)->real->(real^M->real^N)->bool) s p [hyp7];
+      thus ((\n. lnorm s p (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x)) --->
+       &0)
+      sequentially
+      ==> (exists g.
+               g IN lspace s p /\
+               bounded (IMAGE g s) /\
+               lnorm s p (\x. f x - g x) < e)
+      proof
+        now [sufficient30]
+          let n be num;
+          thus (n <= n
+           ==> abs
+               (lnorm s p (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x) -
+                &0) <
+               e)
+          ==> (exists g.
+                   g IN lspace s p /\
+                   bounded (IMAGE g s) /\
+                   lnorm s p (\x. f x - g x) < e)
+          proof
+            abs (lnorm s p (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x)) <
+            e
+            ==> (exists g.
+                     g IN lspace s p /\
+                     bounded (IMAGE g s) /\
+                     lnorm s p (\x. f x - g x) < e) [sufficient31]
+            proof
+              assume abs (lnorm s p (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x)) <
+              e [hyp8];
+              take \x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N);
+              (bounded :(real^N->bool)->bool)
+              (IMAGE (\x. lambda i. max (-- &n) (min (&n) (f x$i))) s) /\
+              lnorm s p (\x. f x - (lambda i. max (-- &n) (min (&n) (f x$i)))) < e [sufficient32]
+              proof
+                thus (bounded :(real^N->bool)->bool)
+                (IMAGE (\x. lambda i. max (-- &n) (min (&n) (f x$i))) s)
+                proof
+                  exists a.
+                      forall x.
+                          x IN s
+                          ==> (norm :real^N->real)
+                              (lambda i. max (-- &n) (min (&n) (f x$i))) <=
+                              a [sufficient34]
+                  proof
+                    take &(dimindex (:N)) * &n;
+                    let x be real^M;
+                    assume x IN s [hyp9];
+                    FINITE (1..dimindex (:N)) /\
+                    (forall x'.
+                         x' IN 1..dimindex (:N)
+                         ==> (\i.
+                                  abs
+                                  (((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)$i))
+                             x' <=
+                             &n) [sufficient38] by (SIMP_TAC [FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA] THEN REAL_ARITH_TAC), hyp, hyp7, hyp8, hyp9;
+                    sum (1..dimindex (:N))
+                    (\i. abs (((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)$i)) <=
+                    &(CARD (1..dimindex (:N))) * &n [sufficient37] by MATCH_MP_TAC SUM_BOUND, sufficient38;
+                    sum (1..dimindex (:N))
+                    (\i. abs (((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)$i)) <=
+                    &(dimindex (:N)) * &n [sufficient36] by GEN_REWRITE_TAC ((o) ((o) RAND_CONV LAND_CONV) RAND_CONV)
+                      [GSYM CARD_NUMSEG_1], hyp, hyp7, hyp8, hyp9, sufficient37;
+                    norm ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) <=
+                    sum (1..dimindex (:N))
+                    (\i. abs (((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)$i))
+                    ==> norm ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) <=
+                        &(dimindex (:N)) * &n [sufficient35] by MATCH_MP_TAC (REWRITE_RULE [IMP_CONJ_ALT] REAL_LE_TRANS), sufficient36;
+                  qed by W ((o) ((o) ((o) MP_TAC (PART_MATCH lhand NORM_LE_L1)) lhand) snd), hyp, hyp7, hyp8, hyp9, sufficient35;
+                qed by REWRITE_TAC [bounded; FORALL_IN_IMAGE], sufficient34;
+                thus lnorm s p (\x. f x - (lambda i. max (-- &n) (min (&n) (f x$i)))) < e
+                proof
+                  abs (lnorm s p (\x. f x - (lambda i. max (-- &n) (min (&n) (f x$i))))) <
+                  e [sufficient33] by (ONCE_REWRITE_TAC [GSYM LNORM_NEG] THEN ASM_REWRITE_TAC [VECTOR_NEG_SUB]), hyp, hyp7, hyp8;
+                qed by MATCH_MP_TAC (REAL_ARITH `abs(x) < e ==> x < e`), sufficient33;
+              end;
+            qed by ASM_REWRITE_TAC [], hyp, hyp7, hyp8, sufficient32;
+          qed by REWRITE_TAC [LE_REFL; REAL_SUB_RZERO], sufficient31;
+        end;
+        (exists N.
+             forall n.
+                 N <= n
+                 ==> abs
+                     (lnorm s p
+                      (\x. (lambda i. max (-- &n) (min (&n) (f x$i))) - f x) -
+                      &0) <
+                     e)
+        ==> (exists g.
+                 g IN lspace s p /\
+                 bounded (IMAGE g s) /\
+                 lnorm s p (\x. f x - g x) < e) [sufficient29] by DISCH_THEN
+          (X_CHOOSE_THEN `n:num`
+             ((o) MP_TAC (SPEC `n:num`))), hyp, hyp7, sufficient30;
+        (&0 < e
+         ==> (exists N.
+                  forall n.
+                      N <= n
+                      ==> abs
+                          (lnorm s p
+                           (\x.
+                                (lambda i. max (-- &n) (min (&n) (f x$i))) -
+                                f x) -
+                           &0) <
+                          e))
+        ==> (exists g.
+                 g IN lspace s p /\
+                 bounded (IMAGE g s) /\
+                 lnorm s p (\x. f x - g x) < e) [sufficient28] by ASM_REWRITE_TAC [], hyp, hyp7, sufficient29;
+        (forall e.
+             &0 < e
+             ==> (exists N.
+                      forall n.
+                          N <= n
+                          ==> abs
+                              (lnorm s p
+                               (\x.
+                                    (lambda i. max (-- &n) (min (&n) (f x$i))) -
+                                    f x) -
+                               &0) <
+                              e))
+        ==> (exists g.
+                 g IN lspace s p /\
+                 bounded (IMAGE g s) /\
+                 lnorm s p (\x. f x - g x) < e) [sufficient27] by DISCH_THEN ((o) MP_TAC (SPEC `e:real`)), hyp, hyp7, sufficient28;
+      qed by REWRITE_TAC [REALLIM_SEQUENTIALLY], sufficient27;
+    end;
+  qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), hyp, sufficient26;
+  (forall n x.
+       x IN s
+       ==> norm ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) <=
+           norm (f x)) /\
+  (forall x.
+       x IN s DIFF {}
+       ==> ((\n. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) -->
+            f x)
+           sequentially) /\
+  (forall n.
+       (\x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) IN
+       lspace s p) /\
+  ((forall n.
+        (\x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) IN
+        lspace s p) /\
+   ((\n.
+         lnorm s p
+         (\x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) - f x)) --->
+    &0)
+   sequentially
+   ==> (exists g.
+            g IN lspace s p /\
+            bounded (IMAGE g s) /\
+            lnorm s p (\x. f x - g x) < e)) [sufficient3] by REPEAT CONJ_TAC, hyp, branch, branch2, branch3, branch4;
+  ((forall n.
+        (\x. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) IN
+        lspace s p) /\
+   (forall n x.
+        x IN s
+        ==> norm ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) <=
+            norm (f x)) /\
+   (forall x.
+        x IN s DIFF {}
+        ==> ((\n. ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N)) -->
+             f x)
+            sequentially)
+   ==> ((\n.
+             lnorm s p
+             (\x.
+                  ((lambda i. max (-- &n) (min (&n) (f x$i))) :real^N) -
+                  f x)) --->
+        &0)
+       sequentially)
+  ==> (exists g.
+           g IN lspace s p /\
+           bounded (IMAGE g s) /\
+           lnorm s p (\x. f x - g x) < e) [sufficient2] by MATCH_MP_TAC
+    (TAUT
+       `b /\ c /\ a /\ (a /\ d ==> e)
+      ==> (a /\ b /\ c ==> d) ==> e`), sufficient3;
+  (&0 < p /\
+   (forall n.
+        (\n x. lambda i. max (-- &n) (min (&n) (f x$i))) n IN
+        (lspace s p :(real^M->real^N)->bool)) /\
+   f IN (lspace s p :(real^M->real^N)->bool) /\
+   (forall n x.
+        x IN s
+        ==> (norm :real^N->real)
+            ((\n x. lambda i. max (-- &n) (min (&n) (f x$i))) n x) <=
+            (norm :real^N->real) (f x)) /\
+   negligible ({} :real^M->bool) /\
+   (forall x.
+        x IN s DIFF ({} :real^M->bool)
+        ==> ((\n. (\n x. lambda i. max (-- &n) (min (&n) (f x$i))) n x) -->
+             f x)
+            sequentially)
+   ==> f IN (lspace s p :(real^M->real^N)->bool) /\
+       ((\n.
+             lnorm s p
+             (\x.
+                  (\n x. lambda i. max (-- &n) (min (&n) (f x$i))) n x -
+                  f x)) --->
+        &0)
+       sequentially)
+  ==> (exists g.
+           g IN (lspace s p :(real^M->real^N)->bool) /\
+           bounded (IMAGE g s) /\
+           lnorm s p (\x. f x - g x) < e) [sufficient] by ASM_REWRITE_TAC [NEGLIGIBLE_EMPTY], hyp, sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`(\n x. (lambda i. max (--(&n)) (min (&n) ((f:real^M->real^N)(x)$i))))
      :num->real^M->real^N`;
-    `f:real^M->real^N`;
-    `f:real^M->real^N`;
-    `s:real^M->bool`; `p:real`; `{}:real^M->bool`]
-        LSPACE_DOMINATED_CONVERGENCE) THEN
-  ASM_REWRITE_TAC[NEGLIGIBLE_EMPTY] THEN
-  MATCH_MP_TAC(TAUT
-   `b /\ c /\ a /\ (a /\ d ==> e)
-    ==> (a /\ b /\ c ==> d) ==> e`) THEN
-  REPEAT CONJ_TAC THENL
-   [REPEAT STRIP_TAC THEN MATCH_MP_TAC NORM_LE_COMPONENTWISE THEN
-    SIMP_TAC[LAMBDA_BETA] THEN REAL_ARITH_TAC;
-    X_GEN_TAC `x:real^M` THEN REWRITE_TAC[DIFF_EMPTY] THEN DISCH_TAC THEN
-    MATCH_MP_TAC LIM_EVENTUALLY THEN REWRITE_TAC[EVENTUALLY_SEQUENTIALLY] THEN
-    MP_TAC(ISPEC
-      `sup(IMAGE (\i. abs((f:real^M->real^N) x$i)) (1..dimindex(:N)))`
-      REAL_ARCH_SIMPLE) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `N:num` THEN
-    SIMP_TAC[REAL_SUP_LE_FINITE; FINITE_NUMSEG; NUMSEG_EMPTY;
-             NOT_LT; DIMINDEX_GE_1; FINITE_IMAGE; IMAGE_EQ_EMPTY] THEN
-    SIMP_TAC[FORALL_IN_IMAGE; IN_NUMSEG; CART_EQ; LAMBDA_BETA] THEN
-    DISCH_TAC THEN X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    X_GEN_TAC `i:num` THEN STRIP_TAC THEN
-    MATCH_MP_TAC(REAL_ARITH
-     `abs(x) <= n ==> max (--n) (min n x) = x`) THEN
-    ASM_MESON_TAC[REAL_OF_NUM_LE; REAL_LE_TRANS];
-    X_GEN_TAC `n:num` THEN
-    MP_TAC(ISPECL
-     [`s:real^M->bool`; `p:real`; `vec n:real^N`] LSPACE_CONST) THEN
-    ASM_REWRITE_TAC[] THEN
-    UNDISCH_TAC `(f:real^M->real^N) IN lspace s p` THEN
-    REWRITE_TAC[IMP_IMP] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP (REWRITE_RULE
-     [TAUT `a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`] LSPACE_MIN)) THEN
-    ASM_REWRITE_TAC[] THEN
-    MP_TAC(ISPECL
-     [`s:real^M->bool`; `p:real`; `--vec n:real^N`] LSPACE_CONST) THEN
-    ASM_REWRITE_TAC[IMP_IMP] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP (REWRITE_RULE
-     [TAUT `a /\ b /\ c ==> d <=> a /\ b ==> c ==> d`] LSPACE_MAX)) THEN
-    ASM_REWRITE_TAC[] THEN
-    MATCH_MP_TAC(MESON[] `x = y ==> x IN s ==> y IN s`) THEN
-    SIMP_TAC[FUN_EQ_THM; CART_EQ; LAMBDA_BETA; VEC_COMPONENT;
-             VECTOR_NEG_COMPONENT] THEN REAL_ARITH_TAC;
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    REWRITE_TAC[REALLIM_SEQUENTIALLY] THEN
-    DISCH_THEN(MP_TAC o SPEC `e:real`) THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(X_CHOOSE_THEN `n:num` (MP_TAC o SPEC `n:num`)) THEN
-    REWRITE_TAC[LE_REFL; REAL_SUB_RZERO] THEN DISCH_TAC THEN
-    EXISTS_TAC
-     `(\x. (lambda i. max (-- &n) (min (&n) ((f:real^M->real^N) x$i))))
-      :real^M->real^N` THEN
-    ASM_REWRITE_TAC[] THEN CONJ_TAC THENL
-     [REWRITE_TAC[bounded; FORALL_IN_IMAGE] THEN
-      EXISTS_TAC `&(dimindex(:N)) * &n` THEN
-      X_GEN_TAC `x:real^M` THEN DISCH_TAC THEN
-      W(MP_TAC o PART_MATCH lhand NORM_LE_L1 o lhand o snd) THEN
-      MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] REAL_LE_TRANS) THEN
-      GEN_REWRITE_TAC
-        (RAND_CONV o LAND_CONV o RAND_CONV) [GSYM CARD_NUMSEG_1] THEN
-      MATCH_MP_TAC SUM_BOUND THEN
-      SIMP_TAC[FINITE_NUMSEG; IN_NUMSEG; LAMBDA_BETA] THEN REAL_ARITH_TAC;
-      MATCH_MP_TAC(REAL_ARITH `abs(x) < e ==> x < e`) THEN
-      ONCE_REWRITE_TAC[GSYM LNORM_NEG] THEN
-      ASM_REWRITE_TAC[VECTOR_NEG_SUB]]]);;
+     `f:real^M->real^N`;
+     `f:real^M->real^N`;
+     `s:real^M->bool`;
+     `p:real`;
+     `{}:real^M->bool`] LSPACE_DOMINATED_CONVERGENCE), hyp, sufficient;
+|miz}));;
 
-let LSPACE_APPROXIMATE_CONTINUOUS =  prove
+let LSPACE_APPROXIMATE_CONTINUOUS =  Miz3_inline.prove
  (`!f:real^M->real^N s p e.
         &1 <= p /\ measurable s /\ f IN lspace s p /\ &0 < e
         ==> ?g. g continuous_on (:real^M) /\
                 g IN lspace s p /\
                 lnorm s p (\x. f x - g x) < e`,
-  REPEAT STRIP_TAC THEN
-  FIRST_ASSUM(ASSUME_TAC o MATCH_MP (REAL_ARITH `&1 <= p ==> &0 < p`)) THEN
-  MP_TAC(ISPECL [`f:real^M->real^N`; `s:real^M->bool`; `p:real`; `e / &2`]
-        LSPACE_APPROXIMATE_BOUNDED) THEN
-  ASM_REWRITE_TAC[REAL_HALF] THEN
-  DISCH_THEN(X_CHOOSE_THEN `h:real^M->real^N` STRIP_ASSUME_TAC) THEN
-  FIRST_X_ASSUM(MP_TAC o GEN_REWRITE_RULE I [BOUNDED_POS]) THEN
-  REWRITE_TAC[FORALL_IN_IMAGE] THEN
-  DISCH_THEN(X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC) THEN
-  SUBGOAL_THEN
-   `?k g. negligible k /\
-          (!n. g n continuous_on (:real^M)) /\
-          (!n x. x IN s ==> norm(g n x:real^N) <= norm(B % vec 1:real^N)) /\
-          (!x. x IN (s DIFF k)  ==> ((\n. g n x) --> h x) sequentially)`
-  STRIP_ASSUME_TAC THENL
-   [SUBGOAL_THEN `(h:real^M->real^N) measurable_on s` MP_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[lspace; IN_ELIM_THM]) THEN ASM_REWRITE_TAC[];
-      ALL_TAC] THEN
-    REWRITE_TAC[measurable_on] THEN MATCH_MP_TAC MONO_EXISTS THEN
-    X_GEN_TAC `k:real^M->bool` THEN
-    DISCH_THEN(X_CHOOSE_THEN `g:num->real^M->real^N` STRIP_ASSUME_TAC) THEN
-    EXISTS_TAC `(\n x. lambda i. max (--B) (min B (((g n x):real^N)$i))):
-                num->real^M->real^N` THEN
-    ASM_REWRITE_TAC[] THEN REPEAT CONJ_TAC THENL
-     [X_GEN_TAC `n:num` THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `n:num`) THEN
-      MP_TAC(ISPECL [`(:real^M)`; `(lambda i. B):real^N`]
-                CONTINUOUS_ON_CONST) THEN
-      REWRITE_TAC[IMP_IMP] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP CONTINUOUS_ON_MIN) THEN
-      MP_TAC(ISPECL [`(:real^M)`; `(lambda i. --B):real^N`]
-                CONTINUOUS_ON_CONST) THEN
-      REWRITE_TAC[IMP_IMP] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP CONTINUOUS_ON_MAX) THEN
-      MATCH_MP_TAC EQ_IMP THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-      SIMP_TAC[FUN_EQ_THM; CART_EQ; LAMBDA_BETA];
-      REPEAT STRIP_TAC THEN MATCH_MP_TAC NORM_LE_COMPONENTWISE THEN
-      SIMP_TAC[LAMBDA_BETA; VEC_COMPONENT; VECTOR_MUL_COMPONENT] THEN
-      REAL_ARITH_TAC;
-      X_GEN_TAC `x:real^M` THEN REWRITE_TAC[IN_DIFF] THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `x:real^M`) THEN ASM_REWRITE_TAC[] THEN
-      REWRITE_TAC[LIM_SEQUENTIALLY] THEN
-      MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `ee:real` THEN
-      MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `N:num` THEN
-      MATCH_MP_TAC MONO_FORALL THEN X_GEN_TAC `n:num` THEN
-      MATCH_MP_TAC MONO_IMP THEN REWRITE_TAC[] THEN
-      MATCH_MP_TAC(NORM_ARITH
-       `norm(c - a:real^N) <= norm(b - a)
-        ==> dist(b,a) < ee ==> dist(c,a) < ee`) THEN
-      MATCH_MP_TAC NORM_LE_COMPONENTWISE THEN
-      SIMP_TAC[LAMBDA_BETA; VECTOR_SUB_COMPONENT] THEN
-      X_GEN_TAC `k:num` THEN STRIP_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `x:real^M`) THEN ASM_REWRITE_TAC[] THEN
-      DISCH_THEN(MP_TAC o MATCH_MP NORM_BOUND_COMPONENT_LE) THEN
-      DISCH_THEN(MP_TAC o SPEC `k:num`) THEN ASM_REWRITE_TAC[] THEN
-      REAL_ARITH_TAC];
-    ALL_TAC] THEN
-  SUBGOAL_THEN `!n. ((g:num->real^M->real^N) n) IN lspace s p` ASSUME_TAC THENL
-   [X_GEN_TAC `n:num` THEN
-    MATCH_MP_TAC(INST_TYPE [`:N`,`:P`] LSPACE_BOUNDED_MEASURABLE) THEN
-    EXISTS_TAC `(\x. B % vec 1):real^M->real^N` THEN
-    ASM_SIMP_TAC[LSPACE_CONST] THEN
-    ONCE_REWRITE_TAC[GSYM MEASURABLE_ON_UNIV] THEN
-    MATCH_MP_TAC(REWRITE_RULE[lebesgue_measurable; indicator]
-        MEASURABLE_ON_RESTRICT) THEN
-    ASM_SIMP_TAC[CONTINUOUS_IMP_MEASURABLE_ON; ETA_AX] THEN
-    MATCH_MP_TAC INTEGRABLE_IMP_MEASURABLE THEN
-    ASM_REWRITE_TAC[GSYM MEASURABLE_INTEGRABLE];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`g:num->real^M->real^N`; `h:real^M->real^N`;
-    `(\x. B % vec 1):real^M->real^N`;
-    `s:real^M->bool`; `p:real`; `k:real^M->bool`]
-        LSPACE_DOMINATED_CONVERGENCE) THEN
-  ASM_SIMP_TAC[LSPACE_CONST] THEN
-  REWRITE_TAC[REALLIM_SEQUENTIALLY; REAL_SUB_RZERO] THEN
-  DISCH_THEN(MP_TAC o SPEC `e / &2`) THEN ASM_REWRITE_TAC[REAL_HALF] THEN
-  DISCH_THEN(X_CHOOSE_THEN `n:num` (MP_TAC o SPEC `n:num`)) THEN
-  REWRITE_TAC[LE_REFL] THEN DISCH_TAC THEN
-  EXISTS_TAC `(g:num->real^M->real^N) n` THEN
-  ASM_REWRITE_TAC[] THEN
-  SUBGOAL_THEN
-   `(\x. f x - (g:num->real^M->real^N) n x) =
-    (\x. (f x - h x) + --(g n x - h x))`
-  SUBST1_TAC THENL [SIMP_TAC[FUN_EQ_THM] THEN VECTOR_ARITH_TAC; ALL_TAC] THEN
-  W(MP_TAC o PART_MATCH (lhand o rand) LNORM_TRIANGLE o lhand o snd) THEN
-  ASM_SIMP_TAC[LSPACE_SUB; ETA_AX; REAL_LT_IMP_LE; LSPACE_NEG] THEN
-  MATCH_MP_TAC(REAL_ARITH
-   `y < e / &2 /\ z < e / &2 ==> x <= y + z ==> x < e`) THEN
-  ASM_SIMP_TAC[LNORM_NEG; REAL_ARITH `abs x < e ==> x < e`]);;
+  ("@binding:Multivariate/lpspaces.ml:1561:4:LSPACE_APPROXIMATE_CONTINUOUS:0", {miz|!(f:real^M->real^N) s p e. (&1 <= p /\ measurable s /\ f IN lspace s p /\ &0 < e
+==> (exists g.
+         g continuous_on (:real^M) /\
+         g IN lspace s p /\
+         lnorm s p (\x. f x - g x) < e))
+proof
+  let f be real^M->real^N;
+  let s be real^M->bool;
+  let p e be real;
+  assume &1 <= p /\ measurable s /\ f IN lspace s p /\ &0 < e [hyp];
+  &1 <= p [part] by MESON_TAC, hyp;
+  measurable s [part2] by MESON_TAC, hyp;
+  f IN lspace s p [part3] by MESON_TAC, hyp;
+  &0 < e [part4] by MESON_TAC, hyp;
+  &0 < p [fact] by (FIRST_ASSUM
+    ((o) ASSUME_TAC (MATCH_MP (REAL_ARITH `&1 <= p ==> &0 < p`))) THEN FIRST_ASSUM ACCEPT_TAC), part, part2, part3, part4;
+  now [sufficient3]
+    let h be real^M->real^N;
+    assume h IN lspace s p [hyp2];
+    assume bounded (IMAGE h s) [hyp3];
+    assume lnorm s p (\x. f x - h x) < e / &2 [hyp4];
+    thus exists g.
+        g continuous_on (:real^M) /\
+        g IN lspace s p /\
+        lnorm s p (\x. f x - g x) < e
+    proof
+      now [sufficient6]
+        let B be real;
+        assume &0 < B [hyp5];
+        assume forall x. x IN s ==> norm (h x) <= B [hyp6];
+        thus exists g.
+            g continuous_on (:real^M) /\
+            g IN lspace s p /\
+            lnorm s p (\x. f x - g x) < e
+        proof
+          exists k g.
+              negligible k /\
+              (forall n. g n continuous_on (:real^M)) /\
+              (forall n x. x IN s ==> norm (g n x) <= norm (B % (vec 1 :real^N))) /\
+              (forall x. x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially) [first]
+          proof
+            h measurable_on s [first2]
+            proof
+              now [sufficient7]
+                assume f measurable_on s /\ (\x. lift (norm (f x) rpow p)) integrable_on s [hyp7];
+                assume h measurable_on s /\ (\x. lift (norm (h x) rpow p)) integrable_on s [hyp8];
+                thus h measurable_on s by ASM_REWRITE_TAC [], part, part2, hyp7, part4, fact, hyp8, hyp4, hyp5, hyp6;
+              end;
+            qed by RULE_ASSUM_TAC (REWRITE_RULE [lspace; IN_ELIM_THM]), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, sufficient7;
+            h measurable_on s
+            ==> (exists k g.
+                     negligible k /\
+                     (forall n. g n continuous_on (:real^M)) /\
+                     (forall n x.
+                          x IN s ==> norm (g n x) <= norm (B % (vec 1 :real^N))) /\
+                     (forall x.
+                          x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially)) [second]
+            proof
+              forall k.
+                  (exists g.
+                       negligible k /\
+                       (forall n. g n continuous_on (:real^M)) /\
+                       (forall x.
+                            ~(x IN k)
+                            ==> ((\n. g n x) --> (if x IN s then h x else vec 0))
+                                sequentially))
+                  ==> (exists g.
+                           negligible k /\
+                           (forall n. g n continuous_on (:real^M)) /\
+                           (forall n x.
+                                x IN s ==> norm (g n x) <= norm (B % (vec 1 :real^N))) /\
+                           (forall x.
+                                x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially)) [sufficient9]
+              proof
+                let k be real^M->bool;
+                now [sufficient10]
+                  let g be num->real^M->real^N;
+                  assume negligible k [hyp9];
+                  assume forall n. g n continuous_on (:real^M) [hyp10];
+                  assume forall x.
+                      ~(x IN k)
+                      ==> ((\n. g n x) --> (if x IN s then h x else vec 0)) sequentially [hyp11];
+                  thus exists g.
+                      negligible k /\
+                      (forall n. g n continuous_on (:real^M)) /\
+                      (forall n x. x IN s ==> norm (g n x) <= norm (B % (vec 1 :real^N))) /\
+                      (forall x. x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially)
+                  proof
+                    take \n x. ((lambda i. max (--B) (min B (g n x$i))) :real^N);
+                    forall n.
+                        (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                        (:real^M) [branch]
+                    proof
+                      let n be num;
+                      g n continuous_on (:real^M) [fact2] by SPEC `n:num`, hyp10;
+                      ((continuous_on) :(real^M->real^N)->(real^M->bool)->bool)
+                      (\x.
+                           lambda i.
+                               max ((\x. ((lambda i. --B) :real^N)) x$i)
+                               ((\x.
+                                     ((lambda i. min (((lambda i. B) :real^N)$i) (g n x$i)) :real^N))
+                                x$
+                                i)) =
+                      ((continuous_on) :(real^M->real^N)->(real^M->bool)->bool)
+                      (\x. lambda i. max (--B) (min B (g n x$i))) [sufficient20] by (AP_TERM_TAC THEN SIMP_TAC [FUN_EQ_THM; CART_EQ; LAMBDA_BETA]), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11;
+                      (\x.
+                           ((lambda i.
+                                 max ((\x. ((lambda i. --B) :real^N)) x$i)
+                                 ((\x.
+                                       ((lambda i. min (((lambda i. B) :real^N)$i) (g n x$i)) :real^N))
+                                  x$
+                                  i)) :real^N)) continuous_on
+                      (:real^M) <=>
+                      (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                      (:real^M) [sufficient19] by AP_THM_TAC, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11, sufficient20;
+                      (\x.
+                           ((lambda i.
+                                 max ((\x. ((lambda i. --B) :real^N)) x$i)
+                                 ((\x.
+                                       ((lambda i. min (((lambda i. B) :real^N)$i) (g n x$i)) :real^N))
+                                  x$
+                                  i)) :real^N)) continuous_on
+                      (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient18] by MATCH_MP_TAC EQ_IMP, sufficient19;
+                      (\x. ((lambda i. --B) :real^N)) continuous_on (:real^M) /\
+                      (\x. ((lambda i. min (((lambda i. B) :real^N)$i) (g n x$i)) :real^N)) continuous_on
+                      (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient17] by DISCH_THEN ((o) MP_TAC (MATCH_MP CONTINUOUS_ON_MAX)), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11, sufficient18;
+                      (\x. ((lambda i. --B) :real^N)) continuous_on (:real^M)
+                      ==> (\x.
+                               ((lambda i. min ((\x. ((lambda i. B) :real^N)) x$i) (g n x$i)) :real^N)) continuous_on
+                          (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient16] by REWRITE_TAC [IMP_IMP], sufficient17;
+                      (\x.
+                           ((lambda i. min ((\x. ((lambda i. B) :real^N)) x$i) (g n x$i)) :real^N)) continuous_on
+                      (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient15] by MP_TAC
+                        (ISPECL [`(:real^M)`; `(lambda i. --B):real^N`]
+                           CONTINUOUS_ON_CONST), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11, sufficient16;
+                      (\x. ((lambda i. B) :real^N)) continuous_on (:real^M) /\
+                      g n continuous_on (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient14] by DISCH_THEN ((o) MP_TAC (MATCH_MP CONTINUOUS_ON_MIN)), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11, sufficient15;
+                      (\x. ((lambda i. B) :real^N)) continuous_on (:real^M)
+                      ==> g n continuous_on (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient13] by REWRITE_TAC [IMP_IMP], sufficient14;
+                      g n continuous_on (:real^M)
+                      ==> (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                          (:real^M) [sufficient12] by MP_TAC
+                        (ISPECL [`(:real^M)`; `(lambda i. B):real^N`]
+                           CONTINUOUS_ON_CONST), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp11, sufficient13;
+                    qed by MATCH_MP_TAC, sufficient12, fact2;
+                    forall n x.
+                        x IN s
+                        ==> (norm :real^N->real) (lambda i. max (--B) (min B (g n x$i))) <=
+                            (norm :real^N->real) (B % vec 1) [branch2]
+                    proof
+                      let n be num;
+                      let x be real^M;
+                      assume x IN s [hyp12];
+                      forall i.
+                          1 <= i /\ i <= dimindex (:N)
+                          ==> abs (((lambda i. max (--B) (min B (g n x$i))) :real^N)$i) <=
+                              abs ((B % (vec 1 :real^N))$i) [sufficient21] by (SIMP_TAC [LAMBDA_BETA; VEC_COMPONENT; VECTOR_MUL_COMPONENT] THEN REAL_ARITH_TAC), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, hyp11, hyp12;
+                    qed by MATCH_MP_TAC NORM_LE_COMPONENTWISE, sufficient21;
+                    forall x.
+                        x IN s DIFF k
+                        ==> ((\n. lambda i. max (--B) (min B (g n x$i))) --> h x)
+                            sequentially [branch3]
+                    proof
+                      let x be real^M;
+                      x IN s /\ ~(x IN k)
+                      ==> ((\n. lambda i. max (--B) (min B (g n x$i))) --> h x) sequentially [sufficient22]
+                      proof
+                        assume x IN s /\ ~(x IN k) [hyp13];
+                        x IN s [part5] by MESON_TAC, hyp13;
+                        ~(x IN k) [part6] by MESON_TAC, hyp13;
+                        ~(x IN k)
+                        ==> ((\n. g n x) --> (if x IN s then h x else vec 0)) sequentially [fact3] by SPEC `x:real^M`, hyp11;
+                        now [sufficient27]
+                          let ee be real;
+                          thus (&0 < ee ==> (exists N. forall n. N <= n ==> dist (g n x,h x) < ee))
+                          ==> &0 < ee
+                          ==> (exists N.
+                                   forall n.
+                                       N <= n
+                                       ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                           ee)
+                          proof
+                            forall N.
+                                (forall n. N <= n ==> dist (g n x,h x) < ee)
+                                ==> (forall n.
+                                         N <= n
+                                         ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                             ee) [sufficient30]
+                            proof
+                              let N be num;
+                              forall n.
+                                  (N <= n ==> dist (g n x,h x) < ee)
+                                  ==> N <= n
+                                  ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) < ee [sufficient31]
+                              proof
+                                let n be num;
+                                now [sufficient37]
+                                  let k be num;
+                                  thus 1 <= k /\ k <= dimindex (:N)
+                                  ==> abs (max (--B) (min B (g n x$k)) - h x$k) <= abs (g n x$k - h x$k)
+                                  proof
+                                    assume 1 <= k /\ k <= dimindex (:N) [hyp14];
+                                    1 <= k [part7] by MESON_TAC, hyp14;
+                                    k <= dimindex (:N) [part8] by MESON_TAC, hyp14;
+                                    x IN s ==> norm (h x) <= B [fact4] by SPEC `x:real^M`, hyp6;
+                                    (1 <= k /\ k <= dimindex (:N) ==> abs (h x$k) <= B)
+                                    ==> abs (max (--B) (min B (g n x$k)) - h x$k) <= abs (g n x$k - h x$k) [sufficient41] by (ASM_REWRITE_TAC [] THEN REAL_ARITH_TAC), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp9, hyp10, part5, part6, part7, part8;
+                                    (forall i. 1 <= i /\ i <= dimindex (:N) ==> abs (h x$i) <= B)
+                                    ==> abs (max (--B) (min B (g n x$k)) - h x$k) <= abs (g n x$k - h x$k) [sufficient40] by DISCH_THEN ((o) MP_TAC (SPEC `k:num`)), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp9, hyp10, part5, part6, part7, part8, sufficient41;
+                                    norm (h x) <= B
+                                    ==> abs (max (--B) (min B (g n x$k)) - h x$k) <= abs (g n x$k - h x$k) [sufficient39] by DISCH_THEN ((o) MP_TAC (MATCH_MP NORM_BOUND_COMPONENT_LE)), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp9, hyp10, part5, part6, part7, part8, sufficient40;
+                                    (x IN s ==> norm (h x) <= B)
+                                    ==> abs (max (--B) (min B (g n x$k)) - h x$k) <= abs (g n x$k - h x$k) [sufficient38] by ASM_REWRITE_TAC [], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp9, hyp10, part5, part6, part7, part8, sufficient39;
+                                  qed by MATCH_MP_TAC, sufficient38, fact4;
+                                end;
+                                forall i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> abs (max (--B) (min B (g n x$i)) - h x$i) <=
+                                        abs (g n x$i - h x$i) [sufficient36] by X_GEN_TAC `k:num`, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, part5, part6, sufficient37;
+                                forall i.
+                                    1 <= i /\ i <= dimindex (:N)
+                                    ==> abs (((lambda i. max (--B) (min B (g n x$i))) - h x)$i) <=
+                                        abs ((g n x - h x)$i) [sufficient35] by SIMP_TAC [LAMBDA_BETA; VECTOR_SUB_COMPONENT], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, part5, part6, sufficient36;
+                                norm ((lambda i. max (--B) (min B (g n x$i))) - h x) <=
+                                norm (g n x - h x) [sufficient34] by MATCH_MP_TAC NORM_LE_COMPONENTWISE, sufficient35;
+                                dist (g n x,h x) < ee
+                                ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) < ee [sufficient33] by MATCH_MP_TAC
+                                  (NORM_ARITH
+                                     `norm(c - a:real^N) <= norm(b - a)
+                                        ==> dist(b,a) < ee ==> dist(c,a) < ee`), sufficient34;
+                                (N <= n ==> N <= n) /\
+                                (dist (g n x,h x) < ee
+                                 ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) < ee) [sufficient32] by REWRITE_TAC [], sufficient33;
+                              qed by MATCH_MP_TAC MONO_IMP, sufficient32;
+                            qed by MATCH_MP_TAC MONO_FORALL, sufficient31;
+                            (exists N. forall n. N <= n ==> dist (g n x,h x) < ee)
+                            ==> (exists N.
+                                     forall n.
+                                         N <= n
+                                         ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                             ee) [sufficient29] by MATCH_MP_TAC MONO_EXISTS, sufficient30;
+                            (&0 < ee ==> &0 < ee) /\
+                            ((exists N. forall n. N <= n ==> dist (g n x,h x) < ee)
+                             ==> (exists N.
+                                      forall n.
+                                          N <= n
+                                          ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                              ee)) [sufficient28] by REWRITE_TAC [], sufficient29;
+                          qed by MATCH_MP_TAC MONO_IMP, sufficient28;
+                        end;
+                        forall e.
+                            (&0 < e ==> (exists N. forall n. N <= n ==> dist (g n x,h x) < e))
+                            ==> &0 < e
+                            ==> (exists N.
+                                     forall n.
+                                         N <= n
+                                         ==> dist ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                             e) [sufficient26] by X_GEN_TAC `ee:real`, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, part5, part6, sufficient27;
+                        (forall e.
+                             &0 < e ==> (exists N. forall n. N <= n ==> dist (g n x,h x) < e))
+                        ==> (forall e.
+                                 &0 < e
+                                 ==> (exists N.
+                                          forall n.
+                                              N <= n
+                                              ==> dist
+                                                  ((lambda i. max (--B) (min B (g n x$i))),h x) <
+                                                  e)) [sufficient25] by MATCH_MP_TAC MONO_FORALL, sufficient26;
+                        ((\n. g n x) --> h x) sequentially
+                        ==> ((\n. lambda i. max (--B) (min B (g n x$i))) --> h x) sequentially [sufficient24] by REWRITE_TAC [LIM_SEQUENTIALLY], sufficient25;
+                        (~(x IN k)
+                         ==> ((\n. g n x) --> (if x IN s then h x else vec 0)) sequentially)
+                        ==> ((\n. lambda i. max (--B) (min B (g n x$i))) --> h x) sequentially [sufficient23] by ASM_REWRITE_TAC [], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, part5, part6, sufficient24;
+                      qed by MATCH_MP_TAC, sufficient23, fact3;
+                    qed by REWRITE_TAC [IN_DIFF], sufficient22;
+                    (forall n.
+                         (\x. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) continuous_on
+                         (:real^M)) /\
+                    (forall n x.
+                         x IN s
+                         ==> norm ((lambda i. max (--B) (min B (g n x$i))) :real^N) <=
+                             norm (B % (vec 1 :real^N))) /\
+                    (forall x.
+                         x IN s DIFF k
+                         ==> ((\n. ((lambda i. max (--B) (min B (g n x$i))) :real^N)) -->
+                              h x)
+                             sequentially) [sufficient11] by REPEAT CONJ_TAC, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, hyp11, branch, branch2, branch3;
+                  qed by ASM_REWRITE_TAC [], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp9, hyp10, hyp11, sufficient11;
+                end;
+              qed by DISCH_THEN
+                (X_CHOOSE_THEN `g:num->real^M->real^N` STRIP_ASSUME_TAC), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, sufficient10;
+              (exists k g.
+                   negligible k /\
+                   (forall n. g n continuous_on (:real^M)) /\
+                   (forall x.
+                        ~(x IN k)
+                        ==> ((\n. g n x) --> (if x IN s then h x else vec 0))
+                            sequentially))
+              ==> (exists k g.
+                       negligible k /\
+                       (forall n. g n continuous_on (:real^M)) /\
+                       (forall n x.
+                            x IN s ==> norm (g n x) <= norm (B % (vec 1 :real^N))) /\
+                       (forall x.
+                            x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially)) [sufficient8] by MATCH_MP_TAC MONO_EXISTS, sufficient9;
+            qed by REWRITE_TAC [measurable_on], sufficient8;
+          qed by SUBGOAL_THEN `(h:real^M->real^N) measurable_on s` MP_TAC, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, first2, second;
+          now [second2]
+            let g be num->real^M->real^N;
+            let k be real^M->bool;
+            assume negligible k [hyp15];
+            assume forall n. g n continuous_on (:real^M) [hyp16];
+            assume forall n x.
+                x IN s
+                ==> (norm :real^N->real) (g n x) <=
+                    (norm :real^N->real) (B % vec 1) [hyp17];
+            assume forall x. x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially [hyp18];
+            thus exists g.
+                g continuous_on (:real^M) /\
+                g IN lspace s p /\
+                lnorm s p (\x. f x - g x) < e
+            proof
+              forall n. g n IN lspace s p [fact5]
+              proof
+                let n be num;
+                exists (g' :real^M->real^N).
+                    &0 < p /\
+                    g n measurable_on s /\
+                    (g' :real^M->real^N) IN lspace s p /\
+                    (forall x.
+                         x IN s ==> norm (g n x) <= norm ((g' :real^M->real^N) x)) [sufficient53]
+                proof
+                  take \(x :real^M). B % (vec 1 :real^N);
+                  (\x. if x IN s then (vec :num->real^1) 1 else (vec :num->real^1) 0) integrable_on
+                  (:real^M) [sufficient58] by ASM_REWRITE_TAC [GSYM MEASURABLE_INTEGRABLE], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18;
+                  (\x. if x IN s then (vec :num->real^1) 1 else (vec :num->real^1) 0) measurable_on
+                  (:real^M) [sufficient57] by MATCH_MP_TAC INTEGRABLE_IMP_MEASURABLE, sufficient58;
+                  (\x. g n x) measurable_on (:real^M) /\
+                  (\x. if x IN s then (vec :num->real^1) 1 else (vec :num->real^1) 0) measurable_on
+                  (:real^M) [sufficient56] by ASM_SIMP_TAC [CONTINUOUS_IMP_MEASURABLE_ON; ETA_AX], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, sufficient57;
+                  (\x. if x IN s then g n x else vec 0) measurable_on (:real^M) [sufficient55] by MATCH_MP_TAC
+                    (REWRITE_RULE [lebesgue_measurable; indicator] MEASURABLE_ON_RESTRICT), sufficient56;
+                  g n measurable_on s [sufficient54] by ONCE_REWRITE_TAC [GSYM MEASURABLE_ON_UNIV], sufficient55;
+                qed by ASM_SIMP_TAC [LSPACE_CONST], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, sufficient54;
+              qed by MATCH_MP_TAC
+                (INST_TYPE [((parse_type "N"), (parse_type "P"))] LSPACE_BOUNDED_MEASURABLE), sufficient53;
+              now [sufficient47]
+                let n be num;
+                thus (n <= n ==> abs (lnorm s p (\x. g n x - h x)) < e / &2)
+                ==> (exists g.
+                         g continuous_on (:real^M) /\
+                         g IN lspace s p /\
+                         lnorm s p (\x. f x - g x) < e)
+                proof
+                  abs (lnorm s p (\x. g n x - h x)) < e / &2
+                  ==> (exists g.
+                           g continuous_on (:real^M) /\
+                           g IN lspace s p /\
+                           lnorm s p (\x. f x - g x) < e) [sufficient48]
+                  proof
+                    assume abs (lnorm s p (\x. g n x - h x)) < e / &2 [hyp19];
+                    take g n;
+                    (\x. f x - g n x) = (\x. f x - h x + --(g n x - h x)) [first3] by (SIMP_TAC [FUN_EQ_THM] THEN VECTOR_ARITH_TAC), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19;
+                    lnorm s p (\x. f x - h x + --(g n x - h x)) < e [second3]
+                    proof
+                      lnorm s p (\x. f x - h x) < e / &2 /\
+                      lnorm s p (\x. --(g n x - h x)) < e / &2 [sufficient52] by ASM_SIMP_TAC [LNORM_NEG; REAL_ARITH `abs x < e ==> x < e`], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19;
+                      lnorm s p (\x. f x - h x + --(g n x - h x)) <=
+                      lnorm s p (\x. f x - h x) + lnorm s p (\x. --(g n x - h x))
+                      ==> lnorm s p (\x. f x - h x + --(g n x - h x)) < e [sufficient51] by MATCH_MP_TAC
+                        (REAL_ARITH
+                           `y < e / &2 /\ z < e / &2 ==> x <= y + z ==> x < e`), sufficient52;
+                      ((\x. f x - h x) IN lspace s p /\
+                       (\x. --(g n x - h x)) IN lspace s p /\
+                       &1 <= p
+                       ==> lnorm s p (\x. f x - h x + --(g n x - h x)) <=
+                           lnorm s p (\x. f x - h x) + lnorm s p (\x. --(g n x - h x)))
+                      ==> lnorm s p (\x. f x - h x + --(g n x - h x)) < e [sufficient50] by ASM_SIMP_TAC [LSPACE_SUB; ETA_AX; REAL_LT_IMP_LE; LSPACE_NEG], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19, sufficient51;
+                    qed by W
+                      ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) LNORM_TRIANGLE)) lhand)
+                         snd), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19, sufficient50;
+                    lnorm s p (\x. f x - g n x) < e [sufficient49] by SUBGOAL_THEN
+                      `(\x. f x - (g:num->real^M->real^N) n x) =
+                        (\x. (f x - h x) + --(g n x - h x))`
+                      SUBST1_TAC, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19, first3, second3;
+                  qed by ASM_REWRITE_TAC [], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, hyp19, sufficient49;
+                qed by REWRITE_TAC [LE_REFL], sufficient48;
+              end;
+              (exists N.
+                   forall n. N <= n ==> abs (lnorm s p (\x. g n x - h x)) < e / &2)
+              ==> (exists g.
+                       g continuous_on (:real^M) /\
+                       g IN lspace s p /\
+                       lnorm s p (\x. f x - g x) < e) [sufficient46] by DISCH_THEN
+                (X_CHOOSE_THEN `n:num`
+                   ((o) MP_TAC (SPEC `n:num`))), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, sufficient47;
+              (&0 < e / &2
+               ==> (exists N.
+                        forall n.
+                            N <= n ==> abs (lnorm s p (\x. g n x - h x)) < e / &2))
+              ==> (exists g.
+                       g continuous_on (:real^M) /\
+                       g IN lspace s p /\
+                       lnorm s p (\x. f x - g x) < e) [sufficient45] by ASM_REWRITE_TAC [REAL_HALF], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, sufficient46;
+              (forall e.
+                   &0 < e
+                   ==> (exists N.
+                            forall n.
+                                N <= n ==> abs (lnorm s p (\x. g n x - h x)) < e))
+              ==> (exists g.
+                       g continuous_on (:real^M) /\
+                       g IN lspace s p /\
+                       lnorm s p (\x. f x - g x) < e) [sufficient44] by DISCH_THEN ((o) MP_TAC (SPEC `e / &2`)), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, sufficient45;
+              ((\n. lnorm s p (\x. g n x - h x)) ---> &0) sequentially
+              ==> (exists g.
+                       g continuous_on (:real^M) /\
+                       g IN lspace s p /\
+                       lnorm s p (\x. f x - g x) < e) [sufficient43] by REWRITE_TAC [REALLIM_SEQUENTIALLY; REAL_SUB_RZERO], sufficient44;
+              (&0 < p /\
+               (forall n. g n IN lspace s p) /\
+               (\x. B % (vec 1 :real^N)) IN lspace s p /\
+               (forall n x.
+                    x IN s ==> norm (g n x) <= norm ((\x. B % (vec 1 :real^N)) x)) /\
+               negligible k /\
+               (forall x. x IN s DIFF k ==> ((\n. g n x) --> h x) sequentially)
+               ==> h IN lspace s p /\
+                   ((\n. lnorm s p (\x. g n x - h x)) ---> &0) sequentially)
+              ==> (exists g.
+                       g continuous_on (:real^M) /\
+                       g IN lspace s p /\
+                       lnorm s p (\x. f x - g x) < e) [sufficient42] by ASM_SIMP_TAC [LSPACE_CONST], part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, sufficient43;
+            qed by MP_TAC
+              (ISPECL
+                 [`g:num->real^M->real^N`;
+                 `h:real^M->real^N`;
+                 `(\x. B % vec 1):real^M->real^N`;
+                 `s:real^M->bool`;
+                 `p:real`;
+                 `k:real^M->bool`] LSPACE_DOMINATED_CONVERGENCE), part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, hyp15, hyp16, hyp17, hyp18, fact5, sufficient42;
+          end;
+        qed by SUBGOAL_THEN
+          `?k g. negligible k /\
+                  (!n. g n continuous_on (:real^M)) /\
+                  (!n x. x IN s ==> norm(g n x:real^N) <= norm(B % vec 1:real^N)) /\
+                  (!x. x IN (s DIFF k)  ==> ((\n. g n x) --> h x) sequentially)`
+          STRIP_ASSUME_TAC, part, part2, part3, part4, fact, hyp2, hyp4, hyp5, hyp6, first, second2;
+      end;
+      (exists b. &0 < b /\ (forall x. x IN s ==> norm (h x) <= b))
+      ==> (exists g.
+               g continuous_on (:real^M) /\
+               g IN lspace s p /\
+               lnorm s p (\x. f x - g x) < e) [sufficient5] by DISCH_THEN (X_CHOOSE_THEN `B:real` STRIP_ASSUME_TAC), part, part2, part3, part4, fact, hyp2, hyp4, sufficient6;
+      (exists b. &0 < b /\ (forall x. x IN IMAGE h s ==> norm x <= b))
+      ==> (exists g.
+               g continuous_on (:real^M) /\
+               g IN lspace s p /\
+               lnorm s p (\x. f x - g x) < e) [sufficient4] by REWRITE_TAC [FORALL_IN_IMAGE], sufficient5;
+    qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [BOUNDED_POS])), part, part2, part3, part4, fact, hyp2, hyp3, hyp4, sufficient4;
+  end;
+  (exists g.
+       g IN lspace s p /\
+       bounded (IMAGE g s) /\
+       lnorm s p (\x. f x - g x) < e / &2)
+  ==> (exists g.
+           g continuous_on (:real^M) /\
+           g IN lspace s p /\
+           lnorm s p (\x. f x - g x) < e) [sufficient2] by DISCH_THEN (X_CHOOSE_THEN `h:real^M->real^N` STRIP_ASSUME_TAC), part, part2, part3, part4, fact, sufficient3;
+  (&0 < p /\ measurable s /\ f IN lspace s p /\ &0 < e / &2
+   ==> (exists g.
+            g IN lspace s p /\
+            bounded (IMAGE g s) /\
+            lnorm s p (\x. f x - g x) < e / &2))
+  ==> (exists g.
+           g continuous_on (:real^M) /\
+           g IN lspace s p /\
+           lnorm s p (\x. f x - g x) < e) [sufficient] by ASM_REWRITE_TAC [REAL_HALF], part, part2, part3, part4, fact, sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`f:real^M->real^N`;
+     `s:real^M->bool`;
+     `p:real`;
+     `e / &2`] LSPACE_APPROXIMATE_BOUNDED), part, part2, part3, part4, fact, sufficient;
+|miz}));;
 
-let LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION = prove
+let LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION = Miz3_inline.prove
  (`!f:real^M->real^N s p e.
         &1 <= p /\ bounded s /\ measurable s /\ f IN lspace s p /\ &0 < e
         ==> ?g. vector_polynomial_function g /\
                 g IN lspace s p /\
                 lnorm s p (\x. f x - g x) < e`,
-  REPEAT STRIP_TAC THEN
-  MP_TAC(ISPECL
-   [`f:real^M->real^N`; `s:real^M->bool`; `p:real`; `e / &2`]
-        LSPACE_APPROXIMATE_CONTINUOUS) THEN
-  ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM; REAL_HALF] THEN
-  X_GEN_TAC `g:real^M->real^N` THEN STRIP_TAC THEN
-  MP_TAC(ISPECL [`g:real^M->real^N`; `closure s:real^M->bool`;
-                 `e / &2 / (measure(s:real^M->bool) rpow (inv p) + &1)`]
-        STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION) THEN
-  ASM_REWRITE_TAC[REAL_HALF; COMPACT_CLOSURE] THEN ANTS_TAC THENL
-   [CONJ_TAC THENL
-     [ASM_MESON_TAC[CONTINUOUS_ON_SUBSET; SUBSET_UNIV];
-      MATCH_MP_TAC REAL_LT_DIV THEN ASM_REWRITE_TAC[REAL_HALF] THEN
-      MATCH_MP_TAC(REAL_ARITH `&0 <= x ==> &0 < x + &1`) THEN
-      ASM_SIMP_TAC[RPOW_POS_LE; MEASURE_POS_LE]];
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `h:real^M->real^N` THEN
-    STRIP_TAC THEN ASM_REWRITE_TAC[]] THEN
-  MATCH_MP_TAC(TAUT `p /\ (p ==> q) ==> p /\ q`) THEN CONJ_TAC THENL
-   [MATCH_MP_TAC LSPACE_BOUNDED_MEASURABLE_SIMPLE THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ASM_REWRITE_TAC[]] THEN
-    ASM_SIMP_TAC[CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET;
-                 MEASURABLE_IMP_LEBESGUE_MEASURABLE;
-                 CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION] THEN
-    MATCH_MP_TAC BOUNDED_SUBSET THEN
-    EXISTS_TAC `IMAGE (h:real^M->real^N) (closure s)` THEN
-    SIMP_TAC[IMAGE_SUBSET; CLOSURE_SUBSET] THEN
-    MATCH_MP_TAC COMPACT_IMP_BOUNDED THEN
-    MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE THEN
-    ASM_SIMP_TAC[CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION; COMPACT_CLOSURE];
-    DISCH_TAC] THEN
-  TRANS_TAC REAL_LET_TRANS
-   `lnorm s p (\x. (f:real^M->real^N) x - g x) +
-    lnorm s p (\x. g x - h x)` THEN
-  CONJ_TAC THENL
-   [W(MP_TAC o PART_MATCH (rand o rand) LNORM_TRIANGLE o rand o snd) THEN
-    ASM_SIMP_TAC[LSPACE_SUB; REAL_ARITH `&1 <= p ==> &0 <= p`] THEN
-    REWRITE_TAC[VECTOR_ARITH `(f - g) + (g - h):real^N = f - h`];
-    FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP (REAL_ARITH
-     `x < e / &2 ==> y <= e / &2 ==> x + y < e`))] THEN
-  TRANS_TAC REAL_LE_TRANS
-   `lnorm (s:real^M->bool) p
-          (\x. lift(e / &2 / (measure s rpow inv p + &1)))` THEN
-  CONJ_TAC THENL
-   [MATCH_MP_TAC LNORM_MONO THEN EXISTS_TAC `{}:real^M->bool` THEN
-    REWRITE_TAC[NEGLIGIBLE_EMPTY; DIFF_EMPTY] THEN
-    CONJ_TAC THENL [ASM_REAL_ARITH_TAC; ALL_TAC] THEN
-    ASM_SIMP_TAC[LSPACE_SUB; LSPACE_CONST; REAL_ARITH `&1 <= p ==> &0 <= p`;
-                 NORM_LIFT; REAL_ARITH `x < y ==> x <= abs y`;
-                 REWRITE_RULE[SUBSET] CLOSURE_SUBSET];
-    ASM_SIMP_TAC[LNORM_CONST; REAL_ARITH `&1 <= p ==> &0 < p`] THEN
-    REWRITE_TAC[NORM_LIFT; REAL_ABS_DIV; REAL_ABS_NUM] THEN
-    ASM_SIMP_TAC[REAL_ARITH
-      `&0 < e ==> x * abs e / &2 / y = (x * e / &2) / y`] THEN
-    ASM (CONV_TAC o GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 4)
-     [MEASURE_POS_LE; RPOW_POS_LE; REAL_LE_LDIV_EQ;
-      REAL_ARITH `abs x = if &0 < x then x else --x`;
-      REAL_ARITH `&0 <= x ==> &0 < x + &1`] THEN
-    REWRITE_TAC[REAL_ARITH `m * e / &2 <= e / &2 * n <=> e * m <= e * n`] THEN
-    ASM_SIMP_TAC[REAL_LE_LMUL_EQ] THEN REAL_ARITH_TAC]);;
+  ("@binding:Multivariate/lpspaces.ml:1659:4:LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION:0", {miz|!(f:real^M->real^N) s p e. (&1 <= p /\ bounded s /\ measurable s /\ f IN lspace s p /\ &0 < e
+==> (exists g.
+         vector_polynomial_function g /\
+         g IN lspace s p /\
+         lnorm s p (\x. f x - g x) < e))
+proof
+  let f be real^M->real^N;
+  let s be real^M->bool;
+  let p e be real;
+  assume &1 <= p /\ bounded s /\ measurable s /\ f IN lspace s p /\ &0 < e [hyp];
+  &1 <= p [part] by MESON_TAC, hyp;
+  bounded s [part2] by MESON_TAC, hyp;
+  measurable s [part3] by MESON_TAC, hyp;
+  f IN lspace s p [part4] by MESON_TAC, hyp;
+  &0 < e [part5] by MESON_TAC, hyp;
+  forall g.
+      g continuous_on (:real^M) /\
+      g IN lspace s p /\
+      lnorm s p (\x. f x - g x) < e / &2
+      ==> (exists g.
+               vector_polynomial_function g /\
+               g IN lspace s p /\
+               lnorm s p (\x. f x - g x) < e) [sufficient2]
+  proof
+    let g be real^M->real^N;
+    assume g continuous_on (:real^M) /\
+    g IN lspace s p /\
+    lnorm s p (\x. f x - g x) < e / &2 [hyp2];
+    g continuous_on (:real^M) [part6] by MESON_TAC, hyp2;
+    g IN lspace s p [part7] by MESON_TAC, hyp2;
+    lnorm s p (\x. f x - g x) < e / &2 [part8] by MESON_TAC, hyp2;
+    g continuous_on closure s /\ &0 < e / &2 / (measure s rpow inv p + &1) [first]
+    proof
+      thus g continuous_on closure s by ASM_MESON_TAC [CONTINUOUS_ON_SUBSET; SUBSET_UNIV], part, part2, part3, part4, part5, part6, part7, part8;
+      thus &0 < e / &2 / (measure s rpow inv p + &1)
+      proof
+        &0 <= measure s rpow inv p [sufficient7] by ASM_SIMP_TAC [RPOW_POS_LE; MEASURE_POS_LE], part, part2, part3, part4, part5, part6, part7, part8;
+        &0 < measure s rpow inv p + &1 [sufficient6] by MATCH_MP_TAC (REAL_ARITH `&0 <= x ==> &0 < x + &1`), sufficient7;
+        &0 < e / &2 /\ &0 < measure s rpow inv p + &1 [sufficient5] by ASM_REWRITE_TAC [REAL_HALF], part, part2, part3, part4, part5, part6, part7, part8, sufficient6;
+      qed by MATCH_MP_TAC REAL_LT_DIV, sufficient5;
+    end;
+    (exists g'.
+         vector_polynomial_function g' /\
+         (forall x.
+              x IN closure s
+              ==> norm (g x - g' x) < e / &2 / (measure s rpow inv p + &1)))
+    ==> (exists g.
+             vector_polynomial_function g /\
+             g IN lspace s p /\
+             lnorm s p (\x. f x - g x) < e) [second]
+    proof
+      now [sufficient9]
+        let h be real^M->real^N;
+        thus vector_polynomial_function h /\
+        (forall x.
+             x IN closure s
+             ==> norm (g x - h x) < e / &2 / (measure s rpow inv p + &1))
+        ==> vector_polynomial_function h /\
+            h IN lspace s p /\
+            lnorm s p (\x. f x - h x) < e
+        proof
+          assume vector_polynomial_function h /\
+          (forall x.
+               x IN closure s
+               ==> norm (g x - h x) < e / &2 / (measure s rpow inv p + &1)) [hyp3];
+          vector_polynomial_function h [part9] by MESON_TAC, hyp3;
+          forall x.
+              x IN closure s
+              ==> norm (g x - h x) < e / &2 / (measure s rpow inv p + &1) [part10] by MESON_TAC, hyp3;
+          h IN lspace s p /\ (h IN lspace s p ==> lnorm s p (\x. f x - h x) < e) [sufficient11]
+          proof
+            thus h IN lspace s p
+            proof
+              &0 < p /\ h measurable_on s /\ measurable s /\ bounded (IMAGE h s) [sufficient24]
+              proof
+                thus &0 < p by ASM_REAL_ARITH_TAC, part, part2, part3, part4, part5, part6, part7, part8, part9, part10;
+                thus h measurable_on s /\ measurable s /\ bounded (IMAGE h s)
+                proof
+                  exists t. bounded t /\ IMAGE h s SUBSET t [sufficient27]
+                  proof
+                    take IMAGE h (closure s);
+                    h continuous_on closure s /\ compact (closure s) [sufficient30] by ASM_SIMP_TAC [CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION; COMPACT_CLOSURE], part, part2, part3, part4, part5, part6, part7, part8, part9, part10;
+                    compact (IMAGE h (closure s)) [sufficient29] by MATCH_MP_TAC COMPACT_CONTINUOUS_IMAGE, sufficient30;
+                    bounded (IMAGE h (closure s)) [sufficient28] by MATCH_MP_TAC COMPACT_IMP_BOUNDED, sufficient29;
+                  qed by SIMP_TAC [IMAGE_SUBSET; CLOSURE_SUBSET], part, part2, part3, part4, part5, part6, part7, part8, part9, part10, sufficient28;
+                  bounded (IMAGE h s) [sufficient26] by MATCH_MP_TAC BOUNDED_SUBSET, sufficient27;
+                  h measurable_on s /\ bounded (IMAGE h s) [sufficient25] by ASM_SIMP_TAC
+                    [CONTINUOUS_IMP_MEASURABLE_ON_LEBESGUE_MEASURABLE_SUBSET;
+                    MEASURABLE_IMP_LEBESGUE_MEASURABLE;
+                    CONTINUOUS_ON_VECTOR_POLYNOMIAL_FUNCTION], part, part2, part3, part4, part5, part6, part7, part8, part9, part10, sufficient26;
+                qed by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, part7, part8, part9, part10, sufficient25;
+              end;
+            qed by MATCH_MP_TAC LSPACE_BOUNDED_MEASURABLE_SIMPLE, sufficient24;
+            thus h IN lspace s p ==> lnorm s p (\x. f x - h x) < e
+            proof
+              assume h IN lspace s p [hyp4];
+              lnorm s p (\x. f x - h x) <=
+              lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x) /\
+              lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x) < e [sufficient12]
+              proof
+                thus lnorm s p (\x. f x - h x) <=
+                lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x)
+                proof
+                  lnorm s p (\x. f x - g x + g x - h x) <=
+                  lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x)
+                  ==> lnorm s p (\x. f x - h x) <=
+                      lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x) [sufficient23] by REWRITE_TAC [VECTOR_ARITH `(f - g) + (g - h):real^N = f - h`];
+                  ((\x. f x - g x) IN lspace s p /\
+                   (\x. g x - h x) IN lspace s p /\
+                   &1 <= p
+                   ==> lnorm s p (\x. (\x. f x - g x) x + (\x. g x - h x) x) <=
+                       lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x))
+                  ==> lnorm s p (\x. f x - h x) <=
+                      lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x) [sufficient22] by ASM_SIMP_TAC [LSPACE_SUB; REAL_ARITH `&1 <= p ==> &0 <= p`], part, part2, part3, part4, part5, part6, part7, part8, part9, part10, hyp4, sufficient23;
+                qed by W
+                  ((o) ((o) ((o) MP_TAC (PART_MATCH ((o) rand rand) LNORM_TRIANGLE)) rand)
+                     snd), part, part2, part3, part4, part5, part6, part7, part8, part9, part10, hyp4, sufficient22;
+                thus lnorm s p (\x. f x - g x) + lnorm s p (\x. g x - h x) < e
+                proof
+                  lnorm s p (\x. g x - h x) <=
+                  lnorm s p (\x. lift (e / &2 / (measure s rpow inv p + &1))) /\
+                  lnorm s p (\x. lift (e / &2 / (measure s rpow inv p + &1))) <= e / &2 [sufficient14]
+                  proof
+                    thus lnorm s p (\x. g x - h x) <=
+                    lnorm s p (\x. lift (e / &2 / (measure s rpow inv p + &1)))
+                    proof
+                      exists t.
+                          &0 <= p /\
+                          (\x. g x - h x) IN lspace s p /\
+                          (\x. lift (e / &2 / (measure s rpow inv p + &1))) IN lspace s p /\
+                          negligible t /\
+                          (forall x.
+                               x IN s DIFF t
+                               ==> norm ((\x. g x - h x) x) <=
+                                   norm ((\x. lift (e / &2 / (measure s rpow inv p + &1))) x)) [sufficient20]
+                      proof
+                        take ({} :real^M->bool);
+                        &0 <= p /\
+                        (\x. g x - h x) IN lspace s p /\
+                        (\x. lift (e / &2 / (measure s rpow inv p + &1))) IN lspace s p /\
+                        (forall x.
+                             x IN s
+                             ==> norm (g x - h x) <=
+                                 norm (lift (e / &2 / (measure s rpow inv p + &1)))) [sufficient21]
+                        proof
+                          thus &0 <= p by ASM_REAL_ARITH_TAC, part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4;
+                          thus (\x. g x - h x) IN lspace s p /\
+                          (\x. lift (e / &2 / (measure s rpow inv p + &1))) IN lspace s p /\
+                          (forall x.
+                               x IN s
+                               ==> norm (g x - h x) <=
+                                   norm (lift (e / &2 / (measure s rpow inv p + &1)))) by ASM_SIMP_TAC
+                            [LSPACE_SUB;
+                            LSPACE_CONST;
+                            REAL_ARITH `&1 <= p ==> &0 <= p`;
+                            NORM_LIFT;
+                            REAL_ARITH `x < y ==> x <= abs y`;
+                            REWRITE_RULE [SUBSET] CLOSURE_SUBSET], part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4;
+                        end;
+                      qed by REWRITE_TAC [NEGLIGIBLE_EMPTY; DIFF_EMPTY], sufficient21;
+                    qed by MATCH_MP_TAC LNORM_MONO, sufficient20;
+                    thus lnorm s p (\x. lift (e / &2 / (measure s rpow inv p + &1))) <= e / &2
+                    proof
+                      e * measure s rpow inv p <= e * (measure s rpow inv p + &1) [sufficient19] by (ASM_SIMP_TAC [REAL_LE_LMUL_EQ] THEN REAL_ARITH_TAC), part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4;
+                      measure s rpow inv p * e / &2 <= e / &2 * (measure s rpow inv p + &1) [sufficient18] by REWRITE_TAC
+                        [REAL_ARITH `m * e / &2 <= e / &2 * n <=> e * m <= e * n`], sufficient19;
+                      (measure s rpow inv p * e / &2) / abs (measure s rpow inv p + &1) <=
+                      e / &2 [sufficient17] by ASM ((o) CONV_TAC (GEN_SIMPLIFY_CONV TOP_DEPTH_SQCONV (basic_ss []) 4))
+                        [MEASURE_POS_LE;
+                        RPOW_POS_LE;
+                        REAL_LE_LDIV_EQ;
+                        REAL_ARITH `abs x = if &0 < x then x else --x`;
+                        REAL_ARITH `&0 <= x ==> &0 < x + &1`], part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4, sufficient18;
+                      measure s rpow inv p * abs e / &2 / abs (measure s rpow inv p + &1) <=
+                      e / &2 [sufficient16] by ASM_SIMP_TAC
+                        [REAL_ARITH `&0 < e ==> x * abs e / &2 / y = (x * e / &2) / y`], part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4, sufficient17;
+                      measure s rpow inv p *
+                      norm (lift (e / &2 / (measure s rpow inv p + &1))) <=
+                      e / &2 [sufficient15] by REWRITE_TAC [NORM_LIFT; REAL_ABS_DIV; REAL_ABS_NUM], sufficient16;
+                    qed by ASM_SIMP_TAC [LNORM_CONST; REAL_ARITH `&1 <= p ==> &0 < p`], part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4, sufficient15;
+                  end;
+                  lnorm s p (\x. g x - h x) <= e / &2 [sufficient13] by TRANS_TAC REAL_LE_TRANS
+                    `lnorm (s:real^M->bool) p
+                            (\x. lift(e / &2 / (measure s rpow inv p + &1)))`, part, part2, part3, part4, part5, part6, part7, part9, part10, hyp4, sufficient14;
+                qed by FIRST_X_ASSUM
+                  ((o) MATCH_MP_TAC
+                     (MATCH_MP
+                        (REAL_ARITH `x < e / &2 ==> y <= e / &2 ==> x + y < e`))), part, part2, part3, part4, part5, part6, part7, part8, part9, part10, hyp4, sufficient13;
+              end;
+            qed by TRANS_TAC REAL_LET_TRANS
+              `lnorm s p (\x. (f:real^M->real^N) x - g x) +
+                lnorm s p (\x. g x - h x)`, part, part2, part3, part4, part5, part6, part7, part8, part9, part10, hyp4, sufficient12;
+          end;
+          h IN lspace s p /\ lnorm s p (\x. f x - h x) < e [sufficient10] by MATCH_MP_TAC (TAUT `p /\ (p ==> q) ==> p /\ q`), sufficient11;
+        qed by ASM_REWRITE_TAC [], part, part2, part3, part4, part5, part6, part7, part8, part9, part10, sufficient10;
+      end;
+      forall g'.
+          vector_polynomial_function g' /\
+          (forall x.
+               x IN closure s
+               ==> norm (g x - g' x) < e / &2 / (measure s rpow inv p + &1))
+          ==> vector_polynomial_function g' /\
+              g' IN lspace s p /\
+              lnorm s p (\x. f x - g' x) < e [sufficient8] by X_GEN_TAC `h:real^M->real^N`, part, part2, part3, part4, part5, part6, part7, part8, sufficient9;
+    qed by MATCH_MP_TAC MONO_EXISTS, sufficient8;
+    (g continuous_on closure s /\ &0 < e / &2 / (measure s rpow inv p + &1)
+     ==> (exists g'.
+              vector_polynomial_function g' /\
+              (forall x.
+                   x IN closure s
+                   ==> norm (g x - g' x) <
+                       e / &2 / (measure s rpow inv p + &1))))
+    ==> (exists g.
+             vector_polynomial_function g /\
+             g IN lspace s p /\
+             lnorm s p (\x. f x - g x) < e) [sufficient4] by ANTS_TAC, part, part2, part3, part4, part5, part6, part7, part8, first, second;
+    (compact (closure s) /\
+     g continuous_on closure s /\
+     &0 < e / &2 / (measure s rpow inv p + &1)
+     ==> (exists g'.
+              vector_polynomial_function g' /\
+              (forall x.
+                   x IN closure s
+                   ==> norm (g x - g' x) <
+                       e / &2 / (measure s rpow inv p + &1))))
+    ==> (exists g.
+             vector_polynomial_function g /\
+             g IN lspace s p /\
+             lnorm s p (\x. f x - g x) < e) [sufficient3] by ASM_REWRITE_TAC [REAL_HALF; COMPACT_CLOSURE], part, part2, part3, part4, part5, part6, part7, part8, sufficient4;
+  qed by MP_TAC
+    (ISPECL
+       [`g:real^M->real^N`;
+       `closure s:real^M->bool`;
+       `e / &2 / (measure(s:real^M->bool) rpow (inv p) + &1)`]
+       STONE_WEIERSTRASS_VECTOR_POLYNOMIAL_FUNCTION), part, part2, part3, part4, part5, part6, part7, part8, sufficient3;
+  (&1 <= p /\ measurable s /\ f IN lspace s p /\ &0 < e / &2
+   ==> (exists g.
+            g continuous_on (:real^M) /\
+            g IN lspace s p /\
+            lnorm s p (\x. f x - g x) < e / &2))
+  ==> (exists g.
+           vector_polynomial_function g /\
+           g IN lspace s p /\
+           lnorm s p (\x. f x - g x) < e) [sufficient] by ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM; REAL_HALF], part, part2, part3, part4, part5, sufficient2;
+qed by MP_TAC
+  (ISPECL
+     [`f:real^M->real^N`;
+     `s:real^M->bool`;
+     `p:real`;
+     `e / &2`] LSPACE_APPROXIMATE_CONTINUOUS), part, part2, part3, part4, part5, sufficient;
+|miz}));;
