@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 29,854 independently checked proofs across 366 original files and has 320 complete-file receipts. It adds 277 proofs. The original loading contexts returned the rewritten files after checking 64 embedded sequents in `Multivariate/clifford.ml`, 160 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`, 53 embedded sequents in `100/polyhedron.ml`. [Download the 29,854-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29854).
+The latest source edition embeds 29,929 independently checked proofs across 368 original files and has 322 complete-file receipts. It adds 75 proofs. The original loading contexts returned the rewritten files after checking 40 embedded sequents in `100/pick.ml`, 35 embedded sequents in `Multivariate/paracompact.ml`. [Download the 29,929-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29929).
+
+The prior source edition embeds 29,854 independently checked proofs across 366 original files and has 320 complete-file receipts. It adds 277 proofs. The original loading contexts returned the rewritten files after checking 64 embedded sequents in `Multivariate/clifford.ml`, 160 embedded sequents in `Geometric_Algebra/geometricalgebra.ml`, 53 embedded sequents in `100/polyhedron.ml`. [Download the 29,854-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29854).
 
 The prior source edition embeds 29,577 independently checked proofs across 363 original files and has 317 complete-file receipts. It adds 2,434 proofs. The original loading contexts returned the rewritten files after checking 2,448 embedded sequents in `Multivariate/metric.ml`, 2,443 embedded sequents in `Multivariate/topology.ml`, 273 embedded sequents in `Multivariate/cvectors.ml`, 319 embedded sequents in `Multivariate/determinants.ml`, 913 embedded sequents in `Multivariate/convex.ml`. [Download the 29,577-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-29577).
 

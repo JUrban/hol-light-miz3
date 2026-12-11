@@ -1138,6 +1138,7 @@ Jordan/make	@binding:Jordan/tactics_ext2.ml:1356:4:unify_exists_tac_example:0	11
 Jordan/make	@binding:Jordan/tactics_ext2.ml:1419:4:unify_exists_example:0	bd8578d169f13f42dfd6b421dd0a7bb6
 Jordan/make	@binding:Jordan/tactics_ext2.ml:613:4:tagb:0	665134e7a6946a5165c4c3bf2beced20
 Jordan/make	@binding:Jordan/tactics_ext2.ml:887:4:mark_term:0	d51c31b3ec59cd227153e1d12336dfb1
+Multivariate/paracompact	@binding:Multivariate/paracompact.ml:4684:4:MICHAEL_PARACOMPACT:0	e8526b7fccbc10cec501d66ab9622d52
 100/pascal	@binding:100/pascal.ml:317:4:HOMOGENEOUS_CONIC_BRACKET:0	87b5ddab1b9907b8fbcbaa56f48dfd15
 100/pascal	@binding:100/pascal.ml:494:4:COLLINEAR_PROJECTIVIZE:0	80dd081312b763503f82cf07a1fdd486
 100/feuerbach	@binding:100/feuerbach.ml:111:4:FEUERBACH:0	b652968cac9630905b3eaa6d80eaae32
@@ -1810,6 +1811,9 @@ Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:907:4:ADJA
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:930:4:ADJACENT_INTERVAL_REACHABLE_TRANS:0	bd374a29696fbd81bdacb097fcc2c48e
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:955:4:ADJACENT_INTERVAL_REACHABLE_SELF:0	4afd6521db44261f05ae7a853f72f73a
 Autoformalization/sarkovskii	@binding:Autoformalization/sarkovskii.ml:966:4:ADJACENT_INTERVAL_REACHABLE_CONVEX:0	eae8850a5803cb18d03883ea27cfddad
+100/pick	@binding:100/pick.ml:1520:4:POLYGON_CHOP_IN_TWO:0	ba21a43a96f595afe12da0f0931332b7
+100/pick	@binding:100/pick.ml:3079:4:PICK:0	207dcadbb5c01d659147a71629a9aa8e
+100/pick	@binding:100/pick.ml:409:4:PICK_TRIANGLE_ALT:0	2ee95853cc00090a2c5ae5f3ba796fa4
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:100:4:More_float.float2_eq:0	8f43a08666a2f5555db32225216d9094
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:101:4:More_float.float3_eq:0	1a297b4bf6a9f9911f1296063c3ae0d3
 Formal_ineqs/make-ineqs	@binding:Formal_ineqs/arith/more_float.hl:102:4:More_float.float4_eq:0	c77282c6ebedb8c4d787e4db4ca3d351
