@@ -67,7 +67,7 @@ Complex/quelim.ml	30	10	10	261	392	198681
 Complex/quelim_examples.ml	12	1	1	24	718	84036
 Divstep/divstep.ml	10	2	2	33	1315	25432
 Divstep/divstep_bounds.ml	3	1	1	12	975	13074
-Divstep/hull_light.ml	39	2	2	79	1750	608927
+Divstep/hull_light.ml	117	10	10	135	1157	608927
 Divstep/idivstep.ml	45	10	10	183	1368	130593
 EC/misc.ml	9	2	2	43	2296	38321
 Examples/bdd_examples.ml	3	0	0	0	743	749
@@ -109,7 +109,7 @@ Examples/sylvester_gallai.ml	3	0	0	0	4790	49815
 Examples/vitali.ml	1	1	1	77	66877	66877
 Examples/zolotarev.ml	13	3	3	154	1082	64939
 Formal_ineqs/arith/arith_float.hl	184	9	9	334	462	46469
-Formal_ineqs/arith/arith_num.hl	1	0	0	0	78	78
+Formal_ineqs/arith/arith_num.hl	49	0	0	0	104	490
 Formal_ineqs/arith/float_pow.hl	16	4	4	38	927	6043
 Formal_ineqs/arith/float_theory.hl	14	0	0	0	362	2127
 Formal_ineqs/arith/interval_arith.hl	4	0	0	0	142	211
@@ -130,6 +130,7 @@ Formal_ineqs/trig/atn.hl	27	1	1	22	274	13537
 Formal_ineqs/trig/exp_log.hl	10	0	0	0	368	6672
 Formal_ineqs/trig/matan.hl	8	4	3	44	12102	35271
 Formal_ineqs/trig/poly.hl	25	0	0	0	159	21517
+Formal_ineqs/trig/poly_eval.hl	2	0	0	0	464	469
 Formal_ineqs/trig/series.hl	59	9	9	294	2734	74753
 Formal_ineqs/trig/sin_cos.hl	15	0	0	0	3148	7156
 Formal_ineqs/verifier/m_verifier.hl	21	2	2	126	340	61952
@@ -166,7 +167,7 @@ Library/card.ml	286	237	140	1952	1519	214226
 Library/components.ml	25	5	4	13	418	10816
 Library/floor.ml	100	15	12	121	459	25741
 Library/frag.ml	39	33	12	195	1487	24447
-Library/grouptheory.ml	723	28	18	351	316	161465
+Library/grouptheory.ml	952	52	42	1014	493	161465
 Library/integer.ml	218	89	41	381	327	31502
 Library/isum.ml	96	10	8	37	448	11265
 Library/iter.ml	12	4	4	78	450	39394
@@ -180,7 +181,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	129	2	2	23	231	137836
+Library/ringtheory.ml	583	17	16	176	270	137836
 Library/rstc.ml	119	2	1	30	130	15590
 Library/transc.ml	312	78	63	2774	954	605434
 Library/wo.ml	146	107	56	1407	1171	203798

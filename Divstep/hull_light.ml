@@ -885,7 +885,7 @@ proof
   &0 < &4580992 [fact2] by REAL_ARITH_TAC;
   &0 < &6035371 [fact3] by REAL_ARITH_TAC;
   &0 < &1 [fact4] by REAL_ARITH_TAC;
-  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  &0 < s pow 0 [fact5] by MATCH_MP_TAC, REAL_POW_LT, hyp2;
   (&3942296 * -- &1 + &4580992 * &0) * s pow 0 =
   &1 * (-- &5865472 * &2753 / &4096 + -- &950272 * &0) /\
   (&3942296 * &1 + &4580992 * -- &1) * s pow 0 =
@@ -929,7 +929,7 @@ proof
   &0 < &420261968 [fact2] by REAL_ARITH_TAC;
   &0 < &480443643 [fact3] by REAL_ARITH_TAC;
   &0 < &1 [fact4] by REAL_ARITH_TAC;
-  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  &0 < s pow 0 [fact5] by MATCH_MP_TAC, REAL_POW_LT, hyp2;
   (&295319816 * -- &1 + &420261968 * &0) * s pow 0 =
   &1 * (-- &439386112 * &2753 / &4096 + -- &185892864 * &0) /\
   (&295319816 * &1 + &420261968 * -- &1) * s pow 0 =
@@ -948,7 +948,7 @@ let mqrel = REAL_ARITH `
   ((&33432432)*(&1)+(&51580208)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &49741824) * &0 + (-- &27000832) * &2753 / &4096)) /\
   (&33432432)*(&0)+(&51580208)*(&0)+(&57079641) = (&1)*(&57079641)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -956,14 +956,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &49741824) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &27000832) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &57079641
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &33432432` [mpos] THEN
-  note `&0:real < &51580208` [npos] THEN
-  note `&0:real < &57079641` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&33432432)*(-- &1)+(&51580208)*(&0))*s pow 0 = (&1)*((-- &49741824) * &2753 / &4096 + (-- &27000832) * &0) /\ ((&33432432)*(&1)+(&51580208)*(-- &1))*s pow 0 = (&1)*((-- &49741824) * &0 + (-- &27000832) * &2753 / &4096) /\ (&33432432)*(&0)+(&51580208)*(&0)+(&57079641) = (&1)*(&57079641)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:470:0:__miz3_local_20033:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &49741824 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &27000832 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &57079641)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &33432432 [fact] by REAL_ARITH_TAC;
+  &0 < &51580208 [fact2] by REAL_ARITH_TAC;
+  &0 < &57079641 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&33432432 * -- &1 + &51580208 * &0) * s pow 0 =
+  &1 * (-- &49741824 * &2753 / &4096 + -- &27000832 * &0) /\
+  (&33432432 * &1 + &51580208 * -- &1) * s pow 0 =
+  &1 * (-- &49741824 * &0 + -- &27000832 * &2753 / &4096) /\
+  &33432432 * &0 + &51580208 * &0 + &57079641 = &1 * &57079641 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L3 =
 let mpos = REAL_ARITH `!s:real. &0:real < &22530552` in
@@ -975,7 +992,7 @@ let mqrel = REAL_ARITH `
   ((&22530552)*(&1)+(&39764332)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &33521664) * &0 + (-- &25640960) * &2753 / &4096)) /\
   (&22530552)*(&0)+(&39764332)*(&0)+(&41914863) = (&1)*(&41914863)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -983,14 +1000,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &33521664) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &25640960) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &41914863
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &22530552` [mpos] THEN
-  note `&0:real < &39764332` [npos] THEN
-  note `&0:real < &41914863` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&22530552)*(-- &1)+(&39764332)*(&0))*s pow 0 = (&1)*((-- &33521664) * &2753 / &4096 + (-- &25640960) * &0) /\ ((&22530552)*(&1)+(&39764332)*(-- &1))*s pow 0 = (&1)*((-- &33521664) * &0 + (-- &25640960) * &2753 / &4096) /\ (&22530552)*(&0)+(&39764332)*(&0)+(&41914863) = (&1)*(&41914863)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:497:0:__miz3_local_21497:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &33521664 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &25640960 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &41914863)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &22530552 [fact] by REAL_ARITH_TAC;
+  &0 < &39764332 [fact2] by REAL_ARITH_TAC;
+  &0 < &41914863 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&22530552 * -- &1 + &39764332 * &0) * s pow 0 =
+  &1 * (-- &33521664 * &2753 / &4096 + -- &25640960 * &0) /\
+  (&22530552 * &1 + &39764332 * -- &1) * s pow 0 =
+  &1 * (-- &33521664 * &0 + -- &25640960 * &2753 / &4096) /\
+  &22530552 * &0 + &39764332 * &0 + &41914863 = &1 * &41914863 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L4 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1255368` in
@@ -1002,7 +1036,7 @@ let mqrel = REAL_ARITH `
   ((&1255368)*(&1)+(&2257460)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &1867776) * &0 + (-- &1490944) * &2753 / &4096)) /\
   (&1255368)*(&0)+(&2257460)*(&0)+(&2368161) = (&1)*(&2368161)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1010,14 +1044,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &1867776) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &1490944) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &2368161
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1255368` [mpos] THEN
-  note `&0:real < &2257460` [npos] THEN
-  note `&0:real < &2368161` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1255368)*(-- &1)+(&2257460)*(&0))*s pow 0 = (&1)*((-- &1867776) * &2753 / &4096 + (-- &1490944) * &0) /\ ((&1255368)*(&1)+(&2257460)*(-- &1))*s pow 0 = (&1)*((-- &1867776) * &0 + (-- &1490944) * &2753 / &4096) /\ (&1255368)*(&0)+(&2257460)*(&0)+(&2368161) = (&1)*(&2368161)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:524:0:__miz3_local_22946:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &1867776 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &1490944 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &2368161)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &1255368 [fact] by REAL_ARITH_TAC;
+  &0 < &2257460 [fact2] by REAL_ARITH_TAC;
+  &0 < &2368161 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1255368 * -- &1 + &2257460 * &0) * s pow 0 =
+  &1 * (-- &1867776 * &2753 / &4096 + -- &1490944 * &0) /\
+  (&1255368 * &1 + &2257460 * -- &1) * s pow 0 =
+  &1 * (-- &1867776 * &0 + -- &1490944 * &2753 / &4096) /\
+  &1255368 * &0 + &2257460 * &0 + &2368161 = &1 * &2368161 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L5 =
 let mpos = REAL_ARITH `!s:real. &0:real < &5131592` in
@@ -1029,7 +1080,7 @@ let mqrel = REAL_ARITH `
   ((&5131592)*(&1)+(&10384316)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &7634944) * &0 + (-- &7815168) * &2753 / &4096)) /\
   (&5131592)*(&0)+(&10384316)*(&0)+(&10605687) = (&1)*(&10605687)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1037,14 +1088,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &7634944) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &7815168) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &10605687
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &5131592` [mpos] THEN
-  note `&0:real < &10384316` [npos] THEN
-  note `&0:real < &10605687` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&5131592)*(-- &1)+(&10384316)*(&0))*s pow 0 = (&1)*((-- &7634944) * &2753 / &4096 + (-- &7815168) * &0) /\ ((&5131592)*(&1)+(&10384316)*(-- &1))*s pow 0 = (&1)*((-- &7634944) * &0 + (-- &7815168) * &2753 / &4096) /\ (&5131592)*(&0)+(&10384316)*(&0)+(&10605687) = (&1)*(&10605687)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:551:0:__miz3_local_24384:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &7634944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &7815168 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &10605687)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &5131592 [fact] by REAL_ARITH_TAC;
+  &0 < &10384316 [fact2] by REAL_ARITH_TAC;
+  &0 < &10605687 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&5131592 * -- &1 + &10384316 * &0) * s pow 0 =
+  &1 * (-- &7634944 * &2753 / &4096 + -- &7815168 * &0) /\
+  (&5131592 * &1 + &10384316 * -- &1) * s pow 0 =
+  &1 * (-- &7634944 * &0 + -- &7815168 * &2753 / &4096) /\
+  &5131592 * &0 + &10384316 * &0 + &10605687 = &1 * &10605687 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L6 =
 let mpos = REAL_ARITH `!s:real. &0:real < &638696` in
@@ -1056,7 +1124,7 @@ let mqrel = REAL_ARITH `
   ((&638696)*(&1)+(&1398524)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &950272) * &0 + (-- &1130496) * &2753 / &4096)) /\
   (&638696)*(&0)+(&1398524)*(&0)+(&1407123) = (&1)*(&1407123)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1064,14 +1132,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &950272) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &1130496) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &1407123
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &638696` [mpos] THEN
-  note `&0:real < &1398524` [npos] THEN
-  note `&0:real < &1407123` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&638696)*(-- &1)+(&1398524)*(&0))*s pow 0 = (&1)*((-- &950272) * &2753 / &4096 + (-- &1130496) * &0) /\ ((&638696)*(&1)+(&1398524)*(-- &1))*s pow 0 = (&1)*((-- &950272) * &0 + (-- &1130496) * &2753 / &4096) /\ (&638696)*(&0)+(&1398524)*(&0)+(&1407123) = (&1)*(&1407123)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:578:0:__miz3_local_25817:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &950272 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &1130496 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &1407123)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &638696 [fact] by REAL_ARITH_TAC;
+  &0 < &1398524 [fact2] by REAL_ARITH_TAC;
+  &0 < &1407123 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&638696 * -- &1 + &1398524 * &0) * s pow 0 =
+  &1 * (-- &950272 * &2753 / &4096 + -- &1130496 * &0) /\
+  (&638696 * &1 + &1398524 * -- &1) * s pow 0 =
+  &1 * (-- &950272 * &0 + -- &1130496 * &2753 / &4096) /\
+  &638696 * &0 + &1398524 * &0 + &1407123 = &1 * &1407123 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L7 =
 let mpos = REAL_ARITH `!s:real. &0:real < &294548976` in
@@ -1083,7 +1168,7 @@ let mqrel = REAL_ARITH `
   ((&294548976)*(&1)+(&657328304)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &438239232) * &0 + (-- &539754496) * &2753 / &4096)) /\
   (&294548976)*(&0)+(&657328304)*(&0)+(&659132513) = (&1)*(&659132513)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1091,14 +1176,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &438239232) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &539754496) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &659132513
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &294548976` [mpos] THEN
-  note `&0:real < &657328304` [npos] THEN
-  note `&0:real < &659132513` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&294548976)*(-- &1)+(&657328304)*(&0))*s pow 0 = (&1)*((-- &438239232) * &2753 / &4096 + (-- &539754496) * &0) /\ ((&294548976)*(&1)+(&657328304)*(-- &1))*s pow 0 = (&1)*((-- &438239232) * &0 + (-- &539754496) * &2753 / &4096) /\ (&294548976)*(&0)+(&657328304)*(&0)+(&659132513) = (&1)*(&659132513)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:605:0:__miz3_local_27271:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &438239232 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &539754496 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &659132513)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &294548976 [fact] by REAL_ARITH_TAC;
+  &0 < &657328304 [fact2] by REAL_ARITH_TAC;
+  &0 < &659132513 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&294548976 * -- &1 + &657328304 * &0) * s pow 0 =
+  &1 * (-- &438239232 * &2753 / &4096 + -- &539754496 * &0) /\
+  (&294548976 * &1 + &657328304 * -- &1) * s pow 0 =
+  &1 * (-- &438239232 * &0 + -- &539754496 * &2753 / &4096) /\
+  &294548976 * &0 + &657328304 * &0 + &659132513 = &1 * &659132513 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L8 =
 let mpos = REAL_ARITH `!s:real. &0:real < &8765552` in
@@ -1110,7 +1212,7 @@ let mqrel = REAL_ARITH `
   ((&8765552)*(&1)+(&20218032)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &13041664) * &0 + (-- &17039360) * &2753 / &4096)) /\
   (&8765552)*(&0)+(&20218032)*(&0)+(&20256657) = (&1)*(&20256657)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1118,14 +1220,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &13041664) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &17039360) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &20256657
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &8765552` [mpos] THEN
-  note `&0:real < &20218032` [npos] THEN
-  note `&0:real < &20256657` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&8765552)*(-- &1)+(&20218032)*(&0))*s pow 0 = (&1)*((-- &13041664) * &2753 / &4096 + (-- &17039360) * &0) /\ ((&8765552)*(&1)+(&20218032)*(-- &1))*s pow 0 = (&1)*((-- &13041664) * &0 + (-- &17039360) * &2753 / &4096) /\ (&8765552)*(&0)+(&20218032)*(&0)+(&20256657) = (&1)*(&20256657)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:632:0:__miz3_local_28749:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &13041664 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &17039360 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &20256657)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &8765552 [fact] by REAL_ARITH_TAC;
+  &0 < &20218032 [fact2] by REAL_ARITH_TAC;
+  &0 < &20256657 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&8765552 * -- &1 + &20218032 * &0) * s pow 0 =
+  &1 * (-- &13041664 * &2753 / &4096 + -- &17039360 * &0) /\
+  (&8765552 * &1 + &20218032 * -- &1) * s pow 0 =
+  &1 * (-- &13041664 * &0 + -- &17039360 * &2753 / &4096) /\
+  &8765552 * &0 + &20218032 * &0 + &20256657 = &1 * &20256657 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L9 =
 let mpos = REAL_ARITH `!s:real. &0:real < &5197664` in
@@ -1137,7 +1256,7 @@ let mqrel = REAL_ARITH `
   ((&5197664)*(&1)+(&13225412)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &7733248) * &0 + (-- &11943936) * &2753 / &4096)) /\
   (&5197664)*(&0)+(&13225412)*(&0)+(&13225515) = (&1)*(&13225515)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1145,14 +1264,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &7733248) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &11943936) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &13225515
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &5197664` [mpos] THEN
-  note `&0:real < &13225412` [npos] THEN
-  note `&0:real < &13225515` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&5197664)*(-- &1)+(&13225412)*(&0))*s pow 0 = (&1)*((-- &7733248) * &2753 / &4096 + (-- &11943936) * &0) /\ ((&5197664)*(&1)+(&13225412)*(-- &1))*s pow 0 = (&1)*((-- &7733248) * &0 + (-- &11943936) * &2753 / &4096) /\ (&5197664)*(&0)+(&13225412)*(&0)+(&13225515) = (&1)*(&13225515)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:659:0:__miz3_local_30203:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &7733248 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &11943936 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &13225515)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &5197664 [fact] by REAL_ARITH_TAC;
+  &0 < &13225412 [fact2] by REAL_ARITH_TAC;
+  &0 < &13225515 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&5197664 * -- &1 + &13225412 * &0) * s pow 0 =
+  &1 * (-- &7733248 * &2753 / &4096 + -- &11943936 * &0) /\
+  (&5197664 * &1 + &13225412 * -- &1) * s pow 0 =
+  &1 * (-- &7733248 * &0 + -- &11943936 * &2753 / &4096) /\
+  &5197664 * &0 + &13225412 * &0 + &13225515 = &1 * &13225515 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L10 =
 let mpos = REAL_ARITH `!s:real. &0:real < &602907` in
@@ -1164,7 +1300,7 @@ let mqrel = REAL_ARITH `
   ((&602907)*(&1)+(&1971148)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &897024) * &0 + (-- &2035712) * &2753 / &4096)) /\
   (&602907)*(&0)+(&1971148)*(&0)+(&1977153) = (&1)*(&1977153)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1172,14 +1308,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &897024) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &2035712) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &1977153
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &602907` [mpos] THEN
-  note `&0:real < &1971148` [npos] THEN
-  note `&0:real < &1977153` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&602907)*(-- &1)+(&1971148)*(&0))*s pow 0 = (&1)*((-- &897024) * &2753 / &4096 + (-- &2035712) * &0) /\ ((&602907)*(&1)+(&1971148)*(-- &1))*s pow 0 = (&1)*((-- &897024) * &0 + (-- &2035712) * &2753 / &4096) /\ (&602907)*(&0)+(&1971148)*(&0)+(&1977153) = (&1)*(&1977153)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:686:0:__miz3_local_31640:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &897024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &2035712 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &1977153)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &602907 [fact] by REAL_ARITH_TAC;
+  &0 < &1971148 [fact2] by REAL_ARITH_TAC;
+  &0 < &1977153 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&602907 * -- &1 + &1971148 * &0) * s pow 0 =
+  &1 * (-- &897024 * &2753 / &4096 + -- &2035712 * &0) /\
+  (&602907 * &1 + &1971148 * -- &1) * s pow 0 =
+  &1 * (-- &897024 * &0 + -- &2035712 * &2753 / &4096) /\
+  &602907 * &0 + &1971148 * &0 + &1977153 = &1 * &1977153 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L11 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1715119` in
@@ -1191,7 +1344,7 @@ let mqrel = REAL_ARITH `
   ((&1715119)*(&1)+(&7697388)*(-- &1))*(&30902639 / &41749730) pow 0 = (&2)*(((-- &1275904) * &0 + (-- &4450304) * &2753 / &4096)) /\
   (&1715119)*(&0)+(&7697388)*(&0)+(&7857430) = (&2)*(&3928715)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1199,14 +1352,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &1275904) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &4450304) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &3928715
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1715119` [mpos] THEN
-  note `&0:real < &7697388` [npos] THEN
-  note `&0:real < &7857430` [ppos] THEN
-  note `&0:real < &2` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1715119)*(-- &1)+(&7697388)*(&0))*s pow 0 = (&2)*((-- &1275904) * &2753 / &4096 + (-- &4450304) * &0) /\ ((&1715119)*(&1)+(&7697388)*(-- &1))*s pow 0 = (&2)*((-- &1275904) * &0 + (-- &4450304) * &2753 / &4096) /\ (&1715119)*(&0)+(&7697388)*(&0)+(&7857430) = (&2)*(&3928715)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:713:0:__miz3_local_33065:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &1275904 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &4450304 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &3928715)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &1715119 [fact] by REAL_ARITH_TAC;
+  &0 < &7697388 [fact2] by REAL_ARITH_TAC;
+  &0 < &7857430 [fact3] by REAL_ARITH_TAC;
+  &0 < &2 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1715119 * -- &1 + &7697388 * &0) * s pow 0 =
+  &2 * (-- &1275904 * &2753 / &4096 + -- &4450304 * &0) /\
+  (&1715119 * &1 + &7697388 * -- &1) * s pow 0 =
+  &2 * (-- &1275904 * &0 + -- &4450304 * &2753 / &4096) /\
+  &1715119 * &0 + &7697388 * &0 + &7857430 = &2 * &3928715 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L12 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1486620` in
@@ -1218,7 +1388,7 @@ let mqrel = REAL_ARITH `
   ((&1486620)*(&1)+(&7807508)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &2211840) * &0 + (-- &9404416) * &2753 / &4096)) /\
   (&1486620)*(&0)+(&7807508)*(&0)+(&8039969) = (&1)*(&8039969)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1226,14 +1396,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &2211840) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &9404416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &8039969
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1486620` [mpos] THEN
-  note `&0:real < &7807508` [npos] THEN
-  note `&0:real < &8039969` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1486620)*(-- &1)+(&7807508)*(&0))*s pow 0 = (&1)*((-- &2211840) * &2753 / &4096 + (-- &9404416) * &0) /\ ((&1486620)*(&1)+(&7807508)*(-- &1))*s pow 0 = (&1)*((-- &2211840) * &0 + (-- &9404416) * &2753 / &4096) /\ (&1486620)*(&0)+(&7807508)*(&0)+(&8039969) = (&1)*(&8039969)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:740:0:__miz3_local_34497:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &2211840 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &9404416 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &8039969)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &1486620 [fact] by REAL_ARITH_TAC;
+  &0 < &7807508 [fact2] by REAL_ARITH_TAC;
+  &0 < &8039969 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1486620 * -- &1 + &7807508 * &0) * s pow 0 =
+  &1 * (-- &2211840 * &2753 / &4096 + -- &9404416 * &0) /\
+  (&1486620 * &1 + &7807508 * -- &1) * s pow 0 =
+  &1 * (-- &2211840 * &0 + -- &9404416 * &2753 / &4096) /\
+  &1486620 * &0 + &7807508 * &0 + &8039969 = &1 * &8039969 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L13 =
 let mpos = REAL_ARITH `!s:real. &0:real < &5197664` in
@@ -1245,7 +1432,7 @@ let mqrel = REAL_ARITH `
   ((&5197664)*(&1)+(&30789552)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &7733248) * &0 + (-- &38076416) * &2753 / &4096)) /\
   (&5197664)*(&0)+(&30789552)*(&0)+(&31944087) = (&1)*(&31944087)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1253,14 +1440,447 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &7733248) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &38076416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &31944087
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &5197664` [mpos] THEN
-  note `&0:real < &30789552` [npos] THEN
-  note `&0:real < &31944087` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&5197664)*(-- &1)+(&30789552)*(&0))*s pow 0 = (&1)*((-- &7733248) * &2753 / &4096 + (-- &38076416) * &0) /\ ((&5197664)*(&1)+(&30789552)*(-- &1))*s pow 0 = (&1)*((-- &7733248) * &0 + (-- &38076416) * &2753 / &4096) /\ (&5197664)*(&0)+(&30789552)*(&0)+(&31944087) = (&1)*(&31944087)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:767:0:__miz3_local_35938:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)0)
+         (x:real))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)1))
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)7733248))
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)38076416))
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)31944087) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)0)
+       (x:real))
+      ((real_mul:real->real->real)
+       ((real_neg:real->real) ((real_of_num:num->real)1))
+      (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          (y:real)))
+          ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)7733248))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)38076416))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)31944087) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)5197664)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)7733248))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)38076416))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)31944087) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)5197664) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)30789552)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)7733248))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)38076416))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)31944087) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)30789552) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)31944087)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_neg:real->real) ((real_of_num:num->real)7733248))
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)38076416))
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)31944087) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)31944087) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)7733248))
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)38076416))
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)31944087) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_neg:real->real)
+                  ((real_of_num:num->real)7733248))
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_neg:real->real)
+                 ((real_of_num:num->real)38076416))
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)31944087) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)5197664)
+               ((real_neg:real->real) ((real_of_num:num->real)1)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)30789552)
+              ((real_of_num:num->real)0)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)7733248))
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)38076416))
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)5197664)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)30789552)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)7733248))
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)38076416))
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)5197664)
+              ((real_of_num:num->real)0))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)30789552)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)31944087)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)31944087)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_neg:real->real)
+                    ((real_of_num:num->real)7733248))
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_neg:real->real)
+                   ((real_of_num:num->real)38076416))
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)31944087) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)5197664)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)30789552)
+                       ((real_of_num:num->real)0)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)7733248))
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)38076416))
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)5197664)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)30789552)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)7733248))
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)38076416))
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)5197664)
+                       ((real_of_num:num->real)0))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)30789552)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)31944087)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)31944087) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&5197664)*(-- &1)+(&30789552)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &7733248) * &2753 / &4096 + (-- &38076416) * &0)) /\\\\\\n  ((&5197664)*(&1)+(&30789552)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &7733248) * &0 + (-- &38076416) * &2753 / &4096)) /\\\\\\n  (&5197664)*(&0)+(&30789552)*(&0)+(&31944087) = (&1)*(&31944087)\\n\") in\nnote\n  (parse_term\n     \"((&5197664)*(-- &1)+(&30789552)*(&0))*s pow 0 = (&1)*((-- &7733248) * &2753 / &4096 + (-- &38076416) * &0) /\\\\ ((&5197664)*(&1)+(&30789552)*(-- &1))*s pow 0 = (&1)*((-- &7733248) * &0 + (-- &38076416) * &2753 / &4096) /\\\\ (&5197664)*(&0)+(&30789552)*(&0)+(&31944087) = (&1)*(&31944087)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &31944087\") in\nnote (parse_term \"&0:real < &31944087\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &30789552\") in\nnote (parse_term \"&0:real < &30789552\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &5197664\") in\nnote (parse_term \"&0:real < &5197664\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L14 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1321440` in
@@ -1272,7 +1892,7 @@ let mqrel = REAL_ARITH `
   ((&1321440)*(&1)+(&38894384)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &1966080) * &0 + (-- &55902208) * &2753 / &4096)) /\
   (&1321440)*(&0)+(&38894384)*(&0)+(&42311631) = (&1)*(&42311631)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1280,14 +1900,447 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &1966080) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &55902208) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &42311631
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1321440` [mpos] THEN
-  note `&0:real < &38894384` [npos] THEN
-  note `&0:real < &42311631` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1321440)*(-- &1)+(&38894384)*(&0))*s pow 0 = (&1)*((-- &1966080) * &2753 / &4096 + (-- &55902208) * &0) /\ ((&1321440)*(&1)+(&38894384)*(-- &1))*s pow 0 = (&1)*((-- &1966080) * &0 + (-- &55902208) * &2753 / &4096) /\ (&1321440)*(&0)+(&38894384)*(&0)+(&42311631) = (&1)*(&42311631)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:794:0:__miz3_local_37390:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)0)
+         (x:real))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)1))
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1966080))
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)55902208))
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)42311631) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)0)
+       (x:real))
+      ((real_mul:real->real->real)
+       ((real_neg:real->real) ((real_of_num:num->real)1))
+      (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          (y:real)))
+          ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1966080))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)55902208))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)42311631) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)1321440)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)1966080))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)55902208))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)42311631) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)1321440) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)38894384)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1966080))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)55902208))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)42311631) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)38894384) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)42311631)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_neg:real->real) ((real_of_num:num->real)1966080))
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)55902208))
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)42311631) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)42311631) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)1966080))
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)55902208))
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)42311631) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_neg:real->real)
+                  ((real_of_num:num->real)1966080))
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_neg:real->real)
+                 ((real_of_num:num->real)55902208))
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)42311631) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)1321440)
+               ((real_neg:real->real) ((real_of_num:num->real)1)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)38894384)
+              ((real_of_num:num->real)0)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)1966080))
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)55902208))
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)1321440)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)38894384)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)1966080))
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)55902208))
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)1321440)
+              ((real_of_num:num->real)0))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)38894384)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)42311631)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)42311631)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_neg:real->real)
+                    ((real_of_num:num->real)1966080))
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_neg:real->real)
+                   ((real_of_num:num->real)55902208))
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)42311631) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)1321440)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)38894384)
+                       ((real_of_num:num->real)0)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1966080))
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)55902208))
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)1321440)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)38894384)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)1966080))
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)55902208))
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)1321440)
+                       ((real_of_num:num->real)0))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)38894384)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)42311631)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)42311631) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&1321440)*(-- &1)+(&38894384)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &1966080) * &2753 / &4096 + (-- &55902208) * &0)) /\\\\\\n  ((&1321440)*(&1)+(&38894384)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &1966080) * &0 + (-- &55902208) * &2753 / &4096)) /\\\\\\n  (&1321440)*(&0)+(&38894384)*(&0)+(&42311631) = (&1)*(&42311631)\\n\") in\nnote\n  (parse_term\n     \"((&1321440)*(-- &1)+(&38894384)*(&0))*s pow 0 = (&1)*((-- &1966080) * &2753 / &4096 + (-- &55902208) * &0) /\\\\ ((&1321440)*(&1)+(&38894384)*(-- &1))*s pow 0 = (&1)*((-- &1966080) * &0 + (-- &55902208) * &2753 / &4096) /\\\\ (&1321440)*(&0)+(&38894384)*(&0)+(&42311631) = (&1)*(&42311631)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &42311631\") in\nnote (parse_term \"&0:real < &42311631\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &38894384\") in\nnote (parse_term \"&0:real < &38894384\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1321440\") in\nnote (parse_term \"&0:real < &1321440\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L15 =
 let mpos = REAL_ARITH `!s:real. &0:real < &105318768` in
@@ -1299,7 +2352,7 @@ let mqrel = REAL_ARITH `
   ((&105318768)*(-- &1)+(&7884592)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&11730944) * &0 + (-- &156696576) * &2753 / &4096)) /\
   (&105318768)*(&0)+(&7884592)*(&1)+(&102515857) = (&1)*(&110400449)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1307,14 +2360,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&11730944) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &156696576) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &110400449
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &105318768` [mpos] THEN
-  note `&0:real < &7884592` [npos] THEN
-  note `&0:real < &102515857` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&105318768)*(&0)+(&7884592)*(&1))*s pow 0 = (&1)*((&11730944) * &2753 / &4096 + (-- &156696576) * &0) /\ ((&105318768)*(-- &1)+(&7884592)*(&0))*s pow 0 = (&1)*((&11730944) * &0 + (-- &156696576) * &2753 / &4096) /\ (&105318768)*(&0)+(&7884592)*(&1)+(&102515857) = (&1)*(&110400449)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:821:0:__miz3_local_38844:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &110400449)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &105318768 [fact] by REAL_ARITH_TAC;
+  &0 < &7884592 [fact2] by REAL_ARITH_TAC;
+  &0 < &102515857 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&105318768 * &0 + &7884592 * &1) * s pow 0 =
+  &1 * (&11730944 * &2753 / &4096 + -- &156696576 * &0) /\
+  (&105318768 * -- &1 + &7884592 * &0) * s pow 0 =
+  &1 * (&11730944 * &0 + -- &156696576 * &2753 / &4096) /\
+  &105318768 * &0 + &7884592 * &1 + &102515857 = &1 * &110400449 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L16 =
 let mpos = REAL_ARITH `!s:real. &0:real < &78978064` in
@@ -1326,7 +2396,7 @@ let mqrel = REAL_ARITH `
   ((&78978064)*(-- &1)+(&15284656)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&22740992) * &0 + (-- &117506048) * &2753 / &4096)) /\
   (&78978064)*(&0)+(&15284656)*(&1)+(&62397901) = (&1)*(&77682557)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1334,14 +2404,433 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&22740992) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &117506048) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &77682557
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &78978064` [mpos] THEN
-  note `&0:real < &15284656` [npos] THEN
-  note `&0:real < &62397901` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&78978064)*(&0)+(&15284656)*(&1))*s pow 0 = (&1)*((&22740992) * &2753 / &4096 + (-- &117506048) * &0) /\ ((&78978064)*(-- &1)+(&15284656)*(&0))*s pow 0 = (&1)*((&22740992) * &0 + (-- &117506048) * &2753 / &4096) /\ (&78978064)*(&0)+(&15284656)*(&1)+(&62397901) = (&1)*(&77682557)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:848:0:__miz3_local_40294:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)0)
+         (x:real))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)1))
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)))
+        ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)22740992)
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)117506048))
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)77682557) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       (x:real))
+      ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+      ((real_of_num:num->real)1)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (x:real))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)1))
+          (y:real)))
+          ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)22740992)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)117506048))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)77682557) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)1)
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (y:real)))
+           ((real_of_num:num->real)1) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (y:real)))
+           ((real_of_num:num->real)0) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)78978064)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)22740992)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)117506048))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)77682557) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)78978064) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)15284656)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)22740992)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)117506048))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)77682557) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)15284656) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)62397901)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_of_num:num->real)22740992)
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)117506048))
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)77682557) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)62397901) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)22740992)
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)117506048))
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)77682557) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_of_num:num->real)22740992)
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_neg:real->real)
+                 ((real_of_num:num->real)117506048))
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)77682557) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)78978064)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)15284656)
+              ((real_of_num:num->real)1)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)22740992)
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)117506048))
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)78978064)
+               ((real_neg:real->real) ((real_of_num:num->real)1)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)15284656)
+              ((real_of_num:num->real)0)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)22740992)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real)
+               ((real_of_num:num->real)117506048))
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)78978064)
+              ((real_of_num:num->real)0))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)15284656)
+               ((real_of_num:num->real)1))
+              ((real_of_num:num->real)62397901)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)77682557)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_of_num:num->real)22740992)
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_neg:real->real)
+                   ((real_of_num:num->real)117506048))
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)77682557) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)78978064)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)15284656)
+                       ((real_of_num:num->real)1)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)22740992)
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)117506048))
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)78978064)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)15284656)
+                       ((real_of_num:num->real)0)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)22740992)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)117506048))
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)78978064)
+                       ((real_of_num:num->real)0))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)15284656)
+                        ((real_of_num:num->real)1))
+                       ((real_of_num:num->real)62397901)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)77682557) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&78978064)*(&0)+(&15284656)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&22740992) * &2753 / &4096 + (-- &117506048) * &0)) /\\\\\\n  ((&78978064)*(-- &1)+(&15284656)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&22740992) * &0 + (-- &117506048) * &2753 / &4096)) /\\\\\\n  (&78978064)*(&0)+(&15284656)*(&1)+(&62397901) = (&1)*(&77682557)\\n\") in\nnote\n  (parse_term\n     \"((&78978064)*(&0)+(&15284656)*(&1))*s pow 0 = (&1)*((&22740992) * &2753 / &4096 + (-- &117506048) * &0) /\\\\ ((&78978064)*(-- &1)+(&15284656)*(&0))*s pow 0 = (&1)*((&22740992) * &0 + (-- &117506048) * &2753 / &4096) /\\\\ (&78978064)*(&0)+(&15284656)*(&1)+(&62397901) = (&1)*(&77682557)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &62397901\") in\nnote (parse_term \"&0:real < &62397901\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &15284656\") in\nnote (parse_term \"&0:real < &15284656\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &78978064\") in\nnote (parse_term \"&0:real < &78978064\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L17 =
 let mpos = REAL_ARITH `!s:real. &0:real < &460081360` in
@@ -1353,7 +2842,7 @@ let mqrel = REAL_ARITH `
   ((&460081360)*(-- &1)+(&111793824)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&166330368) * &0 + (-- &684523520) * &2753 / &4096)) /\
   (&460081360)*(&0)+(&111793824)*(&1)+(&329269583) = (&1)*(&441063407)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1361,14 +2850,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&166330368) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &684523520) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &441063407
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &460081360` [mpos] THEN
-  note `&0:real < &111793824` [npos] THEN
-  note `&0:real < &329269583` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&460081360)*(&0)+(&111793824)*(&1))*s pow 0 = (&1)*((&166330368) * &2753 / &4096 + (-- &684523520) * &0) /\ ((&460081360)*(-- &1)+(&111793824)*(&0))*s pow 0 = (&1)*((&166330368) * &0 + (-- &684523520) * &2753 / &4096) /\ (&460081360)*(&0)+(&111793824)*(&1)+(&329269583) = (&1)*(&441063407)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:875:0:__miz3_local_41753:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &441063407)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &460081360 [fact] by REAL_ARITH_TAC;
+  &0 < &111793824 [fact2] by REAL_ARITH_TAC;
+  &0 < &329269583 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&460081360 * &0 + &111793824 * &1) * s pow 0 =
+  &1 * (&166330368 * &2753 / &4096 + -- &684523520 * &0) /\
+  (&460081360 * -- &1 + &111793824 * &0) * s pow 0 =
+  &1 * (&166330368 * &0 + -- &684523520 * &2753 / &4096) /\
+  &460081360 * &0 + &111793824 * &1 + &329269583 = &1 * &441063407 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L18 =
 let mpos = REAL_ARITH `!s:real. &0:real < &91179360` in
@@ -1380,7 +2886,7 @@ let mqrel = REAL_ARITH `
   ((&91179360)*(-- &1)+(&22772816)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&33882112) * &0 + (-- &135659520) * &2753 / &4096)) /\
   (&91179360)*(&0)+(&22772816)*(&1)+(&64472697) = (&1)*(&87245513)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1388,14 +2894,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&33882112) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &135659520) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &87245513
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &91179360` [mpos] THEN
-  note `&0:real < &22772816` [npos] THEN
-  note `&0:real < &64472697` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&91179360)*(&0)+(&22772816)*(&1))*s pow 0 = (&1)*((&33882112) * &2753 / &4096 + (-- &135659520) * &0) /\ ((&91179360)*(-- &1)+(&22772816)*(&0))*s pow 0 = (&1)*((&33882112) * &0 + (-- &135659520) * &2753 / &4096) /\ (&91179360)*(&0)+(&22772816)*(&1)+(&64472697) = (&1)*(&87245513)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:902:0:__miz3_local_43214:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &33882112 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &135659520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &87245513)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &91179360 [fact] by REAL_ARITH_TAC;
+  &0 < &22772816 [fact2] by REAL_ARITH_TAC;
+  &0 < &64472697 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&91179360 * &0 + &22772816 * &1) * s pow 0 =
+  &1 * (&33882112 * &2753 / &4096 + -- &135659520 * &0) /\
+  (&91179360 * -- &1 + &22772816 * &0) * s pow 0 =
+  &1 * (&33882112 * &0 + -- &135659520 * &2753 / &4096) /\
+  &91179360 * &0 + &22772816 * &1 + &64472697 = &1 * &87245513 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L19 =
 let mpos = REAL_ARITH `!s:real. &0:real < &117652208` in
@@ -1407,7 +2930,7 @@ let mqrel = REAL_ARITH `
   ((&117652208)*(-- &1)+(&34049104)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&50659328) * &0 + (-- &175046656) * &2753 / &4096)) /\
   (&117652208)*(&0)+(&34049104)*(&1)+(&77500881) = (&1)*(&111549985)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1415,14 +2938,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&50659328) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &175046656) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &111549985
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &117652208` [mpos] THEN
-  note `&0:real < &34049104` [npos] THEN
-  note `&0:real < &77500881` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&117652208)*(&0)+(&34049104)*(&1))*s pow 0 = (&1)*((&50659328) * &2753 / &4096 + (-- &175046656) * &0) /\ ((&117652208)*(-- &1)+(&34049104)*(&0))*s pow 0 = (&1)*((&50659328) * &0 + (-- &175046656) * &2753 / &4096) /\ (&117652208)*(&0)+(&34049104)*(&1)+(&77500881) = (&1)*(&111549985)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:929:0:__miz3_local_44665:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &50659328 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &175046656 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &111549985)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &117652208 [fact] by REAL_ARITH_TAC;
+  &0 < &34049104 [fact2] by REAL_ARITH_TAC;
+  &0 < &77500881 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&117652208 * &0 + &34049104 * &1) * s pow 0 =
+  &1 * (&50659328 * &2753 / &4096 + -- &175046656 * &0) /\
+  (&117652208 * -- &1 + &34049104 * &0) * s pow 0 =
+  &1 * (&50659328 * &0 + -- &175046656 * &2753 / &4096) /\
+  &117652208 * &0 + &34049104 * &1 + &77500881 = &1 * &111549985 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L20 =
 let mpos = REAL_ARITH `!s:real. &0:real < &23477584` in
@@ -1434,7 +2974,7 @@ let mqrel = REAL_ARITH `
   ((&23477584)*(-- &1)+(&7400064)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&11010048) * &0 + (-- &34930688) * &2753 / &4096)) /\
   (&23477584)*(&0)+(&7400064)*(&1)+(&14763311) = (&1)*(&22163375)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1442,14 +2982,71 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&11010048) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &34930688) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &22163375
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &23477584` [mpos] THEN
-  note `&0:real < &7400064` [npos] THEN
-  note `&0:real < &14763311` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&23477584)*(&0)+(&7400064)*(&1))*s pow 0 = (&1)*((&11010048) * &2753 / &4096 + (-- &34930688) * &0) /\ ((&23477584)*(-- &1)+(&7400064)*(&0))*s pow 0 = (&1)*((&11010048) * &0 + (-- &34930688) * &2753 / &4096) /\ (&23477584)*(&0)+(&7400064)*(&1)+(&14763311) = (&1)*(&22163375)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:956:0:__miz3_local_46111:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &22163375)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  now [sufficient]
+    assume &0 < &23477584 [hyp5];
+    thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &22163375
+    proof
+      now [sufficient2]
+        assume &0 < &7400064 [hyp6];
+        thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &22163375
+        proof
+          now [sufficient3]
+            assume &0 < &14763311 [hyp7];
+            thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &22163375
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &22163375
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &22163375
+                    proof
+                      now [sufficient6]
+                        assume (&23477584 * &0 + &7400064 * &1) * s pow 0 =
+                        &1 * (&11010048 * &2753 / &4096 + -- &34930688 * &0) /\
+                        (&23477584 * -- &1 + &7400064 * &0) * s pow 0 =
+                        &1 * (&11010048 * &0 + -- &34930688 * &2753 / &4096) /\
+                        &23477584 * &0 + &7400064 * &1 + &14763311 = &1 * &22163375 [hyp10];
+                        thus &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        -- &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &22163375 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&23477584)*(&0)+(&7400064)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&11010048) * &2753 / &4096 + (-- &34930688) * &0)) /\\\\\\n  ((&23477584)*(-- &1)+(&7400064)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&11010048) * &0 + (-- &34930688) * &2753 / &4096)) /\\\\\\n  (&23477584)*(&0)+(&7400064)*(&1)+(&14763311) = (&1)*(&22163375)\\n\") in\nnote\n  (parse_term\n     \"((&23477584)*(&0)+(&7400064)*(&1))*s pow 0 = (&1)*((&11010048) * &2753 / &4096 + (-- &34930688) * &0) /\\\\ ((&23477584)*(-- &1)+(&7400064)*(&0))*s pow 0 = (&1)*((&11010048) * &0 + (-- &34930688) * &2753 / &4096) /\\\\ (&23477584)*(&0)+(&7400064)*(&1)+(&14763311) = (&1)*(&22163375)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note (parse_term "&0:real < s pow 0") [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &14763311\") in\nnote (parse_term \"&0:real < &14763311\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &7400064\") in\nnote (parse_term \"&0:real < &7400064\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &23477584\") in\nnote (parse_term \"&0:real < &23477584\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L21 =
 let mpos = REAL_ARITH `!s:real. &0:real < &306353840` in
@@ -1461,7 +3058,7 @@ let mqrel = REAL_ARITH `
   ((&306353840)*(-- &1)+(&98050848)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&145883136) * &0 + (-- &455802880) * &2753 / &4096)) /\
   (&306353840)*(&0)+(&98050848)*(&1)+(&190934875) = (&1)*(&288985723)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1469,14 +3066,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&145883136) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &455802880) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &288985723
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &306353840` [mpos] THEN
-  note `&0:real < &98050848` [npos] THEN
-  note `&0:real < &190934875` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&306353840)*(&0)+(&98050848)*(&1))*s pow 0 = (&1)*((&145883136) * &2753 / &4096 + (-- &455802880) * &0) /\ ((&306353840)*(-- &1)+(&98050848)*(&0))*s pow 0 = (&1)*((&145883136) * &0 + (-- &455802880) * &2753 / &4096) /\ (&306353840)*(&0)+(&98050848)*(&1)+(&190934875) = (&1)*(&288985723)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:983:0:__miz3_local_47559:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &145883136 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &455802880 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &288985723)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &306353840 [fact] by REAL_ARITH_TAC;
+  &0 < &98050848 [fact2] by REAL_ARITH_TAC;
+  &0 < &190934875 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&306353840 * &0 + &98050848 * &1) * s pow 0 =
+  &1 * (&145883136 * &2753 / &4096 + -- &455802880 * &0) /\
+  (&306353840 * -- &1 + &98050848 * &0) * s pow 0 =
+  &1 * (&145883136 * &0 + -- &455802880 * &2753 / &4096) /\
+  &306353840 * &0 + &98050848 * &1 + &190934875 = &1 * &288985723 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L22 =
 let mpos = REAL_ARITH `!s:real. &0:real < &7025656` in
@@ -1488,7 +3102,7 @@ let mqrel = REAL_ARITH `
   ((&7025656)*(-- &1)+(&2323532)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&3457024) * &0 + (-- &10452992) * &2753 / &4096)) /\
   (&7025656)*(&0)+(&2323532)*(&1)+(&4328273) = (&1)*(&6651805)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1496,14 +3110,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&3457024) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &10452992) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6651805
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &7025656` [mpos] THEN
-  note `&0:real < &2323532` [npos] THEN
-  note `&0:real < &4328273` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&7025656)*(&0)+(&2323532)*(&1))*s pow 0 = (&1)*((&3457024) * &2753 / &4096 + (-- &10452992) * &0) /\ ((&7025656)*(-- &1)+(&2323532)*(&0))*s pow 0 = (&1)*((&3457024) * &0 + (-- &10452992) * &2753 / &4096) /\ (&7025656)*(&0)+(&2323532)*(&1)+(&4328273) = (&1)*(&6651805)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1010:0:__miz3_local_49001:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6651805)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &7025656 [fact] by REAL_ARITH_TAC;
+  &0 < &2323532 [fact2] by REAL_ARITH_TAC;
+  &0 < &4328273 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&7025656 * &0 + &2323532 * &1) * s pow 0 =
+  &1 * (&3457024 * &2753 / &4096 + -- &10452992 * &0) /\
+  (&7025656 * -- &1 + &2323532 * &0) * s pow 0 =
+  &1 * (&3457024 * &0 + -- &10452992 * &2753 / &4096) /\
+  &7025656 * &0 + &2323532 * &1 + &4328273 = &1 * &6651805 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L23 =
 let mpos = REAL_ARITH `!s:real. &0:real < &109172968` in
@@ -1515,7 +3146,7 @@ let mqrel = REAL_ARITH `
   ((&109172968)*(-- &1)+(&39070576)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&58130432) * &0 + (-- &162430976) * &2753 / &4096)) /\
   (&109172968)*(&0)+(&39070576)*(&1)+(&65303749) = (&1)*(&104374325)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1523,14 +3154,71 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&58130432) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &162430976) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &104374325
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &109172968` [mpos] THEN
-  note `&0:real < &39070576` [npos] THEN
-  note `&0:real < &65303749` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&109172968)*(&0)+(&39070576)*(&1))*s pow 0 = (&1)*((&58130432) * &2753 / &4096 + (-- &162430976) * &0) /\ ((&109172968)*(-- &1)+(&39070576)*(&0))*s pow 0 = (&1)*((&58130432) * &0 + (-- &162430976) * &2753 / &4096) /\ (&109172968)*(&0)+(&39070576)*(&1)+(&65303749) = (&1)*(&104374325)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1037:0:__miz3_local_50434:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &104374325)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  now [sufficient]
+    assume &0 < &109172968 [hyp5];
+    thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &104374325
+    proof
+      now [sufficient2]
+        assume &0 < &39070576 [hyp6];
+        thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &104374325
+        proof
+          now [sufficient3]
+            assume &0 < &65303749 [hyp7];
+            thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &104374325
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &104374325
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &104374325
+                    proof
+                      now [sufficient6]
+                        assume (&109172968 * &0 + &39070576 * &1) * s pow 0 =
+                        &1 * (&58130432 * &2753 / &4096 + -- &162430976 * &0) /\
+                        (&109172968 * -- &1 + &39070576 * &0) * s pow 0 =
+                        &1 * (&58130432 * &0 + -- &162430976 * &2753 / &4096) /\
+                        &109172968 * &0 + &39070576 * &1 + &65303749 = &1 * &104374325 [hyp10];
+                        thus &58130432 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        -- &162430976 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &104374325 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&109172968)*(&0)+(&39070576)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&58130432) * &2753 / &4096 + (-- &162430976) * &0)) /\\\\\\n  ((&109172968)*(-- &1)+(&39070576)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&58130432) * &0 + (-- &162430976) * &2753 / &4096)) /\\\\\\n  (&109172968)*(&0)+(&39070576)*(&1)+(&65303749) = (&1)*(&104374325)\\n\") in\nnote\n  (parse_term\n     \"((&109172968)*(&0)+(&39070576)*(&1))*s pow 0 = (&1)*((&58130432) * &2753 / &4096 + (-- &162430976) * &0) /\\\\ ((&109172968)*(-- &1)+(&39070576)*(&0))*s pow 0 = (&1)*((&58130432) * &0 + (-- &162430976) * &2753 / &4096) /\\\\ (&109172968)*(&0)+(&39070576)*(&1)+(&65303749) = (&1)*(&104374325)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &65303749\") in\nnote (parse_term \"&0:real < &65303749\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &39070576\") in\nnote (parse_term \"&0:real < &39070576\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &109172968\") in\nnote (parse_term \"&0:real < &109172968\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L24 =
 let mpos = REAL_ARITH `!s:real. &0:real < &465058784` in
@@ -1542,7 +3230,7 @@ let mqrel = REAL_ARITH `
   ((&465058784)*(-- &1)+(&195264784)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&290521088) * &0 + (-- &691929088) * &2753 / &4096)) /\
   (&465058784)*(&0)+(&195264784)*(&1)+(&262425437) = (&1)*(&457690221)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1550,14 +3238,71 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&290521088) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &691929088) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &457690221
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &465058784` [mpos] THEN
-  note `&0:real < &195264784` [npos] THEN
-  note `&0:real < &262425437` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&465058784)*(&0)+(&195264784)*(&1))*s pow 0 = (&1)*((&290521088) * &2753 / &4096 + (-- &691929088) * &0) /\ ((&465058784)*(-- &1)+(&195264784)*(&0))*s pow 0 = (&1)*((&290521088) * &0 + (-- &691929088) * &2753 / &4096) /\ (&465058784)*(&0)+(&195264784)*(&1)+(&262425437) = (&1)*(&457690221)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1064:0:__miz3_local_51899:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &457690221)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  now [sufficient]
+    assume &0 < &465058784 [hyp5];
+    thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &457690221
+    proof
+      now [sufficient2]
+        assume &0 < &195264784 [hyp6];
+        thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &457690221
+        proof
+          now [sufficient3]
+            assume &0 < &262425437 [hyp7];
+            thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &457690221
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &457690221
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &457690221
+                    proof
+                      now [sufficient6]
+                        assume (&465058784 * &0 + &195264784 * &1) * s pow 0 =
+                        &1 * (&290521088 * &2753 / &4096 + -- &691929088 * &0) /\
+                        (&465058784 * -- &1 + &195264784 * &0) * s pow 0 =
+                        &1 * (&290521088 * &0 + -- &691929088 * &2753 / &4096) /\
+                        &465058784 * &0 + &195264784 * &1 + &262425437 = &1 * &457690221 [hyp10];
+                        thus &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        -- &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &457690221 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&465058784)*(&0)+(&195264784)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&290521088) * &2753 / &4096 + (-- &691929088) * &0)) /\\\\\\n  ((&465058784)*(-- &1)+(&195264784)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&290521088) * &0 + (-- &691929088) * &2753 / &4096)) /\\\\\\n  (&465058784)*(&0)+(&195264784)*(&1)+(&262425437) = (&1)*(&457690221)\\n\") in\nnote\n  (parse_term\n     \"((&465058784)*(&0)+(&195264784)*(&1))*s pow 0 = (&1)*((&290521088) * &2753 / &4096 + (-- &691929088) * &0) /\\\\ ((&465058784)*(-- &1)+(&195264784)*(&0))*s pow 0 = (&1)*((&290521088) * &0 + (-- &691929088) * &2753 / &4096) /\\\\ (&465058784)*(&0)+(&195264784)*(&1)+(&262425437) = (&1)*(&457690221)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &262425437\") in\nnote (parse_term \"&0:real < &262425437\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &195264784\") in\nnote (parse_term \"&0:real < &195264784\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &465058784\") in\nnote (parse_term \"&0:real < &465058784\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L25 =
 let mpos = REAL_ARITH `!s:real. &0:real < &20113418` in
@@ -1569,7 +3314,7 @@ let mqrel = REAL_ARITH `
   ((&20113418)*(-- &1)+(&9707078)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&14442496) * &0 + (-- &29925376) * &2753 / &4096)) /\
   (&20113418)*(&0)+(&9707078)*(&1)+(&10962409) = (&1)*(&20669487)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1577,14 +3322,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&14442496) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &29925376) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &20669487
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &20113418` [mpos] THEN
-  note `&0:real < &9707078` [npos] THEN
-  note `&0:real < &10962409` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&20113418)*(&0)+(&9707078)*(&1))*s pow 0 = (&1)*((&14442496) * &2753 / &4096 + (-- &29925376) * &0) /\ ((&20113418)*(-- &1)+(&9707078)*(&0))*s pow 0 = (&1)*((&14442496) * &0 + (-- &29925376) * &2753 / &4096) /\ (&20113418)*(&0)+(&9707078)*(&1)+(&10962409) = (&1)*(&20669487)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1091:0:__miz3_local_53354:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &14442496 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &29925376 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &20669487)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &20113418 [fact] by REAL_ARITH_TAC;
+  &0 < &9707078 [fact2] by REAL_ARITH_TAC;
+  &0 < &10962409 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&20113418 * &0 + &9707078 * &1) * s pow 0 =
+  &1 * (&14442496 * &2753 / &4096 + -- &29925376 * &0) /\
+  (&20113418 * -- &1 + &9707078 * &0) * s pow 0 =
+  &1 * (&14442496 * &0 + -- &29925376 * &2753 / &4096) /\
+  &20113418 * &0 + &9707078 * &1 + &10962409 = &1 * &20669487 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L26 =
 let mpos = REAL_ARITH `!s:real. &0:real < &25245010` in
@@ -1596,7 +3358,7 @@ let mqrel = REAL_ARITH `
   ((&25245010)*(-- &1)+(&12812462)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&19062784) * &0 + (-- &37560320) * &2753 / &4096)) /\
   (&25245010)*(&0)+(&12812462)*(&1)+(&13618469) = (&1)*(&26430931)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1604,14 +3366,71 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&19062784) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &37560320) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &26430931
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &25245010` [mpos] THEN
-  note `&0:real < &12812462` [npos] THEN
-  note `&0:real < &13618469` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&25245010)*(&0)+(&12812462)*(&1))*s pow 0 = (&1)*((&19062784) * &2753 / &4096 + (-- &37560320) * &0) /\ ((&25245010)*(-- &1)+(&12812462)*(&0))*s pow 0 = (&1)*((&19062784) * &0 + (-- &37560320) * &2753 / &4096) /\ (&25245010)*(&0)+(&12812462)*(&1)+(&13618469) = (&1)*(&26430931)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1118:0:__miz3_local_54791:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &26430931)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  now [sufficient]
+    assume &0 < &25245010 [hyp5];
+    thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &26430931
+    proof
+      now [sufficient2]
+        assume &0 < &12812462 [hyp6];
+        thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &26430931
+        proof
+          now [sufficient3]
+            assume &0 < &13618469 [hyp7];
+            thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &26430931
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &26430931
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &26430931
+                    proof
+                      now [sufficient6]
+                        assume (&25245010 * &0 + &12812462 * &1) * s pow 0 =
+                        &1 * (&19062784 * &2753 / &4096 + -- &37560320 * &0) /\
+                        (&25245010 * -- &1 + &12812462 * &0) * s pow 0 =
+                        &1 * (&19062784 * &0 + -- &37560320 * &2753 / &4096) /\
+                        &25245010 * &0 + &12812462 * &1 + &13618469 = &1 * &26430931 [hyp10];
+                        thus &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        -- &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &26430931 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&25245010)*(&0)+(&12812462)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&19062784) * &2753 / &4096 + (-- &37560320) * &0)) /\\\\\\n  ((&25245010)*(-- &1)+(&12812462)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&19062784) * &0 + (-- &37560320) * &2753 / &4096)) /\\\\\\n  (&25245010)*(&0)+(&12812462)*(&1)+(&13618469) = (&1)*(&26430931)\\n\") in\nnote\n  (parse_term\n     \"((&25245010)*(&0)+(&12812462)*(&1))*s pow 0 = (&1)*((&19062784) * &2753 / &4096 + (-- &37560320) * &0) /\\\\ ((&25245010)*(-- &1)+(&12812462)*(&0))*s pow 0 = (&1)*((&19062784) * &0 + (-- &37560320) * &2753 / &4096) /\\\\ (&25245010)*(&0)+(&12812462)*(&1)+(&13618469) = (&1)*(&26430931)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note (parse_term "&0:real < s pow 0") [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &13618469\") in\nnote (parse_term \"&0:real < &13618469\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &12812462\") in\nnote (parse_term \"&0:real < &12812462\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &25245010\") in\nnote (parse_term \"&0:real < &25245010\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L27 =
 let mpos = REAL_ARITH `!s:real. &0:real < &19799576` in
@@ -1623,7 +3442,7 @@ let mqrel = REAL_ARITH `
   ((&19799576)*(-- &1)+(&10373304)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&15433728) * &0 + (-- &29458432) * &2753 / &4096)) /\
   (&19799576)*(&0)+(&10373304)*(&1)+(&10642025) = (&1)*(&21015329)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1631,14 +3450,71 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&15433728) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &29458432) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &21015329
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &19799576` [mpos] THEN
-  note `&0:real < &10373304` [npos] THEN
-  note `&0:real < &10642025` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&19799576)*(&0)+(&10373304)*(&1))*s pow 0 = (&1)*((&15433728) * &2753 / &4096 + (-- &29458432) * &0) /\ ((&19799576)*(-- &1)+(&10373304)*(&0))*s pow 0 = (&1)*((&15433728) * &0 + (-- &29458432) * &2753 / &4096) /\ (&19799576)*(&0)+(&10373304)*(&1)+(&10642025) = (&1)*(&21015329)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1145:0:__miz3_local_56232:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &21015329)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  now [sufficient]
+    assume &0 < &19799576 [hyp5];
+    thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &21015329
+    proof
+      now [sufficient2]
+        assume &0 < &10373304 [hyp6];
+        thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &21015329
+        proof
+          now [sufficient3]
+            assume &0 < &10642025 [hyp7];
+            thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &21015329
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &21015329
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &21015329
+                    proof
+                      now [sufficient6]
+                        assume (&19799576 * &0 + &10373304 * &1) * s pow 0 =
+                        &1 * (&15433728 * &2753 / &4096 + -- &29458432 * &0) /\
+                        (&19799576 * -- &1 + &10373304 * &0) * s pow 0 =
+                        &1 * (&15433728 * &0 + -- &29458432 * &2753 / &4096) /\
+                        &19799576 * &0 + &10373304 * &1 + &10642025 = &1 * &21015329 [hyp10];
+                        thus &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        -- &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &21015329 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&19799576)*(&0)+(&10373304)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&15433728) * &2753 / &4096 + (-- &29458432) * &0)) /\\\\\\n  ((&19799576)*(-- &1)+(&10373304)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&15433728) * &0 + (-- &29458432) * &2753 / &4096)) /\\\\\\n  (&19799576)*(&0)+(&10373304)*(&1)+(&10642025) = (&1)*(&21015329)\\n\") in\nnote\n  (parse_term\n     \"((&19799576)*(&0)+(&10373304)*(&1))*s pow 0 = (&1)*((&15433728) * &2753 / &4096 + (-- &29458432) * &0) /\\\\ ((&19799576)*(-- &1)+(&10373304)*(&0))*s pow 0 = (&1)*((&15433728) * &0 + (-- &29458432) * &2753 / &4096) /\\\\ (&19799576)*(&0)+(&10373304)*(&1)+(&10642025) = (&1)*(&21015329)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &10642025\") in\nnote (parse_term \"&0:real < &10642025\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &10373304\") in\nnote (parse_term \"&0:real < &10373304\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &19799576\") in\nnote (parse_term \"&0:real < &19799576\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L28 =
 let mpos = REAL_ARITH `!s:real. &0:real < &5979516` in
@@ -1650,7 +3526,7 @@ let mqrel = REAL_ARITH `
   ((&5979516)*(-- &1)+(&3804646)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&5660672) * &0 + (-- &8896512) * &2753 / &4096)) /\
   (&5979516)*(&0)+(&3804646)*(&1)+(&3147105) = (&1)*(&6951751)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1658,14 +3534,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&5660672) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &8896512) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6951751
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &5979516` [mpos] THEN
-  note `&0:real < &3804646` [npos] THEN
-  note `&0:real < &3147105` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&5979516)*(&0)+(&3804646)*(&1))*s pow 0 = (&1)*((&5660672) * &2753 / &4096 + (-- &8896512) * &0) /\ ((&5979516)*(-- &1)+(&3804646)*(&0))*s pow 0 = (&1)*((&5660672) * &0 + (-- &8896512) * &2753 / &4096) /\ (&5979516)*(&0)+(&3804646)*(&1)+(&3147105) = (&1)*(&6951751)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1172:0:__miz3_local_57658:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &5660672 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &8896512 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6951751)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &5979516 [fact] by REAL_ARITH_TAC;
+  &0 < &3804646 [fact2] by REAL_ARITH_TAC;
+  &0 < &3147105 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&5979516 * &0 + &3804646 * &1) * s pow 0 =
+  &1 * (&5660672 * &2753 / &4096 + -- &8896512 * &0) /\
+  (&5979516 * -- &1 + &3804646 * &0) * s pow 0 =
+  &1 * (&5660672 * &0 + -- &8896512 * &2753 / &4096) /\
+  &5979516 * &0 + &3804646 * &1 + &3147105 = &1 * &6951751 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L29 =
 let mpos = REAL_ARITH `!s:real. &0:real < &338508880` in
@@ -1677,7 +3570,7 @@ let mqrel = REAL_ARITH `
   ((&338508880)*(-- &1)+(&250765264)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&373096448) * &0 + (-- &503644160) * &2753 / &4096)) /\
   (&338508880)*(&0)+(&250765264)*(&1)+(&175516373) = (&1)*(&426281637)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1685,14 +3578,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&373096448) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &503644160) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &426281637
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &338508880` [mpos] THEN
-  note `&0:real < &250765264` [npos] THEN
-  note `&0:real < &175516373` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&338508880)*(&0)+(&250765264)*(&1))*s pow 0 = (&1)*((&373096448) * &2753 / &4096 + (-- &503644160) * &0) /\ ((&338508880)*(-- &1)+(&250765264)*(&0))*s pow 0 = (&1)*((&373096448) * &0 + (-- &503644160) * &2753 / &4096) /\ (&338508880)*(&0)+(&250765264)*(&1)+(&175516373) = (&1)*(&426281637)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1199:0:__miz3_local_59096:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &426281637)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &338508880 [fact] by REAL_ARITH_TAC;
+  &0 < &250765264 [fact2] by REAL_ARITH_TAC;
+  &0 < &175516373 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&338508880 * &0 + &250765264 * &1) * s pow 0 =
+  &1 * (&373096448 * &2753 / &4096 + -- &503644160 * &0) /\
+  (&338508880 * -- &1 + &250765264 * &0) * s pow 0 =
+  &1 * (&373096448 * &0 + -- &503644160 * &2753 / &4096) /\
+  &338508880 * &0 + &250765264 * &1 + &175516373 = &1 * &426281637 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L30 =
 let mpos = REAL_ARITH `!s:real. &0:real < &4933376` in
@@ -1704,7 +3614,7 @@ let mqrel = REAL_ARITH `
   ((&4933376)*(-- &1)+(&3832176)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&5701632) * &0 + (-- &7340032) * &2753 / &4096)) /\
   (&4933376)*(&0)+(&3832176)*(&1)+(&2575649) = (&1)*(&6407825)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1712,14 +3622,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&5701632) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &7340032) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6407825
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &4933376` [mpos] THEN
-  note `&0:real < &3832176` [npos] THEN
-  note `&0:real < &2575649` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&4933376)*(&0)+(&3832176)*(&1))*s pow 0 = (&1)*((&5701632) * &2753 / &4096 + (-- &7340032) * &0) /\ ((&4933376)*(-- &1)+(&3832176)*(&0))*s pow 0 = (&1)*((&5701632) * &0 + (-- &7340032) * &2753 / &4096) /\ (&4933376)*(&0)+(&3832176)*(&1)+(&2575649) = (&1)*(&6407825)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1226:0:__miz3_local_60540:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6407825)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &4933376 [fact] by REAL_ARITH_TAC;
+  &0 < &3832176 [fact2] by REAL_ARITH_TAC;
+  &0 < &2575649 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&4933376 * &0 + &3832176 * &1) * s pow 0 =
+  &1 * (&5701632 * &2753 / &4096 + -- &7340032 * &0) /\
+  (&4933376 * -- &1 + &3832176 * &0) * s pow 0 =
+  &1 * (&5701632 * &0 + -- &7340032 * &2753 / &4096) /\
+  &4933376 * &0 + &3832176 * &1 + &2575649 = &1 * &6407825 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L31 =
 let mpos = REAL_ARITH `!s:real. &0:real < &34863992` in
@@ -1731,7 +3658,7 @@ let mqrel = REAL_ARITH `
   ((&34863992)*(-- &1)+(&31318128)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&46596096) * &0 + (-- &51871744) * &2753 / &4096)) /\
   (&34863992)*(&0)+(&31318128)*(&1)+(&18645863) = (&1)*(&49963991)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1739,14 +3666,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&46596096) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &51871744) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &49963991
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &34863992` [mpos] THEN
-  note `&0:real < &31318128` [npos] THEN
-  note `&0:real < &18645863` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&34863992)*(&0)+(&31318128)*(&1))*s pow 0 = (&1)*((&46596096) * &2753 / &4096 + (-- &51871744) * &0) /\ ((&34863992)*(-- &1)+(&31318128)*(&0))*s pow 0 = (&1)*((&46596096) * &0 + (-- &51871744) * &2753 / &4096) /\ (&34863992)*(&0)+(&31318128)*(&1)+(&18645863) = (&1)*(&49963991)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1253:0:__miz3_local_61963:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &46596096 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &51871744 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &49963991)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &34863992 [fact] by REAL_ARITH_TAC;
+  &0 < &31318128 [fact2] by REAL_ARITH_TAC;
+  &0 < &18645863 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&34863992 * &0 + &31318128 * &1) * s pow 0 =
+  &1 * (&46596096 * &2753 / &4096 + -- &51871744 * &0) /\
+  (&34863992 * -- &1 + &31318128 * &0) * s pow 0 =
+  &1 * (&46596096 * &0 + -- &51871744 * &2753 / &4096) /\
+  &34863992 * &0 + &31318128 * &1 + &18645863 = &1 * &49963991 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L32 =
 let mpos = REAL_ARITH `!s:real. &0:real < &53121888` in
@@ -1758,7 +3702,7 @@ let mqrel = REAL_ARITH `
   ((&53121888)*(-- &1)+(&57064184)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&84901888) * &0 + (-- &79036416) * &2753 / &4096)) /\
   (&53121888)*(&0)+(&57064184)*(&1)+(&29725449) = (&1)*(&86789633)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1766,14 +3710,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&84901888) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &79036416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &86789633
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &53121888` [mpos] THEN
-  note `&0:real < &57064184` [npos] THEN
-  note `&0:real < &29725449` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&53121888)*(&0)+(&57064184)*(&1))*s pow 0 = (&1)*((&84901888) * &2753 / &4096 + (-- &79036416) * &0) /\ ((&53121888)*(-- &1)+(&57064184)*(&0))*s pow 0 = (&1)*((&84901888) * &0 + (-- &79036416) * &2753 / &4096) /\ (&53121888)*(&0)+(&57064184)*(&1)+(&29725449) = (&1)*(&86789633)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1280:0:__miz3_local_63404:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &84901888 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &79036416 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &86789633)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &53121888 [fact] by REAL_ARITH_TAC;
+  &0 < &57064184 [fact2] by REAL_ARITH_TAC;
+  &0 < &29725449 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&53121888 * &0 + &57064184 * &1) * s pow 0 =
+  &1 * (&84901888 * &2753 / &4096 + -- &79036416 * &0) /\
+  (&53121888 * -- &1 + &57064184 * &0) * s pow 0 =
+  &1 * (&84901888 * &0 + -- &79036416 * &2753 / &4096) /\
+  &53121888 * &0 + &57064184 * &1 + &29725449 = &1 * &86789633 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L33 =
 let mpos = REAL_ARITH `!s:real. &0:real < &65279136` in
@@ -1785,7 +3746,7 @@ let mqrel = REAL_ARITH `
   ((&65279136)*(-- &1)+(&90364472)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&134447104) * &0 + (-- &97124352) * &2753 / &4096)) /\
   (&65279136)*(&0)+(&90364472)*(&1)+(&41593089) = (&1)*(&131957561)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1793,14 +3754,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&134447104) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &97124352) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &131957561
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &65279136` [mpos] THEN
-  note `&0:real < &90364472` [npos] THEN
-  note `&0:real < &41593089` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&65279136)*(&0)+(&90364472)*(&1))*s pow 0 = (&1)*((&134447104) * &2753 / &4096 + (-- &97124352) * &0) /\ ((&65279136)*(-- &1)+(&90364472)*(&0))*s pow 0 = (&1)*((&134447104) * &0 + (-- &97124352) * &2753 / &4096) /\ (&65279136)*(&0)+(&90364472)*(&1)+(&41593089) = (&1)*(&131957561)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1307:0:__miz3_local_64848:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &131957561)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &65279136 [fact] by REAL_ARITH_TAC;
+  &0 < &90364472 [fact2] by REAL_ARITH_TAC;
+  &0 < &41593089 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&65279136 * &0 + &90364472 * &1) * s pow 0 =
+  &1 * (&134447104 * &2753 / &4096 + -- &97124352 * &0) /\
+  (&65279136 * -- &1 + &90364472 * &0) * s pow 0 =
+  &1 * (&134447104 * &0 + -- &97124352 * &2753 / &4096) /\
+  &65279136 * &0 + &90364472 * &1 + &41593089 = &1 * &131957561 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L34 =
 let mpos = REAL_ARITH `!s:real. &0:real < &33784816` in
@@ -1812,7 +3790,7 @@ let mqrel = REAL_ARITH `
   ((&33784816)*(-- &1)+(&67481536)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&100401152) * &0 + (-- &50266112) * &2753 / &4096)) /\
   (&33784816)*(&0)+(&67481536)*(&1)+(&28103287) = (&1)*(&95584823)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1820,14 +3798,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&100401152) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &50266112) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &95584823
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &33784816` [mpos] THEN
-  note `&0:real < &67481536` [npos] THEN
-  note `&0:real < &28103287` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&33784816)*(&0)+(&67481536)*(&1))*s pow 0 = (&1)*((&100401152) * &2753 / &4096 + (-- &50266112) * &0) /\ ((&33784816)*(-- &1)+(&67481536)*(&0))*s pow 0 = (&1)*((&100401152) * &0 + (-- &50266112) * &2753 / &4096) /\ (&33784816)*(&0)+(&67481536)*(&1)+(&28103287) = (&1)*(&95584823)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1334:0:__miz3_local_66296:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &100401152 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &50266112 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &95584823)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &33784816 [fact] by REAL_ARITH_TAC;
+  &0 < &67481536 [fact2] by REAL_ARITH_TAC;
+  &0 < &28103287 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&33784816 * &0 + &67481536 * &1) * s pow 0 =
+  &1 * (&100401152 * &2753 / &4096 + -- &50266112 * &0) /\
+  (&33784816 * -- &1 + &67481536 * &0) * s pow 0 =
+  &1 * (&100401152 * &0 + -- &50266112 * &2753 / &4096) /\
+  &33784816 * &0 + &67481536 * &1 + &28103287 = &1 * &95584823 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L35 =
 let mpos = REAL_ARITH `!s:real. &0:real < &18345992` in
@@ -1839,7 +3834,7 @@ let mqrel = REAL_ARITH `
   ((&18345992)*(-- &1)+(&43541448)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&64782336) * &0 + (-- &27295744) * &2753 / &4096)) /\
   (&18345992)*(&0)+(&43541448)*(&1)+(&17570895) = (&1)*(&61112343)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1847,14 +3842,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&64782336) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &27295744) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &61112343
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &18345992` [mpos] THEN
-  note `&0:real < &43541448` [npos] THEN
-  note `&0:real < &17570895` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&18345992)*(&0)+(&43541448)*(&1))*s pow 0 = (&1)*((&64782336) * &2753 / &4096 + (-- &27295744) * &0) /\ ((&18345992)*(-- &1)+(&43541448)*(&0))*s pow 0 = (&1)*((&64782336) * &0 + (-- &27295744) * &2753 / &4096) /\ (&18345992)*(&0)+(&43541448)*(&1)+(&17570895) = (&1)*(&61112343)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1361:0:__miz3_local_67740:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &64782336 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &27295744 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &61112343)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &18345992 [fact] by REAL_ARITH_TAC;
+  &0 < &43541448 [fact2] by REAL_ARITH_TAC;
+  &0 < &17570895 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&18345992 * &0 + &43541448 * &1) * s pow 0 =
+  &1 * (&64782336 * &2753 / &4096 + -- &27295744 * &0) /\
+  (&18345992 * -- &1 + &43541448 * &0) * s pow 0 =
+  &1 * (&64782336 * &0 + -- &27295744 * &2753 / &4096) /\
+  &18345992 * &0 + &43541448 * &1 + &17570895 = &1 * &61112343 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L36 =
 let mpos = REAL_ARITH `!s:real. &0:real < &3215504` in
@@ -1866,7 +3878,7 @@ let mqrel = REAL_ARITH `
   ((&3215504)*(-- &1)+(&8699480)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&12943360) * &0 + (-- &4784128) * &2753 / &4096)) /\
   (&3215504)*(&0)+(&8699480)*(&1)+(&3457543) = (&1)*(&12157023)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1874,14 +3886,430 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&12943360) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &4784128) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &12157023
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &3215504` [mpos] THEN
-  note `&0:real < &8699480` [npos] THEN
-  note `&0:real < &3457543` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&3215504)*(&0)+(&8699480)*(&1))*s pow 0 = (&1)*((&12943360) * &2753 / &4096 + (-- &4784128) * &0) /\ ((&3215504)*(-- &1)+(&8699480)*(&0))*s pow 0 = (&1)*((&12943360) * &0 + (-- &4784128) * &2753 / &4096) /\ (&3215504)*(&0)+(&8699480)*(&1)+(&3457543) = (&1)*(&12157023)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1388:0:__miz3_local_69169:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)0)
+         (x:real))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)1))
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)))
+        ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)12943360)
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)4784128))
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)12157023) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)1)
+       (x:real))
+      ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+      ((real_of_num:num->real)1)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (x:real))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)1))
+          (y:real)))
+          ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)12943360)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)4784128))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)12157023) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)1)
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (y:real)))
+           ((real_of_num:num->real)1) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (y:real)))
+           ((real_of_num:num->real)0) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)3215504)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)12943360)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)4784128))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)12157023) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)3215504) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)8699480)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)12943360)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_neg:real->real) ((real_of_num:num->real)4784128))
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)12157023) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)8699480) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)3457543)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_of_num:num->real)12943360)
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)4784128))
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)12157023) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)3457543) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)12943360)
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real) ((real_of_num:num->real)4784128))
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)12157023) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_of_num:num->real)12943360)
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_neg:real->real)
+                 ((real_of_num:num->real)4784128))
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)12157023) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)3215504)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)8699480)
+              ((real_of_num:num->real)1)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)12943360)
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real) ((real_of_num:num->real)4784128))
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)3215504)
+               ((real_neg:real->real) ((real_of_num:num->real)1)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)8699480)
+              ((real_of_num:num->real)0)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)12943360)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_neg:real->real) ((real_of_num:num->real)4784128))
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)3215504)
+              ((real_of_num:num->real)0))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)8699480)
+               ((real_of_num:num->real)1))
+              ((real_of_num:num->real)3457543)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)12157023)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_of_num:num->real)12943360)
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_neg:real->real)
+                   ((real_of_num:num->real)4784128))
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)12157023) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)3215504)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)8699480)
+                       ((real_of_num:num->real)1)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)12943360)
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)4784128))
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)3215504)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)8699480)
+                       ((real_of_num:num->real)0)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)12943360)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)4784128))
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)3215504)
+                       ((real_of_num:num->real)0))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)8699480)
+                        ((real_of_num:num->real)1))
+                       ((real_of_num:num->real)3457543)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)12157023) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&3215504)*(&0)+(&8699480)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&12943360) * &2753 / &4096 + (-- &4784128) * &0)) /\\\\\\n  ((&3215504)*(-- &1)+(&8699480)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&12943360) * &0 + (-- &4784128) * &2753 / &4096)) /\\\\\\n  (&3215504)*(&0)+(&8699480)*(&1)+(&3457543) = (&1)*(&12157023)\\n\") in\nnote\n  (parse_term\n     \"((&3215504)*(&0)+(&8699480)*(&1))*s pow 0 = (&1)*((&12943360) * &2753 / &4096 + (-- &4784128) * &0) /\\\\ ((&3215504)*(-- &1)+(&8699480)*(&0))*s pow 0 = (&1)*((&12943360) * &0 + (-- &4784128) * &2753 / &4096) /\\\\ (&3215504)*(&0)+(&8699480)*(&1)+(&3457543) = (&1)*(&12157023)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &3457543\") in\nnote (parse_term \"&0:real < &3457543\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &8699480\") in\nnote (parse_term \"&0:real < &8699480\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &3215504\") in\nnote (parse_term \"&0:real < &3215504\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L37 =
 let mpos = REAL_ARITH `!s:real. &0:real < &244774736` in
@@ -1893,7 +4321,7 @@ let mqrel = REAL_ARITH `
   ((&244774736)*(-- &1)+(&680233264)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&1012072448) * &0 + (-- &364183552) * &2753 / &4096)) /\
   (&244774736)*(&0)+(&680233264)*(&1)+(&269628433) = (&1)*(&949861697)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1901,14 +4329,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&1012072448) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &364183552) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &949861697
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &244774736` [mpos] THEN
-  note `&0:real < &680233264` [npos] THEN
-  note `&0:real < &269628433` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&244774736)*(&0)+(&680233264)*(&1))*s pow 0 = (&1)*((&1012072448) * &2753 / &4096 + (-- &364183552) * &0) /\ ((&244774736)*(-- &1)+(&680233264)*(&0))*s pow 0 = (&1)*((&1012072448) * &0 + (-- &364183552) * &2753 / &4096) /\ (&244774736)*(&0)+(&680233264)*(&1)+(&269628433) = (&1)*(&949861697)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1415:0:__miz3_local_70614:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &1012072448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &364183552 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &949861697)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &244774736 [fact] by REAL_ARITH_TAC;
+  &0 < &680233264 [fact2] by REAL_ARITH_TAC;
+  &0 < &269628433 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&244774736 * &0 + &680233264 * &1) * s pow 0 =
+  &1 * (&1012072448 * &2753 / &4096 + -- &364183552 * &0) /\
+  (&244774736 * -- &1 + &680233264 * &0) * s pow 0 =
+  &1 * (&1012072448 * &0 + -- &364183552 * &2753 / &4096) /\
+  &244774736 * &0 + &680233264 * &1 + &269628433 = &1 * &949861697 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L38 =
 let mpos = REAL_ARITH `!s:real. &0:real < &880960` in
@@ -1920,7 +4365,7 @@ let mqrel = REAL_ARITH `
   ((&880960)*(-- &1)+(&2598832)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&3866624) * &0 + (-- &1310720) * &2753 / &4096)) /\
   (&880960)*(&0)+(&2598832)*(&1)+(&1043211) = (&1)*(&3642043)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1928,14 +4373,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&3866624) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &1310720) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &3642043
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &880960` [mpos] THEN
-  note `&0:real < &2598832` [npos] THEN
-  note `&0:real < &1043211` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&880960)*(&0)+(&2598832)*(&1))*s pow 0 = (&1)*((&3866624) * &2753 / &4096 + (-- &1310720) * &0) /\ ((&880960)*(-- &1)+(&2598832)*(&0))*s pow 0 = (&1)*((&3866624) * &0 + (-- &1310720) * &2753 / &4096) /\ (&880960)*(&0)+(&2598832)*(&1)+(&1043211) = (&1)*(&3642043)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1442:0:__miz3_local_72057:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &3866624 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &1310720 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &3642043)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &880960 [fact] by REAL_ARITH_TAC;
+  &0 < &2598832 [fact2] by REAL_ARITH_TAC;
+  &0 < &1043211 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&880960 * &0 + &2598832 * &1) * s pow 0 =
+  &1 * (&3866624 * &2753 / &4096 + -- &1310720 * &0) /\
+  (&880960 * -- &1 + &2598832 * &0) * s pow 0 =
+  &1 * (&3866624 * &0 + -- &1310720 * &2753 / &4096) /\
+  &880960 * &0 + &2598832 * &1 + &1043211 = &1 * &3642043 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L39 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1761920` in
@@ -1947,7 +4409,7 @@ let mqrel = REAL_ARITH `
   ((&1761920)*(-- &1)+(&26296656)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((&39124992) * &0 + (-- &2621440) * &2753 / &4096)) /\
   (&1761920)*(&0)+(&26296656)*(&1)+(&12360493) = (&1)*(&38657149)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1955,14 +4417,31 @@ prove(`
   (&1) * x + (&0) * y <= &1 ==>
   (&39124992) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (-- &2621440) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &38657149
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1761920` [mpos] THEN
-  note `&0:real < &26296656` [npos] THEN
-  note `&0:real < &12360493` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1761920)*(&0)+(&26296656)*(&1))*s pow 0 = (&1)*((&39124992) * &2753 / &4096 + (-- &2621440) * &0) /\ ((&1761920)*(-- &1)+(&26296656)*(&0))*s pow 0 = (&1)*((&39124992) * &0 + (-- &2621440) * &2753 / &4096) /\ (&1761920)*(&0)+(&26296656)*(&1)+(&12360493) = (&1)*(&38657149)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1469:0:__miz3_local_73470:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &0 * x + -- &1 * y <= &0
+==> &1 * x + &0 * y <= &1
+==> &39124992 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    -- &2621440 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &38657149)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &0 * x + -- &1 * y <= &0 [hyp3];
+  assume &1 * x + &0 * y <= &1 [hyp4];
+  &0 < &1761920 [fact] by REAL_ARITH_TAC;
+  &0 < &26296656 [fact2] by REAL_ARITH_TAC;
+  &0 < &12360493 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1761920 * &0 + &26296656 * &1) * s pow 0 =
+  &1 * (&39124992 * &2753 / &4096 + -- &2621440 * &0) /\
+  (&1761920 * -- &1 + &26296656 * &0) * s pow 0 =
+  &1 * (&39124992 * &0 + -- &2621440 * &2753 / &4096) /\
+  &1761920 * &0 + &26296656 * &1 + &12360493 = &1 * &38657149 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L40 =
 let mpos = REAL_ARITH `!s:real. &0:real < &4580992` in
@@ -1974,7 +4453,7 @@ let mqrel = REAL_ARITH `
   ((&4580992)*(&0)+(&638696)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&5865472) * &0 + (&950272) * &2753 / &4096)) /\
   (&4580992)*(&1)+(&638696)*(&0)+(&1454379) = (&1)*(&6035371)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -1982,14 +4461,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&5865472) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&950272) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6035371
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &4580992` [mpos] THEN
-  note `&0:real < &638696` [npos] THEN
-  note `&0:real < &1454379` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&4580992)*(&1)+(&638696)*(-- &1))*s pow 0 = (&1)*((&5865472) * &2753 / &4096 + (&950272) * &0) /\ ((&4580992)*(&0)+(&638696)*(&1))*s pow 0 = (&1)*((&5865472) * &0 + (&950272) * &2753 / &4096) /\ (&4580992)*(&1)+(&638696)*(&0)+(&1454379) = (&1)*(&6035371)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1496:0:__miz3_local_74877:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &5865472 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &950272 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6035371)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &4580992 [fact] by REAL_ARITH_TAC;
+  &0 < &638696 [fact2] by REAL_ARITH_TAC;
+  &0 < &1454379 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&4580992 * &1 + &638696 * -- &1) * s pow 0 =
+  &1 * (&5865472 * &2753 / &4096 + &950272 * &0) /\
+  (&4580992 * &0 + &638696 * &1) * s pow 0 =
+  &1 * (&5865472 * &0 + &950272 * &2753 / &4096) /\
+  &4580992 * &1 + &638696 * &0 + &1454379 = &1 * &6035371 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L41 =
 let mpos = REAL_ARITH `!s:real. &0:real < &420261968` in
@@ -2001,7 +4497,7 @@ let mqrel = REAL_ARITH `
   ((&420261968)*(&0)+(&124942152)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&439386112) * &0 + (&185892864) * &2753 / &4096)) /\
   (&420261968)*(&1)+(&124942152)*(&0)+(&60181675) = (&1)*(&480443643)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2009,14 +4505,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&439386112) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&185892864) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &480443643
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &420261968` [mpos] THEN
-  note `&0:real < &124942152` [npos] THEN
-  note `&0:real < &60181675` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&420261968)*(&1)+(&124942152)*(-- &1))*s pow 0 = (&1)*((&439386112) * &2753 / &4096 + (&185892864) * &0) /\ ((&420261968)*(&0)+(&124942152)*(&1))*s pow 0 = (&1)*((&439386112) * &0 + (&185892864) * &2753 / &4096) /\ (&420261968)*(&1)+(&124942152)*(&0)+(&60181675) = (&1)*(&480443643)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1523:0:__miz3_local_76291:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &439386112 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &185892864 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &480443643)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &420261968 [fact] by REAL_ARITH_TAC;
+  &0 < &124942152 [fact2] by REAL_ARITH_TAC;
+  &0 < &60181675 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&420261968 * &1 + &124942152 * -- &1) * s pow 0 =
+  &1 * (&439386112 * &2753 / &4096 + &185892864 * &0) /\
+  (&420261968 * &0 + &124942152 * &1) * s pow 0 =
+  &1 * (&439386112 * &0 + &185892864 * &2753 / &4096) /\
+  &420261968 * &1 + &124942152 * &0 + &60181675 = &1 * &480443643 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L42 =
 let mpos = REAL_ARITH `!s:real. &0:real < &51580208` in
@@ -2028,7 +4541,7 @@ let mqrel = REAL_ARITH `
   ((&51580208)*(&0)+(&18147776)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&49741824) * &0 + (&27000832) * &2753 / &4096)) /\
   (&51580208)*(&1)+(&18147776)*(&0)+(&5499433) = (&1)*(&57079641)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2036,14 +4549,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&49741824) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&27000832) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &57079641
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &51580208` [mpos] THEN
-  note `&0:real < &18147776` [npos] THEN
-  note `&0:real < &5499433` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&51580208)*(&1)+(&18147776)*(-- &1))*s pow 0 = (&1)*((&49741824) * &2753 / &4096 + (&27000832) * &0) /\ ((&51580208)*(&0)+(&18147776)*(&1))*s pow 0 = (&1)*((&49741824) * &0 + (&27000832) * &2753 / &4096) /\ (&51580208)*(&1)+(&18147776)*(&0)+(&5499433) = (&1)*(&57079641)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1550:0:__miz3_local_77731:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &49741824 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &27000832 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &57079641)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &51580208 [fact] by REAL_ARITH_TAC;
+  &0 < &18147776 [fact2] by REAL_ARITH_TAC;
+  &0 < &5499433 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&51580208 * &1 + &18147776 * -- &1) * s pow 0 =
+  &1 * (&49741824 * &2753 / &4096 + &27000832 * &0) /\
+  (&51580208 * &0 + &18147776 * &1) * s pow 0 =
+  &1 * (&49741824 * &0 + &27000832 * &2753 / &4096) /\
+  &51580208 * &1 + &18147776 * &0 + &5499433 = &1 * &57079641 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L43 =
 let mpos = REAL_ARITH `!s:real. &0:real < &39764332` in
@@ -2055,7 +4585,7 @@ let mqrel = REAL_ARITH `
   ((&39764332)*(&0)+(&17233780)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&33521664) * &0 + (&25640960) * &2753 / &4096)) /\
   (&39764332)*(&1)+(&17233780)*(&0)+(&2150531) = (&1)*(&41914863)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2063,14 +4593,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&33521664) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&25640960) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &41914863
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &39764332` [mpos] THEN
-  note `&0:real < &17233780` [npos] THEN
-  note `&0:real < &2150531` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&39764332)*(&1)+(&17233780)*(-- &1))*s pow 0 = (&1)*((&33521664) * &2753 / &4096 + (&25640960) * &0) /\ ((&39764332)*(&0)+(&17233780)*(&1))*s pow 0 = (&1)*((&33521664) * &0 + (&25640960) * &2753 / &4096) /\ (&39764332)*(&1)+(&17233780)*(&0)+(&2150531) = (&1)*(&41914863)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1577:0:__miz3_local_79153:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &33521664 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &25640960 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &41914863)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &39764332 [fact] by REAL_ARITH_TAC;
+  &0 < &17233780 [fact2] by REAL_ARITH_TAC;
+  &0 < &2150531 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&39764332 * &1 + &17233780 * -- &1) * s pow 0 =
+  &1 * (&33521664 * &2753 / &4096 + &25640960 * &0) /\
+  (&39764332 * &0 + &17233780 * &1) * s pow 0 =
+  &1 * (&33521664 * &0 + &25640960 * &2753 / &4096) /\
+  &39764332 * &1 + &17233780 * &0 + &2150531 = &1 * &41914863 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L44 =
 let mpos = REAL_ARITH `!s:real. &0:real < &2257460` in
@@ -2082,7 +4629,7 @@ let mqrel = REAL_ARITH `
   ((&2257460)*(&0)+(&1002092)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&1867776) * &0 + (&1490944) * &2753 / &4096)) /\
   (&2257460)*(&1)+(&1002092)*(&0)+(&110701) = (&1)*(&2368161)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2090,14 +4637,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&1867776) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&1490944) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &2368161
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &2257460` [mpos] THEN
-  note `&0:real < &1002092` [npos] THEN
-  note `&0:real < &110701` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&2257460)*(&1)+(&1002092)*(-- &1))*s pow 0 = (&1)*((&1867776) * &2753 / &4096 + (&1490944) * &0) /\ ((&2257460)*(&0)+(&1002092)*(&1))*s pow 0 = (&1)*((&1867776) * &0 + (&1490944) * &2753 / &4096) /\ (&2257460)*(&1)+(&1002092)*(&0)+(&110701) = (&1)*(&2368161)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1604:0:__miz3_local_80560:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &1867776 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &1490944 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &2368161)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &2257460 [fact] by REAL_ARITH_TAC;
+  &0 < &1002092 [fact2] by REAL_ARITH_TAC;
+  &0 < &110701 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&2257460 * &1 + &1002092 * -- &1) * s pow 0 =
+  &1 * (&1867776 * &2753 / &4096 + &1490944 * &0) /\
+  (&2257460 * &0 + &1002092 * &1) * s pow 0 =
+  &1 * (&1867776 * &0 + &1490944 * &2753 / &4096) /\
+  &2257460 * &1 + &1002092 * &0 + &110701 = &1 * &2368161 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L45 =
 let mpos = REAL_ARITH `!s:real. &0:real < &10384316` in
@@ -2109,7 +4673,7 @@ let mqrel = REAL_ARITH `
   ((&10384316)*(&0)+(&5252724)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&7634944) * &0 + (&7815168) * &2753 / &4096)) /\
   (&10384316)*(&1)+(&5252724)*(&0)+(&221371) = (&1)*(&10605687)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2117,14 +4681,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&7634944) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&7815168) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &10605687
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &10384316` [mpos] THEN
-  note `&0:real < &5252724` [npos] THEN
-  note `&0:real < &221371` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&10384316)*(&1)+(&5252724)*(-- &1))*s pow 0 = (&1)*((&7634944) * &2753 / &4096 + (&7815168) * &0) /\ ((&10384316)*(&0)+(&5252724)*(&1))*s pow 0 = (&1)*((&7634944) * &0 + (&7815168) * &2753 / &4096) /\ (&10384316)*(&1)+(&5252724)*(&0)+(&221371) = (&1)*(&10605687)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1631:0:__miz3_local_81954:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &7634944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &7815168 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &10605687)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &10384316 [fact] by REAL_ARITH_TAC;
+  &0 < &5252724 [fact2] by REAL_ARITH_TAC;
+  &0 < &221371 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&10384316 * &1 + &5252724 * -- &1) * s pow 0 =
+  &1 * (&7634944 * &2753 / &4096 + &7815168 * &0) /\
+  (&10384316 * &0 + &5252724 * &1) * s pow 0 =
+  &1 * (&7634944 * &0 + &7815168 * &2753 / &4096) /\
+  &10384316 * &1 + &5252724 * &0 + &221371 = &1 * &10605687 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L46 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1398524` in
@@ -2136,7 +4717,7 @@ let mqrel = REAL_ARITH `
   ((&1398524)*(&0)+(&759828)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&950272) * &0 + (&1130496) * &2753 / &4096)) /\
   (&1398524)*(&1)+(&759828)*(&0)+(&8599) = (&1)*(&1407123)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2144,14 +4725,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&950272) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&1130496) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &1407123
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1398524` [mpos] THEN
-  note `&0:real < &759828` [npos] THEN
-  note `&0:real < &8599` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1398524)*(&1)+(&759828)*(-- &1))*s pow 0 = (&1)*((&950272) * &2753 / &4096 + (&1130496) * &0) /\ ((&1398524)*(&0)+(&759828)*(&1))*s pow 0 = (&1)*((&950272) * &0 + (&1130496) * &2753 / &4096) /\ (&1398524)*(&1)+(&759828)*(&0)+(&8599) = (&1)*(&1407123)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1658:0:__miz3_local_83339:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &950272 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &1130496 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &1407123)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &1398524 [fact] by REAL_ARITH_TAC;
+  &0 < &759828 [fact2] by REAL_ARITH_TAC;
+  &0 < &8599 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1398524 * &1 + &759828 * -- &1) * s pow 0 =
+  &1 * (&950272 * &2753 / &4096 + &1130496 * &0) /\
+  (&1398524 * &0 + &759828 * &1) * s pow 0 =
+  &1 * (&950272 * &0 + &1130496 * &2753 / &4096) /\
+  &1398524 * &1 + &759828 * &0 + &8599 = &1 * &1407123 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L47 =
 let mpos = REAL_ARITH `!s:real. &0:real < &657328304` in
@@ -2163,7 +4761,7 @@ let mqrel = REAL_ARITH `
   ((&657328304)*(&0)+(&362779328)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&438239232) * &0 + (&539754496) * &2753 / &4096)) /\
   (&657328304)*(&1)+(&362779328)*(&0)+(&1804209) = (&1)*(&659132513)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2171,14 +4769,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&438239232) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&539754496) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &659132513
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &657328304` [mpos] THEN
-  note `&0:real < &362779328` [npos] THEN
-  note `&0:real < &1804209` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&657328304)*(&1)+(&362779328)*(-- &1))*s pow 0 = (&1)*((&438239232) * &2753 / &4096 + (&539754496) * &0) /\ ((&657328304)*(&0)+(&362779328)*(&1))*s pow 0 = (&1)*((&438239232) * &0 + (&539754496) * &2753 / &4096) /\ (&657328304)*(&1)+(&362779328)*(&0)+(&1804209) = (&1)*(&659132513)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1685:0:__miz3_local_84745:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &438239232 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &539754496 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &659132513)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &657328304 [fact] by REAL_ARITH_TAC;
+  &0 < &362779328 [fact2] by REAL_ARITH_TAC;
+  &0 < &1804209 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&657328304 * &1 + &362779328 * -- &1) * s pow 0 =
+  &1 * (&438239232 * &2753 / &4096 + &539754496 * &0) /\
+  (&657328304 * &0 + &362779328 * &1) * s pow 0 =
+  &1 * (&438239232 * &0 + &539754496 * &2753 / &4096) /\
+  &657328304 * &1 + &362779328 * &0 + &1804209 = &1 * &659132513 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L48 =
 let mpos = REAL_ARITH `!s:real. &0:real < &20218032` in
@@ -2190,7 +4805,7 @@ let mqrel = REAL_ARITH `
   ((&20218032)*(&0)+(&11452480)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&13041664) * &0 + (&17039360) * &2753 / &4096)) /\
   (&20218032)*(&1)+(&11452480)*(&0)+(&38625) = (&1)*(&20256657)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2198,14 +4813,424 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&13041664) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&17039360) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &20256657
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &20218032` [mpos] THEN
-  note `&0:real < &11452480` [npos] THEN
-  note `&0:real < &38625` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&20218032)*(&1)+(&11452480)*(-- &1))*s pow 0 = (&1)*((&13041664) * &2753 / &4096 + (&17039360) * &0) /\ ((&20218032)*(&0)+(&11452480)*(&1))*s pow 0 = (&1)*((&13041664) * &0 + (&17039360) * &2753 / &4096) /\ (&20218032)*(&1)+(&11452480)*(&0)+(&38625) = (&1)*(&20256657)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1712:0:__miz3_local_86179:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)))
+        ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)13041664)
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)17039360)
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)20256657) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_neg:real->real) ((real_of_num:num->real)1))
+       (x:real))
+      ((real_mul:real->real->real) ((real_of_num:num->real)1) (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+          ((real_of_num:num->real)1)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)13041664)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)17039360)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)20256657) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)1)
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (y:real)))
+           ((real_of_num:num->real)1) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)20218032)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)13041664)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)17039360)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)20256657) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)20218032) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)11452480)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)13041664)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)17039360)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)20256657) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)11452480) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)38625)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_of_num:num->real)13041664)
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_of_num:num->real)17039360)
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)20256657) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)38625) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)13041664)
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)17039360)
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)20256657) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_of_num:num->real)13041664)
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_of_num:num->real)17039360)
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)20256657) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)20218032)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)11452480)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)13041664)
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)17039360)
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)20218032)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)11452480)
+              ((real_of_num:num->real)1)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)13041664)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)17039360)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)20218032)
+              ((real_of_num:num->real)1))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)11452480)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)38625)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)20256657)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_of_num:num->real)13041664)
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)17039360)
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)20256657) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)20218032)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)11452480)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)13041664)
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)17039360)
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)20218032)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)11452480)
+                       ((real_of_num:num->real)1)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)13041664)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)17039360)
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)20218032)
+                       ((real_of_num:num->real)1))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)11452480)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)38625)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)20256657) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&20218032)*(&1)+(&11452480)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((&13041664) * &2753 / &4096 + (&17039360) * &0)) /\\\\\\n  ((&20218032)*(&0)+(&11452480)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&13041664) * &0 + (&17039360) * &2753 / &4096)) /\\\\\\n  (&20218032)*(&1)+(&11452480)*(&0)+(&38625) = (&1)*(&20256657)\\n\") in\nnote\n  (parse_term\n     \"((&20218032)*(&1)+(&11452480)*(-- &1))*s pow 0 = (&1)*((&13041664) * &2753 / &4096 + (&17039360) * &0) /\\\\ ((&20218032)*(&0)+(&11452480)*(&1))*s pow 0 = (&1)*((&13041664) * &0 + (&17039360) * &2753 / &4096) /\\\\ (&20218032)*(&1)+(&11452480)*(&0)+(&38625) = (&1)*(&20256657)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &38625\") in\nnote (parse_term \"&0:real < &38625\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &11452480\") in\nnote (parse_term \"&0:real < &11452480\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &20218032\") in\nnote (parse_term \"&0:real < &20218032\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L49 =
 let mpos = REAL_ARITH `!s:real. &0:real < &13225412` in
@@ -2217,7 +5242,7 @@ let mqrel = REAL_ARITH `
   ((&13225412)*(&0)+(&8027748)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&7733248) * &0 + (&11943936) * &2753 / &4096)) /\
   (&13225412)*(&1)+(&8027748)*(&0)+(&103) = (&1)*(&13225515)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2225,14 +5250,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&7733248) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&11943936) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &13225515
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &13225412` [mpos] THEN
-  note `&0:real < &8027748` [npos] THEN
-  note `&0:real < &103` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&13225412)*(&1)+(&8027748)*(-- &1))*s pow 0 = (&1)*((&7733248) * &2753 / &4096 + (&11943936) * &0) /\ ((&13225412)*(&0)+(&8027748)*(&1))*s pow 0 = (&1)*((&7733248) * &0 + (&11943936) * &2753 / &4096) /\ (&13225412)*(&1)+(&8027748)*(&0)+(&103) = (&1)*(&13225515)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1739:0:__miz3_local_87583:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &7733248 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &11943936 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &13225515)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &13225412 [fact] by REAL_ARITH_TAC;
+  &0 < &8027748 [fact2] by REAL_ARITH_TAC;
+  &0 < &103 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&13225412 * &1 + &8027748 * -- &1) * s pow 0 =
+  &1 * (&7733248 * &2753 / &4096 + &11943936 * &0) /\
+  (&13225412 * &0 + &8027748 * &1) * s pow 0 =
+  &1 * (&7733248 * &0 + &11943936 * &2753 / &4096) /\
+  &13225412 * &1 + &8027748 * &0 + &103 = &1 * &13225515 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L50 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1971148` in
@@ -2244,7 +5286,7 @@ let mqrel = REAL_ARITH `
   ((&1971148)*(&0)+(&1368241)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&897024) * &0 + (&2035712) * &2753 / &4096)) /\
   (&1971148)*(&1)+(&1368241)*(&0)+(&6005) = (&1)*(&1977153)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2252,14 +5294,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&897024) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&2035712) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &1977153
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1971148` [mpos] THEN
-  note `&0:real < &1368241` [npos] THEN
-  note `&0:real < &6005` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1971148)*(&1)+(&1368241)*(-- &1))*s pow 0 = (&1)*((&897024) * &2753 / &4096 + (&2035712) * &0) /\ ((&1971148)*(&0)+(&1368241)*(&1))*s pow 0 = (&1)*((&897024) * &0 + (&2035712) * &2753 / &4096) /\ (&1971148)*(&1)+(&1368241)*(&0)+(&6005) = (&1)*(&1977153)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1766:0:__miz3_local_88969:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &897024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &2035712 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &1977153)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &1971148 [fact] by REAL_ARITH_TAC;
+  &0 < &1368241 [fact2] by REAL_ARITH_TAC;
+  &0 < &6005 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&1971148 * &1 + &1368241 * -- &1) * s pow 0 =
+  &1 * (&897024 * &2753 / &4096 + &2035712 * &0) /\
+  (&1971148 * &0 + &1368241 * &1) * s pow 0 =
+  &1 * (&897024 * &0 + &2035712 * &2753 / &4096) /\
+  &1971148 * &1 + &1368241 * &0 + &6005 = &1 * &1977153 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L51 =
 let mpos = REAL_ARITH `!s:real. &0:real < &7697388` in
@@ -2271,7 +5330,7 @@ let mqrel = REAL_ARITH `
   ((&7697388)*(&0)+(&5982269)*(&1))*(&30902639 / &41749730) pow 0 = (&2)*(((&1275904) * &0 + (&4450304) * &2753 / &4096)) /\
   (&7697388)*(&1)+(&5982269)*(&0)+(&160042) = (&2)*(&3928715)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2279,14 +5338,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&1275904) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&4450304) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &3928715
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &7697388` [mpos] THEN
-  note `&0:real < &5982269` [npos] THEN
-  note `&0:real < &160042` [ppos] THEN
-  note `&0:real < &2` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&7697388)*(&1)+(&5982269)*(-- &1))*s pow 0 = (&2)*((&1275904) * &2753 / &4096 + (&4450304) * &0) /\ ((&7697388)*(&0)+(&5982269)*(&1))*s pow 0 = (&2)*((&1275904) * &0 + (&4450304) * &2753 / &4096) /\ (&7697388)*(&1)+(&5982269)*(&0)+(&160042) = (&2)*(&3928715)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1793:0:__miz3_local_90351:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &1275904 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &4450304 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &3928715)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &7697388 [fact] by REAL_ARITH_TAC;
+  &0 < &5982269 [fact2] by REAL_ARITH_TAC;
+  &0 < &160042 [fact3] by REAL_ARITH_TAC;
+  &0 < &2 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&7697388 * &1 + &5982269 * -- &1) * s pow 0 =
+  &2 * (&1275904 * &2753 / &4096 + &4450304 * &0) /\
+  (&7697388 * &0 + &5982269 * &1) * s pow 0 =
+  &2 * (&1275904 * &0 + &4450304 * &2753 / &4096) /\
+  &7697388 * &1 + &5982269 * &0 + &160042 = &2 * &3928715 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L52 =
 let mpos = REAL_ARITH `!s:real. &0:real < &7807508` in
@@ -2298,7 +5374,7 @@ let mqrel = REAL_ARITH `
   ((&7807508)*(&0)+(&6320888)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&2211840) * &0 + (&9404416) * &2753 / &4096)) /\
   (&7807508)*(&1)+(&6320888)*(&0)+(&232461) = (&1)*(&8039969)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2306,14 +5382,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&2211840) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&9404416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &8039969
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &7807508` [mpos] THEN
-  note `&0:real < &6320888` [npos] THEN
-  note `&0:real < &232461` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&7807508)*(&1)+(&6320888)*(-- &1))*s pow 0 = (&1)*((&2211840) * &2753 / &4096 + (&9404416) * &0) /\ ((&7807508)*(&0)+(&6320888)*(&1))*s pow 0 = (&1)*((&2211840) * &0 + (&9404416) * &2753 / &4096) /\ (&7807508)*(&1)+(&6320888)*(&0)+(&232461) = (&1)*(&8039969)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1820:0:__miz3_local_91740:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &2211840 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &9404416 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &8039969)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &7807508 [fact] by REAL_ARITH_TAC;
+  &0 < &6320888 [fact2] by REAL_ARITH_TAC;
+  &0 < &232461 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&7807508 * &1 + &6320888 * -- &1) * s pow 0 =
+  &1 * (&2211840 * &2753 / &4096 + &9404416 * &0) /\
+  (&7807508 * &0 + &6320888 * &1) * s pow 0 =
+  &1 * (&2211840 * &0 + &9404416 * &2753 / &4096) /\
+  &7807508 * &1 + &6320888 * &0 + &232461 = &1 * &8039969 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L53 =
 let mpos = REAL_ARITH `!s:real. &0:real < &30789552` in
@@ -2325,7 +5418,7 @@ let mqrel = REAL_ARITH `
   ((&30789552)*(&0)+(&25591888)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&7733248) * &0 + (&38076416) * &2753 / &4096)) /\
   (&30789552)*(&1)+(&25591888)*(&0)+(&1154535) = (&1)*(&31944087)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2333,14 +5426,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&7733248) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&38076416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &31944087
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &30789552` [mpos] THEN
-  note `&0:real < &25591888` [npos] THEN
-  note `&0:real < &1154535` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&30789552)*(&1)+(&25591888)*(-- &1))*s pow 0 = (&1)*((&7733248) * &2753 / &4096 + (&38076416) * &0) /\ ((&30789552)*(&0)+(&25591888)*(&1))*s pow 0 = (&1)*((&7733248) * &0 + (&38076416) * &2753 / &4096) /\ (&30789552)*(&1)+(&25591888)*(&0)+(&1154535) = (&1)*(&31944087)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1847:0:__miz3_local_93142:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> &7733248 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &38076416 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &31944087)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &30789552 [fact] by REAL_ARITH_TAC;
+  &0 < &25591888 [fact2] by REAL_ARITH_TAC;
+  &0 < &1154535 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&30789552 * &1 + &25591888 * -- &1) * s pow 0 =
+  &1 * (&7733248 * &2753 / &4096 + &38076416 * &0) /\
+  (&30789552 * &0 + &25591888 * &1) * s pow 0 =
+  &1 * (&7733248 * &0 + &38076416 * &2753 / &4096) /\
+  &30789552 * &1 + &25591888 * &0 + &1154535 = &1 * &31944087 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L54 =
 let mpos = REAL_ARITH `!s:real. &0:real < &38894384` in
@@ -2352,7 +5462,7 @@ let mqrel = REAL_ARITH `
   ((&38894384)*(&0)+(&37572944)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&1966080) * &0 + (&55902208) * &2753 / &4096)) /\
   (&38894384)*(&1)+(&37572944)*(&0)+(&3417247) = (&1)*(&42311631)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2360,14 +5470,424 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (&1966080) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&55902208) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &42311631
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &38894384` [mpos] THEN
-  note `&0:real < &37572944` [npos] THEN
-  note `&0:real < &3417247` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&38894384)*(&1)+(&37572944)*(-- &1))*s pow 0 = (&1)*((&1966080) * &2753 / &4096 + (&55902208) * &0) /\ ((&38894384)*(&0)+(&37572944)*(&1))*s pow 0 = (&1)*((&1966080) * &0 + (&55902208) * &2753 / &4096) /\ (&38894384)*(&1)+(&37572944)*(&0)+(&3417247) = (&1)*(&42311631)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1874:0:__miz3_local_94559:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)))
+        ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1966080)
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)55902208)
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)42311631) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_neg:real->real) ((real_of_num:num->real)1))
+       (x:real))
+      ((real_mul:real->real->real) ((real_of_num:num->real)1) (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+          ((real_of_num:num->real)1)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)1966080)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)55902208)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)42311631) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)1)
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (y:real)))
+           ((real_of_num:num->real)1) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)38894384)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)1966080)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)55902208)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)42311631) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)38894384) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)37572944)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_of_num:num->real)1966080)
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)55902208)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)42311631) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)37572944) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)3417247)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_of_num:num->real)1966080)
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_of_num:num->real)55902208)
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)42311631) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)3417247) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)1966080)
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)55902208)
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)42311631) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_of_num:num->real)1966080)
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_of_num:num->real)55902208)
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)42311631) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)38894384)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)37572944)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)1966080)
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)55902208)
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)38894384)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)37572944)
+              ((real_of_num:num->real)1)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)1966080)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)55902208)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)38894384)
+              ((real_of_num:num->real)1))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)37572944)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)3417247)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)42311631)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_of_num:num->real)1966080)
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)55902208)
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)42311631) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)38894384)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)37572944)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)1966080)
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)55902208)
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)38894384)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)37572944)
+                       ((real_of_num:num->real)1)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)1966080)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)55902208)
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)38894384)
+                       ((real_of_num:num->real)1))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)37572944)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)3417247)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)42311631) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&38894384)*(&1)+(&37572944)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((&1966080) * &2753 / &4096 + (&55902208) * &0)) /\\\\\\n  ((&38894384)*(&0)+(&37572944)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((&1966080) * &0 + (&55902208) * &2753 / &4096)) /\\\\\\n  (&38894384)*(&1)+(&37572944)*(&0)+(&3417247) = (&1)*(&42311631)\\n\") in\nnote\n  (parse_term\n     \"((&38894384)*(&1)+(&37572944)*(-- &1))*s pow 0 = (&1)*((&1966080) * &2753 / &4096 + (&55902208) * &0) /\\\\ ((&38894384)*(&0)+(&37572944)*(&1))*s pow 0 = (&1)*((&1966080) * &0 + (&55902208) * &2753 / &4096) /\\\\ (&38894384)*(&1)+(&37572944)*(&0)+(&3417247) = (&1)*(&42311631)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &3417247\") in\nnote (parse_term \"&0:real < &3417247\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &37572944\") in\nnote (parse_term \"&0:real < &37572944\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &38894384\") in\nnote (parse_term \"&0:real < &38894384\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L55 =
 let mpos = REAL_ARITH `!s:real. &0:real < &97434176` in
@@ -2379,7 +5899,7 @@ let mqrel = REAL_ARITH `
   ((&97434176)*(&0)+(&105318768)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &11730944) * &0 + (&156696576) * &2753 / &4096)) /\
   (&97434176)*(&1)+(&105318768)*(&0)+(&12966273) = (&1)*(&110400449)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2387,14 +5907,71 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &11730944) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&156696576) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &110400449
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &97434176` [mpos] THEN
-  note `&0:real < &105318768` [npos] THEN
-  note `&0:real < &12966273` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&97434176)*(&1)+(&105318768)*(-- &1))*s pow 0 = (&1)*((-- &11730944) * &2753 / &4096 + (&156696576) * &0) /\ ((&97434176)*(&0)+(&105318768)*(&1))*s pow 0 = (&1)*((-- &11730944) * &0 + (&156696576) * &2753 / &4096) /\ (&97434176)*(&1)+(&105318768)*(&0)+(&12966273) = (&1)*(&110400449)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1901:0:__miz3_local_95993:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &110400449)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &97434176 [hyp5];
+    thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &110400449
+    proof
+      now [sufficient2]
+        assume &0 < &105318768 [hyp6];
+        thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &110400449
+        proof
+          now [sufficient3]
+            assume &0 < &12966273 [hyp7];
+            thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &110400449
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &110400449
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &110400449
+                    proof
+                      now [sufficient6]
+                        assume (&97434176 * &1 + &105318768 * -- &1) * s pow 0 =
+                        &1 * (-- &11730944 * &2753 / &4096 + &156696576 * &0) /\
+                        (&97434176 * &0 + &105318768 * &1) * s pow 0 =
+                        &1 * (-- &11730944 * &0 + &156696576 * &2753 / &4096) /\
+                        &97434176 * &1 + &105318768 * &0 + &12966273 = &1 * &110400449 [hyp10];
+                        thus -- &11730944 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &156696576 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &110400449 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&97434176)*(&1)+(&105318768)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &11730944) * &2753 / &4096 + (&156696576) * &0)) /\\\\\\n  ((&97434176)*(&0)+(&105318768)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &11730944) * &0 + (&156696576) * &2753 / &4096)) /\\\\\\n  (&97434176)*(&1)+(&105318768)*(&0)+(&12966273) = (&1)*(&110400449)\\n\") in\nnote\n  (parse_term\n     \"((&97434176)*(&1)+(&105318768)*(-- &1))*s pow 0 = (&1)*((-- &11730944) * &2753 / &4096 + (&156696576) * &0) /\\\\ ((&97434176)*(&0)+(&105318768)*(&1))*s pow 0 = (&1)*((-- &11730944) * &0 + (&156696576) * &2753 / &4096) /\\\\ (&97434176)*(&1)+(&105318768)*(&0)+(&12966273) = (&1)*(&110400449)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note (parse_term "&0:real < s pow 0") [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &12966273\") in\nnote (parse_term \"&0:real < &12966273\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &105318768\") in\nnote (parse_term \"&0:real < &105318768\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &97434176\") in\nnote (parse_term \"&0:real < &97434176\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L56 =
 let mpos = REAL_ARITH `!s:real. &0:real < &63693408` in
@@ -2406,7 +5983,7 @@ let mqrel = REAL_ARITH `
   ((&63693408)*(&0)+(&78978064)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &22740992) * &0 + (&117506048) * &2753 / &4096)) /\
   (&63693408)*(&1)+(&78978064)*(&0)+(&13989149) = (&1)*(&77682557)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2414,14 +5991,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &22740992) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&117506048) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &77682557
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &63693408` [mpos] THEN
-  note `&0:real < &78978064` [npos] THEN
-  note `&0:real < &13989149` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&63693408)*(&1)+(&78978064)*(-- &1))*s pow 0 = (&1)*((-- &22740992) * &2753 / &4096 + (&117506048) * &0) /\ ((&63693408)*(&0)+(&78978064)*(&1))*s pow 0 = (&1)*((-- &22740992) * &0 + (&117506048) * &2753 / &4096) /\ (&63693408)*(&1)+(&78978064)*(&0)+(&13989149) = (&1)*(&77682557)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1928:0:__miz3_local_97445:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &22740992 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &117506048 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &77682557)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &63693408 [fact] by REAL_ARITH_TAC;
+  &0 < &78978064 [fact2] by REAL_ARITH_TAC;
+  &0 < &13989149 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&63693408 * &1 + &78978064 * -- &1) * s pow 0 =
+  &1 * (-- &22740992 * &2753 / &4096 + &117506048 * &0) /\
+  (&63693408 * &0 + &78978064 * &1) * s pow 0 =
+  &1 * (-- &22740992 * &0 + &117506048 * &2753 / &4096) /\
+  &63693408 * &1 + &78978064 * &0 + &13989149 = &1 * &77682557 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L57 =
 let mpos = REAL_ARITH `!s:real. &0:real < &348287536` in
@@ -2433,7 +6027,7 @@ let mqrel = REAL_ARITH `
   ((&348287536)*(&0)+(&460081360)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &166330368) * &0 + (&684523520) * &2753 / &4096)) /\
   (&348287536)*(&1)+(&460081360)*(&0)+(&92775871) = (&1)*(&441063407)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2441,14 +6035,71 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &166330368) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&684523520) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &441063407
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &348287536` [mpos] THEN
-  note `&0:real < &460081360` [npos] THEN
-  note `&0:real < &92775871` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&348287536)*(&1)+(&460081360)*(-- &1))*s pow 0 = (&1)*((-- &166330368) * &2753 / &4096 + (&684523520) * &0) /\ ((&348287536)*(&0)+(&460081360)*(&1))*s pow 0 = (&1)*((-- &166330368) * &0 + (&684523520) * &2753 / &4096) /\ (&348287536)*(&1)+(&460081360)*(&0)+(&92775871) = (&1)*(&441063407)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1955:0:__miz3_local_98902:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &441063407)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &348287536 [hyp5];
+    thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &441063407
+    proof
+      now [sufficient2]
+        assume &0 < &460081360 [hyp6];
+        thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &441063407
+        proof
+          now [sufficient3]
+            assume &0 < &92775871 [hyp7];
+            thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &441063407
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &441063407
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &441063407
+                    proof
+                      now [sufficient6]
+                        assume (&348287536 * &1 + &460081360 * -- &1) * s pow 0 =
+                        &1 * (-- &166330368 * &2753 / &4096 + &684523520 * &0) /\
+                        (&348287536 * &0 + &460081360 * &1) * s pow 0 =
+                        &1 * (-- &166330368 * &0 + &684523520 * &2753 / &4096) /\
+                        &348287536 * &1 + &460081360 * &0 + &92775871 = &1 * &441063407 [hyp10];
+                        thus -- &166330368 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &684523520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &441063407 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&348287536)*(&1)+(&460081360)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &166330368) * &2753 / &4096 + (&684523520) * &0)) /\\\\\\n  ((&348287536)*(&0)+(&460081360)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &166330368) * &0 + (&684523520) * &2753 / &4096)) /\\\\\\n  (&348287536)*(&1)+(&460081360)*(&0)+(&92775871) = (&1)*(&441063407)\\n\") in\nnote\n  (parse_term\n     \"((&348287536)*(&1)+(&460081360)*(-- &1))*s pow 0 = (&1)*((-- &166330368) * &2753 / &4096 + (&684523520) * &0) /\\\\ ((&348287536)*(&0)+(&460081360)*(&1))*s pow 0 = (&1)*((-- &166330368) * &0 + (&684523520) * &2753 / &4096) /\\\\ (&348287536)*(&1)+(&460081360)*(&0)+(&92775871) = (&1)*(&441063407)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &92775871\") in\nnote (parse_term \"&0:real < &92775871\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &460081360\") in\nnote (parse_term \"&0:real < &460081360\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &348287536\") in\nnote (parse_term \"&0:real < &348287536\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L58 =
 let mpos = REAL_ARITH `!s:real. &0:real < &68406544` in
@@ -2460,7 +6111,7 @@ let mqrel = REAL_ARITH `
   ((&68406544)*(&0)+(&91179360)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &33882112) * &0 + (&135659520) * &2753 / &4096)) /\
   (&68406544)*(&1)+(&91179360)*(&0)+(&18838969) = (&1)*(&87245513)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2468,14 +6119,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &33882112) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&135659520) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &87245513
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &68406544` [mpos] THEN
-  note `&0:real < &91179360` [npos] THEN
-  note `&0:real < &18838969` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&68406544)*(&1)+(&91179360)*(-- &1))*s pow 0 = (&1)*((-- &33882112) * &2753 / &4096 + (&135659520) * &0) /\ ((&68406544)*(&0)+(&91179360)*(&1))*s pow 0 = (&1)*((-- &33882112) * &0 + (&135659520) * &2753 / &4096) /\ (&68406544)*(&1)+(&91179360)*(&0)+(&18838969) = (&1)*(&87245513)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:1982:0:__miz3_local_100361:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &33882112 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &135659520 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &87245513)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &68406544 [fact] by REAL_ARITH_TAC;
+  &0 < &91179360 [fact2] by REAL_ARITH_TAC;
+  &0 < &18838969 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&68406544 * &1 + &91179360 * -- &1) * s pow 0 =
+  &1 * (-- &33882112 * &2753 / &4096 + &135659520 * &0) /\
+  (&68406544 * &0 + &91179360 * &1) * s pow 0 =
+  &1 * (-- &33882112 * &0 + &135659520 * &2753 / &4096) /\
+  &68406544 * &1 + &91179360 * &0 + &18838969 = &1 * &87245513 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L59 =
 let mpos = REAL_ARITH `!s:real. &0:real < &83603104` in
@@ -2487,7 +6155,7 @@ let mqrel = REAL_ARITH `
   ((&83603104)*(&0)+(&117652208)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &50659328) * &0 + (&175046656) * &2753 / &4096)) /\
   (&83603104)*(&1)+(&117652208)*(&0)+(&27946881) = (&1)*(&111549985)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2495,14 +6163,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &50659328) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&175046656) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &111549985
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &83603104` [mpos] THEN
-  note `&0:real < &117652208` [npos] THEN
-  note `&0:real < &27946881` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&83603104)*(&1)+(&117652208)*(-- &1))*s pow 0 = (&1)*((-- &50659328) * &2753 / &4096 + (&175046656) * &0) /\ ((&83603104)*(&0)+(&117652208)*(&1))*s pow 0 = (&1)*((-- &50659328) * &0 + (&175046656) * &2753 / &4096) /\ (&83603104)*(&1)+(&117652208)*(&0)+(&27946881) = (&1)*(&111549985)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2009:0:__miz3_local_101812:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &50659328 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &175046656 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &111549985)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &83603104 [fact] by REAL_ARITH_TAC;
+  &0 < &117652208 [fact2] by REAL_ARITH_TAC;
+  &0 < &27946881 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&83603104 * &1 + &117652208 * -- &1) * s pow 0 =
+  &1 * (-- &50659328 * &2753 / &4096 + &175046656 * &0) /\
+  (&83603104 * &0 + &117652208 * &1) * s pow 0 =
+  &1 * (-- &50659328 * &0 + &175046656 * &2753 / &4096) /\
+  &83603104 * &1 + &117652208 * &0 + &27946881 = &1 * &111549985 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L60 =
 let mpos = REAL_ARITH `!s:real. &0:real < &16077520` in
@@ -2514,7 +6199,7 @@ let mqrel = REAL_ARITH `
   ((&16077520)*(&0)+(&23477584)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &11010048) * &0 + (&34930688) * &2753 / &4096)) /\
   (&16077520)*(&1)+(&23477584)*(&0)+(&6085855) = (&1)*(&22163375)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2522,14 +6207,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &11010048) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&34930688) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &22163375
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &16077520` [mpos] THEN
-  note `&0:real < &23477584` [npos] THEN
-  note `&0:real < &6085855` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&16077520)*(&1)+(&23477584)*(-- &1))*s pow 0 = (&1)*((-- &11010048) * &2753 / &4096 + (&34930688) * &0) /\ ((&16077520)*(&0)+(&23477584)*(&1))*s pow 0 = (&1)*((-- &11010048) * &0 + (&34930688) * &2753 / &4096) /\ (&16077520)*(&1)+(&23477584)*(&0)+(&6085855) = (&1)*(&22163375)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2036:0:__miz3_local_103260:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &11010048 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &34930688 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &22163375)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &16077520 [fact] by REAL_ARITH_TAC;
+  &0 < &23477584 [fact2] by REAL_ARITH_TAC;
+  &0 < &6085855 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&16077520 * &1 + &23477584 * -- &1) * s pow 0 =
+  &1 * (-- &11010048 * &2753 / &4096 + &34930688 * &0) /\
+  (&16077520 * &0 + &23477584 * &1) * s pow 0 =
+  &1 * (-- &11010048 * &0 + &34930688 * &2753 / &4096) /\
+  &16077520 * &1 + &23477584 * &0 + &6085855 = &1 * &22163375 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L61 =
 let mpos = REAL_ARITH `!s:real. &0:real < &208302992` in
@@ -2541,7 +6243,7 @@ let mqrel = REAL_ARITH `
   ((&208302992)*(&0)+(&306353840)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &145883136) * &0 + (&455802880) * &2753 / &4096)) /\
   (&208302992)*(&1)+(&306353840)*(&0)+(&80682731) = (&1)*(&288985723)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2549,14 +6251,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &145883136) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&455802880) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &288985723
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &208302992` [mpos] THEN
-  note `&0:real < &306353840` [npos] THEN
-  note `&0:real < &80682731` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&208302992)*(&1)+(&306353840)*(-- &1))*s pow 0 = (&1)*((-- &145883136) * &2753 / &4096 + (&455802880) * &0) /\ ((&208302992)*(&0)+(&306353840)*(&1))*s pow 0 = (&1)*((-- &145883136) * &0 + (&455802880) * &2753 / &4096) /\ (&208302992)*(&1)+(&306353840)*(&0)+(&80682731) = (&1)*(&288985723)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2063:0:__miz3_local_104712:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &145883136 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &455802880 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &288985723)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &208302992 [fact] by REAL_ARITH_TAC;
+  &0 < &306353840 [fact2] by REAL_ARITH_TAC;
+  &0 < &80682731 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&208302992 * &1 + &306353840 * -- &1) * s pow 0 =
+  &1 * (-- &145883136 * &2753 / &4096 + &455802880 * &0) /\
+  (&208302992 * &0 + &306353840 * &1) * s pow 0 =
+  &1 * (-- &145883136 * &0 + &455802880 * &2753 / &4096) /\
+  &208302992 * &1 + &306353840 * &0 + &80682731 = &1 * &288985723 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L62 =
 let mpos = REAL_ARITH `!s:real. &0:real < &4702124` in
@@ -2568,7 +6287,7 @@ let mqrel = REAL_ARITH `
   ((&4702124)*(&0)+(&7025656)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &3457024) * &0 + (&10452992) * &2753 / &4096)) /\
   (&4702124)*(&1)+(&7025656)*(&0)+(&1949681) = (&1)*(&6651805)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2576,14 +6295,71 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &3457024) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&10452992) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6651805
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &4702124` [mpos] THEN
-  note `&0:real < &7025656` [npos] THEN
-  note `&0:real < &1949681` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&4702124)*(&1)+(&7025656)*(-- &1))*s pow 0 = (&1)*((-- &3457024) * &2753 / &4096 + (&10452992) * &0) /\ ((&4702124)*(&0)+(&7025656)*(&1))*s pow 0 = (&1)*((-- &3457024) * &0 + (&10452992) * &2753 / &4096) /\ (&4702124)*(&1)+(&7025656)*(&0)+(&1949681) = (&1)*(&6651805)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2090:0:__miz3_local_106156:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6651805)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &4702124 [hyp5];
+    thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6651805
+    proof
+      now [sufficient2]
+        assume &0 < &7025656 [hyp6];
+        thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &6651805
+        proof
+          now [sufficient3]
+            assume &0 < &1949681 [hyp7];
+            thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &6651805
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &6651805
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &6651805
+                    proof
+                      now [sufficient6]
+                        assume (&4702124 * &1 + &7025656 * -- &1) * s pow 0 =
+                        &1 * (-- &3457024 * &2753 / &4096 + &10452992 * &0) /\
+                        (&4702124 * &0 + &7025656 * &1) * s pow 0 =
+                        &1 * (-- &3457024 * &0 + &10452992 * &2753 / &4096) /\
+                        &4702124 * &1 + &7025656 * &0 + &1949681 = &1 * &6651805 [hyp10];
+                        thus -- &3457024 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &10452992 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &6651805 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&4702124)*(&1)+(&7025656)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &3457024) * &2753 / &4096 + (&10452992) * &0)) /\\\\\\n  ((&4702124)*(&0)+(&7025656)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &3457024) * &0 + (&10452992) * &2753 / &4096)) /\\\\\\n  (&4702124)*(&1)+(&7025656)*(&0)+(&1949681) = (&1)*(&6651805)\\n\") in\nnote\n  (parse_term\n     \"((&4702124)*(&1)+(&7025656)*(-- &1))*s pow 0 = (&1)*((-- &3457024) * &2753 / &4096 + (&10452992) * &0) /\\\\ ((&4702124)*(&0)+(&7025656)*(&1))*s pow 0 = (&1)*((-- &3457024) * &0 + (&10452992) * &2753 / &4096) /\\\\ (&4702124)*(&1)+(&7025656)*(&0)+(&1949681) = (&1)*(&6651805)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &1949681\") in\nnote (parse_term \"&0:real < &1949681\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &7025656\") in\nnote (parse_term \"&0:real < &7025656\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &4702124\") in\nnote (parse_term \"&0:real < &4702124\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L63 =
 let mpos = REAL_ARITH `!s:real. &0:real < &70102392` in
@@ -2595,7 +6371,7 @@ let mqrel = REAL_ARITH `
   ((&70102392)*(&0)+(&109172968)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &58130432) * &0 + (&162430976) * &2753 / &4096)) /\
   (&70102392)*(&1)+(&109172968)*(&0)+(&34271933) = (&1)*(&104374325)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2603,14 +6379,433 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &58130432) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&162430976) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &104374325
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &70102392` [mpos] THEN
-  note `&0:real < &109172968` [npos] THEN
-  note `&0:real < &34271933` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&70102392)*(&1)+(&109172968)*(-- &1))*s pow 0 = (&1)*((-- &58130432) * &2753 / &4096 + (&162430976) * &0) /\ ((&70102392)*(&0)+(&109172968)*(&1))*s pow 0 = (&1)*((-- &58130432) * &0 + (&162430976) * &2753 / &4096) /\ (&70102392)*(&1)+(&109172968)*(&0)+(&34271933) = (&1)*(&104374325)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2117:0:__miz3_local_107589:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)1)
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)0)
+        (y:real)))
+        ((real_of_num:num->real)1)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)58130432))
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)162430976)
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)104374325) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real)
+        ((real_neg:real->real) ((real_of_num:num->real)1))
+       (x:real))
+      ((real_mul:real->real->real) ((real_of_num:num->real)1) (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+          ((real_of_num:num->real)1)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)58130432))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)162430976)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)104374325) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)1)
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)0)
+           (y:real)))
+           ((real_of_num:num->real)1) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)70102392)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)58130432))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)162430976)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)104374325) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)70102392) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)109172968)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)58130432))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)162430976)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)104374325) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)109172968) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)34271933)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_neg:real->real) ((real_of_num:num->real)58130432))
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_of_num:num->real)162430976)
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)104374325) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)34271933) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)58130432))
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)162430976)
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)104374325) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_neg:real->real)
+                  ((real_of_num:num->real)58130432))
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_of_num:num->real)162430976)
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)104374325) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)70102392)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)109172968)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)58130432))
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)162430976)
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)70102392)
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)109172968)
+              ((real_of_num:num->real)1)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)58130432))
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)162430976)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)70102392)
+              ((real_of_num:num->real)1))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)109172968)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)34271933)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)104374325)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_neg:real->real)
+                    ((real_of_num:num->real)58130432))
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)162430976)
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)104374325) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)70102392)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)109172968)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)58130432))
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)162430976)
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)70102392)
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)109172968)
+                       ((real_of_num:num->real)1)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)58130432))
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)162430976)
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)70102392)
+                       ((real_of_num:num->real)1))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)109172968)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)34271933)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)104374325) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&70102392)*(&1)+(&109172968)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &58130432) * &2753 / &4096 + (&162430976) * &0)) /\\\\\\n  ((&70102392)*(&0)+(&109172968)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &58130432) * &0 + (&162430976) * &2753 / &4096)) /\\\\\\n  (&70102392)*(&1)+(&109172968)*(&0)+(&34271933) = (&1)*(&104374325)\\n\") in\nnote\n  (parse_term\n     \"((&70102392)*(&1)+(&109172968)*(-- &1))*s pow 0 = (&1)*((-- &58130432) * &2753 / &4096 + (&162430976) * &0) /\\\\ ((&70102392)*(&0)+(&109172968)*(&1))*s pow 0 = (&1)*((-- &58130432) * &0 + (&162430976) * &2753 / &4096) /\\\\ (&70102392)*(&1)+(&109172968)*(&0)+(&34271933) = (&1)*(&104374325)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &34271933\") in\nnote (parse_term \"&0:real < &34271933\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &109172968\") in\nnote (parse_term \"&0:real < &109172968\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &70102392\") in\nnote (parse_term \"&0:real < &70102392\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L64 =
 let mpos = REAL_ARITH `!s:real. &0:real < &269794000` in
@@ -2622,7 +6817,7 @@ let mqrel = REAL_ARITH `
   ((&269794000)*(&0)+(&465058784)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &290521088) * &0 + (&691929088) * &2753 / &4096)) /\
   (&269794000)*(&1)+(&465058784)*(&0)+(&187896221) = (&1)*(&457690221)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2630,14 +6825,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &290521088) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&691929088) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &457690221
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &269794000` [mpos] THEN
-  note `&0:real < &465058784` [npos] THEN
-  note `&0:real < &187896221` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&269794000)*(&1)+(&465058784)*(-- &1))*s pow 0 = (&1)*((-- &290521088) * &2753 / &4096 + (&691929088) * &0) /\ ((&269794000)*(&0)+(&465058784)*(&1))*s pow 0 = (&1)*((-- &290521088) * &0 + (&691929088) * &2753 / &4096) /\ (&269794000)*(&1)+(&465058784)*(&0)+(&187896221) = (&1)*(&457690221)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2144:0:__miz3_local_109054:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &290521088 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &691929088 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &457690221)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &269794000 [fact] by REAL_ARITH_TAC;
+  &0 < &465058784 [fact2] by REAL_ARITH_TAC;
+  &0 < &187896221 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&269794000 * &1 + &465058784 * -- &1) * s pow 0 =
+  &1 * (-- &290521088 * &2753 / &4096 + &691929088 * &0) /\
+  (&269794000 * &0 + &465058784 * &1) * s pow 0 =
+  &1 * (-- &290521088 * &0 + &691929088 * &2753 / &4096) /\
+  &269794000 * &1 + &465058784 * &0 + &187896221 = &1 * &457690221 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L65 =
 let mpos = REAL_ARITH `!s:real. &0:real < &10406340` in
@@ -2649,7 +6861,7 @@ let mqrel = REAL_ARITH `
   ((&10406340)*(&0)+(&20113418)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &14442496) * &0 + (&29925376) * &2753 / &4096)) /\
   (&10406340)*(&1)+(&20113418)*(&0)+(&10263147) = (&1)*(&20669487)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2657,14 +6869,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &14442496) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&29925376) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &20669487
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &10406340` [mpos] THEN
-  note `&0:real < &20113418` [npos] THEN
-  note `&0:real < &10263147` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&10406340)*(&1)+(&20113418)*(-- &1))*s pow 0 = (&1)*((-- &14442496) * &2753 / &4096 + (&29925376) * &0) /\ ((&10406340)*(&0)+(&20113418)*(&1))*s pow 0 = (&1)*((-- &14442496) * &0 + (&29925376) * &2753 / &4096) /\ (&10406340)*(&1)+(&20113418)*(&0)+(&10263147) = (&1)*(&20669487)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2171:0:__miz3_local_110513:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &14442496 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &29925376 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &20669487)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &10406340 [fact] by REAL_ARITH_TAC;
+  &0 < &20113418 [fact2] by REAL_ARITH_TAC;
+  &0 < &10263147 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&10406340 * &1 + &20113418 * -- &1) * s pow 0 =
+  &1 * (-- &14442496 * &2753 / &4096 + &29925376 * &0) /\
+  (&10406340 * &0 + &20113418 * &1) * s pow 0 =
+  &1 * (-- &14442496 * &0 + &29925376 * &2753 / &4096) /\
+  &10406340 * &1 + &20113418 * &0 + &10263147 = &1 * &20669487 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L66 =
 let mpos = REAL_ARITH `!s:real. &0:real < &12432548` in
@@ -2676,7 +6905,7 @@ let mqrel = REAL_ARITH `
   ((&12432548)*(&0)+(&25245010)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &19062784) * &0 + (&37560320) * &2753 / &4096)) /\
   (&12432548)*(&1)+(&25245010)*(&0)+(&13998383) = (&1)*(&26430931)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2684,14 +6913,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &19062784) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&37560320) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &26430931
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &12432548` [mpos] THEN
-  note `&0:real < &25245010` [npos] THEN
-  note `&0:real < &13998383` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&12432548)*(&1)+(&25245010)*(-- &1))*s pow 0 = (&1)*((-- &19062784) * &2753 / &4096 + (&37560320) * &0) /\ ((&12432548)*(&0)+(&25245010)*(&1))*s pow 0 = (&1)*((-- &19062784) * &0 + (&37560320) * &2753 / &4096) /\ (&12432548)*(&1)+(&25245010)*(&0)+(&13998383) = (&1)*(&26430931)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2198:0:__miz3_local_111954:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &19062784 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &37560320 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &26430931)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &12432548 [fact] by REAL_ARITH_TAC;
+  &0 < &25245010 [fact2] by REAL_ARITH_TAC;
+  &0 < &13998383 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&12432548 * &1 + &25245010 * -- &1) * s pow 0 =
+  &1 * (-- &19062784 * &2753 / &4096 + &37560320 * &0) /\
+  (&12432548 * &0 + &25245010 * &1) * s pow 0 =
+  &1 * (-- &19062784 * &0 + &37560320 * &2753 / &4096) /\
+  &12432548 * &1 + &25245010 * &0 + &13998383 = &1 * &26430931 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L67 =
 let mpos = REAL_ARITH `!s:real. &0:real < &9426272` in
@@ -2703,7 +6949,7 @@ let mqrel = REAL_ARITH `
   ((&9426272)*(&0)+(&19799576)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &15433728) * &0 + (&29458432) * &2753 / &4096)) /\
   (&9426272)*(&1)+(&19799576)*(&0)+(&11589057) = (&1)*(&21015329)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2711,14 +6957,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &15433728) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&29458432) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &21015329
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &9426272` [mpos] THEN
-  note `&0:real < &19799576` [npos] THEN
-  note `&0:real < &11589057` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&9426272)*(&1)+(&19799576)*(-- &1))*s pow 0 = (&1)*((-- &15433728) * &2753 / &4096 + (&29458432) * &0) /\ ((&9426272)*(&0)+(&19799576)*(&1))*s pow 0 = (&1)*((-- &15433728) * &0 + (&29458432) * &2753 / &4096) /\ (&9426272)*(&1)+(&19799576)*(&0)+(&11589057) = (&1)*(&21015329)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2225:0:__miz3_local_113391:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &15433728 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &29458432 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &21015329)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &9426272 [fact] by REAL_ARITH_TAC;
+  &0 < &19799576 [fact2] by REAL_ARITH_TAC;
+  &0 < &11589057 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&9426272 * &1 + &19799576 * -- &1) * s pow 0 =
+  &1 * (-- &15433728 * &2753 / &4096 + &29458432 * &0) /\
+  (&9426272 * &0 + &19799576 * &1) * s pow 0 =
+  &1 * (-- &15433728 * &0 + &29458432 * &2753 / &4096) /\
+  &9426272 * &1 + &19799576 * &0 + &11589057 = &1 * &21015329 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L68 =
 let mpos = REAL_ARITH `!s:real. &0:real < &2174870` in
@@ -2730,7 +6993,7 @@ let mqrel = REAL_ARITH `
   ((&2174870)*(&0)+(&5979516)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &5660672) * &0 + (&8896512) * &2753 / &4096)) /\
   (&2174870)*(&1)+(&5979516)*(&0)+(&4776881) = (&1)*(&6951751)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2738,14 +7001,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &5660672) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&8896512) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6951751
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &2174870` [mpos] THEN
-  note `&0:real < &5979516` [npos] THEN
-  note `&0:real < &4776881` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&2174870)*(&1)+(&5979516)*(-- &1))*s pow 0 = (&1)*((-- &5660672) * &2753 / &4096 + (&8896512) * &0) /\ ((&2174870)*(&0)+(&5979516)*(&1))*s pow 0 = (&1)*((-- &5660672) * &0 + (&8896512) * &2753 / &4096) /\ (&2174870)*(&1)+(&5979516)*(&0)+(&4776881) = (&1)*(&6951751)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2252:0:__miz3_local_114813:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &5660672 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &8896512 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6951751)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &2174870 [fact] by REAL_ARITH_TAC;
+  &0 < &5979516 [fact2] by REAL_ARITH_TAC;
+  &0 < &4776881 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&2174870 * &1 + &5979516 * -- &1) * s pow 0 =
+  &1 * (-- &5660672 * &2753 / &4096 + &8896512 * &0) /\
+  (&2174870 * &0 + &5979516 * &1) * s pow 0 =
+  &1 * (-- &5660672 * &0 + &8896512 * &2753 / &4096) /\
+  &2174870 * &1 + &5979516 * &0 + &4776881 = &1 * &6951751 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L69 =
 let mpos = REAL_ARITH `!s:real. &0:real < &87743616` in
@@ -2757,7 +7037,7 @@ let mqrel = REAL_ARITH `
   ((&87743616)*(&0)+(&338508880)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &373096448) * &0 + (&503644160) * &2753 / &4096)) /\
   (&87743616)*(&1)+(&338508880)*(&0)+(&338538021) = (&1)*(&426281637)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2765,14 +7045,71 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &373096448) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&503644160) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &426281637
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &87743616` [mpos] THEN
-  note `&0:real < &338508880` [npos] THEN
-  note `&0:real < &338538021` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&87743616)*(&1)+(&338508880)*(-- &1))*s pow 0 = (&1)*((-- &373096448) * &2753 / &4096 + (&503644160) * &0) /\ ((&87743616)*(&0)+(&338508880)*(&1))*s pow 0 = (&1)*((-- &373096448) * &0 + (&503644160) * &2753 / &4096) /\ (&87743616)*(&1)+(&338508880)*(&0)+(&338538021) = (&1)*(&426281637)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2279:0:__miz3_local_116247:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &426281637)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &87743616 [hyp5];
+    thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &426281637
+    proof
+      now [sufficient2]
+        assume &0 < &338508880 [hyp6];
+        thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &426281637
+        proof
+          now [sufficient3]
+            assume &0 < &338538021 [hyp7];
+            thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &426281637
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &426281637
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &426281637
+                    proof
+                      now [sufficient6]
+                        assume (&87743616 * &1 + &338508880 * -- &1) * s pow 0 =
+                        &1 * (-- &373096448 * &2753 / &4096 + &503644160 * &0) /\
+                        (&87743616 * &0 + &338508880 * &1) * s pow 0 =
+                        &1 * (-- &373096448 * &0 + &503644160 * &2753 / &4096) /\
+                        &87743616 * &1 + &338508880 * &0 + &338538021 = &1 * &426281637 [hyp10];
+                        thus -- &373096448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &503644160 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &426281637 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&87743616)*(&1)+(&338508880)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &373096448) * &2753 / &4096 + (&503644160) * &0)) /\\\\\\n  ((&87743616)*(&0)+(&338508880)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &373096448) * &0 + (&503644160) * &2753 / &4096)) /\\\\\\n  (&87743616)*(&1)+(&338508880)*(&0)+(&338538021) = (&1)*(&426281637)\\n\") in\nnote\n  (parse_term\n     \"((&87743616)*(&1)+(&338508880)*(-- &1))*s pow 0 = (&1)*((-- &373096448) * &2753 / &4096 + (&503644160) * &0) /\\\\ ((&87743616)*(&0)+(&338508880)*(&1))*s pow 0 = (&1)*((-- &373096448) * &0 + (&503644160) * &2753 / &4096) /\\\\ (&87743616)*(&1)+(&338508880)*(&0)+(&338538021) = (&1)*(&426281637)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &338538021\") in\nnote (parse_term \"&0:real < &338538021\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &338508880\") in\nnote (parse_term \"&0:real < &338508880\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &87743616\") in\nnote (parse_term \"&0:real < &87743616\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L70 =
 let mpos = REAL_ARITH `!s:real. &0:real < &1101200` in
@@ -2784,7 +7121,7 @@ let mqrel = REAL_ARITH `
   ((&1101200)*(&0)+(&4933376)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &5701632) * &0 + (&7340032) * &2753 / &4096)) /\
   (&1101200)*(&1)+(&4933376)*(&0)+(&5306625) = (&1)*(&6407825)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2792,14 +7129,71 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &5701632) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&7340032) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &6407825
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &1101200` [mpos] THEN
-  note `&0:real < &4933376` [npos] THEN
-  note `&0:real < &5306625` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&1101200)*(&1)+(&4933376)*(-- &1))*s pow 0 = (&1)*((-- &5701632) * &2753 / &4096 + (&7340032) * &0) /\ ((&1101200)*(&0)+(&4933376)*(&1))*s pow 0 = (&1)*((-- &5701632) * &0 + (&7340032) * &2753 / &4096) /\ (&1101200)*(&1)+(&4933376)*(&0)+(&5306625) = (&1)*(&6407825)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2306:0:__miz3_local_117687:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6407825)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &1101200 [hyp5];
+    thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &6407825
+    proof
+      now [sufficient2]
+        assume &0 < &4933376 [hyp6];
+        thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &6407825
+        proof
+          now [sufficient3]
+            assume &0 < &5306625 [hyp7];
+            thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &6407825
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &6407825
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &6407825
+                    proof
+                      now [sufficient6]
+                        assume (&1101200 * &1 + &4933376 * -- &1) * s pow 0 =
+                        &1 * (-- &5701632 * &2753 / &4096 + &7340032 * &0) /\
+                        (&1101200 * &0 + &4933376 * &1) * s pow 0 =
+                        &1 * (-- &5701632 * &0 + &7340032 * &2753 / &4096) /\
+                        &1101200 * &1 + &4933376 * &0 + &5306625 = &1 * &6407825 [hyp10];
+                        thus -- &5701632 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &7340032 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &6407825 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&1101200)*(&1)+(&4933376)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &5701632) * &2753 / &4096 + (&7340032) * &0)) /\\\\\\n  ((&1101200)*(&0)+(&4933376)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &5701632) * &0 + (&7340032) * &2753 / &4096)) /\\\\\\n  (&1101200)*(&1)+(&4933376)*(&0)+(&5306625) = (&1)*(&6407825)\\n\") in\nnote\n  (parse_term\n     \"((&1101200)*(&1)+(&4933376)*(-- &1))*s pow 0 = (&1)*((-- &5701632) * &2753 / &4096 + (&7340032) * &0) /\\\\ ((&1101200)*(&0)+(&4933376)*(&1))*s pow 0 = (&1)*((-- &5701632) * &0 + (&7340032) * &2753 / &4096) /\\\\ (&1101200)*(&1)+(&4933376)*(&0)+(&5306625) = (&1)*(&6407825)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &5306625\") in\nnote (parse_term \"&0:real < &5306625\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &4933376\") in\nnote (parse_term \"&0:real < &4933376\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1101200\") in\nnote (parse_term \"&0:real < &1101200\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L71 =
 let mpos = REAL_ARITH `!s:real. &0:real < &3545864` in
@@ -2811,7 +7205,7 @@ let mqrel = REAL_ARITH `
   ((&3545864)*(&0)+(&34863992)*(&1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &46596096) * &0 + (&51871744) * &2753 / &4096)) /\
   (&3545864)*(&1)+(&34863992)*(&0)+(&46418127) = (&1)*(&49963991)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2819,14 +7213,31 @@ prove(`
   (-- &1) * x + (&1) * y <= &0 ==>
   (-- &46596096) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&51871744) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &49963991
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &3545864` [mpos] THEN
-  note `&0:real < &34863992` [npos] THEN
-  note `&0:real < &46418127` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&3545864)*(&1)+(&34863992)*(-- &1))*s pow 0 = (&1)*((-- &46596096) * &2753 / &4096 + (&51871744) * &0) /\ ((&3545864)*(&0)+(&34863992)*(&1))*s pow 0 = (&1)*((-- &46596096) * &0 + (&51871744) * &2753 / &4096) /\ (&3545864)*(&1)+(&34863992)*(&0)+(&46418127) = (&1)*(&49963991)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2333:0:__miz3_local_119106:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> &1 * x + &0 * y <= &1
+==> -- &1 * x + &1 * y <= &0
+==> -- &46596096 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &51871744 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &49963991)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume &1 * x + &0 * y <= &1 [hyp3];
+  assume -- &1 * x + &1 * y <= &0 [hyp4];
+  &0 < &3545864 [fact] by REAL_ARITH_TAC;
+  &0 < &34863992 [fact2] by REAL_ARITH_TAC;
+  &0 < &46418127 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&3545864 * &1 + &34863992 * -- &1) * s pow 0 =
+  &1 * (-- &46596096 * &2753 / &4096 + &51871744 * &0) /\
+  (&3545864 * &0 + &34863992 * &1) * s pow 0 =
+  &1 * (-- &46596096 * &0 + &51871744 * &2753 / &4096) /\
+  &3545864 * &1 + &34863992 * &0 + &46418127 = &1 * &49963991 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L72 =
 let mpos = REAL_ARITH `!s:real. &0:real < &57064184` in
@@ -2838,7 +7249,7 @@ let mqrel = REAL_ARITH `
   ((&57064184)*(&1)+(&3942296)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &84901888) * &0 + (&79036416) * &2753 / &4096)) /\
   (&57064184)*(&0)+(&3942296)*(&0)+(&86789633) = (&1)*(&86789633)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2846,14 +7257,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &84901888) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&79036416) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &86789633
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &57064184` [mpos] THEN
-  note `&0:real < &3942296` [npos] THEN
-  note `&0:real < &86789633` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&57064184)*(-- &1)+(&3942296)*(&0))*s pow 0 = (&1)*((-- &84901888) * &2753 / &4096 + (&79036416) * &0) /\ ((&57064184)*(&1)+(&3942296)*(-- &1))*s pow 0 = (&1)*((-- &84901888) * &0 + (&79036416) * &2753 / &4096) /\ (&57064184)*(&0)+(&3942296)*(&0)+(&86789633) = (&1)*(&86789633)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2360:0:__miz3_local_120542:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &84901888 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &79036416 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &86789633)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &57064184 [fact] by REAL_ARITH_TAC;
+  &0 < &3942296 [fact2] by REAL_ARITH_TAC;
+  &0 < &86789633 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&57064184 * -- &1 + &3942296 * &0) * s pow 0 =
+  &1 * (-- &84901888 * &2753 / &4096 + &79036416 * &0) /\
+  (&57064184 * &1 + &3942296 * -- &1) * s pow 0 =
+  &1 * (-- &84901888 * &0 + &79036416 * &2753 / &4096) /\
+  &57064184 * &0 + &3942296 * &0 + &86789633 = &1 * &86789633 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L73 =
 let mpos = REAL_ARITH `!s:real. &0:real < &90364472` in
@@ -2865,7 +7293,7 @@ let mqrel = REAL_ARITH `
   ((&90364472)*(&1)+(&25085336)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &134447104) * &0 + (&97124352) * &2753 / &4096)) /\
   (&90364472)*(&0)+(&25085336)*(&0)+(&131957561) = (&1)*(&131957561)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2873,14 +7301,71 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &134447104) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&97124352) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &131957561
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &90364472` [mpos] THEN
-  note `&0:real < &25085336` [npos] THEN
-  note `&0:real < &131957561` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&90364472)*(-- &1)+(&25085336)*(&0))*s pow 0 = (&1)*((-- &134447104) * &2753 / &4096 + (&97124352) * &0) /\ ((&90364472)*(&1)+(&25085336)*(-- &1))*s pow 0 = (&1)*((-- &134447104) * &0 + (&97124352) * &2753 / &4096) /\ (&90364472)*(&0)+(&25085336)*(&0)+(&131957561) = (&1)*(&131957561)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2387:0:__miz3_local_121993:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &131957561)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  now [sufficient]
+    assume &0 < &90364472 [hyp5];
+    thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &131957561
+    proof
+      now [sufficient2]
+        assume &0 < &25085336 [hyp6];
+        thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+        &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+        &131957561
+        proof
+          now [sufficient3]
+            assume &0 < &131957561 [hyp7];
+            thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+            &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+            &131957561
+            proof
+              now [sufficient4]
+                assume &0 < &1 [hyp8];
+                thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                &131957561
+                proof
+                  now [sufficient5]
+                    assume &0 < s pow 0 [hyp9];
+                    thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                    &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                    &131957561
+                    proof
+                      now [sufficient6]
+                        assume (&90364472 * -- &1 + &25085336 * &0) * s pow 0 =
+                        &1 * (-- &134447104 * &2753 / &4096 + &97124352 * &0) /\
+                        (&90364472 * &1 + &25085336 * -- &1) * s pow 0 =
+                        &1 * (-- &134447104 * &0 + &97124352 * &2753 / &4096) /\
+                        &90364472 * &0 + &25085336 * &0 + &131957561 = &1 * &131957561 [hyp10];
+                        thus -- &134447104 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+                        &97124352 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+                        &131957561 by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, hyp10;
+                      end;
+                    qed by exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&90364472)*(-- &1)+(&25085336)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &134447104) * &2753 / &4096 + (&97124352) * &0)) /\\\\\\n  ((&90364472)*(&1)+(&25085336)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &134447104) * &0 + (&97124352) * &2753 / &4096)) /\\\\\\n  (&90364472)*(&0)+(&25085336)*(&0)+(&131957561) = (&1)*(&131957561)\\n\") in\nnote\n  (parse_term\n     \"((&90364472)*(-- &1)+(&25085336)*(&0))*s pow 0 = (&1)*((-- &134447104) * &2753 / &4096 + (&97124352) * &0) /\\\\ ((&90364472)*(&1)+(&25085336)*(-- &1))*s pow 0 = (&1)*((-- &134447104) * &0 + (&97124352) * &2753 / &4096) /\\\\ (&90364472)*(&0)+(&25085336)*(&0)+(&131957561) = (&1)*(&131957561)\")\n  [mqrel]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, hyp9, sufficient6;
+                  end;
+                qed by note `&0:real < s pow 0` [REAL_POW_LT], hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, hyp8, sufficient5;
+              end;
+            qed by exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, hyp7, sufficient4;
+          end;
+        qed by exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &131957561\") in\nnote (parse_term \"&0:real < &131957561\") [ppos]", hyp, hyp2, hyp3, hyp4, hyp5, hyp6, sufficient3;
+      end;
+    qed by exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &25085336\") in\nnote (parse_term \"&0:real < &25085336\") [npos]", hyp, hyp2, hyp3, hyp4, hyp5, sufficient2;
+  end;
+qed by exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &90364472\") in\nnote (parse_term \"&0:real < &90364472\") [mpos]", hyp, hyp2, hyp3, hyp4, sufficient;
+|miz})
 ) in
 let L74 =
 let mpos = REAL_ARITH `!s:real. &0:real < &67481536` in
@@ -2892,7 +7377,7 @@ let mqrel = REAL_ARITH `
   ((&67481536)*(&1)+(&33696720)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &100401152) * &0 + (&50266112) * &2753 / &4096)) /\
   (&67481536)*(&0)+(&33696720)*(&0)+(&95584823) = (&1)*(&95584823)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2900,14 +7385,439 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &100401152) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&50266112) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &95584823
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &67481536` [mpos] THEN
-  note `&0:real < &33696720` [npos] THEN
-  note `&0:real < &95584823` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&67481536)*(-- &1)+(&33696720)*(&0))*s pow 0 = (&1)*((-- &100401152) * &2753 / &4096 + (&50266112) * &0) /\ ((&67481536)*(&1)+(&33696720)*(-- &1))*s pow 0 = (&1)*((-- &100401152) * &0 + (&50266112) * &2753 / &4096) /\ (&67481536)*(&0)+(&33696720)*(&0)+(&95584823) = (&1)*(&95584823)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2414:0:__miz3_local_123452:0", {miz|!(s:real) (x:real) (y:real).
+    (s:real) =
+    (real_div:real->real->real) ((real_of_num:num->real)30902639)
+    ((real_of_num:num->real)41749730)
+    ==> (real_lt:real->real->bool) ((real_of_num:num->real)0) (s:real)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)1))
+         (x:real))
+        ((real_mul:real->real->real) ((real_of_num:num->real)1)
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real) ((real_of_num:num->real)0)
+         (x:real))
+        ((real_mul:real->real->real)
+         ((real_neg:real->real) ((real_of_num:num->real)1))
+        (y:real)))
+        ((real_of_num:num->real)0)
+    ==> (real_le:real->real->bool)
+        ((real_add:real->real->real)
+         ((real_mul:real->real->real)
+          ((real_neg:real->real) ((real_of_num:num->real)100401152))
+         ((real_div:real->real->real)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (y:real)))
+         ((real_pow:real->num->real) (s:real) 0)))
+        ((real_mul:real->real->real) ((real_of_num:num->real)50266112)
+        ((real_div:real->real->real)
+         ((real_add:real->real->real)
+          ((real_mul:real->real->real) ((real_of_num:num->real)0)
+          (x:real))
+         ((real_mul:real->real->real)
+          ((real_div:real->real->real) ((real_of_num:num->real)2753)
+          ((real_of_num:num->real)4096))
+         (y:real)))
+        ((real_pow:real->num->real) (s:real) 0))))
+        ((real_of_num:num->real)95584823) [1]
+proof
+  !(x:real) (y:real) (s:real).
+      (real_le:real->real->bool)
+      ((real_add:real->real->real)
+       ((real_mul:real->real->real) ((real_of_num:num->real)0)
+       (x:real))
+      ((real_mul:real->real->real)
+       ((real_neg:real->real) ((real_of_num:num->real)1))
+      (y:real)))
+      ((real_of_num:num->real)0)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (x:real))
+          ((real_mul:real->real->real) ((real_of_num:num->real)1)
+          (y:real)))
+          ((real_of_num:num->real)0)
+      ==> (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          (s:real)
+      ==> (s:real) =
+          (real_div:real->real->real) ((real_of_num:num->real)30902639)
+          ((real_of_num:num->real)41749730)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)100401152))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)50266112)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)95584823) [2]
+  proof
+    let x y s be real;
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)1))
+           (y:real)))
+           ((real_of_num:num->real)0) [3];
+    assume (real_le:real->real->bool)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real)
+             ((real_neg:real->real) ((real_of_num:num->real)1))
+            (x:real))
+           ((real_mul:real->real->real) ((real_of_num:num->real)1)
+           (y:real)))
+           ((real_of_num:num->real)0) [4];
+    assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+           (s:real) [5];
+    assume (s:real) =
+           (real_div:real->real->real)
+           ((real_of_num:num->real)30902639)
+           ((real_of_num:num->real)41749730) [6];
+    (real_lt:real->real->bool) ((real_of_num:num->real)0)
+    ((real_of_num:num->real)67481536)
+    ==> (real_le:real->real->bool)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_neg:real->real) ((real_of_num:num->real)100401152))
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (x:real))
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (y:real)))
+    ((real_pow:real->num->real) (s:real) 0)))
+    ((real_mul:real->real->real) ((real_of_num:num->real)50266112)
+    ((real_div:real->real->real)
+    ((real_add:real->real->real)
+    ((real_mul:real->real->real) ((real_of_num:num->real)0) (x:real))
+    ((real_mul:real->real->real)
+    ((real_div:real->real->real) ((real_of_num:num->real)2753)
+    ((real_of_num:num->real)4096))
+    (y:real)))
+    ((real_pow:real->num->real) (s:real) 0))))
+    ((real_of_num:num->real)95584823) [7]
+    proof
+      assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+             ((real_of_num:num->real)67481536) [8];
+      (real_lt:real->real->bool) ((real_of_num:num->real)0)
+      ((real_of_num:num->real)33696720)
+      ==> (real_le:real->real->bool)
+          ((real_add:real->real->real)
+           ((real_mul:real->real->real)
+            ((real_neg:real->real) ((real_of_num:num->real)100401152))
+           ((real_div:real->real->real)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (x:real))
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (y:real)))
+           ((real_pow:real->num->real) (s:real) 0)))
+          ((real_mul:real->real->real)
+           ((real_of_num:num->real)50266112)
+          ((real_div:real->real->real)
+           ((real_add:real->real->real)
+            ((real_mul:real->real->real) ((real_of_num:num->real)0)
+            (x:real))
+           ((real_mul:real->real->real)
+            ((real_div:real->real->real) ((real_of_num:num->real)2753)
+            ((real_of_num:num->real)4096))
+           (y:real)))
+          ((real_pow:real->num->real) (s:real) 0))))
+          ((real_of_num:num->real)95584823) [9]
+      proof
+        assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+               ((real_of_num:num->real)33696720) [10];
+        (real_lt:real->real->bool) ((real_of_num:num->real)0)
+        ((real_of_num:num->real)95584823)
+        ==> (real_le:real->real->bool)
+            ((real_add:real->real->real)
+             ((real_mul:real->real->real)
+              ((real_neg:real->real)
+              ((real_of_num:num->real)100401152))
+             ((real_div:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (x:real))
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (y:real)))
+             ((real_pow:real->num->real) (s:real) 0)))
+            ((real_mul:real->real->real)
+             ((real_of_num:num->real)50266112)
+            ((real_div:real->real->real)
+             ((real_add:real->real->real)
+              ((real_mul:real->real->real) ((real_of_num:num->real)0)
+              (x:real))
+             ((real_mul:real->real->real)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096))
+             (y:real)))
+            ((real_pow:real->num->real) (s:real) 0))))
+            ((real_of_num:num->real)95584823) [11]
+        proof
+          assume (real_lt:real->real->bool) ((real_of_num:num->real)0)
+                 ((real_of_num:num->real)95584823) [12];
+          (real_lt:real->real->bool) ((real_of_num:num->real)0)
+          ((real_of_num:num->real)1)
+          ==> (real_le:real->real->bool)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)100401152))
+               ((real_div:real->real->real)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (x:real))
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (y:real)))
+               ((real_pow:real->num->real) (s:real) 0)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)50266112)
+              ((real_div:real->real->real)
+               ((real_add:real->real->real)
+                ((real_mul:real->real->real) ((real_of_num:num->real)0)
+                (x:real))
+               ((real_mul:real->real->real)
+                ((real_div:real->real->real)
+                 ((real_of_num:num->real)2753)
+                ((real_of_num:num->real)4096))
+               (y:real)))
+              ((real_pow:real->num->real) (s:real) 0))))
+              ((real_of_num:num->real)95584823) [13]
+          proof
+            assume (real_lt:real->real->bool)
+                   ((real_of_num:num->real)0)
+                   ((real_of_num:num->real)1) [14];
+            (real_lt:real->real->bool) ((real_of_num:num->real)0)
+            ((real_pow:real->num->real) (s:real) 0)
+            ==> (real_le:real->real->bool)
+                ((real_add:real->real->real)
+                 ((real_mul:real->real->real)
+                  ((real_neg:real->real)
+                  ((real_of_num:num->real)100401152))
+                 ((real_div:real->real->real)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (x:real))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (y:real)))
+                 ((real_pow:real->num->real) (s:real) 0)))
+                ((real_mul:real->real->real)
+                 ((real_of_num:num->real)50266112)
+                ((real_div:real->real->real)
+                 ((real_add:real->real->real)
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)0)
+                  (x:real))
+                 ((real_mul:real->real->real)
+                  ((real_div:real->real->real)
+                   ((real_of_num:num->real)2753)
+                  ((real_of_num:num->real)4096))
+                 (y:real)))
+                ((real_pow:real->num->real) (s:real) 0))))
+                ((real_of_num:num->real)95584823) [15]
+            proof
+              assume (real_lt:real->real->bool)
+                     ((real_of_num:num->real)0)
+                     ((real_pow:real->num->real) (s:real) 0) [16];
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)67481536)
+               ((real_neg:real->real) ((real_of_num:num->real)1)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)33696720)
+              ((real_of_num:num->real)0)))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)100401152))
+               ((real_div:real->real->real)
+                ((real_of_num:num->real)2753)
+               ((real_of_num:num->real)4096)))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)50266112)
+              ((real_of_num:num->real)0))) /\
+              (real_mul:real->real->real)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)67481536)
+               ((real_of_num:num->real)1))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)33696720)
+              ((real_neg:real->real) ((real_of_num:num->real)1))))
+              ((real_pow:real->num->real) (s:real) 0) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_neg:real->real)
+                ((real_of_num:num->real)100401152))
+               ((real_of_num:num->real)0))
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)50266112)
+              ((real_div:real->real->real)
+               ((real_of_num:num->real)2753)
+              ((real_of_num:num->real)4096)))) /\
+              (real_add:real->real->real)
+              ((real_mul:real->real->real)
+               ((real_of_num:num->real)67481536)
+              ((real_of_num:num->real)0))
+              ((real_add:real->real->real)
+               ((real_mul:real->real->real)
+                ((real_of_num:num->real)33696720)
+               ((real_of_num:num->real)0))
+              ((real_of_num:num->real)95584823)) =
+              (real_mul:real->real->real) ((real_of_num:num->real)1)
+              ((real_of_num:num->real)95584823)
+              ==> (real_le:real->real->bool)
+                  ((real_add:real->real->real)
+                   ((real_mul:real->real->real)
+                    ((real_neg:real->real)
+                    ((real_of_num:num->real)100401152))
+                   ((real_div:real->real->real)
+                    ((real_add:real->real->real)
+                     ((real_mul:real->real->real)
+                      ((real_div:real->real->real)
+                       ((real_of_num:num->real)2753)
+                      ((real_of_num:num->real)4096))
+                     (x:real))
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (y:real)))
+                   ((real_pow:real->num->real) (s:real) 0)))
+                  ((real_mul:real->real->real)
+                   ((real_of_num:num->real)50266112)
+                  ((real_div:real->real->real)
+                   ((real_add:real->real->real)
+                    ((real_mul:real->real->real)
+                     ((real_of_num:num->real)0)
+                    (x:real))
+                   ((real_mul:real->real->real)
+                    ((real_div:real->real->real)
+                     ((real_of_num:num->real)2753)
+                    ((real_of_num:num->real)4096))
+                   (y:real)))
+                  ((real_pow:real->num->real) (s:real) 0))))
+                  ((real_of_num:num->real)95584823) [17]
+              proof
+                assume (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)67481536)
+                        ((real_neg:real->real)
+                        ((real_of_num:num->real)1)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)33696720)
+                       ((real_of_num:num->real)0)))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)100401152))
+                        ((real_div:real->real->real)
+                         ((real_of_num:num->real)2753)
+                        ((real_of_num:num->real)4096)))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)50266112)
+                       ((real_of_num:num->real)0))) /\
+                       (real_mul:real->real->real)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)67481536)
+                        ((real_of_num:num->real)1))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)33696720)
+                       ((real_neg:real->real)
+                       ((real_of_num:num->real)1))))
+                       ((real_pow:real->num->real) (s:real) 0) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_neg:real->real)
+                         ((real_of_num:num->real)100401152))
+                        ((real_of_num:num->real)0))
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)50266112)
+                       ((real_div:real->real->real)
+                        ((real_of_num:num->real)2753)
+                       ((real_of_num:num->real)4096)))) /\
+                       (real_add:real->real->real)
+                       ((real_mul:real->real->real)
+                        ((real_of_num:num->real)67481536)
+                       ((real_of_num:num->real)0))
+                       ((real_add:real->real->real)
+                        ((real_mul:real->real->real)
+                         ((real_of_num:num->real)33696720)
+                        ((real_of_num:num->real)0))
+                       ((real_of_num:num->real)95584823)) =
+                       (real_mul:real->real->real)
+                       ((real_of_num:num->real)1)
+                       ((real_of_num:num->real)95584823) [18];
+              qed
+                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE]),6,5,4,3,8,10,12,14,16,18;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let mqrel =\n  REAL_ARITH\n    (parse_term\n       \"\\n  ((&67481536)*(-- &1)+(&33696720)*(&0))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &100401152) * &2753 / &4096 + (&50266112) * &0)) /\\\\\\n  ((&67481536)*(&1)+(&33696720)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &100401152) * &0 + (&50266112) * &2753 / &4096)) /\\\\\\n  (&67481536)*(&0)+(&33696720)*(&0)+(&95584823) = (&1)*(&95584823)\\n\") in\nnote\n  (parse_term\n     \"((&67481536)*(-- &1)+(&33696720)*(&0))*s pow 0 = (&1)*((-- &100401152) * &2753 / &4096 + (&50266112) * &0) /\\\\ ((&67481536)*(&1)+(&33696720)*(-- &1))*s pow 0 = (&1)*((-- &100401152) * &0 + (&50266112) * &2753 / &4096) /\\\\ (&67481536)*(&0)+(&33696720)*(&0)+(&95584823) = (&1)*(&95584823)\")\n  [mqrel]"),6,5,4,3,8,10,12,14,16,17;
+          qed
+            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""] 1 (note (parse_term "&0:real < s pow 0") [REAL_POW_LT]),6,5,4,3,8,10,12,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let qpos = REAL_ARITH (parse_term \"!s:real. &0:real < &1\") in\nnote (parse_term \"&0:real < &1\") [qpos]"),6,5,4,3,8,10,12,13;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (exec_tactic "let ppos = REAL_ARITH (parse_term \"!s:real. &0:real < &95584823\") in\nnote (parse_term \"&0:real < &95584823\") [ppos]"),6,5,4,3,8,10,11;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (exec_tactic "let npos = REAL_ARITH (parse_term \"!s:real. &0:real < &33696720\") in\nnote (parse_term \"&0:real < &33696720\") [npos]"),6,5,4,3,8,9;
+  qed
+    by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (exec_tactic "let mpos = REAL_ARITH (parse_term \"!s:real. &0:real < &67481536\") in\nnote (parse_term \"&0:real < &67481536\") [mpos]"),6,5,4,3,7;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})
 ) in
 let L75 =
 let mpos = REAL_ARITH `!s:real. &0:real < &43541448` in
@@ -2919,7 +7829,7 @@ let mqrel = REAL_ARITH `
   ((&43541448)*(&1)+(&25195456)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &64782336) * &0 + (&27295744) * &2753 / &4096)) /\
   (&43541448)*(&0)+(&25195456)*(&0)+(&61112343) = (&1)*(&61112343)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2927,14 +7837,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &64782336) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&27295744) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &61112343
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &43541448` [mpos] THEN
-  note `&0:real < &25195456` [npos] THEN
-  note `&0:real < &61112343` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&43541448)*(-- &1)+(&25195456)*(&0))*s pow 0 = (&1)*((-- &64782336) * &2753 / &4096 + (&27295744) * &0) /\ ((&43541448)*(&1)+(&25195456)*(-- &1))*s pow 0 = (&1)*((-- &64782336) * &0 + (&27295744) * &2753 / &4096) /\ (&43541448)*(&0)+(&25195456)*(&0)+(&61112343) = (&1)*(&61112343)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2441:0:__miz3_local_124905:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &64782336 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &27295744 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &61112343)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &43541448 [fact] by REAL_ARITH_TAC;
+  &0 < &25195456 [fact2] by REAL_ARITH_TAC;
+  &0 < &61112343 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&43541448 * -- &1 + &25195456 * &0) * s pow 0 =
+  &1 * (-- &64782336 * &2753 / &4096 + &27295744 * &0) /\
+  (&43541448 * &1 + &25195456 * -- &1) * s pow 0 =
+  &1 * (-- &64782336 * &0 + &27295744 * &2753 / &4096) /\
+  &43541448 * &0 + &25195456 * &0 + &61112343 = &1 * &61112343 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L76 =
 let mpos = REAL_ARITH `!s:real. &0:real < &8699480` in
@@ -2946,7 +7873,7 @@ let mqrel = REAL_ARITH `
   ((&8699480)*(&1)+(&5483976)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &12943360) * &0 + (&4784128) * &2753 / &4096)) /\
   (&8699480)*(&0)+(&5483976)*(&0)+(&12157023) = (&1)*(&12157023)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2954,14 +7881,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &12943360) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&4784128) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &12157023
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &8699480` [mpos] THEN
-  note `&0:real < &5483976` [npos] THEN
-  note `&0:real < &12157023` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&8699480)*(-- &1)+(&5483976)*(&0))*s pow 0 = (&1)*((-- &12943360) * &2753 / &4096 + (&4784128) * &0) /\ ((&8699480)*(&1)+(&5483976)*(-- &1))*s pow 0 = (&1)*((-- &12943360) * &0 + (&4784128) * &2753 / &4096) /\ (&8699480)*(&0)+(&5483976)*(&0)+(&12157023) = (&1)*(&12157023)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2468:0:__miz3_local_126345:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &12943360 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &4784128 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &12157023)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &8699480 [fact] by REAL_ARITH_TAC;
+  &0 < &5483976 [fact2] by REAL_ARITH_TAC;
+  &0 < &12157023 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&8699480 * -- &1 + &5483976 * &0) * s pow 0 =
+  &1 * (-- &12943360 * &2753 / &4096 + &4784128 * &0) /\
+  (&8699480 * &1 + &5483976 * -- &1) * s pow 0 =
+  &1 * (-- &12943360 * &0 + &4784128 * &2753 / &4096) /\
+  &8699480 * &0 + &5483976 * &0 + &12157023 = &1 * &12157023 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L77 =
 let mpos = REAL_ARITH `!s:real. &0:real < &680233264` in
@@ -2973,7 +7917,7 @@ let mqrel = REAL_ARITH `
   ((&680233264)*(&1)+(&435458528)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &1012072448) * &0 + (&364183552) * &2753 / &4096)) /\
   (&680233264)*(&0)+(&435458528)*(&0)+(&949861697) = (&1)*(&949861697)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -2981,14 +7925,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &1012072448) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&364183552) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &949861697
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &680233264` [mpos] THEN
-  note `&0:real < &435458528` [npos] THEN
-  note `&0:real < &949861697` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&680233264)*(-- &1)+(&435458528)*(&0))*s pow 0 = (&1)*((-- &1012072448) * &2753 / &4096 + (&364183552) * &0) /\ ((&680233264)*(&1)+(&435458528)*(-- &1))*s pow 0 = (&1)*((-- &1012072448) * &0 + (&364183552) * &2753 / &4096) /\ (&680233264)*(&0)+(&435458528)*(&0)+(&949861697) = (&1)*(&949861697)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2495:0:__miz3_local_127801:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &1012072448 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &364183552 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &949861697)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &680233264 [fact] by REAL_ARITH_TAC;
+  &0 < &435458528 [fact2] by REAL_ARITH_TAC;
+  &0 < &949861697 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&680233264 * -- &1 + &435458528 * &0) * s pow 0 =
+  &1 * (-- &1012072448 * &2753 / &4096 + &364183552 * &0) /\
+  (&680233264 * &1 + &435458528 * -- &1) * s pow 0 =
+  &1 * (-- &1012072448 * &0 + &364183552 * &2753 / &4096) /\
+  &680233264 * &0 + &435458528 * &0 + &949861697 = &1 * &949861697 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L78 =
 let mpos = REAL_ARITH `!s:real. &0:real < &2598832` in
@@ -3000,7 +7961,7 @@ let mqrel = REAL_ARITH `
   ((&2598832)*(&1)+(&1717872)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &3866624) * &0 + (&1310720) * &2753 / &4096)) /\
   (&2598832)*(&0)+(&1717872)*(&0)+(&3642043) = (&1)*(&3642043)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -3008,14 +7969,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &3866624) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&1310720) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &3642043
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &2598832` [mpos] THEN
-  note `&0:real < &1717872` [npos] THEN
-  note `&0:real < &3642043` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&2598832)*(-- &1)+(&1717872)*(&0))*s pow 0 = (&1)*((-- &3866624) * &2753 / &4096 + (&1310720) * &0) /\ ((&2598832)*(&1)+(&1717872)*(-- &1))*s pow 0 = (&1)*((-- &3866624) * &0 + (&1310720) * &2753 / &4096) /\ (&2598832)*(&0)+(&1717872)*(&0)+(&3642043) = (&1)*(&3642043)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2522:0:__miz3_local_129257:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &3866624 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &1310720 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &3642043)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &2598832 [fact] by REAL_ARITH_TAC;
+  &0 < &1717872 [fact2] by REAL_ARITH_TAC;
+  &0 < &3642043 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note `&0:real < s pow 0` [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&2598832 * -- &1 + &1717872 * &0) * s pow 0 =
+  &1 * (-- &3866624 * &2753 / &4096 + &1310720 * &0) /\
+  (&2598832 * &1 + &1717872 * -- &1) * s pow 0 =
+  &1 * (-- &3866624 * &0 + &1310720 * &2753 / &4096) /\
+  &2598832 * &0 + &1717872 * &0 + &3642043 = &1 * &3642043 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 let L79 =
 let mpos = REAL_ARITH `!s:real. &0:real < &26296656` in
@@ -3027,7 +8005,7 @@ let mqrel = REAL_ARITH `
   ((&26296656)*(&1)+(&24534736)*(-- &1))*(&30902639 / &41749730) pow 0 = (&1)*(((-- &39124992) * &0 + (&2621440) * &2753 / &4096)) /\
   (&26296656)*(&0)+(&24534736)*(&0)+(&38657149) = (&1)*(&38657149)
 ` in
-prove(`
+Miz3_inline.prove(`
   !s x y:real.
   s = &30902639 / &41749730 ==>
   &0 < s ==>
@@ -3035,14 +8013,31 @@ prove(`
   (&0) * x + (-- &1) * y <= &0 ==>
   (-- &39124992) * ((&2753 / &4096) * x + (&0) * y) / s pow 0 + (&2621440) * ((&0) * x + (&2753 / &4096) * y) / s pow 0 <= &38657149
   `,
-  REPEAT STRIP_TAC THEN
-  note `&0:real < &26296656` [mpos] THEN
-  note `&0:real < &24534736` [npos] THEN
-  note `&0:real < &38657149` [ppos] THEN
-  note `&0:real < &1` [qpos] THEN
-  note `&0:real < s pow 0` [REAL_POW_LT] THEN
-  note `((&26296656)*(-- &1)+(&24534736)*(&0))*s pow 0 = (&1)*((-- &39124992) * &2753 / &4096 + (&2621440) * &0) /\ ((&26296656)*(&1)+(&24534736)*(-- &1))*s pow 0 = (&1)*((-- &39124992) * &0 + (&2621440) * &2753 / &4096) /\ (&26296656)*(&0)+(&24534736)*(&0)+(&38657149) = (&1)*(&38657149)` [mqrel] THEN
-  ASM_MESON_TAC[generic_2;REAL_LT_IMP_LE]
+  ("@binding:Divstep/hull_light.ml:2549:0:__miz3_local_130687:0", {miz|!s x y. (s = &30902639 / &41749730
+==> &0 < s
+==> -- &1 * x + &1 * y <= &0
+==> &0 * x + -- &1 * y <= &0
+==> -- &39124992 * (&2753 / &4096 * x + &0 * y) / s pow 0 +
+    &2621440 * (&0 * x + &2753 / &4096 * y) / s pow 0 <=
+    &38657149)
+proof
+  let s x y be real;
+  assume s = &30902639 / &41749730 [hyp];
+  assume &0 < s [hyp2];
+  assume -- &1 * x + &1 * y <= &0 [hyp3];
+  assume &0 * x + -- &1 * y <= &0 [hyp4];
+  &0 < &26296656 [fact] by REAL_ARITH_TAC;
+  &0 < &24534736 [fact2] by REAL_ARITH_TAC;
+  &0 < &38657149 [fact3] by REAL_ARITH_TAC;
+  &0 < &1 [fact4] by REAL_ARITH_TAC;
+  &0 < s pow 0 [fact5] by (note (parse_term "&0:real < s pow 0") [REAL_POW_LT] THEN FIRST_ASSUM ACCEPT_TAC), hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4;
+  (&26296656 * -- &1 + &24534736 * &0) * s pow 0 =
+  &1 * (-- &39124992 * &2753 / &4096 + &2621440 * &0) /\
+  (&26296656 * &1 + &24534736 * -- &1) * s pow 0 =
+  &1 * (-- &39124992 * &0 + &2621440 * &2753 / &4096) /\
+  &26296656 * &0 + &24534736 * &0 + &38657149 = &1 * &38657149 [fact6] by REAL_ARITH_TAC;
+qed by ASM_MESON_TAC [generic_2; REAL_LT_IMP_LE], hyp, hyp2, hyp3, hyp4, fact, fact2, fact3, fact4, fact5, fact6;
+|miz})
 ) in
 prove(`
   !x:real y:real.

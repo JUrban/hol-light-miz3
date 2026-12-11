@@ -95,7 +95,8 @@ let names_array = Array.init maximum (fun i -> "D"^(string_of_int i));;
 let num_name = "NUM"^(string_of_int arith_base);;
 let num_def = new_basic_definition (mk_eq(mk_var(num_name, fnum_type), numeral_const));;
 let num_const = mk_const(num_name, []);;
-let num_def_sym = SYM num_def;;
+let num_def_sym = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:98:4:Arith_num.num_def_sym:0" {miz|NUMERAL = NUM200 by SYM Arith_num.num_def;
+|miz});;
 
 (* |- NUM n = n *)
 let NUM_THM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_comb(num_const, n_var_num), n_var_num),
@@ -135,18 +136,22 @@ let max_const = mk_small_numeral maximum;;
 
 
 (* Alternative definition of D_i *)
-let ADD_0_n = prove(`_0 + n = n`,
-                    ONCE_REWRITE_TAC[GSYM NUMERAL] THEN
-                      REWRITE_TAC[GSYM ARITH_ADD; ADD_CLAUSES]);;
-let ADD_n_0 = prove(`n + _0 = n`,
-                    ONCE_REWRITE_TAC[GSYM NUMERAL] THEN
-                      REWRITE_TAC[GSYM ARITH_ADD; ADD_CLAUSES]);;
+let ADD_0_n = Miz3_inline.prove(`_0 + n = n`,
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:137:4:Arith_num.ADD_0_n:0", {miz|parameter n be num;
+_0 + n = n by (ONCE_REWRITE_TAC [GSYM NUMERAL] THEN REWRITE_TAC [GSYM ARITH_ADD; ADD_CLAUSES]);
+|miz}));;
+let ADD_n_0 = Miz3_inline.prove(`n + _0 = n`,
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:140:4:Arith_num.ADD_n_0:0", {miz|parameter n be num;
+n + _0 = n by (ONCE_REWRITE_TAC [GSYM NUMERAL] THEN REWRITE_TAC [GSYM ARITH_ADD; ADD_CLAUSES]);
+|miz}));;
 
-let MUL_n_0 = prove(`n * _0 = 0`,
-        REWRITE_TAC[NUMERAL] THEN
-          SUBGOAL_THEN `_0 = 0` MP_TAC THENL [ REWRITE_TAC[NUMERAL]; ALL_TAC ] THEN
-                      DISCH_THEN (fun th -> ONCE_REWRITE_TAC[th]) THEN
-          ARITH_TAC);;
+let MUL_n_0 = Miz3_inline.prove_block(`n * _0 = 0`,
+        ("@binding:Formal_ineqs/arith/arith_num.hl:144:4:Arith_num.MUL_n_0:0", {miz|proof
+  _0 = 0 [first] by REWRITE_TAC [NUMERAL];
+  _0 = 0 ==> n * _0 = _0 [second] by (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th]) THEN ARITH_TAC);
+  n * _0 = _0 [sufficient] by SUBGOAL_THEN `_0 = 0` MP_TAC, first, second;
+qed by REWRITE_TAC [NUMERAL], sufficient;
+|miz}));;
     
 (* D_i(n) = i + D_0(n) *)
 let def_thm i =
@@ -250,7 +255,9 @@ let DIV_BASE =
 
 let ZERO_EQ_ZERO = (EQT_ELIM o REWRITE_CONV[NUMERAL]) `0 = _0`;;
 let SYM_ZERO_EQ_ZERO = SYM ZERO_EQ_ZERO;;
-let SYM_NUM_THM = SYM NUM_THM;;
+let SYM_NUM_THM = (Miz3_inline.theorem ~facts:["Arith_num.NUM_THM",NUM_THM] "@binding:Formal_ineqs/arith/arith_num.hl:252:4:Arith_num.SYM_NUM_THM:0" {miz|parameter n be num;
+n = NUM200 n by SYM Arith_num.NUM_THM;
+|miz});;
 
 let NUMERAL_TO_NUM_CONV tm =
   let rec raw_conv tm =
@@ -310,9 +317,10 @@ let NUM_TO_NUMERAL_CONV tm =
 (* SUC_CONV *)
 
 (* Theorems *)
-let SUC_NUM = prove(mk_eq(mk_comb(suc_op_num, mk_comb (num_const, n_var_num)),
+let SUC_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_comb(suc_op_num, mk_comb (num_const, n_var_num)),
                           mk_comb(num_const, mk_comb (suc_op_num, n_var_num))),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:312:4:Arith_num.SUC_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
 let SUC_0 = prove(mk_eq(`SUC _0`, mk_comb (const_array.(1), zero_const)),
                   REWRITE_TAC[def_array.(1); MUL_n_0; ARITH_SUC; NUMERAL; ARITH_ADD]);;
@@ -363,15 +371,20 @@ let NUM_SUC_HASH_CONV tm =
 
 (**************************************)
 (* EQ_0_CONV *)
-let EQ_0_NUM = prove(mk_eq(mk_eq(mk_comb(num_const, n_var_num), `_0`), `n = _0`),
-         REWRITE_TAC[num_def; NUMERAL]);;
+let EQ_0_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_eq(mk_comb(num_const, n_var_num), `_0`), `n = _0`),
+         ("@binding:Formal_ineqs/arith/arith_num.hl:365:4:Arith_num.EQ_0_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
 let EQ_B0_0 = prove(mk_eq(mk_eq(mk_comb(b0_const, n_var_num), `_0`), `n = _0`),
         REWRITE_TAC[b0_def; ADD_CLAUSES; NUMERAL; REWRITE_RULE[NUMERAL] MULT_EQ_0; ARITH_EQ]);;
 
-let EQ_0_0 = prove(`_0 = _0 <=> T`, REWRITE_TAC[ARITH_EQ]);;
+let EQ_0_0 = Miz3_inline.prove_block(`_0 = _0 <=> T`, ("@binding:Formal_ineqs/arith/arith_num.hl:371:4:Arith_num.EQ_0_0:0", {miz|by REWRITE_TAC [ARITH_EQ];
+|miz}));;
 
-let eq_0_lemma = REWRITE_RULE[NUMERAL] (ARITH_RULE `a + b = 0 <=> a = 0 /\ b = 0`);;
+let eq_0_lemma = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:373:4:Arith_num.eq_0_lemma:0" {miz|parameter a b be num;
+a + b = _0 <=> a = _0 /\ b = _0 by REWRITE_RULE [NUMERAL]
+  (ARITH_RULE `a + b = 0 <=> a = 0 /\ b = 0`);
+|miz});;
 
 let eq_0_i i =
   let concl = mk_eq(mk_eq(mk_comb(const_array.(i), n_var_num), zero_const), f_const) in
@@ -407,12 +420,14 @@ let NUM_EQ0_HASH_CONV rtm =
 (* PRE_CONV *)
 
 (* Theorems *)
-let PRE_NUM = prove(mk_eq(mk_comb(pre_op_num, mk_comb (num_const, n_var_num)),
+let PRE_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_comb(pre_op_num, mk_comb (num_const, n_var_num)),
                           mk_comb(num_const, mk_comb (pre_op_num, n_var_num))),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:409:4:Arith_num.PRE_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
-let PRE_0 = prove(`PRE _0 = _0`, 
-      MP_TAC (CONJUNCT1 PRE) THEN SIMP_TAC[NUMERAL]);;
+let PRE_0 = Miz3_inline.prove(`PRE _0 = _0`, 
+      ("@binding:Formal_ineqs/arith/arith_num.hl:413:4:Arith_num.PRE_0:0", {miz|PRE _0 = _0 by (MP_TAC (CONJUNCT1 PRE) THEN SIMP_TAC [NUMERAL]);
+|miz}));;
 
 let PRE_B1_0 = prove(mk_eq(mk_comb(`PRE`, mk_comb(const_array.(1), `_0`)), `_0`),
          REWRITE_TAC[def_array.(1); MUL_n_0; ARITH_ADD; NUMERAL; ARITH_PRE; ARITH_EQ]);;
@@ -429,7 +444,11 @@ let PRE_B0_n1 = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o prove)(mk_imp(`n = 0
          mk_comb(const_array.(maximum - 1), `PRE n`))),
       REWRITE_TAC[B0_EXPLICIT; def_array.(maximum - 1)] THEN ARITH_TAC);;
 
-let PRE_lemma = (UNDISCH_ALL o PURE_REWRITE_RULE[NUMERAL] o ARITH_RULE) `((n = 0) <=> F) ==> (SUC m = n <=> PRE n = m)`;;
+let PRE_lemma = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_num.hl:431:4:Arith_num.PRE_lemma:0" {miz|parameter n m be num;
+(n = _0 <=> false) ==> (SUC m = n <=> PRE n = m) by DISCH_ALL
+  ((o) ((o) UNDISCH_ALL (PURE_REWRITE_RULE [NUMERAL])) ARITH_RULE
+     `((n = 0) <=> F) ==> (SUC m = n <=> PRE n = m)`);
+|miz});;
 
 let pre_th i =
   let pre = i - 1 in
@@ -495,9 +514,15 @@ let NUM_PRE_HASH_CONV tm =
 
 let gt0_table = Hashtbl.create maximum;;
 
-let GT0_NUM = (REWRITE_RULE[GSYM num_def] o prove)(`0 < NUMERAL n <=> _0 < n`, REWRITE_TAC[NUMERAL]);;
+let GT0_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:497:4:Arith_num.GT0_NUM:0" {miz|parameter n be num;
+NUM200 _0 < NUM200 n <=> _0 < n
+proof
+  0 < NUMERAL n <=> _0 < n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [GSYM Arith_num.num_def])), sufficient;
+|miz});;
 
-let gt0_0 = prove(`_0 < _0 <=> F`, REWRITE_TAC[ARITH_LT]);;
+let gt0_0 = Miz3_inline.prove_block(`_0 < _0 <=> F`, ("@binding:Formal_ineqs/arith/arith_num.hl:499:4:Arith_num.gt0_0:0", {miz|by REWRITE_TAC [ARITH_LT];
+|miz}));;
 let gt0_b0 = (REWRITE_RULE[NUMERAL] o prove)(mk_eq (mk_binop lt_op_num `0` (mk_comb(b0_const, n_var_num)), `0 < n`),
        REWRITE_TAC[b0_def] THEN ARITH_TAC);;
 
@@ -532,7 +557,12 @@ let NUM_GT0_HASH_CONV rtm =
 (*************************************)
 (* EQ *)
 
-let EQ_NUM = (REWRITE_RULE[SYM num_def] o prove)(`NUMERAL m = NUMERAL n <=> m = n`, REWRITE_TAC[NUMERAL]);;
+let EQ_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:534:4:Arith_num.EQ_NUM:0" {miz|parameter m n be num;
+NUM200 m = NUM200 n <=> m = n
+proof
+  NUMERAL m = NUMERAL n <=> m = n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [SYM Arith_num.num_def])), sufficient;
+|miz});;
 
 
 (* EQ tables *)
@@ -606,7 +636,12 @@ done;;
 
 (* Conversion *)
 
-let eq_0_sym = (REWRITE_RULE[NUMERAL] o prove)(`0 = n <=> n = 0`, REWRITE_TAC[EQ_SYM_EQ]);;
+let eq_0_sym = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:608:4:Arith_num.eq_0_sym:0" {miz|parameter n be num;
+_0 = n <=> n = _0
+proof
+  0 = n <=> n = 0 [sufficient] by REWRITE_TAC [EQ_SYM_EQ];
+qed by (ACCEPT_TAC o (REWRITE_RULE [NUMERAL])), sufficient;
+|miz});;
 
 let rec raw_eq_hash_conv tm =
   let ltm, rtm = dest_comb tm in
@@ -647,21 +682,39 @@ let NUM_EQ_HASH_CONV tm =
 (*************************************)
 (* LT and LE *)
 
-let LT_NUM = (REWRITE_RULE[SYM num_def] o prove)(`NUMERAL m < NUMERAL n <=> m < n`, REWRITE_TAC[NUMERAL]);;
-let LE_NUM = (REWRITE_RULE[SYM num_def] o prove)(`NUMERAL m <= NUMERAL n <=> m <= n`, REWRITE_TAC[NUMERAL]);;
+let LT_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:649:4:Arith_num.LT_NUM:0" {miz|parameter m n be num;
+NUM200 m < NUM200 n <=> m < n
+proof
+  NUMERAL m < NUMERAL n <=> m < n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [SYM Arith_num.num_def])), sufficient;
+|miz});;
+let LE_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:650:4:Arith_num.LE_NUM:0" {miz|parameter m n be num;
+NUM200 m <= NUM200 n <=> m <= n
+proof
+  NUMERAL m <= NUMERAL n <=> m <= n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [SYM Arith_num.num_def])), sufficient;
+|miz});;
 
-let LT_n_0 = prove(`n < _0 <=> F`, 
-       SUBGOAL_THEN `_0 = 0` MP_TAC THENL [ REWRITE_TAC[NUMERAL]; ALL_TAC ] THEN
-           DISCH_THEN (fun th -> PURE_ONCE_REWRITE_TAC[th]) THEN
-           ARITH_TAC);;
+let LT_n_0 = Miz3_inline.prove_block(`n < _0 <=> F`, 
+       ("@binding:Formal_ineqs/arith/arith_num.hl:652:4:Arith_num.LT_n_0:0", {miz|proof
+  _0 = 0 [first] by REWRITE_TAC [NUMERAL];
+  _0 = 0 ==> (n < _0 <=> false) [second] by (DISCH_THEN (fun th -> PURE_ONCE_REWRITE_TAC [th]) THEN ARITH_TAC);
+qed by SUBGOAL_THEN `_0 = 0` MP_TAC, first, second;
+|miz}));;
 
-let LE_0_n = prove(`_0 <= n <=> T`,
-       SUBGOAL_THEN `_0 = 0` MP_TAC THENL [ REWRITE_TAC[NUMERAL]; ALL_TAC ] THEN
-           DISCH_THEN (fun th -> PURE_ONCE_REWRITE_TAC[th]) THEN
-           ARITH_TAC);;
+let LE_0_n = Miz3_inline.prove_block(`_0 <= n <=> T`,
+       ("@binding:Formal_ineqs/arith/arith_num.hl:657:4:Arith_num.LE_0_n:0", {miz|proof
+  _0 = 0 [first] by REWRITE_TAC [NUMERAL];
+  _0 = 0 ==> (_0 <= n <=> true) [second] by (DISCH_THEN (fun th -> PURE_ONCE_REWRITE_TAC [th]) THEN ARITH_TAC);
+qed by SUBGOAL_THEN `_0 = 0` MP_TAC, first, second;
+|miz}));;
 
-let SUC_LT_THM = ARITH_RULE `SUC m < SUC n <=> m < n`;;
-let SUC_LE_THM = ARITH_RULE `SUC m <= SUC n <=> m <= n`;;
+let SUC_LT_THM = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:662:4:Arith_num.SUC_LT_THM:0" {miz|parameter m n be num;
+SUC m < SUC n <=> m < n by ARITH_RULE;
+|miz});;
+let SUC_LE_THM = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:663:4:Arith_num.SUC_LE_THM:0" {miz|parameter m n be num;
+SUC m <= SUC n <=> m <= n by ARITH_RULE;
+|miz});;
 
 (* LT tables *)
 
@@ -897,12 +950,22 @@ let NUM_LE_HASH_CONV tm =
 
 (* ADD theorems *)
 
-let ADD_NUM = (REWRITE_RULE[GSYM num_def] o prove)
-  (`NUMERAL m + NUMERAL n = NUMERAL (m + n)`, REWRITE_TAC[NUMERAL]);;
+let ADD_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:899:4:Arith_num.ADD_NUM:0" {miz|parameter m n be num;
+NUM200 m + NUM200 n = NUM200 (m + n)
+proof
+  NUMERAL m + NUMERAL n = NUMERAL (m + n) [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [GSYM Arith_num.num_def])), sufficient;
+|miz});;
 
 
-let CADD_0_n = prove(`SUC (_0 + n) = SUC n`, REWRITE_TAC[ADD_0_n]);;
-let CADD_n_0 = prove(`SUC (n + _0) = SUC n`, REWRITE_TAC[ADD_n_0]);;
+let CADD_0_n = Miz3_inline.prove_block ~facts:["Arith_num.ADD_0_n",ADD_0_n](`SUC (_0 + n) = SUC n`, ("@binding:Formal_ineqs/arith/arith_num.hl:903:4:Arith_num.CADD_0_n:0", {miz|by REWRITE_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_num.hl:137:4:Arith_num.ADD_0_n:0"];
+|miz}));;
+let CADD_n_0 = Miz3_inline.prove_block ~facts:["Arith_num.ADD_n_0",ADD_n_0](`SUC (n + _0) = SUC n`, ("@binding:Formal_ineqs/arith/arith_num.hl:904:4:Arith_num.CADD_n_0:0", {miz|by REWRITE_TAC
+  [Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_num.hl:140:4:Arith_num.ADD_n_0:0"];
+|miz}));;
 
 (* B0 (SUC n) = B0 n + maximum *)
 let B0_SUC = prove(mk_eq(mk_comb(b0_const, mk_comb(suc_op_num, n_var_num)),
@@ -913,7 +976,8 @@ let B0_ADD = prove(mk_eq(mk_binop add_op_num (mk_comb(b0_const, m_var_num)) (mk_
                          mk_comb(b0_const, mk_binop add_op_num m_var_num n_var_num)),
                    REWRITE_TAC[B0_EXPLICIT] THEN ARITH_TAC);;
 
-let SUC_ADD_RIGHT = prove(`SUC(m + n) = m + SUC n`, ARITH_TAC);;
+let SUC_ADD_RIGHT = Miz3_inline.prove_block(`SUC(m + n) = m + SUC n`, ("@binding:Formal_ineqs/arith/arith_num.hl:915:4:Arith_num.SUC_ADD_RIGHT:0", {miz|by ARITH_TAC;
+|miz}));;
 
 
 (* Generate all theorems iteratively *)
@@ -1037,13 +1101,22 @@ let NUM_ADD_HASH_CONV tm =
 (********************************)
 (* Subtraction *)
 
-let SUB_NUM = prove(mk_eq(mk_binop sub_op_num (mk_comb (num_const, m_var_num)) (mk_comb (num_const, n_var_num)),
+let SUB_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_binop sub_op_num (mk_comb (num_const, m_var_num)) (mk_comb (num_const, n_var_num)),
                           mk_comb(num_const, mk_binop sub_op_num m_var_num n_var_num)),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:1039:4:Arith_num.SUB_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
-let SUB_lemma1 = (UNDISCH_ALL o ARITH_RULE) `n + t = m ==> m - n = t:num`;;
-let SUB_lemma2 = (UNDISCH_ALL o REWRITE_RULE[NUMERAL] o ARITH_RULE) `m + t = n ==> m - n = 0`;;
-let LE_lemma = (UNDISCH_ALL o ARITH_RULE) `n + t = m ==> n <= m:num`;;
+let SUB_lemma1 = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_num.hl:1043:4:Arith_num.SUB_lemma1:0" {miz|parameter m n t be num;
+n + t = m ==> m - n = t by ARITH_RULE;
+|miz});;
+let SUB_lemma2 = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_num.hl:1044:4:Arith_num.SUB_lemma2:0" {miz|parameter t m n be num;
+m + t = n ==> m - n = _0 by DISCH_ALL
+  ((o) ((o) UNDISCH_ALL (REWRITE_RULE [NUMERAL])) ARITH_RULE
+     `m + t = n ==> m - n = 0`);
+|miz});;
+let LE_lemma = (Miz3_inline.undisch_theorem "@binding:Formal_ineqs/arith/arith_num.hl:1045:4:Arith_num.LE_lemma:0" {miz|parameter t n m be num;
+n + t = m ==> n <= m by ARITH_RULE;
+|miz});;
 
 let raw_sub_hash_conv tm =
   let ltm, n_tm = dest_comb tm in
@@ -1093,21 +1166,35 @@ let NUM_SUB_HASH_CONV tm =
 (********************************)
 (* Multiplication *)
 
-let MUL_NUM = prove(mk_eq(mk_binop mul_op_num (mk_comb(num_const, m_var_num)) (mk_comb(num_const, n_var_num)),
+let MUL_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_binop mul_op_num (mk_comb(num_const, m_var_num)) (mk_comb(num_const, n_var_num)),
                           mk_comb(num_const, mk_binop mul_op_num m_var_num n_var_num)),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:1095:4:Arith_num.MUL_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
-let MUL_0_n = prove(`_0 * n = _0`, ONCE_REWRITE_TAC[GSYM NUM_THM] THEN
-                      ONCE_REWRITE_TAC[GSYM MUL_NUM] THEN REWRITE_TAC[num_def] THEN
-                      REWRITE_TAC[MULT_CLAUSES]);;
+let MUL_0_n = Miz3_inline.prove_block ~facts:["Arith_num.MUL_NUM",MUL_NUM; "Arith_num.NUM_THM",NUM_THM; "Arith_num.num_def",num_def](`_0 * n = _0`, ("@binding:Formal_ineqs/arith/arith_num.hl:1099:4:Arith_num.MUL_0_n:0", {miz|proof
+  NUM200 _0 * NUM200 n = NUM200 _0 [sufficient2] by REWRITE_TAC [Arith_num.num_def; MULT_CLAUSES];
+  NUM200 (_0 * n) = NUM200 _0 [sufficient] by ONCE_REWRITE_TAC
+    [GSYM
+       (Miz3_import_facts.get
+          "@binding:Formal_ineqs/arith/arith_num.hl:1095:4:Arith_num.MUL_NUM:0")], sufficient2;
+qed by ONCE_REWRITE_TAC [GSYM Arith_num.NUM_THM], sufficient;
+|miz}));;
 
-let MUL_n_0 = ONCE_REWRITE_RULE[MULT_AC] MUL_0_n;;
+let MUL_n_0 = (Miz3_inline.theorem ~facts:["Arith_num.MUL_0_n",MUL_0_n] "@binding:Formal_ineqs/arith/arith_num.hl:1103:4:Arith_num.MUL_n_0:0" {miz|parameter n be num;
+n * _0 = _0 by ONCE_REWRITE_RULE [MULT_AC]
+  (Miz3_import_facts.get
+     "@binding:Formal_ineqs/arith/arith_num.hl:1099:4:Arith_num.MUL_0_n:0");
+|miz});;
 
 let MUL_1_n, MUL_n_1 =
-  let one_const = mk_comb (const_array.(1), zero_num) in
-  let cond = mk_eq(mk_binop mul_op_num one_const n_var_num, n_var_num) in
-  let th = (REWRITE_RULE[NUMERAL] o prove)(cond, REWRITE_TAC[def_array.(1)] THEN ARITH_TAC) in
-    th, ONCE_REWRITE_RULE[MULT_AC] th;;
+  ((Miz3_inline.theorem ~fact_arrays:["Arith_num.def_array",def_array] "@binding:Formal_ineqs/arith/arith_num.hl:1105:4:Arith_num.MUL_1_n:0" {miz|parameter n be num;
+D1 _0 * n = n
+proof
+  D1 0 * n = n [sufficient] by (REWRITE_TAC [Stdlib.Array.get Arith_num.def_array 1] THEN ARITH_TAC);
+qed by (ACCEPT_TAC o (REWRITE_RULE [NUMERAL])), sufficient;
+|miz}),(Miz3_inline.theorem ~term_arrays:["Arith_num.const_array",const_array] ~fact_arrays:["Arith_num.def_array",def_array] "@binding:Formal_ineqs/arith/arith_num.hl:1105:13:Arith_num.MUL_n_1:0" {miz|parameter n be num;
+(n:num) * (D1:num->num) (_0:num) = (n:num) [1] by exec_tactic "ACCEPT_TAC (let one_const =\n  mk_comb ((Stdlib.Array.get Arith_num.const_array 1), Misc_vars.zero_num) in\nlet cond =\n  mk_eq\n    ((mk_binop Misc_vars.mul_op_num one_const Misc_vars.n_var_num),\n      Misc_vars.n_var_num) in\nlet th =\n  (o) (REWRITE_RULE [NUMERAL]) prove\n    (cond,\n      (then_ (REWRITE_TAC [Stdlib.Array.get Arith_num.def_array 1]) ARITH_TAC)) in\nONCE_REWRITE_RULE [MULT_AC] th)";
+|miz}));;
 
 let MUL_B0_t = prove(mk_eq(mk_binop mul_op_num (mk_comb(b0_const, n_var_num)) t_var_num,
                            mk_comb(b0_const, mk_binop mul_op_num n_var_num t_var_num)),
@@ -1115,7 +1202,8 @@ let MUL_B0_t = prove(mk_eq(mk_binop mul_op_num (mk_comb(b0_const, n_var_num)) t_
 
 let MUL_t_B0 = ONCE_REWRITE_RULE[MULT_AC] MUL_B0_t;;
 
-let MUL_SUC_RIGHT = prove(`m * SUC(n) = m * n + m`, ARITH_TAC);;
+let MUL_SUC_RIGHT = Miz3_inline.prove_block(`m * SUC(n) = m * n + m`, ("@binding:Formal_ineqs/arith/arith_num.hl:1117:4:Arith_num.MUL_SUC_RIGHT:0", {miz|by ARITH_TAC;
+|miz}));;
 
 (* Multiplication table *)
 let mul_th_next_right th =
@@ -1164,7 +1252,9 @@ let prod_lemma =
             REWRITE_TAC[th_add_array.(0)] THEN
             REWRITE_TAC[ADD_AC; MULT_AC]);;
 
-let ADD_ASSOC' = SPEC_ALL ADD_ASSOC;;
+let ADD_ASSOC' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:1166:4:Arith_num.ADD_ASSOC':0" {miz|parameter m n p be num;
+m + n + p = (m + n) + p by SPEC_ALL ADD_ASSOC;
+|miz});;
 
 let dest_op tm =
   let ltm, rtm = dest_comb tm in
@@ -1237,7 +1327,9 @@ let mul1_right_th i j =
         TRANS th0 (AP_TERM b_low tm123_th);;
 
 (* B_j(0) * B_i(m) = B_p(B_q(0) + B_j(0) * B_i(m) *)
-let MULT_AC' = CONJUNCT1 MULT_AC;;
+let MULT_AC' = (Miz3_inline.theorem "@binding:Formal_ineqs/arith/arith_num.hl:1239:4:Arith_num.MULT_AC':0" {miz|parameter n m be num;
+m * n = n * m by CONJUNCT1 MULT_AC;
+|miz});;
 
 let mul1_left_th th =
   let lhs, rhs = dest_eq(concl th) in
@@ -1395,14 +1487,14 @@ let NUM_MULT_HASH_CONV tm =
 (************************************)
 (* DIV *)
 
-let DIV_NUM = prove(mk_eq(mk_binop div_op_num (mk_comb(num_const, m_var_num)) (mk_comb(num_const, n_var_num)),
+let DIV_NUM = Miz3_inline.prove_block ~facts:["Arith_num.num_def",num_def](mk_eq(mk_binop div_op_num (mk_comb(num_const, m_var_num)) (mk_comb(num_const, n_var_num)),
                           mk_comb(num_const, mk_binop div_op_num m_var_num n_var_num)),
-                    REWRITE_TAC[num_def; NUMERAL]);;
+                    ("@binding:Formal_ineqs/arith/arith_num.hl:1397:4:Arith_num.DIV_NUM:0", {miz|by REWRITE_TAC [Arith_num.num_def; NUMERAL];
+|miz}));;
 
-let DIV_UNIQ' = (UNDISCH_ALL o 
-       PURE_ONCE_REWRITE_RULE[ARITH_RULE `a < b <=> (a < b:num <=> T)`] o 
-       ONCE_REWRITE_RULE[ARITH_RULE `m = q * n + r <=> q * n + r = m:num`] o
-       REWRITE_RULE[GSYM IMP_IMP] o SPEC_ALL) DIV_UNIQ;;
+let DIV_UNIQ' = (Miz3_inline.open_theorem 2 "@binding:Formal_ineqs/arith/arith_num.hl:1401:4:Arith_num.DIV_UNIQ':0" {miz|parameter r m n q be num;
+q * n + r = m ==> (r < n <=> true) ==> m DIV n = q by MESON_TAC, DIV_UNIQ;
+|miz});;
 
 (* Computes m DIV n *)
 let raw_div_hash_conv tm =
@@ -1443,14 +1535,24 @@ let even_const = `EVEN` and
     odd_const = `ODD` and
     eq_const = `<=>`;;
 
-let EVEN_NUM = (REWRITE_RULE[GSYM num_def] o prove)
-  (`EVEN (NUMERAL n) <=> EVEN n`, REWRITE_TAC[NUMERAL]);;
+let EVEN_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:1445:4:Arith_num.EVEN_NUM:0" {miz|parameter n be num;
+EVEN (NUM200 n) <=> EVEN n
+proof
+  EVEN (NUMERAL n) <=> EVEN n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [GSYM Arith_num.num_def])), sufficient;
+|miz});;
 
-let ODD_NUM = (REWRITE_RULE[GSYM num_def] o prove)
-  (`ODD (NUMERAL n) <=> ODD n`, REWRITE_TAC[NUMERAL]);;
+let ODD_NUM = (Miz3_inline.theorem ~facts:["Arith_num.num_def",num_def] "@binding:Formal_ineqs/arith/arith_num.hl:1448:4:Arith_num.ODD_NUM:0" {miz|parameter n be num;
+ODD (NUM200 n) <=> ODD n
+proof
+  ODD (NUMERAL n) <=> ODD n [sufficient] by REWRITE_TAC [NUMERAL];
+qed by (ACCEPT_TAC o (REWRITE_RULE [GSYM Arith_num.num_def])), sufficient;
+|miz});;
 
-let EVEN_ZERO = prove(`EVEN _0 <=> T`, REWRITE_TAC[ARITH_EVEN]);;
-let ODD_ZERO = prove(`ODD _0 <=> F`, REWRITE_TAC[ARITH_ODD]);;
+let EVEN_ZERO = Miz3_inline.prove_block(`EVEN _0 <=> T`, ("@binding:Formal_ineqs/arith/arith_num.hl:1451:4:Arith_num.EVEN_ZERO:0", {miz|by REWRITE_TAC [ARITH_EVEN];
+|miz}));;
+let ODD_ZERO = Miz3_inline.prove_block(`ODD _0 <=> F`, ("@binding:Formal_ineqs/arith/arith_num.hl:1452:4:Arith_num.ODD_ZERO:0", {miz|by REWRITE_TAC [ARITH_ODD];
+|miz}));;
 
 
 let EVEN_B0 = prove(mk_eq(mk_comb(`EVEN`, mk_comb(b0_const, `n:num`)), `T`),
@@ -1461,11 +1563,15 @@ let EVEN_B0 = prove(mk_eq(mk_comb(`EVEN`, mk_comb(b0_const, `n:num`)), `T`),
 let ODD_B0 = prove(mk_eq(mk_comb(`ODD`, mk_comb(b0_const, `n:num`)), `F`),
        REWRITE_TAC[NOT_ODD; EVEN_B0]);;
        
-let EVEN_SUC_T = prove(`(EVEN (SUC n) <=> T) <=> (EVEN n <=> F)`, REWRITE_TAC[EVEN]);;
-let EVEN_SUC_F = prove(`(EVEN (SUC n) <=> F) <=> (EVEN n <=> T)`, REWRITE_TAC[EVEN]);;
+let EVEN_SUC_T = Miz3_inline.prove_block(`(EVEN (SUC n) <=> T) <=> (EVEN n <=> F)`, ("@binding:Formal_ineqs/arith/arith_num.hl:1463:4:Arith_num.EVEN_SUC_T:0", {miz|by REWRITE_TAC [EVEN];
+|miz}));;
+let EVEN_SUC_F = Miz3_inline.prove_block(`(EVEN (SUC n) <=> F) <=> (EVEN n <=> T)`, ("@binding:Formal_ineqs/arith/arith_num.hl:1464:4:Arith_num.EVEN_SUC_F:0", {miz|by REWRITE_TAC [EVEN];
+|miz}));;
 
-let ODD_SUC_T = prove(`(ODD (SUC n) <=> T) <=> (ODD n <=> F)`, REWRITE_TAC[ODD]);;
-let ODD_SUC_F = prove(`(ODD (SUC n) <=> F) <=> (ODD n <=> T)`, REWRITE_TAC[ODD]);;
+let ODD_SUC_T = Miz3_inline.prove_block(`(ODD (SUC n) <=> T) <=> (ODD n <=> F)`, ("@binding:Formal_ineqs/arith/arith_num.hl:1466:4:Arith_num.ODD_SUC_T:0", {miz|by REWRITE_TAC [ODD];
+|miz}));;
+let ODD_SUC_F = Miz3_inline.prove_block(`(ODD (SUC n) <=> F) <=> (ODD n <=> T)`, ("@binding:Formal_ineqs/arith/arith_num.hl:1467:4:Arith_num.ODD_SUC_F:0", {miz|by REWRITE_TAC [ODD];
+|miz}));;
 
 let next_even_th th =
   let ltm, rtm = dest_comb(concl th) in

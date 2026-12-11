@@ -1,0 +1,9 @@
+{
+  "files": {
+    "Formal_ineqs/trig/poly_eval.hl": "4abfc655f1dd52986b24812665aabb657d8367f6603cbaf30461ffefdd020a0f"
+  },
+  "loads": [
+    "Formal_ineqs/trig/poly_eval.hl"
+  ],
+  "source_commit": "433477862bb90b328a593e012e09390e99b2439b"
+}

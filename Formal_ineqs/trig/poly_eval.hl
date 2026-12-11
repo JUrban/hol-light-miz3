@@ -92,16 +92,26 @@ type poly_coeff = {
 
 (* Creates polynomial coefficients from the given list of constant expressions *)
 let mk_poly_coeffs = 
-  let interval_pos = prove(`interval_arith x (float_num F n e, f) 
+  let interval_pos = Miz3_inline.prove_block(`interval_arith x (float_num F n e, f) 
 			   ==> interval_arith x (&0, f) /\ interval_arith (float_num F n e) (&0, x)`,
-			   REWRITE_TAC[interval_arith] THEN 
-			     MP_TAC (SPECL[`n:num`; `e:num`] FLOAT_F_POS) THEN
-			     REAL_ARITH_TAC) and
-      interval_neg = prove(`interval_arith x (f, float_num T n e) 
+			   ("@binding:Formal_ineqs/trig/poly_eval.hl:95:21:Poly_eval.__miz3_local_3187:0", {miz|proof
+  float_num false n e <= x /\ x <= f
+  ==> (&0 <= x /\ x <= f) /\
+      &0 <= float_num false n e /\
+      float_num false n e <= x [sufficient] by (MP_TAC
+    (SPECL [`n:num`; `e:num`] Float_theory.FLOAT_F_POS) THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz})) and
+      interval_neg = Miz3_inline.prove_block(`interval_arith x (f, float_num T n e) 
 			   ==> interval_arith x (f, &0) /\ interval_arith (float_num T n e) (x, &0)`,
-			   REWRITE_TAC[interval_arith] THEN 
-			     MP_TAC (SPECL[`n:num`; `e:num`] FLOAT_T_NEG) THEN
-			     REAL_ARITH_TAC) in
+			   ("@binding:Formal_ineqs/trig/poly_eval.hl:100:21:Poly_eval.__miz3_local_3461:0", {miz|proof
+  f <= x /\ x <= float_num true n e
+  ==> (f <= x /\ x <= &0) /\
+      x <= float_num true n e /\
+      float_num true n e <= &0 [sufficient] by (MP_TAC
+    (SPECL [`n:num`; `e:num`] Float_theory.FLOAT_T_NEG) THEN REAL_ARITH_TAC);
+qed by REWRITE_TAC [Interval_arith.interval_arith], sufficient;
+|miz})) in
   let mk_poly_coeff pp cs_tm =
     let eq_th = NUM_REDUCE_CONV cs_tm in
     let expr_tm = (rand o concl) eq_th in
