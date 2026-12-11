@@ -430,7 +430,6 @@ selector	producer	independent_checker	run	detail
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-174-jordan-rewrite-citations/jordan-reread/	errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-184-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,4,0
 @binding:Jordan/misc_defs_and_lemmas.ml:882:4:COUNTABLE_CARD:0	check_failed		runs/repair-wave-201-Jordan-make/0e6f0e0f2a934d6ad092/	header=true errors=0,1,0
-@binding:Library/fieldtheory.ml:5295:4:FINITELY_GENERATED_EXTENSION_TRANS_EQ:0	timeout		runs/field-progressive/36d64559fdb5fef8438e/	180s
 @binding:Multivariate/cvectors.ml:318:4:VECTOR_MAP_VECTOR_CONST:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10
 @binding:Multivariate/cvectors.ml:318:4:VECTOR_MAP_VECTOR_CONST:0	worker_failed		runs/geometry-complexes/198347ab4d43fd56bf07/	worker received OCaml signal -10
 @binding:Multivariate/cvectors.ml:322:4:VECTOR_MAP_VECTOR_MAP:0	worker_failed		runs/cvectors-retries/04e2994f470517cf1f1e/	worker received OCaml signal -10

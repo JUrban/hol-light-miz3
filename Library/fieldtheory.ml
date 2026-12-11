@@ -16,30 +16,32 @@ let subfield_of = new_definition
  `(s:A->bool) subfield_of (r:A ring) <=>
   s subring_of r /\ field(subring_generated r s)`;;
 
-let SUBFIELD_IMP_SUBRING_OF = Miz3_inline.prove_block
+let SUBFIELD_IMP_SUBRING_OF = Miz3_inline.prove
  (`!r s:A->bool. s subfield_of r ==> s subring_of r`,
-  ("@binding:Library/fieldtheory.ml:19:4:SUBFIELD_IMP_SUBRING_OF:0", {miz|by SIMP_TAC [subfield_of];
+  ("@binding:Library/fieldtheory.ml:19:4:SUBFIELD_IMP_SUBRING_OF:0", {miz|!(r:(A)ring) s. (s subfield_of r ==> s subring_of r) by SIMP_TAC [subfield_of];
 |miz}));;
 
-let SUBFIELD_OF_IMP_SUBSET = Miz3_inline.prove_block
+let SUBFIELD_OF_IMP_SUBSET = Miz3_inline.prove
  (`!r s:A->bool. s subfield_of r ==> s SUBSET ring_carrier r`,
-  ("@binding:Library/fieldtheory.ml:23:4:SUBFIELD_OF_IMP_SUBSET:0", {miz|by SIMP_TAC [subring_of; subfield_of];
+  ("@binding:Library/fieldtheory.ml:23:4:SUBFIELD_OF_IMP_SUBSET:0", {miz|!(r:(A)ring) s. (s subfield_of r ==> s SUBSET ring_carrier r) by SIMP_TAC [subring_of; subfield_of];
 |miz}));;
 
-let SUBFIELD_OF_IMP_10 = Miz3_inline.prove_block
+let SUBFIELD_OF_IMP_10 = Miz3_inline.prove
  (`!(r:A ring) s. s subfield_of r ==> ~(ring_1 r = ring_0 r)`,
-  ("@binding:Library/fieldtheory.ml:27:4:SUBFIELD_OF_IMP_10:0", {miz|by SIMP_TAC [subfield_of; field; SUBRING_GENERATED];
+  ("@binding:Library/fieldtheory.ml:27:4:SUBFIELD_OF_IMP_10:0", {miz|!(r:(A)ring) s. (s subfield_of r ==> ~(ring_1 r = ring_0 r)) by SIMP_TAC [subfield_of; field; SUBRING_GENERATED];
 |miz}));;
 
-let SUBFIELD_OF_IMP_NONTRIVIAL = Miz3_inline.prove_block
+let SUBFIELD_OF_IMP_NONTRIVIAL = Miz3_inline.prove
  (`!(r:A ring) s. s subfield_of r ==> ~trivial_ring r`,
-  ("@binding:Library/fieldtheory.ml:31:4:SUBFIELD_OF_IMP_NONTRIVIAL:0", {miz|by REWRITE_TAC [TRIVIAL_RING_10; SUBFIELD_OF_IMP_10];
+  ("@binding:Library/fieldtheory.ml:31:4:SUBFIELD_OF_IMP_NONTRIVIAL:0", {miz|!(r:(A)ring) s. (s subfield_of r ==> ~trivial_ring r) by REWRITE_TAC [TRIVIAL_RING_10; SUBFIELD_OF_IMP_10];
 |miz}));;
 
-let IN_SUBFIELD_LINV = Miz3_inline.prove_block
+let IN_SUBFIELD_LINV = Miz3_inline.prove
  (`!r s x:A. s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
              ==> ring_inv r x IN s /\ ring_mul r x (ring_inv r x) = ring_1 r`,
-  ("@binding:Library/fieldtheory.ml:35:4:IN_SUBFIELD_LINV:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:35:4:IN_SUBFIELD_LINV:0", {miz|!(r:(A)ring) s x. (s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
+==> ring_inv r x IN s /\ ring_mul r x (ring_inv r x) = ring_1 r)
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -99,15 +101,17 @@ let IN_SUBFIELD_LINV = Miz3_inline.prove_block
 qed by REWRITE_TAC [subfield_of; field; GSYM CONJ_ASSOC], sufficient;
 |miz}));;
 
-let IN_SUBFIELD_RINV = Miz3_inline.prove_block
+let IN_SUBFIELD_RINV = Miz3_inline.prove
  (`!r s x:A. s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
              ==> ring_inv r x IN s /\ ring_mul r (ring_inv r x) x = ring_1 r`,
-  ("@binding:Library/fieldtheory.ml:44:4:IN_SUBFIELD_RINV:0", {miz|by MESON_TAC [IN_SUBFIELD_LINV; RING_MUL_SYM; SUBFIELD_OF_IMP_SUBSET; SUBSET];
+  ("@binding:Library/fieldtheory.ml:44:4:IN_SUBFIELD_RINV:0", {miz|!(r:(A)ring) s x. (s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
+==> ring_inv r x IN s /\ ring_mul r (ring_inv r x) x = ring_1 r) by MESON_TAC [IN_SUBFIELD_LINV; RING_MUL_SYM; SUBFIELD_OF_IMP_SUBSET; SUBSET];
 |miz}));;
 
-let IN_SUBFIELD_INV = Miz3_inline.prove_block
+let IN_SUBFIELD_INV = Miz3_inline.prove
  (`!r s x:A. s subfield_of r /\ x IN s ==> ring_inv r x IN s`,
-  ("@binding:Library/fieldtheory.ml:49:4:IN_SUBFIELD_INV:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:49:4:IN_SUBFIELD_INV:0", {miz|!(r:(A)ring) s x. (s subfield_of r /\ x IN s ==> ring_inv r x IN s)
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -115,11 +119,13 @@ let IN_SUBFIELD_INV = Miz3_inline.prove_block
 qed by ASM_MESON_TAC [IN_SUBFIELD_LINV; RING_INV_0; IN_SUBRING_0; subfield_of], hyp;
 |miz}));;
 
-let RING_INV_SUBRING_GENERATED = Miz3_inline.prove_block
+let RING_INV_SUBRING_GENERATED = Miz3_inline.prove
  (`!r s x:A.
         s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
         ==> ring_inv (subring_generated r s) x = ring_inv r x`,
-  ("@binding:Library/fieldtheory.ml:54:4:RING_INV_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:54:4:RING_INV_SUBRING_GENERATED:0", {miz|!(r:(A)ring) s x. (s subfield_of r /\ x IN s /\ ~(x = ring_0 r)
+==> ring_inv (subring_generated r s) x = ring_inv r x)
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -135,12 +141,14 @@ let RING_INV_SUBRING_GENERATED = Miz3_inline.prove_block
 qed by MATCH_MP_TAC RING_LINV_UNIQUE, sufficient;
 |miz}));;
 
-let SUBFIELD_OF_FIELD_INV = Miz3_inline.prove_block
+let SUBFIELD_OF_FIELD_INV = Miz3_inline.prove
  (`!k (s:A->bool).
         field k /\ s subring_of k /\
         (!x. x IN s ==> ring_inv k x IN s)
         ==> s subfield_of k`,
-  ("@binding:Library/fieldtheory.ml:63:4:SUBFIELD_OF_FIELD_INV:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:63:4:SUBFIELD_OF_FIELD_INV:0", {miz|!(k:(A)ring) s. (field k /\ s subring_of k /\ (forall x. x IN s ==> ring_inv k x IN s)
+==> s subfield_of k)
+proof
   let k be (A)ring;
   let s be A->bool;
   assume field k /\ s subring_of k /\ (forall x. x IN s ==> ring_inv k x IN s) [hyp];
@@ -622,10 +630,11 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let SUBFIELD_OF_INTER = Miz3_inline.prove_block
+let SUBFIELD_OF_INTER = Miz3_inline.prove
  (`!r g h:A->bool.
         g subfield_of r /\ h subfield_of r ==> (g INTER h) subfield_of r`,
-  ("@binding:Library/fieldtheory.ml:98:4:SUBFIELD_OF_INTER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:98:4:SUBFIELD_OF_INTER:0", {miz|!(r:(A)ring) g h. (g subfield_of r /\ h subfield_of r ==> g INTER h subfield_of r)
+proof
   let r be (A)ring;
   let g h be A->bool;
   assume g subfield_of r /\ h subfield_of r [hyp];
@@ -639,59 +648,66 @@ let CARRIER_SUBFIELD_OF = Miz3_inline.prove
   ("@binding:Library/fieldtheory.ml:105:4:CARRIER_SUBFIELD_OF:0", {miz|!(r:(A)ring). (ring_carrier r subfield_of r <=> field r) by REWRITE_TAC [subfield_of; CARRIER_SUBRING_OF; SUBRING_GENERATED_RING_CARRIER];
 |miz}));;
 
-let IN_SUBFIELD_0 = Miz3_inline.prove_block
+let IN_SUBFIELD_0 = Miz3_inline.prove
  (`!r h:A->bool. h subfield_of r ==> ring_0 r IN h`,
-  ("@binding:Library/fieldtheory.ml:110:4:IN_SUBFIELD_0:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_0];
+  ("@binding:Library/fieldtheory.ml:110:4:IN_SUBFIELD_0:0", {miz|!(r:(A)ring) h. (h subfield_of r ==> ring_0 r IN h) by SIMP_TAC [subfield_of; IN_SUBRING_0];
 |miz}));;
 
-let IN_SUBFIELD_1 = Miz3_inline.prove_block
+let IN_SUBFIELD_1 = Miz3_inline.prove
  (`!r h:A->bool. h subfield_of r ==> ring_1 r IN h`,
-  ("@binding:Library/fieldtheory.ml:114:4:IN_SUBFIELD_1:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_1];
+  ("@binding:Library/fieldtheory.ml:114:4:IN_SUBFIELD_1:0", {miz|!(r:(A)ring) h. (h subfield_of r ==> ring_1 r IN h) by SIMP_TAC [subfield_of; IN_SUBRING_1];
 |miz}));;
 
-let IN_SUBFIELD_NEG = Miz3_inline.prove_block
+let IN_SUBFIELD_NEG = Miz3_inline.prove
  (`!r h x:A. h subfield_of r /\ x IN h ==> ring_neg r x IN h`,
-  ("@binding:Library/fieldtheory.ml:118:4:IN_SUBFIELD_NEG:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_NEG];
+  ("@binding:Library/fieldtheory.ml:118:4:IN_SUBFIELD_NEG:0", {miz|!(r:(A)ring) h x. (h subfield_of r /\ x IN h ==> ring_neg r x IN h) by SIMP_TAC [subfield_of; IN_SUBRING_NEG];
 |miz}));;
 
-let IN_SUBFIELD_ADD = Miz3_inline.prove_block
+let IN_SUBFIELD_ADD = Miz3_inline.prove
  (`!r h x y:A. h subfield_of r /\ x IN h /\ y IN h ==> ring_add r x y IN h`,
-  ("@binding:Library/fieldtheory.ml:122:4:IN_SUBFIELD_ADD:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_ADD];
+  ("@binding:Library/fieldtheory.ml:122:4:IN_SUBFIELD_ADD:0", {miz|!(r:(A)ring) h x y. (h subfield_of r /\ x IN h /\ y IN h ==> ring_add r x y IN h) by SIMP_TAC [subfield_of; IN_SUBRING_ADD];
 |miz}));;
 
-let IN_SUBFIELD_MUL = Miz3_inline.prove_block
+let IN_SUBFIELD_MUL = Miz3_inline.prove
  (`!r h x y:A. h subfield_of r /\ x IN h /\ y IN h ==> ring_mul r x y IN h`,
-  ("@binding:Library/fieldtheory.ml:126:4:IN_SUBFIELD_MUL:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_MUL];
+  ("@binding:Library/fieldtheory.ml:126:4:IN_SUBFIELD_MUL:0", {miz|!(r:(A)ring) h x y. (h subfield_of r /\ x IN h /\ y IN h ==> ring_mul r x y IN h) by SIMP_TAC [subfield_of; IN_SUBRING_MUL];
 |miz}));;
 
-let IN_SUBFIELD_SUB = Miz3_inline.prove_block
+let IN_SUBFIELD_SUB = Miz3_inline.prove
  (`!r h x y:A. h subfield_of r /\ x IN h /\ y IN h ==> ring_sub r x y IN h`,
-  ("@binding:Library/fieldtheory.ml:130:4:IN_SUBFIELD_SUB:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_SUB];
+  ("@binding:Library/fieldtheory.ml:130:4:IN_SUBFIELD_SUB:0", {miz|!(r:(A)ring) h x y. (h subfield_of r /\ x IN h /\ y IN h ==> ring_sub r x y IN h) by SIMP_TAC [subfield_of; IN_SUBRING_SUB];
 |miz}));;
 
-let IN_SUBFIELD_POW = Miz3_inline.prove_block
+let IN_SUBFIELD_POW = Miz3_inline.prove
  (`!r h (x:A) n. h subfield_of r /\ x IN h ==> ring_pow r x n IN h`,
-  ("@binding:Library/fieldtheory.ml:134:4:IN_SUBFIELD_POW:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_POW];
+  ("@binding:Library/fieldtheory.ml:134:4:IN_SUBFIELD_POW:0", {miz|!(r:(A)ring) h x n. (h subfield_of r /\ x IN h ==> ring_pow r x n IN h) by SIMP_TAC [subfield_of; IN_SUBRING_POW];
 |miz}));;
 
-let IN_SUBFIELD_SUM = Miz3_inline.prove_block
+let IN_SUBFIELD_SUM = Miz3_inline.prove
  (`!r h (f:K->A) s.
         h subfield_of r /\ (!a. a IN s ==> f a IN h) ==> ring_sum r s f IN h`,
-  ("@binding:Library/fieldtheory.ml:138:4:IN_SUBFIELD_SUM:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_SUM];
+  ("@binding:Library/fieldtheory.ml:138:4:IN_SUBFIELD_SUM:0", {miz|!r h (f:K->A) s. (h subfield_of r /\ (forall a. a IN s ==> f a IN h)
+==> ring_sum r s f IN h) by SIMP_TAC [subfield_of; IN_SUBRING_SUM];
 |miz}));;
 
-let IN_SUBFIELD_PRODUCT = Miz3_inline.prove_block
+let IN_SUBFIELD_PRODUCT = Miz3_inline.prove
  (`!r h (f:K->A) s.
       h subfield_of r /\ (!a. a IN s ==> f a IN h) ==> ring_product r s f IN h`,
-  ("@binding:Library/fieldtheory.ml:143:4:IN_SUBFIELD_PRODUCT:0", {miz|by SIMP_TAC [subfield_of; IN_SUBRING_PRODUCT];
+  ("@binding:Library/fieldtheory.ml:143:4:IN_SUBFIELD_PRODUCT:0", {miz|!r h (f:K->A) s. (h subfield_of r /\ (forall a. a IN s ==> f a IN h)
+==> ring_product r s f IN h) by SIMP_TAC [subfield_of; IN_SUBRING_PRODUCT];
 |miz}));;
 
-let SUBFIELD_OF_HOMOMORPHIC_EQUALITIES = Miz3_inline.prove_block
+let SUBFIELD_OF_HOMOMORPHIC_EQUALITIES = Miz3_inline.prove
  (`!k l (f:A->B) g.
         field k /\ field l /\
         ring_homomorphism(k,l) f /\ ring_homomorphism(k,l) g
         ==> {x | x IN ring_carrier k /\ f x = g x} subfield_of k`,
-  ("@binding:Library/fieldtheory.ml:148:4:SUBFIELD_OF_HOMOMORPHIC_EQUALITIES:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:148:4:SUBFIELD_OF_HOMOMORPHIC_EQUALITIES:0", {miz|!(k:(A)ring) (l:(B)ring) f g. (field k /\
+field l /\
+ring_homomorphism (k,l) f /\
+ring_homomorphism (k,l) g
+==> {x | x IN ring_carrier k /\ f x = g x} subfield_of k)
+proof
   let k be (A)ring;
   let l be (B)ring;
   let f g be A->B;
@@ -708,11 +724,13 @@ let SUBFIELD_OF_HOMOMORPHIC_EQUALITIES = Miz3_inline.prove_block
 qed by MATCH_MP_TAC SUBFIELD_OF_FIELD_INV, sufficient;
 |miz}));;
 
-let SUBFIELD_OF_FIXPOINTS = Miz3_inline.prove_block
+let SUBFIELD_OF_FIXPOINTS = Miz3_inline.prove
  (`!k (f:A->A).
         field k /\ ring_endomorphism k f
         ==> {x | x IN ring_carrier k /\ f x = x} subfield_of k`,
-  ("@binding:Library/fieldtheory.ml:158:4:SUBFIELD_OF_FIXPOINTS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:158:4:SUBFIELD_OF_FIXPOINTS:0", {miz|!(k:(A)ring) f. (field k /\ ring_endomorphism k f
+==> {x | x IN ring_carrier k /\ f x = x} subfield_of k)
+proof
   let k be (A)ring;
   let f be A->A;
   assume field k /\ ring_endomorphism k f [hyp];
@@ -2525,7 +2543,7 @@ let subfield_generated = new_definition
             else ring_carrier r),
            ring_0 r,ring_1 r,ring_neg r,ring_add r,ring_mul r)`;;
 
-let SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBFIELD_GENERATED = Miz3_inline.prove
  (`(!r s:A->bool.
         ring_carrier (subfield_generated r s) =
           if ?h. h subfield_of r /\ (ring_carrier r INTER s) SUBSET h then
@@ -2536,7 +2554,29 @@ let SUBFIELD_GENERATED = Miz3_inline.prove_block
    (!r s:A->bool. ring_neg (subfield_generated r s) = ring_neg r) /\
    (!r s:A->bool. ring_add (subfield_generated r s) = ring_add r) /\
    (!r s:A->bool. ring_mul (subfield_generated r s) = ring_mul r)`,
-  ("@binding:Library/fieldtheory.ml:231:4:SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:231:4:SUBFIELD_GENERATED:0", {miz|(forall (r :(A)ring) s.
+     ring_carrier (subfield_generated (r :(A)ring) s) =
+     (if exists h.
+             h subfield_of (r :(A)ring) /\
+             ring_carrier (r :(A)ring) INTER s SUBSET h
+      then INTERS
+           {h | h subfield_of (r :(A)ring) /\
+                ring_carrier (r :(A)ring) INTER s SUBSET h}
+      else ring_carrier (r :(A)ring))) /\
+(forall (r :(A)ring) s.
+     ring_0 (subfield_generated (r :(A)ring) s) = ring_0 (r :(A)ring)) /\
+(forall (r :(A)ring) s.
+     ring_1 (subfield_generated (r :(A)ring) s) = ring_1 (r :(A)ring)) /\
+(forall (r :(A)ring) s.
+     ring_neg (subfield_generated (r :(A)ring) s) =
+     ring_neg (r :(A)ring)) /\
+(forall (r :(A)ring) s.
+     ring_add (subfield_generated (r :(A)ring) s) =
+     ring_add (r :(A)ring)) /\
+(forall (r :(A)ring) s.
+     ring_mul (subfield_generated (r :(A)ring) s) =
+     ring_mul (r :(A)ring))
+proof
   forall (r :(A)ring) s.
       ring_carrier (subfield_generated (r :(A)ring) s) =
       (if exists h.
@@ -4563,12 +4603,15 @@ let SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [AND_FORALL_THM], sufficient;
 |miz}));;
 
-let CARRIER_SUBFIELD_GENERATED_FIELD = Miz3_inline.prove_block
+let CARRIER_SUBFIELD_GENERATED_FIELD = Miz3_inline.prove
  (`!r s:A->bool.
         field r
         ==> ring_carrier(subfield_generated r s) =
             INTERS {h | h subfield_of r /\ (ring_carrier r INTER s) SUBSET h}`,
-  ("@binding:Library/fieldtheory.ml:269:4:CARRIER_SUBFIELD_GENERATED_FIELD:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:269:4:CARRIER_SUBFIELD_GENERATED_FIELD:0", {miz|!(r:(A)ring) s. (field r
+==> ring_carrier (subfield_generated r s) =
+    INTERS {h | h subfield_of r /\ ring_carrier r INTER s SUBSET h})
+proof
   let r be (A)ring;
   let s be A->bool;
   assume field r [hyp];
@@ -4594,20 +4637,22 @@ let CARRIER_SUBFIELD_GENERATED_FIELD = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let CARRIER_SUBFIELD_GENERATED_SUBFIELD = Miz3_inline.prove_block
+let CARRIER_SUBFIELD_GENERATED_SUBFIELD = Miz3_inline.prove
  (`!r s:A->bool.
         s subfield_of r ==> ring_carrier(subfield_generated r s) = s`,
-  ("@binding:Library/fieldtheory.ml:280:4:CARRIER_SUBFIELD_GENERATED_SUBFIELD:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:280:4:CARRIER_SUBFIELD_GENERATED_SUBFIELD:0", {miz|!(r:(A)ring) s. (s subfield_of r ==> ring_carrier (subfield_generated r s) = s)
+proof
   let r be (A)ring;
   let s be A->bool;
   assume s subfield_of r [hyp];
 qed by (REWRITE_TAC [SUBFIELD_GENERATED] THEN ASM SET_TAC [SUBFIELD_OF_IMP_SUBSET]), hyp;
 |miz}));;
 
-let RING_CARRIER_SUBFIELD_GENERATED_SUBSET = Miz3_inline.prove_block
+let RING_CARRIER_SUBFIELD_GENERATED_SUBSET = Miz3_inline.prove
  (`!r h:A->bool.
         ring_carrier (subfield_generated r h) SUBSET ring_carrier r`,
-  ("@binding:Library/fieldtheory.ml:286:4:RING_CARRIER_SUBFIELD_GENERATED_SUBSET:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:286:4:RING_CARRIER_SUBFIELD_GENERATED_SUBSET:0", {miz|!(r:(A)ring) h. (ring_carrier (subfield_generated r h) SUBSET ring_carrier r)
+proof
   let r be (A)ring;
   let h be A->bool;
   (if exists h'. h' subfield_of r /\ ring_carrier r INTER h SUBSET h'
@@ -4627,20 +4672,23 @@ let RING_CARRIER_SUBFIELD_GENERATED_SUBSET = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_RESTRICT = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_RESTRICT = Miz3_inline.prove
  (`!r s:A->bool.
         subfield_generated r s =
         subfield_generated r (ring_carrier r INTER s)`,
-  ("@binding:Library/fieldtheory.ml:293:4:SUBFIELD_GENERATED_RESTRICT:0", {miz|by REWRITE_TAC
+  ("@binding:Library/fieldtheory.ml:293:4:SUBFIELD_GENERATED_RESTRICT:0", {miz|!(r:(A)ring) s. (subfield_generated r s = subfield_generated r (ring_carrier r INTER s)) by REWRITE_TAC
   [subfield_generated; SET_RULE `g INTER g INTER s = g INTER s`];
 |miz}));;
 
-let SUBFIELD_GENERATED_MONO = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_MONO = Miz3_inline.prove
  (`!r s t:A->bool.
         s SUBSET t
         ==> ring_carrier(subfield_generated r s) SUBSET
             ring_carrier(subfield_generated r t)`,
-  ("@binding:Library/fieldtheory.ml:299:4:SUBFIELD_GENERATED_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:299:4:SUBFIELD_GENERATED_MONO:0", {miz|!(r:(A)ring) s t. (s SUBSET t
+==> ring_carrier (subfield_generated r s) SUBSET
+    ring_carrier (subfield_generated r t))
+proof
   let r be (A)ring;
   let s t be A->bool;
   assume s SUBSET t [hyp];
@@ -4676,22 +4724,26 @@ let SUBFIELD_GENERATED_MONO = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_MINIMAL = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_MINIMAL = Miz3_inline.prove
  (`!r h s:A->bool.
         s SUBSET h /\ h subfield_of r
         ==> ring_carrier(subfield_generated r s) SUBSET h`,
-  ("@binding:Library/fieldtheory.ml:308:4:SUBFIELD_GENERATED_MINIMAL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:308:4:SUBFIELD_GENERATED_MINIMAL:0", {miz|!(r:(A)ring) h s. (s SUBSET h /\ h subfield_of r
+==> ring_carrier (subfield_generated r s) SUBSET h)
+proof
   let r be (A)ring;
   let h s be A->bool;
   assume s SUBSET h /\ h subfield_of r [hyp];
 qed by (ASM_REWRITE_TAC [SUBFIELD_GENERATED] THEN ASM SET_TAC [SUBFIELD_OF_IMP_SUBSET]), hyp;
 |miz}));;
 
-let SUBRING_SUBSET_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBRING_SUBSET_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         ring_carrier(subring_generated r s) SUBSET
         ring_carrier(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:315:4:SUBRING_SUBSET_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:315:4:SUBRING_SUBSET_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_carrier (subring_generated r s) SUBSET
+ring_carrier (subfield_generated r s))
+proof
   let r be (A)ring;
   let s be A->bool;
   ring_carrier (subring_generated r s) SUBSET
@@ -4714,10 +4766,11 @@ let SUBRING_SUBSET_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBRING_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBRING_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         ring_carrier(subfield_generated r s) subring_of r`,
-  ("@binding:Library/fieldtheory.ml:325:4:SUBRING_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:325:4:SUBRING_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_carrier (subfield_generated r s) subring_of r)
+proof
   let r be (A)ring;
   let s be A->bool;
   (if exists h. h subfield_of r /\ ring_carrier r INTER s SUBSET h
@@ -4740,22 +4793,26 @@ let SUBRING_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_TRIVIAL = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_TRIVIAL = Miz3_inline.prove
  (`!r s:A->bool.
         ~(?h. h subfield_of r /\ ring_carrier r INTER s SUBSET h)
         ==> subfield_generated r s = r`,
-  ("@binding:Library/fieldtheory.ml:334:4:SUBFIELD_GENERATED_TRIVIAL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:334:4:SUBFIELD_GENERATED_TRIVIAL:0", {miz|!(r:(A)ring) s. (~(exists h. h subfield_of r /\ ring_carrier r INTER s SUBSET h)
+==> subfield_generated r s = r)
+proof
   let r be (A)ring;
   let s be A->bool;
   assume ~(exists h. h subfield_of r /\ ring_carrier r INTER s SUBSET h) [hyp];
 qed by ASM_SIMP_TAC [RINGS_EQ; SUBFIELD_GENERATED], hyp;
 |miz}));;
 
-let SUBRING_EQ_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBRING_EQ_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         field(subring_generated r s)
         ==> subring_generated r s = subfield_generated r s`,
-  ("@binding:Library/fieldtheory.ml:340:4:SUBRING_EQ_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:340:4:SUBRING_EQ_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (field (subring_generated r s)
+==> subring_generated r s = subfield_generated r s)
+proof
   let r be (A)ring;
   let s be A->bool;
   assume field (subring_generated r s) [hyp];
@@ -4783,11 +4840,13 @@ let SUBRING_EQ_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [RINGS_EQ], sufficient;
 |miz}));;
 
-let SUBRING_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBRING_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         subring_generated r (ring_carrier(subfield_generated r s)) =
         subfield_generated r s`,
-  ("@binding:Library/fieldtheory.ml:354:4:SUBRING_GENERATED_BY_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:354:4:SUBRING_GENERATED_BY_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (subring_generated r (ring_carrier (subfield_generated r s)) =
+subfield_generated r s)
+proof
   let r be (A)ring;
   let s be A->bool;
   ring_carrier
@@ -4831,10 +4890,11 @@ let SUBRING_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [RINGS_EQ], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_SUBSET_CARRIER = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_SUBSET_CARRIER = Miz3_inline.prove
  (`!r h:A->bool.
      ring_carrier r INTER h SUBSET ring_carrier(subfield_generated r h)`,
-  ("@binding:Library/fieldtheory.ml:366:4:SUBFIELD_GENERATED_SUBSET_CARRIER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:366:4:SUBFIELD_GENERATED_SUBSET_CARRIER:0", {miz|!(r:(A)ring) h. (ring_carrier r INTER h SUBSET ring_carrier (subfield_generated r h))
+proof
   let r be (A)ring;
   let h be A->bool;
   ring_carrier r INTER h SUBSET
@@ -4854,11 +4914,13 @@ let SUBFIELD_GENERATED_SUBSET_CARRIER = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove_block
+let SUBFIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove
  (`!r s:A->bool.
         ring_carrier(subfield_generated r s) subfield_of r <=>
         ?h. h subfield_of r /\ ring_carrier r INTER s SUBSET h`,
-  ("@binding:Library/fieldtheory.ml:372:4:SUBFIELD_SUBFIELD_GENERATED_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:372:4:SUBFIELD_SUBFIELD_GENERATED_ALT:0", {miz|!(r:(A)ring) s. (ring_carrier (subfield_generated r s) subfield_of r <=>
+(exists h. h subfield_of r /\ ring_carrier r INTER s SUBSET h))
+proof
   let r be (A)ring;
   let s be A->bool;
   ring_carrier (subfield_generated r s) subfield_of r
@@ -4878,10 +4940,11 @@ let SUBFIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let SUBFIELD_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBFIELD_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         field r ==> ring_carrier(subfield_generated r s) subfield_of r`,
-  ("@binding:Library/fieldtheory.ml:382:4:SUBFIELD_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:382:4:SUBFIELD_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (field r ==> ring_carrier (subfield_generated r s) subfield_of r)
+proof
   let r be (A)ring;
   let s be A->bool;
   assume field r [hyp];
@@ -4892,10 +4955,12 @@ let SUBFIELD_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_SUBFIELD_GENERATED_ALT], sufficient;
 |miz}));;
 
-let FIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove_block
+let FIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove
  (`!r s:A->bool. field(subfield_generated r s) <=>
                  ?h. h subfield_of r /\ ring_carrier r INTER s SUBSET h`,
-  ("@binding:Library/fieldtheory.ml:389:4:FIELD_SUBFIELD_GENERATED_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:389:4:FIELD_SUBFIELD_GENERATED_ALT:0", {miz|!(r:(A)ring) s. (field (subfield_generated r s) <=>
+(exists h. h subfield_of r /\ ring_carrier r INTER s SUBSET h))
+proof
   forall (r :(A)ring) s.
       field (subfield_generated (r :(A)ring) s) <=>
       ring_carrier (subfield_generated (r :(A)ring) s) subfield_of
@@ -4903,23 +4968,25 @@ let FIELD_SUBFIELD_GENERATED_ALT = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM SUBFIELD_SUBFIELD_GENERATED_ALT], sufficient;
 |miz}));;
 
-let FIELD_SUBFIELD_GENERATED_EQ = Miz3_inline.prove_block
+let FIELD_SUBFIELD_GENERATED_EQ = Miz3_inline.prove
  (`!r s:A->bool.
         field(subfield_generated r s) <=>
         ring_carrier(subfield_generated r s) subfield_of r`,
-  ("@binding:Library/fieldtheory.ml:396:4:FIELD_SUBFIELD_GENERATED_EQ:0", {miz|by REWRITE_TAC [SUBFIELD_SUBFIELD_GENERATED_ALT; FIELD_SUBFIELD_GENERATED_ALT];
+  ("@binding:Library/fieldtheory.ml:396:4:FIELD_SUBFIELD_GENERATED_EQ:0", {miz|!(r:(A)ring) s. (field (subfield_generated r s) <=>
+ring_carrier (subfield_generated r s) subfield_of r) by REWRITE_TAC [SUBFIELD_SUBFIELD_GENERATED_ALT; FIELD_SUBFIELD_GENERATED_ALT];
 |miz}));;
 
-let SUBFIELD_SUBFIELD_GENERATED_EQ = Miz3_inline.prove_block
+let SUBFIELD_SUBFIELD_GENERATED_EQ = Miz3_inline.prove
  (`!r s:A->bool.
         ring_carrier(subfield_generated r s) subfield_of r <=>
         field(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:402:4:SUBFIELD_SUBFIELD_GENERATED_EQ:0", {miz|by REWRITE_TAC [FIELD_SUBFIELD_GENERATED_EQ];
+  ("@binding:Library/fieldtheory.ml:402:4:SUBFIELD_SUBFIELD_GENERATED_EQ:0", {miz|!(r:(A)ring) s. (ring_carrier (subfield_generated r s) subfield_of r <=>
+field (subfield_generated r s)) by REWRITE_TAC [FIELD_SUBFIELD_GENERATED_EQ];
 |miz}));;
 
-let FIELD_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let FIELD_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. field r ==> field(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:408:4:FIELD_SUBFIELD_GENERATED:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:408:4:FIELD_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (field r ==> field (subfield_generated r s)) by MESON_TAC
   [SUBFIELD_SUBFIELD_GENERATED;
   subfield_of;
   SUBRING_GENERATED_BY_SUBFIELD_GENERATED];
@@ -4933,11 +5000,13 @@ let FIELD_SUBFIELD_GENERATED_MONO = Miz3_inline.prove
 ==> field (subfield_generated r s)) by (REWRITE_TAC [FIELD_SUBFIELD_GENERATED_ALT] THEN SET_TAC []);
 |miz}));;
 
-let SUBFIELD_GENERATED_EQ = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_EQ = Miz3_inline.prove
  (`!r s:A->bool.
         subfield_generated r s = r <=>
         ring_carrier(subfield_generated r s) = ring_carrier r`,
-  ("@binding:Library/fieldtheory.ml:419:4:SUBFIELD_GENERATED_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:419:4:SUBFIELD_GENERATED_EQ:0", {miz|!(r:(A)ring) s. (subfield_generated r s = r <=>
+ring_carrier (subfield_generated r s) = ring_carrier r)
+proof
   let r be (A)ring;
   let s be A->bool;
 qed by (GEN_REWRITE_TAC LAND_CONV [RINGS_EQ] THEN REWRITE_TAC [CONJUNCT2 SUBFIELD_GENERATED]);
@@ -4965,26 +5034,31 @@ let SUBFIELD_GENERATED_SUPERSET = Miz3_inline.prove
 ring_carrier r SUBSET ring_carrier (subfield_generated r s)) by REWRITE_TAC [SUBFIELD_GENERATED_EQ; GSYM SUBSET_ANTISYM_EQ; RING_CARRIER_SUBFIELD_GENERATED_SUBSET];
 |miz}));;
 
-let FINITE_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let FINITE_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         FINITE(ring_carrier r)
         ==> FINITE(ring_carrier(subfield_generated r s))`,
-  ("@binding:Library/fieldtheory.ml:442:4:FINITE_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [FINITE_SUBSET; RING_CARRIER_SUBFIELD_GENERATED_SUBSET];
+  ("@binding:Library/fieldtheory.ml:442:4:FINITE_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (FINITE (ring_carrier r)
+==> FINITE (ring_carrier (subfield_generated r s))) by MESON_TAC [FINITE_SUBSET; RING_CARRIER_SUBFIELD_GENERATED_SUBSET];
 |miz}));;
 
-let SUBSET_CARRIER_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBSET_CARRIER_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s t:A->bool.
         s SUBSET ring_carrier r /\ s SUBSET t
         ==> s SUBSET ring_carrier(subfield_generated r t)`,
-  ("@binding:Library/fieldtheory.ml:448:4:SUBSET_CARRIER_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [SUBSET_TRANS; SUBSET_INTER; SUBFIELD_GENERATED_SUBSET_CARRIER];
+  ("@binding:Library/fieldtheory.ml:448:4:SUBSET_CARRIER_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s t. (s SUBSET ring_carrier r /\ s SUBSET t
+==> s SUBSET ring_carrier (subfield_generated r t)) by MESON_TAC [SUBSET_TRANS; SUBSET_INTER; SUBFIELD_GENERATED_SUBSET_CARRIER];
 |miz}));;
 
-let SUBFIELD_GENERATED_MINIMAL_EQ = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_MINIMAL_EQ = Miz3_inline.prove
  (`!r h s:A->bool.
         h subfield_of r
         ==> (ring_carrier(subfield_generated r s) SUBSET h <=>
              ring_carrier r INTER s SUBSET h)`,
-  ("@binding:Library/fieldtheory.ml:454:4:SUBFIELD_GENERATED_MINIMAL_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:454:4:SUBFIELD_GENERATED_MINIMAL_EQ:0", {miz|!(r:(A)ring) h s. (h subfield_of r
+==> (ring_carrier (subfield_generated r s) SUBSET h <=>
+     ring_carrier r INTER s SUBSET h))
+proof
   let r be (A)ring;
   let h s be A->bool;
   assume h subfield_of r [hyp];
@@ -4998,9 +5072,10 @@ let SUBFIELD_GENERATED_MINIMAL_EQ = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let SUBFIELD_GENERATED_RING_CARRIER = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_RING_CARRIER = Miz3_inline.prove
  (`!r:A ring. subfield_generated r (ring_carrier r) = r`,
-  ("@binding:Library/fieldtheory.ml:465:4:SUBFIELD_GENERATED_RING_CARRIER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:465:4:SUBFIELD_GENERATED_RING_CARRIER:0", {miz|!(r:(A)ring). (subfield_generated r (ring_carrier r) = r)
+proof
   let r be (A)ring;
   ring_carrier r SUBSET
   ring_carrier (subfield_generated r (ring_carrier r)) [sufficient] by MESON_TAC
@@ -5010,20 +5085,23 @@ let SUBFIELD_GENERATED_RING_CARRIER = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBFIELD_GENERATED_SUPERSET], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET = Miz3_inline.prove
  (`!r s:A->bool.
         s SUBSET ring_carrier r
         ==> s SUBSET ring_carrier(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:471:4:SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:471:4:SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET:0", {miz|!(r:(A)ring) s. (s SUBSET ring_carrier r
+==> s SUBSET ring_carrier (subfield_generated r s)) by MESON_TAC
   [SUBFIELD_GENERATED_SUBSET_CARRIER;
   SET_RULE `s SUBSET t <=> t INTER s = s`];
 |miz}));;
 
-let SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         subfield_generated r (ring_carrier(subfield_generated r s)) =
         subfield_generated r s`,
-  ("@binding:Library/fieldtheory.ml:478:4:SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:478:4:SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (subfield_generated r (ring_carrier (subfield_generated r s)) =
+subfield_generated r s)
+proof
   let r be (A)ring;
   let s be A->bool;
   ring_carrier
@@ -5045,9 +5123,10 @@ let SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [RINGS_EQ; CONJUNCT2 SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_REFL = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_REFL = Miz3_inline.prove
  (`!r s:A->bool. ring_carrier r SUBSET s ==> subfield_generated r s = r`,
-  ("@binding:Library/fieldtheory.ml:490:4:SUBFIELD_GENERATED_REFL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:490:4:SUBFIELD_GENERATED_REFL:0", {miz|!(r:(A)ring) s. (ring_carrier r SUBSET s ==> subfield_generated r s = r)
+proof
   let r be (A)ring;
   let s be A->bool;
   assume ring_carrier r SUBSET s [hyp];
@@ -5063,18 +5142,21 @@ let SUBFIELD_GENERATED_INC = Miz3_inline.prove
 ==> x IN ring_carrier (subfield_generated r s)) by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM; GSYM SUBSET; SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET];
 |miz}));;
 
-let SUBFIELD_GENERATED_INC_GEN = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_INC_GEN = Miz3_inline.prove
  (`!r s x:A.
         x IN ring_carrier r /\ x IN s
         ==> x IN ring_carrier(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:504:4:SUBFIELD_GENERATED_INC_GEN:0", {miz|by MESON_TAC [SUBFIELD_GENERATED_SUBSET_CARRIER; IN_INTER; SUBSET];
+  ("@binding:Library/fieldtheory.ml:504:4:SUBFIELD_GENERATED_INC_GEN:0", {miz|!(r:(A)ring) s x. (x IN ring_carrier r /\ x IN s
+==> x IN ring_carrier (subfield_generated r s)) by MESON_TAC [SUBFIELD_GENERATED_SUBSET_CARRIER; IN_INTER; SUBSET];
 |miz}));;
 
-let SUBRING_OF_SUBFIELD_GENERATED_EQ = Miz3_inline.prove_block
+let SUBRING_OF_SUBFIELD_GENERATED_EQ = Miz3_inline.prove
  (`!r h k:A->bool.
         h subring_of (subfield_generated r k) <=>
         h subring_of r /\ h SUBSET ring_carrier(subfield_generated r k)`,
-  ("@binding:Library/fieldtheory.ml:510:4:SUBRING_OF_SUBFIELD_GENERATED_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:510:4:SUBRING_OF_SUBFIELD_GENERATED_EQ:0", {miz|!(r:(A)ring) h k. (h subring_of subfield_generated r k <=>
+h subring_of r /\ h SUBSET ring_carrier (subfield_generated r k))
+proof
   let r be (A)ring;
   let h k be A->bool;
   h SUBSET ring_carrier (subfield_generated r k)
@@ -5090,11 +5172,13 @@ qed by MATCH_MP_TAC
   (TAUT `(p ==> r) /\ (r ==> (p <=> q)) ==> (p <=> q /\ r)`), sufficient;
 |miz}));;
 
-let SUBFIELD_OF_SUBFIELD_GENERATED_EQ = Miz3_inline.prove_block
+let SUBFIELD_OF_SUBFIELD_GENERATED_EQ = Miz3_inline.prove
  (`!r h k:A->bool.
         h subfield_of (subfield_generated r k) <=>
         h subfield_of r /\ h SUBSET ring_carrier(subfield_generated r k)`,
-  ("@binding:Library/fieldtheory.ml:520:4:SUBFIELD_OF_SUBFIELD_GENERATED_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:520:4:SUBFIELD_OF_SUBFIELD_GENERATED_EQ:0", {miz|!(r:(A)ring) h k. (h subfield_of subfield_generated r k <=>
+h subfield_of r /\ h SUBSET ring_carrier (subfield_generated r k))
+proof
   let r be (A)ring;
   let h k be A->bool;
   h subring_of r /\ h SUBSET ring_carrier (subfield_generated r k)
@@ -5130,18 +5214,19 @@ let SUBFIELD_OF_SUBFIELD_GENERATED = Miz3_inline.prove
   ("@binding:Library/fieldtheory.ml:544:4:SUBFIELD_OF_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) g h. (g subfield_of r /\ g SUBSET h ==> g subfield_of subfield_generated r h) by (SIMP_TAC [SUBFIELD_OF_SUBFIELD_GENERATED_EQ] THEN SET_TAC [SUBFIELD_OF_IMP_SUBSET; SUBFIELD_GENERATED_SUBSET_CARRIER]);
 |miz}));;
 
-let SUBFIELD_OF_SUBFIELD_GENERATED_REV = Miz3_inline.prove_block
+let SUBFIELD_OF_SUBFIELD_GENERATED_REV = Miz3_inline.prove
  (`!r g h:A->bool.
         g subfield_of (subfield_generated r h)
         ==> g subfield_of r`,
-  ("@binding:Library/fieldtheory.ml:551:4:SUBFIELD_OF_SUBFIELD_GENERATED_REV:0", {miz|by SIMP_TAC [SUBFIELD_OF_SUBFIELD_GENERATED_EQ];
+  ("@binding:Library/fieldtheory.ml:551:4:SUBFIELD_OF_SUBFIELD_GENERATED_REV:0", {miz|!(r:(A)ring) g h. (g subfield_of subfield_generated r h ==> g subfield_of r) by SIMP_TAC [SUBFIELD_OF_SUBFIELD_GENERATED_EQ];
 |miz}));;
 
-let SUBFIELD_GENERATED_IDEMPOT = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_IDEMPOT = Miz3_inline.prove
  (`!r s:A->bool.
         subfield_generated (subfield_generated r s) s =
         subfield_generated r s`,
-  ("@binding:Library/fieldtheory.ml:557:4:SUBFIELD_GENERATED_IDEMPOT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:557:4:SUBFIELD_GENERATED_IDEMPOT:0", {miz|!(r:(A)ring) s. (subfield_generated (subfield_generated r s) s = subfield_generated r s)
+proof
   let r be (A)ring;
   let s be A->bool;
   cases;
@@ -5308,12 +5393,15 @@ let SUBFIELD_GENERATED_IDEMPOT = Miz3_inline.prove_block
 end;
 |miz}));;
 
-let SUBFIELD_GENERATED_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s t:A->bool.
         s subfield_of r /\ t subfield_of r
         ==> subfield_generated (subfield_generated r s) t =
             subfield_generated r (s INTER t)`,
-  ("@binding:Library/fieldtheory.ml:585:4:SUBFIELD_GENERATED_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:585:4:SUBFIELD_GENERATED_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s t. (s subfield_of r /\ t subfield_of r
+==> subfield_generated (subfield_generated r s) t =
+    subfield_generated r (s INTER t))
+proof
   let r be (A)ring;
   let s t be A->bool;
   assume s subfield_of r /\ t subfield_of r [hyp];
@@ -5329,11 +5417,12 @@ let SUBFIELD_GENERATED_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [RINGS_EQ; CONJUNCT2 SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let SUBRING_GENERATED_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let SUBRING_GENERATED_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         subring_generated (subfield_generated r s) s =
         subring_generated r s`,
-  ("@binding:Library/fieldtheory.ml:597:4:SUBRING_GENERATED_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:597:4:SUBRING_GENERATED_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (subring_generated (subfield_generated r s) s = subring_generated r s)
+proof
   let r be (A)ring;
   let s be A->bool;
   INTERS
@@ -5446,17 +5535,19 @@ qed by REWRITE_TAC
   [RINGS_EQ; CONJUNCT2 SUBRING_GENERATED; CONJUNCT2 SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let TRIVIAL_RING_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let TRIVIAL_RING_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool.
         trivial_ring(subfield_generated r s) <=> trivial_ring r`,
-  ("@binding:Library/fieldtheory.ml:616:4:TRIVIAL_RING_SUBFIELD_GENERATED:0", {miz|by REWRITE_TAC [TRIVIAL_RING_10; CONJUNCT2 SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:616:4:TRIVIAL_RING_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (trivial_ring (subfield_generated r s) <=> trivial_ring r) by REWRITE_TAC [TRIVIAL_RING_10; CONJUNCT2 SUBFIELD_GENERATED];
 |miz}));;
 
-let SUBFIELD_GENERATED_UNION_LEFT = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_UNION_LEFT = Miz3_inline.prove
  (`!r s t:A->bool.
         subfield_generated r (ring_carrier(subfield_generated r s) UNION t) =
         subfield_generated r (s UNION t)`,
-  ("@binding:Library/fieldtheory.ml:621:4:SUBFIELD_GENERATED_UNION_LEFT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:621:4:SUBFIELD_GENERATED_UNION_LEFT:0", {miz|!(r:(A)ring) s t. (subfield_generated r (ring_carrier (subfield_generated r s) UNION t) =
+subfield_generated r (s UNION t))
+proof
   let r be (A)ring;
   let s t be A->bool;
   forall h.
@@ -5483,19 +5574,24 @@ let SUBFIELD_GENERATED_UNION_RIGHT = Miz3_inline.prove
 subfield_generated r (s UNION t)) by (ONCE_REWRITE_TAC [UNION_COMM] THEN REWRITE_TAC [SUBFIELD_GENERATED_UNION_LEFT]);
 |miz}));;
 
-let SUBFIELD_GENERATED_UNION = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_UNION = Miz3_inline.prove
  (`!r s t:A->bool.
         subfield_generated r (ring_carrier(subfield_generated r s) UNION
                               ring_carrier(subfield_generated r t)) =
         subfield_generated r (s UNION t)`,
-  ("@binding:Library/fieldtheory.ml:637:4:SUBFIELD_GENERATED_UNION:0", {miz|by REWRITE_TAC [SUBFIELD_GENERATED_UNION_LEFT; SUBFIELD_GENERATED_UNION_RIGHT];
+  ("@binding:Library/fieldtheory.ml:637:4:SUBFIELD_GENERATED_UNION:0", {miz|!(r:(A)ring) s t. (subfield_generated r
+(ring_carrier (subfield_generated r s) UNION
+ ring_carrier (subfield_generated r t)) =
+subfield_generated r (s UNION t)) by REWRITE_TAC [SUBFIELD_GENERATED_UNION_LEFT; SUBFIELD_GENERATED_UNION_RIGHT];
 |miz}));;
 
-let SUBFIELD_OF_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
+let SUBFIELD_OF_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) r r' s.
         ring_monomorphism(r,r') f /\ s subfield_of r
         ==> IMAGE f s subfield_of r'`,
-  ("@binding:Library/fieldtheory.ml:645:4:SUBFIELD_OF_MONOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:645:4:SUBFIELD_OF_MONOMORPHIC_IMAGE:0", {miz|!(f:A->B) r r' s. (ring_monomorphism (r,r') f /\ s subfield_of r
+==> IMAGE f s subfield_of r')
+proof
   now [first]
     let r be (A)ring;
     let f be A->B;
@@ -5553,13 +5649,17 @@ let SUBFIELD_OF_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by REWRITE_TAC [subfield_of], sufficient;
 |miz}));;
 
-let SUBFIELD_OF_MONOMORPHIC_PREIMAGE = Miz3_inline.prove_block
+let SUBFIELD_OF_MONOMORPHIC_PREIMAGE = Miz3_inline.prove
  (`!r r' (f:A->B) h.
         ring_monomorphism(r,r') f /\
         h subfield_of r' /\
         h SUBSET IMAGE f (ring_carrier r)
         ==> {x | x IN ring_carrier r /\ f x IN h} subfield_of r`,
-  ("@binding:Library/fieldtheory.ml:665:4:SUBFIELD_OF_MONOMORPHIC_PREIMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:665:4:SUBFIELD_OF_MONOMORPHIC_PREIMAGE:0", {miz|!(r:(A)ring) (r':(B)ring) f h. (ring_monomorphism (r,r') f /\
+h subfield_of r' /\
+h SUBSET IMAGE f (ring_carrier r)
+==> {x | x IN ring_carrier r /\ f x IN h} subfield_of r)
+proof
   now [first]
     let r' be (B)ring;
     let f be A->B;
@@ -6331,14 +6431,15 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let RING_SUB_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_SUB_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. ring_sub (subfield_generated r s) = ring_sub r`,
-  ("@binding:Library/fieldtheory.ml:738:4:RING_SUB_SUBFIELD_GENERATED:0", {miz|by REWRITE_TAC [FUN_EQ_THM; ring_sub; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:738:4:RING_SUB_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_sub (subfield_generated r s) = ring_sub r) by REWRITE_TAC [FUN_EQ_THM; ring_sub; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_POW_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_POW_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. ring_pow (subfield_generated r s) = ring_pow r`,
-  ("@binding:Library/fieldtheory.ml:742:4:RING_POW_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:742:4:RING_POW_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_pow (subfield_generated r s) = ring_pow r)
+proof
   let r be (A)ring;
   let s be A->bool;
   forall x x'. ring_pow (subfield_generated r s) x x' = ring_pow r x x' [sufficient]
@@ -6354,9 +6455,10 @@ let RING_POW_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [FUN_EQ_THM], sufficient;
 |miz}));;
 
-let RING_OF_NUM_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_OF_NUM_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. ring_of_num (subfield_generated r s) = ring_of_num r`,
-  ("@binding:Library/fieldtheory.ml:747:4:RING_OF_NUM_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:747:4:RING_OF_NUM_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_of_num (subfield_generated r s) = ring_of_num r)
+proof
   let r be (A)ring;
   let s be A->bool;
   ring_of_num (subfield_generated r s) 0 = ring_of_num r 0 [base] by ASM_REWRITE_TAC [ring_of_num; SUBFIELD_GENERATED];
@@ -6369,18 +6471,20 @@ let RING_OF_NUM_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by GEN_REWRITE_TAC I [FUN_EQ_THM], sufficient;
 |miz}));;
 
-let RING_OF_INT_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_OF_INT_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. ring_of_int (subfield_generated r s) = ring_of_int r`,
-  ("@binding:Library/fieldtheory.ml:752:4:RING_OF_INT_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:752:4:RING_OF_INT_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_of_int (subfield_generated r s) = ring_of_int r)
+proof
   let r be (A)ring;
   let s be A->bool;
   forall x. ring_of_int (subfield_generated r s) x = ring_of_int r x [sufficient] by REWRITE_TAC [ring_of_int; RING_OF_NUM_SUBFIELD_GENERATED; SUBFIELD_GENERATED];
 qed by GEN_REWRITE_TAC I [FUN_EQ_THM], sufficient;
 |miz}));;
 
-let RING_CHAR_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_CHAR_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s:A->bool. ring_char(subfield_generated r s) = ring_char r`,
-  ("@binding:Library/fieldtheory.ml:758:4:RING_CHAR_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:758:4:RING_CHAR_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_char (subfield_generated r s) = ring_char r)
+proof
   forall (r :(A)ring) s n.
       ring_of_num (subfield_generated (r :(A)ring) s) n =
       ring_0 (subfield_generated (r :(A)ring) s) <=>
@@ -6388,53 +6492,63 @@ let RING_CHAR_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [RING_CHAR_UNIQUE], sufficient;
 |miz}));;
 
-let RING_0_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_0_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r (s:A->bool). ring_0 r IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:764:4:RING_0_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_0; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:764:4:RING_0_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_0 r IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_0; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_1_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_1_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r (s:A->bool). ring_1 r IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:768:4:RING_1_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_1; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:768:4:RING_1_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s. (ring_1 r IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_1; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_NEG_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_NEG_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x:A.
         x IN ring_carrier (subfield_generated r s)
         ==> ring_neg r x IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:772:4:RING_NEG_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_NEG; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:772:4:RING_NEG_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x. (x IN ring_carrier (subfield_generated r s)
+==> ring_neg r x IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_NEG; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_ADD_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_ADD_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x y:A.
         x IN ring_carrier (subfield_generated r s) /\
         y IN ring_carrier (subfield_generated r s)
         ==> ring_add r x y IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:778:4:RING_ADD_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_ADD; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:778:4:RING_ADD_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x y. (x IN ring_carrier (subfield_generated r s) /\
+y IN ring_carrier (subfield_generated r s)
+==> ring_add r x y IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_ADD; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_MUL_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_MUL_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x y:A.
         x IN ring_carrier (subfield_generated r s) /\
         y IN ring_carrier (subfield_generated r s)
         ==> ring_mul r x y IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:785:4:RING_MUL_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_MUL; SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:785:4:RING_MUL_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x y. (x IN ring_carrier (subfield_generated r s) /\
+y IN ring_carrier (subfield_generated r s)
+==> ring_mul r x y IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_MUL; SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_POW_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_POW_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s (x:A) n.
         x IN ring_carrier (subfield_generated r s)
         ==> ring_pow r x n IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:792:4:RING_POW_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC [RING_POW; RING_POW_SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:792:4:RING_POW_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x n. (x IN ring_carrier (subfield_generated r s)
+==> ring_pow r x n IN ring_carrier (subfield_generated r s)) by MESON_TAC [RING_POW; RING_POW_SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_INV_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_INV_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x:A.
         field(subfield_generated r s) /\
         x IN ring_carrier(subfield_generated r s) /\
         ~(x = ring_0 r)
         ==> ring_inv (subfield_generated r s) x = ring_inv r x`,
-  ("@binding:Library/fieldtheory.ml:798:4:RING_INV_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:798:4:RING_INV_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x. (field (subfield_generated r s) /\
+x IN ring_carrier (subfield_generated r s) /\
+~(x = ring_0 r)
+==> ring_inv (subfield_generated r s) x = ring_inv r x)
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -6450,25 +6564,30 @@ let RING_INV_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let RING_INV_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_INV_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x:A.
         field(subfield_generated r s) /\
         x IN ring_carrier(subfield_generated r s)
         ==> ring_inv r x IN ring_carrier(subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:809:4:RING_INV_IN_SUBFIELD_GENERATED:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:809:4:RING_INV_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x. (field (subfield_generated r s) /\
+x IN ring_carrier (subfield_generated r s)
+==> ring_inv r x IN ring_carrier (subfield_generated r s)) by MESON_TAC
   [RING_INV_0;
   RING_0_IN_SUBFIELD_GENERATED;
   RING_INV;
   RING_INV_SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_DIV_IN_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_DIV_IN_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s x y:A.
         field(subfield_generated r s) /\
         x IN ring_carrier (subfield_generated r s) /\
         y IN ring_carrier (subfield_generated r s)
         ==> ring_div r x y IN ring_carrier (subfield_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:817:4:RING_DIV_IN_SUBFIELD_GENERATED:0", {miz|by SIMP_TAC
+  ("@binding:Library/fieldtheory.ml:817:4:RING_DIV_IN_SUBFIELD_GENERATED:0", {miz|!(r:(A)ring) s x y. (field (subfield_generated r s) /\
+x IN ring_carrier (subfield_generated r s) /\
+y IN ring_carrier (subfield_generated r s)
+==> ring_div r x y IN ring_carrier (subfield_generated r s)) by SIMP_TAC
   [ring_div; RING_MUL_IN_SUBFIELD_GENERATED; RING_INV_IN_SUBFIELD_GENERATED];
 |miz}));;
 
@@ -7989,9 +8108,10 @@ qed
         "(!k. field k ==> P k) /\\ ((!k. field k ==> P k) ==> !r. P r)\n    ==> !r. P r"))),43;
 |miz}));;
 
-let POLY_CONST_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let POLY_CONST_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!r s. poly_const (subfield_generated r s):A->(V->num)->A = poly_const r`,
-  ("@binding:Library/fieldtheory.ml:865:4:POLY_CONST_SUBFIELD_GENERATED:0", {miz|by REWRITE_TAC [FUN_EQ_THM; poly_const; CONJUNCT2 SUBFIELD_GENERATED];
+  ("@binding:Library/fieldtheory.ml:865:4:POLY_CONST_SUBFIELD_GENERATED:0", {miz|!r s. ((poly_const :(A)ring->A->(V->num)->A) (subfield_generated r s) =
+(poly_const :(A)ring->A->(V->num)->A) r) by REWRITE_TAC [FUN_EQ_THM; poly_const; CONJUNCT2 SUBFIELD_GENERATED];
 |miz}));;
 
 let POLY_SUBFIELD_GENERATED_CLAUSES = Miz3_inline.prove
@@ -8047,13 +8167,18 @@ let POLY_SUBFIELD_GENERATED_CLAUSES = Miz3_inline.prove
      ring_sub (poly_ring (r :(A)ring) (v :V->bool))) by (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN REWRITE_TAC [POLY_SUBRING_GENERATED_CLAUSES]);
 |miz}));;
 
-let FIELD_SUBFIELD_GENERATED_UNITS = Miz3_inline.prove_block
+let FIELD_SUBFIELD_GENERATED_UNITS = Miz3_inline.prove
  (`!r s:A->bool.
         field(subfield_generated r s) <=>
         ~(trivial_ring r) /\
         !x. x IN ring_carrier(subring_generated r s) /\ ~(x = ring_0 r)
             ==> ring_unit r x`,
-  ("@binding:Library/fieldtheory.ml:893:4:FIELD_SUBFIELD_GENERATED_UNITS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:893:4:FIELD_SUBFIELD_GENERATED_UNITS:0", {miz|!(r:(A)ring) s. (field (subfield_generated r s) <=>
+~trivial_ring r /\
+(forall x.
+     x IN ring_carrier (subring_generated r s) /\ ~(x = ring_0 r)
+     ==> ring_unit r x))
+proof
   let r be (A)ring;
   let s be A->bool;
   now [forward]
@@ -8201,7 +8326,7 @@ let FIELD_SUBFIELD_GENERATED_UNITS = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove
  (`!r s:A->bool.
         ~(trivial_ring r) /\
         (!x. x IN ring_carrier(subring_generated r s) /\ ~(x = ring_0 r)
@@ -8212,7 +8337,16 @@ let SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
                x IN ring_carrier(subring_generated r s) /\
                y IN ring_carrier(subring_generated r s) /\
                ~(y = ring_0 r) }`,
-  ("@binding:Library/fieldtheory.ml:928:4:SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:928:4:SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0", {miz|!(r:(A)ring) s. (~trivial_ring r /\
+(forall x.
+     x IN ring_carrier (subring_generated r s) /\ ~(x = ring_0 r)
+     ==> ring_unit r x)
+==> subfield_generated r s =
+    subring_generated r
+    {ring_div r x y | x,y | x IN ring_carrier (subring_generated r s) /\
+                            y IN ring_carrier (subring_generated r s) /\
+                            ~(y = ring_0 r)})
+proof
   let r be (A)ring;
   let s be A->bool;
   forall s.
@@ -8475,7 +8609,7 @@ let SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [SUBFIELD_GENERATED_RESTRICT], sufficient;
 |miz}));;
 
-let RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
+let RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove
  (`!r s:A->bool.
         ~(trivial_ring r) /\
         (!x. x IN ring_carrier(subring_generated r s) /\ ~(x = ring_0 r)
@@ -8485,7 +8619,15 @@ let RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
                x IN ring_carrier(subring_generated r s) /\
                y IN ring_carrier(subring_generated r s) /\
                ~(y = ring_0 r) }`,
-  ("@binding:Library/fieldtheory.ml:966:4:RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:966:4:RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS:0", {miz|!(r:(A)ring) s. (~trivial_ring r /\
+(forall x.
+     x IN ring_carrier (subring_generated r s) /\ ~(x = ring_0 r)
+     ==> ring_unit r x)
+==> ring_carrier (subfield_generated r s) =
+    {ring_div r x y | x,y | x IN ring_carrier (subring_generated r s) /\
+                            y IN ring_carrier (subring_generated r s) /\
+                            ~(y = ring_0 r)})
+proof
   forall (r :(A)ring) s.
       ~trivial_ring (r :(A)ring) /\
       (forall x.
@@ -8535,7 +8677,7 @@ let RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [SUBFIELD_GENERATED_SUBRING_QUOTIENTS], sufficient;
 |miz}));;
 
-let SUBFIELD_GENERATED_QUOTIENTS = Miz3_inline.prove_block
+let SUBFIELD_GENERATED_QUOTIENTS = Miz3_inline.prove
  (`!r s x:A.
         field(subfield_generated r s) /\
         x IN ring_carrier (subfield_generated r s)
@@ -8543,7 +8685,14 @@ let SUBFIELD_GENERATED_QUOTIENTS = Miz3_inline.prove_block
                   b IN ring_carrier(subring_generated r s) /\
                   ~(b = ring_0 r) /\
                   ring_div r a b = x`,
-  ("@binding:Library/fieldtheory.ml:981:4:SUBFIELD_GENERATED_QUOTIENTS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:981:4:SUBFIELD_GENERATED_QUOTIENTS:0", {miz|!(r:(A)ring) s x. (field (subfield_generated r s) /\
+x IN ring_carrier (subfield_generated r s)
+==> (exists a b.
+         a IN ring_carrier (subring_generated r s) /\
+         b IN ring_carrier (subring_generated r s) /\
+         ~(b = ring_0 r) /\
+         ring_div r a b = x))
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -8574,7 +8723,7 @@ let SUBFIELD_GENERATED_QUOTIENTS = Miz3_inline.prove_block
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
+let FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove
  (`!r s d:A->bool.
       field(subfield_generated r s) /\
       FINITE d /\
@@ -8583,7 +8732,17 @@ let FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
               ~(c = ring_0 r) /\
               !x. x IN d
                   ==> ring_mul r c x IN ring_carrier(subring_generated r s)`,
-  ("@binding:Library/fieldtheory.ml:995:4:FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:995:4:FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR:0", {miz|!(r:(A)ring) s d. (field (subfield_generated r s) /\
+FINITE d /\
+d SUBSET ring_carrier (subfield_generated r s)
+==> (exists c.
+         c IN ring_carrier (subring_generated r s) /\
+         ~(c = ring_0 r) /\
+         (forall x.
+              x IN d
+              ==> ring_mul r c x IN
+                  ring_carrier (subring_generated r s))))
+proof
   forall (r :(A)ring) s d.
       field (r :(A)ring) /\
       FINITE d /\
@@ -8980,7 +9139,7 @@ let FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
 qed by MATCH_MP_TAC, sufficient, fact2;
 |miz}));;
 
-let POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
+let POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove
  (`!r s v (p:(V->num)->A).
         field (subfield_generated r s) /\
         p IN ring_carrier(poly_ring (subfield_generated r s) v)
@@ -8988,7 +9147,14 @@ let POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
                 ~(d = ring_0 r) /\
                 poly_mul r (poly_const r d) p IN
                 ring_carrier(poly_ring (subring_generated r s) v)`,
-  ("@binding:Library/fieldtheory.ml:1054:4:POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1054:4:POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR:0", {miz|!(r:(A)ring) s (v:V->bool) p. (field (subfield_generated r s) /\
+p IN ring_carrier (poly_ring (subfield_generated r s) v)
+==> (exists d.
+         d IN ring_carrier (subring_generated r s) /\
+         ~(d = ring_0 r) /\
+         poly_mul r (poly_const r d) p IN
+         ring_carrier (poly_ring (subring_generated r s) v)))
+proof
   forall r s v (p :(V->num)->A).
       field (subfield_generated r s) /\
       (((forall m.
@@ -9536,13 +9702,18 @@ let POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let IN_SUBFIELD_GENERATED_FINITARY = Miz3_inline.prove_block
+let IN_SUBFIELD_GENERATED_FINITARY = Miz3_inline.prove
  (`!r s x:A.
         x IN ring_carrier(subfield_generated r s)
         ==> ?t. FINITE t /\
                 t SUBSET s /\
                 x IN ring_carrier(subfield_generated r t)`,
-  ("@binding:Library/fieldtheory.ml:1104:4:IN_SUBFIELD_GENERATED_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1104:4:IN_SUBFIELD_GENERATED_FINITARY:0", {miz|!(r:(A)ring) s x. (x IN ring_carrier (subfield_generated r s)
+==> (exists t.
+         FINITE t /\
+         t SUBSET s /\
+         x IN ring_carrier (subfield_generated r t)))
+proof
   let r be (A)ring;
   let s be A->bool;
   let x be A;
@@ -9770,11 +9941,13 @@ let IN_SUBFIELD_GENERATED_FINITARY = Miz3_inline.prove_block
 end;
 |miz}));;
 
-let PRIME_SUBFIELD_MINIMAL = Miz3_inline.prove_block
+let PRIME_SUBFIELD_MINIMAL = Miz3_inline.prove
  (`!k s:A->bool.
         s subfield_of k
         ==> ring_carrier(subfield_generated k {ring_0 k}) SUBSET s`,
-  ("@binding:Library/fieldtheory.ml:1155:4:PRIME_SUBFIELD_MINIMAL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1155:4:PRIME_SUBFIELD_MINIMAL:0", {miz|!(k:(A)ring) s. (s subfield_of k
+==> ring_carrier (subfield_generated k {ring_0 k}) SUBSET s)
+proof
   let k be (A)ring;
   let s be A->bool;
   assume s subfield_of k [hyp];
@@ -9782,12 +9955,15 @@ let PRIME_SUBFIELD_MINIMAL = Miz3_inline.prove_block
 qed by MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL, sufficient;
 |miz}));;
 
-let PRIME_SUBFIELD_EQ_SUBRING = Miz3_inline.prove_block
+let PRIME_SUBFIELD_EQ_SUBRING = Miz3_inline.prove
  (`!k:A ring.
         prime(ring_char k)
         ==> ring_carrier(subfield_generated k {ring_0 k}) =
             {ring_of_int k n | n IN (:int)}`,
-  ("@binding:Library/fieldtheory.ml:1162:4:PRIME_SUBFIELD_EQ_SUBRING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1162:4:PRIME_SUBFIELD_EQ_SUBRING:0", {miz|!(k:(A)ring). (prime (ring_char k)
+==> ring_carrier (subfield_generated k {ring_0 k}) =
+    {ring_of_int k n | n IN (:int)})
+proof
   forall (k :(A)ring).
       field (subring_generated (k :(A)ring) {ring_0 (k :(A)ring)})
       ==> ring_carrier
@@ -9800,12 +9976,14 @@ qed by REWRITE_TAC
   SUBRING_GENERATED_BY_SUBRING_GENERATED], sufficient;
 |miz}));;
 
-let FROBENIUS_FIXED_FIELD = Miz3_inline.prove_block
+let FROBENIUS_FIXED_FIELD = Miz3_inline.prove
  (`!k:A ring.
         field k /\ prime(ring_char k)
         ==> { x | x IN ring_carrier k /\ ring_pow k x (ring_char k) = x} =
             ring_carrier(subfield_generated k {ring_0 k})`,
-  ("@binding:Library/fieldtheory.ml:1171:4:FROBENIUS_FIXED_FIELD:0", {miz|by SIMP_TAC
+  ("@binding:Library/fieldtheory.ml:1171:4:FROBENIUS_FIXED_FIELD:0", {miz|!(k:(A)ring). (field k /\ prime (ring_char k)
+==> {x | x IN ring_carrier k /\ ring_pow k x (ring_char k) = x} =
+    ring_carrier (subfield_generated k {ring_0 k})) by SIMP_TAC
   [PRIME_SUBFIELD_EQ_SUBRING; FROBENIUS_FIXED; FIELD_IMP_INTEGRAL_DOMAIN];
 |miz}));;
 
@@ -9818,21 +9996,22 @@ let field_extension = new_definition
  `field_extension (k,l) (h:A->B) <=>
         field k /\ field l /\ ring_monomorphism(k,l) h`;;
 
-let FIELD_EXTENSION_IMP_MONOMORPHISM = Miz3_inline.prove_block
+let FIELD_EXTENSION_IMP_MONOMORPHISM = Miz3_inline.prove
  (`!(h:A->B) k l. field_extension (k,l) h ==> ring_monomorphism(k,l) h`,
-  ("@binding:Library/fieldtheory.ml:1188:4:FIELD_EXTENSION_IMP_MONOMORPHISM:0", {miz|by SIMP_TAC [field_extension];
+  ("@binding:Library/fieldtheory.ml:1188:4:FIELD_EXTENSION_IMP_MONOMORPHISM:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> ring_monomorphism (k,l) h) by SIMP_TAC [field_extension];
 |miz}));;
 
-let FIELD_EXTENSION_IMP_HOMOMORPHISM = Miz3_inline.prove_block
+let FIELD_EXTENSION_IMP_HOMOMORPHISM = Miz3_inline.prove
  (`!(h:A->B) k l. field_extension (k,l) h ==> ring_homomorphism(k,l) h`,
-  ("@binding:Library/fieldtheory.ml:1192:4:FIELD_EXTENSION_IMP_HOMOMORPHISM:0", {miz|by SIMP_TAC [field_extension; ring_monomorphism];
+  ("@binding:Library/fieldtheory.ml:1192:4:FIELD_EXTENSION_IMP_HOMOMORPHISM:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> ring_homomorphism (k,l) h) by SIMP_TAC [field_extension; ring_monomorphism];
 |miz}));;
 
-let FIELD_EXTENSION_IMP_SUBSET = Miz3_inline.prove_block
+let FIELD_EXTENSION_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> IMAGE h (ring_carrier k) SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1196:4:FIELD_EXTENSION_IMP_SUBSET:0", {miz|by MESON_TAC [FIELD_EXTENSION_IMP_HOMOMORPHISM; ring_homomorphism];
+  ("@binding:Library/fieldtheory.ml:1196:4:FIELD_EXTENSION_IMP_SUBSET:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> IMAGE h (ring_carrier k) SUBSET ring_carrier l) by MESON_TAC [FIELD_EXTENSION_IMP_HOMOMORPHISM; ring_homomorphism];
 |miz}));;
 
 let FIELD_EXTENSION_CARRIER = Miz3_inline.prove
@@ -9843,11 +10022,13 @@ let FIELD_EXTENSION_CARRIER = Miz3_inline.prove
 ==> h x IN ring_carrier l) by (REWRITE_TAC [field_extension; ring_monomorphism; ring_homomorphism] THEN SET_TAC []);
 |miz}));;
 
-let FIELD_EXTENSION_FROM_SUBRING_GENERATED = Miz3_inline.prove_block
+let FIELD_EXTENSION_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h /\ field(subring_generated k s)
         ==> field_extension(subring_generated k s,l) h`,
-  ("@binding:Library/fieldtheory.ml:1209:4:FIELD_EXTENSION_FROM_SUBRING_GENERATED:0", {miz|by SIMP_TAC [field_extension; RING_MONOMORPHISM_FROM_SUBRING_GENERATED];
+  ("@binding:Library/fieldtheory.ml:1209:4:FIELD_EXTENSION_FROM_SUBRING_GENERATED:0", {miz|parameter s be A->bool;
+!(h:A->B) k l. (field_extension (k,l) h /\ field (subring_generated k s)
+==> field_extension (subring_generated k s,l) h) by SIMP_TAC [field_extension; RING_MONOMORPHISM_FROM_SUBRING_GENERATED];
 |miz}));;
 
 let FIELD_EXTENSION_EQ = Miz3_inline.prove
@@ -9860,9 +10041,9 @@ let FIELD_EXTENSION_EQ = Miz3_inline.prove
 ==> field_extension (k,l) f') by (REWRITE_TAC [field_extension] THEN MESON_TAC [RING_MONOMORPHISM_EQ]);
 |miz}));;
 
-let FIELD_EXTENSION_REFL = Miz3_inline.prove_block
+let FIELD_EXTENSION_REFL = Miz3_inline.prove
  (`!k:A ring. field_extension (k,k) I <=> field k`,
-  ("@binding:Library/fieldtheory.ml:1222:4:FIELD_EXTENSION_REFL:0", {miz|by REWRITE_TAC [field_extension; RING_MONOMORPHISM_I];
+  ("@binding:Library/fieldtheory.ml:1222:4:FIELD_EXTENSION_REFL:0", {miz|!(k:(A)ring). (field_extension (k,k) I <=> field k) by REWRITE_TAC [field_extension; RING_MONOMORPHISM_I];
 |miz}));;
 
 let FIELD_EXTENSION_TRANS = Miz3_inline.prove
@@ -9873,11 +10054,13 @@ let FIELD_EXTENSION_TRANS = Miz3_inline.prove
 ==> field_extension (k,m) (g o f)) by (SIMP_TAC [field_extension] THEN MESON_TAC [RING_MONOMORPHISM_COMPOSE]);
 |miz}));;
 
-let FIELD_EXTENSION_TRANS_I = Miz3_inline.prove_block
+let FIELD_EXTENSION_TRANS_I = Miz3_inline.prove
  (`!(k:A ring) l m.
      field_extension (k,l) I /\ field_extension (l,m) I
      ==> field_extension (k,m) I`,
-  ("@binding:Library/fieldtheory.ml:1232:4:FIELD_EXTENSION_TRANS_I:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1232:4:FIELD_EXTENSION_TRANS_I:0", {miz|!(k:(A)ring) l m. (field_extension (k,l) I /\ field_extension (l,m) I
+==> field_extension (k,m) I)
+proof
   let k l m be (A)ring;
   field_extension (k,m) (I o I) ==> field_extension (k,m) I [sufficient] by REWRITE_TAC [I_O_ID];
 qed by DISCH_THEN ((o) MP_TAC (MATCH_MP FIELD_EXTENSION_TRANS)), sufficient;
@@ -9894,11 +10077,13 @@ let FIELD_EXTENSION_ISOMORPHISM = Miz3_inline.prove
   RING_ISOMORPHISM_IMP_MONOMORPHISM]);
 |miz}));;
 
-let FIELD_EXTENSION_SUBRING_GENERATED = Miz3_inline.prove_block
+let FIELD_EXTENSION_SUBRING_GENERATED = Miz3_inline.prove
  (`!(l:A ring) k.
         field_extension(subring_generated l k,l) I <=>
         field l /\ ring_carrier(subring_generated l k) subfield_of l`,
-  ("@binding:Library/fieldtheory.ml:1247:4:FIELD_EXTENSION_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1247:4:FIELD_EXTENSION_SUBRING_GENERATED:0", {miz|!(l:(A)ring) k. (field_extension (subring_generated l k,l) I <=>
+field l /\ ring_carrier (subring_generated l k) subfield_of l)
+proof
   forall (l :(A)ring) k.
       field (subring_generated (l :(A)ring) k) /\ field (l :(A)ring) <=>
       field (l :(A)ring) /\
@@ -9938,24 +10123,30 @@ IMAGE h (ring_carrier k) SUBSET s
 ==> field_extension (k,subring_generated l s) h) by (REWRITE_TAC [field_extension; subfield_of] THEN SIMP_TAC [RING_MONOMORPHISM_INTO_SUBRING]);
 |miz}));;
 
-let FIELD_EXTENSION_INTO_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let FIELD_EXTENSION_INTO_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension(k,l) h /\
         s subfield_of l /\
         IMAGE h (ring_carrier k) SUBSET s
         ==> field_extension(k,subfield_generated l s) h`,
-  ("@binding:Library/fieldtheory.ml:1266:4:FIELD_EXTENSION_INTO_SUBFIELD_GENERATED:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:1266:4:FIELD_EXTENSION_INTO_SUBFIELD_GENERATED:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h /\
+s subfield_of l /\
+IMAGE h (ring_carrier k) SUBSET s
+==> field_extension (k,subfield_generated l s) h) by MESON_TAC
   [SUBRING_EQ_SUBFIELD_GENERATED;
   subfield_of;
   FIELD_EXTENSION_INTO_SUBRING_GENERATED];
 |miz}));;
 
-let KRONECKER_FIELD_EXTENSION = Miz3_inline.prove_block
+let KRONECKER_FIELD_EXTENSION = Miz3_inline.prove
  (`!(k:A ring) j.
         field k /\ maximal_ideal (poly_ring k (:1)) j
         ==> field_extension (k,quotient_ring (poly_ring k (:1)) j)
                             (ring_coset (poly_ring k (:1)) j o poly_const k)`,
-  ("@binding:Library/fieldtheory.ml:1275:4:KRONECKER_FIELD_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1275:4:KRONECKER_FIELD_EXTENSION:0", {miz|!(k:(A)ring) j. (field k /\ maximal_ideal (poly_ring k (:1)) j
+==> field_extension (k,quotient_ring (poly_ring k (:1)) j)
+    (ring_coset (poly_ring k (:1)) j o poly_const k))
+proof
   let k be (A)ring;
   let j be ((1->num)->A)->bool;
   assume field k /\ maximal_ideal (poly_ring k (:1)) j [hyp];
@@ -10030,7 +10221,7 @@ let KRONECKER_FIELD_EXTENSION = Miz3_inline.prove_block
 qed by ASM_REWRITE_TAC [field_extension], part, part2, sufficient;
 |miz}));;
 
-let KRONECKER_SIMPLE_FIELD_EXTENSION = Miz3_inline.prove_block
+let KRONECKER_SIMPLE_FIELD_EXTENSION = Miz3_inline.prove
  (`!(k:A ring) p.
       field k /\
       p IN ring_carrier(poly_ring k (:1)) /\ ~(poly_deg k p = 0) /\
@@ -10041,7 +10232,20 @@ let KRONECKER_SIMPLE_FIELD_EXTENSION = Miz3_inline.prove_block
                 ~(z IN IMAGE h (ring_carrier k)) /\
                 subring_generated l (z INSERT IMAGE h (ring_carrier k)) = l /\
                 poly_eval l (h o p) z = ring_0 l`,
-  ("@binding:Library/fieldtheory.ml:1298:4:KRONECKER_SIMPLE_FIELD_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1298:4:KRONECKER_SIMPLE_FIELD_EXTENSION:0", {miz|!(k:(A)ring) p. (field k /\
+p IN ring_carrier (poly_ring k (:1)) /\
+~(poly_deg k p = 0) /\
+~(exists x. x IN ring_carrier k /\ poly_eval k p x = ring_0 k)
+==> (exists (l :(((1->num)->A)->bool)ring) h z.
+         field_extension (k,(l :(((1->num)->A)->bool)ring)) h /\
+         z IN ring_carrier (l :(((1->num)->A)->bool)ring) /\
+         ~(z IN IMAGE h (ring_carrier k)) /\
+         subring_generated (l :(((1->num)->A)->bool)ring)
+         (z INSERT IMAGE h (ring_carrier k)) =
+         (l :(((1->num)->A)->bool)ring) /\
+         poly_eval (l :(((1->num)->A)->bool)ring) (h o p) z =
+         ring_0 (l :(((1->num)->A)->bool)ring)))
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   assume field k /\
@@ -10405,13 +10609,18 @@ qed by MP_TAC
      UFD_PRIME_FACTOR_EXISTS), part, part2, part3, part4, sufficient;
 |miz}));;
 
-let COPRIME_POLY_NO_COMMON_ROOT = Miz3_inline.prove_block
+let COPRIME_POLY_NO_COMMON_ROOT = Miz3_inline.prove
  (`!(k:A ring) (l:B ring) (h:A->B) p q.
         field_extension(k,l) h /\ ring_coprime(poly_ring k (:1)) (p, q)
         ==> ~(?x. x IN ring_carrier l /\
                   poly_eval l (h o p) x = ring_0 l /\
                   poly_eval l (h o q) x = ring_0 l)`,
-  ("@binding:Library/fieldtheory.ml:1393:4:COPRIME_POLY_NO_COMMON_ROOT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1393:4:COPRIME_POLY_NO_COMMON_ROOT:0", {miz|!(k:(A)ring) (l:(B)ring) h p q. (field_extension (k,l) h /\ ring_coprime (poly_ring k (:1)) (p,q)
+==> ~(exists x.
+          x IN ring_carrier l /\
+          poly_eval l (h o p) x = ring_0 l /\
+          poly_eval l (h o q) x = ring_0 l))
+proof
   forall (k :(A)ring) (l :(B)ring) h p q.
       (field (k :(A)ring) /\
        field (l :(B)ring) /\
@@ -10471,14 +10680,19 @@ let COPRIME_POLY_NO_COMMON_ROOT = Miz3_inline.prove_block
 qed by REWRITE_TAC [field_extension], sufficient;
 |miz}));;
 
-let COPRIME_POLY_NO_COMMON_ROOT_I = Miz3_inline.prove_block
+let COPRIME_POLY_NO_COMMON_ROOT_I = Miz3_inline.prove
  (`!(k:A ring) (E:A ring) p q.
         field_extension(k,E) I /\
         ring_coprime(poly_ring k (:1)) (p, q)
         ==> ~(?x. x IN ring_carrier E /\
                   poly_eval E p x = ring_0 E /\
                   poly_eval E q x = ring_0 E)`,
-  ("@binding:Library/fieldtheory.ml:1411:4:COPRIME_POLY_NO_COMMON_ROOT_I:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1411:4:COPRIME_POLY_NO_COMMON_ROOT_I:0", {miz|!(k:(A)ring) E p q. (field_extension (k,E) I /\ ring_coprime (poly_ring k (:1)) (p,q)
+==> ~(exists x.
+          x IN ring_carrier E /\
+          poly_eval E p x = ring_0 E /\
+          poly_eval E q x = ring_0 E))
+proof
   now [sufficient]
     let x be A;
     let p q be (1->num)->A;
@@ -10667,9 +10881,10 @@ let [RING_SPAN_0; RING_SPAN_INC; RING_SPAN_ADD; RING_SPAN_MUL] =
         (s:B->bool) [1] by exec_tactic "ACCEPT_TAC (List.nth (CONJUNCTS (REWRITE_RULE [FORALL_AND_THM] ring_span_RULES)) 3)";
 |miz})];;
 
-let RING_SPAN_SUBSET = Miz3_inline.prove_block
+let RING_SPAN_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_span (k,l) h s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1446:4:RING_SPAN_SUBSET:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1446:4:RING_SPAN_SUBSET:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h s SUBSET ring_carrier l)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10688,26 +10903,27 @@ let RING_SPAN_SUBSET = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBSET], sufficient;
 |miz}));;
 
-let RING_SPAN_SUPERSET_GEN = Miz3_inline.prove_block
+let RING_SPAN_SUPERSET_GEN = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_carrier l INTER s SUBSET ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1452:4:RING_SPAN_SUPERSET_GEN:0", {miz|by SET_TAC [RING_SPAN_INC];
+  ("@binding:Library/fieldtheory.ml:1452:4:RING_SPAN_SUPERSET_GEN:0", {miz|!(h:A->B) k l s. (ring_carrier l INTER s SUBSET ring_span (k,l) h s) by SET_TAC [RING_SPAN_INC];
 |miz}));;
 
-let RING_SPAN_SUPERSET = Miz3_inline.prove_block
+let RING_SPAN_SUPERSET = Miz3_inline.prove
  (`!(h:A->B) k l s.
         s SUBSET ring_carrier l ==> s SUBSET ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1456:4:RING_SPAN_SUPERSET:0", {miz|by SET_TAC [RING_SPAN_SUPERSET_GEN];
+  ("@binding:Library/fieldtheory.ml:1456:4:RING_SPAN_SUPERSET:0", {miz|!(h:A->B) k l s. (s SUBSET ring_carrier l ==> s SUBSET ring_span (k,l) h s) by SET_TAC [RING_SPAN_SUPERSET_GEN];
 |miz}));;
 
-let RING_SPAN_SUPERSET_EQ = Miz3_inline.prove_block
+let RING_SPAN_SUPERSET_EQ = Miz3_inline.prove
  (`!(h:A->B) k l s. s SUBSET ring_span (k,l) h s <=> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1461:4:RING_SPAN_SUPERSET_EQ:0", {miz|by SET_TAC [RING_SPAN_INC; RING_SPAN_SUBSET];
+  ("@binding:Library/fieldtheory.ml:1461:4:RING_SPAN_SUPERSET_EQ:0", {miz|!(h:A->B) k l s. (s SUBSET ring_span (k,l) h s <=> s SUBSET ring_carrier l) by SET_TAC [RING_SPAN_INC; RING_SPAN_SUBSET];
 |miz}));;
 
-let RING_SPAN_MONO = Miz3_inline.prove_block
+let RING_SPAN_MONO = Miz3_inline.prove
  (`!(h:A->B) k l s t.
         s SUBSET t ==> ring_span (k,l) h s SUBSET ring_span (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:1465:4:RING_SPAN_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1465:4:RING_SPAN_MONO:0", {miz|!(h:A->B) k l s t. (s SUBSET t ==> ring_span (k,l) h s SUBSET ring_span (k,l) h t)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10727,11 +10943,13 @@ let RING_SPAN_MONO = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBSET], sufficient;
 |miz}));;
 
-let SUBSET_RING_SPAN = Miz3_inline.prove_block
+let SUBSET_RING_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s t.
         ring_span (k,l) h s SUBSET ring_span (k,l) h t <=>
         ring_carrier l INTER s SUBSET ring_span (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:1473:4:SUBSET_RING_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1473:4:SUBSET_RING_SPAN:0", {miz|!(h:A->B) k l s t. (ring_span (k,l) h s SUBSET ring_span (k,l) h t <=>
+ring_carrier l INTER s SUBSET ring_span (k,l) h t)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10760,10 +10978,11 @@ let SUBSET_RING_SPAN = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let RING_SPAN_RESTRICT = Miz3_inline.prove_block
+let RING_SPAN_RESTRICT = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_span (k,l) h s = ring_span (k,l) h (ring_carrier l INTER s)`,
-  ("@binding:Library/fieldtheory.ml:1482:4:RING_SPAN_RESTRICT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1482:4:RING_SPAN_RESTRICT:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h s = ring_span (k,l) h (ring_carrier l INTER s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10790,10 +11009,11 @@ let RING_SPAN_RESTRICT = Miz3_inline.prove_block
 qed by SIMP_TAC [GSYM SUBSET_ANTISYM_EQ; INTER_SUBSET; RING_SPAN_MONO], sufficient;
 |miz}));;
 
-let RING_SPAN_SPAN = Miz3_inline.prove_block
+let RING_SPAN_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_span (k,l) h (ring_span (k,l) h s) = ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1491:4:RING_SPAN_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1491:4:RING_SPAN_SPAN:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h (ring_span (k,l) h s) = ring_span (k,l) h s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10808,11 +11028,13 @@ let RING_SPAN_SPAN = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ], sufficient;
 |miz}));;
 
-let RING_SPAN_FINITARY = Miz3_inline.prove_block
+let RING_SPAN_FINITARY = Miz3_inline.prove
  (`!(h:A->B) k l s a.
         a IN ring_span (k,l) h s
         ==> ?t. FINITE t /\ t SUBSET s /\ a IN ring_span (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:1498:4:RING_SPAN_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1498:4:RING_SPAN_FINITARY:0", {miz|!(h:A->B) k l s a. (a IN ring_span (k,l) h s
+==> (exists t. FINITE t /\ t SUBSET s /\ a IN ring_span (k,l) h t))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -10896,20 +11118,21 @@ let RING_SPAN_FINITARY = Miz3_inline.prove_block
 qed by MATCH_MP_TAC ring_span_INDUCT, sufficient;
 |miz}));;
 
-let RING_SPAN_NONEMPTY = Miz3_inline.prove_block
+let RING_SPAN_NONEMPTY = Miz3_inline.prove
  (`!(h:A->B) k l s. ~(ring_span (k,l) h s = {})`,
-  ("@binding:Library/fieldtheory.ml:1516:4:RING_SPAN_NONEMPTY:0", {miz|by MESON_TAC [MEMBER_NOT_EMPTY; RING_SPAN_0];
+  ("@binding:Library/fieldtheory.ml:1516:4:RING_SPAN_NONEMPTY:0", {miz|!(h:A->B) k l s. (~(ring_span (k,l) h s = {})) by MESON_TAC [MEMBER_NOT_EMPTY; RING_SPAN_0];
 |miz}));;
 
-let RING_SPAN_SELF = Miz3_inline.prove_block
+let RING_SPAN_SELF = Miz3_inline.prove
  (`!(h:A->B) l k. ring_span (k,l) h (ring_carrier l) = ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1520:4:RING_SPAN_SELF:0", {miz|by MESON_TAC [RING_SPAN_SUPERSET; RING_SPAN_SUBSET; SUBSET_ANTISYM; SUBSET_REFL];
+  ("@binding:Library/fieldtheory.ml:1520:4:RING_SPAN_SELF:0", {miz|!(h:A->B) l k. (ring_span (k,l) h (ring_carrier l) = ring_carrier l) by MESON_TAC [RING_SPAN_SUPERSET; RING_SPAN_SUBSET; SUBSET_ANTISYM; SUBSET_REFL];
 |miz}));;
 
-let RING_SPAN_EMPTY = Miz3_inline.prove_block
+let RING_SPAN_EMPTY = Miz3_inline.prove
  (`!(h:A->B) k l.
         ring_homomorphism(k,l) h ==> ring_span (k,l) h {} = {ring_0 l}`,
-  ("@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1525:4:RING_SPAN_EMPTY:0", {miz|!(h:A->B) k l. (ring_homomorphism (k,l) h ==> ring_span (k,l) h {} = {ring_0 l})
+proof
   forall (h :A->B) k l.
       (forall x. x IN ring_carrier k ==> (h :A->B) x IN ring_carrier l) /\
       (h :A->B) (ring_0 k) = ring_0 l /\
@@ -10954,11 +11177,13 @@ let RING_SPAN_EMPTY = Miz3_inline.prove_block
 qed by REWRITE_TAC [ring_homomorphism; SUBSET; FORALL_IN_IMAGE], sufficient;
 |miz}));;
 
-let RING_SPAN_NEG = Miz3_inline.prove_block
+let RING_SPAN_NEG = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         ring_homomorphism(k,l) h /\ x IN ring_span (k,l) h s
         ==> ring_neg l x IN ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1535:4:RING_SPAN_NEG:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1535:4:RING_SPAN_NEG:0", {miz|!(h:A->B) k l s x. (ring_homomorphism (k,l) h /\ x IN ring_span (k,l) h s
+==> ring_neg l x IN ring_span (k,l) h s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -11001,19 +11226,24 @@ let RING_SPAN_NEG = Miz3_inline.prove_block
 qed by RULE_ASSUM_TAC (REWRITE_RULE [ring_homomorphism; SUBSET; FORALL_IN_IMAGE]), hyp, sufficient;
 |miz}));;
 
-let RING_SPAN_SUB = Miz3_inline.prove_block
+let RING_SPAN_SUB = Miz3_inline.prove
  (`!(h:A->B) k l s x y.
         ring_homomorphism(k,l) h /\
         x IN ring_span (k,l) h s /\ y IN ring_span (k,l) h s
         ==> ring_sub l x y IN ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1547:4:RING_SPAN_SUB:0", {miz|by MESON_TAC [ring_sub; RING_SPAN_NEG; RING_SPAN_ADD];
+  ("@binding:Library/fieldtheory.ml:1547:4:RING_SPAN_SUB:0", {miz|!(h:A->B) k l s x y. (ring_homomorphism (k,l) h /\
+x IN ring_span (k,l) h s /\
+y IN ring_span (k,l) h s
+==> ring_sub l x y IN ring_span (k,l) h s) by MESON_TAC [ring_sub; RING_SPAN_NEG; RING_SPAN_ADD];
 |miz}));;
 
-let RING_SPAN_SUM = Miz3_inline.prove_block
+let RING_SPAN_SUM = Miz3_inline.prove
  (`!(h:A->B) k l f s (t:K->bool).
         (!i. i IN t ==> f i IN ring_span (k,l) h s)
         ==> ring_sum l t f IN ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1554:4:RING_SPAN_SUM:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1554:4:RING_SPAN_SUM:0", {miz|!(h:A->B) k l (f:K->B) s t. ((forall i. i IN t ==> f i IN ring_span (k,l) h s)
+==> ring_sum l t f IN ring_span (k,l) h s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -11050,13 +11280,17 @@ qed by MP_TAC
      `f:K->B`] RING_SUM_CLOSED), hyp, sufficient;
 |miz}));;
 
-let RING_SPAN_UNION = Miz3_inline.prove_block
+let RING_SPAN_UNION = Miz3_inline.prove
  (`!(h:A->B) k l s t.
         ring_homomorphism(k,l) h
         ==> ring_span (k,l) h (s UNION t) =
             { ring_add l x y | x,y |
               x IN ring_span (k,l) h s /\ y IN ring_span (k,l) h t}`,
-  ("@binding:Library/fieldtheory.ml:1564:4:RING_SPAN_UNION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1564:4:RING_SPAN_UNION:0", {miz|!(h:A->B) k l s t. (ring_homomorphism (k,l) h
+==> ring_span (k,l) h (s UNION t) =
+    {ring_add l x y | x,y | x IN ring_span (k,l) h s /\
+                            y IN ring_span (k,l) h t})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -11352,12 +11586,14 @@ let RING_SPAN_UNION = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ], sufficient;
 |miz}));;
 
-let RING_SPAN_SING = Miz3_inline.prove_block
+let RING_SPAN_SING = Miz3_inline.prove
  (`!(h:A->B) k l x.
         ring_homomorphism(k,l) h /\ x IN ring_carrier l
         ==> ring_span (k,l) h {x} =
             { ring_mul l (h c) x | c | c IN ring_carrier k}`,
-  ("@binding:Library/fieldtheory.ml:1602:4:RING_SPAN_SING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1602:4:RING_SPAN_SING:0", {miz|!(h:A->B) k l x. (ring_homomorphism (k,l) h /\ x IN ring_carrier l
+==> ring_span (k,l) h {x} = {ring_mul l (h c) x | c IN ring_carrier k})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -11538,12 +11774,17 @@ let RING_SPAN_SING = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ], sufficient;
 |miz}));;
 
-let RING_SPAN_EXCHANGE = Miz3_inline.prove_block
+let RING_SPAN_EXCHANGE = Miz3_inline.prove
  (`!(h:A->B) k l s a b.
         field k /\ ring_homomorphism(k,l) h /\
         a IN ring_span (k,l) h (b INSERT s) /\ ~(a IN ring_span (k,l) h s)
         ==> b IN ring_span (k,l) h (a INSERT s)`,
-  ("@binding:Library/fieldtheory.ml:1626:4:RING_SPAN_EXCHANGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1626:4:RING_SPAN_EXCHANGE:0", {miz|!(h:A->B) k l s a b. (field k /\
+ring_homomorphism (k,l) h /\
+a IN ring_span (k,l) h (b INSERT s) /\
+~(a IN ring_span (k,l) h s)
+==> b IN ring_span (k,l) h (a INSERT s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -11679,13 +11920,20 @@ let RING_SPAN_EXCHANGE = Miz3_inline.prove_block
 end;
 |miz}));;
 
-let RING_SPAN_FINITE = Miz3_inline.prove_block
+let RING_SPAN_FINITE = Miz3_inline.prove
  (`!(h:A->B) k l s.
       ring_homomorphism(k,l) h /\ FINITE s /\ s SUBSET ring_carrier l
       ==> ring_span (k,l) h s =
           { ring_sum l s (\x. ring_mul l (h(c x)) x) |c|
             !x. x IN s ==> c x IN ring_carrier k }`,
-  ("@binding:Library/fieldtheory.ml:1665:4:RING_SPAN_FINITE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1665:4:RING_SPAN_FINITE:0", {miz|!(h:A->B) k l s. (ring_homomorphism (k,l) h /\ FINITE s /\ s SUBSET ring_carrier l
+==> ring_span (k,l) h s =
+    {ring_sum l s (\x. ring_mul l (h (c x)) x) | c | forall x.
+                                                         x IN s
+                                                         ==> c x IN
+                                                             ring_carrier
+                                                             k})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12162,14 +12410,18 @@ let RING_SPAN_FINITE = Miz3_inline.prove_block
 qed by REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let RING_SPAN_HOMOMORPHIC_IMAGE = Miz3_inline.prove_block
+let RING_SPAN_HOMOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         ring_homomorphism(k,l) f /\
         ring_homomorphism(l,m) g /\
         s SUBSET ring_carrier l
         ==> IMAGE g (ring_span (k,l) f s) =
             ring_span (k,m) (g o f) (IMAGE g s)`,
-  ("@binding:Library/fieldtheory.ml:1700:4:RING_SPAN_HOMOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1700:4:RING_SPAN_HOMOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m s. (ring_homomorphism (k,l) f /\
+ring_homomorphism (l,m) g /\
+s SUBSET ring_carrier l
+==> IMAGE g (ring_span (k,l) f s) = ring_span (k,m) (g o f) (IMAGE g s))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -12383,12 +12635,15 @@ qed by REWRITE_TAC [GSYM SUBSET_ANTISYM_EQ], sufficient;
 let ring_matroid = new_definition
  `ring_matroid (k,l) (h:A->B) = matroid(ring_carrier l,ring_span (k,l) h)`;;
 
-let RING_MATROID = Miz3_inline.prove_block
+let RING_MATROID = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h
         ==> matroid_set(ring_matroid (k,l) h) = ring_carrier l /\
             matroid_span(ring_matroid (k,l) h) = ring_span (k,l) h`,
-  ("@binding:Library/fieldtheory.ml:1737:4:RING_MATROID:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1737:4:RING_MATROID:0", {miz|!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h
+==> matroid_set (ring_matroid (k,l) h) = ring_carrier l /\
+    matroid_span (ring_matroid (k,l) h) = ring_span (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12447,32 +12702,35 @@ let ring_basis = define
  `ring_basis (k,l) (h:A->B) s <=>
         ring_independent (k,l) h s /\ ring_spanning (k,l) h s`;;
 
-let RING_DEPENDENT_IMP_SUBSET = Miz3_inline.prove_block
+let RING_DEPENDENT_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_dependent (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1770:4:RING_DEPENDENT_IMP_SUBSET:0", {miz|by SIMP_TAC [ring_dependent];
+  ("@binding:Library/fieldtheory.ml:1770:4:RING_DEPENDENT_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (ring_dependent (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [ring_dependent];
 |miz}));;
 
-let RING_INDEPENDENT_IMP_SUBSET = Miz3_inline.prove_block
+let RING_INDEPENDENT_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_independent (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1774:4:RING_INDEPENDENT_IMP_SUBSET:0", {miz|by SIMP_TAC [ring_independent];
+  ("@binding:Library/fieldtheory.ml:1774:4:RING_INDEPENDENT_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (ring_independent (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [ring_independent];
 |miz}));;
 
-let RING_SPANNING_IMP_SUBSET = Miz3_inline.prove_block
+let RING_SPANNING_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_spanning (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1778:4:RING_SPANNING_IMP_SUBSET:0", {miz|by SIMP_TAC [ring_spanning];
+  ("@binding:Library/fieldtheory.ml:1778:4:RING_SPANNING_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (ring_spanning (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [ring_spanning];
 |miz}));;
 
-let RING_BASIS_IMP_SUBSET = Miz3_inline.prove_block
+let RING_BASIS_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_basis (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:1782:4:RING_BASIS_IMP_SUBSET:0", {miz|by SIMP_TAC [ring_independent; ring_basis];
+  ("@binding:Library/fieldtheory.ml:1782:4:RING_BASIS_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (ring_basis (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [ring_independent; ring_basis];
 |miz}));;
 
-let RING_MATROID_INDEPENDENT = Miz3_inline.prove_block
+let RING_MATROID_INDEPENDENT = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h
         ==> (matroid_independent(ring_matroid (k,l) h) =
              ring_independent (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:1786:4:RING_MATROID_INDEPENDENT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1786:4:RING_MATROID_INDEPENDENT:0", {miz|!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h
+==> matroid_independent (ring_matroid (k,l) h) =
+    ring_independent (k,l) h)
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field (k :(A)ring) /\
       ring_homomorphism ((k :(A)ring),(l :(B)ring)) h
@@ -12487,20 +12745,23 @@ let RING_MATROID_INDEPENDENT = Miz3_inline.prove_block
 qed by SIMP_TAC [FUN_EQ_THM; matroid_independent; RING_MATROID], sufficient;
 |miz}));;
 
-let RING_MATROID_SPANNING = Miz3_inline.prove_block
+let RING_MATROID_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h
         ==> (matroid_spanning(ring_matroid (k,l) h) =
              ring_spanning (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:1794:4:RING_MATROID_SPANNING:0", {miz|by SIMP_TAC [FUN_EQ_THM; matroid_spanning; ring_spanning; RING_MATROID];
+  ("@binding:Library/fieldtheory.ml:1794:4:RING_MATROID_SPANNING:0", {miz|!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h
+==> matroid_spanning (ring_matroid (k,l) h) = ring_spanning (k,l) h) by SIMP_TAC [FUN_EQ_THM; matroid_spanning; ring_spanning; RING_MATROID];
 |miz}));;
 
-let RING_MATROID_BASIS = Miz3_inline.prove_block
+let RING_MATROID_BASIS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h
         ==> (matroid_basis(ring_matroid (k,l) h) =
              ring_basis (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:1801:4:RING_MATROID_BASIS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1801:4:RING_MATROID_BASIS:0", {miz|!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h
+==> matroid_basis (ring_matroid (k,l) h) = ring_basis (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12521,41 +12782,51 @@ let RING_MATROID_BASIS = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [FUN_EQ_THM], sufficient;
 |miz}));;
 
-let RING_BASIS_EXISTS = Miz3_inline.prove_block
+let RING_BASIS_EXISTS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h ==> ?b. ring_basis (k,l) h b`,
-  ("@binding:Library/fieldtheory.ml:1811:4:RING_BASIS_EXISTS:0", {miz|by SIMP_TAC [GSYM RING_MATROID_BASIS; MATROID_BASIS_EXISTS];
+  ("@binding:Library/fieldtheory.ml:1811:4:RING_BASIS_EXISTS:0", {miz|!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h
+==> (exists b. ring_basis (k,l) h b)) by SIMP_TAC [GSYM RING_MATROID_BASIS; MATROID_BASIS_EXISTS];
 |miz}));;
 
-let RING_SPANNING_CONTAINS_BASIS = Miz3_inline.prove_block
+let RING_SPANNING_CONTAINS_BASIS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field k /\ ring_homomorphism(k,l) h /\ ring_spanning (k,l) h b
         ==> ?c. c SUBSET b /\ ring_basis (k,l) h c`,
-  ("@binding:Library/fieldtheory.ml:1816:4:RING_SPANNING_CONTAINS_BASIS:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:1816:4:RING_SPANNING_CONTAINS_BASIS:0", {miz|parameter b be B->bool;
+!(h:A->B) k l. (field k /\ ring_homomorphism (k,l) h /\ ring_spanning (k,l) h b
+==> (exists c. c SUBSET b /\ ring_basis (k,l) h c)) by MESON_TAC
   [MATROID_SPANNING_CONTAINS_BASIS;
   RING_MATROID_SPANNING;
   RING_MATROID_BASIS];
 |miz}));;
 
-let RING_BASES_CARD_EQ = Miz3_inline.prove_block
+let RING_BASES_CARD_EQ = Miz3_inline.prove
  (`!(h:A->B) k l b b'.
         field k /\ ring_homomorphism(k,l) h /\
         ring_basis (k,l) h b /\ ring_basis (k,l) h b'
         ==> b =_c b'`,
-  ("@binding:Library/fieldtheory.ml:1823:4:RING_BASES_CARD_EQ:0", {miz|by MESON_TAC [RING_MATROID_BASIS; MATROID_BASES_CARD_EQ];
+  ("@binding:Library/fieldtheory.ml:1823:4:RING_BASES_CARD_EQ:0", {miz|!(h:A->B) k l b b'. (field k /\
+ring_homomorphism (k,l) h /\
+ring_basis (k,l) h b /\
+ring_basis (k,l) h b'
+==> b =_c b') by MESON_TAC [RING_MATROID_BASIS; MATROID_BASES_CARD_EQ];
 |miz}));;
 
-let RING_SPANNING_ALT = Miz3_inline.prove_block
+let RING_SPANNING_ALT = Miz3_inline.prove
  (`!(h:A->B) k l.
         ring_spanning (k,l) h s <=>
         s SUBSET ring_carrier l /\ ring_carrier l SUBSET ring_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:1830:4:RING_SPANNING_ALT:0", {miz|by REWRITE_TAC [ring_spanning; GSYM SUBSET_ANTISYM_EQ; RING_SPAN_SUBSET];
+  ("@binding:Library/fieldtheory.ml:1830:4:RING_SPANNING_ALT:0", {miz|parameter s be B->bool;
+!(h:A->B) k l. (ring_spanning (k,l) h s <=>
+s SUBSET ring_carrier l /\ ring_carrier l SUBSET ring_span (k,l) h s) by REWRITE_TAC [ring_spanning; GSYM SUBSET_ANTISYM_EQ; RING_SPAN_SUBSET];
 |miz}));;
 
-let RING_SPANNING_IMP_NONEMPTY = Miz3_inline.prove_block
+let RING_SPANNING_IMP_NONEMPTY = Miz3_inline.prove
  (`!(h:A->B) k l b.
         field_extension(k,l) h /\ ring_spanning (k,l) h b ==> ~(b = {})`,
-  ("@binding:Library/fieldtheory.ml:1836:4:RING_SPANNING_IMP_NONEMPTY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1836:4:RING_SPANNING_IMP_NONEMPTY:0", {miz|!(h:A->B) k l b. (field_extension (k,l) h /\ ring_spanning (k,l) h b ==> ~(b = {}))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12575,9 +12846,9 @@ let RING_SPANNING_IMP_NONEMPTY = Miz3_inline.prove_block
 end;
 |miz}));;
 
-let RING_INDEPENDENT_EMPTY = Miz3_inline.prove_block
+let RING_INDEPENDENT_EMPTY = Miz3_inline.prove
  (`!(h:A->B) k l. ring_independent (k,l) h {}`,
-  ("@binding:Library/fieldtheory.ml:1844:4:RING_INDEPENDENT_EMPTY:0", {miz|by REWRITE_TAC [ring_dependent; ring_independent; EMPTY_SUBSET; NOT_IN_EMPTY];
+  ("@binding:Library/fieldtheory.ml:1844:4:RING_INDEPENDENT_EMPTY:0", {miz|!(h:A->B) k l. (ring_independent (k,l) h {}) by REWRITE_TAC [ring_dependent; ring_independent; EMPTY_SUBSET; NOT_IN_EMPTY];
 |miz}));;
 
 let RING_INDEPENDENT_NONZERO = Miz3_inline.prove
@@ -12667,12 +12938,15 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [ring_independent; ring_dependent]),2;
 |miz}));;
 
-let RING_DEPENDENT_FINITARY = Miz3_inline.prove_block
+let RING_DEPENDENT_FINITARY = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_dependent (k,l) h s <=>
         s SUBSET ring_carrier l /\
         ?t. FINITE t /\ t SUBSET s /\ ring_dependent (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:1867:4:RING_DEPENDENT_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1867:4:RING_DEPENDENT_FINITARY:0", {miz|!(h:A->B) k l s. (ring_dependent (k,l) h s <=>
+s SUBSET ring_carrier l /\
+(exists t. FINITE t /\ t SUBSET s /\ ring_dependent (k,l) h t))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12749,12 +13023,15 @@ let RING_DEPENDENT_FINITARY = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let RING_INDEPENDENT_FINITARY = Miz3_inline.prove_block
+let RING_INDEPENDENT_FINITARY = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_independent (k,l) h s <=>
         s SUBSET ring_carrier l /\
         !t. FINITE t /\ t SUBSET s ==> ring_independent (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:1885:4:RING_INDEPENDENT_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1885:4:RING_INDEPENDENT_FINITARY:0", {miz|!(h:A->B) k l s. (ring_independent (k,l) h s <=>
+s SUBSET ring_carrier l /\
+(forall t. FINITE t /\ t SUBSET s ==> ring_independent (k,l) h t))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -12767,13 +13044,20 @@ let RING_INDEPENDENT_FINITARY = Miz3_inline.prove_block
 qed by REWRITE_TAC [ring_independent], sufficient;
 |miz}));;
 
-let RING_INDEPENDENT_LE_SPAN = Miz3_inline.prove_block
+let RING_INDEPENDENT_LE_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s t.
         field k /\ ring_homomorphism(k,l) h /\ t SUBSET ring_carrier l /\
         FINITE t /\
         ring_independent (k,l) h s /\ s SUBSET ring_span (k,l) h t
         ==> FINITE s /\ CARD s <= CARD t`,
-  ("@binding:Library/fieldtheory.ml:1894:4:RING_INDEPENDENT_LE_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1894:4:RING_INDEPENDENT_LE_SPAN:0", {miz|!(h:A->B) k l s t. (field k /\
+ring_homomorphism (k,l) h /\
+t SUBSET ring_carrier l /\
+FINITE t /\
+ring_independent (k,l) h s /\
+s SUBSET ring_span (k,l) h t
+==> FINITE s /\ CARD s <= CARD t)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -14543,7 +14827,7 @@ let RING_INDEPENDENT_FINITE = Miz3_inline.prove
           ==> (forall x. x IN s ==> c x = ring_0 k)))) by (SIMP_TAC [ring_independent; RING_DEPENDENT_FINITE] THEN MESON_TAC []);
 |miz}));;
 
-let RING_INDEPENDENT_FINITE_EQ = Miz3_inline.prove_block
+let RING_INDEPENDENT_FINITE_EQ = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field k /\ ring_homomorphism(k,l) h /\ FINITE s
         ==> (ring_independent (k,l) h s <=>
@@ -14553,7 +14837,17 @@ let RING_INDEPENDENT_FINITE_EQ = Miz3_inline.prove_block
                   (!x. x IN s
                        ==> c x IN ring_carrier k /\ d x IN ring_carrier k)
                  ==> (!x. x IN s ==> c x = d x))`,
-  ("@binding:Library/fieldtheory.ml:1980:4:RING_INDEPENDENT_FINITE_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:1980:4:RING_INDEPENDENT_FINITE_EQ:0", {miz|!(h:A->B) k l s. (field k /\ ring_homomorphism (k,l) h /\ FINITE s
+==> (ring_independent (k,l) h s <=>
+     s SUBSET ring_carrier l /\
+     (forall c d.
+          ring_sum l s (\x. ring_mul l (h (c x)) x) =
+          ring_sum l s (\x. ring_mul l (h (d x)) x) /\
+          (forall x.
+               x IN s
+               ==> c x IN ring_carrier k /\ d x IN ring_carrier k)
+          ==> (forall x. x IN s ==> c x = d x))))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -16015,11 +16309,13 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let RING_SPAN_SUBSET_SUBRING_GENERATED = Miz3_inline.prove_block
+let RING_SPAN_SUBSET_SUBRING_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_span (k,l) h s SUBSET
         ring_carrier(subring_generated l (IMAGE h (ring_carrier k) UNION s))`,
-  ("@binding:Library/fieldtheory.ml:2076:4:RING_SPAN_SUBSET_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2076:4:RING_SPAN_SUBSET_SUBRING_GENERATED:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h s SUBSET
+ring_carrier (subring_generated l (IMAGE h (ring_carrier k) UNION s)))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -16107,17 +16403,18 @@ let RING_SPAN_SUBSET_SUBRING_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [SUBSET], sufficient;
 |miz}));;
 
-let RING_SPAN_SUBSET_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let RING_SPAN_SUBSET_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_span (k,l) h s SUBSET
         ring_carrier(subfield_generated l (IMAGE h (ring_carrier k) UNION s))`,
-  ("@binding:Library/fieldtheory.ml:2088:4:RING_SPAN_SUBSET_SUBFIELD_GENERATED:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:2088:4:RING_SPAN_SUBSET_SUBFIELD_GENERATED:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h s SUBSET
+ring_carrier (subfield_generated l (IMAGE h (ring_carrier k) UNION s))) by MESON_TAC
   [RING_SPAN_SUBSET_SUBRING_GENERATED;
   SUBSET_TRANS;
   SUBRING_SUBSET_SUBFIELD_GENERATED];
 |miz}));;
 
-let RING_INDEPENDENT_INSERT = Miz3_inline.prove_block
+let RING_INDEPENDENT_INSERT = Miz3_inline.prove
  (`!(h:A->B) k l s a.
          field k /\
          ring_homomorphism (k,l) h /\
@@ -16126,7 +16423,15 @@ let RING_INDEPENDENT_INSERT = Miz3_inline.prove_block
         ==> (ring_independent (k,l) h (a INSERT s) <=>
              if a IN s then ring_independent (k,l) h s
              else ring_independent (k,l) h s /\ ~(a IN ring_span (k,l) h s))`,
-  ("@binding:Library/fieldtheory.ml:2095:4:RING_INDEPENDENT_INSERT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2095:4:RING_INDEPENDENT_INSERT:0", {miz|!(h:A->B) k l s a. (field k /\
+ring_homomorphism (k,l) h /\
+s SUBSET ring_carrier l /\
+a IN ring_carrier l
+==> (ring_independent (k,l) h (a INSERT s) <=>
+     (if a IN s
+      then ring_independent (k,l) h s
+      else ring_independent (k,l) h s /\ ~(a IN ring_span (k,l) h s))))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -16153,12 +16458,17 @@ qed by MP_TAC
      `a:B`] MATROID_INDEPENDENT_INSERT), hyp, sufficient;
 |miz}));;
 
-let RING_INDEPENDENT_CARD_LE_SPANNING = Miz3_inline.prove_block
+let RING_INDEPENDENT_CARD_LE_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l b c.
         field k /\ ring_homomorphism (k,l) h /\
         ring_independent (k,l) h b /\ ring_spanning (k,l) h c
         ==> b <=_c c`,
-  ("@binding:Library/fieldtheory.ml:2109:4:RING_INDEPENDENT_CARD_LE_SPANNING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2109:4:RING_INDEPENDENT_CARD_LE_SPANNING:0", {miz|!(h:A->B) k l b c. (field k /\
+ring_homomorphism (k,l) h /\
+ring_independent (k,l) h b /\
+ring_spanning (k,l) h c
+==> b <=_c c)
+proof
   forall h (k :(A)ring) (l :(B)ring) b c.
       field (k :(A)ring)
       ==> ring_homomorphism ((k :(A)ring),(l :(B)ring)) h
@@ -16172,12 +16482,17 @@ qed by REWRITE_TAC [IMP_CONJ], sufficient;
 (* The general (finite or infinite) tower law for degree of field extensions *)
 (* ------------------------------------------------------------------------- *)
 
-let RING_SPANNING_TRANS = Miz3_inline.prove_block
+let RING_SPANNING_TRANS = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m b c.
       field_extension (k,l) f /\ ring_spanning (k,l) f b /\
       field_extension (l,m) g /\ ring_spanning (l,m) g c
       ==> ring_spanning (k,m) (g o f) {ring_mul m (g x) y | x IN b /\ y IN c}`,
-  ("@binding:Library/fieldtheory.ml:2122:4:RING_SPANNING_TRANS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2122:4:RING_SPANNING_TRANS:0", {miz|!(f:A->B) (g:B->C) k l m b c. (field_extension (k,l) f /\
+ring_spanning (k,l) f b /\
+field_extension (l,m) g /\
+ring_spanning (l,m) g c
+==> ring_spanning (k,m) (g o f) {ring_mul m (g x) y | x IN b /\ y IN c})
+proof
   now [first]
     let k be (A)ring;
     let l be (B)ring;
@@ -25363,12 +25678,18 @@ ring_basis (l,m) g c
 ==> ring_basis (k,m) (g o f) {ring_mul m (g x) y | x IN b /\ y IN c}) by (REWRITE_TAC [ring_basis] THEN MESON_TAC [RING_INDEPENDENT_TRANS; RING_SPANNING_TRANS]);
 |miz}));;
 
-let FIELD_EXTENSION_TOWER_LAW = Miz3_inline.prove_block
+let FIELD_EXTENSION_TOWER_LAW = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m b c d.
      field_extension (k,l) f /\ field_extension (l,m) g /\
      ring_basis (k,l) f b /\ ring_basis (l,m) g c /\ ring_basis (k,m) (g o f) d
      ==> b *_c c =_c d`,
-  ("@binding:Library/fieldtheory.ml:2353:4:FIELD_EXTENSION_TOWER_LAW:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2353:4:FIELD_EXTENSION_TOWER_LAW:0", {miz|!(f:A->B) (g:B->C) k l m b c d. (field_extension (k,l) f /\
+field_extension (l,m) g /\
+ring_basis (k,l) f b /\
+ring_basis (l,m) g c /\
+ring_basis (k,m) (g o f) d
+==> b *_c c =_c d)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -25477,12 +25798,15 @@ let finite_extension = new_definition
         ?b. FINITE b /\ b SUBSET ring_carrier l /\
             ring_span (k,l) h b = ring_carrier l`;;
 
-let RING_MATROID_FINITE_DIMENSIONAL = Miz3_inline.prove_block
+let RING_MATROID_FINITE_DIMENSIONAL = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> (matroid_finite_dimensional(ring_matroid (k,l) h) <=>
              finite_extension (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:2393:4:RING_MATROID_FINITE_DIMENSIONAL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2393:4:RING_MATROID_FINITE_DIMENSIONAL:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> (matroid_finite_dimensional (ring_matroid (k,l) h) <=>
+     finite_extension (k,l) h))
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field (k :(A)ring) /\
       field (l :(B)ring) /\
@@ -25500,26 +25824,34 @@ let RING_MATROID_FINITE_DIMENSIONAL = Miz3_inline.prove_block
 qed by SIMP_TAC [matroid_finite_dimensional; field_extension; finite_extension], sufficient;
 |miz}));;
 
-let FINITE_IMP_FIELD_EXTENSION = Miz3_inline.prove_block
+let FINITE_IMP_FIELD_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l. finite_extension(k,l) h ==> field_extension(k,l) h`,
-  ("@binding:Library/fieldtheory.ml:2402:4:FINITE_IMP_FIELD_EXTENSION:0", {miz|by SIMP_TAC [finite_extension];
+  ("@binding:Library/fieldtheory.ml:2402:4:FINITE_IMP_FIELD_EXTENSION:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h ==> field_extension (k,l) h) by SIMP_TAC [finite_extension];
 |miz}));;
 
-let FINITE_EXTENSION_RING_MATROID = Miz3_inline.prove_block
+let FINITE_EXTENSION_RING_MATROID = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h <=>
         field_extension (k,l) h /\
         matroid_finite_dimensional (ring_matroid (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:2406:4:FINITE_EXTENSION_RING_MATROID:0", {miz|by MESON_TAC [FINITE_IMP_FIELD_EXTENSION; RING_MATROID_FINITE_DIMENSIONAL];
+  ("@binding:Library/fieldtheory.ml:2406:4:FINITE_EXTENSION_RING_MATROID:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h <=>
+field_extension (k,l) h /\
+matroid_finite_dimensional (ring_matroid (k,l) h)) by MESON_TAC [FINITE_IMP_FIELD_EXTENSION; RING_MATROID_FINITE_DIMENSIONAL];
 |miz}));;
 
-let FINITE_EXTENSION = Miz3_inline.prove_block
+let FINITE_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h <=>
         field_extension (k,l) h /\
         ?b. FINITE b /\ b SUBSET ring_carrier l /\
             ring_carrier l SUBSET ring_span (k,l) h b`,
-  ("@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2413:4:FINITE_EXTENSION:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h <=>
+field_extension (k,l) h /\
+(exists b.
+     FINITE b /\
+     b SUBSET ring_carrier l /\
+     ring_carrier l SUBSET ring_span (k,l) h b))
+proof
   forall h (k :(A)ring) (l :(B)ring).
       (field (k :(A)ring) /\
        field (l :(B)ring) /\
@@ -25542,18 +25874,22 @@ let FINITE_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [finite_extension; GSYM SUBSET_ANTISYM_EQ; field_extension], sufficient;
 |miz}));;
 
-let FINITE_EXTENSION_SPANNING = Miz3_inline.prove_block
+let FINITE_EXTENSION_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h <=>
         field_extension (k,l) h /\ ?b. FINITE b /\ ring_spanning (k,l) h b`,
-  ("@binding:Library/fieldtheory.ml:2422:4:FINITE_EXTENSION_SPANNING:0", {miz|by REWRITE_TAC [finite_extension; ring_spanning];
+  ("@binding:Library/fieldtheory.ml:2422:4:FINITE_EXTENSION_SPANNING:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h <=>
+field_extension (k,l) h /\
+(exists b. FINITE b /\ ring_spanning (k,l) h b)) by REWRITE_TAC [finite_extension; ring_spanning];
 |miz}));;
 
-let FINITE_EXTENSION_BASIS = Miz3_inline.prove_block
+let FINITE_EXTENSION_BASIS = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h <=>
         field_extension (k,l) h /\ ?b. FINITE b /\ ring_basis (k,l) h b`,
-  ("@binding:Library/fieldtheory.ml:2428:4:FINITE_EXTENSION_BASIS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2428:4:FINITE_EXTENSION_BASIS:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h <=>
+field_extension (k,l) h /\ (exists b. FINITE b /\ ring_basis (k,l) h b))
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field_extension ((k :(A)ring),(l :(B)ring)) h /\
       (exists b.
@@ -25568,12 +25904,13 @@ let FINITE_EXTENSION_BASIS = Miz3_inline.prove_block
 qed by REWRITE_TAC [FINITE_EXTENSION_SPANNING], sufficient;
 |miz}));;
 
-let FINITE_EXTENSION_ANY = Miz3_inline.prove_block
+let FINITE_EXTENSION_ANY = Miz3_inline.prove
  (`!(h:A->B) k l b.
         ring_basis (k,l) h b
         ==> (finite_extension (k,l) h <=>
              field_extension (k,l) h /\ FINITE b)`,
-  ("@binding:Library/fieldtheory.ml:2436:4:FINITE_EXTENSION_ANY:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:2436:4:FINITE_EXTENSION_ANY:0", {miz|!(h:A->B) k l b. (ring_basis (k,l) h b
+==> (finite_extension (k,l) h <=> field_extension (k,l) h /\ FINITE b)) by MESON_TAC
   [RING_MATROID_FINITE_DIMENSIONAL;
   finite_extension;
   RING_MATROID_BASIS;
@@ -25582,11 +25919,13 @@ let FINITE_EXTENSION_ANY = Miz3_inline.prove_block
   MATROID_FINITE_DIMENSIONAL_ANY];
 |miz}));;
 
-let FINITE_EXTENSION_ISOMORPHISM = Miz3_inline.prove_block
+let FINITE_EXTENSION_ISOMORPHISM = Miz3_inline.prove
  (`!(f:A->B) k l.
         (field k \/ field l) /\ ring_isomorphism (k,l) f
         ==> finite_extension (k,l) f`,
-  ("@binding:Library/fieldtheory.ml:2445:4:FINITE_EXTENSION_ISOMORPHISM:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2445:4:FINITE_EXTENSION_ISOMORPHISM:0", {miz|!(f:A->B) k l. ((field k \/ field l) /\ ring_isomorphism (k,l) f
+==> finite_extension (k,l) f)
+proof
   let f be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -25675,11 +26014,13 @@ let FINITE_EXTENSION_ISOMORPHISM = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [finite_extension; FIELD_EXTENSION_ISOMORPHISM], part, part2, sufficient;
 |miz}));;
 
-let FINITE_EXTENSION_TRANS = Miz3_inline.prove_block
+let FINITE_EXTENSION_TRANS = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m.
         finite_extension (k,l) f /\ finite_extension (l,m) g
         ==> finite_extension (k,m) (g o f)`,
-  ("@binding:Library/fieldtheory.ml:2463:4:FINITE_EXTENSION_TRANS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2463:4:FINITE_EXTENSION_TRANS:0", {miz|!(f:A->B) (g:B->C) k l m. (finite_extension (k,l) f /\ finite_extension (l,m) g
+==> finite_extension (k,m) (g o f))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -26206,10 +26547,10 @@ let finitely_generated_extension = new_definition
      ?b. FINITE b /\ b SUBSET ring_carrier l /\
          subfield_generated l (IMAGE h (ring_carrier k) UNION b) = l`;;
 
-let FINITELY_GENERATED_IMP_FIELD_EXTENSION = Miz3_inline.prove_block
+let FINITELY_GENERATED_IMP_FIELD_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         finitely_generated_extension(k,l) h ==> field_extension(k,l) h`,
-  ("@binding:Library/fieldtheory.ml:2526:4:FINITELY_GENERATED_IMP_FIELD_EXTENSION:0", {miz|by SIMP_TAC [finitely_generated_extension];
+  ("@binding:Library/fieldtheory.ml:2526:4:FINITELY_GENERATED_IMP_FIELD_EXTENSION:0", {miz|!(h:A->B) k l. (finitely_generated_extension (k,l) h ==> field_extension (k,l) h) by SIMP_TAC [finitely_generated_extension];
 |miz}));;
 
 let FINITE_IMP_FINITELY_GENERATED_EXTENSION = Miz3_inline.prove
@@ -26446,12 +26787,15 @@ field_extension (k,l) h /\
      (subfield_generated l (IMAGE h (ring_carrier k) UNION b)))) by REWRITE_TAC [finitely_generated_extension; SUBFIELD_GENERATED_EQ; GSYM SUBSET_ANTISYM_EQ; RING_CARRIER_SUBFIELD_GENERATED_SUBSET];
 |miz}));;
 
-let FINITELY_GENERATED_EXTENSION_TRANS = Miz3_inline.prove_block
+let FINITELY_GENERATED_EXTENSION_TRANS = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m.
         finitely_generated_extension (k,l) f /\
         finitely_generated_extension (l,m) g
         ==> finitely_generated_extension (k,m) (g o f)`,
-  ("@binding:Library/fieldtheory.ml:2556:4:FINITELY_GENERATED_EXTENSION_TRANS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2556:4:FINITELY_GENERATED_EXTENSION_TRANS:0", {miz|!(f:A->B) (g:B->C) k l m. (finitely_generated_extension (k,l) f /\
+finitely_generated_extension (l,m) g
+==> finitely_generated_extension (k,m) (g o f))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -26749,14 +27093,20 @@ let algebraic_extension = new_definition
         field_extension (k,l) h /\
         !x. x IN ring_carrier l ==> algebraic_over (k,l) h x`;;
 
-let ALGEBRAIC_OVER = Miz3_inline.prove_block
+let ALGEBRAIC_OVER = Miz3_inline.prove
  (`!(h:A->B) k l (v:V) x.
          algebraic_over (k,l) h x <=>
          x IN ring_carrier l /\
          ?p. p IN ring_carrier (poly_ring k {v}) /\
              ~(p = ring_0 (poly_ring k {v})) /\
              poly_extend (k,l) h (\v. x) p = ring_0 l`,
-  ("@binding:Library/fieldtheory.ml:2615:4:ALGEBRAIC_OVER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2615:4:ALGEBRAIC_OVER:0", {miz|!(h:A->B) k l (v:V) x. (algebraic_over (k,l) h x <=>
+x IN ring_carrier l /\
+(exists p.
+     p IN ring_carrier (poly_ring k {v}) /\
+     ~(p = ring_0 (poly_ring k {v})) /\
+     poly_extend (k,l) h (\v. x) p = ring_0 l))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -27056,12 +27406,12 @@ let ALGEBRAIC_OVER = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over], sufficient;
 |miz}));;
 
-let ALGEBRAIC_IMP_FIELD_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAIC_IMP_FIELD_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l. algebraic_extension(k,l) h ==> field_extension(k,l) h`,
-  ("@binding:Library/fieldtheory.ml:2656:4:ALGEBRAIC_IMP_FIELD_EXTENSION:0", {miz|by SIMP_TAC [algebraic_extension];
+  ("@binding:Library/fieldtheory.ml:2656:4:ALGEBRAIC_IMP_FIELD_EXTENSION:0", {miz|!(h:A->B) k l. (algebraic_extension (k,l) h ==> field_extension (k,l) h) by SIMP_TAC [algebraic_extension];
 |miz}));;
 
-let ALGEBRAIC_OVER_ALT = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_ALT = Miz3_inline.prove
  (`!(h:A->B) k l x.
         ring_monomorphism(k,l) h
         ==> (algebraic_over (k,l) (h:A->B) x <=>
@@ -27069,7 +27419,14 @@ let ALGEBRAIC_OVER_ALT = Miz3_inline.prove_block
              ?p. p IN ring_carrier(poly_ring k (:1)) /\
                  ~(poly_deg k p = 0) /\
                  poly_extend(k,l) h (\v. x) p = ring_0 l)`,
-  ("@binding:Library/fieldtheory.ml:2660:4:ALGEBRAIC_OVER_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2660:4:ALGEBRAIC_OVER_ALT:0", {miz|!(h:A->B) k l x. (ring_monomorphism (k,l) h
+==> (algebraic_over (k,l) h x <=>
+     x IN ring_carrier l /\
+     (exists p.
+          p IN ring_carrier (poly_ring k (:1)) /\
+          ~(poly_deg k p = 0) /\
+          poly_extend (k,l) h (\v. x) p = ring_0 l)))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -27188,24 +27545,28 @@ let ALGEBRAIC_OVER_ALT = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_IN_CARRIER = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_IN_CARRIER = Miz3_inline.prove
  (`!(h:A->B) k l a.
         algebraic_over (k,l) h a ==> a IN ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:2683:4:ALGEBRAIC_OVER_IN_CARRIER:0", {miz|by SIMP_TAC [algebraic_over];
+  ("@binding:Library/fieldtheory.ml:2683:4:ALGEBRAIC_OVER_IN_CARRIER:0", {miz|!(h:A->B) k l a. (algebraic_over (k,l) h a ==> a IN ring_carrier l) by SIMP_TAC [algebraic_over];
 |miz}));;
 
-let TRANSCENDENTAL_OVER_IN_CARRIER = Miz3_inline.prove_block
+let TRANSCENDENTAL_OVER_IN_CARRIER = Miz3_inline.prove
  (`!(h:A->B) k l a.
         transcendental_over (k,l) h a ==> a IN ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:2688:4:TRANSCENDENTAL_OVER_IN_CARRIER:0", {miz|by SIMP_TAC [transcendental_over];
+  ("@binding:Library/fieldtheory.ml:2688:4:TRANSCENDENTAL_OVER_IN_CARRIER:0", {miz|!(h:A->B) k l a. (transcendental_over (k,l) h a ==> a IN ring_carrier l) by SIMP_TAC [transcendental_over];
 |miz}));;
 
-let ALGEBRAIC_OVER_IMAGE_GEN = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_IMAGE_GEN = Miz3_inline.prove
  (`!(h:A->B) k l x.
         ~(trivial_ring k /\ x = ring_0 k /\ h x = ring_0 l) /\
         ring_homomorphism(k,l) h /\ x IN ring_carrier k
         ==> algebraic_over(k,l) h (h x)`,
-  ("@binding:Library/fieldtheory.ml:2693:4:ALGEBRAIC_OVER_IMAGE_GEN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2693:4:ALGEBRAIC_OVER_IMAGE_GEN:0", {miz|!(h:A->B) k l x. (~(trivial_ring k /\ x = ring_0 k /\ h x = ring_0 l) /\
+ring_homomorphism (k,l) h /\
+x IN ring_carrier k
+==> algebraic_over (k,l) h (h x))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -27262,11 +27623,12 @@ let ALGEBRAIC_OVER_IMAGE_GEN = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_IMAGE = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_IMAGE = Miz3_inline.prove
  (`!(h:A->B) k l x.
         field_extension(k,l) h /\ x IN ring_carrier k
         ==> algebraic_over(k,l) h (h x)`,
-  ("@binding:Library/fieldtheory.ml:2710:4:ALGEBRAIC_OVER_IMAGE:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:2710:4:ALGEBRAIC_OVER_IMAGE:0", {miz|!(h:A->B) k l x. (field_extension (k,l) h /\ x IN ring_carrier k
+==> algebraic_over (k,l) h (h x)) by MESON_TAC
   [ALGEBRAIC_OVER_IMAGE_GEN;
   field_extension;
   ring_monomorphism;
@@ -27281,23 +27643,28 @@ let ALGEBRAIC_OVER_IMAGE_SUBSET = Miz3_inline.prove
 ==> IMAGE h (ring_carrier k) SUBSET {x | algebraic_over (k,l) h x}) by (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN SIMP_TAC [ALGEBRAIC_OVER_IMAGE]);
 |miz}));;
 
-let ALGEBRAIC_OVER_REFL = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_REFL = Miz3_inline.prove
  (`!k y:A. field k
            ==> (algebraic_over (k,k) I y <=> y IN ring_carrier k)`,
-  ("@binding:Library/fieldtheory.ml:2724:4:ALGEBRAIC_OVER_REFL:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:2724:4:ALGEBRAIC_OVER_REFL:0", {miz|!(k:(A)ring) y. (field k ==> (algebraic_over (k,k) I y <=> y IN ring_carrier k)) by MESON_TAC
   [ALGEBRAIC_OVER_IN_CARRIER;
   ALGEBRAIC_OVER_IMAGE;
   FIELD_EXTENSION_REFL;
   I_THM];
 |miz}));;
 
-let ALGEBRAIC_OVER_SUBRING_GENERATED = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUBRING_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         field_extension(k,l) h /\
         IMAGE h (ring_carrier k) SUBSET s /\
         algebraic_over(k,l) h x /\ x IN s
         ==> algebraic_over(k,subring_generated l s) h x`,
-  ("@binding:Library/fieldtheory.ml:2730:4:ALGEBRAIC_OVER_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2730:4:ALGEBRAIC_OVER_SUBRING_GENERATED:0", {miz|!(h:A->B) k l s x. (field_extension (k,l) h /\
+IMAGE h (ring_carrier k) SUBSET s /\
+algebraic_over (k,l) h x /\
+x IN s
+==> algebraic_over (k,subring_generated l s) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -27369,13 +27736,18 @@ let ALGEBRAIC_OVER_SUBRING_GENERATED = Miz3_inline.prove_block
 qed by FIRST_X_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [algebraic_over])), part, part2, part3, part4, sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_SUBFIELD_GENERATED = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUBFIELD_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         field_extension(k,l) h /\
         IMAGE h (ring_carrier k) SUBSET s /\
         algebraic_over(k,l) h x /\ x IN s
         ==> algebraic_over(k,subfield_generated l s) h x`,
-  ("@binding:Library/fieldtheory.ml:2748:4:ALGEBRAIC_OVER_SUBFIELD_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2748:4:ALGEBRAIC_OVER_SUBFIELD_GENERATED:0", {miz|!(h:A->B) k l s x. (field_extension (k,l) h /\
+IMAGE h (ring_carrier k) SUBSET s /\
+algebraic_over (k,l) h x /\
+x IN s
+==> algebraic_over (k,subfield_generated l s) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -27404,11 +27776,13 @@ let ALGEBRAIC_OVER_SUBFIELD_GENERATED = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove
  (`!(h:A->B) k l s t x.
         algebraic_over (subring_generated k s,l) h x /\ s SUBSET t
         ==> algebraic_over (subring_generated k t,l) h x`,
-  ("@binding:Library/fieldtheory.ml:2763:4:ALGEBRAIC_OVER_SUBRING_GENERATED_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2763:4:ALGEBRAIC_OVER_SUBRING_GENERATED_MONO:0", {miz|!(h:A->B) k l s t x. (algebraic_over (subring_generated k s,l) h x /\ s SUBSET t
+==> algebraic_over (subring_generated k t,l) h x)
+proof
   forall h k l s t (x :B).
       ((x :B) IN ring_carrier l /\
        (exists (p :(1->num)->A).
@@ -27429,12 +27803,15 @@ let ALGEBRAIC_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over; POLY_EXTEND_FROM_SUBRING_GENERATED], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         field_extension(k,l) h
         ==> (algebraic_over (subfield_generated k s,l) h x <=>
              algebraic_over (subring_generated k s,l) h x)`,
-  ("@binding:Library/fieldtheory.ml:2771:4:ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2771:4:ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED:0", {miz|!(h:A->B) k l s x. (field_extension (k,l) h
+==> (algebraic_over (subfield_generated k s,l) h x <=>
+     algebraic_over (subring_generated k s,l) h x))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -28024,7 +28401,7 @@ let ALGEBRAIC_OVER_NONMONOMORPHISM = Miz3_inline.prove
       (poly_extend (k,l) h (\v. a)))) by (SIMP_TAC [RING_MONOMORPHISM_ALT; RING_HOMOMORPHISM_POLY_EXTEND] THEN MESON_TAC [algebraic_over]);
 |miz}));;
 
-let ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) k l.
         algebraic_extension (k,l) f <=>
         field_extension (k,l) f /\
@@ -28032,10 +28409,17 @@ let ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
             ==> ?p. p IN ring_carrier(poly_ring k (:1)) /\
                     ~(p = ring_0(poly_ring k (:1))) /\
                     poly_extend(k,l) f (\v. x) p = ring_0 l`,
-  ("@binding:Library/fieldtheory.ml:2839:4:ALGEBRAIC_EXTENSION:0", {miz|by SIMP_TAC [algebraic_extension; algebraic_over];
+  ("@binding:Library/fieldtheory.ml:2839:4:ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) k l. (algebraic_extension (k,l) f <=>
+field_extension (k,l) f /\
+(forall x.
+     x IN ring_carrier l
+     ==> (exists p.
+              p IN ring_carrier (poly_ring k (:1)) /\
+              ~(p = ring_0 (poly_ring k (:1))) /\
+              poly_extend (k,l) f (\v. x) p = ring_0 l))) by SIMP_TAC [algebraic_extension; algebraic_over];
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_ALT = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_ALT = Miz3_inline.prove
  (`!(f:A->B) k l.
         algebraic_extension (k,l) f <=>
         field_extension (k,l) f /\
@@ -28043,7 +28427,15 @@ let ALGEBRAIC_EXTENSION_ALT = Miz3_inline.prove_block
             ==> ?p. p IN ring_carrier(poly_ring k (:1)) /\
                     ~(p = ring_0(poly_ring k (:1))) /\
                     poly_eval l (f o p) x = ring_0 l`,
-  ("@binding:Library/fieldtheory.ml:2849:4:ALGEBRAIC_EXTENSION_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2849:4:ALGEBRAIC_EXTENSION_ALT:0", {miz|!(f:A->B) k l. (algebraic_extension (k,l) f <=>
+field_extension (k,l) f /\
+(forall x.
+     x IN ring_carrier l
+     ==> (exists p.
+              p IN ring_carrier (poly_ring k (:1)) /\
+              ~(p = ring_0 (poly_ring k (:1))) /\
+              poly_eval l (f o p) x = ring_0 l)))
+proof
   let f be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -28072,13 +28464,17 @@ let ALGEBRAIC_EXTENSION_ALT = Miz3_inline.prove_block
 qed by REWRITE_TAC [field_extension; ALGEBRAIC_EXTENSION; ring_monomorphism], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_EQ = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_EQ = Miz3_inline.prove
  (`!k l a (f:A->B) f'.
           ring_homomorphism (k,l) f /\
           (!x. x IN ring_carrier k ==> f' x = f x) /\
           algebraic_over (k,l) f a
           ==> algebraic_over (k,l) f' a`,
-  ("@binding:Library/fieldtheory.ml:2861:4:ALGEBRAIC_OVER_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2861:4:ALGEBRAIC_OVER_EQ:0", {miz|!(k:(A)ring) (l:(B)ring) a f f'. (ring_homomorphism (k,l) f /\
+(forall x. x IN ring_carrier k ==> f' x = f x) /\
+algebraic_over (k,l) f a
+==> algebraic_over (k,l) f' a)
+proof
   let k be (A)ring;
   let l be (B)ring;
   let a be B;
@@ -28148,20 +28544,25 @@ let ALGEBRAIC_OVER_EQ = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over], sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_EQ_EQ = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_EQ_EQ = Miz3_inline.prove
  (`!k l a (f:A->B) f'.
         ring_homomorphism (k,l) f /\
         (!x. x IN ring_carrier k ==> f' x = f x)
         ==> (algebraic_over (k,l) f a <=> algebraic_over (k,l) f' a)`,
-  ("@binding:Library/fieldtheory.ml:2875:4:ALGEBRAIC_OVER_EQ_EQ:0", {miz|by MESON_TAC [ALGEBRAIC_OVER_EQ; RING_HOMOMORPHISM_EQ];
+  ("@binding:Library/fieldtheory.ml:2875:4:ALGEBRAIC_OVER_EQ_EQ:0", {miz|!(k:(A)ring) (l:(B)ring) a f f'. (ring_homomorphism (k,l) f /\
+(forall x. x IN ring_carrier k ==> f' x = f x)
+==> (algebraic_over (k,l) f a <=> algebraic_over (k,l) f' a)) by MESON_TAC [ALGEBRAIC_OVER_EQ; RING_HOMOMORPHISM_EQ];
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove
  (`!k l (f:A->B) f'.
         algebraic_extension(k,l) f /\
         (!x. x IN ring_carrier k ==> f' x = f x)
         ==> algebraic_extension (k,l) f'`,
-  ("@binding:Library/fieldtheory.ml:2882:4:ALGEBRAIC_EXTENSION_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2882:4:ALGEBRAIC_EXTENSION_EQ:0", {miz|!(k:(A)ring) (l:(B)ring) f f'. (algebraic_extension (k,l) f /\
+(forall x. x IN ring_carrier k ==> f' x = f x)
+==> algebraic_extension (k,l) f')
+proof
   forall (k :(A)ring) (l :(B)ring) f f'.
       (field_extension ((k :(A)ring),(l :(B)ring)) f /\
        (forall x.
@@ -28179,7 +28580,7 @@ let ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_extension], sufficient;
 |miz}));;
 
-let FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT = Miz3_inline.prove_block
+let FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT = Miz3_inline.prove
  (`!(h:A->B) k l a b n.
         field k /\ ring_homomorphism(k,l) h /\ a IN ring_carrier l /\
         b HAS_SIZE n /\ b SUBSET ring_carrier l /\
@@ -28188,7 +28589,18 @@ let FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT = Miz3_inline.prove_block
                 ~(p = ring_0 (poly_ring k (:1))) /\
                 poly_deg k p <= n /\
                 poly_extend (k,l) h (\v. a) p = ring_0 l`,
-  ("@binding:Library/fieldtheory.ml:2891:4:FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2891:4:FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT:0", {miz|!(h:A->B) k l a b n. (field k /\
+ring_homomorphism (k,l) h /\
+a IN ring_carrier l /\
+b HAS_SIZE n /\
+b SUBSET ring_carrier l /\
+ring_carrier l SUBSET ring_span (k,l) h b
+==> (exists p.
+         p IN ring_carrier (poly_ring k (:1)) /\
+         ~(p = ring_0 (poly_ring k (:1))) /\
+         poly_deg k p <= n /\
+         poly_extend (k,l) h (\v. a) p = ring_0 l))
+proof
   forall h (k :(A)ring) (l :(B)ring) a b n.
       field (k :(A)ring) /\
       ring_homomorphism ((k :(A)ring),(l :(B)ring)) h /\
@@ -28509,10 +28921,11 @@ let FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT = Miz3_inline.prove_block
 qed by REWRITE_TAC [HAS_SIZE], sufficient;
 |miz}));;
 
-let FINITE_IMP_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let FINITE_IMP_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h ==> algebraic_extension (k,l) h`,
-  ("@binding:Library/fieldtheory.ml:2958:4:FINITE_IMP_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2958:4:FINITE_IMP_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h ==> algebraic_extension (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -29265,7 +29678,7 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN = Miz3_inline.prove_block
+let RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l p a.
         field k /\ ring_homomorphism(k,l) h /\ a IN ring_carrier l /\
         p IN ring_carrier(poly_ring k (:1)) /\
@@ -29274,7 +29687,16 @@ let RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN = Miz3_inline.prove_block
         ==> ring_carrier
               (subring_generated l (a INSERT IMAGE h (ring_carrier k))) =
             ring_span (k,l) h { ring_pow l a n | n < poly_deg k p}`,
-  ("@binding:Library/fieldtheory.ml:2999:4:RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:2999:4:RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN:0", {miz|!(h:A->B) k l p a. (field k /\
+ring_homomorphism (k,l) h /\
+a IN ring_carrier l /\
+p IN ring_carrier (poly_ring k (:1)) /\
+~(p = ring_0 (poly_ring k (:1))) /\
+poly_extend (k,l) h (\v. a) p = ring_0 l
+==> ring_carrier
+    (subring_generated l (a INSERT IMAGE h (ring_carrier k))) =
+    ring_span (k,l) h {ring_pow l a n | n < poly_deg k p})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -30468,13 +30890,19 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove_block
+let FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove
  (`!(h:A->B) k l a.
         field k /\ integral_domain l /\
         ring_homomorphism(k,l) h /\ a IN ring_carrier l
         ==> (field(subring_generated l (a INSERT IMAGE h (ring_carrier k))) <=>
              algebraic_over (k,l) h a)`,
-  ("@binding:Library/fieldtheory.ml:3073:4:FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3073:4:FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ:0", {miz|!(h:A->B) k l a. (field k /\
+integral_domain l /\
+ring_homomorphism (k,l) h /\
+a IN ring_carrier l
+==> (field (subring_generated l (a INSERT IMAGE h (ring_carrier k))) <=>
+     algebraic_over (k,l) h a))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -30522,12 +30950,14 @@ let FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let FIELD_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let FIELD_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l a.
         field_extension (k,l) h /\
         algebraic_over (k,l) h a
         ==> field(subring_generated l (a INSERT IMAGE h (ring_carrier k)))`,
-  ("@binding:Library/fieldtheory.ml:3091:4:FIELD_SIMPLE_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3091:4:FIELD_SIMPLE_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l a. (field_extension (k,l) h /\ algebraic_over (k,l) h a
+==> field (subring_generated l (a INSERT IMAGE h (ring_carrier k))))
+proof
   forall h (k :(A)ring) (l :(B)ring) a.
       (field (k :(A)ring) /\
        field (l :(B)ring) /\
@@ -30551,13 +30981,17 @@ let FIELD_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [field_extension], sufficient;
 |miz}));;
 
-let FINITE_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let FINITE_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l a.
         field_extension(k,l) h /\
         algebraic_over(k,l) h a
         ==> finite_extension
              (k,subring_generated l (a INSERT IMAGE h (ring_carrier k))) h`,
-  ("@binding:Library/fieldtheory.ml:3101:4:FINITE_SIMPLE_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3101:4:FINITE_SIMPLE_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l a. (field_extension (k,l) h /\ algebraic_over (k,l) h a
+==> finite_extension
+    (k,subring_generated l (a INSERT IMAGE h (ring_carrier k)))
+    h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -30918,12 +31352,16 @@ let FINITE_SIMPLE_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by FIRST_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [field_extension])), part, part2, fact, sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m z.
         ring_monomorphism (k,l) f /\ ring_homomorphism (l,m) g /\
         algebraic_over (k,m) (g o f) z
         ==> algebraic_over (l,m) g z`,
-  ("@binding:Library/fieldtheory.ml:3148:4:ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3148:4:ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m z. (ring_monomorphism (k,l) f /\
+ring_homomorphism (l,m) g /\
+algebraic_over (k,m) (g o f) z
+==> algebraic_over (l,m) g z)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -31008,11 +31446,13 @@ let ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by REPEAT (DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC)), sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_ISOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_ISOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m z.
         ring_isomorphism (k,l) f /\ ring_homomorphism (l,m) g
         ==> (algebraic_over (k,m) (g o f) z <=> algebraic_over (l,m) g z)`,
-  ("@binding:Library/fieldtheory.ml:3174:4:ALGEBRAIC_OVER_ISOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3174:4:ALGEBRAIC_OVER_ISOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m z. (ring_isomorphism (k,l) f /\ ring_homomorphism (l,m) g
+==> (algebraic_over (k,m) (g o f) z <=> algebraic_over (l,m) g z))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -31081,13 +31521,18 @@ let ALGEBRAIC_OVER_ISOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let ALGEBRAIC_OVER_RANGE = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_RANGE = Miz3_inline.prove
  (`!(h:A->B) k l x.
         ring_monomorphism(k,l) h
         ==> (algebraic_over (k,l) h x <=>
              algebraic_over
                (subring_generated l (IMAGE h (ring_carrier k)),l) I x)`,
-  ("@binding:Library/fieldtheory.ml:3194:4:ALGEBRAIC_OVER_RANGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3194:4:ALGEBRAIC_OVER_RANGE:0", {miz|!(h:A->B) k l x. (ring_monomorphism (k,l) h
+==> (algebraic_over (k,l) h x <=>
+     algebraic_over (subring_generated l (IMAGE h (ring_carrier k)),l)
+     I
+     x))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -32089,12 +32534,14 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [IMP_CONJ; RIGHT_FORALL_IMP_THM]),46;
 |miz}));;
 
-let FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         finite_extension (k,l) h <=>
         finitely_generated_extension (k,l) h /\
         algebraic_extension (k,l) h`,
-  ("@binding:Library/fieldtheory.ml:3271:4:FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3271:4:FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l. (finite_extension (k,l) h <=>
+finitely_generated_extension (k,l) h /\ algebraic_extension (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -32130,12 +32577,15 @@ let FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let ALGEBRAIC_FROM_SUBRING_GENERATED = Miz3_inline.prove_block
+let ALGEBRAIC_FROM_SUBRING_GENERATED = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         field_extension (k,subring_generated l s) h /\
         algebraic_over(k,subring_generated l s) h x
         ==> algebraic_over(k,l) h x`,
-  ("@binding:Library/fieldtheory.ml:3285:4:ALGEBRAIC_FROM_SUBRING_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3285:4:ALGEBRAIC_FROM_SUBRING_GENERATED:0", {miz|!(h:A->B) k l s x. (field_extension (k,subring_generated l s) h /\
+algebraic_over (k,subring_generated l s) h x
+==> algebraic_over (k,l) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -32219,16 +32669,17 @@ let ALGEBRAIC_FROM_SUBRING_GENERATED = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_over], sufficient;
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_ISOMORPHISM = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_ISOMORPHISM = Miz3_inline.prove
  (`!(f:A->B) k l.
         (field k \/ field l) /\ ring_isomorphism (k,l) f
         ==> algebraic_extension (k,l) f`,
-  ("@binding:Library/fieldtheory.ml:3302:4:ALGEBRAIC_EXTENSION_ISOMORPHISM:0", {miz|by MESON_TAC [FINITE_EXTENSION_ISOMORPHISM; FINITE_IMP_ALGEBRAIC_EXTENSION];
+  ("@binding:Library/fieldtheory.ml:3302:4:ALGEBRAIC_EXTENSION_ISOMORPHISM:0", {miz|!(f:A->B) k l. ((field k \/ field l) /\ ring_isomorphism (k,l) f
+==> algebraic_extension (k,l) f) by MESON_TAC [FINITE_EXTENSION_ISOMORPHISM; FINITE_IMP_ALGEBRAIC_EXTENSION];
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_REFL = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_REFL = Miz3_inline.prove
  (`!k:A ring. algebraic_extension (k,k) I <=> field k`,
-  ("@binding:Library/fieldtheory.ml:3308:4:ALGEBRAIC_EXTENSION_REFL:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:3308:4:ALGEBRAIC_EXTENSION_REFL:0", {miz|!(k:(A)ring). (algebraic_extension (k,k) I <=> field k) by MESON_TAC
   [ALGEBRAIC_EXTENSION;
   field_extension;
   ALGEBRAIC_EXTENSION_ISOMORPHISM;
@@ -34334,13 +34785,16 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_TRANS_EQ = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_TRANS_EQ = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m.
         field_extension (k,l) f /\ field_extension (l,m) g
         ==> (algebraic_extension (k,m) (g o f) <=>
              algebraic_extension (k,l) f /\
              algebraic_extension (l,m) g)`,
-  ("@binding:Library/fieldtheory.ml:3379:4:ALGEBRAIC_EXTENSION_TRANS_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3379:4:ALGEBRAIC_EXTENSION_TRANS_EQ:0", {miz|!(f:A->B) (g:B->C) k l m. (field_extension (k,l) f /\ field_extension (l,m) g
+==> (algebraic_extension (k,m) (g o f) <=>
+     algebraic_extension (k,l) f /\ algebraic_extension (l,m) g))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -35353,11 +35807,13 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let CARD_EQ_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let CARD_EQ_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         algebraic_extension (k,l) h /\ INFINITE(ring_carrier k)
         ==> ring_carrier l =_c ring_carrier k`,
-  ("@binding:Library/fieldtheory.ml:3459:4:CARD_EQ_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3459:4:CARD_EQ_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l. (algebraic_extension (k,l) h /\ INFINITE (ring_carrier k)
+==> ring_carrier l =_c ring_carrier k)
+proof
   now [first]
     let h be A->B;
     let l be (B)ring;
@@ -35434,13 +35890,17 @@ let CARD_EQ_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM CARD_LE_ANTISYM], sufficient;
 |miz}));;
 
-let RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l f.
         algebraic_extension(k,l) h /\
         ring_monomorphism(l,l) f /\
         (!x. x IN ring_carrier k ==> f(h x) = h x)
         ==> ring_automorphism l f`,
-  ("@binding:Library/fieldtheory.ml:3473:4:RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3473:4:RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l f. (algebraic_extension (k,l) h /\
+ring_monomorphism (l,l) f /\
+(forall x. x IN ring_carrier k ==> f (h x) = h x)
+==> ring_automorphism l f)
+proof
   forall h (k :(A)ring) (l :(B)ring) f.
       (field_extension ((k :(A)ring),(l :(B)ring)) h /\
        (forall x.
@@ -35687,12 +36147,15 @@ let RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_extension], sufficient;
 |miz}));;
 
-let RING_AUTOMORPHISM_FROBENIUS_GEN = Miz3_inline.prove_block
+let RING_AUTOMORPHISM_FROBENIUS_GEN = Miz3_inline.prove
  (`!k:A ring.
         prime(ring_char k) /\
         algebraic_extension(subfield_generated k {ring_0 k},k) I
         ==> ring_automorphism k (\x. ring_pow k x (ring_char k))`,
-  ("@binding:Library/fieldtheory.ml:3514:4:RING_AUTOMORPHISM_FROBENIUS_GEN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3514:4:RING_AUTOMORPHISM_FROBENIUS_GEN:0", {miz|!(k:(A)ring). (prime (ring_char k) /\
+algebraic_extension (subfield_generated k {ring_0 k},k) I
+==> ring_automorphism k (\x. ring_pow k x (ring_char k)))
+proof
   let k be (A)ring;
   assume prime (ring_char k) /\
   algebraic_extension (subfield_generated k {ring_0 k},k) I [hyp];
@@ -35734,10 +36197,10 @@ qed by FIRST_ASSUM
 (* Algebraic elements form a field etc.                                      *)
 (* ------------------------------------------------------------------------- *)
 
-let ALGEBRAIC_OVER_0 = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_0 = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h ==> algebraic_over(k,l) h (ring_0 l)`,
-  ("@binding:Library/fieldtheory.ml:3531:4:ALGEBRAIC_OVER_0:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:3531:4:ALGEBRAIC_OVER_0:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> algebraic_over (k,l) h (ring_0 l)) by MESON_TAC
   [ALGEBRAIC_OVER_IMAGE;
   field_extension;
   ring_monomorphism;
@@ -35745,10 +36208,10 @@ let ALGEBRAIC_OVER_0 = Miz3_inline.prove_block
   RING_0];
 |miz}));;
 
-let ALGEBRAIC_OVER_1 = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_1 = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h ==> algebraic_over(k,l) h (ring_1 l)`,
-  ("@binding:Library/fieldtheory.ml:3537:4:ALGEBRAIC_OVER_1:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:3537:4:ALGEBRAIC_OVER_1:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> algebraic_over (k,l) h (ring_1 l)) by MESON_TAC
   [ALGEBRAIC_OVER_IMAGE;
   field_extension;
   ring_monomorphism;
@@ -40236,27 +40699,35 @@ qed
   "(!(h:A->B) k l a b.\n        field_extension (k,l) h /\\\n        algebraic_over (k,l) h a /\\ algebraic_over (k,l) h b\n        ==> algebraic_over (k,l) h (ring_add l a b)) /\\\n   (!(h:A->B) k l a b.\n        field_extension (k,l) h /\\\n        algebraic_over (k,l) h a /\\ algebraic_over (k,l) h b\n        ==> algebraic_over (k,l) h (ring_mul l a b))") (ACCEPT_TAC o CONJUNCT2)),49;
 |miz}));;
 
-let ALGEBRAIC_OVER_SUB = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUB = Miz3_inline.prove
  (`!(h:A->B) k l a b.
         field_extension (k,l) h /\
         algebraic_over (k,l) h a /\ algebraic_over (k,l) h b
         ==> algebraic_over (k,l) h (ring_sub l a b)`,
-  ("@binding:Library/fieldtheory.ml:3607:4:ALGEBRAIC_OVER_SUB:0", {miz|by SIMP_TAC [ring_sub; ALGEBRAIC_OVER_NEG; ALGEBRAIC_OVER_ADD];
+  ("@binding:Library/fieldtheory.ml:3607:4:ALGEBRAIC_OVER_SUB:0", {miz|!(h:A->B) k l a b. (field_extension (k,l) h /\
+algebraic_over (k,l) h a /\
+algebraic_over (k,l) h b
+==> algebraic_over (k,l) h (ring_sub l a b)) by SIMP_TAC [ring_sub; ALGEBRAIC_OVER_NEG; ALGEBRAIC_OVER_ADD];
 |miz}));;
 
-let ALGEBRAIC_OVER_DIV = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_DIV = Miz3_inline.prove
  (`!(h:A->B) k l a b.
         field_extension (k,l) h /\
         algebraic_over (k,l) h a /\ algebraic_over (k,l) h b
         ==> algebraic_over (k,l) h (ring_div l a b)`,
-  ("@binding:Library/fieldtheory.ml:3614:4:ALGEBRAIC_OVER_DIV:0", {miz|by SIMP_TAC [ring_div; ALGEBRAIC_OVER_INV; ALGEBRAIC_OVER_MUL];
+  ("@binding:Library/fieldtheory.ml:3614:4:ALGEBRAIC_OVER_DIV:0", {miz|!(h:A->B) k l a b. (field_extension (k,l) h /\
+algebraic_over (k,l) h a /\
+algebraic_over (k,l) h b
+==> algebraic_over (k,l) h (ring_div l a b)) by SIMP_TAC [ring_div; ALGEBRAIC_OVER_INV; ALGEBRAIC_OVER_MUL];
 |miz}));;
 
-let ALGEBRAIC_OVER_POW = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_POW = Miz3_inline.prove
  (`!(h:A->B) k l a n.
         field_extension (k,l) h /\ algebraic_over (k,l) h a
         ==> algebraic_over (k,l) h (ring_pow l a n)`,
-  ("@binding:Library/fieldtheory.ml:3621:4:ALGEBRAIC_OVER_POW:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3621:4:ALGEBRAIC_OVER_POW:0", {miz|!(h:A->B) k l a n. (field_extension (k,l) h /\ algebraic_over (k,l) h a
+==> algebraic_over (k,l) h (ring_pow l a n))
+proof
   forall h (k :(A)ring) (l :(B)ring) a.
       field_extension ((k :(A)ring),(l :(B)ring)) h /\
       algebraic_over ((k :(A)ring),(l :(B)ring)) h a
@@ -40279,11 +40750,12 @@ let ALGEBRAIC_OVER_POW = Miz3_inline.prove_block
 qed by REWRITE_TAC [RIGHT_FORALL_IMP_THM], sufficient;
 |miz}));;
 
-let SUBRING_OF_ALGEBRAIC_OVER = Miz3_inline.prove_block
+let SUBRING_OF_ALGEBRAIC_OVER = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> {x | algebraic_over (k,l) h x} subring_of l`,
-  ("@binding:Library/fieldtheory.ml:3630:4:SUBRING_OF_ALGEBRAIC_OVER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3630:4:SUBRING_OF_ALGEBRAIC_OVER:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> {x | algebraic_over (k,l) h x} subring_of l)
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field_extension ((k :(A)ring),(l :(B)ring)) h
       ==> (forall x.
@@ -40321,11 +40793,13 @@ let SUBRING_OF_ALGEBRAIC_OVER = Miz3_inline.prove_block
 qed by REWRITE_TAC [subring_of; SUBSET; IN_ELIM_THM], sufficient;
 |miz}));;
 
-let SUBFIELD_OF_ALGEBRAIC_OVER = Miz3_inline.prove_block
+let SUBFIELD_OF_ALGEBRAIC_OVER = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> {x | algebraic_over (k,l) h x} subfield_of l`,
-  ("@binding:Library/fieldtheory.ml:3639:4:SUBFIELD_OF_ALGEBRAIC_OVER:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3639:4:SUBFIELD_OF_ALGEBRAIC_OVER:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> {x | algebraic_over (k,l) h x} subfield_of l)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -40351,14 +40825,21 @@ let SUBFIELD_OF_ALGEBRAIC_OVER = Miz3_inline.prove_block
 qed by MATCH_MP_TAC SUBFIELD_OF_FIELD_INV, sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension (k,l) h /\
         (!x. x IN s ==> algebraic_over(k,l) h x)
         ==> !x. x IN ring_carrier
                   (subfield_generated l (IMAGE h (ring_carrier k) UNION s))
                 ==> algebraic_over(k,l) h x`,
-  ("@binding:Library/fieldtheory.ml:3648:4:ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3648:4:ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h /\
+(forall x. x IN s ==> algebraic_over (k,l) h x)
+==> (forall x.
+         x IN
+         ring_carrier
+         (subfield_generated l (IMAGE h (ring_carrier k) UNION s))
+         ==> algebraic_over (k,l) h x))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -40374,11 +40855,14 @@ qed by REWRITE_TAC
   [SET_RULE `(!x. x IN s ==> P x) <=> s SUBSET {x | P x}`], sufficient;
 |miz}));;
 
-let FIELD_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let FIELD_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension(k,l) h /\ (!x. x IN s ==> algebraic_over(k,l) h x)
         ==> field(subring_generated l (IMAGE h (ring_carrier k) UNION s))`,
-  ("@binding:Library/fieldtheory.ml:3662:4:FIELD_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3662:4:FIELD_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h /\
+(forall x. x IN s ==> algebraic_over (k,l) h x)
+==> field (subring_generated l (IMAGE h (ring_carrier k) UNION s)))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -40625,12 +41109,17 @@ let FIELD_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [field; GSYM TRIVIAL_RING_10; TRIVIAL_RING_SUBRING_GENERATED], sufficient;
 |miz}));;
 
-let SUBFIELD_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let SUBFIELD_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension(k,l) h /\ (!x. x IN s ==> algebraic_over(k,l) h x)
         ==> ring_carrier(subring_generated l (IMAGE h (ring_carrier k) UNION s))
             subfield_of l`,
-  ("@binding:Library/fieldtheory.ml:3693:4:SUBFIELD_OF_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3693:4:SUBFIELD_OF_ALGEBRAIC_EXTENSION:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h /\
+(forall x. x IN s ==> algebraic_over (k,l) h x)
+==> ring_carrier
+    (subring_generated l (IMAGE h (ring_carrier k) UNION s)) subfield_of
+    l)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -40643,27 +41132,34 @@ let SUBFIELD_OF_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [subfield_of; SUBRING_SUBRING_GENERATED], sufficient;
 |miz}));;
 
-let FIELD_ALGEBRAIC_OVER = Miz3_inline.prove_block
+let FIELD_ALGEBRAIC_OVER = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> field(subring_generated l {x | algebraic_over (k,l) h x})`,
-  ("@binding:Library/fieldtheory.ml:3703:4:FIELD_ALGEBRAIC_OVER:0", {miz|by MESON_TAC [subfield_of; SUBFIELD_OF_ALGEBRAIC_OVER];
+  ("@binding:Library/fieldtheory.ml:3703:4:FIELD_ALGEBRAIC_OVER:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> field (subring_generated l {x | algebraic_over (k,l) h x})) by MESON_TAC [subfield_of; SUBFIELD_OF_ALGEBRAIC_OVER];
 |miz}));;
 
-let SUBRING_SUBFIELD_ALGEBRAIC_OVER = Miz3_inline.prove_block
+let SUBRING_SUBFIELD_ALGEBRAIC_OVER = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> subring_generated l {x | algebraic_over (k,l) h x} =
             subfield_generated l {x | algebraic_over (k,l) h x}`,
-  ("@binding:Library/fieldtheory.ml:3709:4:SUBRING_SUBFIELD_ALGEBRAIC_OVER:0", {miz|by SIMP_TAC [SUBRING_EQ_SUBFIELD_GENERATED; FIELD_ALGEBRAIC_OVER];
+  ("@binding:Library/fieldtheory.ml:3709:4:SUBRING_SUBFIELD_ALGEBRAIC_OVER:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> subring_generated l {x | algebraic_over (k,l) h x} =
+    subfield_generated l {x | algebraic_over (k,l) h x}) by SIMP_TAC [SUBRING_EQ_SUBFIELD_GENERATED; FIELD_ALGEBRAIC_OVER];
 |miz}));;
 
-let ALGEBRAIC_OVER_TRANS = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_TRANS = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m z.
         algebraic_extension(k,l) f /\ field_extension(l,m) g /\
         algebraic_over(l,m) g z
         ==> algebraic_over(k,m) (g o f) z`,
-  ("@binding:Library/fieldtheory.ml:3716:4:ALGEBRAIC_OVER_TRANS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3716:4:ALGEBRAIC_OVER_TRANS:0", {miz|!(f:A->B) (g:B->C) k l m z. (algebraic_extension (k,l) f /\
+field_extension (l,m) g /\
+algebraic_over (l,m) g z
+==> algebraic_over (k,m) (g o f) z)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -40735,12 +41231,13 @@ qed by MP_TAC
      ALGEBRAIC_EXTENSION_TRANS), hyp, sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m x.
         algebraic_extension (k,l) f /\
         field_extension (l,m) g
         ==> (algebraic_over (k,m) (g o f) x <=> algebraic_over (l,m) g x)`,
-  ("@binding:Library/fieldtheory.ml:3732:4:ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION:0", {miz|by ASM_MESON_TAC
+  ("@binding:Library/fieldtheory.ml:3732:4:ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) (g:B->C) k l m x. (algebraic_extension (k,l) f /\ field_extension (l,m) g
+==> (algebraic_over (k,m) (g o f) x <=> algebraic_over (l,m) g x)) by ASM_MESON_TAC
   [ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE;
   ALGEBRAIC_OVER_TRANS;
   algebraic_extension;
@@ -40752,11 +41249,13 @@ let ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 (* Extensions involving finite fields etc.                                   *)
 (* ------------------------------------------------------------------------- *)
 
-let FINITE_EQ_FIELD_EXTENSION = Miz3_inline.prove_block
+let FINITE_EQ_FIELD_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         FINITE(ring_carrier l)
         ==> (finite_extension(k,l) h <=> field_extension(k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:3744:4:FINITE_EQ_FIELD_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3744:4:FINITE_EQ_FIELD_EXTENSION:0", {miz|!(h:A->B) k l. (FINITE (ring_carrier l)
+==> (finite_extension (k,l) h <=> field_extension (k,l) h))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -40766,12 +41265,17 @@ let FINITE_EQ_FIELD_EXTENSION = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let HAS_SIZE_FINITE_EXTENSION = Miz3_inline.prove_block
+let HAS_SIZE_FINITE_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l b.
         field_extension (k,l) h /\ ring_basis (k,l) h b /\
         FINITE(ring_carrier k) /\ FINITE b
         ==> ring_carrier l HAS_SIZE CARD(ring_carrier k) EXP CARD b`,
-  ("@binding:Library/fieldtheory.ml:3753:4:HAS_SIZE_FINITE_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3753:4:HAS_SIZE_FINITE_EXTENSION:0", {miz|!(h:A->B) k l b. (field_extension (k,l) h /\
+ring_basis (k,l) h b /\
+FINITE (ring_carrier k) /\
+FINITE b
+==> ring_carrier l HAS_SIZE CARD (ring_carrier k) EXP CARD b)
+proof
   forall h (k :(A)ring) (l :(B)ring) b.
       field_extension ((k :(A)ring),(l :(B)ring)) h /\
       (ring_independent ((k :(A)ring),(l :(B)ring)) h b /\
@@ -40977,12 +41481,14 @@ let HAS_SIZE_FINITE_EXTENSION = Miz3_inline.prove_block
 qed by REWRITE_TAC [ring_basis; ring_spanning], sufficient;
 |miz}));;
 
-let FINITE_FINITE_FIELD_EXTENSION = Miz3_inline.prove_block
+let FINITE_FINITE_FIELD_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l.
         FINITE(ring_carrier k)
         ==> (finite_extension(k,l) h <=>
              field_extension(k,l) h /\ FINITE(ring_carrier l))`,
-  ("@binding:Library/fieldtheory.ml:3783:4:FINITE_FINITE_FIELD_EXTENSION:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:3783:4:FINITE_FINITE_FIELD_EXTENSION:0", {miz|!(h:A->B) k l. (FINITE (ring_carrier k)
+==> (finite_extension (k,l) h <=>
+     field_extension (k,l) h /\ FINITE (ring_carrier l))) by MESON_TAC
   [FINITE_EQ_FIELD_EXTENSION;
   FINITE_EXTENSION_BASIS;
   HAS_SIZE;
@@ -40990,12 +41496,16 @@ let FINITE_FINITE_FIELD_EXTENSION = Miz3_inline.prove_block
   ring_basis];
 |miz}));;
 
-let CARD_FINITE_EXTENSION = Miz3_inline.prove_block
+let CARD_FINITE_EXTENSION = Miz3_inline.prove
  (`!(h:A->B) k l b.
         field_extension (k,l) h /\ ring_basis (k,l) h b /\
         FINITE(ring_carrier k) /\ FINITE b
         ==> CARD(ring_carrier l) = CARD(ring_carrier k) EXP CARD b`,
-  ("@binding:Library/fieldtheory.ml:3791:4:CARD_FINITE_EXTENSION:0", {miz|by MESON_TAC [HAS_SIZE; HAS_SIZE_FINITE_EXTENSION];
+  ("@binding:Library/fieldtheory.ml:3791:4:CARD_FINITE_EXTENSION:0", {miz|!(h:A->B) k l b. (field_extension (k,l) h /\
+ring_basis (k,l) h b /\
+FINITE (ring_carrier k) /\
+FINITE b
+==> CARD (ring_carrier l) = CARD (ring_carrier k) EXP CARD b) by MESON_TAC [HAS_SIZE; HAS_SIZE_FINITE_EXTENSION];
 |miz}));;
 
 let FIELD_EXTENSION_FROM_PRIME_SUBRING = Miz3_inline.prove
@@ -41008,11 +41518,14 @@ I <=>
 field r /\ prime (ring_char r)) by REWRITE_TAC [field_extension; FIELD_PRIME_SUBRING; I_DEF; RING_MONOMORPHISM_INCLUSION; CONJ_ACI];
 |miz}));;
 
-let FINITE_INTEGRAL_DOMAIN_SIZE = Miz3_inline.prove_block
+let FINITE_INTEGRAL_DOMAIN_SIZE = Miz3_inline.prove
  (`!k:A ring.
         integral_domain k /\ FINITE(ring_carrier k)
         ==> ?p n. prime p /\ ~(n = 0) /\ CARD(ring_carrier k) = p EXP n`,
-  ("@binding:Library/fieldtheory.ml:3806:4:FINITE_INTEGRAL_DOMAIN_SIZE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3806:4:FINITE_INTEGRAL_DOMAIN_SIZE:0", {miz|!(k:(A)ring). (integral_domain k /\ FINITE (ring_carrier k)
+==> (exists p n.
+         prime p /\ ~(n = 0) /\ CARD (ring_carrier k) = p EXP n))
+proof
   forall (k :(A)ring).
       FINITE (ring_carrier (k :(A)ring))
       ==> field (k :(A)ring)
@@ -41135,25 +41648,25 @@ let transcendence_basis = define
         algebraically_spanning (k,l) h s /\
         algebraically_independent (k,l) h s`;;
 
-let ALGEBRAICALLY_DEPENDENT_IMP_SUBSET = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s.
         algebraically_dependent (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:3871:4:ALGEBRAICALLY_DEPENDENT_IMP_SUBSET:0", {miz|by SIMP_TAC [algebraically_dependent];
+  ("@binding:Library/fieldtheory.ml:3871:4:ALGEBRAICALLY_DEPENDENT_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (algebraically_dependent (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [algebraically_dependent];
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s.
         algebraically_independent (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:3876:4:ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET:0", {miz|by SIMP_TAC [algebraically_independent];
+  ("@binding:Library/fieldtheory.ml:3876:4:ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (algebraically_independent (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [algebraically_independent];
 |miz}));;
 
-let TRANSCENDENCE_BASIS_IMP_SUBSET = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_IMP_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s.
         transcendence_basis (k,l) h s ==> s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:3881:4:TRANSCENDENCE_BASIS_IMP_SUBSET:0", {miz|by SIMP_TAC [transcendence_basis; algebraically_independent];
+  ("@binding:Library/fieldtheory.ml:3881:4:TRANSCENDENCE_BASIS_IMP_SUBSET:0", {miz|!(h:A->B) k l s. (transcendence_basis (k,l) h s ==> s SUBSET ring_carrier l) by SIMP_TAC [transcendence_basis; algebraically_independent];
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_ALT = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_ALT = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ring_monomorphism(k,l) h
         ==> (algebraically_dependent (k,l) h s <=>
@@ -41161,7 +41674,14 @@ let ALGEBRAICALLY_DEPENDENT_ALT = Miz3_inline.prove_block
              ?p. p IN ring_carrier(poly_ring k s) /\
                  ~(poly_deg k p = 0) /\
                  poly_extend(k,l) h (\x. x) p = ring_0 l)`,
-  ("@binding:Library/fieldtheory.ml:3886:4:ALGEBRAICALLY_DEPENDENT_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3886:4:ALGEBRAICALLY_DEPENDENT_ALT:0", {miz|!(h:A->B) k l s. (ring_monomorphism (k,l) h
+==> (algebraically_dependent (k,l) h s <=>
+     s SUBSET ring_carrier l /\
+     (exists p.
+          p IN ring_carrier (poly_ring k s) /\
+          ~(poly_deg k p = 0) /\
+          poly_extend (k,l) h (\x. x) p = ring_0 l)))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41268,13 +41788,19 @@ let ALGEBRAICALLY_DEPENDENT_ALT = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraically_dependent], sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s.
     ~(trivial_ring l)
     ==> algebraic_span (k,l) h s =
          {x | algebraic_over
               (subring_generated l (IMAGE h (ring_carrier k) UNION s),l) I x}`,
-  ("@binding:Library/fieldtheory.ml:3909:4:ALGEBRAIC_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3909:4:ALGEBRAIC_SPAN:0", {miz|!(h:A->B) k l s. (~trivial_ring l
+==> algebraic_span (k,l) h s =
+    {x | algebraic_over
+         (subring_generated l (IMAGE h (ring_carrier k) UNION s),l)
+         I
+         x})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41314,13 +41840,19 @@ let ALGEBRAIC_SPAN = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_span], sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_FIELD = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_FIELD = Miz3_inline.prove
  (`!(h:A->B) k l s.
     field l
     ==> algebraic_span (k,l) h s =
          {x | algebraic_over
              (subfield_generated l (IMAGE h (ring_carrier k) UNION s),l) I x}`,
-  ("@binding:Library/fieldtheory.ml:3922:4:ALGEBRAIC_SPAN_FIELD:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3922:4:ALGEBRAIC_SPAN_FIELD:0", {miz|!(h:A->B) k l s. (field l
+==> algebraic_span (k,l) h s =
+    {x | algebraic_over
+         (subfield_generated l (IMAGE h (ring_carrier k) UNION s),l)
+         I
+         x})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41376,11 +41908,13 @@ let ALGEBRAIC_SPAN_RANGE = Miz3_inline.prove
 algebraic_span (subring_generated l (IMAGE h (ring_carrier k)),l) I s) by REWRITE_TAC [algebraic_span; IMAGE_I; SUBRING_GENERATED_UNION_LEFT];
 |miz}));;
 
-let ALGEBRAIC_SPAN_RESTRICT = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_RESTRICT = Miz3_inline.prove
  (`!(h:A->B) k l s.
         algebraic_span (k,l) h s =
         algebraic_span (k,l) h (ring_carrier l INTER s)`,
-  ("@binding:Library/fieldtheory.ml:3942:4:ALGEBRAIC_SPAN_RESTRICT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3942:4:ALGEBRAIC_SPAN_RESTRICT:0", {miz|!(h:A->B) k l s. (algebraic_span (k,l) h s =
+algebraic_span (k,l) h (ring_carrier l INTER s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41416,9 +41950,10 @@ let ALGEBRAIC_SPAN_RESTRICT = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_span], sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_SUBSET = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_SUBSET = Miz3_inline.prove
  (`!(h:A->B) k l s. algebraic_span (k,l) h s SUBSET ring_carrier l`,
-  ("@binding:Library/fieldtheory.ml:3950:4:ALGEBRAIC_SPAN_SUBSET:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3950:4:ALGEBRAIC_SPAN_SUBSET:0", {miz|!(h:A->B) k l s. (algebraic_span (k,l) h s SUBSET ring_carrier l)
+proof
   forall (h :A->B) k l s.
       {x | algebraic_over
            (subring_generated l
@@ -41430,9 +41965,10 @@ let ALGEBRAIC_SPAN_SUBSET = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_span; INSERT_SUBSET; RING_0], sufficient;
 |miz}));;
 
-let RING_SPAN_SUBSET_ALGEBRAIC_SPAN = Miz3_inline.prove_block
+let RING_SPAN_SUBSET_ALGEBRAIC_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s. ring_span (k,l) h s SUBSET algebraic_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:3955:4:RING_SPAN_SUBSET_ALGEBRAIC_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3955:4:RING_SPAN_SUBSET_ALGEBRAIC_SPAN:0", {miz|!(h:A->B) k l s. (ring_span (k,l) h s SUBSET algebraic_span (k,l) h s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41494,16 +42030,17 @@ qed by W
         lhand) snd), sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_SUPERSET = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_SUPERSET = Miz3_inline.prove
  (`!(h:A->B) k l s.
         s SUBSET ring_carrier l ==> s SUBSET algebraic_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:3969:4:ALGEBRAIC_SPAN_SUPERSET:0", {miz|by MESON_TAC [RING_SPAN_SUPERSET; RING_SPAN_SUBSET_ALGEBRAIC_SPAN; SUBSET_TRANS];
+  ("@binding:Library/fieldtheory.ml:3969:4:ALGEBRAIC_SPAN_SUPERSET:0", {miz|!(h:A->B) k l s. (s SUBSET ring_carrier l ==> s SUBSET algebraic_span (k,l) h s) by MESON_TAC [RING_SPAN_SUPERSET; RING_SPAN_SUBSET_ALGEBRAIC_SPAN; SUBSET_TRANS];
 |miz}));;
 
-let ALGEBRAIC_SPAN_MONO = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_MONO = Miz3_inline.prove
  (`!(h:A->B) k l s t.
     s SUBSET t ==> algebraic_span (k,l) h s SUBSET algebraic_span (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:3975:4:ALGEBRAIC_SPAN_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3975:4:ALGEBRAIC_SPAN_MONO:0", {miz|!(h:A->B) k l s t. (s SUBSET t ==> algebraic_span (k,l) h s SUBSET algebraic_span (k,l) h t)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41662,12 +42199,16 @@ let ALGEBRAIC_SPAN_MONO = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_span], sufficient;
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension(k,l) h
         ==> algebraic_extension
              (k,subfield_generated l {x | algebraic_over (k,l) h x}) h`,
-  ("@binding:Library/fieldtheory.ml:3991:4:ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:3991:4:ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> algebraic_extension
+    (k,subfield_generated l {x | algebraic_over (k,l) h x})
+    h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -41724,22 +42265,28 @@ let ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC = Miz3_inline.prove_block
 qed by ASM_REWRITE_TAC [algebraic_extension], hyp, sufficient;
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension(k,l) h
         ==> algebraic_extension
              (k,subring_generated l {x | algebraic_over (k,l) h x}) h`,
-  ("@binding:Library/fieldtheory.ml:4006:4:ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:4006:4:ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> algebraic_extension
+    (k,subring_generated l {x | algebraic_over (k,l) h x})
+    h) by MESON_TAC
   [SUBRING_SUBFIELD_ALGEBRAIC_OVER;
   ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC];
 |miz}));;
 
-let ALGEBRAIC_SPAN_SPAN = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension(k,l) h
         ==> algebraic_span (k,l) h (algebraic_span (k,l) h s) =
             algebraic_span (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:4014:4:ALGEBRAIC_SPAN_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4014:4:ALGEBRAIC_SPAN_SPAN:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h
+==> algebraic_span (k,l) h (algebraic_span (k,l) h s) =
+    algebraic_span (k,l) h s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42200,11 +42747,13 @@ let ALGEBRAIC_SPAN_SPAN = Miz3_inline.prove_block
 qed by GEN_REWRITE_TAC RAND_CONV [ALGEBRAIC_SPAN_RESTRICT], hyp, sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_FINITARY = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_FINITARY = Miz3_inline.prove
  (`!(h:A->B) k l s a.
         a IN algebraic_span (k,l) h s
         ==> ?t. FINITE t /\ t SUBSET s /\ a IN algebraic_span (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:4068:4:ALGEBRAIC_SPAN_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4068:4:ALGEBRAIC_SPAN_FINITARY:0", {miz|!(h:A->B) k l s a. (a IN algebraic_span (k,l) h s
+==> (exists t. FINITE t /\ t SUBSET s /\ a IN algebraic_span (k,l) h t))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42452,11 +43001,13 @@ let ALGEBRAIC_SPAN_FINITARY = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraic_span; IN_INSERT], sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_EMPTY = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_EMPTY = Miz3_inline.prove
  (`!(h:A->B) k l.
      ring_monomorphism(k,l) h /\ ~trivial_ring l
      ==> algebraic_span (k,l) h {} = {x | algebraic_over (k,l) h x}`,
-  ("@binding:Library/fieldtheory.ml:4091:4:ALGEBRAIC_SPAN_EMPTY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4091:4:ALGEBRAIC_SPAN_EMPTY:0", {miz|!(h:A->B) k l. (ring_monomorphism (k,l) h /\ ~trivial_ring l
+==> algebraic_span (k,l) h {} = {x | algebraic_over (k,l) h x})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42464,10 +43015,11 @@ let ALGEBRAIC_SPAN_EMPTY = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [ALGEBRAIC_SPAN; UNION_EMPTY; GSYM ALGEBRAIC_OVER_RANGE], hyp;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_EMPTY = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_EMPTY = Miz3_inline.prove
  (`!(h:A->B) k l.
     ring_monomorphism(k,l) h ==> algebraically_independent (k,l) h {}`,
-  ("@binding:Library/fieldtheory.ml:4098:4:ALGEBRAICALLY_INDEPENDENT_EMPTY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4098:4:ALGEBRAICALLY_INDEPENDENT_EMPTY:0", {miz|!(h:A->B) k l. (ring_monomorphism (k,l) h ==> algebraically_independent (k,l) h {})
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42603,11 +43155,12 @@ qed by REWRITE_TAC
   [algebraically_independent; algebraically_dependent; EMPTY_SUBSET], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_SING = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_SING = Miz3_inline.prove
  (`!(h:A->B) k l x.
         algebraically_dependent (k,l) h {x} <=>
         algebraic_over (k,l) h x`,
-  ("@binding:Library/fieldtheory.ml:4116:4:ALGEBRAICALLY_DEPENDENT_SING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4116:4:ALGEBRAICALLY_DEPENDENT_SING:0", {miz|!(h:A->B) k l x. (algebraically_dependent (k,l) h {x} <=> algebraic_over (k,l) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42782,11 +43335,12 @@ qed by MP_TAC
      `x:B`] ALGEBRAIC_OVER), sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_SING = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_SING = Miz3_inline.prove
  (`!(h:A->B) k l x.
         algebraically_independent (k,l) h {x} <=>
         transcendental_over (k,l) h x`,
-  ("@binding:Library/fieldtheory.ml:4133:4:ALGEBRAICALLY_INDEPENDENT_SING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4133:4:ALGEBRAICALLY_INDEPENDENT_SING:0", {miz|!(h:A->B) k l x. (algebraically_independent (k,l) h {x} <=> transcendental_over (k,l) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42798,11 +43352,15 @@ qed by REWRITE_TAC
   SING_SUBSET];
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_MONO = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_MONO = Miz3_inline.prove
  (`!(h:A->B) k l s t.
      algebraically_dependent (k,l) h s /\ s SUBSET t /\ t SUBSET ring_carrier l
      ==> algebraically_dependent (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:4141:4:ALGEBRAICALLY_DEPENDENT_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4141:4:ALGEBRAICALLY_DEPENDENT_MONO:0", {miz|!(h:A->B) k l s t. (algebraically_dependent (k,l) h s /\
+s SUBSET t /\
+t SUBSET ring_carrier l
+==> algebraically_dependent (k,l) h t)
+proof
   forall h k l s t.
       (s SUBSET ring_carrier l /\
        (exists (p :(B->num)->A).
@@ -42880,11 +43438,13 @@ let ALGEBRAICALLY_DEPENDENT_MONO = Miz3_inline.prove_block
 qed by REWRITE_TAC [algebraically_dependent], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove
  (`!(h:A->B) k l s t d.
         algebraically_dependent (subring_generated k s,l) h d /\ s SUBSET t
         ==> algebraically_dependent (subring_generated k t,l) h d`,
-  ("@binding:Library/fieldtheory.ml:4152:4:ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4152:4:ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO:0", {miz|!(h:A->B) k l s t d. (algebraically_dependent (subring_generated k s,l) h d /\ s SUBSET t
+==> algebraically_dependent (subring_generated k t,l) h d)
+proof
   forall h k l s t d.
       (d SUBSET ring_carrier l /\
        (exists (p :(B->num)->A).
@@ -42920,12 +43480,16 @@ let ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO = Miz3_inline.prove
 ==> algebraically_independent (subring_generated k s,l) h d) by (REWRITE_TAC [algebraically_independent] THEN MESON_TAC [ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO]);
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL = Miz3_inline.prove
  (`!(h:A->B) k l s x.
         field_extension (k,l) h /\
         algebraically_independent (k,l) h s /\ x IN s
         ==> transcendental_over (k,l) h x`,
-  ("@binding:Library/fieldtheory.ml:4174:4:ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4174:4:ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL:0", {miz|!(h:A->B) k l s x. (field_extension (k,l) h /\
+algebraically_independent (k,l) h s /\
+x IN s
+==> transcendental_over (k,l) h x)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42939,11 +43503,13 @@ let ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM ALGEBRAICALLY_INDEPENDENT_SING], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension (k,l) h /\ algebraically_independent (k,l) h s
         ==> DISJOINT (IMAGE h (ring_carrier k)) s`,
-  ("@binding:Library/fieldtheory.ml:4183:4:ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4183:4:ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h /\ algebraically_independent (k,l) h s
+==> DISJOINT (IMAGE h (ring_carrier k)) s)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -42958,12 +43524,15 @@ qed by REWRITE_TAC
      `DISJOINT (IMAGE f r) s <=> !a. a IN r ==> ~(f a IN s)`], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_FINITARY = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_FINITARY = Miz3_inline.prove
  (`!(h:A->B) k l s.
         algebraically_dependent (k,l) h s <=>
         s SUBSET ring_carrier l /\
         ?t. FINITE t /\ t SUBSET s /\ algebraically_dependent (k,l) h t`,
-  ("@binding:Library/fieldtheory.ml:4192:4:ALGEBRAICALLY_DEPENDENT_FINITARY:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4192:4:ALGEBRAICALLY_DEPENDENT_FINITARY:0", {miz|!(h:A->B) k l s. (algebraically_dependent (k,l) h s <=>
+s SUBSET ring_carrier l /\
+(exists t. FINITE t /\ t SUBSET s /\ algebraically_dependent (k,l) h t))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -43067,13 +43636,17 @@ let ALGEBRAICALLY_DEPENDENT_FINITARY = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let RING_MONOMORPHISM_POLY_EXTEND = Miz3_inline.prove_block
+let RING_MONOMORPHISM_POLY_EXTEND = Miz3_inline.prove
  (`!r r' s (h:A->B).
         ring_homomorphism(r,r') h /\ s SUBSET ring_carrier r'
         ==> (ring_monomorphism (poly_ring r s,r')
                                (poly_extend(r,r') h (\x. x)) <=>
              algebraically_independent (r,r') h s)`,
-  ("@binding:Library/fieldtheory.ml:4209:4:RING_MONOMORPHISM_POLY_EXTEND:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4209:4:RING_MONOMORPHISM_POLY_EXTEND:0", {miz|!(r:(A)ring) (r':(B)ring) s h. (ring_homomorphism (r,r') h /\ s SUBSET ring_carrier r'
+==> (ring_monomorphism (poly_ring r s,r')
+     (poly_extend (r,r') h (\x. x)) <=>
+     algebraically_independent (r,r') h s))
+proof
   let r be (A)ring;
   let r' be (B)ring;
   let s be B->bool;
@@ -43117,13 +43690,18 @@ let RING_MONOMORPHISM_POLY_EXTEND = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [algebraically_independent], hyp, sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_FROM_INSERT = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_FROM_INSERT = Miz3_inline.prove
  (`!(h:A->B) k l s a.
         field_extension(k,l) h /\ ~algebraically_dependent (k,l) h s
         ==> (algebraically_dependent (k,l) h (a INSERT s) <=>
              ~(a IN s) /\ s SUBSET ring_carrier l /\
              a IN algebraic_span (k,l) h s)`,
-  ("@binding:Library/fieldtheory.ml:4221:4:ALGEBRAICALLY_DEPENDENT_FROM_INSERT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4221:4:ALGEBRAICALLY_DEPENDENT_FROM_INSERT:0", {miz|!(h:A->B) k l s a. (field_extension (k,l) h /\ ~algebraically_dependent (k,l) h s
+==> (algebraically_dependent (k,l) h (a INSERT s) <=>
+     ~(a IN s) /\
+     s SUBSET ring_carrier l /\
+     a IN algebraic_span (k,l) h s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -43949,14 +44527,20 @@ let ALGEBRAICALLY_DEPENDENT_FROM_INSERT = Miz3_inline.prove_block
 qed by FIRST_X_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [field_extension])), part, part2, sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_INSERT = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_INSERT = Miz3_inline.prove
  (`!(h:A->B) k l s a.
         field_extension(k,l) h
         ==> (algebraically_dependent (k,l) h (a INSERT s) <=>
              a IN ring_carrier l /\ algebraically_dependent (k,l) h s \/
              ~(a IN s) /\ s SUBSET ring_carrier l /\
              a IN algebraic_span (k,l) h s)`,
-  ("@binding:Library/fieldtheory.ml:4301:4:ALGEBRAICALLY_DEPENDENT_INSERT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4301:4:ALGEBRAICALLY_DEPENDENT_INSERT:0", {miz|!(h:A->B) k l s a. (field_extension (k,l) h
+==> (algebraically_dependent (k,l) h (a INSERT s) <=>
+     a IN ring_carrier l /\ algebraically_dependent (k,l) h s \/
+     ~(a IN s) /\
+     s SUBSET ring_carrier l /\
+     a IN algebraic_span (k,l) h s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -43997,14 +44581,19 @@ let ALGEBRAICALLY_DEPENDENT_INSERT = Miz3_inline.prove_block
 end;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_INSERT = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_INSERT = Miz3_inline.prove
  (`!(h:A->B) k l s a.
         field_extension(k,l) h
         ==> (algebraically_independent (k,l) h (a INSERT s) <=>
              algebraically_independent (k,l) h s /\
              a IN ring_carrier l /\
              (a IN s \/ ~(a IN algebraic_span (k,l) h s)))`,
-  ("@binding:Library/fieldtheory.ml:4318:4:ALGEBRAICALLY_INDEPENDENT_INSERT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4318:4:ALGEBRAICALLY_INDEPENDENT_INSERT:0", {miz|!(h:A->B) k l s a. (field_extension (k,l) h
+==> (algebraically_independent (k,l) h (a INSERT s) <=>
+     algebraically_independent (k,l) h s /\
+     a IN ring_carrier l /\
+     (a IN s \/ ~(a IN algebraic_span (k,l) h s))))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -44020,13 +44609,17 @@ let ALGEBRAICALLY_INDEPENDENT_INSERT = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [algebraically_independent; ALGEBRAICALLY_DEPENDENT_INSERT], hyp, sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_SPAN = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_SPAN = Miz3_inline.prove
  (`!k l (h:A->B) s.
         field_extension(k,l) h
         ==> (algebraically_dependent (k,l) h s <=>
              s SUBSET ring_carrier l /\
              ?a. a IN s /\ a IN algebraic_span (k,l) h (s DELETE a))`,
-  ("@binding:Library/fieldtheory.ml:4329:4:ALGEBRAICALLY_DEPENDENT_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4329:4:ALGEBRAICALLY_DEPENDENT_SPAN:0", {miz|!(k:(A)ring) (l:(B)ring) h s. (field_extension (k,l) h
+==> (algebraically_dependent (k,l) h s <=>
+     s SUBSET ring_carrier l /\
+     (exists a. a IN s /\ a IN algebraic_span (k,l) h (s DELETE a))))
+proof
   forall (k :(A)ring) (l :(B)ring) h.
       field_extension ((k :(A)ring),(l :(B)ring)) h
       ==> (forall s.
@@ -44466,13 +45059,17 @@ let ALGEBRAICALLY_INDEPENDENT_SPAN = Miz3_inline.prove
      (forall a. a IN s ==> ~(a IN algebraic_span (k,l) h (s DELETE a))))) by (SIMP_TAC [algebraically_independent; ALGEBRAICALLY_DEPENDENT_SPAN] THEN SET_TAC []);
 |miz}));;
 
-let ALGEBRAIC_SPAN_EXCHANGE = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_EXCHANGE = Miz3_inline.prove
  (`!(h:A->B) k l s a b.
         field_extension(k,l) h /\
         a IN algebraic_span (k,l) h (b INSERT s) /\
         ~(a IN algebraic_span (k,l) h s)
         ==> b IN algebraic_span (k,l) h (a INSERT s)`,
-  ("@binding:Library/fieldtheory.ml:4408:4:ALGEBRAIC_SPAN_EXCHANGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4408:4:ALGEBRAIC_SPAN_EXCHANGE:0", {miz|!(h:A->B) k l s a b. (field_extension (k,l) h /\
+a IN algebraic_span (k,l) h (b INSERT s) /\
+~(a IN algebraic_span (k,l) h s)
+==> b IN algebraic_span (k,l) h (a INSERT s))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -44900,14 +45497,20 @@ let ALGEBRAIC_SPAN_EXCHANGE = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [ALGEBRAIC_SPAN_RESTRICT], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_SPANNING = Miz3_inline.prove_block
+let ALGEBRAICALLY_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l s.
         field_extension (k,l) h
         ==> (algebraically_spanning (k,l) (h:A->B) s <=>
              s SUBSET ring_carrier l /\
              algebraic_extension
               (subfield_generated l (IMAGE h (ring_carrier k) UNION s),l) I)`,
-  ("@binding:Library/fieldtheory.ml:4501:4:ALGEBRAICALLY_SPANNING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4501:4:ALGEBRAICALLY_SPANNING:0", {miz|!(h:A->B) k l s. (field_extension (k,l) h
+==> (algebraically_spanning (k,l) h s <=>
+     s SUBSET ring_carrier l /\
+     algebraic_extension
+     (subfield_generated l (IMAGE h (ring_carrier k) UNION s),l)
+     I))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -44991,12 +45594,15 @@ let algebraic_matroid = new_definition
  `algebraic_matroid (k,l) (h:A->B) =
      matroid(ring_carrier l,algebraic_span (k,l) h)`;;
 
-let ALGEBRAIC_MATROID = Miz3_inline.prove_block
+let ALGEBRAIC_MATROID = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> matroid_set(algebraic_matroid (k,l) h) = ring_carrier l /\
             matroid_span(algebraic_matroid (k,l) h) = algebraic_span (k,l) h`,
-  ("@binding:Library/fieldtheory.ml:4525:4:ALGEBRAIC_MATROID:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4525:4:ALGEBRAIC_MATROID:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> matroid_set (algebraic_matroid (k,l) h) = ring_carrier l /\
+    matroid_span (algebraic_matroid (k,l) h) = algebraic_span (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -45039,12 +45645,15 @@ let ALGEBRAIC_MATROID = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [matroid_set; matroid_span], sufficient;
 |miz}));;
 
-let ALGEBRAIC_MATROID_INDEPENDENT = Miz3_inline.prove_block
+let ALGEBRAIC_MATROID_INDEPENDENT = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> (matroid_independent(algebraic_matroid (k,l) h) =
              algebraically_independent (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:4538:4:ALGEBRAIC_MATROID_INDEPENDENT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4538:4:ALGEBRAIC_MATROID_INDEPENDENT:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> matroid_independent (algebraic_matroid (k,l) h) =
+    algebraically_independent (k,l) h)
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field_extension ((k :(A)ring),(l :(B)ring)) h
       ==> (forall x.
@@ -45058,12 +45667,15 @@ let ALGEBRAIC_MATROID_INDEPENDENT = Miz3_inline.prove_block
 qed by SIMP_TAC [FUN_EQ_THM; matroid_independent; ALGEBRAIC_MATROID], sufficient;
 |miz}));;
 
-let ALGEBRAIC_MATROID_DEPENDENT = Miz3_inline.prove_block
+let ALGEBRAIC_MATROID_DEPENDENT = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> (matroid_dependent(algebraic_matroid (k,l) h) =
              algebraically_dependent (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:4547:4:ALGEBRAIC_MATROID_DEPENDENT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4547:4:ALGEBRAIC_MATROID_DEPENDENT:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> matroid_dependent (algebraic_matroid (k,l) h) =
+    algebraically_dependent (k,l) h)
+proof
   forall h (k :(A)ring) (l :(B)ring).
       field_extension ((k :(A)ring),(l :(B)ring)) h
       ==> (forall x.
@@ -45079,12 +45691,15 @@ let ALGEBRAIC_MATROID_DEPENDENT = Miz3_inline.prove_block
 qed by REWRITE_TAC [FUN_EQ_THM], sufficient;
 |miz}));;
 
-let ALGEBRAIC_MATROID_SPANNING = Miz3_inline.prove_block
+let ALGEBRAIC_MATROID_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> (matroid_spanning(algebraic_matroid (k,l) h) =
              algebraically_spanning (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:4557:4:ALGEBRAIC_MATROID_SPANNING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4557:4:ALGEBRAIC_MATROID_SPANNING:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> matroid_spanning (algebraic_matroid (k,l) h) =
+    algebraically_spanning (k,l) h)
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -45123,12 +45738,14 @@ let ALGEBRAIC_MATROID_SPANNING = Miz3_inline.prove_block
 qed by ASM_SIMP_TAC [MATROID_SPANNING_ALT; ALGEBRAIC_MATROID; FUN_EQ_THM], hyp, sufficient;
 |miz}));;
 
-let ALGEBRAIC_MATROID_BASIS = Miz3_inline.prove_block
+let ALGEBRAIC_MATROID_BASIS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h
         ==> (matroid_basis(algebraic_matroid (k,l) h) =
              transcendence_basis (k,l) h)`,
-  ("@binding:Library/fieldtheory.ml:4569:4:ALGEBRAIC_MATROID_BASIS:0", {miz|by SIMP_TAC
+  ("@binding:Library/fieldtheory.ml:4569:4:ALGEBRAIC_MATROID_BASIS:0", {miz|!(h:A->B) k l. (field_extension (k,l) h
+==> matroid_basis (algebraic_matroid (k,l) h) =
+    transcendence_basis (k,l) h) by SIMP_TAC
   [FUN_EQ_THM;
   matroid_basis;
   transcendence_basis;
@@ -45136,38 +45753,48 @@ let ALGEBRAIC_MATROID_BASIS = Miz3_inline.prove_block
   ALGEBRAIC_MATROID_SPANNING];
 |miz}));;
 
-let TRANSCENDENCE_BASIS_EXISTS = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_EXISTS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h ==> ?b. transcendence_basis (k,l) h b`,
-  ("@binding:Library/fieldtheory.ml:4577:4:TRANSCENDENCE_BASIS_EXISTS:0", {miz|by SIMP_TAC [GSYM ALGEBRAIC_MATROID_BASIS; MATROID_BASIS_EXISTS];
+  ("@binding:Library/fieldtheory.ml:4577:4:TRANSCENDENCE_BASIS_EXISTS:0", {miz|!(h:A->B) k l. (field_extension (k,l) h ==> (exists b. transcendence_basis (k,l) h b)) by SIMP_TAC [GSYM ALGEBRAIC_MATROID_BASIS; MATROID_BASIS_EXISTS];
 |miz}));;
 
-let ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS = Miz3_inline.prove_block
+let ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS = Miz3_inline.prove
  (`!(h:A->B) k l.
         field_extension (k,l) h /\ algebraically_spanning (k,l) h b
         ==> ?c. c SUBSET b /\ transcendence_basis (k,l) h c`,
-  ("@binding:Library/fieldtheory.ml:4582:4:ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:4582:4:ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS:0", {miz|parameter b be B->bool;
+!(h:A->B) k l. (field_extension (k,l) h /\ algebraically_spanning (k,l) h b
+==> (exists c. c SUBSET b /\ transcendence_basis (k,l) h c)) by MESON_TAC
   [MATROID_SPANNING_CONTAINS_BASIS;
   ALGEBRAIC_MATROID_SPANNING;
   ALGEBRAIC_MATROID_BASIS];
 |miz}));;
 
-let TRANSCENDENCE_BASES_CARD_EQ = Miz3_inline.prove_block
+let TRANSCENDENCE_BASES_CARD_EQ = Miz3_inline.prove
  (`!(h:A->B) k l b b'.
         field_extension (k,l) h /\
         transcendence_basis (k,l) h b /\ transcendence_basis (k,l) h b'
         ==> b =_c b'`,
-  ("@binding:Library/fieldtheory.ml:4589:4:TRANSCENDENCE_BASES_CARD_EQ:0", {miz|by MESON_TAC [ALGEBRAIC_MATROID_BASIS; MATROID_BASES_CARD_EQ];
+  ("@binding:Library/fieldtheory.ml:4589:4:TRANSCENDENCE_BASES_CARD_EQ:0", {miz|!(h:A->B) k l b b'. (field_extension (k,l) h /\
+transcendence_basis (k,l) h b /\
+transcendence_basis (k,l) h b'
+==> b =_c b') by MESON_TAC [ALGEBRAIC_MATROID_BASIS; MATROID_BASES_CARD_EQ];
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         s SUBSET ring_carrier l /\
         ring_homomorphism(k,l) f /\
         ring_monomorphism(l,m) g
         ==> (algebraically_dependent (k,m) (g o f) (IMAGE g s) <=>
              algebraically_dependent (k,l) f s)`,
-  ("@binding:Library/fieldtheory.ml:4596:4:ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4596:4:ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m s. (s SUBSET ring_carrier l /\
+ring_homomorphism (k,l) f /\
+ring_monomorphism (l,m) g
+==> (algebraically_dependent (k,m) (g o f) (IMAGE g s) <=>
+     algebraically_dependent (k,l) f s))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -45596,14 +46223,18 @@ let ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by FIRST_ASSUM ((o) ((o) MP_TAC CONJUNCT2) (REWRITE_RULE [ring_monomorphism])), part, part2, part3, sufficient;
 |miz}));;
 
-let ALGEBRAIC_OVER_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAIC_OVER_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m z.
         z IN ring_carrier l /\
         ring_homomorphism(k,l) f /\
         ring_monomorphism(l,m) g
         ==> (algebraic_over (k,m) (g o f) (g z) <=>
              algebraic_over (k,l) f z)`,
-  ("@binding:Library/fieldtheory.ml:4670:4:ALGEBRAIC_OVER_MONOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4670:4:ALGEBRAIC_OVER_MONOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m z. (z IN ring_carrier l /\
+ring_homomorphism (k,l) f /\
+ring_monomorphism (l,m) g
+==> (algebraic_over (k,m) (g o f) (g z) <=> algebraic_over (k,l) f z))
+proof
   forall f g (k :(A)ring) l (m :(C)ring) (z :B).
       {(z :B)} SUBSET ring_carrier l /\
       ring_homomorphism ((k :(A)ring),l) f /\
@@ -45614,7 +46245,7 @@ let ALGEBRAIC_OVER_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by REWRITE_TAC [GSYM ALGEBRAICALLY_DEPENDENT_SING; GSYM SING_SUBSET], sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         ring_homomorphism(k,l) f /\
         ring_monomorphism(l,m) g /\
@@ -45622,7 +46253,13 @@ let ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE = Miz3_inline.prove_block
         ==> IMAGE g (algebraic_span (k,l) f s) =
             IMAGE g (ring_carrier l) INTER
             algebraic_span (k,m) (g o f) (IMAGE g s)`,
-  ("@binding:Library/fieldtheory.ml:4680:4:ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4680:4:ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE:0", {miz|!(f:A->B) (g:B->C) k l m s. (ring_homomorphism (k,l) f /\
+ring_monomorphism (l,m) g /\
+s SUBSET ring_carrier l
+==> IMAGE g (algebraic_span (k,l) f s) =
+    IMAGE g (ring_carrier l) INTER
+    algebraic_span (k,m) (g o f) (IMAGE g s))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -45876,14 +46513,20 @@ qed by MATCH_MP_TAC
     ==> IMAGE g s = IMAGE g u INTER v`), sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_TRANS = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_TRANS = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s t.
         field_extension(k,l) f /\ field_extension(l,m) g /\
         algebraically_independent (k,l) f s /\
         algebraically_independent (l,m) g t
         ==> DISJOINT (IMAGE g s) t /\
             algebraically_independent (k,m) (g o f) (IMAGE g s UNION t)`,
-  ("@binding:Library/fieldtheory.ml:4716:4:ALGEBRAICALLY_INDEPENDENT_TRANS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4716:4:ALGEBRAICALLY_INDEPENDENT_TRANS:0", {miz|!(f:A->B) (g:B->C) k l m s t. (field_extension (k,l) f /\
+field_extension (l,m) g /\
+algebraically_independent (k,l) f s /\
+algebraically_independent (l,m) g t
+==> DISJOINT (IMAGE g s) t /\
+    algebraically_independent (k,m) (g o f) (IMAGE g s UNION t))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -47150,14 +47793,20 @@ transcendence_basis (l,m) g t
     transcendence_basis (k,m) (g o f) (IMAGE g s UNION t)) by (REWRITE_TAC [transcendence_basis] THEN MESON_TAC [ALGEBRAICALLY_INDEPENDENT_TRANS; ALGEBRAICALLY_SPANNING_TRANS]);
 |miz}));;
 
-let TRANSCENDENCE_BASIS_TOWER_LAW = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_TOWER_LAW = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m b c d.
      field_extension (k,l) f /\ field_extension (l,m) g /\
      transcendence_basis (k,l) f b /\
      transcendence_basis (l,m) g c /\
      transcendence_basis (k,m) (g o f) d
      ==> b +_c c =_c d`,
-  ("@binding:Library/fieldtheory.ml:4822:4:TRANSCENDENCE_BASIS_TOWER_LAW:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4822:4:TRANSCENDENCE_BASIS_TOWER_LAW:0", {miz|!(f:A->B) (g:B->C) k l m b c d. (field_extension (k,l) f /\
+field_extension (l,m) g /\
+transcendence_basis (k,l) f b /\
+transcendence_basis (l,m) g c /\
+transcendence_basis (k,m) (g o f) d
+==> b +_c c =_c d)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -47221,13 +47870,17 @@ qed by MP_TAC
      `d:C->bool`] TRANSCENDENCE_BASES_CARD_EQ), part, part2, part3, part4, part5, sufficient;
 |miz}));;
 
-let TRANSCENDENCE_BASIS_CARD_LE_LEFT = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_CARD_LE_LEFT = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m b c.
      field_extension (k,l) f /\ field_extension (l,m) g /\
      transcendence_basis (k,l) f b /\
      transcendence_basis (k,m) (g o f) c
      ==> b <=_c c`,
-  ("@binding:Library/fieldtheory.ml:4849:4:TRANSCENDENCE_BASIS_CARD_LE_LEFT:0", {miz|by ASM_MESON_TAC
+  ("@binding:Library/fieldtheory.ml:4849:4:TRANSCENDENCE_BASIS_CARD_LE_LEFT:0", {miz|!(f:A->B) (g:B->C) k l m b c. (field_extension (k,l) f /\
+field_extension (l,m) g /\
+transcendence_basis (k,l) f b /\
+transcendence_basis (k,m) (g o f) c
+==> b <=_c c) by ASM_MESON_TAC
   [TRANSCENDENCE_BASIS_EXISTS;
   TRANSCENDENCE_BASIS_TOWER_LAW;
   CARD_LE_ADDR;
@@ -47236,13 +47889,17 @@ let TRANSCENDENCE_BASIS_CARD_LE_LEFT = Miz3_inline.prove_block
   CARD_EQ_IMP_LE];
 |miz}));;
 
-let TRANSCENDENCE_BASIS_CARD_LE_RIGHT = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_CARD_LE_RIGHT = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m b c.
      field_extension (k,l) f /\ field_extension (l,m) g /\
      transcendence_basis (l,m) g b /\
      transcendence_basis (k,m) (g o f) c
      ==> b <=_c c`,
-  ("@binding:Library/fieldtheory.ml:4858:4:TRANSCENDENCE_BASIS_CARD_LE_RIGHT:0", {miz|by ASM_MESON_TAC
+  ("@binding:Library/fieldtheory.ml:4858:4:TRANSCENDENCE_BASIS_CARD_LE_RIGHT:0", {miz|!(f:A->B) (g:B->C) k l m b c. (field_extension (k,l) f /\
+field_extension (l,m) g /\
+transcendence_basis (l,m) g b /\
+transcendence_basis (k,m) (g o f) c
+==> b <=_c c) by ASM_MESON_TAC
   [TRANSCENDENCE_BASIS_EXISTS;
   TRANSCENDENCE_BASIS_TOWER_LAW;
   CARD_LE_ADDR;
@@ -47251,7 +47908,7 @@ let TRANSCENDENCE_BASIS_CARD_LE_RIGHT = Miz3_inline.prove_block
   CARD_EQ_IMP_LE];
 |miz}));;
 
-let ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED = Miz3_inline.prove_block
+let ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
       algebraic_extension (k,l) f /\
       field_extension (l,m) g /\
@@ -47259,7 +47916,14 @@ let ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED = Miz3_inline.prove_block
       ==> algebraic_extension
            (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION s),
             subfield_generated m (IMAGE g (ring_carrier l) UNION s)) I`,
-  ("@binding:Library/fieldtheory.ml:4867:4:ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4867:4:ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED:0", {miz|!(f:A->B) (g:B->C) k l m s. (algebraic_extension (k,l) f /\
+field_extension (l,m) g /\
+s SUBSET ring_carrier m
+==> algebraic_extension
+    (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION s),
+     subfield_generated m (IMAGE g (ring_carrier l) UNION s))
+    I)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -47848,12 +48512,14 @@ let ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED = Miz3_inline.prove_block
 qed by FIRST_ASSUM ((o) STRIP_ASSUME_TAC (GEN_REWRITE_RULE I [field_extension])), part, part2, part3, sufficient;
 |miz}));;
 
-let ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         algebraic_extension (k,l) f /\
         field_extension (l,m) g
         ==> algebraic_span (k,m) (g o f) s = algebraic_span (l,m) g s`,
-  ("@binding:Library/fieldtheory.ml:4949:4:ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4949:4:ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) (g:B->C) k l m s. (algebraic_extension (k,l) f /\ field_extension (l,m) g
+==> algebraic_span (k,m) (g o f) s = algebraic_span (l,m) g s)
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -47992,13 +48658,16 @@ let ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
 qed by ONCE_REWRITE_TAC [ALGEBRAIC_SPAN_RESTRICT], sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         algebraic_extension (k,l) f /\
         field_extension (l,m) g
         ==> (algebraically_dependent (k,m) (g o f) s <=>
              algebraically_dependent (l,m) g s)`,
-  ("@binding:Library/fieldtheory.ml:4975:4:ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4975:4:ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) (g:B->C) k l m s. (algebraic_extension (k,l) f /\ field_extension (l,m) g
+==> (algebraically_dependent (k,m) (g o f) s <=>
+     algebraically_dependent (l,m) g s))
+proof
   let f be A->B;
   let g be B->C;
   let k be (A)ring;
@@ -48022,24 +48691,30 @@ qed by MP_TAC
      `m:C ring`] FIELD_EXTENSION_TRANS), hyp, sufficient;
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         algebraic_extension (k,l) f /\
         field_extension (l,m) g
         ==> (algebraically_independent (k,m) (g o f) s <=>
              algebraically_independent (l,m) g s)`,
-  ("@binding:Library/fieldtheory.ml:4987:4:ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION:0", {miz|by SIMP_TAC
+  ("@binding:Library/fieldtheory.ml:4987:4:ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) (g:B->C) k l m s. (algebraic_extension (k,l) f /\ field_extension (l,m) g
+==> (algebraically_independent (k,m) (g o f) s <=>
+     algebraically_independent (l,m) g s)) by SIMP_TAC
   [algebraically_independent;
   ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION];
 |miz}));;
 
-let ALGEBRAICALLY_SPANNING_SPAN = Miz3_inline.prove_block
+let ALGEBRAICALLY_SPANNING_SPAN = Miz3_inline.prove
  (`!(h:A->B) k l s.
         ~(trivial_ring l)
         ==> (algebraically_spanning (k,l) h s <=>
              s SUBSET ring_carrier l /\
              algebraic_span (k,l) h s = ring_carrier l)`,
-  ("@binding:Library/fieldtheory.ml:4996:4:ALGEBRAICALLY_SPANNING_SPAN:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:4996:4:ALGEBRAICALLY_SPANNING_SPAN:0", {miz|!(h:A->B) k l s. (~trivial_ring l
+==> (algebraically_spanning (k,l) h s <=>
+     s SUBSET ring_carrier l /\
+     algebraic_span (k,l) h s = ring_carrier l))
+proof
   let h be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -48128,24 +48803,30 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) (g:B->C) k l m s.
         algebraic_extension (k,l) f /\
         field_extension (l,m) g
         ==> (transcendence_basis (k,m) (g o f) s <=>
              transcendence_basis (l,m) g s)`,
-  ("@binding:Library/fieldtheory.ml:5017:4:TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION:0", {miz|by SIMP_TAC
+  ("@binding:Library/fieldtheory.ml:5017:4:TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION:0", {miz|!(f:A->B) (g:B->C) k l m s. (algebraic_extension (k,l) f /\ field_extension (l,m) g
+==> (transcendence_basis (k,m) (g o f) s <=>
+     transcendence_basis (l,m) g s)) by SIMP_TAC
   [transcendence_basis;
   ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION;
   ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION];
 |miz}));;
 
-let ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING = Miz3_inline.prove_block
+let ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l b c.
         field_extension (k,l) h /\
         algebraically_independent (k,l) h b /\ algebraically_spanning (k,l) h c
         ==> b <=_c c`,
-  ("@binding:Library/fieldtheory.ml:5027:4:ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5027:4:ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING:0", {miz|!(h:A->B) k l b c. (field_extension (k,l) h /\
+algebraically_independent (k,l) h b /\
+algebraically_spanning (k,l) h c
+==> b <=_c c)
+proof
   forall h (k :(A)ring) (l :(B)ring) b c.
       field_extension ((k :(A)ring),(l :(B)ring)) h
       ==> algebraically_independent ((k :(A)ring),(l :(B)ring)) h b
@@ -48155,12 +48836,15 @@ let ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING = Miz3_inline.prove_block
 qed by REWRITE_TAC [IMP_CONJ], sufficient;
 |miz}));;
 
-let FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE = Miz3_inline.prove_block
+let FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE = Miz3_inline.prove
  (`!(f:A->B) k l b.
         finitely_generated_extension (k,l) f /\
         algebraically_independent (k,l) f b
         ==> FINITE b`,
-  ("@binding:Library/fieldtheory.ml:5037:4:FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5037:4:FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE:0", {miz|!(f:A->B) k l b. (finitely_generated_extension (k,l) f /\
+algebraically_independent (k,l) f b
+==> FINITE b)
+proof
   let f be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -48205,19 +48889,19 @@ let FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE = Miz3_inline.prove_
 qed by REWRITE_TAC [finitely_generated_extension], sufficient;
 |miz}));;
 
-let TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING = Miz3_inline.prove
  (`!(h:A->B) k l s.
         transcendence_basis (k,l) h s ==> algebraically_spanning (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:5052:4:TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING:0", {miz|by SIMP_TAC [transcendence_basis];
+  ("@binding:Library/fieldtheory.ml:5052:4:TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING:0", {miz|!(h:A->B) k l s. (transcendence_basis (k,l) h s ==> algebraically_spanning (k,l) h s) by SIMP_TAC [transcendence_basis];
 |miz}));;
 
-let TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT = Miz3_inline.prove_block
+let TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT = Miz3_inline.prove
  (`!(h:A->B) k l s.
         transcendence_basis (k,l) h s ==> algebraically_independent (k,l) h s`,
-  ("@binding:Library/fieldtheory.ml:5057:4:TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT:0", {miz|by SIMP_TAC [transcendence_basis];
+  ("@binding:Library/fieldtheory.ml:5057:4:TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT:0", {miz|!(h:A->B) k l s. (transcendence_basis (k,l) h s ==> algebraically_independent (k,l) h s) by SIMP_TAC [transcendence_basis];
 |miz}));;
 
-let TOTALLY_TRANSCENDENTAL_EXTENSION = Miz3_inline.prove_block
+let TOTALLY_TRANSCENDENTAL_EXTENSION = Miz3_inline.prove
  (`!(f:A->B) k l b x.
         field_extension (k,l) f /\
         algebraically_independent (k,l) f b /\
@@ -48225,7 +48909,13 @@ let TOTALLY_TRANSCENDENTAL_EXTENSION = Miz3_inline.prove_block
         x IN ring_carrier
               (subfield_generated l (IMAGE f (ring_carrier k) UNION b))
         ==> x IN IMAGE f (ring_carrier k)`,
-  ("@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5062:4:TOTALLY_TRANSCENDENTAL_EXTENSION:0", {miz|!(f:A->B) k l b x. (field_extension (k,l) f /\
+algebraically_independent (k,l) f b /\
+algebraic_over (k,l) f x /\
+x IN
+ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+==> x IN IMAGE f (ring_carrier k))
+proof
   (forall f (k :(A)ring) l x.
        (forall (b :B->bool).
             FINITE (b :B->bool)
@@ -48772,13 +49462,17 @@ qed by MATCH_MP_TAC
      ==> !f k l b x. P f k l b x`), sufficient;
 |miz}));;
 
-let TOTALLY_TRANSCENDENTAL_EXTENSION_ALT = Miz3_inline.prove_block
+let TOTALLY_TRANSCENDENTAL_EXTENSION_ALT = Miz3_inline.prove
  (`!(f:A->B) k l b.
         field_extension (k,l) f /\
         algebraically_independent (k,l) f b /\
         subfield_generated l (IMAGE f (ring_carrier k) UNION b) = l
         ==> {x | algebraic_over (k,l) f x} = IMAGE f (ring_carrier k)`,
-  ("@binding:Library/fieldtheory.ml:5276:4:TOTALLY_TRANSCENDENTAL_EXTENSION_ALT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5276:4:TOTALLY_TRANSCENDENTAL_EXTENSION_ALT:0", {miz|!(f:A->B) k l b. (field_extension (k,l) f /\
+algebraically_independent (k,l) f b /\
+subfield_generated l (IMAGE f (ring_carrier k) UNION b) = l
+==> {x | algebraic_over (k,l) f x} = IMAGE f (ring_carrier k))
+proof
   let f be A->B;
   let k be (A)ring;
   let l be (B)ring;
@@ -48830,357 +49524,8952 @@ let FINITELY_GENERATED_EXTENSION_TRANS_EQ = prove
         ==> (finitely_generated_extension (k,m) (g o f) <=>
              finitely_generated_extension (k,l) f /\
              finitely_generated_extension (l,m) g)`,
-  let choice_lemma = prove
+  let choice_lemma = Miz3_inline.prove
    (`!P (s:A->bool).
           (!t. FINITE t /\ t SUBSET s ==> ?y. y IN s /\ P y t)
           ==> ?f. (!n. f n IN s) /\ (!n. P (f n) {f i | i < n})`,
-    REPEAT STRIP_TAC THEN
-    SUBGOAL_THEN
-     `?f:num->A. !n. f n = @y. y IN s /\ P y {f i | i < n}`
-    MP_TAC THENL
-     [MATCH_MP_TAC(MATCH_MP WF_REC WF_num) THEN
-      REPEAT STRIP_TAC THEN AP_TERM_TAC THEN ABS_TAC THEN
-      AP_TERM_TAC THEN AP_TERM_TAC THEN ASM SET_TAC[];
-      MATCH_MP_TAC MONO_EXISTS THEN REWRITE_TAC[AND_FORALL_THM] THEN
-      GEN_TAC THEN DISCH_THEN(ASSUME_TAC o GSYM) THEN MATCH_MP_TAC num_WF THEN
-      X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-      FIRST_X_ASSUM(MP_TAC o SPEC `{(f:num->A) i | i < n}`) THEN
-      ONCE_REWRITE_TAC[SIMPLE_IMAGE_GEN] THEN
-      ASM_SIMP_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM;
-                   FINITE_IMAGE; FINITE_NUMSEG_LT] THEN
-      DISCH_THEN(MP_TAC o SELECT_RULE) THEN
-      ASM_REWRITE_TAC[GSYM SIMPLE_IMAGE_GEN]]) in
-  let main_lemma = prove
+    ("@binding:Library/fieldtheory.ml:5301:21:__miz3_local_249024:0", {miz|!(P:A->(A->bool)->bool) s. ((forall t. FINITE t /\ t SUBSET s ==> (exists y. y IN s /\ P y t))
+==> (exists f.
+         (forall n. f n IN s) /\ (forall n. P (f n) {f i | i < n})))
+proof
+  let P be A->(A->bool)->bool;
+  let s be A->bool;
+  assume forall t. FINITE t /\ t SUBSET s ==> (exists y. y IN s /\ P y t) [hyp];
+  exists f. forall n. f n = (@y. y IN s /\ P y {f i | i < n}) [first]
+  proof
+    forall f g n.
+        (forall z. z < n ==> f z = g z)
+        ==> (@y. y IN s /\ P y {f i | i < n}) =
+            (@y. y IN s /\ P y {g i | i < n}) [sufficient]
+    proof
+      let f g be num->A;
+      let n be num;
+      assume forall z. z < n ==> f z = g z [hyp2];
+      now [sufficient3]
+        let y be A;
+        thus y IN s /\ P y {f i | i < n} <=> y IN s /\ P y {g i | i < n}
+        proof
+          {f i | i < n} = {g i | i < n} [sufficient5] by ASM SET_TAC [], hyp, hyp2;
+          P y {f i | i < n} <=> P y {g i | i < n} [sufficient4] by AP_TERM_TAC, sufficient5;
+        qed by AP_TERM_TAC, sufficient4;
+      end;
+      (\y. y IN s /\ P y {f i | i < n}) = (\y. y IN s /\ P y {g i | i < n}) [sufficient2] by ABS_TAC, hyp, hyp2, sufficient3;
+    qed by AP_TERM_TAC, sufficient2;
+  qed by MATCH_MP_TAC (MATCH_MP WF_REC WF_num), sufficient;
+  (exists f. forall n. f n = (@y. y IN s /\ P y {f i | i < n}))
+  ==> (exists f.
+           (forall n. f n IN s) /\ (forall n. P (f n) {f i | i < n})) [second]
+  proof
+    forall f.
+        (forall n. f n = (@y. y IN s /\ P y {f i | i < n}))
+        ==> (forall n. f n IN s /\ P (f n) {f i | i < n}) [sufficient7]
+    proof
+      let f be num->A;
+      now [sufficient8]
+        assume forall n. (@y. y IN s /\ P y {f i | i < n}) = f n [hyp3];
+        thus forall n. f n IN s /\ P (f n) {f i | i < n}
+        proof
+          forall n.
+              (forall m. m < n ==> f m IN s /\ P (f m) {f i | i < m})
+              ==> f n IN s /\ P (f n) {f i | i < n} [sufficient9]
+          proof
+            let n be num;
+            assume forall m. m < n ==> f m IN s /\ P (f m) {f i | i < m} [hyp4];
+            FINITE {f i | i < n} /\ {f i | i < n} SUBSET s
+            ==> (exists y. y IN s /\ P y {f i | i < n}) [fact] by SPEC `{(f:num->A) i | i < n}`, hyp;
+            (exists y. y IN s /\ P y (IMAGE f {i | i < n}))
+            ==> f n IN s /\ P (f n) (IMAGE f {i | i < n}) [sufficient12] by (DISCH_THEN ((o) MP_TAC SELECT_RULE) THEN ASM_REWRITE_TAC [GSYM SIMPLE_IMAGE_GEN]), hyp3, hyp4;
+            (FINITE (IMAGE f {i | i < n}) /\ IMAGE f {i | i < n} SUBSET s
+             ==> (exists y. y IN s /\ P y (IMAGE f {i | i < n})))
+            ==> f n IN s /\ P (f n) (IMAGE f {i | i < n}) [sufficient11] by ASM_SIMP_TAC
+              [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM; FINITE_IMAGE; FINITE_NUMSEG_LT], hyp3, hyp4, sufficient12;
+            (FINITE {f i | i < n} /\ {f i | i < n} SUBSET s
+             ==> (exists y. y IN s /\ P y {f i | i < n}))
+            ==> f n IN s /\ P (f n) {f i | i < n} [sufficient10] by ONCE_REWRITE_TAC [SIMPLE_IMAGE_GEN], sufficient11;
+          qed by MATCH_MP_TAC, sufficient10, fact;
+        qed by MATCH_MP_TAC num_WF, sufficient9;
+      end;
+    qed by DISCH_THEN ((o) ASSUME_TAC GSYM), hyp, sufficient8;
+    forall f.
+        (forall n. f n = (@y. y IN s /\ P y {f i | i < n}))
+        ==> (forall n. f n IN s) /\ (forall n. P (f n) {f i | i < n}) [sufficient6] by REWRITE_TAC [AND_FORALL_THM], sufficient7;
+  qed by MATCH_MP_TAC MONO_EXISTS, sufficient6;
+qed by SUBGOAL_THEN
+  `?f:num->A. !n. f n = @y. y IN s /\ P y {f i | i < n}` MP_TAC, hyp, first, second;
+|miz})) in
+  let main_lemma = Miz3_inline.prove
    (`!(f:A->B) (g:B->C) k l m.
           algebraic_extension (k,l) f /\
           field_extension (l,m) g /\
           finitely_generated_extension (k,m) (g o f)
           ==> finitely_generated_extension (k,l) f`,
-    REPEAT STRIP_TAC THEN
-    FIRST_ASSUM(MP_TAC o MATCH_MP TRANSCENDENCE_BASIS_EXISTS o
-          MATCH_MP FINITELY_GENERATED_IMP_FIELD_EXTENSION) THEN
-    DISCH_THEN(X_CHOOSE_TAC `b:C->bool`) THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET) THEN
-    MP_TAC(ISPECL
-     [`f:A->B`; `g:B->C`; `k:A ring`; `l:B ring`; `m:C ring`; `b:C->bool`]
-     ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION) THEN
-    ASM_SIMP_TAC[TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT] THEN
-    DISCH_TAC THEN
-    FIRST_ASSUM(ASSUME_TAC o MATCH_MP ALGEBRAIC_IMP_FIELD_EXTENSION) THEN
-    SUBGOAL_THEN `field(k:A ring) /\ field(l:B ring) /\ field(m:C ring)`
-    STRIP_ASSUME_TAC THENL [ASM_MESON_TAC[field_extension]; ALL_TAC] THEN
-    ASM_REWRITE_TAC[FINITELY_GENERATED_EXTENSION] THEN REWRITE_TAC[MESON[]
-     `(?b. P b /\ Q b /\ R b) <=> ~(!b. P b /\ Q b ==> ~R b)`] THEN
-    REWRITE_TAC[SET_RULE `~(s SUBSET t) <=> ?x. x IN s /\ ~(x IN t)`] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP choice_lemma) THEN
-    DISCH_THEN(X_CHOOSE_THEN `y:num->B` STRIP_ASSUME_TAC) THEN
-    ABBREV_TAC `A n = ring_carrier
-              (subfield_generated l
-              (IMAGE (f:A->B) (ring_carrier k) UNION {y i | i < n}))` THEN
-    SUBGOAL_THEN
-     `(!n. A n subfield_of (l:B ring)) /\
-      (!n. IMAGE (f:A->B) (ring_carrier k) SUBSET A n) /\
-      (!m n. m < n ==> A m PSUBSET A n)`
-    MP_TAC THEN POP_ASSUM MP_TAC THENL
-     [DISCH_THEN(fun th -> ONCE_REWRITE_TAC[GSYM th] THEN ASSUME_TAC th) THEN
-      REWRITE_TAC[SUBFIELD_SUBFIELD_GENERATED_EQ] THEN
-      CONJ_TAC THENL [ASM_MESON_TAC[FIELD_SUBFIELD_GENERATED]; ALL_TAC] THEN
-      CONJ_TAC THENL
-       [GEN_TAC THEN REWRITE_TAC[SUBSET] THEN REPEAT STRIP_TAC THEN
-        MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-        REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP FIELD_EXTENSION_IMP_SUBSET)) THEN
-        ASM SET_TAC[];
-        ALL_TAC] THEN
-      MATCH_MP_TAC TRANSITIVE_STEPWISE_LT THEN
-      REWRITE_TAC[PSUBSET_TRANS] THEN X_GEN_TAC `n:num` THEN
-      REWRITE_TAC[PSUBSET_ALT] THEN CONJ_TAC THENL
-       [MATCH_MP_TAC SUBFIELD_GENERATED_MONO THEN
-        REWRITE_TAC[LT] THEN SET_TAC[];
-        EXISTS_TAC `(y:num->B) n` THEN CONJ_TAC THENL
-         [MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN; ASM_REWRITE_TAC[]] THEN
-        ASM_REWRITE_TAC[LT] THEN SET_TAC[]];
-      DISCH_THEN(K ALL_TAC) THEN STRIP_TAC] THEN
-    REPEAT(FIRST_X_ASSUM(K ALL_TAC o check (free_in `y:num->B`) o concl)) THEN
-    ABBREV_TAC
-     `B = \n:num. ring_carrier(subfield_generated m
-                   (IMAGE (g:B->C) (A n) UNION b))` THEN
-    SUBGOAL_THEN `!n. (B:num->C->bool) n subfield_of m` ASSUME_TAC THENL
-     [EXPAND_TAC "B" THEN REWRITE_TAC[] THEN
-      ASM_SIMP_TAC[SUBFIELD_SUBFIELD_GENERATED];
-      ALL_TAC] THEN
-    SUBGOAL_THEN `!m n. m < n ==> (B:num->C->bool) m PSUBSET B n`
-    ASSUME_TAC THENL
-     [SUBGOAL_THEN
-       `!n:num. {x | algebraic_over (k,subfield_generated m (B n))
-                                    ((g:B->C) o (f:A->B)) x} =
-                IMAGE g (A n)`
-      ASSUME_TAC THENL
-       [ALL_TAC;
-        MAP_EVERY X_GEN_TAC [`i:num`; `j:num`] THEN DISCH_TAC THEN
-        FIRST_X_ASSUM(MP_TAC o SPECL [`i:num`; `j:num`]) THEN
-        ASM_REWRITE_TAC[PSUBSET] THEN MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
-         [EXPAND_TAC "B" THEN REWRITE_TAC[] THEN DISCH_TAC THEN
-          MATCH_MP_TAC SUBFIELD_GENERATED_MONO THEN ASM SET_TAC[];
-          REWRITE_TAC[CONTRAPOS_THM]] THEN
-        DISCH_TAC THEN FIRST_X_ASSUM(fun th ->
-          MP_TAC(SPEC `i:num` th) THEN MP_TAC(SPEC `j:num` th)) THEN
-        ASM_REWRITE_TAC[] THEN DISCH_THEN SUBST1_TAC THEN
-        RULE_ASSUM_TAC(REWRITE_RULE
-         [field_extension; ring_monomorphism; ring_homomorphism;
-          subfield_of; subring_of]) THEN
-        ASM SET_TAC[]] THEN
-      X_GEN_TAC `n:num` THEN MATCH_MP_TAC SUBSET_ANTISYM THEN
-      REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM] THEN CONJ_TAC THENL
-       [ALL_TAC;
-        X_GEN_TAC `x:B` THEN DISCH_TAC THEN
-        ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        MATCH_MP_TAC ALGEBRAIC_OVER_SUBRING_GENERATED THEN
-        ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD] THEN
-        REPEAT CONJ_TAC THENL
-         [ASM_MESON_TAC[FIELD_EXTENSION_TRANS];
-          REWRITE_TAC[SUBSET; FORALL_IN_IMAGE; o_THM] THEN
-          REPEAT STRIP_TAC THEN EXPAND_TAC "B" THEN REWRITE_TAC[] THEN
-          MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN;
-          MP_TAC(ISPECL [`f:A->B`; `g:B->C`; `k:A ring`; `l:B ring`; `m:C ring`;
-                         `x:B`] ALGEBRAIC_OVER_MONOMORPHIC_IMAGE) THEN
-          ASM_SIMP_TAC[FIELD_EXTENSION_IMP_MONOMORPHISM;
-                       RING_MONOMORPHISM_IMP_HOMOMORPHISM] THEN
-          SUBGOAL_THEN `(x:B) IN ring_carrier l` ASSUME_TAC THENL
-           [RULE_ASSUM_TAC(REWRITE_RULE[subfield_of; subring_of]) THEN
-            ASM SET_TAC[];
-            ASM_MESON_TAC[algebraic_extension]];
-          EXPAND_TAC "B" THEN REWRITE_TAC[] THEN
-          MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN] THEN
-        RULE_ASSUM_TAC(REWRITE_RULE
-         [field_extension; ring_monomorphism; ring_homomorphism;
-          subfield_of; subring_of]) THEN
-        ASM SET_TAC[]] THEN
-      X_GEN_TAC `y:C` THEN DISCH_TAC THEN
-      MP_TAC(ISPECL [`g:B->C`; `subfield_generated l ((A:num->B->bool) n)`;
-                     `m:C ring`; `b:C->bool`; `y:C`]
-        TOTALLY_TRANSCENDENTAL_EXTENSION) THEN
-      ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD] THEN
-      DISCH_THEN MATCH_MP_TAC THEN
-      FIRST_ASSUM(MP_TAC o GEN_REWRITE_RULE I [FUN_EQ_THM]) THEN
-      SIMP_TAC[] THEN DISCH_THEN(K ALL_TAC) THEN REPEAT CONJ_TAC THENL
-       [ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        MATCH_MP_TAC FIELD_EXTENSION_FROM_SUBRING_GENERATED THEN
-        ASM_REWRITE_TAC[SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        ASM_SIMP_TAC[FIELD_SUBFIELD_GENERATED];
-        ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        MATCH_MP_TAC ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO THEN
-        EXISTS_TAC `ring_carrier l:B->bool` THEN
-        ASM_REWRITE_TAC[RING_CARRIER_SUBFIELD_GENERATED_SUBSET] THEN
-        ASM_REWRITE_TAC[SUBRING_GENERATED_RING_CARRIER];
-        MATCH_MP_TAC ALGEBRAIC_FROM_SUBRING_GENERATED THEN
-        EXISTS_TAC
-         `ring_carrier (subfield_generated m ((B:num->C->bool) n))` THEN
-        CONJ_TAC THENL
-         [REWRITE_TAC[SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-          ASM_SIMP_TAC[field_extension; FIELD_SUBFIELD_GENERATED] THEN
-          ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-          MATCH_MP_TAC RING_MONOMORPHISM_BETWEEN_SUBRINGS THEN
-          ASM_SIMP_TAC[FIELD_EXTENSION_IMP_MONOMORPHISM] THEN
-          ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD] THEN
-          EXPAND_TAC "B" THEN REWRITE_TAC[SUBSET] THEN REPEAT STRIP_TAC THEN
-          MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-          RULE_ASSUM_TAC(REWRITE_RULE
-           [field_extension; ring_monomorphism; ring_homomorphism;
-            subfield_of; subring_of]) THEN
-          ASM SET_TAC[];
-          ASM_SIMP_TAC[SUBRING_GENERATED_BY_SUBFIELD_GENERATED;
-                       CARRIER_SUBFIELD_GENERATED_SUBFIELD]] THEN
-        MP_TAC(ISPECL
-         [`f:A->B`; `g:B->C`; `k:A ring`;
-          `subfield_generated l ((A:num->B->bool) n)`;
-          `subfield_generated m ((B:num->C->bool) n)`]
-         ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE) THEN
-        DISCH_THEN MATCH_MP_TAC THEN ASM_REWRITE_TAC[] THEN
-        ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        CONJ_TAC THENL
-         [MATCH_MP_TAC RING_MONOMORPHISM_INTO_SUBRING THEN
-          ASM_SIMP_TAC[FIELD_EXTENSION_IMP_MONOMORPHISM] THEN
-          ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD];
-          MATCH_MP_TAC RING_HOMOMORPHISM_BETWEEN_SUBRINGS THEN
-          ASM_SIMP_TAC[FIELD_EXTENSION_IMP_HOMOMORPHISM] THEN
-          ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD] THEN
-          EXPAND_TAC "B" THEN REWRITE_TAC[SUBSET] THEN REPEAT STRIP_TAC THEN
-          MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-          RULE_ASSUM_TAC(REWRITE_RULE
-           [field_extension; ring_monomorphism; ring_homomorphism;
-            subfield_of; subring_of]) THEN
-          ASM SET_TAC[]];
-        FIRST_X_ASSUM(MP_TAC o MATCH_MP ALGEBRAIC_OVER_IN_CARRIER) THEN
-        ASM_SIMP_TAC[CARRIER_SUBFIELD_GENERATED_SUBFIELD]];
-      ALL_TAC] THEN
-    SUBGOAL_THEN
-     `finite_extension
-        (subfield_generated m
-           (IMAGE ((g:B->C) o (f:A->B)) (ring_carrier k) UNION b),m) I`
-    MP_TAC THENL
-     [REWRITE_TAC[FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION] THEN
-      FIRST_ASSUM(MP_TAC o MATCH_MP
-        TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING) THEN
-      ASM_SIMP_TAC[ALGEBRAICALLY_SPANNING;
-                   FINITELY_GENERATED_IMP_FIELD_EXTENSION] THEN
-      DISCH_THEN(K ALL_TAC) THEN
-      ASM_REWRITE_TAC[FINITELY_GENERATED_EXTENSION] THEN CONJ_TAC THENL
-       [ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        ASM_REWRITE_TAC[FIELD_EXTENSION_SUBRING_GENERATED] THEN
-        REWRITE_TAC[SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-        ASM_SIMP_TAC[SUBFIELD_SUBFIELD_GENERATED];
-        ALL_TAC] THEN
-      FIRST_ASSUM(MP_TAC o CONJUNCT2 o GEN_REWRITE_RULE I
-        [FINITELY_GENERATED_EXTENSION]) THEN
-      MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:C->bool` THEN STRIP_TAC THEN
-      ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-       (REWRITE_RULE[IMP_CONJ] SUBSET_TRANS)) THEN
-      MATCH_MP_TAC SUBFIELD_GENERATED_MONO THEN REWRITE_TAC[IMAGE_o] THEN
-      MATCH_MP_TAC(SET_RULE `s SUBSET s' ==> s UNION t SUBSET s' UNION t`) THEN
-      REWRITE_TAC[SUBSET; IMAGE_I] THEN REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-      RULE_ASSUM_TAC(REWRITE_RULE
-       [field_extension; ring_monomorphism; ring_homomorphism;
-        subfield_of; subring_of]) THEN
-      ASM SET_TAC[];
-      ALL_TAC] THEN
-    REWRITE_TAC[FINITE_EXTENSION_RING_MATROID] THEN STRIP_TAC THEN
-    SUBGOAL_THEN
-     `!n. ?y:C. y IN ring_carrier m /\ ~(y IN B n) /\ y IN B(SUC n)`
-    MP_TAC THENL
-     [RULE_ASSUM_TAC(REWRITE_RULE[subfield_of; subring_of; PSUBSET_ALT]) THEN
-      ASM_MESON_TAC[SUBSET; ARITH_RULE `n < SUC n`];
-      REWRITE_TAC[SKOLEM_THM; FORALL_AND_THM] THEN
-      DISCH_THEN(X_CHOOSE_THEN `y:num->C` STRIP_ASSUME_TAC)] THEN
-    SUBGOAL_THEN `!i j. (y:num->C) i IN B j <=> i < j` ASSUME_TAC THENL
-     [ASM SET_TAC[NOT_LE; LE_SUC_LT; LT_CASES]; ALL_TAC] THEN
-    SUBGOAL_THEN `!i j. (y:num->C) i = y j <=> i = j` ASSUME_TAC THENL
-     [MATCH_MP_TAC WLOG_LT THEN ASM SET_TAC[]; ALL_TAC] THEN
-    FIRST_ASSUM(MP_TAC o SPEC `IMAGE (y:num->C) (:num)` o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ] MATROID_DIMENSION_GE_FINITE_CARD)) THEN
-    ASM_SIMP_TAC[FINITE_IMAGE_INJ_EQ] THEN
-    REWRITE_TAC[REWRITE_RULE[INFINITE] num_INFINITE] THEN
-    ASM_SIMP_TAC[RING_MATROID_INDEPENDENT; FIELD_SUBFIELD_GENERATED] THEN
-    ONCE_REWRITE_TAC[MATROID_INDEPENDENT_FINITARY] THEN
-    ASM_SIMP_TAC[RING_MATROID; FIELD_SUBFIELD_GENERATED;
-                 FIELD_EXTENSION_IMP_HOMOMORPHISM] THEN
-    REWRITE_TAC[FORALL_FINITE_SUBSET_IMAGE; SUBSET_UNIV] THEN
-    ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN
-    X_GEN_TAC `d:num->bool` THEN REWRITE_TAC[FINITE_SUBSET_NUMSEG] THEN
-    DISCH_THEN(X_CHOOSE_TAC `nn:num`) THEN
-    MATCH_MP_TAC MATROID_INDEPENDENT_MONO THEN
-    EXISTS_TAC `IMAGE (y:num->C) {i | i < SUC nn}` THEN
-    CONJ_TAC THENL
-     [SPEC_TAC(`SUC nn`,`n:num`);
-      MATCH_MP_TAC IMAGE_SUBSET THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-       (REWRITE_RULE[IMP_CONJ] SUBSET_TRANS)) THEN
-      REWRITE_TAC[IN_NUMSEG; IN_ELIM_THM; SUBSET] THEN ARITH_TAC] THEN
-    ASM_SIMP_TAC[RING_MATROID_INDEPENDENT; FIELD_SUBFIELD_GENERATED;
-                 FIELD_EXTENSION_IMP_HOMOMORPHISM] THEN
-    MATCH_MP_TAC num_INDUCTION THEN
-    REWRITE_TAC[NUMSEG_CLAUSES_LT; IMAGE_CLAUSES; RING_INDEPENDENT_EMPTY] THEN
-    X_GEN_TAC `n:num` THEN DISCH_TAC THEN
-    W(MP_TAC o PART_MATCH (lhand o rand) RING_INDEPENDENT_INSERT o snd) THEN
-    ASM_REWRITE_TAC[] THEN ANTS_TAC THENL
-     [ASM_SIMP_TAC[FIELD_SUBFIELD_GENERATED;
-                   FIELD_EXTENSION_IMP_HOMOMORPHISM] THEN
-      ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE];
-      DISCH_THEN SUBST1_TAC] THEN
-    COND_CASES_TAC THEN ASM_REWRITE_TAC[] THEN
-    DISCH_THEN(MP_TAC o MATCH_MP (REWRITE_RULE[SUBSET]
-       RING_SPAN_SUBSET_SUBFIELD_GENERATED)) THEN
-    REWRITE_TAC[IMAGE_I] THEN
-    DISCH_THEN(MP_TAC o SPEC `(B:num->C->bool) n` o MATCH_MP (SET_RULE
-     `x IN s ==> !t. s SUBSET t ==> x IN t`)) THEN
-    ASM_REWRITE_TAC[NOT_LT] THEN
-    MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL THEN ASM_REWRITE_TAC[] THEN
-    REWRITE_TAC[UNION_SUBSET] THEN CONJ_TAC THENL
-     [ALL_TAC; ASM SET_TAC[]] THEN
-    MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL THEN ASM_REWRITE_TAC[] THEN
-    EXPAND_TAC "B" THEN REWRITE_TAC[SUBSET; IMAGE_o] THEN
-    REWRITE_TAC[SUBSET; IMAGE_I] THEN REPEAT STRIP_TAC THEN
-    MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-    RULE_ASSUM_TAC(REWRITE_RULE
-     [field_extension; ring_monomorphism; ring_homomorphism;
-      subfield_of; subring_of]) THEN
-    ASM SET_TAC[]) in
-  REPEAT STRIP_TAC THEN EQ_TAC THEN
-  REWRITE_TAC[FINITELY_GENERATED_EXTENSION_TRANS] THEN
-  DISCH_THEN(fun th -> CONJ_TAC THEN MP_TAC th) THENL
-   [DISCH_TAC;
-    ASM_REWRITE_TAC[FINITELY_GENERATED_EXTENSION] THEN
-    DISCH_THEN(CONJUNCTS_THEN2 ASSUME_TAC MP_TAC) THEN
-    MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `c:C->bool` THEN STRIP_TAC THEN
-    ASM_REWRITE_TAC[] THEN FIRST_X_ASSUM(MATCH_MP_TAC o MATCH_MP
-     (REWRITE_RULE[IMP_CONJ] SUBSET_TRANS)) THEN
-    MATCH_MP_TAC SUBFIELD_GENERATED_MONO THEN REWRITE_TAC[IMAGE_o] THEN
-    REPEAT(FIRST_X_ASSUM(MP_TAC o MATCH_MP FIELD_EXTENSION_IMP_SUBSET)) THEN
-    ASM SET_TAC[]] THEN
-  MP_TAC(ISPECL [`(g:B->C) o (f:A->B)`; `k:A ring`; `m:C ring`]
-        TRANSCENDENCE_BASIS_EXISTS) THEN
-  MP_TAC(ISPECL [`f:A->B`; `k:A ring`; `l:B ring`]
-        TRANSCENDENCE_BASIS_EXISTS) THEN
-  ASM_REWRITE_TAC[LEFT_IMP_EXISTS_THM] THEN
-  X_GEN_TAC `b:B->bool` THEN STRIP_TAC THEN
-  ANTS_TAC THENL [ASM_MESON_TAC[FIELD_EXTENSION_TRANS]; ALL_TAC] THEN
-  DISCH_THEN(X_CHOOSE_TAC `c:C->bool`) THEN
-  SUBGOAL_THEN `FINITE(b:B->bool)` ASSUME_TAC THENL
-   [ASM_MESON_TAC[FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE;
-                  TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT;
-                  TRANSCENDENCE_BASIS_CARD_LE_LEFT; CARD_LE_FINITE];
-    ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`f:A->B`; `I:B->B`; `k:A ring`;
-    `subfield_generated l (IMAGE (f:A->B) (ring_carrier k) UNION b)`;
-    `l:B ring`] FINITELY_GENERATED_EXTENSION_TRANS) THEN
-  REWRITE_TAC[I_O_ID] THEN DISCH_THEN MATCH_MP_TAC THEN CONJ_TAC THENL
-   [REWRITE_TAC[FINITELY_GENERATED_EXTENSION] THEN CONJ_TAC THENL
-     [ONCE_REWRITE_TAC[GSYM SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED] THEN
-      MATCH_MP_TAC FIELD_EXTENSION_INTO_SUBFIELD_GENERATED THEN
-      ASM_REWRITE_TAC[SUBSET; FORALL_IN_IMAGE] THEN CONJ_TAC THENL
-       [ASM_MESON_TAC[SUBFIELD_SUBFIELD_GENERATED; field_extension];
-        REPEAT STRIP_TAC THEN MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN THEN
-        REPEAT(FIRST_X_ASSUM(MP_TAC o
-          MATCH_MP FIELD_EXTENSION_IMP_SUBSET)) THEN
-        ASM SET_TAC[]];
-      EXISTS_TAC `b:B->bool` THEN
-      ASM_REWRITE_TAC[SUBFIELD_GENERATED_IDEMPOT; SUBSET_REFL] THEN
-      REWRITE_TAC[SUBSET] THEN REPEAT STRIP_TAC THEN
-      MATCH_MP_TAC SUBFIELD_GENERATED_INC THEN ASM_REWRITE_TAC[IN_UNION] THEN
-      REPEAT(FIRST_X_ASSUM(MP_TAC o
-        MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET)) THEN
-      RULE_ASSUM_TAC(REWRITE_RULE
-       [field_extension; ring_monomorphism; ring_homomorphism]) THEN
-      ASM SET_TAC[]];
-      ALL_TAC] THEN
-  MP_TAC(ISPECL
-   [`I:B->B`; `g:B->C`;
-    `subfield_generated l (IMAGE (f:A->B) (ring_carrier k) UNION b)`;
-    `l:B ring`; `m:C ring`] main_lemma) THEN
-  ASM_REWRITE_TAC[I_O_ID] THEN DISCH_THEN MATCH_MP_TAC THEN
-  CONJ_TAC THENL
-   [ASM_MESON_TAC[ALGEBRAICALLY_SPANNING; transcendence_basis]; ALL_TAC] THEN
-  REWRITE_TAC[FINITELY_GENERATED_EXTENSION] THEN CONJ_TAC THENL
-   [ONCE_REWRITE_TAC[GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-    MATCH_MP_TAC FIELD_EXTENSION_FROM_SUBRING_GENERATED THEN
-    ASM_REWRITE_TAC[SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN
-    ASM_MESON_TAC[FIELD_SUBFIELD_GENERATED; field_extension];
-    FIRST_ASSUM(MP_TAC o CONJUNCT2 o
-      GEN_REWRITE_RULE I [finitely_generated_extension])] THEN
-  MATCH_MP_TAC MONO_EXISTS THEN X_GEN_TAC `d:C->bool` THEN
-  STRIP_TAC THEN ASM_REWRITE_TAC[] THEN
-  FIRST_X_ASSUM(fun th ->
-    GEN_REWRITE_TAC (LAND_CONV o RAND_CONV) [SYM th]) THEN
-  MATCH_MP_TAC SUBFIELD_GENERATED_MONO THEN REWRITE_TAC[IMAGE_o] THEN
-  MATCH_MP_TAC(SET_RULE
-   `s SUBSET t ==> IMAGE g s UNION u SUBSET IMAGE g t UNION u`) THEN
-  REWRITE_TAC[SUBSET] THEN REPEAT STRIP_TAC THEN
-  MATCH_MP_TAC SUBFIELD_GENERATED_INC THEN ASM_REWRITE_TAC[IN_UNION] THEN
-  REPEAT(FIRST_X_ASSUM(MP_TAC o
-    MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET)) THEN
-  RULE_ASSUM_TAC(REWRITE_RULE
-   [field_extension; ring_monomorphism; ring_homomorphism]) THEN
-  ASM SET_TAC[]);;
+    ("@binding:Library/fieldtheory.ml:5321:19:__miz3_local_249990:0", {miz|!(f:A->B) (g:B->C) (k:(A)ring) (l:(B)ring) (m:(C)ring).
+    (algebraic_extension:(A)ring#(B)ring->(A->B)->bool)
+    ((k:(A)ring),(l:(B)ring))
+    (f:A->B) /\
+    (field_extension:(B)ring#(C)ring->(B->C)->bool)
+    ((l:(B)ring),(m:(C)ring))
+    (g:B->C) /\
+    (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+    ((k:(A)ring),(m:(C)ring))
+    ((g:B->C) o (f:A->B))
+    ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+        ((k:(A)ring),(l:(B)ring))
+        (f:A->B) [1]
+proof
+  !(m:(C)ring) (g:B->C) (k:(A)ring) (l:(B)ring) (f:A->B).
+      (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+      ((k:(A)ring),(m:(C)ring))
+      ((g:B->C) o (f:A->B))
+      ==> (field_extension:(B)ring#(C)ring->(B->C)->bool)
+          ((l:(B)ring),(m:(C)ring))
+          (g:B->C)
+      ==> (algebraic_extension:(A)ring#(B)ring->(A->B)->bool)
+          ((k:(A)ring),(l:(B)ring))
+          (f:A->B)
+      ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+          ((k:(A)ring),(l:(B)ring))
+          (f:A->B) [2]
+  proof
+    let m be (C)ring;
+    let g be B->C;
+    let k be (A)ring;
+    let l be (B)ring;
+    let f be A->B;
+    assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+           ((k:(A)ring),(m:(C)ring))
+           ((g:B->C) o (f:A->B)) [3];
+    assume (field_extension:(B)ring#(C)ring->(B->C)->bool)
+           ((l:(B)ring),(m:(C)ring))
+           (g:B->C) [4];
+    assume (algebraic_extension:(A)ring#(B)ring->(A->B)->bool)
+           ((k:(A)ring),(l:(B)ring))
+           (f:A->B) [5];
+    !(b:C->bool).
+    (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+    ((k:(A)ring),(m:(C)ring))
+    ((g:B->C) o (f:A->B))
+    (b:C->bool)
+    ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+    ((k:(A)ring),(l:(B)ring))
+    (f:A->B) [6]
+    proof
+      let b be C->bool;
+      assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+             ((k:(A)ring),(m:(C)ring))
+             ((g:B->C) o (f:A->B))
+             (b:C->bool) [7];
+      (b:C->bool) SUBSET (ring_carrier:(C)ring->C->bool) (m:(C)ring)
+      ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+          ((k:(A)ring),(l:(B)ring))
+          (f:A->B) [8]
+      proof
+        assume (b:C->bool) SUBSET
+               (ring_carrier:(C)ring->C->bool) (m:(C)ring) [9];
+        (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+        ((l:(B)ring),(m:(C)ring))
+        (g:B->C)
+        (b:C->bool)
+        ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+            ((k:(A)ring),(l:(B)ring))
+            (f:A->B) [10]
+        proof
+          assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                 ((l:(B)ring),(m:(C)ring))
+                 (g:B->C)
+                 (b:C->bool) [11];
+          (field_extension:(A)ring#(B)ring->(A->B)->bool)
+          ((k:(A)ring),(l:(B)ring))
+          (f:A->B)
+          ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+              ((k:(A)ring),(l:(B)ring))
+              (f:A->B) [12]
+          proof
+            assume (field_extension:(A)ring#(B)ring->(A->B)->bool)
+                   ((k:(A)ring),(l:(B)ring))
+                   (f:A->B) [13];
+            (field:(A)ring->bool) (k:(A)ring) /\
+            (field:(B)ring->bool) (l:(B)ring) /\
+            (field:(C)ring->bool) (m:(C)ring) [14]
+              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [field_extension]),5,4,3,7,9,11,13;
+            (field:(C)ring->bool) (m:(C)ring)
+            ==> (field:(B)ring->bool) (l:(B)ring)
+            ==> (field:(A)ring->bool) (k:(A)ring)
+            ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+                ((k:(A)ring),(l:(B)ring))
+                (f:A->B) [15]
+            proof
+              assume (field:(C)ring->bool) (m:(C)ring) [16];
+              assume (field:(B)ring->bool) (l:(B)ring) [17];
+              assume (field:(A)ring->bool) (k:(A)ring) [18];
+              !(y:num->B).
+                  (!(n:num).
+                       ~((y:num->B) (n:num) IN
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)}))))
+                  ==> (!(n:num).
+                           (y:num->B) (n:num) IN
+                           (ring_carrier:(B)ring->B->bool) (l:(B)ring))
+                  ==> (F:bool) [19]
+              proof
+                let y be num->B;
+                assume !(n:num).
+                           ~((y:num->B) (n:num) IN
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (n:num)}))) [20];
+                assume !(n:num).
+                           (y:num->B) (n:num) IN
+                           (ring_carrier:(B)ring->B->bool) (l:(B)ring) [21];
+                !(A:num->B->bool).
+                    (!(n:num).
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                         (A:num->B->bool) (n:num))
+                    ==> (!(n:num).
+                             ~((y:num->B) (n:num) IN
+                               (A:num->B->bool) (n:num)))
+                    ==> (F:bool) [22]
+                proof
+                  let A be num->B->bool;
+                  assume !(n:num).
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                             (A:num->B->bool) (n:num) [23];
+                  assume !(n:num).
+                             ~((y:num->B) (n:num) IN
+                               (A:num->B->bool) (n:num)) [24];
+                  (!(n:num).
+                       (ring_carrier:(B)ring->B->bool)
+                       ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                        (l:(B)ring)
+                       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                        ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                        {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                       (A:num->B->bool) (n:num))
+                  ==> (!(n:num).
+                           (ring_carrier:(B)ring->B->bool)
+                           ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                            (l:(B)ring)
+                           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            {(y:num->B) (i:num) | (i:num) < (n:num)})) subfield_of
+                           (l:(B)ring)) /\
+                      (!(n:num).
+                           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) SUBSET
+                           (ring_carrier:(B)ring->B->bool)
+                           ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                            (l:(B)ring)
+                           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            {(y:num->B) (i:num) | (i:num) < (n:num)}))) /\
+                      (!(m:num) (n:num).
+                           (m:num) < (n:num)
+                           ==> (ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                {(y:num->B) (i:num) | (i:num) < (m:num)})) PSUBSET
+                               (ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                {(y:num->B) (i:num) | (i:num) < (n:num)}))) [25]
+                  proof
+                    assume !(n:num).
+                               (ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                               (A:num->B->bool) (n:num) [26];
+                    !(n:num).
+                        (field:(B)ring->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) < (n:num)})) [27]
+                      by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FIELD_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,21,24,26;
+                    !(n:num).
+                        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                        ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) SUBSET
+                        (ring_carrier:(B)ring->B->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) < (n:num)})) [28]
+                    proof
+                      let n be num;
+                      !(x:B).
+                          (x:B) IN
+                          (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring))
+                          ==> (x:B) IN
+                              (ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((IMAGE:(A->B)->(A->bool)->B->bool)
+                               (f:A->B)
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               {(y:num->B) (i:num) | (i:num) < (n:num)})) [29]
+                      proof
+                        let x be B;
+                        assume (x:B) IN
+                               (IMAGE:(A->B)->(A->bool)->B->bool)
+                               (f:A->B)
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) [30];
+                        (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+                        ((ring_carrier:(B)ring->B->bool) (l:(B)ring)) SUBSET
+                        (ring_carrier:(C)ring->C->bool) (m:(C)ring)
+                        ==> (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) SUBSET
+                            (ring_carrier:(B)ring->B->bool) (l:(B)ring)
+                        ==> (x:B) IN
+                            (ring_carrier:(B)ring->B->bool) (l:(B)ring) /\
+                            (x:B) IN
+                            (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            {(y:num->B) (i:num) | (i:num) < (n:num)} [31]
+                          by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,3,7,9,11,18,17,16,21,24,26,30;
+                        (x:B) IN
+                        (ring_carrier:(B)ring->B->bool) (l:(B)ring) /\
+                        (x:B) IN
+                        (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                        ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                        {(y:num->B) (i:num) | (i:num) < (n:num)} [32]
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP FIELD_EXTENSION_IMP_SUBSET)))),5,4,3,7,9,11,13,18,17,16,21,24,26,30,31;
+                      qed
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,21,24,26,30,32;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET]),5,4,3,7,9,11,13,18,17,16,21,24,26,29;
+                    !(n:num).
+                        (ring_carrier:(B)ring->B->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) < (n:num)})) PSUBSET
+                        (ring_carrier:(B)ring->B->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) <
+                                               (SUC:num->num) (n:num)})) [33]
+                    proof
+                      let n be num;
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) < (n:num)} SUBSET
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) = (n:num) \/
+                                            (i:num) < (n:num)} [34]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),5,4,3,7,9,11,13,18,17,16,21,24,26;
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) < (n:num)} SUBSET
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) <
+                                            (SUC:num->num) (n:num)} [35]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [LT]),5,4,3,7,9,11,13,18,17,16,21,24,26,34;
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) < (n:num)})) SUBSET
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) <
+                                             (SUC:num->num) (n:num)})) [36]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_MONO),5,4,3,7,9,11,13,18,17,16,21,24,26,35;
+                      (y:num->B) (n:num) IN
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) = (n:num) \/
+                                            (i:num) < (n:num)} [37]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (SET_TAC []),5,4,3,7,9,11,13,18,17,16,21,24,26;
+                      (y:num->B) (n:num) IN
+                      (ring_carrier:(B)ring->B->bool) (l:(B)ring) /\
+                      (y:num->B) (n:num) IN
+                      (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                      ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                      {(y:num->B) (i:num) | (i:num) <
+                                            (SUC:num->num) (n:num)} [38]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [LT]),5,4,3,7,9,11,13,18,17,16,21,24,26,37;
+                      (y:num->B) (n:num) IN
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) <
+                                             (SUC:num->num) (n:num)})) [39]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,21,24,26,38;
+                      ~((y:num->B) (n:num) IN
+                        (ring_carrier:(B)ring->B->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) < (n:num)}))) [40]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,21,24,26;
+                      (y:num->B) (n:num) IN
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) <
+                                             (SUC:num->num) (n:num)})) /\
+                      ~((y:num->B) (n:num) IN
+                        (ring_carrier:(B)ring->B->bool)
+                        ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                         (l:(B)ring)
+                        ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                         {(y:num->B) (i:num) | (i:num) < (n:num)}))) [41]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,21,24,26,39,40;
+                      ?(a:B).
+                          (a:B) IN
+                          (ring_carrier:(B)ring->B->bool)
+                          ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                           (l:(B)ring)
+                          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) UNION
+                           {(y:num->B) (i:num) | (i:num) <
+                                                 (SUC:num->num) (n:num)})) /\
+                          ~((a:B) IN
+                            (ring_carrier:(B)ring->B->bool)
+                            ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                             (l:(B)ring)
+                            ((IMAGE:(A->B)->(A->bool)->B->bool)
+                             (f:A->B)
+                             ((ring_carrier:(A)ring->A->bool)
+                             (k:(A)ring)) UNION
+                             {(y:num->B) (i:num) | (i:num) < (n:num)}))) [42]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "(y:num->B) n")),5,4,3,7,9,11,13,18,17,16,21,24,26,41;
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) < (n:num)})) SUBSET
+                      (ring_carrier:(B)ring->B->bool)
+                      ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                       (l:(B)ring)
+                      ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                       {(y:num->B) (i:num) | (i:num) <
+                                             (SUC:num->num) (n:num)})) /\
+                      (?(a:B).
+                           (a:B) IN
+                           (ring_carrier:(B)ring->B->bool)
+                           ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                            (l:(B)ring)
+                           ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            {(y:num->B) (i:num) | (i:num) <
+                                                  (SUC:num->num)
+                                                  (n:num)})) /\
+                           ~((a:B) IN
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (n:num)})))) [43]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,21,24,26,36,42;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [PSUBSET_ALT]),5,4,3,7,9,11,13,18,17,16,21,24,26,43;
+                    (!(x:num) (y':num) (z:num).
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (x:num)})) PSUBSET
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (y':num)})) /\
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (y':num)})) PSUBSET
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (z:num)}))
+                         ==> (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (x:num)})) PSUBSET
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (z:num)}))) /\
+                    (!(n:num).
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)})) PSUBSET
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) <
+                                                (SUC:num->num) (n:num)}))) [44]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [PSUBSET_TRANS]),5,4,3,7,9,11,13,18,17,16,21,24,26,33;
+                    !(m:num) (n:num).
+                        (m:num) < (n:num)
+                        ==> (ring_carrier:(B)ring->B->bool)
+                            ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                             (l:(B)ring)
+                            ((IMAGE:(A->B)->(A->bool)->B->bool)
+                             (f:A->B)
+                             ((ring_carrier:(A)ring->A->bool)
+                             (k:(A)ring)) UNION
+                             {(y:num->B) (i:num) | (i:num) < (m:num)})) PSUBSET
+                            (ring_carrier:(B)ring->B->bool)
+                            ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                             (l:(B)ring)
+                            ((IMAGE:(A->B)->(A->bool)->B->bool)
+                             (f:A->B)
+                             ((ring_carrier:(A)ring->A->bool)
+                             (k:(A)ring)) UNION
+                             {(y:num->B) (i:num) | (i:num) < (n:num)})) [45]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC TRANSITIVE_STEPWISE_LT),5,4,3,7,9,11,13,18,17,16,21,24,26,44;
+                    (!(n:num).
+                         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) SUBSET
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)}))) /\
+                    (!(m:num) (n:num).
+                         (m:num) < (n:num)
+                         ==> (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (m:num)})) PSUBSET
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (n:num)}))) [46]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,21,24,26,28,45;
+                    (!(n:num).
+                         (field:(B)ring->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)}))) /\
+                    (!(n:num).
+                         (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                         ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) SUBSET
+                         (ring_carrier:(B)ring->B->bool)
+                         ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                          (l:(B)ring)
+                         ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                          ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                          {(y:num->B) (i:num) | (i:num) < (n:num)}))) /\
+                    (!(m:num) (n:num).
+                         (m:num) < (n:num)
+                         ==> (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (m:num)})) PSUBSET
+                             (ring_carrier:(B)ring->B->bool)
+                             ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                              (l:(B)ring)
+                             ((IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              {(y:num->B) (i:num) | (i:num) < (n:num)}))) [47]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,21,24,26,27,46;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBFIELD_SUBFIELD_GENERATED_EQ]),5,4,3,7,9,11,13,18,17,16,21,24,26,47;
+                  (!(n:num).
+                       (ring_carrier:(B)ring->B->bool)
+                       ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                        (l:(B)ring)
+                       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                        ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                        {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                       (A:num->B->bool) (n:num))
+                  ==> (!(n:num).
+                           (A:num->B->bool) (n:num) subfield_of
+                           (l:(B)ring)) /\
+                      (!(n:num).
+                           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) SUBSET
+                           (A:num->B->bool) (n:num)) /\
+                      (!(m:num) (n:num).
+                           (m:num) < (n:num)
+                           ==> (A:num->B->bool) (m:num) PSUBSET
+                               (A:num->B->bool) (n:num)) [48]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (fun th -> then_ (ONCE_REWRITE_TAC [GSYM th]) (ASSUME_TAC th))),5,4,3,7,9,11,13,18,17,16,21,24,25;
+                  (!(n:num).
+                       (A:num->B->bool) (n:num) subfield_of (l:(B)ring)) /\
+                  (!(n:num).
+                       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) SUBSET
+                       (A:num->B->bool) (n:num)) /\
+                  (!(m:num) (n:num).
+                       (m:num) < (n:num)
+                       ==> (A:num->B->bool) (m:num) PSUBSET
+                           (A:num->B->bool) (n:num)) [49]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (POP_ASSUM MP_TAC),5,4,3,7,9,11,13,18,17,16,21,24,23,48;
+                  (!(m:num) (n:num).
+                       (m:num) < (n:num)
+                       ==> (A:num->B->bool) (m:num) PSUBSET
+                           (A:num->B->bool) (n:num))
+                  ==> (!(n:num).
+                           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) SUBSET
+                           (A:num->B->bool) (n:num))
+                  ==> (!(n:num).
+                           (A:num->B->bool) (n:num) subfield_of
+                           (l:(B)ring))
+                  ==> (F:bool) [50]
+                  proof
+                    assume !(m:num) (n:num).
+                               (m:num) < (n:num)
+                               ==> (A:num->B->bool) (m:num) PSUBSET
+                                   (A:num->B->bool) (n:num) [51];
+                    assume !(n:num).
+                               (IMAGE:(A->B)->(A->bool)->B->bool)
+                               (f:A->B)
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) SUBSET
+                               (A:num->B->bool) (n:num) [52];
+                    assume !(n:num).
+                               (A:num->B->bool) (n:num) subfield_of
+                               (l:(B)ring) [53];
+                    !(B:num->C->bool).
+                        (\(n:num).
+                             (ring_carrier:(C)ring->C->bool)
+                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                              (m:(C)ring)
+                             ((IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((A:num->B->bool) (n:num)) UNION
+                              (b:C->bool)))) =
+                        (B:num->C->bool)
+                        ==> (F:bool) [54]
+                    proof
+                      let B be num->C->bool;
+                      assume (\(n:num).
+                                  (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (n:num)) UNION
+                                   (b:C->bool)))) =
+                             (B:num->C->bool) [55];
+                      !(n:num).
+                          (ring_carrier:(C)ring->C->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                          ((IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+                           ((A:num->B->bool) (n:num)) UNION
+                           (b:C->bool))) subfield_of
+                          (m:(C)ring) [56]
+                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [SUBFIELD_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55;
+                      !(n:num).
+                          (B:num->C->bool) (n:num) subfield_of
+                          (m:(C)ring) [57]
+                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,51,55,56;
+                      (!(n:num).
+                           (B:num->C->bool) (n:num) subfield_of
+                           (m:(C)ring))
+                      ==> (F:bool) [58]
+                      proof
+                        assume !(n:num).
+                                   (B:num->C->bool) (n:num) subfield_of
+                                   (m:(C)ring) [59];
+                        !(n:num).
+                            {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                     ((k:(A)ring),
+                                      (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                      ((B:num->C->bool) (n:num)))
+                                     ((g:B->C) o (f:A->B))
+                                     (x:C)} =
+                            (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+                            ((A:num->B->bool) (n:num)) [60]
+                        proof
+                          let n be num;
+                          !(y:C).
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              ((g:B->C) o (f:A->B))
+                              (y:C)
+                              ==> (y:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num)) [61]
+                          proof
+                            let y be C;
+                            (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                            ((k:(A)ring),
+                             (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                             (m:(C)ring)
+                             ((B:num->C->bool) (n:num)))
+                            ((g:B->C) o (f:A->B))
+                            (y:C)
+                            ==> (y:C) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (n:num)) [62]
+                            proof
+                              assume (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                     ((k:(A)ring),
+                                      (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                      ((B:num->C->bool) (n:num)))
+                                     ((g:B->C) o (f:A->B))
+                                     (y:C) [63];
+                              (field:(B)ring->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num))) [64]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [FIELD_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((l:(B)ring),(m:(C)ring))
+                              (g:B->C) /\
+                              (field:(B)ring->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num))))) [65]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,64;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))),
+                               (m:(C)ring))
+                              (g:B->C) [66]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC FIELD_EXTENSION_FROM_SUBRING_GENERATED),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,65;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C) [67]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,66;
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               (l:(B)ring)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) [68]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBRING_GENERATED_RING_CARRIER]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63;
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               (l:(B)ring)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) /\
+                              (ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num))) SUBSET
+                              (ring_carrier:(B)ring->B->bool)
+                              (l:(B)ring) [69]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [RING_CARRIER_SUBFIELD_GENERATED_SUBSET]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,68;
+                              ?(t:B->bool).
+                                  (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                  ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   (t:B->bool),
+                                   (m:(C)ring))
+                                  (g:B->C)
+                                  (b:C->bool) /\
+                                  (ring_carrier:(B)ring->B->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                  ((A:num->B->bool) (n:num))) SUBSET
+                                  (t:B->bool) [70]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "ring_carrier l:B->bool")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,69;
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) [71]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,70;
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) [72]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,71;
+                              !(x:C).
+                                  (x:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num))
+                                  ==> (x:C) IN
+                                      (ring_carrier:(C)ring->C->bool)
+                                      ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                       (m:(C)ring)
+                                      ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                       (g:B->C)
+                                       ((A:num->B->bool) (n:num)) UNION
+                                       (b:C->bool))) [73]
+                              proof
+                                let x be C;
+                                assume (x:C) IN
+                                       (IMAGE:(B->C)->(B->bool)->C->bool)
+                                       (g:B->C)
+                                       ((A:num->B->bool) (n:num)) [74];
+                                (x:C) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (n:num))
+                                ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                    ((k:(A)ring),
+                                     (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                     (m:(C)ring)
+                                     ((B:num->C->bool) (n:num)))
+                                    ((g:B->C) o (f:A->B))
+                                    (y:C)
+                                ==> (!(n:num).
+                                         ((B:num->C->bool) (n:num) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (!(x:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num))) /\
+                                         (field:(C)ring->bool)
+                                         ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((B:num->C->bool) (n:num))))
+                                ==> (\(n:num).
+                                         (ring_carrier:(C)ring->C->bool)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((A:num->B->bool) (n:num)) UNION
+                                          (b:C->bool)))) =
+                                    (B:num->C->bool)
+                                ==> (!(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (A:num->B->bool) (m:num) PSUBSET
+                                             (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         (IMAGE:(A->B)->(A->bool)->B->bool)
+                                         (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) SUBSET
+                                         (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         ((A:num->B->bool) (n:num) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num))) /\
+                                         (field:(B)ring->bool)
+                                         ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                          (l:(B)ring)
+                                         ((A:num->B->bool) (n:num))))
+                                ==> (field:(C)ring->bool) (m:(C)ring)
+                                ==> (field:(B)ring->bool) (l:(B)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring) /\
+                                    (field:(B)ring->bool) (l:(B)ring) /\
+                                    ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) SUBSET
+                                     (ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_0:(A)ring->A) (k:(A)ring)) =
+                                     (ring_0:(B)ring->B) (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_1:(A)ring->A) (k:(A)ring)) =
+                                     (ring_1:(B)ring->B) (l:(B)ring) /\
+                                     (!(x:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_neg:(A)ring->A->A)
+                                               (k:(A)ring)
+                                              (x:A)) =
+                                              (ring_neg:(B)ring->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_add:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_add:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_mul:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_mul:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A)))) /\
+                                    (!(x:A) (y:A).
+                                         (x:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (f:A->B) (x:A) =
+                                         (f:A->B) (y:A)
+                                         ==> (x:A) = (y:A))
+                                ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                    ((l:(B)ring),(m:(C)ring))
+                                    (g:B->C)
+                                    (b:C->bool)
+                                ==> (b:C->bool) SUBSET
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring)
+                                ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                    (b:C->bool)
+                                ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                ==> (field:(B)ring->bool) (l:(B)ring) /\
+                                    (field:(C)ring->bool) (m:(C)ring) /\
+                                    ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                     (g:B->C)
+                                     ((ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring)) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_0:(B)ring->B) (l:(B)ring)) =
+                                     (ring_0:(C)ring->C) (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_1:(B)ring->B) (l:(B)ring)) =
+                                     (ring_1:(C)ring->C) (m:(C)ring) /\
+                                     (!(x:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_neg:(B)ring->B->B)
+                                               (l:(B)ring)
+                                              (x:B)) =
+                                              (ring_neg:(C)ring->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_add:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_add:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_mul:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_mul:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B)))) /\
+                                    (!(x:B) (y:B).
+                                         (x:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (y:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (g:B->C) (x:B) =
+                                         (g:B->C) (y:B)
+                                         ==> (x:B) = (y:B))
+                                ==> (x:C) IN
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring) /\
+                                    (x:C) IN
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (n:num)) UNION
+                                    (b:C->bool) [75]
+                                proof
+                                  assume (x:C) IN
+                                         (IMAGE:(B->C)->(B->bool)->C->bool)
+                                         (g:B->C)
+                                         ((A:num->B->bool) (n:num)) [76];
+                                  assume (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                         ((k:(A)ring),
+                                          (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                          ((B:num->C->bool) (n:num)))
+                                         ((g:B->C) o (f:A->B))
+                                         (y:C) [77];
+                                  assume !(n:num).
+                                             ((B:num->C->bool) (n:num) SUBSET
+                                              (ring_carrier:(C)ring->C->bool)
+                                              (m:(C)ring) /\
+                                              (ring_0:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (ring_1:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (!(x:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(C)ring->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num))) /\
+                                             (field:(C)ring->bool)
+                                             ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((B:num->C->bool) (n:num))) [78];
+                                  assume (\(n:num).
+                                              (ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                               (g:B->C)
+                                               ((A:num->B->bool)
+                                               (n:num)) UNION
+                                               (b:C->bool)))) =
+                                         (B:num->C->bool) [79];
+                                  assume !(m:num) (n:num).
+                                             (m:num) < (n:num)
+                                             ==> (A:num->B->bool)
+                                                 (m:num) PSUBSET
+                                                 (A:num->B->bool)
+                                                 (n:num) [80];
+                                  assume !(n:num).
+                                             (IMAGE:(A->B)->(A->bool)->B->bool)
+                                             (f:A->B)
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) SUBSET
+                                             (A:num->B->bool) (n:num) [81];
+                                  assume !(n:num).
+                                             ((A:num->B->bool) (n:num) SUBSET
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (ring_0:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (ring_1:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (!(x:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(B)ring->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num))) /\
+                                             (field:(B)ring->bool)
+                                             ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                              (l:(B)ring)
+                                             ((A:num->B->bool) (n:num))) [82];
+                                  assume (field:(C)ring->bool)
+                                         (m:(C)ring) [83];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) [84];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) [85];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) /\
+                                         (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                          (f:A->B)
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_0:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_1:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (!(x:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_neg:(A)ring->A->A)
+                                                    (k:(A)ring)
+                                                   (x:A)) =
+                                                   (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_add:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_mul:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A)))) /\
+                                         (!(x:A) (y:A).
+                                              (x:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (y:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (f:A->B) (x:A) =
+                                              (f:A->B) (y:A)
+                                              ==> (x:A) = (y:A)) [86];
+                                  assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                         ((l:(B)ring),(m:(C)ring))
+                                         (g:B->C)
+                                         (b:C->bool) [87];
+                                  assume (b:C->bool) SUBSET
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [88];
+                                  assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B))
+                                         (b:C->bool) [89];
+                                  assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B)) [90];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         (field:(C)ring->bool)
+                                         (m:(C)ring) /\
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_0:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_1:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_neg:(B)ring->B->B)
+                                                    (l:(B)ring)
+                                                   (x:B)) =
+                                                   (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_add:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_mul:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B)))) /\
+                                         (!(x:B) (y:B).
+                                              (x:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (y:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (g:B->C) (x:B) =
+                                              (g:B->C) (y:B)
+                                              ==> (x:B) = (y:B)) [91];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,91,90,89,88,87,86,85,84,83,82,81,80,79,78,77,76;
+                                (x:C) IN
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring) /\
+                                (x:C) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (n:num)) UNION
+                                (b:C->bool) [92] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,74,75;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,74,92;
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((A:num->B->bool) (n:num)) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                               (g:B->C)
+                               ((A:num->B->bool) (n:num)) UNION
+                               (b:C->bool))) [93]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,73;
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((A:num->B->bool) (n:num)) SUBSET
+                              (B:num->C->bool) (n:num) [94]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,93;
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num)))) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num))) [95]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,94;
+                              (ring_monomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((l:(B)ring),(m:(C)ring))
+                              (g:B->C) /\
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num)))) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num))) [96]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FIELD_EXTENSION_IMP_MONOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,95;
+                              (ring_monomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C) [97]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_MONOMORPHISM_BETWEEN_SUBRINGS),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,96;
+                              (ring_monomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              (g:B->C) [98]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,97;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              (g:B->C) [99]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [field_extension; FIELD_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,98;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C) [100]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,99;
+                              (IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) SUBSET
+                              (ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num))) [101]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63;
+                              (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                              ((k:(A)ring),(l:(B)ring))
+                              (f:A->B) /\
+                              (IMAGE:(A->B)->(A->bool)->B->bool)
+                              (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) SUBSET
+                              (ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num))) [102]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FIELD_EXTENSION_IMP_MONOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,101;
+                              (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                              ((k:(A)ring),
+                               (subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))))
+                              (f:A->B) [103]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_MONOMORPHISM_INTO_SUBRING),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,102;
+                              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((l:(B)ring),(m:(C)ring))
+                              (g:B->C) /\
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((ring_carrier:(B)ring->B->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                              ((A:num->B->bool) (n:num)))) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num))) [104]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FIELD_EXTENSION_IMP_HOMOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,95;
+                              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C) [105]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC RING_HOMOMORPHISM_BETWEEN_SUBRINGS),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,104;
+                              (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                              ((k:(A)ring),
+                               (subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))))
+                              (f:A->B) /\
+                              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C) [106]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,103,105;
+                              (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                              ((k:(A)ring),
+                               (subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))
+                              (f:A->B) /\
+                              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              (g:B->C) [107]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,106;
+                              (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                              ((k:(A)ring),
+                               (subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)))
+                              (f:A->B) /\
+                              (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              (g:B->C) /\
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              ((g:B->C) o (f:A->B))
+                              (y:C) [108]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,107;
+                              (!(z:C).
+                                   (ring_monomorphism:(A)ring#(B)ring->(A->B)->bool)
+                                   ((k:(A)ring),
+                                    (subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                    (l:(B)ring)
+                                    ((A:num->B->bool) (n:num)))
+                                   (f:A->B) /\
+                                   (ring_homomorphism:(B)ring#(C)ring->(B->C)->bool)
+                                   ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                    (l:(B)ring)
+                                    ((A:num->B->bool) (n:num)),
+                                    (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((B:num->C->bool) (n:num)))
+                                   (g:B->C) /\
+                                   (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),
+                                    (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((B:num->C->bool) (n:num)))
+                                   ((g:B->C) o (f:A->B))
+                                   (z:C)
+                                   ==> (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                                       ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                        (l:(B)ring)
+                                        ((A:num->B->bool) (n:num)),
+                                        (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                        ((B:num->C->bool) (n:num)))
+                                       (g:B->C)
+                                       (z:C))
+                              ==> (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                   ((B:num->C->bool) (n:num)))
+                                  (g:B->C)
+                                  (y:C) [109]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,108;
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              (g:B->C)
+                              (y:C) [110]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:A->B";
+     parse_term "g:B->C";
+     parse_term "k:A ring";
+     parse_term "subfield_generated l ((A:num->B->bool) n)";
+     parse_term "subfield_generated m ((B:num->C->bool) n)"]
+     ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,109;
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C)
+                              (y:C) [111]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [SUBRING_GENERATED_BY_SUBFIELD_GENERATED;
+  CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,110;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C) /\
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              (g:B->C)
+                              (y:C) [112]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,100,111;
+                              ?(s:C->bool).
+                                  (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (subring_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                   (s:C->bool))
+                                  (g:B->C) /\
+                                  (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (subring_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                   (s:C->bool))
+                                  (g:B->C)
+                                  (y:C) [113]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC
+  (parse_term "ring_carrier (subfield_generated m ((B:num->C->bool) n))")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,112;
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (y:C) [114]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALGEBRAIC_FROM_SUBRING_GENERATED),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,113;
+                              (y:C) IN
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num)))
+                              ==> (y:C) IN (B:num->C->bool) (n:num) [115]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59;
+                              (y:C) IN (B:num->C->bool) (n:num) [116]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP ALGEBRAIC_OVER_IN_CARRIER))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,115;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C) /\
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) /\
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (y:C) /\
+                              (y:C) IN (B:num->C->bool) (n:num) [117]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,67,72,114,116;
+                              (!(x:num).
+                                   (ring_carrier:(C)ring->C->bool)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                   ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (x:num)) UNION
+                                    (b:C->bool))) =
+                                   (B:num->C->bool) (x:num))
+                              ==> (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C) /\
+                                  (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C)
+                                  (b:C->bool) /\
+                                  (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C)
+                                  (y:C) /\
+                                  (y:C) IN (B:num->C->bool) (n:num) [118]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,117;
+                              (!(x:num).
+                                   (\(n:num).
+                                        (ring_carrier:(C)ring->C->bool)
+                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                         (m:(C)ring)
+                                        ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                         (g:B->C)
+                                         ((A:num->B->bool) (n:num)) UNION
+                                         (b:C->bool))))
+                                   (x:num) =
+                                   (B:num->C->bool) (x:num))
+                              ==> (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C) /\
+                                  (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C)
+                                  (b:C->bool) /\
+                                  (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                   (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)),
+                                   (m:(C)ring))
+                                  (g:B->C)
+                                  (y:C) /\
+                                  (y:C) IN
+                                  (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (n:num)) UNION
+                                   (b:C->bool))) [119]
+                                by MIZ3_HOL_RAW (fun () -> MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SIMP_TAC [])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,118;
+                              (field_extension:(B)ring#(C)ring->(B->C)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C) /\
+                              (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (b:C->bool) /\
+                              (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                              ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                               (l:(B)ring)
+                               ((A:num->B->bool) (n:num)),
+                               (m:(C)ring))
+                              (g:B->C)
+                              (y:C) /\
+                              (y:C) IN
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                               (g:B->C)
+                               ((A:num->B->bool) (n:num)) UNION
+                               (b:C->bool))) [120]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) MP_TAC (GEN_REWRITE_RULE I [FUN_EQ_THM]))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,119;
+                              ((field_extension:(B)ring#(C)ring->(B->C)->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C) /\
+                               (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C)
+                               (b:C->bool) /\
+                               (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C)
+                               (y:C) /\
+                               (y:C) IN
+                               (ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (n:num)) UNION
+                                (b:C->bool)))
+                               ==> (y:C) IN
+                                   (IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (n:num)))
+                              ==> (y:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num)) [121]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN MATCH_MP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,120;
+                              ((field_extension:(B)ring#(C)ring->(B->C)->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C) /\
+                               (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C)
+                               (b:C->bool) /\
+                               (algebraic_over:(B)ring#(C)ring->(B->C)->C->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                                ((A:num->B->bool) (n:num)),
+                                (m:(C)ring))
+                               (g:B->C)
+                               (y:C) /\
+                               (y:C) IN
+                               (ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((ring_carrier:(B)ring->B->bool)
+                                ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                 (l:(B)ring)
+                                ((A:num->B->bool) (n:num)))) UNION
+                                (b:C->bool)))
+                               ==> (y:C) IN
+                                   (IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((ring_carrier:(B)ring->B->bool)
+                                   ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                    (l:(B)ring)
+                                   ((A:num->B->bool) (n:num)))))
+                              ==> (y:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num)) [122]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,121;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "g:B->C";
+     parse_term "subfield_generated l ((A:num->B->bool) n)";
+     parse_term "m:C ring";
+     parse_term "b:C->bool";
+     parse_term "y:C"] TOTALLY_TRANSCENDENTAL_EXTENSION)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,63,122;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,62;
+                          !(x:C).
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),
+                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))
+                              ((g:B->C) o (f:A->B))
+                              (x:C)
+                              ==> (x:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num)) [123]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "y:C")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,61;
+                          !(x:B).
+                              (x:B) IN (A:num->B->bool) (n:num)
+                              ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                  ((k:(A)ring),
+                                   (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                   ((B:num->C->bool) (n:num)))
+                                  ((g:B->C) o (f:A->B))
+                                  ((g:B->C) (x:B)) [124]
+                          proof
+                            let x be B;
+                            (x:B) IN (A:num->B->bool) (n:num)
+                            ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                ((k:(A)ring),
+                                 (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                 (m:(C)ring)
+                                 ((B:num->C->bool) (n:num)))
+                                ((g:B->C) o (f:A->B))
+                                ((g:B->C) (x:B)) [125]
+                            proof
+                              assume (x:B) IN (A:num->B->bool) (n:num) [126];
+                              (field_extension:(A)ring#(C)ring->(A->C)->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B)) [127]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [FIELD_EXTENSION_TRANS]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126;
+                              !(x':A).
+                                  (x':A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (k:(A)ring)
+                                  ==> (g:B->C) ((f:A->B) (x':A)) IN
+                                      (B:num->C->bool) (n:num) [128]
+                              proof
+                                let x' be A;
+                                assume (x':A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring) [129];
+                                (x':A) IN
+                                (ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)
+                                ==> (x:B) IN (A:num->B->bool) (n:num)
+                                ==> (!(n:num).
+                                         ((B:num->C->bool) (n:num) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (!(x:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num))) /\
+                                         (field:(C)ring->bool)
+                                         ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((B:num->C->bool) (n:num))))
+                                ==> (\(n:num).
+                                         (ring_carrier:(C)ring->C->bool)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((A:num->B->bool) (n:num)) UNION
+                                          (b:C->bool)))) =
+                                    (B:num->C->bool)
+                                ==> (!(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (A:num->B->bool) (m:num) PSUBSET
+                                             (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         (IMAGE:(A->B)->(A->bool)->B->bool)
+                                         (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) SUBSET
+                                         (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         ((A:num->B->bool) (n:num) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num))) /\
+                                         (field:(B)ring->bool)
+                                         ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                          (l:(B)ring)
+                                         ((A:num->B->bool) (n:num))))
+                                ==> (field:(C)ring->bool) (m:(C)ring)
+                                ==> (field:(B)ring->bool) (l:(B)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring) /\
+                                    (field:(B)ring->bool) (l:(B)ring) /\
+                                    ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) SUBSET
+                                     (ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_0:(A)ring->A) (k:(A)ring)) =
+                                     (ring_0:(B)ring->B) (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_1:(A)ring->A) (k:(A)ring)) =
+                                     (ring_1:(B)ring->B) (l:(B)ring) /\
+                                     (!(x:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_neg:(A)ring->A->A)
+                                               (k:(A)ring)
+                                              (x:A)) =
+                                              (ring_neg:(B)ring->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_add:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_add:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_mul:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_mul:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A)))) /\
+                                    (!(x:A) (y:A).
+                                         (x:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (f:A->B) (x:A) =
+                                         (f:A->B) (y:A)
+                                         ==> (x:A) = (y:A))
+                                ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                    ((l:(B)ring),(m:(C)ring))
+                                    (g:B->C)
+                                    (b:C->bool)
+                                ==> (b:C->bool) SUBSET
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring)
+                                ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                    (b:C->bool)
+                                ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                ==> (field:(B)ring->bool) (l:(B)ring) /\
+                                    (field:(C)ring->bool) (m:(C)ring) /\
+                                    ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                     (g:B->C)
+                                     ((ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring)) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_0:(B)ring->B) (l:(B)ring)) =
+                                     (ring_0:(C)ring->C) (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_1:(B)ring->B) (l:(B)ring)) =
+                                     (ring_1:(C)ring->C) (m:(C)ring) /\
+                                     (!(x:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_neg:(B)ring->B->B)
+                                               (l:(B)ring)
+                                              (x:B)) =
+                                              (ring_neg:(C)ring->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_add:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_add:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_mul:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_mul:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B)))) /\
+                                    (!(x:B) (y:B).
+                                         (x:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (y:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (g:B->C) (x:B) =
+                                         (g:B->C) (y:B)
+                                         ==> (x:B) = (y:B))
+                                ==> (g:B->C) ((f:A->B) (x':A)) IN
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring) /\
+                                    (g:B->C) ((f:A->B) (x':A)) IN
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (n:num)) UNION
+                                    (b:C->bool) [130]
+                                proof
+                                  assume (x':A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) [131];
+                                  assume (x:B) IN
+                                         (A:num->B->bool) (n:num) [132];
+                                  assume !(n:num).
+                                             ((B:num->C->bool) (n:num) SUBSET
+                                              (ring_carrier:(C)ring->C->bool)
+                                              (m:(C)ring) /\
+                                              (ring_0:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (ring_1:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (!(x:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(C)ring->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num))) /\
+                                             (field:(C)ring->bool)
+                                             ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((B:num->C->bool) (n:num))) [133];
+                                  assume (\(n:num).
+                                              (ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                               (g:B->C)
+                                               ((A:num->B->bool)
+                                               (n:num)) UNION
+                                               (b:C->bool)))) =
+                                         (B:num->C->bool) [134];
+                                  assume !(m:num) (n:num).
+                                             (m:num) < (n:num)
+                                             ==> (A:num->B->bool)
+                                                 (m:num) PSUBSET
+                                                 (A:num->B->bool)
+                                                 (n:num) [135];
+                                  assume !(n:num).
+                                             (IMAGE:(A->B)->(A->bool)->B->bool)
+                                             (f:A->B)
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) SUBSET
+                                             (A:num->B->bool) (n:num) [136];
+                                  assume !(n:num).
+                                             ((A:num->B->bool) (n:num) SUBSET
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (ring_0:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (ring_1:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (!(x:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(B)ring->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num))) /\
+                                             (field:(B)ring->bool)
+                                             ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                              (l:(B)ring)
+                                             ((A:num->B->bool) (n:num))) [137];
+                                  assume (field:(C)ring->bool)
+                                         (m:(C)ring) [138];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) [139];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) [140];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) /\
+                                         (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                          (f:A->B)
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_0:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_1:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (!(x:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_neg:(A)ring->A->A)
+                                                    (k:(A)ring)
+                                                   (x:A)) =
+                                                   (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_add:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_mul:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A)))) /\
+                                         (!(x:A) (y:A).
+                                              (x:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (y:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (f:A->B) (x:A) =
+                                              (f:A->B) (y:A)
+                                              ==> (x:A) = (y:A)) [141];
+                                  assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                         ((l:(B)ring),(m:(C)ring))
+                                         (g:B->C)
+                                         (b:C->bool) [142];
+                                  assume (b:C->bool) SUBSET
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [143];
+                                  assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B))
+                                         (b:C->bool) [144];
+                                  assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B)) [145];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         (field:(C)ring->bool)
+                                         (m:(C)ring) /\
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_0:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_1:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_neg:(B)ring->B->B)
+                                                    (l:(B)ring)
+                                                   (x:B)) =
+                                                   (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_add:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_mul:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B)))) /\
+                                         (!(x:B) (y:B).
+                                              (x:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (y:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (g:B->C) (x:B) =
+                                              (g:B->C) (y:B)
+                                              ==> (x:B) = (y:B)) [146];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,146,145,144,143,142,141,140,139,138,137,136,135,134,133,132,131;
+                                (g:B->C) ((f:A->B) (x':A)) IN
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring) /\
+                                (g:B->C) ((f:A->B) (x':A)) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (n:num)) UNION
+                                (b:C->bool) [147] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,129,130;
+                                (g:B->C) ((f:A->B) (x':A)) IN
+                                (ring_carrier:(C)ring->C->bool)
+                                ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                 (m:(C)ring)
+                                ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                 (g:B->C)
+                                 ((A:num->B->bool) (n:num)) UNION
+                                 (b:C->bool))) [148]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,129,147;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,129,148;
+                              !(x:A).
+                                  (x:A) IN
+                                  (ring_carrier:(A)ring->A->bool)
+                                  (k:(A)ring)
+                                  ==> (g:B->C) ((f:A->B) (x:A)) IN
+                                      (B:num->C->bool) (n:num) [149]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT STRIP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,128;
+                              (IMAGE:(A->C)->(A->bool)->C->bool)
+                              ((g:B->C) o (f:A->B))
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) SUBSET
+                              (B:num->C->bool) (n:num) [150]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; o_THM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,149;
+                              (x:B) IN (A:num->B->bool) (n:num)
+                              ==> (!(n:num).
+                                       ((B:num->C->bool) (n:num) SUBSET
+                                        (ring_carrier:(C)ring->C->bool)
+                                        (m:(C)ring) /\
+                                        (ring_0:(C)ring->C) (m:(C)ring) IN
+                                        (B:num->C->bool) (n:num) /\
+                                        (ring_1:(C)ring->C) (m:(C)ring) IN
+                                        (B:num->C->bool) (n:num) /\
+                                        (!(x:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_neg:(C)ring->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)) /\
+                                        (!(x:C) (y:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num) /\
+                                             (y:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_add:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C)
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)) /\
+                                        (!(x:C) (y:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num) /\
+                                             (y:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_mul:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C)
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num))) /\
+                                       (field:(C)ring->bool)
+                                       ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                       ((B:num->C->bool) (n:num))))
+                              ==> (\(n:num).
+                                       (ring_carrier:(C)ring->C->bool)
+                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                       ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                        (g:B->C)
+                                        ((A:num->B->bool) (n:num)) UNION
+                                        (b:C->bool)))) =
+                                  (B:num->C->bool)
+                              ==> (!(m:num) (n:num).
+                                       (m:num) < (n:num)
+                                       ==> (A:num->B->bool) (m:num) PSUBSET
+                                           (A:num->B->bool) (n:num))
+                              ==> (!(n:num).
+                                       (IMAGE:(A->B)->(A->bool)->B->bool)
+                                       (f:A->B)
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring)) SUBSET
+                                       (A:num->B->bool) (n:num))
+                              ==> (!(n:num).
+                                       ((A:num->B->bool) (n:num) SUBSET
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring) /\
+                                        (ring_0:(B)ring->B) (l:(B)ring) IN
+                                        (A:num->B->bool) (n:num) /\
+                                        (ring_1:(B)ring->B) (l:(B)ring) IN
+                                        (A:num->B->bool) (n:num) /\
+                                        (!(x:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_neg:(B)ring->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num) /\
+                                             (y:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_add:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B)
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num) /\
+                                             (y:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_mul:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B)
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num))) /\
+                                       (field:(B)ring->bool)
+                                       ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                        (l:(B)ring)
+                                       ((A:num->B->bool) (n:num))))
+                              ==> (x:B) IN
+                                  (ring_carrier:(B)ring->B->bool)
+                                  (l:(B)ring) [151]
+                              proof
+                                assume (x:B) IN
+                                       (A:num->B->bool) (n:num) [152];
+                                assume !(n:num).
+                                           ((B:num->C->bool) (n:num) SUBSET
+                                            (ring_carrier:(C)ring->C->bool)
+                                            (m:(C)ring) /\
+                                            (ring_0:(C)ring->C)
+                                            (m:(C)ring) IN
+                                            (B:num->C->bool) (n:num) /\
+                                            (ring_1:(C)ring->C)
+                                            (m:(C)ring) IN
+                                            (B:num->C->bool) (n:num) /\
+                                            (!(x:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_neg:(C)ring->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num)) /\
+                                            (!(x:C) (y:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num) /\
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_add:(C)ring->C->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C)
+                                                     (y:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num)) /\
+                                            (!(x:C) (y:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num) /\
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_mul:(C)ring->C->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C)
+                                                     (y:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num))) /\
+                                           (field:(C)ring->bool)
+                                           ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                           ((B:num->C->bool) (n:num))) [153];
+                                assume (\(n:num).
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                             (g:B->C)
+                                             ((A:num->B->bool) (n:num)) UNION
+                                             (b:C->bool)))) =
+                                       (B:num->C->bool) [154];
+                                assume !(m:num) (n:num).
+                                           (m:num) < (n:num)
+                                           ==> (A:num->B->bool) (m:num) PSUBSET
+                                               (A:num->B->bool) (n:num) [155];
+                                assume !(n:num).
+                                           (IMAGE:(A->B)->(A->bool)->B->bool)
+                                           (f:A->B)
+                                           ((ring_carrier:(A)ring->A->bool)
+                                           (k:(A)ring)) SUBSET
+                                           (A:num->B->bool) (n:num) [156];
+                                assume !(n:num).
+                                           ((A:num->B->bool) (n:num) SUBSET
+                                            (ring_carrier:(B)ring->B->bool)
+                                            (l:(B)ring) /\
+                                            (ring_0:(B)ring->B)
+                                            (l:(B)ring) IN
+                                            (A:num->B->bool) (n:num) /\
+                                            (ring_1:(B)ring->B)
+                                            (l:(B)ring) IN
+                                            (A:num->B->bool) (n:num) /\
+                                            (!(x:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_neg:(B)ring->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num)) /\
+                                            (!(x:B) (y:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num) /\
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_add:(B)ring->B->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B)
+                                                     (y:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num)) /\
+                                            (!(x:B) (y:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num) /\
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_mul:(B)ring->B->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B)
+                                                     (y:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num))) /\
+                                           (field:(B)ring->bool)
+                                           ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                            (l:(B)ring)
+                                           ((A:num->B->bool) (n:num))) [157];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,3,7,9,11,13,18,17,16,157,156,155,154,153,152;
+                              (x:B) IN
+                              (ring_carrier:(B)ring->B->bool)
+                              (l:(B)ring) [158]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [subfield_of; subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,151;
+                              (x:B) IN
+                              (ring_carrier:(B)ring->B->bool)
+                              (l:(B)ring)
+                              ==> ((x:B) IN
+                                   (ring_carrier:(B)ring->B->bool)
+                                   (l:(B)ring)
+                                   ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                       ((k:(A)ring),(m:(C)ring))
+                                       ((g:B->C) o (f:A->B))
+                                       ((g:B->C) (x:B)) =
+                                       (algebraic_over:(A)ring#(B)ring->(A->B)->B->bool)
+                                       ((k:(A)ring),(l:(B)ring))
+                                       (f:A->B)
+                                       (x:B))
+                              ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                  ((k:(A)ring),(m:(C)ring))
+                                  ((g:B->C) o (f:A->B))
+                                  ((g:B->C) (x:B)) [159]
+                              proof
+                                assume (x:B) IN
+                                       (ring_carrier:(B)ring->B->bool)
+                                       (l:(B)ring) [160];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [algebraic_extension]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,160;
+                              ((x:B) IN
+                               (ring_carrier:(B)ring->B->bool)
+                               (l:(B)ring)
+                               ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),(m:(C)ring))
+                                   ((g:B->C) o (f:A->B))
+                                   ((g:B->C) (x:B)) =
+                                   (algebraic_over:(A)ring#(B)ring->(A->B)->B->bool)
+                                   ((k:(A)ring),(l:(B)ring))
+                                   (f:A->B)
+                                   (x:B))
+                              ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                  ((k:(A)ring),(m:(C)ring))
+                                  ((g:B->C) o (f:A->B))
+                                  ((g:B->C) (x:B)) [161]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "(x:B) IN ring_carrier l") ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,158,159;
+                              ((x:B) IN
+                               (ring_carrier:(B)ring->B->bool)
+                               (l:(B)ring) /\
+                               (ring_homomorphism:(A)ring#(B)ring->(A->B)->bool)
+                               ((k:(A)ring),(l:(B)ring))
+                               (f:A->B) /\
+                               (ring_monomorphism:(B)ring#(C)ring->(B->C)->bool)
+                               ((l:(B)ring),(m:(C)ring))
+                               (g:B->C)
+                               ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),(m:(C)ring))
+                                   ((g:B->C) o (f:A->B))
+                                   ((g:B->C) (x:B)) =
+                                   (algebraic_over:(A)ring#(B)ring->(A->B)->B->bool)
+                                   ((k:(A)ring),(l:(B)ring))
+                                   (f:A->B)
+                                   (x:B))
+                              ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                  ((k:(A)ring),(m:(C)ring))
+                                  ((g:B->C) o (f:A->B))
+                                  ((g:B->C) (x:B)) [162]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [FIELD_EXTENSION_IMP_MONOMORPHISM; RING_MONOMORPHISM_IMP_HOMOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,161;
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B))
+                              ((g:B->C) (x:B)) [163]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:A->B";
+     parse_term "g:B->C";
+     parse_term "k:A ring";
+     parse_term "l:B ring";
+     parse_term "m:C ring";
+     parse_term "x:B"] ALGEBRAIC_OVER_MONOMORPHIC_IMAGE)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,162;
+                              (x:B) IN (A:num->B->bool) (n:num)
+                              ==> (!(n:num).
+                                       ((B:num->C->bool) (n:num) SUBSET
+                                        (ring_carrier:(C)ring->C->bool)
+                                        (m:(C)ring) /\
+                                        (ring_0:(C)ring->C) (m:(C)ring) IN
+                                        (B:num->C->bool) (n:num) /\
+                                        (ring_1:(C)ring->C) (m:(C)ring) IN
+                                        (B:num->C->bool) (n:num) /\
+                                        (!(x:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_neg:(C)ring->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)) /\
+                                        (!(x:C) (y:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num) /\
+                                             (y:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_add:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C)
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)) /\
+                                        (!(x:C) (y:C).
+                                             (x:C) IN
+                                             (B:num->C->bool) (n:num) /\
+                                             (y:C) IN
+                                             (B:num->C->bool) (n:num)
+                                             ==> (ring_mul:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 (x:C)
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num))) /\
+                                       (field:(C)ring->bool)
+                                       ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                       ((B:num->C->bool) (n:num))))
+                              ==> (\(n:num).
+                                       (ring_carrier:(C)ring->C->bool)
+                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                       ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                        (g:B->C)
+                                        ((A:num->B->bool) (n:num)) UNION
+                                        (b:C->bool)))) =
+                                  (B:num->C->bool)
+                              ==> (!(m:num) (n:num).
+                                       (m:num) < (n:num)
+                                       ==> (A:num->B->bool) (m:num) PSUBSET
+                                           (A:num->B->bool) (n:num))
+                              ==> (!(n:num).
+                                       (IMAGE:(A->B)->(A->bool)->B->bool)
+                                       (f:A->B)
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring)) SUBSET
+                                       (A:num->B->bool) (n:num))
+                              ==> (!(n:num).
+                                       ((A:num->B->bool) (n:num) SUBSET
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring) /\
+                                        (ring_0:(B)ring->B) (l:(B)ring) IN
+                                        (A:num->B->bool) (n:num) /\
+                                        (ring_1:(B)ring->B) (l:(B)ring) IN
+                                        (A:num->B->bool) (n:num) /\
+                                        (!(x:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_neg:(B)ring->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num) /\
+                                             (y:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_add:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B)
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (A:num->B->bool) (n:num) /\
+                                             (y:B) IN
+                                             (A:num->B->bool) (n:num)
+                                             ==> (ring_mul:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 (x:B)
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num))) /\
+                                       (field:(B)ring->bool)
+                                       ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                        (l:(B)ring)
+                                       ((A:num->B->bool) (n:num))))
+                              ==> (field:(C)ring->bool) (m:(C)ring)
+                              ==> (field:(B)ring->bool) (l:(B)ring)
+                              ==> (field:(A)ring->bool) (k:(A)ring)
+                              ==> (field:(A)ring->bool) (k:(A)ring) /\
+                                  (field:(B)ring->bool) (l:(B)ring) /\
+                                  ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                   (f:A->B)
+                                   ((ring_carrier:(A)ring->A->bool)
+                                   (k:(A)ring)) SUBSET
+                                   (ring_carrier:(B)ring->B->bool)
+                                   (l:(B)ring) /\
+                                   (f:A->B)
+                                   ((ring_0:(A)ring->A) (k:(A)ring)) =
+                                   (ring_0:(B)ring->B) (l:(B)ring) /\
+                                   (f:A->B)
+                                   ((ring_1:(A)ring->A) (k:(A)ring)) =
+                                   (ring_1:(B)ring->B) (l:(B)ring) /\
+                                   (!(x:A).
+                                        (x:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)
+                                        ==> (f:A->B)
+                                            ((ring_neg:(A)ring->A->A)
+                                             (k:(A)ring)
+                                            (x:A)) =
+                                            (ring_neg:(B)ring->B->B)
+                                            (l:(B)ring)
+                                            ((f:A->B) (x:A))) /\
+                                   (!(x:A) (y:A).
+                                        (x:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring) /\
+                                        (y:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)
+                                        ==> (f:A->B)
+                                            ((ring_add:(A)ring->A->A->A)
+                                             (k:(A)ring)
+                                             (x:A)
+                                            (y:A)) =
+                                            (ring_add:(B)ring->B->B->B)
+                                            (l:(B)ring)
+                                            ((f:A->B) (x:A))
+                                            ((f:A->B) (y:A))) /\
+                                   (!(x:A) (y:A).
+                                        (x:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring) /\
+                                        (y:A) IN
+                                        (ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)
+                                        ==> (f:A->B)
+                                            ((ring_mul:(A)ring->A->A->A)
+                                             (k:(A)ring)
+                                             (x:A)
+                                            (y:A)) =
+                                            (ring_mul:(B)ring->B->B->B)
+                                            (l:(B)ring)
+                                            ((f:A->B) (x:A))
+                                            ((f:A->B) (y:A)))) /\
+                                  (!(x:A) (y:A).
+                                       (x:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring) /\
+                                       (y:A) IN
+                                       (ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring) /\
+                                       (f:A->B) (x:A) = (f:A->B) (y:A)
+                                       ==> (x:A) = (y:A))
+                              ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                  ((l:(B)ring),(m:(C)ring))
+                                  (g:B->C)
+                                  (b:C->bool)
+                              ==> (b:C->bool) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring)
+                              ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                  ((k:(A)ring),(m:(C)ring))
+                                  ((g:B->C) o (f:A->B))
+                                  (b:C->bool)
+                              ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                  ((k:(A)ring),(m:(C)ring))
+                                  ((g:B->C) o (f:A->B))
+                              ==> (field:(B)ring->bool) (l:(B)ring) /\
+                                  (field:(C)ring->bool) (m:(C)ring) /\
+                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((ring_carrier:(B)ring->B->bool)
+                                   (l:(B)ring)) SUBSET
+                                   (ring_carrier:(C)ring->C->bool)
+                                   (m:(C)ring) /\
+                                   (g:B->C)
+                                   ((ring_0:(B)ring->B) (l:(B)ring)) =
+                                   (ring_0:(C)ring->C) (m:(C)ring) /\
+                                   (g:B->C)
+                                   ((ring_1:(B)ring->B) (l:(B)ring)) =
+                                   (ring_1:(C)ring->C) (m:(C)ring) /\
+                                   (!(x:B).
+                                        (x:B) IN
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring)
+                                        ==> (g:B->C)
+                                            ((ring_neg:(B)ring->B->B)
+                                             (l:(B)ring)
+                                            (x:B)) =
+                                            (ring_neg:(C)ring->C->C)
+                                            (m:(C)ring)
+                                            ((g:B->C) (x:B))) /\
+                                   (!(x:B) (y:B).
+                                        (x:B) IN
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring) /\
+                                        (y:B) IN
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring)
+                                        ==> (g:B->C)
+                                            ((ring_add:(B)ring->B->B->B)
+                                             (l:(B)ring)
+                                             (x:B)
+                                            (y:B)) =
+                                            (ring_add:(C)ring->C->C->C)
+                                            (m:(C)ring)
+                                            ((g:B->C) (x:B))
+                                            ((g:B->C) (y:B))) /\
+                                   (!(x:B) (y:B).
+                                        (x:B) IN
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring) /\
+                                        (y:B) IN
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring)
+                                        ==> (g:B->C)
+                                            ((ring_mul:(B)ring->B->B->B)
+                                             (l:(B)ring)
+                                             (x:B)
+                                            (y:B)) =
+                                            (ring_mul:(C)ring->C->C->C)
+                                            (m:(C)ring)
+                                            ((g:B->C) (x:B))
+                                            ((g:B->C) (y:B)))) /\
+                                  (!(x:B) (y:B).
+                                       (x:B) IN
+                                       (ring_carrier:(B)ring->B->bool)
+                                       (l:(B)ring) /\
+                                       (y:B) IN
+                                       (ring_carrier:(B)ring->B->bool)
+                                       (l:(B)ring) /\
+                                       (g:B->C) (x:B) = (g:B->C) (y:B)
+                                       ==> (x:B) = (y:B))
+                              ==> (g:B->C) (x:B) IN
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) /\
+                                  (g:B->C) (x:B) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((A:num->B->bool) (n:num)) UNION
+                                  (b:C->bool) [164]
+                              proof
+                                assume (x:B) IN
+                                       (A:num->B->bool) (n:num) [165];
+                                assume !(n:num).
+                                           ((B:num->C->bool) (n:num) SUBSET
+                                            (ring_carrier:(C)ring->C->bool)
+                                            (m:(C)ring) /\
+                                            (ring_0:(C)ring->C)
+                                            (m:(C)ring) IN
+                                            (B:num->C->bool) (n:num) /\
+                                            (ring_1:(C)ring->C)
+                                            (m:(C)ring) IN
+                                            (B:num->C->bool) (n:num) /\
+                                            (!(x:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_neg:(C)ring->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num)) /\
+                                            (!(x:C) (y:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num) /\
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_add:(C)ring->C->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C)
+                                                     (y:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num)) /\
+                                            (!(x:C) (y:C).
+                                                 (x:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num) /\
+                                                 (y:C) IN
+                                                 (B:num->C->bool)
+                                                 (n:num)
+                                                 ==> (ring_mul:(C)ring->C->C->C)
+                                                     (m:(C)ring)
+                                                     (x:C)
+                                                     (y:C) IN
+                                                     (B:num->C->bool)
+                                                     (n:num))) /\
+                                           (field:(C)ring->bool)
+                                           ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                           ((B:num->C->bool) (n:num))) [166];
+                                assume (\(n:num).
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                             (g:B->C)
+                                             ((A:num->B->bool) (n:num)) UNION
+                                             (b:C->bool)))) =
+                                       (B:num->C->bool) [167];
+                                assume !(m:num) (n:num).
+                                           (m:num) < (n:num)
+                                           ==> (A:num->B->bool) (m:num) PSUBSET
+                                               (A:num->B->bool) (n:num) [168];
+                                assume !(n:num).
+                                           (IMAGE:(A->B)->(A->bool)->B->bool)
+                                           (f:A->B)
+                                           ((ring_carrier:(A)ring->A->bool)
+                                           (k:(A)ring)) SUBSET
+                                           (A:num->B->bool) (n:num) [169];
+                                assume !(n:num).
+                                           ((A:num->B->bool) (n:num) SUBSET
+                                            (ring_carrier:(B)ring->B->bool)
+                                            (l:(B)ring) /\
+                                            (ring_0:(B)ring->B)
+                                            (l:(B)ring) IN
+                                            (A:num->B->bool) (n:num) /\
+                                            (ring_1:(B)ring->B)
+                                            (l:(B)ring) IN
+                                            (A:num->B->bool) (n:num) /\
+                                            (!(x:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_neg:(B)ring->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num)) /\
+                                            (!(x:B) (y:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num) /\
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_add:(B)ring->B->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B)
+                                                     (y:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num)) /\
+                                            (!(x:B) (y:B).
+                                                 (x:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num) /\
+                                                 (y:B) IN
+                                                 (A:num->B->bool)
+                                                 (n:num)
+                                                 ==> (ring_mul:(B)ring->B->B->B)
+                                                     (l:(B)ring)
+                                                     (x:B)
+                                                     (y:B) IN
+                                                     (A:num->B->bool)
+                                                     (n:num))) /\
+                                           (field:(B)ring->bool)
+                                           ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                            (l:(B)ring)
+                                           ((A:num->B->bool) (n:num))) [170];
+                                assume (field:(C)ring->bool)
+                                       (m:(C)ring) [171];
+                                assume (field:(B)ring->bool)
+                                       (l:(B)ring) [172];
+                                assume (field:(A)ring->bool)
+                                       (k:(A)ring) [173];
+                                assume (field:(A)ring->bool)
+                                       (k:(A)ring) /\
+                                       (field:(B)ring->bool)
+                                       (l:(B)ring) /\
+                                       ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                        (f:A->B)
+                                        ((ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)) SUBSET
+                                        (ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring) /\
+                                        (f:A->B)
+                                        ((ring_0:(A)ring->A)
+                                        (k:(A)ring)) =
+                                        (ring_0:(B)ring->B) (l:(B)ring) /\
+                                        (f:A->B)
+                                        ((ring_1:(A)ring->A)
+                                        (k:(A)ring)) =
+                                        (ring_1:(B)ring->B) (l:(B)ring) /\
+                                        (!(x:A).
+                                             (x:A) IN
+                                             (ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)
+                                             ==> (f:A->B)
+                                                 ((ring_neg:(A)ring->A->A)
+                                                  (k:(A)ring)
+                                                 (x:A)) =
+                                                 (ring_neg:(B)ring->B->B)
+                                                 (l:(B)ring)
+                                                 ((f:A->B) (x:A))) /\
+                                        (!(x:A) (y:A).
+                                             (x:A) IN
+                                             (ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring) /\
+                                             (y:A) IN
+                                             (ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)
+                                             ==> (f:A->B)
+                                                 ((ring_add:(A)ring->A->A->A)
+                                                  (k:(A)ring)
+                                                  (x:A)
+                                                 (y:A)) =
+                                                 (ring_add:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 ((f:A->B) (x:A))
+                                                 ((f:A->B) (y:A))) /\
+                                        (!(x:A) (y:A).
+                                             (x:A) IN
+                                             (ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring) /\
+                                             (y:A) IN
+                                             (ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)
+                                             ==> (f:A->B)
+                                                 ((ring_mul:(A)ring->A->A->A)
+                                                  (k:(A)ring)
+                                                  (x:A)
+                                                 (y:A)) =
+                                                 (ring_mul:(B)ring->B->B->B)
+                                                 (l:(B)ring)
+                                                 ((f:A->B) (x:A))
+                                                 ((f:A->B) (y:A)))) /\
+                                       (!(x:A) (y:A).
+                                            (x:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring) /\
+                                            (y:A) IN
+                                            (ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring) /\
+                                            (f:A->B) (x:A) =
+                                            (f:A->B) (y:A)
+                                            ==> (x:A) = (y:A)) [174];
+                                assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                       ((l:(B)ring),(m:(C)ring))
+                                       (g:B->C)
+                                       (b:C->bool) [175];
+                                assume (b:C->bool) SUBSET
+                                       (ring_carrier:(C)ring->C->bool)
+                                       (m:(C)ring) [176];
+                                assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                       ((k:(A)ring),(m:(C)ring))
+                                       ((g:B->C) o (f:A->B))
+                                       (b:C->bool) [177];
+                                assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                       ((k:(A)ring),(m:(C)ring))
+                                       ((g:B->C) o (f:A->B)) [178];
+                                assume (field:(B)ring->bool)
+                                       (l:(B)ring) /\
+                                       (field:(C)ring->bool)
+                                       (m:(C)ring) /\
+                                       ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                        (g:B->C)
+                                        ((ring_carrier:(B)ring->B->bool)
+                                        (l:(B)ring)) SUBSET
+                                        (ring_carrier:(C)ring->C->bool)
+                                        (m:(C)ring) /\
+                                        (g:B->C)
+                                        ((ring_0:(B)ring->B)
+                                        (l:(B)ring)) =
+                                        (ring_0:(C)ring->C) (m:(C)ring) /\
+                                        (g:B->C)
+                                        ((ring_1:(B)ring->B)
+                                        (l:(B)ring)) =
+                                        (ring_1:(C)ring->C) (m:(C)ring) /\
+                                        (!(x:B).
+                                             (x:B) IN
+                                             (ring_carrier:(B)ring->B->bool)
+                                             (l:(B)ring)
+                                             ==> (g:B->C)
+                                                 ((ring_neg:(B)ring->B->B)
+                                                  (l:(B)ring)
+                                                 (x:B)) =
+                                                 (ring_neg:(C)ring->C->C)
+                                                 (m:(C)ring)
+                                                 ((g:B->C) (x:B))) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (ring_carrier:(B)ring->B->bool)
+                                             (l:(B)ring) /\
+                                             (y:B) IN
+                                             (ring_carrier:(B)ring->B->bool)
+                                             (l:(B)ring)
+                                             ==> (g:B->C)
+                                                 ((ring_add:(B)ring->B->B->B)
+                                                  (l:(B)ring)
+                                                  (x:B)
+                                                 (y:B)) =
+                                                 (ring_add:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 ((g:B->C) (x:B))
+                                                 ((g:B->C) (y:B))) /\
+                                        (!(x:B) (y:B).
+                                             (x:B) IN
+                                             (ring_carrier:(B)ring->B->bool)
+                                             (l:(B)ring) /\
+                                             (y:B) IN
+                                             (ring_carrier:(B)ring->B->bool)
+                                             (l:(B)ring)
+                                             ==> (g:B->C)
+                                                 ((ring_mul:(B)ring->B->B->B)
+                                                  (l:(B)ring)
+                                                  (x:B)
+                                                 (y:B)) =
+                                                 (ring_mul:(C)ring->C->C->C)
+                                                 (m:(C)ring)
+                                                 ((g:B->C) (x:B))
+                                                 ((g:B->C) (y:B)))) /\
+                                       (!(x:B) (y:B).
+                                            (x:B) IN
+                                            (ring_carrier:(B)ring->B->bool)
+                                            (l:(B)ring) /\
+                                            (y:B) IN
+                                            (ring_carrier:(B)ring->B->bool)
+                                            (l:(B)ring) /\
+                                            (g:B->C) (x:B) =
+                                            (g:B->C) (y:B)
+                                            ==> (x:B) = (y:B)) [179];
+                              qed
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,179,178,177,176,175,174,173,172,171,170,169,168,167,166,165;
+                              (g:B->C) (x:B) IN
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) /\
+                              (g:B->C) (x:B) IN
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((A:num->B->bool) (n:num)) UNION
+                              (b:C->bool) [180] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,164;
+                              (g:B->C) (x:B) IN
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                               (g:B->C)
+                               ((A:num->B->bool) (n:num)) UNION
+                               (b:C->bool))) [181]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,180;
+                              (g:B->C) (x:B) IN
+                              (B:num->C->bool) (n:num) [182]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,181;
+                              (field_extension:(A)ring#(C)ring->(A->C)->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B)) /\
+                              (IMAGE:(A->C)->(A->bool)->C->bool)
+                              ((g:B->C) o (f:A->B))
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) SUBSET
+                              (B:num->C->bool) (n:num) /\
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B))
+                              ((g:B->C) (x:B)) /\
+                              (g:B->C) (x:B) IN
+                              (B:num->C->bool) (n:num) [183]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 4 (REPEAT CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,127,150,163,182;
+                              (field_extension:(A)ring#(C)ring->(A->C)->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B)) /\
+                              (IMAGE:(A->C)->(A->bool)->C->bool)
+                              ((g:B->C) o (f:A->B))
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num))) /\
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),(m:(C)ring))
+                              ((g:B->C) o (f:A->B))
+                              ((g:B->C) (x:B)) /\
+                              (g:B->C) (x:B) IN
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((B:num->C->bool) (n:num))) [184]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [CARRIER_SUBFIELD_GENERATED_SUBFIELD]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,183;
+                              (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                              ((k:(A)ring),
+                               (subring_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((B:num->C->bool) (n:num)))))
+                              ((g:B->C) o (f:A->B))
+                              ((g:B->C) (x:B)) [185]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC ALGEBRAIC_OVER_SUBRING_GENERATED),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,184;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,126,185;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,125;
+                          (!(x:C).
+                               (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                               ((k:(A)ring),
+                                (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                                ((B:num->C->bool) (n:num)))
+                               ((g:B->C) o (f:A->B))
+                               (x:C)
+                               ==> (x:C) IN
+                                   (IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (n:num))) /\
+                          (!(x:B).
+                               (x:B) IN (A:num->B->bool) (n:num)
+                               ==> (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),
+                                    (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((B:num->C->bool) (n:num)))
+                                   ((g:B->C) o (f:A->B))
+                                   ((g:B->C) (x:B))) [186]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,123,124;
+                          {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),
+                                    (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((B:num->C->bool) (n:num)))
+                                   ((g:B->C) o (f:A->B))
+                                   (x:C)} SUBSET
+                          (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+                          ((A:num->B->bool) (n:num)) /\
+                          (IMAGE:(B->C)->(B->bool)->C->bool) (g:B->C)
+                          ((A:num->B->bool) (n:num)) SUBSET
+                          {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                   ((k:(A)ring),
+                                    (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((B:num->C->bool) (n:num)))
+                                   ((g:B->C) o (f:A->B))
+                                   (x:C)} [187]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; FORALL_IN_IMAGE; IN_ELIM_THM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,186;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBSET_ANTISYM),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,187;
+                        (!(n:num).
+                             {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                      ((k:(A)ring),
+                                       (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                       (m:(C)ring)
+                                       ((B:num->C->bool) (n:num)))
+                                      ((g:B->C) o (f:A->B))
+                                      (x:C)} =
+                             (IMAGE:(B->C)->(B->bool)->C->bool)
+                             (g:B->C)
+                             ((A:num->B->bool) (n:num)))
+                        ==> (!(m:num) (n:num).
+                                 (m:num) < (n:num)
+                                 ==> (B:num->C->bool) (m:num) PSUBSET
+                                     (B:num->C->bool) (n:num)) [188]
+                        proof
+                          assume !(n:num).
+                                     {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                              ((k:(A)ring),
+                                               (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                               ((B:num->C->bool)
+                                               (n:num)))
+                                              ((g:B->C) o (f:A->B))
+                                              (x:C)} =
+                                     (IMAGE:(B->C)->(B->bool)->C->bool)
+                                     (g:B->C)
+                                     ((A:num->B->bool) (n:num)) [189];
+                          !(i:num) (j:num).
+                              (i:num) < (j:num)
+                              ==> (B:num->C->bool) (i:num) PSUBSET
+                                  (B:num->C->bool) (j:num) [190]
+                          proof
+                            let i j be num;
+                            (i:num) < (j:num)
+                            ==> (B:num->C->bool) (i:num) PSUBSET
+                                (B:num->C->bool) (j:num) [191]
+                            proof
+                              assume (i:num) < (j:num) [192];
+                              (A:num->B->bool) (i:num) SUBSET
+                              (A:num->B->bool) (j:num)
+                              ==> (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (i:num)) UNION
+                                   (b:C->bool))) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                   (g:B->C)
+                                   ((A:num->B->bool) (j:num)) UNION
+                                   (b:C->bool))) [193]
+                              proof
+                                assume (A:num->B->bool) (i:num) SUBSET
+                                       (A:num->B->bool) (j:num) [194];
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (i:num)) UNION
+                                (b:C->bool) SUBSET
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (j:num)) UNION
+                                (b:C->bool) [195]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,194;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_MONO),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,194,195;
+                              (A:num->B->bool) (i:num) SUBSET
+                              (A:num->B->bool) (j:num)
+                              ==> (B:num->C->bool) (i:num) SUBSET
+                                  (B:num->C->bool) (j:num) [196]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,193;
+                              (B:num->C->bool) (i:num) =
+                              (B:num->C->bool) (j:num)
+                              ==> (A:num->B->bool) (i:num) =
+                                  (A:num->B->bool) (j:num) [197]
+                              proof
+                                assume (B:num->C->bool) (i:num) =
+                                       (B:num->C->bool) (j:num) [198];
+                                (B:num->C->bool) (i:num) =
+                                (B:num->C->bool) (j:num)
+                                ==> (i:num) < (j:num)
+                                ==> (!(n:num).
+                                         ((B:num->C->bool) (n:num) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (!(x:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num))) /\
+                                         (field:(C)ring->bool)
+                                         ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((B:num->C->bool) (n:num))))
+                                ==> (\(n:num).
+                                         (ring_carrier:(C)ring->C->bool)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((A:num->B->bool) (n:num)) UNION
+                                          (b:C->bool)))) =
+                                    (B:num->C->bool)
+                                ==> (!(n:num).
+                                         (IMAGE:(A->B)->(A->bool)->B->bool)
+                                         (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) SUBSET
+                                         (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         ((A:num->B->bool) (n:num) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num))) /\
+                                         (field:(B)ring->bool)
+                                         ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                          (l:(B)ring)
+                                         ((A:num->B->bool) (n:num))))
+                                ==> (field:(C)ring->bool) (m:(C)ring)
+                                ==> (field:(B)ring->bool) (l:(B)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring) /\
+                                    (field:(B)ring->bool) (l:(B)ring) /\
+                                    ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) SUBSET
+                                     (ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_0:(A)ring->A) (k:(A)ring)) =
+                                     (ring_0:(B)ring->B) (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_1:(A)ring->A) (k:(A)ring)) =
+                                     (ring_1:(B)ring->B) (l:(B)ring) /\
+                                     (!(x:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_neg:(A)ring->A->A)
+                                               (k:(A)ring)
+                                              (x:A)) =
+                                              (ring_neg:(B)ring->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_add:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_add:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_mul:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_mul:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A)))) /\
+                                    (!(x:A) (y:A).
+                                         (x:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (f:A->B) (x:A) =
+                                         (f:A->B) (y:A)
+                                         ==> (x:A) = (y:A))
+                                ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                    ((l:(B)ring),(m:(C)ring))
+                                    (g:B->C)
+                                    (b:C->bool)
+                                ==> (b:C->bool) SUBSET
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring)
+                                ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                    (b:C->bool)
+                                ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                ==> (field:(B)ring->bool) (l:(B)ring) /\
+                                    (field:(C)ring->bool) (m:(C)ring) /\
+                                    ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                     (g:B->C)
+                                     ((ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring)) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_0:(B)ring->B) (l:(B)ring)) =
+                                     (ring_0:(C)ring->C) (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_1:(B)ring->B) (l:(B)ring)) =
+                                     (ring_1:(C)ring->C) (m:(C)ring) /\
+                                     (!(x:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_neg:(B)ring->B->B)
+                                               (l:(B)ring)
+                                              (x:B)) =
+                                              (ring_neg:(C)ring->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_add:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_add:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_mul:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_mul:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B)))) /\
+                                    (!(x:B) (y:B).
+                                         (x:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (y:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (g:B->C) (x:B) =
+                                         (g:B->C) (y:B)
+                                         ==> (x:B) = (y:B))
+                                ==> (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (j:num)) =
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (i:num))
+                                ==> (A:num->B->bool) (i:num) =
+                                    (A:num->B->bool) (j:num) [199]
+                                proof
+                                  assume (B:num->C->bool) (i:num) =
+                                         (B:num->C->bool) (j:num) [200];
+                                  assume (i:num) < (j:num) [201];
+                                  assume !(n:num).
+                                             ((B:num->C->bool) (n:num) SUBSET
+                                              (ring_carrier:(C)ring->C->bool)
+                                              (m:(C)ring) /\
+                                              (ring_0:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (ring_1:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (!(x:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(C)ring->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num))) /\
+                                             (field:(C)ring->bool)
+                                             ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((B:num->C->bool) (n:num))) [202];
+                                  assume (\(n:num).
+                                              (ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                               (g:B->C)
+                                               ((A:num->B->bool)
+                                               (n:num)) UNION
+                                               (b:C->bool)))) =
+                                         (B:num->C->bool) [203];
+                                  assume !(n:num).
+                                             (IMAGE:(A->B)->(A->bool)->B->bool)
+                                             (f:A->B)
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) SUBSET
+                                             (A:num->B->bool) (n:num) [204];
+                                  assume !(n:num).
+                                             ((A:num->B->bool) (n:num) SUBSET
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (ring_0:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (ring_1:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (!(x:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(B)ring->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num))) /\
+                                             (field:(B)ring->bool)
+                                             ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                              (l:(B)ring)
+                                             ((A:num->B->bool) (n:num))) [205];
+                                  assume (field:(C)ring->bool)
+                                         (m:(C)ring) [206];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) [207];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) [208];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) /\
+                                         (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                          (f:A->B)
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_0:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_1:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (!(x:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_neg:(A)ring->A->A)
+                                                    (k:(A)ring)
+                                                   (x:A)) =
+                                                   (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_add:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_mul:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A)))) /\
+                                         (!(x:A) (y:A).
+                                              (x:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (y:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (f:A->B) (x:A) =
+                                              (f:A->B) (y:A)
+                                              ==> (x:A) = (y:A)) [209];
+                                  assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                         ((l:(B)ring),(m:(C)ring))
+                                         (g:B->C)
+                                         (b:C->bool) [210];
+                                  assume (b:C->bool) SUBSET
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [211];
+                                  assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B))
+                                         (b:C->bool) [212];
+                                  assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B)) [213];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         (field:(C)ring->bool)
+                                         (m:(C)ring) /\
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_0:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_1:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_neg:(B)ring->B->B)
+                                                    (l:(B)ring)
+                                                   (x:B)) =
+                                                   (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_add:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_mul:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B)))) /\
+                                         (!(x:B) (y:B).
+                                              (x:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (y:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (g:B->C) (x:B) =
+                                              (g:B->C) (y:B)
+                                              ==> (x:B) = (y:B)) [214];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,214,213,212,211,210,209,208,207,206,205,204,203,202,201,200;
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (j:num)) =
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (i:num))
+                                ==> (A:num->B->bool) (i:num) =
+                                    (A:num->B->bool) (j:num) [215] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,55,59,192,198,199;
+                                {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                         ((k:(A)ring),
+                                          (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                          ((B:num->C->bool) (j:num)))
+                                         ((g:B->C) o (f:A->B))
+                                         (x:C)} =
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (j:num))
+                                ==> {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                             ((k:(A)ring),
+                                              (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                              ((B:num->C->bool)
+                                              (j:num)))
+                                             ((g:B->C) o (f:A->B))
+                                             (x:C)} =
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (i:num))
+                                ==> (A:num->B->bool) (i:num) =
+                                    (A:num->B->bool) (j:num) [216]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),5,4,3,7,9,11,13,18,17,16,53,52,55,59,192,198,215;
+                                {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                         ((k:(A)ring),
+                                          (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                          ((B:num->C->bool) (j:num)))
+                                         ((g:B->C) o (f:A->B))
+                                         (x:C)} =
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((A:num->B->bool) (j:num))
+                                ==> {(x:C) | (algebraic_over:(A)ring#(C)ring->(A->C)->C->bool)
+                                             ((k:(A)ring),
+                                              (subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                              ((B:num->C->bool)
+                                              (i:num)))
+                                             ((g:B->C) o (f:A->B))
+                                             (x:C)} =
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((A:num->B->bool) (i:num))
+                                ==> (A:num->B->bool) (i:num) =
+                                    (A:num->B->bool) (j:num) [217]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,55,59,192,198,216;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  (fun th ->
+     then_ (MP_TAC (SPEC (parse_term "i:num") th))
+       (MP_TAC (SPEC (parse_term "j:num") th)))),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,198,217;
+                              ~((A:num->B->bool) (i:num) =
+                                (A:num->B->bool) (j:num))
+                              ==> ~((B:num->C->bool) (i:num) =
+                                    (B:num->C->bool) (j:num)) [218]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [CONTRAPOS_THM]),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,197;
+                              ((A:num->B->bool) (i:num) SUBSET
+                               (A:num->B->bool) (j:num)
+                               ==> (B:num->C->bool) (i:num) SUBSET
+                                   (B:num->C->bool) (j:num)) /\
+                              (~((A:num->B->bool) (i:num) =
+                                 (A:num->B->bool) (j:num))
+                               ==> ~((B:num->C->bool) (i:num) =
+                                     (B:num->C->bool) (j:num))) [219]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,196,218;
+                              (A:num->B->bool) (i:num) SUBSET
+                              (A:num->B->bool) (j:num) /\
+                              ~((A:num->B->bool) (i:num) =
+                                (A:num->B->bool) (j:num))
+                              ==> (B:num->C->bool) (i:num) SUBSET
+                                  (B:num->C->bool) (j:num) /\
+                                  ~((B:num->C->bool) (i:num) =
+                                    (B:num->C->bool) (j:num)) [220]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_AND),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,219;
+                              ((i:num) < (j:num)
+                               ==> (A:num->B->bool) (i:num) PSUBSET
+                                   (A:num->B->bool) (j:num))
+                              ==> (B:num->C->bool) (i:num) PSUBSET
+                                  (B:num->C->bool) (j:num) [221]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [PSUBSET]),5,4,3,7,9,11,13,18,17,16,53,52,55,59,189,192,220;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM ((o) MP_TAC (SPECL [parse_term "i:num"; parse_term "j:num"]))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,189,192,221;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,189,191;
+                        qed
+                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MAP_EVERY X_GEN_TAC [parse_term "i:num"; parse_term "j:num"]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,189,190;
+                        !(m:num) (n:num).
+                            (m:num) < (n:num)
+                            ==> (B:num->C->bool) (m:num) PSUBSET
+                                (B:num->C->bool) (n:num) [222] by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n:num. {x | algebraic_over (k,subfield_generated m (B n))\n                                    ((g:B->C) o (f:A->B)) x} =\n                IMAGE g (A n)")
+  ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,60,188;
+                        (!(m:num) (n:num).
+                             (m:num) < (n:num)
+                             ==> (B:num->C->bool) (m:num) PSUBSET
+                                 (B:num->C->bool) (n:num))
+                        ==> (F:bool) [223]
+                        proof
+                          assume !(m:num) (n:num).
+                                     (m:num) < (n:num)
+                                     ==> (B:num->C->bool) (m:num) PSUBSET
+                                         (B:num->C->bool) (n:num) [224];
+                          (ring_carrier:(C)ring->C->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                          ((IMAGE:(A->C)->(A->bool)->C->bool)
+                           ((g:B->C) o (f:A->B))
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) UNION
+                           (b:C->bool))) subfield_of
+                          (m:(C)ring) [225]
+                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_SIMP_TAC [SUBFIELD_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224;
+                          (ring_carrier:(C)ring->C->bool)
+                          ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                          ((ring_carrier:(C)ring->C->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                          ((IMAGE:(A->C)->(A->bool)->C->bool)
+                           ((g:B->C) o (f:A->B))
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) UNION
+                           (b:C->bool))))) subfield_of
+                          (m:(C)ring) [226]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,225;
+                          (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((ring_carrier:(C)ring->C->bool)
+                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                            (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)))),
+                           (m:(C)ring))
+                          (I:C->C) [227]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FIELD_EXTENSION_SUBRING_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,226;
+                          (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) [228]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,227;
+                          !(c:C->bool).
+                              (FINITE:(C->bool)->bool) (c:C->bool) /\
+                              (c:C->bool) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) /\
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (c:C->bool)))
+                              ==> (FINITE:(C->bool)->bool) (c:C->bool) /\
+                                  (c:C->bool) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) /\
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                   (I:C->C)
+                                   ((ring_carrier:(C)ring->C->bool)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                    ((g:B->C) o (f:A->B))
+                                    ((ring_carrier:(A)ring->A->bool)
+                                    (k:(A)ring)) UNION
+                                    (b:C->bool)))) UNION
+                                   (c:C->bool))) [229]
+                          proof
+                            let c be C->bool;
+                            (ring_carrier:(C)ring->C->bool) (m:(C)ring) SUBSET
+                            (ring_carrier:(C)ring->C->bool)
+                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                             (m:(C)ring)
+                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                             ((g:B->C) o (f:A->B))
+                             ((ring_carrier:(A)ring->A->bool)
+                             (k:(A)ring)) UNION
+                             (c:C->bool)))
+                            ==> (c:C->bool) SUBSET
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring)
+                            ==> (FINITE:(C->bool)->bool) (c:C->bool)
+                            ==> (FINITE:(C->bool)->bool) (c:C->bool) /\
+                                (c:C->bool) SUBSET
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring) /\
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring) SUBSET
+                                (ring_carrier:(C)ring->C->bool)
+                                ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                 (m:(C)ring)
+                                ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                 (I:C->C)
+                                 ((ring_carrier:(C)ring->C->bool)
+                                 ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                  (m:(C)ring)
+                                 ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                  ((g:B->C) o (f:A->B))
+                                  ((ring_carrier:(A)ring->A->bool)
+                                  (k:(A)ring)) UNION
+                                  (b:C->bool)))) UNION
+                                 (c:C->bool))) [230]
+                            proof
+                              assume (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                     ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                      ((g:B->C) o (f:A->B))
+                                      ((ring_carrier:(A)ring->A->bool)
+                                      (k:(A)ring)) UNION
+                                      (c:C->bool))) [231];
+                              assume (c:C->bool) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) [232];
+                              assume (FINITE:(C->bool)->bool)
+                                     (c:C->bool) [233];
+                              !(x:C).
+                                  (x:C) IN
+                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                  (g:B->C)
+                                  ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                   (f:A->B)
+                                  ((ring_carrier:(A)ring->A->bool)
+                                  (k:(A)ring)))
+                                  ==> (x:C) IN
+                                      (ring_carrier:(C)ring->C->bool)
+                                      ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                       (m:(C)ring)
+                                      ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                       (g:B->C)
+                                       ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                        (f:A->B)
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring))) UNION
+                                       (b:C->bool))) [234]
+                              proof
+                                let x be C;
+                                assume (x:C) IN
+                                       (IMAGE:(B->C)->(B->bool)->C->bool)
+                                       (g:B->C)
+                                       ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                        (f:A->B)
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring))) [235];
+                                (x:C) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                 (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)))
+                                ==> (c:C->bool) SUBSET
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring)
+                                ==> (FINITE:(C->bool)->bool)
+                                    (c:C->bool)
+                                ==> (!(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (B:num->C->bool) (m:num) PSUBSET
+                                             (B:num->C->bool) (n:num))
+                                ==> (!(n:num).
+                                         ((B:num->C->bool) (n:num) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (!(x:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num))) /\
+                                         (field:(C)ring->bool)
+                                         ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((B:num->C->bool) (n:num))))
+                                ==> (\(n:num).
+                                         (ring_carrier:(C)ring->C->bool)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((A:num->B->bool) (n:num)) UNION
+                                          (b:C->bool)))) =
+                                    (B:num->C->bool)
+                                ==> (!(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (A:num->B->bool) (m:num) PSUBSET
+                                             (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         (IMAGE:(A->B)->(A->bool)->B->bool)
+                                         (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) SUBSET
+                                         (A:num->B->bool) (n:num))
+                                ==> (!(n:num).
+                                         ((A:num->B->bool) (n:num) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num))) /\
+                                         (field:(B)ring->bool)
+                                         ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                          (l:(B)ring)
+                                         ((A:num->B->bool) (n:num))))
+                                ==> (field:(C)ring->bool) (m:(C)ring)
+                                ==> (field:(B)ring->bool) (l:(B)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring)
+                                ==> (field:(A)ring->bool) (k:(A)ring) /\
+                                    (field:(B)ring->bool) (l:(B)ring) /\
+                                    ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) SUBSET
+                                     (ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_0:(A)ring->A) (k:(A)ring)) =
+                                     (ring_0:(B)ring->B) (l:(B)ring) /\
+                                     (f:A->B)
+                                     ((ring_1:(A)ring->A) (k:(A)ring)) =
+                                     (ring_1:(B)ring->B) (l:(B)ring) /\
+                                     (!(x:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_neg:(A)ring->A->A)
+                                               (k:(A)ring)
+                                              (x:A)) =
+                                              (ring_neg:(B)ring->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_add:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_add:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A))) /\
+                                     (!(x:A) (y:A).
+                                          (x:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring) /\
+                                          (y:A) IN
+                                          (ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)
+                                          ==> (f:A->B)
+                                              ((ring_mul:(A)ring->A->A->A)
+                                               (k:(A)ring)
+                                               (x:A)
+                                              (y:A)) =
+                                              (ring_mul:(B)ring->B->B->B)
+                                              (l:(B)ring)
+                                              ((f:A->B) (x:A))
+                                              ((f:A->B) (y:A)))) /\
+                                    (!(x:A) (y:A).
+                                         (x:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (y:A) IN
+                                         (ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring) /\
+                                         (f:A->B) (x:A) =
+                                         (f:A->B) (y:A)
+                                         ==> (x:A) = (y:A))
+                                ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                    ((l:(B)ring),(m:(C)ring))
+                                    (g:B->C)
+                                    (b:C->bool)
+                                ==> (b:C->bool) SUBSET
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring)
+                                ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                    (b:C->bool)
+                                ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                    ((k:(A)ring),(m:(C)ring))
+                                    ((g:B->C) o (f:A->B))
+                                ==> (field:(B)ring->bool) (l:(B)ring) /\
+                                    (field:(C)ring->bool) (m:(C)ring) /\
+                                    ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                     (g:B->C)
+                                     ((ring_carrier:(B)ring->B->bool)
+                                     (l:(B)ring)) SUBSET
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_0:(B)ring->B) (l:(B)ring)) =
+                                     (ring_0:(C)ring->C) (m:(C)ring) /\
+                                     (g:B->C)
+                                     ((ring_1:(B)ring->B) (l:(B)ring)) =
+                                     (ring_1:(C)ring->C) (m:(C)ring) /\
+                                     (!(x:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_neg:(B)ring->B->B)
+                                               (l:(B)ring)
+                                              (x:B)) =
+                                              (ring_neg:(C)ring->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_add:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_add:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B))) /\
+                                     (!(x:B) (y:B).
+                                          (x:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (y:B) IN
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)
+                                          ==> (g:B->C)
+                                              ((ring_mul:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                              (y:B)) =
+                                              (ring_mul:(C)ring->C->C->C)
+                                              (m:(C)ring)
+                                              ((g:B->C) (x:B))
+                                              ((g:B->C) (y:B)))) /\
+                                    (!(x:B) (y:B).
+                                         (x:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (y:B) IN
+                                         (ring_carrier:(B)ring->B->bool)
+                                         (l:(B)ring) /\
+                                         (g:B->C) (x:B) =
+                                         (g:B->C) (y:B)
+                                         ==> (x:B) = (y:B))
+                                ==> (x:C) IN
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring) /\
+                                    (x:C) IN
+                                    (IMAGE:(B->C)->(B->bool)->C->bool)
+                                    (g:B->C)
+                                    ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                    ((ring_carrier:(A)ring->A->bool)
+                                    (k:(A)ring))) UNION
+                                    (b:C->bool) [236]
+                                proof
+                                  assume (x:C) IN
+                                         (IMAGE:(B->C)->(B->bool)->C->bool)
+                                         (g:B->C)
+                                         ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                          (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring))) [237];
+                                  assume (c:C->bool) SUBSET
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [238];
+                                  assume (FINITE:(C->bool)->bool)
+                                         (c:C->bool) [239];
+                                  assume !(m:num) (n:num).
+                                             (m:num) < (n:num)
+                                             ==> (B:num->C->bool)
+                                                 (m:num) PSUBSET
+                                                 (B:num->C->bool)
+                                                 (n:num) [240];
+                                  assume !(n:num).
+                                             ((B:num->C->bool) (n:num) SUBSET
+                                              (ring_carrier:(C)ring->C->bool)
+                                              (m:(C)ring) /\
+                                              (ring_0:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (ring_1:(C)ring->C)
+                                              (m:(C)ring) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              (!(x:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(C)ring->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num)) /\
+                                              (!(x:C) (y:C).
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num) /\
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(C)ring->C->C->C)
+                                                       (m:(C)ring)
+                                                       (x:C)
+                                                       (y:C) IN
+                                                       (B:num->C->bool)
+                                                       (n:num))) /\
+                                             (field:(C)ring->bool)
+                                             ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((B:num->C->bool) (n:num))) [241];
+                                  assume (\(n:num).
+                                              (ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                               (g:B->C)
+                                               ((A:num->B->bool)
+                                               (n:num)) UNION
+                                               (b:C->bool)))) =
+                                         (B:num->C->bool) [242];
+                                  assume !(m:num) (n:num).
+                                             (m:num) < (n:num)
+                                             ==> (A:num->B->bool)
+                                                 (m:num) PSUBSET
+                                                 (A:num->B->bool)
+                                                 (n:num) [243];
+                                  assume !(n:num).
+                                             (IMAGE:(A->B)->(A->bool)->B->bool)
+                                             (f:A->B)
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) SUBSET
+                                             (A:num->B->bool) (n:num) [244];
+                                  assume !(n:num).
+                                             ((A:num->B->bool) (n:num) SUBSET
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (ring_0:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (ring_1:(B)ring->B)
+                                              (l:(B)ring) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              (!(x:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_neg:(B)ring->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_add:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num)) /\
+                                              (!(x:B) (y:B).
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num) /\
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)
+                                                   ==> (ring_mul:(B)ring->B->B->B)
+                                                       (l:(B)ring)
+                                                       (x:B)
+                                                       (y:B) IN
+                                                       (A:num->B->bool)
+                                                       (n:num))) /\
+                                             (field:(B)ring->bool)
+                                             ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                              (l:(B)ring)
+                                             ((A:num->B->bool) (n:num))) [245];
+                                  assume (field:(C)ring->bool)
+                                         (m:(C)ring) [246];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) [247];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) [248];
+                                  assume (field:(A)ring->bool)
+                                         (k:(A)ring) /\
+                                         (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                          (f:A->B)
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_0:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (f:A->B)
+                                          ((ring_1:(A)ring->A)
+                                          (k:(A)ring)) =
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) /\
+                                          (!(x:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_neg:(A)ring->A->A)
+                                                    (k:(A)ring)
+                                                   (x:A)) =
+                                                   (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_add:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A))) /\
+                                          (!(x:A) (y:A).
+                                               (x:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring) /\
+                                               (y:A) IN
+                                               (ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)
+                                               ==> (f:A->B)
+                                                   ((ring_mul:(A)ring->A->A->A)
+                                                    (k:(A)ring)
+                                                    (x:A)
+                                                   (y:A)) =
+                                                   (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   ((f:A->B) (x:A))
+                                                   ((f:A->B) (y:A)))) /\
+                                         (!(x:A) (y:A).
+                                              (x:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (y:A) IN
+                                              (ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring) /\
+                                              (f:A->B) (x:A) =
+                                              (f:A->B) (y:A)
+                                              ==> (x:A) = (y:A)) [249];
+                                  assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                         ((l:(B)ring),(m:(C)ring))
+                                         (g:B->C)
+                                         (b:C->bool) [250];
+                                  assume (b:C->bool) SUBSET
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [251];
+                                  assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B))
+                                         (b:C->bool) [252];
+                                  assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                         ((k:(A)ring),(m:(C)ring))
+                                         ((g:B->C) o (f:A->B)) [253];
+                                  assume (field:(B)ring->bool)
+                                         (l:(B)ring) /\
+                                         (field:(C)ring->bool)
+                                         (m:(C)ring) /\
+                                         ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                          (g:B->C)
+                                          ((ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring)) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_0:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (g:B->C)
+                                          ((ring_1:(B)ring->B)
+                                          (l:(B)ring)) =
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_neg:(B)ring->B->B)
+                                                    (l:(B)ring)
+                                                   (x:B)) =
+                                                   (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_add:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B))) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring) /\
+                                               (y:B) IN
+                                               (ring_carrier:(B)ring->B->bool)
+                                               (l:(B)ring)
+                                               ==> (g:B->C)
+                                                   ((ring_mul:(B)ring->B->B->B)
+                                                    (l:(B)ring)
+                                                    (x:B)
+                                                   (y:B)) =
+                                                   (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   ((g:B->C) (x:B))
+                                                   ((g:B->C) (y:B)))) /\
+                                         (!(x:B) (y:B).
+                                              (x:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (y:B) IN
+                                              (ring_carrier:(B)ring->B->bool)
+                                              (l:(B)ring) /\
+                                              (g:B->C) (x:B) =
+                                              (g:B->C) (y:B)
+                                              ==> (x:B) = (y:B)) [254];
+                                qed
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,254,253,252,251,250,249,248,247,246,245,244,243,242,241,240,239,238,237;
+                                (x:C) IN
+                                (ring_carrier:(C)ring->C->bool)
+                                (m:(C)ring) /\
+                                (x:C) IN
+                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                (g:B->C)
+                                ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                 (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring))) UNION
+                                (b:C->bool) [255]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,235,236;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,235,255;
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((IMAGE:(A->B)->(A->bool)->B->bool)
+                               (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring))) SUBSET
+                              (IMAGE:(C->C)->(C->bool)->C->bool)
+                              (I:C->C)
+                              ((ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                               (g:B->C)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring))) UNION
+                               (b:C->bool)))) [256]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IMAGE_I]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,234;
+                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                              (g:B->C)
+                              ((IMAGE:(A->B)->(A->bool)->B->bool)
+                               (f:A->B)
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring))) UNION
+                              (c:C->bool) SUBSET
+                              (IMAGE:(C->C)->(C->bool)->C->bool)
+                              (I:C->C)
+                              ((ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(B->C)->(B->bool)->C->bool)
+                               (g:B->C)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring))) UNION
+                               (b:C->bool)))) UNION
+                              (c:C->bool) [257]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC
+  (SET_RULE (parse_term "s SUBSET s' ==> s UNION t SUBSET s' UNION t"))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,256;
+                              (IMAGE:(A->C)->(A->bool)->C->bool)
+                              ((g:B->C) o (f:A->B))
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              (c:C->bool) SUBSET
+                              (IMAGE:(C->C)->(C->bool)->C->bool)
+                              (I:C->C)
+                              ((ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (b:C->bool)))) UNION
+                              (c:C->bool) [258]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_o]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,257;
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (c:C->bool))) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(C->C)->(C->bool)->C->bool)
+                               (I:C->C)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)))) UNION
+                               (c:C->bool))) [259]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_MONO),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,258;
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(C->C)->(C->bool)->C->bool)
+                               (I:C->C)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)))) UNION
+                               (c:C->bool))) [260]
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,231,259;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,233,232,231,260;
+                          qed
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,230;
+                          !(b':C->bool).
+                              (FINITE:(C->bool)->bool) (b':C->bool) /\
+                              (b':C->bool) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) /\
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (b':C->bool)))
+                              ==> (FINITE:(C->bool)->bool) (b':C->bool) /\
+                                  (b':C->bool) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) /\
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                   (m:(C)ring)
+                                  ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                   (I:C->C)
+                                   ((ring_carrier:(C)ring->C->bool)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                    ((g:B->C) o (f:A->B))
+                                    ((ring_carrier:(A)ring->A->bool)
+                                    (k:(A)ring)) UNION
+                                    (b:C->bool)))) UNION
+                                   (b':C->bool))) [261]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "c:C->bool")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,229;
+                          (?(b:C->bool).
+                               (FINITE:(C->bool)->bool) (b:C->bool) /\
+                               (b:C->bool) SUBSET
+                               (ring_carrier:(C)ring->C->bool)
+                               (m:(C)ring) /\
+                               (ring_carrier:(C)ring->C->bool)
+                               (m:(C)ring) SUBSET
+                               (ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool))))
+                          ==> (?(b':C->bool).
+                                   (FINITE:(C->bool)->bool)
+                                   (b':C->bool) /\
+                                   (b':C->bool) SUBSET
+                                   (ring_carrier:(C)ring->C->bool)
+                                   (m:(C)ring) /\
+                                   (ring_carrier:(C)ring->C->bool)
+                                   (m:(C)ring) SUBSET
+                                   (ring_carrier:(C)ring->C->bool)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                   ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                    (I:C->C)
+                                    ((ring_carrier:(C)ring->C->bool)
+                                    ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                     (m:(C)ring)
+                                    ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                     ((g:B->C) o (f:A->B))
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) UNION
+                                     (b:C->bool)))) UNION
+                                    (b':C->bool)))) [262]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MONO_EXISTS),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,261;
+                          ?(b':C->bool).
+                              (FINITE:(C->bool)->bool) (b':C->bool) /\
+                              (b':C->bool) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) /\
+                              (ring_carrier:(C)ring->C->bool)
+                              (m:(C)ring) SUBSET
+                              (ring_carrier:(C)ring->C->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                              ((IMAGE:(C->C)->(C->bool)->C->bool)
+                               (I:C->C)
+                               ((ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)))) UNION
+                               (b':C->bool))) [263]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC CONJUNCT2)
+     (GEN_REWRITE_RULE I [FINITELY_GENERATED_EXTENSION]))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,262;
+                          (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) /\
+                          (?(b':C->bool).
+                               (FINITE:(C->bool)->bool) (b':C->bool) /\
+                               (b':C->bool) SUBSET
+                               (ring_carrier:(C)ring->C->bool)
+                               (m:(C)ring) /\
+                               (ring_carrier:(C)ring->C->bool)
+                               (m:(C)ring) SUBSET
+                               (ring_carrier:(C)ring->C->bool)
+                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                (m:(C)ring)
+                               ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                (I:C->C)
+                                ((ring_carrier:(C)ring->C->bool)
+                                ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                 (m:(C)ring)
+                                ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                 ((g:B->C) o (f:A->B))
+                                 ((ring_carrier:(A)ring->A->bool)
+                                 (k:(A)ring)) UNION
+                                 (b:C->bool)))) UNION
+                                (b':C->bool)))) [264]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,228,263;
+                          (finitely_generated_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) [265]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITELY_GENERATED_EXTENSION]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,264;
+                          (algebraic_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C)
+                          ==> (finitely_generated_extension:(C)ring#(C)ring->(C->C)->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)),
+                               (m:(C)ring))
+                              (I:C->C) [266]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,265;
+                          (algebraically_spanning:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                          ((k:(A)ring),(m:(C)ring))
+                          ((g:B->C) o (f:A->B))
+                          (b:C->bool)
+                          ==> (finitely_generated_extension:(C)ring#(C)ring->(C->C)->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)),
+                               (m:(C)ring))
+                              (I:C->C) /\
+                              (algebraic_extension:(C)ring#(C)ring->(C->C)->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)),
+                               (m:(C)ring))
+                              (I:C->C) [267]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [ALGEBRAICALLY_SPANNING; FINITELY_GENERATED_IMP_FIELD_EXTENSION]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,266;
+                          (finitely_generated_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) /\
+                          (algebraic_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) [268]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) MP_TAC (MATCH_MP TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,267;
+                          (finite_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C) [269]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,268;
+                          (matroid_finite_dimensional:(C)matroid->bool)
+                          ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                            (m:(C)ring)
+                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                             ((g:B->C) o (f:A->B))
+                             ((ring_carrier:(A)ring->A->bool)
+                             (k:(A)ring)) UNION
+                             (b:C->bool)),
+                            (m:(C)ring))
+                          (I:C->C))
+                          ==> (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                               (m:(C)ring)
+                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                ((g:B->C) o (f:A->B))
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:C->bool)),
+                               (m:(C)ring))
+                              (I:C->C)
+                          ==> (F:bool) [270]
+                          proof
+                            assume (matroid_finite_dimensional:(C)matroid->bool)
+                                   ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                    ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                     (m:(C)ring)
+                                     ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                      ((g:B->C) o (f:A->B))
+                                      ((ring_carrier:(A)ring->A->bool)
+                                      (k:(A)ring)) UNION
+                                      (b:C->bool)),
+                                     (m:(C)ring))
+                                   (I:C->C)) [271];
+                            assume (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                     ((g:B->C) o (f:A->B))
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) UNION
+                                     (b:C->bool)),
+                                    (m:(C)ring))
+                                   (I:C->C) [272];
+                            (matroid_finite_dimensional:(C)matroid->bool)
+                            ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                              (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (b:C->bool)),
+                              (m:(C)ring))
+                            (I:C->C))
+                            ==> (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                                ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                 (m:(C)ring)
+                                 ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                  ((g:B->C) o (f:A->B))
+                                  ((ring_carrier:(A)ring->A->bool)
+                                  (k:(A)ring)) UNION
+                                  (b:C->bool)),
+                                 (m:(C)ring))
+                                (I:C->C)
+                            ==> (!(m:num) (n:num).
+                                     (m:num) < (n:num)
+                                     ==> (B:num->C->bool) (m:num) SUBSET
+                                         (B:num->C->bool) (n:num) /\
+                                         (?(a:C).
+                                              (a:C) IN
+                                              (B:num->C->bool) (n:num) /\
+                                              ~((a:C) IN
+                                                (B:num->C->bool)
+                                                (m:num))))
+                            ==> (!(n:num).
+                                     ((B:num->C->bool) (n:num) SUBSET
+                                      (ring_carrier:(C)ring->C->bool)
+                                      (m:(C)ring) /\
+                                      (ring_0:(C)ring->C) (m:(C)ring) IN
+                                      (B:num->C->bool) (n:num) /\
+                                      (ring_1:(C)ring->C) (m:(C)ring) IN
+                                      (B:num->C->bool) (n:num) /\
+                                      (!(x:C).
+                                           (x:C) IN
+                                           (B:num->C->bool) (n:num)
+                                           ==> (ring_neg:(C)ring->C->C)
+                                               (m:(C)ring)
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)) /\
+                                      (!(x:C) (y:C).
+                                           (x:C) IN
+                                           (B:num->C->bool) (n:num) /\
+                                           (y:C) IN
+                                           (B:num->C->bool) (n:num)
+                                           ==> (ring_add:(C)ring->C->C->C)
+                                               (m:(C)ring)
+                                               (x:C)
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)) /\
+                                      (!(x:C) (y:C).
+                                           (x:C) IN
+                                           (B:num->C->bool) (n:num) /\
+                                           (y:C) IN
+                                           (B:num->C->bool) (n:num)
+                                           ==> (ring_mul:(C)ring->C->C->C)
+                                               (m:(C)ring)
+                                               (x:C)
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num))) /\
+                                     (field:(C)ring->bool)
+                                     ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                     ((B:num->C->bool) (n:num))))
+                            ==> (\(n:num).
+                                     (ring_carrier:(C)ring->C->bool)
+                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                     ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                      (g:B->C)
+                                      ((A:num->B->bool) (n:num)) UNION
+                                      (b:C->bool)))) =
+                                (B:num->C->bool)
+                            ==> (!(m:num) (n:num).
+                                     (m:num) < (n:num)
+                                     ==> (A:num->B->bool) (m:num) SUBSET
+                                         (A:num->B->bool) (n:num) /\
+                                         (?(a:B).
+                                              (a:B) IN
+                                              (A:num->B->bool) (n:num) /\
+                                              ~((a:B) IN
+                                                (A:num->B->bool)
+                                                (m:num))))
+                            ==> (!(n:num).
+                                     (IMAGE:(A->B)->(A->bool)->B->bool)
+                                     (f:A->B)
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) SUBSET
+                                     (A:num->B->bool) (n:num))
+                            ==> (!(n:num).
+                                     ((A:num->B->bool) (n:num) SUBSET
+                                      (ring_carrier:(B)ring->B->bool)
+                                      (l:(B)ring) /\
+                                      (ring_0:(B)ring->B) (l:(B)ring) IN
+                                      (A:num->B->bool) (n:num) /\
+                                      (ring_1:(B)ring->B) (l:(B)ring) IN
+                                      (A:num->B->bool) (n:num) /\
+                                      (!(x:B).
+                                           (x:B) IN
+                                           (A:num->B->bool) (n:num)
+                                           ==> (ring_neg:(B)ring->B->B)
+                                               (l:(B)ring)
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)) /\
+                                      (!(x:B) (y:B).
+                                           (x:B) IN
+                                           (A:num->B->bool) (n:num) /\
+                                           (y:B) IN
+                                           (A:num->B->bool) (n:num)
+                                           ==> (ring_add:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)) /\
+                                      (!(x:B) (y:B).
+                                           (x:B) IN
+                                           (A:num->B->bool) (n:num) /\
+                                           (y:B) IN
+                                           (A:num->B->bool) (n:num)
+                                           ==> (ring_mul:(B)ring->B->B->B)
+                                               (l:(B)ring)
+                                               (x:B)
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num))) /\
+                                     (field:(B)ring->bool)
+                                     ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                      (l:(B)ring)
+                                     ((A:num->B->bool) (n:num))))
+                            ==> (!(n:num).
+                                     ?(y:C).
+                                         (y:C) IN
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) /\
+                                         ~((y:C) IN
+                                           (B:num->C->bool) (n:num)) /\
+                                         (y:C) IN
+                                         (B:num->C->bool)
+                                         ((SUC:num->num) (n:num))) [273]
+                            proof
+                              assume (matroid_finite_dimensional:(C)matroid->bool)
+                                     ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                      ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                       (m:(C)ring)
+                                       ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                        ((g:B->C) o (f:A->B))
+                                        ((ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)) UNION
+                                        (b:C->bool)),
+                                       (m:(C)ring))
+                                     (I:C->C)) [274];
+                              assume (field_extension:(C)ring#(C)ring->(C->C)->bool)
+                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                      ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                       ((g:B->C) o (f:A->B))
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring)) UNION
+                                       (b:C->bool)),
+                                      (m:(C)ring))
+                                     (I:C->C) [275];
+                              assume !(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (B:num->C->bool) (m:num) SUBSET
+                                             (B:num->C->bool) (n:num) /\
+                                             (?(a:C).
+                                                  (a:C) IN
+                                                  (B:num->C->bool)
+                                                  (n:num) /\
+                                                  ~((a:C) IN
+                                                    (B:num->C->bool)
+                                                    (m:num))) [276];
+                              assume !(n:num).
+                                         ((B:num->C->bool) (n:num) SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) /\
+                                          (ring_0:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (ring_1:(C)ring->C)
+                                          (m:(C)ring) IN
+                                          (B:num->C->bool) (n:num) /\
+                                          (!(x:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_neg:(C)ring->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_add:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num)) /\
+                                          (!(x:C) (y:C).
+                                               (x:C) IN
+                                               (B:num->C->bool) (n:num) /\
+                                               (y:C) IN
+                                               (B:num->C->bool) (n:num)
+                                               ==> (ring_mul:(C)ring->C->C->C)
+                                                   (m:(C)ring)
+                                                   (x:C)
+                                                   (y:C) IN
+                                                   (B:num->C->bool)
+                                                   (n:num))) /\
+                                         (field:(C)ring->bool)
+                                         ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                         ((B:num->C->bool) (n:num))) [277];
+                              assume (\(n:num).
+                                          (ring_carrier:(C)ring->C->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                          ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                           (g:B->C)
+                                           ((A:num->B->bool) (n:num)) UNION
+                                           (b:C->bool)))) =
+                                     (B:num->C->bool) [278];
+                              assume !(m:num) (n:num).
+                                         (m:num) < (n:num)
+                                         ==> (A:num->B->bool) (m:num) SUBSET
+                                             (A:num->B->bool) (n:num) /\
+                                             (?(a:B).
+                                                  (a:B) IN
+                                                  (A:num->B->bool)
+                                                  (n:num) /\
+                                                  ~((a:B) IN
+                                                    (A:num->B->bool)
+                                                    (m:num))) [279];
+                              assume !(n:num).
+                                         (IMAGE:(A->B)->(A->bool)->B->bool)
+                                         (f:A->B)
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) SUBSET
+                                         (A:num->B->bool) (n:num) [280];
+                              assume !(n:num).
+                                         ((A:num->B->bool) (n:num) SUBSET
+                                          (ring_carrier:(B)ring->B->bool)
+                                          (l:(B)ring) /\
+                                          (ring_0:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (ring_1:(B)ring->B)
+                                          (l:(B)ring) IN
+                                          (A:num->B->bool) (n:num) /\
+                                          (!(x:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_neg:(B)ring->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_add:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num)) /\
+                                          (!(x:B) (y:B).
+                                               (x:B) IN
+                                               (A:num->B->bool) (n:num) /\
+                                               (y:B) IN
+                                               (A:num->B->bool) (n:num)
+                                               ==> (ring_mul:(B)ring->B->B->B)
+                                                   (l:(B)ring)
+                                                   (x:B)
+                                                   (y:B) IN
+                                                   (A:num->B->bool)
+                                                   (n:num))) /\
+                                         (field:(B)ring->bool)
+                                         ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                          (l:(B)ring)
+                                         ((A:num->B->bool) (n:num))) [281];
+                            qed
+                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_MESON_TAC [SUBSET; ARITH_RULE (parse_term "n < SUC n")]),5,4,3,7,9,11,13,18,17,16,281,280,279,278,277,276,275,274;
+                            !(n:num).
+                                ?(y:C).
+                                    (y:C) IN
+                                    (ring_carrier:(C)ring->C->bool)
+                                    (m:(C)ring) /\
+                                    ~((y:C) IN
+                                      (B:num->C->bool) (n:num)) /\
+                                    (y:C) IN
+                                    (B:num->C->bool)
+                                    ((SUC:num->num) (n:num)) [282]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC (REWRITE_RULE [subfield_of; subring_of; PSUBSET_ALT])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,273;
+                            !(y:num->C).
+                                (!(n:num).
+                                     (y:num->C) (n:num) IN
+                                     (B:num->C->bool)
+                                     ((SUC:num->num) (n:num)))
+                                ==> (!(n:num).
+                                         ~((y:num->C) (n:num) IN
+                                           (B:num->C->bool) (n:num)))
+                                ==> (!(n:num).
+                                         (y:num->C) (n:num) IN
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring))
+                                ==> (F:bool) [283]
+                            proof
+                              let y be num->C;
+                              assume !(n:num).
+                                         (y:num->C) (n:num) IN
+                                         (B:num->C->bool)
+                                         ((SUC:num->num) (n:num)) [284];
+                              assume !(n:num).
+                                         ~((y:num->C) (n:num) IN
+                                           (B:num->C->bool) (n:num)) [285];
+                              assume !(n:num).
+                                         (y:num->C) (n:num) IN
+                                         (ring_carrier:(C)ring->C->bool)
+                                         (m:(C)ring) [286];
+                              !(i:num) (j:num).
+                                  ((y:num->C) (i:num) IN
+                                   (B:num->C->bool) (j:num)) =
+                                  ((i:num) < (j:num)) [287]
+                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC [NOT_LE; LE_SUC_LT; LT_CASES]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284;
+                              (!(i:num) (j:num).
+                                   ((y:num->C) (i:num) IN
+                                    (B:num->C->bool) (j:num)) =
+                                   ((i:num) < (j:num)))
+                              ==> (F:bool) [288]
+                              proof
+                                assume !(i:num) (j:num).
+                                           ((y:num->C) (i:num) IN
+                                            (B:num->C->bool) (j:num)) =
+                                           ((i:num) < (j:num)) [289];
+                                (!(i:num).
+                                     ((y:num->C) (i:num) =
+                                      (y:num->C) (i:num)) =
+                                     (i:num) =
+                                     (i:num)) /\
+                                (!(i:num) (n:num).
+                                     (((y:num->C) (i:num) =
+                                       (y:num->C) (n:num)) =
+                                      (i:num) =
+                                      (n:num)) =
+                                     ((y:num->C) (n:num) =
+                                      (y:num->C) (i:num)) =
+                                     (n:num) =
+                                     (i:num)) /\
+                                (!(i:num) (n:num).
+                                     (i:num) < (n:num)
+                                     ==> ((y:num->C) (i:num) =
+                                          (y:num->C) (n:num)) =
+                                         (i:num) =
+                                         (n:num)) [290]
+                                  by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289;
+                                !(i:num) (j:num).
+                                    ((y:num->C) (i:num) =
+                                     (y:num->C) (j:num)) =
+                                    (i:num) =
+                                    (j:num) [291]
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC WLOG_LT),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,290;
+                                (!(i:num) (j:num).
+                                     ((y:num->C) (i:num) =
+                                      (y:num->C) (j:num)) =
+                                     (i:num) =
+                                     (j:num))
+                                ==> (F:bool) [292]
+                                proof
+                                  assume !(i:num) (j:num).
+                                             ((y:num->C) (i:num) =
+                                              (y:num->C) (j:num)) =
+                                             (i:num) =
+                                             (j:num) [293];
+                                  !(d:num->bool).
+                                      (FINITE:(num->bool)->bool)
+                                      (d:num->bool)
+                                      ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                          ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                          (I:C->C))
+                                          ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                          (d:num->bool)) [294]
+                                  proof
+                                    let d be num->bool;
+                                    !(nn:num).
+                                        (d:num->bool) SUBSET
+                                        0..(nn:num)
+                                        ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                            ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                               ((g:B->C) o (f:A->B))
+                                               ((ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)) UNION
+                                               (b:C->bool)),
+                                              (m:(C)ring))
+                                            (I:C->C))
+                                            ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                             (y:num->C)
+                                            (d:num->bool)) [295]
+                                    proof
+                                      let nn be num;
+                                      assume (d:num->bool) SUBSET
+                                             0..(nn:num) [296];
+                                      !(n:num).
+                                          (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool)),
+                                           (m:(C)ring))
+                                          (I:C->C)
+                                          ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                          {(i:num) | (i:num) < (n:num)})
+                                          ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                ((g:B->C) o (f:A->B))
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring)) UNION
+                                                (b:C->bool)),
+                                               (m:(C)ring))
+                                              (I:C->C)
+                                              ((y:num->C) (n:num) INSERT
+                                               (IMAGE:(num->C)->(num->bool)->C->bool)
+                                               (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (n:num)}) [297]
+                                      proof
+                                        let n be num;
+                                        (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                         (m:(C)ring)
+                                         ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                          ((g:B->C) o (f:A->B))
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) UNION
+                                          (b:C->bool)),
+                                         (m:(C)ring))
+                                        (I:C->C)
+                                        ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                         (y:num->C)
+                                        {(i:num) | (i:num) < (n:num)})
+                                        ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool)),
+                                             (m:(C)ring))
+                                            (I:C->C)
+                                            ((y:num->C) (n:num) INSERT
+                                             (IMAGE:(num->C)->(num->bool)->C->bool)
+                                             (y:num->C)
+                                             {(i:num) | (i:num) <
+                                                        (n:num)}) [298]
+                                        proof
+                                          assume (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                                 ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                  (m:(C)ring)
+                                                  ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                   ((g:B->C) o
+                                                    (f:A->B))
+                                                   ((ring_carrier:(A)ring->A->bool)
+                                                   (k:(A)ring)) UNION
+                                                   (b:C->bool)),
+                                                  (m:(C)ring))
+                                                 (I:C->C)
+                                                 ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                  (y:num->C)
+                                                 {(i:num) | (i:num) <
+                                                            (n:num)}) [299];
+                                          (IMAGE:(num->C)->(num->bool)->C->bool)
+                                          (y:num->C)
+                                          {(i:num) | (i:num) < (n:num)} SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) [300]
+                                            by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM_REWRITE_TAC [SUBSET; FORALL_IN_IMAGE]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299;
+                                          (field:(C)ring->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                          ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                           ((g:B->C) o (f:A->B))
+                                           ((ring_carrier:(A)ring->A->bool)
+                                           (k:(A)ring)) UNION
+                                           (b:C->bool))) /\
+                                          (ring_homomorphism:(C)ring#(C)ring->(C->C)->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool)),
+                                           (m:(C)ring))
+                                          (I:C->C) /\
+                                          (IMAGE:(num->C)->(num->bool)->C->bool)
+                                          (y:num->C)
+                                          {(i:num) | (i:num) < (n:num)} SUBSET
+                                          (ring_carrier:(C)ring->C->bool)
+                                          (m:(C)ring) [301]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FIELD_SUBFIELD_GENERATED; FIELD_EXTENSION_IMP_HOMOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,300;
+                                          ~((y:num->C) (n:num) IN
+                                            (IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                            {(i:num) | (i:num) <
+                                                       (n:num)})
+                                          ==> ~((y:num->C) (n:num) IN
+                                                (ring_span:(C)ring#(C)ring->(C->C)->(C->bool)->C->bool)
+                                                ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                 (m:(C)ring)
+                                                 ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                  ((g:B->C) o (f:A->B))
+                                                  ((ring_carrier:(A)ring->A->bool)
+                                                  (k:(A)ring)) UNION
+                                                  (b:C->bool)),
+                                                 (m:(C)ring))
+                                                (I:C->C)
+                                                ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                 (y:num->C)
+                                                {(i:num) | (i:num) <
+                                                           (n:num)})) [302]
+                                          proof
+                                            assume ~((y:num->C) (n:num) IN
+                                                     (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                     (y:num->C)
+                                                     {(i:num) | 
+                                                     (i:num) <
+                                                     (n:num)}) [303];
+                                            !(x:C).
+                                                (x:C) IN
+                                                (IMAGE:(B->C)->(B->bool)->C->bool)
+                                                (g:B->C)
+                                                ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                                 (f:A->B)
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring))) UNION
+                                                (b:C->bool)
+                                                ==> (x:C) IN
+                                                    (ring_carrier:(C)ring->C->bool)
+                                                    ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                     (m:(C)ring)
+                                                    ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                                     (g:B->C)
+                                                     ((A:num->B->bool)
+                                                     (n:num)) UNION
+                                                     (b:C->bool))) [304]
+                                            proof
+                                              let x be C;
+                                              assume (x:C) IN
+                                                     (IMAGE:(B->C)->(B->bool)->C->bool)
+                                                     (g:B->C)
+                                                     ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                                      (f:A->B)
+                                                     ((ring_carrier:(A)ring->A->bool)
+                                                     (k:(A)ring))) UNION
+                                                     (b:C->bool) [305];
+                                              (x:C) IN
+                                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                                              (g:B->C)
+                                              ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                               (f:A->B)
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring))) UNION
+                                              (b:C->bool)
+                                              ==> ~((y:num->C) (n:num) IN
+                                                    (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                    (y:num->C)
+                                                    {(i:num) | 
+                                                    (i:num) <
+                                                    (n:num)})
+                                              ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                   (m:(C)ring)
+                                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                    ((g:B->C) o
+                                                     (f:A->B))
+                                                    ((ring_carrier:(A)ring->A->bool)
+                                                    (k:(A)ring)) UNION
+                                                    (b:C->bool)),
+                                                   (m:(C)ring))
+                                                  (I:C->C)
+                                                  ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                   (y:num->C)
+                                                  {(i:num) | (i:num) <
+                                                             (n:num)})
+                                              ==> (d:num->bool) SUBSET
+                                                  0..(nn:num)
+                                              ==> (!(i:num) (j:num).
+                                                       ((y:num->C)
+                                                        (i:num) =
+                                                        (y:num->C)
+                                                        (j:num)) =
+                                                       (i:num) =
+                                                       (j:num))
+                                              ==> (!(i:num) (j:num).
+                                                       ((y:num->C)
+                                                        (i:num) IN
+                                                        (B:num->C->bool)
+                                                        (j:num)) =
+                                                       ((i:num) <
+                                                        (j:num)))
+                                              ==> (!(n:num).
+                                                       (y:num->C)
+                                                       (n:num) IN
+                                                       (B:num->C->bool)
+                                                       ((SUC:num->num)
+                                                       (n:num)))
+                                              ==> (!(n:num).
+                                                       ~((y:num->C)
+                                                         (n:num) IN
+                                                         (B:num->C->bool)
+                                                         (n:num)))
+                                              ==> (!(n:num).
+                                                       (y:num->C)
+                                                       (n:num) IN
+                                                       (ring_carrier:(C)ring->C->bool)
+                                                       (m:(C)ring))
+                                              ==> (matroid_finite_dimensional:(C)matroid->bool)
+                                                  ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                    (m:(C)ring)
+                                                    ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                     ((g:B->C) o
+                                                      (f:A->B))
+                                                     ((ring_carrier:(A)ring->A->bool)
+                                                     (k:(A)ring)) UNION
+                                                     (b:C->bool)),
+                                                    (m:(C)ring))
+                                                  (I:C->C))
+                                              ==> (field:(C)ring->bool)
+                                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                   (m:(C)ring)
+                                                  ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                   ((g:B->C) o
+                                                    (f:A->B))
+                                                   ((ring_carrier:(A)ring->A->bool)
+                                                   (k:(A)ring)) UNION
+                                                   (b:C->bool))) /\
+                                                  (field:(C)ring->bool)
+                                                  (m:(C)ring) /\
+                                                  ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                                   (I:C->C)
+                                                   ((ring_carrier:(C)ring->C->bool)
+                                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                    (m:(C)ring)
+                                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                    ((g:B->C) o
+                                                     (f:A->B))
+                                                    ((ring_carrier:(A)ring->A->bool)
+                                                    (k:(A)ring)) UNION
+                                                    (b:C->bool)))) SUBSET
+                                                   (ring_carrier:(C)ring->C->bool)
+                                                   (m:(C)ring) /\
+                                                   (I:C->C)
+                                                   ((ring_0:(C)ring->C)
+                                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                    (m:(C)ring)
+                                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                    ((g:B->C) o
+                                                     (f:A->B))
+                                                    ((ring_carrier:(A)ring->A->bool)
+                                                    (k:(A)ring)) UNION
+                                                    (b:C->bool)))) =
+                                                   (ring_0:(C)ring->C)
+                                                   (m:(C)ring) /\
+                                                   (I:C->C)
+                                                   ((ring_1:(C)ring->C)
+                                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                    (m:(C)ring)
+                                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                    ((g:B->C) o
+                                                     (f:A->B))
+                                                    ((ring_carrier:(A)ring->A->bool)
+                                                    (k:(A)ring)) UNION
+                                                    (b:C->bool)))) =
+                                                   (ring_1:(C)ring->C)
+                                                   (m:(C)ring) /\
+                                                   (!(x:C).
+                                                        (x:C) IN
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))
+                                                        ==> (I:C->C)
+                                                            ((ring_neg:(C)ring->C->C)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                              (f:A->B))
+                                                              (
+                                                              (ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                            (x:C)) =
+                                                            (ring_neg:(C)ring->C->C)
+                                                            (m:(C)ring)
+                                                            ((I:C->C)
+                                                            (x:C))) /\
+                                                   (!(x:C) (y:C).
+                                                        (x:C) IN
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool))) /\
+                                                        (y:C) IN
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))
+                                                        ==> (I:C->C)
+                                                            ((ring_add:(C)ring->C->C->C)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                              (f:A->B))
+                                                              (
+                                                              (ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                             (x:C)
+                                                            (y:C)) =
+                                                            (ring_add:(C)ring->C->C->C)
+                                                            (m:(C)ring)
+                                                            ((I:C->C)
+                                                            (x:C))
+                                                            ((I:C->C)
+                                                            (y:C))) /\
+                                                   (!(x:C) (y:C).
+                                                        (x:C) IN
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool))) /\
+                                                        (y:C) IN
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))
+                                                        ==> (I:C->C)
+                                                            ((ring_mul:(C)ring->C->C->C)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                              (f:A->B))
+                                                              (
+                                                              (ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                             (x:C)
+                                                            (y:C)) =
+                                                            (ring_mul:(C)ring->C->C->C)
+                                                            (m:(C)ring)
+                                                            ((I:C->C)
+                                                            (x:C))
+                                                            ((I:C->C)
+                                                            (y:C)))) /\
+                                                  (!(x:C) (y:C).
+                                                       (x:C) IN
+                                                       (ring_carrier:(C)ring->C->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                       ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                        ((g:B->C) o
+                                                         (f:A->B))
+                                                        ((ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)) UNION
+                                                        (b:C->bool))) /\
+                                                       (y:C) IN
+                                                       (ring_carrier:(C)ring->C->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                       ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                        ((g:B->C) o
+                                                         (f:A->B))
+                                                        ((ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)) UNION
+                                                        (b:C->bool))) /\
+                                                       (I:C->C) (x:C) =
+                                                       (I:C->C) (y:C)
+                                                       ==> (x:C) =
+                                                           (y:C))
+                                              ==> (!(m:num) (n:num).
+                                                       (m:num) <
+                                                       (n:num)
+                                                       ==> (B:num->C->bool)
+                                                           (m:num) PSUBSET
+                                                           (B:num->C->bool)
+                                                           (n:num))
+                                              ==> (!(n:num).
+                                                       ((B:num->C->bool)
+                                                        (n:num) SUBSET
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        (m:(C)ring) /\
+                                                        (ring_0:(C)ring->C)
+                                                        (m:(C)ring) IN
+                                                        (B:num->C->bool)
+                                                        (n:num) /\
+                                                        (ring_1:(C)ring->C)
+                                                        (m:(C)ring) IN
+                                                        (B:num->C->bool)
+                                                        (n:num) /\
+                                                        (!(x:C).
+                                                             (x:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_neg:(C)ring->C->C)
+                                                             (m:(C)ring)
+                                                             (x:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)) /\
+                                                        (!(x:C) 
+                                                             (y:C).
+                                                             (x:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num) /\
+                                                             (y:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_add:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             (x:C)
+                                                             (y:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)) /\
+                                                        (!(x:C) 
+                                                             (y:C).
+                                                             (x:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num) /\
+                                                             (y:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_mul:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             (x:C)
+                                                             (y:C) IN
+                                                             (B:num->C->bool)
+                                                             (n:num))) /\
+                                                       (field:(C)ring->bool)
+                                                       ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                       ((B:num->C->bool)
+                                                       (n:num))))
+                                              ==> (\(n:num).
+                                                       (ring_carrier:(C)ring->C->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                       ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                                        (g:B->C)
+                                                        ((A:num->B->bool)
+                                                        (n:num)) UNION
+                                                        (b:C->bool)))) =
+                                                  (B:num->C->bool)
+                                              ==> (!(m:num) (n:num).
+                                                       (m:num) <
+                                                       (n:num)
+                                                       ==> (A:num->B->bool)
+                                                           (m:num) PSUBSET
+                                                           (A:num->B->bool)
+                                                           (n:num))
+                                              ==> (!(n:num).
+                                                       (IMAGE:(A->B)->(A->bool)->B->bool)
+                                                       (f:A->B)
+                                                       ((ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring)) SUBSET
+                                                       (A:num->B->bool)
+                                                       (n:num))
+                                              ==> (!(n:num).
+                                                       ((A:num->B->bool)
+                                                        (n:num) SUBSET
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring) /\
+                                                        (ring_0:(B)ring->B)
+                                                        (l:(B)ring) IN
+                                                        (A:num->B->bool)
+                                                        (n:num) /\
+                                                        (ring_1:(B)ring->B)
+                                                        (l:(B)ring) IN
+                                                        (A:num->B->bool)
+                                                        (n:num) /\
+                                                        (!(x:B).
+                                                             (x:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_neg:(B)ring->B->B)
+                                                             (l:(B)ring)
+                                                             (x:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num)) /\
+                                                        (!(x:B) 
+                                                             (y:B).
+                                                             (x:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num) /\
+                                                             (y:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_add:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             (x:B)
+                                                             (y:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num)) /\
+                                                        (!(x:B) 
+                                                             (y:B).
+                                                             (x:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num) /\
+                                                             (y:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num)
+                                                             ==> 
+                                                             (ring_mul:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             (x:B)
+                                                             (y:B) IN
+                                                             (A:num->B->bool)
+                                                             (n:num))) /\
+                                                       (field:(B)ring->bool)
+                                                       ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                                        (l:(B)ring)
+                                                       ((A:num->B->bool)
+                                                       (n:num))))
+                                              ==> (field:(C)ring->bool)
+                                                  (m:(C)ring)
+                                              ==> (field:(B)ring->bool)
+                                                  (l:(B)ring)
+                                              ==> (field:(A)ring->bool)
+                                                  (k:(A)ring)
+                                              ==> (field:(A)ring->bool)
+                                                  (k:(A)ring) /\
+                                                  (field:(B)ring->bool)
+                                                  (l:(B)ring) /\
+                                                  ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                                   (f:A->B)
+                                                   ((ring_carrier:(A)ring->A->bool)
+                                                   (k:(A)ring)) SUBSET
+                                                   (ring_carrier:(B)ring->B->bool)
+                                                   (l:(B)ring) /\
+                                                   (f:A->B)
+                                                   ((ring_0:(A)ring->A)
+                                                   (k:(A)ring)) =
+                                                   (ring_0:(B)ring->B)
+                                                   (l:(B)ring) /\
+                                                   (f:A->B)
+                                                   ((ring_1:(A)ring->A)
+                                                   (k:(A)ring)) =
+                                                   (ring_1:(B)ring->B)
+                                                   (l:(B)ring) /\
+                                                   (!(x:A).
+                                                        (x:A) IN
+                                                        (ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)
+                                                        ==> (f:A->B)
+                                                            ((ring_neg:(A)ring->A->A)
+                                                             (k:(A)ring)
+                                                            (x:A)) =
+                                                            (ring_neg:(B)ring->B->B)
+                                                            (l:(B)ring)
+                                                            ((f:A->B)
+                                                            (x:A))) /\
+                                                   (!(x:A) (y:A).
+                                                        (x:A) IN
+                                                        (ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring) /\
+                                                        (y:A) IN
+                                                        (ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)
+                                                        ==> (f:A->B)
+                                                            ((ring_add:(A)ring->A->A->A)
+                                                             (k:(A)ring)
+                                                             (x:A)
+                                                            (y:A)) =
+                                                            (ring_add:(B)ring->B->B->B)
+                                                            (l:(B)ring)
+                                                            ((f:A->B)
+                                                            (x:A))
+                                                            ((f:A->B)
+                                                            (y:A))) /\
+                                                   (!(x:A) (y:A).
+                                                        (x:A) IN
+                                                        (ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring) /\
+                                                        (y:A) IN
+                                                        (ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)
+                                                        ==> (f:A->B)
+                                                            ((ring_mul:(A)ring->A->A->A)
+                                                             (k:(A)ring)
+                                                             (x:A)
+                                                            (y:A)) =
+                                                            (ring_mul:(B)ring->B->B->B)
+                                                            (l:(B)ring)
+                                                            ((f:A->B)
+                                                            (x:A))
+                                                            ((f:A->B)
+                                                            (y:A)))) /\
+                                                  (!(x:A) (y:A).
+                                                       (x:A) IN
+                                                       (ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring) /\
+                                                       (y:A) IN
+                                                       (ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring) /\
+                                                       (f:A->B) (x:A) =
+                                                       (f:A->B) (y:A)
+                                                       ==> (x:A) =
+                                                           (y:A))
+                                              ==> (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                                  ((l:(B)ring),
+                                                   (m:(C)ring))
+                                                  (g:B->C)
+                                                  (b:C->bool)
+                                              ==> (b:C->bool) SUBSET
+                                                  (ring_carrier:(C)ring->C->bool)
+                                                  (m:(C)ring)
+                                              ==> (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                                  ((k:(A)ring),
+                                                   (m:(C)ring))
+                                                  ((g:B->C) o (f:A->B))
+                                                  (b:C->bool)
+                                              ==> (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                                  ((k:(A)ring),
+                                                   (m:(C)ring))
+                                                  ((g:B->C) o (f:A->B))
+                                              ==> (field:(B)ring->bool)
+                                                  (l:(B)ring) /\
+                                                  (field:(C)ring->bool)
+                                                  (m:(C)ring) /\
+                                                  ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                                   (g:B->C)
+                                                   ((ring_carrier:(B)ring->B->bool)
+                                                   (l:(B)ring)) SUBSET
+                                                   (ring_carrier:(C)ring->C->bool)
+                                                   (m:(C)ring) /\
+                                                   (g:B->C)
+                                                   ((ring_0:(B)ring->B)
+                                                   (l:(B)ring)) =
+                                                   (ring_0:(C)ring->C)
+                                                   (m:(C)ring) /\
+                                                   (g:B->C)
+                                                   ((ring_1:(B)ring->B)
+                                                   (l:(B)ring)) =
+                                                   (ring_1:(C)ring->C)
+                                                   (m:(C)ring) /\
+                                                   (!(x:B).
+                                                        (x:B) IN
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring)
+                                                        ==> (g:B->C)
+                                                            ((ring_neg:(B)ring->B->B)
+                                                             (l:(B)ring)
+                                                            (x:B)) =
+                                                            (ring_neg:(C)ring->C->C)
+                                                            (m:(C)ring)
+                                                            ((g:B->C)
+                                                            (x:B))) /\
+                                                   (!(x:B) (y:B).
+                                                        (x:B) IN
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring) /\
+                                                        (y:B) IN
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring)
+                                                        ==> (g:B->C)
+                                                            ((ring_add:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             (x:B)
+                                                            (y:B)) =
+                                                            (ring_add:(C)ring->C->C->C)
+                                                            (m:(C)ring)
+                                                            ((g:B->C)
+                                                            (x:B))
+                                                            ((g:B->C)
+                                                            (y:B))) /\
+                                                   (!(x:B) (y:B).
+                                                        (x:B) IN
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring) /\
+                                                        (y:B) IN
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring)
+                                                        ==> (g:B->C)
+                                                            ((ring_mul:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             (x:B)
+                                                            (y:B)) =
+                                                            (ring_mul:(C)ring->C->C->C)
+                                                            (m:(C)ring)
+                                                            ((g:B->C)
+                                                            (x:B))
+                                                            ((g:B->C)
+                                                            (y:B)))) /\
+                                                  (!(x:B) (y:B).
+                                                       (x:B) IN
+                                                       (ring_carrier:(B)ring->B->bool)
+                                                       (l:(B)ring) /\
+                                                       (y:B) IN
+                                                       (ring_carrier:(B)ring->B->bool)
+                                                       (l:(B)ring) /\
+                                                       (g:B->C) (x:B) =
+                                                       (g:B->C) (y:B)
+                                                       ==> (x:B) =
+                                                           (y:B))
+                                              ==> (x:C) IN
+                                                  (ring_carrier:(C)ring->C->bool)
+                                                  (m:(C)ring) /\
+                                                  (x:C) IN
+                                                  (IMAGE:(B->C)->(B->bool)->C->bool)
+                                                  (g:B->C)
+                                                  ((A:num->B->bool)
+                                                  (n:num)) UNION
+                                                  (b:C->bool) [306]
+                                              proof
+                                                assume (x:C) IN
+                                                       (IMAGE:(B->C)->(B->bool)->C->bool)
+                                                       (g:B->C)
+                                                       ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                                        (f:A->B)
+                                                       ((ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring))) UNION
+                                                       (b:C->bool) [307];
+                                                assume ~((y:num->C)
+                                                         (n:num) IN
+                                                         (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                         (y:num->C)
+                                                         {(i:num) | 
+                                                         (i:num) <
+                                                         (n:num)}) [308];
+                                                assume (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)),
+                                                        (m:(C)ring))
+                                                       (I:C->C)
+                                                       ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                        (y:num->C)
+                                                       {(i:num) | 
+                                                       (i:num) <
+                                                       (n:num)}) [309];
+                                                assume (d:num->bool) SUBSET
+                                                       0..(nn:num) [310];
+                                                assume !(i:num) 
+                                                           (j:num).
+                                                           ((y:num->C)
+                                                            (i:num) =
+                                                            (y:num->C)
+                                                            (j:num)) =
+                                                           (i:num) =
+                                                           (j:num) [311];
+                                                assume !(i:num) 
+                                                           (j:num).
+                                                           ((y:num->C)
+                                                            (i:num) IN
+                                                            (B:num->C->bool)
+                                                            (j:num)) =
+                                                           ((i:num) <
+                                                            (j:num)) [312];
+                                                assume !(n:num).
+                                                           (y:num->C)
+                                                           (n:num) IN
+                                                           (B:num->C->bool)
+                                                           ((SUC:num->num)
+                                                           (n:num)) [313];
+                                                assume !(n:num).
+                                                           ~((y:num->C)
+                                                             (n:num) IN
+                                                             (B:num->C->bool)
+                                                             (n:num)) [314];
+                                                assume !(n:num).
+                                                           (y:num->C)
+                                                           (n:num) IN
+                                                           (ring_carrier:(C)ring->C->bool)
+                                                           (m:(C)ring) [315];
+                                                assume (matroid_finite_dimensional:(C)matroid->bool)
+                                                       ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                         ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                          ((g:B->C) o
+                                                           (f:A->B))
+                                                          ((ring_carrier:(A)ring->A->bool)
+                                                          (k:(A)ring)) UNION
+                                                          (b:C->bool)),
+                                                         (m:(C)ring))
+                                                       (I:C->C)) [316];
+                                                assume (field:(C)ring->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                       ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                        ((g:B->C) o
+                                                         (f:A->B))
+                                                        ((ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)) UNION
+                                                        (b:C->bool))) /\
+                                                       (field:(C)ring->bool)
+                                                       (m:(C)ring) /\
+                                                       ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                                        (I:C->C)
+                                                        ((ring_carrier:(C)ring->C->bool)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))) SUBSET
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        (m:(C)ring) /\
+                                                        (I:C->C)
+                                                        ((ring_0:(C)ring->C)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))) =
+                                                        (ring_0:(C)ring->C)
+                                                        (m:(C)ring) /\
+                                                        (I:C->C)
+                                                        ((ring_1:(C)ring->C)
+                                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                         (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)))) =
+                                                        (ring_1:(C)ring->C)
+                                                        (m:(C)ring) /\
+                                                        (!(x:C).
+                                                             (x:C) IN
+                                                             (ring_carrier:(C)ring->C->bool)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                               (f:A->B))
+                                                              ((ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                             ==> 
+                                                             (I:C->C)
+                                                             ((ring_neg:(C)ring->C->C)
+                                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                               (m:(C)ring)
+                                                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                               ((g:B->C) o
+                                                               (f:A->B))
+                                                               (
+                                                               (ring_carrier:(A)ring->A->bool)
+                                                               (k:(A)ring)) UNION
+                                                               (b:C->bool)))
+                                                             (x:C)) =
+                                                             (ring_neg:(C)ring->C->C)
+                                                             (m:(C)ring)
+                                                             ((I:C->C)
+                                                             (x:C))) /\
+                                                        (!(x:C) 
+                                                             (y:C).
+                                                             (x:C) IN
+                                                             (ring_carrier:(C)ring->C->bool)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                               (f:A->B))
+                                                              ((ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool))) /\
+                                                             (y:C) IN
+                                                             (ring_carrier:(C)ring->C->bool)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                               (f:A->B))
+                                                              ((ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                             ==> 
+                                                             (I:C->C)
+                                                             ((ring_add:(C)ring->C->C->C)
+                                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                               (m:(C)ring)
+                                                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                               ((g:B->C) o
+                                                               (f:A->B))
+                                                               (
+                                                               (ring_carrier:(A)ring->A->bool)
+                                                               (k:(A)ring)) UNION
+                                                               (b:C->bool)))
+                                                              (x:C)
+                                                             (y:C)) =
+                                                             (ring_add:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             ((I:C->C)
+                                                             (x:C))
+                                                             ((I:C->C)
+                                                             (y:C))) /\
+                                                        (!(x:C) 
+                                                             (y:C).
+                                                             (x:C) IN
+                                                             (ring_carrier:(C)ring->C->bool)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                               (f:A->B))
+                                                              ((ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool))) /\
+                                                             (y:C) IN
+                                                             (ring_carrier:(C)ring->C->bool)
+                                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                              (m:(C)ring)
+                                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                              ((g:B->C) o
+                                                               (f:A->B))
+                                                              ((ring_carrier:(A)ring->A->bool)
+                                                              (k:(A)ring)) UNION
+                                                              (b:C->bool)))
+                                                             ==> 
+                                                             (I:C->C)
+                                                             ((ring_mul:(C)ring->C->C->C)
+                                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                               (m:(C)ring)
+                                                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                               ((g:B->C) o
+                                                               (f:A->B))
+                                                               (
+                                                               (ring_carrier:(A)ring->A->bool)
+                                                               (k:(A)ring)) UNION
+                                                               (b:C->bool)))
+                                                              (x:C)
+                                                             (y:C)) =
+                                                             (ring_mul:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             ((I:C->C)
+                                                             (x:C))
+                                                             ((I:C->C)
+                                                             (y:C)))) /\
+                                                       (!(x:C) (y:C).
+                                                            (x:C) IN
+                                                            (ring_carrier:(C)ring->C->bool)
+                                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                             (m:(C)ring)
+                                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                             ((g:B->C) o
+                                                              (f:A->B))
+                                                             ((ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring)) UNION
+                                                             (b:C->bool))) /\
+                                                            (y:C) IN
+                                                            (ring_carrier:(C)ring->C->bool)
+                                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                             (m:(C)ring)
+                                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                             ((g:B->C) o
+                                                              (f:A->B))
+                                                             ((ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring)) UNION
+                                                             (b:C->bool))) /\
+                                                            (I:C->C)
+                                                            (x:C) =
+                                                            (I:C->C)
+                                                            (y:C)
+                                                            ==> 
+                                                            (x:C) =
+                                                            (y:C)) [317];
+                                                assume !(m:num) 
+                                                           (n:num).
+                                                           (m:num) <
+                                                           (n:num)
+                                                           ==> (B:num->C->bool)
+                                                               (m:num) PSUBSET
+                                                               (B:num->C->bool)
+                                                               (n:num) [318];
+                                                assume !(n:num).
+                                                           ((B:num->C->bool)
+                                                            (n:num) SUBSET
+                                                            (ring_carrier:(C)ring->C->bool)
+                                                            (m:(C)ring) /\
+                                                            (ring_0:(C)ring->C)
+                                                            (m:(C)ring) IN
+                                                            (B:num->C->bool)
+                                                            (n:num) /\
+                                                            (ring_1:(C)ring->C)
+                                                            (m:(C)ring) IN
+                                                            (B:num->C->bool)
+                                                            (n:num) /\
+                                                            (!(x:C).
+                                                               (x:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_neg:(C)ring->C->C)
+                                                               (m:(C)ring)
+                                                               (x:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num)) /\
+                                                            (!(x:C) 
+                                                               (y:C).
+                                                               (x:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num) /\
+                                                               (y:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_add:(C)ring->C->C->C)
+                                                               (m:(C)ring)
+                                                               (x:C)
+                                                               (y:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num)) /\
+                                                            (!(x:C) 
+                                                               (y:C).
+                                                               (x:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num) /\
+                                                               (y:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_mul:(C)ring->C->C->C)
+                                                               (m:(C)ring)
+                                                               (x:C)
+                                                               (y:C) IN
+                                                               (B:num->C->bool)
+                                                               (n:num))) /\
+                                                           (field:(C)ring->bool)
+                                                           ((subring_generated:(C)ring->(C->bool)->(C)ring)
+                                                            (m:(C)ring)
+                                                           ((B:num->C->bool)
+                                                           (n:num))) [319];
+                                                assume (\(n:num).
+                                                            (ring_carrier:(C)ring->C->bool)
+                                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                             (m:(C)ring)
+                                                            ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                                             (g:B->C)
+                                                             ((A:num->B->bool)
+                                                             (n:num)) UNION
+                                                             (b:C->bool)))) =
+                                                       (B:num->C->bool) [320];
+                                                assume !(m:num) 
+                                                           (n:num).
+                                                           (m:num) <
+                                                           (n:num)
+                                                           ==> (A:num->B->bool)
+                                                               (m:num) PSUBSET
+                                                               (A:num->B->bool)
+                                                               (n:num) [321];
+                                                assume !(n:num).
+                                                           (IMAGE:(A->B)->(A->bool)->B->bool)
+                                                           (f:A->B)
+                                                           ((ring_carrier:(A)ring->A->bool)
+                                                           (k:(A)ring)) SUBSET
+                                                           (A:num->B->bool)
+                                                           (n:num) [322];
+                                                assume !(n:num).
+                                                           ((A:num->B->bool)
+                                                            (n:num) SUBSET
+                                                            (ring_carrier:(B)ring->B->bool)
+                                                            (l:(B)ring) /\
+                                                            (ring_0:(B)ring->B)
+                                                            (l:(B)ring) IN
+                                                            (A:num->B->bool)
+                                                            (n:num) /\
+                                                            (ring_1:(B)ring->B)
+                                                            (l:(B)ring) IN
+                                                            (A:num->B->bool)
+                                                            (n:num) /\
+                                                            (!(x:B).
+                                                               (x:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_neg:(B)ring->B->B)
+                                                               (l:(B)ring)
+                                                               (x:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num)) /\
+                                                            (!(x:B) 
+                                                               (y:B).
+                                                               (x:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num) /\
+                                                               (y:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_add:(B)ring->B->B->B)
+                                                               (l:(B)ring)
+                                                               (x:B)
+                                                               (y:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num)) /\
+                                                            (!(x:B) 
+                                                               (y:B).
+                                                               (x:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num) /\
+                                                               (y:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num)
+                                                               ==> 
+                                                               (ring_mul:(B)ring->B->B->B)
+                                                               (l:(B)ring)
+                                                               (x:B)
+                                                               (y:B) IN
+                                                               (A:num->B->bool)
+                                                               (n:num))) /\
+                                                           (field:(B)ring->bool)
+                                                           ((subring_generated:(B)ring->(B->bool)->(B)ring)
+                                                            (l:(B)ring)
+                                                           ((A:num->B->bool)
+                                                           (n:num))) [323];
+                                                assume (field:(C)ring->bool)
+                                                       (m:(C)ring) [324];
+                                                assume (field:(B)ring->bool)
+                                                       (l:(B)ring) [325];
+                                                assume (field:(A)ring->bool)
+                                                       (k:(A)ring) [326];
+                                                assume (field:(A)ring->bool)
+                                                       (k:(A)ring) /\
+                                                       (field:(B)ring->bool)
+                                                       (l:(B)ring) /\
+                                                       ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                                        (f:A->B)
+                                                        ((ring_carrier:(A)ring->A->bool)
+                                                        (k:(A)ring)) SUBSET
+                                                        (ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring) /\
+                                                        (f:A->B)
+                                                        ((ring_0:(A)ring->A)
+                                                        (k:(A)ring)) =
+                                                        (ring_0:(B)ring->B)
+                                                        (l:(B)ring) /\
+                                                        (f:A->B)
+                                                        ((ring_1:(A)ring->A)
+                                                        (k:(A)ring)) =
+                                                        (ring_1:(B)ring->B)
+                                                        (l:(B)ring) /\
+                                                        (!(x:A).
+                                                             (x:A) IN
+                                                             (ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring)
+                                                             ==> 
+                                                             (f:A->B)
+                                                             ((ring_neg:(A)ring->A->A)
+                                                              (k:(A)ring)
+                                                             (x:A)) =
+                                                             (ring_neg:(B)ring->B->B)
+                                                             (l:(B)ring)
+                                                             ((f:A->B)
+                                                             (x:A))) /\
+                                                        (!(x:A) 
+                                                             (y:A).
+                                                             (x:A) IN
+                                                             (ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring) /\
+                                                             (y:A) IN
+                                                             (ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring)
+                                                             ==> 
+                                                             (f:A->B)
+                                                             ((ring_add:(A)ring->A->A->A)
+                                                              (k:(A)ring)
+                                                              (x:A)
+                                                             (y:A)) =
+                                                             (ring_add:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             ((f:A->B)
+                                                             (x:A))
+                                                             ((f:A->B)
+                                                             (y:A))) /\
+                                                        (!(x:A) 
+                                                             (y:A).
+                                                             (x:A) IN
+                                                             (ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring) /\
+                                                             (y:A) IN
+                                                             (ring_carrier:(A)ring->A->bool)
+                                                             (k:(A)ring)
+                                                             ==> 
+                                                             (f:A->B)
+                                                             ((ring_mul:(A)ring->A->A->A)
+                                                              (k:(A)ring)
+                                                              (x:A)
+                                                             (y:A)) =
+                                                             (ring_mul:(B)ring->B->B->B)
+                                                             (l:(B)ring)
+                                                             ((f:A->B)
+                                                             (x:A))
+                                                             ((f:A->B)
+                                                             (y:A)))) /\
+                                                       (!(x:A) (y:A).
+                                                            (x:A) IN
+                                                            (ring_carrier:(A)ring->A->bool)
+                                                            (k:(A)ring) /\
+                                                            (y:A) IN
+                                                            (ring_carrier:(A)ring->A->bool)
+                                                            (k:(A)ring) /\
+                                                            (f:A->B)
+                                                            (x:A) =
+                                                            (f:A->B)
+                                                            (y:A)
+                                                            ==> 
+                                                            (x:A) =
+                                                            (y:A)) [327];
+                                                assume (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+                                                       ((l:(B)ring),
+                                                        (m:(C)ring))
+                                                       (g:B->C)
+                                                       (b:C->bool) [328];
+                                                assume (b:C->bool) SUBSET
+                                                       (ring_carrier:(C)ring->C->bool)
+                                                       (m:(C)ring) [329];
+                                                assume (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+                                                       ((k:(A)ring),
+                                                        (m:(C)ring))
+                                                       ((g:B->C) o
+                                                        (f:A->B))
+                                                       (b:C->bool) [330];
+                                                assume (finitely_generated_extension:(A)ring#(C)ring->(A->C)->bool)
+                                                       ((k:(A)ring),
+                                                        (m:(C)ring))
+                                                       ((g:B->C) o
+                                                        (f:A->B)) [331];
+                                                assume (field:(B)ring->bool)
+                                                       (l:(B)ring) /\
+                                                       (field:(C)ring->bool)
+                                                       (m:(C)ring) /\
+                                                       ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                                        (g:B->C)
+                                                        ((ring_carrier:(B)ring->B->bool)
+                                                        (l:(B)ring)) SUBSET
+                                                        (ring_carrier:(C)ring->C->bool)
+                                                        (m:(C)ring) /\
+                                                        (g:B->C)
+                                                        ((ring_0:(B)ring->B)
+                                                        (l:(B)ring)) =
+                                                        (ring_0:(C)ring->C)
+                                                        (m:(C)ring) /\
+                                                        (g:B->C)
+                                                        ((ring_1:(B)ring->B)
+                                                        (l:(B)ring)) =
+                                                        (ring_1:(C)ring->C)
+                                                        (m:(C)ring) /\
+                                                        (!(x:B).
+                                                             (x:B) IN
+                                                             (ring_carrier:(B)ring->B->bool)
+                                                             (l:(B)ring)
+                                                             ==> 
+                                                             (g:B->C)
+                                                             ((ring_neg:(B)ring->B->B)
+                                                              (l:(B)ring)
+                                                             (x:B)) =
+                                                             (ring_neg:(C)ring->C->C)
+                                                             (m:(C)ring)
+                                                             ((g:B->C)
+                                                             (x:B))) /\
+                                                        (!(x:B) 
+                                                             (y:B).
+                                                             (x:B) IN
+                                                             (ring_carrier:(B)ring->B->bool)
+                                                             (l:(B)ring) /\
+                                                             (y:B) IN
+                                                             (ring_carrier:(B)ring->B->bool)
+                                                             (l:(B)ring)
+                                                             ==> 
+                                                             (g:B->C)
+                                                             ((ring_add:(B)ring->B->B->B)
+                                                              (l:(B)ring)
+                                                              (x:B)
+                                                             (y:B)) =
+                                                             (ring_add:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             ((g:B->C)
+                                                             (x:B))
+                                                             ((g:B->C)
+                                                             (y:B))) /\
+                                                        (!(x:B) 
+                                                             (y:B).
+                                                             (x:B) IN
+                                                             (ring_carrier:(B)ring->B->bool)
+                                                             (l:(B)ring) /\
+                                                             (y:B) IN
+                                                             (ring_carrier:(B)ring->B->bool)
+                                                             (l:(B)ring)
+                                                             ==> 
+                                                             (g:B->C)
+                                                             ((ring_mul:(B)ring->B->B->B)
+                                                              (l:(B)ring)
+                                                              (x:B)
+                                                             (y:B)) =
+                                                             (ring_mul:(C)ring->C->C->C)
+                                                             (m:(C)ring)
+                                                             ((g:B->C)
+                                                             (x:B))
+                                                             ((g:B->C)
+                                                             (y:B)))) /\
+                                                       (!(x:B) (y:B).
+                                                            (x:B) IN
+                                                            (ring_carrier:(B)ring->B->bool)
+                                                            (l:(B)ring) /\
+                                                            (y:B) IN
+                                                            (ring_carrier:(B)ring->B->bool)
+                                                            (l:(B)ring) /\
+                                                            (g:B->C)
+                                                            (x:B) =
+                                                            (g:B->C)
+                                                            (y:B)
+                                                            ==> 
+                                                            (x:B) =
+                                                            (y:B)) [332];
+                                              qed
+                                                by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,332,331,330,329,328,327,326,325,324,323,322,321,320,319,318,317,316,315,314,313,312,311,310,309,308,307;
+                                              (x:C) IN
+                                              (ring_carrier:(C)ring->C->bool)
+                                              (m:(C)ring) /\
+                                              (x:C) IN
+                                              (IMAGE:(B->C)->(B->bool)->C->bool)
+                                              (g:B->C)
+                                              ((A:num->B->bool)
+                                              (n:num)) UNION
+                                              (b:C->bool) [333]
+                                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (RULE_ASSUM_TAC
+  (REWRITE_RULE
+     [field_extension;
+     ring_monomorphism;
+     ring_homomorphism;
+     subfield_of;
+     subring_of])),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,305,306;
+                                            qed
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,305,333;
+                                            (IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool) SUBSET
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(B->C)->(B->bool)->C->bool)
+                                             (g:B->C)
+                                             ((A:num->B->bool) (n:num)) UNION
+                                             (b:C->bool))) [334]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SUBSET; IMAGE_o]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,304;
+                                            (IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool) SUBSET
+                                            (B:num->C->bool) (n:num) [335]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXPAND_TAC "B"),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,334;
+                                            (IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool) SUBSET
+                                            (B:num->C->bool) (n:num) /\
+                                            (B:num->C->bool) (n:num) subfield_of
+                                            (m:(C)ring) [336]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,335;
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool))) SUBSET
+                                            (B:num->C->bool) (n:num) [337]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,336;
+                                            (IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                            {(i:num) | (i:num) <
+                                                       (n:num)} SUBSET
+                                            (B:num->C->bool) (n:num) [338]
+                                              by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ASM SET_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303;
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool))) SUBSET
+                                            (B:num->C->bool) (n:num) /\
+                                            (IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                            {(i:num) | (i:num) <
+                                                       (n:num)} SUBSET
+                                            (B:num->C->bool) (n:num) [339]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,337,338;
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool))) UNION
+                                            (IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                            {(i:num) | (i:num) <
+                                                       (n:num)} SUBSET
+                                            (B:num->C->bool) (n:num) [340]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [UNION_SUBSET]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,339;
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool))) UNION
+                                            (IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                            {(i:num) | (i:num) <
+                                                       (n:num)} SUBSET
+                                            (B:num->C->bool) (n:num) /\
+                                            (B:num->C->bool) (n:num) subfield_of
+                                            (m:(C)ring) [341]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,340;
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((ring_carrier:(C)ring->C->bool)
+                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool))) UNION
+                                             (IMAGE:(num->C)->(num->bool)->C->bool)
+                                             (y:num->C)
+                                             {(i:num) | (i:num) <
+                                                        (n:num)})) SUBSET
+                                            (B:num->C->bool) (n:num) [342]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC SUBFIELD_GENERATED_MINIMAL),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,341;
+                                            ((ring_carrier:(C)ring->C->bool)
+                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                               ((g:B->C) o (f:A->B))
+                                               ((ring_carrier:(A)ring->A->bool)
+                                               (k:(A)ring)) UNION
+                                               (b:C->bool))) UNION
+                                              (IMAGE:(num->C)->(num->bool)->C->bool)
+                                              (y:num->C)
+                                              {(i:num) | (i:num) <
+                                                         (n:num)})) SUBSET
+                                             (B:num->C->bool) (n:num)
+                                             ==> (y:num->C) (n:num) IN
+                                                 (B:num->C->bool)
+                                                 (n:num))
+                                            ==> (F:bool) [343]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [NOT_LT]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,342;
+                                            ~((y:num->C) (n:num) IN
+                                              (ring_carrier:(C)ring->C->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                              ((ring_carrier:(C)ring->C->bool)
+                                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                (m:(C)ring)
+                                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                ((g:B->C) o (f:A->B))
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring)) UNION
+                                                (b:C->bool))) UNION
+                                               (IMAGE:(num->C)->(num->bool)->C->bool)
+                                               (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (n:num)}))) [344]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) ((o) MP_TAC (SPEC (parse_term "(B:num->C->bool) n")))
+     (MATCH_MP (SET_RULE (parse_term "x IN s ==> !t. s SUBSET t ==> x IN t"))))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,343;
+                                            (y:num->C) (n:num) IN
+                                            (ring_carrier:(C)ring->C->bool)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                            ((IMAGE:(C->C)->(C->bool)->C->bool)
+                                             (I:C->C)
+                                             ((ring_carrier:(C)ring->C->bool)
+                                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                              (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool)))) UNION
+                                             (IMAGE:(num->C)->(num->bool)->C->bool)
+                                             (y:num->C)
+                                             {(i:num) | (i:num) <
+                                                        (n:num)}))
+                                            ==> (F:bool) [345]
+                                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IMAGE_I]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,344;
+                                          qed
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN
+  ((o) MP_TAC
+     (MATCH_MP (REWRITE_RULE [SUBSET] RING_SPAN_SUBSET_SUBFIELD_GENERATED)))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,303,345;
+                                          if (y:num->C) (n:num) IN
+                                             (IMAGE:(num->C)->(num->bool)->C->bool)
+                                             (y:num->C)
+                                             {(i:num) | (i:num) <
+                                                        (n:num)}
+                                           then (T:bool)
+                                           else ~((y:num->C) (n:num) IN
+                                                 (ring_span:(C)ring#(C)ring->(C->C)->(C->bool)->C->bool)
+                                                 ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                  (m:(C)ring)
+                                                  ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                   ((g:B->C) o
+                                                    (f:A->B))
+                                                   ((ring_carrier:(A)ring->A->bool)
+                                                   (k:(A)ring)) UNION
+                                                   (b:C->bool)),
+                                                  (m:(C)ring))
+                                                 (I:C->C)
+                                                 ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                  (y:num->C)
+                                                 {(i:num) | (i:num) <
+                                                            (n:num)})) [346]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (COND_CASES_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,302;
+                                          (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool)),
+                                           (m:(C)ring))
+                                          (I:C->C)
+                                          ((y:num->C) (n:num) INSERT
+                                           (IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                           {(i:num) | (i:num) < (n:num)}) =
+                                          (if (y:num->C) (n:num) IN
+                                              (IMAGE:(num->C)->(num->bool)->C->bool)
+                                              (y:num->C)
+                                              {(i:num) | (i:num) <
+                                                         (n:num)}
+                                           then (T:bool)
+                                           else ~((y:num->C) (n:num) IN
+                                                  (ring_span:(C)ring#(C)ring->(C->C)->(C->bool)->C->bool)
+                                                  ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                   (m:(C)ring)
+                                                   ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                    ((g:B->C) o
+                                                     (f:A->B))
+                                                    ((ring_carrier:(A)ring->A->bool)
+                                                    (k:(A)ring)) UNION
+                                                    (b:C->bool)),
+                                                   (m:(C)ring))
+                                                  (I:C->C)
+                                                  ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                   (y:num->C)
+                                                  {(i:num) | (i:num) <
+                                                             (n:num)})))
+                                          ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                ((g:B->C) o (f:A->B))
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring)) UNION
+                                                (b:C->bool)),
+                                               (m:(C)ring))
+                                              (I:C->C)
+                                              ((y:num->C) (n:num) INSERT
+                                               (IMAGE:(num->C)->(num->bool)->C->bool)
+                                               (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (n:num)}) [347]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN SUBST1_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,346;
+                                          ((field:(C)ring->bool)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool))) /\
+                                           (ring_homomorphism:(C)ring#(C)ring->(C->C)->bool)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                           (I:C->C) /\
+                                           (IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                           {(i:num) | (i:num) < (n:num)} SUBSET
+                                           (ring_carrier:(C)ring->C->bool)
+                                           (m:(C)ring)
+                                           ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                (m:(C)ring)
+                                                ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                 ((g:B->C) o (f:A->B))
+                                                 ((ring_carrier:(A)ring->A->bool)
+                                                 (k:(A)ring)) UNION
+                                                 (b:C->bool)),
+                                                (m:(C)ring))
+                                               (I:C->C)
+                                               ((y:num->C) (n:num) INSERT
+                                                (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                (y:num->C)
+                                                {(i:num) | (i:num) <
+                                                           (n:num)}) =
+                                               (if (y:num->C) (n:num) IN
+                                                   (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                   (y:num->C)
+                                                   {(i:num) | (i:num) <
+                                                              (n:num)}
+                                                then (T:bool)
+                                                else ~((y:num->C)
+                                                       (n:num) IN
+                                                       (ring_span:(C)ring#(C)ring->(C->C)->(C->bool)->C->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)),
+                                                        (m:(C)ring))
+                                                       (I:C->C)
+                                                       ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                        (y:num->C)
+                                                       {(i:num) | 
+                                                       (i:num) <
+                                                       (n:num)}))))
+                                          ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                ((g:B->C) o (f:A->B))
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring)) UNION
+                                                (b:C->bool)),
+                                               (m:(C)ring))
+                                              (I:C->C)
+                                              ((y:num->C) (n:num) INSERT
+                                               (IMAGE:(num->C)->(num->bool)->C->bool)
+                                               (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (n:num)}) [348]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (ANTS_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,301,347;
+                                          ((field:(C)ring->bool)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool))) /\
+                                           (ring_homomorphism:(C)ring#(C)ring->(C->C)->bool)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                           (I:C->C) /\
+                                           (IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                           {(i:num) | (i:num) < (n:num)} SUBSET
+                                           (ring_carrier:(C)ring->C->bool)
+                                           (m:(C)ring) /\
+                                           (y:num->C) (n:num) IN
+                                           (ring_carrier:(C)ring->C->bool)
+                                           (m:(C)ring)
+                                           ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                (m:(C)ring)
+                                                ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                 ((g:B->C) o (f:A->B))
+                                                 ((ring_carrier:(A)ring->A->bool)
+                                                 (k:(A)ring)) UNION
+                                                 (b:C->bool)),
+                                                (m:(C)ring))
+                                               (I:C->C)
+                                               ((y:num->C) (n:num) INSERT
+                                                (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                (y:num->C)
+                                                {(i:num) | (i:num) <
+                                                           (n:num)}) =
+                                               (if (y:num->C) (n:num) IN
+                                                   (IMAGE:(num->C)->(num->bool)->C->bool)
+                                                   (y:num->C)
+                                                   {(i:num) | (i:num) <
+                                                              (n:num)}
+                                                then (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                      (m:(C)ring)
+                                                      ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                       ((g:B->C) o
+                                                        (f:A->B))
+                                                       ((ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring)) UNION
+                                                       (b:C->bool)),
+                                                      (m:(C)ring))
+                                                     (I:C->C)
+                                                     ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                      (y:num->C)
+                                                     {(i:num) | 
+                                                     (i:num) <
+                                                     (n:num)})
+                                                else (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                      (m:(C)ring)
+                                                      ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                       ((g:B->C) o
+                                                        (f:A->B))
+                                                       ((ring_carrier:(A)ring->A->bool)
+                                                       (k:(A)ring)) UNION
+                                                       (b:C->bool)),
+                                                      (m:(C)ring))
+                                                     (I:C->C)
+                                                     ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                      (y:num->C)
+                                                     {(i:num) | 
+                                                     (i:num) <
+                                                     (n:num)}) /\
+                                                     ~((y:num->C)
+                                                       (n:num) IN
+                                                       (ring_span:(C)ring#(C)ring->(C->C)->(C->bool)->C->bool)
+                                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                        (m:(C)ring)
+                                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                         ((g:B->C) o
+                                                          (f:A->B))
+                                                         ((ring_carrier:(A)ring->A->bool)
+                                                         (k:(A)ring)) UNION
+                                                         (b:C->bool)),
+                                                        (m:(C)ring))
+                                                       (I:C->C)
+                                                       ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                        (y:num->C)
+                                                       {(i:num) | 
+                                                       (i:num) <
+                                                       (n:num)}))))
+                                          ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                              ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                               (m:(C)ring)
+                                               ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                ((g:B->C) o (f:A->B))
+                                                ((ring_carrier:(A)ring->A->bool)
+                                                (k:(A)ring)) UNION
+                                                (b:C->bool)),
+                                               (m:(C)ring))
+                                              (I:C->C)
+                                              ((y:num->C) (n:num) INSERT
+                                               (IMAGE:(num->C)->(num->bool)->C->bool)
+                                               (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (n:num)}) [349]
+                                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC []),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,348;
+                                        qed
+                                          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (W
+  ((o) ((o) MP_TAC (PART_MATCH ((o) lhand rand) RING_INDEPENDENT_INSERT)) snd)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,299,349;
+                                      qed
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,298;
+                                      (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                      ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                       (m:(C)ring)
+                                       ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                        ((g:B->C) o (f:A->B))
+                                        ((ring_carrier:(A)ring->A->bool)
+                                        (k:(A)ring)) UNION
+                                        (b:C->bool)),
+                                       (m:(C)ring))
+                                      (I:C->C)
+                                      ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                       (y:num->C)
+                                      {(i:num) | (i:num) < 0}) /\
+                                      (!(n:num).
+                                           (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                           (I:C->C)
+                                           ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                           {(i:num) | (i:num) < (n:num)})
+                                           ==> (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                               ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                                (m:(C)ring)
+                                                ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                                 ((g:B->C) o (f:A->B))
+                                                 ((ring_carrier:(A)ring->A->bool)
+                                                 (k:(A)ring)) UNION
+                                                 (b:C->bool)),
+                                                (m:(C)ring))
+                                               (I:C->C)
+                                               ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                                (y:num->C)
+                                               {(i:num) | (i:num) <
+                                                          (SUC:num->num)
+                                                          (n:num)})) [350]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [NUMSEG_CLAUSES_LT; IMAGE_CLAUSES; RING_INDEPENDENT_EMPTY]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,297;
+                                      !(n:num).
+                                          (ring_independent:(C)ring#(C)ring->(C->C)->(C->bool)->bool)
+                                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                           (m:(C)ring)
+                                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                            ((g:B->C) o (f:A->B))
+                                            ((ring_carrier:(A)ring->A->bool)
+                                            (k:(A)ring)) UNION
+                                            (b:C->bool)),
+                                           (m:(C)ring))
+                                          (I:C->C)
+                                          ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                          {(i:num) | (i:num) < (n:num)}) [351]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC num_INDUCTION),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,350;
+                                      !(n:num).
+                                          (matroid_independent:(C)matroid->(C->bool)->bool)
+                                          ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                          (I:C->C))
+                                          ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                          {(i:num) | (i:num) < (n:num)}) [352]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [RING_MATROID_INDEPENDENT;
+  FIELD_SUBFIELD_GENERATED;
+  FIELD_EXTENSION_IMP_HOMOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,351;
+                                      (matroid_independent:(C)matroid->(C->bool)->bool)
+                                      ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                         ((g:B->C) o (f:A->B))
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) UNION
+                                         (b:C->bool)),
+                                        (m:(C)ring))
+                                      (I:C->C))
+                                      ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                       (y:num->C)
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)}) [353]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (SPEC_TAC ((parse_term "SUC nn"), (parse_term "n:num"))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,352;
+                                      !(x:num).
+                                          0 <= (x:num) /\
+                                          (x:num) <= (nn:num)
+                                          ==> (x:num) <
+                                              (SUC:num->num) (nn:num) [354]
+                                        by MIZ3_HOL_CONTEXT [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] (ARITH_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293;
+                                      0..(nn:num) SUBSET
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)} [355]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [IN_NUMSEG; IN_ELIM_THM; SUBSET]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,354;
+                                      (d:num->bool) SUBSET
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)} [356]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_X_ASSUM
+  ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS)))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,355;
+                                      (IMAGE:(num->C)->(num->bool)->C->bool)
+                                      (y:num->C)
+                                      (d:num->bool) SUBSET
+                                      (IMAGE:(num->C)->(num->bool)->C->bool)
+                                      (y:num->C)
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)} [357]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC IMAGE_SUBSET),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,356;
+                                      (matroid_independent:(C)matroid->(C->bool)->bool)
+                                      ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                       ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                        (m:(C)ring)
+                                        ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                         ((g:B->C) o (f:A->B))
+                                         ((ring_carrier:(A)ring->A->bool)
+                                         (k:(A)ring)) UNION
+                                         (b:C->bool)),
+                                        (m:(C)ring))
+                                      (I:C->C))
+                                      ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                       (y:num->C)
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)}) /\
+                                      (IMAGE:(num->C)->(num->bool)->C->bool)
+                                      (y:num->C)
+                                      (d:num->bool) SUBSET
+                                      (IMAGE:(num->C)->(num->bool)->C->bool)
+                                      (y:num->C)
+                                      {(i:num) | (i:num) <
+                                                 (SUC:num->num)
+                                                 (nn:num)} [358]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (CONJ_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,353,357;
+                                      ?(t:C->bool).
+                                          (matroid_independent:(C)matroid->(C->bool)->bool)
+                                          ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                          (I:C->C))
+                                          (t:C->bool) /\
+                                          (IMAGE:(num->C)->(num->bool)->C->bool)
+                                          (y:num->C)
+                                          (d:num->bool) SUBSET
+                                          (t:C->bool) [359]
+                                        by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (EXISTS_TAC (parse_term "IMAGE (y:num->C) {i | i < SUC nn}")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,358;
+                                    qed
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (MATCH_MP_TAC MATROID_INDEPENDENT_MONO),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,296,359;
+                                    (?(n:num).
+                                         (d:num->bool) SUBSET
+                                         0..(n:num))
+                                    ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                        ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                          ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                           ((g:B->C) o (f:A->B))
+                                           ((ring_carrier:(A)ring->A->bool)
+                                           (k:(A)ring)) UNION
+                                           (b:C->bool)),
+                                          (m:(C)ring))
+                                        (I:C->C))
+                                        ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                         (y:num->C)
+                                        (d:num->bool)) [360]
+                                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "nn:num"))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,295;
+                                  qed
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_SUBSET_NUMSEG]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,360;
+                                  !(t:num->bool).
+                                      (FINITE:(num->bool)->bool)
+                                      (t:num->bool)
+                                      ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                          ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                           ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                            (m:(C)ring)
+                                            ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                             ((g:B->C) o (f:A->B))
+                                             ((ring_carrier:(A)ring->A->bool)
+                                             (k:(A)ring)) UNION
+                                             (b:C->bool)),
+                                            (m:(C)ring))
+                                          (I:C->C))
+                                          ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                           (y:num->C)
+                                          (t:num->bool)) [361]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (X_GEN_TAC (parse_term "d:num->bool")),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,294;
+                                  (IMAGE:(num->C)->(num->bool)->C->bool)
+                                  (y:num->C)
+                                  (:num) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) /\
+                                  (!(t:num->bool).
+                                       (FINITE:(num->bool)->bool)
+                                       (t:num->bool)
+                                       ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                           ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool)),
+                                             (m:(C)ring))
+                                           (I:C->C))
+                                           ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                            (y:num->C)
+                                           (t:num->bool))) [362]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [SUBSET; FORALL_IN_IMAGE]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,361;
+                                  (IMAGE:(num->C)->(num->bool)->C->bool)
+                                  (y:num->C)
+                                  (:num) SUBSET
+                                  (ring_carrier:(C)ring->C->bool)
+                                  (m:(C)ring) /\
+                                  (!(t:C->bool).
+                                       (FINITE:(C->bool)->bool)
+                                       (t:C->bool) /\
+                                       (t:C->bool) SUBSET
+                                       (IMAGE:(num->C)->(num->bool)->C->bool)
+                                       (y:num->C)
+                                       (:num)
+                                       ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                           ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool)),
+                                             (m:(C)ring))
+                                           (I:C->C))
+                                           (t:C->bool)) [363]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FORALL_FINITE_SUBSET_IMAGE; SUBSET_UNIV]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,362;
+                                  (IMAGE:(num->C)->(num->bool)->C->bool)
+                                  (y:num->C)
+                                  (:num) SUBSET
+                                  (matroid_set:(C)matroid->C->bool)
+                                  ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                     ((g:B->C) o (f:A->B))
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) UNION
+                                     (b:C->bool)),
+                                    (m:(C)ring))
+                                  (I:C->C)) /\
+                                  (!(t:C->bool).
+                                       (FINITE:(C->bool)->bool)
+                                       (t:C->bool) /\
+                                       (t:C->bool) SUBSET
+                                       (IMAGE:(num->C)->(num->bool)->C->bool)
+                                       (y:num->C)
+                                       (:num)
+                                       ==> (matroid_independent:(C)matroid->(C->bool)->bool)
+                                           ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                             (m:(C)ring)
+                                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                              ((g:B->C) o (f:A->B))
+                                              ((ring_carrier:(A)ring->A->bool)
+                                              (k:(A)ring)) UNION
+                                              (b:C->bool)),
+                                             (m:(C)ring))
+                                           (I:C->C))
+                                           (t:C->bool)) [364]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC
+  [RING_MATROID; FIELD_SUBFIELD_GENERATED; FIELD_EXTENSION_IMP_HOMOMORPHISM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,363;
+                                  (matroid_independent:(C)matroid->(C->bool)->bool)
+                                  ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                   ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                    (m:(C)ring)
+                                    ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                     ((g:B->C) o (f:A->B))
+                                     ((ring_carrier:(A)ring->A->bool)
+                                     (k:(A)ring)) UNION
+                                     (b:C->bool)),
+                                    (m:(C)ring))
+                                  (I:C->C))
+                                  ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                   (y:num->C)
+                                  (:num)) [365]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ONCE_REWRITE_TAC [MATROID_INDEPENDENT_FINITARY]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,364;
+                                  ~((matroid_independent:(C)matroid->(C->bool)->bool)
+                                    ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                     ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                      (m:(C)ring)
+                                      ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                       ((g:B->C) o (f:A->B))
+                                       ((ring_carrier:(A)ring->A->bool)
+                                       (k:(A)ring)) UNION
+                                       (b:C->bool)),
+                                      (m:(C)ring))
+                                    (I:C->C))
+                                    ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                     (y:num->C)
+                                    (:num))
+                                    ==> (FINITE:(num->bool)->bool)
+                                        (:num) /\
+                                        (CARD:(C->bool)->num)
+                                        ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                         (y:num->C)
+                                        (:num)) <=
+                                        (matroid_dimension:(C)matroid->num)
+                                        ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                         ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                          (m:(C)ring)
+                                          ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                           ((g:B->C) o (f:A->B))
+                                           ((ring_carrier:(A)ring->A->bool)
+                                           (k:(A)ring)) UNION
+                                           (b:C->bool)),
+                                          (m:(C)ring))
+                                        (I:C->C))) [366]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [REWRITE_RULE [INFINITE] num_INFINITE]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,365;
+                                  ((matroid_independent:(C)matroid->(C->bool)->bool)
+                                   ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                    ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                     (m:(C)ring)
+                                     ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                      ((g:B->C) o (f:A->B))
+                                      ((ring_carrier:(A)ring->A->bool)
+                                      (k:(A)ring)) UNION
+                                      (b:C->bool)),
+                                     (m:(C)ring))
+                                   (I:C->C))
+                                   ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                    (y:num->C)
+                                   (:num))
+                                   ==> (FINITE:(C->bool)->bool)
+                                       ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                        (y:num->C)
+                                       (:num)) /\
+                                       (CARD:(C->bool)->num)
+                                       ((IMAGE:(num->C)->(num->bool)->C->bool)
+                                        (y:num->C)
+                                       (:num)) <=
+                                       (matroid_dimension:(C)matroid->num)
+                                       ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                                        ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                                         (m:(C)ring)
+                                         ((IMAGE:(A->C)->(A->bool)->C->bool)
+                                          ((g:B->C) o (f:A->B))
+                                          ((ring_carrier:(A)ring->A->bool)
+                                          (k:(A)ring)) UNION
+                                          (b:C->bool)),
+                                         (m:(C)ring))
+                                       (I:C->C)))
+                                  ==> (F:bool) [367]
+                                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [FINITE_IMAGE_INJ_EQ]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,366;
+                                qed
+                                  by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (SPEC (parse_term "IMAGE (y:num->C) (:num)")))
+     (MATCH_MP (REWRITE_RULE [IMP_CONJ] MATROID_DIMENSION_GE_FINITE_CARD)))),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,293,367;
+                              qed
+                                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!i j. (y:num->C) i = y j <=> i = j") ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,289,291,292;
+                            qed
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!i j. (y:num->C) i IN B j <=> i < j") ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,286,285,284,287,288;
+                            ~(?(y:num->C).
+                                  (!(n:num).
+                                       (y:num->C) (n:num) IN
+                                       (ring_carrier:(C)ring->C->bool)
+                                       (m:(C)ring)) /\
+                                  (!(n:num).
+                                       ~((y:num->C) (n:num) IN
+                                         (B:num->C->bool) (n:num))) /\
+                                  (!(n:num).
+                                       (y:num->C) (n:num) IN
+                                       (B:num->C->bool)
+                                       ((SUC:num->num) (n:num)))) [368]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:num->C") STRIP_ASSUME_TAC)),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,283;
+                            (!(n:num).
+                                 ?(y:C).
+                                     (y:C) IN
+                                     (ring_carrier:(C)ring->C->bool)
+                                     (m:(C)ring) /\
+                                     ~((y:C) IN
+                                       (B:num->C->bool) (n:num)) /\
+                                     (y:C) IN
+                                     (B:num->C->bool)
+                                     ((SUC:num->num) (n:num)))
+                            ==> (F:bool) [369]
+                              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [SKOLEM_THM; FORALL_AND_THM]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,368;
+                          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "!n. ?y:C. y IN ring_carrier m /\\ ~(y IN B n) /\\ y IN B(SUC n)")
+  MP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,272,271,282,369;
+                          ~((field_extension:(C)ring#(C)ring->(C->C)->bool)
+                            ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                             (m:(C)ring)
+                             ((IMAGE:(A->C)->(A->bool)->C->bool)
+                              ((g:B->C) o (f:A->B))
+                              ((ring_carrier:(A)ring->A->bool)
+                              (k:(A)ring)) UNION
+                              (b:C->bool)),
+                             (m:(C)ring))
+                            (I:C->C) /\
+                            (matroid_finite_dimensional:(C)matroid->bool)
+                            ((ring_matroid:(C)ring#(C)ring->(C->C)->(C)matroid)
+                             ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                              (m:(C)ring)
+                              ((IMAGE:(A->C)->(A->bool)->C->bool)
+                               ((g:B->C) o (f:A->B))
+                               ((ring_carrier:(A)ring->A->bool)
+                               (k:(A)ring)) UNION
+                               (b:C->bool)),
+                              (m:(C)ring))
+                            (I:C->C))) [370]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,270;
+                          (finite_extension:(C)ring#(C)ring->(C->C)->bool)
+                          ((subfield_generated:(C)ring->(C->bool)->(C)ring)
+                           (m:(C)ring)
+                           ((IMAGE:(A->C)->(A->bool)->C->bool)
+                            ((g:B->C) o (f:A->B))
+                            ((ring_carrier:(A)ring->A->bool)
+                            (k:(A)ring)) UNION
+                            (b:C->bool)),
+                           (m:(C)ring))
+                          (I:C->C)
+                          ==> (F:bool) [371]
+                            by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC [FINITE_EXTENSION_RING_MATROID]),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,370;
+                        qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "finite_extension\n        (subfield_generated m\n           (IMAGE ((g:B->C) o (f:A->B)) (ring_carrier k) UNION b),m) I")
+  MP_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,224,269,371;
+                      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!m n. m < n ==> (B:num->C->bool) m PSUBSET B n")
+  ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,59,222,223;
+                    qed
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN (parse_term "!n. (B:num->C->bool) n subfield_of m") ASSUME_TAC),5,4,3,7,9,11,13,18,17,16,53,52,51,55,57,58;
+                    (F:bool) [372]
+                      by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "B = \\n:num. ring_carrier(subfield_generated m\n                   (IMAGE (g:B->C) (A n) UNION b))")),5,4,3,7,9,11,13,18,17,16,53,52,51,54;
+                  qed
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REPEAT
+  (FIRST_X_ASSUM
+     ((o) ((o) (K ALL_TAC) (check (free_in (parse_term "y:num->B")))) concl))),5,4,3,7,9,11,13,18,17,16,21,24,53,52,51,372;
+                  (!(n:num).
+                       (A:num->B->bool) (n:num) subfield_of (l:(B)ring)) /\
+                  (!(n:num).
+                       (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                       ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) SUBSET
+                       (A:num->B->bool) (n:num)) /\
+                  (!(m:num) (n:num).
+                       (m:num) < (n:num)
+                       ==> (A:num->B->bool) (m:num) PSUBSET
+                           (A:num->B->bool) (n:num))
+                  ==> (F:bool) [373]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (STRIP_TAC),5,4,3,7,9,11,13,18,17,16,21,24,50;
+                  (!(n:num).
+                       (ring_carrier:(B)ring->B->bool)
+                       ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                        (l:(B)ring)
+                       ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                        ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                        {(y:num->B) (i:num) | (i:num) < (n:num)})) =
+                       (A:num->B->bool) (n:num))
+                  ==> (!(n:num).
+                           (A:num->B->bool) (n:num) subfield_of
+                           (l:(B)ring)) /\
+                      (!(n:num).
+                           (IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) SUBSET
+                           (A:num->B->bool) (n:num)) /\
+                      (!(m:num) (n:num).
+                           (m:num) < (n:num)
+                           ==> (A:num->B->bool) (m:num) PSUBSET
+                               (A:num->B->bool) (n:num))
+                  ==> (F:bool) [374]
+                    by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (K ALL_TAC)),5,4,3,7,9,11,13,18,17,16,21,24,373;
+                qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term
+     "(!n. A n subfield_of (l:B ring)) /\\\n      (!n. IMAGE (f:A->B) (ring_carrier k) SUBSET A n) /\\\n      (!m n. m < n ==> A m PSUBSET A n)")
+  MP_TAC),5,4,3,7,9,11,13,18,17,16,21,24,23,49,373;
+              qed
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ABBREV_TAC
+  (parse_term
+     "A n = ring_carrier\n              (subfield_generated l\n              (IMAGE (f:A->B) (ring_carrier k) UNION {y i | i < n}))")),5,4,3,7,9,11,13,18,17,16,21,20,22;
+              (?(f':num->B).
+                   (!(n:num).
+                        (f':num->B) (n:num) IN
+                        (ring_carrier:(B)ring->B->bool) (l:(B)ring)) /\
+                   (!(n:num).
+                        ~((f':num->B) (n:num) IN
+                          (ring_carrier:(B)ring->B->bool)
+                          ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                           (l:(B)ring)
+                          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) UNION
+                           {(f':num->B) (i:num) | (i:num) < (n:num)})))))
+              ==> (F:bool) [375]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_THEN (parse_term "y:num->B") STRIP_ASSUME_TAC)),5,4,3,7,9,11,13,18,17,16,19;
+              ~(!(b:B->bool).
+                    (FINITE:(B->bool)->bool) (b:B->bool) /\
+                    (b:B->bool) SUBSET
+                    (ring_carrier:(B)ring->B->bool) (l:(B)ring)
+                    ==> (?(x:B).
+                             (x:B) IN
+                             (ring_carrier:(B)ring->B->bool)
+                             (l:(B)ring) /\
+                             ~((x:B) IN
+                               (ring_carrier:(B)ring->B->bool)
+                               ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                                (l:(B)ring)
+                               ((IMAGE:(A->B)->(A->bool)->B->bool)
+                                (f:A->B)
+                                ((ring_carrier:(A)ring->A->bool)
+                                (k:(A)ring)) UNION
+                                (b:B->bool)))))) [376]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (exec_tactic "let choice_lemma =\n  Miz3_import_facts.get\n    \"@binding:Library/fieldtheory.ml:5301:21:__miz3_local_249024:0\" in\nDISCH_THEN ((o) MP_TAC (MATCH_MP choice_lemma))"),5,4,3,7,9,11,13,18,17,16,375;
+              ~(!(b:B->bool).
+                    (FINITE:(B->bool)->bool) (b:B->bool) /\
+                    (b:B->bool) SUBSET
+                    (ring_carrier:(B)ring->B->bool) (l:(B)ring)
+                    ==> ~((ring_carrier:(B)ring->B->bool) (l:(B)ring) SUBSET
+                          (ring_carrier:(B)ring->B->bool)
+                          ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                           (l:(B)ring)
+                          ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                           ((ring_carrier:(A)ring->A->bool)
+                           (k:(A)ring)) UNION
+                           (b:B->bool))))) [377]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [SET_RULE (parse_term "~(s SUBSET t) <=> ?x. x IN s /\\ ~(x IN t)")]),5,4,3,7,9,11,13,18,17,16,376;
+              ?(b:B->bool).
+                  (FINITE:(B->bool)->bool) (b:B->bool) /\
+                  (b:B->bool) SUBSET
+                  (ring_carrier:(B)ring->B->bool) (l:(B)ring) /\
+                  (ring_carrier:(B)ring->B->bool) (l:(B)ring) SUBSET
+                  (ring_carrier:(B)ring->B->bool)
+                  ((subfield_generated:(B)ring->(B->bool)->(B)ring)
+                   (l:(B)ring)
+                  ((IMAGE:(A->B)->(A->bool)->B->bool) (f:A->B)
+                   ((ring_carrier:(A)ring->A->bool) (k:(A)ring)) UNION
+                   (b:B->bool))) [378]
+                by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (REWRITE_TAC
+  [MESON []
+     (parse_term "(?b. P b /\\ Q b /\\ R b) <=> ~(!b. P b /\\ Q b ==> ~R b)")]),5,4,3,7,9,11,13,18,17,16,377;
+            qed
+              by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""; ""; ""; ""] 1 (ASM_REWRITE_TAC [FINITELY_GENERATED_EXTENSION]),5,4,3,7,9,11,13,18,17,16,378;
+          qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""; ""] 2 (SUBGOAL_THEN
+  (parse_term "field(k:A ring) /\\ field(l:B ring) /\\ field(m:C ring)")
+  STRIP_ASSUME_TAC),5,4,3,7,9,11,13,14,15;
+        qed
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP ALGEBRAIC_IMP_FIELD_EXTENSION))),5,4,3,7,9,11,12;
+        ((algebraic_extension:(A)ring#(B)ring->(A->B)->bool)
+         ((k:(A)ring),(l:(B)ring))
+         (f:A->B) /\
+         (field_extension:(B)ring#(C)ring->(B->C)->bool)
+         ((l:(B)ring),(m:(C)ring))
+         (g:B->C)
+         ==> (algebraically_independent:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+             ((k:(A)ring),(m:(C)ring))
+             ((g:B->C) o (f:A->B))
+             (b:C->bool) =
+             (algebraically_independent:(B)ring#(C)ring->(B->C)->(C->bool)->bool)
+             ((l:(B)ring),(m:(C)ring))
+             (g:B->C)
+             (b:C->bool))
+        ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+            ((k:(A)ring),(l:(B)ring))
+            (f:A->B) [379]
+          by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (ASM_SIMP_TAC [TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT]),5,4,3,7,9,10;
+      qed by MIZ3_HOL_BRANCHES [""; ""; ""; ""; ""] 1 (MP_TAC
+  (ISPECL
+     [parse_term "f:A->B";
+     parse_term "g:B->C";
+     parse_term "k:A ring";
+     parse_term "l:B ring";
+     parse_term "m:C ring";
+     parse_term "b:C->bool"]
+     ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION)),5,4,3,7,9,379;
+    qed
+      by MIZ3_HOL_BRANCHES [""; ""; ""; ""] 1 (FIRST_ASSUM ((o) ASSUME_TAC (MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET))),5,4,3,7,8;
+    (?(b:C->bool).
+    (transcendence_basis:(A)ring#(C)ring->(A->C)->(C->bool)->bool)
+    ((k:(A)ring),(m:(C)ring))
+    ((g:B->C) o (f:A->B))
+    (b:C->bool))
+    ==> (finitely_generated_extension:(A)ring#(B)ring->(A->B)->bool)
+    ((k:(A)ring),(l:(B)ring))
+    (f:A->B) [380]
+      by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (DISCH_THEN (X_CHOOSE_TAC (parse_term "b:C->bool"))),5,4,3,6;
+  qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (FIRST_ASSUM
+  ((o) ((o) MP_TAC (MATCH_MP TRANSCENDENCE_BASIS_EXISTS))
+     (MATCH_MP FINITELY_GENERATED_IMP_FIELD_EXTENSION))),5,4,3,380;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
+|miz})) in
+  (Miz3_inline.tactic ("@binding:Library/fieldtheory.ml:5295:4:FINITELY_GENERATED_EXTENSION_TRANS_EQ:0", {miz|!(f:A->B) (g:B->C) k l m. (field_extension (k,l) f /\ field_extension (l,m) g
+==> (finitely_generated_extension (k,m) (g o f) <=>
+     finitely_generated_extension (k,l) f /\
+     finitely_generated_extension (l,m) g))
+proof
+  let f be A->B;
+  let g be B->C;
+  let k be (A)ring;
+  let l be (B)ring;
+  let m be (C)ring;
+  assume field_extension (k,l) f /\ field_extension (l,m) g [hyp];
+  field_extension (k,l) f [part] by MESON_TAC, hyp;
+  field_extension (l,m) g [part2] by MESON_TAC, hyp;
+  finitely_generated_extension (k,m) (g o f)
+  ==> finitely_generated_extension (k,l) f /\
+      finitely_generated_extension (l,m) g [forward]
+  proof
+    finitely_generated_extension (k,m) (g o f)
+    ==> finitely_generated_extension (k,l) f [first]
+    proof
+      assume finitely_generated_extension (k,m) (g o f) [hyp2];
+      forall b.
+          transcendence_basis (k,l) f b
+          ==> (field_extension (k,m) (g o f)
+               ==> (exists b. transcendence_basis (k,m) (g o f) b))
+          ==> finitely_generated_extension (k,l) f [sufficient3]
+      proof
+        let b be B->bool;
+        assume transcendence_basis (k,l) f b [hyp3];
+        field_extension (k,m) (g o f) [first2] by ASM_MESON_TAC [FIELD_EXTENSION_TRANS], part, part2, hyp2, hyp3;
+        (exists b. transcendence_basis (k,m) (g o f) b)
+        ==> finitely_generated_extension (k,l) f [second]
+        proof
+          assume exists b. transcendence_basis (k,m) (g o f) b [given];
+          consider c such that transcendence_basis (k,m) (g o f) c [given_fact] by MESON_TAC, given;
+          FINITE b [fact] by ASM_MESON_TAC
+            [FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE;
+            TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT;
+            TRANSCENDENCE_BASIS_CARD_LE_LEFT;
+            CARD_LE_FINITE], part, part2, hyp2, hyp3, given_fact;
+          finitely_generated_extension
+          (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+          f /\
+          finitely_generated_extension
+          (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+          I [sufficient6]
+          proof
+            thus finitely_generated_extension
+            (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+            f
+            proof
+              field_extension
+              (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+              f /\
+              (exists b'.
+                   FINITE b' /\
+                   b' SUBSET
+                   ring_carrier
+                   (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) /\
+                   ring_carrier
+                   (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) SUBSET
+                   ring_carrier
+                   (subfield_generated
+                    (subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+                   (IMAGE f (ring_carrier k) UNION b'))) [sufficient26]
+              proof
+                thus field_extension
+                (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+                f
+                proof
+                  ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) subfield_of
+                  l /\
+                  (forall x.
+                       x IN ring_carrier k
+                       ==> f x IN
+                           ring_carrier
+                           (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) [sufficient35]
+                  proof
+                    thus ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) subfield_of
+                    l by ASM_MESON_TAC [SUBFIELD_SUBFIELD_GENERATED; field_extension], part, part2, hyp2, hyp3, given_fact, fact;
+                    thus forall x.
+                        x IN ring_carrier k
+                        ==> f x IN
+                            ring_carrier
+                            (subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+                    proof
+                      let x be A;
+                      assume x IN ring_carrier k [hyp11];
+                      IMAGE f (ring_carrier k) SUBSET ring_carrier l
+                      ==> IMAGE g (ring_carrier l) SUBSET ring_carrier m
+                      ==> f x IN ring_carrier l /\ f x IN IMAGE f (ring_carrier k) UNION b [sufficient37] by ASM SET_TAC [], hyp2, hyp3, given_fact, fact, hyp11;
+                      f x IN ring_carrier l /\ f x IN IMAGE f (ring_carrier k) UNION b [sufficient36] by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP FIELD_EXTENSION_IMP_SUBSET))), part, part2, hyp2, hyp3, given_fact, fact, hyp11, sufficient37;
+                    qed by MATCH_MP_TAC SUBFIELD_GENERATED_INC_GEN, sufficient36;
+                  end;
+                  field_extension (k,l) f /\
+                  ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) subfield_of
+                  l /\
+                  IMAGE f (ring_carrier k) SUBSET
+                  ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) [sufficient34] by ASM_REWRITE_TAC [SUBSET; FORALL_IN_IMAGE], part, part2, hyp2, hyp3, given_fact, fact, sufficient35;
+                  field_extension
+                  (k,
+                   subfield_generated l
+                   (ring_carrier
+                   (subfield_generated l (IMAGE f (ring_carrier k) UNION b))))
+                  f [sufficient33] by MATCH_MP_TAC FIELD_EXTENSION_INTO_SUBFIELD_GENERATED, sufficient34;
+                qed by ONCE_REWRITE_TAC [GSYM SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED], sufficient33;
+                thus exists b'.
+                    FINITE b' /\
+                    b' SUBSET
+                    ring_carrier
+                    (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) /\
+                    ring_carrier
+                    (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) SUBSET
+                    ring_carrier
+                    (subfield_generated
+                     (subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+                    (IMAGE f (ring_carrier k) UNION b'))
+                proof
+                  take b;
+                  forall x.
+                      x IN b
+                      ==> x IN
+                          ring_carrier
+                          (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) [sufficient28]
+                  proof
+                    let x be B;
+                    assume x IN b [hyp8];
+                    now [sufficient32]
+                      assume field k /\
+                      field l /\
+                      (IMAGE f (ring_carrier k) SUBSET ring_carrier l /\
+                       f (ring_0 k) = ring_0 l /\
+                       f (ring_1 k) = ring_1 l /\
+                       (forall x.
+                            x IN ring_carrier k ==> f (ring_neg k x) = ring_neg l (f x)) /\
+                       (forall x y.
+                            x IN ring_carrier k /\ y IN ring_carrier k
+                            ==> f (ring_add k x y) = ring_add l (f x) (f y)) /\
+                       (forall x y.
+                            x IN ring_carrier k /\ y IN ring_carrier k
+                            ==> f (ring_mul k x y) = ring_mul l (f x) (f y))) /\
+                      (forall x y.
+                           x IN ring_carrier k /\ y IN ring_carrier k /\ f x = f y ==> x = y) [hyp9];
+                      assume field l /\
+                      field m /\
+                      (IMAGE g (ring_carrier l) SUBSET ring_carrier m /\
+                       g (ring_0 l) = ring_0 m /\
+                       g (ring_1 l) = ring_1 m /\
+                       (forall x.
+                            x IN ring_carrier l ==> g (ring_neg l x) = ring_neg m (g x)) /\
+                       (forall x y.
+                            x IN ring_carrier l /\ y IN ring_carrier l
+                            ==> g (ring_add l x y) = ring_add m (g x) (g y)) /\
+                       (forall x y.
+                            x IN ring_carrier l /\ y IN ring_carrier l
+                            ==> g (ring_mul l x y) = ring_mul m (g x) (g y))) /\
+                      (forall x y.
+                           x IN ring_carrier l /\ y IN ring_carrier l /\ g x = g y ==> x = y) [hyp10];
+                      thus b SUBSET ring_carrier l
+                      ==> c SUBSET ring_carrier m
+                      ==> IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l by ASM SET_TAC [], hyp9, hyp10, hyp2, fact, hyp8;
+                    end;
+                    b SUBSET ring_carrier l
+                    ==> c SUBSET ring_carrier m
+                    ==> IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l [sufficient31] by RULE_ASSUM_TAC
+                      (REWRITE_RULE [field_extension; ring_monomorphism; ring_homomorphism]), part, part2, hyp2, fact, hyp8, sufficient32;
+                    IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l [sufficient30] by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET))), part, part2, hyp2, hyp3, given_fact, fact, hyp8, sufficient31;
+                    IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l /\
+                    x IN IMAGE f (ring_carrier k) UNION b [sufficient29] by ASM_REWRITE_TAC [IN_UNION], part, part2, hyp2, hyp3, given_fact, fact, hyp8, sufficient30;
+                  qed by MATCH_MP_TAC SUBFIELD_GENERATED_INC, sufficient29;
+                  b SUBSET
+                  ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) [sufficient27] by REWRITE_TAC [SUBSET], sufficient28;
+                qed by ASM_REWRITE_TAC [SUBFIELD_GENERATED_IDEMPOT; SUBSET_REFL], part, part2, hyp2, hyp3, given_fact, fact, sufficient27;
+              end;
+            qed by REWRITE_TAC [FINITELY_GENERATED_EXTENSION], sufficient26;
+            thus finitely_generated_extension
+            (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+            I
+            proof
+              algebraic_extension
+              (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+              I /\
+              finitely_generated_extension
+              (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+              g [sufficient9]
+              proof
+                thus algebraic_extension
+                (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+                I by ASM_MESON_TAC [ALGEBRAICALLY_SPANNING; transcendence_basis], part, part2, hyp2, hyp3, given_fact, fact;
+                thus finitely_generated_extension
+                (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+                g
+                proof
+                  field_extension
+                  (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+                  g /\
+                  (exists b'.
+                       FINITE b' /\
+                       b' SUBSET ring_carrier m /\
+                       ring_carrier m SUBSET
+                       ring_carrier
+                       (subfield_generated m
+                       (IMAGE g
+                        (ring_carrier
+                        (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                        b'))) [sufficient10]
+                  proof
+                    thus field_extension
+                    (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+                    g
+                    proof
+                      field_extension (l,m) g /\
+                      field
+                      (subring_generated l
+                      (ring_carrier
+                      (subfield_generated l (IMAGE f (ring_carrier k) UNION b)))) [sufficient25] by (ASM_REWRITE_TAC [SUBRING_GENERATED_BY_SUBFIELD_GENERATED] THEN ASM_MESON_TAC [FIELD_SUBFIELD_GENERATED; field_extension]), part, part2, hyp2, hyp3, given_fact, fact;
+                      field_extension
+                      (subring_generated l
+                       (ring_carrier
+                       (subfield_generated l (IMAGE f (ring_carrier k) UNION b))),
+                       m)
+                      g [sufficient24] by MATCH_MP_TAC FIELD_EXTENSION_FROM_SUBRING_GENERATED, sufficient25;
+                    qed by ONCE_REWRITE_TAC [GSYM SUBRING_GENERATED_BY_SUBFIELD_GENERATED], sufficient24;
+                    thus exists b'.
+                        FINITE b' /\
+                        b' SUBSET ring_carrier m /\
+                        ring_carrier m SUBSET
+                        ring_carrier
+                        (subfield_generated m
+                        (IMAGE g
+                         (ring_carrier
+                         (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                         b'))
+                    proof
+                      now [sufficient13]
+                        let d be C->bool;
+                        thus FINITE d /\
+                        d SUBSET ring_carrier m /\
+                        subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION d) = m
+                        ==> FINITE d /\
+                            d SUBSET ring_carrier m /\
+                            ring_carrier m SUBSET
+                            ring_carrier
+                            (subfield_generated m
+                            (IMAGE g
+                             (ring_carrier
+                             (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                             d))
+                        proof
+                          assume FINITE d /\
+                          d SUBSET ring_carrier m /\
+                          subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION d) = m [hyp4];
+                          FINITE d [part3] by MESON_TAC, hyp4;
+                          d SUBSET ring_carrier m [part4] by MESON_TAC, hyp4;
+                          subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION d) = m [part5] by MESON_TAC, hyp4;
+                          forall x.
+                              x IN IMAGE f (ring_carrier k)
+                              ==> x IN
+                                  ring_carrier
+                                  (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) [sufficient19]
+                          proof
+                            let x be B;
+                            assume x IN IMAGE f (ring_carrier k) [hyp5];
+                            now [sufficient23]
+                              assume field k /\
+                              field l /\
+                              (IMAGE f (ring_carrier k) SUBSET ring_carrier l /\
+                               f (ring_0 k) = ring_0 l /\
+                               f (ring_1 k) = ring_1 l /\
+                               (forall x.
+                                    x IN ring_carrier k ==> f (ring_neg k x) = ring_neg l (f x)) /\
+                               (forall x y.
+                                    x IN ring_carrier k /\ y IN ring_carrier k
+                                    ==> f (ring_add k x y) = ring_add l (f x) (f y)) /\
+                               (forall x y.
+                                    x IN ring_carrier k /\ y IN ring_carrier k
+                                    ==> f (ring_mul k x y) = ring_mul l (f x) (f y))) /\
+                              (forall x y.
+                                   x IN ring_carrier k /\ y IN ring_carrier k /\ f x = f y ==> x = y) [hyp6];
+                              assume field l /\
+                              field m /\
+                              (IMAGE g (ring_carrier l) SUBSET ring_carrier m /\
+                               g (ring_0 l) = ring_0 m /\
+                               g (ring_1 l) = ring_1 m /\
+                               (forall x.
+                                    x IN ring_carrier l ==> g (ring_neg l x) = ring_neg m (g x)) /\
+                               (forall x y.
+                                    x IN ring_carrier l /\ y IN ring_carrier l
+                                    ==> g (ring_add l x y) = ring_add m (g x) (g y)) /\
+                               (forall x y.
+                                    x IN ring_carrier l /\ y IN ring_carrier l
+                                    ==> g (ring_mul l x y) = ring_mul m (g x) (g y))) /\
+                              (forall x y.
+                                   x IN ring_carrier l /\ y IN ring_carrier l /\ g x = g y ==> x = y) [hyp7];
+                              thus b SUBSET ring_carrier l
+                              ==> c SUBSET ring_carrier m
+                              ==> IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l by ASM SET_TAC [], hyp6, hyp7, hyp2, fact, part3, part4, hyp5;
+                            end;
+                            b SUBSET ring_carrier l
+                            ==> c SUBSET ring_carrier m
+                            ==> IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l [sufficient22] by RULE_ASSUM_TAC
+                              (REWRITE_RULE [field_extension; ring_monomorphism; ring_homomorphism]), part, part2, hyp2, fact, part3, part4, hyp5, sufficient23;
+                            IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l [sufficient21] by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP TRANSCENDENCE_BASIS_IMP_SUBSET))), part, part2, hyp2, hyp3, given_fact, fact, part3, part4, hyp5, sufficient22;
+                            IMAGE f (ring_carrier k) UNION b SUBSET ring_carrier l /\
+                            x IN IMAGE f (ring_carrier k) UNION b [sufficient20] by ASM_REWRITE_TAC [IN_UNION], part, part2, hyp2, hyp3, given_fact, fact, part3, part4, hyp5, sufficient21;
+                          qed by MATCH_MP_TAC SUBFIELD_GENERATED_INC, sufficient20;
+                          IMAGE f (ring_carrier k) SUBSET
+                          ring_carrier (subfield_generated l (IMAGE f (ring_carrier k) UNION b)) [sufficient18] by REWRITE_TAC [SUBSET], sufficient19;
+                          IMAGE g (IMAGE f (ring_carrier k)) UNION d SUBSET
+                          IMAGE g
+                          (ring_carrier
+                          (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                          d [sufficient17] by MATCH_MP_TAC
+                            (SET_RULE
+                               `s SUBSET t ==> IMAGE g s UNION u SUBSET IMAGE g t UNION u`), sufficient18;
+                          IMAGE (g o f) (ring_carrier k) UNION d SUBSET
+                          IMAGE g
+                          (ring_carrier
+                          (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                          d [sufficient16] by REWRITE_TAC [IMAGE_o], sufficient17;
+                          ring_carrier
+                          (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION d)) SUBSET
+                          ring_carrier
+                          (subfield_generated m
+                          (IMAGE g
+                           (ring_carrier
+                           (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                           d)) [sufficient15] by MATCH_MP_TAC SUBFIELD_GENERATED_MONO, sufficient16;
+                          ring_carrier m SUBSET
+                          ring_carrier
+                          (subfield_generated m
+                          (IMAGE g
+                           (ring_carrier
+                           (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                           d)) [sufficient14] by FIRST_X_ASSUM (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV RAND_CONV) [SYM th]), part, part2, hyp2, hyp3, given_fact, fact, part3, part4, part5, sufficient15;
+                        qed by ASM_REWRITE_TAC [], part, part2, hyp2, hyp3, given_fact, fact, part3, part4, part5, sufficient14;
+                      end;
+                      forall b'.
+                          FINITE b' /\
+                          b' SUBSET ring_carrier m /\
+                          subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION b') = m
+                          ==> FINITE b' /\
+                              b' SUBSET ring_carrier m /\
+                              ring_carrier m SUBSET
+                              ring_carrier
+                              (subfield_generated m
+                              (IMAGE g
+                               (ring_carrier
+                               (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                               b')) [sufficient12] by X_GEN_TAC `d:C->bool`, part, part2, hyp2, hyp3, given_fact, fact, sufficient13;
+                      (exists b.
+                           FINITE b /\
+                           b SUBSET ring_carrier m /\
+                           subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION b) = m)
+                      ==> (exists b'.
+                               FINITE b' /\
+                               b' SUBSET ring_carrier m /\
+                               ring_carrier m SUBSET
+                               ring_carrier
+                               (subfield_generated m
+                               (IMAGE g
+                                (ring_carrier
+                                (subfield_generated l (IMAGE f (ring_carrier k) UNION b))) UNION
+                                b'))) [sufficient11] by MATCH_MP_TAC MONO_EXISTS, sufficient12;
+                    qed by FIRST_ASSUM
+                      ((o) ((o) MP_TAC CONJUNCT2)
+                         (GEN_REWRITE_RULE I [finitely_generated_extension])), part, part2, hyp2, hyp3, given_fact, fact, sufficient11;
+                  end;
+                qed by REWRITE_TAC [FINITELY_GENERATED_EXTENSION], sufficient10;
+              end;
+              (algebraic_extension
+               (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+               I /\
+               finitely_generated_extension
+               (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+               g
+               ==> finitely_generated_extension
+                   (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+                   I)
+              ==> finitely_generated_extension
+                  (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+                  I [sufficient8] by DISCH_THEN MATCH_MP_TAC, part, part2, hyp2, hyp3, given_fact, fact, sufficient9;
+              (algebraic_extension
+               (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+               I /\
+               field_extension (l,m) g /\
+               finitely_generated_extension
+               (subfield_generated l (IMAGE f (ring_carrier k) UNION b),m)
+               (g o I)
+               ==> finitely_generated_extension
+                   (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+                   I)
+              ==> finitely_generated_extension
+                  (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+                  I [sufficient7] by ASM_REWRITE_TAC [I_O_ID], part, part2, hyp2, hyp3, given_fact, fact, sufficient8;
+            qed by exec_tactic "let main_lemma =\n  Miz3_import_facts.get\n    \"@binding:Library/fieldtheory.ml:5321:19:__miz3_local_249990:0\" in\nMP_TAC\n  (ISPECL\n     [parse_term \"I:B->B\";\n     parse_term \"g:B->C\";\n     parse_term\n       \"subfield_generated l (IMAGE (f:A->B) (ring_carrier k) UNION b)\";\n     parse_term \"l:B ring\";\n     parse_term \"m:C ring\"] main_lemma)", part, part2, hyp2, hyp3, given_fact, fact, sufficient7;
+          end;
+          (finitely_generated_extension
+           (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+           f /\
+           finitely_generated_extension
+           (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+           I
+           ==> finitely_generated_extension (k,l) f)
+          ==> finitely_generated_extension (k,l) f [sufficient5] by DISCH_THEN MATCH_MP_TAC, part, part2, hyp2, hyp3, given_fact, fact, sufficient6;
+          (finitely_generated_extension
+           (k,subfield_generated l (IMAGE f (ring_carrier k) UNION b))
+           f /\
+           finitely_generated_extension
+           (subfield_generated l (IMAGE f (ring_carrier k) UNION b),l)
+           I
+           ==> finitely_generated_extension (k,l) (I o f))
+          ==> finitely_generated_extension (k,l) f [sufficient4] by REWRITE_TAC [I_O_ID], sufficient5;
+        qed by MP_TAC
+          (ISPECL
+             [`f:A->B`;
+             `I:B->B`;
+             `k:A ring`;
+             `subfield_generated l (IMAGE (f:A->B) (ring_carrier k) UNION b)`;
+             `l:B ring`] FINITELY_GENERATED_EXTENSION_TRANS), part, part2, hyp2, hyp3, given_fact, fact, sufficient4;
+      qed by ANTS_TAC, part, part2, hyp2, hyp3, first2, second;
+      (field_extension (k,l) f ==> (exists b. transcendence_basis (k,l) f b))
+      ==> (field_extension (k,m) (g o f)
+           ==> (exists b. transcendence_basis (k,m) (g o f) b))
+      ==> finitely_generated_extension (k,l) f [sufficient2] by ASM_REWRITE_TAC [LEFT_IMP_EXISTS_THM], part, part2, hyp2, sufficient3;
+      (field_extension (k,m) (g o f)
+       ==> (exists b. transcendence_basis (k,m) (g o f) b))
+      ==> finitely_generated_extension (k,l) f [sufficient] by MP_TAC
+        (ISPECL [`f:A->B`; `k:A ring`; `l:B ring`]
+           TRANSCENDENCE_BASIS_EXISTS), part, part2, hyp2, sufficient2;
+    qed by MP_TAC
+      (ISPECL
+         [`(g:B->C) o (f:A->B)`;
+         `k:A ring`;
+         `m:C ring`] TRANSCENDENCE_BASIS_EXISTS), part, part2, hyp2, sufficient;
+    finitely_generated_extension (k,m) (g o f)
+    ==> finitely_generated_extension (l,m) g [second2]
+    proof
+      now [sufficient39]
+        assume field_extension (k,m) (g o f) [hyp12];
+        thus (exists b.
+             FINITE b /\
+             b SUBSET ring_carrier m /\
+             ring_carrier m SUBSET
+             ring_carrier
+             (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION b)))
+        ==> (exists b.
+                 FINITE b /\
+                 b SUBSET ring_carrier m /\
+                 ring_carrier m SUBSET
+                 ring_carrier
+                 (subfield_generated m (IMAGE g (ring_carrier l) UNION b)))
+        proof
+          now [sufficient41]
+            let c be C->bool;
+            thus FINITE c /\
+            c SUBSET ring_carrier m /\
+            ring_carrier m SUBSET
+            ring_carrier
+            (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION c))
+            ==> FINITE c /\
+                c SUBSET ring_carrier m /\
+                ring_carrier m SUBSET
+                ring_carrier
+                (subfield_generated m (IMAGE g (ring_carrier l) UNION c))
+            proof
+              assume FINITE c /\
+              c SUBSET ring_carrier m /\
+              ring_carrier m SUBSET
+              ring_carrier
+              (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION c)) [hyp13];
+              FINITE c [part6] by MESON_TAC, hyp13;
+              c SUBSET ring_carrier m [part7] by MESON_TAC, hyp13;
+              ring_carrier m SUBSET
+              ring_carrier
+              (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION c)) [part8] by MESON_TAC, hyp13;
+              IMAGE f (ring_carrier k) SUBSET ring_carrier l
+              ==> IMAGE g (ring_carrier l) SUBSET ring_carrier m
+              ==> IMAGE (g o f) (ring_carrier k) SUBSET ring_carrier m
+              ==> IMAGE g (IMAGE f (ring_carrier k)) UNION c SUBSET
+                  IMAGE g (ring_carrier l) UNION c [sufficient46] by ASM SET_TAC [], part6, part7;
+              IMAGE g (IMAGE f (ring_carrier k)) UNION c SUBSET
+              IMAGE g (ring_carrier l) UNION c [sufficient45] by REPEAT (FIRST_X_ASSUM ((o) MP_TAC (MATCH_MP FIELD_EXTENSION_IMP_SUBSET))), part, part2, hyp12, part6, part7, sufficient46;
+              IMAGE (g o f) (ring_carrier k) UNION c SUBSET
+              IMAGE g (ring_carrier l) UNION c [sufficient44] by REWRITE_TAC [IMAGE_o], sufficient45;
+              ring_carrier
+              (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION c)) SUBSET
+              ring_carrier (subfield_generated m (IMAGE g (ring_carrier l) UNION c)) [sufficient43] by MATCH_MP_TAC SUBFIELD_GENERATED_MONO, sufficient44;
+              ring_carrier m SUBSET
+              ring_carrier (subfield_generated m (IMAGE g (ring_carrier l) UNION c)) [sufficient42] by FIRST_X_ASSUM
+                ((o) MATCH_MP_TAC (MATCH_MP (REWRITE_RULE [IMP_CONJ] SUBSET_TRANS))), part, part2, hyp12, part6, part7, part8, sufficient43;
+            qed by ASM_REWRITE_TAC [], part, part2, hyp12, part6, part7, part8, sufficient42;
+          end;
+          forall b.
+              FINITE b /\
+              b SUBSET ring_carrier m /\
+              ring_carrier m SUBSET
+              ring_carrier
+              (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION b))
+              ==> FINITE b /\
+                  b SUBSET ring_carrier m /\
+                  ring_carrier m SUBSET
+                  ring_carrier
+                  (subfield_generated m (IMAGE g (ring_carrier l) UNION b)) [sufficient40] by X_GEN_TAC `c:C->bool`, part, part2, hyp12, sufficient41;
+        qed by MATCH_MP_TAC MONO_EXISTS, sufficient40;
+      end;
+      field_extension (k,m) (g o f) /\
+      (exists b.
+           FINITE b /\
+           b SUBSET ring_carrier m /\
+           ring_carrier m SUBSET
+           ring_carrier
+           (subfield_generated m (IMAGE (g o f) (ring_carrier k) UNION b)))
+      ==> (exists b.
+               FINITE b /\
+               b SUBSET ring_carrier m /\
+               ring_carrier m SUBSET
+               ring_carrier
+               (subfield_generated m (IMAGE g (ring_carrier l) UNION b))) [sufficient38] by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), part, part2, sufficient39;
+    qed by ASM_REWRITE_TAC [FINITELY_GENERATED_EXTENSION], part, part2, sufficient38;
+  qed by DISCH_THEN (fun th -> then_ CONJ_TAC (MP_TAC th)), part, part2, first, second2;
+  finitely_generated_extension (k,l) f /\
+  finitely_generated_extension (l,m) g
+  ==> finitely_generated_extension (k,m) (g o f) [backward] by REWRITE_TAC [FINITELY_GENERATED_EXTENSION_TRANS];
+qed by EQ_TAC, forward, backward;
+|miz})));;
 
 (* ------------------------------------------------------------------------- *)
 (* Algebraically closed fields and algebraic closures.                       *)
@@ -49192,16 +58481,18 @@ let algebraically_closed_field = new_definition
         !p. p IN ring_carrier(poly_ring k (:1)) /\ ~(poly_deg k p = 0)
             ==> ?x. x IN ring_carrier k /\ poly_eval k p x = ring_0 k`;;
 
-let ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD = Miz3_inline.prove_block
+let ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD = Miz3_inline.prove
  (`!k:A ring. algebraically_closed_field k ==> field k`,
-  ("@binding:Library/fieldtheory.ml:5663:4:ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD:0", {miz|by SIMP_TAC [algebraically_closed_field];
+  ("@binding:Library/fieldtheory.ml:5663:4:ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD:0", {miz|!(k:(A)ring). (algebraically_closed_field k ==> field k) by SIMP_TAC [algebraically_closed_field];
 |miz}));;
 
-let ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE = Miz3_inline.prove_block
+let ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE = Miz3_inline.prove
  (`!(k:A ring) (l:B ring) f.
         ring_isomorphism(k,l) f /\ algebraically_closed_field k
         ==> algebraically_closed_field l`,
-  ("@binding:Library/fieldtheory.ml:5667:4:ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5667:4:ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE:0", {miz|!(k:(A)ring) (l:(B)ring) f. (ring_isomorphism (k,l) f /\ algebraically_closed_field k
+==> algebraically_closed_field l)
+proof
   let k be (A)ring;
   let l be (B)ring;
   let f be A->B;
@@ -49352,11 +58643,13 @@ let ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE = Miz3_inline.prove_block
 qed by DISCH_THEN (CONJUNCTS_THEN2 ASSUME_TAC MP_TAC), sufficient;
 |miz}));;
 
-let ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD = Miz3_inline.prove_block
+let ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD = Miz3_inline.prove
  (`!(k:A ring) (l:B ring).
         k isomorphic_ring l
         ==> (algebraically_closed_field k <=> algebraically_closed_field l)`,
-  ("@binding:Library/fieldtheory.ml:5708:4:ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5708:4:ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD:0", {miz|!(k:(A)ring) (l:(B)ring). (k isomorphic_ring l
+==> (algebraically_closed_field k <=> algebraically_closed_field l))
+proof
   now [sufficient2]
     let f be A->B;
     let k be (A)ring;
@@ -52220,12 +61513,15 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [algebraically_closed_field; ALGEBRAIC_EXTENSION_ALT]),145;
 |miz}));;
 
-let ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES = Miz3_inline.prove_block
+let ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES = Miz3_inline.prove
   (`!k:A ring.
         algebraically_closed_field k <=>
         field k /\
         !p. ring_irreducible (poly_ring k (:1)) p ==> poly_deg k p = 1`,
-  ("@binding:Library/fieldtheory.ml:5907:4:ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:5907:4:ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES:0", {miz|!(k:(A)ring). (algebraically_closed_field k <=>
+field k /\
+(forall p. ring_irreducible (poly_ring k (:1)) p ==> poly_deg k p = 1))
+proof
   let k be (A)ring;
   now [forward]
     assume algebraically_closed_field k [hyp];
@@ -52699,18 +61995,20 @@ let ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD = Miz3_inline.prove_block
+let IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD = Miz3_inline.prove
  (`!(k:A ring) p.
         algebraically_closed_field k
         ==> (ring_irreducible (poly_ring k (:1)) p <=>
              p IN ring_carrier (poly_ring k (:1)) /\ poly_deg k p = 1)`,
-  ("@binding:Library/fieldtheory.ml:6002:4:IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD:0", {miz|by MESON_TAC
+  ("@binding:Library/fieldtheory.ml:6002:4:IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k
+==> (ring_irreducible (poly_ring k (:1)) p <=>
+     p IN ring_carrier (poly_ring k (:1)) /\ poly_deg k p = 1)) by MESON_TAC
   [POLY_DEG_1_IMP_IRREDUCIBLE;
   RING_IRREDUCIBLE_IN_CARRIER;
   ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES];
 |miz}));;
 
-let ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE = Miz3_inline.prove_block
+let ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE = Miz3_inline.prove
   (`!k:A ring.
      algebraically_closed_field k
      ==> !p. p IN ring_carrier(poly_ring k (:1)) /\ ~(poly_deg k p = 0)
@@ -52718,7 +62016,18 @@ let ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE = Miz3_inline.prove_block
                        q IN ring_carrier(poly_ring k (:1)) /\ p = poly_mul k
                          (poly_sub k (poly_var k one) (poly_const k a)) q /\
                        poly_deg k q + 1 = poly_deg k p`,
-  ("@binding:Library/fieldtheory.ml:6010:4:ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6010:4:ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE:0", {miz|!(k:(A)ring). (algebraically_closed_field k
+==> (forall p.
+         p IN ring_carrier (poly_ring k (:1)) /\ ~(poly_deg k p = 0)
+         ==> (exists a q.
+                  a IN ring_carrier k /\
+                  q IN ring_carrier (poly_ring k (:1)) /\
+                  p =
+                  poly_mul k
+                  (poly_sub k (poly_var k one) (poly_const k a))
+                  q /\
+                  poly_deg k q + 1 = poly_deg k p)))
+proof
   let k be (A)ring;
   assume algebraically_closed_field k [hyp];
   let p be (1->num)->A;
@@ -52841,7 +62150,7 @@ qed by SUBGOAL_THEN
   STRIP_ASSUME_TAC, hyp, hyp2, fact, first, second;
 |miz}));;
 
-let ALGEBRAICALLY_CLOSED_FIELD_SPLITS = Miz3_inline.prove_block
+let ALGEBRAICALLY_CLOSED_FIELD_SPLITS = Miz3_inline.prove
  (`!(k:A ring) p.
         algebraically_closed_field k /\
         p IN ring_carrier(poly_ring k (:1)) /\ ~(p = poly_0 k)
@@ -52852,7 +62161,19 @@ let ALGEBRAICALLY_CLOSED_FIELD_SPLITS = Miz3_inline.prove_block
                         (ring_product (poly_ring k (:1)) (1..poly_deg k p)
                            (\i. poly_sub k (poly_var k one)
                                            (poly_const k (a i))))`,
-  ("@binding:Library/fieldtheory.ml:6045:4:ALGEBRAICALLY_CLOSED_FIELD_SPLITS:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6045:4:ALGEBRAICALLY_CLOSED_FIELD_SPLITS:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k /\
+p IN ring_carrier (poly_ring k (:1)) /\
+~(p = poly_0 k)
+==> (exists c a.
+         c IN ring_carrier k /\
+         ~(c = ring_0 k) /\
+         (forall i.
+              1 <= i /\ i <= poly_deg k p ==> a i IN ring_carrier k) /\
+         p =
+         poly_mul k (poly_const k c)
+         (ring_product (poly_ring k (:1)) (1..poly_deg k p)
+         (\i. poly_sub k (poly_var k one) (poly_const k (a i))))))
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   now [sufficient]
@@ -63178,7 +72499,7 @@ qed
   by MIZ3_HOL_BRANCHES [] 1 (exec_tactic "let SUBRING_OF_G0_FROM_CH_P =\n  then_ (MATCH_MP_TAC SUBFIELD_IMP_SUBRING_OF)\n    (USE_THEN \"CH_P\"\n       (fun ch_p ->\n          FIRST_ASSUM\n            ((o)\n               ((o)\n                  ((o) ((o) ((o) ACCEPT_TAC CONJUNCT1) CONJUNCT2) CONJUNCT2)\n                  (REWRITE_RULE []))\n               (MATCH_MP (SPEC (parse_term \"G0:(B#C)->bool\") ch_p))))) in\nlet G0_X0_IN_CC_TAC : tactic =\n  thenl_\n    (then_\n       (thenl_\n          (then_\n             (thenl_\n                (SUBGOAL_THEN\n                   (parse_term\n                      \"?G0:(B#C)->bool. G0 IN cc /\\\\ x0:B IN IMAGE FST G0\")\n                   STRIP_ASSUME_TAC)\n                [ASM_MESON_TAC [IN_IMAGE; IN_UNIONS]; ALL_TAC])\n             (SUBGOAL_THEN\n                (parse_term\n                   \"IMAGE FST (G0:(B#C)->bool) subring_of (l:B ring)\")\n                ASSUME_TAC)) [SUBRING_OF_G0_FROM_CH_P; ALL_TAC])\n       (SUBGOAL_THEN\n          (parse_term\n             \"x0:B IN ring_carrier\\n       (subring_generated (l:B ring) (IMAGE FST (G0:(B#C)->bool)))\")\n          ASSUME_TAC))\n    [ASM_SIMP_TAC [CARRIER_SUBRING_GENERATED_SUBRING]; ALL_TAC] in\nREPEAT STRIP_TAC"),2;
 |miz}));;
 
-let POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT = Miz3_inline.prove_block
+let POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT = Miz3_inline.prove
  (`!(k:A ring) p.
       algebraically_closed_field k /\
       p IN ring_carrier(poly_ring k (:1)) /\
@@ -63189,7 +72510,17 @@ let POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT = Miz3_inline.prove_block
                   p))
       ==> CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
           poly_deg k p`,
-  ("@binding:Library/fieldtheory.ml:6766:4:POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6766:4:POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k /\
+p IN ring_carrier (poly_ring k (:1)) /\
+~(p = ring_0 (poly_ring k (:1))) /\
+(forall a.
+     a IN ring_carrier k /\ poly_eval k p a = ring_0 k
+     ==> ~ring_divides (poly_ring k (:1))
+          (poly_pow k (poly_sub k (poly_var k one) (poly_const k a)) 2)
+          p)
+==> CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
+    poly_deg k p)
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   assume algebraically_closed_field k /\
@@ -63689,13 +73020,16 @@ qed by MP_TAC
      ALGEBRAICALLY_CLOSED_FIELD_SPLITS), part, part2, part3, part4, sufficient;
 |miz}));;
 
-let POLY_SQUAREFREE_ROOT_COUNT = Miz3_inline.prove_block
+let POLY_SQUAREFREE_ROOT_COUNT = Miz3_inline.prove
  (`!(k:A ring) p.
       algebraically_closed_field k /\
       ring_squarefree (poly_ring k (:1)) p
       ==> CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
           poly_deg k p`,
-  ("@binding:Library/fieldtheory.ml:6833:4:POLY_SQUAREFREE_ROOT_COUNT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6833:4:POLY_SQUAREFREE_ROOT_COUNT:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k /\ ring_squarefree (poly_ring k (:1)) p
+==> CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
+    poly_deg k p)
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   assume algebraically_closed_field k /\ ring_squarefree (poly_ring k (:1)) p [hyp];
@@ -63775,7 +73109,7 @@ let POLY_SQUAREFREE_ROOT_COUNT = Miz3_inline.prove_block
 qed by MATCH_MP_TAC POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT, sufficient;
 |miz}));;
 
-let POLY_SQUAREFREE_ROOT_COUNT_EQ = Miz3_inline.prove_block
+let POLY_SQUAREFREE_ROOT_COUNT_EQ = Miz3_inline.prove
  (`!(k:A ring) p.
       algebraically_closed_field k
       ==> (ring_squarefree (poly_ring k (:1)) p <=>
@@ -63783,7 +73117,13 @@ let POLY_SQUAREFREE_ROOT_COUNT_EQ = Miz3_inline.prove_block
            ~(p = ring_0 (poly_ring k (:1))) /\
            CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
            poly_deg k p)`,
-  ("@binding:Library/fieldtheory.ml:6855:4:POLY_SQUAREFREE_ROOT_COUNT_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6855:4:POLY_SQUAREFREE_ROOT_COUNT_EQ:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k
+==> (ring_squarefree (poly_ring k (:1)) p <=>
+     p IN ring_carrier (poly_ring k (:1)) /\
+     ~(p = ring_0 (poly_ring k (:1))) /\
+     CARD {x | x IN ring_carrier k /\ poly_eval k p x = ring_0 k} =
+     poly_deg k p))
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   assume algebraically_closed_field k [hyp];
@@ -63807,7 +73147,7 @@ let POLY_SQUAREFREE_ROOT_COUNT_EQ = Miz3_inline.prove_block
 qed by EQ_TAC, forward, backward;
 |miz}));;
 
-let POLY_SQUAREFREE_EXPLICIT_EQ = Miz3_inline.prove_block
+let POLY_SQUAREFREE_EXPLICIT_EQ = Miz3_inline.prove
  (`!(k:A ring) p.
       algebraically_closed_field k
       ==> (ring_squarefree (poly_ring k (:1)) p <=>
@@ -63817,7 +73157,18 @@ let POLY_SQUAREFREE_EXPLICIT_EQ = Miz3_inline.prove_block
                 ==> ~(ring_divides (poly_ring k (:1))
                   (poly_pow k (poly_sub k (poly_var k one) (poly_const k a)) 2)
                   p)))`,
-  ("@binding:Library/fieldtheory.ml:6870:4:POLY_SQUAREFREE_EXPLICIT_EQ:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:6870:4:POLY_SQUAREFREE_EXPLICIT_EQ:0", {miz|!(k:(A)ring) p. (algebraically_closed_field k
+==> (ring_squarefree (poly_ring k (:1)) p <=>
+     p IN ring_carrier (poly_ring k (:1)) /\
+     ~(p = ring_0 (poly_ring k (:1))) /\
+     (forall a.
+          a IN ring_carrier k /\ poly_eval k p a = ring_0 k
+          ==> ~ring_divides (poly_ring k (:1))
+               (poly_pow k
+                (poly_sub k (poly_var k one) (poly_const k a))
+               2)
+               p)))
+proof
   let k be (A)ring;
   let p be (1->num)->A;
   assume algebraically_closed_field k [hyp];
@@ -71501,13 +80852,20 @@ proof
 qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT STRIP_TAC),2;
 |miz}));;
 
-let ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT = Miz3_inline.prove_block
+let ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT = Miz3_inline.prove
  (`!(k:A ring) (l:B ring) (l':C ring) (f:A->B) (g:A->C).
         algebraic_extension(k,l) f /\ algebraically_closed_field l /\
         algebraic_extension(k,l') g /\ algebraically_closed_field l'
         ==> ?h. ring_isomorphism(l,l') h /\
                 (!x. x IN ring_carrier k ==> h(f x) = g x)`,
-  ("@binding:Library/fieldtheory.ml:7159:4:ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT:0", {miz|proof
+  ("@binding:Library/fieldtheory.ml:7159:4:ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT:0", {miz|!(k:(A)ring) (l:(B)ring) (l':(C)ring) f g. (algebraic_extension (k,l) f /\
+algebraically_closed_field l /\
+algebraic_extension (k,l') g /\
+algebraically_closed_field l'
+==> (exists h.
+         ring_isomorphism (l,l') h /\
+         (forall x. x IN ring_carrier k ==> h (f x) = g x)))
+proof
   let k be (A)ring;
   let l be (B)ring;
   let l' be (C)ring;
