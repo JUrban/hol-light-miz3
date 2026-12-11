@@ -67,3 +67,4 @@
 @binding:Quaternions/quaternion.hl:1282:14:__miz3_local_45759:0	shared or unsupported source pattern
 @binding:100/desargues.ml:118:1:__miz3_local_5036:0	shared or unsupported source pattern
 @binding:100/pascal.ml:118:1:__miz3_local_5036:0	shared or unsupported source pattern
+@binding:Multivariate/metric.ml:10690:17:NETLIMITS_SEQUENTIALLY:0	shared or unsupported source pattern

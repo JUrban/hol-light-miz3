@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 24,031 proofs across 357 files and has 299 complete-file receipts. The original loaders returned all 1,207 embedded group proofs, 2,051 ring proofs, and 1,281 Richter proofs. The group count includes the witness used to define the group type. `Arithmetic/pa.ml` and `Rqe/testform_thms.ml` also returned through their original drivers. [Download the 24,031-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24031).
+The latest source edition embeds 24,884 proofs across 358 files and has 301 complete-file receipts. The original loader for `Multivariate/metric.ml` returned after matching 1,262 embedded sequents. The original loader for `100/circle.ml` returned after checking five embedded proofs. The release includes the coverage CSV and evidence index for all 677 original files. [Download the 24,884-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24884).
+
+The 24,031-proof edition checked all 1,207 embedded group proofs, 2,051 ring proofs, and 1,281 Richter proofs in their original full-file loads. The group count includes the witness used to define the group type. `Arithmetic/pa.ml` and `Rqe/testform_thms.ml` also returned through their original drivers. [Download the 24,031-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24031).
 
 The 24,027-proof edition checked all 2,051 embedded ring sequents, including `EISENSTEIN_IRREDUCIBILITY_GEN` and its two local lemmas. The Richter article returned with 1,278 embedded sequents. The evidence index records each retained literal proof call with its original byte range and enclosing binding. [Download the 24,027-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24027).
 
@@ -45,6 +47,8 @@ Checkpoint part `native-025.zip` adds 464 independent checks, including `EISENST
 Checkpoint part `native-026.zip` adds 495 independent checks, including the three Richter retries, 53 polyhedron bindings, and 439 topology and metric-space proofs. All 11,540 checkpoint members passed a restore audit.
 
 Checkpoint part `native-027.zip` adds 895 independent checks, including 56 complex-vector bindings and the local witness used to define the group type. Checkpoint part `native-028.zip` adds 1,358 more, including 895 Taylor proofs read back in the original `Formal_ineqs/make-ineqs` context. All 11,579 checkpoint members passed a restore audit.
+
+Checkpoint part `native-029.zip` adds 240 independent checks, including eight eager local ring proofs. All 11,588 checkpoint members passed a restore audit.
 
 The [topology inventory](handoff/evidence/topology-inventory.json) accounts for all 2,498 original positions in `Multivariate/topology.ml`. The native series independently checked 2,435 proofs and recorded 53 declarations and ten timeouts. Its byte ranges, batch archives, and ordered original dependencies are available in the restored checkpoint.
 

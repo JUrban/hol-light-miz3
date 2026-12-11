@@ -902,14 +902,11 @@ selector	producer	independent_checker	run	detail
 @binding:Multivariate/lpspaces.ml:128:4:LSPACE_MAX:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:165:4:LSPACE_MIN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
 @binding:Multivariate/lpspaces.ml:459:4:LNORM_TRIANGLE:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/c6d8c09a8eff66a741d0/	worker received OCaml signal -7
-@binding:Multivariate/metric.ml:1059:4:OPEN_IN_INTER_DERIVED_SET_OF_SUBSET:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
-@binding:Multivariate/metric.ml:1059:4:OPEN_IN_INTER_DERIVED_SET_OF_SUBSET:0	check_failed		runs/repair-wave-216-feuerbach-metric-reader/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
-@binding:Multivariate/metric.ml:3076:4:CLOSED_MAP_CLOSURE_OF_IMAGE:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
-@binding:Multivariate/metric.ml:3076:4:CLOSED_MAP_CLOSURE_OF_IMAGE:0	check_failed		runs/repair-wave-216-feuerbach-metric-reader/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
-@binding:Multivariate/metric.ml:3764:4:CLOSURE_OF_CROSS:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,2,0
-@binding:Multivariate/metric.ml:3764:4:CLOSURE_OF_CROSS:0	check_failed		runs/repair-wave-216-feuerbach-metric-reader/64cef7cf14a04e37c7ff/	header=true errors=0,2,0
-@binding:Multivariate/metric.ml:4451:4:OPEN_IN_CARTESIAN_PRODUCT_GEN:0	check_failed		runs/repair-wave-188-remaining-convex-geometry/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
-@binding:Multivariate/metric.ml:4451:4:OPEN_IN_CARTESIAN_PRODUCT_GEN:0	check_failed		runs/repair-wave-216-feuerbach-metric-reader/64cef7cf14a04e37c7ff/	header=true errors=0,1,0
+@binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0	source_failed		runs/metric-snapshot/c17d1d52943f45c7a122/	Failure("Miz3 import changed the historical sequent @binding:Multivariate/metric.ml:10690:4:SEQUENTIALLY:0")
+@binding:Multivariate/metric.ml:11632:19:MDIST_0:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:28:MDIST_SYM:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:39:MDIST_TRIANGLE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
+@binding:Multivariate/metric.ml:11632:5:MDIST_POS_LE:0	source_failed		runs/metric-snapshot/46ad199a424ec31b116f/	Failure("unsupported HOL theorem expression: o")
 @binding:Multivariate/moretop.ml:1335:4:BORSUK_ODD_MAPPING_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7
 @binding:Multivariate/moretop.ml:1510:4:BORSUK_ODD_MAPPING:0	checked		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	readable-structured
 @binding:Multivariate/moretop.ml:1525:4:BORSUK_ULAM_NOT_NULLHOMOTOPIC_GEN:0	worker_failed		runs/repair-wave-264-parameterized-theorem-rules/7d9d881784ae87996895/	worker received OCaml signal -7

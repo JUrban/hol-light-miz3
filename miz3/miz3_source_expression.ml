@@ -202,7 +202,9 @@ module Miz3_source_expression = struct
     | Ppat_var _ -> {outer with pvb_expr=initial_expression_proofs ?terminal transform outer.pvb_expr}
     | Ppat_tuple _ when Option.is_some(type_witness outer.pvb_expr) ->
         {outer with pvb_expr=initial_expression_proofs transform outer.pvb_expr}
-    | Ppat_tuple _ -> {outer with pvb_expr=tuple_initializer_rules transform outer.pvb_expr}
+    | Ppat_tuple _ ->
+        let rhs=initial_expression_proofs ?terminal transform outer.pvb_expr in
+        {outer with pvb_expr=tuple_initializer_rules transform rhs}
     | _ -> outer
 
   let rewrite ?(in_source=fun (_:Location.t) -> true) items = List.map (fun item -> match item.pstr_desc with

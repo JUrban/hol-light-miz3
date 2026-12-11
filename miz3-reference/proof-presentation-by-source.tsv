@@ -9,6 +9,7 @@ file	proofs	with_branch_helper	with_context_helper	branch_helper_occurrences	med
 100/cayley_hamilton.ml	16	2	2	54	2921	40057
 100/ceva.ml	7	5	4	125	13211	188049
 100/chords.ml	4	1	0	11	926	43112
+100/circle.ml	5	1	1	28	14233	18734
 100/combinations.ml	2	0	0	0	153	1812
 100/cosine.ml	16	2	2	36	1017	19805
 100/cubic.ml	4	0	0	0	572	6338
@@ -230,7 +231,7 @@ Model/syntax.ml	33	25	11	285	4135	162395
 Multivariate/cvectors.ml	205	7	5	96	169	170850
 Multivariate/geom.ml	97	6	6	117	432	24404
 Multivariate/lpspaces.ml	49	3	3	37	1256	18728
-Multivariate/metric.ml	414	29	26	612	607	81366
+Multivariate/metric.ml	1262	89	84	2057	788	276151
 Multivariate/misc.ml	180	116	64	1635	1079	545269
 Multivariate/msum.ml	83	0	0	0	235	6458
 Multivariate/specialtopologies.ml	45	2	2	47	798	42736
