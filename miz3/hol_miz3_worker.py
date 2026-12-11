@@ -31,6 +31,11 @@ class WarmHOL:
         if prefixes:
             stage_prefixes(self.root,prefixes)
         env = dict(os.environ, HOLLIGHT_DIR=str(self.root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
+        self.solver_scratch = bool(env.get("TMPDIR"))
+        if self.solver_scratch:
+            scratch = self.base / "solver-files"
+            scratch.mkdir()
+            preparation = 'temp_path := ' + ml_string(scratch) + ';;\n' + preparation
         args = [str(root/"ocaml-hol"), "-I", str(self.root)]
         if env.get("OCAML_TOPLEVEL_PATH"):
             args += ["-I", env["OCAML_TOPLEVEL_PATH"]]
@@ -63,6 +68,10 @@ class WarmHOL:
         pidfile = directory/(tag+".pid")
         for file in (marker, pidfile, marker.with_suffix('.exit.json')):
             file.unlink(missing_ok=True)
+        if self.solver_scratch:
+            scratch = directory.resolve() / (tag + '-solver-files')
+            scratch.mkdir(exist_ok=True)
+            source = 'temp_path := ' + ml_string(scratch) + ';;\n' + source
         script.write_text('Sys.set_signal Sys.sigchld Sys.Signal_default;;\n'+source+
                           '\nlet () = close_out (open_out '+ml_string(marker)+');;\n')
         try:

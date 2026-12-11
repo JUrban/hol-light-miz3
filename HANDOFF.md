@@ -177,6 +177,8 @@ python3 "$TRANSFER/handoff/resume.py" restore --state "$STATE"
 
 `prepare` checks the Git revision and preserves local modifications. `restore` verifies each part against its SHA-256 and reads every ZIP member to verify its CRC. Rerunning it on an untouched restore verifies existing files. Keep new job results in separate directories except when explicitly resuming a batch series. The proof bodies, receipts, source offsets, historical toolchain modules and queue inputs travel with this Git branch as regular files. The complete published source ZIP and checked corpus are linked below.
 
+In the persistent `/project` workspace, the stock checkout, restored checkpoint, local release downloads, and job logs are under `/project/.git/miz3-recovery`. Source that directory's `env.sh` before launching HOL jobs. It sets `TMPDIR` to `/project/.git/miz3-recovery/tmp` so intermediate files survive a workspace restart. Resume interrupted native batches from the sealed archives and their recorded runtime. A running HOL process must load its original dependencies again after a restart.
+
 ## 2. Run the two-proof smoke test
 
 ```bash

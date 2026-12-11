@@ -16,6 +16,10 @@ def ml_string(value):
 
 def session(root, commands, log, marker):
     env = dict(os.environ, HOLLIGHT_DIR=str(root), HOLLIGHT_USE_MODULE="0", MIZ3_BATCH="1")
+    if env.get("TMPDIR"):
+        scratch = log.resolve().with_suffix(".solver-files")
+        scratch.mkdir(exist_ok=True)
+        commands = "temp_path := " + ml_string(scratch) + ";;\n" + commands
     args = [str(root / "ocaml-hol"), "-I", str(root)]
     if env.get("OCAML_TOPLEVEL_PATH"):
         args += ["-I", env["OCAML_TOPLEVEL_PATH"]]
