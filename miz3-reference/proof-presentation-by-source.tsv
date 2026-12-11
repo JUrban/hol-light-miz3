@@ -93,8 +93,13 @@ Examples/solovay.ml	18	3	1	43	562	93996
 Examples/sos.ml	1	0	0	0	217	217
 Examples/ste.ml	11	8	4	22	2608	23079
 Examples/zolotarev.ml	13	3	3	154	1082	64939
+Formal_ineqs/arith/interval_arith.hl	2	0	0	0	95	142
+Formal_ineqs/arith/num_exp_theory.hl	23	4	4	36	1245	2770
 Formal_ineqs/lib/ipow.hl	58	0	0	0	539	2521
+Formal_ineqs/lib/ssrbool.hl	3	0	0	0	37	55
 Formal_ineqs/lib/ssreflect/ssreflect.hl	10	0	0	0	95	953
+Formal_ineqs/lib/ssrfun.hl	5	0	0	0	66	108
+Formal_ineqs/lib/ssrnat.hl	1	0	0	0	49	49
 GL/completeness.ml	48	40	30	603	2986	831934
 GL/decid.ml	9	2	1	17	294	48232
 GL/gl.ml	140	49	17	397	226	39507
@@ -109,7 +114,7 @@ IsabelleLight/make.ml	6	6	5	9	339	430
 IsabelleLight/meta_rules.ml	17	2	0	3	137	316
 Jordan/float.ml	95	17	17	110	202	55100
 Jordan/jordan_curve_theorem.ml	407	131	117	3560	1098	201959
-Jordan/metric_spaces.ml	163	40	40	663	588	90253
+Jordan/metric_spaces.ml	167	43	43	698	597	90253
 Jordan/misc_defs_and_lemmas.ml	71	17	15	248	778	20342
 Jordan/num_ext_gcd.ml	9	7	6	21	740	14448
 Jordan/num_ext_nabs.ml	8	5	2	21	1324	3104

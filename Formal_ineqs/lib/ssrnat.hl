@@ -1818,7 +1818,8 @@ let doubleK = Sections.section_proof ["x"]
    ((THENL_FIRST) ((THENL) (((use_arg_then2 ("x", [])) (disch_tac [])) THEN (clear_assumption "x") THEN elim) [ALL_TAC; (move ["n"])]) (((((use_arg_then2 ("double0", [double0]))(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then2 ("half0", [half0]))(thm_tac (new_rewrite [] []))))) THEN (done_tac)));
    ((((((use_arg_then2 ("doubleS", [doubleS]))(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then2 ("halfS", [halfS]))(thm_tac (new_rewrite [] [])))) THEN (((use_arg_then2 ("uphalfS", [uphalfS]))(thm_tac (new_rewrite [] []))))) THEN (((conv_thm_tac DISCH_THEN)(thm_tac (new_rewrite [] []))))) THEN (done_tac));
 ];;
-let half_double = doubleK;;
+let half_double = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrnat.hl:1821:4:Ssrnat.half_double:0" {miz|forall x. half (double x) = x by Ssrnat.doubleK;
+|miz});;
 
 (* Lemma double_inj *)
 let double_inj = Sections.section_proof []

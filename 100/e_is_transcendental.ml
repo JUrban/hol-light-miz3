@@ -4182,7 +4182,7 @@ qed by exec_tactic "let a1 =\n  UNDISCH (UNDISCH (ARITH_RULE (parse_term \"n > 0
 let PLANET_MATH_alpha_2 = PROVE(
     `n > 0 ==> p > n ==> prime p ==>
      ( ~((&p) divides (int_of_real (poly (SOD (g n p )) (&0)))))`,
-    (Miz3_inline.tactic ~facts:["Pm_eqn4_lhs.MAY_LEMMA",MAY_LEMMA; "Pm_eqn4_lhs.PLANETMATH_EQN_5_2",PLANETMATH_EQN_5_2] ("@binding:100/e_is_transcendental.ml:2078:4:Pm_eqn4_lhs.PLANET_MATH_alpha_2:0", {miz|parameter n p be num;
+    (Miz3_inline.tactic ~facts:["Pm_eqn4_lhs.MAY_LEMMA",MAY_LEMMA; "Pm_eqn4_lhs.PLANETMATH_EQN_5_2",PLANETMATH_EQN_5_2] ~conversions:["Pm_eqn4_lhs.INT_OF_REAL_CONV",INT_OF_REAL_CONV] ("@binding:100/e_is_transcendental.ml:2078:4:Pm_eqn4_lhs.PLANET_MATH_alpha_2:0", {miz|parameter n p be num;
 n > 0
 ==> p > n
 ==> prime p

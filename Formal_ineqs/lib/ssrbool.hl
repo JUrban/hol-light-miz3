@@ -58,8 +58,10 @@ let not_false_is_true = Sections.section_proof []
 [
    (done_tac);
 ];;
-let isT = is_true_true;;
-let notF = not_false_is_true;;
+let isT = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:61:4:Ssrbool.isT:0" {miz|true by Ssrbool.is_true_true;
+|miz});;
+let notF = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:62:4:Ssrbool.notF:0" {miz|~false by Ssrbool.not_false_is_true;
+|miz});;
 
 (* Lemma negbT *)
 let negbT = Sections.section_proof ["b"]
@@ -130,7 +132,8 @@ let contra = Sections.section_proof ["c";"b"]
 [
    ((((use_arg_then2 ("b", [])) (disch_tac [])) THEN (clear_assumption "b") THEN case) THEN (((use_arg_then2 ("c", [])) (disch_tac [])) THEN (clear_assumption "c") THEN case THEN (simp_tac)));
 ];;
-let contraNN = contra;;
+let contraNN = (Miz3_inline.theorem "@binding:Formal_ineqs/lib/ssrbool.hl:133:4:Ssrbool.contraNN:0" {miz|forall c b. (c ==> b) ==> ~b ==> ~c by Ssrbool.contra;
+|miz});;
 
 (* Lemma contraL *)
 let contraL = Sections.section_proof ["c";"b"]

@@ -26,230 +26,585 @@ let num_exp = new_definition num_exp_tm;;
 (**********************************)
 (* Theorems *)
 
-let NUM_EXP_EXP = prove(`!n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)`,
-   REPEAT GEN_TAC THEN
-     REWRITE_TAC[num_exp; EXP_ADD] THEN
-     ARITH_TAC);;
+let NUM_EXP_EXP = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:29:4:Num_exp_theory.NUM_EXP_EXP:0", {miz|forall n e1 e2. num_exp (num_exp n e1) e2 = num_exp n (e1 + e2)
+proof
+  let n e1 e2 be num;
+qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_SUM = prove(`!n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2`,
-   REPEAT GEN_TAC THEN
-     REWRITE_TAC[num_exp; EXP_ADD] THEN
-     ARITH_TAC);;
+let NUM_EXP_SUM = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:34:4:Num_exp_theory.NUM_EXP_SUM:0", {miz|forall n e1 e2. num_exp n (e1 + e2) = num_exp n e1 * num_exp 1 e2
+proof
+  let n e1 e2 be num;
+qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_SUM1 = prove(`!n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2`,
-                         REPEAT GEN_TAC THEN REWRITE_TAC[num_exp; EXP_ADD] THEN ARITH_TAC);;
+let NUM_EXP_SUM1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2`,
+                         ("@binding:Formal_ineqs/arith/num_exp_theory.hl:39:4:Num_exp_theory.NUM_EXP_SUM1:0", {miz|forall n e1 e2. num_exp n (e1 + e2) = num_exp 1 e1 * num_exp n e2
+proof
+  let n e1 e2 be num;
+qed by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_0 = prove(`!n. n = num_exp n 0`,
-                      GEN_TAC THEN REWRITE_TAC[num_exp; EXP; MULT_CLAUSES]);;
+let NUM_EXP_0 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n. n = num_exp n 0`,
+                      ("@binding:Formal_ineqs/arith/num_exp_theory.hl:42:4:Num_exp_theory.NUM_EXP_0:0", {miz|forall n. n = num_exp n 0
+proof
+  let n be num;
+qed by REWRITE_TAC [Num_exp_theory.num_exp; EXP; MULT_CLAUSES];
+|miz}));;
 
-let NUM_EXP_LE = prove(`!m n e. m <= n ==> num_exp m e <= num_exp n e`,
-     SIMP_TAC[num_exp; LE_MULT_RCANCEL]);;
+let NUM_EXP_LE = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!m n e. m <= n ==> num_exp m e <= num_exp n e`,
+     ("@binding:Formal_ineqs/arith/num_exp_theory.hl:45:4:Num_exp_theory.NUM_EXP_LE:0", {miz|forall m n e. m <= n ==> num_exp m e <= num_exp n e by SIMP_TAC [Num_exp_theory.num_exp; LE_MULT_RCANCEL];
+|miz}));;
 
-let NUM_EXP_LT = prove(`!m n e. m < n ==> num_exp m e < num_exp n e`,
-                       SIMP_TAC[num_exp; LT_MULT_RCANCEL; EXP_EQ_0] THEN
-                         ARITH_TAC);;
+let NUM_EXP_LT = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!m n e. m < n ==> num_exp m e < num_exp n e`,
+                       ("@binding:Formal_ineqs/arith/num_exp_theory.hl:48:4:Num_exp_theory.NUM_EXP_LT:0", {miz|forall m n e. m < n ==> num_exp m e < num_exp n e by (SIMP_TAC [Num_exp_theory.num_exp; LT_MULT_RCANCEL; EXP_EQ_0] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_EQ_0 = prove(`!n e. num_exp n e = 0 <=> n = 0`,
-   REPEAT STRIP_TAC THEN
-     ASM_REWRITE_TAC[num_exp; MULT_EQ_0; EXP_EQ_0] THEN
-     ARITH_TAC);;
+let NUM_EXP_EQ_0 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n e. num_exp n e = 0 <=> n = 0`,
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:52:4:Num_exp_theory.NUM_EXP_EQ_0:0", {miz|forall n e. num_exp n e = 0 <=> n = 0
+proof
+  let n e be num;
+qed by (ASM_REWRITE_TAC [Num_exp_theory.num_exp; MULT_EQ_0; EXP_EQ_0] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_MUL = prove(`!n1 e1 n2 e2. num_exp n1 e1 * num_exp n2 e2 = num_exp (n1 * n2) (e1 + e2)`,
-                        REWRITE_TAC[num_exp; EXP_ADD] THEN ARITH_TAC);;
+let NUM_EXP_MUL = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2. num_exp n1 e1 * num_exp n2 e2 = num_exp (n1 * n2) (e1 + e2)`,
+                        ("@binding:Formal_ineqs/arith/num_exp_theory.hl:57:4:Num_exp_theory.NUM_EXP_MUL:0", {miz|forall n1 e1 n2 e2.
+    num_exp n1 e1 * num_exp n2 e2 = num_exp (n1 * n2) (e1 + e2) by (REWRITE_TAC [Num_exp_theory.num_exp; EXP_ADD] THEN ARITH_TAC);
+|miz}));;
 
-let NUM_EXP_ADD = prove(`!n1 e1 n2 e2. e1 <= e2 ==>
+let NUM_EXP_ADD = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2. e1 <= e2 ==>
                           num_exp n1 e1 + num_exp n2 e2 = num_exp (n1 + num_exp n2 (e2 - e1)) e1`,
-   REPEAT STRIP_TAC THEN
-     REWRITE_TAC[num_exp] THEN
-     REWRITE_TAC[ARITH_RULE `(a + b * c) * d = a * d + b * (c * d):num`] THEN
-     REWRITE_TAC[GSYM EXP_ADD] THEN
-     ASM_SIMP_TAC[ARITH_RULE `e1 <= e2 ==> e2 - e1 + e1 = e2:num`]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:60:4:Num_exp_theory.NUM_EXP_ADD:0", {miz|forall n1 e1 n2 e2.
+    e1 <= e2
+    ==> num_exp n1 e1 + num_exp n2 e2 =
+        num_exp (n1 + num_exp n2 (e2 - e1)) e1
+proof
+  let n1 e1 n2 e2 be num;
+  assume e1 <= e2 [hyp];
+  n1 * 200 EXP e1 + n2 * 200 EXP e2 =
+  n1 * 200 EXP e1 + n2 * 200 EXP (e2 - e1) * 200 EXP e1 [sufficient2] by (REWRITE_TAC [GSYM EXP_ADD] THEN ASM_SIMP_TAC [ARITH_RULE `e1 <= e2 ==> e2 - e1 + e1 = e2:num`]), hyp;
+  n1 * 200 EXP e1 + n2 * 200 EXP e2 =
+  (n1 + n2 * 200 EXP (e2 - e1)) * 200 EXP e1 [sufficient] by REWRITE_TAC
+    [ARITH_RULE `(a + b * c) * d = a * d + b * (c * d):num`], sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
-let NUM_EXP_SUB2 = prove(`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r ==>
+let NUM_EXP_SUB2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r ==>
 			   num_exp n1 e1 - num_exp n2 e2 = num_exp (n1 - num_exp n2 r) e1`,
-   REPEAT STRIP_TAC THEN
-     POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN
-     REWRITE_TAC[num_exp] THEN
-     MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     REWRITE_TAC[GSYM RIGHT_SUB_DISTRIB]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:68:4:Num_exp_theory.NUM_EXP_SUB2:0", {miz|forall n1 e1 n2 e2 r.
+    e1 <= e2 /\ e2 - e1 = r
+    ==> num_exp n1 e1 - num_exp n2 e2 = num_exp (n1 - num_exp n2 r) e1
+proof
+  let n1 e1 n2 e2 r be num;
+  assume e1 <= e2 /\ e2 - e1 = r [hyp];
+  e1 <= e2 [part] by MESON_TAC, hyp;
+  e2 - e1 = r [part2] by MESON_TAC, hyp;
+  n1 * 200 EXP e1 - n2 * 200 EXP (e2 - e1 + e1) =
+  (n1 - n2 * 200 EXP (e2 - e1)) * 200 EXP e1 [sufficient5] by REWRITE_TAC [EXP_ADD; MULT_ASSOC; GSYM RIGHT_SUB_DISTRIB];
+  e2 = e2 - e1 + e1
+  ==> n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+      (n1 - n2 * 200 EXP (e2 - e1)) * 200 EXP e1 [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th]), part, sufficient5;
+  (e1 <= e2 ==> e2 = e2 - e1 + e1)
+  ==> n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+      (n1 - n2 * 200 EXP (e2 - e1)) * 200 EXP e1 [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+  n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+  (n1 - n2 * 200 EXP (e2 - e1)) * 200 EXP e1 [sufficient2] by MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`), part, sufficient3;
+  num_exp n1 e1 - num_exp n2 e2 = num_exp (n1 - num_exp n2 (e2 - e1)) e1 [sufficient] by REWRITE_TAC [Num_exp_theory.num_exp], sufficient2;
+qed by POP_ASSUM (fun th -> REWRITE_TAC [SYM th]), part, part2, sufficient;
+|miz}));;
 
-let NUM_EXP_SUB1 = prove(`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r ==>
+let NUM_EXP_SUB1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r ==>
 			   num_exp n1 e1 - num_exp n2 e2 = num_exp (num_exp n1 r - n2) e2`,
-   REPEAT STRIP_TAC THEN
-     POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN
-     REWRITE_TAC[num_exp] THEN
-     MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     REWRITE_TAC[GSYM RIGHT_SUB_DISTRIB]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:79:4:Num_exp_theory.NUM_EXP_SUB1:0", {miz|forall n1 e1 n2 e2 r.
+    e2 <= e1 /\ e1 - e2 = r
+    ==> num_exp n1 e1 - num_exp n2 e2 = num_exp (num_exp n1 r - n2) e2
+proof
+  let n1 e1 n2 e2 r be num;
+  assume e2 <= e1 /\ e1 - e2 = r [hyp];
+  e2 <= e1 [part] by MESON_TAC, hyp;
+  e1 - e2 = r [part2] by MESON_TAC, hyp;
+  n1 * 200 EXP (e1 - e2 + e2) - n2 * 200 EXP e2 =
+  (n1 * 200 EXP (e1 - e2) - n2) * 200 EXP e2 [sufficient5] by REWRITE_TAC [EXP_ADD; MULT_ASSOC; GSYM RIGHT_SUB_DISTRIB];
+  e1 = e1 - e2 + e2
+  ==> n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+      (n1 * 200 EXP (e1 - e2) - n2) * 200 EXP e2 [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV ONCE_DEPTH_CONV) [th]), part, sufficient5;
+  (e2 <= e1 ==> e1 = e1 - e2 + e2)
+  ==> n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+      (n1 * 200 EXP (e1 - e2) - n2) * 200 EXP e2 [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+  n1 * 200 EXP e1 - n2 * 200 EXP e2 =
+  (n1 * 200 EXP (e1 - e2) - n2) * 200 EXP e2 [sufficient2] by MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`), part, sufficient3;
+  num_exp n1 e1 - num_exp n2 e2 = num_exp (num_exp n1 (e1 - e2) - n2) e2 [sufficient] by REWRITE_TAC [Num_exp_theory.num_exp], sufficient2;
+qed by POP_ASSUM (fun th -> REWRITE_TAC [SYM th]), part, part2, sufficient;
+|miz}));;
 
 (* NUM_EXP_LE *)
 
-let NUM_EXP_LE1 = prove(`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r /\ n2 <= num_exp n1 r
+let NUM_EXP_LE1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r /\ n2 <= num_exp n1 r
 			      ==> num_exp n2 e2 <= num_exp n1 e1`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     POP_ASSUM MP_TAC THEN POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN DISCH_TAC THEN
-     MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN(fun th -> ONCE_REWRITE_TAC[th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LE_MULT_RCANCEL]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:92:4:Num_exp_theory.NUM_EXP_LE1:0", {miz|!(n1:num) (e1:num) (n2:num) (e2:num) (r:num).
+    (e2:num) <= (e1:num) /\
+    (e1:num) - (e2:num) = (r:num) /\
+    (n2:num) <= (num_exp:num->num->num) (n1:num) (r:num)
+    ==> (num_exp:num->num->num) (n2:num) (e2:num) <=
+        (num_exp:num->num->num) (n1:num) (e1:num) [1]
+proof
+  !(r:num) (n2:num) (e2:num) (n1:num) (e1:num).
+      (e2:num) <= (e1:num) /\
+      (e1:num) - (e2:num) = (r:num) /\
+      (n2:num) <= (num_exp:num->num->num) (n1:num) (r:num)
+      ==> (num_exp:num->num->num) (n2:num) (e2:num) <=
+          (num_exp:num->num->num) (n1:num) (e1:num) [2]
+  proof
+    let r n2 e2 n1 e1 be num;
+    (n2:num) <= (n1:num) * 200 EXP (r:num)
+    ==> (e1:num) - (e2:num) = (r:num)
+    ==> (e2:num) <= (e1:num)
+    ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [3]
+    proof
+      assume (n2:num) <= (n1:num) * 200 EXP (r:num) [4];
+      assume (e1:num) - (e2:num) = (r:num) [5];
+      assume (e2:num) <= (e1:num) [6];
+      (n2:num) <= (n1:num) * 200 EXP ((e1:num) - (e2:num))
+      ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [7]
+      proof
+        assume (n2:num) <= (n1:num) * 200 EXP ((e1:num) - (e2:num)) [8];
+        (n2:num) * 200 EXP (e2:num) <=
+        ((n1:num) * 200 EXP ((e1:num) - (e2:num))) * 200 EXP (e2:num) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LE_MULT_RCANCEL]),6,8;
+        (n2:num) * 200 EXP (e2:num) <=
+        (n1:num) * 200 EXP ((e1:num) - (e2:num) + (e2:num)) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXP_ADD; MULT_ASSOC]),6,8,9;
+        (e1:num) = (e1:num) - (e2:num) + (e2:num)
+        ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),6,8,10;
+        ((e2:num) <= (e1:num)
+         ==> (e1:num) = (e1:num) - (e2:num) + (e2:num))
+        ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (ARITH_RULE (parse_term "e2 <= e1 ==> e1 = (e1 - e2) + e2:num"))),6,8,12;
+      (n2:num) <= (n1:num) * 200 EXP (r:num)
+      ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])),6,5,7;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),6,5,4,13;
+    (e2:num) <= (e1:num) /\
+    (e1:num) - (e2:num) = (r:num) /\
+    (n2:num) <= (n1:num) * 200 EXP (r:num)
+    ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Num_exp_theory.num_exp]),14;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let NUM_EXP_LE2 = prove(`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r <= n1
+let NUM_EXP_LE2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r <= n1
 			      ==> num_exp n2 e2 <= num_exp n1 e1`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     POP_ASSUM MP_TAC THEN POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN DISCH_TAC THEN
-     MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN(fun th -> ONCE_REWRITE_TAC[th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LE_MULT_RCANCEL]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:103:4:Num_exp_theory.NUM_EXP_LE2:0", {miz|!(n1:num) (e1:num) (n2:num) (e2:num) (r:num).
+    (e1:num) <= (e2:num) /\
+    (e2:num) - (e1:num) = (r:num) /\
+    (num_exp:num->num->num) (n2:num) (r:num) <= (n1:num)
+    ==> (num_exp:num->num->num) (n2:num) (e2:num) <=
+        (num_exp:num->num->num) (n1:num) (e1:num) [1]
+proof
+  !(r:num) (n2:num) (e2:num) (n1:num) (e1:num).
+      (e1:num) <= (e2:num) /\
+      (e2:num) - (e1:num) = (r:num) /\
+      (num_exp:num->num->num) (n2:num) (r:num) <= (n1:num)
+      ==> (num_exp:num->num->num) (n2:num) (e2:num) <=
+          (num_exp:num->num->num) (n1:num) (e1:num) [2]
+  proof
+    let r n2 e2 n1 e1 be num;
+    (n2:num) * 200 EXP (r:num) <= (n1:num)
+    ==> (e2:num) - (e1:num) = (r:num)
+    ==> (e1:num) <= (e2:num)
+    ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [3]
+    proof
+      assume (n2:num) * 200 EXP (r:num) <= (n1:num) [4];
+      assume (e2:num) - (e1:num) = (r:num) [5];
+      assume (e1:num) <= (e2:num) [6];
+      (n2:num) * 200 EXP ((e2:num) - (e1:num)) <= (n1:num)
+      ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [7]
+      proof
+        assume (n2:num) * 200 EXP ((e2:num) - (e1:num)) <= (n1:num) [8];
+        ((n2:num) * 200 EXP ((e2:num) - (e1:num))) * 200 EXP (e1:num) <=
+        (n1:num) * 200 EXP (e1:num) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LE_MULT_RCANCEL]),6,8;
+        (n2:num) * 200 EXP ((e2:num) - (e1:num) + (e1:num)) <=
+        (n1:num) * 200 EXP (e1:num) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXP_ADD; MULT_ASSOC]),6,8,9;
+        (e2:num) = (e2:num) - (e1:num) + (e1:num)
+        ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),6,8,10;
+        ((e1:num) <= (e2:num)
+         ==> (e2:num) = (e2:num) - (e1:num) + (e1:num))
+        ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (ARITH_RULE (parse_term "e1 <= e2 ==> e2 = (e2 - e1) + e1:num"))),6,8,12;
+      (n2:num) * 200 EXP (r:num) <= (n1:num)
+      ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])),6,5,7;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),6,5,4,13;
+    (e1:num) <= (e2:num) /\
+    (e2:num) - (e1:num) = (r:num) /\
+    (n2:num) * 200 EXP (r:num) <= (n1:num)
+    ==> (n2:num) * 200 EXP (e2:num) <= (n1:num) * 200 EXP (e1:num) [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Num_exp_theory.num_exp]),14;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let NUM_EXP_LE1_EQ = prove(`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
+let NUM_EXP_LE1_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
 			       (num_exp n1 e1 <= num_exp n2 e2 <=> x <= n2)`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC[SYM th])) THEN
-     MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LE_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:114:4:Num_exp_theory.NUM_EXP_LE1_EQ:0", {miz|forall n1 e1 n2 e2 r x.
+    e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x
+    ==> (num_exp n1 e1 <= num_exp n2 e2 <=> x <= n2)
+proof
+  let n1 e1 n2 e2 r x be num;
+  e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x
+  ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> x <= n2) [sufficient]
+  proof
+    assume e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x [hyp];
+    e2 <= e1 [part] by MESON_TAC, hyp;
+    e1 - e2 = r [part2] by MESON_TAC, hyp;
+    n1 * 200 EXP r = x [part3] by MESON_TAC, hyp;
+    n1 * 200 EXP (e1 - e2 + e2) <= n2 * 200 EXP e2 <=>
+    n1 * 200 EXP (e1 - e2) <= n2 [sufficient5] by (REWRITE_TAC [EXP_ADD; MULT_ASSOC] THEN ASM_REWRITE_TAC [LE_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]), part;
+    e1 = e1 - e2 + e2
+    ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=>
+         n1 * 200 EXP (e1 - e2) <= n2) [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV DEPTH_CONV) [th]), part, sufficient5;
+    (e2 <= e1 ==> e1 = e1 - e2 + e2)
+    ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=>
+         n1 * 200 EXP (e1 - e2) <= n2) [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+    n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> n1 * 200 EXP (e1 - e2) <= n2 [sufficient2] by MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`), part, sufficient3;
+  qed by REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])), part, part2, part3, sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
-let NUM_EXP_LE2_EQ = prove(`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
+let NUM_EXP_LE2_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
 			       (num_exp n1 e1 <= num_exp n2 e2 <=> n1 <= x)`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC[SYM th])) THEN
-     MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LE_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:125:4:Num_exp_theory.NUM_EXP_LE2_EQ:0", {miz|forall n1 e1 n2 e2 r x.
+    e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x
+    ==> (num_exp n1 e1 <= num_exp n2 e2 <=> n1 <= x)
+proof
+  let n1 e1 n2 e2 r x be num;
+  e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x
+  ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> n1 <= x) [sufficient]
+  proof
+    assume e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x [hyp];
+    e1 <= e2 [part] by MESON_TAC, hyp;
+    e2 - e1 = r [part2] by MESON_TAC, hyp;
+    n2 * 200 EXP r = x [part3] by MESON_TAC, hyp;
+    n1 * 200 EXP e1 <= n2 * 200 EXP (e2 - e1 + e1) <=>
+    n1 <= n2 * 200 EXP (e2 - e1) [sufficient5] by (REWRITE_TAC [EXP_ADD; MULT_ASSOC] THEN ASM_REWRITE_TAC [LE_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]), part;
+    e2 = e2 - e1 + e1
+    ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=>
+         n1 <= n2 * 200 EXP (e2 - e1)) [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV DEPTH_CONV) [th]), part, sufficient5;
+    (e1 <= e2 ==> e2 = e2 - e1 + e1)
+    ==> (n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=>
+         n1 <= n2 * 200 EXP (e2 - e1)) [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+    n1 * 200 EXP e1 <= n2 * 200 EXP e2 <=> n1 <= n2 * 200 EXP (e2 - e1) [sufficient2] by MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`), part, sufficient3;
+  qed by REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])), part, part2, part3, sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
 (* NUM_EXP_LT *)
 
-let NUM_EXP_LT1 = prove(`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r /\ n2 < num_exp n1 r
+let NUM_EXP_LT1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e2 <= e1 /\ e1 - e2 = r /\ n2 < num_exp n1 r
 			    ==> num_exp n2 e2 < num_exp n1 e1`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     POP_ASSUM MP_TAC THEN POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN DISCH_TAC THEN
-     MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> ONCE_REWRITE_TAC[th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:138:4:Num_exp_theory.NUM_EXP_LT1:0", {miz|!(n1:num) (e1:num) (n2:num) (e2:num) (r:num).
+    (e2:num) <= (e1:num) /\
+    (e1:num) - (e2:num) = (r:num) /\
+    (n2:num) < (num_exp:num->num->num) (n1:num) (r:num)
+    ==> (num_exp:num->num->num) (n2:num) (e2:num) <
+        (num_exp:num->num->num) (n1:num) (e1:num) [1]
+proof
+  !(r:num) (n2:num) (e2:num) (n1:num) (e1:num).
+      (e2:num) <= (e1:num) /\
+      (e1:num) - (e2:num) = (r:num) /\
+      (n2:num) < (num_exp:num->num->num) (n1:num) (r:num)
+      ==> (num_exp:num->num->num) (n2:num) (e2:num) <
+          (num_exp:num->num->num) (n1:num) (e1:num) [2]
+  proof
+    let r n2 e2 n1 e1 be num;
+    (n2:num) < (n1:num) * 200 EXP (r:num)
+    ==> (e1:num) - (e2:num) = (r:num)
+    ==> (e2:num) <= (e1:num)
+    ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [3]
+    proof
+      assume (n2:num) < (n1:num) * 200 EXP (r:num) [4];
+      assume (e1:num) - (e2:num) = (r:num) [5];
+      assume (e2:num) <= (e1:num) [6];
+      (n2:num) < (n1:num) * 200 EXP ((e1:num) - (e2:num))
+      ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [7]
+      proof
+        assume (n2:num) < (n1:num) * 200 EXP ((e1:num) - (e2:num)) [8];
+        (n2:num) * 200 EXP (e2:num) <
+        ((n1:num) * 200 EXP ((e1:num) - (e2:num))) * 200 EXP (e2:num) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]),6,8;
+        (n2:num) * 200 EXP (e2:num) <
+        (n1:num) * 200 EXP ((e1:num) - (e2:num) + (e2:num)) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXP_ADD; MULT_ASSOC]),6,8,9;
+        (e1:num) = (e1:num) - (e2:num) + (e2:num)
+        ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),6,8,10;
+        ((e2:num) <= (e1:num)
+         ==> (e1:num) = (e1:num) - (e2:num) + (e2:num))
+        ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (ARITH_RULE (parse_term "e2 <= e1 ==> e1 = (e1 - e2) + e2:num"))),6,8,12;
+      (n2:num) < (n1:num) * 200 EXP (r:num)
+      ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])),6,5,7;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),6,5,4,13;
+    (e2:num) <= (e1:num) /\
+    (e1:num) - (e2:num) = (r:num) /\
+    (n2:num) < (n1:num) * 200 EXP (r:num)
+    ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Num_exp_theory.num_exp]),14;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let NUM_EXP_LT2 = prove(`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r < n1
+let NUM_EXP_LT2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r < n1
 			    ==> num_exp n2 e2 < num_exp n1 e1`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     POP_ASSUM MP_TAC THEN POP_ASSUM (fun th -> REWRITE_TAC[SYM th]) THEN DISCH_TAC THEN
-     MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> ONCE_REWRITE_TAC[th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:149:4:Num_exp_theory.NUM_EXP_LT2:0", {miz|!(n1:num) (e1:num) (n2:num) (e2:num) (r:num).
+    (e1:num) <= (e2:num) /\
+    (e2:num) - (e1:num) = (r:num) /\
+    (num_exp:num->num->num) (n2:num) (r:num) < (n1:num)
+    ==> (num_exp:num->num->num) (n2:num) (e2:num) <
+        (num_exp:num->num->num) (n1:num) (e1:num) [1]
+proof
+  !(r:num) (n2:num) (e2:num) (n1:num) (e1:num).
+      (e1:num) <= (e2:num) /\
+      (e2:num) - (e1:num) = (r:num) /\
+      (num_exp:num->num->num) (n2:num) (r:num) < (n1:num)
+      ==> (num_exp:num->num->num) (n2:num) (e2:num) <
+          (num_exp:num->num->num) (n1:num) (e1:num) [2]
+  proof
+    let r n2 e2 n1 e1 be num;
+    (n2:num) * 200 EXP (r:num) < (n1:num)
+    ==> (e2:num) - (e1:num) = (r:num)
+    ==> (e1:num) <= (e2:num)
+    ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [3]
+    proof
+      assume (n2:num) * 200 EXP (r:num) < (n1:num) [4];
+      assume (e2:num) - (e1:num) = (r:num) [5];
+      assume (e1:num) <= (e2:num) [6];
+      (n2:num) * 200 EXP ((e2:num) - (e1:num)) < (n1:num)
+      ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [7]
+      proof
+        assume (n2:num) * 200 EXP ((e2:num) - (e1:num)) < (n1:num) [8];
+        ((n2:num) * 200 EXP ((e2:num) - (e1:num))) * 200 EXP (e1:num) <
+        (n1:num) * 200 EXP (e1:num) [9]
+          by MIZ3_HOL_CONTEXT [""; ""] (ASM_REWRITE_TAC [LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]),6,8;
+        (n2:num) * 200 EXP ((e2:num) - (e1:num) + (e1:num)) <
+        (n1:num) * 200 EXP (e1:num) [10]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (REWRITE_TAC [EXP_ADD; MULT_ASSOC]),6,8,9;
+        (e2:num) = (e2:num) - (e1:num) + (e1:num)
+        ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [11]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (DISCH_THEN (fun th -> ONCE_REWRITE_TAC [th])),6,8,10;
+        ((e1:num) <= (e2:num)
+         ==> (e2:num) = (e2:num) - (e1:num) + (e1:num))
+        ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [12]
+          by MIZ3_HOL_BRANCHES [""; ""] 1 (ASM_REWRITE_TAC []),6,8,11;
+      qed
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (MP_TAC (ARITH_RULE (parse_term "e1 <= e2 ==> e2 = (e2 - e1) + e1:num"))),6,8,12;
+      (n2:num) * 200 EXP (r:num) < (n1:num)
+      ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [13]
+        by MIZ3_HOL_BRANCHES [""; ""] 1 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])),6,5,7;
+    qed by MIZ3_HOL_BRANCHES [""; ""; ""] 1 (POP_ASSUM MP_TAC),6,5,4,13;
+    (e1:num) <= (e2:num) /\
+    (e2:num) - (e1:num) = (r:num) /\
+    (n2:num) * 200 EXP (r:num) < (n1:num)
+    ==> (n2:num) * 200 EXP (e2:num) < (n1:num) * 200 EXP (e1:num) [14]
+      by MIZ3_HOL_BRANCHES [] 1 (STRIP_TAC),3;
+  qed
+    by MIZ3_HOL_BRANCHES [] 1 (REWRITE_TAC [Num_exp_theory.num_exp]),14;
+qed by MIZ3_HOL_BRANCHES [] 1 (REPEAT GEN_TAC),2;
+|miz}));;
 
-let NUM_EXP_LT1_EQ = prove(`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
+let NUM_EXP_LT1_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x ==>
 			       (num_exp n1 e1 < num_exp n2 e2 <=> x < n2)`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC[SYM th])) THEN
-     MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:160:4:Num_exp_theory.NUM_EXP_LT1_EQ:0", {miz|forall n1 e1 n2 e2 r x.
+    e2 <= e1 /\ e1 - e2 = r /\ num_exp n1 r = x
+    ==> (num_exp n1 e1 < num_exp n2 e2 <=> x < n2)
+proof
+  let n1 e1 n2 e2 r x be num;
+  e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x
+  ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> x < n2) [sufficient]
+  proof
+    assume e2 <= e1 /\ e1 - e2 = r /\ n1 * 200 EXP r = x [hyp];
+    e2 <= e1 [part] by MESON_TAC, hyp;
+    e1 - e2 = r [part2] by MESON_TAC, hyp;
+    n1 * 200 EXP r = x [part3] by MESON_TAC, hyp;
+    n1 * 200 EXP (e1 - e2 + e2) < n2 * 200 EXP e2 <=>
+    n1 * 200 EXP (e1 - e2) < n2 [sufficient5] by (REWRITE_TAC [EXP_ADD; MULT_ASSOC] THEN ASM_REWRITE_TAC [LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]), part;
+    e1 = e1 - e2 + e2
+    ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 * 200 EXP (e1 - e2) < n2) [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV DEPTH_CONV) [th]), part, sufficient5;
+    (e2 <= e1 ==> e1 = e1 - e2 + e2)
+    ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 * 200 EXP (e1 - e2) < n2) [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+    n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 * 200 EXP (e1 - e2) < n2 [sufficient2] by MP_TAC (ARITH_RULE `e2 <= e1 ==> e1 = (e1 - e2) + e2:num`), part, sufficient3;
+  qed by REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])), part, part2, part3, sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
-let NUM_EXP_LT2_EQ = prove(`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
+let NUM_EXP_LT2_EQ = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`!n1 e1 n2 e2 r x. e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x ==>
 			       (num_exp n1 e1 < num_exp n2 e2 <=> n1 < x)`,
-   REPEAT GEN_TAC THEN REWRITE_TAC[num_exp] THEN
-     STRIP_TAC THEN
-     REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC[SYM th])) THEN
-     MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`) THEN
-     ASM_REWRITE_TAC[] THEN
-     DISCH_THEN (fun th -> GEN_REWRITE_TAC (LAND_CONV o DEPTH_CONV) [th]) THEN
-     REWRITE_TAC[EXP_ADD; MULT_ASSOC] THEN
-     ASM_REWRITE_TAC[LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:171:4:Num_exp_theory.NUM_EXP_LT2_EQ:0", {miz|forall n1 e1 n2 e2 r x.
+    e1 <= e2 /\ e2 - e1 = r /\ num_exp n2 r = x
+    ==> (num_exp n1 e1 < num_exp n2 e2 <=> n1 < x)
+proof
+  let n1 e1 n2 e2 r x be num;
+  e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x
+  ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 < x) [sufficient]
+  proof
+    assume e1 <= e2 /\ e2 - e1 = r /\ n2 * 200 EXP r = x [hyp];
+    e1 <= e2 [part] by MESON_TAC, hyp;
+    e2 - e1 = r [part2] by MESON_TAC, hyp;
+    n2 * 200 EXP r = x [part3] by MESON_TAC, hyp;
+    n1 * 200 EXP e1 < n2 * 200 EXP (e2 - e1 + e1) <=>
+    n1 < n2 * 200 EXP (e2 - e1) [sufficient5] by (REWRITE_TAC [EXP_ADD; MULT_ASSOC] THEN ASM_REWRITE_TAC [LT_MULT_RCANCEL; EXP_EQ_0; ARITH_EQ]), part;
+    e2 = e2 - e1 + e1
+    ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 < n2 * 200 EXP (e2 - e1)) [sufficient4] by DISCH_THEN (fun th -> GEN_REWRITE_TAC ((o) LAND_CONV DEPTH_CONV) [th]), part, sufficient5;
+    (e1 <= e2 ==> e2 = e2 - e1 + e1)
+    ==> (n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 < n2 * 200 EXP (e2 - e1)) [sufficient3] by ASM_REWRITE_TAC [], part, sufficient4;
+    n1 * 200 EXP e1 < n2 * 200 EXP e2 <=> n1 < n2 * 200 EXP (e2 - e1) [sufficient2] by MP_TAC (ARITH_RULE `e1 <= e2 ==> e2 = (e2 - e1) + e1:num`), part, sufficient3;
+  qed by REPLICATE_TAC 2 (POP_ASSUM (fun th -> REWRITE_TAC [SYM th])), part, part2, part3, sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
 (* NUM_EXP_DIV *)
 
 let mul_op_num = `( * ):num->num->num`;;
 
-let NUM_EXP_DIV1 = prove(`~(n2 = 0) /\ e2 <= e1 ==>
+let NUM_EXP_DIV1 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`~(n2 = 0) /\ e2 <= e1 ==>
                            num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2`,
-   STRIP_TAC THEN
-     (*`num_exp n1 e1 = 16 EXP e2 * num_exp n1 (e1 - e2)` MP_TAC THENL*)
-     SUBGOAL_THEN (mk_eq(`num_exp n1 e1`, mk_binop mul_op_num (mk_binop `EXP` base_const `e2:num`) `num_exp n1 (e1 - e2)`)) MP_TAC THENL
-     [
-       REWRITE_TAC[num_exp] THEN
-         ONCE_REWRITE_TAC[ARITH_RULE `a * b * c = b * (a * c:num)`] THEN
-         REWRITE_TAC[GSYM EXP_ADD] THEN
-         ASM_SIMP_TAC[ARITH_RULE `e2 <= e1 ==> e2 + e1 - e2 = e1:num`];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-     SUBGOAL_THEN (mk_eq(`num_exp n2 e2`, mk_binop mul_op_num (mk_binop `EXP` base_const `e2:num`) `n2:num`)) MP_TAC THENL
-     [
-       REWRITE_TAC[num_exp; MULT_AC];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-     MATCH_MP_TAC DIV_MULT2 THEN
-     ASM_REWRITE_TAC[MULT_EQ_0; DE_MORGAN_THM; EXP_EQ_0] THEN
-     ARITH_TAC);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:186:4:Num_exp_theory.NUM_EXP_DIV1:0", {miz|parameter n1 e1 e2 n2 be num;
+~(n2 = 0) /\ e2 <= e1
+==> num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2
+proof
+  assume ~(n2 = 0) /\ e2 <= e1 [hyp];
+  num_exp n1 e1 = 200 EXP e2 * num_exp n1 (e1 - e2) [first]
+  proof
+    n1 * 200 EXP e1 = n1 * 200 EXP e2 * 200 EXP (e1 - e2) [sufficient2] by (REWRITE_TAC [GSYM EXP_ADD] THEN ASM_SIMP_TAC [ARITH_RULE `e2 <= e1 ==> e2 + e1 - e2 = e1:num`]), hyp;
+    n1 * 200 EXP e1 = 200 EXP e2 * n1 * 200 EXP (e1 - e2) [sufficient] by ONCE_REWRITE_TAC [ARITH_RULE `a * b * c = b * (a * c:num)`], sufficient2;
+  qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+  num_exp n1 e1 = 200 EXP e2 * num_exp n1 (e1 - e2)
+  ==> num_exp n1 e1 DIV num_exp n2 e2 = num_exp n1 (e1 - e2) DIV n2 [second]
+  proof
+    num_exp n2 e2 = 200 EXP e2 * n2 [first2] by REWRITE_TAC [Num_exp_theory.num_exp; MULT_AC];
+    num_exp n2 e2 = 200 EXP e2 * n2
+    ==> (200 EXP e2 * num_exp n1 (e1 - e2)) DIV num_exp n2 e2 =
+        num_exp n1 (e1 - e2) DIV n2 [second2]
+    proof
+      ~(200 EXP e2 = 0) [sufficient5] by (ASM_REWRITE_TAC [MULT_EQ_0; DE_MORGAN_THM; EXP_EQ_0] THEN ARITH_TAC), hyp;
+      (200 EXP e2 * num_exp n1 (e1 - e2)) DIV (200 EXP e2 * n2) =
+      num_exp n1 (e1 - e2) DIV n2 [sufficient4] by MATCH_MP_TAC DIV_MULT2, sufficient5;
+    qed by DISCH_THEN (fun th -> REWRITE_TAC [th]), hyp, sufficient4;
+    (200 EXP e2 * num_exp n1 (e1 - e2)) DIV num_exp n2 e2 =
+    num_exp n1 (e1 - e2) DIV n2 [sufficient3] by SUBGOAL_THEN
+      (mk_eq
+         (`num_exp n2 e2`,
+           (mk_binop Num_exp_theory.mul_op_num
+              (mk_binop `EXP` Num_exp_theory.base_const
+                 `e2:num`) `n2:num`))) MP_TAC, hyp, first2, second2;
+  qed by DISCH_THEN (fun th -> REWRITE_TAC [th]), hyp, sufficient3;
+qed by SUBGOAL_THEN
+  (mk_eq
+     (`num_exp n1 e1`,
+       (mk_binop Num_exp_theory.mul_op_num
+          (mk_binop `EXP` Num_exp_theory.base_const
+             `e2:num`) `num_exp n1 (e1 - e2)`)))
+  MP_TAC, hyp, first, second;
+|miz}));;
 	 
-let NUM_EXP_DIV2 = prove(`~(n2 = 0) /\ e1 <= e2 ==>
+let NUM_EXP_DIV2 = Miz3_inline.prove ~facts:["Num_exp_theory.num_exp",num_exp](`~(n2 = 0) /\ e1 <= e2 ==>
                            num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1)`,
-   STRIP_TAC THEN
-     (*`num_exp n2 e2 = 16 EXP e1 * num_exp n2 (e2 - e1)` MP_TAC THENL*)
-     SUBGOAL_THEN (mk_eq(`num_exp n2 e2`, mk_binop mul_op_num (mk_binop `EXP` base_const `e1:num`) `num_exp n2 (e2 - e1)`)) MP_TAC THENL
-     [
-       REWRITE_TAC[num_exp] THEN
-         ONCE_REWRITE_TAC[ARITH_RULE `a * b * c = b * (a * c:num)`] THEN
-         REWRITE_TAC[GSYM EXP_ADD] THEN
-         ASM_SIMP_TAC[ARITH_RULE `e1 <= e2 ==> e1 + e2 - e1 = e2:num`];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-     SUBGOAL_THEN (mk_eq(`num_exp n1 e1`, mk_binop mul_op_num (mk_binop `EXP` base_const `e1:num`) `n1:num`)) MP_TAC THENL
-     [
-       REWRITE_TAC[num_exp; MULT_AC];
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-     MATCH_MP_TAC DIV_MULT2 THEN
-     ASM_REWRITE_TAC[num_exp; MULT_EQ_0; DE_MORGAN_THM; EXP_EQ_0] THEN
-     ARITH_TAC);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:209:4:Num_exp_theory.NUM_EXP_DIV2:0", {miz|parameter n1 n2 e2 e1 be num;
+~(n2 = 0) /\ e1 <= e2
+==> num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1)
+proof
+  assume ~(n2 = 0) /\ e1 <= e2 [hyp];
+  num_exp n2 e2 = 200 EXP e1 * num_exp n2 (e2 - e1) [first]
+  proof
+    n2 * 200 EXP e2 = n2 * 200 EXP e1 * 200 EXP (e2 - e1) [sufficient2] by (REWRITE_TAC [GSYM EXP_ADD] THEN ASM_SIMP_TAC [ARITH_RULE `e1 <= e2 ==> e1 + e2 - e1 = e2:num`]), hyp;
+    n2 * 200 EXP e2 = 200 EXP e1 * n2 * 200 EXP (e2 - e1) [sufficient] by ONCE_REWRITE_TAC [ARITH_RULE `a * b * c = b * (a * c:num)`], sufficient2;
+  qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+  num_exp n2 e2 = 200 EXP e1 * num_exp n2 (e2 - e1)
+  ==> num_exp n1 e1 DIV num_exp n2 e2 = n1 DIV num_exp n2 (e2 - e1) [second]
+  proof
+    num_exp n1 e1 = 200 EXP e1 * n1 [first2] by REWRITE_TAC [Num_exp_theory.num_exp; MULT_AC];
+    num_exp n1 e1 = 200 EXP e1 * n1
+    ==> num_exp n1 e1 DIV (200 EXP e1 * num_exp n2 (e2 - e1)) =
+        n1 DIV num_exp n2 (e2 - e1) [second2]
+    proof
+      ~(200 EXP e1 = 0) [sufficient5] by (ASM_REWRITE_TAC [Num_exp_theory.num_exp; MULT_EQ_0; DE_MORGAN_THM; EXP_EQ_0] THEN ARITH_TAC), hyp;
+      (200 EXP e1 * n1) DIV (200 EXP e1 * num_exp n2 (e2 - e1)) =
+      n1 DIV num_exp n2 (e2 - e1) [sufficient4] by MATCH_MP_TAC DIV_MULT2, sufficient5;
+    qed by DISCH_THEN (fun th -> REWRITE_TAC [th]), hyp, sufficient4;
+    num_exp n1 e1 DIV (200 EXP e1 * num_exp n2 (e2 - e1)) =
+    n1 DIV num_exp n2 (e2 - e1) [sufficient3] by SUBGOAL_THEN
+      (mk_eq
+         (`num_exp n1 e1`,
+           (mk_binop Num_exp_theory.mul_op_num
+              (mk_binop `EXP` Num_exp_theory.base_const
+                 `e1:num`) `n1:num`))) MP_TAC, hyp, first2, second2;
+  qed by DISCH_THEN (fun th -> REWRITE_TAC [th]), hyp, sufficient3;
+qed by SUBGOAL_THEN
+  (mk_eq
+     (`num_exp n2 e2`,
+       (mk_binop Num_exp_theory.mul_op_num
+          (mk_binop `EXP` Num_exp_theory.base_const
+             `e1:num`) `num_exp n2 (e2 - e1)`)))
+  MP_TAC, hyp, first, second;
+|miz}));;
 
 	 
-let EXP_INV_lemma = prove(`!n e1 e2. ~(n = 0) /\ e2 <= e1 ==> &(n EXP (e1 - e2)) =
+let EXP_INV_lemma = Miz3_inline.prove(`!n e1 e2. ~(n = 0) /\ e2 <= e1 ==> &(n EXP (e1 - e2)) =
                               &(n EXP e1) * inv(&(n EXP e2))`,
-   REPEAT STRIP_TAC THEN
-     REWRITE_TAC[GSYM REAL_OF_NUM_POW] THEN
-     MP_TAC (SPECL [`&n`; `e2:num`; `e1:num`] REAL_POW_SUB) THEN
-     ASM_REWRITE_TAC[REAL_OF_NUM_EQ; real_div]);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:233:4:Num_exp_theory.EXP_INV_lemma:0", {miz|forall n e1 e2.
+    ~(n = 0) /\ e2 <= e1
+    ==> &(n EXP (e1 - e2)) = &(n EXP e1) * inv (&(n EXP e2))
+proof
+  let n e1 e2 be num;
+  assume ~(n = 0) /\ e2 <= e1 [hyp];
+  (~(&n = &0) /\ e2 <= e1 ==> &n pow (e1 - e2) = &n pow e1 / &n pow e2)
+  ==> &n pow (e1 - e2) = &n pow e1 * inv (&n pow e2) [sufficient2] by ASM_REWRITE_TAC [REAL_OF_NUM_EQ; real_div], hyp;
+  &n pow (e1 - e2) = &n pow e1 * inv (&n pow e2) [sufficient] by MP_TAC
+    (SPECL [`&n`; `e2:num`; `e1:num`]
+       REAL_POW_SUB), hyp, sufficient2;
+qed by REWRITE_TAC [GSYM REAL_OF_NUM_POW], sufficient;
+|miz}));;
 
-let NUM_EXP_SUB_lemma = prove(`!n e1 e2. e2 <= e1 ==> &(num_exp n (e1 - e2)) =
+let NUM_EXP_SUB_lemma = Miz3_inline.prove ~facts:["Num_exp_theory.EXP_INV_lemma",EXP_INV_lemma; "Num_exp_theory.num_exp",num_exp](`!n e1 e2. e2 <= e1 ==> &(num_exp n (e1 - e2)) =
                                   &(num_exp n e1) * inv(&(num_exp 1 e2))`,
-   REPEAT STRIP_TAC THEN
-     REWRITE_TAC[num_exp] THEN
-     REWRITE_TAC[GSYM REAL_OF_NUM_MUL] THEN
-     MP_TAC (SPECL [base_const; `e1:num`; `e2:num`] EXP_INV_lemma) THEN
-     ANTS_TAC THENL
-     [
-       ASM_REWRITE_TAC[] THEN ARITH_TAC;
-       ALL_TAC
-     ] THEN
-     DISCH_THEN (fun th -> REWRITE_TAC[th]) THEN
-     REAL_ARITH_TAC);;
+   ("@binding:Formal_ineqs/arith/num_exp_theory.hl:240:4:Num_exp_theory.NUM_EXP_SUB_lemma:0", {miz|!n e1 e2. (e2 <= e1
+==> &(num_exp n (e1 - e2)) = &(num_exp n e1) * inv (&(num_exp 1 e2)))
+proof
+  let n e1 e2 be num;
+  assume e2 <= e1 [hyp];
+  ~(200 = 0) /\ e2 <= e1 [first] by (ASM_REWRITE_TAC [] THEN ARITH_TAC), hyp;
+  &(200 EXP (e1 - e2)) = &(200 EXP e1) * inv (&(200 EXP e2))
+  ==> &n * &(200 EXP (e1 - e2)) =
+      (&n * &(200 EXP e1)) * inv (&1 * &(200 EXP e2)) [second] by (DISCH_THEN (fun th -> REWRITE_TAC [th]) THEN REAL_ARITH_TAC), hyp;
+  (~(200 = 0) /\ e2 <= e1
+   ==> &(200 EXP (e1 - e2)) = &(200 EXP e1) * inv (&(200 EXP e2)))
+  ==> &n * &(200 EXP (e1 - e2)) =
+      (&n * &(200 EXP e1)) * inv (&1 * &(200 EXP e2)) [sufficient3] by ANTS_TAC, hyp, first, second;
+  &n * &(200 EXP (e1 - e2)) =
+  (&n * &(200 EXP e1)) * inv (&1 * &(200 EXP e2)) [sufficient2] by MP_TAC
+    (SPECL
+       [Num_exp_theory.base_const; `e1:num`; `e2:num`]
+       Num_exp_theory.EXP_INV_lemma), hyp, sufficient3;
+  &(n * 200 EXP (e1 - e2)) = &(n * 200 EXP e1) * inv (&(1 * 200 EXP e2)) [sufficient] by REWRITE_TAC [GSYM REAL_OF_NUM_MUL], sufficient2;
+qed by REWRITE_TAC [Num_exp_theory.num_exp], sufficient;
+|miz}));;
 
 
 	 
