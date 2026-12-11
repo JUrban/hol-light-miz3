@@ -70,6 +70,8 @@ def evidence_rows(source, corpus, state=None):
                 generators[file].append(dict(record, reproduction_source=probe, ordinary_transcript=transcript))
     whole_file_errors = group(table(source, REFERENCE + 'source-load-failures.tsv'), lambda row: row['file'])
     site_scans = {row['file']: row for row in table(source, REFERENCE + 'proof-site-files.tsv')}
+    retained_calls = group((row for row in table(source, REFERENCE + 'proof-sites.tsv')
+                            if row['placement'] == 'original call retained'), lambda row: row['file'])
     presentations = {row['file']: row for row in table(source, REFERENCE + 'proof-presentation-by-source.tsv')}
     unplaced = defaultdict(list)
     for line in source.read(REFERENCE + 'unplaced.tsv').decode().splitlines():
@@ -86,7 +88,7 @@ def evidence_rows(source, corpus, state=None):
                 context['upstream_evidence'] = upstream[row['profile']]
             profiles[file].append(context)
 
-    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors)
+    evidence_groups = (failures, gaps, unplaced, source_errors, generators, whole_file_errors, retained_calls)
     for evidence in evidence_groups:
         if missing := evidence.keys() - coverage.keys():
             raise ValueError(f'Archived evidence names a source outside the release: {min(missing)}')
@@ -100,13 +102,22 @@ def evidence_rows(source, corpus, state=None):
             raise ValueError(f'Source evidence disagrees for {file}')
         if len({row['selector'] for row in failures[file]}) != int(native[file]['observed_unresolved_bindings']):
             raise ValueError(f'Archived unresolved binding count disagrees for {file}')
+        calls = []
+        for site in retained_calls[file]:
+            start, end = int(site['original_start']), int(site['original_end'])
+            if not 0 <= start < end <= int(counts['original_bytes']):
+                raise ValueError(f'Retained proof call outside the original source at {file}:{start}')
+            calls.append(dict(original_range=[start, end], enclosing_bindings=site['enclosing_bindings']))
+        if counts['literal_calls_found'] and len(calls) != (
+                int(counts['literal_calls_found']) - int(counts['literal_calls_covered'])):
+            raise ValueError(f'Retained proof call count disagrees for {file}')
         yield dict(source_commit=pin, file=file, coverage=counts, inventory=native[file],
                    proof_presentation=presentations.get(file), parser=scan,
                    complete_file_receipts=placed['complete_inline_runs'].split(',') if placed['complete_inline_runs'] else [],
                    entry_profiles=profiles[file], unplaced_checked_proofs=unplaced[file],
                    outstanding_attempts=failures[file], outstanding_original_sequents=gaps[file],
                    source_exceptions=source_errors[file], source_load_failures=whole_file_errors[file],
-                   proof_generators=generators[file])
+                   proof_generators=generators[file], retained_literal_calls=calls)
 
 
 if __name__ == '__main__':

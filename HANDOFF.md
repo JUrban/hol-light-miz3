@@ -4,7 +4,9 @@ Start here on the new machine. The checked tree is for reading the exported proo
 
 ## Migration checkpoint
 
-The latest source edition embeds 23,853 proofs across 357 files and has 297 complete-file receipts. It checks all 2,039 embedded ring sequents, including four localization bindings, plus 81 Desargues and Pascal proofs and 67 proofs across four trigonometric evaluation files. Desargues and Pascal shared the original `Multivariate/cross.ml` load. The release includes the coverage CSV and a compressed JSON Lines evidence index for all 677 original files. [Download the 23,853-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23853).
+The latest source edition embeds 24,027 proofs across 357 files and has 297 complete-file receipts. The original ring loader returned with 2,051 embedded sequents, including `EISENSTEIN_IRREDUCIBILITY_GEN` and its two local lemmas. The Richter article returned with 1,278 embedded sequents. The evidence index records each retained literal proof call with its original byte range and enclosing binding. [Download the 24,027-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-24027).
+
+The 23,853-proof edition checked all 2,039 embedded ring sequents, including four localization bindings, plus 81 Desargues and Pascal proofs and 67 proofs across four trigonometric evaluation files. Desargues and Pascal shared the original `Multivariate/cross.ml` load. [Download the 23,853-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23853).
 
 The 23,701-proof edition checked 1,116 original sequents in `RichterHilbertAxiomGeometry/from_topology.ml`, including all three bindings with documented compatibility repairs. It also checked the rewritten `theorems.ml`, `Examples/complexpolygon.ml`, `100/ptolemy.ml` and `100/cosine.ml` in their original loading contexts. [Download the 23,701-proof edition](https://github.com/JUrban/hol-light-miz3/releases/tag/miz3-migration-23701).
 
@@ -64,6 +66,8 @@ python3 "$STOCK/miz3/run_hol_miz3_batches.py" --root "$STOCK" \
 ```
 
 Six core proof calls construct a theorem from a term supplied at runtime. The [core proof-generator evidence](handoff/evidence/core-proof-generators.json) records their pinned byte ranges and the ordinary HOL signatures of their enclosing functions. The [HOL probe](handoff/evidence/core-proof-generators.ml) reproduces the signature transcript.
+
+The original ring loader also reports `MONOMIAL_RULE` as a function of type `term -> thm`. Its literal proof call uses the caller's term. The [ring generator receipt](handoff/evidence/ring-runtime-generator.json) records the source range, original signature transcript, and reproduction commands.
 
 The restored group and ring runs can reuse a previous batch by original selector and sequent even when parser-reported expression grouping changes. New runs save the parser spans at the output root and with the first archive. The first Richter topology load failed in both ordinary roles immediately after `MAPPING_CONNECTED_ONTO_SEGMENT`. The [failure receipt](handoff/evidence/richter-from-topology.json) records the source digest, next binding, and diagnostic. Its complete preceding HOL phrases can be imported with the following command.
 
@@ -148,10 +152,10 @@ PY
 
 The two expected names are `ARITHMETIC_PROGRESSION_LEMMA` and `ARITHMETIC_PROGRESSION`. A producer pass writes the proof. A separate ordinary HOL reader reparses its saved text and compares the assumptions and conclusion with the original sequent.
 
-## 3. Resume the two long-running articles first
+## 3. Reproduce the group and ring batches
 
-- Group theory has 26 sealed batches covering 1,248 attempted original positions. The independent reader checked 1,176 of these.
-- Ring theory has 20 sealed batches covering 960 attempted original positions. The independent reader checked 907 of these.
+- The latest group source contains 1,206 independently checked proofs. Its original loader returned the entire rewritten file.
+- The latest ring source contains 2,051 independently checked proofs. Its original loader returned the entire rewritten file.
 
 ```bash
 python3 "$TRANSFER/handoff/resume.py" batch group --root "$STOCK" --state "$STATE" --plan

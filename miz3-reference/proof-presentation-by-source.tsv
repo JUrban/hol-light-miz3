@@ -195,7 +195,7 @@ Library/pratt.ml	41	28	21	524	2475	109001
 Library/prime.ml	286	42	38	558	349	38239
 Library/primitive.ml	57	54	46	1321	7537	360833
 Library/products.ml	150	51	22	177	602	145956
-Library/ringtheory.ml	2039	156	140	4819	631	785550
+Library/ringtheory.ml	2051	164	148	5336	638	785550
 Library/rstc.ml	119	2	1	30	130	15590
 Library/symmetric_group.ml	25	1	1	45	1992	53978
 Library/transc.ml	312	78	63	2774	954	605434
@@ -255,7 +255,7 @@ RichterHilbertAxiomGeometry/TarskiAxiomGeometry_read.ml	36	0	0	0	704	5450
 RichterHilbertAxiomGeometry/Topology.ml	407	0	0	0	602	3916
 RichterHilbertAxiomGeometry/UniversalPropCartProd.ml	15	0	0	0	760	3390
 RichterHilbertAxiomGeometry/error-checking.ml	4	0	0	0	239	970
-RichterHilbertAxiomGeometry/from_topology.ml	1116	65	60	1671	755	142249
+RichterHilbertAxiomGeometry/from_topology.ml	1278	87	81	2389	874	171429
 RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml	29	0	0	0	1078	2108
 RichterHilbertAxiomGeometry/miz3/HilbertAxiom.ml	150	0	0	0	813	5561
 RichterHilbertAxiomGeometry/readable.ml	7	1	1	3	556	2984
